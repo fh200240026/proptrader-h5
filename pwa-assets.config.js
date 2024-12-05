@@ -1,12 +1,19 @@
-import {
-    defineConfig,
-    minimal2023Preset as preset,
-} from '@vite-pwa/assets-generator/config'
+import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config'
 
 export default defineConfig({
-    headLinkOptions: {
-        preset: '2023',
+  headLinkOptions: {
+    preset: '2023'
+  },
+  preset: {
+    ...minimal2023Preset,
+    maskable: {
+      sizes: [512],
+      padding: 0
     },
-    preset,
-    images: ['public/favicon.svg'],
+    apple: {
+      sizes: [180]
+    }
+  },
+  images: ['public/logo.png'],
+  outDir: 'public'
 })

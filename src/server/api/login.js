@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import Cookies from 'js-cookie'
 
 /**
  * 用户登录
@@ -11,7 +12,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  * @returns {Promise}
  */
 export async function loginApi(params) {
-  return apiAdapter(
+  const response = await apiAdapter(
     '/user/login',
     {
       method: 'POST',
@@ -23,4 +24,12 @@ export async function loginApi(params) {
       delay: 2000
     }
   )
+  console.log('response: ', response)
+
+  if (response?.code === '0000' && response?.data) {
+    // 登录成功，将token存入cookies
+    Cookies.set('VEBSON_TOKEN', response.data)
+  }
+
+  return response
 }

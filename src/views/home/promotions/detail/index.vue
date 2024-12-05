@@ -1,0 +1,181 @@
+<template>
+  <div class="promotion-detail">
+    <sub-page-layout :title="TEXTS.PROMOTIONS.PROMOTION.DETAIL_TITLE">
+      <div class="promotion-detail-content-container" v-pseudo-class="'gradient-bg-header'">
+        <!-- 活动卡片 -->
+        <div class="promotion-card" v-pseudo-class="'gradient-border-1_1'">
+          <!-- 顶部橙色区域 -->
+          <div class="card-header">
+            <div class="title">{{ promotion?.promotionName }}</div>
+            <div class="time">
+              {{ TEXTS.PROMOTIONS.PROMOTION.TIME_LABEL }}
+              {{ _formatDateStr(promotion?.startTimeStr) }}-{{
+                _formatDateStr(promotion?.endTimeStr)
+              }}
+            </div>
+          </div>
+          <!-- 内容区域 -->
+          <div class="card-content">{{ promotion?.content }}</div>
+        </div>
+
+        <!-- 参与按钮 -->
+        <van-button
+          block
+          class="participate-btn"
+          :loading="participateLoading"
+          :disabled="participateLoading"
+          @click="handleParticipate"
+        >
+          {{ TEXTS.PROMOTIONS.DETAIL.PARTICIPATE_BTN }}
+        </van-button>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import { useEventListStore } from '@/stores/event-list'
+import { storeToRefs } from 'pinia'
+import { TEXTS } from '@/constants/texts'
+import { ROUTES } from '@/constants/routes'
+import { _formatDateStr } from '@/utils'
+
+const route = useRoute()
+const router = useRouter()
+const eventListStore = useEventListStore()
+const { eventList } = storeToRefs(eventListStore)
+
+const promotion = ref(null)
+const participateLoading = ref(false)
+
+// 获取活动详情
+const getPromotionDetail = () => {
+  const index = Number(route.params.index)
+  promotion.value = eventListStore.getEventDetail(index)
+
+  // 如果数据不存在，重新获取列表数据
+  if (!promotion.value) {
+    eventListStore
+      .fetchEventList({
+        page: 1,
+        limit: 10
+      })
+      .then(() => {
+        promotion.value = eventListStore.getEventDetail(index)
+      })
+  }
+}
+
+// 参与活动
+const handleParticipate = async () => {
+  if (participateLoading.value) return
+  console.log('promotion: ', promotion)
+  try {
+    participateLoading.value = true
+    // 跳转到add-challenge页面，并传递当前活动的价
+    await router.push({
+      name: ROUTES.ADD_CHALLENGE,
+      query: {
+        balance: String(promotion.value?.balance)
+      }
+    })
+  } finally {
+    participateLoading.value = false
+  }
+}
+
+onMounted(() => {
+  getPromotionDetail()
+})
+</script>
+
+<style lang="scss" scoped>
+.promotion-detail {
+  height: 100%;
+  background: linear-gradient(180deg, #000 0%, $bg-dark-1 100%);
+
+  .promotion-detail-content-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - var(--van-nav-bar-height) + 20px);
+
+    // height: calc(100vh - var(--van-nav-bar-height) - 20px)
+    margin: 10px 20px 0;
+    padding: 20px 10px;
+    background: $bg-dark-4;
+    border-radius: 30px;
+
+    .promotion-card {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      padding: 4px;
+      border-radius: 30px;
+      overflow: hidden;
+      margin-bottom: 20px;
+
+      .card-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 90px;
+        padding: 16px 20px;
+        background: $bg-white-0;
+        text-align: center;
+        border-radius: 30px 30px 0 0;
+
+        .title {
+          display: -webkit-box;
+          width: 100%;
+          color: $primary-color;
+          font-family: $font-family-bold;
+          font-size: 18px;
+          line-height: 21px;
+          margin-bottom: 12px;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: normal;
+        }
+
+        .time {
+          color: $primary-color;
+          font-size: 13px;
+          line-height: 15px;
+          opacity: 0.8;
+        }
+      }
+
+      .card-content {
+        height: calc(100% - 90px);
+        padding: 16px;
+        background: $bg-dark-3;
+        color: $text-white-0;
+        font-size: 14px;
+        text-align: left;
+        line-height: 21px;
+        white-space: pre-wrap;
+      }
+    }
+
+    .participate-btn {
+      width: 100%;
+      height: 44px;
+      background: $primary-color;
+      color: $text-white-0;
+      font-size: 18px;
+      border: none;
+      border-radius: 22px;
+
+      &:active {
+        opacity: 0.9;
+      }
+    }
+  }
+}
+</style>

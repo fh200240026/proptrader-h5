@@ -1,0 +1,62 @@
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+import { getAccountPriceDataApi } from '@/server/api/account-price'
+
+export const useAccountPriceStore = defineStore('accountPrice', () => {
+  // 状态
+  const accountPriceData = ref({
+    options: [],
+    conditionsMap: {}
+  })
+  const loading = ref(false)
+  const error = ref(null)
+
+  // 获取账户价格数据
+  const fetchAccountPriceData = async () => {
+    // 如果已有数据则直接返回
+    if (accountPriceData.value.options.length > 0) {
+      return accountPriceData.value
+    }
+
+    try {
+      loading.value = true
+      error.value = null
+      const { data } = await getAccountPriceDataApi()
+      console.log('Fetched account price data:', data)
+      accountPriceData.value = data
+      return accountPriceData.value
+    } catch (err) {
+      console.error('Error fetching account price data:', err)
+      error.value = err
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  // 强制刷新账户价格数据
+  const refreshAccountPriceData = async () => {
+    try {
+      loading.value = true
+      error.value = null
+      const { data } = await getAccountPriceDataApi()
+      console.log('Refreshed account price data:', data)
+      accountPriceData.value = data
+      return accountPriceData.value
+    } catch (err) {
+      console.error('Error refreshing account price data:', err)
+      error.value = err
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return {
+    accountPriceData,
+    loading,
+    error,
+    fetchAccountPriceData,
+    refreshAccountPriceData
+  }
+})

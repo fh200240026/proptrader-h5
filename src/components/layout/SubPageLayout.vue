@@ -1,0 +1,62 @@
+<template>
+  <div class="sub-page-layout">
+    <nav-bar :title="title" />
+    <div class="sub-page-content" ref="contentRef">
+      <slot></slot>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import NavBar from '@/components/common/NavBar.vue'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+defineProps({
+  title: {
+    type: String,
+    required: true
+  }
+})
+
+const route = useRoute()
+const contentRef = ref(null)
+
+// 监听路由变化，重置滚动位置
+watch(
+  () => route.fullPath,
+  () => {
+    if (contentRef.value) {
+      contentRef.value.scrollTop = 0
+    }
+  }
+)
+
+// 组件挂载时也重置滚动位置
+onMounted(() => {
+  if (contentRef.value) {
+    contentRef.value.scrollTop = 0
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.sub-page-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: $text-white-0;
+  background-color: $bg-dark-1;
+  overflow: hidden;
+
+  .sub-page-content {
+    height: calc(100% - var(--van-nav-bar-height));
+    margin: var(--van-nav-bar-height) 0 0;
+    overflow: hidden auto;
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: constant(safe-area-inset-bottom);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+  }
+}
+</style>

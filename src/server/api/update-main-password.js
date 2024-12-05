@@ -1,0 +1,19 @@
+import { apiAdapter } from '@/server/request/api-adapter'
+
+// 修改主密码
+export const updateMainPasswordApi = (login, newPassword) => {
+  return apiAdapter(
+    `/ftmo/updateMainPassword`,
+    {
+      method: 'POST',
+      data: {
+        login,
+        newPassword
+      }
+    },
+    {
+      path: 'update-main-password.js',
+      delay: 300
+    }
+  )
+}

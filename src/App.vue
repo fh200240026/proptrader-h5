@@ -1,14 +1,32 @@
-<script setup>
-import PWABadge from './components/PWABadge.vue'
-</script>
-
 <template>
-  <router-view></router-view>
+  <router-view v-slot="{ Component }">
+    <keep-alive :include="keepAliveComponents">
+      <component :is="Component" />
+    </keep-alive>
+  </router-view>
 </template>
+
+<script setup name="App">
+import { usePreventZoom } from '@composables/usePreventZoom'
+import { computed } from 'vue'
+import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
+import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
+
+// 使用移动端缩放预防
+usePreventZoom()
+
+// 初始化网络状态监听器
+initNetworkStatusMonitor()
+
+// 计算需要keep-alive的组件列表
+const keepAliveComponents = computed(() => {
+  return keepAliveViewsManager.views.value
+})
+</script>
 
 <style>
 #app {
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
 }
 </style>

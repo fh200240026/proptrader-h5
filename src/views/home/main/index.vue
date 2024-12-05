@@ -1,0 +1,189 @@
+<template>
+  <div class="home-main">
+    <div class="scroll-wrapper" ref="keepScrollWrapper">
+      <div class="scroll-content">
+        <div class="banner-bg">
+          <challenge-header />
+          <challenge-stats />
+          <quick-actions />
+        </div>
+
+        <notice-bar :messages="homeStore.homeData.notifications" />
+        <coupon-list :loading="homeLoading" :coupons="homeStore.homeData.coupons" />
+        <vebson-prop-challenge />
+        <div class="start-challenge">
+          <van-button
+            type="primary"
+            class="challenge-btn"
+            :loading="startChallengeLoading"
+            :disabled="startChallengeLoading"
+            @click="handleStartChallenge"
+            >{{ TEXTS.BUTTONS.START_CHALLENGE }}</van-button
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- <install-p-w-a-button /> -->
+    <tab-bar />
+  </div>
+</template>
+
+<script setup name="HomeMain">
+import ChallengeHeader from './components/ChallengeHeader.vue'
+import ChallengeStats from './components/ChallengeStats.vue'
+import QuickActions from './components/QuickActions.vue'
+import CouponList from './components/CouponList.vue'
+import VebsonPropChallenge from './components/vebson-prop-challenge/index.vue'
+import TabBar from '@/components/common/TabBar.vue'
+import NoticeBar from '@/components/common/NoticeBar.vue'
+import TouchButton from '@/components/common/TouchButton.vue'
+import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
+import {
+  onActivated,
+  onDeactivated,
+  onBeforeUnmount,
+  ref,
+  onMounted,
+  defineAsyncComponent,
+  defineOptions,
+  nextTick,
+  watch,
+  defineExpose
+} from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+import { TEXTS } from '@/constants/texts'
+import { useHomeStore } from '@/stores/home'
+import { useKeepScroll } from '@/composables/useKeepScroll'
+
+defineOptions({
+  name: 'HomeMain'
+})
+
+const router = useRouter()
+const route = useRoute()
+const startChallengeLoading = ref(false)
+const isTouched = ref(false)
+const scroll = ref(null)
+const homeStore = useHomeStore()
+const homeLoading = ref(false)
+const { keepScrollWrapper } = useKeepScroll()
+let isFirstMount = true
+
+// 获取首页数据
+const fetchHomeData = async () => {
+  try {
+    homeLoading.value = true
+    await homeStore.fetchHomeData()
+  } catch (error) {
+    console.error('获取首页数据失败:', error)
+  } finally {
+    homeLoading.value = false
+  }
+}
+
+// 初始化
+const initializeComponent = async () => {
+  if (isFirstMount) {
+    await fetchHomeData()
+    isFirstMount = false
+  }
+}
+
+onMounted(() => {
+  console.log('HomeMain onMounted - isFirstMount:', isFirstMount)
+  initializeComponent()
+})
+
+onActivated(() => {
+  console.log('HomeMain onActivated - isFirstMount:', isFirstMount)
+  // 只有非首次加载时才重新获取数据
+  if (!isFirstMount) {
+    fetchHomeData()
+  }
+})
+
+onBeforeUnmount(() => {
+  console.log('HomeMain onBeforeUnmount')
+  if (scroll.value) {
+    scroll.value.destroy()
+  }
+})
+
+onDeactivated(() => {
+  console.log('HomeMain onDeactivated')
+  // 重置 loading 状态
+  homeLoading.value = false
+})
+
+const handleStartChallenge = async () => {
+  try {
+    startChallengeLoading.value = true
+    await router.push({ name: ROUTES.ADD_CHALLENGE })
+  } finally {
+    startChallengeLoading.value = false
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.home-main {
+  position: relative;
+  width: 100vw;
+  height: 100%;
+
+  // background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
+  background: $bg-dark-1;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+
+  .scroll-wrapper {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 calc(env(safe-area-inset-bottom) + $tabbar-height);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .scroll-content {
+    min-height: 100%;
+    padding-bottom: 25px;
+    overscroll-behavior: none;
+  }
+
+  .banner-bg {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+  }
+
+  .start-challenge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    // margin: 0 16px;
+
+    .challenge-btn {
+      width: 200px;
+      height: 44px;
+      background: $primary-color;
+      font-family: $font-family-semibold;
+      font-size: 18px;
+      border-radius: 22px;
+
+      &:active {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+</style>

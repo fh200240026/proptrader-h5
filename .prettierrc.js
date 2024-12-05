@@ -7,15 +7,29 @@ const config = {
   endOfLine: 'auto',
   tabWidth: 2,
   useTabs: false,
+  proseWrap: 'always',
   overrides: [
+    {
+      files: '*.vue',
+      options: {
+        parser: 'vue'
+      }
+    },
     {
       files: '*.scss',
       options: {
         singleQuote: false,
         parser: 'scss'
       }
+    },
+    {
+      files: '*.js',
+      options: {
+        printWidth: 100,
+        proseWrap: 'always'
+      }
     }
   ]
 }
 
-export default config 
+export default config

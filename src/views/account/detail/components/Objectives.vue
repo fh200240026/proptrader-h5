@@ -1,0 +1,351 @@
+<template>
+  <div class="objectives" v-pseudo-class:before="'gradient-bg-header'">
+    <div class="objectives-header">
+      <h3 class="title">
+        {{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TITLE }}
+      </h3>
+      <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
+    </div>
+
+    <div class="objectives-table">
+      <!-- 表头 -->
+      <div class="table-header">
+        <div class="col trading">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING }}</div>
+        <div class="col results">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.RESULTS }}</div>
+        <div class="col summary">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.SUMMARY }}</div>
+      </div>
+
+      <!-- 表格内容 -->
+      <div class="table-content">
+        <div class="table-row">
+          <div class="col trading">
+            {{ formattedLabels.tradingDays }}
+          </div>
+          <div class="col results">{{ objectives?.tradeDaysResult || 0 }}</div>
+          <div class="col summary">
+            <img :src="objectives?.tradeDaysSummary ? passIcon : notPassIcon" class="status-icon" />
+            <span>{{
+              objectives?.tradeDaysSummary
+                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.PASS
+                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.NOT_PASS
+            }}</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="col trading">
+            {{ formattedLabels.maxDailyLoss }}
+          </div>
+          <div class="col results">${{ objectives?.maxDailyLossAmountResult || 0 }}</div>
+          <div class="col summary">
+            <img
+              :src="objectives?.maxDailyLossAmountSummary ? passIcon : notPassIcon"
+              class="status-icon"
+            />
+            <span>{{
+              objectives?.maxDailyLossAmountSummary
+                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.PASS
+                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.NOT_PASS
+            }}</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="col trading">
+            {{ formattedLabels.maxLoss }}
+          </div>
+          <div class="col results">${{ objectives?.maxLossAmountResult || 0 }}</div>
+          <div class="col summary">
+            <img
+              :src="objectives?.maxLossAmountSummary ? passIcon : notPassIcon"
+              class="status-icon"
+            />
+            <span>{{
+              objectives?.maxLossAmountSummary
+                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.PASS
+                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.NOT_PASS
+            }}</span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="col trading">
+            {{ formattedLabels.profitTarget }}
+          </div>
+          <div class="col results">${{ objectives?.profitTargetResult || 0 }}</div>
+          <div class="col summary">
+            <img
+              :src="objectives?.profitTargetSummary ? passIcon : notPassIcon"
+              class="status-icon"
+            />
+            <span>{{
+              objectives?.profitTargetSummary
+                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.PASS
+                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.NOT_PASS
+            }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 进入下一阶段按钮 -->
+    <van-button
+      v-if="showNextLevelButton"
+      type="primary"
+      class="next-level-button"
+      :loading="nextLevelLoading"
+      :disabled="nextLevelLoading"
+      @click="handleNextLevel"
+    >
+      {{ nextLevelButtonText }}
+    </van-button>
+  </div>
+</template>
+
+<script setup>
+import { computed, ref } from 'vue'
+import { showToast } from 'vant'
+import { TEXTS } from '@/constants/texts'
+import { _formatText } from '@/utils'
+import { nextLevelApi } from '@/server/api/next-level'
+import { useRouter, useRoute } from 'vue-router'
+
+const router = useRouter()
+const route = useRoute()
+const nextLevelLoading = ref(false)
+
+const props = defineProps({
+  objectives: {
+    type: Object,
+    default: () => ({
+      tradeDays: 0,
+      tradeDaysResult: 0,
+      tradeDaysSummary: false,
+      maxDailyLossAmount: 0,
+      maxDailyLossAmountResult: 0,
+      maxDailyLossAmountSummary: false,
+      maxLossAmount: 0,
+      maxLossAmountResult: 0,
+      maxLossAmountSummary: false,
+      profitTarget: 0,
+      profitTargetResult: 0,
+      profitTargetSummary: false
+    })
+  },
+  step: {
+    type: Number,
+    default: 0
+  }
+})
+
+// 图标资源
+const passIcon = new URL('@/assets/images/icon_pass@2x.png', import.meta.url).href
+const notPassIcon = new URL('@/assets/images/icon_no@2x.png', import.meta.url).href
+
+const handleInfoClick = () => {
+  showToast({
+    message: TEXTS.ACCOUNT_DETAIL.OBJECTIVES.INFO_MESSAGE,
+    position: 'middle'
+  })
+}
+
+// 格式化标签文本
+const formattedLabels = computed(() => ({
+  tradingDays: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL, {
+    days: props.objectives?.tradeDays || 4
+  }),
+  maxDailyLoss: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.LABEL, {
+    amount: props.objectives?.maxDailyLossAmount || -250
+  }),
+  maxLoss: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.LABEL, {
+    amount: props.objectives?.maxLossAmount || -500
+  }),
+  profitTarget: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.LABEL, {
+    amount: props.objectives?.profitTarget || 500
+  })
+}))
+
+// 检查是否所有目标都已通过
+const allObjectivesPassed = computed(() => {
+  return (
+    props.objectives?.tradeDaysSummary &&
+    props.objectives?.maxDailyLossAmountSummary &&
+    props.objectives?.maxLossAmountSummary &&
+    props.objectives?.profitTargetSummary
+  )
+})
+
+// 显示下一阶段按钮的条件
+const showNextLevelButton = computed(() => {
+  console.log('allObjectivesPassed.value: ', allObjectivesPassed.value)
+  console.log('props.step: ', props.step)
+  return allObjectivesPassed.value && (props.step === 1 || props.step === 2)
+})
+
+// 下一阶段按钮文本
+const nextLevelButtonText = computed(() => {
+  return props.step === 1
+    ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PHASE_EVALUATION
+    : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT
+})
+
+// 处理进入下一阶段
+const handleNextLevel = async () => {
+  if (nextLevelLoading.value) return
+
+  try {
+    nextLevelLoading.value = true
+    const response = await nextLevelApi({ login: route.params.id })
+    console.log('response: ', response)
+    // 使用新的login刷新页面
+    router.replace({
+      name: route.name,
+      params: { id: response.data }
+    })
+  } catch (error) {
+    console.error('Failed to enter next level:', error)
+    showToast(error.message || TEXTS.ERRORS.NEXT_LEVEL.FAILED)
+  } finally {
+    nextLevelLoading.value = false
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.objectives {
+  width: 335px;
+  padding: 20px 10px;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 30px;
+
+  .objectives-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 20px 6px;
+
+    .title {
+      margin: 0;
+      color: $text-white-0;
+      font-family: $font-family-bold;
+      font-size: $font-size-large;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+  }
+
+  .objectives-table {
+    position: relative;
+    border-radius: 13px;
+    overflow: hidden;
+    margin-bottom: 20px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      border-radius: 13px;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 46px;
+      background: $bg-dark-2;
+      border-radius: 13px;
+
+      .col {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: $text-white-0;
+        font-family: $font-family-bold;
+        font-size: 14px;
+        line-height: 16px;
+        text-align: center;
+
+        &.trading {
+          flex: 1.2;
+        }
+
+        &.results {
+          flex: 1;
+        }
+
+        &.summary {
+          flex: 1;
+        }
+      }
+    }
+
+    .table-content {
+      .table-row {
+        display: flex;
+        align-items: center;
+        padding: 8px 0;
+        border-top: 1px solid $text-gray-5;
+
+        .col {
+          height: 38px;
+          padding: 10px;
+          color: $text-white-0;
+          font-size: 13px;
+          line-height: 16px;
+          text-align: center;
+
+          &.trading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1.2;
+            text-align: center;
+          }
+
+          &.results {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            text-align: center;
+          }
+
+          &.summary {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            text-align: center;
+            gap: 4px;
+
+            .status-icon {
+              width: 12px;
+              height: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .next-level-button {
+    width: 100%;
+    height: 44px;
+    border-radius: 22px;
+    font-family: $font-family-bold;
+  }
+}
+</style>

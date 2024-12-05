@@ -1,0 +1,21 @@
+import {
+  vTouch,
+  vOptionGroup,
+  vLoading,
+  vClipboard,
+  vUpload,
+  vLoadMore,
+  vNoData,
+  vPseudoClass
+} from '@/directives'
+
+export function setupDirectives(app) {
+  app.directive('touch', vTouch)
+  app.directive('option-group', vOptionGroup)
+  app.directive('loading', vLoading)
+  app.directive('clipboard', vClipboard)
+  app.directive('upload', vUpload)
+  app.directive('load-more', vLoadMore)
+  app.directive('no-data', vNoData)
+  app.directive('pseudo-class', vPseudoClass)
+}

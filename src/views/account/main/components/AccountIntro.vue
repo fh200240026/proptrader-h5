@@ -1,0 +1,288 @@
+<template>
+  <div class="account-intro">
+    <h2 class="title">{{ TEXTS.ACCOUNT_INTRO.TITLE }}</h2>
+
+    <!-- Prop Trader Challenge 卡片 -->
+    <div class="intro-card challenge">
+      <div class="header">
+        <h3>{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.TITLE }}</h3>
+        <p>{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.DESCRIPTION }}</p>
+      </div>
+
+      <div class="content">
+        <div class="amount">{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.AMOUNT }}</div>
+
+        <div class="features">
+          <div
+            v-for="(feature, index) in TEXTS.ACCOUNT_INTRO.CHALLENGE.FEATURES"
+            :key="index"
+            class="feature-item"
+          >
+            <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
+            <span>{{ feature }}</span>
+          </div>
+        </div>
+
+        <van-button
+          class="action-btn"
+          type="primary"
+          :loading="startChallengeLoading"
+          :disabled="startChallengeLoading"
+          @click="handleStartChallenge"
+        >
+          {{ TEXTS.ACCOUNT_INTRO.CHALLENGE.BUTTON }}
+        </van-button>
+      </div>
+    </div>
+
+    <!-- Free Trial 卡片 -->
+    <div class="intro-card trial">
+      <div class="header">
+        <h3>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.TITLE }}</h3>
+        <p>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION }}</p>
+      </div>
+
+      <div class="content">
+        <div class="amount">{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.AMOUNT }}</div>
+
+        <div class="features">
+          <div
+            v-for="(feature, index) in TEXTS.ACCOUNT_INTRO.FREE_TRIAL.FEATURES"
+            :key="index"
+            class="feature-item"
+          >
+            <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
+            <span>{{ feature }}</span>
+          </div>
+        </div>
+
+        <van-button
+          class="action-btn"
+          :loading="tryFreeLoading"
+          :disabled="tryFreeLoading"
+          @click="handleTryFree"
+        >
+          {{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.BUTTON }}
+        </van-button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+import { TEXTS } from '@/constants/texts'
+import { createFreeTrialAccountApi } from '@/server/api/create-free-trial-account'
+
+const router = useRouter()
+const startChallengeLoading = ref(false)
+const tryFreeLoading = ref(false)
+
+// 处理开始挑战
+const handleStartChallenge = async () => {
+  if (startChallengeLoading.value) return
+  try {
+    startChallengeLoading.value = true
+    await router.push({ name: ROUTES.ADD_CHALLENGE })
+  } finally {
+    startChallengeLoading.value = false
+  }
+}
+
+// 处理免费试用
+const handleTryFree = async () => {
+  if (tryFreeLoading.value) return
+  try {
+    tryFreeLoading.value = true
+    await router.push({ name: ROUTES.FREE_TRIAL })
+  } finally {
+    tryFreeLoading.value = false
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.account-intro {
+  padding: 0 20px 9px;
+
+  .title {
+    margin: 0 0 16px;
+    color: #fff;
+    font-family: $font-family-bold;
+    font-size: 18px;
+    line-height: 21px;
+  }
+
+  .intro-card {
+    margin-bottom: 16px;
+    border-radius: 30px;
+    overflow: hidden;
+    padding: 4px;
+
+    &.challenge {
+      background: #fff;
+
+      .header {
+        // background: linear-gradient(90deg, #ffb547 0%, #ff7a48 100%);
+        width: 327px;
+        height: 85px;
+        padding: 16px;
+        background: linear-gradient(180deg, #f15b44 0%, #fdba38 100%);
+        border-radius: 29px 29px 0 0;
+
+        h3 {
+          font-family: $font-family-bold;
+          font-size: 15px;
+          line-height: 17px;
+        }
+
+        p {
+          font-size: 12px;
+          line-height: 14px;
+        }
+      }
+
+      .content {
+        padding: 0 10px;
+        color: $text-black-1;
+
+        .amount {
+          margin: 16px 0;
+          font-family: $font-family-bold;
+          font-size: 12px;
+          border-radius: 15px;
+          border: 0.5px solid $text-gray-1;
+          line-height: 16px;
+        }
+      }
+    }
+
+    &.trial {
+      position: relative;
+
+      // border: 1px solid rgb(255 255 255 / 10%);
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: 30px;
+        content: '';
+        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .header {
+        width: 327px;
+        height: 71px;
+        padding: 16px;
+        background: rgb(255 252 252 / 8%);
+        border-radius: 29px 29px 0 0;
+
+        h3 {
+          font-family: $font-family-bold;
+          font-size: 15px;
+          line-height: 17px;
+        }
+
+        p {
+          font-size: 12px;
+          line-height: 14px;
+        }
+      }
+
+      .content {
+        padding: 0 10px;
+        color: #fff;
+
+        .amount {
+          margin: 16px 0;
+          font-family: $font-family-bold;
+          font-size: 12px;
+          border-radius: 15px;
+          border: 0.5px solid $text-gray-1;
+          line-height: 16px;
+        }
+
+        .action-btn {
+          background: $bg-white-1;
+          color: $primary-color;
+        }
+      }
+    }
+
+    .header {
+      text-align: center;
+
+      h3 {
+        margin: 0 0 8px;
+        color: #fff;
+        font-family: $font-family-bold;
+        font-size: 20px;
+        line-height: 24px;
+      }
+
+      p {
+        margin: 0;
+        color: #fff;
+        font-size: 14px;
+        line-height: 17px;
+      }
+    }
+
+    .content {
+      .amount {
+        margin-bottom: 20px;
+        padding: 12px;
+        border-radius: 10px;
+        font-family: $font-family-bold;
+        font-size: 16px;
+        line-height: 19px;
+        text-align: center;
+      }
+
+      .features {
+        margin-bottom: 20px;
+
+        .feature-item {
+          display: flex;
+          align-items: start;
+          margin-bottom: 16px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          .check-icon {
+            margin-right: 8px;
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+          }
+
+          span {
+            font-size: 13px;
+            line-height: 22px;
+          }
+        }
+      }
+
+      .action-btn {
+        width: 100%;
+        height: 40px;
+        margin-bottom: 16px;
+        font-family: $font-family-bold;
+        font-size: 14px;
+        line-height: 17px;
+        border-radius: 22px;
+      }
+    }
+  }
+}
+</style>

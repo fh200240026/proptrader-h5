@@ -2,6 +2,7 @@
 
 // Vant 组件样式覆盖
 :root {
+  --van-primary-color: #{$primary-color};
   --van-field-error-message-color: #{$primary-color};
   --van-field-error-message-text-color: #{$primary-color};
   --van-button-primary-background: #{$primary-color};
@@ -10,12 +11,31 @@
   --van-tabbar-z-index: 1;
   --van-tabbar-item-icon-size: 24px;
   --van-tabbar-item-icon-margin-bottom: 4px;
+  --van-tabbar-item-font-size: 9px;
   --van-tabbar-item-text-color: #8f959e;
-  --van-tabbar-item-active-color: #ff6b35;
+  --van-tabbar-item-active-color: $primary-color;
   --van-tabbar-background: #0c0c0c;
   --van-tabbar-border-color: transparent;
   --van-border-color: transparent;
   --van-border-width: 0;
+  --van-nav-bar-background: $text-black-1;
+  --van-nav-bar-title-text-color: #{$text-white-0};
+  --van-nav-bar-icon-color: #{$text-white-0};
+  --van-nav-bar-height: 44px;
+
+  // Toast 样式变量
+  --van-toast-background: rgb(0 0 0 / 70%);
+  --van-toast-text-color: #fff;
+  --van-toast-font-size: 14px;
+  --van-toast-radius: 8px;
+  --van-toast-padding: 12px 20px;
+  --van-toast-position: 50%;
+
+  // Switch 样式变量
+  --van-switch-width: 44px;
+  --van-switch-height: 26px;
+  --van-switch-node-size: 22px;
+  --van-switch-node-border-radius: 2px;
 }
 
 // 输入框样式
@@ -27,17 +47,19 @@
 
   &__error-message {
     position: absolute;
-    left: -30px;
     bottom: -20px;
+    left: -30px;
+    color: $primary-color;
     font-size: 14px;
     line-height: 14px;
-    color: $primary-color;
     white-space: nowrap;
   }
 
   &--error {
+    border-color: $error-color;
+
     .van-field__control {
-      color: $primary-color;
+      color: $error-color;
     }
   }
 }
@@ -55,20 +77,20 @@
 .van-button {
   &--primary {
     height: 44px;
-    border-radius: $border-radius-large;
-    font-size: $font-size-medium;
     font-family: AppleSDGothicNeo-SemiBold;
+    font-size: $font-size-medium;
+    border-radius: $border-radius-large;
     line-height: 21px;
-    color: $text-white;
 
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    // &:disabled {
+    //   opacity: 0.5;
+    //   cursor: not-allowed;
+    // }
 
-    &:active:not(:disabled) {
-      opacity: 0.9;
-    }
+    // &:active:not(:disabled) {
+    //   opacity: 0.8;
+    //   transition: opacity 0.12s ease;
+    // }
   }
 
   // 发送验证码按钮
@@ -78,4 +100,27 @@
     border-radius: $border-radius;
     font-size: $font-size-small;
   }
+}
+
+// 底部弹窗样式
+.van-action-sheet {
+  border-radius: 30px 30px 0 0 !important;
+}
+
+// Toast 样式
+.van-toast {
+  min-width: 120px;
+  text-align: center;
+  word-break: break-word;
+}
+
+// Switch 样式
+.van-switch {
+  width: 44px;
+  height: 26px;
+  border-radius: 10px;
+}
+
+.van-switch__node {
+  border-radius: 8px;
 }

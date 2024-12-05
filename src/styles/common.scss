@@ -1,0 +1,69 @@
+// 页面过渡动画
+.page-transition {
+  position: relative;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    content: "";
+    pointer-events: none;
+  }
+
+  &::before {
+    background: radial-gradient(circle at center, rgb(255 255 255 / 10%) 0%, rgb(0 0 0 / 30%) 100%);
+    backdrop-filter: blur(10px);
+    transform: scale(1.1);
+    opacity: 0;
+    animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  &::after {
+    background: linear-gradient(135deg, rgb(241 91 68 / 10%) 0%, rgb(0 0 0 / 20%) 100%);
+    mix-blend-mode: overlay;
+    opacity: 0;
+    animation: fadeInOverlay 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInOverlay {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+// 为了确保动画结束后清理
+.page-transition-leave {
+  &::before,
+  &::after {
+    animation: fadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

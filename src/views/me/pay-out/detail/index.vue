@@ -1,0 +1,239 @@
+<template>
+  <div class="payout-detail">
+    <sub-page-layout title="Details">
+      <div class="payout-detail-content-container">
+        <div
+          class="detail-list"
+          v-loading="withdrawLogLoading && !loadingMore"
+          v-no-data="noListData"
+          v-pseudo-class:before="'gradient-bg-header'"
+        >
+          <div
+            v-for="(detail, index) in details"
+            :key="index"
+            class="detail-card"
+            v-pseudo-class:before="'gradient-border-1'"
+          >
+            <!-- 登录账号 -->
+            <div class="login-info">
+              <span class="label">Login:</span>
+              <span class="value">{{ detail.login }}</span>
+            </div>
+
+            <!-- 类型、金额、状态表格 -->
+            <div class="detail-table">
+              <div class="table-header">
+                <div class="col type">Type</div>
+                <div class="col amount">Amount</div>
+                <div class="col state">State</div>
+              </div>
+              <div class="table-row">
+                <div class="col type">{{ detail.typeStr }}</div>
+                <div class="col amount">{{ detail.amount }}</div>
+                <div class="col state">{{ detail.stateStr }}</div>
+              </div>
+            </div>
+
+            <!-- 创建时间 -->
+            <div class="create-time">
+              <span class="label">Create Time:</span>
+              <span class="value">{{ detail.createTime }}</span>
+            </div>
+          </div>
+
+          <!-- 加载更多 -->
+          <load-more
+            v-if="details.length > 0"
+            :loading="loadingMore"
+            :has-more="hasMore"
+            :on-load="handleLoadMore"
+            :is-show-no-more="false"
+          />
+        </div>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import LoadMore from '@/components/common/LoadMore.vue'
+import { useWithdrawLogStore } from '@/stores/withdraw-log'
+
+const withdrawLogStore = useWithdrawLogStore()
+const { loading: withdrawLogLoading } = storeToRefs(withdrawLogStore)
+
+// 分页参数
+const currentPage = ref(1)
+const pageSize = ref(3)
+const loadingMore = ref(false)
+
+// 本地维护列表数据和分页信息
+const details = ref([])
+const dataCount = ref(0)
+
+// 是否有更多数据
+const hasMore = computed(() => {
+  return details.value.length < dataCount.value
+})
+
+// 获取提现记录
+const fetchDetails = async (isLoadMore = false) => {
+  try {
+    if (isLoadMore) {
+      loadingMore.value = true
+    }
+    const result = await withdrawLogStore.fetchWithdrawLog({
+      page: currentPage.value,
+      limit: pageSize.value
+    })
+
+    // 更新总数据条数
+    dataCount.value = result.dataCount
+
+    // 处理数据合并
+    if (isLoadMore) {
+      details.value = [...details.value, ...result.data]
+    } else {
+      details.value = result.data
+    }
+  } finally {
+    if (isLoadMore) {
+      loadingMore.value = false
+    }
+  }
+}
+
+const noListData = computed(() => {
+  return details.value.length === 0 && withdrawLogLoading.value === false
+})
+
+// 加载更多
+const handleLoadMore = async () => {
+  if (loadingMore.value || !hasMore.value) return
+  currentPage.value++
+  await fetchDetails(true)
+}
+
+onMounted(() => {
+  fetchDetails()
+})
+</script>
+
+<style lang="scss" scoped>
+.payout-detail {
+  height: 100%;
+  background: $bg-dark-1;
+
+  .payout-detail-content-container {
+    margin: 10px 20px 25px;
+
+    .detail-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      padding: 20px 10px;
+      background: $bg-dark-4;
+      border-radius: 30px;
+
+      .detail-card {
+        position: relative;
+        padding: 16px;
+        background: rgb(255 252 252 / 8%);
+        border-radius: 13px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .login-info {
+          margin-bottom: 15px;
+          font-size: 13px;
+          line-height: 15px;
+
+          .label {
+            color: $text-gray-4;
+            margin-right: 4px;
+          }
+
+          .value {
+            color: $text-white-0;
+            font-family: $font-family-bold;
+          }
+        }
+
+        .detail-table {
+          position: relative;
+          margin: 0 -12px;
+
+          &::after {
+            position: absolute;
+            right: 10px;
+            bottom: 0;
+            left: 10px;
+            height: 1px;
+            background: $text-gray-5;
+            content: '';
+          }
+
+          .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 40px;
+            margin: 0 8px;
+            padding: 0 14px;
+            background: $bg-dark-2;
+            border-radius: 13px;
+
+            .col {
+              flex: 1;
+              color: $text-white-0;
+              font-size: 13px;
+              text-align: center;
+              line-height: 15px;
+            }
+          }
+
+          .table-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 49px;
+            padding: 0 14px;
+
+            .col {
+              flex: 1;
+              color: $text-white-0;
+              font-family: $font-family-bold;
+              font-size: 14px;
+              line-height: 16px;
+              text-align: center;
+            }
+          }
+        }
+
+        .create-time {
+          margin-top: 12px;
+          font-size: 13px;
+          line-height: 15px;
+
+          .label {
+            color: $text-gray-4;
+            margin-right: 4px;
+          }
+
+          .value {
+            color: $text-white-0;
+            font-family: $font-family-bold;
+          }
+        }
+      }
+    }
+  }
+}
+</style>

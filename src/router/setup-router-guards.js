@@ -1,0 +1,30 @@
+import { setupPrefetchGuard } from './helpers/prefetch'
+import { setupKeepAliveControlGuard } from './helpers/keep-alive-control'
+import { setupLoadingGuard } from './helpers/loading-guard'
+import { setupOfflineGuard } from './helpers/offline-guard'
+import { setupAuthGuard } from './helpers/auth-guard'
+import { setupErrorHandler } from './helpers/error-handler'
+
+/**
+ * 设置所有路由守卫
+ * @param {import('vue-router').Router} router - Vue Router实例
+ */
+export function setupRouterGuards(router) {
+  // 设置加载状态守卫 (最先执行)
+  setupLoadingGuard(router)
+
+  // 设置离线状态守卫
+  setupOfflineGuard(router)
+
+  // 设置身份验证守卫
+  setupAuthGuard(router)
+
+  // 设置预加载守卫
+  // setupPrefetchGuard(router, router.options.routes)
+
+  // 设置keep-alive控制守卫
+  setupKeepAliveControlGuard(router)
+
+  // 设置错误处理器 (最后执行)
+  setupErrorHandler(router)
+}

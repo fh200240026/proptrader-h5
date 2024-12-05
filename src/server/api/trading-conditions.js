@@ -23,11 +23,12 @@ export async function getTradingConditionsApi() {
  */
 export function transformTradingConditions(data = {}) {
   try {
-    const { balanceOptions = [], conditionsMap = {} } = data
+    const { balanceOptions = [], conditionsMap = {}, dialogContents = {} } = data
     if (!balanceOptions.length || !Object.keys(conditionsMap).length) {
       return {
         options: [],
-        conditionsMap: {}
+        conditionsMap: {},
+        dialogContents: {}
       }
     }
 
@@ -44,11 +45,12 @@ export function transformTradingConditions(data = {}) {
           maxDailyLoss: value.maxDailyLoss || []
         }
         return acc
-      }, {})
+      }, {}),
+      dialogContents
     }
   } catch (error) {
     console.error('transformTradingConditions error: ', error)
-    return { options: [], conditionsMap: {} }
+    return { options: [], conditionsMap: {}, dialogContents: {} }
   }
 }
 

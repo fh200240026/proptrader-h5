@@ -32,8 +32,8 @@
             size="small"
             type="primary"
             class="send-code-btn"
-            :loading="sendingCode"
-            :disabled="!formData.email || cooldown > 0"
+            :loading="sendCodeLoading"
+            :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
             @click="handleSendCode"
           >
             {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
@@ -56,11 +56,11 @@
       </div>
 
       <van-button
-        type="primary"
         block
+        type="primary"
         class="submit-button"
-        :loading="submitting"
-        :disabled="!canSubmit"
+        :loading="resetPasswordLoading"
+        :disabled="!canSubmit || resetPasswordLoading"
         @click="handleSubmit"
       >
         {{ TEXTS.BUTTONS.SUBMIT }}
@@ -85,8 +85,8 @@ import BackButton from '@components/common/BackButton.vue'
 const router = useRouter()
 const showPassword = ref(false)
 const cooldown = ref(0)
-const sendingCode = ref(false)
-const submitting = ref(false)
+const sendCodeLoading = ref(false)
+const resetPasswordLoading = ref(false)
 const isVerifying = ref(false)
 const emailError = ref('')
 const codeError = ref('')
@@ -115,7 +115,7 @@ const handleSendCode = async () => {
   }
 
   try {
-    sendingCode.value = true
+    sendCodeLoading.value = true
     await sendVerificationCodeApi({
       email: formData.email,
       type: 1 // 1 表示忘记密码类型
@@ -123,9 +123,9 @@ const handleSendCode = async () => {
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
-    showToast(error.message || MESSAGES.ERROR.SEND_CODE)
+    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
   } finally {
-    sendingCode.value = false
+    sendCodeLoading.value = false
   }
 }
 
@@ -174,42 +174,46 @@ const handleSubmit = async () => {
     return
   }
 
-  if (submitting.value) return // 防止重复提交
+  if (resetPasswordLoading.value) return // 防止重复提交
 
   try {
-    submitting.value = true
+    resetPasswordLoading.value = true
     // 重置密码
-    const response = await forgetPasswordApi({
+    await forgetPasswordApi({
       email: formData.email,
       otp: formData.verificationCode,
       newPassword: formData.password
     })
-
-    if (response.code === '0000') {
-      showToast(MESSAGES.SUCCESS.RESET_PASSWORD)
-      // 跳转到登录页面
-      router.push({ name: ROUTES.LOGIN })
-    } else {
-      throw new Error(response.msg || MESSAGES.ERROR.RESET_PASSWORD)
-    }
+    showToast(MESSAGES.SUCCESS.RESET_PASSWORD)
+    // 跳转到登录页面
+    router.push({ name: ROUTES.LOGIN })
   } catch (error) {
-    showToast(error.message || MESSAGES.ERROR.RESET_PASSWORD)
+    showToast(error.message || TEXTS.ERRORS.PASSWORD.RESET_FAILED)
   } finally {
-    submitting.value = false
+    resetPasswordLoading.value = false
   }
 }
 </script>
 
 <style lang="scss" scoped>
 .forgot-password-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #000 0%, #03242a 100%);
-  color: $text-white;
-  padding: 74px 16px 40px;
+  height: 100%;
+  padding: 74px 16px 0;
+  background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
+  color: $text-white-0;
+  overflow: hidden auto;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: constant(safe-area-inset-bottom);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
 
   .form-container {
+    margin-top: -20px;
+    overflow: hidden auto;
+    height: calc(100% + 20px);
+
     .form-tip {
-      color: $text-white;
+      color: $text-white-0;
       margin-bottom: 24px;
       text-align: center;
     }
@@ -218,26 +222,26 @@ const handleSubmit = async () => {
       margin-bottom: 24px;
 
       :deep(.van-field) {
-        background-color: $bg-dark;
-        border-radius: 15px;
-        padding: 0 10px;
         height: 44px;
+        padding: 0 10px;
+        background-color: $field-bg-1;
+        border-radius: 15px;
 
         &::after {
           display: none;
         }
 
         .van-field__left-icon {
-          color: $text-gray;
-          font-size: 20px;
           height: 44px;
+          color: $text-gray-1;
+          font-size: 20px;
           line-height: 44px;
         }
 
         .van-field__right-icon {
-          color: $text-gray;
-          font-size: 16px;
           height: 44px;
+          color: $text-gray-1;
+          font-size: 16px;
           line-height: 44px;
         }
 
@@ -246,28 +250,28 @@ const handleSubmit = async () => {
         }
 
         .van-field__control {
-          color: $text-white;
-          font-size: 14px;
-          line-height: 44px;
           height: 44px;
           background: transparent;
+          color: $text-white-0;
+          font-size: 14px;
+          line-height: 44px;
 
           &::placeholder {
-            color: $text-gray;
+            color: $text-gray-1;
           }
 
           &:not(:placeholder-shown) {
-            font-family: Arial-BoldMT;
+            font-family: $font-family-bold;
           }
 
           &:-webkit-autofill,
           &:-webkit-autofill:hover,
           &:-webkit-autofill:focus,
           &:-webkit-autofill:active {
-            -webkit-text-fill-color: $text-white !important;
-            box-shadow: 0 0 0 30px $bg-dark inset !important;
+            -webkit-text-fill-color: $text-white-0 !important;
+            box-shadow: 0 0 0 30px $field-bg-1 inset !important;
             transition: background-color 5000s ease-in-out 0s;
-            caret-color: $text-white;
+            caret-color: $text-white-0;
           }
         }
       }
@@ -292,7 +296,7 @@ const handleSubmit = async () => {
     }
 
     .submit-button {
-      margin-top: 44px;
+      margin: 44px 0 40px;
     }
   }
 }

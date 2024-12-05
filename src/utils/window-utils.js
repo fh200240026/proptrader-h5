@@ -1,0 +1,36 @@
+/**
+ * 异步安全地打开新窗口,避免被浏览器拦截
+ * 如系统浏览器已设置阻止弹窗式窗口，则仍需用户手动关闭阻止弹出式窗口设置项
+ * @param {string} url 要打开的目标 URL
+ * @returns {Promise<Window|null>} 返回打开的窗口对象
+ * @example
+ * // 使用示例
+ * asyncWindowOpen('https://example.com');
+ */
+export const asyncWindowOpen = async url => {
+  if (!url || typeof url !== 'string') {
+    throw new Error('url 必须是一个有效的跳转链接地址')
+  }
+
+  // 兼容性处理：如果浏览器不支持 requestAnimationFrame，则使用 setTimeout
+  const requestAnimFrame = window.requestAnimationFrame || (callback => setTimeout(callback, 16))
+  const cancelAnimFrame = window.cancelAnimationFrame || clearTimeout
+
+  // 直接使用目标 URL 创建窗口
+  const newWindow = window.open(url, '_blank')
+
+  return new Promise(resolve => {
+    const step = () => {
+      if (newWindow && !newWindow.closed) {
+        resolve(newWindow)
+      } else {
+        // 检查是否被拦截
+        alert('Popup blocked! Please allow popups for this website.')
+        resolve(null)
+      }
+      cancelAnimFrame(frame)
+    }
+
+    let frame = requestAnimFrame(step)
+  })
+}

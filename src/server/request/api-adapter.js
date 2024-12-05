@@ -42,11 +42,6 @@ export const apiAdapter = async (url, options = {}, mockConfig) => {
       }
 
       return mockResponse
-      // 确保返回的数据格式与接口一致
-      //   return {
-      //     code: 200,
-      //     data: mockResponse.data || mockResponse
-      //   }
     } catch (error) {
       console.error('Failed to load mock data:', error)
     }
@@ -69,7 +64,6 @@ export const apiAdapter = async (url, options = {}, mockConfig) => {
     }
   }
 
-  // 默认使用接口请求
   return request({
     url,
     ...options

@@ -1,0 +1,247 @@
+<template>
+  <div class="me-main" ref="keepScrollWrapper">
+    <!-- 顶部用户信息 -->
+    <div class="header">
+      <div class="user-info" @click="handleUserInfo">
+        <van-image class="avatar" :src="avatar" />
+        <span class="username">{{ userStore.userInfo?.username }}</span>
+      </div>
+      <van-button size="small" class="check-btn" :loading="checkLoading" @click="handleCheck">
+        {{ TEXTS.ME.BUTTONS.CHECK }}
+      </van-button>
+      <van-button
+        size="small"
+        class="logout-btn"
+        :loading="logoutLoading"
+        @click="showLogoutDialog"
+      >
+        {{ TEXTS.ME.BUTTONS.LOGOUT }}
+      </van-button>
+    </div>
+
+    <!-- 钱包卡片 -->
+    <wallet-card />
+
+    <!-- 快捷操作 -->
+    <quick-actions />
+
+    <!-- 提现区域 -->
+    <payout-section />
+
+    <!-- 提现通知 -->
+    <notice-bar text="XXXX successfully Withdraw $65.21" class="notice-bar" />
+
+    <!-- 交易记录列表 -->
+    <transaction-list :transactions="transactions" />
+
+    <!-- Details 按钮 -->
+    <van-button class="details-btn" @click="handleDetails">{{
+      TEXTS.ME.BUTTONS.DETAILS
+    }}</van-button>
+
+    <!-- 底部导航栏 -->
+    <tab-bar />
+
+    <!-- 退出确认弹窗 -->
+    <logout-dialog v-model="showLogout" @confirm="handleLogout" />
+  </div>
+</template>
+
+<script setup name="MeMain">
+import { ref, onMounted, computed, onActivated, onDeactivated } from 'vue'
+import { useRouter } from 'vue-router'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
+import { useInfoStore } from '@/stores/get-info'
+import { TEXTS } from '@/constants/texts'
+import { ROUTES } from '@/constants/routes'
+import TabBar from '@/components/common/TabBar.vue'
+import NoticeBar from '@/components/common/NoticeBar.vue'
+import LogoutDialog from '@/components/common/LogoutDialog.vue'
+import WalletCard from './components/WalletCard.vue'
+import QuickActions from './components/QuickActions.vue'
+import PayoutSection from './components/PayoutSection.vue'
+import TransactionList from './components/TransactionList.vue'
+import defaultAvatar from '@images/avatar.png'
+import { useKeepScroll } from '@/composables/useKeepScroll'
+
+const router = useRouter()
+const userStore = useCurrentUserInfoStore()
+const infoStore = useInfoStore()
+const { keepScrollWrapper } = useKeepScroll()
+const checkLoading = ref(false)
+const logoutLoading = ref(false)
+const showLogout = ref(false)
+let isFirstMount = true
+
+const transactions = ref([
+  {
+    login: '729184',
+    type: 'Award',
+    amount: 450,
+    state: 'Success',
+    createTime: '2024-10-22 08:52:27'
+  }
+])
+
+// 计算头像路径
+const avatar = computed(() => {
+  return userStore.userInfo?.avatar || defaultAvatar
+})
+
+// 获取用户数据
+const fetchUserData = async () => {
+  try {
+    await Promise.all([userStore.getUserInfo(), infoStore.getInfo()])
+  } catch (error) {
+    console.error('Failed to fetch user data:', error)
+  }
+}
+
+// 初始化
+const initializeComponent = async () => {
+  if (isFirstMount) {
+    await fetchUserData()
+    isFirstMount = false
+  }
+}
+
+onMounted(() => {
+  console.log('MeMain onMounted - isFirstMount:', isFirstMount)
+  initializeComponent()
+})
+
+onActivated(() => {
+  console.log('MeMain onActivated - isFirstMount:', isFirstMount)
+  // 只有非首次加载时才重新获取数据
+  if (!isFirstMount) {
+    fetchUserData()
+  }
+})
+
+onDeactivated(() => {
+  console.log('MeMain onDeactivated')
+  // 重置 loading 状态
+  checkLoading.value = false
+  logoutLoading.value = false
+})
+
+const handleCheck = async () => {
+  checkLoading.value = true
+  try {
+    handleUserInfo()
+    // TODO: 实现check逻辑
+  } finally {
+    checkLoading.value = false
+  }
+}
+
+const showLogoutDialog = () => {
+  showLogout.value = true
+}
+
+const handleLogout = async () => {
+  logoutLoading.value = true
+  try {
+    await userStore.logout()
+    router.push({ name: ROUTES.LOGIN })
+  } finally {
+    logoutLoading.value = false
+    showLogout.value = false
+  }
+}
+
+const handleDetails = () => {
+  router.push({ name: ROUTES.PAYOUT_DETAIL })
+}
+
+const handleUserInfo = () => {
+  router.push({ name: ROUTES.PERSONAL_CENTER })
+}
+</script>
+
+<style lang="scss" scoped>
+.me-main {
+  height: 100%;
+  padding: 20px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + $tabbar-height);
+  padding-bottom: calc(constant(safe-area-inset-bottom) + $tabbar-height);
+  background: $bg-dark-1;
+  overflow: hidden auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+
+  .header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    height: 48px;
+    margin: -20px -20px 25px;
+    padding: 12px 20px;
+    background: #111;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+      }
+
+      .username {
+        color: $text-gray-2;
+        font-family: $font-family-bold;
+        font-size: 14px;
+        line-height: 16px;
+      }
+    }
+
+    .check-btn {
+      width: 56px;
+      height: 24px;
+      margin-left: 8px;
+      padding: 0 17px;
+      background: transparent;
+      color: $primary-color;
+      font-size: 12px;
+      line-height: 14px;
+      border: 0.5px solid $primary-color;
+      border-radius: 12px;
+    }
+
+    .logout-btn {
+      position: absolute;
+      right: 20px;
+      width: 56px;
+      height: 24px;
+      margin-left: 8px;
+      padding: 0 17px;
+      background: $bg-white-0;
+      color: $primary-color;
+      font-size: 12px;
+      line-height: 14px;
+      border: 0.5px solid $primary-color;
+      border-radius: 12px;
+    }
+  }
+
+  .notice-bar {
+    margin: 25px 0;
+  }
+
+  .details-btn {
+    display: block;
+    width: 200px;
+    height: 44px;
+    margin: 20px auto;
+    background: $primary-color;
+    color: $text-white-0;
+    font-size: $font-size-medium;
+    border: none;
+    border-radius: 22px;
+  }
+}
+</style>

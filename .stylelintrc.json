@@ -1,0 +1,77 @@
+{
+  "extends": [
+    "stylelint-config-recommended-vue",
+    "stylelint-config-standard-scss",
+    "stylelint-config-recess-order"
+  ],
+  "rules": {
+    "no-empty-source": null,
+    "no-descending-specificity": null,
+    "at-rule-no-unknown": null,
+    "block-no-empty": null,
+    "number-max-precision": 4,
+    "declaration-block-no-shorthand-property-overrides": null,
+    "scss/at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["use", "extend", "tailwind", "apply", "variants", "responsive", "screen"]
+      }
+    ],
+    "function-no-unknown": [
+      true,
+      {
+        "ignoreFunctions": ["theme", "screen", "constant"]
+      }
+    ],
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["deep", "global"]
+      }
+    ],
+    "font-family-no-missing-generic-family-keyword": null,
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "keyframes-name-pattern": null,
+    "property-no-unknown": [
+      true,
+      {
+        "ignoreProperties": ["content-visibility"]
+      }
+    ],
+    "order/properties-order": [
+      "position",
+      "top",
+      "right",
+      "bottom",
+      "left",
+      "z-index",
+      "display",
+      "flex-direction",
+      "flex-direction",
+      "justify-content",
+      "align-items",
+      "flex",
+      "width",
+      "height",
+      "margin",
+      "padding",
+      "background",
+      "color",
+      "font-family",
+      "font-size",
+      "font-weight",
+      "text-align"
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["*.vue", "**/*.vue"],
+      "customSyntax": "postcss-html"
+    },
+    {
+      "files": ["*.scss", "**/*.scss"],
+      "customSyntax": "postcss-scss"
+    }
+  ]
+}

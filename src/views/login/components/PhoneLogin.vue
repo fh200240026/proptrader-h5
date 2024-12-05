@@ -16,7 +16,12 @@
         :error="!!phoneError"
         :error-message="phoneError"
         @focus="phoneError = ''"
-      />
+        @input="handleInput"
+      >
+        <template #left-icon>
+          <img :src="phoneIcon" class="field-icon" />
+        </template>
+      </van-field>
     </div>
 
     <div class="input-wrapper password-input-wrapper">
@@ -24,36 +29,49 @@
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
-        left-icon="lock"
-        :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
+        class="password-field"
         :error="!!passwordError"
         :error-message="passwordError"
-        @click-right-icon="showPassword = !showPassword"
         @focus="passwordError = ''"
-      />
+        @input="handleInput"
+      >
+        <template #left-icon>
+          <img :src="passwordIcon" class="field-icon" />
+        </template>
+        <template #right-icon>
+          <img
+            class="password-toggle"
+            :class="{ 'password-hide': !showPassword, 'password-display': showPassword }"
+            :src="showPassword ? showIcon : hideIcon"
+            @click="showPassword = !showPassword"
+          />
+        </template>
+      </van-field>
     </div>
 
-    <van-popup v-model:show="showAreaPicker" round position="bottom" :style="{ maxHeight: '50%' }">
-      <van-picker
-        :columns="areaColumns"
-        @confirm="onAreaConfirm"
-        @cancel="onCancelArea"
-        :title="TEXTS.PICKERS.AREA_CODE"
-        :confirm-button-text="TEXTS.BUTTONS.CONFIRM"
-        :cancel-button-text="TEXTS.BUTTONS.CANCEL"
-        show-toolbar
-      />
-    </van-popup>
+    <SinglePicker
+      v-model="showAreaPicker"
+      :columns="areaColumns"
+      :title="TEXTS.TITLES.AREA_CODE"
+      @confirm="onAreaConfirm"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, watch, onMounted } from 'vue'
+import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
+import SinglePicker from '@/components/common/SinglePicker.vue'
 import { MESSAGES } from '@constants/messages'
 import { TEXTS } from '@constants/texts'
 import { VALIDATION, REGEX } from '@constants/validation'
 import { useCountryListStore } from '@/stores/country-list'
+
+// 图标资源
+const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
+const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href
+const phoneIcon = new URL('@images/icon_phone number@2x.png', import.meta.url).href
+const passwordIcon = new URL('@images/icon_password@2x.png', import.meta.url).href
 
 const props = defineProps({
   loading: Boolean
@@ -99,6 +117,39 @@ const validateForm = () => {
   return isValid
 }
 
+const validateAndUpdateStatus = () => {
+  // 验证密码长度
+  if (formData.password) {
+    if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+      passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
+    } else {
+      passwordError.value = ''
+    }
+  }
+
+  // 验证手机号码合法性
+  if (formData.phone) {
+    if (!REGEX.PHONE.test(formData.phone)) {
+      phoneError.value = MESSAGES.ERROR.INVALID.PHONE
+    } else {
+      phoneError.value = ''
+    }
+  }
+
+  // 判断是否可以登录
+  const isValid =
+    formData.phone &&
+    formData.password &&
+    REGEX.PHONE.test(formData.phone) &&
+    formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
+
+  emit('update:canLogin', isValid)
+}
+
+const handleAutoFill = () => {
+  setTimeout(validateAndUpdateStatus, 100)
+}
+
 const fetchAreaCodes = async () => {
   try {
     const options = await countryListStore.fetchCountryListOptions()
@@ -119,6 +170,28 @@ const fetchAreaCodes = async () => {
 
 onMounted(() => {
   fetchAreaCodes()
+
+  const phoneInput = document.querySelector('.phone-field input')
+  const passwordInput = document.querySelector('input[type="password"]')
+
+  if (phoneInput) {
+    phoneInput.addEventListener('animationstart', handleAutoFill)
+  }
+  if (passwordInput) {
+    passwordInput.addEventListener('animationstart', handleAutoFill)
+  }
+})
+
+onUnmounted(() => {
+  const phoneInput = document.querySelector('.phone-field input')
+  const passwordInput = document.querySelector('input[type="password"]')
+
+  if (phoneInput) {
+    phoneInput.removeEventListener('animationstart', handleAutoFill)
+  }
+  if (passwordInput) {
+    passwordInput.removeEventListener('animationstart', handleAutoFill)
+  }
 })
 
 const handleLogin = async () => {
@@ -143,32 +216,12 @@ const handleLogin = async () => {
 }
 
 const onAreaConfirm = value => {
-  const selectedArea = value?.selectedOptions[0]
-  console.log('selectedArea:onAreaConfirm ', selectedArea)
+  const selectedArea = areaColumns.value.find(item => item.value === value)
   if (selectedArea) {
     formData.area = selectedArea.text
-    formData.areaCode = value.value
+    formData.areaCode = selectedArea.value
   }
-  showAreaPicker.value = false
 }
-
-const onCancelArea = () => {
-  showAreaPicker.value = false
-}
-
-// 监听表单数据变化，更新 canLogin
-watch(
-  formData,
-  () => {
-    const isValid =
-      formData.phone &&
-      formData.password &&
-      REGEX.PHONE.test(formData.phone) &&
-      formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
-    emit('update:canLogin', isValid)
-  },
-  { deep: true }
-)
 
 // 暴露登录方法给父组件
 defineExpose({
@@ -182,6 +235,18 @@ defineExpose({
     )
   }
 })
+
+watch(
+  formData,
+  () => {
+    validateAndUpdateStatus()
+  },
+  { deep: true }
+)
+
+const handleInput = () => {
+  validateAndUpdateStatus()
+}
 </script>
 
 <style lang="scss" scoped>
@@ -207,26 +272,47 @@ defineExpose({
 .input-wrapper,
 .phone-input-group {
   :deep(.van-field) {
-    background-color: $bg-dark;
-    border-radius: 15px;
-    padding: 0 10px;
     height: 44px;
+    padding: 0 10px;
+    background-color: $field-bg-1;
+    border-radius: 15px;
 
     &::after {
       display: none;
     }
 
     .van-field__left-icon {
-      color: $text-gray;
-      font-size: 20px;
+      display: flex;
+      align-items: center;
       height: 44px;
+      color: $text-gray-1;
+      font-size: 20px;
       line-height: 44px;
     }
 
+    // .field-icon {
+    //   width: 20px;
+    //   height: 20px;
+    // }
+
+    .password-toggle {
+      cursor: pointer;
+    }
+
+    .password-hide {
+      width: 14px;
+      height: 13px;
+    }
+
+    .password-display {
+      width: 15px;
+      height: 10px;
+    }
+
     .van-field__right-icon {
-      color: $text-gray;
-      font-size: 16px;
       height: 44px;
+      color: $text-gray-1;
+      font-size: 16px;
       line-height: 44px;
     }
 
@@ -235,66 +321,81 @@ defineExpose({
     }
 
     .van-field__control {
-      color: $text-white;
-      font-size: 14px;
-      line-height: 44px;
       height: 44px;
       background: transparent;
+      color: $text-white-0;
+      font-size: 14px;
+      line-height: 44px;
 
       &::placeholder {
-        color: $text-gray;
+        color: $text-gray-1;
       }
 
       &:not(:placeholder-shown) {
-        font-family: Arial-BoldMT;
+        font-family: $font-family-bold;
       }
 
-      /* 覆盖 Chrome 浏览器自动填充样式 */
+      /* 覆盖浏览器自动填充样式 */
       &:-webkit-autofill,
       &:-webkit-autofill:hover,
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
-        -webkit-text-fill-color: $text-white !important;
-        box-shadow: 0 0 0 30px $bg-dark inset !important;
+        -webkit-text-fill-color: $text-white-0 !important;
+        box-shadow: 0 0 0 30px $field-bg-1 inset !important;
         transition: background-color 5000s ease-in-out 0s;
-        caret-color: $text-white;
+        caret-color: $text-white-0;
       }
     }
   }
 }
 
-:deep(.van-popup) {
-  background-color: #1c1c1e;
+.phone-field {
+  :deep(.van-field__left-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 5px;
 
-  .van-picker {
-    background-color: #1c1c1e;
-    color: #fff;
-
-    .van-picker__toolbar {
-      background-color: #1c1c1e;
-      border-bottom: 1px solid rgb(255 255 255 / 10%);
-
-      .van-picker__title {
-        color: #fff;
-      }
-
-      .van-picker__cancel,
-      .van-picker__confirm {
-        color: #f15b44;
-        font-family: AppleSDGothicNeo-SemiBold;
-      }
+    img {
+      width: 11px;
+      height: 16px;
+      margin-top: -2px;
     }
+  }
+}
 
-    .van-picker__columns {
-      .van-picker-column__item {
-        color: #fff;
+.password-field {
+  :deep(.van-field__left-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 5px;
 
-        &--selected {
-          color: #f15b44;
-          font-family: AppleSDGothicNeo-SemiBold;
-        }
-      }
+    img {
+      width: 12px;
+      height: 14px;
+      margin-top: -2px;
     }
+  }
+
+  :deep(.van-field__right-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  :deep(.password-toggle) {
+    cursor: pointer;
+  }
+
+  :deep(.password-hide) {
+    width: 14px;
+    height: 13px;
+  }
+
+  :deep(.password-display) {
+    width: 15px;
+    height: 10px;
   }
 }
 </style>

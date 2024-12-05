@@ -1,0 +1,184 @@
+import { apiAdapter } from '@/server/request/api-adapter'
+
+// 获取账户价格数据
+export const getAccountPriceDataApi = () => {
+  return apiAdapter(
+    `/ftmo/getAccountPrice`,
+    {
+      method: 'GET'
+      // headers: {
+      //   'Accept-Language': 'zh-CN'
+      // }
+    },
+    {
+      path: 'account-price.js',
+      delay: 300
+    }
+  ).then(response => ({
+    data: transformApiData(response.data)
+  }))
+}
+// 数据转换方法
+const transformApiData = (data = []) => {
+  try {
+    if (!Array.isArray(data) || !data.length) {
+      return {
+        options: [],
+        conditionsMap: {}
+      }
+    }
+
+    const options = data.map(item => ({
+      value: item.balance,
+      key: item.balance.toString(),
+      price: item.price,
+      discountRate: item.discountRate,
+      originalPrice: item.originalPrice
+    }))
+
+    const conditionsMap = data.reduce((acc, item) => {
+      acc[item.balance] = [
+        {
+          title: 'Fees',
+          type: 'fees',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              originalPrice: item.originalPrice,
+              value: `$${item.price}`,
+              tag: 'Buy one Get one Free'
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: 'Free'
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: 'Refundable'
+            }
+          ]
+        },
+        {
+          title: 'Profit Target',
+          type: 'profitTarget',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              value: `$${item.stepOneProfitTarget}`
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: `$${item.stepTwoProfitTarget}`
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: '-'
+            }
+          ]
+        },
+        {
+          title: 'Max Daily Loss',
+          type: 'maxDailyLoss',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              value: `$${item.stepOneMaxDailyLoss}`
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: `$${item.stepTwoMaxDailyLoss}`
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: `$${item.stepThreeMaxDailyLoss}`
+            }
+          ]
+        },
+        {
+          title: 'Max Total Loss',
+          type: 'maxTotalLoss',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              value: `$${item.stepOneMaxLoss}`
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: `$${item.stepTwoMaxLoss}`
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: `$${item.stepThreeMaxLoss}`
+            }
+          ]
+        },
+        {
+          title: 'Min Trading Days',
+          type: 'minTradingDays',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              value: `${item.stepOneTradeDays}`
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: `${item.stepTwoTradeDays}`
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: '-'
+            }
+          ]
+        },
+        {
+          title: 'Total Trading Period',
+          type: 'tradingPeriod',
+          items: [
+            {
+              step: '01',
+              title: 'Challenge Phase',
+              value: 'Unlimited'
+            },
+            {
+              step: '02',
+              title: 'Evaluation Phase',
+              value: 'Unlimited'
+            },
+            {
+              step: '03',
+              title: 'Become An Prop Trader',
+              value: 'Unlimited'
+            }
+          ]
+        }
+      ]
+      return acc
+    }, {})
+
+    return {
+      options,
+      conditionsMap
+    }
+  } catch (error) {
+    console.error('Error transforming account price data:', error)
+    return {
+      options: [],
+      conditionsMap: {}
+    }
+  }
+}

@@ -1,0 +1,124 @@
+import { apiAdapter } from '@/server/request/api-adapter'
+
+// 获取交易详情数据
+export const getTradeDetailApi = login => {
+  return apiAdapter(
+    `/ftmo/tradeDetail`,
+    {
+      method: 'GET',
+      params: { login }
+    },
+    {
+      path: 'trade-detail.js',
+      delay: 300,
+      params: { login }
+    }
+  ).then(response => ({
+    data: transformApiData(response.data)
+  }))
+}
+
+// 数据转换方法
+const transformApiData = (data = {}) => {
+  try {
+    const {
+      stepOneLogin = '',
+      stepTwoLogin = '',
+      stepThreeLogin = '',
+      currentLogin = '',
+      step = 0,
+      stepStr = '',
+      currentResults = [],
+      todayResults = {},
+      profitTarget = 0,
+      maxLoss = 0,
+      taskState = '',
+      status = '',
+      start = '',
+      end = '',
+      accountSize = 0,
+      accountType = '',
+      platform = '',
+      lastUpdateTime = '',
+      consistencyScore = 0,
+      objectives = {},
+      statistics = {},
+      dailySummary = [],
+      profitsAvailable = 0,
+      minutesRemaining = 0,
+      type = '',
+      typeStr = ''
+    } = data
+
+    return {
+      stepOneLogin,
+      stepTwoLogin,
+      stepThreeLogin,
+      currentLogin,
+      step,
+      stepStr,
+      currentResults: currentResults.map(item => ({
+        ticket: item.ticket || '',
+        tradeNum: item.tradeNum || 0,
+        time: item.time || '',
+        balance: item.balance || 0
+      })),
+      todayResults: {
+        todayPermittedLoss: todayResults.todayPermittedLoss || 0,
+        maxPermittedLoss: todayResults.maxPermittedLoss || 0,
+        todayProfit: todayResults.todayProfit || 0
+      },
+      profitTarget,
+      maxLoss,
+      taskState,
+      status,
+      start,
+      end,
+      accountSize,
+      accountType,
+      platform,
+      lastUpdateTime,
+      consistencyScore,
+      objectives: {
+        tradeDays: objectives.tradeDays || 0,
+        tradeDaysResult: objectives.tradeDaysResult || 0,
+        tradeDaysSummary: objectives.tradeDaysSummary || false,
+        maxDailyLossAmount: objectives.maxDailyLossAmount || 0,
+        maxDailyLossAmountResult: objectives.maxDailyLossAmountResult || 0,
+        maxDailyLossAmountSummary: objectives.maxDailyLossAmountSummary || false,
+        maxLossAmount: objectives.maxLossAmount || 0,
+        maxLossAmountResult: objectives.maxLossAmountResult || 0,
+        maxLossAmountSummary: objectives.maxLossAmountSummary || false,
+        profitTarget: objectives.profitTarget || 0,
+        profitTargetResult: objectives.profitTargetResult || 0,
+        profitTargetSummary: objectives.profitTargetSummary || false
+      },
+      statistics: {
+        equity: statistics.equity || 0,
+        averageProfit: statistics.averageProfit || 0,
+        balance: statistics.balance || 0,
+        averageLoss: statistics.averageLoss || 0,
+        tradeTimes: statistics.tradeTimes || 0,
+        averageRRR: statistics.averageRRR || 0,
+        lots: statistics.lots || 0,
+        expectancy: statistics.expectancy || 0,
+        winRate: statistics.winRate || 0,
+        profitFactor: statistics.profitFactor || 0,
+        sharpeRatio: statistics.sharpeRatio || 0
+      },
+      dailySummary: dailySummary.map(item => ({
+        date: item.date || '',
+        trades: item.trades || 0,
+        lots: item.lots || 0,
+        result: item.result || 0
+      })),
+      profitsAvailable,
+      minutesRemaining,
+      type,
+      typeStr
+    }
+  } catch (error) {
+    console.error('Error transforming trade detail data:', error)
+    return {}
+  }
+}

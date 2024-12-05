@@ -1,9 +1,9 @@
 <template>
   <div class="register-page">
     <BackButton />
-    <Logo />
 
     <div class="form-container">
+      <Logo />
       <div class="field-wrapper">
         <van-field
           v-model="formData.country"
@@ -35,8 +35,8 @@
           size="small"
           type="primary"
           class="send-code-btn"
-          :loading="sendingCode"
-          :disabled="!formData.email || cooldown > 0"
+          :loading="sendCodeLoading"
+          :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
           @click="handleSendCode"
         >
           {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
@@ -47,9 +47,17 @@
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
-        :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
-        @click-right-icon="showPassword = !showPassword"
-      />
+        class="password-field"
+      >
+        <template #right-icon>
+          <img
+            class="password-toggle"
+            :class="{ 'password-hide': !showPassword, 'password-display': showPassword }"
+            :src="showPassword ? showIcon : hideIcon"
+            @click="showPassword = !showPassword"
+          />
+        </template>
+      </van-field>
 
       <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" />
 
@@ -69,34 +77,19 @@
       </div>
 
       <van-button
-        type="primary"
         block
+        type="primary"
         class="register-button"
-        :loading="registering"
-        :disabled="!canRegister"
+        :loading="registerLoading"
+        :disabled="!canRegister || registerLoading"
         @click="handleRegister"
       >
         {{ TEXTS.BUTTONS.REGISTER_ACCOUNT }}
       </van-button>
     </div>
 
-    <!-- 国家选择器弹窗 -->
-    <van-popup
-      v-model:show="showCountryPicker"
-      round
-      position="bottom"
-      :style="{ maxHeight: '50%' }"
-    >
-      <van-picker
-        :columns="countries"
-        @confirm="onConfirmCountry"
-        @cancel="onCancelCountry"
-        :title="TEXTS.PICKERS.COUNTRY"
-        :confirm-button-text="TEXTS.BUTTONS.CONFIRM"
-        :cancel-button-text="TEXTS.BUTTONS.CANCEL"
-        show-toolbar
-      />
-    </van-popup>
+    <!-- 使用公共的国家选择器组件 -->
+    <CountryPicker v-model="showCountryPicker" :columns="countries" @confirm="onConfirmCountry" />
   </div>
 </template>
 
@@ -110,8 +103,10 @@ import { sendVerificationCodeApi } from '@api/send-verification-code'
 import { MESSAGES } from '@constants/messages'
 import { TEXTS } from '@constants/texts'
 import { ROUTES } from '@constants/routes'
+import { REGEX, VALIDATION } from '@constants/validation'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
+import CountryPicker from '@/components/common/CountryPicker.vue'
 import { registerApi } from '@server/api/register'
 
 const router = useRouter()
@@ -119,9 +114,13 @@ const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
 const cooldown = ref(0)
-const sendingCode = ref(false)
-const registering = ref(false)
+const sendCodeLoading = ref(false)
+const registerLoading = ref(false)
 const isVerifying = ref(false)
+
+// 密码显隐图标
+const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
+const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href
 
 // 表单数据
 const formData = reactive({
@@ -176,8 +175,14 @@ const handleSendCode = async () => {
     return
   }
 
+  // 添加邮箱格式验证
+  if (!REGEX.EMAIL.test(formData.email)) {
+    showToast(MESSAGES.ERROR.INVALID.EMAIL)
+    return
+  }
+
   try {
-    sendingCode.value = true
+    sendCodeLoading.value = true
     await sendVerificationCodeApi({
       email: formData.email,
       type: 0
@@ -185,23 +190,23 @@ const handleSendCode = async () => {
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
-    showToast(error.message || MESSAGES.ERROR.SEND_CODE)
+    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
   } finally {
-    sendingCode.value = false
+    sendCodeLoading.value = false
   }
 }
 
 // 验证验证码
 const verifyVerificationCode = async () => {
   if (!formData.verificationCode) {
-    throw new Error(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
+    throw new Error(TEXTS.ERRORS.VERIFICATION.VERIFY_FAILED)
   }
 
   isVerifying.value = true
   try {
     const response = await verifyCode(formData.email, formData.verificationCode)
     if (response.code !== 200) {
-      throw new Error(response.message)
+      throw new Error(response.message || TEXTS.ERRORS.VERIFICATION.VERIFY_FAILED)
     }
   } finally {
     isVerifying.value = false
@@ -214,50 +219,75 @@ const handleRegister = async () => {
     return
   }
 
+  // 添加表单验证
+  if (!formData.email) {
+    showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
+    return
+  }
+  if (!REGEX.EMAIL.test(formData.email)) {
+    showToast(MESSAGES.ERROR.INVALID.EMAIL)
+    return
+  }
+  if (!formData.verificationCode) {
+    showToast(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
+    return
+  }
+  if (!formData.password) {
+    showToast(MESSAGES.ERROR.REQUIRED.PASSWORD)
+    return
+  }
+  if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+    showToast(MESSAGES.ERROR.INVALID.PASSWORD)
+    return
+  }
+  if (!formData.phone) {
+    showToast(MESSAGES.ERROR.REQUIRED.PHONE)
+    return
+  }
+  if (!REGEX.PHONE.test(formData.phone)) {
+    showToast(MESSAGES.ERROR.INVALID.PHONE)
+    return
+  }
+  if (!formData.consent) {
+    showToast(MESSAGES.ERROR.REQUIRED.CONSENT)
+    return
+  }
+
   try {
-    registering.value = true
+    registerLoading.value = true
     // 先验证验证码
     // await verifyVerificationCode()
 
     // 构造注册参数
     const registerParams = {
-      countryId: formData.countryId, // 这里可能需要从国家选择器中获取实际的countryId
+      countryId: formData.countryId,
       email: formData.email,
       otp: formData.verificationCode,
       password: formData.password,
       phone: formData.phone,
-      invitationCode: formData.referrer // 使用referrer作为邀请码
+      invitationCode: formData.referrer
     }
 
     // 调用注册接口
-    const response = await registerApi(registerParams)
+    await registerApi(registerParams)
 
-    if (response.code === '0000') {
-      showToast(MESSAGES.SUCCESS.REGISTER)
-      // 注册成功后跳转到登录页面
-      router.push({ name: ROUTES.LOGIN })
-    } else {
-      throw new Error(response.msg || MESSAGES.ERROR.REGISTER)
-    }
+    showToast(MESSAGES.SUCCESS.REGISTER)
+    // 注册成功后跳转到登录页面
+    router.push({ name: ROUTES.LOGIN })
   } catch (error) {
-    showToast(error.message || MESSAGES.ERROR.REGISTER)
+    showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
   } finally {
-    registering.value = false
+    registerLoading.value = false
   }
 }
 
+// 国家选择器确认事件
 const onConfirmCountry = (value, index) => {
   const selectedCountry = value?.selectedOptions[0]
-  console.log('selectedCountry:onConfirmCountry ', selectedCountry)
   if (selectedCountry) {
     formData.country = selectedCountry.text
     formData.countryId = selectedCountry.value
   }
-  showCountryPicker.value = false
-}
-
-const onCancelCountry = () => {
-  showCountryPicker.value = false
 }
 
 // 组件挂载时获取国家列表
@@ -268,13 +298,19 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .register-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #000 0%, #03242a 100%);
-  color: $text-white;
-  padding: 74px 16px 40px;
+  height: 100%;
+  padding: 74px 16px 0;
+  background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
+  color: $text-white-0;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: constant(safe-area-inset-bottom);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
 
   .form-container {
-    margin-top: 37px;
+    margin-top: -20px;
+    overflow: hidden auto;
+    height: calc(100% + 20px);
 
     .field-wrapper,
     .send-code-wrapper {
@@ -286,10 +322,10 @@ onMounted(() => {
     }
 
     :deep(.van-field) {
-      background-color: rgb(51 63 65 / 100%);
-      border-radius: 15px;
-      padding: 0 10px;
       height: 44px;
+      padding: 0 10px;
+      background-color: $field-bg-1;
+      border-radius: 15px;
       margin-bottom: 16px;
 
       &:last-child {
@@ -313,29 +349,29 @@ onMounted(() => {
       }
 
       .van-field__control {
-        color: rgb(255 246 246 / 100%);
-        font-size: 14px;
-        line-height: 44px;
         height: 44px;
         background: transparent;
+        color: $text-white-1;
+        font-size: 14px;
+        line-height: 44px;
 
         &::placeholder {
-          color: rgb(187 187 187 / 100%);
+          color: $text-gray-1;
         }
 
         &:not(:placeholder-shown) {
-          font-family: Arial-BoldMT;
+          font-family: $font-family-bold;
         }
 
-        /* 覆盖 Chrome 浏览器自动填充样式 */
+        /* 覆盖浏览器自动填充样式 */
         &:-webkit-autofill,
         &:-webkit-autofill:hover,
         &:-webkit-autofill:focus,
         &:-webkit-autofill:active {
-          -webkit-text-fill-color: rgb(255 246 246 / 100%) !important;
-          box-shadow: 0 0 0 30px rgb(51 63 65) inset !important;
+          -webkit-text-fill-color: $text-white-0 !important;
+          box-shadow: 0 0 0 30px $field-bg-1 inset !important;
           transition: background-color 5000s ease-in-out 0s;
-          caret-color: rgb(255 246 246 / 100%);
+          caret-color: $text-white-0;
         }
       }
 
@@ -346,9 +382,9 @@ onMounted(() => {
       }
 
       .van-field__right-icon {
+        height: 44px;
         color: rgb(187 187 187 / 100%);
         font-size: 16px;
-        height: 44px;
         line-height: 44px;
       }
     }
@@ -365,18 +401,18 @@ onMounted(() => {
 
       .send-code-btn {
         height: 44px;
-        background: #f15b44;
+        padding: 0 10px;
+        background: $primary-color;
+        font-family: AppleSDGothicNeo-SemiBold;
+        font-size: 12px;
         border: none;
         border-radius: 15px;
-        padding: 0 10px;
-        font-size: 12px;
-        font-family: AppleSDGothicNeo-SemiBold;
         line-height: 44px;
         white-space: nowrap;
         min-width: 90px;
 
         &:active {
-          opacity: 0.9;
+          opacity: 0.8;
         }
       }
     }
@@ -397,20 +433,20 @@ onMounted(() => {
       }
 
       .van-checkbox__icon {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 18px;
+        height: 18px;
         background-color: transparent;
         border: 1px solid rgb(187 187 187 / 100%);
         border-radius: 6px;
-        width: 18px;
-        height: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         transition: all 0.2s;
-        position: relative;
 
         &--checked {
-          background-color: #f15b44;
-          border-color: #f15b44;
+          background-color: $primary-color;
+          border-color: $primary-color;
 
           .van-badge__wrapper {
             width: 100% !important;
@@ -446,29 +482,32 @@ onMounted(() => {
   }
 
   .privacy-link {
-    color: #f15b44;
+    color: $primary-color;
     text-decoration: none;
   }
 
   :deep(.register-button) {
     width: calc(100% - 20px);
-    height: 44px;
-    margin: 0 11px 0 9px;
-    background-color: #f15b44;
-    border: none;
-    border-radius: 22px;
-    color: #fff;
-    font-size: 18px;
-    font-family: AppleSDGothicNeo-SemiBold;
-    line-height: 21px;
+    margin: 0 10px 40px;
 
-    &:disabled {
-      cursor: not-allowed;
-    }
+    // height: 44px;
+    // margin: 0 11px 40px 9px;
 
-    &:active:not(:disabled) {
-      opacity: 0.9;
-    }
+    // color: #fff;
+    // font-family: AppleSDGothicNeo-SemiBold;
+    // font-size: 18px;
+    // background-color: $primary-color;
+    // border: none;
+    // border-radius: 22px;
+    // line-height: 21px;
+
+    // &:disabled {
+    //   cursor: not-allowed;
+    // }
+
+    // &:active:not(:disabled) {
+    //   opacity: 0.8;
+    // }
   }
 
   :deep(.van-popup) {
@@ -488,7 +527,7 @@ onMounted(() => {
 
         .van-picker__cancel,
         .van-picker__confirm {
-          color: #f15b44;
+          color: $primary-color;
           font-family: AppleSDGothicNeo-SemiBold;
         }
       }
@@ -498,11 +537,33 @@ onMounted(() => {
           color: #fff;
 
           &--selected {
-            color: #f15b44;
+            color: $primary-color;
             font-family: AppleSDGothicNeo-SemiBold;
           }
         }
       }
+    }
+  }
+
+  .password-field {
+    :deep(.van-field__right-icon) {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    :deep(.password-toggle) {
+      cursor: pointer;
+    }
+
+    :deep(.password-hide) {
+      width: 14px;
+      height: 13px;
+    }
+
+    :deep(.password-display) {
+      width: 15px;
+      height: 10px;
     }
   }
 }

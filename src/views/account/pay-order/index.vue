@@ -1,0 +1,478 @@
+<template>
+  <div class="pay-order">
+    <sub-page-layout :title="TEXTS.PAY_ORDER.TITLE">
+      <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
+        <div class="order-container">
+          <!-- 订单状态 -->
+          <div class="order-status">
+            <div class="title">{{ TEXTS.PAY_ORDER.STATUS.TITLE }}</div>
+            <div class="description">
+              {{ TEXTS.PAY_ORDER.STATUS.DESCRIPTION }}
+            </div>
+          </div>
+
+          <!-- 订单信息 -->
+          <div class="order-info">
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ORDER_NUMBER }}</span>
+              <span class="value">{{ accountData.proformaNo }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ACCOUNT_SIZE }}</span>
+              <span class="value highlight">${{ accountData.balance }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ACCOUNT_TYPE }}</span>
+              <span class="value">{{ accountData.accountType }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.PLATFORM }}</span>
+              <span class="value">{{ accountData.platform }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.TRADING_ACCOUNT_CURRENCY }}</span>
+              <span class="value highlight">{{ accountData.tradingAccountCurrency }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.PAYMENT_METHOD }}</span>
+              <div class="value with-arrow" @click="showWalletSheet = true">
+                <span :class="{ highlight: formData.paymentMethod }">
+                  {{ getSelectedWalletLabel }}
+                </span>
+                <img src="@/assets/images/icon_jiantoutiaozhuan_white@2x.png" class="arrow-icon" />
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.COUPON }}</span>
+              <div class="value with-arrow" @click="showCouponSheet = true">
+                <span :class="{ highlight: selectedCoupons.length > 0 }">
+                  {{ getSelectedCouponText }}
+                </span>
+                <img src="@/assets/images/icon_jiantoutiaozhuan_white@2x.png" class="arrow-icon" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 支付按钮 -->
+        <van-button
+          class="pay-button"
+          block
+          :loading="confirmPayLoading"
+          :disabled="confirmPayLoading"
+          @click="handlePay"
+        >
+          {{ payButtonText }}
+        </van-button>
+      </div>
+    </sub-page-layout>
+
+    <!-- 钱包选择弹窗 -->
+    <bottom-action-sheet
+      v-model="showWalletSheet"
+      :options="TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS"
+      :selected-value="formData.paymentMethod"
+      @select="handleWalletSelect"
+    />
+
+    <!-- 优惠券选择弹窗 -->
+    <bottom-action-sheet
+      v-model="showCouponSheet"
+      :title="TEXTS.PAY_ORDER.SHEETS.COUPON.TITLE"
+      multiple
+    >
+      <div class="coupon-list">
+        <template v-if="couponOptions.length">
+          <coupon-card
+            v-for="option in couponOptions"
+            :key="option.value"
+            :coupon="option.coupon"
+            :is-active="selectedCoupons.some(c => c.id === option.coupon.id)"
+            :is-unselected="!selectedCoupons.some(c => c.id === option.coupon.id)"
+            @click="handleCouponSelect(option)"
+          />
+        </template>
+        <div v-else class="empty-content">
+          {{ TEXTS.PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT }}
+        </div>
+      </div>
+    </bottom-action-sheet>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, onActivated, reactive } from 'vue'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import CouponCard from '@/components/common/CouponCard.vue'
+import { useRouter, useRoute } from 'vue-router'
+import { TEXTS } from '@/constants/texts'
+import { useCreateAccountStore } from '@/stores/create-account'
+import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
+import { usePayOrderStore } from '@/stores/pay-order'
+import { useConfirmPayStore } from '@/stores/confirm-pay'
+import { useMyCouponsStore } from '@/stores/get-my-coupons'
+import { showToast } from 'vant'
+import { ROUTES } from '@/constants/routes'
+import { COUPON_STATE } from '@/constants/enums'
+import { asyncWindowOpen } from '@/utils/window-utils'
+
+const router = useRouter()
+const route = useRoute()
+const showWalletSheet = ref(false)
+const showCouponSheet = ref(false)
+const selectedWallet = ref('')
+const selectedCoupons = ref([])
+
+const createAccountStore = useCreateAccountStore()
+const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
+const payOrderStore = usePayOrderStore()
+const confirmPayStore = useConfirmPayStore()
+const myCouponsStore = useMyCouponsStore()
+
+// 从 sessionStorage 获取类型
+const isFreeTrialMode = computed(() => sessionStorage.getItem('account_type') === 'free-trial')
+
+// 表单数据
+const formData = reactive({
+  paymentMethod: 'USDT',
+  couponsIds: []
+})
+
+// 判断支付来源
+const isFromMyBilling = computed(() => route.query.from === 'billing')
+
+// 获取可用优惠券列表
+const fetchValidCoupons = async () => {
+  try {
+    const result = await myCouponsStore.fetchMyCoupons({
+      page: 1,
+      limit: 9999,
+      state: COUPON_STATE.VALID
+    })
+    console.log('fetchValidCoupons result:', result)
+    // 将返回的数据保存到 store
+    myCouponsStore.$patch({
+      myCoupons: result
+    })
+  } catch (error) {
+    console.error('获取优惠券列表失败:', error)
+  }
+}
+
+// 优惠券选项
+const couponOptions = computed(() => {
+  // 直接从 store 的 myCoupons.data 中获取数据
+  const coupons = myCouponsStore.myCoupons?.data || []
+  console.log('coupons:', coupons)
+
+  // 筛选出与当前订单 accountSize 相匹配的优惠券
+  const filteredCoupons = coupons.filter(coupon => coupon.accountSize === accountData.value.balance)
+
+  const result = filteredCoupons.map(coupon => ({
+    label: coupon.displayText,
+    value: coupon.id,
+    coupon
+  }))
+  console.log('couponOptions result:', result)
+  return result
+})
+
+// 初始化数据
+const initializeData = async () => {
+  // 根据来源判断重定向逻辑
+  if (isFromMyBilling.value) {
+    if (!payOrderStore.orderData) {
+      router.replace({ name: ROUTES.MY_BILLING })
+      return
+    }
+  } else {
+    const store = isFreeTrialMode.value ? createFreeTrialAccountStore : createAccountStore
+    if (!store.accountData) {
+      // router.replace({ name: ROUTES.ADD_CHALLENGE })
+      return
+    }
+  }
+
+  // 默认选中第一个支付方式
+  if (TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.length > 0) {
+    formData.paymentMethod = TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS[0].value
+  }
+
+  // 获取可用优惠券列表
+  await fetchValidCoupons()
+}
+
+onMounted(async () => {
+  await initializeData()
+})
+
+onActivated(async () => {
+  // 如果没有账户数据，重新初始化
+  if (!accountData.value.id) {
+    await initializeData()
+  }
+})
+
+// 根据来源获取账户数据
+const accountData = computed(() => {
+  if (isFromMyBilling.value) {
+    return payOrderStore.orderData || {}
+  }
+  const store = isFreeTrialMode.value ? createFreeTrialAccountStore : createAccountStore
+  return store.accountData || {}
+})
+
+const handleWalletSelect = option => {
+  formData.paymentMethod = option.value
+}
+
+const handleCouponSelect = option => {
+  const index = selectedCoupons.value.findIndex(c => c.id === option.value)
+  if (index === -1) {
+    selectedCoupons.value.push(option.coupon)
+  } else {
+    selectedCoupons.value.splice(index, 1)
+  }
+  formData.couponsIds = selectedCoupons.value.map(c => c.id)
+}
+
+// 将 loading 改为更明确的名称
+const confirmPayLoading = ref(false)
+
+const handlePay = async () => {
+  if (confirmPayLoading.value) return
+
+  try {
+    confirmPayLoading.value = true
+
+    // 免费试用账户直接跳转到账户页面
+    if (!isFromMyBilling.value && isFreeTrialMode.value) {
+      router.push({ name: ROUTES.ACCOUNT })
+      return
+    }
+
+    if (!formData.paymentMethod) {
+      showToast('Please select payment method')
+      return
+    }
+
+    // 准备参数
+    const params = {
+      id: accountData.value.id,
+      paymentMethods: formData.paymentMethod === 'USDT' ? 1 : 0,
+      couponsIds: formData.couponsIds
+    }
+
+    // 调用确认支付接口
+    const result = await confirmPayStore.confirmPay(params)
+
+    // USDT 支付方式，打开支付链接
+    if (params.paymentMethods === 1) {
+      if (!result.payLink) {
+        throw new Error('Payment link not found')
+      }
+
+      await asyncWindowOpen(result.payLink)
+    }
+
+    // 支付链接打开成功或钱包支付方式，跳转到账户页面
+    router.push({ name: ROUTES.ACCOUNT })
+  } catch (error) {
+    showToast(error.message || TEXTS.ERRORS.PAYMENT.FAILED)
+  } finally {
+    confirmPayLoading.value = false
+  }
+}
+
+// 计算当前选中的支付方式显示文本
+const getSelectedWalletLabel = computed(() => {
+  const selectedOption = TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.find(
+    option => option.value === formData.paymentMethod
+  )
+  return selectedOption ? selectedOption.label : TEXTS.PAY_ORDER.VALUES.WALLET
+})
+
+// 计算当前选中的优惠券显示文本
+const getSelectedCouponText = computed(() => {
+  if (selectedCoupons.value.length === 0) return TEXTS.PAY_ORDER.VALUES.CHOOSE
+
+  // 计算总折扣率
+  const discountRates = selectedCoupons.value.map(coupon => coupon.discountRate * 100)
+  const discountText = discountRates.join('% X ')
+
+  // 计算最终折扣率
+  const finalDiscount =
+    selectedCoupons.value.reduce((total, coupon) => {
+      return total * coupon.discountRate
+    }, 1) * 100
+
+  return `Coupon X ${selectedCoupons.value.length}\n${discountText}% = ${finalDiscount.toFixed(2)}%`
+})
+
+// 计算折扣后的价格
+const discountedPrice = computed(() => {
+  if (selectedCoupons.value.length === 0) return accountData.value.price
+
+  // 计算最终折扣率
+  const finalDiscount = selectedCoupons.value.reduce((total, coupon) => {
+    return total * coupon.discountRate
+  }, 1)
+
+  const finalPrice = accountData.value.price * finalDiscount
+  return Math.max(finalPrice, 0).toFixed(2)
+})
+
+// 修改支付按钮文本
+const payButtonText = computed(() => {
+  return `${TEXTS.PAY_ORDER.BUTTON.PAY} ($${discountedPrice.value})`
+})
+</script>
+
+<style lang="scss" scoped>
+.pay-order {
+  height: 100%;
+  background: $bg-dark-1;
+
+  .content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 20px 25px;
+    padding: 25px 10px;
+    background: $bg-dark-4;
+    gap: 25px;
+    border-radius: 30px;
+  }
+
+  .order-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 315px;
+    padding: 4px;
+    background: $bg-dark-3;
+    border-radius: 30px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      border-radius: 30px;
+    }
+  }
+
+  .order-status {
+    height: 123px;
+    padding: 15px;
+    background: #fff;
+    text-align: center;
+    border-radius: 30px 30px 0 0;
+
+    .title {
+      color: $primary-color;
+      font-family: $font-family-bold;
+      font-size: 18px;
+      margin-bottom: 8px;
+      line-height: 21px;
+    }
+
+    .description {
+      color: $primary-color;
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
+
+  .order-info {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 8px;
+    border-radius: 30px;
+    gap: 5px;
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+      padding: 16px;
+      background: rgb(255 255 255 / 10%);
+      border-radius: 20px;
+
+      .label {
+        color: #fff;
+        font-size: 14px;
+      }
+
+      .value {
+        color: #fff;
+        font-family: $font-family-bold;
+        font-size: 14px;
+
+        span {
+          font-family: $font-family-bold;
+          white-space: pre-line;
+          text-align: right;
+        }
+
+        &.highlight {
+          color: $primary-color;
+        }
+
+        &.with-arrow {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .arrow-icon {
+            width: 12px;
+            height: 7px;
+          }
+        }
+      }
+    }
+  }
+
+  .pay-button {
+    height: 50px;
+    background: $primary-color;
+    color: #fff;
+    font-family: $font-family-bold;
+    font-size: 16px;
+    margin-top: auto;
+    border: none;
+    border-radius: 25px;
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+
+  .coupon-list {
+    padding: 0 20px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    .coupon-card {
+      margin: 10px 0;
+    }
+
+    .empty-content {
+      padding: 20px 16px;
+      color: $text-black-2;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+}
+</style>

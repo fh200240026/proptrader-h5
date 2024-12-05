@@ -16,14 +16,14 @@
       <!-- 根据当前标签显示对应的登录组件 -->
       <email-login
         v-if="currentTab === 'email'"
-        v-model:loading="loading"
+        v-model:loading="loginLoading"
         v-model:can-login="canLogin"
         @login="handleLogin"
         ref="emailLoginRef"
       />
       <phone-login
         v-else
-        v-model:loading="loading"
+        v-model:loading="loginLoading"
         v-model:can-login="canLogin"
         @login="handleLogin"
         ref="phoneLoginRef"
@@ -39,11 +39,11 @@
       </div>
 
       <van-button
-        type="primary"
         block
+        type="primary"
         class="login-button"
-        :loading="loading"
-        :disabled="!canLogin"
+        :loading="loginLoading"
+        :disabled="!canLogin || loginLoading"
         @click="handleSubmit"
       >
         {{ TEXTS.BUTTONS.LOGIN }}
@@ -67,7 +67,7 @@ import BackButton from '@components/common/BackButton.vue'
 
 const router = useRouter()
 const currentTab = ref('email')
-const loading = ref(false)
+const loginLoading = ref(false)
 const canLogin = ref(false)
 const emailLoginRef = ref(null)
 const phoneLoginRef = ref(null)
@@ -76,7 +76,7 @@ const phoneLoginRef = ref(null)
 const switchTab = tab => {
   currentTab.value = tab
   // 重置状态
-  loading.value = false
+  loginLoading.value = false
   canLogin.value = false
 }
 
@@ -96,7 +96,7 @@ const handleSubmit = () => {
 const handleLogin = async formData => {
   console.log('formData:111 ', formData)
   try {
-    loading.value = true // 开始加载
+    loginLoading.value = true // 开始加载
     canLogin.value = false // 禁用按钮
 
     const loginParams = {
@@ -107,19 +107,13 @@ const handleLogin = async formData => {
       phoneNumber: currentTab.value === 'email' ? undefined : formData.phone
     }
 
-    const response = await loginApi(loginParams)
-
-    if (response.code === '0000') {
-      showToast(MESSAGES.SUCCESS.LOGIN)
-      localStorage.setItem('token', response.data?.token)
-      router.push({ name: ROUTES.HOME })
-    } else {
-      throw new Error(response.msg || MESSAGES.ERROR.LOGIN)
-    }
+    await loginApi(loginParams)
+    // showToast(MESSAGES.SUCCESS.LOGIN)
+    router.push({ name: ROUTES.HOME })
   } catch (error) {
-    showToast(error.message || MESSAGES.ERROR.COMMON)
+    showToast(error.message || TEXTS.ERRORS.LOGIN.FAILED)
   } finally {
-    loading.value = false
+    loginLoading.value = false
     // 根据表单验证状态恢复按钮可用性
     canLogin.value =
       currentTab.value === 'email'
@@ -131,10 +125,10 @@ const handleLogin = async formData => {
 
 <style lang="scss" scoped>
 .login-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #000 0%, #03242a 100%);
-  color: $text-white;
+  height: 100%;
   padding: 74px 16px 40px;
+  background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
+  color: $text-white-0;
 
   .tab-container {
     display: flex;
@@ -143,26 +137,26 @@ const handleLogin = async formData => {
     margin-bottom: 30px;
 
     .tab-item {
+      position: relative;
+      color: rgba($text-white-0, 0.5);
       font-size: 16px;
       line-height: 18px;
-      color: rgba($text-white, 0.5);
       padding-bottom: 8px;
       cursor: pointer;
-      position: relative;
 
       &.active {
+        color: $primary-color;
         font-size: 18px;
         line-height: 21px;
-        color: $primary-color;
 
         &::after {
-          content: '';
           position: absolute;
-          left: 50%;
-          transform: translateX(-50%);
           bottom: 0;
+          left: 50%;
           width: 25px;
           height: 3px;
+          content: '';
+          transform: translateX(-50%);
           background-color: $primary-color;
           border-radius: 3px;
         }
@@ -184,24 +178,23 @@ const handleLogin = async formData => {
     }
 
     .login-button {
-      width: 100%;
-      height: 44px;
-      background-color: $primary-color;
-      border: none;
-      border-radius: 22px;
-      color: $text-white;
-      font-size: 18px;
-      font-family: AppleSDGothicNeo-SemiBold;
-      line-height: 21px;
+      // width: 100%;
+      // height: 44px;
+      // color: $text-white-0;
+      // font-family: AppleSDGothicNeo-SemiBold;
+      // font-size: 18px;
+      // background-color: $primary-color;
+      // border: none;
+      // border-radius: 22px;
+      // line-height: 21px;
 
-      &:disabled {
-        background-color: rgba($primary-color, 0.5);
-        cursor: not-allowed;
-      }
+      // &:disabled {
+      //   cursor: not-allowed;
+      // }
 
-      &:active:not(:disabled) {
-        opacity: 0.9;
-      }
+      // &:active:not(:disabled) {
+      //   opacity: 0.8;
+      // }
     }
   }
 }

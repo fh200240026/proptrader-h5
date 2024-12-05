@@ -1,10 +1,18 @@
 import axios from 'axios'
 import { showToast } from 'vant'
+import Cookies from 'js-cookie'
+import router from '@/router'
+import { ROUTES } from '@/constants/routes'
+import { TEXTS } from '@/constants/texts'
+import { canMakeRequest, setNetworkError } from '@/composables/useNetworkStatus'
+
+// 不需要token的路由白名单
+const whiteList = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD]
 
 // 创建 axios 实例
 const service = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api', // 从环境变量获取 baseURL
-  timeout: 15000, // 请求超时时间
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -14,16 +22,32 @@ const service = axios.create({
 service.interceptors.request.use(
   config => {
     console.log('config:request ', config)
-    // 在发送请求之前做些什么
-    const token = localStorage.getItem('token')
-    console.log('token: ', token)
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`
+
+    // 检查网络状态
+    if (!canMakeRequest()) {
+      return Promise.reject(new Error(TEXTS.NETWORK.MESSAGE.CHECK_SETTINGS))
     }
+
+    // 从cookies中获取token
+    const token = Cookies.get('VEBSON_TOKEN')
+
+    // 检查当前路由
+    const currentRoute = router.currentRoute.value.name
+    console.log('Current route:', currentRoute)
+
+    // 如果token不存在且当前路由不在白名单中，跳转到登录页
+    if (!token && !whiteList.includes(currentRoute)) {
+      router.replace({ name: ROUTES.LOGIN })
+      return Promise.reject(new Error('Authentication expired. Please sign in again to continue.'))
+    }
+
+    if (token) {
+      config.headers['U-Auth-Token'] = token
+    }
+    config.headers['Accept-Language'] = 'en_US'
     return config
   },
   error => {
-    // 对请求错误做些什么
     console.error('Request error:', error)
     return Promise.reject(error)
   }
@@ -34,17 +58,48 @@ service.interceptors.response.use(
   response => {
     const res = response.data
     console.log('res:response:request ', res)
-    // 这里可以根据后端的约定判断响应是否成功
-    // if (res.code === 200) {
-    if (res.code) {
-      return res.data
+
+    // 重置网络错误状态
+    setNetworkError(false)
+
+    // 如果返回的状态码表示token无效或过期，也跳转到登录页
+    if (res.code === '0003' || res.code === '0004' || res.code === '1001') {
+      // 假设这些是token相关的错误码
+      Cookies.remove('VEBSON_TOKEN')
+      router.push({ name: ROUTES.LOGIN })
+      return Promise.reject(new Error(res.msg || 'Authentication expired'))
     }
-    showToast(res.message || 'Error')
-    return Promise.reject(new Error(res.message || 'Error'))
+
+    // 修改判断条件：使用返回数据中的code判断是否成功
+    if (res.code === '0000') {
+      return res
+    }
+    // 统一将msg字段转换为message字段
+    if (res.msg) {
+      res.message = res.msg
+    }
+    return Promise.reject(res)
   },
   error => {
     console.error('Response error:', error)
-    showToast(error.message || 'Request failed')
+
+    // 设置网络错误状态
+    if (error.message.includes('Network Error') || !navigator.onLine) {
+      setNetworkError(true)
+      return Promise.reject(new Error(TEXTS.NETWORK.MESSAGE.REQUEST_FAILED))
+    }
+
+    // 如果是401错误，也跳转到登录页
+    if (error.response?.status === 401) {
+      Cookies.remove('VEBSON_TOKEN')
+      router.push({ name: ROUTES.LOGIN })
+      return Promise.reject(new Error('Session expired, please login again'))
+    }
+
+    // 统一错误消息格式
+    const errorMessage = error.msg || error.message || 'Request failed'
+    error.message = errorMessage
+    showToast(errorMessage)
     return Promise.reject(error)
   }
 )

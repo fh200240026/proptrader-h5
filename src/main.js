@@ -1,33 +1,34 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
+import { setupPinia } from './plugins/pinia'
 import { setupVant } from './plugins/vant'
-import { registerSW } from 'virtual:pwa-register'
+import { setupDirectives } from './plugins/directives'
+import { setupPWA } from './plugins/pwa'
+
+// 引入 normalize.css
+import 'normalize.css'
 
 import './styles/index.scss'
 
-// 注册 Service Worker
-const updateSW = registerSW({
-  onNeedRefresh() {
-    // 当有新内容时，显示通知
-    console.log('New content available, please refresh.')
-  },
-  onOfflineReady() {
-    // 当离线功能准备就绪时
-    console.log('App ready to work offline')
-  }
-})
+// 设置路由守卫（在使用路由之前）
 
 const app = createApp(App)
-const pinia = createPinia()
 
-app.use(pinia)
-
-// 设置路由
+// 注册路由
 app.use(router)
 
-// 设置 Vant
+// 注册 Pinia
+setupPinia(app)
+
+// 注册 Vant
 setupVant(app)
 
+// 注册全局指令
+setupDirectives(app)
+
+// 注册 PWA
+setupPWA()
+
+// 挂载应用
 app.mount('#app')

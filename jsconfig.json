@@ -5,12 +5,16 @@
       "@/*": ["src/*"],
       "@views/*": ["src/views/*"],
       "@components/*": ["src/components/*"],
+      "@composables/*": ["src/composables/*"],
       "@constants/*": ["src/constants/*"],
       "@config/*": ["src/config/*"],
       "@server/*": ["src/server/*"],
       "@api/*": ["src/server/api/*"],
       "@mock/*": ["src/server/mock/*"],
-      "@utils/*": ["src/utils/*"]
+      "@utils/*": ["src/utils/*"],
+      "@assets/*": ["src/assets/*"],
+      "@images/*": ["src/assets/images/*"],
+      "@stores/*": ["src/stroes/*"]
     },
     "target": "ES2020",
     "module": "ESNext",

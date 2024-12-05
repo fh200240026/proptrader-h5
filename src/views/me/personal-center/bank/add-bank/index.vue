@@ -1,0 +1,626 @@
+<template>
+  <div class="add-bank">
+    <sub-page-layout :title="TEXTS.ME.BANK.ADD_BANK.TITLE">
+      <div class="add-bank-content-container">
+        <div class="form-wrapper">
+          <!-- 账户类型 -->
+          <div class="input-wrapper">
+            <van-field
+              v-model="ACCOUNT_TYPE_TEXT[formData.type]"
+              is-link
+              readonly
+              :label="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL"
+              :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.PLACEHOLDER"
+              @click="showAccountTypeSheet = true"
+            >
+              <template #label>
+                <span class="required">*</span>
+                {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL }}
+              </template>
+            </van-field>
+          </div>
+
+          <!-- 货币类型 -->
+          <div class="input-wrapper">
+            <van-field
+              :model-value="displayCurrency"
+              :is-link="isCurrencyClickable"
+              readonly
+              :label="TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL"
+              :placeholder="TEXTS.ME.BANK.ADD_BANK.CURRENCY.PLACEHOLDER"
+              :class="{ disabled: formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY }"
+              @click="isCurrencyClickable && (showCurrencySheet = true)"
+            >
+              <template #label>
+                <span class="required">*</span>
+                {{ TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL }}
+              </template>
+            </van-field>
+          </div>
+
+          <!-- 数字货币地址 -->
+          <div
+            v-if="formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY"
+            class="input-wrapper textarea-wrapper"
+          >
+            <div class="label-row">
+              <span class="required">*</span>
+              <span class="label-text">{{
+                TEXTS.ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.LABEL
+              }}</span>
+            </div>
+            <div class="textarea-container">
+              <textarea
+                v-model="formData.usdtUrl"
+                class="custom-textarea"
+                :placeholder="TEXTS.ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.PLACEHOLDER"
+                rows="4"
+              />
+              <div v-if="usdtUrlError" class="error-message">{{ usdtUrlError }}</div>
+            </div>
+          </div>
+
+          <!-- 银行卡相关字段 -->
+          <template v-if="formData.type === ACCOUNT_TYPE.BANK_CARD">
+            <!-- 银行名称 -->
+            <div v-if="showBankNameField" class="input-wrapper">
+              <van-field
+                v-model="formData.bankName"
+                readonly
+                is-link
+                :placeholder="TEXTS.ME.BANK.ADD_BANK.BANK_NAME.PLACEHOLDER"
+                :error="!!bankNameError"
+                :error-message="bankNameError"
+                @click="showBankNameSheet = true"
+                @focus="bankNameError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  {{ TEXTS.ME.BANK.ADD_BANK.BANK_NAME.LABEL }}
+                </template>
+              </van-field>
+            </div>
+
+            <!-- 账户名称 -->
+            <div class="input-wrapper">
+              <van-field
+                v-model="formData.accountName"
+                :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NAME.PLACEHOLDER"
+                :error="!!accountNameError"
+                :error-message="accountNameError"
+                @focus="accountNameError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL }}
+                </template>
+              </van-field>
+            </div>
+
+            <!-- 账号 -->
+            <div class="input-wrapper">
+              <van-field
+                v-model="formData.accountNo"
+                :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER"
+                :error="!!accountNoError"
+                :error-message="accountNoError"
+                @focus="accountNoError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL }}
+                </template>
+              </van-field>
+            </div>
+
+            <!-- IFSC -->
+            <div v-if="showIfscField" class="input-wrapper">
+              <van-field
+                v-model="formData.ifsc"
+                :placeholder="TEXTS.ME.BANK.ADD_BANK.IFSC.PLACEHOLDER"
+                :error="!!ifscError"
+                :error-message="ifscError"
+                @focus="ifscError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  {{ TEXTS.ME.BANK.ADD_BANK.IFSC.LABEL }}
+                </template>
+              </van-field>
+            </div>
+          </template>
+        </div>
+      </div>
+      <!-- 保存按钮 -->
+      <van-button
+        block
+        class="save-btn"
+        :loading="saveLoading"
+        :disabled="!canSubmit || saveLoading"
+        @click="handleSave"
+      >
+        {{ TEXTS.ME.BANK.ADD_BANK.SAVE }}
+      </van-button>
+    </sub-page-layout>
+
+    <!-- 账户类型选择器 -->
+    <bottom-action-sheet
+      v-model="showAccountTypeSheet"
+      :title="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL"
+      :options="accountTypeActions"
+      :selected-value="formData.type"
+      @select="handleSelectAccountType"
+    />
+
+    <!-- 货币类型选择器 -->
+    <bottom-action-sheet
+      v-model="showCurrencySheet"
+      :title="TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL"
+      :options="currencyOptions"
+      :selected-value="formData.currency"
+      @select="handleSelectCurrency"
+    />
+
+    <!-- 银行名称选择器 -->
+    <bottom-action-sheet
+      v-model="showBankNameSheet"
+      :title="TEXTS.ME.BANK.ADD_BANK.BANK_NAME.LABEL"
+      :options="bankNameOptions"
+      :selected-value="formData.bankName"
+      @select="handleSelectBankName"
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref, reactive, computed, onMounted, onDeactivated } from 'vue'
+import { useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import { TEXTS } from '@/constants/texts'
+import { ACCOUNT_TYPE, ACCOUNT_TYPE_TEXT } from '@/constants/enums'
+import { addBankAccountApi } from '@/server/api/add-bank-account'
+import { getCurrencyTypeApi } from '@/server/api/get-currency-type'
+import { useBankNameListStore } from '@/stores/bank-name-list'
+import { _isNothing } from '@/utils'
+
+const router = useRouter()
+const bankNameListStore = useBankNameListStore()
+const saveLoading = ref(false)
+const showAccountTypeSheet = ref(false)
+const showCurrencySheet = ref(false)
+const showBankNameSheet = ref(false)
+
+// 货币类型列表
+const currencyList = ref([])
+
+// 获取货币类型
+const fetchCurrencyTypes = async () => {
+  try {
+    const response = await getCurrencyTypeApi()
+    currencyList.value = response.data || []
+  } catch (error) {
+    showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_CURRENCY_FAILED)
+  }
+}
+
+// 根据账户类型获取可选货币列表
+const currencyOptions = computed(() => {
+  if (!formData.type) {
+    // 未选择账户类型时，显示除了 VISA/MasterCard 之外的所有选项
+    return (
+      currencyList.value
+        ?.filter(item => item.currency !== 8)
+        .map(item => ({
+          label: item.currencyName,
+          value: item.currency
+        })) || []
+    )
+  }
+
+  if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
+    const usdtCurrency = currencyList.value?.find(item => item.currency === 0)
+    return [
+      {
+        label: usdtCurrency?.currencyName || '',
+        value: 0
+      }
+    ]
+  }
+
+  if (formData.type === ACCOUNT_TYPE.BANK_CARD && Array.isArray(currencyList.value)) {
+    // 排除 currency 为 0 (USDT-TRC20) 和 8 (VISA/MasterCard) 的选项
+    return currencyList.value
+      .filter(item => item.currency !== 0 && item.currency !== 8)
+      .map(item => ({
+        label: item.currencyName,
+        value: item.currency
+      }))
+  }
+
+  return []
+})
+
+// 表单数据
+const formData = reactive({
+  type: '',
+  currency: '',
+  bankName: '',
+  accountNo: '',
+  accountName: '',
+  usdtUrl: '',
+  ifsc: ''
+})
+
+// 错误信息
+const bankNameError = ref('')
+const accountNoError = ref('')
+const accountNameError = ref('')
+const usdtUrlError = ref('')
+const ifscError = ref('')
+
+// 账户类型选项
+const accountTypeActions = [
+  { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.DIGITAL_CURRENCY], value: ACCOUNT_TYPE.DIGITAL_CURRENCY },
+  { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }
+]
+
+// 选择账户类型
+const handleSelectAccountType = async action => {
+  const oldType = formData.type
+  formData.type = action.value
+
+  // 如果选择数字货币，自动设置货币为USDT
+  if (action.value === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
+    formData.currency = 0
+  }
+  // 如果选择银行卡，且之前选择的货币是USDT，清空货币选择
+  else if (action.value === ACCOUNT_TYPE.BANK_CARD && formData.currency === 0) {
+    formData.currency = ''
+  }
+  // 如果从未选择状态切换到银行卡，且已选择了USDT，清空货币选择
+  else if (!oldType && action.value === ACCOUNT_TYPE.BANK_CARD && formData.currency === 0) {
+    formData.currency = ''
+  }
+  // 如果选择银行卡，且已经选择了有效的货币类型，获取银行列表
+  else if (action.value === ACCOUNT_TYPE.BANK_CARD && !_isNothing(formData.currency)) {
+    try {
+      await bankNameListStore.fetchBankNameList({ currency: formData.currency })
+    } catch (error) {
+      showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED)
+    }
+  }
+
+  showAccountTypeSheet.value = false
+}
+
+// 选择货币
+const handleSelectCurrency = async action => {
+  formData.currency = action.value
+  showCurrencySheet.value = false
+
+  // 如果是银行卡类型，获取对应的银行列表
+  if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
+    try {
+      await bankNameListStore.fetchBankNameList({ currency: action.value })
+    } catch (error) {
+      showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED)
+    }
+  }
+}
+
+// 银行名称列表选项
+const bankNameOptions = computed(() => {
+  return bankNameListStore.bankNameList.map(item => ({
+    label: item.bankName,
+    value: item.bankName
+  }))
+})
+
+// 选择银行名称
+const handleSelectBankName = action => {
+  formData.bankName = action.value
+  showBankNameSheet.value = false
+}
+
+// 是否可以提交
+const canSubmit = computed(() => {
+  if (_isNothing(formData.type) || _isNothing(formData.currency)) return false
+
+  if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
+    return !!formData.usdtUrl
+  }
+
+  if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
+    // 当货币类型为 INR 时，不需要验证 bankName
+    if (formData.currency === 2) {
+      return !!(formData.accountNo && formData.accountName && formData.ifsc)
+    }
+    return !!(formData.bankName && formData.accountNo && formData.accountName)
+  }
+
+  return false
+})
+
+// 是否显示银行名称输入框
+const showBankNameField = computed(() => {
+  return (
+    formData.type === ACCOUNT_TYPE.BANK_CARD &&
+    !_isNothing(formData.currency) &&
+    formData.currency !== 2
+  )
+})
+
+// 是否显示 IFSC 输入框
+const showIfscField = computed(() => {
+  return formData.type === ACCOUNT_TYPE.BANK_CARD && formData.currency === 2
+})
+
+onMounted(() => {
+  fetchCurrencyTypes()
+})
+
+// 验证表单
+const validateForm = () => {
+  let isValid = true
+
+  if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
+    if (!formData.usdtUrl) {
+      usdtUrlError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      isValid = false
+    }
+  } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
+    // 当货币类型不为 INR 时，验证银行名称
+    if (formData.currency !== 2 && !formData.bankName) {
+      bankNameError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      isValid = false
+    }
+    if (!formData.accountNo) {
+      accountNoError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      isValid = false
+    }
+    if (!formData.accountName) {
+      accountNameError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      isValid = false
+    }
+    // 当货币类型为 INR 时，验证 IFSC
+    if (formData.currency === 2 && !formData.ifsc) {
+      ifscError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      isValid = false
+    }
+  }
+
+  return isValid
+}
+
+// 保存
+const handleSave = async () => {
+  if (!validateForm()) return
+  if (saveLoading.value) return
+
+  try {
+    saveLoading.value = true
+    // 根据账户类型构造提交参数
+    const submitData = {
+      type: formData.type,
+      currency: formData.currency
+    }
+
+    if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
+      submitData.usdtUrl = formData.usdtUrl
+    } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
+      // 当货币类型不为 INR 时，添加银行名称
+      if (formData.currency !== 2) {
+        submitData.bankName = formData.bankName
+      }
+      submitData.accountNo = formData.accountNo
+      submitData.accountName = formData.accountName
+      // 当货币类型为 INR 时，添加 IFSC
+      if (formData.currency === 2) {
+        submitData.ifsc = formData.ifsc
+      }
+    }
+
+    await addBankAccountApi(submitData)
+    showToast(TEXTS.ME.BANK.MESSAGES.SUCCESS.BANK_ADDED)
+    router.back()
+  } catch (error) {
+    showToast(error.message || TEXTS.ME.BANK.MESSAGES.ERROR.ADD_FAILED)
+  } finally {
+    saveLoading.value = false
+  }
+}
+
+// 显示的货币文本
+const displayCurrency = computed(() => {
+  const selectedCurrency = currencyList.value?.find(item => item.currency === formData.currency)
+  return selectedCurrency?.currencyName || ''
+})
+
+// 货币类型字段是否可点击
+const isCurrencyClickable = computed(() => {
+  return !formData.type || formData.type === ACCOUNT_TYPE.BANK_CARD
+})
+
+// 重置表单数据
+const resetForm = () => {
+  // 重置表单数据
+  Object.assign(formData, {
+    type: '',
+    currency: '',
+    bankName: '',
+    accountNo: '',
+    accountName: '',
+    usdtUrl: '',
+    ifsc: ''
+  })
+
+  // 重置错误信息
+  bankNameError.value = ''
+  accountNoError.value = ''
+  accountNameError.value = ''
+  usdtUrlError.value = ''
+  ifscError.value = ''
+
+  // 重置其他状态
+  showAccountTypeSheet.value = false
+  showCurrencySheet.value = false
+  showBankNameSheet.value = false
+  saveLoading.value = false
+}
+
+// 组件失活时清除数据
+onDeactivated(() => {
+  resetForm()
+})
+</script>
+
+<style lang="scss" scoped>
+.add-bank {
+  height: 100%;
+
+  :deep(.add-bank-content-container) {
+    height: calc(100% - 104px);
+    margin: 10px 20px 0;
+    padding: 20px 10px;
+    border-radius: 30px;
+    background: $bg-dark-4;
+    background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+    background-size: 100% 100%;
+
+    .form-wrapper {
+      .input-wrapper {
+        margin-bottom: 12px;
+
+        .van-field {
+          height: auto;
+          min-height: 40px;
+          padding: 8px 16px;
+          background: rgb(255 255 255 / 10%);
+          border-radius: 13px;
+
+          .required {
+            color: $primary-color;
+            margin-right: 4px;
+          }
+
+          .van-field__label {
+            width: auto;
+            margin-right: 10px;
+            color: $text-white-0;
+            font-size: 14px;
+          }
+
+          .van-field__value {
+            flex: 1;
+
+            .van-field__body {
+              height: 100%;
+
+              .van-field__control {
+                height: 100%;
+                padding: 0;
+                color: $text-white-0;
+                font-family: $font-family-bold;
+                font-size: 14px;
+                text-align: right;
+                min-height: 24px;
+                resize: none;
+                line-height: 1.5;
+
+                &::placeholder {
+                  color: $text-gray-2;
+                  font-family: $font-family-normal;
+                  text-align: right;
+                }
+
+                &--textarea {
+                  text-align: left;
+                }
+              }
+            }
+
+            .van-field__error-message {
+              position: absolute;
+              bottom: -22px;
+              left: 10px;
+              color: $error-color;
+              font-size: 12px;
+              white-space: nowrap;
+            }
+          }
+
+          &.disabled {
+            opacity: 0.6;
+            pointer-events: none;
+          }
+        }
+
+        &.textarea-wrapper {
+          .label-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+
+            .required {
+              color: $primary-color;
+              margin-right: 4px;
+              font-size: 14px;
+            }
+
+            .label-text {
+              color: $text-white-0;
+              font-size: 14px;
+            }
+          }
+
+          .textarea-container {
+            position: relative;
+            padding: 12px;
+            background: rgb(255 255 255 / 10%);
+            border-radius: 13px;
+
+            .custom-textarea {
+              width: 100%;
+              min-height: 120px;
+              background: transparent;
+              border: none;
+              color: $text-white-0;
+              font-size: 14px;
+              line-height: 1.5;
+              resize: none;
+              outline: none;
+
+              &::placeholder {
+                color: $text-gray-2;
+                font-family: $font-family-normal;
+              }
+            }
+
+            .error-message {
+              position: absolute;
+              bottom: -22px;
+              left: 10px;
+              color: $error-color;
+              font-size: 12px;
+              white-space: nowrap;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .save-btn {
+    width: calc(100% - 40px);
+    height: 44px;
+    margin: 25px 20px;
+    background: $primary-color;
+    color: $text-white-0;
+    font-size: 18px;
+    border: none;
+    border-radius: 22px;
+  }
+}
+</style>

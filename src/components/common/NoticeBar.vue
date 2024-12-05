@@ -1,40 +1,68 @@
 <template>
-  <van-notice-bar class="notice-bar" :text="text">
-    <template #left-icon>
-      <img class="notice-icon" src="@/assets/images/icon_tongzhi@2x.png" alt="notice" />
-    </template>
-  </van-notice-bar>
+  <div v-if="messages.length" class="notice-bar">
+    <van-notice-bar background="#0d4855" :scrollable="false">
+      <template #left-icon>
+        <img class="notice-icon" src="@images/icon_tongzhi@2x.png" alt="notice" />
+      </template>
+      <van-swipe
+        vertical
+        class="notice-swipe"
+        :autoplay="3000"
+        :touchable="false"
+        :show-indicators="false"
+      >
+        <van-swipe-item v-for="(message, index) in messages" :key="index" class="notice-swipe-item">
+          {{ message }}
+        </van-swipe-item>
+      </van-swipe>
+    </van-notice-bar>
+  </div>
 </template>
 
 <script setup>
 defineProps({
-  text: {
-    type: String,
-    required: true
+  messages: {
+    type: Array,
+    default: () => []
   }
 })
 </script>
 
 <style lang="scss" scoped>
 .notice-bar {
-  padding: 14px 36px;
-  height: 44px;
-  background: #0d4855;
-  color: #fff;
-  border-radius: 22px;
   margin: 0 25px;
 
   :deep(.van-notice-bar) {
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    font-family: $font-family-bold;
+    border-radius: 20px;
+
     .van-notice-bar__content {
+      width: 100%;
       font-size: 14px;
+      line-height: 16px;
+    }
+
+    .notice-icon {
+      width: 18px;
+      height: 22px;
+      margin-right: 8px;
     }
   }
 
-  .notice-icon {
-    width: 16px;
-    height: 16px;
-    margin-right: 6px;
-    vertical-align: -3px;
+  .notice-swipe {
+    height: 40px;
+    line-height: 40px;
+  }
+
+  :deep(.notice-swipe-item) {
+    width: 100%;
+    color: $text-white-0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 </style>

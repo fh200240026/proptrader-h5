@@ -1,0 +1,168 @@
+<template>
+  <teleport to="body">
+    <base-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
+      <div class="info-dialog-content-container" :class="dialogClass" :style="dialogStyle">
+        <div class="dialog-title">{{ title }}</div>
+        <div class="dialog-content">
+          <slot>{{ message }}</slot>
+        </div>
+        <div v-if="showActions" class="action-buttons">
+          <van-button
+            block
+            class="cancel-btn"
+            :disabled="!actionable || loading"
+            @click="$emit('cancel')"
+          >
+            {{ cancelText }}
+          </van-button>
+          <van-button
+            block
+            type="primary"
+            class="confirm-btn"
+            :disabled="!actionable || loading"
+            :loading="loading"
+            @click="$emit('confirm')"
+          >
+            {{ confirmText }}
+          </van-button>
+        </div>
+      </div>
+    </base-dialog>
+  </teleport>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import BaseDialog from './BaseDialog.vue'
+
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    required: true
+  },
+  title: {
+    type: String,
+    default: ''
+  },
+  message: {
+    type: String,
+    default: ''
+  },
+  type: {
+    type: String,
+    default: 'long', // 'short' | 'long'
+    validator: value => ['short', 'long'].includes(value)
+  },
+  height: {
+    type: [Number, String],
+    default: 200
+  },
+  actionable: {
+    type: Boolean,
+    default: true
+  },
+  showActions: {
+    type: Boolean,
+    default: false
+  },
+  confirmText: {
+    type: String,
+    default: 'Sure'
+  },
+  cancelText: {
+    type: String,
+    default: 'Cancel'
+  },
+  loading: {
+    type: Boolean,
+    default: false
+  }
+})
+
+defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+const dialogClass = computed(() => ({
+  [`bg-${props.type}`]: true
+}))
+
+const dialogStyle = computed(() => {
+  if (props.height) {
+    return { height: typeof props.height === 'number' ? `${props.height}px` : props.height }
+  }
+  return {}
+})
+</script>
+
+<style lang="scss" scoped>
+.info-dialog-content-container {
+  display: flex;
+  flex-direction: column;
+  width: 295px;
+  padding: 20px 15px;
+  background-size: cover;
+  border-radius: 30px;
+
+  &.bg-short {
+    height: 150px;
+    background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    background-size: 100% 100%;
+  }
+
+  &.bg-long {
+    height: 538px;
+    background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    background-size: 100% 100%;
+  }
+
+  // 如果设置了自定义高度，覆盖默认高度
+  // &[style*='height'] {
+  //   &.bg-short,
+  //   &.bg-long {
+  //     height: var(--custom-height);
+  //   }
+  // }
+
+  .dialog-title {
+    color: $text-black-2;
+    font-family: Arial-BoldMT;
+    font-size: 20px;
+    margin-bottom: 13px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .dialog-content {
+    flex: 1;
+    color: $text-black-2;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+
+    .cancel-btn,
+    .confirm-btn {
+      flex: 1;
+      height: 40px;
+      font-size: 16px;
+      border-radius: 22px;
+    }
+
+    .cancel-btn {
+      background: transparent;
+      color: $text-black-3;
+      border: 0.5px solid $text-gray-1;
+    }
+
+    .confirm-btn {
+      border: none;
+    }
+  }
+}
+</style>

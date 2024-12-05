@@ -1,4 +1,62 @@
 // 模拟网络延迟
 const _delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-export { _delay }
+/**
+ * 格式化金额
+ * @param {number} value - 金额数值
+ * @returns {string} 格式化后的金额字符串
+ */
+const _formatMoney = value => {
+  return `$${value.toLocaleString()}`
+}
+
+/**
+ * 格式化百分比
+ * @param {number} value - 百分比数值
+ * @returns {string} 格式化后的百分比字符串
+ */
+const _formatPercent = value => {
+  return `%${value}`
+}
+
+/**
+ * 格式化文本，替换模板中的占位符
+ * @param {string} template - 包含占位符的模板字符串，如 'Hello {name}'
+ * @param {Object} params - 包含替换值的对象，如 { name: 'World' }
+ * @returns {string} 替换占位符后的文本
+ * @example
+ * _formatText('Error: {message}', { message: 'Not found' })
+ * // 返回: 'Error: Not found'
+ */
+const _formatText = (template, params = {}) => {
+  return template.replace(/\{(\w+)\}/g, (match, key) => {
+    return params[key] !== undefined ? params[key] : match
+  })
+}
+
+export { _delay, _formatMoney, _formatPercent, _formatText }
+
+/**
+ * 检查值是否为空（空字符串、null 或 undefined）
+ * @param {*} val - 要检查的值
+ * @returns {boolean} 如果值为空则返回 true，否则返回 false
+ * @example
+ * _isNothing('')        // 返回: true
+ * _isNothing(null)      // 返回: true
+ * _isNothing(undefined) // 返回: true
+ * _isNothing(0)        // 返回: false
+ * _isNothing('text')   // 返回: false
+ */
+export function _isNothing(val) {
+  return ['', null, undefined].includes(val)
+}
+
+/**
+ * 格式化日期时间字符串
+ * @param {string} dateStr - 日期时间字符串 (YYYY-MM-DD HH:mm:ss)
+ * @returns {string} - 格式化后的日期 (YYYY.MM.DD)
+ */
+export const _formatDateStr = dateStr => {
+  if (!dateStr) return ''
+  return dateStr.split(' ')[0].replace(/-/g, '.')
+}

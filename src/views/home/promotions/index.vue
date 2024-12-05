@@ -1,0 +1,213 @@
+<template>
+  <div class="promotions">
+    <sub-page-layout :title="TEXTS.PROMOTIONS.TITLE" v-if="$route.name === ROUTES.PROMOTIONS">
+      <div class="promotions-content-container" v-loading="loading && !loadingMore">
+        <div
+          class="promotion-list"
+          v-pseudo-class:before="'gradient-bg-header'"
+          v-no-data="noListData"
+        >
+          <!-- 促销活动列表 -->
+          <div
+            v-for="(promotion, index) in promotionList"
+            :key="index"
+            class="promotion-card"
+            @click="handleClickPromotion(promotion, index)"
+          >
+            <div class="promotion-image">
+              <img :src="promotion.picUrl" :alt="promotion.promotionName" />
+            </div>
+            <div class="promotion-info">
+              <div class="promotion-name">{{ promotion.promotionName }}</div>
+              <div class="promotion-time">
+                {{ TEXTS.PROMOTIONS.PROMOTION.TIME_LABEL
+                }}{{ promotion.startTimeStr.split(' ')[0] }}-{{
+                  promotion.endTimeStr.split(' ')[0]
+                }}
+              </div>
+            </div>
+          </div>
+          <!-- 加载更多指示器 -->
+          <load-more
+            :loading="loadingMore"
+            :has-more="hasMore"
+            :on-load="handleLoadMore"
+            :is-show-no-more="false"
+          />
+        </div>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, computed, onActivated } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import LoadMore from '@/components/common/LoadMore.vue'
+import { useEventListStore } from '@/stores/event-list'
+import { storeToRefs } from 'pinia'
+import { ROUTES } from '@/constants/routes'
+import { TEXTS } from '@/constants/texts'
+
+const router = useRouter()
+const route = useRoute()
+const eventListStore = useEventListStore()
+const { loading } = storeToRefs(eventListStore)
+
+const promotionList = ref([])
+const dataCount = ref(0)
+const loadingMore = ref(false)
+const currentPage = ref(1)
+const pageSize = ref(5)
+
+// 计算属性：是否显示无数据状态
+const noListData = computed(() => {
+  return promotionList.value.length === 0 && !loading.value
+})
+
+// 是否有更多数据
+const hasMore = computed(() => {
+  return promotionList.value.length < dataCount.value
+})
+
+// 获取促销活动列表
+const fetchPromotionList = async (isLoadMore = false) => {
+  try {
+    if (isLoadMore) {
+      loadingMore.value = true
+    }
+    const result = await eventListStore.fetchEventList({
+      page: currentPage.value,
+      limit: pageSize.value
+    })
+
+    // 更新总数据条数
+    dataCount.value = result.dataCount
+
+    // 处理数据合并
+    if (isLoadMore) {
+      promotionList.value = [...promotionList.value, ...result.data]
+    } else {
+      promotionList.value = result.data
+    }
+  } finally {
+    if (isLoadMore) {
+      loadingMore.value = false
+    }
+  }
+}
+
+// 加载更多数据
+const handleLoadMore = async () => {
+  if (loadingMore.value || !hasMore.value) return
+
+  currentPage.value++
+  await fetchPromotionList(true)
+}
+
+// 初始化数据
+const initData = async () => {
+  currentPage.value = 1
+  await fetchPromotionList()
+}
+
+onMounted(() => {
+  initData()
+})
+
+// 组件激活时重新获取列表数据
+onActivated(() => {
+  // 重置页码并重新获取列表
+  currentPage.value = 1
+  fetchPromotionList()
+})
+
+// 点击活动卡片
+const handleClickPromotion = (promotion, index) => {
+  router.push({
+    name: ROUTES.PROMOTION_DETAIL,
+    params: { index: String(index) }
+  })
+}
+</script>
+
+<style lang="scss" scoped>
+.promotions {
+  height: 100%;
+  background: $bg-dark-1;
+
+  .promotions-content-container {
+    height: calc(100% - var(--van-nav-bar-height));
+
+    // margin: 10px 20px 25px;
+
+    .promotion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 10px 20px 25px;
+
+      // min-height: calc(100vh - var(--van-nav-bar-height) - 35px);
+      min-height: calc(100% - var(--van-nav-bar-height) + 50px);
+      padding: 20px 10px 25px;
+      background: $bg-dark-4;
+      border-radius: 30px;
+    }
+
+    .promotion-card {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+
+      .promotion-image {
+        position: relative;
+        width: 100%;
+        height: 178px;
+        border-radius: 30px;
+        background: $bg-dark-3;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: $bg-dark-3;
+          border-radius: 30px;
+        }
+
+        img {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+
+          &[src] {
+            opacity: 1;
+          }
+        }
+      }
+
+      .promotion-info {
+        padding: 13px 10px;
+
+        .promotion-name {
+          color: $text-white-0;
+          font-family: $font-family-bold;
+          font-size: 15px;
+          line-height: 17px;
+          margin-bottom: 8px;
+        }
+
+        .promotion-time {
+          color: $text-gray-2;
+          font-size: 12px;
+          line-height: 14px;
+        }
+      }
+    }
+  }
+}
+</style>

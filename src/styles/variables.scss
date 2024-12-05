@@ -1,14 +1,58 @@
-// 主题色
+// 定义主要颜色变量
 $primary-color: #f15b44;
+$primary-color-2: #f26443;
+$primary-color-3: #fd6e4d;
+
+// 状态颜色
+$error-color: #ff4d4f;
+$success-color: #b6f144;
+$warning-color: #faad14;
+
+// 添加全局字体变量
+$font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
+  "Open Sans", "Helvetica Neue", sans-serif;
+$font-family-normal: arialmt, $font-family-base;
+$font-family-semibold: applesdgothicneo-semibold, $font-family-base;
+$font-family-bold: arial-boldmt;
+$font-family-black: arial black;
+
+// 添加字体声明
+@font-face {
+  font-family: Arial-BoldMT;
+  src: url("@/assets/fonts/Arial-BoldMT.otf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
 
 // 文本颜色
-$text-white: rgb(255 246 246 / 100%);
-$text-gray: rgb(187 187 187 / 100%);
+$text-black-0: #000;
+$text-black-1: #03242a;
+$text-black-2: #333;
+$text-black-3: #111;
+$text-white-0: #fff;
+$text-white-1: #fff6f6;
+$text-gray-1: #bbb;
+$text-gray-2: #ddd;
+$text-gray-3: #999;
+$text-gray-4: #eee;
+$text-gray-5: #666;
 
 // 背景色
-$bg-dark: rgb(51 63 65 / 100%);
+$bg-dark-0: #000;
+$bg-dark-1: #03242a;
+$bg-dark-2: #0d4855;
+$bg-dark-3: #244146;
+$bg-dark-4: #123137;
+$bg-dark-5: #0c0c0c;
+$bg-dark-6: #264443;
+$bg-white-0: #fff;
+$bg-white-1: #fff4f0;
+
+// 输入框背景色
+$field-bg-1: #333e3f;
 
 // 字体大小
+$font-size-xsmall: 12px;
 $font-size-small: 14px;
 $font-size-medium: 16px;
 $font-size-large: 18px;
@@ -25,3 +69,11 @@ $border-radius-large: 22px;
 
 // 高度
 $input-height: 44px;
+$tabbar-height: 55px;
+
+// 交互相关的 CSS 变量
+:root {
+  --transition-duration: 0.12s;
+  --active-opacity: 0.8;
+  --hover-opacity: 0.8;
+}

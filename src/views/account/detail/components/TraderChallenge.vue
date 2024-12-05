@@ -1,0 +1,161 @@
+<template>
+  <div class="trader-challenge" v-pseudo-class:before="'gradient-bg-header'">
+    <div class="challenge-header">
+      <h3 class="title">{{ account?.typeStr }} {{ account?.currentLogin }}</h3>
+    </div>
+
+    <div class="challenge-info">
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.STATUS }}</span>
+        <span
+          class="value"
+          :class="{
+            canceled: account?.status === TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CANCELED
+          }"
+        >
+          {{ account?.status }}
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.START }}</span>
+        <span class="value">{{ account?.start }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_SIZE }}</span>
+        <span class="value">${{ account?.accountSize }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_TYPE }}</span>
+        <span class="value">{{ account?.accountType }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CURRENT_PHASE }}</span>
+        <span class="value">{{ account?.stepStr }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.PLATFORM }}</span>
+        <span class="value download-link" @click="handleDownload">
+          <span class="download-text">{{
+            TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.DOWNLOAD
+          }}</span>
+        </span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED }}</span>
+        <span class="value">{{ account?.lastUpdateTime }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 登录凭证弹窗 -->
+  <login-credentials-dialog v-model="showCredentialsDialog" :login="account?.currentLogin" />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { Toast } from 'vant'
+import { TEXTS } from '@/constants/texts'
+import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
+
+const props = defineProps({
+  account: {
+    type: Object,
+    default: () => ({})
+  }
+})
+
+const showCredentialsDialog = ref(false)
+
+const handleDownload = () => {
+  if (!props.account?.currentLogin) {
+    Toast(TEXTS.ERRORS.ACCOUNT.FETCH_FAILED)
+    return
+  }
+  showCredentialsDialog.value = true
+}
+</script>
+
+<style lang="scss" scoped>
+.trader-challenge {
+  width: 335px;
+  padding: 20px 10px;
+  background: rgb(255 255 255 / 6%);
+  border-radius: 30px;
+
+  .challenge-header {
+    margin: 0 0 20px 6px;
+
+    .title {
+      color: $text-white-0;
+      font-family: $font-family-bold;
+      font-size: $font-size-large;
+    }
+  }
+
+  .challenge-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .info-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 40px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+      border-radius: 13px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        border-radius: 13px;
+      }
+
+      .label {
+        color: $text-gray-1;
+        font-size: $font-size-small;
+      }
+
+      .value {
+        color: $text-white-0;
+        font-family: $font-family-semibold;
+        font-size: $font-size-small;
+
+        &.canceled {
+          color: $error-color;
+        }
+
+        &.download-link {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          color: $text-white-0;
+          cursor: pointer;
+
+          .download-text {
+            color: $primary-color;
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+</style>

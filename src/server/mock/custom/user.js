@@ -43,4 +43,4 @@ export const mockVerifyCodeResponse = {
     verified: true
   },
   message: 'Code verified successfully'
-} 
+}
