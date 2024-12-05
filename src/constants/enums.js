@@ -1,0 +1,4 @@
+export const VERIFICATION_CODE_TYPES = {
+  REGISTER: 0,
+  FORGOT_PASSWORD: 1
+}

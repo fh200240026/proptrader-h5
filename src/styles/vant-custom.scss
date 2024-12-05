@@ -1,0 +1,81 @@
+@use "@/styles/variables" as *;
+
+// Vant 组件样式覆盖
+:root {
+  --van-field-error-message-color: #{$primary-color};
+  --van-field-error-message-text-color: #{$primary-color};
+  --van-button-primary-background: #{$primary-color};
+  --van-button-primary-border-color: #{$primary-color};
+  --van-tabbar-height: 55px;
+  --van-tabbar-z-index: 1;
+  --van-tabbar-item-icon-size: 24px;
+  --van-tabbar-item-icon-margin-bottom: 4px;
+  --van-tabbar-item-text-color: #8f959e;
+  --van-tabbar-item-active-color: #ff6b35;
+  --van-tabbar-background: #0c0c0c;
+  --van-tabbar-border-color: transparent;
+  --van-border-color: transparent;
+  --van-border-width: 0;
+}
+
+// 输入框样式
+.van-field {
+  position: relative;
+  padding-bottom: 22px;
+  margin-bottom: 0;
+  overflow: visible;
+
+  &__error-message {
+    position: absolute;
+    left: -30px;
+    bottom: -20px;
+    font-size: 14px;
+    line-height: 14px;
+    color: $primary-color;
+    white-space: nowrap;
+  }
+
+  &--error {
+    .van-field__control {
+      color: $primary-color;
+    }
+  }
+}
+
+// 手机号区号输入框特殊处理
+.area-field.van-field {
+  padding-bottom: 0;
+
+  .van-field__control {
+    text-align: center;
+  }
+}
+
+// 按钮样式
+.van-button {
+  &--primary {
+    height: 44px;
+    border-radius: $border-radius-large;
+    font-size: $font-size-medium;
+    font-family: AppleSDGothicNeo-SemiBold;
+    line-height: 21px;
+    color: $text-white;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:active:not(:disabled) {
+      opacity: 0.9;
+    }
+  }
+
+  // 发送验证码按钮
+  &.send-code-btn {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: $border-radius;
+    font-size: $font-size-small;
+  }
+}

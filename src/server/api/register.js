@@ -1,0 +1,27 @@
+import { apiAdapter } from '@server/request/api-adapter'
+
+/**
+ * 用户注册
+ * @param {Object} params - 请求参数
+ * @param {number} params.countryId - 国家ID
+ * @param {string} params.email - 邮箱
+ * @param {string} params.otp - 验证码
+ * @param {string} params.invitationCode - 邀请码(可选)
+ * @param {string} params.password - 密码
+ * @param {string} params.phone - 手机号(可选)
+ * @returns {Promise}
+ */
+export async function registerApi(params) {
+  return apiAdapter(
+    '/user/register',
+    {
+      method: 'POST',
+      data: params
+    },
+    {
+      path: 'register.js',
+      params,
+      delay: 2000
+    }
+  )
+}
