@@ -17,7 +17,9 @@
     "stash": "./scripts/git_stash.sh",
     "commit:quick": "node scripts/quick-commit.js",
     "commit:message": "node scripts/quick-commit.js",
-    "rebase": "./scripts/git_rebase.sh"
+    "rebase": "./scripts/git_rebase.sh",
+    "tag:create": "./scripts/tag_manager.sh create",
+    "tag:delete": "./scripts/tag_manager.sh delete"
   },
   "dependencies": {
     "axios": "^1.7.8",
@@ -70,7 +72,6 @@
     "vite-plugin-compression": "^0.5.1",
     "vite-plugin-pwa": "^0.20.0",
     "vite-plugin-vue-setup-extend": "^0.4.0",
-    "vite-plugin-webpackchunkname": "^1.0.3",
     "vue-router": "4",
     "workbox-window": "^7.1.0"
   },

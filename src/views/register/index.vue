@@ -29,6 +29,7 @@
           v-model="formData.verificationCode"
           :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
           class="code-input"
+          clearable
           :disabled="!formData.email || isVerifying"
         />
         <van-button
@@ -48,6 +49,7 @@
         :type="showPassword ? 'text' : 'password'"
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
         class="password-field"
+        clearable
       >
         <template #right-icon>
           <img
@@ -59,9 +61,9 @@
         </template>
       </van-field>
 
-      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" />
+      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
 
-      <van-field v-model="formData.phone" :placeholder="TEXTS.PLACEHOLDERS.PHONE" />
+      <van-field v-model="formData.phone" :placeholder="TEXTS.PLACEHOLDERS.PHONE" clearable />
 
       <div class="consent-section">
         <van-checkbox
@@ -71,7 +73,7 @@
         >
           <span class="consent-text">
             {{ TEXTS.CONSENT.TEXT }}
-            <a href="#" class="privacy-link">{{ TEXTS.LINKS.PRIVACY_POLICY }}</a>
+            <span class="privacy-link">{{ TEXTS.LINKS.PRIVACY_POLICY }}</span>
           </span>
         </van-checkbox>
       </div>
@@ -141,7 +143,6 @@ const canRegister = computed(() => {
     formData.email &&
     formData.verificationCode &&
     formData.password &&
-    formData.phone &&
     formData.consent
   )
 })
@@ -240,11 +241,8 @@ const handleRegister = async () => {
     showToast(MESSAGES.ERROR.INVALID.PASSWORD)
     return
   }
-  if (!formData.phone) {
-    showToast(MESSAGES.ERROR.REQUIRED.PHONE)
-    return
-  }
-  if (!REGEX.PHONE.test(formData.phone)) {
+  // 只在用户填写了手机号时才验证格式
+  if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
     showToast(MESSAGES.ERROR.INVALID.PHONE)
     return
   }

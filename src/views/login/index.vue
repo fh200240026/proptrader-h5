@@ -146,6 +146,7 @@ const handleLogin = async formData => {
 
       &.active {
         color: $primary-color;
+        font-family: $font-family-bold;
         font-size: 18px;
         line-height: 21px;
 
@@ -172,8 +173,8 @@ const handleLogin = async formData => {
 
       .link {
         color: $primary-color;
-        text-decoration: none;
         font-size: 14px;
+        text-decoration: none;
       }
     }
 

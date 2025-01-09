@@ -46,7 +46,7 @@
           </div>
 
           <!-- Email Support -->
-          <div class="contact-item">
+          <div class="contact-item" v-touch>
             <van-cell center @click="handleEmailSupport">
               <template #icon>
                 <div class="icon-box">
@@ -61,7 +61,7 @@
                 <span class="title">{{ TEXTS.ME.PERSONAL_CENTER.SUPPORT_EMAIL }}</span>
               </template>
               <template #right-icon>
-                <!-- <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" /> -->
+                <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" />
               </template>
             </van-cell>
           </div>
@@ -99,6 +99,7 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { TEXTS } from '@/constants/texts'
 import { Toast } from 'vant'
 import { ROUTES } from '@/constants/routes'
+import { asyncWindowOpen } from '@/utils/window-utils'
 
 const router = useRouter()
 const loading = ref(false)
@@ -110,15 +111,12 @@ const handleMyTickets = () => {
 }
 
 // 处理邮件支持点击
-const handleEmailSupport = () => {
-  navigator.clipboard
-    .writeText('support@vebson.com')
-    .then(() => {
-      Toast('Email copied to clipboard')
-    })
-    .catch(() => {
-      Toast('Failed to copy email')
-    })
+const handleEmailSupport = async () => {
+  try {
+    await asyncWindowOpen('mailto:support@vebson.com')
+  } catch (error) {
+    Toast('Failed to open email client')
+  }
 }
 
 // 处理IB项目点击

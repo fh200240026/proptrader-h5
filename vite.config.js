@@ -2,7 +2,6 @@ import { resolve } from 'path'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-// import { manualChunksPlugin } from 'vite-plugin-webpackchunkname'
 import AutoImport from 'unplugin-auto-import/vite'
 import VueSetupExtend from 'vite-plugin-vue-setup-extend'
 import compression from 'vite-plugin-compression'
@@ -36,7 +35,6 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       vue(),
       VueSetupExtend(),
-      // manualChunksPlugin(),
       compression({
         // gzip配置
         verbose: true, // 是否在控制台输出压缩结果
@@ -242,18 +240,7 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         output: {
           entryFileNames: 'assets/js/[name]-[hash].js',
-          // chunkFileNames: 'assets/js/[name]-[hash].js',
-          // 将懒加载文件名设置为目录名（而不是文件名）
-          chunkFileNames: chunkInfo => {
-            if (!chunkInfo.facadeModuleId) {
-              // 如果模块路径为空，返回默认文件名
-              return 'assets/js/[name]-[hash].js'
-            }
-            // 提取目录名（例如 views/home/index.vue -> home）
-            const pathParts = chunkInfo.facadeModuleId.split('/')
-            const dirName = pathParts[pathParts.length - 2]
-            return `assets/js/${dirName}-[name]-[hash].js` // 使用目录名作为文件名
-          },
+          chunkFileNames: 'assets/js/[name]-[hash].js',
           manualChunks: {
             vendor: ['vue', 'vue-router', 'vant'],
             lodash: ['lodash-es/debounce']

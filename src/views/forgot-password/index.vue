@@ -10,6 +10,7 @@
         <van-field
           v-model="formData.email"
           :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+          clearable
           left-icon="envelop-o"
           :error="!!emailError"
           :error-message="emailError"
@@ -23,6 +24,7 @@
             v-model="formData.verificationCode"
             :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
             class="code-input"
+            clearable
             :disabled="!formData.email || isVerifying"
             :error="!!codeError"
             :error-message="codeError"
@@ -46,6 +48,7 @@
           v-model="formData.password"
           :type="showPassword ? 'text' : 'password'"
           :placeholder="TEXTS.PLACEHOLDERS.NEW_PASSWORD"
+          clearable
           left-icon="lock"
           :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
           :error="!!passwordError"
@@ -213,9 +216,11 @@ const handleSubmit = async () => {
     height: calc(100% + 20px);
 
     .form-tip {
-      color: $text-white-0;
-      margin-bottom: 24px;
+      color: $primary-color;
+      font-size: 14px;
       text-align: center;
+      margin-bottom: 24px;
+      line-height: 16px;
     }
 
     .input-wrapper {

@@ -1,12 +1,12 @@
 <template>
   <div class="my-tickets">
     <sub-page-layout :title="TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.TITLE">
-      <div
-        class="my-tickets-content-container"
-        v-loading="myTicketsLoading && !loadingMore"
-        v-pseudo-class:before="'gradient-bg-header'"
-      >
-        <div class="tickets-list" v-no-data="noListData">
+      <div class="my-tickets-content-container" v-pseudo-class:before="'gradient-bg-header'">
+        <div
+          class="tickets-list"
+          v-loading="myTicketsLoading && !loadingMore"
+          v-no-data="noListData"
+        >
           <div
             class="ticket-item"
             v-for="ticket in ticketsList"
@@ -101,7 +101,7 @@ const router = useRouter()
 const myTicketsStore = useMyTicketsStore()
 const { loading: myTicketsLoading } = storeToRefs(myTicketsStore)
 const currentPage = ref(1)
-const pageSize = ref(3)
+const pageSize = ref(5)
 const loadingMore = ref(false)
 const addLoading = ref(false)
 

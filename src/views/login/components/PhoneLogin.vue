@@ -11,12 +11,13 @@
       <van-field
         v-model="formData.phone"
         class="phone-field"
+        clearable
         :placeholder="TEXTS.PLACEHOLDERS.PHONE"
         left-icon="phone-o"
         :error="!!phoneError"
         :error-message="phoneError"
         @focus="phoneError = ''"
-        @input="handleInput"
+        @blur="handleValidate"
       >
         <template #left-icon>
           <img :src="phoneIcon" class="field-icon" />
@@ -30,10 +31,11 @@
         :type="showPassword ? 'text' : 'password'"
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
         class="password-field"
+        clearable
         :error="!!passwordError"
         :error-message="passwordError"
         @focus="passwordError = ''"
-        @input="handleInput"
+        @blur="handleValidate"
       >
         <template #left-icon>
           <img :src="passwordIcon" class="field-icon" />
@@ -87,8 +89,8 @@ const passwordError = ref('')
 const areaColumns = ref([])
 
 const formData = reactive({
-  area: '+86',
-  areaCode: '+86',
+  area: '',
+  areaCode: '',
   phone: '',
   password: ''
 })
@@ -98,50 +100,48 @@ const countryListStore = useCountryListStore()
 const validateForm = () => {
   let isValid = true
 
-  if (!formData.phone) {
-    phoneError.value = MESSAGES.ERROR.REQUIRED.PHONE
-    isValid = false
-  } else if (!REGEX.PHONE.test(formData.phone)) {
-    phoneError.value = MESSAGES.ERROR.INVALID.PHONE
-    isValid = false
-  }
+  // if (!formData.phone) {
+  //   phoneError.value = MESSAGES.ERROR.REQUIRED.PHONE
+  //   isValid = false
+  // } else if (!REGEX.PHONE.test(formData.phone)) {
+  //   phoneError.value = MESSAGES.ERROR.INVALID.PHONE
+  //   isValid = false
+  // }
 
-  if (!formData.password) {
-    passwordError.value = MESSAGES.ERROR.REQUIRED.PASSWORD
-    isValid = false
-  } else if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-    passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
-    isValid = false
-  }
+  // if (!formData.password) {
+  //   passwordError.value = MESSAGES.ERROR.REQUIRED.PASSWORD
+  //   isValid = false
+  // } else if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+  //   passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
+  //   isValid = false
+  // }
 
   return isValid
 }
 
 const validateAndUpdateStatus = () => {
   // 验证密码长度
-  if (formData.password) {
-    if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-      passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
-    } else {
-      passwordError.value = ''
-    }
-  }
+  // if (formData.password) {
+  //   if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+  //     passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
+  //   } else {
+  //     passwordError.value = ''
+  //   }
+  // }
 
   // 验证手机号码合法性
-  if (formData.phone) {
-    if (!REGEX.PHONE.test(formData.phone)) {
-      phoneError.value = MESSAGES.ERROR.INVALID.PHONE
-    } else {
-      phoneError.value = ''
-    }
-  }
+  // if (formData.phone) {
+  //   if (!REGEX.PHONE.test(formData.phone)) {
+  //     phoneError.value = MESSAGES.ERROR.INVALID.PHONE
+  //   } else {
+  //     phoneError.value = ''
+  //   }
+  // }
 
   // 判断是否可以登录
-  const isValid =
-    formData.phone &&
-    formData.password &&
-    REGEX.PHONE.test(formData.phone) &&
-    formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
+  const isValid = formData.phone && formData.password
+  // REGEX.PHONE.test(formData.phone) &&
+  // formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
 
   emit('update:canLogin', isValid)
 }
@@ -228,10 +228,9 @@ defineExpose({
   handleLogin,
   canSubmit: () => {
     return (
-      formData.phone &&
-      formData.password &&
-      REGEX.PHONE.test(formData.phone) &&
-      formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
+      formData.phone && formData.password
+      // REGEX.PHONE.test(formData.phone) &&
+      // formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
     )
   }
 })
@@ -244,7 +243,7 @@ watch(
   { deep: true }
 )
 
-const handleInput = () => {
+const handleValidate = () => {
   validateAndUpdateStatus()
 }
 </script>

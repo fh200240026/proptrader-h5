@@ -5,10 +5,11 @@
         v-model="formData.email"
         :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
         class="email-field"
+        clearable
         :error="!!emailError"
         :error-message="emailError"
         @focus="emailError = ''"
-        @input="handleInput"
+        @blur="handleValidate"
       >
         <template #left-icon>
           <img :src="emailIcon" class="field-icon" />
@@ -22,10 +23,11 @@
         :type="showPassword ? 'text' : 'password'"
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
         class="password-field"
+        clearable
         :error="!!passwordError"
         :error-message="passwordError"
         @focus="passwordError = ''"
-        @input="handleInput"
+        @blur="handleValidate"
       >
         <template #left-icon>
           <img :src="passwordIcon" class="field-icon" />
@@ -74,50 +76,48 @@ const formData = reactive({
 const validateForm = () => {
   let isValid = true
 
-  if (!formData.email) {
-    emailError.value = MESSAGES.ERROR.REQUIRED.EMAIL
-    isValid = false
-  } else if (!REGEX.EMAIL.test(formData.email)) {
-    emailError.value = MESSAGES.ERROR.INVALID.EMAIL
-    isValid = false
-  }
+  // if (!formData.email) {
+  //   emailError.value = MESSAGES.ERROR.REQUIRED.EMAIL
+  //   isValid = false
+  // } else if (!REGEX.EMAIL.test(formData.email)) {
+  //   emailError.value = MESSAGES.ERROR.INVALID.EMAIL
+  //   isValid = false
+  // }
 
-  if (!formData.password) {
-    passwordError.value = MESSAGES.ERROR.REQUIRED.PASSWORD
-    isValid = false
-  } else if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-    passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
-    isValid = false
-  }
+  // if (!formData.password) {
+  //   passwordError.value = MESSAGES.ERROR.REQUIRED.PASSWORD
+  //   isValid = false
+  // } else if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+  //   passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
+  //   isValid = false
+  // }
 
   return isValid
 }
 
 const validateAndUpdateStatus = () => {
   // 验证密码长度
-  if (formData.password) {
-    if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-      passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
-    } else {
-      passwordError.value = ''
-    }
-  }
+  // if (formData.password) {
+  //   if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+  //     passwordError.value = MESSAGES.ERROR.INVALID.PASSWORD
+  //   } else {
+  //     passwordError.value = ''
+  //   }
+  // }
 
   // 验证邮箱格式
-  if (formData.email) {
-    if (!REGEX.EMAIL.test(formData.email)) {
-      emailError.value = MESSAGES.ERROR.INVALID.EMAIL
-    } else {
-      emailError.value = ''
-    }
-  }
+  // if (formData.email) {
+  //   if (!REGEX.EMAIL.test(formData.email)) {
+  //     emailError.value = MESSAGES.ERROR.INVALID.EMAIL
+  //   } else {
+  //     emailError.value = ''
+  //   }
+  // }
 
   // 判断是否可以登录
-  const isValid =
-    formData.email &&
-    formData.password &&
-    REGEX.EMAIL.test(formData.email) &&
-    formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
+  const isValid = formData.email && formData.password
+  // REGEX.EMAIL.test(formData.email) &&
+  // formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
 
   emit('update:canLogin', isValid)
 }
@@ -134,7 +134,7 @@ watch(
   { deep: true }
 )
 
-const handleInput = () => {
+const handleValidate = () => {
   validateAndUpdateStatus()
 }
 
@@ -187,10 +187,9 @@ defineExpose({
   handleLogin,
   canSubmit: () => {
     return (
-      formData.email &&
-      formData.password &&
-      REGEX.EMAIL.test(formData.email) &&
-      formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
+      formData.email && formData.password
+      // REGEX.EMAIL.test(formData.email) &&
+      // formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
     )
   }
 })

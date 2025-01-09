@@ -214,7 +214,7 @@ onActivated(() => {
     overflow: hidden auto;
 
     .deposit-list {
-      // min-height: calc(100% - var(--van-nav-bar-height) + 20px);
+      min-height: calc(100% - var(--van-nav-bar-height) + 20px);
       margin-bottom: 20px;
       padding: 20px 8px;
       background: $bg-dark-4;

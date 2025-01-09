@@ -52,7 +52,7 @@ const stats = [
   position: relative;
   z-index: 10;
   padding: 0 16px;
-  margin-top: -165px;
+  margin-top: -135px;
 
   .stats-container {
     display: flex;

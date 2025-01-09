@@ -187,7 +187,7 @@ const banners = computed(() => {
   z-index: 1;
   height: 655px;
   color: #fff;
-  border-radius: 0 0 44px 44px;
+  border-radius: 0 0 33px 33px;
   overflow: hidden;
 
   .banner-swipe {
@@ -234,7 +234,9 @@ const banners = computed(() => {
 
   .controls-wrapper {
     position: absolute;
-    top: 457px;
+
+    // top: 457px;
+    top: 487px;
     right: 0;
     left: 0;
     z-index: 2;

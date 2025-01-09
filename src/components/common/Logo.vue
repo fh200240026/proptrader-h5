@@ -10,8 +10,8 @@
 
 <style lang="scss" scoped>
 .logo {
+  margin: 20px 0 38px;
   text-align: center;
-  margin-bottom: 60px;
 
   img {
     width: 154px;

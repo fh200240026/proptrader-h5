@@ -38,7 +38,7 @@ service.interceptors.request.use(
     // 如果token不存在且当前路由不在白名单中，跳转到登录页
     if (!token && !whiteList.includes(currentRoute)) {
       router.replace({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error('Authentication expired. Please sign in again to continue.'))
+      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.FAILED))
     }
 
     if (token) {
@@ -67,7 +67,7 @@ service.interceptors.response.use(
       // 假设这些是token相关的错误码
       Cookies.remove('VEBSON_TOKEN')
       router.push({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error(res.msg || 'Authentication expired'))
+      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.EXPIRED))
     }
 
     // 修改判断条件：使用返回数据中的code判断是否成功
@@ -93,7 +93,7 @@ service.interceptors.response.use(
     if (error.response?.status === 401) {
       Cookies.remove('VEBSON_TOKEN')
       router.push({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error('Session expired, please login again'))
+      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.UNAUTHORIZED))
     }
 
     // 统一错误消息格式

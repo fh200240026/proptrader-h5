@@ -1,0 +1,54 @@
+name: Release
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 配置 Gitee Go
+      - name: Setup Gitee Go
+        uses: gitee-actions/setup-gitee-go@v1
+
+      # 安装依赖
+      - name: Install Dependencies
+        run: |
+          npm install
+
+      # 构建项目
+      - name: Build Project
+        run: |
+          npm run build
+
+      # 打包 dist 目录
+      - name: Package dist
+        run: |
+          cd dist
+          zip -r ../dist.zip .
+          cd ..
+
+      # 创建 Gitee Release
+      - name: Create Gitee Release
+        uses: gitee-actions/create-release@v1
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |
+            Release ${{ github.ref }}
+          draft: false
+          prerelease: false
+          files: |
+            dist.zip
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}

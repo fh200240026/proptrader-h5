@@ -1,0 +1,42 @@
+image: node:20
+
+variables:
+  # 如果你使用私有依赖，需要配置 npm token
+  # NPM_TOKEN: ${NPM_TOKEN}
+
+cache:
+  paths:
+    - node_modules/
+
+stages:
+  - build
+  - release
+
+build:
+  stage: build
+  only:
+    - tags
+  script:
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+release:
+  stage: release
+  only:
+    - tags
+  script:
+    - cd dist
+    - zip -r ../dist.zip .
+    - cd ..
+    # 使用 Gitee API 创建 release
+    - >
+      curl --header "PRIVATE-TOKEN: ${GITEE_TOKEN}"  --data-urlencode "access_token=${GITEE_TOKEN}"
+      --data-urlencode "tag_name=${CI_COMMIT_TAG}"  --data-urlencode "name=Release ${CI_COMMIT_TAG}"
+       --data-urlencode "description=Release ${CI_COMMIT_TAG}"  --form "file=@dist.zip"
+      "https://gitee.com/api/v5/repos/${CI_PROJECT_PATH}/releases"
+  dependencies:
+    - build

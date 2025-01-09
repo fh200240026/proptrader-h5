@@ -317,10 +317,14 @@ const hasTrades = computed(() => props.trades && props.trades.length > 0)
 
     .sort-select {
       :deep(.van-field) {
-        padding: 5px 12px;
+        height: 40px;
         background: transparent;
         border: 1px solid rgb(255 255 255 / 65%);
         border-radius: 15px;
+
+        .van-field__value {
+          line-height: 1;
+        }
 
         .van-field__control {
           color: $text-white-0;

@@ -1,5 +1,5 @@
 #!/bin/bash
-
+# sudo chmod +x ./scripts/commit_no_verify.sh
 # 获取提交信息，如果没有提供则使用默认信息
 commit_message=${1:-"quick commit"}
 

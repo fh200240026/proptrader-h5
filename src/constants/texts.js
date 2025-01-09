@@ -388,9 +388,15 @@ export const TEXTS = {
     FETCH_DOWNLOAD_LINKS: 'Failed to fetch download links',
     OPEN_DOWNLOAD_LINK: 'Failed to open download link',
     DOWNLOAD_LINK_NOT_AVAILABLE: 'Download link not available',
+    // 认证相关错误
+    AUTH: {
+      FAILED: 'Authentication failed, please login again',
+      EXPIRED: 'Authentication expired, please login again',
+      UNAUTHORIZED: 'Unauthorized access, please login with appropriate credentials'
+    },
     // 登录相关错误
     LOGIN: {
-      FAILED: 'Login failed',
+      FAILED: 'Login failed, please try again',
       INVALID_CREDENTIALS: 'Invalid email/phone or password',
       COMMON: 'An error occurred during login'
     },

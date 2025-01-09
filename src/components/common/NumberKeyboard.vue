@@ -13,8 +13,6 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from 'vue'
-
 const props = defineProps({
   show: {
     type: Boolean,
@@ -107,7 +105,8 @@ const onBlur = () => {
 
 <style lang="scss" scoped>
 .van-number-keyboard {
-  padding: 0;
+  padding-bottom: calc(env(safe-area-inset-bottom));
+  padding-bottom: calc(constant(safe-area-inset-bottom));
 }
 
 :deep(.van-key) {

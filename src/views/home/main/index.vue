@@ -46,10 +46,8 @@ import {
   ref,
   onMounted,
   defineAsyncComponent,
-  defineOptions,
   nextTick,
-  watch,
-  defineExpose
+  watch
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'

@@ -1,7 +1,7 @@
 <template>
   <teleport to="body">
     <base-dialog :model-value="modelValue" @update:modelValue="$emit('update:modelValue', $event)">
-      <div class="logout-dialog-content" :class="{ 'fade-out': isLogoutSuccess }">
+      <div class="logout-dialog-content">
         <div class="title">{{ TEXTS.ME.LOGOUT_DIALOG.TITLE }}</div>
         <div class="message">{{ TEXTS.ME.LOGOUT_DIALOG.MESSAGE }}</div>
         <div class="buttons">
@@ -78,10 +78,6 @@ const handleConfirm = async () => {
   background-size: 100% 100%;
   opacity: 1;
   transition: opacity 0.3s ease-out;
-
-  &.fade-out {
-    opacity: 0;
-  }
 
   .title {
     color: $text-black-3;

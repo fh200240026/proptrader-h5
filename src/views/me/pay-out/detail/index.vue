@@ -67,7 +67,7 @@ const { loading: withdrawLogLoading } = storeToRefs(withdrawLogStore)
 
 // 分页参数
 const currentPage = ref(1)
-const pageSize = ref(3)
+const pageSize = ref(5)
 const loadingMore = ref(false)
 
 // 本地维护列表数据和分页信息
