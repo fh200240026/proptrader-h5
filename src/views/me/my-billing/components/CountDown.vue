@@ -12,6 +12,8 @@ const props = defineProps({
   }
 })
 
+const emit = defineEmits(['timeUp'])
+
 const remainingSeconds = ref(
   typeof props.seconds === 'string' ? Number(props.seconds) : props.seconds
 )
@@ -38,6 +40,7 @@ const startTimer = () => {
       remainingSeconds.value--
     } else {
       clearInterval(timer)
+      emit('timeUp')
     }
   }, 1000)
 }

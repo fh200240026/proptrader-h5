@@ -15,8 +15,10 @@
         <div class="header-line" />
         <div class="content-card">
           <div class="content-wrapper" v-pseudo-class:before="'gradient-border-1'">
-            <h2 class="title">{{ faqData?.question }}</h2>
-            <div class="content" v-html="faqData?.content"></div>
+            <div class="caontent-scroll-container">
+              <h2 class="title">{{ faqData?.question }}</h2>
+              <div class="content" v-html="faqData?.content"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -145,15 +147,26 @@ onMounted(() => {
     padding: 25px 10px;
     background: $bg-dark-4;
     border-radius: 20px;
-    overflow: hidden auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: none;
 
     .content-wrapper {
+      position: relative;
+      height: 100%;
       margin: 10px 0 0;
+      padding: 0 4px 16px;
+    }
+
+    .caontent-scroll-container {
+      position: absolute;
+      inset: 0;
+      padding: 10px 4px 16px;
+      border-radius: 24px;
+      overflow: hidden auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
     }
 
     .title {
+      margin: 0 -4px;
       padding: 10px 20px;
       color: $text-white-0;
       font-family: $font-family-bold;
@@ -166,7 +179,7 @@ onMounted(() => {
       background: rgb(255 255 255 / 5%);
       color: $text-white-0;
       font-size: 14px;
-      border-radius: 24px;
+      border-radius: 13px;
       line-height: 20px;
       white-space: pre-wrap;
 

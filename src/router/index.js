@@ -46,7 +46,7 @@ import WithdrawFunds from '@/views/me/withdraw-funds/index.vue'
 import AddWithdrawFunds from '@/views/me/withdraw-funds/add-withdraw-funds/index.vue'
 
 // 原始的多层级路由配置
-const nestedRoutes = [
+export const nestedRoutes = [
   {
     path: '/',
     redirect: to => {
@@ -75,7 +75,8 @@ const nestedRoutes = [
     component: Home,
     redirect: '/home/main',
     meta: {
-      keepAlive: true
+      keepAlive: true,
+      themeColor: '#03242a'
     },
     children: [
       {
@@ -84,6 +85,7 @@ const nestedRoutes = [
         component: HomeMain,
         meta: {
           keepAlive: true
+          // themeColor: '#0c0c0c'
         }
       },
       {
@@ -116,7 +118,8 @@ const nestedRoutes = [
     component: Account,
     redirect: '/account/main',
     meta: {
-      keepAlive: false
+      keepAlive: false,
+      themeColor: '#03242a'
     },
     children: [
       {
@@ -159,7 +162,8 @@ const nestedRoutes = [
     component: FAQ,
     redirect: '/faq/faq-main',
     meta: {
-      keepAlive: true
+      keepAlive: true,
+      themeColor: '#03242a'
     },
     children: [
       {
@@ -183,7 +187,8 @@ const nestedRoutes = [
     component: Me,
     redirect: '/me/main',
     meta: {
-      keepAlive: true
+      keepAlive: true,
+      themeColor: '#03242a'
     },
     children: [
       {
@@ -191,7 +196,8 @@ const nestedRoutes = [
         name: ROUTES.ME_MAIN,
         component: MeMain,
         meta: {
-          keepAlive: true
+          keepAlive: true,
+          themeColor: '#111111'
         }
       },
       {

@@ -65,8 +65,8 @@
                 :data-option="amount"
               >
                 <div class="option-value">{{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</div>
-                <div class="option-detail">
-                  {{ TEXTS.ADD_CHALLENGE.BUY_ONE_GET_ONE_FREE }}
+                <div class="option-detail" v-if="getOptionPromotions(amount)">
+                  {{ getOptionPromotions(amount) }}
                 </div>
               </div>
             </div>
@@ -109,7 +109,7 @@
                 <div class="option-detail">{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL }}</div>
               </div>
             </div>
-            <div class="info-text">
+            <div v-if="formData.accountType === 'pro'" class="info-text">
               <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
               {{ TEXTS.ADD_CHALLENGE.PRO_INFO }}
             </div>
@@ -129,8 +129,8 @@
                   >
                   <span class="current-price">${{ currentPrice }}</span>
                 </div>
-                <div class="promotion-text">
-                  {{ TEXTS.ADD_CHALLENGE.BUY_ONE_GET_ONE_FREE }}
+                <div class="promotion-text" v-if="currentPromotions">
+                  {{ currentPromotions }}
                 </div>
               </div>
             </div>
@@ -375,6 +375,18 @@ const handleBalanceChange = value => {
 const handleAccountTypeChange = value => {
   formData.accountType = value
 }
+
+// 获取指定余额选项的促销文案
+const getOptionPromotions = amount => {
+  const option = accountPriceStore.accountPriceData.options.find(opt => opt.value === amount)
+  return option?.promotions || null
+}
+
+// 获取当前选中余额的促销文案
+const currentPromotions = computed(() => {
+  if (!formData.balance) return null
+  return getOptionPromotions(formData.balance)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -486,6 +498,7 @@ const handleAccountTypeChange = value => {
       .option {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
         flex: 1;
         height: 52px;
@@ -636,6 +649,7 @@ const handleAccountTypeChange = value => {
       .terms-content {
         position: relative;
         height: 100%;
+        padding: 10px 0 0;
 
         .terms-text {
           height: 100%;

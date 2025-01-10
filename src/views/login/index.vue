@@ -129,6 +129,10 @@ const handleLogin = async formData => {
   padding: 74px 16px 40px;
   background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
   color: $text-white-0;
+  padding-bottom: constant(safe-area-inset-bottom);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+  overflow: hidden auto;
 
   .tab-container {
     display: flex;

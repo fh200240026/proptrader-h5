@@ -104,7 +104,7 @@ export const TEXTS = {
   },
   // Challenge Rules 相关文本
   CHALLENGE_RULES: {
-    TITLE: 'Challenge rules',
+    TITLE: 'How it works',
     HEADER: {
       TITLE: 'How the Vebson Prop Trader Challeng Works',
       DESCRIPTION:

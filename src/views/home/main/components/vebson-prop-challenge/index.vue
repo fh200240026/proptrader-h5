@@ -4,7 +4,7 @@
       <h2>{{ TEXTS.ACCOUNT.TITLE }}</h2>
       <div class="subtitle">{{ TEXTS.ACCOUNT.TRADING_CONDITIONS }}</div>
     </div>
-    <div class="vebson-prop-challenge">
+    <div class="vebson-prop-challenge" v-pseudo-class:before="'gradient-bg-header'">
       <div class="account-header">
         <h2>{{ TEXTS.ACCOUNT.ACCOUNT_BALANCE }}</h2>
       </div>
@@ -100,8 +100,11 @@ onActivated(() => {
     width: 335px;
     margin: 0 25px 25px;
     padding: 20px 10px 25px;
-    background: url('@images/pic_bg_account balance.png') 100% no-repeat;
-    background-size: 100% 100%;
+    background: $bg-dark-4;
+    border-radius: 30px;
+
+    // background: url('@images/pic_bg_account balance.png') 100% no-repeat;
+    // background-size: 100% 100%;
   }
 
   .account-header {

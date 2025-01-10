@@ -1,9 +1,9 @@
 <template>
   <div class="forgot-password-page">
     <BackButton />
-    <Logo />
 
     <div class="form-container">
+      <Logo />
       <p class="form-tip">{{ TEXTS.TIPS.FORGOT_PASSWORD }}</p>
 
       <div class="input-wrapper">
@@ -48,6 +48,7 @@
           v-model="formData.password"
           :type="showPassword ? 'text' : 'password'"
           :placeholder="TEXTS.PLACEHOLDERS.NEW_PASSWORD"
+          class="password-field"
           clearable
           left-icon="lock"
           :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
@@ -55,6 +56,7 @@
           :error-message="passwordError"
           @click-right-icon="showPassword = !showPassword"
           @focus="passwordError = ''"
+          autocomplete="new-password"
         />
       </div>
 
@@ -204,16 +206,15 @@ const handleSubmit = async () => {
   padding: 74px 16px 0;
   background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
   color: $text-white-0;
-  overflow: hidden auto;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
 
   .form-container {
+    height: calc(100% + 20px);
     margin-top: -20px;
     overflow: hidden auto;
-    height: calc(100% + 20px);
 
     .form-tip {
       color: $primary-color;

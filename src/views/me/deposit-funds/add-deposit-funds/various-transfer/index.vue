@@ -329,7 +329,7 @@ onUnmounted(() => {
       margin-bottom: 20px;
       background: rgb(255 255 255 / 10%);
       color: $text-white-0;
-      border-radius: 13px;
+      border-radius: 24px;
       text-align: left;
 
       .notice-title {

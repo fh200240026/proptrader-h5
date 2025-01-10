@@ -408,10 +408,6 @@ onMounted(() => {
         line-height: 44px;
         white-space: nowrap;
         min-width: 90px;
-
-        &:active {
-          opacity: 0.8;
-        }
       }
     }
   }
@@ -508,40 +504,40 @@ onMounted(() => {
     // }
   }
 
-  :deep(.van-popup) {
-    background-color: #1c1c1e;
+  // :deep(.van-popup) {
+  //   background-color: #1c1c1e;
 
-    .van-picker {
-      background-color: #1c1c1e;
-      color: #fff;
+  //   .van-picker {
+  //     background-color: #1c1c1e;
+  //     color: #fff;
 
-      .van-picker__toolbar {
-        background-color: #1c1c1e;
-        border-bottom: 1px solid rgb(255 255 255 / 10%);
+  //     .van-picker__toolbar {
+  //       background-color: #1c1c1e;
+  //       border-bottom: 1px solid rgb(255 255 255 / 10%);
 
-        .van-picker__title {
-          color: #fff;
-        }
+  //       .van-picker__title {
+  //         color: #fff;
+  //       }
 
-        .van-picker__cancel,
-        .van-picker__confirm {
-          color: $primary-color;
-          font-family: AppleSDGothicNeo-SemiBold;
-        }
-      }
+  //       .van-picker__cancel,
+  //       .van-picker__confirm {
+  //         color: $primary-color;
+  //         font-family: AppleSDGothicNeo-SemiBold;
+  //       }
+  //     }
 
-      .van-picker__columns {
-        .van-picker-column__item {
-          color: #fff;
+  //     .van-picker__columns {
+  //       .van-picker-column__item {
+  //         color: #fff;
 
-          &--selected {
-            color: $primary-color;
-            font-family: AppleSDGothicNeo-SemiBold;
-          }
-        }
-      }
-    }
-  }
+  //         &--selected {
+  //           color: $primary-color;
+  //           font-family: AppleSDGothicNeo-SemiBold;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 
   .password-field {
     :deep(.van-field__right-icon) {

@@ -35,7 +35,11 @@
                 <span class="value">{{ bill.proformaNo }}</span>
               </div>
               <div class="status-wrapper">
-                <count-down :seconds="bill.remainingSeconds" />
+                <count-down
+                  v-if="bill.payState === PAY_STATE.WAITING"
+                  :seconds="bill.remainingSeconds"
+                  @time-up="handleTimeUp(index)"
+                />
                 <div class="status" :class="bill.payStateStr?.toLowerCase()">
                   {{ bill.payStateStr }}
                 </div>
@@ -62,7 +66,12 @@
             <div class="date-info">
               <span class="label">{{ TEXTS.MY_BILLING.LABELS.DATES }}</span>
               <span class="value">{{ bill.date }}</span>
-              <van-button class="pay-btn" type="primary" @click="handlePay(bill)">
+              <van-button
+                v-if="bill.payState === PAY_STATE.WAITING && !timeUpList[index]"
+                class="pay-btn"
+                type="primary"
+                @click="handlePay(bill)"
+              >
                 {{ TEXTS.MY_BILLING.BUTTONS.PAY }}
               </van-button>
             </div>
@@ -129,6 +138,14 @@ const hasMore = computed(() => {
   return bills.value.length < dataCount.value
 })
 
+// 添加倒计时结束标记数组
+const timeUpList = ref([])
+
+// 处理倒计时结束
+const handleTimeUp = index => {
+  timeUpList.value[index] = true
+}
+
 // 获取账单列表
 const fetchBills = async (isLoadMore = false) => {
   try {
@@ -147,8 +164,12 @@ const fetchBills = async (isLoadMore = false) => {
     // 处理数据合并
     if (isLoadMore) {
       bills.value = [...bills.value, ...result.data]
+      // 扩展 timeUpList 数组
+      timeUpList.value = timeUpList.value.concat(new Array(result.data.length).fill(false))
     } else {
       bills.value = result.data
+      // 重置 timeUpList 数组
+      timeUpList.value = new Array(result.data.length).fill(false)
     }
   } finally {
     if (isLoadMore) {

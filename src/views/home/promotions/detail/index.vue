@@ -155,6 +155,7 @@ onMounted(() => {
         height: calc(100% - 90px);
         padding: 16px;
         background: $bg-dark-3;
+        border-radius: 0 0 30px 30px;
         color: $text-white-0;
         font-size: 14px;
         text-align: left;

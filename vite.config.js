@@ -59,65 +59,71 @@ export default defineConfig(({ command, mode }) => {
           name: 'Vebson Prop Trader',
           short_name: 'Prop Trader',
           description: 'Vebson Prop Trader - Your Trading Partner',
-          theme_color: '#123137',
-          background_color: '#123137',
+          theme_color: '#000000',
+          background_color: '#ffffff',
           display: 'standalone',
           orientation: 'portrait',
           start_url: '/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
               sizes: '48x48',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
               sizes: '72x72',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
               sizes: '96x96',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
               sizes: '128x128',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
               sizes: '144x144',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-192x192.png',
+              src: '/logo.png',
+              sizes: '180x180',
+              type: 'image/png',
+              purpose: 'any'
+            },
+            {
+              src: '/logo.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/logo.png',
               sizes: '384x384',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/logo.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/maskable-icon-512x512.png',
-              sizes: '512x512',
+              src: '/logo.png',
+              sizes: '1024x1024',
               type: 'image/png',
-              purpose: 'maskable'
+              purpose: 'any'
             }
           ]
         },

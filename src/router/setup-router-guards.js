@@ -4,6 +4,7 @@ import { setupLoadingGuard } from './helpers/loading-guard'
 import { setupOfflineGuard } from './helpers/offline-guard'
 import { setupAuthGuard } from './helpers/auth-guard'
 import { setupErrorHandler } from './helpers/error-handler'
+import { setupThemeColorGuard } from './helpers/update-theme-color'
 
 /**
  * 设置所有路由守卫
@@ -24,6 +25,9 @@ export function setupRouterGuards(router) {
 
   // 设置keep-alive控制守卫
   setupKeepAliveControlGuard(router)
+
+  // 设置theme-color守卫
+  setupThemeColorGuard(router)
 
   // 设置错误处理器 (最后执行)
   setupErrorHandler(router)

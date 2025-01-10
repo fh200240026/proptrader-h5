@@ -14,8 +14,8 @@
       :data-option="option.value"
     >
       <div class="option-value">{{ option.value }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</div>
-      <div v-if="index === 0" class="option-detail">
-        {{ TEXTS.ADD_CHALLENGE.BUY_ONE_GET_ONE_FREE }}
+      <div v-if="option.promotions" class="option-detail">
+        {{ option.promotions }}
       </div>
     </div>
   </div>
@@ -52,6 +52,7 @@ const handleChange = value => {
   .option {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     flex: 1;
     height: 52px;

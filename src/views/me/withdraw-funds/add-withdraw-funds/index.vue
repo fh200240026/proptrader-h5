@@ -54,9 +54,9 @@
             <div class="real-amount" v-loading="actualAmountLoading">
               {{ TEXTS.ADD_WITHDRAW_FUNDS.REAL_AMOUNT }}
               <span class="value" v-if="actualAmount"
-                >{{ actualAmount }} {{ TEXTS.ADD_WITHDRAW_FUNDS.REAL_AMOUNT_SUFFIX }}</span
+                >{{ actualAmount }} {{ selectedAccount?.currencyStr }}</span
               >
-              <span class="value" v-else>—{{ TEXTS.ADD_WITHDRAW_FUNDS.REAL_AMOUNT_SUFFIX }}</span>
+              <span class="value" v-else>--{{ selectedAccount?.currencyStr }}</span>
             </div>
           </div>
         </div>

@@ -28,6 +28,7 @@
         :error-message="passwordError"
         @focus="passwordError = ''"
         @blur="handleValidate"
+        autocomplete="current-password"
       >
         <template #left-icon>
           <img :src="passwordIcon" class="field-icon" />

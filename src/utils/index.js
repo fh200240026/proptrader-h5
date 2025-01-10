@@ -16,7 +16,7 @@ const _formatMoney = value => {
  * @returns {string} 格式化后的百分比字符串
  */
 const _formatPercent = value => {
-  return `%${value}`
+  return `${value}%`
 }
 
 /**

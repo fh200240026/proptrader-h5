@@ -36,7 +36,7 @@
     </div>
 
     <!-- Free Trial 卡片 -->
-    <div class="intro-card trial">
+    <div class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
       <div class="header">
         <h3>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.TITLE }}</h3>
         <p>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION }}</p>
@@ -164,19 +164,19 @@ const handleTryFree = async () => {
 
       // border: 1px solid rgb(255 255 255 / 10%);
 
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        border-radius: 30px;
-        content: '';
-        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-      }
+      // &::before {
+      //   position: absolute;
+      //   inset: 0;
+      //   padding: 1px;
+      //   border-radius: 30px;
+      //   content: '';
+      //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+      //   mask:
+      //     linear-gradient(#fff 0 0) content-box,
+      //     linear-gradient(#fff 0 0);
+      //   mask-composite: xor;
+      //   mask-composite: exclude;
+      // }
 
       .header {
         width: 327px;

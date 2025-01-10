@@ -1,5 +1,5 @@
 <template>
-  <div class="coupon-list">
+  <div class="coupon-list" v-pseudo-class:before="'gradient-bg-header'">
     <h3 class="title">{{ TEXTS.COUPONS.TITLE }}</h3>
 
     <div class="coupon-container">
@@ -170,9 +170,11 @@ onDeactivated(() => {
   align-items: center;
   margin: 25px;
   padding: 20px 10px;
-  background: url('@images/pic_bg_my coupons@2x.png') 100% no-repeat;
   border-radius: 30px;
-  background-size: 100% 100%;
+
+  // background: url('@images/pic_bg_my coupons@2x.png') 100% no-repeat;
+  // background-size: 100% 100%;
+  background: $bg-dark-4;
 
   .title {
     width: 100%;

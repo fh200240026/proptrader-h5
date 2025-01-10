@@ -65,6 +65,7 @@ service.interceptors.response.use(
     // 如果返回的状态码表示token无效或过期，也跳转到登录页
     if (res.code === '0003' || res.code === '0004' || res.code === '1001') {
       // 假设这些是token相关的错误码
+      showToast(TEXTS.ERRORS.AUTH.EXPIRED)
       Cookies.remove('VEBSON_TOKEN')
       router.push({ name: ROUTES.LOGIN })
       return Promise.reject(new Error(TEXTS.ERRORS.AUTH.EXPIRED))
@@ -86,11 +87,13 @@ service.interceptors.response.use(
     // 设置网络错误状态
     if (error.message.includes('Network Error') || !navigator.onLine) {
       setNetworkError(true)
+      showToast(TEXTS.NETWORK.MESSAGE.REQUEST_FAILED)
       return Promise.reject(new Error(TEXTS.NETWORK.MESSAGE.REQUEST_FAILED))
     }
 
     // 如果是401错误，也跳转到登录页
     if (error.response?.status === 401) {
+      showToast(TEXTS.ERRORS.AUTH.UNAUTHORIZED)
       Cookies.remove('VEBSON_TOKEN')
       router.push({ name: ROUTES.LOGIN })
       return Promise.reject(new Error(TEXTS.ERRORS.AUTH.UNAUTHORIZED))

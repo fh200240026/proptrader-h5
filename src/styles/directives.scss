@@ -182,7 +182,7 @@ div[data-v-loading] {
     &::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: 0.8px;
       padding: 0.8px;
       background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
       mask:
@@ -199,7 +199,7 @@ div[data-v-loading] {
     &::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: 1px;
       padding: 1px;
       background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
       mask:
@@ -216,7 +216,7 @@ div[data-v-loading] {
     &::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: 1px;
       padding: 1px;
       background: linear-gradient(137deg, #e5eadd 0%, #e1f9bc 37%, #daf3b4 58%, #aaa9a3 100%);
       mask:

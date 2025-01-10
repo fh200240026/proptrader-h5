@@ -164,7 +164,7 @@ const mockBanners = [
 
 const defaultBanners = [
   {
-    bgImage: new URL('@/assets/images/pic_banner_bg.png', import.meta.url).href
+    bgImage: new URL('@/assets/images/pic_banner_bg_short.png', import.meta.url).href
   }
 ]
 
@@ -185,7 +185,9 @@ const banners = computed(() => {
 .challenge-header {
   position: relative;
   z-index: 1;
-  height: 655px;
+
+  // height: 655px;
+  height: 420px;
   color: #fff;
   border-radius: 0 0 33px 33px;
   overflow: hidden;
@@ -213,7 +215,7 @@ const banners = computed(() => {
     &::after {
       position: absolute;
       z-index: -1;
-      background: url('@/assets/images/pic_banner_bg.png') 100% no-repeat;
+      background: url('@/assets/images/pic_banner_bg_short.png') 100% no-repeat;
       background-size: 100% 100%;
 
       // background: linear-gradient(180deg, rgb(0 0 0 / 30%) 50%, rgb(3 36 42 / 100%) 100%);
@@ -236,7 +238,8 @@ const banners = computed(() => {
     position: absolute;
 
     // top: 457px;
-    top: 487px;
+    // top: 487px;
+    top: 350px;
     right: 0;
     left: 0;
     z-index: 2;

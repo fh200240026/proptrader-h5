@@ -3,16 +3,14 @@
     <div class="stats-container">
       <div class="stats-grid">
         <div v-for="(stat, index) in stats" :key="index" class="stat-item">
-          <template v-if="stat.highlight">
-            <div class="label">{{ stat.label }}</div>
-            <div class="value highlight">{{ stat.value }}</div>
-            <div class="desc highlight-desc" v-if="stat.desc">{{ stat.desc }}</div>
-          </template>
-          <template v-else>
+          <div class="label">{{ stat.label }}</div>
+          <div class="value">{{ stat.value }}</div>
+          <div class="desc">{{ stat.desc }}</div>
+          <!-- <template v-else>
             <div class="label">{{ stat.label }}</div>
             <div class="value">{{ stat.value }}</div>
             <div class="desc" v-if="stat.desc">{{ stat.desc }}</div>
-          </template>
+          </template> -->
         </div>
       </div>
     </div>
@@ -24,25 +22,22 @@ const stats = [
   {
     label: 'Achievable',
     value: '5-10%',
-    desc: 'Profit Targets',
-    highlight: true
+    desc: 'Profit Targets'
   },
   {
     label: 'Bi-weekly',
-    value: 'Payout Circle',
-    highlight: false
+    value: '',
+    desc: 'Payout Circle'
   },
   {
     label: 'Up to',
     value: '$200,000',
-    desc: 'Simulated Funds',
-    highlight: true
+    desc: 'Simulated Funds'
   },
   {
     label: 'Start from only',
     value: '$48',
-    desc: 'Refundable Upon First Payout',
-    highlight: true
+    desc: 'Refundable Upon First Payout'
   }
 ]
 </script>
@@ -52,7 +47,9 @@ const stats = [
   position: relative;
   z-index: 10;
   padding: 0 16px;
-  margin-top: -135px;
+
+  // margin-top: -135px;
+  margin-top: -38px;
 
   .stats-container {
     display: flex;
@@ -92,33 +89,24 @@ const stats = [
       .label {
         color: $text-black-1;
         font-family: $font-family-bold;
-        font-size: 14px;
-        line-height: 18px;
+        font-size: 16px;
+        line-height: 20px;
         margin-bottom: 4px;
       }
 
       .value {
-        color: #0a7f96;
+        color: $primary-color;
         font-family: $font-family-bold;
-        font-size: 12px;
-        line-height: 16px;
-
-        &.highlight {
-          color: $primary-color;
-          font-size: 16px;
-        }
+        font-size: 16px;
+        line-height: 18px;
       }
 
       .desc {
         color: #0a7f96;
-        font-size: 11px;
+        font-size: 12px;
         margin-top: 4px;
-        line-height: 14px;
+        line-height: 15px;
         font-style: normal;
-
-        &.highlight-desc {
-          color: #06f;
-        }
       }
     }
   }

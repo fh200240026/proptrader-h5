@@ -19,7 +19,8 @@
     "commit:message": "node scripts/quick-commit.js",
     "rebase": "./scripts/git_rebase.sh",
     "tag:create": "./scripts/tag_manager.sh create",
-    "tag:delete": "./scripts/tag_manager.sh delete"
+    "tag:delete": "./scripts/tag_manager.sh delete",
+    "build:archive": "./scripts/build_archive.sh"
   },
   "dependencies": {
     "axios": "^1.7.8",

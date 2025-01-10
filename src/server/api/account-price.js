@@ -33,7 +33,8 @@ const transformApiData = (data = []) => {
       key: item.balance.toString(),
       price: item.price,
       discountRate: item.discountRate,
-      originalPrice: item.originalPrice
+      originalPrice: item.originalPrice,
+      promotions: item.promotions || null
     }))
 
     const conditionsMap = data.reduce((acc, item) => {
