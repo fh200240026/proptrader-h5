@@ -14,6 +14,7 @@
                 :error="!!firstNameError"
                 :error-message="firstNameError"
                 @focus="firstNameError = ''"
+                :readonly="!showSaveButton"
               >
                 <template #label>
                   <span class="required">*</span>
@@ -29,6 +30,7 @@
                 :error="!!lastNameError"
                 :error-message="lastNameError"
                 @focus="lastNameError = ''"
+                :readonly="!showSaveButton"
               >
                 <template #label>
                   <span class="required">*</span>
@@ -46,14 +48,14 @@
                 :placeholder="TEXTS.ME.INFORMATION.GENDER"
                 :error="!!genderError"
                 :error-message="genderError"
-                @click="showGenderPicker = true"
+                @click="showSaveButton && (showGenderPicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.GENDER }}
                 </template>
                 <template #right-icon>
-                  <van-icon name="arrow-down" color="#fff" size="14" />
+                  <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
                 </template>
               </van-field>
             </div>
@@ -67,14 +69,14 @@
                 :placeholder="TEXTS.ME.INFORMATION.BIRTH_DAY"
                 :error="!!birthDayError"
                 :error-message="birthDayError"
-                @click="showDatePicker = true"
+                @click="showSaveButton && (showDatePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.BIRTH_DAY }}
                 </template>
                 <template #right-icon>
-                  <van-icon name="arrow-down" color="#fff" size="14" />
+                  <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
                 </template>
               </van-field>
             </div>
@@ -88,14 +90,14 @@
                 :placeholder="TEXTS.ME.INFORMATION.NATIONALITY"
                 :error="!!nationalityError"
                 :error-message="nationalityError"
-                @click="showNationalityPicker = true"
+                @click="showSaveButton && (showNationalityPicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.NATIONALITY }}
                 </template>
                 <template #right-icon>
-                  <van-icon name="arrow-down" color="#fff" size="14" />
+                  <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
                 </template>
               </van-field>
             </div>
@@ -109,14 +111,14 @@
                 :placeholder="TEXTS.ME.INFORMATION.AREA_CODE"
                 :error="!!areaCodeError"
                 :error-message="areaCodeError"
-                @click="showAreaCodePicker = true"
+                @click="showSaveButton && (showAreaCodePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.AREA_CODE }}
                 </template>
                 <template #right-icon>
-                  <van-icon name="arrow-down" color="#fff" size="14" />
+                  <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
                 </template>
               </van-field>
             </div>
@@ -129,6 +131,7 @@
                 :error="!!phoneNumberError"
                 :error-message="phoneNumberError"
                 @focus="phoneNumberError = ''"
+                :readonly="!showSaveButton"
               >
                 <template #label>
                   <span class="required">*</span>
@@ -152,14 +155,14 @@
                 :placeholder="TEXTS.ME.INFORMATION.CARD_TYPE"
                 :error="!!cardTypeError"
                 :error-message="cardTypeError"
-                @click="showCardTypePicker = true"
+                @click="showSaveButton && (showCardTypePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.CARD_TYPE }}
                 </template>
                 <template #right-icon>
-                  <van-icon name="arrow-down" color="#fff" size="14" />
+                  <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
                 </template>
               </van-field>
             </div>
@@ -172,6 +175,7 @@
                 :error="!!idNumberError"
                 :error-message="idNumberError"
                 @focus="idNumberError = ''"
+                :readonly="!showSaveButton"
               >
                 <template #label>
                   <span class="required">*</span>
@@ -188,7 +192,10 @@
                 <div
                   class="upload-area"
                   :class="{ error: frontImageError }"
-                  v-upload="handleFrontImageUploaded"
+                  v-upload="{
+                    disabled: !showSaveButton,
+                    callback: handleFrontImageUploaded
+                  }"
                 >
                   <div class="content-wrapper">
                     <img v-if="formData.frontImage" :src="formData.frontImage" alt="front" />
@@ -204,7 +211,10 @@
                 <div
                   class="upload-area"
                   :class="{ error: reverseImageError }"
-                  v-upload="handleReverseImageUploaded"
+                  v-upload="{
+                    disabled: !showSaveButton,
+                    callback: handleReverseImageUploaded
+                  }"
                 >
                   <div class="content-wrapper">
                     <img v-if="formData.reverseImage" :src="formData.reverseImage" alt="reverse" />

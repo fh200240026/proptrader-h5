@@ -222,9 +222,9 @@ const formData = reactive({
 // 计算余额选项
 const balanceAmounts = computed(() => {
   const amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
-  // 如果有余额项且当前未选择，则选中第一项
+  // 如果有余额项且当前未选择，则选中默认项
   if (amounts.length > 0 && !formData.balance) {
-    formData.balance = amounts[0]
+    formData.balance = accountPriceStore.getDefaultBalance
   }
   return amounts
 })

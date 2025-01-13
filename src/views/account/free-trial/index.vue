@@ -70,9 +70,9 @@
                 :data-option="amount"
               >
                 <div class="option-value">{{ amount }} {{ TEXTS.FREE_TRIAL.CURRENCY.USD }}</div>
-                <div class="option-detail">
+                <!-- <div class="option-detail">
                   {{ TEXTS.FREE_TRIAL.BUY_ONE_GET_ONE_FREE }}
-                </div>
+                </div> -->
               </div>
             </div>
             <!-- <div class="info-text" v-if="originalPrice !== currentPrice">
@@ -188,9 +188,9 @@ onMounted(async () => {
 // 计算余额选项
 const balanceAmounts = computed(() => {
   const amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
-  // 如果有余额项且当前未选择，则选中第一项
+  // 如果有余额项且当前未选择，则选中默认项
   if (amounts.length > 0 && !formData.balance) {
-    formData.balance = amounts[0]
+    formData.balance = accountPriceStore.getDefaultBalance
   }
   return amounts
 })
@@ -473,6 +473,7 @@ const handleAccountTypeChange = value => {
       .option {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
         flex: 1;
         height: 52px;

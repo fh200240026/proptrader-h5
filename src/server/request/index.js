@@ -5,9 +5,7 @@ import router from '@/router'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
 import { canMakeRequest, setNetworkError } from '@/composables/useNetworkStatus'
-
-// 不需要token的路由白名单
-const whiteList = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD]
+import { AUTH_WHITE_LIST } from '@/config/white-list'
 
 // 创建 axios 实例
 const service = axios.create({
@@ -36,7 +34,7 @@ service.interceptors.request.use(
     console.log('Current route:', currentRoute)
 
     // 如果token不存在且当前路由不在白名单中，跳转到登录页
-    if (!token && !whiteList.includes(currentRoute)) {
+    if (!token && !AUTH_WHITE_LIST.includes(currentRoute)) {
       router.replace({ name: ROUTES.LOGIN })
       return Promise.reject(new Error(TEXTS.ERRORS.AUTH.FAILED))
     }

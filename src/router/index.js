@@ -44,264 +44,281 @@ import LocalTransfer from '@/views/me/deposit-funds/add-deposit-funds/local-tran
 import VariousTransfer from '@/views/me/deposit-funds/add-deposit-funds/various-transfer/index.vue'
 import WithdrawFunds from '@/views/me/withdraw-funds/index.vue'
 import AddWithdrawFunds from '@/views/me/withdraw-funds/add-withdraw-funds/index.vue'
-
+import Ad from '@/views/ad/index.vue'
+import AdMain from '@/views/ad/main/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
     path: '/',
-    redirect: to => {
-      const token = Cookies.get('VEBSON_TOKEN')
-      return token ? { name: ROUTES.HOME } : { name: ROUTES.LOGIN }
-    }
-  },
-  {
-    path: '/register',
-    name: ROUTES.REGISTER,
-    component: Register
-  },
-  {
-    path: '/login',
-    name: ROUTES.LOGIN,
-    component: Login
-  },
-  {
-    path: '/forgot-password',
-    name: ROUTES.FORGOT_PASSWORD,
-    component: ForgotPassword
-  },
-  {
-    path: '/home',
-    name: ROUTES.HOME,
-    component: Home,
-    redirect: '/home/main',
-    meta: {
-      keepAlive: true,
-      themeColor: '#03242a'
-    },
+    name: ROUTES.ROOT,
     children: [
       {
-        path: 'main',
-        name: ROUTES.HOME_MAIN,
-        component: HomeMain,
-        meta: {
-          keepAlive: true
-          // themeColor: '#0c0c0c'
-        }
+        path: '/register',
+        name: ROUTES.REGISTER,
+        component: Register
       },
       {
-        path: 'challenge-rules',
-        name: ROUTES.CHALLENGE_RULES,
-        component: ChallengeRules
+        path: '/login',
+        name: ROUTES.LOGIN,
+        component: Login
       },
       {
-        path: 'leaderboard',
-        name: ROUTES.LEADERBOARD,
-        component: Leaderboard
+        path: '/forgot-password',
+        name: ROUTES.FORGOT_PASSWORD,
+        component: ForgotPassword
       },
       {
-        path: 'promotions',
-        name: ROUTES.PROMOTIONS,
-        component: Promotions,
-        children: [
-          {
-            path: 'detail/:index',
-            name: ROUTES.PROMOTION_DETAIL,
-            component: PromotionDetail
-          }
-        ]
-      }
-    ]
-  },
-  {
-    path: '/account',
-    name: ROUTES.ACCOUNT,
-    component: Account,
-    redirect: '/account/main',
-    meta: {
-      keepAlive: false,
-      themeColor: '#03242a'
-    },
-    children: [
-      {
-        path: 'main',
-        name: ROUTES.ACCOUNT_MAIN,
-        component: AccountMain,
-        meta: {
-          keepAlive: false
-        }
-      },
-      {
-        path: 'detail/:id',
-        name: ROUTES.ACCOUNT_DETAIL,
-        component: AccountDetail,
-        meta: {
-          keepAlive: false
-        }
-      },
-      {
-        path: 'add-challenge',
-        name: ROUTES.ADD_CHALLENGE,
-        component: AddChallenge
-      },
-      {
-        path: 'pay-order',
-        name: ROUTES.PAY_ORDER,
-        component: PayOrder,
-        meta: { keepAlive: false }
-      },
-      {
-        path: 'free-trial',
-        name: ROUTES.FREE_TRIAL,
-        component: FreeTrial
-      }
-    ]
-  },
-  {
-    path: '/faq',
-    name: ROUTES.FAQ,
-    component: FAQ,
-    redirect: '/faq/faq-main',
-    meta: {
-      keepAlive: true,
-      themeColor: '#03242a'
-    },
-    children: [
-      {
-        path: 'faq-main',
-        name: ROUTES.FAQ_MAIN,
-        component: FAQMain,
-        meta: {
-          keepAlive: true
-        }
-      },
-      {
-        path: 'faq-detail/:sectionIndex/:itemIndex',
-        name: ROUTES.FAQ_DETAIL,
-        component: FAQDetail
-      }
-    ]
-  },
-  {
-    path: '/me',
-    name: ROUTES.ME,
-    component: Me,
-    redirect: '/me/main',
-    meta: {
-      keepAlive: true,
-      themeColor: '#03242a'
-    },
-    children: [
-      {
-        path: 'main',
-        name: ROUTES.ME_MAIN,
-        component: MeMain,
+        path: '/home',
+        name: ROUTES.HOME,
+        component: Home,
+        redirect: '/home/main',
         meta: {
           keepAlive: true,
-          themeColor: '#111111'
-        }
-      },
-      {
-        path: 'pay-out',
-        name: ROUTES.PAY_OUT,
-        component: PayOut,
+          themeColor: '#03242a'
+        },
         children: [
           {
-            path: 'detail',
-            name: ROUTES.PAYOUT_DETAIL,
-            component: PayOutDetail
+            path: 'main',
+            name: ROUTES.HOME_MAIN,
+            component: HomeMain,
+            meta: {
+              keepAlive: true
+              // themeColor: '#0c0c0c'
+            }
+          },
+          {
+            path: 'challenge-rules',
+            name: ROUTES.CHALLENGE_RULES,
+            component: ChallengeRules
+          },
+          {
+            path: 'leaderboard',
+            name: ROUTES.LEADERBOARD,
+            component: Leaderboard
+          },
+          {
+            path: 'promotions',
+            name: ROUTES.PROMOTIONS,
+            component: Promotions,
+            children: [
+              {
+                path: 'detail/:index',
+                name: ROUTES.PROMOTION_DETAIL,
+                component: PromotionDetail
+              }
+            ]
           }
         ]
       },
       {
-        path: 'personal-center',
-        name: ROUTES.PERSONAL_CENTER,
-        component: PersonalCenter,
+        path: '/account',
+        name: ROUTES.ACCOUNT,
+        component: Account,
+        redirect: '/account/main',
+        meta: {
+          keepAlive: false,
+          themeColor: '#03242a'
+        },
         children: [
           {
-            path: 'security-management',
-            name: ROUTES.SECURITY_MANAGEMENT,
-            component: SecurityManagement
+            path: 'main',
+            name: ROUTES.ACCOUNT_MAIN,
+            component: AccountMain,
+            meta: {
+              keepAlive: false
+            }
           },
           {
-            path: 'information',
-            name: ROUTES.INFORMATION,
-            component: Information
+            path: 'detail/:id',
+            name: ROUTES.ACCOUNT_DETAIL,
+            component: AccountDetail,
+            meta: {
+              keepAlive: false
+            }
           },
           {
-            path: 'bank',
-            name: ROUTES.BANK,
-            component: Bank,
+            path: 'add-challenge',
+            name: ROUTES.ADD_CHALLENGE,
+            component: AddChallenge
+          },
+          {
+            path: 'pay-order',
+            name: ROUTES.PAY_ORDER,
+            component: PayOrder,
+            meta: { keepAlive: false }
+          },
+          {
+            path: 'free-trial',
+            name: ROUTES.FREE_TRIAL,
+            component: FreeTrial
+          }
+        ]
+      },
+      {
+        path: '/faq',
+        name: ROUTES.FAQ,
+        component: FAQ,
+        redirect: '/faq/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.FAQ_MAIN,
+            component: FAQMain,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'faq-detail/:sectionIndex/:itemIndex',
+            name: ROUTES.FAQ_DETAIL,
+            component: FAQDetail
+          }
+        ]
+      },
+      {
+        path: '/me',
+        name: ROUTES.ME,
+        component: Me,
+        redirect: '/me/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.ME_MAIN,
+            component: MeMain,
+            meta: {
+              keepAlive: true,
+              themeColor: '#111111'
+            }
+          },
+          {
+            path: 'pay-out',
+            name: ROUTES.PAY_OUT,
+            component: PayOut,
             children: [
               {
-                path: 'add-bank',
-                name: ROUTES.ADD_BANK,
-                component: AddBank
+                path: 'detail',
+                name: ROUTES.PAYOUT_DETAIL,
+                component: PayOutDetail
               }
             ]
           },
           {
-            path: 'contact-us',
-            name: ROUTES.CONTACT_US,
-            component: ContactUs,
+            path: 'personal-center',
+            name: ROUTES.PERSONAL_CENTER,
+            component: PersonalCenter,
             children: [
               {
-                path: 'ib-programe',
-                name: ROUTES.IB_PROGRAME,
-                component: IBPrograme
+                path: 'security-management',
+                name: ROUTES.SECURITY_MANAGEMENT,
+                component: SecurityManagement
               },
               {
-                path: 'my-tickets',
-                name: ROUTES.MY_TICKETS,
-                component: MyTickets
-              }
-            ]
-          },
-          {
-            path: 'my-billing',
-            name: ROUTES.MY_BILLING,
-            component: MyBilling
-          },
-          {
-            path: 'my-coupons',
-            name: ROUTES.MY_COUPONS,
-            component: MyCoupons
-          },
-          {
-            path: 'deposit-funds',
-            name: ROUTES.DEPOSIT_FUNDS,
-            component: DepositFunds,
-            children: [
+                path: 'information',
+                name: ROUTES.INFORMATION,
+                component: Information
+              },
               {
-                path: 'add-deposit-funds',
-                name: ROUTES.ADD_DEPOSIT_FUNDS,
-                component: AddDepositFunds,
-                meta: {
-                  keepAlive: true
-                },
+                path: 'bank',
+                name: ROUTES.BANK,
+                component: Bank,
                 children: [
                   {
-                    path: 'local-transfer',
-                    name: ROUTES.LOCAL_TRANSFER,
-                    component: LocalTransfer
-                  },
-                  {
-                    path: 'various-transfer',
-                    name: ROUTES.VARIOUS_TRANSFER,
-                    component: VariousTransfer
+                    path: 'add-bank',
+                    name: ROUTES.ADD_BANK,
+                    component: AddBank
                   }
                 ]
+              },
+              {
+                path: 'contact-us',
+                name: ROUTES.CONTACT_US,
+                component: ContactUs,
+                children: [
+                  {
+                    path: 'ib-programe',
+                    name: ROUTES.IB_PROGRAME,
+                    component: IBPrograme
+                  },
+                  {
+                    path: 'my-tickets',
+                    name: ROUTES.MY_TICKETS,
+                    component: MyTickets
+                  }
+                ]
+              },
+              {
+                path: 'my-billing',
+                name: ROUTES.MY_BILLING,
+                component: MyBilling
+              },
+              {
+                path: 'my-coupons',
+                name: ROUTES.MY_COUPONS,
+                component: MyCoupons
+              },
+              {
+                path: 'deposit-funds',
+                name: ROUTES.DEPOSIT_FUNDS,
+                component: DepositFunds,
+                children: [
+                  {
+                    path: 'add-deposit-funds',
+                    name: ROUTES.ADD_DEPOSIT_FUNDS,
+                    component: AddDepositFunds,
+                    meta: {
+                      keepAlive: true
+                    },
+                    children: [
+                      {
+                        path: 'local-transfer',
+                        name: ROUTES.LOCAL_TRANSFER,
+                        component: LocalTransfer
+                      },
+                      {
+                        path: 'various-transfer',
+                        name: ROUTES.VARIOUS_TRANSFER,
+                        component: VariousTransfer
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                path: 'withdraw-funds',
+                name: ROUTES.WITHDRAW_FUNDS,
+                component: WithdrawFunds
+              },
+              {
+                path: 'add-withdraw-funds',
+                name: ROUTES.ADD_WITHDRAW_FUNDS,
+                component: AddWithdrawFunds
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        path: '/ad',
+        name: ROUTES.AD,
+        component: Ad,
+        redirect: '/ad/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
           {
-            path: 'withdraw-funds',
-            name: ROUTES.WITHDRAW_FUNDS,
-            component: WithdrawFunds
-          },
-          {
-            path: 'add-withdraw-funds',
-            name: ROUTES.ADD_WITHDRAW_FUNDS,
-            component: AddWithdrawFunds
+            path: 'main',
+            name: ROUTES.AD_MAIN,
+            component: AdMain
           }
         ]
       }

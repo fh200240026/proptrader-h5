@@ -23,6 +23,7 @@
     "build:archive": "./scripts/build_archive.sh"
   },
   "dependencies": {
+    "@fingerprintjs/fingerprintjs": "^4.5.1",
     "axios": "^1.7.8",
     "better-scroll": "^2.5.1",
     "canvas": "^2.11.2",

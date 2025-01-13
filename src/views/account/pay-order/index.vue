@@ -307,7 +307,8 @@ const getSelectedCouponText = computed(() => {
       return total * coupon.discountRate
     }, 1) * 100
 
-  return `Coupon X ${selectedCoupons.value.length}\n${discountText}% = ${finalDiscount.toFixed(2)}%`
+  // return `Coupon X ${selectedCoupons.value.length}\n${discountText}% = ${finalDiscount.toFixed(2)}%`
+  return `Coupon X ${selectedCoupons.value.length}`
 })
 
 // 计算折扣后的价格

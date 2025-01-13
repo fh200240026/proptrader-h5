@@ -18,8 +18,9 @@
           <div class="card-content">{{ promotion?.content }}</div>
         </div>
 
-        <!-- 参与按钮 -->
+        <!-- 参与按钮 - 根据路由参数控制显示 -->
         <van-button
+          v-if="!Boolean(route.query.fromAd)"
           block
           class="participate-btn"
           :loading="participateLoading"

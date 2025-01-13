@@ -263,6 +263,10 @@ export default defineConfig(({ command, mode }) => {
             }
             return `assets/${extType}/[name]-[hash][extname]`
           }
+        },
+        input: {
+          main: resolve(__dirname, 'index.html'),
+          ad: resolve(__dirname, 'ad.html')
         }
       },
       manifest: true,

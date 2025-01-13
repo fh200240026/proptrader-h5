@@ -1,0 +1,27 @@
+import Cookies from 'js-cookie'
+import { ROUTES } from '@/constants/routes'
+
+/**
+ * 设置重定向守卫
+ * @param {import('vue-router').Router} router - Vue Router实例
+ */
+export function setupRedirectGuard(router) {
+  router.beforeEach((to, from, next) => {
+    // 处理根路由的重定向
+    if (to.path === '/') {
+      // 判断当前是否在广告页面
+      const isAdPage = window.location.pathname.startsWith('/ad')
+      if (isAdPage) {
+        next({ name: ROUTES.AD_MAIN })
+        return
+      }
+
+      // 主页面的重定向逻辑
+      const token = Cookies.get('VEBSON_TOKEN')
+      next(token ? { name: ROUTES.HOME } : { name: ROUTES.LOGIN })
+      return
+    }
+
+    next()
+  })
+}

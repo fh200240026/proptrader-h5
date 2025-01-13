@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { getAccountPriceDataApi } from '@/server/api/account-price'
 
 export const useAccountPriceStore = defineStore('accountPrice', () => {
@@ -34,6 +34,12 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
     }
   }
 
+  // 获取默认选中的余额
+  const getDefaultBalance = computed(() => {
+    const defaultOption = accountPriceData.value.options.find(option => option.selectState === 1)
+    return defaultOption ? defaultOption.value : accountPriceData.value.options[0]?.value
+  })
+
   // 强制刷新账户价格数据
   const refreshAccountPriceData = async () => {
     try {
@@ -56,6 +62,7 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
     accountPriceData,
     loading,
     error,
+    getDefaultBalance,
     fetchAccountPriceData,
     refreshAccountPriceData
   }

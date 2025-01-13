@@ -9,6 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  * @param {string} params.invitationCode - 邀请码(可选)
  * @param {string} params.password - 密码
  * @param {string} params.phone - 手机号(可选)
+ * @param {string} params.sourceType - 来源类型:0.client,1.prop（写死为1）
  * @returns {Promise}
  */
 export async function registerApi(params) {

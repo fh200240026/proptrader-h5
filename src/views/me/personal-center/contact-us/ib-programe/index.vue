@@ -21,7 +21,7 @@
         </div>
 
         <!-- 11月活动 -->
-        <div class="november-section">
+        <!-- <div class="november-section">
           <div class="text-group">
             <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.NOVEMBER_TITLE }}</h3>
             <p class="description">
@@ -36,12 +36,12 @@
               {{ level }}
             </p>
           </div>
-        </div>
+        </div> -->
 
         <!-- 业绩竞赛 -->
         <div class="competition-section">
           <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_TITLE }}</h3>
-          <p class="subtitle">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_SUBTITLE }}</p>
+          <!-- <p class="subtitle">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_SUBTITLE }}</p>
           <div class="rewards">
             <div
               v-for="(reward, key) in TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_REWARDS"
@@ -51,7 +51,7 @@
               <img :src="getRewardIcon(key)" :alt="key" class="reward-icon" />
               <span class="reward-text">{{ reward }}</span>
             </div>
-          </div>
+          </div> -->
 
           <!-- 佣金卡片列表 -->
           <div class="commission-cards">
@@ -65,15 +65,15 @@
                 <img :src="getLevelIcon(level)" :alt="level" class="level-icon" />
                 <h4 class="card-title" :class="level.toLowerCase()">{{ card.TITLE }}</h4>
               </div>
-              <p class="commission-label">November Commissions</p>
+              <p class="commission-label">Commissions</p>
               <div class="commission">{{ card.COMMISSION }}</div>
               <div class="monthly">
                 {{ card.MONTHLY }}
                 <span class="amount">{{ card.AMOUNT }}</span>
               </div>
-              <div class="challenge" :data-value="card.CHALLENGE_VALUE">
+              <!-- <div class="challenge" :data-value="card.CHALLENGE_VALUE">
                 {{ card.CHALLENGE }}
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

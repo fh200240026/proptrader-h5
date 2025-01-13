@@ -4,6 +4,11 @@ import { showToast } from 'vant'
 export const vUpload = {
   mounted(el, binding) {
     const handleUpload = async () => {
+      // 如果binding.value是对象格式且disabled为true，则不触发上传
+      if (typeof binding.value === 'object' && binding.value?.disabled) {
+        return
+      }
+
       try {
         // 创建文件选择器
         const input = document.createElement('input')
@@ -20,8 +25,13 @@ export const vUpload = {
 
           try {
             const response = await uploadFileApi(formData)
-            // 调用绑定值的回调函数，传递上传后的文件链接
-            binding.value?.(response.data)
+            // 如果binding.value是函数，直接调用
+            // 如果是对象，则调用其callback方法
+            if (typeof binding.value === 'function') {
+              binding.value(response.data)
+            } else {
+              binding.value?.callback?.(response.data)
+            }
           } catch (error) {
             console.error('Failed to upload image:', error)
             showToast('Upload failed')

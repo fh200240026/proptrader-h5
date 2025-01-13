@@ -34,7 +34,8 @@ const transformApiData = (data = []) => {
       price: item.price,
       discountRate: item.discountRate,
       originalPrice: item.originalPrice,
-      promotions: item.promotions || null
+      promotions: item.promotions || null,
+      selectState: item.selectState || 0
     }))
 
     const conditionsMap = data.reduce((acc, item) => {

@@ -208,7 +208,7 @@ const handleUserInfo = () => {
       color: $primary-color;
       font-size: 12px;
       line-height: 14px;
-      border: 0.5px solid $primary-color;
+      border: 1px solid $primary-color;
       border-radius: 12px;
     }
 

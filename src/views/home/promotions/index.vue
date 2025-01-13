@@ -127,7 +127,8 @@ onActivated(() => {
 const handleClickPromotion = (promotion, index) => {
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
-    params: { index: String(index) }
+    params: { index: String(index) },
+    query: route.query.fromAd ? { fromAd: true } : undefined
   })
 }
 </script>

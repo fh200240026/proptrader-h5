@@ -75,6 +75,7 @@ const handleChange = value => {
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      width: 260px;
       height: 20px;
       color: $primary-color-2;
       font-size: 10px;
@@ -82,7 +83,7 @@ const handleChange = value => {
       &::before {
         content: '';
         padding-top: 3px;
-        width: 260px;
+        width: 100%;
         border-top: 1px solid #ddd;
         scale: 0.5;
       }

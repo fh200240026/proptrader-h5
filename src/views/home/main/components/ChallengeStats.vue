@@ -49,7 +49,8 @@ const stats = [
   padding: 0 16px;
 
   // margin-top: -135px;
-  margin-top: -38px;
+  // margin-top: -38px;
+  margin-top: -32px;
 
   .stats-container {
     display: flex;

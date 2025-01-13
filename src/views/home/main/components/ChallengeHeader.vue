@@ -187,7 +187,8 @@ const banners = computed(() => {
   z-index: 1;
 
   // height: 655px;
-  height: 420px;
+  // height: 420px;
+  height: 300px;
   color: #fff;
   border-radius: 0 0 33px 33px;
   overflow: hidden;

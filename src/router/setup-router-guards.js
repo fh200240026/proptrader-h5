@@ -5,13 +5,17 @@ import { setupOfflineGuard } from './helpers/offline-guard'
 import { setupAuthGuard } from './helpers/auth-guard'
 import { setupErrorHandler } from './helpers/error-handler'
 import { setupThemeColorGuard } from './helpers/update-theme-color'
+import { setupRedirectGuard } from './helpers/redirect-guard'
 
 /**
  * 设置所有路由守卫
  * @param {import('vue-router').Router} router - Vue Router实例
  */
 export function setupRouterGuards(router) {
-  // 设置加载状态守卫 (最先执行)
+  // 设置重定向守卫 (最先执行)
+  setupRedirectGuard(router)
+
+  // 设置加载状态守卫
   setupLoadingGuard(router)
 
   // 设置离线状态守卫

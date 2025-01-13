@@ -36,5 +36,7 @@ export const ROUTES = {
   LOCAL_TRANSFER: 'LocalTransfer',
   VARIOUS_TRANSFER: 'VariousTransfer',
   WITHDRAW_FUNDS: 'WithdrawFunds',
-  ADD_WITHDRAW_FUNDS: 'AddWithdrawFunds'
+  ADD_WITHDRAW_FUNDS: 'AddWithdrawFunds',
+  AD: 'Ad',
+  AD_MAIN: 'AdMain'
 }

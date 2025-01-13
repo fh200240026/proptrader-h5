@@ -25,7 +25,10 @@ export const TEXTS = {
     SEND_CODE: 'Send Code',
     REGISTER_ACCOUNT: 'Register Account',
     START_CHALLENGE: 'Start Challenge',
-    START_CHALLENGE_HEADER: 'Start Challenge'
+    START_CHALLENGE_HEADER: 'Start Challenge',
+    INSTALL_APP: 'Install App',
+    DOWNLOAD_APP: 'Download App',
+    CONTINUE_BROWSER: 'Continue using the browser'
   },
   // 链接文本
   LINKS: {
@@ -388,6 +391,11 @@ export const TEXTS = {
     FETCH_DOWNLOAD_LINKS: 'Failed to fetch download links',
     OPEN_DOWNLOAD_LINK: 'Failed to open download link',
     DOWNLOAD_LINK_NOT_AVAILABLE: 'Download link not available',
+    DOWNLOAD: {
+      FETCH_FAILED: 'Failed to get download link',
+      LINK_NOT_AVAILABLE: 'Download link not available',
+      HANDLE_FAILED: 'Failed to handle download'
+    },
     // 认证相关错误
     AUTH: {
       FAILED: 'Authentication failed, please login again',
@@ -745,7 +753,7 @@ export const TEXTS = {
         COMMISSION_CARDS: {
           BRONZE: {
             TITLE: 'BRONZE+',
-            COMMISSION: '10%',
+            COMMISSION: '8%',
             MONTHLY: 'Required Monthly commission',
             AMOUNT: '€0',
             CHALLENGE: 'Free FTMO Challenge',
@@ -753,7 +761,7 @@ export const TEXTS = {
           },
           SILVER: {
             TITLE: 'SILVER+',
-            COMMISSION: '12.5%',
+            COMMISSION: '10%',
             MONTHLY: 'Required Monthly commission',
             AMOUNT: '€1,000',
             CHALLENGE: 'Free FTMO Challenge',
@@ -761,7 +769,7 @@ export const TEXTS = {
           },
           GOLD: {
             TITLE: 'GOLD+',
-            COMMISSION: '18.75%',
+            COMMISSION: '15%',
             MONTHLY: 'Required Monthly commission',
             AMOUNT: '€2,000',
             CHALLENGE: 'Free FTMO Challenge',
@@ -769,7 +777,7 @@ export const TEXTS = {
           },
           PLATINUM: {
             TITLE: 'PLATINUM+',
-            COMMISSION: '25%',
+            COMMISSION: '20%',
             MONTHLY: 'Required Monthly commission',
             AMOUNT: '€5,000',
             CHALLENGE: 'Free FTMO Challenge',
@@ -1176,6 +1184,15 @@ export const TEXTS = {
       TIMEOUT: 'Network timeout, please try again',
       CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
       RETRY: 'Retry'
+    }
+  },
+  AD: {
+    DOWNLOAD_APP_CONTENT:
+      'Get the best trading experience with our mobile app. Download now for enhanced features and seamless trading on the go.',
+    ERRORS: {
+      FETCH_FAILED: 'Failed to get download link',
+      LINK_NOT_AVAILABLE: 'Download link not available',
+      HANDLE_FAILED: 'Failed to handle download'
     }
   }
 }

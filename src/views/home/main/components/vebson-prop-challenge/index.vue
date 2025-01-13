@@ -36,17 +36,11 @@ const currentConditions = computed(() => {
   return accountPriceStore.accountPriceData.conditionsMap[selectedBalance.value] || []
 })
 
-const handleBalanceSelect = value => {
-  selectedBalance.value = value
-}
-
 // 获取账户价格数据
 const refreshAccountPriceData = async () => {
   await accountPriceStore.refreshAccountPriceData()
-  // 设置初始选中值为第一个选项
-  if (accountPriceStore.accountPriceData.options.length > 0) {
-    selectedBalance.value = accountPriceStore.accountPriceData.options[0].value
-  }
+  // 设置初始选中值为默认选项
+  selectedBalance.value = accountPriceStore.getDefaultBalance
 }
 
 onMounted(async () => {

@@ -97,7 +97,7 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { showToast } from 'vant'
 // import { verifyCode } from '@mock/custom'
 import { useCountryListStore } from '@/stores/country-list'
@@ -112,6 +112,7 @@ import CountryPicker from '@/components/common/CountryPicker.vue'
 import { registerApi } from '@server/api/register'
 
 const router = useRouter()
+const route = useRoute()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
@@ -256,6 +257,9 @@ const handleRegister = async () => {
     // 先验证验证码
     // await verifyVerificationCode()
 
+    // 获取渠道码，优先从localStorage获取
+    const proChannelCode = localStorage.getItem('uni-pro-channel-code') || route.query.channelCode
+
     // 构造注册参数
     const registerParams = {
       countryId: formData.countryId,
@@ -263,7 +267,13 @@ const handleRegister = async () => {
       otp: formData.verificationCode,
       password: formData.password,
       phone: formData.phone,
-      invitationCode: formData.referrer
+      invitationCode: formData.referrer,
+      sourceType: 1
+    }
+
+    // 如果有渠道码则添加到参数中
+    if (proChannelCode) {
+      registerParams.proChannelCode = proChannelCode
     }
 
     // 调用注册接口

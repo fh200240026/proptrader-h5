@@ -2,15 +2,15 @@ import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
 import { showToast } from 'vant'
+import { AUTH_WHITE_LIST } from '@/config/white-list'
 
 // 处理身份验证
 export function setupAuthGuard(router) {
   router.beforeEach((to, from, next) => {
     const token = Cookies.get('VEBSON_TOKEN')
-    const whiteList = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD]
 
     // 如果访问的是白名单页面，直接放行
-    if (whiteList.includes(to.name)) {
+    if (AUTH_WHITE_LIST.includes(to.name)) {
       // 如果已登录且要访问登录页，重定向到首页
       if (token && to.name === ROUTES.LOGIN) {
         next({ name: ROUTES.HOME })
