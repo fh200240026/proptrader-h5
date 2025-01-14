@@ -75,6 +75,8 @@ const handleChange = value => {
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      width: 260px;
+      max-width: 100%;
       height: 20px;
       color: $primary-color-2;
       font-size: 10px;
@@ -82,9 +84,7 @@ const handleChange = value => {
       &::before {
         content: '';
         padding-top: 3px;
-        width: 260px;
-        // 怀疑是固定宽度导致的，增加最大宽度限制
-        max-width: 100%;
+        width: 100%;
         border-top: 1px solid #ddd;
         scale: 0.5;
       }
