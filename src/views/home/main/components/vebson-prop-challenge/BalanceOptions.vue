@@ -83,6 +83,8 @@ const handleChange = value => {
         content: '';
         padding-top: 3px;
         width: 260px;
+        // 怀疑是固定宽度导致的，增加最大宽度限制
+        max-width: 100%;
         border-top: 1px solid #ddd;
         scale: 0.5;
       }
