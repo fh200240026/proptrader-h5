@@ -76,6 +76,7 @@ const handleChange = value => {
       justify-content: center;
       align-items: center;
       width: 260px;
+      max-width: 100%;
       height: 20px;
       color: $primary-color-2;
       font-size: 10px;

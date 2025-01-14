@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import './plugins/app'
 import { setupPinia } from './plugins/pinia'
 import { setupVant } from './plugins/vant'
 import { setupDirectives } from './plugins/directives'
