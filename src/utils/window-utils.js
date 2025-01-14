@@ -7,9 +7,29 @@
  * // 使用示例
  * asyncWindowOpen('https://example.com');
  */
+
+const handleOpenLiu = (url) => {
+  uni?.postMessage({
+    data: {
+      action: 'openLiu',
+      data: url,
+    },
+  });
+  uni?.navigateBack();
+};
+
+
 export const asyncWindowOpen = async url => {
   if (!url || typeof url !== 'string') {
     throw new Error('url 必须是一个有效的跳转链接地址')
+  }
+
+  // 如果在uni-app里面则打开外部浏览器app
+  const isUni = localStorage.getItem('is-uni');
+  console.log(url, isUni);
+  if (isUni) {
+    handleOpenLiu(url || '');
+    return
   }
 
   // 兼容性处理：如果浏览器不支持 requestAnimationFrame，则使用 setTimeout
