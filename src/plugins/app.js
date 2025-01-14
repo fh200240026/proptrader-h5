@@ -5,3 +5,11 @@ if (isUni) {
 } else {
   localStorage.removeItem('is-uni');
 }
+
+// 设置渠道
+const proChannelCode = window.location.search.split('proChannelCode=')[1]?.split?.('&')[0];
+if (proChannelCode) {
+  localStorage.setItem('uni-pro-channel-code', proChannelCode);
+} else {
+  localStorage.removeItem('uni-proChannel-code');
+}
