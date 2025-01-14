@@ -22,7 +22,7 @@ export async function logoutApi() {
 
   if (response?.code === '0000') {
     // 退出登录成功，清除 token
-    Cookies.remove('VEBSON_TOKEN')
+    Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
   }
 
   return response

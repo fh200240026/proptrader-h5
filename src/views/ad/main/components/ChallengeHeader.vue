@@ -21,8 +21,12 @@
               </h1>
             </div>
 
-            <div class="info-card">
+            <div class="subtitle-wrap">
               <h3>{{ banner.cardTitle }}</h3>
+            </div>
+
+            <div class="info-card">
+              <!-- <h3>{{ banner.cardTitle }}</h3> -->
               <p>{{ banner.cardDesc }}</p>
             </div>
           </div>
@@ -216,9 +220,67 @@ const banners = mockBanners
     z-index: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 0 25px 25px;
+
+    // padding: 15px 25px 25px;
+    padding: 8% 25px 10%;
+    gap: 12px;
+
+    .title-wrap {
+      flex: 2;
+      width: 100%;
+      margin: 0;
+      max-height: 40%;
+
+      h1 {
+        margin: 0;
+        color: #fff;
+        font-family: $font-family-black;
+        font-size: 24px;
+        line-height: 1.2;
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .highlight {
+        display: inline;
+        color: $primary-color;
+        font-family: $font-family-black;
+        margin-left: 4px;
+      }
+    }
+
+    .subtitle-wrap {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 4px;
+        color: #fff;
+        font-family: $font-family-bold;
+        font-size: 16px;
+        line-height: 1.2;
+        text-align: left;
+        white-space: normal;
+        word-break: normal;
+      }
+    }
+
+    .info-card {
+      flex: 3;
+      width: 100%;
+      max-height: 50%;
+
+      p {
+        color: rgb(255 255 255 / 90%);
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: left;
+        white-space: normal;
+        word-break: normal;
+      }
+    }
   }
 
   .controls-wrapper {
@@ -267,54 +329,6 @@ const banners = mockBanners
         border-radius: 4px;
         background: #fff;
       }
-    }
-  }
-
-  .title-wrap {
-    width: 100%;
-    max-height: 152px;
-    margin: 0;
-
-    h1 {
-      margin: 10px 0 5px;
-      color: #fff;
-      font-family: $font-family-black;
-      font-size: 30px;
-      line-height: 30px;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .highlight {
-      display: inline;
-      color: $primary-color;
-      font-family: $font-family-black;
-      margin-left: 8px;
-    }
-  }
-
-  .info-card {
-    width: 325px;
-    border-radius: 12px;
-
-    h3 {
-      margin: 0 0 10px;
-      color: #fff;
-      font-family: $font-family-bold;
-      font-size: 18px;
-      line-height: 18px;
-      text-align: left;
-      white-space: normal;
-      word-break: normal;
-    }
-
-    p {
-      color: rgb(255 255 255 / 90%);
-      font-size: 13px;
-      line-height: 14px;
-      text-align: left;
-      white-space: normal;
-      word-break: normal;
     }
   }
 

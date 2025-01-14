@@ -7,7 +7,7 @@ import { AUTH_WHITE_LIST } from '@/config/white-list'
 // 处理身份验证
 export function setupAuthGuard(router) {
   router.beforeEach((to, from, next) => {
-    const token = Cookies.get('VEBSON_TOKEN')
+    const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
 
     // 如果访问的是白名单页面，直接放行
     if (AUTH_WHITE_LIST.includes(to.name)) {

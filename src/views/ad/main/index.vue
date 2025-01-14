@@ -83,6 +83,7 @@ import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log
 import { getDeviceId } from '@/utils/device'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { showToast } from 'vant'
+import Cookies from 'js-cookie'
 
 defineOptions({
   name: 'AdMain'
@@ -138,12 +139,15 @@ const initializeComponent = async () => {
 
 onMounted(() => {
   console.log('AdMain onMounted - isFirstMount:', isFirstMount)
+  // 移除token
+  Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
   initializeComponent()
   saveProBurialPointLog(0) // 0 表示访问
 })
 
 onActivated(() => {
   console.log('AdMain onActivated - isFirstMount:', isFirstMount)
+  Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
   // 只有非首次加载时才重新获取数据
   if (!isFirstMount) {
     fetchHomeData()

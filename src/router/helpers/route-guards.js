@@ -31,7 +31,7 @@ export function handleOfflineNavigation(to, from, next) {
 
 // 处理身份验证
 export function handleAuthentication(to, next) {
-  const token = Cookies.get('VEBSON_TOKEN')
+  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
   const whiteList = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD]
 
   // 如果访问的是白名单页面，直接放行

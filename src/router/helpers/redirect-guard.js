@@ -17,7 +17,7 @@ export function setupRedirectGuard(router) {
       }
 
       // 主页面的重定向逻辑
-      const token = Cookies.get('VEBSON_TOKEN')
+      const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
       next(token ? { name: ROUTES.HOME } : { name: ROUTES.LOGIN })
       return
     }

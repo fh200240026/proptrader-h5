@@ -12,49 +12,49 @@
       :touchable="true"
       :duration="BANNER_CONFIG.SWIPE_DURATION"
     >
-      <van-swipe-item
-        v-for="(banner, index) in banners"
-        :key="index"
-        @click="handleBannerClick(banner)"
-      >
+      <van-swipe-item v-for="(banner, index) in banners" :key="index" @click="handleBannerClick">
         <div class="banner-item" :style="{ backgroundImage: `url(${banner.bgImage})` }">
-          <!-- <div class="banner-content">
+          <div v-if="banner.title" class="banner-content">
             <div class="title-wrap">
               <h1>
                 {{ banner.title }}<span class="highlight">{{ banner.highlight }}</span>
               </h1>
             </div>
 
-            <div class="info-card">
+            <div class="subtitle-wrap">
               <h3>{{ banner.cardTitle }}</h3>
+            </div>
+
+            <div class="info-card">
+              <!-- <h3>{{ banner.cardTitle }}</h3> -->
               <p>{{ banner.cardDesc }}</p>
             </div>
-          </div> -->
+          </div>
         </div>
       </van-swipe-item>
     </van-swipe>
 
     <div class="controls-wrapper">
-      <!-- <div class="btn-wrap">
+      <div class="btn-wrap">
         <van-button
           type="primary"
           class="start-btn"
           :loading="startChallengeLoading"
           :disabled="startChallengeLoading"
-          @click="handleStartChallenge"
+          @click="handleBannerClick"
         >
           {{ TEXTS.BUTTONS.START_CHALLENGE_HEADER }}
         </van-button>
-      </div> -->
+      </div>
 
-      <div class="indicators">
+      <!-- <div class="indicators">
         <div
           v-for="i in banners.length"
           :key="i"
           class="indicator"
           :class="{ active: current === i - 1 }"
         />
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
@@ -67,6 +67,7 @@ import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
 import { useHomeStore } from '@/stores/home'
 import { asyncWindowOpen } from '@/utils/window-utils'
+import defaultBannerBg from '@/assets/images/pic_banner_bg_short.png'
 
 const router = useRouter()
 const homeStore = useHomeStore()
@@ -85,15 +86,6 @@ const onTouchEnd = () => {
 
 const onChange = index => {
   current.value = index
-}
-
-const handleStartChallenge = async () => {
-  try {
-    startChallengeLoading.value = true
-    await router.push({ name: ROUTES.ADD_CHALLENGE })
-  } finally {
-    startChallengeLoading.value = false
-  }
 }
 
 // 处理 banner 点击
@@ -122,63 +114,74 @@ const mockBanners = [
     cardTitle: 'Enjoy 80% Profits + Refundable Fees',
     cardDesc:
       'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Vebson Prop Challenger to gain 80% of your profits and we will get your fees refunded.',
-    bgImage: 'https://picsum.photos/id/1/1080/1920'
-  },
-  {
-    title: 'Start Your Trading Journey',
-    subtitle: 'Trade with',
-    highlight: 'Confidence',
-    cardTitle: 'Professional Trading Environment',
-    cardDesc:
-      'Access advanced trading tools and real-time market data. Trade in a professional environment with institutional-grade platforms.',
-    bgImage: 'https://picsum.photos/id/20/1080/1920'
-  },
-  {
-    title: 'Grow Your Trading Career',
-    subtitle: 'Scale Up to',
-    highlight: '$200,000',
-    cardTitle: 'Multiple Account Sizes',
-    cardDesc:
-      'Start small and scale up your account size as you prove your trading consistency. Choose the account size that fits your trading style.',
-    bgImage: 'https://picsum.photos/id/28/1080/1920'
-  },
-  {
-    title: 'Risk-Free Trading Challenge',
-    subtitle: 'Start from',
-    highlight: '$48',
-    cardTitle: 'Refundable Entry Fee',
-    cardDesc:
-      'Begin your journey with a minimal investment. Your entry fee is fully refundable upon your first profit split as a funded trader.',
-    bgImage: 'https://picsum.photos/id/42/1080/1920'
-  },
-  {
-    title: 'Join Our Trading Community',
-    subtitle: 'Learn and',
-    highlight: 'Grow',
-    cardTitle: 'Supportive Community',
-    cardDesc:
-      "Connect with fellow traders, share strategies, and learn from experienced mentors. You're never alone in your trading journey.",
-    bgImage: 'https://picsum.photos/id/65/1080/1920'
+    bgImage: new URL('@/assets/images/ad-banner.webp', import.meta.url).href
   }
+  // {
+  //   title: 'Start Your Trading Journey',
+  //   subtitle: 'Trade with',
+  //   highlight: 'Confidence',
+  //   cardTitle: 'Professional Trading Environment',
+  //   cardDesc:
+  //     'Access advanced trading tools and real-time market data. Trade in a professional environment with institutional-grade platforms.',
+  //   bgImage: 'https://picsum.photos/id/20/1080/1920'
+  // },
+  // {
+  //   title: 'Grow Your Trading Career',
+  //   subtitle: 'Scale Up to',
+  //   highlight: '$200,000',
+  //   cardTitle: 'Multiple Account Sizes',
+  //   cardDesc:
+  //     'Start small and scale up your account size as you prove your trading consistency. Choose the account size that fits your trading style.',
+  //   bgImage: 'https://picsum.photos/id/28/1080/1920'
+  // },
+  // {
+  //   title: 'Risk-Free Trading Challenge',
+  //   subtitle: 'Start from',
+  //   highlight: '$48',
+  //   cardTitle: 'Refundable Entry Fee',
+  //   cardDesc:
+  //     'Begin your journey with a minimal investment. Your entry fee is fully refundable upon your first profit split as a funded trader.',
+  //   bgImage: 'https://picsum.photos/id/42/1080/1920'
+  // },
+  // {
+  //   title: 'Join Our Trading Community',
+  //   subtitle: 'Learn and',
+  //   highlight: 'Grow',
+  //   cardTitle: 'Supportive Community',
+  //   cardDesc:
+  //     "Connect with fellow traders, share strategies, and learn from experienced mentors. You're never alone in your trading journey.",
+  //   bgImage: 'https://picsum.photos/id/65/1080/1920'
+  // }
 ]
 
 const defaultBanners = [
   {
-    bgImage: new URL('@/assets/images/pic_banner_bg_short.png', import.meta.url).href
+    title: 'Join the Ranks of the Prop Trader,',
+    subtitle: 'Never Trade Alone',
+    highlight: 'Never Trade Alone',
+    cardTitle: 'Enjoy 80% Profits + Refundable Fees',
+    cardDesc:
+      'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Vebson Prop Challenger to gain 80% of your profits and we will get your fees refunded.',
+    bgImage: new URL('@/assets/images/ad-banner.webp', import.meta.url).href
   }
 ]
 
 // 使用 homeStore 中的 banners 数据，如果为空则使用默认数据
 
 const banners = computed(() => {
-  return homeStore.homeData.banners.length > 0
-    ? homeStore.homeData.banners.map(banner => ({
-        bgImage: banner.picUrl || defaultBanners[0].bgImage,
-        jumpType: banner.jumpType,
-        url: banner.url
-      }))
-    : defaultBanners
+  const result =
+    homeStore.homeData.banners.length > 0
+      ? homeStore.homeData.banners.map(banner => ({
+          bgImage: banner.picUrl || defaultBanners[0].bgImage,
+          jumpType: banner.jumpType,
+          url: banner.url
+        }))
+      : defaultBanners
+  console.log('result: ', result)
+  return result
 })
+
+// const banners = mockBanners
 </script>
 
 <style lang="scss" scoped>
@@ -215,11 +218,8 @@ const banners = computed(() => {
 
     &::after {
       position: absolute;
-      z-index: -1;
-      background: url('@/assets/images/pic_banner_bg_short.png') 100% no-repeat;
-      background-size: 100% 100%;
-
-      // background: linear-gradient(180deg, rgb(0 0 0 / 30%) 50%, rgb(3 36 42 / 100%) 100%);
+      z-index: 0;
+      background: linear-gradient(180deg, rgb(0 0 0 / 30%) 0%, rgb(3 36 42 / 80%) 100%);
       content: '';
       inset: 0;
     }
@@ -230,9 +230,65 @@ const banners = computed(() => {
     z-index: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 0 25px;
+    padding: 8% 25px 10%;
+    gap: 12px;
+
+    .title-wrap {
+      flex: 2;
+      width: 100%;
+      margin: 0;
+      max-height: 40%;
+
+      h1 {
+        margin: 0;
+        color: #fff;
+        font-family: $font-family-black;
+        font-size: 26px;
+        line-height: 1.2;
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .highlight {
+        display: inline;
+        color: $primary-color;
+        font-family: $font-family-black;
+        margin-left: 4px;
+      }
+    }
+
+    .subtitle-wrap {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 4px;
+        color: #fff;
+        font-family: $font-family-bold;
+        font-size: 16px;
+        line-height: 1.2;
+        text-align: left;
+        white-space: normal;
+        word-break: normal;
+      }
+    }
+
+    .info-card {
+      flex: 3;
+      width: 100%;
+      max-height: 50%;
+
+      p {
+        color: rgb(255 255 255 / 90%);
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: left;
+        white-space: normal;
+        word-break: normal;
+      }
+    }
   }
 
   .controls-wrapper {
@@ -240,7 +296,8 @@ const banners = computed(() => {
 
     // top: 457px;
     // top: 487px;
-    top: 350px;
+    // top: 350px;
+    top: 320px;
     right: 0;
     left: 0;
     z-index: 2;
@@ -280,55 +337,6 @@ const banners = computed(() => {
         border-radius: 4px;
         background: #fff;
       }
-    }
-  }
-
-  .title-wrap {
-    width: 100%;
-    max-height: 152px;
-    margin: 30px 0 16px;
-
-    h1 {
-      font-family: $font-family-black;
-      font-size: 34px;
-      line-height: 38px;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .highlight {
-      display: inline;
-      color: $primary-color;
-      font-family: $font-family-black;
-      margin-left: 8px;
-    }
-  }
-
-  .info-card {
-    width: 325px;
-    height: 172px;
-    border-radius: 12px;
-
-    h3 {
-      height: 52px;
-      margin: 0 0 10px;
-      color: #fff;
-      font-family: $font-family-bold;
-      font-size: 20px;
-      text-align: left;
-      line-height: 26px;
-      white-space: normal;
-      word-break: normal;
-    }
-
-    p {
-      height: 110px;
-      color: #fff;
-      font-size: 16px;
-      line-height: 22px;
-      text-align: left;
-      white-space: normal;
-      word-break: normal;
     }
   }
 

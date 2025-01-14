@@ -28,7 +28,7 @@ export async function loginApi(params) {
 
   if (response?.code === '0000' && response?.data) {
     // 登录成功，将token存入cookies
-    Cookies.set('VEBSON_TOKEN', response.data)
+    Cookies.set('VEBSON_PROP_TRADER_TOKEN', response.data)
   }
 
   return response
