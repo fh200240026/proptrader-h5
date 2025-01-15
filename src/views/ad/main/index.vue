@@ -28,12 +28,14 @@
   </div>
 
   <!-- 右侧固定悬浮下载容器 -->
-  <div class="fixed-download" @click="handleDownloadApp">
-    <div class="download-icon">
-      <img :src="installAppIcon" alt="download app" class="icon" />
+  <Transition name="fade">
+    <div v-show="showFixedDownload" class="fixed-download" @click="handleDownloadApp">
+      <div class="download-icon">
+        <img :src="installAppIcon" alt="download app" class="icon" />
+      </div>
+      <div class="download-text">{{ TEXTS.BUTTONS.DOWNLOAD_APP }}</div>
     </div>
-    <div class="download-text">{{ TEXTS.BUTTONS.DOWNLOAD_APP }}</div>
-  </div>
+  </Transition>
 
   <!-- 下载选择弹窗 -->
   <info-dialog
@@ -101,6 +103,11 @@ let isFirstMount = true
 
 const showDownloadDialog = ref(false)
 const downloadLink = ref('')
+const startChallengeRef = ref(null)
+const showFixedDownload = ref(true)
+
+// 创建 MutationObserver 实例
+let observer = null
 
 // 获取首页数据
 const fetchHomeData = async () => {
@@ -143,6 +150,9 @@ onMounted(() => {
   Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
   initializeComponent()
   saveProBurialPointLog(0) // 0 表示访问
+
+  // 初始化 MutationObserver
+  initIntersectionObserver()
 })
 
 onActivated(() => {
@@ -158,6 +168,11 @@ onBeforeUnmount(() => {
   console.log('AdMain onBeforeUnmount')
   if (scroll.value) {
     scroll.value.destroy()
+  }
+  // 清理 observer
+  if (observer) {
+    observer.disconnect()
+    observer = null
   }
 })
 
@@ -196,14 +211,14 @@ const saveProBurialPointLog = async pointType => {
 const handleDownloadApp = async () => {
   try {
     if (downloadLink.value) {
-      asyncWindowOpen(downloadLink.value)
-      saveProBurialPointLog(1) // 1 表示安装/下载
+      await saveProBurialPointLog(1) // 1 表示安装/下载
+      asyncWindowOpen(downloadLink.value, false)
     } else {
       // 如果缓存的链接不存在,重新获取一次
       await fetchDownloadLink()
       if (downloadLink.value) {
-        asyncWindowOpen(downloadLink.value)
-        saveProBurialPointLog(1)
+        await saveProBurialPointLog(1)
+        asyncWindowOpen(downloadLink.value, false)
       } else {
         console.error('Download link not available')
         showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
@@ -232,6 +247,31 @@ const handleStartChallenge = async () => {
   } finally {
     startChallengeLoading.value = false
   }
+}
+
+// 初始化 IntersectionObserver
+const initIntersectionObserver = () => {
+  nextTick(() => {
+    const scrollWrapper = document.querySelector('.scroll-wrapper')
+    const startChallengeElement = document.querySelector('.start-challenge')
+
+    if (!scrollWrapper || !startChallengeElement) return
+
+    const options = {
+      root: scrollWrapper,
+      rootMargin: '0px',
+      threshold: 0.01
+    }
+
+    const callback = entries => {
+      entries.forEach(entry => {
+        showFixedDownload.value = !entry.isIntersecting
+      })
+    }
+
+    observer = new IntersectionObserver(callback, options)
+    observer.observe(startChallengeElement)
+  })
 }
 </script>
 
@@ -328,17 +368,20 @@ const handleStartChallenge = async () => {
 .fixed-download {
   position: fixed;
   right: 0;
-  bottom: 100px;
+  bottom: 0;
   z-index: 100;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
   padding: 5px 8px;
   background: $primary-color;
-  border-radius: 12px 0 0 12px;
+
+  // border-radius: 12px 0 0 12px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
   cursor: pointer;
+  transition: opacity 0.3s ease-in-out;
 
   &:active {
     opacity: 0.9;
@@ -364,5 +407,23 @@ const handleStartChallenge = async () => {
     text-align: center;
     white-space: nowrap;
   }
+}
+
+// 添加渐入渐出过渡效果
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.3s ease-in-out;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  // opacity: 0;
+  transform: translateY(100%);
+}
+
+.fade-enter-to,
+.fade-leave-from {
+  // opacity: 1;
+  transform: translateY(0);
 }
 </style>

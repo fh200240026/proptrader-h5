@@ -15,12 +15,13 @@
     "stylelint": "stylelint \"**/*.{css,scss,vue}\" --fix",
     "prepare": "husky install",
     "stash": "./scripts/git_stash.sh",
+    "commit": "./scripts/commit.sh",
     "commit:quick": "node scripts/quick-commit.js",
-    "commit:message": "node scripts/quick-commit.js",
     "rebase": "./scripts/git_rebase.sh",
     "tag:create": "./scripts/tag_manager.sh create",
     "tag:delete": "./scripts/tag_manager.sh delete",
-    "build:archive": "./scripts/build_archive.sh"
+    "build:archive": "./scripts/build_archive.sh",
+    "branch:clean": "./scripts/delete_backup_branches.sh"
   },
   "dependencies": {
     "@fingerprintjs/fingerprintjs": "^4.5.1",

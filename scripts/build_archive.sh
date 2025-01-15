@@ -14,8 +14,18 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 # ARCHIVE_NAME="${PACKAGE_NAME}_dist_${TIMESTAMP}.7z"
 ARCHIVE_NAME="dist.7z"
 
-# 创建 EXTRA 目录（如果不存在）
-mkdir -p EXTRA
+echo "=========== 开始清理 ==========="
+# 修改 EXTRA 目录的所有权
+if [ -d "EXTRA" ]; then
+  echo "修改 EXTRA 目录权限..."
+  sudo chown -R rosygray:rosygray EXTRA
+  echo "清理 EXTRA 目录中的旧文件..."
+  rm -rf EXTRA/dist EXTRA/dist.7z
+else
+  echo "创建 EXTRA 目录..."
+  mkdir -p EXTRA
+  sudo chown -R rosygray:rosygray EXTRA
+fi
 
 echo "=========== 开始构建 ==========="
 # 执行构建

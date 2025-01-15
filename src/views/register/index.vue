@@ -1,6 +1,6 @@
 <template>
   <div class="register-page">
-    <BackButton />
+    <BackButton :goback="ROUTES.LOGIN" />
 
     <div class="form-container">
       <Logo />

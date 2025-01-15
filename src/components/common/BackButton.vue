@@ -13,13 +13,21 @@ const props = defineProps({
   visible: {
     type: Boolean,
     default: true
+  },
+  goback: {
+    type: String,
+    default: ''
   }
 })
 
 const router = useRouter()
 
 const handleBack = () => {
-  if (props.visible) {
+  if (!props.visible) return
+
+  if (props.goback) {
+    router.push({ name: props.goback })
+  } else {
     router.back()
   }
 }

@@ -1,6 +1,6 @@
 import { resolve } from 'path'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, splitVendorChunkPlugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import AutoImport from 'unplugin-auto-import/vite'
 import VueSetupExtend from 'vite-plugin-vue-setup-extend'
@@ -205,7 +205,8 @@ export default defineConfig(({ command, mode }) => {
         ],
         // 解析路径别名
         resolvers: []
-      })
+      }),
+      splitVendorChunkPlugin()
     ],
 
     resolve: {
@@ -244,12 +245,17 @@ export default defineConfig(({ command, mode }) => {
       assetsDir: 'assets',
       emptyOutDir: true,
       rollupOptions: {
+        input: {
+          index: resolve(__dirname, 'index.html'),
+          ad: resolve(__dirname, 'ad.html')
+        },
         output: {
           entryFileNames: 'assets/js/[name]-[hash].js',
           chunkFileNames: 'assets/js/[name]-[hash].js',
           manualChunks: {
-            vendor: ['vue', 'vue-router', 'vant'],
-            lodash: ['lodash-es/debounce']
+            'vue-vendor': ['vue', 'vue-router', 'pinia'],
+            'vant-vendor': ['vant'],
+            'utils-vendor': ['lodash-es', 'js-cookie', 'axios']
           },
           assetFileNames: assetInfo => {
             const info = assetInfo.name.split('.')
@@ -263,10 +269,6 @@ export default defineConfig(({ command, mode }) => {
             }
             return `assets/${extType}/[name]-[hash][extname]`
           }
-        },
-        input: {
-          main: resolve(__dirname, 'index.html'),
-          ad: resolve(__dirname, 'ad.html')
         }
       },
       manifest: true,
