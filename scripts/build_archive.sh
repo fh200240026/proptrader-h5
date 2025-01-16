@@ -4,6 +4,13 @@
 # 确保脚本抛出遇到的错误
 set -e
 
+# 定义需要排除的文件列表
+EXCLUDE_FILES=(
+  # "stats.html"
+  # "stats.gz"
+  # 在这里添加更多需要排除的文件
+)
+
 # 读取 package.json 中的 name 字段
 PACKAGE_NAME=$(node -p "require('./package.json').name")
 
@@ -29,7 +36,7 @@ fi
 
 echo "=========== 开始构建 ==========="
 # 执行构建
-pnpm build
+ANALYZE=false pnpm build
 
 echo "=========== 开始打包 ==========="
 echo "打包文件名: ${ARCHIVE_NAME}"
@@ -43,9 +50,15 @@ if ! command -v 7z &> /dev/null; then
     exit 1
 fi
 
+# 构建排除参数
+EXCLUDE_PARAMS=""
+for file in "${EXCLUDE_FILES[@]}"; do
+  EXCLUDE_PARAMS+=" -xr!$file"
+done
+
 # 进入 dist 目录并压缩
 cd dist
-7z a "../EXTRA/${ARCHIVE_NAME}" ./* -mx=9
+7z a "../EXTRA/${ARCHIVE_NAME}" ./* -mx=9 ${EXCLUDE_PARAMS}
 
 echo "=========== 打包完成 ==========="
 echo "文件已保存到: EXTRA/${ARCHIVE_NAME}"

@@ -30,7 +30,7 @@
 </template>
 
 <script setup name="HomeMain">
-import ChallengeHeader from './components/ChallengeHeader.vue'
+import ChallengeHeader from './components/ChallengeHeader_old.vue'
 import ChallengeStats from './components/ChallengeStats.vue'
 import QuickActions from './components/QuickActions.vue'
 import CouponList from './components/CouponList.vue'

@@ -1194,6 +1194,12 @@ export const TEXTS = {
       LINK_NOT_AVAILABLE: 'Download link not available',
       HANDLE_FAILED: 'Failed to handle download'
     }
+  },
+  PRIVACY_POLICY: {
+    TITLE: 'Privacy Policy',
+    CONTENT: {
+      LOADING_ERROR: 'Failed to load privacy policy content'
+    }
   }
 }
 

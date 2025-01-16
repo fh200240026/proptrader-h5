@@ -16,6 +16,13 @@ export function setupRedirectGuard(router) {
         return
       }
 
+      // 判断当前是否在隐私政策页面
+      const isPrivacyPolicyPage = window.location.pathname.startsWith('/privacy-policy')
+      if (isPrivacyPolicyPage) {
+        next({ name: ROUTES.PRIVACY_POLICY })
+        return
+      }
+
       // 主页面的重定向逻辑
       const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
       next(token ? { name: ROUTES.HOME } : { name: ROUTES.LOGIN })

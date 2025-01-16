@@ -1,7 +1,7 @@
 <template>
   <van-nav-bar
     :title="title"
-    left-arrow
+    :left-arrow="showBack"
     @click-left="router.back()"
     :border="false"
     class="nav-bar"
@@ -16,6 +16,10 @@ defineProps({
   title: {
     type: String,
     default: ''
+  },
+  showBack: {
+    type: Boolean,
+    default: true
   }
 })
 

@@ -73,7 +73,9 @@
         >
           <span class="consent-text">
             {{ TEXTS.CONSENT.TEXT }}
-            <span class="privacy-link">{{ TEXTS.LINKS.PRIVACY_POLICY }}</span>
+            <span class="privacy-link" @click="handlePrivacyPolicyClick">{{
+              TEXTS.LINKS.PRIVACY_POLICY
+            }}</span>
           </span>
         </van-checkbox>
       </div>
@@ -302,6 +304,13 @@ const onConfirmCountry = (value, index) => {
 onMounted(() => {
   fetchCountries()
 })
+
+const handlePrivacyPolicyClick = () => {
+  router.push({
+    name: ROUTES.PRIVACY_POLICY,
+    query: { showBack: 'true' }
+  })
+}
 </script>
 
 <style lang="scss" scoped>

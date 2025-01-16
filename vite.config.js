@@ -1,6 +1,6 @@
 import { resolve } from 'path'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig, loadEnv, splitVendorChunkPlugin } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import AutoImport from 'unplugin-auto-import/vite'
 import VueSetupExtend from 'vite-plugin-vue-setup-extend'
@@ -45,12 +45,13 @@ export default defineConfig(({ command, mode }) => {
         deleteOriginFile: false // 是否删除原文件
       }),
       // 打包分析
-      visualizer({
-        open: true, // 构建完成后自动打开分析报告
-        gzipSize: true, // 显示 gzip 后的大小
-        brotliSize: true, // 显示 brotli 压缩后的大小
-        filename: 'dist/stats.html' // 分析报告的文件名
-      }),
+      process.env.ANALYZE === 'true' &&
+        visualizer({
+          open: true, // 构建完成后自动打开分析报告
+          gzipSize: true, // 显示 gzip 后的大小
+          brotliSize: true, // 显示 brotli 压缩后的大小
+          filename: 'dist/stats.html' // 分析报告的文件名
+        }),
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'auto',
@@ -205,8 +206,7 @@ export default defineConfig(({ command, mode }) => {
         ],
         // 解析路径别名
         resolvers: []
-      }),
-      splitVendorChunkPlugin()
+      })
     ],
 
     resolve: {
@@ -247,7 +247,8 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'index.html'),
-          ad: resolve(__dirname, 'ad.html')
+          ad: resolve(__dirname, 'ad.html'),
+          privacyPolicy: resolve(__dirname, 'privacy-policy.html')
         },
         output: {
           entryFileNames: 'assets/js/[name]-[hash].js',

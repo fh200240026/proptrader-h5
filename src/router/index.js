@@ -9,6 +9,7 @@ import { setupRouterGuards } from './setup-router-guards'
 import Register from '@/views/register/index.vue'
 import Login from '@/views/login/index.vue'
 import ForgotPassword from '@/views/forgot-password/index.vue'
+import PrivacyPolicy from '@/views/privacy-policy/index.vue'
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
 import ChallengeRules from '@/views/home/challenge-rules/index.vue'
@@ -66,6 +67,15 @@ export const nestedRoutes = [
         path: '/forgot-password',
         name: ROUTES.FORGOT_PASSWORD,
         component: ForgotPassword
+      },
+      {
+        path: '/privacy-policy',
+        name: ROUTES.PRIVACY_POLICY,
+        component: PrivacyPolicy,
+        meta: {
+          keepAlive: false,
+          themeColor: '#03242a'
+        }
       },
       {
         path: '/home',

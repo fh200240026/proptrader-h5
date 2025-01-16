@@ -1,4 +1,5 @@
 export const ROUTES = {
+  ROOT: 'Root',
   HOME: 'Home',
   HOME_MAIN: 'HomeMain',
   ACCOUNT: 'Account',
@@ -12,6 +13,7 @@ export const ROUTES = {
   LOGIN: 'Login',
   REGISTER: 'Register',
   FORGOT_PASSWORD: 'ForgotPassword',
+  PRIVACY_POLICY: 'PrivacyPolicy',
   ADD_CHALLENGE: 'AddChallenge',
   CHALLENGE_RULES: 'ChallengeRules',
   LEADERBOARD: 'Leaderboard',

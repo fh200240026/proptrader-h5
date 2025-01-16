@@ -1,6 +1,6 @@
 <template>
   <div class="sub-page-layout">
-    <nav-bar :title="title" />
+    <nav-bar :title="title" :show-back="showBack" />
     <div class="sub-page-content" ref="contentRef">
       <slot></slot>
     </div>
@@ -16,6 +16,10 @@ defineProps({
   title: {
     type: String,
     required: true
+  },
+  showBack: {
+    type: Boolean,
+    default: true
   }
 })
 
