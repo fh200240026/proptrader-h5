@@ -29,7 +29,7 @@ git commit -m "$1"
 
 # 推送到远程仓库
 echo "推送到远程..."
-git push origin ${CURRENT_BRANCH}
+git push rosygray ${CURRENT_BRANCH}
 
 echo "=========== 提交完成 ==========="
 echo "已成功推送到分支: ${CURRENT_BRANCH}" 

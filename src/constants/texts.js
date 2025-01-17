@@ -892,7 +892,9 @@ export const TEXTS = {
             REVERSE_IMAGE: 'Please upload reverse image'
           },
           SAVE_FAILED: 'Failed to save information'
-        }
+        },
+        NATIONALITY_RESTRICTION:
+          'We do not offer our services to residents of certain jurisdictions such as Canada, Malaysia, Romania, Singapore, the United States and to jurisdictions on the FATF and EU/UN sanctions lists.'
       }
     },
     BANK: {

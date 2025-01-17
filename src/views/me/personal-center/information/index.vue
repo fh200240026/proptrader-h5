@@ -95,6 +95,11 @@
                 <template #label>
                   <span class="required">*</span>
                   {{ TEXTS.ME.INFORMATION.NATIONALITY }}
+                  <img
+                    class="icon-detail"
+                    src="@/assets/images/icon_xiangqing@2x.png"
+                    @click.stop="handleNationalityInfoClick"
+                  />
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
@@ -276,6 +281,15 @@
       :columns="countries"
       @confirm="onNationalityConfirm"
     />
+
+    <!-- 国籍提示弹窗 -->
+    <info-dialog
+      v-model="showNationalityInfoDialog"
+      :title="TEXTS.ME.INFORMATION.NATIONALITY"
+      :message="TEXTS.ME.INFORMATION.MESSAGES.NATIONALITY_RESTRICTION"
+      type="short"
+      :height="238"
+    />
   </div>
 </template>
 
@@ -301,6 +315,7 @@ import {
 import { useBaseInfoStore } from '@/stores/base-info'
 import { useCountryListStore } from '@/stores/country-list'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
+import InfoDialog from '@/components/common/InfoDialog.vue'
 
 const router = useRouter()
 const baseInfoStore = useBaseInfoStore()
@@ -591,6 +606,14 @@ const fetchAreaCodes = async () => {
 const showSaveButton = computed(() => {
   return currentUserInfoStore.userInfo?.infoCompleteProgress !== INFO_COMPLETE_PROGRESS.COMPLETED
 })
+
+// 国籍提示弹窗
+const showNationalityInfoDialog = ref(false)
+
+// 处理国籍信息图标点击
+const handleNationalityInfoClick = () => {
+  showNationalityInfoDialog.value = true
+}
 </script>
 
 <style lang="scss" scoped>
@@ -639,10 +662,19 @@ const showSaveButton = computed(() => {
               }
 
               .van-field__label {
+                display: flex;
+                align-items: center;
                 width: auto;
-                margin-right: 10px;
                 color: $text-white-0;
                 font-size: 14px;
+                margin-right: 10px;
+
+                .icon-detail {
+                  width: 13px;
+                  height: 13px;
+                  margin-left: 4px;
+                  cursor: pointer;
+                }
               }
 
               .van-field__value {
