@@ -13,3 +13,11 @@ if (proChannelCode) {
 } else {
   localStorage.removeItem('uni-proChannel-code')
 }
+
+// 设置adid
+const adid = window.location.search.split('adid=')[1]?.split?.('&')[0]
+if (adid) {
+  localStorage.setItem('uni-adid', adid)
+} else {
+  localStorage.removeItem('uni-proChannel-code')
+}
