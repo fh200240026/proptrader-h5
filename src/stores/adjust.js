@@ -11,6 +11,7 @@ export const adjustEventKeys = {
 export const useAdjustStore = defineStore('adjust', () => {
   // 状态
   const webUuid = ref('')
+  const isApp = ref(false)
 
   const init = () => {
     webUuid.value = ''
@@ -29,8 +30,11 @@ export const useAdjustStore = defineStore('adjust', () => {
     const uniAdid = localStorage.getItem('uni-adid')
     if (isUni && uniAdid) {
       webUuid.value = uniAdid
+      isApp.value = true
       return
     }
+
+    isApp.value = false
     // H5
     Adjust.waitForWebUUID().then(uuid => {
       webUuid.value = uuid

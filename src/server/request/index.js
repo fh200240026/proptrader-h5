@@ -22,7 +22,7 @@ service.interceptors.request.use(
   config => {
     console.log('config:request ', config)
 
-    const { webUuid } = useAdjustStore()
+    const { isApp, webUuid } = useAdjustStore()
 
     // 检查网络状态
     if (!canMakeRequest()) {
@@ -47,7 +47,11 @@ service.interceptors.request.use(
     }
     // 添加设备ID,埋点用
     if (webUuid) {
-      config.headers['Device-ID'] = webUuid
+      if (isApp) {
+        config.headers['x-gps-adid'] = webUuid
+      } else {
+        config.headers['x-web-uuid'] = webUuid
+      }
     }
     config.headers['Accept-Language'] = 'en_US'
     return config
