@@ -11,7 +11,7 @@ import { usePreventZoom } from '@composables/usePreventZoom'
 import { computed } from 'vue'
 import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
-import { useAdjustStore } from '@/stores/adjust'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 // 使用移动端缩放预防
 usePreventZoom()
@@ -25,8 +25,8 @@ const keepAliveComponents = computed(() => {
 })
 
 // 初始化埋点
-const { init } = useAdjustStore()
-init()
+const { getAppsFlyerId } = useAppsFlyerStore()
+getAppsFlyerId()
 </script>
 
 <style>
