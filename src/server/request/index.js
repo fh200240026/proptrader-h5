@@ -6,6 +6,7 @@ import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
 import { canMakeRequest, setNetworkError } from '@/composables/useNetworkStatus'
 import { AUTH_WHITE_LIST } from '@/config/white-list'
+import { useAdjustStore } from '@/stores/adjust'
 
 // 创建 axios 实例
 const service = axios.create({
@@ -20,6 +21,8 @@ const service = axios.create({
 service.interceptors.request.use(
   config => {
     console.log('config:request ', config)
+
+    const { isApp, webUuid } = useAdjustStore()
 
     // 检查网络状态
     if (!canMakeRequest()) {
@@ -41,6 +44,14 @@ service.interceptors.request.use(
 
     if (token) {
       config.headers['U-Auth-Token'] = token
+    }
+    // 添加设备ID,埋点用
+    if (webUuid) {
+      if (isApp) {
+        config.headers['x-gps-adid'] = webUuid
+      } else {
+        config.headers['x-web-uuid'] = webUuid
+      }
     }
     config.headers['Accept-Language'] = 'en_US'
     return config

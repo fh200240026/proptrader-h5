@@ -11,6 +11,7 @@ import { usePreventZoom } from '@composables/usePreventZoom'
 import { computed } from 'vue'
 import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
+import { useAdjustStore } from '@/stores/adjust'
 
 // 使用移动端缩放预防
 usePreventZoom()
@@ -22,6 +23,10 @@ initNetworkStatusMonitor()
 const keepAliveComponents = computed(() => {
   return keepAliveViewsManager.views.value
 })
+
+// 初始化埋点
+const { init } = useAdjustStore()
+init()
 </script>
 
 <style>

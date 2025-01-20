@@ -25,6 +25,7 @@
     "branch:clean": "./scripts/delete_backup_branches.sh"
   },
   "dependencies": {
+    "@adjustcom/adjust-web-sdk": "^5.7.1",
     "@fingerprintjs/fingerprintjs": "^4.5.1",
     "axios": "^1.7.8",
     "better-scroll": "^2.5.1",
