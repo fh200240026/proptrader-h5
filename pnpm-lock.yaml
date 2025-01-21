@@ -12,6 +12,9 @@ importers:
 
   .:
     dependencies:
+      '@adjustcom/adjust-web-sdk':
+        specifier: ^5.7.1
+        version: 5.7.1
       '@fingerprintjs/fingerprintjs':
         specifier: ^4.5.1
         version: 4.5.1
@@ -168,6 +171,9 @@ importers:
         version: 7.3.0
 
 packages:
+
+  '@adjustcom/adjust-web-sdk@5.7.1':
+    resolution: {integrity: sha512-4CMhI512qiIquYTdAVgKPzpCKqSCx7DRiK1VRraba/0wioGVlgVuqYMfuS+IWv3QUICKbSKyClFArXDN3FtPjw==}
 
   '@ampproject/remapping@2.3.0':
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
@@ -4220,6 +4226,10 @@ packages:
     resolution: {integrity: sha512-uzgraf4njmmHAbEUxMJ8Oxg+P3fT04O+9p7gY+wJRVxo8Ge+KmYv0WJev945EH4wFuc4OY2NLXz46FZrWS9xJg==}
 
 snapshots:
+
+  '@adjustcom/adjust-web-sdk@5.7.1':
+    dependencies:
+      '@babel/runtime': 7.26.0
 
   '@ampproject/remapping@2.3.0':
     dependencies:

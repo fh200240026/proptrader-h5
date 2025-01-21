@@ -190,9 +190,18 @@ onDeactivated(() => {
 // 获取渠道码
 const getChannelCode = () => {
   const path = window.location.pathname
+  const search = window.location.search
   console.log('path: ', path)
+  console.log('search: ', search)
 
-  // 检查路径中是否包含 channelCode
+  // 先检查 URL 参数中是否包含 channelCode
+  const searchParams = new URLSearchParams(search)
+  const queryChannelCode = searchParams.get('channelCode')
+  if (queryChannelCode) {
+    return queryChannelCode
+  }
+
+  // 如果 URL 参数中没有，则检查路径中是否包含 channelCode
   const match = path.match(/\/ad\/channelCode=([^/]+)/)
   return match ? match[1] : 'prop'
 }
