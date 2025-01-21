@@ -259,8 +259,7 @@ const handleRegister = async () => {
     // 先验证验证码
     // await verifyVerificationCode()
 
-    // 获取渠道码，优先从localStorage获取
-    const proChannelCode = localStorage.getItem('uni-pro-channel-code') || route.query.channelCode
+    const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')
 
     // 构造注册参数
     const registerParams = {
