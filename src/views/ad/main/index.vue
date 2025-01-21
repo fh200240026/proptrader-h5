@@ -86,7 +86,6 @@ import { getDeviceId } from '@/utils/device'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { showToast } from 'vant'
 import Cookies from 'js-cookie'
-import { useAdjustStore, adjustEventKeys } from '@/stores/adjust'
 
 defineOptions({
   name: 'AdMain'
@@ -106,10 +105,6 @@ const showDownloadDialog = ref(false)
 const downloadLink = ref('')
 const startChallengeRef = ref(null)
 const showFixedDownload = ref(true)
-// 埋点
-const { sendEvent } = useAdjustStore()
-// 初始化埋点
-sendEvent(adjustEventKeys.VIEW)
 
 // 创建 MutationObserver 实例
 let observer = null
@@ -224,7 +219,6 @@ const saveProBurialPointLog = async pointType => {
 // 处理下载APP
 const handleDownloadApp = async () => {
   try {
-    sendEvent(adjustEventKeys.DOWNLOAD)
     if (downloadLink.value) {
       await saveProBurialPointLog(1) // 1 表示安装/下载
       asyncWindowOpen(downloadLink.value, false)
