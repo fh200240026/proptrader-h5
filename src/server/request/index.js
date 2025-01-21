@@ -10,7 +10,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 // 创建 axios 实例
 const service = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: 'https://9v3g50l6.ipyingshe.net/vebson/' || '/api',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json'
@@ -47,7 +47,7 @@ service.interceptors.request.use(
     }
     // 添加设备ID,埋点用
     if (appsflyerid) {
-      config.headers['appsflyer_id'] = appsflyerid
+      config.headers['x-web-uuid'] = appsflyerid
     }
     config.headers['Accept-Language'] = 'en_US'
     return config
