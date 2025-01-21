@@ -10,7 +10,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 // 创建 axios 实例
 const service = axios.create({
-  baseURL: 'https://9v3g50l6.ipyingshe.net/vebson/' || '/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json'
