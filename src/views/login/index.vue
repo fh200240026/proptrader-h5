@@ -110,6 +110,7 @@ const handleLogin = async formData => {
     await loginApi(loginParams)
     // showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
+    fbq && fbq('track', 'Login')
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.LOGIN.FAILED)
   } finally {
