@@ -1,6 +1,12 @@
 import { Dialog } from 'vant'
 import { registerSW } from 'virtual:pwa-register'
 
+// 动态添加渠道manifest.json
+const ID_PWA_CONFIG = {
+  prop: '/pwa/manifest.webmanifest',
+  hiya: '/pwa/manifest_hiya.webmanifest'
+}
+
 export function setupPWA() {
   console.log('开始设置 PWA...')
   const updateSW = registerSW({
@@ -51,6 +57,24 @@ export function setupPWA() {
       console.error('Service Worker 注册失败:', error)
     }
   })
+
+  // 根据渠道修改manifest
+  const tf = window.location.href.split('channelCode=')[1]?.split?.('&')[0] || null
+  const manifestUrl = ID_PWA_CONFIG[tf || 'prop']
+
+  !(function (b, e, v, t, s) {
+    const link = b.querySelector('link[rel="manifest"]')
+    console.log('======判断是否有manifest', link, v)
+    if (link) {
+      link.setAttribute('href', v)
+      return
+    }
+    t = b.createElement(e)
+    t.setAttribute('rel', 'manifest')
+    t.href = v
+    s = b.getElementsByTagName(e)[0]
+    s.parentNode.insertBefore(t, s)
+  })(document, 'link', manifestUrl)
 
   // 手动触发首次更新检查
   setTimeout(() => {

@@ -134,6 +134,10 @@ onMounted(() => {
     console.error('Error in PWA setup:', error)
   }
 })
+
+defineExpose({
+  handleInstallPWA
+})
 </script>
 
 <style lang="scss" scoped>

@@ -40,5 +40,6 @@ export const ROUTES = {
   WITHDRAW_FUNDS: 'WithdrawFunds',
   ADD_WITHDRAW_FUNDS: 'AddWithdrawFunds',
   AD: 'Ad',
-  AD_MAIN: 'AdMain'
+  AD_MAIN: 'AdMain',
+  AD_PWA: 'AdPWA'
 }

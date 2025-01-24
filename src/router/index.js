@@ -47,6 +47,7 @@ import WithdrawFunds from '@/views/me/withdraw-funds/index.vue'
 import AddWithdrawFunds from '@/views/me/withdraw-funds/add-withdraw-funds/index.vue'
 import Ad from '@/views/ad/index.vue'
 import AdMain from '@/views/ad/main/index.vue'
+import AD_PWA from '@/views/ad/pwa/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -329,6 +330,11 @@ export const nestedRoutes = [
             path: 'main',
             name: ROUTES.AD_MAIN,
             component: AdMain
+          },
+          {
+            path: 'pwa',
+            name: ROUTES.AD_PWA,
+            component: AD_PWA
           }
         ]
       }

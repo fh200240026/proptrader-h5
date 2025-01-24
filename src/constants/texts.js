@@ -28,6 +28,7 @@ export const TEXTS = {
     START_CHALLENGE_HEADER: 'Start Challenge',
     INSTALL_APP: 'Install App',
     DOWNLOAD_APP: 'Download App',
+    DOWNLOAD: 'Download',
     CONTINUE_BROWSER: 'Continue using the browser'
   },
   // 链接文本
