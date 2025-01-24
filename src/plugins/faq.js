@@ -1,18 +1,13 @@
-// export const ID_CONFIG = {
-//   '003': '1120177999822067',
-//   '005': '1591670548415601',
-//   '008': '405683745939515',
-//   '008_PAK': '1635314504066977',
-//   '008_BRA': '605678592124551'
-// }
+export const ID_CONFIG = {
+  APP: '1830919837672751',
+  H5: '626653529894506'
+}
 
-// 获取渠道id
+// 获取是否APP的id
 const isLocal = window.location.href.includes('localhost')
-const urlParams = new URLSearchParams(window.location.search)
-const tf = urlParams.get('tf') || localStorage.getItem('PROP_TF')
-// const id = isLocal ? null : ID_CONFIG[tf]
-const id = isLocal ? null : '1830919837672751'
-id && localStorage.setItem('PROP_TF', tf)
+const isAPP =
+  window.location.search.split('isUni=')[1]?.split?.('&')[0] || localStorage.getItem('is-uni')
+const id = isLocal ? null : ID_CONFIG[isAPP ? 'APP' : 'H5']
 
 !(function (f, b, e, v, n, t, s) {
   if (f.fbq || !id) return
