@@ -216,7 +216,13 @@ const saveProBurialPointLog = async pointType => {
 // 处理下载APP
 const installPwa = ref()
 const handleDownloadApp = async () => {
-  installPwa.value.handleInstallPWA()
+  try {
+    await saveProBurialPointLog(1) // 1 表示安装/下载
+    installPwa.value.handleInstallPWA()
+  } catch (error) {
+    console.error('Failed to handle download:', error)
+    showToast(TEXTS.AD.ERRORS.HANDLE_FAILED)
+  }
 }
 
 // 继续使用浏览器
