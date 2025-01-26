@@ -6,7 +6,8 @@ export const ID_CONFIG = {
 // 获取是否APP的id
 const isLocal = window.location.href.includes('localhost')
 const isAPP =
-  window.location.search.split('isUni=')[1]?.split?.('&')[0] || localStorage.getItem('is-uni')
+  window.location.href.split('isUni=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
+  localStorage.getItem('is-uni')
 const id = isLocal ? null : ID_CONFIG[isAPP ? 'APP' : 'H5']
 
 !(function (f, b, e, v, n, t, s) {

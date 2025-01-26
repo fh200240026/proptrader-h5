@@ -60,7 +60,8 @@ export function setupPWA() {
   })
 
   // 根据渠道修改manifest
-  const tf = window.location.href.split('channelCode=')[1]?.split?.('&')[0] || null
+  const tf =
+    window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || null
   const manifestUrl = ID_PWA_CONFIG[tf || 'prop']
 
   !(function (b, e, v, t, s) {
