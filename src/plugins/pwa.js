@@ -4,7 +4,8 @@ import { registerSW } from 'virtual:pwa-register'
 // 动态添加渠道manifest.json
 const ID_PWA_CONFIG = {
   prop: '/pwa/manifest.webmanifest',
-  hiya: '/pwa/manifest_hiya.webmanifest'
+  hiya: '/pwa/manifest_hiya.webmanifest',
+  hiya_pwa: '/pwa/manifest_hiya.webmanifest'
 }
 
 export function setupPWA() {

@@ -1,7 +1,7 @@
 {
   "name": "Vebson Prop Trader",
   "short_name": "Prop Trader",
-  "start_url": "/?proChannelCode=hiya",
+  "start_url": "/?proChannelCode=hiya_pwa",
   "display": "standalone",
   "background_color": "#ffffff",
   "lang": "en",
