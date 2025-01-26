@@ -185,14 +185,10 @@ onDeactivated(() => {
 
 // 获取渠道码
 const getChannelCode = () => {
-  const path = window.location.pathname
-  const search = window.location.search
-  console.log('path: ', path)
-  console.log('search: ', search)
-
-  // 先检查 URL 参数中是否包含 channelCode
-  const searchParams = new URLSearchParams(search)
-  const queryChannelCode = searchParams.get('channelCode')
+  const queryChannelCode = window.location.href
+    .split('channelCode=')[1]
+    ?.split?.('&')[0]
+    ?.split?.('#/')[0]
   if (queryChannelCode) {
     return queryChannelCode
   }
