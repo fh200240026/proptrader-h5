@@ -29,7 +29,8 @@ export function transformCountryOptions(data = []) {
     return data.map(item => ({
       text: item.countryNameEn,
       value: item.id,
-      dialCode: item.phoneNumberCode
+      dialCode: item.phoneNumberCode,
+      whatsappRegister: item.whatsappRegister
     }))
   } catch (error) {
     console.error('transformCountryOptions error: ', error)

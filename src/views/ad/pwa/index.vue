@@ -230,8 +230,8 @@ const handleContinueBrowser = async () => {
   showDownloadDialog.value = false
   const channelCode = getChannelCode()
   await router.push({
-    name: ROUTES.REGISTER,
-    query: { channelCode }
+    name: ROUTES.LOGIN,
+    query: { channelCode, isRegister: true }
   })
 }
 

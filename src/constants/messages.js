@@ -3,6 +3,7 @@ export const MESSAGES = {
   ERROR: {
     REQUIRED: {
       EMAIL: 'Please input your email!',
+      WHATSAPP: 'Please input your whatsapp!',
       PHONE: 'Please input your phone number!',
       PASSWORD: 'Please input your password!',
       VERIFICATION_CODE: 'Please enter verification code'

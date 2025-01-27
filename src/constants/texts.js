@@ -2,10 +2,14 @@ export const TEXTS = {
   // 标签页
   TABS: {
     EMAIL: 'Email',
-    PHONE: 'Phone'
+    PHONE: 'Phone',
+    SIGN_IN: 'Sign in',
+    REGISTER: 'Register'
   },
   // 输入框占位符
   PLACEHOLDERS: {
+    LOGIN: 'WhatsApp/Email/Phone',
+    WHATSAPP: 'WhatsApp',
     EMAIL: 'Email',
     PHONE: 'Phone Number',
     PASSWORD: 'Password',
@@ -29,7 +33,9 @@ export const TEXTS = {
     INSTALL_APP: 'Install App',
     DOWNLOAD_APP: 'Download App',
     DOWNLOAD: 'Download',
-    CONTINUE_BROWSER: 'Continue using the browser'
+    CONTINUE_BROWSER: 'Continue using the browser',
+    SIGN_IN: 'Sign in',
+    REMEMBER_ME: 'Remember me'
   },
   // 链接文本
   LINKS: {
@@ -406,7 +412,7 @@ export const TEXTS = {
     // 登录相关错误
     LOGIN: {
       FAILED: 'Login failed, please try again',
-      INVALID_CREDENTIALS: 'Invalid email/phone or password',
+      INVALID_CREDENTIALS: 'Invalid whatsapp/email/phone or password',
       COMMON: 'An error occurred during login'
     },
     // 注册相关错误

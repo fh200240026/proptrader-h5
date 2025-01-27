@@ -1,13 +1,11 @@
 <template>
   <div class="back-button" :class="{ invisible: !visible }" @click="handleBack">
-    <img class="back-icon" src="@images/icon_back@2x.png" alt="back" />
-    <span>{{ TEXTS.BUTTONS.BACK }}</span>
+    <van-icon name="arrow-left" size="28" />
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { TEXTS } from '@constants/texts'
 
 const props = defineProps({
   visible: {
@@ -36,15 +34,14 @@ const handleBack = () => {
 <style lang="scss" scoped>
 .back-button {
   position: fixed;
-  top: 0;
+  top: 8px;
   right: 0;
   left: 0;
   z-index: 100;
   display: flex;
   align-items: center;
-  height: 54px;
-  padding: 16px;
-  background: linear-gradient(180deg, rgb(0 0 0 / 80%) 0%, rgb(0 0 0 / 0%) 100%);
+  height: 36px;
+  padding-left: 20px;
   gap: 5px;
   cursor: pointer;
 

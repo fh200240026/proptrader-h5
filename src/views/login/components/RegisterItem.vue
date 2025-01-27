@@ -1,0 +1,566 @@
+<template>
+  <div class="email-login">
+    <div class="input-wrapper">
+      <van-field
+        v-model="formData.country"
+        :placeholder="TEXTS.PLACEHOLDERS.COUNTRY"
+        readonly
+        @click="showCountryPicker = true"
+      >
+        <template #right-icon>
+          <van-icon name="arrow-down" color="rgba(187, 187, 187, 1)" size="16" />
+        </template>
+      </van-field>
+    </div>
+
+    <div class="input-wrapper password-input-wrapper">
+      <van-field
+        v-if="whatsappRegister === 0"
+        v-model="formData.email"
+        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        clearable
+        :disabled="isVerifying"
+      />
+      <van-field
+        v-else
+        v-model="formData.phone"
+        :placeholder="TEXTS.PLACEHOLDERS.WHATSAPP"
+        clearable
+        :disabled="isVerifying"
+      />
+    </div>
+
+    <div class="send-code-wrapper input-wrapper password-input-wrapper">
+      <van-field
+        v-model="formData.verificationCode"
+        :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
+        class="code-input"
+        clearable
+        :disabled="!accountFinished || isVerifying"
+      />
+      <van-button
+        size="small"
+        type="primary"
+        class="send-code-btn"
+        :loading="sendCodeLoading"
+        :disabled="!accountFinished || cooldown > 0 || sendCodeLoading"
+        @click="handleSendCode"
+      >
+        {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
+      </van-button>
+    </div>
+
+    <div class="input-wrapper password-input-wrapper">
+      <van-field
+        v-model="formData.password"
+        :type="showPassword ? 'text' : 'password'"
+        :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
+        class="password-field"
+        clearable
+      >
+        <template #right-icon>
+          <img
+            class="password-toggle"
+            :class="{ 'password-hide': !showPassword, 'password-display': showPassword }"
+            :src="showPassword ? showIcon : hideIcon"
+            @click="showPassword = !showPassword"
+          />
+        </template>
+      </van-field>
+    </div>
+
+    <div class="input-wrapper password-input-wrapper">
+      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
+    </div>
+    <div class="input-wrapper password-input-wrapper">
+      <van-field
+        v-if="whatsappRegister === 1"
+        v-model="formData.email"
+        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        clearable
+        :disabled="isVerifying"
+      />
+      <van-field
+        v-else
+        v-model="formData.phone"
+        :placeholder="TEXTS.PLACEHOLDERS.PHONE"
+        clearable
+      />
+    </div>
+    <div class="consent-section">
+      <van-checkbox
+        v-model="formData.consent"
+        icon-size="18"
+        :icon="checked => (checked ? 'success' : '')"
+      >
+        <span class="consent-text">
+          {{ TEXTS.CONSENT.TEXT }}
+          <span class="privacy-link" @click="handlePrivacyPolicyClick">{{
+            TEXTS.LINKS.PRIVACY_POLICY
+          }}</span>
+        </span>
+      </van-checkbox>
+    </div>
+    <!-- 使用公共的国家选择器组件 -->
+    <CountryPicker v-model="showCountryPicker" :columns="countries" @confirm="onConfirmCountry" />
+  </div>
+</template>
+
+<script setup>
+import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { showToast } from 'vant'
+import { TEXTS } from '@constants/texts'
+// import { verifyCode } from '@mock/custom'
+import { useCountryListStore } from '@/stores/country-list'
+import { sendVerificationCodeApiV2 } from '@api/send-verification-code'
+import { MESSAGES } from '@constants/messages'
+import { ROUTES } from '@constants/routes'
+import { REGEX, VALIDATION } from '@constants/validation'
+import CountryPicker from '@/components/common/CountryPicker.vue'
+
+// 图标资源
+const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
+const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href
+
+const props = defineProps({
+  loading: Boolean
+})
+
+const emit = defineEmits(['update:loading', 'update:canLogin', 'login'])
+
+const router = useRouter()
+const showPassword = ref(false)
+const showCountryPicker = ref(false)
+const countries = ref([])
+const whatsappRegister = ref(1)
+const cooldown = ref(0)
+const sendCodeLoading = ref(false)
+
+const formData = reactive({
+  country: 'Pakistan',
+  countryId: '2',
+  email: '',
+  verificationCode: '',
+  password: '',
+  referrer: '',
+  phone: '',
+  consent: false
+})
+
+const accountFinished = computed(
+  () => !!(whatsappRegister.value === 1 ? formData.phone : formData.email)
+)
+
+// 计算属性：是否可以注册
+const canRegister = computed(() => {
+  return (
+    formData.countryId &&
+    accountFinished.value &&
+    formData.verificationCode &&
+    formData.password &&
+    formData.consent
+  )
+})
+
+// 获取国家列表
+const countryListStore = useCountryListStore()
+
+const fetchCountries = async () => {
+  try {
+    countries.value = await countryListStore.fetchCountryListOptions()
+  } catch (error) {
+    console.error('Failed to fetch countries:', error)
+    showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
+  }
+}
+// 国家选择器确认事件
+const onConfirmCountry = (value, index) => {
+  const selectedCountry = value.selectedOptions[0]
+  if (selectedCountry) {
+    formData.country = selectedCountry.text
+    formData.countryId = selectedCountry.value
+    whatsappRegister.value = selectedCountry.whatsappRegister
+  }
+}
+
+// 倒计时函数
+const startCooldown = () => {
+  cooldown.value = 60
+  const timer = setInterval(() => {
+    cooldown.value--
+    if (cooldown.value <= 0) {
+      clearInterval(timer)
+    }
+  }, 1000)
+}
+
+// 发送验证码
+const handleSendCode = async () => {
+  if (!accountFinished) {
+    showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
+    return
+  }
+
+  // 添加邮箱格式验证
+  if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+    showToast(MESSAGES.ERROR.INVALID.EMAIL)
+    return
+  }
+  // 只在用户填写了手机号时才验证格式
+  if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
+    showToast(MESSAGES.ERROR.INVALID.PHONE)
+    return
+  }
+
+  try {
+    sendCodeLoading.value = true
+    await sendVerificationCodeApiV2({
+      email: formData.email,
+      phone: formData.phone,
+      countryId: formData.countryId,
+      type: 0
+    })
+    showToast(MESSAGES.SUCCESS.SEND_CODE)
+    startCooldown()
+  } catch (error) {
+    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
+  } finally {
+    sendCodeLoading.value = false
+  }
+}
+
+const validateForm = () => {
+  if (!canRegister.value) {
+    return false
+  }
+
+  // 添加表单验证
+  if (whatsappRegister.value === 0 && !formData.email) {
+    showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
+    return false
+  }
+  if (whatsappRegister.value === 1 && !formData.phone) {
+    showToast(MESSAGES.ERROR.REQUIRED.WHATSAPP)
+    return false
+  }
+  if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+    showToast(MESSAGES.ERROR.INVALID.EMAIL)
+    return false
+  }
+  if (!formData.verificationCode) {
+    showToast(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
+    return false
+  }
+  if (!formData.password) {
+    showToast(MESSAGES.ERROR.REQUIRED.PASSWORD)
+    return false
+  }
+  if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+    showToast(MESSAGES.ERROR.INVALID.PASSWORD)
+    return false
+  }
+  // 只在用户填写了手机号时才验证格式
+  if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
+    showToast(MESSAGES.ERROR.INVALID.PHONE)
+    return false
+  }
+  if (!formData.consent) {
+    showToast(MESSAGES.ERROR.REQUIRED.CONSENT)
+    return false
+  }
+
+  return true
+}
+
+const validateAndUpdateStatus = () => {
+  // 判断是否可以注册
+  emit('update:canLogin', canRegister.value)
+}
+
+const handleAutoFill = () => {
+  setTimeout(validateAndUpdateStatus, 100)
+}
+
+const handleLogin = async () => {
+  if (!validateForm()) {
+    return
+  }
+
+  try {
+    emit('register', {
+      ...formData
+    })
+  } catch (error) {
+    showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
+  }
+}
+
+const handlePrivacyPolicyClick = () => {
+  router.push({
+    name: ROUTES.PRIVACY_POLICY,
+    query: { showBack: 'true' }
+  })
+}
+
+watch(
+  formData,
+  () => {
+    validateAndUpdateStatus()
+  },
+  { deep: true }
+)
+
+onMounted(() => {
+  fetchCountries()
+  const emailInput = document.querySelector('input[type="text"]')
+  const passwordInput = document.querySelector('input[type="password"]')
+
+  if (emailInput) {
+    emailInput.addEventListener('animationstart', handleAutoFill)
+  }
+  if (passwordInput) {
+    passwordInput.addEventListener('animationstart', handleAutoFill)
+  }
+})
+
+onUnmounted(() => {
+  const emailInput = document.querySelector('input[type="text"]')
+  const passwordInput = document.querySelector('input[type="password"]')
+
+  if (emailInput) {
+    emailInput.removeEventListener('animationstart', handleAutoFill)
+  }
+  if (passwordInput) {
+    passwordInput.removeEventListener('animationstart', handleAutoFill)
+  }
+})
+
+// 暴露登录方法给父组件
+defineExpose({
+  handleLogin,
+  canSubmit: () => {
+    return canRegister.value
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.password-input-wrapper {
+  margin-top: 16px;
+}
+
+.input-wrapper {
+  :deep(.van-field) {
+    height: 44px;
+    padding: 0 10px;
+    background-color: $field-bg-1;
+    border-radius: 8px;
+
+    &::after {
+      display: none;
+    }
+
+    .van-field__left-icon {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      color: $text-gray-1;
+      font-size: 20px;
+      line-height: 44px;
+    }
+
+    // .field-icon {
+    //   width: 20px;
+    //   height: 20px;
+    // }
+
+    .van-field__right-icon {
+      height: 44px;
+      color: $text-gray-1;
+      font-size: 16px;
+      line-height: 44px;
+    }
+
+    .van-field__body {
+      height: 100%;
+    }
+
+    .van-field__control {
+      height: 44px;
+      background: transparent;
+      color: $text-white-0;
+      font-size: 14px;
+      line-height: 44px;
+
+      &::placeholder {
+        color: $text-gray-1;
+        font-size: 14px;
+        line-height: 16px;
+      }
+
+      &:not(:placeholder-shown) {
+        font-family: $font-family-bold;
+      }
+
+      /* 覆盖浏览器自动填充样式 */
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-text-fill-color: $text-white-0 !important;
+        box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+        transition: background-color 5000s ease-in-out 0s;
+        caret-color: $text-white-0;
+      }
+    }
+  }
+
+  :deep(.van-field--error) {
+    .van-field__control {
+      color: $error-color;
+    }
+  }
+}
+
+.email-field {
+  :deep(.van-field__left-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 5px;
+
+    img {
+      width: 15px;
+      height: 11px;
+    }
+  }
+}
+
+.password-field {
+  :deep(.van-field__left-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 5px;
+
+    img {
+      width: 12px;
+      height: 14px;
+      margin-top: -2px;
+    }
+  }
+
+  :deep(.van-field__right-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  :deep(.password-toggle) {
+    cursor: pointer;
+  }
+
+  :deep(.password-hide) {
+    width: 14px;
+    height: 13px;
+  }
+
+  :deep(.password-display) {
+    width: 15px;
+    height: 10px;
+  }
+}
+
+.send-code-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  .code-input {
+    flex: 1;
+    margin-bottom: 0;
+  }
+
+  .send-code-btn {
+    height: 44px;
+    padding: 0 10px;
+    background: $primary-color;
+    font-family: AppleSDGothicNeo-SemiBold;
+    font-size: 12px;
+    border: none;
+    border-radius: 15px;
+    line-height: 44px;
+    white-space: nowrap;
+    min-width: 90px;
+  }
+}
+
+.consent-section {
+  margin: 25px 0 40px;
+  padding: 0 9px;
+
+  :deep(.van-checkbox) {
+    align-items: center;
+
+    .van-checkbox__label {
+      color: #fff;
+      font-size: 14px;
+      line-height: 22px;
+      margin-left: 10px;
+    }
+
+    .van-checkbox__icon {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 18px;
+      height: 18px;
+      background-color: transparent;
+      border: 1px solid rgb(187 187 187 / 100%);
+      border-radius: 6px;
+      transition: all 0.2s;
+
+      &--checked {
+        background-color: $primary-color;
+        border-color: $primary-color;
+
+        .van-badge__wrapper {
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .van-icon {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          border: 2px solid #fff;
+          border-top: none;
+          border-right: none;
+          width: 9px;
+          height: 5px;
+          margin: 0;
+        }
+      }
+
+      .van-icon {
+        background: none;
+        border: none;
+      }
+    }
+  }
+
+  .consent-text {
+    display: inline-block;
+    margin-top: -2px;
+    font-family: ArialMT;
+  }
+
+  .privacy-link {
+    color: $primary-color;
+    text-decoration: none;
+  }
+}
+</style>

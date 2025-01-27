@@ -298,3 +298,6 @@ export const WITHDRAW_RECORD_STATE_TEXT = {
   [WITHDRAW_RECORD_STATE.PARTIAL]: 'Partial',
   [WITHDRAW_RECORD_STATE.REVIEWING]: 'Reviewing'
 }
+
+// 存储的用户账户密码
+export const PROP_USER_ACOUNT = 'PROP_USER_ACOUNT'

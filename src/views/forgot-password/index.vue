@@ -11,7 +11,6 @@
           v-model="formData.email"
           :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
           clearable
-          left-icon="envelop-o"
           :error="!!emailError"
           :error-message="emailError"
           @focus="emailError = ''"
@@ -50,7 +49,6 @@
           :placeholder="TEXTS.PLACEHOLDERS.NEW_PASSWORD"
           class="password-field"
           clearable
-          left-icon="lock"
           :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
           :error="!!passwordError"
           :error-message="passwordError"
@@ -71,6 +69,7 @@
         {{ TEXTS.BUTTONS.SUBMIT }}
       </van-button>
     </div>
+    <div class="bottom-container"></div>
   </div>
 </template>
 
@@ -203,8 +202,8 @@ const handleSubmit = async () => {
 <style lang="scss" scoped>
 .forgot-password-page {
   height: 100%;
-  padding: 74px 16px 0;
-  background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
+  padding: 40px 24px 0;
+  background: #03242a;
   color: $text-white-0;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
@@ -212,26 +211,25 @@ const handleSubmit = async () => {
   overscroll-behavior: none;
 
   .form-container {
-    height: calc(100% + 20px);
-    margin-top: -20px;
+    height: 100%;
     overflow: hidden auto;
 
     .form-tip {
-      color: $primary-color;
-      font-size: 14px;
-      text-align: center;
-      margin-bottom: 24px;
-      line-height: 16px;
+      color: $text-white-0;
+      font-size: 16px;
+      margin-bottom: 8px;
+      line-height: 20px;
+      padding: 4px 0;
     }
 
     .input-wrapper {
-      margin-bottom: 24px;
+      margin-bottom: 16px;
 
       :deep(.van-field) {
         height: 44px;
         padding: 0 10px;
         background-color: $field-bg-1;
-        border-radius: 15px;
+        border-radius: 8px;
 
         &::after {
           display: none;
@@ -298,11 +296,37 @@ const handleSubmit = async () => {
         .code-input {
           flex: 1;
         }
+        .send-code-btn {
+          border-radius: 8px;
+        }
       }
     }
 
     .submit-button {
-      margin: 44px 0 40px;
+      margin: 40px 0 40px;
+      &.van-button--disabled {
+        background-color: $bg-dark-7;
+        color: $text-white-0;
+        opacity: 1;
+      }
+    }
+  }
+  .bottom-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 143px;
+    overflow: hidden;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -140px;
+      left: -101px;
+      width: 577.77px;
+      height: 283px;
+      background-image: url('@/assets/images/page_footer_bac@2x.png');
+      background-size: cover;
     }
   }
 }
