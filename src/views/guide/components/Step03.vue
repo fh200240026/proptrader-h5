@@ -49,7 +49,7 @@ const handleStart = () => {
 .step-02-view {
   position: relative;
   z-index: 1;
-  padding: 40px 25px 0;
+  padding: 53px 25px 0;
   color: #fff;
 
   .mb-24 {

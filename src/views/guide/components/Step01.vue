@@ -55,6 +55,10 @@ const handleNext = () => {
       line-height: 28px;
       opacity: 0.8;
 
+      &:last-child {
+        margin-bottom: 0;
+      }
+
       &::before {
         position: absolute;
         top: 50%;
