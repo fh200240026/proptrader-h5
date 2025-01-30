@@ -1209,6 +1209,42 @@ export const TEXTS = {
     CONTENT: {
       LOADING_ERROR: 'Failed to load privacy policy content'
     }
+  },
+  GUIDE: {
+    STEP01: {
+      TITLE: 'To be a Prop Trader',
+      LI01: 'Reward up to 80% of simulated profits',
+      LI02: 'Refundable Fees',
+      LI03: 'Performance Coaching Sessions',
+      LI04: 'All - Trading Tools & Services',
+      NEXT_BTN: 'Next'
+    },
+    STEP02: {
+      TITLE: 'Take the challenge ',
+      DESC: 'We designed a 2-step Evaluation Process based on certain Trading Objectives.',
+      DESC1:
+        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
+      CARD_STEP_01: 'STEP 01',
+      CARD_STEP_01_TITLE: 'Challenge Phase',
+      CARD_STEP_LI_01: 'Profit target 10%',
+      CARD_STEP_LI_02: 'Maximum Loss 10%',
+      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
+      CARD_STEP_LI_04: 'Minimum trading days 4',
+      CARD_STEP_02: 'STEP 02',
+      CARD_STEP_02_TITLE: 'Evalution Phase',
+      CARD_STEP_02_LI_01: 'Profit target 5%'
+    },
+    STEP03: {
+      TITLE: 'To be  a Prop Trader',
+      DESC: 'Pass our challenge and you can trade a funded account.with fictitious funds of up to $200,000. The only Trading Objectives we require you to respect  are the Maximum Losses Rules (Maximum Daily Loss  and Maximum Loss)',
+      BTN: 'Start',
+      CARD_STEP_03: 'STEP 03',
+      CARD_TITLE: 'Become An Prop Trader',
+      CARD_LI_01: 'No profit target',
+      CARD_LI_02: 'Maximum Loss 10%',
+      CARD_LI_03: 'Maximum Daily Loss 5%',
+      CARD_LI_04: 'Get refund'
+    }
   }
 }
 
