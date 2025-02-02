@@ -2,6 +2,12 @@
   <div class="home-main">
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
+        <page-header-bar />
+        <banner-item />
+        <account-size :showBtn="showBtn" />
+      </div>
+    </div>
+    <!--   <div class="scroll-content">
         <div class="banner-bg">
           <challenge-header />
           <challenge-stats />
@@ -23,22 +29,23 @@
         </div>
       </div>
     </div>
-
-    <!-- <install-p-w-a-button /> -->
-    <tab-bar />
+    <tab-bar /> -->
   </div>
 </template>
 
 <script setup name="HomeMain">
-import ChallengeHeader from './components/ChallengeHeader.vue'
-import ChallengeStats from './components/ChallengeStats.vue'
-import QuickActions from './components/QuickActions.vue'
-import CouponList from './components/CouponList.vue'
-import VebsonPropChallenge from './components/vebson-prop-challenge/index.vue'
-import TabBar from '@/components/common/TabBar.vue'
-import NoticeBar from '@/components/common/NoticeBar.vue'
-import TouchButton from '@/components/common/TouchButton.vue'
-import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
+import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
+import BannerItem from './components/BannerItem.vue'
+import AccountSize from './components/AccountSize.vue'
+// import ChallengeHeader from './components/ChallengeHeader.vue'
+// import ChallengeStats from './components/ChallengeStats.vue'
+// import QuickActions from './components/QuickActions.vue'
+// import CouponList from './components/CouponList.vue'
+// import VebsonPropChallenge from './components/vebson-prop-challenge/index.vue'
+// import TabBar from '@/components/common/TabBar.vue'
+// import NoticeBar from '@/components/common/NoticeBar.vue'
+// import TouchButton from '@/components/common/TouchButton.vue'
+// import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import {
   onActivated,
   onDeactivated,
@@ -49,80 +56,101 @@ import {
   nextTick,
   watch
 } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
-import { useHomeStore } from '@/stores/home'
+// import { useRoute, useRouter } from 'vue-router'
+// import { ROUTES } from '@/constants/routes'
+// import { TEXTS } from '@/constants/texts'
+// import { useHomeStore } from '@/stores/home'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 
 defineOptions({
   name: 'HomeMain'
 })
 
-const router = useRouter()
-const route = useRoute()
-const startChallengeLoading = ref(false)
-const isTouched = ref(false)
-const scroll = ref(null)
-const homeStore = useHomeStore()
-const homeLoading = ref(false)
+// const router = useRouter()
+// const route = useRoute()
+// const startChallengeLoading = ref(false)
+// const isTouched = ref(false)
+// const scroll = ref(null)
+// const homeStore = useHomeStore()
+// const homeLoading = ref(false)
 const { keepScrollWrapper } = useKeepScroll()
-let isFirstMount = true
+// let isFirstMount = true
 
-// 获取首页数据
-const fetchHomeData = async () => {
-  try {
-    homeLoading.value = true
-    await homeStore.fetchHomeData()
-  } catch (error) {
-    console.error('获取首页数据失败:', error)
-  } finally {
-    homeLoading.value = false
+// // 获取首页数据
+// const fetchHomeData = async () => {
+//   try {
+//     homeLoading.value = true
+//     await homeStore.fetchHomeData()
+//   } catch (error) {
+//     console.error('获取首页数据失败:', error)
+//   } finally {
+//     homeLoading.value = false
+//   }
+// }
+
+// // 初始化
+// const initializeComponent = async () => {
+//   if (isFirstMount) {
+//     await fetchHomeData()
+//     isFirstMount = false
+//   }
+// }
+
+// onMounted(() => {
+//   console.log('HomeMain onMounted - isFirstMount:', isFirstMount)
+//   initializeComponent()
+// })
+
+// onActivated(() => {
+//   console.log('HomeMain onActivated - isFirstMount:', isFirstMount)
+//   // 只有非首次加载时才重新获取数据
+//   if (!isFirstMount) {
+//     fetchHomeData()
+//   }
+// })
+
+// onBeforeUnmount(() => {
+//   console.log('HomeMain onBeforeUnmount')
+//   if (scroll.value) {
+//     scroll.value.destroy()
+//   }
+// })
+
+// onDeactivated(() => {
+//   console.log('HomeMain onDeactivated')
+//   // 重置 loading 状态
+//   homeLoading.value = false
+// })
+
+// const handleStartChallenge = async () => {
+//   try {
+//     startChallengeLoading.value = true
+//     await router.push({ name: ROUTES.ADD_CHALLENGE })
+//   } finally {
+//     startChallengeLoading.value = false
+//   }
+// }
+
+const showBtn = ref(true)
+const scrollFunc = e => {
+  console.log('scroll', e)
+  // 判断距离底部60px时隐藏按钮
+  if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
+    // do something
+    showBtn.value = false
+  } else {
+    showBtn.value = true
   }
 }
-
-// 初始化
-const initializeComponent = async () => {
-  if (isFirstMount) {
-    await fetchHomeData()
-    isFirstMount = false
-  }
-}
-
-onMounted(() => {
-  console.log('HomeMain onMounted - isFirstMount:', isFirstMount)
-  initializeComponent()
-})
-
 onActivated(() => {
-  console.log('HomeMain onActivated - isFirstMount:', isFirstMount)
-  // 只有非首次加载时才重新获取数据
-  if (!isFirstMount) {
-    fetchHomeData()
-  }
+  // 监听滚动条
+  keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
 })
 
 onBeforeUnmount(() => {
-  console.log('HomeMain onBeforeUnmount')
-  if (scroll.value) {
-    scroll.value.destroy()
-  }
+  // 取消监听滚动条
+  keepScrollWrapper.value.removeEventListener('scroll', scrollFunc)
 })
-
-onDeactivated(() => {
-  console.log('HomeMain onDeactivated')
-  // 重置 loading 状态
-  homeLoading.value = false
-})
-
-const handleStartChallenge = async () => {
-  try {
-    startChallengeLoading.value = true
-    await router.push({ name: ROUTES.ADD_CHALLENGE })
-  } finally {
-    startChallengeLoading.value = false
-  }
-}
 </script>
 
 <style lang="scss" scoped>
@@ -130,9 +158,7 @@ const handleStartChallenge = async () => {
   position: relative;
   width: 100vw;
   height: 100%;
-
-  // background: linear-gradient(180deg, $bg-dark-0 0%, $bg-dark-1 100%);
-  background: $bg-dark-1;
+  background-color: $bg-dark-1;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
@@ -140,7 +166,7 @@ const handleStartChallenge = async () => {
   .scroll-wrapper {
     position: absolute;
     z-index: 1;
-    inset: 0 0 calc(env(safe-area-inset-bottom) + $tabbar-height);
+    inset: 0;
     overflow: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
@@ -153,8 +179,10 @@ const handleStartChallenge = async () => {
 
   .scroll-content {
     min-height: 100%;
-    padding-bottom: 25px;
+    padding-bottom: 32px;
     overscroll-behavior: none;
+    position: relative;
+    z-index: 1;
   }
 
   .banner-bg {

@@ -13,6 +13,8 @@ import PrivacyPolicy from '@/views/privacy-policy/index.vue'
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
 import ChallengeRules from '@/views/home/challenge-rules/index.vue'
+import HomeStep from '@/views/home/step/index.vue'
+import HomeTradingCondition from '@/views/home/tradingCondtion/index.vue'
 import Leaderboard from '@/views/home/leaderboard/index.vue'
 import Promotions from '@/views/home/promotions/index.vue'
 import PromotionDetail from '@/views/home/promotions/detail/index.vue'
@@ -119,6 +121,16 @@ export const nestedRoutes = [
                 component: PromotionDetail
               }
             ]
+          },
+          {
+            path: 'step',
+            name: ROUTES.HOME_STEP,
+            component: HomeStep
+          },
+          {
+            path: 'trading-condition',
+            name: ROUTES.HOME_TRADING_CONDITION,
+            component: HomeTradingCondition
           }
         ]
       },

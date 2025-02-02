@@ -1245,6 +1245,40 @@ export const TEXTS = {
       CARD_LI_03: 'Maximum Daily Loss 5%',
       CARD_LI_04: 'Get refund'
     }
+  },
+  MENU: {
+    ACCOUNT: 'Accounts Overview',
+    PERSONAL: 'Personal Center',
+    ACADEMY: 'Academy',
+    LEADERBOARD: 'leaderboard',
+    FAQ: 'FAQS',
+    LOGOUT: 'Logout'
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Your Skills.Big Profit',
+      DESC: 'Master your trading skills on our simulated trading platform, improve your trading on A demo account WITH up to $200,000 and get A reward OF up to 80% of your simulated profits',
+      TRADERS: 'Traders',
+      REVIEWS: 'Reviews',
+      ACHIEVABLE: 'Achievable',
+      PROFIT_TARGET: 'Profit Targets',
+      CIRCLE: 'Payout Circle',
+      UP_TO: 'Up to',
+      SIMULATED_FUNDS: 'Simulated Funds',
+      START_FROM: 'Start from only',
+      REFUNDABLE: 'Refundable Upon First Payout'
+    },
+    ACCOUNTSIZE: {
+      TITLE: 'Choose Your Account Size',
+      CHALLENGE2: '2 Phase Challenge',
+      CHALLENGE1: '1 Phase Challenge',
+      FREE: 'Free Trial',
+      DESC: 'We designed a 2-step /1-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+      START: 'Start',
+      STEP: 'Step',
+      TRADING_CONDITION: 'Trading conditions',
+      CHALLENGE: 'Challenge'
+    }
   }
 }
 
