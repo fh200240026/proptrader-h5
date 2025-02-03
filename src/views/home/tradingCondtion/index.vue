@@ -195,6 +195,7 @@ const currentTitle = computed(() => {
         justify-content: center;
         align-items: center;
         cursor: pointer;
+        white-space: nowrap;
         .radio-item-name {
           font-size: 15px;
           color: $text-white-0;
@@ -208,6 +209,7 @@ const currentTitle = computed(() => {
           font-weight: 900;
           .radio-item-detail {
             color: $text-white-0;
+            font-weight: 400;
           }
         }
       }

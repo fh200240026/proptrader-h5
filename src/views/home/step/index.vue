@@ -194,7 +194,7 @@ const list = [
           background: linear-gradient(180deg, rgba(#f15b44, 0.2) 0%, #ffffff 37%);
         }
         .desc {
-          font-size: 15px;
+          font-size: 14px;
           font-weight: normal;
           line-height: 19px;
           padding: 15px 16px 11px;
