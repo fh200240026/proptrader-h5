@@ -1,0 +1,31 @@
+<template>
+  <div class="chat-container">
+    <sub-page-layout :title="TEXTS.HOME.ACCOUNTSIZE.CHAT">
+      <div class="content">
+        <iframe style="width: 100%; height: 100%" :src="CHAT_LINK" frameborder="0"></iframe>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { TEXTS } from '@constants/texts'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import { CHAT_LINK } from '@config'
+</script>
+
+<style lang="scss" scoped>
+.chat-container {
+  width: 100vw;
+  height: 100%;
+  background-color: $bg-dark-1;
+  color: $text-white-0;
+
+  .content {
+    height: 100%;
+    margin: 0 10px;
+    border-radius: 20px;
+    background-color: #fff;
+  }
+}
+</style>

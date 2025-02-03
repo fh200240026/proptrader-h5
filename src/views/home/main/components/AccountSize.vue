@@ -72,7 +72,7 @@ const descList = [
   TEXTS.HOME.ACCOUNTSIZE.DESC_FREE
 ]
 
-const currentTitleText = computed(() => titleList[actived.value])
+const currentTitleText = computed(() => list[actived.value])
 const currentDescText = computed(() => descList[actived.value])
 
 const startChallengeLoading = ref(false)

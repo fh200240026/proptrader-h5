@@ -44,5 +44,6 @@ export const ROUTES = {
   AD_PWA: 'AdPWA',
   GUIDE: 'guide',
   HOME_STEP: 'HomeStep',
-  HOME_TRADING_CONDITION: 'HomeTradingCondition'
+  HOME_TRADING_CONDITION: 'HomeTradingCondition',
+  CHAT: 'Chat'
 }

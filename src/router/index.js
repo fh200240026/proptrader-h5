@@ -51,6 +51,7 @@ import Ad from '@/views/ad/index.vue'
 import AdMain from '@/views/ad/main/index.vue'
 import AD_PWA from '@/views/ad/pwa/index.vue'
 import Guide from '@/views/guide/index.vue'
+import Chat from '@/views/home/chat/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -131,6 +132,11 @@ export const nestedRoutes = [
             path: 'trading-condition',
             name: ROUTES.HOME_TRADING_CONDITION,
             component: HomeTradingCondition
+          },
+          {
+            path: 'chat',
+            name: ROUTES.CHAT,
+            component: Chat
           }
         ]
       },

@@ -213,7 +213,7 @@ import { TEXTS } from '@constants/texts'
 
       .item-desc {
         color: #146949;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: normal;
         line-height: 16px;
         letter-spacing: 0;

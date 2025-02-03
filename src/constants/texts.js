@@ -1250,7 +1250,7 @@ export const TEXTS = {
     ACCOUNT: 'Accounts Overview',
     PERSONAL: 'Personal Center',
     ACADEMY: 'Academy',
-    LEADERBOARD: 'leaderboard',
+    LEADERBOARD: 'Leaderboard',
     FAQ: 'FAQS',
     LOGOUT: 'Logout'
   },
@@ -1286,7 +1286,8 @@ export const TEXTS = {
       STEP: 'Step',
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',
-      TOAST: 'The functionality is still being improved'
+      TOAST: 'The functionality is still being improved',
+      CHAT: 'CHAT'
     }
   },
   TRADING_CONDITION: {

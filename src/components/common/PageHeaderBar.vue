@@ -42,7 +42,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import { watch } from 'vue'
-import { CHAT_LINK } from '@/config'
 import { showToast } from 'vant'
 
 const router = useRouter()
@@ -117,7 +116,7 @@ const handleLogout = async () => {
 }
 
 const handleChat = async () => {
-  await asyncWindowOpen(CHAT_LINK)
+  router.push({ name: ROUTES.CHAT })
 }
 
 watch(route, () => {
