@@ -59,3 +59,17 @@ const transformApiData = (data = {}) => {
     }
   }
 }
+
+// 获取首页数据
+export const getSystemMsgApi = () => {
+  return apiAdapter(
+    `/ftmo/getSystemMsg`,
+    {
+      method: 'GET'
+    },
+    {
+      path: 'home.js',
+      delay: 300
+    }
+  ).then(response => response)
+}

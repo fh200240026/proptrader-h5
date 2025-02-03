@@ -23,3 +23,9 @@ const appsflyerid = window.location.href.split('appsflyerid=')[1]?.split?.('&')[
 if (appsflyerid) {
   localStorage.setItem('uni-appsflyerid', appsflyerid)
 }
+
+// 设置app传过来的设备id
+const deviceId = window.location.href.split('deviceId=')[1]?.split?.('&')[0]?.split?.('#/')[0]
+if (deviceId) {
+  localStorage.setItem('uni-deviceId', deviceId)
+}

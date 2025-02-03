@@ -77,7 +77,6 @@ import BackButton from '@components/common/BackButton.vue'
 
 const router = useRouter()
 const route = useRoute()
-console.log(route.query)
 const currentTab = ref(route.query.isRegister ? 'register' : 'login')
 const isRemember = ref(!!localStorage.getItem(PROP_USER_ACOUNT))
 const loginLoading = ref(false)

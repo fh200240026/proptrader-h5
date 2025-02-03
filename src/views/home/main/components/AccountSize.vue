@@ -13,30 +13,25 @@
     </div>
     <div class="content">
       <div style="position: relative; z-index: 1">
-        <div class="con-title">{{ currentText }}</div>
+        <div class="con-title">{{ currentTitleText }}</div>
         <div class="con-desc">{{ TEXTS.HOME.ACCOUNTSIZE.DESC }}</div>
-        <div
-          v-loading="startChallengeLoading"
-          class="con-btn"
-          @click="handleGo(actived === 2 ? ROUTES.FREE_TRIAL : ROUTES.ADD_CHALLENGE)"
-        >
+        <div v-loading="startChallengeLoading" class="con-btn" @click="handleStart()">
           {{ TEXTS.HOME.ACCOUNTSIZE.START }}
         </div>
-        <div class="con-btn-list">
-          <div class="btn-item" @click="handleGo(ROUTES.HOME_STEP)">
+        <div v-if="actived !== 2" class="con-btn-list">
+          <div class="btn-item" @click="actived === 1 ? handleTip() : handleGo(ROUTES.HOME_STEP)">
             {{ TEXTS.HOME.ACCOUNTSIZE.STEP }}
           </div>
-          <div class="btn-item" @click="handleGo(ROUTES.HOME_TRADING_CONDITION)">
+          <div
+            class="btn-item"
+            @click="actived === 1 ? handleTip() : handleGo(ROUTES.HOME_TRADING_CONDITION)"
+          >
             {{ TEXTS.HOME.ACCOUNTSIZE.TRADING_CONDITION }}
           </div>
         </div>
       </div>
     </div>
-    <div
-      v-show="props.showBtn"
-      class="challenge-btn"
-      @click="handleGo(actived === 2 ? ROUTES.FREE_TRIAL : ROUTES.ADD_CHALLENGE)"
-    >
+    <div v-show="props.showBtn" class="challenge-btn" @click="handleStart()">
       {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE }}
     </div>
   </div>
@@ -47,6 +42,7 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@constants/texts'
 import { computed } from 'vue'
+import { showToast } from 'vant'
 
 const props = defineProps({
   showBtn: {
@@ -65,9 +61,23 @@ const list = [
   TEXTS.HOME.ACCOUNTSIZE.FREE
 ]
 
-const currentText = computed(() => list[actived.value])
+const titleList = [
+  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE2_TITLE,
+  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE1_TITLE,
+  TEXTS.HOME.ACCOUNTSIZE.FREE_TITLE
+]
+
+const currentTitleText = computed(() => titleList[actived.value])
 
 const startChallengeLoading = ref(false)
+
+const handleTip = async () => {
+  showToast({
+    message: TEXTS.HOME.ACCOUNTSIZE.TOAST,
+    position: 'middle'
+  })
+}
+
 const handleGo = async name => {
   try {
     startChallengeLoading.value = true
@@ -75,6 +85,15 @@ const handleGo = async name => {
   } finally {
     startChallengeLoading.value = false
   }
+}
+
+const handleStart = async () => {
+  if (actived.value === 1) {
+    handleTip()
+    return
+  }
+  const name = actived.value === 2 ? ROUTES.FREE_TRIAL : ROUTES.ADD_CHALLENGE
+  handleGo(name)
 }
 </script>
 
@@ -152,11 +171,13 @@ const handleGo = async name => {
       height: 36.02px;
       margin: 0 auto;
       background: url('@/assets/images/home_account_size_bac2.png') center/cover no-repeat;
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 600;
       margin-top: -1px;
-      line-height: 21px;
+      line-height: 1.2;
       margin-bottom: 16.66px;
+      text-align: center;
+      padding: 0 10px;
     }
 
     .con-desc {

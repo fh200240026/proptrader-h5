@@ -1271,13 +1271,17 @@ export const TEXTS = {
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
       CHALLENGE2: '2 Phase Challenge',
+      CHALLENGE2_TITLE: '2-step Evaluation Process',
       CHALLENGE1: '1 Phase Challenge',
+      CHALLENGE1_TITLE: '1-step Evaluation Process',
       FREE: 'Free Trial',
+      FREE_TITLE: 'An abridged version of an Challenge',
       DESC: 'We designed a 2-step /1-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
       START: 'Start',
       STEP: 'Step',
       TRADING_CONDITION: 'Trading conditions',
-      CHALLENGE: 'Challenge'
+      CHALLENGE: 'Challenge',
+      TOAST: 'The functionality is still being improved'
     }
   },
   TRADING_CONDITION: {

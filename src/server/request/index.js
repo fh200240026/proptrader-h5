@@ -22,7 +22,7 @@ service.interceptors.request.use(
   config => {
     console.log('config:request ', config)
 
-    const { appsflyerid } = useAppsFlyerStore()
+    const { appsflyerid, deviceId } = useAppsFlyerStore()
 
     // 检查网络状态
     if (!canMakeRequest()) {
@@ -48,6 +48,9 @@ service.interceptors.request.use(
     // 添加设备ID,埋点用
     if (appsflyerid) {
       config.headers['x-web-uuid'] = appsflyerid
+    }
+    if (deviceId) {
+      config.headers['device_id'] = deviceId
     }
     config.headers['Accept-Language'] = 'en_US'
     return config

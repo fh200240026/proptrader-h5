@@ -7,8 +7,8 @@
       alt=""
     />
     <span>
-      <img class="icon-btn mr-20" src="@/assets/images/icon_chat.png" alt="" />
-      <img class="icon-btn" src="@/assets/images/icon_notice.png" alt="" />
+      <img class="icon-btn" src="@/assets/images/icon_chat.png" alt="" @click="handleChat" />
+      <!-- <img class="icon-btn" src="@/assets/images/icon_notice.png" alt="" /> -->
     </span>
   </div>
   <div class="page-left-layout" v-show="menuShow" @click="menuShow = false">
@@ -42,6 +42,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import { watch } from 'vue'
+import { CHAT_LINK } from '@/config'
+import { showToast } from 'vant'
 
 const router = useRouter()
 const route = useRoute()
@@ -69,7 +71,7 @@ const menuList = [
   {
     icon: iconAcademy,
     text: TEXTS.MENU.ACADEMY,
-    href: ROUTES.CHALLENGE_RULES
+    key: 'academy'
   },
   {
     icon: iconLeaderboard,
@@ -93,6 +95,11 @@ const logoutLoading = ref(false)
 const handleMenuClick = item => {
   if (item.key === 'logout') {
     showLogout.value = true
+  } else if (item.key === 'academy') {
+    showToast({
+      message: TEXTS.HOME.ACCOUNTSIZE.TOAST,
+      position: 'middle'
+    })
   } else {
     router.push({ name: item.href })
   }
@@ -107,6 +114,10 @@ const handleLogout = async () => {
     logoutLoading.value = false
     showLogout.value = false
   }
+}
+
+const handleChat = async () => {
+  await asyncWindowOpen(CHAT_LINK)
 }
 
 watch(route, () => {

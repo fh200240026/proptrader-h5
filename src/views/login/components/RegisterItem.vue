@@ -236,11 +236,11 @@ const validateForm = () => {
   }
 
   // 添加表单验证
-  if (whatsappRegister.value === 0 && !formData.email) {
+  if (!formData.email) {
     showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
     return false
   }
-  if (whatsappRegister.value === 1 && !formData.phone) {
+  if (!formData.phone) {
     showToast(MESSAGES.ERROR.REQUIRED.WHATSAPP)
     return false
   }

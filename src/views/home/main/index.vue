@@ -5,6 +5,7 @@
         <page-header-bar />
         <banner-item />
         <account-size :showBtn="showBtn" />
+        <MessageBar />
       </div>
     </div>
     <!--   <div class="scroll-content">
@@ -35,6 +36,7 @@
 
 <script setup name="HomeMain">
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
+import MessageBar from '@/components/common/MessageBar.vue'
 import BannerItem from './components/BannerItem.vue'
 import AccountSize from './components/AccountSize.vue'
 // import ChallengeHeader from './components/ChallengeHeader.vue'
@@ -46,16 +48,7 @@ import AccountSize from './components/AccountSize.vue'
 // import NoticeBar from '@/components/common/NoticeBar.vue'
 // import TouchButton from '@/components/common/TouchButton.vue'
 // import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
-import {
-  onActivated,
-  onDeactivated,
-  onBeforeUnmount,
-  ref,
-  onMounted,
-  defineAsyncComponent,
-  nextTick,
-  watch
-} from 'vue'
+import { onActivated, onBeforeUnmount, ref } from 'vue'
 // import { useRoute, useRouter } from 'vue-router'
 // import { ROUTES } from '@/constants/routes'
 // import { TEXTS } from '@/constants/texts'
