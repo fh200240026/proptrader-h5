@@ -12,6 +12,7 @@ import { computed } from 'vue'
 import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { useGuideStore } from '@/stores/guide'
 
 // 使用移动端缩放预防
 usePreventZoom()
@@ -27,6 +28,10 @@ const keepAliveComponents = computed(() => {
 // 初始化埋点
 const { getAppsFlyerId } = useAppsFlyerStore()
 getAppsFlyerId()
+
+// 初始化判断是否进入引导页
+const { init } = useGuideStore()
+init()
 </script>
 
 <style>

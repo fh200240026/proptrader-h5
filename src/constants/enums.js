@@ -301,3 +301,6 @@ export const WITHDRAW_RECORD_STATE_TEXT = {
 
 // 存储的用户账户密码
 export const PROP_USER_ACOUNT = 'PROP_USER_ACOUNT'
+
+// 用户是否第一次进入系统
+export const PROP_IS_FIRST = 'PROP_IS_FIRST'

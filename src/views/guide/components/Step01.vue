@@ -1,6 +1,6 @@
 <template>
   <div class="step-01-view">
-    <img class="logo" src="@/assets/images/logo_new@2x.png" alt="" />
+    <img class="logo" src="@/assets/images/new_logo.png" alt="" />
     <div class="container">
       <div class="title">{{ TEXTS.GUIDE.STEP01.TITLE }}</div>
       <div class="desc">{{ TEXTS.GUIDE.STEP01.LI01 }}</div>
@@ -30,10 +30,11 @@ const handleNext = () => {
   color: #fff;
 
   .logo {
-    width: 243px;
-    height: 243px;
-    margin-top: 40px;
-    margin-bottom: 86px;
+    width: 171.64px;
+    height: 45.53px;
+    margin-top: 116px;
+    margin-bottom: 75.47px;
+    object-fit: contain;
   }
 
   .container {
@@ -49,7 +50,7 @@ const handleNext = () => {
 
     .desc {
       position: relative;
-      font-size: 18px;
+      font-size: 20px;
       margin-bottom: 8px;
       padding-left: 21px;
       line-height: 28px;
@@ -78,7 +79,7 @@ const handleNext = () => {
       justify-content: center;
       align-items: center;
       height: 50px;
-      margin: 107px 0 0;
+      margin: 94px 0 0;
       font-size: 18px;
       font-weight: 500;
       background-color: #f15b44;

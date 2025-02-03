@@ -106,6 +106,7 @@ const handleNext = () => {
   .desc {
     font-size: 15px;
     line-height: 22px;
+    opacity: 0.8;
   }
 
   .card-item {

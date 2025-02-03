@@ -202,7 +202,7 @@ const handleSubmit = async () => {
 <style lang="scss" scoped>
 .forgot-password-page {
   height: 100%;
-  padding: 40px 24px 0;
+  padding: 51px 24px 0;
   background: #03242a;
   color: $text-white-0;
   padding-bottom: env(safe-area-inset-bottom);

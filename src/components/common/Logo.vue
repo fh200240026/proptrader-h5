@@ -1,6 +1,6 @@
 <template>
   <div class="logo">
-    <img src="@/assets/images/logo_new@2x.png" alt="Vebson Prop Trader" />
+    <img src="@/assets/images/new_logo.png" alt="Vebson Prop Trader" />
   </div>
 </template>
 
@@ -11,12 +11,12 @@
 <style lang="scss" scoped>
 .logo {
   // margin: 20px 0 38px;
-  margin: 0 auto 40px;
+  margin: 0 auto 59.16px;
   text-align: center;
 
   img {
-    width: 154px;
-    height: 62px;
+    width: 169.04px;
+    height: 44.84px;
     object-fit: cover;
   }
 }

@@ -1279,6 +1279,36 @@ export const TEXTS = {
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge'
     }
+  },
+  TRADING_CONDITION: {
+    VEBSON_PROP_CHALLENGE: 'Vebson Prop Challenge',
+    TRADING_CONDITION: 'Trading Conditions',
+    ACCOUNT_BALANCE: 'Account Balance（USD）',
+    STEP_01: 'Step 01',
+    STEP_02: 'Step 02',
+    STEP_03: 'Step 03',
+    FEES: 'Fees',
+    PROFIT_TARGET: 'Profit Target',
+    MAX_DAILY_LOSS: 'Maximum Daily Loss',
+    MAX_TOTAL_LOSS: 'Maximum Total Loss',
+    MIN_TRADING_DAYS: 'Minimum Trading Days',
+    TOTAL_TRADING_PERIOD: 'Total Trading Period',
+    CHALLENGE: 'Challenge'
+  },
+  STEP: {
+    TITLE: 'How the Vebson Prop Trader Challeng Works',
+    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
+    STEP: 'STEP 0',
+    CHALLENGE_PHASE: 'Challenge Phase',
+    CHALLENGE_PHASE_DESC:
+      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+    EVALUATION_PHASE: 'Evaluation Phase',
+    EVALUATION_PHASE_DESC:
+      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Vebson Prop Traders.',
+    BECOME_PROP_TRADER: 'Become An Prop Trader',
+    BECOME_PROP_TRADER_DESC:
+      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+    CHALLENGE: 'Challenge'
   }
 }
 

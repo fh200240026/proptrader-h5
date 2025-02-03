@@ -5,7 +5,7 @@
     <div class="content">
       <div class="card-title">{{ TEXTS.GUIDE.STEP03.CARD_STEP_03 }}</div>
       <div class="card-desc">{{ TEXTS.GUIDE.STEP03.CARD_TITLE }}</div>
-      <img class="logo" src="@/assets/images/logo_new_black@2x.png" alt="" />
+      <img class="logo" src="@/assets/images/logo_new2.png" alt="" />
       <div class="card-li">
         <div class="icon">
           <van-icon name="success" />
@@ -39,9 +39,17 @@
 import router from '@/router'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@constants/texts'
+import { useGuideStore } from '@/stores/guide'
+
+// 初始化判断是否进入引导页
+const { currentRouteFullPath } = useGuideStore()
 
 const handleStart = () => {
-  router.push({ name: ROUTES.HOME })
+  if (currentRouteFullPath) {
+    window.location.href = currentRouteFullPath
+  } else {
+    router.replace({ name: ROUTES.HOME })
+  }
 }
 </script>
 
@@ -72,6 +80,7 @@ const handleStart = () => {
     font-size: 15px;
     line-height: 22px;
     text-align: center;
+    opacity: 0.8;
   }
 
   .content {
@@ -133,10 +142,10 @@ const handleStart = () => {
 
     .logo {
       position: absolute;
-      right: 39px;
-      bottom: 39px;
-      width: 79px;
-      height: 79px;
+      right: 44.98px;
+      bottom: 65.3px;
+      width: 78.02px;
+      height: 20.7px;
       object-fit: cover;
     }
   }

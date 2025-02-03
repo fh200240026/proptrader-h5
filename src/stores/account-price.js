@@ -6,7 +6,8 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
   // 状态
   const accountPriceData = ref({
     options: [],
-    conditionsMap: {}
+    conditionsMap: {},
+    homeData: []
   })
   const loading = ref(false)
   const error = ref(null)

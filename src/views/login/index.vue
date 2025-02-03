@@ -175,7 +175,7 @@ const handleRegister = async formData => {
 <style lang="scss" scoped>
 .login-page {
   height: 100%;
-  padding: 40px 24px 40px;
+  padding: 43px 24px 40px;
   background: #03242a;
   color: $text-white-0;
   padding-bottom: constant(safe-area-inset-bottom);

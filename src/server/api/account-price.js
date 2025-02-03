@@ -24,7 +24,8 @@ const transformApiData = (data = []) => {
     if (!Array.isArray(data) || !data.length) {
       return {
         options: [],
-        conditionsMap: {}
+        conditionsMap: {},
+        homeData: []
       }
     }
 
@@ -174,13 +175,127 @@ const transformApiData = (data = []) => {
 
     return {
       options,
-      conditionsMap
+      conditionsMap,
+      homeData: transformHomeApiData(data)
     }
   } catch (error) {
     console.error('Error transforming account price data:', error)
     return {
       options: [],
-      conditionsMap: {}
+      conditionsMap: {},
+      homeData: []
     }
+  }
+}
+
+// 数据转换为主业需要的方法
+const transformHomeApiData = (data = []) => {
+  try {
+    if (!Array.isArray(data) || !data.length) {
+      return []
+    }
+
+    const conditionsMap = data.reduce((acc, item) => {
+      acc[item.balance] = [
+        {
+          key: 1,
+          title: 'Step 01',
+          items: [
+            {
+              title: 'Fees',
+              value: `$${item.price}`,
+              originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
+              tag: 'Buy one Get one Free'
+            },
+            {
+              title: 'Profit Target',
+              value: `$${item.stepOneProfitTarget}`
+            },
+            {
+              title: 'Maximum Daily Loss',
+              value: `$${item.stepOneMaxDailyLoss}`
+            },
+            {
+              title: 'Maximum Total Loss',
+              value: `$${item.stepOneMaxLoss}`
+            },
+            {
+              title: 'Minimum Trading Days',
+              value: `${item.stepOneTradeDays}`
+            },
+            {
+              title: 'Total Trading Period',
+              value: 'Unlimited'
+            }
+          ]
+        },
+        {
+          key: 2,
+          title: 'Step 02',
+          items: [
+            {
+              title: 'Fees',
+              value: 'Free'
+            },
+            {
+              title: 'Profit Target',
+              value: `$${item.stepTwoProfitTarget}`
+            },
+            {
+              title: 'Maximum Daily Loss',
+              value: `$${item.stepTwoMaxDailyLoss}`
+            },
+            {
+              title: 'Maximum Total Loss',
+              value: `$${item.stepTwoMaxLoss}`
+            },
+            {
+              title: 'Minimum Trading Days',
+              value: `${item.stepTwoTradeDays}`
+            },
+            {
+              title: 'Total Trading Period',
+              value: 'Unlimited'
+            }
+          ]
+        },
+        {
+          key: 3,
+          title: 'Step 03',
+          items: [
+            {
+              title: 'Fees',
+              value: 'Refundable'
+            },
+            {
+              title: 'Profit Target',
+              value: '-'
+            },
+            {
+              title: 'Maximum Daily Loss',
+              value: `$${item.stepThreeMaxDailyLoss}`
+            },
+            {
+              title: 'Maximum Total Loss',
+              value: `$${item.stepThreeMaxLoss}`
+            },
+            {
+              title: 'Minimum Trading Days',
+              value: '-'
+            },
+            {
+              title: 'Total Trading Period',
+              value: 'Unlimited'
+            }
+          ]
+        }
+      ]
+      return acc
+    }, {})
+
+    return conditionsMap || []
+  } catch (error) {
+    console.error('Error transforming account price data:', error)
+    return []
   }
 }
