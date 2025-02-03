@@ -1270,13 +1270,18 @@ export const TEXTS = {
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challenge',
+      CHALLENGE2: '2 Phase CHALLENGE',
       CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challenge',
+      CHALLENGE1: '1 Phase CHALLENGE',
       CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'Free Trial',
+      FREE: 'FREE TRIAL',
       FREE_TITLE: 'An abridged version of an Challenge',
-      DESC: 'We designed a 2-step /1-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+      DESC2:
+        'We designed a 2-step /1-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+      DESC1:
+        'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools t o succeed.',
+      DESC_FREE:
+        'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
       START: 'Start',
       STEP: 'Step',
       TRADING_CONDITION: 'Trading conditions',

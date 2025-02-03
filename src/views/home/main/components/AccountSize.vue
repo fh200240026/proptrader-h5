@@ -14,7 +14,7 @@
     <div class="content">
       <div style="position: relative; z-index: 1">
         <div class="con-title">{{ currentTitleText }}</div>
-        <div class="con-desc">{{ TEXTS.HOME.ACCOUNTSIZE.DESC }}</div>
+        <div class="con-desc">{{ currentDescText }}</div>
         <div v-loading="startChallengeLoading" class="con-btn" @click="handleStart()">
           {{ TEXTS.HOME.ACCOUNTSIZE.START }}
         </div>
@@ -66,8 +66,14 @@ const titleList = [
   TEXTS.HOME.ACCOUNTSIZE.CHALLENGE1_TITLE,
   TEXTS.HOME.ACCOUNTSIZE.FREE_TITLE
 ]
+const descList = [
+  TEXTS.HOME.ACCOUNTSIZE.DESC2,
+  TEXTS.HOME.ACCOUNTSIZE.DESC1,
+  TEXTS.HOME.ACCOUNTSIZE.DESC_FREE
+]
 
 const currentTitleText = computed(() => titleList[actived.value])
+const currentDescText = computed(() => descList[actived.value])
 
 const startChallengeLoading = ref(false)
 
@@ -144,13 +150,13 @@ const handleStart = async () => {
   .content {
     position: relative;
     width: 100%;
-    height: 297px;
     background: #0d3f3c;
     border-radius: 20px;
     opacity: 1;
     box-sizing: border-box;
     border: 1px solid #f7cd4e;
     overflow: hidden;
+    padding-bottom: 22px;
 
     &::before {
       position: absolute;
@@ -170,14 +176,14 @@ const handleStart = async () => {
       width: 213.71px;
       height: 36.02px;
       margin: 0 auto;
+      padding: 0 10px;
       background: url('@/assets/images/home_account_size_bac2.png') center/cover no-repeat;
       font-size: 14px;
       font-weight: 600;
+      text-align: center;
       margin-top: -1px;
       line-height: 1.2;
       margin-bottom: 16.66px;
-      text-align: center;
-      padding: 0 10px;
     }
 
     .con-desc {
