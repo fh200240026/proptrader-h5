@@ -1287,7 +1287,7 @@ export const TEXTS = {
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',
       TOAST: 'The functionality is still being improved',
-      CHAT: 'CHAT'
+      CHAT: 'Live Chat'
     }
   },
   TRADING_CONDITION: {
