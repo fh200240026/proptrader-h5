@@ -36,9 +36,11 @@
       <div v-if="currentTab === 'login'" class="action-links">
         <van-checkbox
           v-model="isRemember"
-          icon-size="18"
+          icon-size="12"
           :icon="checked => (checked ? 'success' : '')"
-          ><span style="color: #fff">{{ TEXTS.BUTTONS.REMEMBER_ME }}</span></van-checkbox
+          ><span class="link" style="color: #fff">{{
+            TEXTS.BUTTONS.REMEMBER_ME
+          }}</span></van-checkbox
         >
         <router-link :to="{ name: ROUTES.FORGOT_PASSWORD }" class="link">{{
           TEXTS.LINKS.FORGOT_PASSWORD
@@ -56,7 +58,7 @@
         {{ currentTab === 'login' ? TEXTS.BUTTONS.SIGN_IN : TEXTS.BUTTONS.REGISTER }}
       </van-button>
     </div>
-    <div class="bottom-container"></div>
+    <div v-if="currentTab === 'login'" class="bottom-container"></div>
   </div>
 </template>
 
@@ -174,7 +176,7 @@ const handleRegister = async formData => {
 <style lang="scss" scoped>
 .login-page {
   height: 100%;
-  padding: 43px 24px 40px;
+  padding: 89px 22px 40px;
   background: #03242a;
   color: $text-white-0;
   padding-bottom: constant(safe-area-inset-bottom);
@@ -184,21 +186,12 @@ const handleRegister = async formData => {
   position: relative;
   .bottom-container {
     position: fixed;
-    bottom: 0;
-    left: 0;
+    bottom: -26px;
+    left: 0px;
     width: 100%;
-    height: 143px;
-    overflow: hidden;
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -140px;
-      left: -101px;
-      width: 577.77px;
-      height: 283px;
-      background-image: url('@/assets/images/page_footer_bac@2x.png');
-      background-size: cover;
-    }
+    height: 422px;
+    background-image: url('@/assets/images/login_bac.png');
+    background-size: cover;
   }
 
   .tab-container {
@@ -222,7 +215,7 @@ const handleRegister = async formData => {
           position: absolute;
           bottom: 0;
           left: 50%;
-          width: 25px;
+          width: 18px;
           height: 3px;
           content: '';
           transform: translateX(-50%);
@@ -243,8 +236,61 @@ const handleRegister = async formData => {
 
       .link {
         color: $text-white-0;
-        font-size: 14px;
+        font-size: 13px;
         text-decoration: none;
+      }
+
+      :deep(.van-checkbox) {
+        align-items: center;
+
+        .van-checkbox__label {
+          color: #fff;
+          font-size: 14px;
+          line-height: 22px;
+          margin-left: 8px;
+        }
+
+        .van-checkbox__icon {
+          position: relative;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 14px;
+          height: 14px;
+          background-color: transparent;
+          border: 1px solid rgb(187 187 187 / 100%);
+          border-radius: 3px;
+          transition: all 0.2s;
+
+          &--checked {
+            background-color: transparent;
+            border-color: $text-white-0;
+
+            .van-badge__wrapper {
+              width: 100% !important;
+              height: 100% !important;
+            }
+
+            .van-icon {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              border: 2px solid #fff;
+              border-top: none;
+              border-right: none;
+              width: 9px;
+              height: 5px;
+              margin: 0;
+              color: $text-white-0;
+            }
+          }
+
+          .van-icon {
+            background: none;
+            border: none;
+          }
+        }
       }
     }
 

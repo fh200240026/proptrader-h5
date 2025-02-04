@@ -203,9 +203,9 @@ defineExpose({
 
 .input-wrapper {
   :deep(.van-field) {
-    height: 44px;
+    height: 50px;
     padding: 0 10px;
-    background-color: $field-bg-1;
+    background-color: $field-bg-2;
     border-radius: 8px;
 
     &::after {
@@ -215,10 +215,10 @@ defineExpose({
     .van-field__left-icon {
       display: flex;
       align-items: center;
-      height: 44px;
+      height: 50px;
       color: $text-gray-1;
       font-size: 20px;
-      line-height: 44px;
+      line-height: 50px;
     }
 
     // .field-icon {
@@ -227,10 +227,10 @@ defineExpose({
     // }
 
     .van-field__right-icon {
-      height: 44px;
+      height: 50px;
       color: $text-gray-1;
       font-size: 16px;
-      line-height: 44px;
+      line-height: 50px;
     }
 
     .van-field__body {
@@ -238,11 +238,11 @@ defineExpose({
     }
 
     .van-field__control {
-      height: 44px;
+      height: 50px;
       background: transparent;
       color: $text-white-0;
       font-size: 14px;
-      line-height: 44px;
+      line-height: 50px;
 
       &::placeholder {
         color: $text-gray-1;

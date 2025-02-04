@@ -90,7 +90,7 @@
     <div class="consent-section">
       <van-checkbox
         v-model="formData.consent"
-        icon-size="18"
+        icon-size="12"
         :icon="checked => (checked ? 'success' : '')"
       >
         <span class="consent-text">
@@ -352,9 +352,9 @@ defineExpose({
 
 .input-wrapper {
   :deep(.van-field) {
-    height: 44px;
+    height: 50px;
     padding: 0 10px;
-    background-color: $field-bg-1;
+    background-color: $field-bg-2;
     border-radius: 8px;
 
     &::after {
@@ -364,10 +364,10 @@ defineExpose({
     .van-field__left-icon {
       display: flex;
       align-items: center;
-      height: 44px;
+      height: 50px;
       color: $text-gray-1;
       font-size: 20px;
-      line-height: 44px;
+      line-height: 50px;
     }
 
     // .field-icon {
@@ -376,10 +376,10 @@ defineExpose({
     // }
 
     .van-field__right-icon {
-      height: 44px;
+      height: 50px;
       color: $text-gray-1;
       font-size: 16px;
-      line-height: 44px;
+      line-height: 50px;
     }
 
     .van-field__body {
@@ -387,11 +387,11 @@ defineExpose({
     }
 
     .van-field__control {
-      height: 44px;
+      height: 50px;
       background: transparent;
       color: $text-white-0;
       font-size: 14px;
-      line-height: 44px;
+      line-height: 50px;
 
       &::placeholder {
         color: $text-gray-1;
@@ -483,14 +483,14 @@ defineExpose({
   }
 
   .send-code-btn {
-    height: 44px;
-    padding: 0 10px;
+    height: 50px;
+    padding: 0 20px;
     background: $primary-color;
     font-family: AppleSDGothicNeo-SemiBold;
-    font-size: 12px;
+    font-size: 15px;
     border: none;
-    border-radius: 15px;
-    line-height: 44px;
+    border-radius: 8px;
+    line-height: 50px;
     white-space: nowrap;
     min-width: 90px;
   }
@@ -501,13 +501,13 @@ defineExpose({
   padding: 0 9px;
 
   :deep(.van-checkbox) {
-    align-items: center;
+    align-items: flex-start;
 
     .van-checkbox__label {
       color: #fff;
       font-size: 14px;
       line-height: 22px;
-      margin-left: 10px;
+      margin-left: 8px;
     }
 
     .van-checkbox__icon {
@@ -515,16 +515,16 @@ defineExpose({
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       background-color: transparent;
       border: 1px solid rgb(187 187 187 / 100%);
-      border-radius: 6px;
+      border-radius: 3px;
       transition: all 0.2s;
 
       &--checked {
-        background-color: $primary-color;
-        border-color: $primary-color;
+        background-color: transparent;
+        border-color: $text-white-0;
 
         .van-badge__wrapper {
           width: 100% !important;
@@ -542,6 +542,7 @@ defineExpose({
           width: 9px;
           height: 5px;
           margin: 0;
+          color: $text-white-0;
         }
       }
 
@@ -556,6 +557,8 @@ defineExpose({
     display: inline-block;
     margin-top: -2px;
     font-family: ArialMT;
+    font-size: 13px;
+    line-height: 15.5px;
   }
 
   .privacy-link {

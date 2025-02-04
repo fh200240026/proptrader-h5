@@ -202,7 +202,7 @@ const handleSubmit = async () => {
 <style lang="scss" scoped>
 .forgot-password-page {
   height: 100%;
-  padding: 51px 24px 0;
+  padding: 87px 24px 0;
   background: #03242a;
   color: $text-white-0;
   padding-bottom: env(safe-area-inset-bottom);
@@ -213,6 +213,8 @@ const handleSubmit = async () => {
   .form-container {
     height: 100%;
     overflow: hidden auto;
+    position: relative;
+    z-index: 1;
 
     .form-tip {
       color: $text-white-0;
@@ -226,9 +228,9 @@ const handleSubmit = async () => {
       margin-bottom: 16px;
 
       :deep(.van-field) {
-        height: 44px;
+        height: 50px;
         padding: 0 10px;
-        background-color: $field-bg-1;
+        background-color: $field-bg-2;
         border-radius: 8px;
 
         &::after {
@@ -236,17 +238,17 @@ const handleSubmit = async () => {
         }
 
         .van-field__left-icon {
-          height: 44px;
+          height: 50px;
           color: $text-gray-1;
           font-size: 20px;
-          line-height: 44px;
+          line-height: 50px;
         }
 
         .van-field__right-icon {
-          height: 44px;
+          height: 50px;
           color: $text-gray-1;
           font-size: 16px;
-          line-height: 44px;
+          line-height: 50px;
         }
 
         .van-field__body {
@@ -254,11 +256,11 @@ const handleSubmit = async () => {
         }
 
         .van-field__control {
-          height: 44px;
+          height: 50px;
           background: transparent;
           color: $text-white-0;
           font-size: 14px;
-          line-height: 44px;
+          line-height: 50px;
 
           &::placeholder {
             color: $text-gray-1;
@@ -298,6 +300,7 @@ const handleSubmit = async () => {
         }
         .send-code-btn {
           border-radius: 8px;
+          padding: 0 20px;
         }
       }
     }
@@ -313,21 +316,12 @@ const handleSubmit = async () => {
   }
   .bottom-container {
     position: fixed;
-    bottom: 0;
-    left: 0;
+    bottom: -26px;
+    left: 0px;
     width: 100%;
-    height: 143px;
-    overflow: hidden;
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -140px;
-      left: -101px;
-      width: 577.77px;
-      height: 283px;
-      background-image: url('@/assets/images/page_footer_bac@2x.png');
-      background-size: cover;
-    }
+    height: 422px;
+    background-image: url('@/assets/images/login_bac.png');
+    background-size: cover;
   }
 }
 </style>

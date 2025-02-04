@@ -203,6 +203,7 @@ const currentTitle = computed(() => {
         .radio-item-detail {
           font-size: 10px;
           color: $primary-color;
+          transform: translateY(-3px);
         }
         &.active {
           background: $primary-color;
@@ -216,7 +217,6 @@ const currentTitle = computed(() => {
     }
     .step-item {
       width: 303px;
-      height: 330px;
       border-radius: 20px;
       opacity: 1;
       background: rgba(0, 0, 0, 0.1);
@@ -228,7 +228,7 @@ const currentTitle = computed(() => {
         align-items: center;
         padding: 14px 0;
         margin: 0 12px;
-        border-bottom: 0.5px solid rgba(255, 255, 255, 0.5);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1043);
         font-size: 15px;
         font-weight: 500;
         &:last-child {
@@ -277,12 +277,12 @@ const currentTitle = computed(() => {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 143px;
+    height: 102px;
     overflow: hidden;
     &::after {
       content: '';
       position: absolute;
-      bottom: -140px;
+      bottom: -181px;
       left: -101px;
       width: 577.77px;
       height: 283px;

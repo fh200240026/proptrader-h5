@@ -31,7 +31,7 @@
         </div>
       </div>
     </div>
-    <div v-show="props.showBtn" class="challenge-btn" @click="handleStart()">
+    <div class="challenge-btn" @click="handleStart()">
       {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE }}
     </div>
   </div>
@@ -189,7 +189,7 @@ const handleStart = async () => {
     .con-desc {
       padding: 0 12px;
       font-size: 15px;
-      text-align: center;
+      text-align: left;
       line-height: 24px;
       margin-bottom: 18px;
     }
@@ -222,7 +222,7 @@ const handleStart = async () => {
         text-align: center;
         border-radius: 22px;
         opacity: 1;
-        border: 0.5px solid rgb(255 255 255 / 30%);
+        border: 1px solid rgb(255 255 255 / 30%);
         backdrop-filter: blur(10px);
         line-height: 32px;
         letter-spacing: 0;

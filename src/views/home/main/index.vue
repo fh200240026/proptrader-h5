@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
 
   .scroll-content {
     min-height: 100%;
-    padding-bottom: 32px;
+    padding-bottom: 52px;
     overscroll-behavior: none;
     position: relative;
     z-index: 1;

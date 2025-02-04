@@ -40,7 +40,7 @@ export const TEXTS = {
   // 链接文本
   LINKS: {
     REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot Password?',
+    FORGOT_PASSWORD: 'Forgot password',
     BACK: 'Back',
     PRIVACY_POLICY: 'Privacy Policy'
   },
@@ -361,7 +361,7 @@ export const TEXTS = {
   ACCOUNT_INTRO: {
     TITLE: 'Account introduction',
     CHALLENGE: {
-      TITLE: 'Prop Trader Challenge',
+      TITLE: 'Vebson Prop Trader Challenge',
       DESCRIPTION:
         'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
       AMOUNT: 'Trade up to $200,000 Prop Trader Account',
@@ -1252,7 +1252,8 @@ export const TEXTS = {
     ACADEMY: 'Academy',
     LEADERBOARD: 'Leaderboard',
     FAQ: 'FAQS',
-    LOGOUT: 'Logout'
+    LOGOUT: 'Logout',
+    PROMOTIONS: 'Promotions'
   },
   HOME: {
     BANNER: {
@@ -1270,14 +1271,14 @@ export const TEXTS = {
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase CHALLENGE',
+      CHALLENGE2: '2 Phase Challange',
       CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase CHALLENGE',
+      CHALLENGE1: '1 Phase Challange',
       CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'FREE TRIAL',
+      FREE: 'Free Trial',
       FREE_TITLE: 'An abridged version of an Challenge',
       DESC2:
-        'We designed a 2-step /1-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+        'We designed a 2-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
       DESC1:
         'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools to succeed.',
       DESC_FREE:

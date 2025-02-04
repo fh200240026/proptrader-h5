@@ -9,7 +9,13 @@
           {{ TEXTS.STEP.DESC }}
         </div>
       </div>
-      <van-swipe :loop="false" :width="stepW" class="step-swipe" @change="onChange">
+      <van-swipe
+        :loop="false"
+        :width="stepW"
+        class="step-swipe"
+        :class="{ 'is-last': currentIndex === list.length - 1 }"
+        @change="onChange"
+      >
         <van-swipe-item v-for="(item, index) in list" :key="item.key">
           <div
             class="step-item"
@@ -138,6 +144,8 @@ const list = [
       text-align: center;
       letter-spacing: 0px;
       color: $primary-color;
+      margin-bottom: 8px;
+      font-family: SF Pro Display;
     }
     .sub-title {
       font-size: 15px;
@@ -152,6 +160,7 @@ const list = [
   .step-swipe {
     position: relative;
     z-index: 1;
+
     .step-item {
       width: 300px;
       height: 409px;
@@ -228,6 +237,10 @@ const list = [
           }
         }
       }
+    }
+
+    &.is-last {
+      transform: translateX(-6%);
     }
   }
   .btn {

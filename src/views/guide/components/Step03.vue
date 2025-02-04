@@ -41,14 +41,21 @@ import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@constants/texts'
 import { useGuideStore } from '@/stores/guide'
 
-// 初始化判断是否进入引导页
+// 进入引导页的路由
 const { currentRouteFullPath } = useGuideStore()
 
 const handleStart = () => {
-  if (currentRouteFullPath) {
+  console.log(currentRouteFullPath)
+  // 进入引导页的路由如果是广告业则跳转广告业，否则去注册
+  if (currentRouteFullPath && currentRouteFullPath.indexOf('/ad') !== -1) {
     window.location.href = currentRouteFullPath
   } else {
-    router.replace({ name: ROUTES.HOME })
+    router.replace({
+      name: ROUTES.LOGIN,
+      query: {
+        isRegister: true
+      }
+    })
   }
 }
 </script>
