@@ -13,7 +13,7 @@ import PageMenu from './PageMenu.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 
-const router = useRouter
+const router = useRouter()
 const handleChat = async () => {
   router.push({ name: ROUTES.CHAT })
 }

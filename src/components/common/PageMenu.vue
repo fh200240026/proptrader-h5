@@ -147,6 +147,7 @@ watch(route, () => {
     width: 22px;
   }
 }
+
 .page-left-layout {
   position: fixed;
   top: 0;
@@ -182,11 +183,13 @@ watch(route, () => {
       }
 
       .menu-item {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
+        font-size: 18px;
         line-height: 22px;
         margin-bottom: 32px;
-        font-size: 18px;
         cursor: pointer;
 
         .icon {
@@ -198,8 +201,9 @@ watch(route, () => {
 
     .logo {
       position: absolute;
-      bottom: 53px;
+      bottom: 35px;
       left: 35px;
+      z-index: 0;
       width: 130px;
       object-fit: contain;
     }
