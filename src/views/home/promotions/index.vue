@@ -1,7 +1,27 @@
 <template>
   <div class="promotions">
-    <sub-page-layout :title="TEXTS.PROMOTIONS.TITLE" v-if="$route.name === ROUTES.PROMOTIONS">
-      <div class="promotions-content-container" v-loading="loading && !loadingMore">
+    <sub-page-layout title="" v-if="$route.name === ROUTES.PROMOTIONS">
+      <div class="tab-container">
+        <div
+          class="tab-item"
+          :class="{ active: currentTab === 'promotions' }"
+          @click="switchTab('promotions')"
+        >
+          {{ TEXTS.PROMOTIONS.TITLE }}
+        </div>
+        <div
+          class="tab-item"
+          :class="{ active: currentTab === 'coupons' }"
+          @click="switchTab('coupons')"
+        >
+          {{ TEXTS.MY_COUPONS.TITLE }}
+        </div>
+      </div>
+      <div
+        v-show="currentTab === 'promotions'"
+        class="promotions-content-container"
+        v-loading="loading && !loadingMore"
+      >
         <div
           class="promotion-list"
           v-pseudo-class:before="'gradient-bg-header'"
@@ -36,6 +56,7 @@
           />
         </div>
       </div>
+      <coupons-item v-show="currentTab === 'coupons'" />
     </sub-page-layout>
   </div>
 </template>
@@ -49,6 +70,7 @@ import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
+import CouponsItem from './CouponsItem.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -60,6 +82,13 @@ const dataCount = ref(0)
 const loadingMore = ref(false)
 const currentPage = ref(1)
 const pageSize = ref(5)
+
+const currentTab = ref('promotions')
+
+// 切换标签
+const switchTab = tab => {
+  currentTab.value = tab
+}
 
 // 计算属性：是否显示无数据状态
 const noListData = computed(() => {
@@ -137,6 +166,39 @@ const handleClickPromotion = (promotion, index) => {
 .promotions {
   height: 100%;
   background: $bg-dark-1;
+  .tab-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 24px;
+
+    .tab-item {
+      position: relative;
+      color: rgba($text-white-0, 0.5);
+      font-size: 18px;
+      line-height: 21px;
+      padding-bottom: 8px;
+      cursor: pointer;
+
+      &.active {
+        color: $primary-color;
+        font-family: $font-family-bold;
+
+        &::after {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: 18px;
+          height: 3px;
+          content: '';
+          transform: translateX(-50%);
+          background-color: $primary-color;
+          border-radius: 3px;
+        }
+      }
+    }
+  }
 
   .promotions-content-container {
     height: calc(100% - var(--van-nav-bar-height));
