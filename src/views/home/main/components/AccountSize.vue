@@ -105,9 +105,11 @@ const handleStart = async () => {
 
 <style lang="scss" scoped>
 .account-size {
-  padding: 42px 20px 0;
+  padding: 132px 20px 0;
   color: #fff;
-
+  position: relative;
+  overflow: hidden;
+  margin-top: -100px;
   .title {
     font-size: 20px;
     font-weight: 900;
@@ -115,6 +117,33 @@ const handleStart = async () => {
     text-align: center;
     letter-spacing: 0;
     margin-bottom: 24px;
+    position: relative;
+
+    &::before {
+      position: absolute;
+      left: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac2.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
+
+    &::after {
+      position: absolute;
+      right: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac1.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
   }
 
   .tab-list {
@@ -179,7 +208,7 @@ const handleStart = async () => {
       padding: 0 10px;
       background: url('@/assets/images/home_account_size_bac2.png') center/cover no-repeat;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 900;
       text-align: center;
       margin-top: -1px;
       line-height: 1.2;

@@ -1249,16 +1249,18 @@ export const TEXTS = {
   HOME: {
     BANNER: {
       TITLE: 'Your Skills.Big Profit',
-      DESC: 'Master your trading skills on our simulated trading platform, improve your trading on A demo account WITH up to $200,000 and get A reward OF up to 80% of your simulated profits',
+      DESC: 'Master your trading skills to get up to a $200,000 account and up to 80% of your simulated profits.No need for principal. Trade with our funds.',
       TRADERS: 'Traders',
       REVIEWS: 'Reviews',
       ACHIEVABLE: 'Achievable',
       PROFIT_TARGET: 'Profit Targets',
-      CIRCLE: 'Payout Circle',
+      HIGH_SUCCESS: 'High success rate',
       UP_TO: 'Up to',
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',
-      REFUNDABLE: 'Refundable Upon First Payout'
+      START_FROM_ONLY: 'Start from only $19.8',
+      VEBSON_LTD: 'Vebson Ltd',
+      REVIEWS70_GREAT: 'Reviews70 Great'
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',

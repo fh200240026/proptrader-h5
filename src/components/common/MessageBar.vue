@@ -1,6 +1,9 @@
 <template>
   <div v-show="show" class="message-bar">
-    <img class="img" src="@/assets/images/icon_money.png" alt="" />
+    <div class="img-container">
+      <img class="img img1" src="@/assets/images/icon_money1.png" alt="" />
+      <img class="img" src="@/assets/images/icon_money.png" alt="" />
+    </div>
     <span v-if="currentTextList.length > 0">
       {{ currentTextList[0] }}
       <template v-if="currentTextList.length > 1">
@@ -68,32 +71,50 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .message-bar {
-  width: 186px;
+  width: 184px;
   opacity: 1;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, #ffffff 0%, #ffe6d7 100%);
+  box-sizing: border-box;
+  border: 1px solid #ffb882;
   position: fixed;
-  left: 0;
-  top: 173px;
+  right: 0;
+  top: 97px;
   z-index: 99;
-  border-top-right-radius: 44px;
-  border-bottom-right-radius: 44px;
+  border-top-left-radius: 44px;
+  border-bottom-left-radius: 44px;
   display: flex;
   align-items: center;
-  color: $text-white-0;
+  color: $text-black-2;
   line-height: 14px;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 0;
-  padding: 7px 0;
-  .img {
+  padding: 4px 0;
+  .img-container {
+    position: relative;
+    margin-right: 10px;
+    margin-left: 14px;
     width: 21px;
-    height: 22px;
-    margin-right: 6px;
-    margin-left: 8px;
+    min-width: 21px;
+    height: 36px;
+    .img {
+      width: 21px;
+      height: 22px;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+    .img1 {
+      width: 19px;
+      height: 19px;
+      position: absolute;
+      left: 1px;
+      top: 1px;
+      z-index: 1;
+    }
   }
   .yellow-text {
-    color: $text-yellow-1;
+    color: $primary-color;
   }
 }
 </style>

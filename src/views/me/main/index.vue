@@ -2,6 +2,7 @@
   <div class="me-main" ref="keepScrollWrapper">
     <!-- 顶部用户信息 -->
     <div class="header">
+      <page-menu class="mr-8" />
       <div class="user-info" @click="handleUserInfo">
         <van-image class="avatar" :src="avatar" />
         <span class="username">{{ userStore.userInfo?.username }}</span>
@@ -39,9 +40,6 @@
       TEXTS.ME.BUTTONS.DETAILS
     }}</van-button>
 
-    <!-- 底部导航栏 -->
-    <tab-bar />
-
     <!-- 退出确认弹窗 -->
     <logout-dialog v-model="showLogout" @confirm="handleLogout" />
   </div>
@@ -54,7 +52,7 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useInfoStore } from '@/stores/get-info'
 import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
-import TabBar from '@/components/common/TabBar.vue'
+import PageMenu from '@/components/common/PageMenu.vue'
 import NoticeBar from '@/components/common/NoticeBar.vue'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import WalletCard from './components/WalletCard.vue'
@@ -163,12 +161,14 @@ const handleUserInfo = () => {
 .me-main {
   height: 100%;
   padding: 20px;
-  padding-bottom: calc(env(safe-area-inset-bottom) + $tabbar-height);
-  padding-bottom: calc(constant(safe-area-inset-bottom) + $tabbar-height);
   background: $bg-dark-1;
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
+
+  .mr-8 {
+    margin-right: 8px;
+  }
 
   .header {
     position: relative;
