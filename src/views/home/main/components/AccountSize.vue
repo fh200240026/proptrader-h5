@@ -167,7 +167,7 @@ const handleStart = async () => {
       text-align: center;
       border-radius: 24px;
       opacity: 1;
-      border: 0.5px solid rgb(255 255 255 / 40%);
+      border: 1px solid rgb(255 255 255 / 40%);
       line-height: 14px;
       letter-spacing: 0;
       cursor: pointer;
@@ -254,7 +254,7 @@ const handleStart = async () => {
         text-align: center;
         border-radius: 22px;
         opacity: 1;
-        border: 1px solid rgb(255 255 255 / 30%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
         backdrop-filter: blur(10px);
         line-height: 32px;
         letter-spacing: 0;

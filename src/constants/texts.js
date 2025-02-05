@@ -1260,6 +1260,7 @@ export const TEXTS = {
     }
   },
   MENU: {
+    HOME: 'Home page',
     ACCOUNT: 'Accounts Overview',
     PERSONAL: 'Personal Center',
     ACADEMY: 'Academy',

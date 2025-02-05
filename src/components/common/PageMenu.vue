@@ -13,10 +13,10 @@
             <van-image
               class="avatar"
               :src="avatar"
-              @click="handleMenuClick({ href: ROUTES.HOME })"
+              @click="handleMenuClick({ href: ROUTES.ME_MAIN })"
             />
             <div v-for="item in menuList" class="menu-item" @click="handleMenuClick(item)">
-              <img class="icon" :src="item.icon" alt="" />
+              <img class="icon" :class="{ big: item.bigIcon }" :src="item.icon" alt="" />
               <span>{{ item.text }}</span>
             </div>
           </div>
@@ -34,6 +34,7 @@
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import defaultAvatar from '@images/avatar.png'
 import { TEXTS } from '@constants/texts'
+import iconHome from '@assets/images/icon_home.png'
 import iconAccount from '@assets/images/icon_account.png'
 import iconPersonal from '@assets/images/icon_person.png'
 import iconAcademy from '@assets/images/icon_academy.png'
@@ -62,14 +63,21 @@ const avatar = computed(() => {
 
 const menuList = [
   {
+    icon: iconHome,
+    text: TEXTS.MENU.HOME,
+    href: ROUTES.HOME
+  },
+  {
     icon: iconAccount,
     text: TEXTS.MENU.ACCOUNT,
-    href: ROUTES.ACCOUNT_MAIN
+    href: ROUTES.ACCOUNT_MAIN,
+    bigIcon: true
   },
   {
     icon: iconPersonal,
     text: TEXTS.MENU.PERSONAL,
-    href: ROUTES.ME_MAIN
+    href: ROUTES.ME_MAIN,
+    bigIcon: true
   },
   {
     icon: iconAcademy,
@@ -129,10 +137,6 @@ const handleLogout = async () => {
   }
 }
 
-const handleChat = async () => {
-  router.push({ name: ROUTES.CHAT })
-}
-
 watch(route, () => {
   menuShow.value = false
 })
@@ -167,7 +171,7 @@ watch(route, () => {
     .layout-content {
       width: 100%;
       height: 100%;
-      padding: 70px 0 0 32px;
+      padding: 70px 0 0 30px;
       background: linear-gradient(
         212deg,
         rgb(227 245 129 / 30%) -2%,
@@ -179,7 +183,7 @@ watch(route, () => {
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        margin-bottom: 36px;
+        margin-bottom: 32px;
       }
 
       .menu-item {
@@ -189,12 +193,15 @@ watch(route, () => {
         align-items: center;
         font-size: 18px;
         line-height: 22px;
-        margin-bottom: 32px;
+        margin-bottom: 26px;
         cursor: pointer;
 
         .icon {
           width: 16px;
           margin-right: 19px;
+          &.big {
+            width: 18px;
+          }
         }
       }
     }

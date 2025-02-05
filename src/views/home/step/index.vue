@@ -119,26 +119,43 @@ const list = [
   background-color: $bg-dark-1;
   color: $text-white-0;
   position: relative;
-  // &::before {
-  //   content: '';
-  //   width: 565px;
-  //   height: 177px;
-  //   position: absolute;
-  //   top: 0px;
-  //   left: -95px;
-  //   background: url('@/assets/images/bg_home_yuan.png');
-  //   background-size: cover;
-  // }
   .top-title {
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 31px 10px 34px;
+    margin: 31px 0px 34px;
+    z-index: 0;
+    padding: 0 10px;
+
+    &::before {
+      position: absolute;
+      left: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac2.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
+
+    &::after {
+      position: absolute;
+      right: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac1.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
     .title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       line-height: 24px;
       text-align: center;

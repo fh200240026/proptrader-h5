@@ -246,7 +246,9 @@ const validateForm = () => {
     return false
   }
   if (!formData.phone) {
-    showToast(MESSAGES.ERROR.REQUIRED.WHATSAPP)
+    showToast(
+      registerType.value !== 2 ? MESSAGES.ERROR.REQUIRED.PHONE : MESSAGES.ERROR.REQUIRED.WHATSAPP
+    )
     return false
   }
   if (formData.email && !REGEX.EMAIL.test(formData.email)) {

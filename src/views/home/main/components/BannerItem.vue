@@ -101,7 +101,7 @@ import { TEXTS } from '@constants/texts'
     font-weight: 900;
     line-height: 38px;
     letter-spacing: 0;
-    margin-bottom: 7px;
+    margin-bottom: 2px;
   }
 
   .desc {
@@ -149,7 +149,7 @@ import { TEXTS } from '@constants/texts'
             align-items: center;
             width: 9px;
             height: 9px;
-            background: #00b67a;
+            background: $bg-green-0;
             font-size: 7px;
             &.text-white {
               background: $bg-gray-0;
@@ -248,6 +248,7 @@ import { TEXTS } from '@constants/texts'
         font-weight: 600;
         line-height: 22px;
         letter-spacing: 0;
+        transform: translateY(4px);
       }
 
       .item-content {
