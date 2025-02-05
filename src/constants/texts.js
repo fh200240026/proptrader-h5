@@ -201,7 +201,7 @@ export const TEXTS = {
     },
     maxTotalLoss: {
       title: 'Maximum Total Loss',
-      message: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 90% of its value under any circumstance.`
+      message: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 90% of its value under any circumstance.`
     },
     minTradingDays: {
       title: 'Minimum Trading Days',
@@ -250,7 +250,7 @@ export const TEXTS = {
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
     TERMS_TITLE: 'VEBSON PROP TRADER TERMS AND CONDITIONS (PTC)',
-    TERMS_CONTENT: `VEBSON PROP TRADER TERMS AND CONDITIONS (PTC) These Vebson Prop Trader Terms and Conditions (the “PTC”) govern the rights and obligations in connection with the use of services provided by Vebson Ltd. (the “Services”), offered primarily through the www.vebson.com/prop-trader website (the “Website”). Please read these PTC carefully. You are under no obligation to use the Services if you do not agree or understand any portion of these Terms, nor should you use the Services unless you understand and agree to these Terms. 1. INTRODUCTORY PROVISIONS 1.1. These PTC govern your (“you”, “your”, or the “Customer”) rights and obligations in connection with the use of the Services provided by Vebson Ltd., with its registered office and licensed in Saint Lucia. (“we”, “our”, or the “Provider”). 1.2. By registering on the Website or, where registration is not required, no later than by your first use of the Services, you are entering into a contract with the Provider for the provision of the Services you select. The PTC form an integral part of such a contract, and by accepting the contract with the Provider, you express your agreement to these PTC. 1.3. The Services are intended only for persons over the age of 18 who reside in countries where the Services are available. By registering on the Website, you confirm that you are over 18 years of age. If you are under 18, you may not use the Services. You agree to access and use the Services only from countries where such use is lawful. 1.4. The Provider shall not offer Services to Customers who are (i) nationals or residents of Restricted Jurisdictions, (ii) subject to international sanctions, or (iii) have a criminal record involving financial crime or terrorism. The Provider reserves the right to refuse, restrict, or terminate the provision of Services to such Customers and to prohibit them from using the Services, including the Client Section and/or Trading Platform. 1.5. The Services consist of providing tools for simulated foreign exchange trading on the FOREX market or simulated trading with other instruments on various financial markets, analytical tools, training materials, access to the Client Section, and other related services. You acknowledge that the trading you conduct using the Services is entirely simulated and that the funds involved are fictional, with no real-world monetary value. 1.6. NONE OF THE SERVICES PROVIDED BY VEBSON LTD. CONSTITUTE INVESTMENT ADVICE OR RECOMMENDATIONS. We do not provide guidance, instructions, or advice on specific transactions, nor do we accept any such guidance or instructions from you. No Vebson employees or representatives are autho`,
+    TERMS_CONTENT: `VEBSON PROP TRADER TERMS AND CONDITIONS (PTC) These Vebson Prop Trader Terms and Conditions (the "PTC") govern the rights and obligations in connection with the use of services provided by Vebson Ltd. (the "Services"), offered primarily through the www.vebson.com/prop-trader website (the "Website"). Please read these PTC carefully. You are under no obligation to use the Services if you do not agree or understand any portion of these Terms, nor should you use the Services unless you understand and agree to these Terms. 1. INTRODUCTORY PROVISIONS 1.1. These PTC govern your ("you", "your", or the "Customer") rights and obligations in connection with the use of the Services provided by Vebson Ltd., with its registered office and licensed in Saint Lucia. ("we", "our", or the "Provider"). 1.2. By registering on the Website or, where registration is not required, no later than by your first use of the Services, you are entering into a contract with the Provider for the provision of the Services you select. The PTC form an integral part of such a contract, and by accepting the contract with the Provider, you express your agreement to these PTC. 1.3. The Services are intended only for persons over the age of 18 who reside in countries where the Services are available. By registering on the Website, you confirm that you are over 18 years of age. If you are under 18, you may not use the Services. You agree to access and use the Services only from countries where such use is lawful. 1.4. The Provider shall not offer Services to Customers who are (i) nationals or residents of Restricted Jurisdictions, (ii) subject to international sanctions, or (iii) have a criminal record involving financial crime or terrorism. The Provider reserves the right to refuse, restrict, or terminate the provision of Services to such Customers and to prohibit them from using the Services, including the Client Section and/or Trading Platform. 1.5. The Services consist of providing tools for simulated foreign exchange trading on the FOREX market or simulated trading with other instruments on various financial markets, analytical tools, training materials, access to the Client Section, and other related services. You acknowledge that the trading you conduct using the Services is entirely simulated and that the funds involved are fictional, with no real-world monetary value. 1.6. NONE OF THE SERVICES PROVIDED BY VEBSON LTD. CONSTITUTE INVESTMENT ADVICE OR RECOMMENDATIONS. We do not provide guidance, instructions, or advice on specific transactions, nor do we accept any such guidance or instructions from you. No Vebson employees or representatives are autho`,
     CONFIRM_BUTTON: 'Confirm & Proceed to payment',
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
     PROMOTION_INFO: (balance, price, balance2) =>
@@ -1212,38 +1212,29 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01: {
-      TITLE: 'To be a Prop Trader',
-      LI01: 'Reward up to 80% of simulated profits',
-      LI02: 'Refundable Fees',
-      LI03: 'Performance Coaching Sessions',
-      LI04: 'All - Trading Tools & Services',
+      TITLE: 'Vebson Prop',
+      DESC: 'Vebson Prop is a forex trading evaluation platform with {highlight} the lowest participation funds in the world {/highlight}, helping traders obtain funding accounts through evaluation challenges.',
       NEXT_BTN: 'Next'
     },
     STEP02: {
-      TITLE: 'Take the challenge ',
-      DESC: 'We designed a 2-step Evaluation Process based on certain Trading Objectives.',
-      DESC1:
-        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
-      CARD_STEP_01: 'STEP 01',
-      CARD_STEP_01_TITLE: 'Challenge Phase',
-      CARD_STEP_LI_01: 'Profit target 10%',
-      CARD_STEP_LI_02: 'Maximum Loss 10%',
-      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
-      CARD_STEP_LI_04: 'Minimum trading days 4',
-      CARD_STEP_02: 'STEP 02',
-      CARD_STEP_02_TITLE: 'Evalution Phase',
-      CARD_STEP_02_LI_01: 'Profit target 5%'
+      TITLE: 'Easy Access',
+      DESC: 'Users only need to pay a minimum of the challenge fee {highlight}$19.8{/highlight}, lower threshold than other trading platforms and do not need to bear any capital losses',
+      NEXT_BTN: 'Next'
     },
     STEP03: {
-      TITLE: 'To be  a Prop Trader',
-      DESC: 'Pass our challenge and you can trade a funded account.with fictitious funds of up to $200,000. The only Trading Objectives we require you to respect  are the Maximum Losses Rules (Maximum Daily Loss  and Maximum Loss)',
-      BTN: 'Start',
-      CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
-      CARD_LI_01: 'No profit target',
-      CARD_LI_02: 'Maximum Loss 10%',
-      CARD_LI_03: 'Maximum Daily Loss 5%',
-      CARD_LI_04: 'Get refund'
+      TITLE: 'High Pass Rate',
+      DESC: '{highlight}80%{/highlight} of traders passed the second challenge to get funds of {highlight}up to $200,000{/highlight}.',
+      NEXT_BTN: 'Next'
+    },
+    STEP04: {
+      TITLE: 'Convenient Payout Options',
+      DESC: 'All payouts can be requested through Rise which allows to use up to 4 payment options, {highlight}Easypaisa、JazzCash、USDT、Local bank transfer{/highlight}',
+      NEXT_BTN: 'Next'
+    },
+    STEP05: {
+      TITLE: 'High user popularity',
+      DESC: 'Join the choice of more than {highlight}100,000 traders{/highlight} around the world.',
+      APPLY_BTN: 'Apply now'
     }
   },
   MENU: {

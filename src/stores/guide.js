@@ -6,6 +6,7 @@ import { ROUTES } from '@constants/routes'
 
 export const useGuideStore = defineStore('guide', () => {
   const currentRouteFullPath = ref()
+  const step = ref(0)
 
   const router = useRouter()
   const isFirstEnter = !localStorage.getItem(PROP_IS_FIRST)
@@ -20,8 +21,16 @@ export const useGuideStore = defineStore('guide', () => {
     }
   }
 
+  const nextStep = () => {
+    if (step.value < 4) {
+      step.value++
+    }
+  }
+
   return {
     init,
-    currentRouteFullPath
+    currentRouteFullPath,
+    step,
+    nextStep
   }
 })

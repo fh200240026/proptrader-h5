@@ -1,0 +1,119 @@
+<template>
+  <div class="step-container">
+    <div class="img-container">
+      <img class="step-bg" src="@/assets/images/guide_step5.jpg" alt="" />
+    </div>
+    <div class="title">{{ TEXTS.GUIDE.STEP05.TITLE }}</div>
+    <div class="desc" v-html="formattedDesc"></div>
+    <StepIndicator v-model="currentStep" />
+    <van-button class="action-btn" type="primary" @click="handleApply">
+      {{ TEXTS.GUIDE.STEP05.APPLY_BTN }}
+    </van-button>
+  </div>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
+import { useGuideStore } from '@/stores/guide'
+import { TEXTS } from '@/constants/texts'
+import { ROUTES } from '@/constants/routes'
+import StepIndicator from './StepIndicator.vue'
+
+const router = useRouter()
+const guideStore = useGuideStore()
+const { currentRouteFullPath } = useGuideStore()
+
+const { step: currentStep } = storeToRefs(guideStore)
+
+const formattedDesc = computed(() => {
+  return TEXTS.GUIDE.STEP05.DESC.replace(
+    /{highlight}(.*?){\/highlight}/g,
+    '<span class="highlight">$1</span>'
+  )
+})
+
+const handleApply = () => {
+  console.log(currentRouteFullPath)
+  // 进入引导页的路由如果是广告业则跳转广告业，否则去注册
+  if (currentRouteFullPath && currentRouteFullPath.indexOf('/ad') !== -1) {
+    window.location.href = currentRouteFullPath
+  } else {
+    router.replace({
+      name: ROUTES.LOGIN,
+      query: {
+        isRegister: true
+      }
+    })
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.step-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+
+  .img-container {
+    position: relative;
+    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 424px;
+
+    .step-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -10;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .desc {
+    height: 108px;
+    padding: 0 24px;
+    font-size: 16px;
+    text-align: center;
+    line-height: 24px;
+    opacity: 0.8;
+    margin-bottom: 35px;
+
+    :deep(.highlight) {
+      color: #ffd700;
+      font-weight: bold;
+    }
+  }
+
+  .action-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 56px);
+    height: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    background-color: $primary-color;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-bottom: 50px;
+  }
+}
+</style>

@@ -1,21 +1,34 @@
 <template>
-  <div class="step-01-view">
-    <img class="logo" src="@/assets/images/new_logo.png" alt="" />
-    <div class="container">
-      <div class="title">{{ TEXTS.GUIDE.STEP01.TITLE }}</div>
-      <div class="desc">{{ TEXTS.GUIDE.STEP01.LI01 }}</div>
-      <div class="desc">{{ TEXTS.GUIDE.STEP01.LI02 }}</div>
-      <div class="desc">{{ TEXTS.GUIDE.STEP01.LI03 }}</div>
-      <div class="desc">{{ TEXTS.GUIDE.STEP01.LI04 }}</div>
-      <div class="btn" @click="handleNext">{{ TEXTS.GUIDE.STEP01.NEXT_BTN }}</div>
+  <div class="step-container">
+    <div class="img-container">
+      <img class="step-bg" src="@/assets/images/guide_step1.jpg" alt="" />
+      <img class="logo" src="@/assets/images/new_logo.png" alt="" />
     </div>
+    <div class="title">{{ TEXTS.GUIDE.STEP01.TITLE }}</div>
+    <div class="desc" v-html="formattedDesc"></div>
+    <StepIndicator v-model="currentStep" />
+    <van-button class="action-btn" type="primary" @click="handleNext">
+      {{ TEXTS.GUIDE.STEP01.NEXT_BTN }}
+    </van-button>
   </div>
 </template>
 
 <script setup>
-import { defineEmits } from 'vue'
-import { TEXTS } from '@constants/texts'
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useGuideStore } from '@/stores/guide'
+import { TEXTS } from '@/constants/texts'
+import StepIndicator from './StepIndicator.vue'
+
 const emit = defineEmits(['next'])
+const { step: currentStep } = storeToRefs(useGuideStore())
+
+const formattedDesc = computed(() => {
+  return TEXTS.GUIDE.STEP01.DESC.replace(
+    /{highlight}(.*?){\/highlight}/g,
+    '<span class="highlight">$1</span>'
+  )
+})
 
 const handleNext = () => {
   emit('next')
@@ -23,69 +36,75 @@ const handleNext = () => {
 </script>
 
 <style lang="scss" scoped>
-.step-01-view {
+.step-container {
   position: relative;
-  z-index: 1;
-  padding: 0 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   color: #fff;
 
-  .logo {
-    width: 171.64px;
-    height: 45.53px;
-    margin-top: 116px;
-    margin-bottom: 75.47px;
-    object-fit: contain;
+  .img-container {
+    position: relative;
+    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 424px;
+
+    .step-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -10;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .logo {
+      margin-top: 80px;
+      width: 210px;
+      object-fit: cover;
+    }
   }
 
-  .container {
-    padding: 0 11px;
+  .title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
 
-    .title {
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 24px;
-      letter-spacing: 0;
-      margin-bottom: 24px;
+  .desc {
+    height: 108px;
+    padding: 0 24px;
+    font-size: 16px;
+    text-align: center;
+    line-height: 24px;
+    opacity: 0.8;
+    margin-bottom: 35px;
+
+    :deep(.highlight) {
+      color: #ffd700;
+      font-weight: bold;
     }
+  }
 
-    .desc {
-      position: relative;
-      font-size: 20px;
-      margin-bottom: 8px;
-      padding-left: 21px;
-      line-height: 28px;
-      opacity: 0.8;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      &::before {
-        position: absolute;
-        top: 50%;
-        left: 0;
-        display: block;
-        width: 6px;
-        height: 6px;
-        content: '';
-        border-radius: 50%;
-        background-color: #fff;
-        transform: translateY(-50%);
-      }
-    }
-
-    .btn {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 50px;
-      margin: 94px 0 0;
-      font-size: 18px;
-      font-weight: 500;
-      background-color: #f15b44;
-      border-radius: 614px;
-      cursor: pointer;
-    }
+  .action-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 56px);
+    height: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    background-color: $primary-color;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-bottom: 50px;
   }
 }
 </style>

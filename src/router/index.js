@@ -360,7 +360,10 @@ export const nestedRoutes = [
       {
         path: '/guide',
         name: ROUTES.GUIDE,
-        component: Guide
+        component: Guide,
+        meta: {
+          themeColor: '#03242b'
+        }
       }
     ]
   }

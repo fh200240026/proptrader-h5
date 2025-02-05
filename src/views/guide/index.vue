@@ -1,53 +1,77 @@
 <template>
-  <div class="guide-view" :class="{ 'step-2': step !== 0 }">
-    <Step01 v-if="step === 0" @next="handleNext" />
-    <Step02 v-if="step === 1" @next="handleNext" />
-    <Step03 v-if="step === 2" />
-    <div class="bottom-container"></div>
+  <div class="guide-view" :class="{ 'step-2': step > 0 }">
+    <van-swipe
+      class="guide-swiper"
+      :loop="false"
+      @change="handleChange"
+      :show-indicators="false"
+      ref="swipeRef"
+    >
+      <van-swipe-item>
+        <Step01 @next="handleNext" />
+      </van-swipe-item>
+      <van-swipe-item>
+        <Step02 @next="handleNext" />
+      </van-swipe-item>
+      <van-swipe-item>
+        <Step03 @next="handleNext" />
+      </van-swipe-item>
+      <van-swipe-item>
+        <Step04 @next="handleNext" />
+      </van-swipe-item>
+      <van-swipe-item>
+        <Step05 />
+      </van-swipe-item>
+    </van-swipe>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useGuideStore } from '@/stores/guide'
 import Step01 from './components/Step01.vue'
 import Step02 from './components/Step02.vue'
 import Step03 from './components/Step03.vue'
-const step = ref(0)
+import Step04 from './components/Step04.vue'
+import Step05 from './components/Step05.vue'
+
+const guideStore = useGuideStore()
+const { step } = storeToRefs(guideStore)
+const swipeRef = ref(null)
 
 const handleNext = () => {
-  step.value++
+  swipeRef.value?.next()
+}
+
+const handleChange = index => {
+  step.value = index
 }
 </script>
 
 <style lang="scss" scoped>
 .guide-view {
-  background-color: #0d2329;
-  background-image: url('@/assets/images/guide-bac.png');
-  background-position: top;
-  background-size: cover;
-  height: 100vh;
-  overflow-y: auto;
+  position: relative;
+  height: 100%;
+  background-color: $bg-dark-1-1;
 
-  &.step-2 {
-    background-image: url('@/assets/images/guide-bac2.png');
-  }
+  .guide-swiper {
+    position: absolute;
+    z-index: 1;
+    height: 100%;
+    inset: 0;
+    scroll-behavior: auto;
+    padding-top: calc(env(safe-area-inset-top));
+    padding-top: calc(constant(safe-area-inset-top));
+    padding-bottom: calc(env(safe-area-inset-bottom));
+    padding-bottom: calc(constant(safe-area-inset-bottom));
+    background: $bg-dark-1;
+    overflow: hidden auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
 
-  .bottom-container {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 143px;
-    overflow: hidden;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -140px;
-      left: -101px;
-      width: 577.77px;
-      height: 283px;
-      background-image: url('@/assets/images/page_footer_bac@2x.png');
-      background-size: cover;
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 }
