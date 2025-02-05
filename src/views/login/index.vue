@@ -139,7 +139,7 @@ const handleLogin = async formData => {
 }
 
 // 注册响应
-const { isApp } = useAppsFlyerStore()
+const { isApp, versionId } = useAppsFlyerStore()
 const handleRegister = async formData => {
   console.log('formData:111 ', formData, isApp)
   try {
@@ -153,7 +153,8 @@ const handleRegister = async formData => {
       phone: formData.phone,
       invitationCode: formData.referrer,
       sourceType: 1,
-      deviceType: isApp ? 1 : 0
+      deviceType: isApp ? 1 : 0,
+      versionId
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')
