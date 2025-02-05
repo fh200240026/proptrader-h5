@@ -40,6 +40,7 @@ import iconAcademy from '@assets/images/icon_academy.png'
 import iconLeaderboard from '@assets/images/icon_leaderboard.png'
 import iconFaq from '@assets/images/icon_faq.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
+import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -84,6 +85,11 @@ const menuList = [
     icon: iconFaq,
     text: TEXTS.MENU.FAQ,
     href: ROUTES.FAQ_MAIN
+  },
+  {
+    icon: iconBills,
+    text: TEXTS.MENU.BILLING,
+    href: ROUTES.MY_BILLING
   },
   {
     icon: iconPromotions,
@@ -141,6 +147,7 @@ watch(route, () => {
     width: 22px;
   }
 }
+
 .page-left-layout {
   position: fixed;
   top: 0;
@@ -176,11 +183,13 @@ watch(route, () => {
       }
 
       .menu-item {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
+        font-size: 18px;
         line-height: 22px;
         margin-bottom: 32px;
-        font-size: 18px;
         cursor: pointer;
 
         .icon {
@@ -192,8 +201,9 @@ watch(route, () => {
 
     .logo {
       position: absolute;
-      bottom: 53px;
+      bottom: 35px;
       left: 35px;
+      z-index: 0;
       width: 130px;
       object-fit: contain;
     }

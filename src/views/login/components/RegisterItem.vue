@@ -15,7 +15,7 @@
 
     <div class="input-wrapper password-input-wrapper">
       <van-field
-        v-if="whatsappRegister === 0"
+        v-if="registerType === 0"
         v-model="formData.email"
         :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
         clearable
@@ -24,7 +24,7 @@
       <van-field
         v-else
         v-model="formData.phone"
-        :placeholder="TEXTS.PLACEHOLDERS.WHATSAPP"
+        :placeholder="registerType === 1 ? TEXTS.PLACEHOLDERS.PHONE : TEXTS.PLACEHOLDERS.WHATSAPP"
         clearable
         :disabled="isVerifying"
       />
@@ -71,7 +71,7 @@
 
     <div class="input-wrapper password-input-wrapper">
       <van-field
-        v-if="whatsappRegister === 1"
+        v-if="[1, 2].includes(registerType)"
         v-model="formData.email"
         :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
         clearable
@@ -134,7 +134,8 @@ const router = useRouter()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
-const whatsappRegister = ref(1)
+const whatsappRegister = ref(0)
+const registerType = ref(0)
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 
@@ -150,7 +151,7 @@ const formData = reactive({
 })
 
 const accountFinished = computed(
-  () => !!(whatsappRegister.value === 1 ? formData.phone : formData.email)
+  () => !!([1, 2].includes(registerType.value) ? formData.phone : formData.email)
 )
 
 // 计算属性：是否可以注册
@@ -170,6 +171,8 @@ const countryListStore = useCountryListStore()
 const fetchCountries = async () => {
   try {
     countries.value = await countryListStore.fetchCountryListOptions()
+    // 默认选择巴基斯坦
+    onConfirmCountry({ selectedOptions: [countries.value.find(item => item.value === '2')] }, 1)
   } catch (error) {
     console.error('Failed to fetch countries:', error)
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
@@ -182,6 +185,7 @@ const onConfirmCountry = (value, index) => {
     formData.country = selectedCountry.text
     formData.countryId = selectedCountry.value
     whatsappRegister.value = selectedCountry.whatsappRegister
+    registerType.value = selectedCountry.registerType
   }
 }
 
