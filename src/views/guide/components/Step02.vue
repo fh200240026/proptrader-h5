@@ -76,7 +76,7 @@ const handleNext = () => {
     padding: 0 24px;
     font-size: 16px;
     text-align: center;
-    line-height: 28px;
+    line-height: 24px;
     opacity: 0.8;
     margin-bottom: 35px;
 

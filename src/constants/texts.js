@@ -1218,7 +1218,7 @@ export const TEXTS = {
     },
     STEP02: {
       TITLE: 'Easy Access',
-      DESC: 'Users only need to pay a minimum of the challenge fee {highlight}$19.8{/highlight}, lower threshold than other trading platforms and do not need to bear any capital losses',
+      DESC: 'Users only need to pay a minimum of the challenge fee {highlight}$19.8, lower threshold than other trading platforms and do not need to bear any capital losses{/highlight}',
       NEXT_BTN: 'Next'
     },
     STEP03: {
