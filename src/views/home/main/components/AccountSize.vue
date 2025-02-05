@@ -281,6 +281,7 @@ const handleStart = async () => {
     letter-spacing: 0;
     border: 1px solid #fff;
     cursor: pointer;
+    font-family: SF Pro Display;
   }
 }
 </style>

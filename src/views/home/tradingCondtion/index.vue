@@ -291,6 +291,7 @@ const currentTitle = computed(() => {
     color: $text-red-0;
     position: relative;
     z-index: 1;
+    font-family: SF Pro Display;
   }
   .bottom-container {
     position: fixed;
