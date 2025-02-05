@@ -371,7 +371,7 @@ export const TEXTS = {
         'Full Account Analysis',
         'Premium Apps'
       ],
-      BUTTON: 'START Prop Trader CHALLENGE'
+      BUTTON: 'START Vebson Prop Trader CHALLENGE'
     },
     FREE_TRIAL: {
       TITLE: 'Free Trial',
@@ -1244,7 +1244,8 @@ export const TEXTS = {
     LEADERBOARD: 'Leaderboard',
     FAQ: 'FAQS',
     LOGOUT: 'Logout',
-    PROMOTIONS: 'Promotions'
+    PROMOTIONS: 'Promotions',
+    BILLING: 'Billing'
   },
   HOME: {
     BANNER: {
