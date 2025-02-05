@@ -1,5 +1,6 @@
 <template>
   <div class="faq-main" ref="keepScrollWrapper">
+    <page-header-bar />
     <!-- 头部标题 -->
     <div class="faq-header">
       <h1>{{ TEXTS.FAQ.TITLE }}</h1>
@@ -72,9 +73,6 @@
       </div>
     </div>
 
-    <!-- 底部导航栏 -->
-    <tab-bar />
-
     <!-- 添加固定的跳转按钮 -->
     <div class="fixed-message-btn" v-touch @click="handleMessageClick">
       <span>{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.TITLE }}</span>
@@ -83,9 +81,9 @@
 </template>
 
 <script setup name="FAQMain">
+import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import TabBar from '@/components/common/TabBar.vue'
 import { useFaqListStore } from '@/stores/faq-list'
 import { TEXTS } from '@/constants/texts'
 import { useKeepScroll } from '@/composables/useKeepScroll'
@@ -222,8 +220,6 @@ onActivated(() => {
 <style lang="scss" scoped>
 .faq-main {
   height: 100%;
-  padding-bottom: calc(env(safe-area-inset-bottom) + $tabbar-height);
-  padding-bottom: calc(constant(safe-area-inset-bottom) + $tabbar-height);
   background: $bg-dark-1;
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;

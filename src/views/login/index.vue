@@ -76,6 +76,7 @@ import { TEXTS } from '@constants/texts'
 import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 const router = useRouter()
 const route = useRoute()
@@ -138,8 +139,9 @@ const handleLogin = async formData => {
 }
 
 // 注册响应
+const { isApp } = useAppsFlyerStore()
 const handleRegister = async formData => {
-  console.log('formData:111 ', formData)
+  console.log('formData:111 ', formData, isApp)
   try {
     loginLoading.value = true // 开始加载
 
@@ -150,7 +152,8 @@ const handleRegister = async formData => {
       password: formData.password,
       phone: formData.phone,
       invitationCode: formData.referrer,
-      sourceType: 1
+      sourceType: 1,
+      deviceType: isApp ? 1 : 0
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')

@@ -4,6 +4,22 @@
       <div class="title">{{ TEXTS.HOME.BANNER.TITLE }}</div>
       <div class="desc">{{ TEXTS.HOME.BANNER.DESC }}</div>
       <div class="tag-list">
+        <div class="tag-item logo-item">
+          <img class="logo" src="@/assets/images/home_logo.png" alt="" />
+          <div class="tag-dsc">
+            <div>{{ TEXTS.HOME.BANNER.VEBSON_LTD }}</div>
+            <div class="tag-desc">{{ TEXTS.HOME.BANNER.REVIEWS70_GREAT }}</div>
+            <div class="start-con">
+              <div class="star"><van-icon name="star" /></div>
+              <div class="star"><van-icon name="star" /></div>
+              <div class="star"><van-icon name="star" /></div>
+              <div class="star"><van-icon name="star" /></div>
+              <div class="star text-white"><van-icon name="star" /></div>
+              <span class="text">4.2</span>
+            </div>
+            <img class="tag-img" src="@/assets/images/home_tag_bck.png" alt="" />
+          </div>
+        </div>
         <div class="tag-item">
           <div class="img-list">
             <img class="img-item" src="@/assets/images/home_head3.png" alt="" />
@@ -11,17 +27,8 @@
             <img class="img-item" src="@/assets/images/home_head1.png" alt="" />
           </div>
           <div class="tag-dsc">
-            <div>8500+</div>
+            <div>1000000+</div>
             <div>{{ TEXTS.HOME.BANNER.TRADERS }}</div>
-          </div>
-        </div>
-        <div class="tag-item">
-          <div class="star"><van-icon name="star" /></div>
-          <span>4.2/5</span>
-          <span class="line"></span>
-          <div class="tag-dsc" style="margin-left: 0">
-            <div>30,962</div>
-            <div>{{ TEXTS.HOME.BANNER.REVIEWS }}</div>
           </div>
         </div>
       </div>
@@ -32,8 +39,8 @@
           <div class="item-desc">{{ TEXTS.HOME.BANNER.PROFIT_TARGET }}</div>
         </div>
         <div class="info-item">
-          <div class="item-content">Bi-weekly</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.CIRCLE }}</div>
+          <div class="item-content">80%</div>
+          <div class="item-desc">{{ TEXTS.HOME.BANNER.HIGH_SUCCESS }}</div>
         </div>
         <div class="info-item">
           <div class="item-title">{{ TEXTS.HOME.BANNER.UP_TO }}</div>
@@ -41,9 +48,8 @@
           <div class="item-desc">{{ TEXTS.HOME.BANNER.SIMULATED_FUNDS }}</div>
         </div>
         <div class="info-item">
-          <div class="item-title">{{ TEXTS.HOME.BANNER.START_FROM }}</div>
-          <div class="item-content">$48</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.REFUNDABLE }}</div>
+          <div class="item-content text-16">Easy Access</div>
+          <div class="item-desc">{{ TEXTS.HOME.BANNER.START_FROM_ONLY }}</div>
         </div>
       </div>
     </div>
@@ -59,7 +65,7 @@ import { TEXTS } from '@constants/texts'
   position: relative;
   height: 488px;
   margin-top: -55px;
-  padding-top: 78px;
+  padding-top: 69px;
 
   &::before {
     content: '';
@@ -67,7 +73,7 @@ import { TEXTS } from '@constants/texts'
     top: 0;
     left: 0;
     width: 100%;
-    height: 444px;
+    height: 398px;
     background: url('@/assets/images/home_bac.png') center/cover no-repeat;
   }
 
@@ -91,37 +97,77 @@ import { TEXTS } from '@constants/texts'
 
   .title {
     color: #f15b44;
-    font-size: 34px;
+    font-size: 30px;
     font-weight: 900;
     line-height: 38px;
     letter-spacing: 0;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
   }
 
   .desc {
-    font-size: 15px;
+    font-size: 13px;
     line-height: 22px;
     opacity: 0.8;
-    margin-bottom: 27px;
+    margin-bottom: 9px;
+    letter-spacing: 0px;
   }
 
   .tag-list {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 29px;
 
     .tag-item {
       display: flex;
       align-items: center;
-      width: 132px;
-      height: 40px;
+      width: 140px;
+      height: 36px;
       padding: 8px 12px;
       background: rgb(0 0 0 / 20%);
       font-size: 11px;
       font-weight: 600;
       border-radius: 4px;
       border: 0.5px solid rgb(255 255 255 / 30%);
+      margin-bottom: 7px;
+      &.logo-item {
+        height: 60px;
+        .logo {
+          width: 33.41px;
+          height: 23.2px;
+        }
+        .tag-desc {
+          font-size: 8px;
+          line-height: 1;
+          opacity: 0.6;
+          margin-bottom: 3px;
+        }
+        .start-con {
+          display: flex;
+          align-items: center;
+          gap: 1px;
+          .star {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 9px;
+            height: 9px;
+            background: #00b67a;
+            font-size: 7px;
+            &.text-white {
+              background: $bg-gray-0;
+            }
+          }
+          .text {
+            margin-left: 2px;
+            font-size: 10px;
+          }
+        }
+        .tag-img {
+          width: 55.54px;
+          height: 9.15px;
+        }
+      }
+      &:last-child {
+        margin-bottom: 0;
+      }
 
       .img-list {
         display: flex;
@@ -146,19 +192,8 @@ import { TEXTS } from '@constants/texts'
         font-weight: 600;
         letter-spacing: 0;
         line-height: 13px;
-        text-align: center;
+        text-align: left;
         margin-left: 6px;
-      }
-
-      .star {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 18px;
-        height: 18px;
-        background: #00b67a;
-        font-size: 12px;
-        margin-right: 3px;
       }
 
       .line {
@@ -193,6 +228,19 @@ import { TEXTS } from '@constants/texts'
       border-radius: 16px;
       opacity: 1;
       backdrop-filter: blur(27.2px);
+      background-size: 100% 100%;
+      &:nth-child(1) {
+        background-image: url('@/assets/images/home_info_bac1.png');
+      }
+      &:nth-child(2) {
+        background-image: url('@/assets/images/home_info_bac2.png');
+      }
+      &:nth-child(3) {
+        background-image: url('@/assets/images/home_info_bac3.png');
+      }
+      &:nth-child(4) {
+        background-image: url('@/assets/images/home_info_bac4.png');
+      }
 
       .item-title {
         color: #03242a;
@@ -209,11 +257,15 @@ import { TEXTS } from '@constants/texts'
         text-align: center;
         line-height: 22px;
         letter-spacing: 0;
+        &.text-16 {
+          font-size: 16px;
+          font-weight: bold;
+        }
       }
 
       .item-desc {
         color: #146949;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: normal;
         line-height: 16px;
         letter-spacing: 0;
