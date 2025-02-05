@@ -102,6 +102,7 @@ import { TEXTS } from '@constants/texts'
     line-height: 38px;
     letter-spacing: 0;
     margin-bottom: 2px;
+    font-family: SF Pro Display;
   }
 
   .desc {

@@ -155,6 +155,7 @@ const currentTitle = computed(() => {
       text-align: center;
       letter-spacing: 0px;
       color: #f15b44;
+      font-family: SF Pro Display;
     }
     .sub-title {
       font-size: 15px;

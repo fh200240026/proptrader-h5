@@ -119,6 +119,7 @@ const handleStart = async () => {
     margin-bottom: 24px;
     position: relative;
     z-index: 0;
+    font-family: SF Pro Display;
 
     &::before {
       position: absolute;
