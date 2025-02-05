@@ -118,6 +118,7 @@ const handleStart = async () => {
     letter-spacing: 0;
     margin-bottom: 24px;
     position: relative;
+    z-index: 0;
 
     &::before {
       position: absolute;
@@ -147,6 +148,8 @@ const handleStart = async () => {
   }
 
   .tab-list {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 8px;

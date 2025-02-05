@@ -1214,17 +1214,39 @@ export const TEXTS = {
     STEP01: {
       TITLE: 'Vebson Prop',
       DESC: 'Vebson Prop is a forex trading evaluation platform with {highlight} the lowest participation funds in the world {/highlight}, helping traders obtain funding accounts through evaluation challenges.',
-      NEXT_BTN: 'Next'
+      NEXT_BTN: 'Next',
+      LI01: 'Reward up to 80% of simulated profits',
+      LI02: 'Refundable Fees',
+      LI03: 'Performance Coaching Sessions',
+      LI04: 'All - Trading Tools & Services'
     },
     STEP02: {
       TITLE: 'Easy Access',
       DESC: 'Users only need to pay a minimum of the challenge fee {highlight}$19.8, lower threshold than other trading platforms and do not need to bear any capital losses{/highlight}',
-      NEXT_BTN: 'Next'
+      NEXT_BTN: 'Next',
+      DESC1:
+        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
+      CARD_STEP_01: 'STEP 01',
+      CARD_STEP_01_TITLE: 'Challenge Phase',
+      CARD_STEP_LI_01: 'Profit target 10%',
+      CARD_STEP_LI_02: 'Maximum Loss 10%',
+      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
+      CARD_STEP_LI_04: 'Minimum trading days 4',
+      CARD_STEP_02: 'STEP 02',
+      CARD_STEP_02_TITLE: 'Evalution Phase',
+      CARD_STEP_02_LI_01: 'Profit target 5%'
     },
     STEP03: {
       TITLE: 'High Pass Rate',
       DESC: '{highlight}80%{/highlight} of traders passed the second challenge to get funds of {highlight}up to $200,000{/highlight}.',
-      NEXT_BTN: 'Next'
+      NEXT_BTN: 'Next',
+      BTN: 'Start',
+      CARD_STEP_03: 'STEP 03',
+      CARD_TITLE: 'Become An Prop Trader',
+      CARD_LI_01: 'No profit target',
+      CARD_LI_02: 'Maximum Loss 10%',
+      CARD_LI_03: 'Maximum Daily Loss 5%',
+      CARD_LI_04: 'Get refund'
     },
     STEP04: {
       TITLE: 'Convenient Payout Options',
