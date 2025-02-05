@@ -15,12 +15,21 @@ $font-family-normal: arialmt, $font-family-base;
 $font-family-semibold: applesdgothicneo-semibold, $font-family-base;
 $font-family-bold: arial-boldmt;
 $font-family-black: arial black;
+$font-family-sf: "SF Pro Display", $font-family-base;
+$font-family-sf-bold: "SF-Pro-Display-Bold", $font-family-sf;
 
 // 添加字体声明
 @font-face {
   font-family: Arial-BoldMT;
   src: url("@/assets/fonts/Arial-BoldMT.otf") format("truetype");
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: SF-Pro-Display-Bold;
+  src: url("@/assets/fonts/SF-Pro-Display-Bold.otf") format("truetype");
+  font-style: bold;
   font-display: swap;
 }
 
@@ -54,7 +63,7 @@ $bg-drak-8: #03242a;
 $bg-drak-9: #075e6d;
 $bg-white-0: #fff;
 $bg-white-1: #fff4f0;
-$bg-gray-0:#DCDCE6;
+$bg-gray-0: #dcdce6;
 
 // 输入框背景色
 $field-bg-1: #333e3f;

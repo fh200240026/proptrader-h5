@@ -211,17 +211,17 @@ const handleSubmit = async () => {
   overscroll-behavior: none;
 
   .form-container {
-    height: 100%;
-    overflow: hidden auto;
     position: relative;
     z-index: 1;
+    height: 100%;
+    overflow: hidden auto;
 
     .form-tip {
+      padding: 4px 0;
       color: $text-white-0;
       font-size: 16px;
       margin-bottom: 8px;
       line-height: 20px;
-      padding: 4px 0;
     }
 
     .input-wrapper {
@@ -263,7 +263,7 @@ const handleSubmit = async () => {
           line-height: 50px;
 
           &::placeholder {
-            color: $text-gray-1;
+            color: rgb(255 255 255 / 50%);
           }
 
           &:not(:placeholder-shown) {
@@ -297,7 +297,18 @@ const handleSubmit = async () => {
 
         .code-input {
           flex: 1;
+
+          :deep(.van-field__control) {
+            &::placeholder {
+              color: rgb(255 255 255 / 50%);
+            }
+
+            &:disabled {
+              -webkit-text-fill-color: rgb(255 255 255 / 50%) !important;
+            }
+          }
         }
+
         .send-code-btn {
           border-radius: 8px;
           padding: 0 20px;
@@ -306,7 +317,8 @@ const handleSubmit = async () => {
     }
 
     .submit-button {
-      margin: 40px 0 40px;
+      margin: 40px 0;
+
       &.van-button--disabled {
         background-color: $bg-dark-7;
         color: $text-white-0;
@@ -314,10 +326,11 @@ const handleSubmit = async () => {
       }
     }
   }
+
   .bottom-container {
     position: fixed;
     bottom: -26px;
-    left: 0px;
+    left: 0;
     width: 100%;
     height: 422px;
     background-image: url('@/assets/images/login_bac.png');

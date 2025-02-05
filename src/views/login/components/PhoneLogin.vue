@@ -340,7 +340,7 @@ const handleValidate = () => {
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+        box-shadow: 0 0 0 30px $field-bg-2 inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }

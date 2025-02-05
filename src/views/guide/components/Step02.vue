@@ -62,21 +62,24 @@ const handleNext = () => {
   }
 
   .title {
+    font-family: $font-family-sf-bold;
     font-size: 28px;
     font-weight: 900;
     line-height: 24px;
     letter-spacing: 0;
-    margin-top: -20px;
+    margin-top: -40px;
     margin-bottom: 20px;
     text-align: center;
   }
 
   .desc {
-    height: 108px;
+    height: 138px;
     padding: 0 24px;
-    font-size: 16px;
+    font-family: $font-family-sf;
+    font-size: 18px;
+    font-weight: 400;
     text-align: center;
-    line-height: 24px;
+    line-height: 28px;
     opacity: 0.8;
     margin-bottom: 35px;
 

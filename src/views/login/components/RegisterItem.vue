@@ -8,7 +8,7 @@
         @click="showCountryPicker = true"
       >
         <template #right-icon>
-          <van-icon name="arrow-down" color="rgba(187, 187, 187, 1)" size="16" />
+          <van-icon name="arrow-down" color="#fff" size="16" />
         </template>
       </van-field>
     </div>
@@ -70,9 +70,6 @@
     </div>
 
     <div class="input-wrapper password-input-wrapper">
-      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
-    </div>
-    <div class="input-wrapper password-input-wrapper">
       <van-field
         v-if="whatsappRegister === 1"
         v-model="formData.email"
@@ -87,6 +84,10 @@
         clearable
       />
     </div>
+    <div class="input-wrapper password-input-wrapper">
+      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
+    </div>
+
     <div class="consent-section">
       <van-checkbox
         v-model="formData.consent"
@@ -370,11 +371,6 @@ defineExpose({
       line-height: 50px;
     }
 
-    // .field-icon {
-    //   width: 20px;
-    //   height: 20px;
-    // }
-
     .van-field__right-icon {
       height: 50px;
       color: $text-gray-1;
@@ -394,9 +390,7 @@ defineExpose({
       line-height: 50px;
 
       &::placeholder {
-        color: $text-gray-1;
-        font-size: 14px;
-        line-height: 16px;
+        color: rgb(255 255 255 / 50%);
       }
 
       &:not(:placeholder-shown) {
@@ -409,7 +403,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+        box-shadow: 0 0 0 30px $field-bg-2 inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -480,6 +474,16 @@ defineExpose({
   .code-input {
     flex: 1;
     margin-bottom: 0;
+
+    :deep(.van-field__control) {
+      &::placeholder {
+        color: rgb(255 255 255 / 50%);
+      }
+
+      &:disabled {
+        -webkit-text-fill-color: rgb(255 255 255 / 50%) !important;
+      }
+    }
   }
 
   .send-code-btn {

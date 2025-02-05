@@ -245,7 +245,7 @@ defineExpose({
       line-height: 50px;
 
       &::placeholder {
-        color: $text-gray-1;
+        color: rgb(255 255 255 / 50%);
         font-size: 14px;
         line-height: 16px;
       }
@@ -260,7 +260,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+        box-shadow: 0 0 0 30px $field-bg-2 inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }

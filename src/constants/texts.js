@@ -16,7 +16,7 @@ export const TEXTS = {
     NEW_PASSWORD: 'New Password',
     COUNTRY: 'Country',
     VERIFICATION_CODE: 'Send Code',
-    REFERRER: 'Referrer'
+    REFERRER: 'Referrer (Optional)'
   },
   // 按钮文本
   BUTTONS: {

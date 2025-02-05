@@ -202,6 +202,7 @@ const handleRegister = async formData => {
   .tab-container {
     display: flex;
     gap: 40px;
+    margin-top: -20px;
     margin-bottom: 24px;
 
     .tab-item {
@@ -234,6 +235,7 @@ const handleRegister = async formData => {
   .form-container {
     position: relative;
     z-index: 1;
+    margin-top: -10px;
 
     .action-links {
       display: flex;
@@ -301,6 +303,8 @@ const handleRegister = async formData => {
     }
 
     :deep(.login-button) {
+      margin-top: -20px;
+
       &.van-button--disabled {
         background-color: $bg-dark-7;
         color: $text-white-0;
