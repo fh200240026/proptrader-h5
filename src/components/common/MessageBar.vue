@@ -90,6 +90,16 @@ onBeforeUnmount(() => {
   font-weight: bold;
   letter-spacing: 0;
   padding: 4px 0;
+  animation: fade-in-right 0.3s ease-in-out;
+  // 动画效果，出现的时候从右侧滑入，消失的时候从左侧滑出
+  @keyframes fade-in-right {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
   .img-container {
     position: relative;
     margin-right: 10px;

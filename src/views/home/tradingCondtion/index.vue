@@ -117,21 +117,37 @@ const currentTitle = computed(() => {
     width: 100%;
     height: 89px;
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    // &::before {
-    //   content: '';
-    //   width: 375px;
-    //   height: 210px;
-    //   position: absolute;
-    //   top: 0;
-    //   left: 0;
-    //   background: url('@/assets/images/bg_home_yuan.png');
-    //   background-size: cover;
-    // }
+    z-index: 0;
+
+    &::before {
+      position: absolute;
+      left: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac2.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
+
+    &::after {
+      position: absolute;
+      right: -80px;
+      top: -28.6px;
+      display: block;
+      width: 61px;
+      height: 89px;
+      background-image: url('@/assets/images/home_account_size_title_bac1.png');
+      background-size: 100% 100%;
+      content: '';
+      transform: scale(5);
+    }
     .title {
       font-size: 20px;
       font-weight: 900;
@@ -139,6 +155,7 @@ const currentTitle = computed(() => {
       text-align: center;
       letter-spacing: 0px;
       color: #f15b44;
+      font-family: SF Pro Display;
     }
     .sub-title {
       font-size: 15px;
@@ -151,6 +168,8 @@ const currentTitle = computed(() => {
     }
   }
   .content {
+    position: relative;
+    z-index: 1;
     padding: 0 20px;
     .info-title {
       font-size: 16px;
@@ -259,18 +278,20 @@ const currentTitle = computed(() => {
   }
   .btn {
     margin: 25px 20px;
-    height: 44px;
-    border-radius: 22px;
-    background-color: $primary-color;
-    color: $text-white-0;
-    font-size: 18px;
-    font-weight: 500;
+    height: 50px;
+    border-radius: 100px;
+    background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
+    box-sizing: border-box;
+    border: 1px solid #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    font-size: 20px;
+    font-weight: 800;
+    color: $text-red-0;
     position: relative;
     z-index: 1;
+    font-family: SF Pro Display;
   }
   .bottom-container {
     position: fixed;
