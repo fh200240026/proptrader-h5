@@ -48,8 +48,8 @@ import VariousTransfer from '@/views/me/deposit-funds/add-deposit-funds/various-
 import WithdrawFunds from '@/views/me/withdraw-funds/index.vue'
 import AddWithdrawFunds from '@/views/me/withdraw-funds/add-withdraw-funds/index.vue'
 import Ad from '@/views/ad/index.vue'
-import AdMain from '@/views/ad/main/index.vue'
-import AD_PWA from '@/views/ad/pwa/index.vue'
+// import AdMain from '@/views/ad/main/index.vue'
+// import AD_PWA from '@/views/ad/pwa/index.vue'
 import Guide from '@/views/guide/index.vue'
 import Chat from '@/views/home/chat/index.vue'
 // 原始的多层级路由配置
@@ -335,27 +335,35 @@ export const nestedRoutes = [
           }
         ]
       },
+      // {
+      //   path: '/ad',
+      //   name: ROUTES.AD,
+      //   component: Ad,
+      //   redirect: '/ad/main',
+      //   meta: {
+      //     keepAlive: true,
+      //     themeColor: '#03242a'
+      //   },
+      //   children: [
+      //     {
+      //       path: 'main',
+      //       name: ROUTES.AD_MAIN,
+      //       component: AdMain
+      //     },
+      //     {
+      //       path: 'pwa',
+      //       name: ROUTES.AD_PWA,
+      //       component: AD_PWA
+      //     }
+      //   ]
+      // },
       {
         path: '/ad',
         name: ROUTES.AD,
         component: Ad,
-        redirect: '/ad/main',
         meta: {
-          keepAlive: true,
-          themeColor: '#03242a'
-        },
-        children: [
-          {
-            path: 'main',
-            name: ROUTES.AD_MAIN,
-            component: AdMain
-          },
-          {
-            path: 'pwa',
-            name: ROUTES.AD_PWA,
-            component: AD_PWA
-          }
-        ]
+          themeColor: '#03242b'
+        }
       },
       {
         path: '/guide',

@@ -12,7 +12,8 @@ export function setupRedirectGuard(router) {
       // 判断当前是否在广告页面
       const isAdPage = window.location.pathname.startsWith('/ad')
       if (isAdPage) {
-        next({ name: ROUTES.AD_MAIN })
+        // next({ name: ROUTES.AD_MAIN })
+        next({ name: ROUTES.AD })
         return
       }
 
