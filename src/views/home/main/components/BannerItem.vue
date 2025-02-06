@@ -224,7 +224,7 @@ import { TEXTS } from '@constants/texts'
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: 152px;
+      width: calc(50% - 10px);
       height: 68px;
       margin: 5px;
       background: rgb(225 252 238 / 90%);

@@ -154,6 +154,7 @@ const handleStart = async () => {
     position: relative;
     z-index: 1;
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 8px;
     margin-bottom: 27px;
