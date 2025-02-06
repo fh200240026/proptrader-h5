@@ -31,12 +31,14 @@
       </div>
     </div>
     <tab-bar /> -->
+    <ad-dialog />
   </div>
 </template>
 
 <script setup name="HomeMain">
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import MessageBar from '@/components/common/MessageBar.vue'
+import AdDialog from '@/components/common/AdDialog.vue'
 import BannerItem from './components/BannerItem.vue'
 import AccountSize from './components/AccountSize.vue'
 // import ChallengeHeader from './components/ChallengeHeader.vue'

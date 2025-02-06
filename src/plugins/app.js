@@ -31,7 +31,7 @@ if (deviceId) {
 }
 
 // 设置app传过来的版本ID，注册用
-const versionId = window.location.href.split('versionId=')[1]?.split?.('&')[0]?.split?.('#/')[0]
+const versionId = window.location.href.split('version=')[1]?.split?.('&')[0]?.split?.('#/')[0]
 if (versionId) {
   localStorage.setItem('uni-versionId', versionId)
 }

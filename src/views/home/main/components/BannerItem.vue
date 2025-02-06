@@ -65,7 +65,7 @@ import { TEXTS } from '@constants/texts'
   position: relative;
   height: 488px;
   margin-top: -55px;
-  padding-top: 69px;
+  padding-top: calc(env(safe-area-inset-top) + 69px);
 
   &::before {
     content: '';

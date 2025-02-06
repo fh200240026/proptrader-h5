@@ -26,7 +26,7 @@ const handleChat = async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 20px 0;
+  padding: calc(env(safe-area-inset-top) + 8px) 20px 0;
 
   .mr-20 {
     margin-right: 20px;

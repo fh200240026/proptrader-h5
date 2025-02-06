@@ -154,7 +154,7 @@ const handleRegister = async formData => {
       invitationCode: formData.referrer,
       sourceType: 1,
       deviceType: isApp ? 1 : 0,
-      versionId
+      appVersion: versionId
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')
