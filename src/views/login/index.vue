@@ -108,6 +108,7 @@ const handleSubmit = () => {
 }
 
 // 处理登录响应
+const { isApp, versionId, deviceId } = useAppsFlyerStore()
 const handleLogin = async formData => {
   console.log('formData:111 ', formData)
   try {
@@ -117,7 +118,8 @@ const handleLogin = async formData => {
     const loginParams = {
       password: formData.password,
       way: 0,
-      email: formData.email
+      email: formData.email,
+      deviceId
     }
 
     await loginApi(loginParams)
@@ -139,7 +141,6 @@ const handleLogin = async formData => {
 }
 
 // 注册响应
-const { isApp, versionId, deviceId } = useAppsFlyerStore()
 const handleRegister = async formData => {
   console.log('formData:111 ', formData, isApp)
   try {
