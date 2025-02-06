@@ -104,6 +104,7 @@ import { TEXTS } from '@constants/texts'
     margin-bottom: 2px;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
   }
 
   .desc {

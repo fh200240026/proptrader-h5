@@ -121,6 +121,7 @@ const handleStart = async () => {
     z-index: 0;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
 
     &::before {
       position: absolute;
@@ -284,6 +285,7 @@ const handleStart = async () => {
     cursor: pointer;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
   }
 }
 </style>

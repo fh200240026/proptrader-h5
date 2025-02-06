@@ -157,6 +157,7 @@ const currentTitle = computed(() => {
       color: #f15b44;
       -webkit-font-smoothing: auto;
       -moz-osx-font-smoothing: auto;
+      font-family: system-ui;
     }
     .sub-title {
       font-size: 15px;
@@ -294,6 +295,7 @@ const currentTitle = computed(() => {
     z-index: 1;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
   }
   .bottom-container {
     position: fixed;

@@ -164,6 +164,7 @@ const list = [
       margin-bottom: 8px;
       -webkit-font-smoothing: auto;
       -moz-osx-font-smoothing: auto;
+      font-family: system-ui;
     }
     .sub-title {
       font-size: 15px;
@@ -278,6 +279,7 @@ const list = [
     z-index: 1;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
   }
   .bottom-container {
     position: fixed;
