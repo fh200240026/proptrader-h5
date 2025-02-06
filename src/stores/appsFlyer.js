@@ -1,11 +1,12 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
 export const useAppsFlyerStore = defineStore('adjust', () => {
   // 状态
   const appsflyerid = ref('')
   const deviceId = ref('')
   const versionId = ref('')
+  const channelCode = ref('')
   const isApp = ref(false)
 
   // 获取设备信息
@@ -15,6 +16,10 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     const uniAppsflyerid = localStorage.getItem('uni-appsflyerid')
     const uniDeviceId = localStorage.getItem('uni-deviceId')
     const uniVersionId = localStorage.getItem('uni-versionId')
+    const uniChannelCode = localStorage.getItem('uni-pro-channel-code')
+    if (isUni && uniChannelCode) {
+      channelCode.value = uniChannelCode
+    }
     if (isUni && uniDeviceId) {
       deviceId.value = uniDeviceId
     }
@@ -31,5 +36,5 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     appsflyerid.value = ''
   }
 
-  return { appsflyerid, deviceId, versionId, isApp, getAppsFlyerId }
+  return { appsflyerid, deviceId, versionId, isApp, channelCode, getAppsFlyerId }
 })
