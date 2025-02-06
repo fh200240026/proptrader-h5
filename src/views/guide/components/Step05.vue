@@ -78,10 +78,10 @@ const handleApply = () => {
   }
 
   .title {
-    font-family: $font-family-sf-bold;
+    font-family: $font-family-sf-black;
     font-size: 24px;
     font-weight: 900;
-    line-height: 28px;
+    line-height: 24px;
     letter-spacing: 0;
     margin-top: -40px;
     margin-bottom: 20px;
@@ -100,8 +100,9 @@ const handleApply = () => {
     margin-bottom: 35px;
 
     :deep(.highlight) {
-      color: #ffd700;
-      font-weight: bold;
+      color: $text-yellow-2;
+      font-family: $font-family-sf-bold;
+      font-weight: 700;
     }
   }
 

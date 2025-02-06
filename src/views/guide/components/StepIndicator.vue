@@ -25,12 +25,12 @@ defineEmits(['update:modelValue'])
 .step-indicator {
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 40px;
 
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background-color: rgb(255 255 255 / 30%);
     cursor: pointer;
