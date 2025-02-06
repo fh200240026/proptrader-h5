@@ -191,7 +191,8 @@ const handleRegister = async formData => {
 
   .bottom-container {
     position: fixed;
-    bottom: -26px;
+    bottom: -76px;
+    opacity: 0.5;
     left: 0;
     width: 100%;
     height: 422px;

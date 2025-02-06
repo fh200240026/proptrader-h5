@@ -162,7 +162,9 @@ const list = [
       letter-spacing: 0px;
       color: $primary-color;
       margin-bottom: 8px;
-      font-family: SF Pro Display;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      font-family: system-ui;
     }
     .sub-title {
       font-size: 15px;
@@ -275,7 +277,9 @@ const list = [
     color: $text-red-0;
     position: relative;
     z-index: 1;
-    font-family: SF Pro Display;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+    font-family: system-ui;
   }
   .bottom-container {
     position: fixed;
