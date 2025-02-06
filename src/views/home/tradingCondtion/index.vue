@@ -155,7 +155,8 @@ const currentTitle = computed(() => {
       text-align: center;
       letter-spacing: 0px;
       color: #f15b44;
-      font-family: SF Pro Display;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
     }
     .sub-title {
       font-size: 15px;
@@ -291,7 +292,8 @@ const currentTitle = computed(() => {
     color: $text-red-0;
     position: relative;
     z-index: 1;
-    font-family: SF Pro Display;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
   .bottom-container {
     position: fixed;

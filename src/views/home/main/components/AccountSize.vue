@@ -119,7 +119,8 @@ const handleStart = async () => {
     margin-bottom: 24px;
     position: relative;
     z-index: 0;
-    font-family: SF Pro Display;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
 
     &::before {
       position: absolute;
@@ -276,12 +277,13 @@ const handleStart = async () => {
     background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
     color: #76380b;
     font-size: 20px;
-    font-weight: 800;
+    font-weight: bolder;
     border-radius: 100px;
     letter-spacing: 0;
     border: 1px solid #fff;
     cursor: pointer;
-    font-family: SF Pro Display;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
 }
 </style>
