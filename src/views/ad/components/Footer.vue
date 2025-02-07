@@ -5,29 +5,29 @@
       <div class="main-links">
         <section class="link-group">
           <span class="group-title">Google Play</span>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Play Pass</p>
           </a>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Play Points</p>
           </a>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Gift card</p>
           </a>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Redeem</p>
           </a>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Refund Policy</p>
           </a>
         </section>
 
         <section class="link-group">
           <span class="group-title">Children and family</span>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Guide for parents</p>
           </a>
-          <a href="javascript:void(0)" class="footer-link">
+          <a href="javascript:void(0)" class="footer-link" @click="handleInstall">
             <p>Family sharing feature</p>
           </a>
         </section>
@@ -71,8 +71,87 @@
         <div class="link-item gst-notice">All prices are inclusive of GST.</div>
       </div>
     </div>
+    <InstallPWAButton ref="installPwa" v-show="false" />
   </footer>
 </template>
+
+<script setup>
+import { ref, computed } from 'vue'
+import { showToast } from 'vant'
+import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
+import { asyncWindowOpen } from '@/utils/window-utils'
+import { TEXTS } from '@/constants/texts'
+import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
+
+const downloadLink = ref('')
+const isInstalling = ref(false)
+const installPwa = ref()
+const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
+
+// 获取渠道码
+const getChannelCode = () => {
+  const queryChannelCode = window.location.href
+    .split('channelCode=')[1]
+    ?.split?.('&')[0]
+    ?.split?.('#/')[0]
+  if (queryChannelCode) {
+    return queryChannelCode
+  }
+
+  // 如果 URL 参数中没有，则检查路径中是否包含 channelCode
+  const match = window.location.pathname.match(/\/ad\/channelCode=([^/]+)/)
+  return match ? match[1] : 'prop'
+}
+
+// 获取下载链接
+const fetchDownloadLink = async () => {
+  try {
+    const channelCode = getChannelCode()
+    const { data } = await getAppDownloadLinkApi({
+      proChannelCode: channelCode
+    })
+    downloadLink.value = data
+  } catch (error) {
+    console.error('Failed to fetch download link:', error)
+    showToast(TEXTS.AD.ERRORS.FETCH_FAILED)
+  }
+}
+
+// 安装按钮点击处理
+const handleInstall = async () => {
+  if (isInstalling.value) return
+
+  try {
+    isInstalling.value = true
+
+    if (isPwaPath.value) {
+      // PWA 安装逻辑
+      installPwa.value?.handleInstallPWA()
+    } else {
+      // 普通下载逻辑
+      if (downloadLink.value) {
+        asyncWindowOpen(downloadLink.value, false)
+      } else {
+        // 如果缓存的链接不存在,重新获取一次
+        await fetchDownloadLink()
+        if (downloadLink.value) {
+          asyncWindowOpen(downloadLink.value, false)
+        } else {
+          console.error('Download link not available')
+          showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Failed to handle download:', error)
+    showToast(TEXTS.AD.ERRORS.HANDLE_FAILED)
+  } finally {
+    setTimeout(() => {
+      isInstalling.value = false
+    }, 1000)
+  }
+}
+</script>
 
 <style lang="scss" scoped>
 .footer {

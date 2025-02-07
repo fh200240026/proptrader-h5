@@ -63,7 +63,6 @@ const handleInstallPWA = async () => {
           const registration = await navigator.serviceWorker.getRegistration()
           if (registration?.waiting || registration?.active) {
             console.log('Service worker is ready')
-            // 不再尝试手动触发事件，直接显示安装指引
           }
         } catch (err) {
           console.error('Service worker check failed:', err)
@@ -79,7 +78,10 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            router.push({ name: ROUTES.HOME })
+            const channelCode =
+              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
+              'prop'
+            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
           }
         })
       } else if (isAndroid.value && isChrome.value) {
@@ -90,7 +92,10 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            router.push({ name: ROUTES.HOME })
+            const channelCode =
+              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
+              'prop'
+            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
           }
         })
       } else if (isChrome.value) {
@@ -101,7 +106,10 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            router.push({ name: ROUTES.HOME })
+            const channelCode =
+              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
+              'prop'
+            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
           }
         })
       } else {
@@ -113,7 +121,10 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            router.push({ name: ROUTES.HOME })
+            const channelCode =
+              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
+              'prop'
+            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
           }
         })
       }
@@ -128,8 +139,9 @@ const handleInstallPWA = async () => {
     if (result.outcome === 'accepted') {
       showToast('App installed successfully!')
       canInstall.value = false
-      const isPwaPath = window.location.pathname.includes('/pwa')
-      router.push({ name: ROUTES.HOME, query: isPwaPath ? { pwa: true } : undefined })
+      const channelCode =
+        window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
+      window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
     }
   } catch (error) {
     console.error('Installation failed:', error)

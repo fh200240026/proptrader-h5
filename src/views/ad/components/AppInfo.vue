@@ -194,7 +194,8 @@ const initClipboard = () => {
   const clipboard = new ClipboardJS('.share-btn', {
     text: () => {
       const channelCode = getChannelCode()
-      return `https://vproptrader.com/ad?channelCode=${channelCode}`
+      const isPwaPath = window.location.pathname.includes('/pwa')
+      return `https://vproptrader.com/ad${isPwaPath ? '/pwa' : ''}?channelCode=${channelCode}`
     }
   })
 
@@ -432,14 +433,17 @@ const handleInstall = async () => {
     .app-stats {
       .stats-list {
         display: flex;
+        justify-content: space-around;
 
-        // justify-content: space-between;
-
-        justify-content: start;
+        // margin-left: -20px;
 
         @media (width >= 600px) {
           justify-content: start;
           margin-top: 24px;
+        }
+
+        @media (width < 320px) {
+          justify-content: start;
         }
       }
     }
@@ -449,24 +453,36 @@ const handleInstall = async () => {
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      min-width: 100px;
+      padding: 0 5px;
 
-      &:nth-child(2) {
+      @media (width < 375px) {
+        &:nth-child(1) {
+          &::before {
+            right: -100px;
+          }
+        }
+      }
+
+      &:nth-child(1) {
         position: relative;
 
         &::before {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          left: -5px;
+          right: -15px;
           display: block;
           width: 1px;
           height: 24px;
           background-color: rgb(232 234 237);
+
+          @media (width < 375px) {
+            right: -10px;
+          }
         }
       }
 
-      &:nth-child(3) {
+      &:nth-child(2) {
         position: relative;
         margin-left: 15px;
 
@@ -474,11 +490,15 @@ const handleInstall = async () => {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          left: -15px;
+          right: -15px;
           display: block;
           width: 1px;
           height: 24px;
           background-color: rgb(232 234 237);
+
+          @media (width < 375px) {
+            right: -10px;
+          }
         }
       }
 
