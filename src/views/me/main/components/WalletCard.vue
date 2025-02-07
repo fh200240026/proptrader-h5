@@ -89,10 +89,10 @@ const handleDeposit = async () => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 335px;
 
-  // width: 335px;
   // max-width: 335px;
-  width: 100%;
+  // width: 100%;
   height: 162px;
   padding: 20px;
   background: url('@images/bg_wallet balance@2x.png') no-repeat center/cover;

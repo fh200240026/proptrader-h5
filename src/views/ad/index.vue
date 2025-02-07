@@ -42,12 +42,12 @@ const checkMobile = () => {
 
 onMounted(() => {
   // 判断是否第一次进入系统
-  const isFirstEnter = localStorage.getItem(PROP_IS_FIRST)
-  console.log('isFirstEnter: ', isFirstEnter)
-  if (!isFirstEnter) {
-    router.replace({ name: ROUTES.HOME })
-    return
-  }
+  // const isFirstEnter = localStorage.getItem(PROP_IS_FIRST)
+  // console.log('isFirstEnter: ', isFirstEnter)
+  // if (isFirstEnter === 'false') {
+  //   router.replace({ name: ROUTES.HOME })
+  //   return
+  // }
 
   checkMobile()
   window.addEventListener('resize', checkMobile)

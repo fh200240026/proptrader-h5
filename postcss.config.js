@@ -21,7 +21,8 @@ export default {
       minPixelValue: 1,
       mediaQuery: false,
       replace: true,
-      exclude: [/^(?!.*mobile).*$/],
+      // exclude: [/^(?!.*mobile).*$/],
+      exclude: [/ad/],
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
