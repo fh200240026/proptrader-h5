@@ -136,7 +136,8 @@ const handleInstallPWA = async () => {
     const result = await deferredPromptEvent.value.userChoice
     console.log('Installation choice:', result)
 
-    if (result.outcome === 'accepted') {
+    // 取消才去首页，安装留在原地
+    if (result.outcome === 'dismissed') {
       showToast('App installed successfully!')
       canInstall.value = false
       const channelCode =

@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { PROP_IS_FIRST } from '@constants/enums'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
+import { _getUrlParamValue } from '@/utils'
 
 export const useGuideStore = defineStore('guide', () => {
   const currentRouteFullPath = ref()
@@ -17,15 +18,20 @@ export const useGuideStore = defineStore('guide', () => {
 
     // 判断是否第一次进入系统，如果是则进入引导页
     if (isFirstEnter && href.indexOf('/guide') === -1) {
-      // 将要跳转的路由存储，start进行跳转
-      currentRouteFullPath.value = href
-      localStorage.setItem(PROP_IS_FIRST, 'true')
       // 如果是广告页面，则继续保持在广告页面
       if (isAdPage) {
         router.replace({ name: ROUTES.AD })
       } else {
+        // 将要跳转的路由存储，start进行跳转
+        currentRouteFullPath.value = href
+        localStorage.setItem(PROP_IS_FIRST, 'true')
         router.replace({ name: ROUTES.GUIDE })
       }
+    } else if (!isFirstEnter && isAdPage) {
+      // 如果进入过系统，去往广告页面则跳转到首页
+      const channelCode =
+        _getUrlParamValue('proChannelCode') || _getUrlParamValue('channelCode') || 'prop'
+      window.location.href = `/?channelCode=${channelCode}`
     }
   }
 
