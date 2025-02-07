@@ -158,8 +158,8 @@ const handleTabClick = index => {
 
   .logo-text {
     color: rgb(95 99 104);
-    font-family: 'Google Sans', Roboto, Arial, sans-serif;
     font-size: 22px;
+    font-weight: 500;
     line-height: 24px;
   }
 }
@@ -193,10 +193,13 @@ const handleTabClick = index => {
   border: none;
   background: none;
   color: #5f6368;
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
   font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
+
+  .nav-tab-text {
+    font-weight: 500;
+  }
 
   &.is-active {
     color: #01875f;
@@ -285,7 +288,8 @@ const handleTabClick = index => {
 
   .nav-secondary-icon {
     height: 24px;
-    margin-bottom: 4px;
+
+    // margin-bottom: 4px;
 
     svg {
       width: 24px;
@@ -296,12 +300,11 @@ const handleTabClick = index => {
   }
 
   .nav-secondary-text {
-    font-family: 'Google Sans', Roboto, Arial, sans-serif;
     white-space: nowrap;
-    font-size: 12px;
+    font-weight: 500;
 
     @media (width <= 600px) {
-      font-size: 11px;
+      font-size: 14px;
     }
   }
 }

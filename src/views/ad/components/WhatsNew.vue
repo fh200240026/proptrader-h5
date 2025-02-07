@@ -17,9 +17,6 @@
 .whats-new-section {
   padding: 24px 0;
   color: rgb(32 33 36);
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizelegibility;
   contain: style;
 
   .section-header {
@@ -48,7 +45,7 @@
   .section-content {
     .description {
       color: rgb(95 99 104);
-      font-family: Roboto, arial, sans-serif;
+      font-family: $font-family-ad-2;
       font-size: 0.875rem;
       line-height: 1.25rem;
       -webkit-tap-highlight-color: transparent;

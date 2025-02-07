@@ -69,7 +69,7 @@ const handleRating = stars => {
   .section-content {
     .rate-description {
       color: rgb(95 99 104);
-      font-family: Roboto, arial, sans-serif;
+      font-family: $font-family-ad-2;
       font-size: 0.875rem;
       line-height: 1.25rem;
       margin-bottom: 16px;

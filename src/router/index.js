@@ -363,7 +363,14 @@ export const nestedRoutes = [
         component: Ad,
         meta: {
           themeColor: '#03242b'
-        }
+        },
+        children: [
+          {
+            path: 'pwa',
+            name: ROUTES.AD_PWA,
+            component: Ad
+          }
+        ]
       },
       {
         path: '/guide',

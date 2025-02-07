@@ -18,6 +18,8 @@ $font-family-black: arial black;
 $font-family-sf: "SF Pro Display-Regular", $font-family-base;
 $font-family-sf-bold: "SF-Pro-Display-Bold", $font-family-sf;
 $font-family-sf-black: "SF-Pro-Display-Black", $font-family-sf;
+$font-family-ad: "Google Sans", roboto, arial, sans-serif;
+$font-family-ad-2: roboto, arial, sans-serif;
 
 // 添加字体声明
 @font-face {
@@ -42,24 +44,44 @@ $font-family-sf-black: "SF-Pro-Display-Black", $font-family-sf;
 }
 
 @font-face {
-  font-family: "Google Sans";
-  src: url("@/assets/fonts/ProductSans-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: SF-Pro-Display-Bold;
-  src: url("@/assets/fonts/SF-Pro-Display-Bold.otf") format("truetype");
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "SF Pro Display";
   src: url("@/assets/fonts/SF-Pro-Display-Regular.otf") format("truetype");
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("@/assets/fonts/GoogleSans-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("@/assets/fonts/GoogleSans-Medium.ttf") format("truetype");
+  font-weight: 500; // Medium 字重
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("@/assets/fonts/GoogleSans-Bold.ttf") format("truetype");
+  font-weight: 700; // Bold 字重
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("@/assets/fonts/Roboto-Regular.ttf") format("truetype");
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("@/assets/fonts/Roboto-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
 }
 
 // 文本颜色

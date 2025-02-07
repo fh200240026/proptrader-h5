@@ -20,33 +20,61 @@
         content="Want to trade for the best prop firm? Install our app & join the Vebson Prop community."
       />
       <div class="description">
-        <p>
-          Want to trade for the best prop firm? Install our app & join the Vebson Prop community.
-        </p>
-        <p>
-          Vebson Prop is a forex trading evaluation platform with the lowest participation funds in
-          the world, helping traders obtain funding accounts through evaluation challenges.
-        </p>
-        <p>✨ Key Features ✨</p>
-        <p>
-          💰 Easy Access: Users only need to pay a minimum of the challenge fee $19.8, lower
-          threshold than other trading platforms and do not need to bear any capital losses.
-        </p>
-        <p>
-          📈 High Pass Rate: 80% of traders passed the second challenge to get funds of up to
-          $200,000.
-        </p>
-        <p>
-          💳 Convenient Payout Options: All payouts can be requested through Rise which allows to
-          use up to 4 payment options, Easypaisa、JazzCash、USDT、Local bank transfer
-        </p>
-        <p>
-          👥 High User Popularity: Join the choice of more than 100,000 traders around the world.
-        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="normal-text"
+              >Want to trade for the best prop firm? Install our app & join the
+            </span>
+            <span class="highlight">Vebson Prop</span> <span class="normal-text"> community.</span>
+          </li>
+          <li>
+            <span class="highlight">Vebson Prop </span>
+            <span class="normal-text">is a forex trading evaluation platform with </span>
+            <span class="highlight">the lowest participation funds in the world</span>
+            <span class="normal-text"
+              >, helping traders obtain funding accounts through evaluation challenges.</span
+            >
+          </li>
+          <li>
+            <span class="feature-title">easy access:</span>
+            <span class="normal-text">Users only need to pay a minimum of the challenge fee </span>
+            <span class="highlight">$19.8</span>
+            <span class="normal-text">, lower threshold than other trading platforms and </span>
+            <span class="highlight">do not need to bear any capital losses</span>.
+          </li>
+          <li>
+            <span class="feature-title">high pass rate:</span>
+            <span class="highlight">80% </span>
+            <span class="normal-text"
+              >of traders passed the second challenge to get funds of up to
+            </span>
+            <span class="highlight">$200,000</span>.
+          </li>
+          <li>
+            <span class="feature-title">Convenient Payout Options:</span>
+            <span class="normal-text"
+              >All payouts can be requested through Rise which allows to use up to 4 payment
+              options,
+            </span>
+            <span class="highlight">Easypaisa</span>、<span class="highlight">JazzCash</span>、<span
+              class="highlight"
+              >USDT</span
+            >、<span class="highlight">Local bank transfer</span>
+          </li>
+          <li>
+            <span class="feature-title">High user popularity:</span>
+            <span class="normal-text">Join the choice of more than </span>
+            <span class="highlight">100,000 traders </span>
+            <span class="normal-text">around the world.</span>
+          </li>
+        </ul>
       </div>
 
       <div class="updates-section">
         <div class="update-info">
+          <p class="other-tip">
+            Want to trade for the best prop firm? Install our app & join the community.
+          </p>
           <div class="update-title">Updates</div>
           <div class="update-date">29 Dec 2023</div>
         </div>
@@ -71,6 +99,7 @@
   container-type: inline-size;
   container-name: section-wrapper;
   width: 100%;
+  max-width: 860px;
   color: rgb(32 33 36);
 
   .about-header {
@@ -126,14 +155,52 @@
 
   .about-content {
     .description {
-      font-family: Roboto, arial, sans-serif;
+      color: rgb(95 99 104);
+      font-family: $font-family-ad-2;
       font-size: 0.875rem;
       line-height: 1.25rem;
+      letter-spacing: 0.01em;
 
-      p {
-        margin: 0 0 12px;
-        white-space: pre-wrap;
-        color: rgb(95 99 104);
+      .feature-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+          position: relative;
+          margin-bottom: 12px;
+          padding-left: 16px;
+
+          &::before {
+            position: absolute;
+            top: 6px;
+            left: 0;
+            width: 4px;
+            height: 4px;
+            content: '';
+            border: 1px solid #5f6368;
+            background-color: #fff;
+            border-radius: 50%;
+          }
+        }
+      }
+
+      .highlight {
+        color: #f44336;
+        font-weight: 600;
+      }
+
+      .feature-title {
+        display: inline-block;
+        color: #202124;
+        font-weight: 600;
+        text-transform: capitalize;
+        margin-right: 4px;
+      }
+
+      .normal-text {
+        color: #5f6368;
+        font-weight: normal;
       }
     }
 
@@ -141,6 +208,15 @@
       margin-top: 16px;
 
       .update-info {
+        .other-tip {
+          color: #5f6368;
+          font-family: $font-family-ad-2;
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+          letter-spacing: 0.01em;
+          margin-bottom: 12px;
+        }
+
         .update-title {
           font-family: 'Google Sans', 'Noto Sans Myanmar UI', arial, sans-serif;
           font-size: 1rem;
@@ -152,7 +228,7 @@
 
         .update-date {
           color: rgb(95 99 104);
-          font-family: Roboto, arial, sans-serif;
+          font-family: $font-family-ad-2;
           font-size: 0.875rem;
           line-height: 1.25rem;
         }
