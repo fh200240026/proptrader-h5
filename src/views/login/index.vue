@@ -108,6 +108,7 @@ const handleSubmit = () => {
 }
 
 // 处理登录响应
+const { isApp, versionId, deviceId } = useAppsFlyerStore()
 const handleLogin = async formData => {
   console.log('formData:111 ', formData)
   try {
@@ -117,7 +118,8 @@ const handleLogin = async formData => {
     const loginParams = {
       password: formData.password,
       way: 0,
-      email: formData.email
+      email: formData.email,
+      deviceId
     }
 
     await loginApi(loginParams)
@@ -139,7 +141,6 @@ const handleLogin = async formData => {
 }
 
 // 注册响应
-const { isApp, versionId } = useAppsFlyerStore()
 const handleRegister = async formData => {
   console.log('formData:111 ', formData, isApp)
   try {
@@ -154,7 +155,8 @@ const handleRegister = async formData => {
       invitationCode: formData.referrer,
       sourceType: 1,
       deviceType: isApp ? 1 : 0,
-      versionId
+      appVersion: versionId,
+      deviceId
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')

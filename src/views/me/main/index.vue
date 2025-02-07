@@ -161,6 +161,7 @@ const handleUserInfo = () => {
 .me-main {
   height: 100%;
   padding: 20px;
+  padding-top: calc(env(safe-area-inset-top) + 20px);
   background: $bg-dark-1;
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;

@@ -65,7 +65,7 @@ import { TEXTS } from '@constants/texts'
   position: relative;
   height: 488px;
   margin-top: -55px;
-  padding-top: 69px;
+  padding-top: calc(env(safe-area-inset-top) + 69px);
 
   &::before {
     content: '';
@@ -224,7 +224,7 @@ import { TEXTS } from '@constants/texts'
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      width: 152px;
+      width: calc(50% - 10px);
       height: 68px;
       margin: 5px;
       background: rgb(225 252 238 / 90%);

@@ -4,6 +4,13 @@
     <span>
       <img class="icon-btn" src="@/assets/images/icon_chat.png" alt="" @click="handleChat" />
       <!-- <img class="icon-btn" src="@/assets/images/icon_notice.png" alt="" /> -->
+      <img
+        v-show="!isApp"
+        class="icon-btn ml-16"
+        src="@/assets/images/icon_home_download.png"
+        alt=""
+        @click="handleDownload"
+      />
     </span>
   </div>
 </template>
@@ -12,10 +19,19 @@
 import PageMenu from './PageMenu.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { asyncWindowOpen } from '@/utils/window-utils'
+import { APP_DOWNLOAD_LINK } from '@/config'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+
+const { isApp } = useAppsFlyerStore()
 
 const router = useRouter()
 const handleChat = async () => {
   router.push({ name: ROUTES.CHAT })
+}
+
+const handleDownload = async () => {
+  asyncWindowOpen(APP_DOWNLOAD_LINK)
 }
 </script>
 
@@ -26,14 +42,17 @@ const handleChat = async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 20px 0;
+  padding: calc(env(safe-area-inset-top) + 8px) 20px 0;
 
-  .mr-20 {
-    margin-right: 20px;
+  .mr-16 {
+    margin-right: 16px;
+  }
+  .ml-16 {
+    margin-left: 16px;
   }
 
   .icon-btn {
-    width: 40px;
+    height: 40px;
     cursor: pointer;
 
     &.small {
