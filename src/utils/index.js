@@ -60,3 +60,8 @@ export const _formatDateStr = dateStr => {
   if (!dateStr) return ''
   return dateStr.split(' ')[0].replace(/-/g, '.')
 }
+
+// 获取url上某个参数
+export const _getUrlParamValue = code => {
+  return window.location.href.split(`${code}=`)[1]?.split?.('&')[0]?.split?.('#/')[0]
+}

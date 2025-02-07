@@ -1,5 +1,6 @@
 import { Dialog } from 'vant'
 import { registerSW } from 'virtual:pwa-register'
+import { _getUrlParamValue } from '@/utils'
 
 // 动态添加渠道manifest.json
 const ID_PWA_CONFIG = {
@@ -61,8 +62,11 @@ export function setupPWA() {
 
   // 根据渠道修改manifest
   const tf =
-    window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || null
-  const manifestUrl = ID_PWA_CONFIG[tf || 'prop']
+    _getUrlParamValue('proChannelCode') ||
+    _getUrlParamValue('channelCode') ||
+    localStorage.getItem('uni-pro-channel-code') ||
+    null
+  const manifestUrl = ID_PWA_CONFIG[tf || 'prop'] || ID_PWA_CONFIG['prop']
 
   !(function (b, e, v, t, s) {
     const link = b.querySelector('link[rel="manifest"]')

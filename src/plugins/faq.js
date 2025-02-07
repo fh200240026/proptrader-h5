@@ -1,14 +1,21 @@
+import { _getUrlParamValue } from '@/utils'
+
 export const ID_CONFIG = {
-  APP: '1830919837672751',
-  H5: '626653529894506'
+  hiya_APP: '1830919837672751',
+  hiya_H5: '626653529894506',
+  hiya_pwa_H5: '626653529894506'
 }
 
 // 获取是否APP的id
 const isLocal = window.location.href.includes('localhost')
-const isAPP =
-  window.location.href.split('isUni=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
-  localStorage.getItem('is-uni')
-const id = isLocal ? null : ID_CONFIG[isAPP ? 'APP' : 'H5']
+const isAPP = _getUrlParamValue('isUni') || localStorage.getItem('is-uni') // 是否是app
+const channel =
+  _getUrlParamValue('proChannelCode') ||
+  _getUrlParamValue('channelCode') ||
+  localStorage.getItem('uni-pro-channel-code') ||
+  null // 渠道
+const key = `${channel}_${isAPP ? 'APP' : 'H5'}`
+const id = isLocal ? null : ID_CONFIG[key]
 
 !(function (f, b, e, v, n, t, s) {
   if (f.fbq || !id) return
