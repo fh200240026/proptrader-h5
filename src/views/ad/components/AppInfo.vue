@@ -79,7 +79,7 @@
                         tabindex="0"
                         aria-label="More info about this content rating"
                       >
-                        <i class="google-material-icons info-icon" aria-hidden="true">info</i>
+                        <van-icon name="info-o" />
                       </div>
                     </div>
                   </div>
@@ -535,6 +535,9 @@ const handleInstall = async () => {
 
         .info-button {
           cursor: pointer;
+          * {
+            font-family: var(--van-icon-font-family, 'vant-icon');
+          }
         }
       }
     }
