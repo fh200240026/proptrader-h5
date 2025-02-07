@@ -238,7 +238,9 @@ onMounted(async () => {
 
   .account-card {
     position: relative;
-    width: 335px;
+
+    // width: 335px;
+    width: 100%;
     height: 143px;
     margin: 0 auto;
     padding: 15px 20px;

@@ -126,7 +126,8 @@ const handleTryFree = async () => {
 
       .header {
         // background: linear-gradient(90deg, #ffb547 0%, #ff7a48 100%);
-        width: 327px;
+        // width: 327px;
+        width: 100%;
         height: 85px;
         padding: 16px;
         background: linear-gradient(180deg, #f15b44 0%, #fdba38 100%);

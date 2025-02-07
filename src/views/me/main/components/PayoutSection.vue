@@ -1,5 +1,5 @@
 <template>
-  <div class="payout-section">
+  <div class="payout-section" v-pseudo-class:before="'gradient-border-1'">
     <div class="title">{{ TEXTS.ME.PAYOUT_SECTION.TITLE }}</div>
     <div class="subtitle">{{ TEXTS.ME.PAYOUT_SECTION.SUBTITLE }}</div>
     <div class="description">
@@ -39,10 +39,15 @@ const handleRequestPayout = async () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 335px;
+
+  // width: 335px;
+
+  width: 100%;
   height: 210px;
   padding: 20px;
-  background: url('@images/bg_pay out@2x.png') no-repeat center/cover;
+
+  // background: url('@images/bg_pay out@2x.png') no-repeat center/cover;
+  background: $bg-dark-10;
   border-radius: 16px;
   margin-bottom: 25px;
   text-align: center;

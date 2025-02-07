@@ -99,7 +99,8 @@ onActivated(() => {
 
 <style lang="scss" scoped>
 .transaction-list {
-  width: 335px;
+  // width: 335px;
+  width: 100%;
   border-radius: 30px;
 
   .list-content {

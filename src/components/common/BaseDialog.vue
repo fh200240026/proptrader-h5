@@ -41,7 +41,10 @@ defineEmits(['update:modelValue'])
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: calc(100vw - 80px);
+
+  // width: calc(100vw - 80px);
+
+  width: 100%;
   height: 100vh;
   background: transparent;
   max-width: 335px;

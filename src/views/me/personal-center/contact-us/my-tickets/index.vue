@@ -236,7 +236,9 @@ onMounted(() => {
       position: relative;
       display: flex;
       flex-direction: column;
-      width: 315px;
+
+      // width: 315px;
+      width: 100%;
       margin: 0 auto;
       padding: 4px;
       border-radius: 24px;
