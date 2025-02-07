@@ -3,4 +3,8 @@ export const BANNER_CONFIG = {
   SWIPE_DURATION: 600 // Banner滑动动画时长(ms)
 }
 
+// 聊天室
 export const CHAT_LINK = 'https://client.vebson.com/chat'
+
+// app下载链接
+export const APP_DOWNLOAD_LINK = 'http://vproptrader.com/app/vproptrader.apk'

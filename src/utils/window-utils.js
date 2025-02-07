@@ -12,6 +12,7 @@
  */
 
 const handleOpenLiu = url => {
+  // uni打开外部
   uni?.postMessage({
     data: {
       action: 'openLiu',
@@ -19,6 +20,8 @@ const handleOpenLiu = url => {
     }
   })
   uni?.navigateBack()
+  // fluter打开外部
+  window.flutter_inappwebview?.callHandler('openUrl', url)
 }
 
 export const asyncWindowOpen = async (url, isNewWindow = true) => {
