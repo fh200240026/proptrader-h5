@@ -63,10 +63,14 @@ onUnmounted(() => {
   position: relative;
   height: 100%;
   background-color: #fff;
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-family: $font-family-ad;
 
   * {
     font-family: inherit;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 

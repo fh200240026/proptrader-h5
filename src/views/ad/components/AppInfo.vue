@@ -162,11 +162,12 @@
         </div>
       </div>
     </div>
+    <InstallPWAButton ref="installPwa" v-show="false" />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
@@ -175,10 +176,13 @@ import { TEXTS } from '@/constants/texts'
 import { getDeviceId } from '@/utils/device'
 import ClipboardJS from 'clipboard'
 import appIcon from '@/assets/images/ad/app_icon.png'
+import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 
 // 应用图标
 const downloadLink = ref('')
 const isInstalling = ref(false)
+const installPwa = ref()
+const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
 
 onMounted(async () => {
   await fetchDownloadLink()
@@ -188,7 +192,10 @@ onMounted(async () => {
 // 初始化剪贴板
 const initClipboard = () => {
   const clipboard = new ClipboardJS('.share-btn', {
-    text: () => downloadLink.value
+    text: () => {
+      const channelCode = getChannelCode()
+      return `https://vproptrader.com/ad?channelCode=${channelCode}`
+    }
   })
 
   clipboard.on('success', () => {
@@ -250,18 +257,26 @@ const handleInstall = async () => {
 
   try {
     isInstalling.value = true
-    if (downloadLink.value) {
-      await saveProBurialPointLog(1) // 1 表示安装/下载
-      asyncWindowOpen(downloadLink.value, false)
+
+    if (isPwaPath.value) {
+      // PWA 安装逻辑
+      //   await saveProBurialPointLog(1)
+      installPwa.value?.handleInstallPWA()
     } else {
-      // 如果缓存的链接不存在,重新获取一次
-      await fetchDownloadLink()
+      // 普通下载逻辑
       if (downloadLink.value) {
-        await saveProBurialPointLog(1)
+        // await saveProBurialPointLog(1)
         asyncWindowOpen(downloadLink.value, false)
       } else {
-        console.error('Download link not available')
-        showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
+        // 如果缓存的链接不存在,重新获取一次
+        await fetchDownloadLink()
+        if (downloadLink.value) {
+          //   await saveProBurialPointLog(1)
+          asyncWindowOpen(downloadLink.value, false)
+        } else {
+          console.error('Download link not available')
+          showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
+        }
       }
     }
   } catch (error) {
@@ -270,7 +285,7 @@ const handleInstall = async () => {
   } finally {
     setTimeout(() => {
       isInstalling.value = false
-    }, 1000) // 延迟1秒关闭loading状态
+    }, 1000)
   }
 }
 </script>
@@ -278,6 +293,10 @@ const handleInstall = async () => {
 <style lang="scss" scoped>
 .app-store {
   background: #fff;
+
+  @media (width >= 600px) {
+    margin-bottom: 50px;
+  }
 
   .app-header {
     margin-top: 50px;
@@ -322,6 +341,9 @@ const handleInstall = async () => {
         height: 100%;
         border-radius: 24px;
         object-fit: cover;
+        box-shadow:
+          0 1px 2px rgb(0 0 0 / 10%),
+          0 2px 6px rgb(0 0 0 / 6%);
 
         &.secondary {
           display: none;
@@ -340,9 +362,17 @@ const handleInstall = async () => {
       gap: 16px;
       margin-bottom: 24px;
 
+      @media (width >= 838px) {
+        margin-bottom: 32px;
+      }
+
       .app-icon.mobile {
         width: 72px;
         height: 72px;
+        border-radius: 12px;
+        box-shadow:
+          0 1px 2px rgb(0 0 0 / 10%),
+          0 2px 6px rgb(0 0 0 / 6%);
 
         @media (width >= 838px) {
           display: none;
@@ -352,13 +382,18 @@ const handleInstall = async () => {
       .app-title-wrapper {
         display: flex;
         flex-direction: column;
+        gap: 8px;
+
+        @media (width >= 838px) {
+          gap: 12px;
+        }
       }
 
       .app-title {
         margin: 0;
         color: rgb(32 33 36);
         font-size: 4rem;
-        font-weight: 400;
+        font-weight: 500;
         line-height: 40px;
 
         @media (width <= 1280px) {
@@ -372,9 +407,19 @@ const handleInstall = async () => {
       }
 
       .developer-wrapper {
+        @media (width >= 838px) {
+          margin: 10px 0 0 10px;
+        }
+
         .developer-name {
           color: #01875f;
           font-size: 1rem;
+          font-weight: 500;
+
+          @media (width >= 838px) {
+            font-size: 1.125rem;
+            line-height: 1.5;
+          }
 
           &:hover {
             text-decoration: underline;
@@ -387,7 +432,15 @@ const handleInstall = async () => {
     .app-stats {
       .stats-list {
         display: flex;
-        justify-content: space-between;
+
+        // justify-content: space-between;
+
+        justify-content: start;
+
+        @media (width >= 600px) {
+          justify-content: start;
+          margin-top: 24px;
+        }
       }
     }
 
@@ -396,6 +449,7 @@ const handleInstall = async () => {
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
+      min-width: 100px;
 
       &:nth-child(2) {
         position: relative;
@@ -404,7 +458,7 @@ const handleInstall = async () => {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          left: -25px;
+          left: -5px;
           display: block;
           width: 1px;
           height: 24px;
@@ -414,12 +468,13 @@ const handleInstall = async () => {
 
       &:nth-child(3) {
         position: relative;
+        margin-left: 15px;
 
         &::before {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          left: -25px;
+          left: -15px;
           display: block;
           width: 1px;
           height: 24px;
@@ -467,8 +522,17 @@ const handleInstall = async () => {
     .action-group {
       margin-top: 32px;
 
+      @media (width >= 600px) {
+        display: flex;
+        margin-top: 48px;
+      }
+
       .primary-actions {
         margin-bottom: 10px;
+
+        @media (width >= 600px) {
+          margin-bottom: 16px;
+        }
       }
 
       .button {
@@ -503,7 +567,6 @@ const handleInstall = async () => {
 
           @media (width <= 838px) {
             width: 160px;
-            height: 36px;
           }
 
           @media (width <= 600px) {

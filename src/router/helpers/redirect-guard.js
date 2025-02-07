@@ -11,9 +11,14 @@ export function setupRedirectGuard(router) {
     if (to.path === '/') {
       // 判断当前是否在广告页面
       const isAdPage = window.location.pathname.startsWith('/ad')
+      console.log('window.location.pathname:1111 ', window.location.pathname)
       if (isAdPage) {
-        // next({ name: ROUTES.AD_MAIN })
-        next({ name: ROUTES.AD })
+        // 检查是否包含pwa路径
+        if (window.location.pathname.includes('/pwa')) {
+          next({ name: ROUTES.AD_PWA })
+        } else {
+          next({ name: ROUTES.AD })
+        }
         return
       }
 

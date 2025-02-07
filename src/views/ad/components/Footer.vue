@@ -78,10 +78,6 @@
 .footer {
   padding: 40px 0 20px;
   color: rgb(32 33 36);
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizelegibility;
-  -webkit-tap-highlight-color: transparent;
   contain: style;
   font-size: 14px;
   line-height: 1;

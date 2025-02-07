@@ -88,6 +88,7 @@
 <style lang="scss" scoped>
 .data-security-section {
   padding: 24px 0;
+  max-width: 860px;
 
   .section-header {
     .header-content {
@@ -143,7 +144,7 @@
   .section-content {
     .description {
       color: rgb(95 99 104);
-      font-family: Roboto, arial, sans-serif;
+      font-family: $font-family-ad-2;
       font-size: 0.875rem;
       line-height: 1.25rem;
       margin-bottom: 16px;
@@ -156,7 +157,7 @@
       border: 1px solid rgb(218 220 224);
       border-radius: 8px;
       margin-top: 30px;
-      gap: 18px;
+      gap: 22px;
     }
 
     .security-item {
@@ -179,7 +180,7 @@
 
         .item-title {
           color: rgb(95 99 104);
-          font-family: Roboto, arial, sans-serif;
+          font-family: $font-family-ad-2;
           font-size: 0.875rem;
           line-height: 1.25rem;
           font-weight: 400;
@@ -187,7 +188,7 @@
 
         .item-subtitle {
           color: rgb(95 99 104);
-          font-family: Roboto, arial, sans-serif;
+          font-family: $font-family-ad-2;
           font-size: 0.75rem;
           line-height: 1rem;
           margin-top: 4px;

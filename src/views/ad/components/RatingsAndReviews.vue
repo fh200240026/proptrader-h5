@@ -118,7 +118,7 @@
 
       <!-- View all reviews button -->
       <div class="view-all">
-        <button class="view-all-btn">View all reviews</button>
+        <a href="javascript:void(0)" class="view-all-link">View all reviews</a>
       </div>
     </div>
   </section>
@@ -178,7 +178,7 @@ const getRatingPercentage = rating => {
 .ratings-section {
   padding: 24px 0;
   color: rgb(32 33 36);
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  max-width: 860px;
 
   .section-header {
     .header-content {
@@ -248,7 +248,7 @@ const getRatingPercentage = rating => {
       text-align: center;
 
       .rating-score {
-        font-size: 3rem;
+        font-size: 3.5rem;
         font-weight: 400;
         line-height: 1;
       }
@@ -263,8 +263,8 @@ const getRatingPercentage = rating => {
         }
 
         .star-icon {
-          width: 20px;
-          height: 20px;
+          width: 16px;
+          height: 16px;
           fill: rgb(218 220 224);
 
           &.filled {
@@ -293,7 +293,7 @@ const getRatingPercentage = rating => {
         height: 16px;
 
         .star-label {
-          width: 24px;
+          margin: 0 8px 0 20px;
           color: rgb(95 99 104);
           font-size: 12px;
           text-align: right;
@@ -405,7 +405,6 @@ const getRatingPercentage = rating => {
               padding: 0 16px;
               background: none;
               color: rgb(95 99 104);
-              font-family: 'Google Sans', Roboto, Arial, sans-serif;
               font-size: 0.75rem;
               border: 1px solid rgb(218 220 224);
               border-radius: 18px;
@@ -448,20 +447,26 @@ const getRatingPercentage = rating => {
   }
 
   .view-all {
-    margin-top: 24px;
-    text-align: center;
+    margin-top: 12px;
 
-    .view-all-btn {
-      padding: 8px 24px;
-      border: none;
-      border-radius: 20px;
-      background-color: rgb(1 135 95);
-      color: white;
+    // text-align: center;
+
+    .view-all-link {
+      display: inline-block;
+      color: rgb(1 135 95);
+      font-size: 0.875rem;
       font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.0107em;
+      text-transform: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+      user-select: none;
       cursor: pointer;
 
       &:hover {
-        background-color: rgb(1 135 95 / 90%);
+        text-decoration: underline;
       }
     }
   }

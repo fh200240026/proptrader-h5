@@ -28,10 +28,6 @@
 .app-support {
   padding: 24px 0;
   color: rgb(32 33 36);
-  font-family: 'Google Sans', Roboto, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizelegibility;
-  -webkit-tap-highlight-color: transparent;
 
   .support-section {
     header {

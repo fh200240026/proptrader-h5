@@ -246,7 +246,7 @@ const handleDownload = async platform => {
   const link = {
     android: downloadStore.downloadLinks.android,
     ios: downloadStore.downloadLinks.ios,
-    web: downloadStore.downloadLinks.windows // web 使用 windows 链接
+    web: 'https://webtrading.vebson.com' // web 使用 windows 链接
   }[platform]
 
   if (link) {
