@@ -46,7 +46,15 @@
                     <div class="stat-main">
                       <div itemprop="starRating">
                         <div class="rating-score" aria-label="Rated 4.9 out of 5 stars">
-                          4.8star
+                          4.8
+                          <div
+                            class="star-button"
+                            role="button"
+                            tabindex="0"
+                            aria-label="More info about this content rating"
+                          >
+                            <van-icon name="star" size="12px" />
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -440,6 +448,7 @@ const handleInstall = async () => {
         @media (width >= 600px) {
           justify-content: start;
           margin-top: 24px;
+          max-width: 330px;
         }
 
         @media (width < 320px) {
@@ -453,53 +462,41 @@ const handleInstall = async () => {
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 0 5px;
-
-      @media (width < 375px) {
-        &:nth-child(1) {
-          &::before {
-            right: -100px;
-          }
-        }
-      }
 
       &:nth-child(1) {
         position: relative;
+        flex: 1.2;
 
         &::before {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          right: -15px;
+          right: 0;
           display: block;
           width: 1px;
           height: 24px;
           background-color: rgb(232 234 237);
-
-          @media (width < 375px) {
-            right: -10px;
-          }
         }
       }
 
       &:nth-child(2) {
         position: relative;
-        margin-left: 15px;
+        flex: 1.2;
 
         &::before {
           content: '';
           position: absolute;
           top: calc(50% - 12px);
-          right: -15px;
+          right: 0;
           display: block;
           width: 1px;
           height: 24px;
           background-color: rgb(232 234 237);
-
-          @media (width < 375px) {
-            right: -10px;
-          }
         }
+      }
+
+      &:nth-child(3) {
+        flex: 2;
       }
 
       .stat-main {
@@ -517,6 +514,14 @@ const handleInstall = async () => {
           align-items: center;
           gap: 4px;
           font-size: 14px;
+
+          .star-button {
+            cursor: pointer;
+
+            * {
+              font-family: var(--van-icon-font-family, 'vant-icon');
+            }
+          }
         }
 
         .rating-icon {
@@ -535,6 +540,7 @@ const handleInstall = async () => {
 
         .info-button {
           cursor: pointer;
+
           * {
             font-family: var(--van-icon-font-family, 'vant-icon');
           }

@@ -14,7 +14,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { showToast, showDialog } from 'vant'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import TouchButton from './TouchButton.vue'
+import { PROP_IS_FIRST } from '@constants/enums'
 
 const router = useRouter()
 const deferredPromptEvent = ref(null)
@@ -47,8 +47,12 @@ const showInstallButton = computed(() => {
 })
 
 const handleInstallPWA = async () => {
-  console.log('Install button clicked, deferredPromptEvent:', deferredPromptEvent.value)
   try {
+    const channelCode =
+      window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
+    console.log('Install button clicked, deferredPromptEvent:', deferredPromptEvent.value)
+    const isFirstEnter = !localStorage.getItem(PROP_IS_FIRST)
+
     if (!deferredPromptEvent.value) {
       console.log('No deferred prompt event available')
       // Check if already installed
@@ -78,10 +82,11 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            const channelCode =
-              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
-              'prop'
-            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+            if (isFirstEnter) {
+              router.push({ name: ROUTES.GUIDE })
+            } else {
+              router.push({ name: ROUTES.HOME, query: { channelCode } })
+            }
           }
         })
       } else if (isAndroid.value && isChrome.value) {
@@ -92,10 +97,12 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            const channelCode =
-              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
-              'prop'
-            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+            console.log('isFirstEnter:xxxxxxxxxx ', isFirstEnter)
+            if (isFirstEnter) {
+              router.push({ name: ROUTES.GUIDE })
+            } else {
+              router.push({ name: ROUTES.HOME, query: { channelCode } })
+            }
           }
         })
       } else if (isChrome.value) {
@@ -106,10 +113,11 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            const channelCode =
-              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
-              'prop'
-            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+            if (isFirstEnter) {
+              router.push({ name: ROUTES.GUIDE })
+            } else {
+              router.push({ name: ROUTES.HOME, query: { channelCode } })
+            }
           }
         })
       } else {
@@ -121,10 +129,11 @@ const handleInstallPWA = async () => {
           confirmButtonText: 'Got it',
           confirmButtonColor: '#1989fa',
           onConfirm: () => {
-            const channelCode =
-              window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] ||
-              'prop'
-            window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+            if (isFirstEnter) {
+              router.push({ name: ROUTES.GUIDE })
+            } else {
+              router.push({ name: ROUTES.HOME, query: { channelCode } })
+            }
           }
         })
       }
@@ -142,9 +151,12 @@ const handleInstallPWA = async () => {
     }
     // 取消、安装都去首页
     canInstall.value = false
-    const channelCode =
-    window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
-    window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+    // window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
+    if (isFirstEnter) {
+      router.push({ name: ROUTES.GUIDE })
+    } else {
+      router.push({ name: ROUTES.HOME, query: { channelCode } })
+    }
   } catch (error) {
     console.error('Installation failed:', error)
     showToast('Operation failed, please try again')
