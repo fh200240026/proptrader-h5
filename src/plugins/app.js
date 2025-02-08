@@ -35,3 +35,9 @@ const versionId = _getUrlParamValue('version')
 if (versionId) {
   localStorage.setItem('uni-versionId', versionId)
 }
+
+// 设置app传过来的包名，注册用
+const packageName = _getUrlParamValue('packageName')
+if (packageName) {
+  localStorage.setItem('uni-packageName', packageName)
+}
