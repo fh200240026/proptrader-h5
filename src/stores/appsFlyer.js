@@ -7,6 +7,7 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
   const deviceId = ref('')
   const versionId = ref('')
   const channelCode = ref('')
+  const packageName = ref('')
   const isApp = ref(false)
 
   // 获取设备信息
@@ -17,6 +18,7 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     const uniDeviceId = localStorage.getItem('uni-deviceId')
     const uniVersionId = localStorage.getItem('uni-versionId')
     const uniChannelCode = localStorage.getItem('uni-pro-channel-code')
+    const uniPackageName = localStorage.getItem('uni-packageName')
     if (isUni && uniChannelCode) {
       channelCode.value = uniChannelCode
     }
@@ -25,6 +27,9 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     }
     if (isUni && uniVersionId) {
       versionId.value = uniVersionId
+    }
+    if (isUni && uniPackageName) {
+      packageName.value = uniPackageName
     }
     if (isUni && uniAppsflyerid) {
       appsflyerid.value = uniAppsflyerid
@@ -36,5 +41,5 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     appsflyerid.value = ''
   }
 
-  return { appsflyerid, deviceId, versionId, isApp, channelCode, getAppsFlyerId }
+  return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, getAppsFlyerId }
 })
