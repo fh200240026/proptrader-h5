@@ -304,3 +304,40 @@ export const PROP_USER_ACOUNT = 'PROP_USER_ACOUNT'
 
 // 用户是否第一次进入系统
 export const PROP_IS_FIRST = 'PROP_IS_FIRST'
+
+/**
+ * 埋点类型枚举
+ * @enum {number}
+ */
+export const POINT_TYPE = {
+  /** 落地页-访问 */
+  VISIT: 0,
+  /** 落地页-点击install按钮 */
+  INSTALL: 31,
+  /** 落地页-点击share按钮 */
+  SHARE: 32,
+  /** 点击首页下载按钮 */
+  DOWNLOAD: 33
+}
+
+/**
+ * 埋点事件类型枚举
+ * @enum {number}
+ */
+export const EVENT_TYPE = {
+  /** 按钮类型 */
+  BUTTON: 0,
+  /** 事件类型 */
+  EVENT: 1
+}
+
+/**
+ * 埋点事件类型映射
+ * @enum {number}
+ */
+export const EVENT_TYPE_MAP = {
+  [POINT_TYPE.VISIT]: EVENT_TYPE.EVENT,
+  [POINT_TYPE.INSTALL]: EVENT_TYPE.BUTTON,
+  [POINT_TYPE.SHARE]: EVENT_TYPE.BUTTON,
+  [POINT_TYPE.DOWNLOAD]: EVENT_TYPE.BUTTON
+}

@@ -79,14 +79,19 @@
 import { ref, computed } from 'vue'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { TEXTS } from '@/constants/texts'
+import { getDeviceId } from '@/utils/device'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { POINT_TYPE, EVENT_TYPE_MAP } from '@/constants/enums'
 
 const downloadLink = ref('')
 const isInstalling = ref(false)
 const installPwa = ref()
 const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
+const { isApp } = useAppsFlyerStore()
 
 // 获取渠道码
 const getChannelCode = () => {
@@ -117,12 +122,31 @@ const fetchDownloadLink = async () => {
   }
 }
 
+// 保存埋点日志
+const saveProBurialPointLog = async pointType => {
+  try {
+    const channelCode = getChannelCode()
+    await saveProBurialPointLogApi({
+      deviceId: await getDeviceId(),
+      proChannelCode: channelCode,
+      pointType,
+      type: EVENT_TYPE_MAP[pointType],
+      deviceType: isApp ? 1 : 0 // 根据 isApp 判断设备类型: 1-安卓 0-h5
+    })
+  } catch (error) {
+    console.error('Failed to save burial point log:', error)
+    // 埋点错误不需要提示给用户
+  }
+}
+
 // 安装按钮点击处理
 const handleInstall = async () => {
   if (isInstalling.value) return
 
   try {
     isInstalling.value = true
+    // 安装按钮点击埋点
+    await saveProBurialPointLog(POINT_TYPE.INSTALL)
 
     if (isPwaPath.value) {
       // PWA 安装逻辑

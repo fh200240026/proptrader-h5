@@ -175,7 +175,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
@@ -185,21 +185,40 @@ import { getDeviceId } from '@/utils/device'
 import ClipboardJS from 'clipboard'
 import appIcon from '@/assets/images/ad/app_icon.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { POINT_TYPE, EVENT_TYPE_MAP } from '@/constants/enums'
 
 // 应用图标
 const downloadLink = ref('')
 const isInstalling = ref(false)
 const installPwa = ref()
 const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
+const { isApp } = useAppsFlyerStore()
+const clipboard = ref(null)
 
 onMounted(async () => {
   await fetchDownloadLink()
   initClipboard()
+  // 页面访问埋点
+  await saveProBurialPointLog(POINT_TYPE.VISIT)
+})
+
+onUnmounted(() => {
+  // 销毁剪贴板实例
+  if (clipboard.value) {
+    clipboard.value.destroy()
+    clipboard.value = null
+  }
 })
 
 // 初始化剪贴板
 const initClipboard = () => {
-  const clipboard = new ClipboardJS('.share-btn', {
+  // 确保之前的实例被销毁
+  if (clipboard.value) {
+    clipboard.value.destroy()
+  }
+
+  clipboard.value = new ClipboardJS('.share-btn', {
     text: () => {
       const channelCode = getChannelCode()
       const isPwaPath = window.location.pathname.includes('/pwa')
@@ -207,11 +226,13 @@ const initClipboard = () => {
     }
   })
 
-  clipboard.on('success', () => {
+  clipboard.value.on('success', async () => {
     showToast('Copied successfully')
+    // 分享按钮点击埋点
+    await saveProBurialPointLog(POINT_TYPE.SHARE)
   })
 
-  clipboard.on('error', () => {
+  clipboard.value.on('error', () => {
     showToast('Copy failed, please try again')
   })
 }
@@ -252,7 +273,9 @@ const saveProBurialPointLog = async pointType => {
     await saveProBurialPointLogApi({
       deviceId: await getDeviceId(),
       proChannelCode: channelCode,
-      pointType
+      pointType,
+      type: EVENT_TYPE_MAP[pointType],
+      deviceType: isApp ? 1 : 0 // 根据 isApp 判断设备类型: 1-安卓 0-h5
     })
   } catch (error) {
     console.error('Failed to save burial point log:', error)
@@ -266,21 +289,20 @@ const handleInstall = async () => {
 
   try {
     isInstalling.value = true
+    // 安装按钮点击埋点
+    await saveProBurialPointLog(POINT_TYPE.INSTALL)
 
     if (isPwaPath.value) {
       // PWA 安装逻辑
-      //   await saveProBurialPointLog(1)
       installPwa.value?.handleInstallPWA()
     } else {
       // 普通下载逻辑
       if (downloadLink.value) {
-        // await saveProBurialPointLog(1)
         asyncWindowOpen(downloadLink.value, false)
       } else {
         // 如果缓存的链接不存在,重新获取一次
         await fetchDownloadLink()
         if (downloadLink.value) {
-          //   await saveProBurialPointLog(1)
           asyncWindowOpen(downloadLink.value, false)
         } else {
           console.error('Download link not available')
