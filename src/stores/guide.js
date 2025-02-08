@@ -20,7 +20,11 @@ export const useGuideStore = defineStore('guide', () => {
     if (isFirstEnter && href.indexOf('/guide') === -1) {
       // 如果是广告页面，则继续保持在广告页面
       if (isAdPage) {
-        router.replace({ name: ROUTES.AD })
+        if (window.location.pathname.includes('/pwa')) {
+          router.replace({ name: ROUTES.AD_PWA })
+        } else {
+          router.replace({ name: ROUTES.AD })
+        }
       } else {
         // 将要跳转的路由存储，start进行跳转
         currentRouteFullPath.value = href
