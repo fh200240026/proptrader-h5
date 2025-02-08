@@ -17,16 +17,16 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
-const { channelCode } = useAppsFlyerStore()
+const { isApp } = useAppsFlyerStore()
 
 const router = useRouter()
 
 const show = ref(false)
 
 watch(
-  channelCode,
+  isApp,
   () => {
-    if (channelCode === 'vebson') {
+    if (isApp) {
       show.value = true
     }
   },
