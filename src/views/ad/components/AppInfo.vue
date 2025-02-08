@@ -181,26 +181,28 @@ import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { TEXTS } from '@/constants/texts'
-import { getDeviceId } from '@/utils/device'
 import ClipboardJS from 'clipboard'
 import appIcon from '@/assets/images/ad/app_icon.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
-import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { POINT_TYPE, EVENT_TYPE_MAP } from '@/constants/enums'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 // 应用图标
 const downloadLink = ref('')
 const isInstalling = ref(false)
 const installPwa = ref()
 const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
-const { isApp } = useAppsFlyerStore()
 const clipboard = ref(null)
 
 onMounted(async () => {
   await fetchDownloadLink()
   initClipboard()
   // 页面访问埋点
-  await saveProBurialPointLog(POINT_TYPE.VISIT)
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.AD_PAGE_VISIT,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.AD_PAGE_VISIT]
+    })
+  )
 })
 
 onUnmounted(() => {
@@ -229,7 +231,12 @@ const initClipboard = () => {
   clipboard.value.on('success', async () => {
     showToast('Copied successfully')
     // 分享按钮点击埋点
-    await saveProBurialPointLog(POINT_TYPE.SHARE)
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LANDING_SHARE_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LANDING_SHARE_BUTTON]
+      })
+    )
   })
 
   clipboard.value.on('error', () => {
@@ -266,23 +273,6 @@ const fetchDownloadLink = async () => {
   }
 }
 
-// 保存埋点日志
-const saveProBurialPointLog = async pointType => {
-  try {
-    const channelCode = getChannelCode()
-    await saveProBurialPointLogApi({
-      deviceId: await getDeviceId(),
-      proChannelCode: channelCode,
-      pointType,
-      type: EVENT_TYPE_MAP[pointType],
-      deviceType: isApp ? 1 : 0 // 根据 isApp 判断设备类型: 1-安卓 0-h5
-    })
-  } catch (error) {
-    console.error('Failed to save burial point log:', error)
-    // 埋点错误不需要提示给用户
-  }
-}
-
 // 安装按钮点击处理
 const handleInstall = async () => {
   if (isInstalling.value) return
@@ -290,7 +280,12 @@ const handleInstall = async () => {
   try {
     isInstalling.value = true
     // 安装按钮点击埋点
-    await saveProBurialPointLog(POINT_TYPE.INSTALL)
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON]
+      })
+    )
 
     if (isPwaPath.value) {
       // PWA 安装逻辑
@@ -373,8 +368,8 @@ const handleInstall = async () => {
         border-radius: 24px;
         object-fit: cover;
         box-shadow:
-          0 1px 2px rgb(0 0 0 / 10%),
-          0 2px 6px rgb(0 0 0 / 6%);
+          0 1px 2px 0 rgb(60 64 67 / 30%),
+          0 1px 3px 1px rgb(60 64 67 / 15%);
 
         &.secondary {
           display: none;
@@ -402,8 +397,8 @@ const handleInstall = async () => {
         height: 72px;
         border-radius: 12px;
         box-shadow:
-          0 1px 2px rgb(0 0 0 / 10%),
-          0 2px 6px rgb(0 0 0 / 6%);
+          0 1px 2px 0 rgb(60 64 67 / 30%),
+          0 1px 3px 1px rgb(60 64 67 / 15%);
 
         @media (width >= 838px) {
           display: none;

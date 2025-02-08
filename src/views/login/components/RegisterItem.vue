@@ -108,7 +108,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, watch, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import { TEXTS } from '@constants/texts'
@@ -118,6 +118,8 @@ import { sendVerificationCodeApiV2 } from '@api/send-verification-code'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import CountryPicker from '@/components/common/CountryPicker.vue'
 
 // 图标资源
@@ -200,6 +202,71 @@ const startCooldown = () => {
   }, 1000)
 }
 
+// 添加埋点触发标记
+const burialFlags = reactive({
+  contactInfo: false,
+  verifyCode: false,
+  password: false,
+  accountInfo: false
+})
+
+// 监听表单变化
+watch(
+  formData,
+  () => {
+    validateAndUpdateStatus()
+
+    // 第一步：联系方式填写完成埋点
+    if (!burialFlags.contactInfo && (formData.email || formData.phone)) {
+      burialFlags.contactInfo = true
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE]
+        })
+      )
+    }
+
+    // 第三步：验证码填写完成埋点
+    if (!burialFlags.verifyCode && formData.verificationCode) {
+      burialFlags.verifyCode = true
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE]
+        })
+      )
+    }
+
+    // 第四步：密码填写完成埋点
+    if (!burialFlags.password && formData.password) {
+      burialFlags.password = true
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.PASSWORD_COMPLETE,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PASSWORD_COMPLETE]
+        })
+      )
+    }
+
+    // 第五步：邮箱、手机号填写完成埋点
+    if (
+      !burialFlags.accountInfo &&
+      ((registerType.value === 0 && formData.phone) ||
+        ([1, 2].includes(registerType.value) && formData.email))
+    ) {
+      burialFlags.accountInfo = true
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE]
+        })
+      )
+    }
+  },
+  { deep: true }
+)
+
 // 发送验证码
 const handleSendCode = async () => {
   if (!accountFinished) {
@@ -220,12 +287,23 @@ const handleSendCode = async () => {
 
   try {
     sendCodeLoading.value = true
+
+    // 第二步：发送验证码按钮点击埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.REGISTER_SEND_CODE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SEND_CODE]
+      })
+    )
+
+    // 发送验证码
     await sendVerificationCodeApiV2({
       email: formData.email,
       phone: formData.phone,
       countryId: formData.countryId,
       type: 0
     })
+
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
@@ -259,19 +337,13 @@ const validateForm = () => {
     showToast(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
     return false
   }
-  if (!formData.password) {
-    showToast(MESSAGES.ERROR.REQUIRED.PASSWORD)
-    return false
-  }
-  if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-    showToast(MESSAGES.ERROR.INVALID.PASSWORD)
-    return false
-  }
+
   // 只在用户填写了手机号时才验证格式
   if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
     showToast(MESSAGES.ERROR.INVALID.PHONE)
     return false
   }
+
   if (!formData.consent) {
     showToast(MESSAGES.ERROR.REQUIRED.CONSENT)
     return false
@@ -295,9 +367,25 @@ const handleLogin = async () => {
   }
 
   try {
+    // Register Account按钮点击埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.REGISTER_ACCOUNT,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_ACCOUNT]
+      })
+    )
+
     emit('register', {
       ...formData
     })
+
+    // 第六步：注册成功埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.REGISTER_SUCCESS,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SUCCESS]
+      })
+    )
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
   }
@@ -309,14 +397,6 @@ const handlePrivacyPolicyClick = () => {
     query: { showBack: 'true' }
   })
 }
-
-watch(
-  formData,
-  () => {
-    validateAndUpdateStatus()
-  },
-  { deep: true }
-)
 
 onMounted(() => {
   fetchCountries()

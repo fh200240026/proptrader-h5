@@ -362,7 +362,7 @@ export const nestedRoutes = [
         name: ROUTES.AD,
         component: Ad,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#fff'
         },
         children: [
           {

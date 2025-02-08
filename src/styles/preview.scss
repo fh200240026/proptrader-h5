@@ -1,0 +1,146 @@
+.van-overlay.van-image-preview__overlay {
+  background-color: rgb(0 0 0 / 70%);
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.van-image-preview {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  z-index: 2001;
+  width: 100%;
+  height: calc(100% - 56px);
+
+  &__index {
+    display: none;
+  }
+
+  &__image {
+    // width: 100vw;
+    // height: 100vh;
+    max-height: 90%;
+    max-width: 80%;
+    object-fit: contain;
+    z-index: 2001;
+
+    // height: 100vh;
+  }
+
+  &__close-icon {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2003;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    color: #fff;
+    font-size: 24px;
+    background-color: #000;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      width: 24px;
+      height: 24px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>');
+      background-size: contain;
+    }
+  }
+
+  .van-swipe {
+    position: relative;
+    height: 100%;
+
+    .van-swipe__indicators {
+      display: none;
+    }
+
+    .van-swipe__track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .van-image-preview__swipe-button {
+      position: fixed;
+      top: 50%;
+      z-index: 2002;
+      width: 48px;
+      height: 48px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 12px;
+      transform: translateY(-50%);
+      background-color: #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow:
+        0 1px 2px rgb(60 64 67 / 30%),
+        0 2px 6px 2px rgb(60 64 67 / 15%);
+      box-sizing: border-box;
+      color: rgb(32 33 36);
+      fill: rgb(32 33 36);
+      stop-color: rgb(32 33 36);
+      -webkit-tap-highlight-color: rgb(0 0 0 / 0%);
+      will-change: transform, opacity;
+      transition: all 0.2s ease;
+      pointer-events: auto;
+      border: none;
+      outline: none;
+
+      &:hover {
+        background-color: rgb(248 249 250);
+        transform: translateY(-50%) scale(1.05);
+        box-shadow:
+          0 1px 3px rgb(60 64 67 / 40%),
+          0 4px 8px rgb(60 64 67 / 20%);
+      }
+
+      &:active {
+        background-color: rgb(232 234 237);
+        transform: translateY(-50%) scale(0.95);
+      }
+
+      &--prev {
+        left: 16px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23202124" stroke="%23202124" stroke-width="0.5"><path d="M16.41 5.41L15 4l-8 8 8 8 1.41-1.41L9.83 12z"/></svg>');
+        background-size: 24px;
+      }
+
+      &--next {
+        right: 16px;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23202124" stroke="%23202124" stroke-width="0.5"><path d="M7.59 5.41L9 4l8 8-8 8-1.41-1.41L14.17 12z"/></svg>');
+        background-size: 24px;
+      }
+    }
+  }
+
+  &__cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .van-swipe-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: auto;
+  }
+}

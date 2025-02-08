@@ -147,7 +147,7 @@ const handleInstallPWA = async () => {
 
     // 安装提示
     if (result.outcome !== 'dismissed') {
-      showToast('App installed successfully!')
+      // showToast('App installed successfully!')
     }
     // 取消、安装都去首页
     canInstall.value = false
@@ -188,7 +188,7 @@ onMounted(() => {
     // Set up installation success listener
     const handleAppInstalled = event => {
       console.log('PWA was installed')
-      showToast('App installed successfully!')
+      // showToast('App installed successfully!')
       canInstall.value = false
       deferredPromptEvent.value = null
       const isPwaPath = window.location.pathname.includes('/pwa')

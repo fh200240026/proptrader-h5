@@ -9,7 +9,7 @@
         <DataSecurity />
         <RateApp />
         <RatingsAndReviews />
-        <WhatsNew />
+        <!-- <WhatsNew /> -->
         <AppSupport />
         <Footer />
       </main>
@@ -20,12 +20,10 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ROUTES } from '@/constants/routes'
-import { PROP_IS_FIRST } from '@/constants/enums'
 import AppHeader from './components/AppHeader.vue'
 import AppInfo from './components/AppInfo.vue'
 import Screenshots from './components/Screenshots.vue'
-import WhatsNew from './components/WhatsNew.vue'
+// import WhatsNew from './components/WhatsNew.vue'
 import AboutApp from './components/AboutApp.vue'
 import DataSecurity from './components/DataSecurity.vue'
 import RateApp from './components/RateApp.vue'
@@ -41,14 +39,6 @@ const checkMobile = () => {
 }
 
 onMounted(() => {
-  // 判断是否第一次进入系统
-  // const isFirstEnter = localStorage.getItem(PROP_IS_FIRST)
-  // console.log('isFirstEnter: ', isFirstEnter)
-  // if (isFirstEnter === 'false') {
-  //   router.replace({ name: ROUTES.HOME })
-  //   return
-  // }
-
   checkMobile()
   window.addEventListener('resize', checkMobile)
 })

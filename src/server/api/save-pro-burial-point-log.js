@@ -1,10 +1,25 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { getDeviceId } from '@/utils/device'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+
+// 获取渠道码
+const getChannelCode = () => {
+  const queryChannelCode = window.location.href
+    .split('channelCode=')[1]
+    ?.split?.('&')[0]
+    ?.split?.('#/')[0]
+  if (queryChannelCode) {
+    return queryChannelCode
+  }
+
+  // 如果 URL 参数中没有，则检查路径中是否包含 channelCode
+  const match = window.location.pathname.match(/\/ad\/channelCode=([^/]+)/)
+  return match ? match[1] : 'prop'
+}
 
 /**
  * 保存推广埋点日志
  * @param {Object} params - 请求参数
- * @param {string} [params.deviceId] - 设备ID
- * @param {string} [params.proChannelCode] - 推广渠道CODE
  * @param {number} [params.pointType] - 埋点类型:
  * 0.落地页-访问,
  * 2.点击引导页第一页的【next】按钮,
@@ -41,18 +56,26 @@ import { apiAdapter } from '@server/request/api-adapter'
  * 33.点击首页下载按钮
  * @param {string} [params.remark] - 备注
  * @param {number} [params.type] - 类型:0.按钮,1.事件
- * @param {number} [params.deviceType] - 设备类型：0.h5,1.安卓
  * @param {string} [params.token] - 登录token
  * @param {string} [params.email] - 邮箱
  * @param {string} [params.phone] - 手机号
  * @returns {Promise}
  */
 export async function saveProBurialPointLogApi(params) {
+  const { isApp } = useAppsFlyerStore()
+
+  // 添加通用参数
+  const commonParams = {
+    deviceId: await getDeviceId(),
+    proChannelCode: getChannelCode(),
+    deviceType: isApp ? 1 : 0 // 根据 isApp 判断设备类型: 1-安卓 0-h5
+  }
+
   return apiAdapter(
     '/pro/saveProBurialPointLog',
     {
       method: 'POST',
-      data: params
+      data: { ...commonParams, ...params }
     },
     {
       path: 'save-pro-burial-point-log.js',
