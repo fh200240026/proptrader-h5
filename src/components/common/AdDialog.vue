@@ -15,25 +15,10 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
-import { useAppsFlyerStore } from '@/stores/appsFlyer'
-
-const { channelCode } = useAppsFlyerStore()
 
 const router = useRouter()
 
-const show = ref(false)
-
-watch(
-  channelCode,
-  () => {
-    if (channelCode === 'vebson') {
-      show.value = true
-    }
-  },
-  {
-    immediate: true
-  }
-)
+const show = ref(true)
 
 const handleGo = () => {
   router.push({ name: ROUTES.ADD_CHALLENGE })
