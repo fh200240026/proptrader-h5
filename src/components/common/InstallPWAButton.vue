@@ -136,14 +136,15 @@ const handleInstallPWA = async () => {
     const result = await deferredPromptEvent.value.userChoice
     console.log('Installation choice:', result)
 
-    // 取消才去首页，安装留在原地
-    if (result.outcome === 'dismissed') {
+    // 安装提示
+    if (result.outcome !== 'dismissed') {
       showToast('App installed successfully!')
-      canInstall.value = false
-      const channelCode =
-        window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
-      window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
     }
+    // 取消、安装都去首页
+    canInstall.value = false
+    const channelCode =
+    window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
+    window.location.href = `https://vproptrader.com?channelCode=${channelCode}`
   } catch (error) {
     console.error('Installation failed:', error)
     showToast('Operation failed, please try again')
