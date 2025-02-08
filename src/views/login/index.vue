@@ -108,7 +108,7 @@ const handleSubmit = () => {
 }
 
 // 处理登录响应
-const { isApp, versionId, deviceId } = useAppsFlyerStore()
+const { isApp, versionId, deviceId, packageName } = useAppsFlyerStore()
 const handleLogin = async formData => {
   console.log('formData:111 ', formData)
   try {
@@ -156,7 +156,8 @@ const handleRegister = async formData => {
       sourceType: 1,
       deviceType: isApp ? 1 : 0,
       appVersion: versionId,
-      deviceId
+      deviceId,
+      packageName
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')
