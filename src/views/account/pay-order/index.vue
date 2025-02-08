@@ -275,7 +275,7 @@ const handlePay = async () => {
 
       await asyncWindowOpen(result.payLink)
     } else {
-      fbq && fbq('track', 'Purchase')
+      window.fbq && window.fbq('track', 'Purchase')
     }
 
     // 支付链接打开成功或钱包支付方式，跳转到账户页面

@@ -171,7 +171,7 @@ const handleRegister = async formData => {
     showToast(MESSAGES.SUCCESS.REGISTER)
     // 注册成功后跳转到登录页面
     currentTab.value = 'login'
-    fbq && fbq('track', 'CompleteRegistration')
+    window.fbq && window.fbq('track', 'CompleteRegistration')
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
   } finally {
