@@ -1,9 +1,9 @@
 import { _getUrlParamValue } from '@/utils'
 
 export const ID_CONFIG = {
-  hiya_APP: '1830919837672751',
-  hiya_H5: '626653529894506',
-  hiya_pwa_H5: '626653529894506'
+  hiya_APP: '966785864966707',
+  hiya_H5: '1056556383180374',
+  hiya_pwa_H5: '1056556383180374'
 }
 
 // 获取是否APP的id
