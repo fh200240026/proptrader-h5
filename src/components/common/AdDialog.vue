@@ -15,10 +15,25 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+
+const { isApp } = useAppsFlyerStore()
 
 const router = useRouter()
 
-const show = ref(true)
+const show = ref(false)
+
+watch(
+  isApp,
+  () => {
+    if (isApp) {
+      show.value = true
+    }
+  },
+  {
+    immediate: true
+  }
+)
 
 const handleGo = () => {
   router.push({ name: ROUTES.ADD_CHALLENGE })
