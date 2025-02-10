@@ -17,11 +17,11 @@ export default {
       propList: ['*'],
       viewportUnit: 'vw',
       fontViewportUnit: 'vw',
-      selectorBlackList: ['ignore'],
+      selectorBlackList: ['ignore', 'van-image-preview'],
       minPixelValue: 1,
       mediaQuery: false,
       replace: true,
-      exclude: [/src\/views\/ad/],
+      exclude: [/\/ad\//],
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
