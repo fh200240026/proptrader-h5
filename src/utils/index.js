@@ -65,3 +65,11 @@ export const _formatDateStr = dateStr => {
 export const _getUrlParamValue = code => {
   return window.location.href.split(`${code}=`)[1]?.split?.('&')[0]?.split?.('#/')[0]
 }
+
+// 下载文件
+export const _downloadFile = (url, fileName) => {
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+}
