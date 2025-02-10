@@ -184,6 +184,7 @@ import { addBankAccountApi } from '@/server/api/add-bank-account'
 import { getCurrencyTypeApi } from '@/server/api/get-currency-type'
 import { useBankNameListStore } from '@/stores/bank-name-list'
 import { _isNothing } from '@/utils'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 const router = useRouter()
 const bankNameListStore = useBankNameListStore()
@@ -191,6 +192,7 @@ const saveLoading = ref(false)
 const showAccountTypeSheet = ref(false)
 const showCurrencySheet = ref(false)
 const showBankNameSheet = ref(false)
+const appsFlyerStore = useAppsFlyerStore()
 
 // 货币类型列表
 const currencyList = ref([])
@@ -261,10 +263,20 @@ const usdtUrlError = ref('')
 const ifscError = ref('')
 
 // 账户类型选项
-const accountTypeActions = [
-  { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.DIGITAL_CURRENCY], value: ACCOUNT_TYPE.DIGITAL_CURRENCY },
-  { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }
-]
+const accountTypeActions = computed(() => {
+  const { isApp, packageName } = appsFlyerStore
+  // 如果是app且包名为com.prop.vebson，则隐藏数字货币选项
+  if (isApp && packageName === 'com.prop.vebson') {
+    return [{ label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }]
+  }
+  return [
+    {
+      label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.DIGITAL_CURRENCY],
+      value: ACCOUNT_TYPE.DIGITAL_CURRENCY
+    },
+    { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }
+  ]
+})
 
 // 选择账户类型
 const handleSelectAccountType = async action => {

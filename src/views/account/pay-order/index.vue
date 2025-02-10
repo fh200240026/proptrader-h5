@@ -70,7 +70,7 @@
     <!-- 钱包选择弹窗 -->
     <bottom-action-sheet
       v-model="showWalletSheet"
-      :options="TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS"
+      :options="filteredWalletOptions"
       :selected-value="formData.paymentMethod"
       @select="handleWalletSelect"
     />
@@ -112,6 +112,7 @@ import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-accou
 import { usePayOrderStore } from '@/stores/pay-order'
 import { useConfirmPayStore } from '@/stores/confirm-pay'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
 import { COUPON_STATE } from '@/constants/enums'
@@ -129,6 +130,17 @@ const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
 const payOrderStore = usePayOrderStore()
 const confirmPayStore = useConfirmPayStore()
 const myCouponsStore = useMyCouponsStore()
+const appsFlyerStore = useAppsFlyerStore()
+
+// 过滤支付选项
+const filteredWalletOptions = computed(() => {
+  const { isApp, packageName } = appsFlyerStore
+  // 如果是app且包名为com.prop.vebson，则过滤掉USDT选项
+  if (isApp && packageName === 'com.prop.vebson') {
+    return TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.filter(option => option.value !== 'USDT')
+  }
+  return TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS
+})
 
 // 从 sessionStorage 获取类型
 const isFreeTrialMode = computed(() => sessionStorage.getItem('account_type') === 'free-trial')
@@ -194,13 +206,16 @@ const initializeData = async () => {
     }
   }
 
-  // 默认选中第一个支付方式
-  if (TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.length > 0) {
-    formData.paymentMethod = TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS[0].value
-  }
-
   // 获取可用优惠券列表
   await fetchValidCoupons()
+
+  // 初始化支付方式
+  const { isApp, packageName } = appsFlyerStore
+  if (isApp && packageName === 'com.prop.vebson') {
+    formData.paymentMethod = 'Wallet'
+  } else if (filteredWalletOptions.value.length > 0) {
+    formData.paymentMethod = filteredWalletOptions.value[0].value
+  }
 }
 
 onMounted(async () => {

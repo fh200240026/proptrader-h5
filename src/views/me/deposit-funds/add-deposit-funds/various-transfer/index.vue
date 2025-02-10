@@ -71,13 +71,8 @@
             </div>
             <div class="real-amount" v-loading="actualAmountLoading">
               {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT }}
-              <span class="value" v-if="actualAmount"
-                >{{ actualAmount }}
-                {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX }}</span
-              >
-              <span class="value" v-else
-                >—{{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX }}</span
-              >
+              <span class="value" v-if="actualAmount">{{ actualAmount }} {{ currencyUnit }}</span>
+              <span class="value" v-else>—{{ currencyUnit }}</span>
             </div>
           </div>
         </div>
@@ -130,6 +125,7 @@ import { TEXTS } from '@/constants/texts'
 import { FUNDS_OPERATION_TYPE } from '@/constants/enums'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
 import { useActualAmountStore } from '@/stores/actual-amount'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import { depositApi } from '@/server/api/deposit'
 import { asyncWindowOpen } from '@/utils/window-utils'
@@ -138,14 +134,23 @@ const router = useRouter()
 const route = useRoute()
 const currencyTypeStore = useCurrencyTypeStore()
 const actualAmountStore = useActualAmountStore()
+const appsFlyerStore = useAppsFlyerStore()
 const { currentCurrency } = storeToRefs(currencyTypeStore)
 const { actualAmount, loading: actualAmountLoading } = storeToRefs(actualAmountStore)
+const { isApp, packageName } = storeToRefs(appsFlyerStore)
 
 // 获取币种信息
 const currencyIcon = computed(() => currentCurrency.value?.icon || '')
 const currencyName = computed(() => currentCurrency.value?.currencyName || '')
 const minAmount = computed(() => currentCurrency.value?.minDepositAmount || 0)
 const exchangeRate = computed(() => currentCurrency.value?.exchangeRate || 1)
+
+// 添加货币单位显示的计算属性
+const currencyUnit = computed(() => {
+  return isApp.value && packageName.value === 'com.prop.vebson'
+    ? 'USD'
+    : TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX
+})
 
 const submitLoading = ref(false)
 const amountError = ref('')
