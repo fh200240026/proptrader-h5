@@ -17,7 +17,7 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
-const { isApp } = useAppsFlyerStore()
+const { isApp, packageName } = useAppsFlyerStore()
 
 const router = useRouter()
 
@@ -26,7 +26,8 @@ const show = ref(false)
 watch(
   isApp,
   () => {
-    if (isApp) {
+    // uni打包的app才弹窗
+    if (isApp && packageName === 'proptrader.version100') {
       show.value = true
     }
   },
@@ -49,17 +50,20 @@ const handleGo = () => {
 <style lang="scss">
 .ad-modal {
   background-color: transparent !important;
+
   .van-dialog__content {
     background-color: transparent;
     position: relative;
   }
+
   .close-btn {
     position: absolute;
-    right: 5px;
     top: 5px;
-    font-size: 18px;
+    right: 5px;
     color: $text-white-0;
+    font-size: 18px;
   }
+
   .van-dialog__footer {
     display: none;
   }

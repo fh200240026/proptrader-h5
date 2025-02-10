@@ -5,7 +5,7 @@ export const ID_CONFIG = {
   hiya_H5: '1056556383180374',
   hiya_pwa_H5: '1056556383180374',
   cyberads_app_APP: '594501863497731',
-  cyberads_pwa_H5: '1775509736329000',
+  cyberads_pwa_H5: '1775509736329000'
 }
 
 // 获取是否APP的id
@@ -50,5 +50,5 @@ const id = isLocal ? null : ID_CONFIG[key]
 })(document)
 
 if (id) {
-  fbq('init', id)
+  window.fbq && window.fbq('init', id)
 }

@@ -33,12 +33,9 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     }
     if (isUni && uniAppsflyerid) {
       appsflyerid.value = uniAppsflyerid
-      isApp.value = true
-      return
     }
 
-    isApp.value = false
-    appsflyerid.value = ''
+    isApp.value = !!isUni
   }
 
   return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, getAppsFlyerId }
