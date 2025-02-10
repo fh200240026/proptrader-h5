@@ -117,6 +117,8 @@ import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
 import { COUPON_STATE } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const router = useRouter()
 const route = useRoute()
@@ -272,6 +274,14 @@ const handlePay = async () => {
       return
     }
 
+    // 第三步：点击【Pay for the order】按钮埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PAY_ORDER_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PAY_ORDER_BUTTON]
+      })
+    )
+
     // 准备参数
     const params = {
       id: accountData.value.id,
@@ -291,6 +301,13 @@ const handlePay = async () => {
       await asyncWindowOpen(result.payLink)
     } else {
       window.fbq && window.fbq('track', 'Purchase')
+      // 购买成功埋点
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
+        })
+      )
     }
 
     // 支付链接打开成功或钱包支付方式，跳转到账户页面

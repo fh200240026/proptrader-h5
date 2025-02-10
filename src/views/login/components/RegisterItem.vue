@@ -20,6 +20,7 @@
         :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
         clearable
         :disabled="isVerifying"
+        @blur="handleContactInfoBlur"
       />
       <van-field
         v-else
@@ -27,6 +28,7 @@
         :placeholder="registerType === 1 ? TEXTS.PLACEHOLDERS.PHONE : TEXTS.PLACEHOLDERS.WHATSAPP"
         clearable
         :disabled="isVerifying"
+        @blur="handleContactInfoBlur"
       />
     </div>
 
@@ -37,6 +39,7 @@
         class="code-input"
         clearable
         :disabled="!accountFinished || isVerifying"
+        @blur="handleVerifyCodeBlur"
       />
       <van-button
         size="small"
@@ -57,6 +60,7 @@
         :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
         class="password-field"
         clearable
+        @blur="handlePasswordBlur"
       >
         <template #right-icon>
           <img
@@ -76,12 +80,14 @@
         :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
         clearable
         :disabled="isVerifying"
+        @blur="handleAccountInfoBlur"
       />
       <van-field
         v-else
         v-model="formData.phone"
         :placeholder="TEXTS.PLACEHOLDERS.PHONE"
         clearable
+        @blur="handleAccountInfoBlur"
       />
     </div>
     <div class="input-wrapper password-input-wrapper">
@@ -202,67 +208,78 @@ const startCooldown = () => {
   }, 1000)
 }
 
-// 添加埋点触发标记
-const burialFlags = reactive({
-  contactInfo: false,
-  verifyCode: false,
-  password: false,
-  accountInfo: false
+// 检查联系方式是否完整填写
+const isContactInfoComplete = computed(() => {
+  if (registerType.value === 0) {
+    return REGEX.EMAIL.test(formData.email)
+  } else {
+    return REGEX.PHONE.test(formData.phone)
+  }
 })
+
+// 检查账户信息是否完整填写
+const isAccountInfoComplete = computed(() => {
+  if (registerType.value === 0) {
+    return REGEX.PHONE.test(formData.phone)
+  } else {
+    return REGEX.EMAIL.test(formData.email)
+  }
+})
+
+// 在script部分添加处理函数
+const handleContactInfoBlur = () => {
+  if (isContactInfoComplete.value) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE],
+        ...(formData.email && { email: formData.email }),
+        ...(formData.phone && { phone: formData.phone })
+      })
+    )
+  }
+}
+
+const handleAccountInfoBlur = () => {
+  if (isAccountInfoComplete.value) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE],
+        ...(formData.email && { email: formData.email }),
+        ...(formData.phone && { phone: formData.phone })
+      })
+    )
+  }
+}
+
+const handleVerifyCodeBlur = () => {
+  if (formData.verificationCode) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE]
+      })
+    )
+  }
+}
+
+const handlePasswordBlur = () => {
+  if (formData.password) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PASSWORD_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PASSWORD_COMPLETE]
+      })
+    )
+  }
+}
 
 // 监听表单变化
 watch(
   formData,
   () => {
     validateAndUpdateStatus()
-
-    // 第一步：联系方式填写完成埋点
-    if (!burialFlags.contactInfo && (formData.email || formData.phone)) {
-      burialFlags.contactInfo = true
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE]
-        })
-      )
-    }
-
-    // 第三步：验证码填写完成埋点
-    if (!burialFlags.verifyCode && formData.verificationCode) {
-      burialFlags.verifyCode = true
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE]
-        })
-      )
-    }
-
-    // 第四步：密码填写完成埋点
-    if (!burialFlags.password && formData.password) {
-      burialFlags.password = true
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.PASSWORD_COMPLETE,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PASSWORD_COMPLETE]
-        })
-      )
-    }
-
-    // 第五步：邮箱、手机号填写完成埋点
-    if (
-      !burialFlags.accountInfo &&
-      ((registerType.value === 0 && formData.phone) ||
-        ([1, 2].includes(registerType.value) && formData.email))
-    ) {
-      burialFlags.accountInfo = true
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE]
-        })
-      )
-    }
   },
   { deep: true }
 )
@@ -288,11 +305,19 @@ const handleSendCode = async () => {
   try {
     sendCodeLoading.value = true
 
-    // 第二步：发送验证码按钮点击埋点
+    // 点击【send code】按钮埋点
     Promise.resolve(
       saveProBurialPointLogApi({
         pointType: BURIAL_POINT_TYPE.REGISTER_SEND_CODE,
         type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SEND_CODE]
+      })
+    )
+
+    // 第二步：发送验证码事件埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.SEND_CODE_EVENT,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.SEND_CODE_EVENT]
       })
     )
 

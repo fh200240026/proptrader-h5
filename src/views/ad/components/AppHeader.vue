@@ -73,7 +73,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, markRaw } from 'vue'
 import GameIcon from './icons/GameIcon.vue'
 import AppIcon from './icons/AppIcon.vue'
 import MovieIcon from './icons/MovieIcon.vue'
@@ -92,27 +92,27 @@ const tabs = ref([
 const secondaryNav = ref([
   {
     name: 'game',
-    icon: GameIcon,
+    icon: markRaw(GameIcon),
     active: false
   },
   {
     name: 'Application',
-    icon: AppIcon,
+    icon: markRaw(AppIcon),
     active: true
   },
   {
     name: 'Film',
-    icon: MovieIcon,
+    icon: markRaw(MovieIcon),
     active: false
   },
   {
     name: 'books',
-    icon: BookIcon,
+    icon: markRaw(BookIcon),
     active: false
   },
   {
     name: 'Children',
-    icon: KidsIcon,
+    icon: markRaw(KidsIcon),
     active: false
   }
 ])

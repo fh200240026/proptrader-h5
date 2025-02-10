@@ -19,19 +19,16 @@
           {{ TEXTS.HOME.ACCOUNTSIZE.START }}
         </div>
         <div v-if="actived !== 2" class="con-btn-list">
-          <div class="btn-item" @click="actived === 1 ? handleTip() : handleGo(ROUTES.HOME_STEP)">
+          <div class="btn-item" @click="handleStep()">
             {{ TEXTS.HOME.ACCOUNTSIZE.STEP }}
           </div>
-          <div
-            class="btn-item"
-            @click="actived === 1 ? handleTip() : handleGo(ROUTES.HOME_TRADING_CONDITION)"
-          >
+          <div class="btn-item" @click="handleTradingCondition()">
             {{ TEXTS.HOME.ACCOUNTSIZE.TRADING_CONDITION }}
           </div>
         </div>
       </div>
     </div>
-    <div class="challenge-btn" @click="handleStart()">
+    <div class="challenge-btn" @click="handleChallenge()">
       {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE }}
     </div>
   </div>
@@ -41,8 +38,10 @@
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@constants/texts'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { showToast } from 'vant'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 
 const props = defineProps({
   showBtn: {
@@ -93,40 +92,132 @@ const handleGo = async name => {
   }
 }
 
-const handleStart = async () => {
+const handleStep = async () => {
   if (actived.value === 1) {
+    // 埋点 - 1步产品介绍step按钮点击
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.ONE_STEP_STEP_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_STEP_BUTTON]
+      })
+    )
     handleTip()
     return
   }
+
+  // 埋点 - 2步产品介绍step按钮点击 (仅在actived为0时触发)
+  if (actived.value === 0) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.TWO_STEP_STEP_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.TWO_STEP_STEP_BUTTON]
+      })
+    )
+  }
+
+  handleGo(ROUTES.HOME_STEP)
+}
+
+const handleTradingCondition = async () => {
+  if (actived.value === 1) {
+    // 埋点 - 1步产品介绍trading condition按钮点击
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.ONE_STEP_TRADING_CONDITION_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_TRADING_CONDITION_BUTTON]
+      })
+    )
+    handleTip()
+    return
+  }
+
+  // 埋点 - 2步产品介绍trading condition按钮点击 (仅在actived为0时触发)
+  if (actived.value === 0) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.TWO_STEP_TRADING_CONDITION,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.TWO_STEP_TRADING_CONDITION]
+      })
+    )
+  }
+
+  handleGo(ROUTES.HOME_TRADING_CONDITION)
+}
+
+const handleStart = async () => {
+  // 埋点 - 2步产品介绍start按钮点击 (仅在actived为0时触发)
+  if (actived.value === 0) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.TWO_STEP_START_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.TWO_STEP_START_BUTTON]
+      })
+    )
+  }
+
+  // 埋点 - 1步产品介绍start按钮点击 (仅在actived为1时触发)
+  if (actived.value === 1) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.ONE_STEP_START_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_START_BUTTON]
+      })
+    )
+    handleTip()
+    return
+  }
+
+  // 埋点 - 试用产品产品介绍start按钮点击 (仅在actived为2时触发)
+  if (actived.value === 2) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.FREE_TRIAL_START_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.FREE_TRIAL_START_BUTTON]
+      })
+    )
+  }
+
   const name = actived.value === 2 ? ROUTES.FREE_TRIAL : ROUTES.ADD_CHALLENGE
   handleGo(name)
+}
+
+const handleChallenge = async () => {
+  // 埋点 - Challenge按钮点击
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.HOME_CHALLENGE_BUTTON,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.HOME_CHALLENGE_BUTTON]
+    })
+  )
+  handleStart()
 }
 </script>
 
 <style lang="scss" scoped>
 .account-size {
+  position: relative;
   padding: 132px 20px 0;
   color: #fff;
-  position: relative;
   overflow: hidden;
   margin-top: -100px;
+
   .title {
-    font-size: 20px;
-    font-weight: 900;
-    line-height: 24px;
-    text-align: center;
-    letter-spacing: 0;
-    margin-bottom: 24px;
     position: relative;
     z-index: 0;
+    font-family: system-ui;
+    font-size: 20px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 24px;
+    letter-spacing: 0;
+    margin-bottom: 24px;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
-    font-family: system-ui;
 
     &::before {
       position: absolute;
-      left: -80px;
       top: -28.6px;
+      left: -80px;
       display: block;
       width: 61px;
       height: 89px;
@@ -138,8 +229,8 @@ const handleStart = async () => {
 
     &::after {
       position: absolute;
-      right: -80px;
       top: -28.6px;
+      right: -80px;
       display: block;
       width: 61px;
       height: 89px;
@@ -258,7 +349,7 @@ const handleStart = async () => {
         text-align: center;
         border-radius: 22px;
         opacity: 1;
-        border: 1px solid rgba(255, 255, 255, 0.6);
+        border: 1px solid rgb(255 255 255 / 60%);
         backdrop-filter: blur(10px);
         line-height: 32px;
         letter-spacing: 0;
@@ -278,6 +369,7 @@ const handleStart = async () => {
     height: 50px;
     background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
     color: #76380b;
+    font-family: system-ui;
     font-size: 20px;
     font-weight: bolder;
     border-radius: 100px;
@@ -286,7 +378,6 @@ const handleStart = async () => {
     cursor: pointer;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
-    font-family: system-ui;
   }
 }
 </style>

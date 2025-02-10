@@ -177,6 +177,8 @@ import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useCreateAccountStore } from '@/stores/create-account'
 import { storeToRefs } from 'pinia'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const accountPriceStore = useAccountPriceStore()
 const { loading: balanceAmountsLoading } = storeToRefs(accountPriceStore)
@@ -204,6 +206,14 @@ onMounted(async () => {
     await accountPriceStore.fetchAccountPriceData()
     // 设置默认选中的余额
     setDefaultBalance()
+
+    // 第一步：进入到【Challenge】页面埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER]
+      })
+    )
   } catch (error) {
     showToast(error.message || 'Failed to fetch account price data')
   } finally {
@@ -259,6 +269,14 @@ const onConfirm = async () => {
 
   try {
     addChallengeLoading.value = true
+
+    // 点击【Confirm & Proceed to payment】按钮埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON]
+      })
+    )
 
     // 参数验证
     if (!formData.balance) {

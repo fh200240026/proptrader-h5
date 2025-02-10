@@ -77,6 +77,8 @@ import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const router = useRouter()
 const route = useRoute()
@@ -101,6 +103,16 @@ const handleSubmit = () => {
   const currentRef = currentTab.value === 'login' ? loginRef.value : phoneLoginRef.value
   if (!currentRef?.canSubmit()) {
     return
+  }
+
+  // 如果是登录tab,添加登录按钮点击埋点
+  if (currentTab.value === 'login') {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_BUTTON]
+      })
+    )
   }
 
   // 触发当前激活组件的登录方法
@@ -129,6 +141,15 @@ const handleLogin = async formData => {
     } else {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
+
+    // 第三步：登录成功埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
+      })
+    )
+
     showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
   } catch (error) {

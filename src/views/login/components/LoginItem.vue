@@ -9,7 +9,7 @@
         :error="!!emailError"
         :error-message="emailError"
         @focus="emailError = ''"
-        @blur="handleValidate"
+        @blur="handleEmailBlur"
       >
       </van-field>
     </div>
@@ -24,7 +24,7 @@
         :error="!!passwordError"
         :error-message="passwordError"
         @focus="passwordError = ''"
-        @blur="handleValidate"
+        @blur="handlePasswordBlur"
         autocomplete="current-password"
       >
         <template #right-icon>
@@ -45,6 +45,8 @@ import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
 import { PROP_USER_ACOUNT } from '@constants/enums'
 import { TEXTS } from '@constants/texts'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 // 图标资源
 const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
@@ -125,6 +127,30 @@ if (localStorage.getItem(PROP_USER_ACOUNT)) {
     formData.password = obj.password || ''
     validateAndUpdateStatus()
   } catch (e) {}
+}
+
+const handleEmailBlur = () => {
+  handleValidate()
+  if (formData.email) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE]
+      })
+    )
+  }
+}
+
+const handlePasswordBlur = () => {
+  handleValidate()
+  if (formData.password) {
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE]
+      })
+    )
+  }
 }
 
 watch(

@@ -30,21 +30,60 @@ import RateApp from './components/RateApp.vue'
 import RatingsAndReviews from './components/RatingsAndReviews.vue'
 import AppSupport from './components/AppSupport.vue'
 import Footer from './components/Footer.vue'
+import { saveProLandingPageTimeLogApi } from '@/server/api/save-pro-landing-page-time-log'
 
 const router = useRouter()
 const isMobile = ref(false)
+const heartbeatTimer = ref(null)
+const landingPageLogId = ref(null)
 
 const checkMobile = () => {
   isMobile.value = window.innerWidth <= 600
 }
 
+// 初始化落地页停留时间记录
+const initLandingPageTimeLog = async () => {
+  try {
+    const response = await saveProLandingPageTimeLogApi({})
+    if (response?.data?.id) {
+      landingPageLogId.value = response.data.id
+      startHeartbeat()
+    }
+  } catch (error) {
+    console.error('Failed to init landing page time log:', error)
+  }
+}
+
+// 开始心跳检测
+const startHeartbeat = () => {
+  // 每3秒发送一次心跳
+  heartbeatTimer.value = setInterval(async () => {
+    if (landingPageLogId.value) {
+      try {
+        await saveProLandingPageTimeLogApi({
+          id: landingPageLogId.value
+        })
+      } catch (error) {
+        console.error('Failed to update landing page time log:', error)
+      }
+    }
+  }, 3000)
+}
+
 onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
+  // 初始化落地页停留时间记录
+  // initLandingPageTimeLog()
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
+  // 清除心跳定时器
+  if (heartbeatTimer.value) {
+    clearInterval(heartbeatTimer.value)
+    heartbeatTimer.value = null
+  }
 })
 </script>
 
