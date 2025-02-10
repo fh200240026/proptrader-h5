@@ -7,4 +7,4 @@ export const BANNER_CONFIG = {
 export const CHAT_LINK = 'https://client.vebson.com/chat'
 
 // app下载链接
-export const APP_DOWNLOAD_LINK = 'http://download.vebson.com/app/vproptrader.apk'
+export const APP_DOWNLOAD_LINK = 'https://download.vebson.com/app/vproptrader.apk'

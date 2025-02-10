@@ -19,7 +19,7 @@
 import PageMenu from './PageMenu.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { asyncWindowOpen } from '@/utils/window-utils'
+import { _downloadFile } from '@/utils'
 import { APP_DOWNLOAD_LINK } from '@/config'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
@@ -31,7 +31,7 @@ const handleChat = async () => {
 }
 
 const handleDownload = async () => {
-  asyncWindowOpen(APP_DOWNLOAD_LINK)
+  _downloadFile(APP_DOWNLOAD_LINK)
 }
 </script>
 
