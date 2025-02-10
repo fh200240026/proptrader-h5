@@ -13,7 +13,7 @@
       @change="onChange"
     >
       <van-swipe-item v-for="(screenshot, index) in screenshots" :key="index" class="swipe-item">
-        <div class="screenshot-card" @click="isMobile && handlePreview(index)">
+        <div class="screenshot-card" @click="handlePreview(index)">
           <img :src="screenshot.image" :alt="screenshot.title" />
         </div>
       </van-swipe-item>
@@ -29,50 +29,50 @@
       </svg>
     </button>
 
-    <Teleport to="body">
-      <van-image-preview
-        v-model:show="showPreview"
-        :images="previewImages"
-        :start-position="currentIndex"
-        :show-index="false"
-        :max-zoom="3"
-        :min-zoom="1"
-        :closeable="true"
-        :close-icon-position="'top-left'"
-        :swipe-duration="0"
-        :immediate="true"
-        :close-on-popstate="true"
-        :close-on-click-overlay="true"
-        :close-on-click-image="false"
-        :loop="true"
-        @change="handlePreviewChange"
-        @close="handlePreviewClose"
-      >
-        <template #image="{ src, style, onLoad }">
-          <img :src="src" :style="style" @load="onLoad" />
-        </template>
-        <template #cover>
-          <div class="custom-cover">
-            <button
-              class="van-image-preview__swipe-button van-image-preview__swipe-button--prev"
-              @click="handlePrevImage"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-              </svg>
-            </button>
-            <button
-              class="van-image-preview__swipe-button van-image-preview__swipe-button--next"
-              @click="handleNextImage"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M9.59 7.41L11 6l6 6-6 6-1.41-1.41L13.17 12z" />
-              </svg>
-            </button>
-          </div>
-        </template>
-      </van-image-preview>
-    </Teleport>
+    <van-image-preview
+      v-if="showPreview"
+      teleport=".ad-container"
+      v-model:show="showPreview"
+      :images="previewImages"
+      :start-position="currentIndex"
+      :show-index="false"
+      :max-zoom="3"
+      :min-zoom="1"
+      :closeable="true"
+      :close-icon-position="'top-left'"
+      :swipe-duration="0"
+      :immediate="true"
+      :close-on-popstate="true"
+      :close-on-click-overlay="true"
+      :close-on-click-image="false"
+      :loop="true"
+      @change="handlePreviewChange"
+      @close="handlePreviewClose"
+    >
+      <template #image="{ src, style, onLoad }">
+        <img :src="src" :style="style" @load="onLoad" />
+      </template>
+      <template #cover>
+        <div class="custom-cover">
+          <button
+            class="van-image-preview__swipe-button van-image-preview__swipe-button--prev"
+            @click="handlePrevImage"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
+          </button>
+          <button
+            class="van-image-preview__swipe-button van-image-preview__swipe-button--next"
+            @click="handleNextImage"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M9.59 7.41L11 6l6 6-6 6-1.41-1.41L13.17 12z" />
+            </svg>
+          </button>
+        </div>
+      </template>
+    </van-image-preview>
   </div>
 </template>
 
