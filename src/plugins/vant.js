@@ -30,7 +30,8 @@ import {
   NumberKeyboard,
   Search,
   Collapse,
-  CollapseItem
+  CollapseItem,
+  ImagePreview
 } from 'vant'
 import TouchButton from '@/components/common/TouchButton.vue'
 
@@ -69,7 +70,8 @@ const vantPlugins = [
   NumberKeyboard,
   Search,
   Collapse,
-  CollapseItem
+  CollapseItem,
+  ImagePreview
 ]
 
 export function setupVant(app) {

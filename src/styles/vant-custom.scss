@@ -131,6 +131,8 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .van-image-preview {
@@ -140,6 +142,7 @@
   z-index: 2001;
   width: 100%;
   height: calc(100% - 56px);
+  pointer-events: none;
 
   &__index {
     display: none;
@@ -180,6 +183,7 @@
   .van-swipe {
     position: relative;
     height: 100%;
+    pointer-events: none;
 
     .van-swipe__indicators {
       display: none;
@@ -258,7 +262,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    pointer-events: auto;
+    pointer-events: none;
   }
 
   img {
@@ -266,5 +270,19 @@
     max-height: 100%;
     object-fit: contain;
     pointer-events: auto;
+  }
+}
+
+.van-image-preview__image-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+
+  img {
+    max-height: 90%;
+    max-width: 80%;
+    object-fit: contain;
+    z-index: 2001;
   }
 }

@@ -235,7 +235,7 @@ const handleTabClick = index => {
     position: fixed;
     bottom: 0;
     left: 0;
-    z-index: 3;
+    z-index: 2;
     display: flex;
     justify-content: center;
     width: 100%;
