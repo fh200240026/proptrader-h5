@@ -74,7 +74,7 @@ onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
   // 初始化落地页停留时间记录
-  // initLandingPageTimeLog()
+  initLandingPageTimeLog()
 })
 
 onUnmounted(() => {

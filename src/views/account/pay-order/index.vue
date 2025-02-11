@@ -299,7 +299,9 @@ const handlePay = async () => {
       }
 
       await asyncWindowOpen(result.payLink)
+      router.push({ name: ROUTES.ACCOUNT })
     } else {
+      // 钱包支付方式
       window.fbq && window.fbq('track', 'Purchase')
       // 购买成功埋点
       Promise.resolve(
@@ -308,12 +310,14 @@ const handlePay = async () => {
           type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
         })
       )
+      router.push({ name: ROUTES.ACCOUNT })
     }
-
-    // 支付链接打开成功或钱包支付方式，跳转到账户页面
-    router.push({ name: ROUTES.ACCOUNT })
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.PAYMENT.FAILED)
+    // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
+    if (formData.paymentMethod === 'Wallet' && error.code === '1003') {
+      router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
+    }
   } finally {
     confirmPayLoading.value = false
   }
