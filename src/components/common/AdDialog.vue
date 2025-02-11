@@ -37,8 +37,15 @@ const show = ref(false)
 const popUps = ref([])
 const currentIndex = ref(0)
 
+// 添加一个标记来追踪是否已经获取过数据
+const hasInitialized = ref(false)
+
 // 获取弹窗数据
 const fetchPopUps = async () => {
+  // 如果已经获取过数据且弹窗正在显示,则不重复获取
+  if (hasInitialized.value && show.value) return
+  hasInitialized.value = true
+
   try {
     const response = await getPopUpsApi()
     if (response?.data?.length) {
@@ -63,15 +70,16 @@ const fetchPopUps = async () => {
 //   }
 // )
 
-// 在组件挂载和激活时都尝试获取弹窗数据
+// 在组件挂载时获取弹窗数据
 onMounted(() => {
   if (isApp && packageName === 'proptrader.version100') {
     fetchPopUps()
   }
 })
 
+// 在组件激活时,如果之前没有成功获取过数据,则重试
 onActivated(() => {
-  if (isApp && packageName === 'proptrader.version100') {
+  if (isApp && packageName === 'proptrader.version100' && !hasInitialized.value) {
     fetchPopUps()
   }
 })
