@@ -303,7 +303,10 @@ const handlePay = async () => {
       return
     }
 
-    if (!formData.paymentMethod) {
+    // 如果价格为0，强制使用钱包支付方式
+    if (Number(discountedPrice.value) === 0) {
+      formData.paymentMethod = 0
+    } else if (!formData.paymentMethod) {
       showToast('Please select payment method')
       return
     }

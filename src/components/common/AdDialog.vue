@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted, onActivated } from 'vue'
 import { useRouter } from 'vue-router'
 // import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
@@ -50,18 +50,31 @@ const fetchPopUps = async () => {
   }
 }
 
-watch(
-  isApp,
-  () => {
-    // uni打包的app才弹窗
-    if (isApp && packageName === 'proptrader.version100') {
-      fetchPopUps()
-    }
-  },
-  {
-    immediate: true
+// watch(
+//   isApp,
+//   () => {
+//     uni打包的app才弹窗
+//     if (isApp && packageName === 'proptrader.version100') {
+//       fetchPopUps()
+//     }
+//   },
+//   {
+//     immediate: true
+//   }
+// )
+
+// 在组件挂载和激活时都尝试获取弹窗数据
+onMounted(() => {
+  if (isApp && packageName === 'proptrader.version100') {
+    fetchPopUps()
   }
-)
+})
+
+onActivated(() => {
+  if (isApp && packageName === 'proptrader.version100') {
+    fetchPopUps()
+  }
+})
 
 const handleChange = index => {
   currentIndex.value = index
