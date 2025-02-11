@@ -56,6 +56,8 @@ import { onActivated, onBeforeUnmount, ref } from 'vue'
 // import { TEXTS } from '@/constants/texts'
 // import { useHomeStore } from '@/stores/home'
 import { useKeepScroll } from '@/composables/useKeepScroll'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 defineOptions({
   name: 'HomeMain'
@@ -140,6 +142,14 @@ const scrollFunc = e => {
 onActivated(() => {
   // 监听滚动条
   keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
+
+  // 访问首页埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
+    })
+  )
 })
 
 onBeforeUnmount(() => {

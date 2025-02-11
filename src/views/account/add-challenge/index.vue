@@ -207,6 +207,14 @@ onMounted(async () => {
     // 设置默认选中的余额
     setDefaultBalance()
 
+    // 访问购买页埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_BUY_PAGE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_BUY_PAGE]
+      })
+    )
+
     // 第一步：进入到【Challenge】页面埋点
     Promise.resolve(
       saveProBurialPointLogApi({

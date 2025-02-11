@@ -53,7 +53,12 @@ const getChannelCode = () => {
  * 30.试用产品产品介绍【start】按钮,
  * 31.落地页-点击install按钮,
  * 32.落地页-点击share按钮,
- * 33.点击首页下载按钮
+ * 33.点击首页下载按钮,
+ * 100.访问注册页,
+ * 101.访问登录页,
+ * 102.访问首页,
+ * 103.访问购买页,
+ * 104.访问确认购买页
  * @param {string} [params.remark] - 备注
  * @param {number} [params.type] - 类型:0.按钮,1.事件
  * @param {string} [params.token] - 登录token

@@ -9,9 +9,19 @@ export function getMockResponse(params) {
     }
   }
 
-  // 如果是 USDT 链接支付方式，添加支付链接
+  // 根据不同的支付方式返回不同的支付链接
   if (params.paymentMethods === 1) {
+    // USDT支付 - 外部链接
     response.data.payLink = 'https://example.com/pay/usdt-link'
+    response.data.linkType = 0
+  } else if (params.paymentMethods === 2) {
+    // Easypaisa/Jazzcash支付 - 外部链接
+    response.data.payLink = 'https://example.com/pay/easypaisa'
+    response.data.linkType = 0
+  } else if (params.paymentMethods === 3) {
+    // Local Transfer支付 - 内部链接
+    response.data.payLink = '/me/deposit-funds/add-deposit-funds/local-transfer'
+    response.data.linkType = 1
   }
 
   return response

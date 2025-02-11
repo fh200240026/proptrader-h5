@@ -63,7 +63,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { showToast } from 'vant'
 import { loginApi } from '@server/api/login'
@@ -95,6 +95,25 @@ const switchTab = tab => {
   // 重置状态
   loginLoading.value = false
   canLogin.value = false
+
+  // 切换标签时触发PV埋点
+  if (tab === 'register') {
+    // 访问注册页埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE]
+      })
+    )
+  } else {
+    // 访问登录页埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_LOGIN_PAGE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_LOGIN_PAGE]
+      })
+    )
+  }
 }
 
 // 处理登录提交
@@ -135,7 +154,7 @@ const handleLogin = async formData => {
     }
 
     await loginApi(loginParams)
-    window.fbq && window.fbq('track', 'Login')
+
     if (isRemember.value) {
       localStorage.setItem(PROP_USER_ACOUNT, JSON.stringify(formData))
     } else {
@@ -188,17 +207,60 @@ const handleRegister = async formData => {
     }
 
     // 调用注册接口
-    await registerApi(registerParams)
+    const result = await registerApi(registerParams)
     showToast(MESSAGES.SUCCESS.REGISTER)
-    // 注册成功后跳转到登录页面
-    currentTab.value = 'login'
+
+    // 保存用户账号信息（如果记住我被选中）
+    if (isRemember.value) {
+      localStorage.setItem(
+        PROP_USER_ACOUNT,
+        JSON.stringify({
+          email: formData.email,
+          password: formData.password
+        })
+      )
+    }
+
+    // 注册成功后直接登录
     window.fbq && window.fbq('track', 'CompleteRegistration')
+
+    // 登录成功埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
+      })
+    )
+
+    // 直接跳转到首页
+    router.push({ name: ROUTES.HOME })
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
   } finally {
     loginLoading.value = false
   }
 }
+
+onMounted(() => {
+  // 根据当前标签页触发不同的PV埋点
+  if (currentTab.value === 'register') {
+    // 访问注册页埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE]
+      })
+    )
+  } else {
+    // 访问登录页埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_LOGIN_PAGE,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_LOGIN_PAGE]
+      })
+    )
+  }
+})
 </script>
 
 <style lang="scss" scoped>

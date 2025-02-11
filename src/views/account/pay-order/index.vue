@@ -119,6 +119,7 @@ import { COUPON_STATE } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
 
 const router = useRouter()
 const route = useRoute()
@@ -133,15 +134,39 @@ const payOrderStore = usePayOrderStore()
 const confirmPayStore = useConfirmPayStore()
 const myCouponsStore = useMyCouponsStore()
 const appsFlyerStore = useAppsFlyerStore()
+const { isApp, packageName } = appsFlyerStore
+
+// 支付方式选项
+const walletOptions = ref([])
+
+// 获取支付方式列表
+const fetchPaymentMethods = async () => {
+  try {
+    const response = await getPaymentMethodsApi()
+    if (response?.data?.length) {
+      walletOptions.value = response.data.map(item => ({
+        label: item.paymentMethodsName,
+        value: item.paymentMethods,
+        type: item.paymentMethods
+      }))
+    }
+  } catch (error) {
+    console.error('Failed to fetch payment methods:', error)
+  }
+}
 
 // 过滤支付选项
 const filteredWalletOptions = computed(() => {
-  const { isApp, packageName } = appsFlyerStore
+  // 如果支付金额为0,只显示钱包支付方式
+  if (Number(discountedPrice.value) === 0) {
+    return walletOptions.value.filter(option => option.type === 0)
+  }
+
   // 如果是app且包名为com.prop.vebson，则过滤掉USDT选项
   if (isApp && packageName === 'com.prop.vebson') {
-    return TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.filter(option => option.value !== 'USDT')
+    return walletOptions.value.filter(option => option.type !== 1)
   }
-  return TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS
+  return walletOptions.value
 })
 
 // 从 sessionStorage 获取类型
@@ -203,7 +228,6 @@ const initializeData = async () => {
   } else {
     const store = isFreeTrialMode.value ? createFreeTrialAccountStore : createAccountStore
     if (!store.accountData) {
-      // router.replace({ name: ROUTES.ADD_CHALLENGE })
       return
     }
   }
@@ -212,16 +236,26 @@ const initializeData = async () => {
   await fetchValidCoupons()
 
   // 初始化支付方式
-  const { isApp, packageName } = appsFlyerStore
-  if (isApp && packageName === 'com.prop.vebson') {
-    formData.paymentMethod = 'Wallet'
+  if (Number(discountedPrice.value) === 0) {
+    // 如果支付金额为0,默认选择钱包支付方式
+    formData.paymentMethod = 0
+  } else if (isApp && packageName === 'com.prop.vebson') {
+    formData.paymentMethod = 0 // Wallet
   } else if (filteredWalletOptions.value.length > 0) {
     formData.paymentMethod = filteredWalletOptions.value[0].value
   }
 }
 
 onMounted(async () => {
-  await initializeData()
+  await Promise.all([initializeData(), fetchPaymentMethods()])
+
+  // 访问确认购买页埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE]
+    })
+  )
 })
 
 onActivated(async () => {
@@ -285,22 +319,15 @@ const handlePay = async () => {
     // 准备参数
     const params = {
       id: accountData.value.id,
-      paymentMethods: formData.paymentMethod === 'USDT' ? 1 : 0,
+      paymentMethods: formData.paymentMethod,
       couponsIds: formData.couponsIds
     }
 
     // 调用确认支付接口
     const result = await confirmPayStore.confirmPay(params)
 
-    // USDT 支付方式，打开支付链接
-    if (params.paymentMethods === 1) {
-      if (!result.payLink) {
-        throw new Error('Payment link not found')
-      }
-
-      await asyncWindowOpen(result.payLink)
-      router.push({ name: ROUTES.ACCOUNT })
-    } else {
+    // 根据支付方式和返回结果处理不同的跳转逻辑
+    if (params.paymentMethods === 0) {
       // 钱包支付方式
       window.fbq && window.fbq('track', 'Purchase')
       // 购买成功埋点
@@ -311,11 +338,24 @@ const handlePay = async () => {
         })
       )
       router.push({ name: ROUTES.ACCOUNT })
+    } else if (result.payLink) {
+      if (result.linkType === 0) {
+        // 外部链接 - USDT或Easypaisa/Jazzcash
+        await asyncWindowOpen(result.payLink)
+      } else if (result.linkType === 1) {
+        // 内部链接 - Local Transfer
+        // router.push(result.payLink)
+        router.push({ name: ROUTES.LOCAL_TRANSFER })
+        return
+      }
+      router.push({ name: ROUTES.ACCOUNT })
+    } else {
+      throw new Error('Payment link not found')
     }
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.PAYMENT.FAILED)
     // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
-    if (formData.paymentMethod === 'Wallet' && error.code === '1003') {
+    if (formData.paymentMethod === 0 && error.code === '1003') {
       router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
     }
   } finally {
@@ -325,10 +365,13 @@ const handlePay = async () => {
 
 // 计算当前选中的支付方式显示文本
 const getSelectedWalletLabel = computed(() => {
-  const selectedOption = TEXTS.PAY_ORDER.SHEETS.WALLET.OPTIONS.find(
-    option => option.value === formData.paymentMethod
-  )
-  return selectedOption ? selectedOption.label : TEXTS.PAY_ORDER.VALUES.WALLET
+  const selectedOption = walletOptions.value.find(option => option.type === formData.paymentMethod)
+  if (selectedOption) {
+    return selectedOption.label
+  }
+  // 如果没有选中的支付方式,默认显示Wallet支付方式的名称
+  const defaultWallet = walletOptions.value.find(option => option.type === 0)
+  return defaultWallet?.label || undefined
 })
 
 // 计算当前选中的优惠券显示文本

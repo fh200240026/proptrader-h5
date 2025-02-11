@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import Cookies from 'js-cookie'
 
 /**
  * 用户注册
@@ -10,11 +11,11 @@ import { apiAdapter } from '@server/request/api-adapter'
  * @param {string} params.password - 密码
  * @param {string} params.phone - 手机号(可选)
  * @param {string} params.sourceType - 来源类型:0.client,1.prop（写死为1）
- * @returns {Promise}
+ * @returns {Promise<{token: string}>} 返回包含token的对象
  */
 export async function registerApi(params) {
-  return apiAdapter(
-    '/user/register',
+  const response = await apiAdapter(
+    '/user/registerV2',
     {
       method: 'POST',
       data: params
@@ -25,4 +26,11 @@ export async function registerApi(params) {
       delay: 2000
     }
   )
+
+  if (response?.code === '0000' && response?.data) {
+    // 注册成功，将token存入cookies
+    Cookies.set('VEBSON_PROP_TRADER_TOKEN', response.data)
+  }
+
+  return response
 }

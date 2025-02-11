@@ -400,7 +400,7 @@ const handleLogin = async () => {
       })
     )
 
-    emit('register', {
+    const result = await emit('register', {
       ...formData
     })
 
