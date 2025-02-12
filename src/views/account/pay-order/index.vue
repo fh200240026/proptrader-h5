@@ -174,7 +174,7 @@ const isFreeTrialMode = computed(() => sessionStorage.getItem('account_type') ==
 
 // 表单数据
 const formData = reactive({
-  paymentMethod: 'USDT',
+  paymentMethod: undefined,
   couponsIds: []
 })
 
