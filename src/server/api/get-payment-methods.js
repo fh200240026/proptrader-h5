@@ -7,7 +7,9 @@ import { apiAdapter } from '@server/request/api-adapter'
  *   msg: string,
  *   data: Array<{
  *     paymentMethods: number,
- *     paymentMethodsName: string
+ *     paymentMethodsName: string,
+ *     limits: number,
+ *     balance: number
  *   }>
  * }>}
  */

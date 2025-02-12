@@ -70,7 +70,12 @@
     <!-- 钱包选择弹窗 -->
     <bottom-action-sheet
       v-model="showWalletSheet"
-      :options="filteredWalletOptions"
+      :options="
+        filteredWalletOptions.map(option => ({
+          ...option,
+          label: option.sheetLabel
+        }))
+      "
       :selected-value="formData.paymentMethod"
       @select="handleWalletSelect"
     />
@@ -144,11 +149,22 @@ const fetchPaymentMethods = async () => {
   try {
     const response = await getPaymentMethodsApi()
     if (response?.data?.length) {
-      walletOptions.value = response.data.map(item => ({
-        label: item.paymentMethodsName,
-        value: item.paymentMethods,
-        type: item.paymentMethods
-      }))
+      walletOptions.value = response.data.map(item => {
+        // 选择面板显示的label（包含括号内容）
+        let sheetLabel = item.paymentMethodsName
+        if (item.paymentMethods === 0) {
+          sheetLabel = `${item.paymentMethodsName} (Balance: ${item.balance})`
+        } else if (item.paymentMethods === 2) {
+          sheetLabel = `${item.paymentMethodsName} (Limit ${item.limits} PKR)`
+        }
+
+        return {
+          label: item.paymentMethodsName, // 表单显示的label（不含括号内容）
+          sheetLabel, // 选择面板显示的label（含括号内容）
+          value: item.paymentMethods,
+          type: item.paymentMethods
+        }
+      })
     }
   } catch (error) {
     console.error('Failed to fetch payment methods:', error)
@@ -219,6 +235,17 @@ const couponOptions = computed(() => {
 
 // 初始化数据
 const initializeData = async () => {
+  // 初始化支付方式
+  await fetchPaymentMethods()
+  if (Number(discountedPrice.value) === 0) {
+    // 如果支付金额为0,默认选择钱包支付方式
+    formData.paymentMethod = 0
+  } else if (isApp && packageName === 'com.prop.vebson') {
+    formData.paymentMethod = 0 // Wallet
+  } else if (filteredWalletOptions.value.length > 0) {
+    formData.paymentMethod = filteredWalletOptions.value[0].value
+  }
+
   // 根据来源判断重定向逻辑
   if (isFromMyBilling.value) {
     if (!payOrderStore.orderData) {
@@ -234,20 +261,10 @@ const initializeData = async () => {
 
   // 获取可用优惠券列表
   await fetchValidCoupons()
-
-  // 初始化支付方式
-  if (Number(discountedPrice.value) === 0) {
-    // 如果支付金额为0,默认选择钱包支付方式
-    formData.paymentMethod = 0
-  } else if (isApp && packageName === 'com.prop.vebson') {
-    formData.paymentMethod = 0 // Wallet
-  } else if (filteredWalletOptions.value.length > 0) {
-    formData.paymentMethod = filteredWalletOptions.value[0].value
-  }
 }
 
 onMounted(async () => {
-  await Promise.all([initializeData(), fetchPaymentMethods()])
+  await initializeData()
 
   // 访问确认购买页埋点
   Promise.resolve(
@@ -370,7 +387,7 @@ const handlePay = async () => {
 const getSelectedWalletLabel = computed(() => {
   const selectedOption = walletOptions.value.find(option => option.type === formData.paymentMethod)
   if (selectedOption) {
-    return selectedOption.label
+    return selectedOption.label // 使用不含括号内容的label
   }
   // 如果没有选中的支付方式,默认显示Wallet支付方式的名称
   const defaultWallet = walletOptions.value.find(option => option.type === 0)
