@@ -325,8 +325,11 @@ const handlePay = async () => {
       formData.paymentMethod = 0
     }
 
+    // 获取钱包余额
+    const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
+
     // 如果钱包支付方式且余额为0，提示余额不足
-    if (formData.paymentMethod === 0 && accountData.value.balance === 0) {
+    if (formData.paymentMethod === 0 && walletBalance === 0) {
       showToast('Insufficient account balance, please choose another payment method')
       return
     }
