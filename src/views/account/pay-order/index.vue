@@ -323,6 +323,10 @@ const handlePay = async () => {
     // 如果价格为0，强制使用钱包支付方式
     if (Number(discountedPrice.value) === 0) {
       formData.paymentMethod = 0
+    }
+    if (formData.paymentMethod === 0) {
+      showToast('Insufficient account balance, please choose another payment method')
+      return
     } else if (!formData.paymentMethod) {
       showToast('Please select payment method')
       return
