@@ -17,7 +17,7 @@
 
       <!-- 表格内容 -->
       <div class="table-content">
-        <div class="table-row">
+        <div v-if="props.step !== 3" class="table-row">
           <div class="col trading">
             {{ formattedLabels.tradingDays }}
           </div>
@@ -68,7 +68,7 @@
           </div>
         </div>
 
-        <div class="table-row">
+        <div v-if="props.step !== 3" class="table-row">
           <div class="col trading">
             {{ formattedLabels.profitTarget }}
           </div>
