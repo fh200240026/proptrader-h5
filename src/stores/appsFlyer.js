@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { _getUrlParamValue } from '@/utils'
 import { useRouter } from 'vue-router'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 export const useAppsFlyerStore = defineStore('adjust', () => {
   const router = useRouter()
@@ -46,6 +48,13 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     // 如果是app里面，有realUrl参数，则跳转url
     if (realUrl) {
       router.replace(realUrl)
+      // 说明跳转到app进来，埋点
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.JUMP_APP,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.JUMP_APP],
+        deviceId: uniDeviceId,
+        deviceType: 1
+      })
     }
   }
 

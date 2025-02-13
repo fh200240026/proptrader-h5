@@ -9,6 +9,8 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
 import { TEXTS } from '@/constants/texts'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const route = useRoute()
 const router = useRouter()
@@ -31,16 +33,32 @@ const browserOpenApp = () => {
     //  安卓处理
     window.location.href = `appvebsonproptrader://${encodeURIComponent(realUrl)}`
     timer = window.setTimeout(function () {
-      //  未安装的情况
-      router.replace(realUrl)
+      // 说明跳转到app进来，埋点
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.JUMP_APP,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.JUMP_APP],
+        deviceType: 0
+      })
+      if (realUrl) {
+        //  未安装的情况
+        router.replace(realUrl)
+      }
     }, 5000)
   } else {
-    //  IOS处理
-    window.location = `appvebsonproptrader://${realUrl}`
+    //  IOS处理，直接进对应页面
+    // window.location = `appvebsonproptrader://${realUrl}`
     timer = setTimeout(function () {
-      //  未安装的情况
-      router.replace(realUrl)
-    }, 5000)
+      // 说明跳转到app进来，埋点
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.JUMP_APP,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.JUMP_APP],
+        deviceType: 0
+      })
+      if (realUrl) {
+        //  未安装的情况
+        router.replace(realUrl)
+      }
+    }, 0)
   }
 }
 browserOpenApp()
