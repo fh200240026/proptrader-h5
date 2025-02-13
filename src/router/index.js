@@ -382,7 +382,7 @@ export const nestedRoutes = [
         }
       },
       {
-        path: '/app',
+        path: '/h5app',
         name: ROUTES.APP_LINK,
         component: APPLink,
         meta: {
