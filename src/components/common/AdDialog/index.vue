@@ -7,13 +7,19 @@
     class-name="ad-modal"
     @closed="handleDialogClosed"
   >
-    <div v-if="currentPopUp" class="ad-content" :key="currentIndex" @click="handleGo(currentPopUp)">
-      <img
-        class="ad-img"
-        :src="currentPopUp.picUrl"
-        @load="handleImageLoad"
-        v-loading="!imageLoaded"
-      />
+    <div v-if="currentPopUp" class="ad-content" :key="currentIndex">
+      <template v-if="currentIndex === 0">
+        <ad-dialog-type-1 ref="adDialogType1Ref" />
+      </template>
+      <template v-else>
+        <img
+          class="ad-img"
+          :src="currentPopUp.picUrl"
+          @load="handleImageLoad"
+          v-loading="!imageLoaded"
+          @click="handleGo(currentPopUp)"
+        />
+      </template>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
       <van-icon name="cross" size="14" />
@@ -27,9 +33,11 @@ import { useRouter } from 'vue-router'
 // import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { getPopUpsApi } from '@/server/api/get-pop-ups'
+import AdDialogType1 from './AdDialogType_1.vue'
 
 const { isApp, packageName } = useAppsFlyerStore()
 const router = useRouter()
+const adDialogType1Ref = ref(null)
 
 const show = ref(false)
 const popUps = ref([])
@@ -52,30 +60,18 @@ const fetchPopUps = async () => {
     const response = await getPopUpsApi()
     if (response?.data?.length) {
       popUps.value = [
-        {
-          picUrl: 'https://picsum.photos/600/400?id=1',
-          type: 0,
-          link: '/account/add-challenge'
-        },
-        {
-          picUrl: 'https://picsum.photos/600/400?id=2',
-          type: 0,
-          link: '/account/free-trial'
-        },
-        {
-          picUrl: 'https://picsum.photos/600/400?id=3',
-          type: 1,
-          link: 'https://www.example.com/promotion'
-        },
-        {
-          picUrl: 'https://picsum.photos/600/400?id=4',
-          type: 0,
-          link: '/me/my-coupons'
-        }
+        { type: 'promotion' }, // 第一个弹窗使用 AdDialogType1 组件
+        ...response.data
       ]
+      console.log('popUps: ', popUps)
       currentIndex.value = 0
       show.value = true
       hasInitialized.value = true
+
+      // 如果是第一个弹窗,显示 AdDialogType1
+      if (adDialogType1Ref.value) {
+        adDialogType1Ref.value.show = true
+      }
     }
   } catch (error) {
     console.error('Failed to fetch pop-ups:', error)
@@ -107,6 +103,9 @@ onActivated(() => {
 
 // 处理弹窗关闭
 const handleClose = () => {
+  if (currentIndex.value === 0 && adDialogType1Ref.value) {
+    adDialogType1Ref.value.show = false
+  }
   show.value = false
 }
 
@@ -118,11 +117,14 @@ const handleImageLoad = () => {
 // 弹窗完全关闭后的回调
 const handleDialogClosed = () => {
   if (currentIndex.value < popUps.value.length - 1) {
-    // 在弹窗完全关闭后，更新数据并立即重新打开
     currentIndex.value++
-    // 重置图片加载状态
     imageLoaded.value = false
     show.value = true
+
+    // 如果切换到第一个弹窗,显示 AdDialogType1
+    if (currentIndex.value === 0 && adDialogType1Ref.value) {
+      adDialogType1Ref.value.show = true
+    }
   }
 }
 
@@ -133,7 +135,7 @@ const handleGo = item => {
   if (item.type === 0) {
     // 内部跳转
     router.push(item.link)
-  } else {
+  } else if (item.type === 1) {
     // 外部跳转
     window.open(item.link, '_blank')
   }
