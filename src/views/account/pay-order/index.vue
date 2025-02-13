@@ -325,19 +325,19 @@ const handlePay = async () => {
       formData.paymentMethod = 0
     }
 
-    // 获取钱包余额
-    const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
-
-    // 如果钱包支付方式且余额为0，提示余额不足
-    if (formData.paymentMethod === 0 && walletBalance === 0) {
-      showToast('Insufficient account balance, please choose another payment method')
-      return
-    }
-
     // 如果支付方式未选择，提示请选择支付方式
     if (formData.paymentMethod !== 0 && !formData.paymentMethod) {
       showToast('Please select payment method')
       return
+    }
+
+    // 只有当订单价格大于0且选择钱包支付时，才判断钱包余额
+    if (Number(discountedPrice.value) > 0 && formData.paymentMethod === 0) {
+      const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
+      if (walletBalance === 0) {
+        showToast('Insufficient account balance, please choose another payment method')
+        return
+      }
     }
 
     // 第三步：点击【Pay for the order】按钮埋点
@@ -374,6 +374,8 @@ const handlePay = async () => {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
         await asyncWindowOpen(result.payLink)
+        router.push({ name: ROUTES.MY_BILLING })
+        return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
         // router.push(result.payLink)
