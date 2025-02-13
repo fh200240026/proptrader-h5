@@ -324,10 +324,15 @@ const handlePay = async () => {
     if (Number(discountedPrice.value) === 0) {
       formData.paymentMethod = 0
     }
-    if (formData.paymentMethod === 0) {
+
+    // 如果钱包支付方式且余额为0，提示余额不足
+    if (formData.paymentMethod === 0 && accountData.value.balance === 0) {
       showToast('Insufficient account balance, please choose another payment method')
       return
-    } else if (!formData.paymentMethod) {
+    }
+
+    // 如果支付方式未选择，提示请选择支付方式
+    if (formData.paymentMethod !== 0 && !formData.paymentMethod) {
       showToast('Please select payment method')
       return
     }
