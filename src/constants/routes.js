@@ -45,5 +45,6 @@ export const ROUTES = {
   GUIDE: 'guide',
   HOME_STEP: 'HomeStep',
   HOME_TRADING_CONDITION: 'HomeTradingCondition',
-  CHAT: 'Chat'
+  CHAT: 'Chat',
+  APP_LINK: 'AppLink'
 }

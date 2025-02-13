@@ -15,6 +15,14 @@ export const useGuideStore = defineStore('guide', () => {
     const href = window.location.href
     // 判断是否在广告页面
     const isAdPage = window.location.pathname.startsWith('/ad')
+    // 是否前往app页面，app页面不判断
+    const isAppPage = window.location.pathname.startsWith('/app')
+
+    if (isAppPage) {
+      const realUrl = _getUrlParamValue('url')
+      router.replace({ name: ROUTES.APP_LINK, query: { url: realUrl } })
+      return
+    }
 
     // 判断是否第一次进入系统，如果是则进入引导页
     if (isFirstEnter && href.indexOf('/guide') === -1) {

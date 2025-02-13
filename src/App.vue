@@ -25,9 +25,9 @@ const keepAliveComponents = computed(() => {
   return keepAliveViewsManager.views.value
 })
 
-// 初始化埋点
-const { getAppsFlyerId } = useAppsFlyerStore()
-getAppsFlyerId()
+// 初始化app进入逻辑（保护app埋点）
+const { initApp } = useAppsFlyerStore()
+initApp()
 
 // 初始化判断是否进入引导页
 const { init } = useGuideStore()

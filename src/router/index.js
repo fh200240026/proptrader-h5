@@ -52,6 +52,7 @@ import Ad from '@/views/ad/index.vue'
 // import AD_PWA from '@/views/ad/pwa/index.vue'
 import Guide from '@/views/guide/index.vue'
 import Chat from '@/views/home/chat/index.vue'
+import APPLink from '@/views/app-link/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -376,6 +377,14 @@ export const nestedRoutes = [
         path: '/guide',
         name: ROUTES.GUIDE,
         component: Guide,
+        meta: {
+          themeColor: '#03242b'
+        }
+      },
+      {
+        path: '/app',
+        name: ROUTES.APP_LINK,
+        component: APPLink,
         meta: {
           themeColor: '#03242b'
         }

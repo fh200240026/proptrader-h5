@@ -1,7 +1,10 @@
 import { defineStore } from 'pinia'
-import { reactive, ref } from 'vue'
+import { ref } from 'vue'
+import { _getUrlParamValue } from '@/utils'
+import { useRouter } from 'vue-router'
 
 export const useAppsFlyerStore = defineStore('adjust', () => {
+  const router = useRouter()
   // 状态
   const appsflyerid = ref('')
   const deviceId = ref('')
@@ -11,32 +14,40 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
   const isApp = ref(false)
 
   // 获取设备信息
-  const getAppsFlyerId = () => {
+  const initApp = () => {
     // 如果是app里面则设置为localStorage
     const isUni = localStorage.getItem('is-uni')
+    isApp.value = !!isUni
+    if (!isUni) return
+
     const uniAppsflyerid = localStorage.getItem('uni-appsflyerid')
     const uniDeviceId = localStorage.getItem('uni-deviceId')
     const uniVersionId = localStorage.getItem('uni-versionId')
     const uniChannelCode = localStorage.getItem('uni-pro-channel-code')
     const uniPackageName = localStorage.getItem('uni-packageName')
-    if (isUni && uniChannelCode) {
+    const realUrl = _getUrlParamValue('realUrl')
+
+    if (uniChannelCode) {
       channelCode.value = uniChannelCode
     }
-    if (isUni && uniDeviceId) {
+    if (uniDeviceId) {
       deviceId.value = uniDeviceId
     }
-    if (isUni && uniVersionId) {
+    if (uniVersionId) {
       versionId.value = uniVersionId
     }
-    if (isUni && uniPackageName) {
+    if (uniPackageName) {
       packageName.value = uniPackageName
     }
-    if (isUni && uniAppsflyerid) {
+    if (uniAppsflyerid) {
       appsflyerid.value = uniAppsflyerid
     }
 
-    isApp.value = !!isUni
+    // 如果是app里面，有realUrl参数，则跳转url
+    if (realUrl) {
+      router.replace(realUrl)
+    }
   }
 
-  return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, getAppsFlyerId }
+  return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, initApp }
 })
