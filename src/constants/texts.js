@@ -1337,7 +1337,9 @@ export const TEXTS = {
     BECOME_PROP_TRADER_DESC:
       'By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
     CHALLENGE: 'Challenge'
-  }
+  },
+  // 正尝试唤起app，请稍等
+  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.'
 }
 
 // 枚举文本映射
