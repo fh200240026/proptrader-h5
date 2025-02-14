@@ -1,11 +1,18 @@
 import { uploadFileApi } from '@/server/api/upload-file'
 import { showToast } from 'vant'
 
+// 默认最大文件大小为5MB
+const DEFAULT_MAX_FILE_SIZE = 5 * 1024 * 1024 // 2.2MB in bytes
+
 export const vUpload = {
   mounted(el, binding) {
     const handleUpload = async () => {
-      // 如果binding.value是对象格式且disabled为true，则不触发上传
-      if (typeof binding.value === 'object' && binding.value?.disabled) {
+      // 获取配置参数
+      const config = typeof binding.value === 'object' ? binding.value : {}
+      const { disabled = false, maxSize = DEFAULT_MAX_FILE_SIZE, callback } = config
+
+      // 如果disabled为true，则不触发上传
+      if (disabled) {
         return
       }
 
@@ -19,29 +26,42 @@ export const vUpload = {
           const file = event.target.files[0]
           if (!file) return
 
+          // 检查文件大小
+          if (file.size > maxSize) {
+            const sizeMB = Math.floor(maxSize / (1024 * 1024))
+            showToast(`File size cannot exceed ${sizeMB}MB`)
+            return
+          }
+
+          // 添加loading效果
+          el.setAttribute('data-v-upload-loading', '')
+
           // 创建 FormData
           const formData = new FormData()
           formData.append('file', file)
 
           try {
             const response = await uploadFileApi(formData)
-            // 如果binding.value是函数，直接调用
-            // 如果是对象，则调用其callback方法
             if (typeof binding.value === 'function') {
               binding.value(response.data)
-            } else {
-              binding.value?.callback?.(response.data)
+            } else if (callback) {
+              callback(response.data)
             }
           } catch (error) {
             console.error('Failed to upload image:', error)
-            showToast('Upload failed')
+            showToast(error.message || 'Failed to upload image')
+          } finally {
+            // 移除loading效果
+            el.removeAttribute('data-v-upload-loading')
           }
         }
 
         input.click()
       } catch (error) {
         console.error('Failed to handle image upload:', error)
-        showToast('Upload failed')
+        showToast('Failed to handle image upload, please try again')
+        // 确保loading效果被移除
+        el.removeAttribute('data-v-upload-loading')
       }
     }
 
