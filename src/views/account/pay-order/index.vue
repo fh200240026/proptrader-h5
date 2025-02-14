@@ -332,13 +332,14 @@ const handlePay = async () => {
     }
 
     // 只有当订单价格大于0且选择钱包支付时，才判断钱包余额
-    if (Number(discountedPrice.value) > 0 && formData.paymentMethod === 0) {
-      const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
-      if (walletBalance === 0) {
-        showToast('Insufficient account balance, please choose another payment method')
-        return
-      }
-    }
+    // 暂时关闭钱包余额判断,改为由接口返回提示
+    // if (Number(discountedPrice.value) > 0 && formData.paymentMethod === 0) {
+    //   const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
+    //   if (walletBalance === 0) {
+    //     showToast('Insufficient account balance, please choose another payment method')
+    //     return
+    //   }
+    // }
 
     // 第三步：点击【Pay for the order】按钮埋点
     Promise.resolve(
