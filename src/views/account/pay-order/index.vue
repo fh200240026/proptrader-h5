@@ -378,8 +378,14 @@ const handlePay = async () => {
         return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
-        // router.push(result.payLink)
-        router.push({ name: ROUTES.LOCAL_TRANSFER })
+        if (params.paymentMethods === 3) {
+          router.push({
+            name: ROUTES.LOCAL_TRANSFER,
+            query: { id: accountData.value.id }
+          })
+        } else {
+          router.push({ name: ROUTES.LOCAL_TRANSFER })
+        }
         return
       }
       router.push({ name: ROUTES.ACCOUNT })

@@ -171,7 +171,7 @@
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
 import { storeToRefs } from 'pinia'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { _isNothing } from '@/utils'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
@@ -276,6 +276,8 @@ const validateForm = () => {
   return isValid
 }
 
+const route = useRoute()
+
 // 提交
 const handleSubmit = async () => {
   if (!validateForm()) return
@@ -285,7 +287,8 @@ const handleSubmit = async () => {
     submitLoading.value = true
     await uploadTransferPicApi({
       amount: parseFloat(formData.amount),
-      transferScreenshot: formData.screenshots.join(',')
+      transferScreenshot: formData.screenshots.join(','),
+      ftmoChallengeOrderId: route.query.id
     })
     showToast(TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUCCESS)
     // 提交成功后返回上级页面
