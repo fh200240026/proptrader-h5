@@ -199,7 +199,7 @@ const onConfirmCountry = (value, index) => {
 
 // 倒计时函数
 const startCooldown = () => {
-  cooldown.value = 60
+  cooldown.value = 120
   const timer = setInterval(() => {
     cooldown.value--
     if (cooldown.value <= 0) {
