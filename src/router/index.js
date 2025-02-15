@@ -53,6 +53,7 @@ import Ad from '@/views/ad/index.vue'
 import Guide from '@/views/guide/index.vue'
 import Chat from '@/views/home/chat/index.vue'
 import APPLink from '@/views/app-link/index.vue'
+import OriginIframe from '@/views/origin-iframe/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -385,6 +386,14 @@ export const nestedRoutes = [
         path: '/h5app',
         name: ROUTES.APP_LINK,
         component: APPLink,
+        meta: {
+          themeColor: '#03242b'
+        }
+      },
+      {
+        path: '/origin-iframe',
+        name: ROUTES.ORIGIN_IFRAME,
+        component: OriginIframe,
         meta: {
           themeColor: '#03242b'
         }

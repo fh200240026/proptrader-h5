@@ -121,7 +121,8 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import NumberInput from '@/components/common/NumberInput.vue'
-import { TEXTS } from '@/constants/texts'
+import { ROUTES } from '@/constants/routes'
+import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { FUNDS_OPERATION_TYPE } from '@/constants/enums'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
 import { useActualAmountStore } from '@/stores/actual-amount'
@@ -230,16 +231,24 @@ const handleSubmit = async () => {
       if (!response.data.payLink) {
         throw new Error('Payment link not found')
       }
-      await asyncWindowOpen(response.data.payLink)
+      // await asyncWindowOpen(response.data.payLink)
+      router.push({
+        name: ROUTES.ORIGIN_IFRAME,
+        query: {
+          title: TEXTS.ORIGIN_IFRAME.PAY,
+          key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+          link: response.data.payLink ? encodeURIComponent(response.data.payLink) : ''
+        }
+      })
     } else if (response.data.type === 1 && response.data.html) {
       // 如果是HTML类型，创建一个新的div来显示HTML内容
       const div = document.createElement('div')
       div.innerHTML = response.data.html
       document.body.appendChild(div)
+      router.back()
     }
 
     showToast(TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.SUCCESS)
-    router.back()
   } catch (error) {
     showToast(error.message || TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.FAILED)
   } finally {

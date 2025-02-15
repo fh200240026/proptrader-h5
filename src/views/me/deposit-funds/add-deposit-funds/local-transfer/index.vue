@@ -218,10 +218,12 @@ const showInfoDialog = async () => {
   }
 }
 
+const route = useRoute()
+
 // 表单数据
 const formData = reactive({
   screenshots: [],
-  amount: ''
+  amount: null
 })
 
 // 计算实际支付金额
@@ -276,8 +278,6 @@ const validateForm = () => {
   return isValid
 }
 
-const route = useRoute()
-
 // 提交
 const handleSubmit = async () => {
   if (!validateForm()) return
@@ -304,6 +304,12 @@ const handleSubmit = async () => {
 const fetchLocalTransferInfo = async () => {
   try {
     await localTransferStore.fetchLocalTransferInfo()
+    // 得到值了，填充金额默认值
+    if (route.query.amount) {
+      formData.amount = Number(
+        ((localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)).toFixed(2)
+      )
+    }
   } catch (error) {
     console.error('Failed to fetch local transfer info:', error)
     showToast(error.message || 'Failed to fetch bank information')

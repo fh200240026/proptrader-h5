@@ -1,0 +1,72 @@
+<template>
+  <!-- 内嵌iframe -->
+  <div class="chat-container">
+    <sub-page-layout :title="title" :callback="goBack">
+      <div class="content">
+        <iframe v-if="link" style="width: 100%; height: 100%" :src="link" frameborder="0"></iframe>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { showConfirmDialog } from 'vant'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
+import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
+
+const route = useRoute()
+
+const title = computed(() => {
+  return route.query.title
+})
+
+const link = computed(() => {
+  return route.query.link ? decodeURIComponent(route.query.link) : ''
+})
+
+const key = computed(() => {
+  return route.query.key
+})
+
+// 返回之前做2次确认的配置
+const goBack = func => {
+  console.log(111111, key.value)
+  if (!key.value || !Object.values(BACK_ORIGIN_IFRAME_KEYS).includes(key.value)) {
+    func()
+    return
+  }
+
+  // 二次确认
+  showConfirmDialog({
+    message: TEXTS.ORIGIN_IFRAME.CONFIRM[key.value],
+    confirmButtonText: TEXTS.ORIGIN_IFRAME.CONFIRM_BTN,
+    cancelButtonText: TEXTS.ORIGIN_IFRAME.CANCEL
+  })
+    .then(() => {
+      // on confirm
+      func()
+    })
+    .catch(() => {
+      // on cancel
+    })
+}
+</script>
+
+<style lang="scss" scoped>
+.chat-container {
+  width: 100vw;
+  height: 100%;
+  background-color: $bg-dark-1;
+  color: $text-white-0;
+
+  .content {
+    height: 100%;
+    margin: 0 10px;
+    border-radius: 20px;
+    background-color: #fff;
+    overflow: hidden;
+  }
+}
+</style>

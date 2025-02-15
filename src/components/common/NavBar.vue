@@ -2,7 +2,7 @@
   <van-nav-bar
     :title="title"
     :left-arrow="showBack"
-    @click-left="router.back()"
+    @click-left="handleBack"
     :border="false"
     class="nav-bar"
     fixed
@@ -12,7 +12,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
 
-defineProps({
+const props = defineProps({
   title: {
     type: String,
     default: ''
@@ -20,10 +20,23 @@ defineProps({
   showBack: {
     type: Boolean,
     default: true
+  },
+  callback: {
+    type: Function
   }
 })
 
 const router = useRouter()
+
+const handleBack = () => {
+  if (props.callback) {
+    props.callback(() => {
+      router.back()
+    })
+  } else {
+    router.back()
+  }
+}
 </script>
 
 <style lang="scss" scoped>

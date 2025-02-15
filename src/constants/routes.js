@@ -46,5 +46,6 @@ export const ROUTES = {
   HOME_STEP: 'HomeStep',
   HOME_TRADING_CONDITION: 'HomeTradingCondition',
   CHAT: 'Chat',
-  APP_LINK: 'AppLink'
+  APP_LINK: 'AppLink',
+  ORIGIN_IFRAME: 'OriginIframe'
 }

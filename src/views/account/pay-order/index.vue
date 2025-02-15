@@ -111,7 +111,7 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useRouter, useRoute } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { BACK_ORIGIN_IFRAME_KEYS, TEXTS } from '@/constants/texts'
 import { useCreateAccountStore } from '@/stores/create-account'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
 import { usePayOrderStore } from '@/stores/pay-order'
@@ -374,18 +374,26 @@ const handlePay = async () => {
     } else if (result.payLink) {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
-        await asyncWindowOpen(result.payLink)
-        router.push({ name: ROUTES.MY_BILLING })
+        // await asyncWindowOpen(result.payLink)
+        // router.push({ name: ROUTES.MY_BILLING })
+        router.push({
+          name: ROUTES.ORIGIN_IFRAME,
+          query: {
+            title: TEXTS.ORIGIN_IFRAME.PAY,
+            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+            link: result.payLink ? encodeURIComponent(result.payLink) : ''
+          }
+        })
         return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
         if (params.paymentMethods === 3) {
           router.push({
             name: ROUTES.LOCAL_TRANSFER,
-            query: { id: accountData.value.id }
+            query: { id: accountData.value.id, amount: accountData.value.balance }
           })
         } else {
-          router.push({ name: ROUTES.LOCAL_TRANSFER })
+          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: accountData.value.balance })
         }
         return
       }

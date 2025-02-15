@@ -136,7 +136,7 @@ const props = defineProps({
   loading: Boolean
 })
 
-const emit = defineEmits(['update:loading', 'update:canLogin', 'login'])
+const emit = defineEmits(['update:loading', 'update:canLogin', 'login', 'switch-tab'])
 
 const router = useRouter()
 const showPassword = ref(false)
@@ -333,6 +333,10 @@ const handleSendCode = async () => {
     startCooldown()
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
+    if (error.code === '1007') {
+      // 前往登录
+      emit('switch-tab')
+    }
   } finally {
     sendCodeLoading.value = false
   }
