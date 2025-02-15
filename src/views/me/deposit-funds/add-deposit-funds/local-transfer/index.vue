@@ -306,9 +306,11 @@ const fetchLocalTransferInfo = async () => {
     await localTransferStore.fetchLocalTransferInfo()
     // 得到值了，填充金额默认值
     if (route.query.amount) {
-      formData.amount = Number(
-        ((localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)).toFixed(2)
-      )
+      const amount = (
+        (localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)
+      ).toFixed(3)
+      // 对amount保留两位小数，向上取整
+      formData.amount = Number((Math.ceil(amount * 100) / 100).toFixed(2))
     }
   } catch (error) {
     console.error('Failed to fetch local transfer info:', error)

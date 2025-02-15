@@ -390,10 +390,10 @@ const handlePay = async () => {
         if (params.paymentMethods === 3) {
           router.push({
             name: ROUTES.LOCAL_TRANSFER,
-            query: { id: accountData.value.id, amount: accountData.value.balance }
+            query: { id: accountData.value.id, amount: discountedPrice.value }
           })
         } else {
-          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: accountData.value.balance })
+          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: discountedPrice.value })
         }
         return
       }
