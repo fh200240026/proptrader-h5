@@ -1108,6 +1108,8 @@ export const TEXTS = {
       MINIMUM_AMOUNT: 'The minimum transfer amount is',
       SUBMIT: 'Submit',
       SUCCESS: 'Submit successfully',
+      CONFIRM:
+        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
       ERRORS: {
         SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
         AMOUNT_REQUIRED: 'Please input amount',

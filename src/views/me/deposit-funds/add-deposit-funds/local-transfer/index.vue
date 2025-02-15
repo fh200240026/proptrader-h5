@@ -1,6 +1,6 @@
 <template>
   <div class="local-transfer">
-    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE">
+    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE" :callback="handleBack">
       <div
         class="local-transfer-content-container"
         v-pseudo-class:before="'gradient-bg-header'"
@@ -117,7 +117,13 @@
               :error-message="amountError"
               :is-active="numKeyboardActive"
               @click="handleInputClick"
-            />
+            >
+              <template #extra>
+                <div style="color: rgba(255, 255, 255, 0.5); display: flex; align-items: center">
+                  PKR
+                </div>
+              </template>
+            </number-input>
             <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
           </div>
 
@@ -169,7 +175,7 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
-import { showToast } from 'vant'
+import { showToast, showConfirmDialog } from 'vant'
 import { storeToRefs } from 'pinia'
 import { useRouter, useRoute } from 'vue-router'
 import { _isNothing } from '@/utils'
@@ -394,6 +400,23 @@ const handleAmountValidate = amount => {
   } else {
     amountError.value = ''
   }
+}
+
+// 返回之前做2次确认的配置
+const handleBack = func => {
+  // 二次确认
+  showConfirmDialog({
+    message: TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.CONFIRM,
+    confirmButtonText: TEXTS.ORIGIN_IFRAME.CONFIRM_BTN,
+    cancelButtonText: TEXTS.ORIGIN_IFRAME.CANCEL
+  })
+    .then(() => {
+      // on confirm
+      func()
+    })
+    .catch(() => {
+      // on cancel
+    })
 }
 
 const router = useRouter()
