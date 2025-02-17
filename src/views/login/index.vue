@@ -30,6 +30,7 @@
         v-model:loading="loginLoading"
         v-model:can-login="canLogin"
         @register="handleRegister"
+        @switch-tab="() => switchTab('login')"
         ref="phoneLoginRef"
       />
 
@@ -236,6 +237,10 @@ const handleRegister = async formData => {
     router.push({ name: ROUTES.HOME })
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
+    if (error.code === '1007') {
+      // 前往登录
+      switchTab('login')
+    }
   } finally {
     loginLoading.value = false
   }

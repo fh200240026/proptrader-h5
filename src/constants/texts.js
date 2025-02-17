@@ -1,3 +1,7 @@
+export const BACK_ORIGIN_IFRAME_KEYS = {
+  PAY: 'pay'
+}
+
 export const TEXTS = {
   // 标签页
   TABS: {
@@ -1104,6 +1108,8 @@ export const TEXTS = {
       MINIMUM_AMOUNT: 'The minimum transfer amount is',
       SUBMIT: 'Submit',
       SUCCESS: 'Submit successfully',
+      CONFIRM:
+        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
       ERRORS: {
         SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
         AMOUNT_REQUIRED: 'Please input amount',
@@ -1339,7 +1345,17 @@ export const TEXTS = {
     CHALLENGE: 'Challenge'
   },
   // 正尝试唤起app，请稍等
-  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.'
+  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.',
+  ORIGIN_IFRAME: {
+    PAY: 'pay',
+    DEPOSIT: 'deposit',
+    CANCEL: 'Cancel',
+    CONFIRM_BTN: 'Sure',
+    CONFIRM: {
+      [BACK_ORIGIN_IFRAME_KEYS.PAY]:
+        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
+    }
+  }
 }
 
 // 枚举文本映射

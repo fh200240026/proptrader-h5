@@ -1,6 +1,6 @@
 <template>
   <div class="local-transfer">
-    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE">
+    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE" :callback="handleBack">
       <div
         class="local-transfer-content-container"
         v-pseudo-class:before="'gradient-bg-header'"
@@ -117,7 +117,13 @@
               :error-message="amountError"
               :is-active="numKeyboardActive"
               @click="handleInputClick"
-            />
+            >
+              <template #extra>
+                <div style="color: rgba(255, 255, 255, 0.5); display: flex; align-items: center">
+                  PKR
+                </div>
+              </template>
+            </number-input>
             <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
           </div>
 
@@ -169,9 +175,9 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
-import { showToast } from 'vant'
+import { showToast, showConfirmDialog } from 'vant'
 import { storeToRefs } from 'pinia'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { _isNothing } from '@/utils'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
@@ -218,10 +224,12 @@ const showInfoDialog = async () => {
   }
 }
 
+const route = useRoute()
+
 // 表单数据
 const formData = reactive({
   screenshots: [],
-  amount: ''
+  amount: null
 })
 
 // 计算实际支付金额
@@ -285,7 +293,8 @@ const handleSubmit = async () => {
     submitLoading.value = true
     await uploadTransferPicApi({
       amount: parseFloat(formData.amount),
-      transferScreenshot: formData.screenshots.join(',')
+      transferScreenshot: formData.screenshots.join(','),
+      ftmoChallengeOrderId: route.query.id
     })
     showToast(TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUCCESS)
     // 提交成功后返回上级页面
@@ -301,6 +310,14 @@ const handleSubmit = async () => {
 const fetchLocalTransferInfo = async () => {
   try {
     await localTransferStore.fetchLocalTransferInfo()
+    // 得到值了，填充金额默认值
+    if (route.query.amount) {
+      const amount = (
+        (localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)
+      ).toFixed(3)
+      // 对amount保留两位小数，向上取整
+      formData.amount = Number((Math.ceil(amount * 100) / 100).toFixed(2))
+    }
   } catch (error) {
     console.error('Failed to fetch local transfer info:', error)
     showToast(error.message || 'Failed to fetch bank information')
@@ -383,6 +400,23 @@ const handleAmountValidate = amount => {
   } else {
     amountError.value = ''
   }
+}
+
+// 返回之前做2次确认的配置
+const handleBack = func => {
+  // 二次确认
+  showConfirmDialog({
+    message: TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.CONFIRM,
+    confirmButtonText: TEXTS.ORIGIN_IFRAME.CONFIRM_BTN,
+    cancelButtonText: TEXTS.ORIGIN_IFRAME.CANCEL
+  })
+    .then(() => {
+      // on confirm
+      func()
+    })
+    .catch(() => {
+      // on cancel
+    })
 }
 
 const router = useRouter()

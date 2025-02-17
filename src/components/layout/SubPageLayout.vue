@@ -1,6 +1,6 @@
 <template>
   <div class="sub-page-layout">
-    <nav-bar :title="title" :show-back="showBack" />
+    <nav-bar :title="title" :show-back="showBack" :callback="callback" />
     <div class="sub-page-content" ref="contentRef">
       <slot></slot>
     </div>
@@ -20,6 +20,9 @@ defineProps({
   showBack: {
     type: Boolean,
     default: true
+  },
+  callback: {
+    type: Function
   }
 })
 

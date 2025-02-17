@@ -19,6 +19,9 @@
           <span v-if="isActive" class="cursor-blink"></span>
         </div>
       </template>
+      <template #extra>
+        <slot name="extra"></slot>
+      </template>
     </van-field>
   </div>
 </template>

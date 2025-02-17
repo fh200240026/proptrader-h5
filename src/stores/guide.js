@@ -16,7 +16,7 @@ export const useGuideStore = defineStore('guide', () => {
     // 判断是否在广告页面
     const isAdPage = window.location.pathname.startsWith('/ad')
     // 是否前往app页面，app页面不判断
-    const isAppPage = window.location.pathname.startsWith('/app')
+    const isAppPage = window.location.pathname.startsWith('/h5app')
 
     if (isAppPage) {
       const realUrl = _getUrlParamValue('url')

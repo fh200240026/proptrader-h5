@@ -111,7 +111,7 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useRouter, useRoute } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { BACK_ORIGIN_IFRAME_KEYS, TEXTS } from '@/constants/texts'
 import { useCreateAccountStore } from '@/stores/create-account'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
 import { usePayOrderStore } from '@/stores/pay-order'
@@ -325,20 +325,21 @@ const handlePay = async () => {
       formData.paymentMethod = 0
     }
 
-    // 获取钱包余额
-    const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
-
-    // 如果钱包支付方式且余额为0，提示余额不足
-    if (formData.paymentMethod === 0 && walletBalance === 0) {
-      showToast('Insufficient account balance, please choose another payment method')
-      return
-    }
-
     // 如果支付方式未选择，提示请选择支付方式
     if (formData.paymentMethod !== 0 && !formData.paymentMethod) {
       showToast('Please select payment method')
       return
     }
+
+    // 只有当订单价格大于0且选择钱包支付时，才判断钱包余额
+    // 暂时关闭钱包余额判断,改为由接口返回提示
+    // if (Number(discountedPrice.value) > 0 && formData.paymentMethod === 0) {
+    //   const walletBalance = walletOptions.value.find(option => option.type === 0)?.balance || 0
+    //   if (walletBalance === 0) {
+    //     showToast('Insufficient account balance, please choose another payment method')
+    //     return
+    //   }
+    // }
 
     // 第三步：点击【Pay for the order】按钮埋点
     Promise.resolve(
@@ -373,11 +374,27 @@ const handlePay = async () => {
     } else if (result.payLink) {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
-        await asyncWindowOpen(result.payLink)
+        // await asyncWindowOpen(result.payLink)
+        // router.push({ name: ROUTES.MY_BILLING })
+        router.push({
+          name: ROUTES.ORIGIN_IFRAME,
+          query: {
+            title: TEXTS.ORIGIN_IFRAME.PAY,
+            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+            link: result.payLink ? encodeURIComponent(result.payLink) : ''
+          }
+        })
+        return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
-        // router.push(result.payLink)
-        router.push({ name: ROUTES.LOCAL_TRANSFER })
+        if (params.paymentMethods === 3) {
+          router.push({
+            name: ROUTES.LOCAL_TRANSFER,
+            query: { id: accountData.value.id, amount: discountedPrice.value }
+          })
+        } else {
+          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: discountedPrice.value })
+        }
         return
       }
       router.push({ name: ROUTES.ACCOUNT })
