@@ -1,0 +1,208 @@
+<template>
+  <div class="promotion-dialog">
+    <div class="bg-wrapper">
+      <img
+        class="bg-img"
+        src="@/assets/images/ad-dialog/ad-dialog_2.png"
+        @load="handleImageLoad"
+        v-loading="!imageLoaded"
+      />
+      <div class="dialog-content">
+        <div class="title">Enjoy your free trial account</div>
+        <div class="subtitle">get a coupon for <span class="highlight">20% off discount</span></div>
+        <div class="coupon">
+          <div class="coupon-value">
+            <span class="coupon-value-number">20 </span>
+            <span class="coupon-value-percent">%</span>
+            <span class="coupon-value-off">off</span>
+          </div>
+        </div>
+        <div class="start-btn" @click="handleStart">Start now</div>
+      </div>
+    </div>
+    <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
+      <van-icon name="cross" size="14" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+
+const router = useRouter()
+const emit = defineEmits(['close', 'update:canClose'])
+const imageLoaded = ref(false)
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+  emit('update:canClose', true)
+}
+
+const handleStart = () => {
+  router.push({ name: ROUTES.ADD_CHALLENGE })
+  emit('close')
+}
+
+const handleClose = () => {
+  emit('close')
+}
+</script>
+
+<style lang="scss" scoped>
+.promotion-dialog {
+  position: relative;
+  width: 290px;
+  height: 306px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: visible;
+
+  .bg-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dialog-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .title {
+    position: absolute;
+    top: 25px;
+    padding: 0 20px;
+    color: #333;
+    font-family: $font-family-sf-bold;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 18px;
+    letter-spacing: 0;
+  }
+
+  .subtitle {
+    position: absolute;
+    top: 70px;
+    padding: 0 10px;
+    color: #333;
+    font-family: $font-family-sf;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 18px;
+    letter-spacing: -0.5px;
+
+    .highlight {
+      color: #007c8c;
+      font-family: $font-family-sf-bold;
+      font-weight: 700;
+    }
+  }
+
+  .coupon {
+    position: absolute;
+    top: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+  }
+
+  .coupon-value {
+    color: #006b78;
+    font-family: $font-family-sf-black;
+    letter-spacing: -1.5px;
+
+    .coupon-value-number {
+      font-family: $font-family-sf-black;
+      font-size: 50px;
+      font-weight: 900;
+    }
+
+    .coupon-value-percent {
+      font-family: $font-family-sf-heavy;
+      font-size: 32px;
+      font-weight: 800;
+      margin-left: -8px;
+    }
+
+    .coupon-value-off {
+      font-family: $font-family-sf-heavy;
+      font-size: 32px;
+      font-weight: 800;
+      margin-left: 10px;
+    }
+  }
+
+  .start-btn {
+    position: absolute;
+    top: 235px;
+    width: 250px;
+    height: 44px;
+    background: #f15b44;
+    color: #fff;
+    font-family: $font-family-sf-bold;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 22px;
+    cursor: pointer;
+    line-height: 44px;
+    letter-spacing: 0;
+
+    &:active {
+      opacity: 0.9;
+    }
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    cursor: pointer;
+
+    :deep(.van-icon) {
+      color: #fff;
+      padding-left: 1px;
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}
+</style>

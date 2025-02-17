@@ -97,6 +97,7 @@ import { TEXTS } from '@constants/texts'
 
   .title {
     color: #f15b44;
+    font-family: system-ui;
     font-size: 30px;
     font-weight: 900;
     line-height: 38px;
@@ -104,7 +105,6 @@ import { TEXTS } from '@constants/texts'
     margin-bottom: 2px;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
-    font-family: system-ui;
   }
 
   .desc {
@@ -112,7 +112,7 @@ import { TEXTS } from '@constants/texts'
     line-height: 22px;
     opacity: 0.8;
     margin-bottom: 9px;
-    letter-spacing: 0px;
+    letter-spacing: 0;
   }
 
   .tag-list {
@@ -130,22 +130,27 @@ import { TEXTS } from '@constants/texts'
       border-radius: 4px;
       border: 0.5px solid rgb(255 255 255 / 30%);
       margin-bottom: 7px;
+
       &.logo-item {
         height: 60px;
+
         .logo {
           width: 33.41px;
           height: 23.2px;
         }
+
         .tag-desc {
           font-size: 8px;
           line-height: 1;
           opacity: 0.6;
           margin-bottom: 3px;
         }
+
         .start-con {
           display: flex;
           align-items: center;
           gap: 1px;
+
           .star {
             display: flex;
             justify-content: center;
@@ -154,20 +159,24 @@ import { TEXTS } from '@constants/texts'
             height: 9px;
             background: $bg-green-0;
             font-size: 7px;
+
             &.text-white {
               background: $bg-gray-0;
             }
           }
+
           .text {
             margin-left: 2px;
             font-size: 10px;
           }
         }
+
         .tag-img {
           width: 55.54px;
           height: 9.15px;
         }
       }
+
       &:last-child {
         margin-bottom: 0;
       }
@@ -232,15 +241,19 @@ import { TEXTS } from '@constants/texts'
       opacity: 1;
       backdrop-filter: blur(27.2px);
       background-size: 100% 100%;
+
       &:nth-child(1) {
         background-image: url('@/assets/images/home_info_bac1.png');
       }
+
       &:nth-child(2) {
         background-image: url('@/assets/images/home_info_bac2.png');
       }
+
       &:nth-child(3) {
         background-image: url('@/assets/images/home_info_bac3.png');
       }
+
       &:nth-child(4) {
         background-image: url('@/assets/images/home_info_bac4.png');
       }
@@ -261,6 +274,7 @@ import { TEXTS } from '@constants/texts'
         text-align: center;
         line-height: 22px;
         letter-spacing: 0;
+
         &.text-16 {
           font-size: 16px;
           font-weight: bold;

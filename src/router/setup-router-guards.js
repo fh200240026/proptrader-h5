@@ -6,6 +6,7 @@ import { setupAuthGuard } from './helpers/auth-guard'
 import { setupErrorHandler } from './helpers/error-handler'
 import { setupThemeColorGuard } from './helpers/update-theme-color'
 import { setupRedirectGuard } from './helpers/redirect-guard'
+import { setupClearStorageGuard } from './helpers/clear-storage-guard'
 
 /**
  * 设置所有路由守卫
@@ -32,6 +33,9 @@ export function setupRouterGuards(router) {
 
   // 设置theme-color守卫
   setupThemeColorGuard(router)
+
+  // 设置清除存储守卫
+  setupClearStorageGuard(router)
 
   // 设置错误处理器 (最后执行)
   setupErrorHandler(router)

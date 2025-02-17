@@ -445,3 +445,23 @@ export const BURIAL_EVENT_TYPE_MAP = {
   [BURIAL_POINT_TYPE.PV_BUY_PAGE]: BURIAL_EVENT_TYPE.PAGE_EVENT,
   [BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE]: BURIAL_EVENT_TYPE.PAGE_EVENT
 }
+
+// 弹窗类型枚举
+export const POPUP_NAMES = {
+  FREE_1000: 'free1000',
+  FIRST_2000: 'first2000',
+  FREE_TRAIL: 'freeTrail',
+  BUY_ONE_GET_ONE: 'buyOneGetOne'
+}
+
+// 弹窗链接类型枚举
+export const POPUP_LINK_TYPES = {
+  INTERNAL: 0, // 内部链接
+  EXTERNAL: 1 // 外部链接
+}
+
+// 广告弹窗存储key枚举
+export const AD_DIALOG_STORAGE_KEYS = {
+  LAST_INDEX: 'AD_DIALOG_LAST_INDEX',
+  FINISH_FLAG: 'AD_DIALOG_FINISH_FLAG'
+}

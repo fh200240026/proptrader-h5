@@ -1,0 +1,230 @@
+<template>
+  <div class="promotion-dialog">
+    <div class="bg-wrapper">
+      <img
+        class="bg-img"
+        src="@/assets/images/ad-dialog/ad-dialog_1.png"
+        @load="handleImageLoad"
+        v-loading="!imageLoaded"
+      />
+      <div class="dialog-content">
+        <div class="price">$19.8</div>
+        <div class="equal-amount-wrapper">
+          <div class="equal">=</div>
+          <div class="amount">$2,000</div>
+        </div>
+        <div class="desc">The 2,000 Challenge is now available for just $19.8</div>
+        <div class="note">
+          *Only available for the first purchase of 2000 after registration, limited to one use only
+        </div>
+        <div class="start-btn" @click="handleStart">Start now</div>
+      </div>
+    </div>
+    <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
+      <van-icon name="cross" size="14" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+
+const router = useRouter()
+const emit = defineEmits(['close', 'update:canClose'])
+const imageLoaded = ref(false)
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+  emit('update:canClose', true)
+}
+
+const handleStart = () => {
+  router.push({ name: ROUTES.ADD_CHALLENGE })
+  emit('close')
+}
+
+const handleClose = () => {
+  emit('close')
+}
+</script>
+
+<style lang="scss" scoped>
+.promotion-dialog {
+  position: relative;
+  width: 290px;
+  height: 306px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: visible;
+
+  .bg-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dialog-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    color: #03242a;
+    text-align: center;
+  }
+
+  .price {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    width: 197px;
+    height: 48px;
+    background: #03242a;
+    color: transparent;
+    font-family: $font-family-sf-black;
+    font-size: 48px;
+    font-weight: 800;
+    text-align: center;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    opacity: 1;
+    line-height: 38px;
+    letter-spacing: -3px;
+    background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
+    background-clip: text;
+    -webkit-text-stroke: 2px #168722;
+
+    // &::after {
+    //   content: '$19.8';
+    //   position: absolute;
+    //   top: 0;
+    //   left: 50%;
+    //   transform: translateX(-50%);
+    //   z-index: 1;
+    //   color: transparent;
+    //   -webkit-text-stroke: 2px #168722; /* 描边颜色 */
+    //   text-stroke: 2px #168722; /* 描边颜色 */
+    // }
+  }
+
+  .equal-amount-wrapper {
+    position: absolute;
+    top: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 28px;
+    background: linear-gradient(180deg, #fef959 0%, #fff 98%);
+    font-size: 28px;
+    text-align: center;
+    gap: 0;
+    letter-spacing: -2px;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-text-stroke: 2px #168722;
+  }
+
+  .equal {
+    font-family: $font-family-sf-black;
+    font-weight: 800;
+  }
+
+  .amount {
+    font-family: $font-family-sf-black;
+    font-weight: 800;
+  }
+
+  .desc {
+    position: absolute;
+    top: 135px;
+    padding: 0 20px;
+    color: #333;
+    font-family: $font-family-sf-bold;
+    font-size: 17px;
+    font-weight: 700;
+    font-weight: bold;
+    text-align: left;
+    font-variation-settings: 'opsz' auto;
+    margin-bottom: 8px;
+    line-height: 22px;
+    letter-spacing: 0;
+  }
+
+  .note {
+    position: absolute;
+    top: 185px;
+    padding: 0 20px;
+    color: rgb(3 36 42 / 60%);
+    font-size: 12px;
+    line-height: 16px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .start-btn {
+    position: absolute;
+    top: 235px;
+    width: 250px;
+    height: 44px;
+    background: #f15b44;
+    color: #fff;
+    font-family: $font-family-sf-bold;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: 22px;
+    cursor: pointer;
+    line-height: 44px;
+    letter-spacing: 0;
+    font-variation-settings: 'opsz' auto;
+
+    &:active {
+      opacity: 0.9;
+    }
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    cursor: pointer;
+
+    :deep(.van-icon) {
+      color: #fff;
+      padding-left: 1px;
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}
+</style>

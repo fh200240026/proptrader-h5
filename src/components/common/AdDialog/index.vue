@@ -3,128 +3,182 @@
   <van-dialog
     v-model:show="show"
     :show-confirm-button="false"
-    :close-on-click-overlay="imageLoaded"
+    :close-on-click-overlay="canCloseOnOverlay"
     class-name="ad-modal"
     @closed="handleDialogClosed"
   >
     <div v-if="currentPopUp" class="ad-content" :key="currentIndex">
-      <template v-if="currentIndex === 0">
-        <ad-dialog-type-1 ref="adDialogType1Ref" />
-      </template>
-      <template v-else>
-        <img
-          class="ad-img"
-          :src="currentPopUp.picUrl"
-          @load="handleImageLoad"
-          v-loading="!imageLoaded"
-          @click="handleGo(currentPopUp)"
-        />
-      </template>
-    </div>
-    <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
-      <van-icon name="cross" size="14" />
+      <component
+        :is="getPopupComponent(currentPopUp.name)"
+        :popup-data="currentPopUp"
+        v-model:canClose="popupCanClose"
+        @close="handleClose"
+      />
     </div>
   </van-dialog>
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onActivated, computed } from 'vue'
+import { ref, computed, onMounted, onActivated, watch } from 'vue'
 import { useRouter } from 'vue-router'
-// import { ROUTES } from '@constants/routes'
+import { useHomeNewStore } from '@/stores/home-new'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { getPopUpsApi } from '@/server/api/get-pop-ups'
-import AdDialogType1 from './AdDialogType_1.vue'
-
+import { POPUP_NAMES, POPUP_LINK_TYPES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
+import AdDialogContentType0 from './AdDialogContentType_0.vue'
+import AdDialogContentType1 from './AdDialogContentType_1.vue'
+import AdDialogContentType2 from './AdDialogContentType_2.vue'
+import AdDialogContentType3 from './AdDialogContentType_3.vue'
+import AdDialogContentType4 from './AdDialogContentType_4.vue'
+import { ROUTES } from '@/constants/routes'
 const { isApp, packageName } = useAppsFlyerStore()
+const homeNewStore = useHomeNewStore()
 const router = useRouter()
-const adDialogType1Ref = ref(null)
+
+// 弹窗类型与组件的映射
+const POPUP_COMPONENTS = {
+  [POPUP_NAMES.FREE_1000]: AdDialogContentType0,
+  [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
+  [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3
+}
 
 const show = ref(false)
 const popUps = ref([])
 const currentIndex = ref(0)
-const imageLoaded = ref(false)
+const popupCanClose = ref(false)
 
-// 改为计算属性
+// 获取上次查看的索引
+const getLastViewedIndex = () => {
+  const lastIndex = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
+  return lastIndex ? parseInt(lastIndex) : 0
+}
+
+// 保存当前查看的索引
+const saveCurrentIndex = index => {
+  console.log('index:saveCurrentIndex ', index)
+  sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX, index)
+}
+
+// 标记弹窗浏览完成
+const markPopupsAsFinished = () => {
+  sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG, 'true')
+}
+
+// 当前弹窗数据
 const currentPopUp = computed(() => {
+  console.log('currentIndex.value: ', currentIndex.value)
+  if (currentIndex.value === undefined) return false
   return popUps.value[currentIndex.value]
 })
 
-// 添加一个标记来追踪是否已经获取过数据
-const hasInitialized = ref(false)
+// 是否允许点击遮罩层关闭
+const canCloseOnOverlay = computed(() => {
+  return popupCanClose.value
+})
+
+// 根据弹窗name获取对应的组件
+const getPopupComponent = name => {
+  console.log('name: ', name)
+  return POPUP_COMPONENTS[name] || null
+}
 
 // 获取弹窗数据
 const fetchPopUps = async () => {
-  if (hasInitialized.value && show.value) return
+  // 如果弹窗正在显示，不重复获取
+  if (show.value) return
 
   try {
-    const response = await getPopUpsApi()
-    if (response?.data?.length) {
-      popUps.value = [
-        { type: 'promotion' }, // 第一个弹窗使用 AdDialogType1 组件
-        ...response.data
-      ]
-      console.log('popUps: ', popUps)
-      currentIndex.value = 0
-      show.value = true
-      hasInitialized.value = true
+    // 使用 homeNewStore 中的 popUps 数据
+    const popUpsList = homeNewStore.homeData.popUps
+    if (popUpsList?.length) {
+      // 根据接口返回的popUps列表映射弹窗数据
+      popUps.value = popUpsList
+        .map(type => {
+          switch (type) {
+            case POPUP_NAMES.FREE_1000:
+              return {
+                name: POPUP_NAMES.FREE_1000,
+                linkType: 0,
+                link: ROUTES.ADD_CHALLENGE
+              }
+            case POPUP_NAMES.FIRST_2000:
+              return {
+                name: POPUP_NAMES.FIRST_2000,
+                linkType: 0,
+                link: ROUTES.ADD_CHALLENGE
+              }
+            case POPUP_NAMES.FREE_TRAIL:
+              return {
+                name: POPUP_NAMES.FREE_TRAIL,
+                linkType: 0,
+                link: ROUTES.FREE_TRIAL
+              }
+            case POPUP_NAMES.BUY_ONE_GET_ONE:
+              return {
+                name: POPUP_NAMES.BUY_ONE_GET_ONE,
+                linkType: 0,
+                link: ROUTES.ADD_CHALLENGE,
+                query: {
+                  type: POPUP_NAMES.BUY_ONE_GET_ONE
+                }
+              }
+            default:
+              return null
+          }
+        })
+        .filter(Boolean)
 
-      // 如果是第一个弹窗,显示 AdDialogType1
-      if (adDialogType1Ref.value) {
-        adDialogType1Ref.value.show = true
+      // 检查是否已经完成浏览
+      if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
+        return
       }
+
+      // 从上次查看的位置继续
+      currentIndex.value = getLastViewedIndex()
+
+      // 如果当前索引已经超出范围，重置为0
+      if (currentIndex.value >= popUps.value.length) {
+        markPopupsAsFinished()
+        sessionStorage.removeItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
+        currentIndex.value = 0
+      }
+
+      show.value = true
     }
   } catch (error) {
     console.error('Failed to fetch pop-ups:', error)
   }
 }
 
-// watch(
-//   isApp,
-//   () => {
-//     uni打包的app才弹窗
-//     if (isApp && packageName === 'proptrader.version100') {
-//       fetchPopUps()
-//     }
-//   },
-//   {
-//     immediate: true
-//   }
-// )
-
-// 在组件挂载时获取弹窗数据
-onMounted(() => {
-  fetchPopUps()
-})
-
-// 在组件激活时,如果之前没有成功获取过数据,则重试
-onActivated(() => {
-  fetchPopUps()
-})
+// 监听 homeNewStore 中的 popUps 数据变化
+watch(
+  () => homeNewStore.homeData.popUps,
+  newPopUps => {
+    console.log('newPopUps:@@@@@@ ', newPopUps)
+    if (newPopUps?.length) {
+      fetchPopUps()
+    }
+  },
+  { immediate: true }
+)
 
 // 处理弹窗关闭
 const handleClose = () => {
-  if (currentIndex.value === 0 && adDialogType1Ref.value) {
-    adDialogType1Ref.value.show = false
-  }
   show.value = false
-}
-
-// 图片加载完成的处理函数
-const handleImageLoad = () => {
-  imageLoaded.value = true
 }
 
 // 弹窗完全关闭后的回调
 const handleDialogClosed = () => {
   if (currentIndex.value < popUps.value.length - 1) {
+    // 保存当前索引+1，表示下次从下一个开始
+    saveCurrentIndex(currentIndex.value + 1)
+    // 更新当前索引并显示下一个弹窗
     currentIndex.value++
-    imageLoaded.value = false
+    popupCanClose.value = false
     show.value = true
-
-    // 如果切换到第一个弹窗,显示 AdDialogType1
-    if (currentIndex.value === 0 && adDialogType1Ref.value) {
-      adDialogType1Ref.value.show = true
-    }
+  } else {
+    // 标记已完成浏览
+    markPopupsAsFinished()
   }
 }
 
@@ -132,10 +186,10 @@ const handleDialogClosed = () => {
 const handleGo = item => {
   if (!item) return
 
-  if (item.type === 0) {
+  if (item.type === POPUP_LINK_TYPES.INTERNAL) {
     // 内部跳转
     router.push(item.link)
-  } else if (item.type === 1) {
+  } else if (item.type === POPUP_LINK_TYPES.EXTERNAL) {
     // 外部跳转
     window.open(item.link, '_blank')
   }
@@ -147,37 +201,6 @@ const handleGo = item => {
 .ad-content {
   width: 100%;
   height: 100%;
-}
-
-.ad-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.close-btn {
-  position: absolute;
-  top: -50px;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 24px;
-  height: 24px;
-  background: transparent;
-  border-radius: 50%;
-  border: 1px solid #fff;
-  cursor: pointer;
-
-  :deep(.van-icon) {
-    color: #fff;
-    padding-left: 1px;
-  }
-
-  &:active {
-    opacity: 0.8;
-  }
 }
 </style>
 
