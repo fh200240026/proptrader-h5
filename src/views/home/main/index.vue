@@ -38,8 +38,9 @@
 <script setup name="HomeMain">
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import MessageBar from '@/components/common/MessageBar.vue'
-import AdDialog from '@/components/common/AdDialog.vue'
-import BannerItem from './components/BannerItem.vue'
+// import AdDialog from '@/components/common/AdDialog.vue'
+import AdDialog from '@/components/common/AdDialog/index.vue'
+import BannerItem from './components/BannerItem_old.vue'
 import AccountSize from './components/AccountSize.vue'
 // import ChallengeHeader from './components/ChallengeHeader.vue'
 // import ChallengeStats from './components/ChallengeStats.vue'
@@ -54,7 +55,7 @@ import { onActivated, onBeforeUnmount, ref } from 'vue'
 // import { useRoute, useRouter } from 'vue-router'
 // import { ROUTES } from '@/constants/routes'
 // import { TEXTS } from '@/constants/texts'
-// import { useHomeStore } from '@/stores/home'
+import { useHomeNewStore } from '@/stores/home-new'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
@@ -68,22 +69,23 @@ defineOptions({
 // const startChallengeLoading = ref(false)
 // const isTouched = ref(false)
 // const scroll = ref(null)
-// const homeStore = useHomeStore()
-// const homeLoading = ref(false)
 const { keepScrollWrapper } = useKeepScroll()
+const showBtn = ref(true)
+const homeNewStore = useHomeNewStore()
+const homeLoading = ref(false)
 // let isFirstMount = true
 
-// // 获取首页数据
-// const fetchHomeData = async () => {
-//   try {
-//     homeLoading.value = true
-//     await homeStore.fetchHomeData()
-//   } catch (error) {
-//     console.error('获取首页数据失败:', error)
-//   } finally {
-//     homeLoading.value = false
-//   }
-// }
+// 获取首页数据
+const fetchHomeData = async () => {
+  try {
+    homeLoading.value = true
+    await homeNewStore.fetchHomeData()
+  } catch (error) {
+    console.error('获取首页数据失败:', error)
+  } finally {
+    homeLoading.value = false
+  }
+}
 
 // // 初始化
 // const initializeComponent = async () => {
@@ -128,7 +130,6 @@ const { keepScrollWrapper } = useKeepScroll()
 //   }
 // }
 
-const showBtn = ref(true)
 const scrollFunc = e => {
   console.log('scroll', e)
   // 判断距离底部60px时隐藏按钮
@@ -139,9 +140,13 @@ const scrollFunc = e => {
     showBtn.value = true
   }
 }
+
 onActivated(() => {
   // 监听滚动条
   keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
+
+  // 获取首页数据
+  fetchHomeData()
 
   // 访问首页埋点
   Promise.resolve(

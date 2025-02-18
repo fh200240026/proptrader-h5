@@ -165,7 +165,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive, watch } from 'vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { TEXTS } from '@/constants/texts'
@@ -175,6 +175,7 @@ import 'pdfh5/css/pdfh5.css'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { POPUP_NAMES } from '@/constants/enums'
 import { useCreateAccountStore } from '@/stores/create-account'
 import { storeToRefs } from 'pinia'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
@@ -193,9 +194,26 @@ const route = useRoute()
 
 // 设置默认选中的余额
 const setDefaultBalance = () => {
+  let availableAmounts =
+    accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
+
+  // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
+  if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+    availableAmounts = availableAmounts.filter(amount => amount >= 5000)
+  }
+
   const balanceFromQuery = Number(route.query.balance)
-  if (balanceFromQuery && balanceAmounts.value.includes(balanceFromQuery)) {
+
+  // 如果 URL 中有余额参数且在可选范围内，则使用该余额
+  if (balanceFromQuery && availableAmounts.includes(balanceFromQuery)) {
     formData.balance = balanceFromQuery
+  } else {
+    // 否则根据类型选择默认值
+    if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+      formData.balance = availableAmounts[0] // 选择第一个可用选项
+    } else {
+      formData.balance = accountPriceStore.getDefaultBalance
+    }
   }
 }
 
@@ -239,11 +257,13 @@ const formData = reactive({
 
 // 计算余额选项
 const balanceAmounts = computed(() => {
-  const amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
-  // 如果有余额项且当前未选择，则选中默认项
-  if (amounts.length > 0 && !formData.balance) {
-    formData.balance = accountPriceStore.getDefaultBalance
+  let amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
+
+  // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
+  if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+    amounts = amounts.filter(amount => amount >= 5000)
   }
+
   return amounts
 })
 
@@ -413,6 +433,15 @@ const currentPromotions = computed(() => {
   if (!formData.balance) return null
   return getOptionPromotions(formData.balance)
 })
+
+// 监听路由参数变化
+watch(
+  () => route.query,
+  () => {
+    setDefaultBalance()
+  },
+  { deep: true }
+)
 </script>
 
 <style lang="scss" scoped>

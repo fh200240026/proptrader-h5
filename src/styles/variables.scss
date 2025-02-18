@@ -16,7 +16,9 @@ $font-family-semibold: applesdgothicneo-semibold, $font-family-base;
 $font-family-bold: arial-boldmt;
 $font-family-black: arial black;
 $font-family-sf: "SF Pro Display-Regular", $font-family-base;
+$font-family-sf-medium: "SF Pro Display-Medium", $font-family-base;
 $font-family-sf-bold: "SF-Pro-Display-Bold", $font-family-sf;
+$font-family-sf-heavy: "SF-Pro-Display-Heavy", $font-family-sf;
 $font-family-sf-black: "SF-Pro-Display-Black", $font-family-sf;
 $font-family-ad: "Google Sans", roboto, arial, sans-serif;
 $font-family-ad-2: roboto, arial, sans-serif;
@@ -39,6 +41,13 @@ $font-family-ad-2: roboto, arial, sans-serif;
 @font-face {
   font-family: SF-Pro-Display-Bold;
   src: url("@/assets/fonts/SF-Pro-Display-Bold.otf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: SF-Pro-Display-Medium;
+  src: url("@/assets/fonts/SF-Pro-Display-Medium.otf") format("truetype");
   font-style: normal;
   font-display: swap;
 }

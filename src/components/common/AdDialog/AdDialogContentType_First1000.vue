@@ -1,0 +1,253 @@
+<template>
+  <div class="first-100-dialog">
+    <div class="bg-wrapper">
+      <img
+        class="bg-img"
+        src="@/assets/images/ad-dialog/popup-new_users_only.png"
+        @load="handleImageLoad"
+        v-loading="!imageLoaded"
+      />
+      <teleport to=".van-overlay">
+        <img class="firework-img" src="@/assets/images/ad-dialog/popup-lihua.png" />
+      </teleport>
+      <teleport to=".van-overlay">
+        <div class="popup-title">New users only!</div>
+      </teleport>
+      <div class="dialog-content">
+        <div class="income-box">
+          <div class="label">Average Income</div>
+          <div class="amount">$1,357</div>
+        </div>
+        <div class="desc">The 1,000 funded account is now available for just</div>
+        <div class="price-box">
+          <span class="current-price">$ 3.00</span>
+          <span class="original-price">$28.00</span>
+        </div>
+        <div class="start-btn" @click="handleStart">Challenge now</div>
+        <div class="note">Only limited to one-time use</div>
+      </div>
+    </div>
+    <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
+      <van-icon name="cross" size="14" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+import { POPUP_NAMES } from '@/constants/enums'
+
+const emit = defineEmits(['close', 'update:canClose'])
+const router = useRouter()
+const imageLoaded = ref(false)
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+  emit('update:canClose', true)
+}
+
+const handleStart = () => {
+  router.push({
+    name: ROUTES.ADD_CHALLENGE,
+    query: {
+      balance: 1000
+    }
+  })
+  emit('close')
+}
+
+const handleClose = () => {
+  emit('close')
+}
+</script>
+
+<style lang="scss">
+.firework-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: 352px;
+  height: 225px;
+  margin-top: -135px;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.popup-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 272px;
+  height: 330px;
+  margin-top: -55px;
+  color: #fff;
+  font-family: $font-family-sf-medium;
+  font-size: 24px;
+  font-weight: 500;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+</style>
+
+<style lang="scss" scoped>
+.first-100-dialog {
+  position: relative;
+  width: 272px;
+  height: 330px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: visible;
+
+  .bg-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dialog-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    color: #03242a;
+    text-align: center;
+
+    .income-box {
+      margin-top: 25px;
+      transform: rotate(-4deg);
+
+      .label {
+        color: transparent;
+        font-family: $font-family-sf-black;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 20px;
+        margin-bottom: 5px;
+        letter-spacing: -0.5px;
+        background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
+        background-clip: text;
+        -webkit-text-stroke: 1px #168722;
+      }
+
+      .amount {
+        padding: 0 0 10px;
+        color: transparent;
+        font-family: $font-family-sf-black;
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 38px;
+        letter-spacing: -3px;
+        background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
+        background-clip: text;
+        -webkit-text-stroke: 2px #168722;
+      }
+    }
+
+    .desc {
+      color: #2b1f00;
+      font-family: $font-family-sf-medium;
+      font-size: 15px;
+      font-weight: 500;
+      margin-top: 35px;
+      line-height: 16px;
+      letter-spacing: 0;
+      text-align: left;
+    }
+
+    .price-box {
+      margin-top: 15px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+
+      .current-price {
+        color: #ec421d;
+        font-family: $font-family-sf-black;
+        font-size: 32px;
+        line-height: 32px;
+        font-weight: 800;
+      }
+
+      .original-price {
+        color: #666;
+        font-family: $font-family-sf-medium;
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: line-through;
+      }
+    }
+
+    .start-btn {
+      width: 212px;
+      height: 48px;
+      background: url('@/assets/images/ad-dialog/popup-btn.png') center/cover no-repeat;
+      color: #fff;
+      font-family: $font-family-sf-medium;
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+      line-height: 48px;
+      border-radius: 22px;
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+
+      &:active {
+        opacity: 0.9;
+      }
+    }
+
+    .note {
+      color: #666;
+      font-family: $font-family-sf;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    cursor: pointer;
+
+    :deep(.van-icon) {
+      color: #fff;
+      padding-left: 1px;
+    }
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}
+</style>
