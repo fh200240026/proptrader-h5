@@ -3,22 +3,22 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/popup-new_users_only.png"
+        src="@/assets/images/ad-dialog/popup-new_users_only@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
       <teleport to=".van-overlay">
-        <img class="firework-img" src="@/assets/images/ad-dialog/popup-lihua.png" />
+        <img class="firework-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
       </teleport>
       <teleport to=".van-overlay">
         <div class="popup-title">New users only!</div>
       </teleport>
       <div class="dialog-content">
         <div class="income-box">
-          <div class="label">Average Income</div>
+          <div class="label">Average Payout</div>
           <div class="amount">$1,357</div>
         </div>
-        <div class="desc">The 1,000 funded account is now available for just</div>
+        <div class="desc">The $1,000 funded account is now available for just</div>
         <div class="price-box">
           <span class="current-price">$ 2.99</span>
           <span class="original-price">$28.00</span>
@@ -201,7 +201,7 @@ const handleClose = () => {
     .start-btn {
       width: 212px;
       height: 48px;
-      background: url('@/assets/images/ad-dialog/popup-btn.png') center/cover no-repeat;
+      background: url('@/assets/images/ad-dialog/popup-btn@2x.png') center/cover no-repeat;
       color: #fff;
       font-family: $font-family-sf-medium;
       font-size: 18px;
