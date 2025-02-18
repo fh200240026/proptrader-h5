@@ -10,7 +10,7 @@ import { WITHDRAW_TYPE } from '@/constants/enums'
  */
 export async function withdrawApi(params) {
   return apiAdapter(
-    '/vebson/ftmo/withdraw',
+    '/ftmo/withdraw',
     {
       method: 'POST',
       data: params

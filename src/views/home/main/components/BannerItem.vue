@@ -127,28 +127,31 @@ const handleBannerClick = banner => {
       margin-bottom: 16px;
     }
 
-    .custom-indicators {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 20px;
+    // .custom-indicators {
+    //   display: flex;
+    //   gap: 6px;
+    //   margin-bottom: 20px;
 
-      .indicator-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: rgb(255 255 255 / 40%);
+    //   .indicator-dot {
+    //     width: 6px;
+    //     height: 6px;
+    //     border-radius: 50%;
+    //     background: rgb(255 255 255 / 40%);
 
-        &.active {
-          background: #fff;
-        }
-      }
-    }
+    //     &.active {
+    //       background: #fff;
+    //     }
+    //   }
+    // }
 
     .info-card {
-      padding: 16px;
-      background: #002329;
-      border: 2px solid #247989;
+      width: 350px;
+      height: 140px;
+      padding: 16px 8px;
+      background: #083b44;
+      border: 1.5px solid #247989;
       border-radius: 12px;
+      margin-top: -75px;
 
       // border-image: linear-gradient(180deg, #2a8595 1%, #247989 94%) 1;
 
@@ -157,22 +160,22 @@ const handleBannerClick = banner => {
         justify-content: space-between;
         align-items: center;
         padding-bottom: 16px;
-        border-bottom: 1px solid rgb(255 255 255 / 10%);
 
         .company-info {
+          position: relative;
           display: flex;
           align-items: center;
           gap: 8px;
 
           &::after {
-            position: absolute;
-            top: 310px;
-            left: 187px;
-            width: 20px;
-            height: 0;
             content: '';
+            position: absolute;
+            top: 20px;
+            right: -25px;
+            width: 20px;
+            height: 1px;
+            background: #fff;
             transform: rotate(90deg);
-            opacity: 0.5;
           }
 
           .logo {
@@ -183,7 +186,8 @@ const handleBannerClick = banner => {
           .rating {
             .name {
               color: #fff;
-              font-size: 14px;
+              font-family: $font-family-sf-medium;
+              font-size: 12px;
               font-weight: 600;
               line-height: 1.2;
               margin-bottom: 2px;
@@ -198,8 +202,8 @@ const handleBannerClick = banner => {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                width: 14px;
-                height: 14px;
+                width: 12px;
+                height: 12px;
                 background: $bg-green-0;
                 font-size: 10px;
                 margin-right: 2px;
@@ -215,16 +219,19 @@ const handleBannerClick = banner => {
               }
 
               .rate-value {
-                color: $bg-green-0;
-                font-size: 13px;
+                color: #fff;
+                font-size: 10px;
                 font-weight: 600;
+                line-height: 14px;
                 margin-left: 4px;
               }
             }
 
             .platform {
-              color: rgb(255 255 255 / 60%);
-              font-size: 11px;
+              color: #fff;
+              font-family: $font-family-sf-medium;
+              font-size: 10px;
+              font-weight: 600;
             }
           }
         }
@@ -233,6 +240,7 @@ const handleBannerClick = banner => {
           display: flex;
           justify-content: center;
           align-items: center;
+          gap: 8px;
 
           .avatar-group {
             display: flex;
@@ -256,44 +264,42 @@ const handleBannerClick = banner => {
           .traders-count {
             width: 60px;
             color: #fff;
-            font-family: $font-family-sf;
+            font-family: $font-family-sf-medium;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
           }
         }
       }
 
       .card-content {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-top: 16px;
+        display: flex;
+        margin-top: -6px;
+        gap: 3.5px;
 
         .stat-item {
           position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 81px;
+          height: 56px;
+          padding: 4px;
+          background: #00262c;
+          font-family: $font-family-sf;
           text-align: center;
-
-          &:not(:last-child)::after {
-            position: absolute;
-            top: 50%;
-            right: -6px;
-            width: 1px;
-            height: 70%;
-            background: rgb(255 255 255 / 10%);
-            content: '';
-            transform: translateY(-50%);
-          }
 
           .value {
             color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.2;
+            font-family: $font-family-sf-bold;
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 12px;
             margin-bottom: 4px;
 
             .prefix {
               display: block;
-              font-size: 12px;
+              font-size: 10px;
               font-weight: normal;
               opacity: 0.8;
               margin-bottom: 2px;
@@ -302,8 +308,10 @@ const handleBannerClick = banner => {
 
           .label {
             color: rgb(255 255 255 / 60%);
-            font-size: 11px;
-            line-height: 1.2;
+            font-family: $font-family-sf;
+            font-size: 10px;
+            line-height: 12px;
+            letter-spacing: -0.5px;
           }
         }
       }
