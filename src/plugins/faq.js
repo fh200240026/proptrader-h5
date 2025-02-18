@@ -5,7 +5,9 @@ export const ID_CONFIG = {
   hiya_H5: '1056556383180374',
   hiya_pwa_H5: '1056556383180374',
   cyberads_app_APP: '594501863497731',
-  cyberads_pwa_H5: '1775509736329000'
+  cyberads_pwa_H5: '1775509736329000',
+  firemobo_APP: '1857640194977883',
+  Ahajoy_APP: '1291212495501719'
 }
 
 // 获取是否APP的id
