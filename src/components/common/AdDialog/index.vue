@@ -135,6 +135,11 @@ const fetchPopUps = async () => {
       // 根据接口返回的popUps列表映射弹窗数据
       popUps.value = filteredPopUps.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
 
+      // 如果没有符合条件的弹窗，直接返回
+      if (!popUps.value.length) {
+        return
+      }
+
       // 检查是否已经完成浏览
       if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
         return
