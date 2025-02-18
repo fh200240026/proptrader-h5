@@ -29,6 +29,7 @@ import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentType4 from './AdDialogContentType_4.vue'
+import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
 import { ROUTES } from '@/constants/routes'
 const { isApp, packageName } = useAppsFlyerStore()
 const homeNewStore = useHomeNewStore()
@@ -39,7 +40,44 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FREE_1000]: AdDialogContentType0,
   [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
   [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
-  [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
+  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000
+}
+
+// 弹窗类型映射配置
+const POPUP_TYPE_MAP = {
+  // [POPUP_NAMES.FREE_1000]: {
+  //   name: POPUP_NAMES.FREE_1000,
+  //   linkType: 0,
+  //   link: ROUTES.ADD_CHALLENGE
+  // },
+  // [POPUP_NAMES.FIRST_2000]: {
+  //   name: POPUP_NAMES.FIRST_2000,
+  //   linkType: 0,
+  //   link: ROUTES.ADD_CHALLENGE
+  // },
+  // [POPUP_NAMES.FREE_TRAIL]: {
+  //   name: POPUP_NAMES.FREE_TRAIL,
+  //   linkType: 0,
+  //   link: ROUTES.FREE_TRIAL
+  // },
+  // [POPUP_NAMES.BUY_ONE_GET_ONE]: {
+  //   name: POPUP_NAMES.BUY_ONE_GET_ONE,
+  //   linkType: 0,
+  //   link: ROUTES.ADD_CHALLENGE,
+  //   query: {
+  //     type: POPUP_NAMES.BUY_ONE_GET_ONE
+  //   }
+  // },
+  [POPUP_NAMES.FIRST_1000]: {
+    name: POPUP_NAMES.FIRST_1000,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
+    query: {
+      type: POPUP_NAMES.FIRST_1000,
+      balance: 1000
+    }
+  }
 }
 
 const show = ref(false)
@@ -92,41 +130,7 @@ const fetchPopUps = async () => {
     const popUpsList = homeNewStore.homeData.popUps
     if (popUpsList?.length) {
       // 根据接口返回的popUps列表映射弹窗数据
-      popUps.value = popUpsList
-        .map(type => {
-          switch (type) {
-            case POPUP_NAMES.FREE_1000:
-              return {
-                name: POPUP_NAMES.FREE_1000,
-                linkType: 0,
-                link: ROUTES.ADD_CHALLENGE
-              }
-            case POPUP_NAMES.FIRST_2000:
-              return {
-                name: POPUP_NAMES.FIRST_2000,
-                linkType: 0,
-                link: ROUTES.ADD_CHALLENGE
-              }
-            case POPUP_NAMES.FREE_TRAIL:
-              return {
-                name: POPUP_NAMES.FREE_TRAIL,
-                linkType: 0,
-                link: ROUTES.FREE_TRIAL
-              }
-            case POPUP_NAMES.BUY_ONE_GET_ONE:
-              return {
-                name: POPUP_NAMES.BUY_ONE_GET_ONE,
-                linkType: 0,
-                link: ROUTES.ADD_CHALLENGE,
-                query: {
-                  type: POPUP_NAMES.BUY_ONE_GET_ONE
-                }
-              }
-            default:
-              return null
-          }
-        })
-        .filter(Boolean)
+      popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
 
       // 检查是否已经完成浏览
       if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
@@ -155,7 +159,8 @@ watch(
   () => homeNewStore.homeData.popUps,
   newPopUps => {
     console.log('newPopUps:@@@@@@ ', newPopUps)
-    if (newPopUps?.length) {
+    const canShow = !isApp || (isApp && packageName === 'proptrader.version100')
+    if (newPopUps?.length && canShow) {
       fetchPopUps()
     }
   },

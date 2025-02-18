@@ -14,7 +14,7 @@
       v-loading="!imageLoaded"
     />
     <div class="dialog-content">
-      <div class="start-btn" @click="handleStart">Challenge now</div>
+      <div class="start-btn" @click="handleStart">Challenge Now</div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
       <van-icon name="cross" size="14" />
@@ -108,7 +108,7 @@ const handleClose = () => {
 
     &::after {
       position: absolute;
-      top: 50%;
+      top: 52%;
       right: 20px;
       width: 6px;
       height: 6px;

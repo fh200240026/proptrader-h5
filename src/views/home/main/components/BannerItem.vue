@@ -1,55 +1,64 @@
 <template>
   <div class="banner-item">
+    <van-swipe class="banner-swipe" :autoplay="3000" :show-indicators="false">
+      <van-swipe-item
+        v-for="banner in homeNewStore.homeData.banners"
+        :key="banner.id"
+        @click="handleBannerClick(banner)"
+      >
+        <img class="banner-img" :src="banner.picUrl" alt="" />
+      </van-swipe-item>
+    </van-swipe>
+
     <div class="banner-content">
-      <div class="title">{{ TEXTS.HOME.BANNER.TITLE }}</div>
-      <div class="desc">{{ TEXTS.HOME.BANNER.DESC }}</div>
-      <div class="tag-list">
-        <div class="tag-item logo-item">
-          <img class="logo" src="@/assets/images/home_logo.png" alt="" />
-          <div class="tag-dsc">
-            <div>{{ TEXTS.HOME.BANNER.VEBSON_LTD }}</div>
-            <div class="tag-desc">{{ TEXTS.HOME.BANNER.REVIEWS70_GREAT }}</div>
-            <div class="start-con">
-              <div class="star"><van-icon name="star" /></div>
-              <div class="star"><van-icon name="star" /></div>
-              <div class="star"><van-icon name="star" /></div>
-              <div class="star"><van-icon name="star" /></div>
-              <div class="star text-white"><van-icon name="star" /></div>
-              <span class="text">4.2</span>
+      <!-- 信息卡片 -->
+      <div class="info-card">
+        <div class="card-header">
+          <div class="company-info">
+            <img class="logo" src="@/assets/images/home_logo.png" alt="" />
+            <div class="rating">
+              <div class="name">Vebson Prop Trade</div>
+              <div class="stars">
+                <div class="star"><van-icon name="star" /></div>
+                <div class="star"><van-icon name="star" /></div>
+                <div class="star"><van-icon name="star" /></div>
+                <div class="star"><van-icon name="star" /></div>
+                <div class="star text-white"><van-icon name="star" /></div>
+                <span class="rate-value">4.7</span>
+              </div>
+              <div class="platform">Trustpilot</div>
             </div>
-            <img class="tag-img" src="@/assets/images/home_tag_bck.png" alt="" />
+          </div>
+          <div class="traders">
+            <div class="avatar-group">
+              <img class="avatar" src="@/assets/images/home_head1.png" alt="" />
+              <img class="avatar" src="@/assets/images/home_head2.png" alt="" />
+              <img class="avatar" src="@/assets/images/home_head3.png" alt="" />
+            </div>
+            <div class="traders-count">100000+ Traders</div>
           </div>
         </div>
-        <div class="tag-item">
-          <div class="img-list">
-            <img class="img-item" src="@/assets/images/home_head3.png" alt="" />
-            <img class="img-item" src="@/assets/images/home_head2.png" alt="" />
-            <img class="img-item" src="@/assets/images/home_head1.png" alt="" />
+
+        <div class="card-content">
+          <div class="stat-item">
+            <div class="value">5-10%</div>
+            <div class="label">Profit Targets</div>
           </div>
-          <div class="tag-dsc">
-            <div>1000000+</div>
-            <div>{{ TEXTS.HOME.BANNER.TRADERS }}</div>
+          <div class="stat-item">
+            <div class="value">80%</div>
+            <div class="label">High success rate</div>
           </div>
-        </div>
-      </div>
-      <div class="info-con">
-        <div class="info-item">
-          <div class="item-title">{{ TEXTS.HOME.BANNER.ACHIEVABLE }}</div>
-          <div class="item-content">5-10%</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.PROFIT_TARGET }}</div>
-        </div>
-        <div class="info-item">
-          <div class="item-content">80%</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.HIGH_SUCCESS }}</div>
-        </div>
-        <div class="info-item">
-          <div class="item-title">{{ TEXTS.HOME.BANNER.UP_TO }}</div>
-          <div class="item-content">$200,000</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.SIMULATED_FUNDS }}</div>
-        </div>
-        <div class="info-item">
-          <div class="item-content text-16">Easy Access</div>
-          <div class="item-desc">{{ TEXTS.HOME.BANNER.START_FROM_ONLY }}</div>
+          <div class="stat-item">
+            <div class="value">
+              <span class="prefix">up to</span>
+              <span>$20,0000</span>
+            </div>
+            <div class="label">Simulated Funds</div>
+          </div>
+          <div class="stat-item">
+            <div class="value">Easy Access</div>
+            <div class="label">Start from only $19.8</div>
+          </div>
         </div>
       </div>
     </div>
@@ -57,7 +66,24 @@
 </template>
 
 <script setup>
-import { TEXTS } from '@constants/texts'
+import { ref } from 'vue'
+import { useHomeNewStore } from '@/stores/home-new'
+import { useRouter } from 'vue-router'
+import { TEXTS } from '@/constants/texts'
+
+const router = useRouter()
+const homeNewStore = useHomeNewStore()
+const rating = ref(4.7)
+
+const handleBannerClick = banner => {
+  if (banner.jumpType === 0) {
+    // 内部跳转
+    router.push(banner.url)
+  } else if (banner.jumpType === 1) {
+    // 外部跳转
+    window.open(banner.url, '_blank')
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -65,229 +91,221 @@ import { TEXTS } from '@constants/texts'
   position: relative;
   height: 488px;
   margin-top: -55px;
-  padding-top: calc(env(safe-area-inset-top) + 69px);
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 398px;
-    background: url('@/assets/images/home_bac.png') center/cover no-repeat;
-  }
+  // padding-top: calc(env(safe-area-inset-top) + 69px);
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 98px;
-    background: url('@/assets/images/home_bac2.png');
-    background-size: 100% auto;
+  .banner-swipe {
+    position: relative;
+    z-index: 1;
+    height: 333px;
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   .banner-content {
     position: relative;
-    z-index: 1;
-    padding: 0 20px;
-    color: #fff;
-  }
+    z-index: 2;
+    padding: 0 16px;
+    margin-top: 20px;
 
-  .title {
-    color: #f15b44;
-    font-family: system-ui;
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 38px;
-    letter-spacing: 0;
-    margin-bottom: 2px;
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
-  }
+    .title {
+      color: #f15b44;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 38px;
+      margin-bottom: 8px;
+    }
 
-  .desc {
-    font-size: 13px;
-    line-height: 22px;
-    opacity: 0.8;
-    margin-bottom: 9px;
-    letter-spacing: 0;
-  }
+    .desc {
+      font-size: 14px;
+      line-height: 20px;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
 
-  .tag-list {
-    margin-bottom: 29px;
-
-    .tag-item {
+    .custom-indicators {
       display: flex;
-      align-items: center;
-      width: 140px;
-      height: 36px;
-      padding: 8px 12px;
-      background: rgb(0 0 0 / 20%);
-      font-size: 11px;
-      font-weight: 600;
-      border-radius: 4px;
-      border: 0.5px solid rgb(255 255 255 / 30%);
-      margin-bottom: 7px;
+      gap: 6px;
+      margin-bottom: 20px;
 
-      &.logo-item {
-        height: 60px;
+      .indicator-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 40%);
 
-        .logo {
-          width: 33.41px;
-          height: 23.2px;
+        &.active {
+          background: #fff;
         }
+      }
+    }
 
-        .tag-desc {
-          font-size: 8px;
-          line-height: 1;
-          opacity: 0.6;
-          margin-bottom: 3px;
-        }
+    .info-card {
+      padding: 16px;
+      background: #002329;
+      border: 2px solid #247989;
+      border-radius: 12px;
 
-        .start-con {
+      // border-image: linear-gradient(180deg, #2a8595 1%, #247989 94%) 1;
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 10%);
+
+        .company-info {
           display: flex;
           align-items: center;
-          gap: 1px;
+          gap: 8px;
 
-          .star {
+          &::after {
+            position: absolute;
+            top: 310px;
+            left: 187px;
+            width: 20px;
+            height: 0;
+            content: '';
+            transform: rotate(90deg);
+            opacity: 0.5;
+          }
+
+          .logo {
+            width: 33.5px;
+            height: 23px;
+          }
+
+          .rating {
+            .name {
+              color: #fff;
+              font-size: 14px;
+              font-weight: 600;
+              line-height: 1.2;
+              margin-bottom: 2px;
+            }
+
+            .stars {
+              display: flex;
+              align-items: center;
+              margin-bottom: 2px;
+
+              .star {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 14px;
+                height: 14px;
+                background: $bg-green-0;
+                font-size: 10px;
+                margin-right: 2px;
+                border-radius: 2px;
+
+                &.text-white {
+                  background: rgb(255 255 255 / 20%);
+                }
+
+                :deep(.van-icon) {
+                  color: #fff;
+                }
+              }
+
+              .rate-value {
+                color: $bg-green-0;
+                font-size: 13px;
+                font-weight: 600;
+                margin-left: 4px;
+              }
+            }
+
+            .platform {
+              color: rgb(255 255 255 / 60%);
+              font-size: 11px;
+            }
+          }
+        }
+
+        .traders {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          .avatar-group {
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 9px;
-            height: 9px;
-            background: $bg-green-0;
-            font-size: 7px;
+            margin-bottom: 4px;
 
-            &.text-white {
-              background: $bg-gray-0;
+            .avatar {
+              width: 24px;
+              height: 24px;
+              border-radius: 50%;
+              border: 2px solid #002329;
+              margin-left: -8px;
+
+              &:first-child {
+                margin-left: 0;
+              }
             }
           }
 
-          .text {
-            margin-left: 2px;
-            font-size: 10px;
-          }
-        }
-
-        .tag-img {
-          width: 55.54px;
-          height: 9.15px;
-        }
-      }
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      .img-list {
-        display: flex;
-        align-items: center;
-
-        .img-item {
-          width: 24px;
-          height: 24px;
-
-          &:nth-child(2) {
-            margin-left: -6px;
-          }
-
-          &:nth-child(3) {
-            margin-left: -6px;
+          .traders-count {
+            width: 60px;
+            color: #fff;
+            font-family: $font-family-sf;
+            font-size: 12px;
+            font-weight: 500;
           }
         }
       }
 
-      .tag-dsc {
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0;
-        line-height: 13px;
-        text-align: left;
-        margin-left: 6px;
-      }
+      .card-content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 16px;
 
-      .line {
-        height: 12px;
-        margin: 0 8px;
-        border-left: 1px solid rgb(255 255 255 / 50%);
-      }
-    }
-  }
+        .stat-item {
+          position: relative;
+          text-align: center;
 
-  .info-con {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 166px;
-    background: linear-gradient(180deg, #008f45 9%, #06d46f 96%);
-    border-radius: 20px;
-    opacity: 1;
-    box-sizing: border-box;
-    border: 1px solid #f7cd4e;
-    flex-wrap: wrap;
+          &:not(:last-child)::after {
+            position: absolute;
+            top: 50%;
+            right: -6px;
+            width: 1px;
+            height: 70%;
+            background: rgb(255 255 255 / 10%);
+            content: '';
+            transform: translateY(-50%);
+          }
 
-    .info-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      width: calc(50% - 10px);
-      height: 68px;
-      margin: 5px;
-      background: rgb(225 252 238 / 90%);
-      border-radius: 16px;
-      opacity: 1;
-      backdrop-filter: blur(27.2px);
-      background-size: 100% 100%;
+          .value {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 4px;
 
-      &:nth-child(1) {
-        background-image: url('@/assets/images/home_info_bac1.png');
-      }
+            .prefix {
+              display: block;
+              font-size: 12px;
+              font-weight: normal;
+              opacity: 0.8;
+              margin-bottom: 2px;
+            }
+          }
 
-      &:nth-child(2) {
-        background-image: url('@/assets/images/home_info_bac2.png');
-      }
-
-      &:nth-child(3) {
-        background-image: url('@/assets/images/home_info_bac3.png');
-      }
-
-      &:nth-child(4) {
-        background-image: url('@/assets/images/home_info_bac4.png');
-      }
-
-      .item-title {
-        color: #03242a;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 22px;
-        letter-spacing: 0;
-        transform: translateY(4px);
-      }
-
-      .item-content {
-        color: #f15b43;
-        font-size: 20px;
-        font-weight: bold;
-        text-align: center;
-        line-height: 22px;
-        letter-spacing: 0;
-
-        &.text-16 {
-          font-size: 16px;
-          font-weight: bold;
+          .label {
+            color: rgb(255 255 255 / 60%);
+            font-size: 11px;
+            line-height: 1.2;
+          }
         }
-      }
-
-      .item-desc {
-        color: #146949;
-        font-size: 12px;
-        font-weight: normal;
-        line-height: 16px;
-        letter-spacing: 0;
-        white-space: nowrap;
       }
     }
   }

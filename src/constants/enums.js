@@ -454,7 +454,8 @@ export const POPUP_NAMES = {
   FREE_1000: 'free1000',
   FIRST_2000: 'first2000',
   FREE_TRAIL: 'freeTrail',
-  BUY_ONE_GET_ONE: 'buyOneGetOne'
+  BUY_ONE_GET_ONE: 'buyOneGetOne',
+  FIRST_1000: 'first1000'
 }
 
 // 弹窗链接类型枚举

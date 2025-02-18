@@ -182,7 +182,7 @@ const handleClose = () => {
 
   .start-btn {
     position: absolute;
-    top: 235px;
+    top: 240px;
     width: 250px;
     height: 44px;
     background: #f15b44;
