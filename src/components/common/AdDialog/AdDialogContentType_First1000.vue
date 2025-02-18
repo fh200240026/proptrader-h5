@@ -20,7 +20,7 @@
         </div>
         <div class="desc">The 1,000 funded account is now available for just</div>
         <div class="price-box">
-          <span class="current-price">$ 3.00</span>
+          <span class="current-price">$ 2.99</span>
           <span class="original-price">$28.00</span>
         </div>
         <div class="start-btn" @click="handleStart">Challenge now</div>
