@@ -129,8 +129,11 @@ const fetchPopUps = async () => {
     // 使用 homeNewStore 中的 popUps 数据
     const popUpsList = homeNewStore.homeData.popUps
     if (popUpsList?.length) {
+      // 只保留 FIRST_1000 类型的弹窗
+      const filteredPopUps = popUpsList.filter(type => type === POPUP_NAMES.FIRST_1000)
+
       // 根据接口返回的popUps列表映射弹窗数据
-      popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
+      popUps.value = filteredPopUps.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
 
       // 检查是否已经完成浏览
       if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
