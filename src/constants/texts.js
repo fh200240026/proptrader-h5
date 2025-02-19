@@ -230,6 +230,10 @@ export const TEXTS = {
       message:
         'Select your preferred account balance. Higher balances offer greater trading opportunities but also require larger initial investments.'
     },
+    CHOOSE_ACCOUNT_SIZE: {
+      TITLE: 'Choose Account Size:',
+      TWO_PHASE: '2 Phase Challenge'
+    },
     ACCOUNT_TYPE: 'Account Type',
     ACCOUNT_TYPE_INFO: {
       title: 'Account Type',

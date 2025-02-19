@@ -5,6 +5,8 @@
     @click-left="handleBack"
     :border="false"
     class="nav-bar"
+    :class="{ 'has-bg': bgColor }"
+    :style="{ '--nav-bg-color': bgColor }"
     fixed
   />
 </template>
@@ -23,6 +25,10 @@ const props = defineProps({
   },
   callback: {
     type: Function
+  },
+  bgColor: {
+    type: String,
+    default: ''
   }
 })
 
@@ -50,6 +56,12 @@ const handleBack = () => {
 
   :deep(.van-nav-bar__content) {
     background-color: $bg-dark-1;
+  }
+
+  &.has-bg {
+    :deep(.van-nav-bar__content) {
+      background-color: var(--nav-bg-color);
+    }
   }
 
   :deep(.van-nav-bar__title) {

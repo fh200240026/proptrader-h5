@@ -171,7 +171,10 @@ export const nestedRoutes = [
           {
             path: 'add-challenge',
             name: ROUTES.ADD_CHALLENGE,
-            component: AddChallenge
+            component: AddChallenge,
+            meta: {
+              themeColor: '#021a1e'
+            }
           },
           {
             path: 'pay-order',

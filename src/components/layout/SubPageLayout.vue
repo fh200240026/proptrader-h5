@@ -1,6 +1,6 @@
 <template>
   <div class="sub-page-layout">
-    <nav-bar :title="title" :show-back="showBack" :callback="callback" />
+    <nav-bar :title="title" :show-back="showBack" :callback="callback" :bg-color="navBarBgColor" />
     <div class="sub-page-content" ref="contentRef">
       <slot></slot>
     </div>
@@ -23,6 +23,10 @@ defineProps({
   },
   callback: {
     type: Function
+  },
+  navBarBgColor: {
+    type: String,
+    default: ''
   }
 })
 

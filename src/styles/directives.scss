@@ -24,6 +24,32 @@ div[data-v-option-group] {
   }
 }
 
+// vOptionGroup 指令样式2 - 适用于新的按钮样式
+div[data-v-option-group-2] {
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  [data-option] {
+    position: relative;
+    transition: all var(--transition-duration) ease;
+    -webkit-tap-highlight-color: transparent;
+    will-change: background-color, opacity, transform;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: var(--active-opacity);
+      transition: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(0.98);
+        opacity: var(--hover-opacity);
+      }
+    }
+  }
+}
+
 // vLoading 指令样式
 div[data-v-loading] {
   display: flex;

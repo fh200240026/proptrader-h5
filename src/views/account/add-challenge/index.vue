@@ -1,87 +1,54 @@
 <!-- Add Challenge Page -->
 <template>
   <div class="add-challenge">
-    <sub-page-layout :title="TEXTS.ADD_CHALLENGE.TITLE">
-      <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
+    <sub-page-layout :title="TEXTS.ADD_CHALLENGE.TITLE" nav-bar-bg-color="#021a1e">
+      <div class="content-container">
         <div class="content">
           <!-- Trading Account Currency -->
-          <div class="section">
-            <div class="section-title">
-              <h3>{{ TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY }}</h3>
-              <img
-                class="icon-detail"
-                src="@/assets/images/icon_xiangqing@2x.png"
-                @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
-              />
-            </div>
-            <div class="currency-options">
-              <van-button
-                class="currency-item"
-                :class="{ active: formData.currency === TEXTS.ADD_CHALLENGE.CURRENCY.USD }"
-                :loading="selectCurrencyLoading"
-                :disabled="selectCurrencyLoading"
-                @click="selectCurrency(TEXTS.ADD_CHALLENGE.CURRENCY.USD)"
-              >
+          <div class="currency-section section">
+            <div class="currency-content">
+              <div class="left-part">
+                <span class="section-title">{{
+                  TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY
+                }}</span>
+                <img
+                  class="icon-detail"
+                  src="@/assets/images/icon_xiangqing@2x.png"
+                  @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
+                />
+              </div>
+              <div class="right-part">
                 <div class="flag us-flag"></div>
-                <span>{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
-              </van-button>
-              <!-- <van-button
-                class="currency-item"
-                :class="{ active: formData.currency === TEXTS.ADD_CHALLENGE.CURRENCY.KR }"
-                @click="selectCurrency(TEXTS.ADD_CHALLENGE.CURRENCY.KR)"
-              >
-                <div class="flag kr-flag"></div>
-                <span>{{ TEXTS.ADD_CHALLENGE.CURRENCY.KR }}</span>
-              </van-button>
-              <van-button
-                class="currency-item"
-                :class="{ active: formData.currency === TEXTS.ADD_CHALLENGE.CURRENCY.GBP }"
-                @click="selectCurrency(TEXTS.ADD_CHALLENGE.CURRENCY.GBP)"
-              >
-                <div class="flag gb-flag"></div>
-                <span>{{ TEXTS.ADD_CHALLENGE.CURRENCY.GBP }}</span>
-              </van-button> -->
+                <span class="currency-text">{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
+              </div>
             </div>
           </div>
 
-          <!-- Account Balance -->
-          <div class="section">
-            <div class="section-title">
-              <h3>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}</h3>
-            </div>
+          <!-- Choose Account Size -->
+          <div class="account-size-section section">
+            <div class="section-title">{{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE }}</div>
             <div
-              class="balance-options"
+              class="size-options"
+              data-v-option-group-2
               v-option-group="{
-                value: formData.balance,
-                onChange: handleBalanceChange
+                value: formData.accountSize,
+                onChange: handleAccountSizeChange
               }"
-              v-loading="balanceAmountsLoading"
             >
               <div
-                v-for="amount in balanceAmounts"
-                :key="amount"
-                class="option"
-                :class="{ active: formData.balance === amount }"
-                :data-option="amount"
+                class="size-option"
+                :class="{ active: formData.accountSize === 'two-phase' }"
+                data-option="two-phase"
               >
-                <div class="option-value">{{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</div>
-                <div class="option-detail" v-if="getOptionPromotions(amount)">
-                  {{ getOptionPromotions(amount) }}
-                </div>
+                {{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE }}
               </div>
-            </div>
-            <div class="info-text" v-if="originalPrice !== currentPrice">
-              <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
-              {{
-                TEXTS.ADD_CHALLENGE.PROMOTION_INFO(formData.balance, currentPrice, formData.balance)
-              }}
             </div>
           </div>
 
           <!-- Account Type -->
           <div class="section">
             <div class="section-title">
-              <h3>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPE }}</h3>
+              {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPE }}
             </div>
             <div
               class="account-types"
@@ -112,6 +79,108 @@
             <div v-if="formData.accountType === 'pro'" class="info-text">
               <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
               {{ TEXTS.ADD_CHALLENGE.PRO_INFO }}
+            </div>
+          </div>
+
+          <!-- Account Balance -->
+          <div class="section">
+            <div class="section-title">
+              {{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}
+              <img
+                class="icon-detail"
+                src="@/assets/images/icon_xiangqing@2x.png"
+                @click="showInfoDialog(TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE_INFO)"
+              />
+            </div>
+            <div
+              class="balance-options-wrapper"
+              data-v-option-group-2
+              v-option-group="{
+                value: formData.balance,
+                onChange: handleBalanceChange
+              }"
+              v-loading="balanceAmountsLoading"
+            >
+              <div class="balance-grid">
+                <template v-for="(amount, index) in balanceAmounts" :key="amount">
+                  <div
+                    class="balance-card"
+                    :class="{ active: formData.balance === amount }"
+                    :data-option="amount"
+                  >
+                    <div class="balance-value">
+                      {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
+                    </div>
+                    <!-- <div class="balance-promotion" v-if="getOptionPromotions(amount)">
+                      {{ getOptionPromotions(amount) }}
+                    </div> -->
+                  </div>
+                  <!-- 每3个按钮后添加一个tip容器 -->
+                  <div
+                    v-if="
+                      ((index + 1) % 3 === 0 || index === balanceAmounts.length - 1) &&
+                      originalPrice !== currentPrice
+                    "
+                    class="info-tooltip"
+                    :data-position="(balanceAmounts.indexOf(formData.balance) % 3) + 1"
+                    v-show="
+                      formData.balance === balanceAmounts[index - (index % 3)] ||
+                      formData.balance === balanceAmounts[index - (index % 3) + 1] ||
+                      formData.balance === balanceAmounts[index - (index % 3) + 2]
+                    "
+                  >
+                    <div class="tooltip-content">
+                      <!-- <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" /> -->
+                      <span>
+                        {{
+                          TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
+                            formData.balance,
+                            currentPrice,
+                            formData.balance
+                          )
+                        }}</span
+                      >
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="section">
+            <div class="section-title">Payment Method</div>
+            <div
+              class="payment-methods"
+              data-v-option-group-2
+              v-option-group="{
+                value: formData.paymentMethod,
+                onChange: handlePaymentMethodChange
+              }"
+              v-loading="paymentMethodsLoading"
+            >
+              <div
+                v-for="option in filteredPaymentMethods"
+                :key="option.value"
+                class="payment-method-card"
+                :class="{ active: formData.paymentMethod === option.value }"
+                :data-option="option.value"
+              >
+                <!-- <div class="payment-icon">
+                  <div v-if="option.type === 1" class="usdt-icon"></div>
+                  <div v-else-if="option.type === 2" class="easypaisa-icon"></div>
+                  <div v-else class="wallet-icon"></div>
+                </div> -->
+                <div class="payment-info">
+                  <div class="payment-name">{{ option.label }}</div>
+                  <div v-if="option.type === 0" class="payment-balance">
+                    Balance: {{ option.balance }}
+                  </div>
+                  <div v-if="option.type === 2" class="payment-limit">
+                    Limit {{ option.limits }} PKR
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -180,11 +249,15 @@ import { useCreateAccountStore } from '@/stores/create-account'
 import { storeToRefs } from 'pinia'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 const accountPriceStore = useAccountPriceStore()
 const { loading: balanceAmountsLoading } = storeToRefs(accountPriceStore)
 
 const createAccountStore = useCreateAccountStore()
+const appsFlyerStore = useAppsFlyerStore()
+const { isApp, packageName } = storeToRefs(appsFlyerStore)
 
 const selectCurrencyLoading = ref(false)
 const selectAccountTypeLoading = ref(false)
@@ -217,6 +290,57 @@ const setDefaultBalance = () => {
   }
 }
 
+// 支付方式相关
+const paymentMethodsLoading = ref(false)
+const paymentMethods = ref([])
+
+// 获取支付方式列表
+const fetchPaymentMethods = async () => {
+  try {
+    paymentMethodsLoading.value = true
+    const response = await getPaymentMethodsApi()
+    if (response?.data?.length) {
+      paymentMethods.value = response.data.map(item => ({
+        label: item.paymentMethodsName,
+        value: item.paymentMethods,
+        type: item.paymentMethods,
+        balance: item.balance,
+        limits: item.limits
+      }))
+    }
+  } catch (error) {
+    console.error('Failed to fetch payment methods:', error)
+  } finally {
+    paymentMethodsLoading.value = false
+  }
+}
+
+// 过滤支付选项
+const filteredPaymentMethods = computed(() => {
+  // 如果支付金额为0,只显示钱包支付方式
+  if (Number(currentPrice.value) === 0) {
+    return paymentMethods.value.filter(option => option.type === 0)
+  }
+
+  // 如果是app且包名为com.prop.vebson，则过滤掉USDT选项
+  if (isApp && packageName === 'com.prop.vebson') {
+    return paymentMethods.value.filter(option => option.type !== 1)
+  }
+  return paymentMethods.value
+})
+
+// 初始化支付方式
+const initializePaymentMethod = () => {
+  if (Number(currentPrice.value) === 0) {
+    // 如果支付金额为0,默认选择钱包支付方式
+    formData.paymentMethod = 0
+  } else if (isApp && packageName === 'com.prop.vebson') {
+    formData.paymentMethod = 0 // Wallet
+  } else if (filteredPaymentMethods.value.length > 0) {
+    formData.paymentMethod = filteredPaymentMethods.value[0].value
+  }
+}
+
 // 初始化账户价格数据
 onMounted(async () => {
   try {
@@ -224,6 +348,10 @@ onMounted(async () => {
     await accountPriceStore.fetchAccountPriceData()
     // 设置默认选中的余额
     setDefaultBalance()
+    // 获取支付方式列表
+    await fetchPaymentMethods()
+    // 初始化支付方式
+    initializePaymentMethod()
 
     // 访问购买页埋点
     Promise.resolve(
@@ -252,7 +380,9 @@ const formData = reactive({
   currency: TEXTS.ADD_CHALLENGE.CURRENCY.USD,
   balance: '',
   accountType: 'basic',
-  referralCode: ''
+  accountSize: 'two-phase',
+  referralCode: '',
+  paymentMethod: ''
 })
 
 // 计算余额选项
@@ -315,7 +445,8 @@ const onConfirm = async () => {
     // 准备参数
     const params = {
       balance: formData.balance,
-      leverage: formData.accountType === 'basic' ? 100 : 30
+      leverage: formData.accountType === 'basic' ? 100 : 30,
+      paymentMethod: formData.paymentMethod
     }
 
     // 如果有推荐码才添加到参数中
@@ -422,6 +553,14 @@ const handleAccountTypeChange = value => {
   formData.accountType = value
 }
 
+const handleAccountSizeChange = value => {
+  formData.accountSize = value
+}
+
+const handlePaymentMethodChange = value => {
+  formData.paymentMethod = Number(value)
+}
+
 // 获取指定余额选项的促销文案
 const getOptionPromotions = amount => {
   const option = accountPriceStore.accountPriceData.options.find(opt => opt.value === amount)
@@ -448,21 +587,99 @@ watch(
 .add-challenge {
   width: 100vw;
   height: 100%;
-  background: linear-gradient(180deg, #000 0%, $bg-dark-1 100%);
+
+  // background: linear-gradient(180deg, #000 0%, $bg-dark-1 100%);
+  background: $bg-black-1-2;
 
   // 添加 CSS 变量
   --transition-duration: 0.12s;
   --active-opacity: 0.8;
   --hover-opacity: 0.8;
+
+  .currency-section {
+    // background: $bg-dark-3;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .currency-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 50px;
+
+      .left-part {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .icon-detail {
+          width: 16px;
+          height: 16px;
+          cursor: pointer;
+        }
+      }
+
+      .right-part {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .flag {
+          width: 24px;
+          height: 16px;
+
+          &.us-flag {
+            background: url('@/assets/images/us-flag.png') no-repeat center/cover;
+          }
+        }
+
+        .currency-text {
+          color: #fff;
+          font-size: 14px;
+          font-weight: 400;
+        }
+      }
+    }
+  }
+
+  .account-size-section {
+    margin: 10px 0;
+
+    .size-options {
+      .size-option {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 162px;
+        height: 40px;
+        background: $primary-color-2;
+        background: rgb(241 91 68 / 14%);
+        color: $primary-color;
+        font-family: $font-family-sf-medium;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 6px;
+        cursor: pointer;
+        box-sizing: border-box;
+        border: 1px solid $primary-color;
+        line-height: normal;
+        letter-spacing: 0;
+
+        &.active {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
 }
 
 .content-container {
   display: flex;
   flex-direction: column;
-  margin: 10px 20px 25px;
-  padding: 25px 10px;
-  border-radius: 30px;
-  background: $bg-dark-4;
+
+  // margin: 10px 20px 25px;
+  padding: 25px 20px;
+  background: $bg-black-1-2;
 
   .content {
     color: #fff;
@@ -479,7 +696,14 @@ watch(
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin: 0 0 16px 6px;
+        color: #fff;
+        font-family: $font-family-sf;
+        font-size: 13px;
+        font-weight: 400;
+        font-weight: normal;
+        line-height: 22px;
+        letter-spacing: 0;
+        margin-bottom: 5px;
 
         h3 {
           margin: 0;
@@ -530,12 +754,9 @@ watch(
     }
 
     // 账户余额网格
-    .balance-options {
+    .balance-options-wrapper {
       position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       min-height: 120px;
 
       // 添加 loading 相关样式
@@ -550,109 +771,174 @@ watch(
         border-radius: 12px;
       }
 
-      .option {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        flex: 1;
-        height: 52px;
-        padding: 6px 16px;
-        border-radius: 24px;
-        max-width: 150px;
-        background: #fff;
+      .balance-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
 
-        .option-value {
-          height: 20px;
-          color: $text-black-1;
-          font-family: $font-family-bold;
-          font-size: 16px;
-          margin-bottom: 3px;
-          transition: color var(--transition-duration) ease;
-        }
-
-        .option-detail {
+        .balance-card {
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          width: 260px;
-          max-width: 100%;
-          height: 20px;
-          color: $primary-color-2;
-          font-size: 10px;
-          transition: color var(--transition-duration) ease;
+          width: 105px;
+          height: 40px;
+          background: $bg-dark-4;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all var(--transition-duration) ease;
 
-          &::before {
-            content: '';
-            padding-top: 3px;
-            width: 100%;
-            border-top: 1px solid #ddd;
-            scale: 0.5;
+          .balance-value {
+            color: $text-white-0;
+            font-family: $font-family-sf-medium;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            transition: color var(--transition-duration) ease;
           }
 
-          &:empty::before {
-            content: none;
+          .balance-promotion {
+            color: $primary-color;
+            font-size: 12px;
+            line-height: 14px;
+            transition: color var(--transition-duration) ease;
+            margin-top: 4px;
+          }
+
+          &.active {
+            background: rgb(241 91 68 / 14%);
+            border: 1px solid $primary-color;
+            opacity: 0.9;
+
+            .balance-value {
+              color: $primary-color;
+            }
+
+            .balance-promotion {
+              color: $primary-color;
+            }
           }
         }
 
-        &.active {
-          background: $primary-color-2;
+        .info-tooltip {
+          position: relative;
+          z-index: 1;
+          margin: 0 0 10px;
+          padding: 12px;
+          background: #142c2f;
+          grid-column: span 3; // 跨越3列
+          box-sizing: border-box;
+          border: 0.5px solid rgb(255 255 255 / 16%);
+          border-radius: 6px;
+          animation: fadeIn 0.3s ease;
 
-          .option-value {
-            color: $text-white-0;
+          &::before {
+            position: absolute;
+            top: -6px;
+            z-index: -1;
+            width: 12px;
+            height: 12px;
+            background: #142c2f;
+            content: '';
+            border-right: 0.5px solid rgb(255 255 255 / 16%);
+            border-top: 0.5px solid rgb(255 255 255 / 16%);
+            transform: rotate(-45deg);
+            margin-left: -6px;
           }
 
-          .option-detail {
-            color: $text-white-0;
+          &[data-position='1']::before {
+            left: 13.5%;
+          }
+
+          &[data-position='2']::before {
+            left: 50%;
+          }
+
+          &[data-position='3']::before {
+            left: 86.5%;
+          }
+
+          .tooltip-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+
+            .icon-tips {
+              width: 16px;
+              height: 16px;
+              margin-top: 2px;
+            }
+
+            span {
+              flex: 1;
+              color: #fff;
+              font-family: $font-family-sf-medium;
+              font-size: 10px;
+              font-weight: 500;
+              line-height: 14px;
+              text-align: center;
+            }
           }
         }
       }
     }
 
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     // 账户类型选择
     .account-types {
-      display: flex;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
 
       .account-type {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 153px;
-        height: 63px;
-        padding: 15px;
-        border-radius: 14px;
-        background: #fff;
+        width: 162px;
+        height: 40px;
+        background: $bg-dark-4;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all var(--transition-duration) ease;
 
         .option-value {
-          height: 13px;
-          color: $text-black-1;
-          font-family: $font-family-bold;
-          font-size: 16px;
-          margin-bottom: 8px;
-          line-height: 13px;
+          color: $text-white-0;
+          font-family: $font-family-sf-medium;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 20px;
           transition: color var(--transition-duration) ease;
         }
 
         .option-detail {
-          height: 13px;
-          color: $primary-color-2;
-          font-size: 11px;
-          line-height: 13px;
+          color: $text-gray-2;
+          font-size: 12px;
+          line-height: 14px;
           transition: color var(--transition-duration) ease;
         }
 
         &.active {
-          background: $primary-color-2;
+          background: rgb(241 91 68 / 14%);
+          border: 1px solid $primary-color;
+          opacity: 0.9;
 
-          .option-value {
-            color: $text-white-0;
-          }
-
+          .option-value,
           .option-detail {
-            color: $text-white-0;
+            color: $primary-color;
           }
         }
       }
@@ -870,6 +1156,92 @@ watch(
 
         &:active {
           opacity: 0.8;
+        }
+      }
+    }
+
+    // 支付方式选择
+    .payment-methods {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+
+      .payment-method-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 162px;
+        height: 44px;
+        padding: 12px;
+        background: $bg-dark-4;
+        border: none;
+        border-radius: 6px;
+
+        &.active {
+          background: rgb(241 91 68 / 14%);
+          border: 1px solid $primary-color;
+          opacity: 0.9;
+
+          .payment-name,
+          .payment-balance,
+          .payment-limit {
+            color: $primary-color;
+          }
+        }
+
+        .payment-icon {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 40px;
+          height: 40px;
+          background: rgb(255 255 255 / 10%);
+          border-radius: 50%;
+
+          .usdt-icon {
+            width: 24px;
+            height: 24px;
+            background: url('@/assets/images/icon-usdt.png') no-repeat center/24px;
+          }
+
+          .wallet-icon {
+            width: 24px;
+            height: 24px;
+            background: url('@/assets/images/icon-wallet.png') no-repeat center/24px;
+          }
+
+          .easypaisa-icon {
+            width: 24px;
+            height: 24px;
+            background: url('@/assets/images/icon-easypaisa.png') no-repeat center/24px;
+          }
+        }
+
+        .payment-info {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          gap: 4px;
+          overflow: hidden;
+
+          .payment-name {
+            color: $text-white-0;
+            font-family: $font-family-sf-medium;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            transition: color var(--transition-duration) ease;
+          }
+
+          .payment-balance,
+          .payment-limit {
+            color: $text-gray-2;
+            font-size: 12px;
+            line-height: 14px;
+            transition: color var(--transition-duration) ease;
+          }
         }
       }
     }
