@@ -239,7 +239,7 @@ const onConfirm = async () => {
 
     // 成功后跳转到账户页面
     router.push({ name: ROUTES.ACCOUNT })
-    window.fbq && window.fbq('track', 'StartTrial')
+    // window.fbq && window.fbq('track', 'StartTrial')
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.ACCOUNT.CREATE_FAILED)
   } finally {
