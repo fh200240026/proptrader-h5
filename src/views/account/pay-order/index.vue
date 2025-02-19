@@ -362,7 +362,7 @@ const handlePay = async () => {
     // 根据支付方式和返回结果处理不同的跳转逻辑
     if (params.paymentMethods === 0) {
       // 钱包支付方式
-      window.fbq && window.fbq('track', 'Purchase')
+      // window.fbq && window.fbq('track', 'Purchase')
       // 购买成功埋点
       Promise.resolve(
         saveProBurialPointLogApi({

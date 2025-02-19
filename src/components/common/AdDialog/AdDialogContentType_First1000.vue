@@ -15,12 +15,12 @@
       </teleport>
       <div class="dialog-content">
         <div class="income-box">
-          <div class="label">Average Income</div>
+          <div class="label">Average Payout</div>
           <div class="amount">$1,357</div>
         </div>
-        <div class="desc">The 1,000 funded account is now available for just</div>
+        <div class="desc">The $1,000 funded account is now available for just</div>
         <div class="price-box">
-          <span class="current-price">$ 3.00</span>
+          <span class="current-price">$ 2.99</span>
           <span class="original-price">$28.00</span>
         </div>
         <div class="start-btn" @click="handleStart">Challenge now</div>
