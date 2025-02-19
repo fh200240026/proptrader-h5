@@ -1,17 +1,20 @@
 <template>
   <div class="account-size">
-    <div class="title">{{ TEXTS.HOME.ACCOUNTSIZE.TITLE }}</div>
-    <div class="tab-list">
-      <div
-        v-for="(item, index) in list"
-        class="tab-item"
-        :class="actived === index && 'active'"
-        @click="actived = index"
-      >
-        {{ item }}
-      </div>
+    <div class="title-wrapper">
+      <div class="title-image"></div>
+      <div class="title">{{ TEXTS.HOME.ACCOUNTSIZE.TITLE }}</div>
     </div>
     <div class="content">
+      <div class="tab-list">
+        <div
+          v-for="(item, index) in list"
+          class="tab-item"
+          :class="actived === index && 'active'"
+          @click="actived = index"
+        >
+          {{ item }}
+        </div>
+      </div>
       <div style="position: relative; z-index: 1">
         <div class="con-title">{{ currentTitleText }}</div>
         <div class="con-desc">{{ currentDescText }}</div>
@@ -28,7 +31,7 @@
         </div>
       </div>
     </div>
-    <div class="challenge-btn" @click="handleChallenge()">
+    <div v-if="showBtn" class="home-challenge-btn" @click="handleChallenge()">
       {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE }}
     </div>
   </div>
@@ -196,121 +199,106 @@ const handleChallenge = async () => {
 <style lang="scss" scoped>
 .account-size {
   position: relative;
-  padding: 132px 20px 0;
+  padding: 0 13px;
   color: #fff;
   overflow: hidden;
-  margin-top: -100px;
+  margin-top: -90px;
 
-  .title {
-    position: relative;
-    z-index: 0;
-    font-family: system-ui;
-    font-size: 20px;
-    font-weight: 900;
-    text-align: center;
-    line-height: 24px;
-    letter-spacing: 0;
-    margin-bottom: 24px;
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
+  .title-wrapper {
+    position: absolute;
+    top: 40px;
+    left: 13px;
+    z-index: 2;
+    width: 330px;
+    height: 50px;
+    padding: 0 20px;
+    background: url('@/assets/images/account-size-title-background@2x.png') bottom no-repeat;
+    background-size: 100% 50px;
+    overflow: visible;
 
-    &::before {
+    .title-image {
       position: absolute;
-      top: -28.6px;
-      left: -80px;
-      display: block;
-      width: 61px;
-      height: 89px;
-      background-image: url('@/assets/images/home_account_size_title_bac2.png');
-      background-size: 100% 100%;
-      content: '';
-      transform: scale(5);
+      bottom: 0;
+      left: 2px;
+      width: 67px;
+      height: 63px;
+      background: url('@/assets/images/account-size-title-image@2x.png') left bottom/contain
+        no-repeat;
+      object-fit: contain;
+      overflow: visible;
     }
 
-    &::after {
-      position: absolute;
-      top: -28.6px;
-      right: -80px;
-      display: block;
-      width: 61px;
-      height: 89px;
-      background-image: url('@/assets/images/home_account_size_title_bac1.png');
-      background-size: 100% 100%;
-      content: '';
-      transform: scale(5);
-    }
-  }
-
-  .tab-list {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 27px;
-
-    .tab-item {
+    .title {
+      position: relative;
+      z-index: 1;
       display: flex;
-      justify-content: center;
       align-items: center;
-      width: 104px;
-      height: 38px;
-      padding: 0 10px;
-      background: rgb(0 0 0 / 20%);
-      font-size: 12px;
+      height: 100%;
+      margin-left: 50px;
+      color: #010300;
+      font-family: $font-family-sf-medium;
+      font-size: 18px;
+      font-weight: 500;
       text-align: center;
-      border-radius: 24px;
-      opacity: 1;
-      border: 1px solid rgb(255 255 255 / 40%);
-      line-height: 14px;
+      line-height: 24px;
       letter-spacing: 0;
-      cursor: pointer;
-
-      &.active {
-        color: #f15b43;
-        border-color: #f15b43;
-      }
     }
   }
 
   .content {
     position: relative;
     width: 100%;
+    margin-top: 70px;
+    padding: 0 15px 20px;
     background: #0d3f3c;
     border-radius: 20px;
     opacity: 1;
     box-sizing: border-box;
     border: 1px solid #f7cd4e;
     overflow: hidden;
-    padding-bottom: 22px;
 
-    &::before {
-      position: absolute;
-      right: -36px;
-      bottom: -14px;
-      display: block;
-      width: 239px;
-      height: 106px;
-      background: url('@/assets/images/home_account_size_bac.png') center/cover no-repeat;
-      content: '';
-    }
-
-    .con-title {
+    .tab-list {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 213.71px;
-      height: 36.02px;
-      margin: 0 auto;
-      padding: 0 10px;
-      background: url('@/assets/images/home_account_size_bac2.png') center/cover no-repeat;
+      gap: 8px;
+      padding: 20px 0;
+      margin-bottom: 0;
+      margin-top: 20px;
+
+      .tab-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 104px;
+        height: 38px;
+        padding: 0 10px;
+        background: rgb(0 0 0 / 20%);
+        font-size: 12px;
+        text-align: center;
+        border-radius: 24px;
+        opacity: 1;
+        border: 1px solid rgb(255 255 255 / 40%);
+        line-height: 14px;
+        letter-spacing: 0;
+        cursor: pointer;
+
+        &.active {
+          color: #f15b43;
+          border-color: #f15b43;
+        }
+      }
+    }
+
+    .con-title {
+      font-family: $font-family-sf-bold;
       font-size: 14px;
-      font-weight: 900;
+      font-weight: 700;
       text-align: center;
-      margin-top: -1px;
       line-height: 1.2;
-      margin-bottom: 16.66px;
+      margin-bottom: 16px;
     }
 
     .con-desc {
@@ -357,16 +345,18 @@ const handleChallenge = async () => {
     }
   }
 
-  .challenge-btn {
+  .home-challenge-btn {
     position: fixed;
     right: 20px;
-    bottom: 20px;
+    bottom: calc(env(safe-area-inset-bottom) + 60px);
     left: 20px;
     z-index: 999;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 50px;
+    max-width: 500px;
+    margin: 0 auto;
     background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
     color: #76380b;
     font-family: system-ui;

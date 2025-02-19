@@ -59,6 +59,7 @@
       <coupons-item v-show="currentTab === 'coupons'" />
     </sub-page-layout>
   </div>
+  <tab-bar />
 </template>
 
 <script setup>
@@ -71,6 +72,7 @@ import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import { TEXTS } from '@/constants/texts'
 import CouponsItem from './CouponsItem.vue'
+import TabBar from '@/components/common/TabBar.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -166,10 +168,12 @@ const handleClickPromotion = (promotion, index) => {
 .promotions {
   height: 100%;
   background: $bg-dark-1;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
+
   .tab-container {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     gap: 40px;
     margin-bottom: 24px;
 

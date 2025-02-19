@@ -11,28 +11,28 @@
         <template #icon="props">
           <img :src="getTabIcon('home', active === 0)" />
         </template>
-        <span>Home</span>
+        <span class="tab-text">Home</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/account')">
         <template #icon="props">
           <img :src="getTabIcon('account', active === 1)" />
         </template>
-        <span>Account</span>
+        <span class="tab-text">Account</span>
       </van-tabbar-item>
 
-      <van-tabbar-item @click="handleTabClick('/faq')">
+      <van-tabbar-item @click="handleTabClick('/home/chat')">
         <template #icon="props">
-          <img :src="getTabIcon('faq', active === 2)" />
+          <img :src="getTabIcon('chat', active === 2)" />
         </template>
-        <span>FAQ</span>
+        <span class="tab-text">Chat</span>
       </van-tabbar-item>
 
-      <van-tabbar-item @click="handleTabClick('/me/main')">
+      <van-tabbar-item @click="handleTabClick('/home/promotions')">
         <template #icon="props">
-          <img :src="getTabIcon('me', active === 3)" />
+          <img :src="getTabIcon('promotions', active === 3)" />
         </template>
-        <span>Me</span>
+        <span class="tab-text">Promotions</span>
       </van-tabbar-item>
     </van-tabbar>
   </div>
@@ -41,14 +41,16 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import homeIcon from '@/assets/images/nav_icon_home@2x.png'
-import homeActiveIcon from '@/assets/images/nav_icon_home_pre@2x.png'
-import accountIcon from '@/assets/images/nav_icon_Account@2x.png'
-import accountActiveIcon from '@/assets/images/nav_icon_Account_pre@2x.png'
-import faqIcon from '@/assets/images/nav_icon_FAQ@2x.png'
-import faqActiveIcon from '@/assets/images/nav_icon_FAQ_pre@2x.png'
-import meIcon from '@/assets/images/nav_icon_Me@2x.png'
-import meActiveIcon from '@/assets/images/nav_icon_Me_pre@2x.png'
+
+// 导入新的图标
+import homeIcon from '@/assets/images/tabbar/home@2x.png'
+import homeActiveIcon from '@/assets/images/tabbar/home_active@2x.png'
+import accountIcon from '@/assets/images/tabbar/account@2x.png'
+import accountActiveIcon from '@/assets/images/tabbar/account_active@2x.png'
+import chatIcon from '@/assets/images/tabbar/chat@2x.png'
+import chatActiveIcon from '@/assets/images/tabbar/chat_active@2x.png'
+import promotionsIcon from '@/assets/images/tabbar/promotions@2x.png'
+import promotionsActiveIcon from '@/assets/images/tabbar/promotions_active@2x.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -58,10 +60,10 @@ const active = ref(0)
 watch(
   () => route.path,
   path => {
-    if (path.startsWith('/home')) active.value = 0
+    if (path.startsWith('/home/main')) active.value = 0
     else if (path.startsWith('/account')) active.value = 1
-    else if (path.startsWith('/faq')) active.value = 2
-    else if (path.startsWith('/me')) active.value = 3
+    else if (path.startsWith('/home/chat')) active.value = 2
+    else if (path.startsWith('/home/promotions')) active.value = 3
     else active.value = 0
   },
   { immediate: true }
@@ -82,13 +84,13 @@ const tabIcons = {
     active: accountActiveIcon,
     default: accountIcon
   },
-  faq: {
-    active: faqActiveIcon,
-    default: faqIcon
+  chat: {
+    active: chatActiveIcon,
+    default: chatIcon
   },
-  me: {
-    active: meActiveIcon,
-    default: meIcon
+  promotions: {
+    active: promotionsActiveIcon,
+    default: promotionsIcon
   }
 }
 
@@ -106,24 +108,32 @@ const getTabIcon = (type, isActive) => {
   left: 0;
   z-index: 100;
   height: $tabbar-height;
-}
+  background: #000;
+  border-top: none;
 
-:deep(.van-tabbar-item) {
-  height: $tabbar-height;
-  background: $bg-dark-5;
-  color: #eee;
-  font-size: 9px;
-  padding-bottom: 0;
+  :deep(.van-tabbar-item) {
+    height: $tabbar-height;
+    background: transparent;
+    color: #fff;
+    font-size: 10px;
+    padding-bottom: 0;
 
-  img {
-    width: 24px;
-    height: 24px;
-    margin-bottom: 4px;
+    img {
+      width: 18px;
+      height: 18px;
+      margin-bottom: 4px;
+    }
   }
-}
 
-:deep(.van-tabbar-item--active) {
-  background: $bg-dark-5;
-  color: $primary-color;
+  :deep(.van-tabbar-item--active) {
+    background: transparent;
+    color: $primary-color;
+  }
+
+  .tab-text {
+    font-family: $font-family-sf-medium;
+    font-size: 12px;
+    font-weight: 500;
+  }
 }
 </style>

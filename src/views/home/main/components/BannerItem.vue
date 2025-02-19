@@ -109,7 +109,7 @@ const handleBannerClick = banner => {
   .banner-content {
     position: relative;
     z-index: 2;
-    padding: 0 16px;
+    padding: 0 13px;
     margin-top: 20px;
 
     .title {
@@ -157,25 +157,27 @@ const handleBannerClick = banner => {
 
       .card-header {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
         padding-bottom: 16px;
+        gap: 30px;
 
         .company-info {
           position: relative;
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 4px;
+          margin-left: -8px;
 
           &::after {
             content: '';
             position: absolute;
-            top: 20px;
-            right: -25px;
-            width: 20px;
-            height: 1px;
+            top: 15px;
+            right: -10px;
+            width: 1px;
+            height: 20px;
             background: #fff;
-            transform: rotate(90deg);
+            opacity: 0.5;
           }
 
           .logo {
@@ -228,10 +230,22 @@ const handleBannerClick = banner => {
             }
 
             .platform {
+              position: relative;
               color: #fff;
               font-family: $font-family-sf-medium;
               font-size: 10px;
               font-weight: 600;
+              padding-left: 14px;
+
+              &::before {
+                content: '';
+                position: absolute;
+                top: 2px;
+                left: 0;
+                width: 10px;
+                height: 10px;
+                background: url('@/assets/images/trustpilot-star@2x.png') center/contain no-repeat;
+              }
             }
           }
         }
@@ -284,10 +298,16 @@ const handleBannerClick = banner => {
           align-items: center;
           width: 81px;
           height: 56px;
-          padding: 4px;
+          padding: 4px 0;
           background: #00262c;
           font-family: $font-family-sf;
           text-align: center;
+
+          &:nth-child(3) {
+            .value {
+              margin-top: -10px;
+            }
+          }
 
           .value {
             color: #fff;
@@ -295,14 +315,13 @@ const handleBannerClick = banner => {
             font-size: 13px;
             font-weight: 800;
             line-height: 12px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
 
             .prefix {
               display: block;
               font-size: 10px;
               font-weight: normal;
               opacity: 0.8;
-              margin-bottom: 2px;
             }
           }
 

@@ -7,6 +7,7 @@
     <!-- 账户介绍组件 -->
     <account-intro />
   </div>
+  <tab-bar />
 </template>
 
 <script setup name="AccountMain">
@@ -26,5 +27,6 @@ const { keepScrollWrapper } = useKeepScroll()
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
 }
 </style>

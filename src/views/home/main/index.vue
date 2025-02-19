@@ -33,6 +33,7 @@
     <tab-bar /> -->
     <ad-dialog />
   </div>
+  <tab-bar />
 </template>
 
 <script setup name="HomeMain">
@@ -40,14 +41,14 @@ import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import MessageBar from '@/components/common/MessageBar.vue'
 // import AdDialog from '@/components/common/AdDialog.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
-import BannerItem from './components/BannerItem_old.vue'
+import BannerItem from './components/BannerItem.vue'
 import AccountSize from './components/AccountSize.vue'
 // import ChallengeHeader from './components/ChallengeHeader.vue'
 // import ChallengeStats from './components/ChallengeStats.vue'
 // import QuickActions from './components/QuickActions.vue'
 // import CouponList from './components/CouponList.vue'
 // import VebsonPropChallenge from './components/vebson-prop-challenge/index.vue'
-// import TabBar from '@/components/common/TabBar.vue'
+import TabBar from '@/components/common/TabBar.vue'
 // import NoticeBar from '@/components/common/NoticeBar.vue'
 // import TouchButton from '@/components/common/TouchButton.vue'
 // import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
@@ -181,6 +182,7 @@ onBeforeUnmount(() => {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
+    padding-bottom: calc(env(safe-area-inset-bottom));
 
     &::-webkit-scrollbar {
       display: none;

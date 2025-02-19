@@ -20,7 +20,7 @@ export const useHomeNewStore = defineStore('homeNew', () => {
       homeData.value = data
       return homeData.value
     } catch (err) {
-      console.error('Error fetching home new data:', err)
+      console.error('Error fetching home data:', err)
       error.value = err
       throw err
     } finally {
@@ -37,7 +37,7 @@ export const useHomeNewStore = defineStore('homeNew', () => {
       homeData.value = data
       return homeData.value
     } catch (err) {
-      console.error('Error refreshing home new data:', err)
+      console.error('Error refreshing home data:', err)
       error.value = err
       throw err
     } finally {

@@ -71,35 +71,38 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .message-bar {
-  width: 184px;
-  opacity: 1;
-  background: linear-gradient(180deg, #ffffff 0%, #ffe6d7 100%);
-  box-sizing: border-box;
-  border: 1px solid #ffb882;
   position: fixed;
+  top: 58px;
   right: 0;
-  top: 97px;
   z-index: 99;
-  border-top-left-radius: 44px;
-  border-bottom-left-radius: 44px;
   display: flex;
   align-items: center;
+  width: 184px;
+  padding: 4px 0;
+  background: linear-gradient(180deg, #fff 0%, #ffe6d7 100%);
   color: $text-black-2;
-  line-height: 14px;
   font-size: 12px;
   font-weight: bold;
+  opacity: 1;
+  box-sizing: border-box;
+  border: 1px solid #ffb882;
+  border-top-left-radius: 44px;
+  border-bottom-left-radius: 44px;
+  line-height: 14px;
   letter-spacing: 0;
-  padding: 4px 0;
   animation: fade-in-right 0.3s ease-in-out;
+
   // 动画效果，出现的时候从右侧滑入，消失的时候从左侧滑出
   @keyframes fade-in-right {
     0% {
       transform: translateX(100%);
     }
+
     100% {
       transform: translateX(0);
     }
   }
+
   .img-container {
     position: relative;
     margin-right: 10px;
@@ -107,22 +110,25 @@ onBeforeUnmount(() => {
     width: 21px;
     min-width: 21px;
     height: 36px;
+
     .img {
+      position: absolute;
+      bottom: 0;
+      left: 0;
       width: 21px;
       height: 22px;
-      position: absolute;
-      left: 0;
-      bottom: 0;
     }
+
     .img1 {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      z-index: 1;
       width: 19px;
       height: 19px;
-      position: absolute;
-      left: 1px;
-      top: 1px;
-      z-index: 1;
     }
   }
+
   .yellow-text {
     color: $primary-color;
   }

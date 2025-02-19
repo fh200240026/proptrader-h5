@@ -68,11 +68,16 @@ const menuList = [
     href: ROUTES.HOME
   },
   {
-    icon: iconAccount,
-    text: TEXTS.MENU.ACCOUNT,
-    href: ROUTES.ACCOUNT_MAIN,
-    bigIcon: true
+    icon: iconBills,
+    text: TEXTS.MENU.BILLING,
+    href: ROUTES.MY_BILLING
   },
+  // {
+  //   icon: iconAccount,
+  //   text: TEXTS.MENU.ACCOUNT,
+  //   href: ROUTES.ACCOUNT_MAIN,
+  //   bigIcon: true
+  // },
   {
     icon: iconPersonal,
     text: TEXTS.MENU.PERSONAL,
@@ -94,16 +99,11 @@ const menuList = [
     text: TEXTS.MENU.FAQ,
     href: ROUTES.FAQ_MAIN
   },
-  {
-    icon: iconBills,
-    text: TEXTS.MENU.BILLING,
-    href: ROUTES.MY_BILLING
-  },
-  {
-    icon: iconPromotions,
-    text: TEXTS.MENU.PROMOTIONS,
-    href: ROUTES.PROMOTIONS
-  },
+  // {
+  //   icon: iconPromotions,
+  //   text: TEXTS.MENU.PROMOTIONS,
+  //   href: ROUTES.PROMOTIONS
+  // },
   {
     icon: iconLogout,
     text: TEXTS.MENU.LOGOUT,
@@ -199,6 +199,7 @@ watch(route, () => {
         .icon {
           width: 16px;
           margin-right: 19px;
+
           &.big {
             width: 18px;
           }

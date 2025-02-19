@@ -321,7 +321,8 @@ export const TEXTS = {
     FILTER: {
       ALL: 'ALL',
       FAILED: 'Failed',
-      ONGOING: 'Ongoing'
+      ONGOING: 'Ongoing',
+      UNCHALLENGED: 'Unchallenged'
     },
     CREDENTIALS_DIALOG: {
       TITLE: 'Login Credentials',

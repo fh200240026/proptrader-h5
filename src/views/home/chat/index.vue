@@ -6,12 +6,14 @@
       </div>
     </sub-page-layout>
   </div>
+  <tab-bar />
 </template>
 
 <script setup>
 import { TEXTS } from '@constants/texts'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { CHAT_LINK } from '@config'
+import TabBar from '@/components/common/TabBar.vue'
 </script>
 
 <style lang="scss" scoped>
@@ -20,6 +22,7 @@ import { CHAT_LINK } from '@config'
   height: 100%;
   background-color: $bg-dark-1;
   color: $text-white-0;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
 
   .content {
     height: 100%;
