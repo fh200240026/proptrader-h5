@@ -466,6 +466,14 @@ export const POPUP_LINK_TYPES = {
   EXTERNAL: 1 // 外部链接
 }
 
+// 即时弹窗事件名称常量
+export const POPUP_EVENTS = {
+  FREE_TRIAL_CONGRATULATION: 'showFreeTrialCoupon',
+  PAY_SUCCESS_CONGRATULATION: 'showPaySuccessCoupon',
+  ACCOUNT_DISCOUNT: 'showAccountDiscount',
+  ACCOUNT_BUY_ONE_GET_ONE: 'showAccountBuyOneGetOne'
+}
+
 // 广告弹窗存储key枚举
 export const AD_DIALOG_STORAGE_KEYS = {
   LAST_INDEX: 'AD_DIALOG_LAST_INDEX',

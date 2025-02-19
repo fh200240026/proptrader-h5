@@ -87,10 +87,12 @@ import { useRouter, useRoute } from 'vue-router'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { useAccountListStore } from '@/stores/account-list'
 import { storeToRefs } from 'pinia'
-import { ACCOUNT_TASK_STATE } from '@/constants/enums'
+import { ACCOUNT_TASK_STATE, POPUP_EVENTS } from '@/constants/enums'
 import { TEXTS } from '@/constants/texts'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
 import { ROUTES } from '@/constants/routes'
+import { triggerPopup } from '@/utils/popup-event'
+import { updatePopupApi } from '@/server/api/update-popup'
 
 const accountListStore = useAccountListStore()
 const { accountListData, loading: accountListLoading } = storeToRefs(accountListStore)
@@ -179,9 +181,27 @@ const noAccountListData = computed(() => {
 })
 
 onMounted(async () => {
-  console.log('onMounted: ', '######account-list')
   try {
-    await accountListStore.fetchAccountList()
+    const result = await accountListStore.fetchAccountList()
+    // 处理需要弹窗的账户
+    const popupAccounts = result.list.filter(account => account.isNeedPopup > 0)
+    if (popupAccounts.length > 0) {
+      // 按顺序触发弹窗并更新状态
+      for (const account of popupAccounts) {
+        try {
+          // 先触发对应的弹窗
+          if (account.isNeedPopup === 1) {
+            triggerPopup(POPUP_EVENTS.ACCOUNT_DISCOUNT)
+          } else if (account.isNeedPopup === 2) {
+            triggerPopup(POPUP_EVENTS.ACCOUNT_BUY_ONE_GET_ONE)
+          }
+          // 再更新弹窗状态
+          await updatePopupApi({ login: account.login })
+        } catch (error) {
+          console.error('Failed to update popup status:', error)
+        }
+      }
+    }
   } catch (error) {
     console.error('Failed to fetch account list:', error)
   }

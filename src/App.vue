@@ -4,6 +4,7 @@
       <component :is="Component" />
     </keep-alive>
   </router-view>
+  <instant-popup-dialog />
 </template>
 
 <script setup name="App">
@@ -13,6 +14,7 @@ import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useGuideStore } from '@/stores/guide'
+import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 
 // 使用移动端缩放预防
 usePreventZoom()

@@ -106,7 +106,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onActivated, reactive } from 'vue'
+import { ref, computed, onMounted, onActivated, reactive, onBeforeUnmount } from 'vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
@@ -120,11 +120,17 @@ import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
-import { COUPON_STATE } from '@/constants/enums'
+import { COUPON_STATE, POPUP_EVENTS } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
+import {
+  triggerPopup,
+  addPopupListener,
+  removePopupListener,
+  POPUP_CLOSED_EVENT
+} from '@/utils/popup-event'
 
 const router = useRouter()
 const route = useRoute()
@@ -273,6 +279,9 @@ onMounted(async () => {
       type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE]
     })
   )
+
+  // 添加弹窗关闭事件监听
+  addPopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
 onActivated(async () => {
@@ -280,6 +289,11 @@ onActivated(async () => {
   if (!accountData.value.id) {
     await initializeData()
   }
+})
+
+onBeforeUnmount(() => {
+  // 移除弹窗关闭事件监听
+  removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
 // 根据来源获取账户数据
@@ -370,7 +384,13 @@ const handlePay = async () => {
           type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
         })
       )
-      router.push({ name: ROUTES.ACCOUNT })
+
+      // 检查是否需要显示弹窗
+      if (result.isNeedPopup === 1) {
+        triggerPopup(POPUP_EVENTS.PAY_SUCCESS_CONGRATULATION)
+      } else {
+        router.push({ name: ROUTES.ACCOUNT })
+      }
     } else if (result.payLink) {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
@@ -458,6 +478,11 @@ const discountedPrice = computed(() => {
 const payButtonText = computed(() => {
   return `${TEXTS.PAY_ORDER.BUTTON.PAY} ($${discountedPrice.value})`
 })
+
+const handleInstantPopupClosed = () => {
+  // 弹窗关闭后的处理逻辑
+  router.push({ name: ROUTES.ACCOUNT })
+}
 </script>
 
 <style lang="scss" scoped>

@@ -3,7 +3,7 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/ad-dialog_2.png"
+        src="@/assets/images/ad-dialog/ad-dialog_5@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />

@@ -3,20 +3,25 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/ad-dialog_3.png"
+        src="@/assets/images/ad-dialog/ad-dialog_4@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="greeting">Hey there!</div>
-        <div class="message">
+        <div class="title">Hey there!</div>
+        <div class="subtitle">
           Don't be discouraged!<br />
           We are giving you a <span class="highlight">20% off discount</span><br />
-          coupon to have another try
+          <span class="highlight">coupon</span> to have another try
         </div>
-        <div class="coupon-wrapper">
-          <div class="discount">20% off</div>
-          <div class="validity">
+
+        <div class="coupon">
+          <div class="coupon-value">
+            <span class="coupon-value-number">20 </span>
+            <span class="coupon-value-percent">%</span>
+            <span class="coupon-value-off">off</span>
+          </div>
+          <div class="coupon-tip">
             *This validity period is 7 days. Only<br />applicable to products $500 and above.
           </div>
         </div>
@@ -56,8 +61,8 @@ const handleClose = () => {
 <style lang="scss" scoped>
 .promotion-dialog {
   position: relative;
-  width: 280px;
-  height: 280px;
+  width: 296px;
+  height: 336px;
   margin: 0 auto;
   border-radius: 12px;
   overflow: visible;
@@ -68,7 +73,6 @@ const handleClose = () => {
     height: 100%;
     border-radius: 12px;
     overflow: hidden;
-    background: #fff;
   }
 
   .bg-img {
@@ -95,32 +99,109 @@ const handleClose = () => {
     text-align: center;
   }
 
-  .greeting {
+  .title {
+    position: absolute;
+    top: 25px;
+    left: 30px;
     color: #333;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    font-family: $font-family-sf-medium;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    line-height: 20px;
+    letter-spacing: 0;
   }
 
-  .message {
+  .subtitle {
+    position: absolute;
+    top: 55px;
+    left: 30px;
     color: #333;
+    font-family: $font-family-sf-medium;
     font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: left;
+    line-height: 18px;
+    letter-spacing: -0.5px;
 
     .highlight {
-      color: #f15b44;
-      font-weight: 500;
+      color: #007c8c;
+      font-family: $font-family-sf-bold;
+      font-weight: 700;
+    }
+
+    .amount {
+      color: #007c8c;
+      font-family: $font-family-sf-bold;
+      font-weight: 700;
     }
   }
 
-  .coupon-wrapper {
-    position: relative;
-    width: 200px;
-    padding: 12px;
-    background: #f8f8f8;
+  .coupon {
+    position: absolute;
+    top: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 94px;
+    margin: 0 50px;
+    padding: 10px 30px;
+    background: #eefdff;
+    border: 1px solid #cadedb;
     border-radius: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+  }
+
+  .coupon-value {
+    display: flex;
+    justify-content: center;
+
+    // align-items: flex-end;
+    color: #006b78;
+    text-align: center;
+    letter-spacing: 0;
+    padding-bottom: 15px;
+    margin-top: -10px;
+    border-bottom: 1px dashed rgba(#007a4a, 0.2);
+
+    .coupon-value-number {
+      margin: -5px 10px 0;
+      font-family: $font-family-sf-black;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 16px;
+    }
+
+    .coupon-value-percent {
+      font-family: $font-family-sf-heavy;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 16px;
+      margin-left: -8px;
+    }
+
+    .coupon-value-off {
+      font-family: $font-family-sf-heavy;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 16px;
+      margin-left: 10px;
+    }
+  }
+
+  .coupon-tip {
+    position: absolute;
+    top: 65px;
+    width: 100%;
+    color: #006b78;
+    font-family: $font-family-sf;
+    font-size: 10px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.7;
+    line-height: 11px;
+    letter-spacing: 0;
+    font-variation-settings: 'opsz' auto;
   }
 
   .discount {
@@ -137,13 +218,17 @@ const handleClose = () => {
   }
 
   .start-btn {
-    width: 200px;
+    position: absolute;
+    top: 270px;
+    width: 180px;
     height: 44px;
-    line-height: 44px;
     background: #f15b44;
     color: #fff;
-    font-size: 16px;
+    font-family: $font-family-sf-bold;
+    font-size: 18px;
     font-weight: 500;
+    text-align: center;
+    line-height: 44px;
     border-radius: 22px;
     cursor: pointer;
 

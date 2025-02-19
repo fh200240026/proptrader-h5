@@ -156,6 +156,13 @@ import InfoDialog from '@/components/common/InfoDialog.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
+import {
+  triggerPopup,
+  addPopupListener,
+  removePopupListener,
+  POPUP_CLOSED_EVENT
+} from '@/utils/popup-event'
+import { POPUP_EVENTS } from '@/constants/enums'
 
 const accountPriceStore = useAccountPriceStore()
 const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
@@ -216,17 +223,9 @@ const selectAccountType = async type => {
   }
 }
 
-const onConfirm = async () => {
-  if (createFreeTrialLoading.value) return
-
+const createFreeTrialAccount = async () => {
   try {
     createFreeTrialLoading.value = true
-
-    // 参数验证
-    if (!formData.balance) {
-      showToast('Please select account balance')
-      return
-    }
 
     // 准备参数
     const params = {
@@ -236,15 +235,28 @@ const onConfirm = async () => {
 
     // 调用创建免费试用账户接口
     await createFreeTrialAccountStore.createFreeTrialAccount(params)
-
-    // 成功后跳转到账户页面
-    router.push({ name: ROUTES.ACCOUNT })
+    // 触发优惠券弹窗事件
+    triggerPopup(POPUP_EVENTS.FREE_TRIAL_CONGRATULATION)
+    // 成功后跳转到账户页面,改为handleInstantPopupClosed触发
+    // router.push({ name: ROUTES.ACCOUNT })
     window.fbq && window.fbq('track', 'StartTrial')
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.ACCOUNT.CREATE_FAILED)
   } finally {
     createFreeTrialLoading.value = false
   }
+}
+
+const onConfirm = async () => {
+  if (createFreeTrialLoading.value) return
+
+  // 参数验证
+  if (!formData.balance) {
+    showToast('Please select account balance')
+    return
+  }
+
+  createFreeTrialAccount()
 }
 
 // 定义不同类型内容的弹窗配置
@@ -318,12 +330,18 @@ onMounted(() => {
       console.error('PDF加载错误:', msg)
     })
   })
+
+  // 添加弹窗关闭事件监听
+  addPopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
 onBeforeUnmount(() => {
   if (pdfh5Instance) {
     pdfh5Instance.destroy()
   }
+
+  // 移除弹窗关闭事件监听
+  removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
 const handleBalanceChange = value => {
@@ -332,6 +350,11 @@ const handleBalanceChange = value => {
 
 const handleAccountTypeChange = value => {
   formData.accountType = value
+}
+
+const handleInstantPopupClosed = () => {
+  // 弹窗关闭后继续创建免费试用账户的流程
+  router.push({ name: ROUTES.ACCOUNT })
 }
 </script>
 
