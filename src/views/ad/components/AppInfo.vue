@@ -291,6 +291,8 @@ const handleInstall = async () => {
       // PWA 安装逻辑
       installPwa.value?.handleInstallPWA()
     } else {
+      // 监听app下载
+      window.fbq && window.fbq('track', 'Install')
       // 普通下载逻辑
       if (downloadLink.value) {
         asyncWindowOpen(downloadLink.value, false)
