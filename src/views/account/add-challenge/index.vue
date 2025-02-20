@@ -1,7 +1,11 @@
 <!-- Add Challenge Page -->
 <template>
   <div class="add-challenge">
-    <sub-page-layout :title="TEXTS.ADD_CHALLENGE.TITLE" nav-bar-bg-color="#021a1e">
+    <sub-page-layout
+      :title="TEXTS.ADD_CHALLENGE.TITLE"
+      nav-bar-bg-color="#021a1e"
+      :callback="handleBack"
+    >
       <div class="content-container">
         <div class="content">
           <!-- Trading Account Currency -->
@@ -13,7 +17,7 @@
                 }}</span>
                 <img
                   class="icon-detail"
-                  src="@/assets/images/icon_xiangqing@2x.png"
+                  src="@/assets/images/question-mark@2x.png"
                   @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
                 />
               </div>
@@ -37,8 +41,8 @@
             >
               <div
                 class="size-option"
-                :class="{ active: formData.accountSize === 'two-phase' }"
-                data-option="two-phase"
+                :class="{ active: formData.accountSize === 'phase2' }"
+                data-option="phase2"
               >
                 {{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE }}
               </div>
@@ -62,7 +66,9 @@
                 :class="{ active: formData.accountType === 'basic' }"
                 data-option="basic"
               >
-                <div class="option-value">{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME }}</div>
+                <div class="option-value">
+                  <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME }}</span>
+                </div>
                 <div class="option-detail">
                   {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL }}
                 </div>
@@ -72,25 +78,28 @@
                 :class="{ active: formData.accountType === 'pro' }"
                 data-option="pro"
               >
-                <div class="option-value">{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME }}</div>
+                <div class="option-value">
+                  <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME }}</span>
+                  <img
+                    class="icon-question"
+                    src="@/assets/images/question-mark@2x.png"
+                    @click.stop="showProAccountInfo"
+                  />
+                </div>
                 <div class="option-detail">{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL }}</div>
               </div>
-            </div>
-            <div v-if="formData.accountType === 'pro'" class="info-text">
-              <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
-              {{ TEXTS.ADD_CHALLENGE.PRO_INFO }}
             </div>
           </div>
 
           <!-- Account Balance -->
           <div class="section">
-            <div class="section-title">
+            <div class="section-title section-title-balance">
               {{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}
-              <img
+              <!-- <img
                 class="icon-detail"
                 src="@/assets/images/icon_xiangqing@2x.png"
                 @click="showInfoDialog(TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE_INFO)"
-              />
+              /> -->
             </div>
             <div
               class="balance-options-wrapper"
@@ -103,17 +112,41 @@
             >
               <div class="balance-grid">
                 <template v-for="(amount, index) in balanceAmounts" :key="amount">
-                  <div
-                    class="balance-card"
-                    :class="{ active: formData.balance === amount }"
-                    :data-option="amount"
-                  >
-                    <div class="balance-value">
-                      {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
+                  <div class="balance-option-container">
+                    <!-- 标记显示 -->
+                    <div class="balance-tags" v-if="getBalanceOption(amount)">
+                      <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
+                        <div
+                          class="tag buy-one-get-one"
+                          @mousedown.stop.prevent="showBuyOneGetOneInfo(amount)"
+                          @touchstart.stop.prevent="showBuyOneGetOneInfo(amount)"
+                        >
+                          Buy 1 Get 1 Free
+                        </div>
+                      </template>
+                      <template v-else-if="getBalanceOption(amount).isAvailableCoupon">
+                        <div class="tag available-coupon">Available coupon</div>
+                      </template>
+                      <template v-else-if="getBalanceOption(amount).promotions">
+                        <div
+                          class="tag promotion"
+                          style="pointer-events: auto"
+                          @mousedown.stop.prevent="showPromotionInfo(amount)"
+                          @touchstart.stop.prevent="showPromotionInfo(amount)"
+                        >
+                          {{ getBalanceOption(amount).promotions }}
+                        </div>
+                      </template>
                     </div>
-                    <!-- <div class="balance-promotion" v-if="getOptionPromotions(amount)">
-                      {{ getOptionPromotions(amount) }}
-                    </div> -->
+                    <div
+                      class="balance-card"
+                      :class="{ active: formData.balance === amount }"
+                      :data-option="amount"
+                    >
+                      <div class="balance-value">
+                        {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
+                      </div>
+                    </div>
                   </div>
                   <!-- 每3个按钮后添加一个tip容器 -->
                   <div
@@ -130,7 +163,6 @@
                     "
                   >
                     <div class="tooltip-content">
-                      <!-- <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" /> -->
                       <span>
                         {{
                           TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
@@ -166,49 +198,84 @@
                 :class="{ active: formData.paymentMethod === option.value }"
                 :data-option="option.value"
               >
-                <!-- <div class="payment-icon">
-                  <div v-if="option.type === 1" class="usdt-icon"></div>
-                  <div v-else-if="option.type === 2" class="easypaisa-icon"></div>
-                  <div v-else class="wallet-icon"></div>
-                </div> -->
+                <img
+                  v-if="option.value === 1"
+                  class="payment-icon"
+                  src="@/assets/images/payment-method-usdt@2x.png"
+                />
+                <img
+                  v-if="option.value === 3"
+                  class="payment-icon"
+                  src="@/assets/images/payment-method-local-transfer@2x.png"
+                />
                 <div class="payment-info">
                   <div class="payment-name">{{ option.label }}</div>
                   <div v-if="option.type === 0" class="payment-balance">
-                    Balance: {{ option.balance }}
+                    (Balance: {{ option.balance }} USD)
                   </div>
                   <div v-if="option.type === 2" class="payment-limit">
-                    Limit {{ option.limits }} PKR
+                    (Limit: {{ option.limits }} PKR)
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Coupon -->
+          <div class="section">
+            <div class="section-title">
+              <span>Coupon</span>
+              <div
+                class="coupon-selector"
+                :class="{ 'no-coupons': !couponOptions.length }"
+                @click="handleCouponSelectorClick"
+              >
+                <template v-if="couponOptions.length">
+                  <img class="choose-icon" src="@/assets/images/choose-coupon@2x.png" />
+                  <span :class="{ highlight: selectedCoupons.length > 0 }">
+                    {{ getSelectedCouponText }}
+                  </span>
+                  <van-icon name="arrow-down" color="rgba(255, 255, 255, 1)" size="18" />
+                </template>
+                <span v-else class="no-coupon">No coupons available yet</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform -->
+          <div class="section platform-section">
+            <div class="left-part">
+              <span class="section-title">Platform</span>
+            </div>
+            <div class="right-part">
+              <img src="@/assets/images/platform-mt5@2x.png" class="platform-icon" alt="MT5" />
+              <span class="platform-text">MT5</span>
             </div>
           </div>
 
           <!-- Terms and Conditions -->
           <div class="terms-section">
+            <div class="terms-title">
+              <span class="dot">●</span>
+              <span class="text">Terms and Conditions</span>
+              <span class="dot">●</span>
+            </div>
             <div class="terms-content">
               <div class="terms-text">
                 <div id="pdfContainer" ref="pdfContainer" class="pdf-container"></div>
               </div>
-
-              <div class="price-section">
-                <div class="price-info">
-                  <span class="original-price" v-if="originalPrice !== currentPrice"
-                    >${{ originalPrice }}</span
-                  >
-                  <span class="current-price">${{ currentPrice }}</span>
-                </div>
-                <div class="promotion-text" v-if="currentPromotions">
-                  {{ currentPromotions }}
-                </div>
-              </div>
             </div>
           </div>
 
-          <div class="bottom-buttons">
+          <div class="bottom-buttons" v-touch>
             <div class="estimated-price">
-              <span class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</span>
-              <span class="price">${{ estimatedPrice }}</span>
+              <div class="price">
+                <span class="current-price">${{ estimatedPrice }}</span>
+                <span v-if="originalPrice !== currentPrice" class="original-price"
+                  >${{ originalPrice }}</span
+                >
+              </div>
+              <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
             </div>
             <van-button
               class="confirm-button"
@@ -230,6 +297,38 @@
       :type="dialogConfig.type"
       :height="dialogConfig.height"
     />
+
+    <!-- 优惠券选择弹窗 -->
+    <bottom-action-sheet
+      v-model="showCouponSheet"
+      :title="TEXTS.PAY_ORDER.SHEETS.COUPON.TITLE"
+      multiple
+    >
+      <div class="coupon-list">
+        <template v-if="couponOptions.length">
+          <coupon-card
+            v-for="option in couponOptions"
+            :key="option.value"
+            :coupon="option.coupon"
+            :is-active="selectedCoupons.some(c => c.id === option.coupon.id)"
+            :is-unselected="!selectedCoupons.some(c => c.id === option.coupon.id)"
+            :disabled="option.disabled"
+            :form-data="formData"
+            @click="handleCouponSelect(option)"
+          />
+        </template>
+        <div v-else class="empty-content">
+          {{ TEXTS.PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT }}
+        </div>
+      </div>
+    </bottom-action-sheet>
+
+    <!-- 添加 ContinueDialog -->
+    <continue-dialog
+      v-model="showContinueDialog"
+      @confirm="handleContinueConfirm"
+      @cancel="handleContinueCancel"
+    />
   </div>
 </template>
 
@@ -237,25 +336,36 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive, watch } from 'vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
-import { TEXTS } from '@/constants/texts'
+import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { showToast } from 'vant'
 import Pdfh5 from 'pdfh5'
 import 'pdfh5/css/pdfh5.css'
 import InfoDialog from '@/components/common/InfoDialog.vue'
+import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import CouponCard from '@/components/common/CouponCard.vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_NAMES } from '@/constants/enums'
-import { useCreateAccountStore } from '@/stores/create-account'
+import { POPUP_NAMES, COUPON_STATE } from '@/constants/enums'
+import { useMyCouponsStore } from '@/stores/get-my-coupons'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { storeToRefs } from 'pinia'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
-import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import {
+  triggerPopup,
+  addPopupListener,
+  removePopupListener,
+  POPUP_CLOSED_EVENT
+} from '@/utils/popup-event'
+import { updatePopupApi } from '@/server/api/update-popup'
+import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-account-and-confirm-pay'
+import ContinueDialog from '@/components/common/ContinueDialog.vue'
 
 const accountPriceStore = useAccountPriceStore()
+const myCouponsStore = useMyCouponsStore()
 const { loading: balanceAmountsLoading } = storeToRefs(accountPriceStore)
 
-const createAccountStore = useCreateAccountStore()
 const appsFlyerStore = useAppsFlyerStore()
 const { isApp, packageName } = storeToRefs(appsFlyerStore)
 
@@ -341,48 +451,16 @@ const initializePaymentMethod = () => {
   }
 }
 
-// 初始化账户价格数据
-onMounted(async () => {
-  try {
-    balanceAmountsLoading.value = true
-    await accountPriceStore.fetchAccountPriceData()
-    // 设置默认选中的余额
-    setDefaultBalance()
-    // 获取支付方式列表
-    await fetchPaymentMethods()
-    // 初始化支付方式
-    initializePaymentMethod()
-
-    // 访问购买页埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PV_BUY_PAGE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_BUY_PAGE]
-      })
-    )
-
-    // 第一步：进入到【Challenge】页面埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER]
-      })
-    )
-  } catch (error) {
-    showToast(error.message || 'Failed to fetch account price data')
-  } finally {
-    balanceAmountsLoading.value = false
-  }
-})
-
 // 表单数据
 const formData = reactive({
   currency: TEXTS.ADD_CHALLENGE.CURRENCY.USD,
   balance: '',
   accountType: 'basic',
-  accountSize: 'two-phase',
+  accountSize: 'phase2',
   referralCode: '',
-  paymentMethod: ''
+  paymentMethod: '',
+  couponsIds: [], // 添加优惠券ID数组
+  platform: 'MT5'
 })
 
 // 计算余额选项
@@ -422,6 +500,8 @@ const router = useRouter()
 
 const addChallengeLoading = ref(false)
 
+const createRealAccountAndConfirmPayStore = useCreateRealAccountAndConfirmPayStore()
+
 const onConfirm = async () => {
   if (addChallengeLoading.value) return
 
@@ -442,11 +522,23 @@ const onConfirm = async () => {
       return
     }
 
-    // 准备参数
+    // 如果支付金额为0，强制使用钱包支付方式
+    if (Number(currentPrice.value) === 0) {
+      formData.paymentMethod = 0
+    }
+
+    // 如果支付方式未选择，提示请选择支付方式
+    if (formData.paymentMethod !== 0 && !formData.paymentMethod) {
+      showToast('Please select payment method')
+      return
+    }
+
+    // 准备创建账户和支付的统一参数
     const params = {
       balance: formData.balance,
       leverage: formData.accountType === 'basic' ? 100 : 30,
-      paymentMethod: formData.paymentMethod
+      paymentMethods: formData.paymentMethod,
+      couponsIds: formData.couponsIds
     }
 
     // 如果有推荐码才添加到参数中
@@ -454,13 +546,67 @@ const onConfirm = async () => {
       params.referralCode = formData.referralCode
     }
 
-    // 调用创建账户接口
-    await createAccountStore.createRealAccount(params)
+    // 调用统一接口
+    const result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
 
-    // 成功后跳转到支付页面
-    router.push({ name: ROUTES.PAY_ORDER })
+    // 根据支付方式和返回结果处理不同的跳转逻辑
+    if (params.paymentMethods === 0) {
+      // 钱包支付方式
+      // 购买成功埋点
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
+        })
+      )
+
+      // 检查是否需要显示弹窗
+      if (result.isNeedPopup === 1) {
+        // 先触发弹窗
+        triggerPopup(POPUP_EVENTS.PAY_SUCCESS_CONGRATULATION)
+        // 更新弹窗状态
+        try {
+          await updatePopupApi({ login: result.login })
+        } catch (error) {
+          console.error('Failed to update popup status:', error)
+        }
+      } else {
+        router.push({ name: ROUTES.ACCOUNT })
+      }
+    } else if (result.payLink) {
+      if (result.linkType === 0) {
+        // 外部链接 - USDT或Easypaisa/Jazzcash
+        router.push({
+          name: ROUTES.ORIGIN_IFRAME,
+          query: {
+            title: TEXTS.ORIGIN_IFRAME.PAY,
+            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+            link: result.payLink ? encodeURIComponent(result.payLink) : ''
+          }
+        })
+        return
+      } else if (result.linkType === 1) {
+        // 内部链接 - Local Transfer
+        if (params.paymentMethods === 3) {
+          router.push({
+            name: ROUTES.LOCAL_TRANSFER,
+            query: { id: result.login, amount: currentPrice.value }
+          })
+        } else {
+          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: currentPrice.value })
+        }
+        return
+      }
+      router.push({ name: ROUTES.ACCOUNT })
+    } else {
+      throw new Error('Payment link not found')
+    }
   } catch (error) {
     showToast(error.message || TEXTS.ERRORS.ACCOUNT.CREATE_FAILED)
+    // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
+    if (formData.paymentMethod === 0 && error.code === '1003') {
+      router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
+    }
   } finally {
     addChallengeLoading.value = false
   }
@@ -469,6 +615,14 @@ const onConfirm = async () => {
 // 定义不同类型内容的弹窗配置
 const DIALOG_CONFIG = {
   [TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY]: {
+    type: 'long',
+    height: 200
+  },
+  'Buy 1 Get 1 Free': {
+    type: 'long',
+    height: 200
+  },
+  'Special Offer': {
     type: 'long',
     height: 200
   },
@@ -481,10 +635,20 @@ const DIALOG_CONFIG = {
 const dialogVisible = ref(false)
 const currentDialogInfo = ref(null)
 
-// 根据当前内容类型计算弹窗配置
 const dialogConfig = computed(() => {
   if (!currentDialogInfo.value?.title) return DIALOG_CONFIG.default
-  return DIALOG_CONFIG[currentDialogInfo.value.title] || DIALOG_CONFIG.default
+
+  // 根据标题获取对应配置
+  const config = DIALOG_CONFIG[currentDialogInfo.value.title]
+  if (config) {
+    return {
+      ...config,
+      // 如果是余额相关的弹窗,添加tag标记
+      tag: currentDialogInfo.value.balance ? `$${currentDialogInfo.value.balance}` : undefined
+    }
+  }
+
+  return DIALOG_CONFIG.default
 })
 
 const showInfoDialog = info => {
@@ -522,7 +686,9 @@ const estimatedPrice = computed(() => {
   return currentPrice.value
 })
 
-onMounted(() => {
+onMounted(async () => {
+  await initializeData()
+
   // 确保DOM已经渲染
   nextTick(() => {
     pdfh5Instance = new Pdfh5('#pdfContainer', {
@@ -537,16 +703,41 @@ onMounted(() => {
       console.error('PDF加载错误:', msg)
     })
   })
+
+  // 访问购买页埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.PV_BUY_PAGE,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_BUY_PAGE]
+    })
+  )
+
+  // 第一步：进入到【Challenge】页面埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER]
+    })
+  )
 })
 
 onBeforeUnmount(() => {
   if (pdfh5Instance) {
     pdfh5Instance.destroy()
   }
+  removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
+
+const handleInstantPopupClosed = () => {
+  // 弹窗关闭后的处理逻辑
+  router.push({ name: ROUTES.ACCOUNT })
+}
 
 const handleBalanceChange = value => {
   formData.balance = Number(value)
+  // 清空已选择的优惠券
+  selectedCoupons.value = []
+  formData.couponsIds = []
 }
 
 const handleAccountTypeChange = value => {
@@ -581,6 +772,178 @@ watch(
   },
   { deep: true }
 )
+
+// 优惠券相关
+const showCouponSheet = ref(false)
+const selectedCoupons = ref([])
+
+// 获取可用优惠券列表
+const fetchValidCoupons = async () => {
+  try {
+    const result = await myCouponsStore.fetchMyCoupons({
+      page: 1,
+      limit: 9999,
+      state: COUPON_STATE.VALID
+    })
+    console.log('fetchValidCoupons result:', result)
+    myCouponsStore.$patch({
+      myCoupons: result
+    })
+  } catch (error) {
+    console.error('获取优惠券列表失败:', error)
+  }
+}
+
+// 优惠券选项
+const couponOptions = computed(() => {
+  const coupons = myCouponsStore.myCoupons?.data || []
+  console.log('coupons:### ', coupons)
+
+  const filteredCoupons = coupons.filter(coupon => {
+    // 如果有applicableProduct字段，检查当前balance是否在适用范围内
+    if (coupon.applicableProduct) {
+      const applicableAmounts = coupon.applicableProduct.split(',').map(Number)
+      return applicableAmounts.includes(formData.balance)
+    }
+    // 否则使用原来的accountSize匹配逻辑
+    return coupon.accountSize === formData.balance
+  })
+
+  console.log('selectedCoupons: ', selectedCoupons)
+  // 检查是否有不可叠加的优惠券被选中
+  const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
+
+  const result = filteredCoupons.map(coupon => {
+    const isSelected = selectedCoupons.value.some(c => c.id === coupon.id)
+    const isDisabled = hasSelectedNonOverlay && !isSelected
+
+    return {
+      label: coupon.displayText,
+      value: coupon.id,
+      coupon,
+      disabled: isDisabled
+    }
+  })
+  return result
+})
+
+// 计算当前选中的优惠券显示文本
+const getSelectedCouponText = computed(() => {
+  if (selectedCoupons.value.length === 0) return 'Choose'
+  return `Selected Coupons (${selectedCoupons.value.length})`
+})
+
+const handleCouponSelect = option => {
+  console.log('option: ', option)
+  const index = selectedCoupons.value.findIndex(c => c.id === option.coupon.id)
+  console.log('index: ', index)
+
+  if (index === -1) {
+    // 如果要选择的券是不可叠加的，先清空已选择的券
+    if (option.coupon.overlayState === 0) {
+      selectedCoupons.value = [option.coupon]
+    } else {
+      // 如果已经选择了不可叠加的券，则不允许再选择其他券
+      const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
+      if (!hasSelectedNonOverlay) {
+        selectedCoupons.value.push(option.coupon)
+      }
+    }
+  } else {
+    // 移除选中的优惠券
+    selectedCoupons.value.splice(index, 1)
+  }
+
+  // 更新表单数据中的优惠券ID列表
+  formData.couponsIds = selectedCoupons.value.map(c => c.id)
+}
+
+// 在初始化函数中添加获取优惠券列表
+const initializeData = async () => {
+  try {
+    balanceAmountsLoading.value = true
+    await Promise.all([
+      accountPriceStore.refreshAccountPriceData(),
+      fetchPaymentMethods(),
+      fetchValidCoupons()
+    ])
+    setDefaultBalance()
+    initializePaymentMethod()
+  } catch (error) {
+    showToast(error.message || 'Failed to fetch account price data')
+  } finally {
+    balanceAmountsLoading.value = false
+  }
+}
+
+// 在 script setup 部分添加处理函数
+const handleCouponSelectorClick = () => {
+  if (couponOptions.value.length > 0) {
+    showCouponSheet.value = true
+  }
+}
+
+// 获取余额选项的标记
+const getBalanceOption = amount => {
+  const option = accountPriceStore.accountPriceData.options.find(opt => opt.value === amount)
+  return option
+}
+
+// 修改回调函数
+const showBuyOneGetOneInfo = amount => {
+  console.log('showBuyOneGetOneInfo called with amount:', amount)
+  dialogVisible.value = true
+  currentDialogInfo.value = {
+    title: 'Buy 1 Get 1 Free',
+    message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${amount / 10} prop trader challenge.`
+  }
+}
+
+const showPromotionInfo = amount => {
+  console.log('showPromotionInfo called with amount:', amount)
+  const option = getBalanceOption(amount)
+  dialogVisible.value = true
+  currentDialogInfo.value = {
+    title: getBalanceOption(amount).promotions,
+    message: `The ${amount} funded account is now available for just $ ${option.price}`
+  }
+}
+
+const showProAccountInfo = () => {
+  dialogVisible.value = true
+  currentDialogInfo.value = {
+    title: TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME,
+    message: TEXTS.ADD_CHALLENGE.PRO_INFO,
+    type: 'default'
+  }
+}
+
+const handlePlatformChange = platform => {
+  formData.platform = platform
+}
+
+// 添加状态
+const showContinueDialog = ref(false)
+
+// 添加处理函数
+const handleBack = next => {
+  showContinueDialog.value = true
+  // 保存 next 函数以便后续调用
+  backCallback.value = next
+}
+
+const backCallback = ref(null)
+
+const handleContinueConfirm = () => {
+  showContinueDialog.value = false
+}
+
+const handleContinueCancel = () => {
+  showContinueDialog.value = false
+  if (backCallback.value) {
+    backCallback.value()
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -613,8 +976,9 @@ watch(
         gap: 8px;
 
         .icon-detail {
-          width: 16px;
-          height: 16px;
+          width: 15px;
+          height: 17.5px;
+          margin-top: -3px;
           cursor: pointer;
         }
       }
@@ -625,11 +989,11 @@ watch(
         gap: 8px;
 
         .flag {
-          width: 24px;
-          height: 16px;
+          width: 20px;
+          height: 20px;
 
           &.us-flag {
-            background: url('@/assets/images/us-flag.png') no-repeat center/cover;
+            background: url('@/assets/images/flag-usd@2x.png') no-repeat center/cover;
           }
         }
 
@@ -643,7 +1007,7 @@ watch(
   }
 
   .account-size-section {
-    margin: 10px 0;
+    margin: -20px 0;
 
     .size-options {
       .size-option {
@@ -671,6 +1035,24 @@ watch(
       }
     }
   }
+
+  // 优惠券列表
+  .coupon-list {
+    padding: 0 20px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    .coupon-card {
+      margin: 10px 0;
+    }
+
+    .empty-content {
+      padding: 20px 16px;
+      color: $text-black-2;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
 }
 
 .content-container {
@@ -678,7 +1060,7 @@ watch(
   flex-direction: column;
 
   // margin: 10px 20px 25px;
-  padding: 25px 20px;
+  padding: 0 20px 25px;
   background: $bg-black-1-2;
 
   .content {
@@ -717,6 +1099,49 @@ watch(
           height: 20px;
           cursor: pointer;
         }
+
+        .coupon-selector {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          cursor: pointer;
+          transition: all var(--transition-duration) ease;
+
+          .choose-icon {
+            width: 32px;
+            height: 32px;
+          }
+
+          span {
+            color: $text-white-0;
+            font-family: $font-family-sf;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 22px;
+            transition: color var(--transition-duration) ease;
+
+            &.highlight {
+              color: $primary-color;
+            }
+
+            &.no-coupon {
+              color: rgb(255 255 255 / 40%);
+            }
+          }
+
+          .arrow-icon {
+            width: 12px;
+            height: 7px;
+          }
+
+          &:active {
+            opacity: var(--active-opacity);
+          }
+        }
+      }
+
+      .section-title-balance {
+        margin-bottom: 15px;
       }
     }
 
@@ -776,6 +1201,59 @@ watch(
         grid-template-columns: repeat(3, 1fr);
         gap: 12px;
 
+        .balance-option-container {
+          position: relative;
+          width: 105px;
+
+          .balance-tags {
+            position: absolute;
+            top: -12px;
+            right: 0;
+            left: 0;
+            z-index: 1;
+            display: flex;
+            pointer-events: auto;
+
+            .tag {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-width: 90px;
+              height: 16px;
+              padding: 0 8px;
+              color: #fff;
+              font-size: 10px;
+              text-align: left;
+              line-height: 14px;
+              white-space: nowrap;
+              cursor: pointer;
+
+              &.buy-one-get-one {
+                background: url('@/assets/images/buy1get1free-coupon-background@2x.png') no-repeat
+                  left/100% 100%;
+                pointer-events: auto;
+              }
+
+              &.available-coupon {
+                background: url('@/assets/images/available-coupon-background@2x.png') no-repeat
+                  left/100% 100%;
+                color: #010300;
+              }
+
+              &.promotion {
+                width: fit-content;
+                background: url('@/assets/images/buy1get1free-coupon-background@2x.png') no-repeat
+                  left/100% 100%;
+                pointer-events: auto;
+
+                &:active {
+                  opacity: 0.8;
+                }
+              }
+            }
+          }
+        }
+
         .balance-card {
           display: flex;
           flex-direction: column;
@@ -783,6 +1261,7 @@ watch(
           align-items: center;
           width: 105px;
           height: 40px;
+          margin-bottom: 8px;
           background: $bg-dark-4;
           border: none;
           border-radius: 6px;
@@ -824,7 +1303,7 @@ watch(
         .info-tooltip {
           position: relative;
           z-index: 1;
-          margin: 0 0 10px;
+          margin: -8px 0 10px;
           padding: 12px;
           background: #142c2f;
           grid-column: span 3; // 跨越3列
@@ -884,6 +1363,37 @@ watch(
       }
     }
 
+    .platform-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: -10px;
+      padding-top: 15px;
+      border-top: 0.5px solid rgb(255 255 255 / 40%);
+      border-radius: 0;
+
+      .right-part {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .platform-icon {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+
+      .platform-text {
+        color: #fff;
+        font-family: $font-family-sf;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+    }
+
     @keyframes fadeIn {
       from {
         opacity: 0;
@@ -916,18 +1426,36 @@ watch(
         transition: all var(--transition-duration) ease;
 
         .option-value {
-          color: $text-white-0;
-          font-family: $font-family-sf-medium;
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 20px;
-          transition: color var(--transition-duration) ease;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+
+          span {
+            color: $text-white-0;
+            font-family: $font-family-sf-medium;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: normal;
+            transition: color var(--transition-duration) ease;
+          }
+
+          .icon-question {
+            width: 13.5px;
+            height: 15px;
+            margin-left: 2px;
+            cursor: pointer;
+            transition: opacity var(--transition-duration) ease;
+
+            &:active {
+              opacity: var(--active-opacity);
+            }
+          }
         }
 
         .option-detail {
           color: $text-gray-2;
-          font-size: 12px;
-          line-height: 14px;
+          font-size: 10px;
+          line-height: normal;
           transition: color var(--transition-duration) ease;
         }
 
@@ -964,47 +1492,66 @@ watch(
     // 条款部分
     .terms-section {
       position: relative;
-      width: 315px;
-      height: 400px;
-      margin: 0 0 20px;
+      margin: -5px 0 20px;
       padding: 0 4px;
-
-      // background: rgb(255 252 252 / 8%);
-      background: $bg-dark-3;
-      border-radius: 30px;
       overflow: hidden;
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        border-radius: 30px;
+      .terms-title {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 0 5px;
+        color: #fdfdb4;
+        font-family: $font-family-sf-bold;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 22px;
+        letter-spacing: 0;
+
+        .dot {
+          margin: 10px;
+          font-size: 12px;
+          font-weight: 400;
+        }
+
+        // &::before,
+        // &::after {
+        //   content: '';
+        //   position: absolute;
+        //   top: 50%;
+        //   width: 4px;
+        //   height: 4px;
+        //   background-color: #fdfdb4;
+        //   border-radius: 50%;
+        //   transform: translateY(-50%);
+        // }
+
+        // &::before {
+        //   left: 30%;
+        // }
+
+        // &::after {
+        //   right: 30%;
+        // }
       }
 
       .terms-content {
         position: relative;
-        height: 100%;
-        padding: 10px 0 0;
+        width: 100%;
+        height: 426px;
+        border: 0.5px solid rgb(255 255 255 / 40%);
+        border-radius: 8px;
+        padding: 0 0 10px;
 
         .terms-text {
           height: 100%;
           overflow: hidden;
-          padding: 0 0 50px;
-          border-radius: 8px;
 
           .pdf-container {
             width: 100%;
             height: 100%;
-
-            // min-height: 300px;
           }
 
           :deep(.zoom-controls) {
@@ -1099,63 +1646,71 @@ watch(
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-top: auto;
+      width: 335px;
+      height: 50px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid $primary-color;
 
       .estimated-price {
-        position: relative;
-        z-index: 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 130px;
-        height: 44px;
-        background: $bg-dark-3;
-        border-radius: 22px;
-
-        &::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: url('@/assets/images/btn_bg@2x.png') 100% no-repeat;
-          background-size: 100% 100%;
-          border-radius: inherit;
-          pointer-events: none;
-        }
+        flex: 1;
 
         .label {
-          position: relative;
-          color: $text-gray-2;
-          font-size: 12px;
+          color: #fff;
+          font-family: $font-family-sf-medium;
+          font-size: 10px;
+          font-weight: 500;
+          line-height: 17px;
         }
 
         .price {
-          position: relative;
-          color: $text-white-0;
-          font-family: $font-family-bold;
-          font-size: 14px;
+          display: flex;
+          align-items: center;
+          color: $primary-color;
+
+          .current-price {
+            color: $primary-color;
+            font-family: $font-family-sf-bold;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 17px;
+          }
+
+          .original-price {
+            margin: 4px 0 0 4px;
+            color: #fff;
+            font-family: $font-family-sf-medium;
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: line-through;
+            opacity: 0.6;
+            line-height: 1;
+          }
         }
       }
 
       .confirm-button {
-        width: 180px;
-        height: 44px;
-        padding: 5px 20px;
-        background: $primary-color-2;
-        color: $text-white-0;
-
-        // font-family: $font-family-bold;
-        font-size: 14px;
+        width: 210px;
+        height: 100%;
+        padding: 0 30px;
+        background: $primary-color;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 17px;
         border: none;
-        border-radius: 22px;
+        border-radius: 0 22px 22px 0;
 
-        :deep(span) {
-          // font-size: 14px;
-        }
-
-        &:active {
-          opacity: 0.8;
+        :deep(.van-button__text) {
+          font-family: $font-family-sf-medium;
+          font-size: 16px;
+          font-weight: 500;
         }
       }
     }
@@ -1167,11 +1722,25 @@ watch(
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 12px;
+      min-height: 100px; // 添加最小高度
+
+      // 添加loading样式
+      :deep([data-v-loading]) {
+        position: absolute;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        inset: 0;
+        border-radius: 12px;
+      }
 
       .payment-method-card {
         display: flex;
+        justify-content: center;
         align-items: center;
-        gap: 12px;
+        gap: 8px;
         width: 162px;
         height: 44px;
         padding: 12px;
@@ -1192,39 +1761,19 @@ watch(
         }
 
         .payment-icon {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 40px;
-          height: 40px;
-          background: rgb(255 255 255 / 10%);
+          width: 24px;
+          height: 24px;
           border-radius: 50%;
-
-          .usdt-icon {
-            width: 24px;
-            height: 24px;
-            background: url('@/assets/images/icon-usdt.png') no-repeat center/24px;
-          }
-
-          .wallet-icon {
-            width: 24px;
-            height: 24px;
-            background: url('@/assets/images/icon-wallet.png') no-repeat center/24px;
-          }
-
-          .easypaisa-icon {
-            width: 24px;
-            height: 24px;
-            background: url('@/assets/images/icon-easypaisa.png') no-repeat center/24px;
-          }
         }
 
         .payment-info {
           display: flex;
           flex-direction: column;
-          flex: 1;
+          justify-content: center;
+          align-items: center;
           gap: 4px;
           overflow: hidden;
+          text-align: center;
 
           .payment-name {
             color: $text-white-0;
@@ -1245,6 +1794,44 @@ watch(
         }
       }
     }
+  }
+}
+
+.coupon-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all var(--transition-duration) ease;
+
+  &.no-coupons {
+    cursor: default;
+  }
+
+  .choose-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  span {
+    color: $text-white-0;
+    font-family: $font-family-sf;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    transition: color var(--transition-duration) ease;
+
+    &.highlight {
+      color: $primary-color;
+    }
+
+    &.no-coupon {
+      color: rgb(255 255 255 / 40%);
+    }
+  }
+
+  &:active:not(.no-coupons) {
+    opacity: var(--active-opacity);
   }
 }
 </style>

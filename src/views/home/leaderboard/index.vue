@@ -147,7 +147,7 @@ const handleAmountSelect = amount => {
 
 // 页面加载时获取数据
 onMounted(async () => {
-  await accountPriceStore.fetchAccountPriceData()
+  await accountPriceStore.refreshAccountPriceData()
   await leaderboardStore.fetchLeaderboardData()
 })
 </script>

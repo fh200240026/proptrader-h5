@@ -156,6 +156,7 @@ import InfoDialog from '@/components/common/InfoDialog.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
+import { updatePopupApi } from '@/server/api/update-popup'
 import {
   triggerPopup,
   addPopupListener,
@@ -184,7 +185,7 @@ const formData = reactive({
 onMounted(async () => {
   try {
     balanceAmountsLoading.value = true
-    await accountPriceStore.fetchAccountPriceData()
+    await accountPriceStore.refreshAccountPriceData()
   } catch (error) {
     showToast(error.message || 'Failed to fetch account price data')
   } finally {
@@ -234,9 +235,15 @@ const createFreeTrialAccount = async () => {
     }
 
     // 调用创建免费试用账户接口
-    await createFreeTrialAccountStore.createFreeTrialAccount(params)
+    const result = await createFreeTrialAccountStore.createFreeTrialAccount(params)
     // 触发优惠券弹窗事件
     triggerPopup(POPUP_EVENTS.FREE_TRIAL_CONGRATULATION)
+    // 更新弹窗状态
+    try {
+      await updatePopupApi({ login: result.login })
+    } catch (error) {
+      console.error('Failed to update popup status:', error)
+    }
     // 成功后跳转到账户页面,改为handleInstantPopupClosed触发
     // router.push({ name: ROUTES.ACCOUNT })
     window.fbq && window.fbq('track', 'StartTrial')

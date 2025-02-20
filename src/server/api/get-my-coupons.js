@@ -45,9 +45,10 @@ const transformApiData = (response = {}) => {
           stateStr: item.stateStr || '',
           expirationTime: item.expirationTime || '',
           accountSize: item.accountSize || 0,
-          overlayState: item.overlayState || '',
+          overlayState: item.overlayState,
           overlayStateStr: item.overlayStateStr || '',
-          displayText // 添加显示文本字段
+          applicableProduct: item.applicableProduct || '',
+          displayText
         }
       })
     }

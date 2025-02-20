@@ -221,7 +221,7 @@ const setDefaultBalance = () => {
 onMounted(async () => {
   try {
     balanceAmountsLoading.value = true
-    await accountPriceStore.fetchAccountPriceData()
+    await accountPriceStore.refreshAccountPriceData()
     // 设置默认选中的余额
     setDefaultBalance()
 

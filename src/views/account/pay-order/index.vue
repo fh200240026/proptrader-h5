@@ -94,6 +94,8 @@
             :coupon="option.coupon"
             :is-active="selectedCoupons.some(c => c.id === option.coupon.id)"
             :is-unselected="!selectedCoupons.some(c => c.id === option.coupon.id)"
+            :disabled="option.disabled"
+            :form-data="accountData"
             @click="handleCouponSelect(option)"
           />
         </template>
@@ -131,6 +133,7 @@ import {
   removePopupListener,
   POPUP_CLOSED_EVENT
 } from '@/utils/popup-event'
+import { updatePopupApi } from '@/server/api/update-popup'
 
 const router = useRouter()
 const route = useRoute()
@@ -223,19 +226,34 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
-  // 直接从 store 的 myCoupons.data 中获取数据
   const coupons = myCouponsStore.myCoupons?.data || []
   console.log('coupons:', coupons)
 
-  // 筛选出与当前订单 accountSize 相匹配的优惠券
-  const filteredCoupons = coupons.filter(coupon => coupon.accountSize === accountData.value.balance)
+  const filteredCoupons = coupons.filter(coupon => {
+    // 如果有applicableProduct字段，检查当前balance是否在适用范围内
+    if (coupon.applicableProduct) {
+      const applicableAmounts = coupon.applicableProduct.split(',').map(Number)
+      return applicableAmounts.includes(accountData.value.balance)
+    }
+    // 否则使用原来的accountSize匹配逻辑
+    return coupon.accountSize === accountData.value.balance
+  })
 
-  const result = filteredCoupons.map(coupon => ({
-    label: coupon.displayText,
-    value: coupon.id,
-    coupon
-  }))
-  console.log('couponOptions result:', result)
+  console.log('selectedCoupons: ', selectedCoupons)
+  // 检查是否有不可叠加的优惠券被选中
+  const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
+
+  const result = filteredCoupons.map(coupon => {
+    const isSelected = selectedCoupons.value.some(c => c.id === coupon.id)
+    const isDisabled = hasSelectedNonOverlay && !isSelected
+
+    return {
+      label: coupon.displayText,
+      value: coupon.id,
+      coupon,
+      disabled: isDisabled
+    }
+  })
   return result
 })
 
@@ -310,12 +328,27 @@ const handleWalletSelect = option => {
 }
 
 const handleCouponSelect = option => {
-  const index = selectedCoupons.value.findIndex(c => c.id === option.value)
+  console.log('option: ', option)
+  const index = selectedCoupons.value.findIndex(c => c.id === option.coupon.id)
+  console.log('index: ', index)
+
   if (index === -1) {
-    selectedCoupons.value.push(option.coupon)
+    // 如果要选择的券是不可叠加的，先清空已选择的券
+    if (option.coupon.overlayState === 0) {
+      selectedCoupons.value = [option.coupon]
+    } else {
+      // 如果已经选择了不可叠加的券，则不允许再选择其他券
+      const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
+      if (!hasSelectedNonOverlay) {
+        selectedCoupons.value.push(option.coupon)
+      }
+    }
   } else {
+    // 移除选中的优惠券
     selectedCoupons.value.splice(index, 1)
   }
+
+  // 更新表单数据中的优惠券ID列表
   formData.couponsIds = selectedCoupons.value.map(c => c.id)
 }
 
@@ -387,7 +420,14 @@ const handlePay = async () => {
 
       // 检查是否需要显示弹窗
       if (result.isNeedPopup === 1) {
+        // 先触发弹窗
         triggerPopup(POPUP_EVENTS.PAY_SUCCESS_CONGRATULATION)
+        // 更新弹窗状态
+        try {
+          await updatePopupApi({ login: result.login })
+        } catch (error) {
+          console.error('Failed to update popup status:', error)
+        }
       } else {
         router.push({ name: ROUTES.ACCOUNT })
       }
@@ -446,19 +486,7 @@ const getSelectedWalletLabel = computed(() => {
 // 计算当前选中的优惠券显示文本
 const getSelectedCouponText = computed(() => {
   if (selectedCoupons.value.length === 0) return TEXTS.PAY_ORDER.VALUES.CHOOSE
-
-  // 计算总折扣率
-  const discountRates = selectedCoupons.value.map(coupon => coupon.discountRate * 100)
-  const discountText = discountRates.join('% X ')
-
-  // 计算最终折扣率
-  const finalDiscount =
-    selectedCoupons.value.reduce((total, coupon) => {
-      return total * coupon.discountRate
-    }, 1) * 100
-
-  // return `Coupon X ${selectedCoupons.value.length}\n${discountText}% = ${finalDiscount.toFixed(2)}%`
-  return `Coupon X ${selectedCoupons.value.length}`
+  return `Selected Coupons (${selectedCoupons.value.length})`
 })
 
 // 计算折扣后的价格

@@ -1,8 +1,13 @@
 <template>
   <div
     class="coupon-card"
-    :class="{ expired: isExpired, active: isActive, unselected: isUnselected }"
-    @click="$emit('click')"
+    :class="{
+      expired: isExpired,
+      active: isActive,
+      unselected: isUnselected,
+      'is-disabled': disabled
+    }"
+    @click="handleClick"
   >
     <div class="left-part">
       <div class="type">{{ coupon.displayText }}</div>
@@ -11,7 +16,9 @@
     <div class="right-part">
       <div class="account-size">
         <div class="label">{{ TEXTS.MY_COUPONS.LABELS.ACCOUNT_SIZE }}</div>
-        <div class="value">${{ coupon.accountSize }}</div>
+        <div class="value">
+          ${{ coupon.applicableProduct ? formData.balance : coupon.accountSize }}
+        </div>
       </div>
       <div class="expire-time">
         <div class="label">{{ TEXTS.MY_COUPONS.LABELS.EXPIRE_TIME }}</div>
@@ -25,7 +32,7 @@
 <script setup>
 import { TEXTS } from '@/constants/texts'
 
-defineProps({
+const props = defineProps({
   coupon: {
     type: Object,
     required: true
@@ -41,10 +48,24 @@ defineProps({
   isUnselected: {
     type: Boolean,
     default: false
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  formData: {
+    type: Object,
+    default: () => ({})
   }
 })
 
-defineEmits(['click'])
+const emit = defineEmits(['click'])
+
+const handleClick = () => {
+  if (!props.disabled) {
+    emit('click')
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -56,6 +77,7 @@ defineEmits(['click'])
   border-radius: 13px;
   overflow: hidden;
   cursor: pointer;
+  transition: all 0.3s ease;
 
   &.expired {
     filter: grayscale(100%);
@@ -76,6 +98,13 @@ defineEmits(['click'])
       color: $primary-color;
       font-size: 32px;
     }
+  }
+
+  &.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(30%);
   }
 
   .left-part {

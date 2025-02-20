@@ -306,7 +306,7 @@ export const TEXTS = {
         ]
       },
       COUPON: {
-        TITLE: 'Select Coupon',
+        TITLE: 'Select Available Coupon',
         EMPTY_TEXT: 'No coupons available yet'
       }
     }
