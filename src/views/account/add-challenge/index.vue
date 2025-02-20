@@ -375,13 +375,21 @@ const selectAccountTypeLoading = ref(false)
 // 监听路由参数，设置默认选中的余额
 const route = useRoute()
 
-// 设置默认选中的余额
+// 添加计算属性
+const isBuyOneGetOne = computed(() => {
+  return (
+    route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE ||
+    route.query.bannerId === '1889995516967895042'
+  )
+})
+
+// 修改setDefaultBalance函数
 const setDefaultBalance = () => {
   let availableAmounts =
     accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
 
   // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
-  if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+  if (isBuyOneGetOne.value) {
     availableAmounts = availableAmounts.filter(amount => amount >= 5000)
   }
 
@@ -392,7 +400,7 @@ const setDefaultBalance = () => {
     formData.balance = balanceFromQuery
   } else {
     // 否则根据类型选择默认值
-    if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+    if (isBuyOneGetOne.value) {
       formData.balance = availableAmounts[0] // 选择第一个可用选项
     } else {
       formData.balance = accountPriceStore.getDefaultBalance
@@ -463,38 +471,17 @@ const formData = reactive({
   platform: 'MT5'
 })
 
-// 计算余额选项
+// 修改balanceAmounts计算属性
 const balanceAmounts = computed(() => {
   let amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
 
   // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
-  if (route.query.type === POPUP_NAMES.BUY_ONE_GET_ONE) {
+  if (isBuyOneGetOne.value) {
     amounts = amounts.filter(amount => amount >= 5000)
   }
 
   return amounts
 })
-
-// 选择方法
-const selectCurrency = async currency => {
-  if (selectCurrencyLoading.value) return
-  try {
-    selectCurrencyLoading.value = true
-    formData.currency = currency
-  } finally {
-    selectCurrencyLoading.value = false
-  }
-}
-
-const selectAccountType = async type => {
-  if (selectAccountTypeLoading.value) return
-  try {
-    selectAccountTypeLoading.value = true
-    formData.accountType = type
-  } finally {
-    selectAccountTypeLoading.value = false
-  }
-}
 
 const router = useRouter()
 

@@ -78,7 +78,10 @@ const rating = ref(4.7)
 const handleBannerClick = banner => {
   if (banner.jumpType === 0) {
     // 内部跳转
-    router.push(banner.url)
+    router.push({
+      path: banner.url,
+      query: { bannerId: banner.id }
+    })
   } else if (banner.jumpType === 1) {
     // 外部跳转
     window.open(banner.url, '_blank')
