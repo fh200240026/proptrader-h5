@@ -179,7 +179,7 @@
                       <template
                         v-else-if="getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon"
                       >
-                        <span>{{ showBuyOneGetOneInfo(formData.balance) }}</span>
+                        <span>{{ getBuyOneGetOneInfo(formData.balance) }}</span>
                       </template>
                       <template v-else> </template>
                     </div>
@@ -961,29 +961,28 @@ const giftAmountMap = new Map([
   [200000, 10000] // 200k赠送10k
 ])
 
-const showBuyOneGetOneInfo = (amount, isShowDialog = false) => {
+const getBuyOneGetOneInfo = amount => {
+  const buyOneGetOneInfo = `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
+  return buyOneGetOneInfo
+}
+
+const showBuyOneGetOneInfo = amount => {
   console.log('showBuyOneGetOneInfo called with amount:', amount)
-  if (isShowDialog) {
-    dialogVisible.value = true
-  }
+  dialogVisible.value = true
   currentDialogInfo.value = {
     title: 'Buy 1 Get 1 Free',
     message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
   }
-  return currentDialogInfo.value.message
 }
 
-const showPromotionInfo = (amount, isShowDialog = false) => {
+const showPromotionInfo = amount => {
   console.log('showPromotionInfo called with amount:', amount)
-  if (isShowDialog) {
-    dialogVisible.value = true
-  }
+  dialogVisible.value = true
   const option = getBalanceOption(amount)
   currentDialogInfo.value = {
     title: getBalanceOption(amount).promotions,
     message: `The ${amount} funded account is now available for just $ ${option.price}`
   }
-  return currentDialogInfo.value.message
 }
 
 const showProAccountInfo = () => {
