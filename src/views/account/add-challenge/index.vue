@@ -414,7 +414,7 @@ const setDefaultBalance = () => {
 
   // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
   if (isBuyOneGetOne.value) {
-    availableAmounts = availableAmounts.filter(amount => amount >= 5000)
+    availableAmounts = availableAmounts.filter(amount => amount > 5000)
   }
 
   const balanceFromQuery = Number(route.query.balance)
