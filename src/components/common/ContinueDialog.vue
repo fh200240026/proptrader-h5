@@ -11,7 +11,7 @@
         </div>
         <div class="buttons">
           <van-button class="btn confirm" @click="handleConfirm">Continue</van-button>
-          <van-button class="btn cancel" @click="handleCancel">Leave</van-button>
+          <div class="btn cancel" @click="handleCancel">Leave</div>
         </div>
       </div>
     </base-dialog>
@@ -105,8 +105,7 @@ const handleConfirm = () => {
         height: auto;
         background: transparent;
         color: $text-gray-3;
-
-        // border: 0.5px solid $text-gray-1;
+        text-align: center;
       }
 
       &.confirm {

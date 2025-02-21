@@ -208,7 +208,12 @@
                   class="payment-icon"
                   src="@/assets/images/payment-method-local-transfer@2x.png"
                 />
-                <div class="payment-info">
+                <img
+                  v-if="option.value === 4"
+                  class="payment-icon fpx-icon"
+                  src="@/assets/images/payment-method-FPX@2x.png"
+                />
+                <div v-if="option.value !== 4" class="payment-info">
                   <div class="payment-name">{{ option.label }}</div>
                   <div v-if="option.type === 0" class="payment-balance">
                     (Balance: {{ option.balance }} USD)
@@ -270,10 +275,25 @@
           <div class="bottom-buttons" v-touch>
             <div class="estimated-price">
               <div class="price">
-                <span class="current-price">${{ estimatedPrice }}</span>
-                <span v-if="originalPrice !== currentPrice" class="original-price"
-                  >${{ originalPrice }}</span
-                >
+                <span class="current-price">
+                  <template v-if="formData.paymentMethod === 2 && actualAmount">
+                    <span class="currency-text">PKR </span>
+                    {{ actualAmount }}
+                  </template>
+                  <template v-else-if="formData.paymentMethod === 4 && actualAmount">
+                    <span class="currency-text">MYR </span>
+                    {{ actualAmount }}
+                  </template>
+                  <template v-else> ${{ estimatedPrice }} </template>
+                </span>
+                <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
+                  <!-- <template v-if="formData.paymentMethod === 2">
+                    <span class="currency-text">PKR </span>
+                  </template>
+                  <template v-else> $ </template>
+                  {{ currentPrice }} -->
+                  ${{ currentPrice }}
+                </span>
               </div>
               <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
             </div>
@@ -313,7 +333,6 @@
             :is-active="selectedCoupons.some(c => c.id === option.coupon.id)"
             :is-unselected="!selectedCoupons.some(c => c.id === option.coupon.id)"
             :disabled="option.disabled"
-            :form-data="formData"
             @click="handleCouponSelect(option)"
           />
         </template>
@@ -361,6 +380,7 @@ import {
 import { updatePopupApi } from '@/server/api/update-popup'
 import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-account-and-confirm-pay'
 import ContinueDialog from '@/components/common/ContinueDialog.vue'
+import { useActualAmountStore } from '@/stores/actual-amount'
 
 const accountPriceStore = useAccountPriceStore()
 const myCouponsStore = useMyCouponsStore()
@@ -436,7 +456,7 @@ const fetchPaymentMethods = async () => {
 // 过滤支付选项
 const filteredPaymentMethods = computed(() => {
   // 如果支付金额为0,只显示钱包支付方式
-  if (Number(currentPrice.value) === 0) {
+  if (Number(discountedPrice.value) === 0) {
     return paymentMethods.value.filter(option => option.type === 0)
   }
 
@@ -449,7 +469,7 @@ const filteredPaymentMethods = computed(() => {
 
 // 初始化支付方式
 const initializePaymentMethod = () => {
-  if (Number(currentPrice.value) === 0) {
+  if (Number(discountedPrice.value) === 0) {
     // 如果支付金额为0,默认选择钱包支付方式
     formData.paymentMethod = 0
   } else if (isApp && packageName === 'com.prop.vebson') {
@@ -475,9 +495,9 @@ const formData = reactive({
 const balanceAmounts = computed(() => {
   let amounts = accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
 
-  // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
+  // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于等于 5000 的选项
   if (isBuyOneGetOne.value) {
-    amounts = amounts.filter(amount => amount >= 5000)
+    amounts = amounts.filter(amount => amount > 5000)
   }
 
   return amounts
@@ -488,6 +508,9 @@ const router = useRouter()
 const addChallengeLoading = ref(false)
 
 const createRealAccountAndConfirmPayStore = useCreateRealAccountAndConfirmPayStore()
+
+const actualAmountStore = useActualAmountStore()
+const { actualAmount, loading: actualAmountLoading } = storeToRefs(actualAmountStore)
 
 const onConfirm = async () => {
   if (addChallengeLoading.value) return
@@ -510,7 +533,7 @@ const onConfirm = async () => {
     }
 
     // 如果支付金额为0，强制使用钱包支付方式
-    if (Number(currentPrice.value) === 0) {
+    if (Number(discountedPrice.value) === 0) {
       formData.paymentMethod = 0
     }
 
@@ -577,10 +600,10 @@ const onConfirm = async () => {
         if (params.paymentMethods === 3) {
           router.push({
             name: ROUTES.LOCAL_TRANSFER,
-            query: { id: result.login, amount: currentPrice.value }
+            query: { id: result.login, amount: discountedPrice.value, from: 'add-challenge' }
           })
         } else {
-          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: currentPrice.value })
+          router.push({ name: ROUTES.LOCAL_TRANSFER, amount: discountedPrice.value })
         }
         return
       }
@@ -668,9 +691,22 @@ const currentPrice = computed(() => {
   return selectedPriceInfo.value?.price || 0
 })
 
-// 计算预估价格
+// 计算折扣后的价格
+const discountedPrice = computed(() => {
+  if (selectedCoupons.value.length === 0) return currentPrice.value
+
+  // 计算最终折扣率
+  const finalDiscount = selectedCoupons.value.reduce((total, coupon) => {
+    return total * coupon.discountRate
+  }, 1)
+
+  const finalPrice = currentPrice.value * finalDiscount
+  return Math.max(finalPrice, 0).toFixed(2)
+})
+
+// 更新estimatedPrice计算属性
 const estimatedPrice = computed(() => {
-  return currentPrice.value
+  return discountedPrice.value
 })
 
 onMounted(async () => {
@@ -735,8 +771,12 @@ const handleAccountSizeChange = value => {
   formData.accountSize = value
 }
 
-const handlePaymentMethodChange = value => {
+const handlePaymentMethodChange = async value => {
   formData.paymentMethod = Number(value)
+  // 清空之前的实际金额
+  actualAmountStore.resetState()
+  // 获取新的实际金额
+  await fetchActualAmount()
 }
 
 // 获取指定余额选项的促销文案
@@ -821,9 +861,7 @@ const getSelectedCouponText = computed(() => {
 })
 
 const handleCouponSelect = option => {
-  console.log('option: ', option)
   const index = selectedCoupons.value.findIndex(c => c.id === option.coupon.id)
-  console.log('index: ', index)
 
   if (index === -1) {
     // 如果要选择的券是不可叠加的，先清空已选择的券
@@ -876,13 +914,21 @@ const getBalanceOption = amount => {
   return option
 }
 
-// 修改回调函数
+// 定义赠送金额映射关系
+const giftAmountMap = new Map([
+  [10000, 1000], // 10k赠送1k
+  [25000, 2000], // 25k赠送2k
+  [50000, 5000], // 50k赠送5k
+  [100000, 10000], // 100k赠送10k
+  [200000, 10000] // 200k赠送10k
+])
+
 const showBuyOneGetOneInfo = amount => {
   console.log('showBuyOneGetOneInfo called with amount:', amount)
   dialogVisible.value = true
   currentDialogInfo.value = {
     title: 'Buy 1 Get 1 Free',
-    message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${amount / 10} prop trader challenge.`
+    message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
   }
 }
 
@@ -931,15 +977,38 @@ const handleContinueCancel = () => {
     backCallback.value()
   }
 }
+
+// 获取实际支付金额
+const fetchActualAmount = async () => {
+  if (formData.paymentMethod !== 2 && formData.paymentMethod !== 4) return
+
+  try {
+    await actualAmountStore.fetchActualAmount({
+      amount: discountedPrice.value,
+      type: 0,
+      currency: formData.paymentMethod === 2 ? 1 : 3
+    })
+  } catch (error) {
+    console.error('Failed to fetch actual amount:', error)
+  }
+}
+
+// 监听discountedPrice变化
+watch(discountedPrice, async () => {
+  await fetchActualAmount()
+})
 </script>
 
 <style lang="scss" scoped>
 .add-challenge {
-  width: 100vw;
+  position: relative;
   height: 100%;
-
-  // background: linear-gradient(180deg, #000 0%, $bg-dark-1 100%);
   background: $bg-black-1-2;
+  overflow: hidden;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   // 添加 CSS 变量
   --transition-duration: 0.12s;
@@ -1314,7 +1383,7 @@ const handleContinueCancel = () => {
           }
 
           &[data-position='1']::before {
-            left: 13.5%;
+            left: 15%;
           }
 
           &[data-position='2']::before {
@@ -1322,7 +1391,7 @@ const handleContinueCancel = () => {
           }
 
           &[data-position='3']::before {
-            left: 86.5%;
+            left: 85%;
           }
 
           .tooltip-content {
@@ -1479,8 +1548,8 @@ const handleContinueCancel = () => {
     // 条款部分
     .terms-section {
       position: relative;
-      margin: -5px 0 20px;
-      padding: 0 4px;
+      margin: -25px 0 20px;
+      padding: 10px 0;
       overflow: hidden;
 
       .terms-title {
@@ -1636,8 +1705,9 @@ const handleContinueCancel = () => {
       width: 335px;
       height: 50px;
       margin: 0 auto;
+      padding: 0;
       background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
-      border-radius: 30px;
+      border-radius: 24px;
       overflow: hidden;
       border: 1px solid $primary-color;
 
@@ -1667,10 +1737,14 @@ const handleContinueCancel = () => {
             font-size: 16px;
             font-weight: 500;
             line-height: 17px;
+
+            .currency-text {
+              font-size: 10px;
+            }
           }
 
           .original-price {
-            margin: 4px 0 0 4px;
+            margin: 1px 0 0 4px;
             color: #fff;
             font-family: $font-family-sf-medium;
             font-size: 11px;
@@ -1678,6 +1752,10 @@ const handleContinueCancel = () => {
             text-decoration: line-through;
             opacity: 0.6;
             line-height: 1;
+
+            .currency-text {
+              font-size: 10px;
+            }
           }
         }
       }
@@ -1692,7 +1770,7 @@ const handleContinueCancel = () => {
         font-weight: 500;
         line-height: 17px;
         border: none;
-        border-radius: 0 22px 22px 0;
+        border-radius: 0 20px 20px 0;
 
         :deep(.van-button__text) {
           font-family: $font-family-sf-medium;
@@ -1709,7 +1787,6 @@ const handleContinueCancel = () => {
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 12px;
-      min-height: 100px; // 添加最小高度
 
       // 添加loading样式
       :deep([data-v-loading]) {
@@ -1751,6 +1828,11 @@ const handleContinueCancel = () => {
           width: 24px;
           height: 24px;
           border-radius: 50%;
+
+          &.fpx-icon {
+            width: 81px !important;
+            height: 34px !important;
+          }
         }
 
         .payment-info {

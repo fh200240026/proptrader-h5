@@ -1,6 +1,6 @@
 <template>
   <div class="banner-item">
-    <van-swipe class="banner-swipe" :autoplay="3000" :show-indicators="false">
+    <van-swipe class="banner-swipe" :autoplay="3000" :show-indicators="true" indicator-color="#fff">
       <van-swipe-item
         v-for="banner in homeNewStore.homeData.banners"
         :key="banner.id"
@@ -107,6 +107,22 @@ const handleBannerClick = banner => {
       height: 100%;
       object-fit: cover;
     }
+
+    :deep(.van-swipe__indicators) {
+      bottom: 68px;
+
+      .van-swipe__indicator {
+        width: 7px;
+        height: 7px;
+        margin: 0 2px;
+        background: rgb(255 255 255 / 40%);
+        opacity: 1;
+
+        &--active {
+          background: #fff;
+        }
+      }
+    }
   }
 
   .banner-content {
@@ -129,23 +145,6 @@ const handleBannerClick = banner => {
       opacity: 0.9;
       margin-bottom: 16px;
     }
-
-    // .custom-indicators {
-    //   display: flex;
-    //   gap: 6px;
-    //   margin-bottom: 20px;
-
-    //   .indicator-dot {
-    //     width: 6px;
-    //     height: 6px;
-    //     border-radius: 50%;
-    //     background: rgb(255 255 255 / 40%);
-
-    //     &.active {
-    //       background: #fff;
-    //     }
-    //   }
-    // }
 
     .info-card {
       width: 350px;

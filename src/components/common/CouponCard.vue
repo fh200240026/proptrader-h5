@@ -10,14 +10,19 @@
     @click="handleClick"
   >
     <div class="left-part">
-      <div class="type">{{ coupon.displayText }}</div>
+      <div class="type">{{ displayText }}</div>
       <div class="name">{{ TEXTS.MY_COUPONS.LABELS.COUPON }}</div>
     </div>
     <div class="right-part">
       <div class="account-size">
         <div class="label">{{ TEXTS.MY_COUPONS.LABELS.ACCOUNT_SIZE }}</div>
-        <div class="value">
-          ${{ coupon.applicableProduct ? formData.balance : coupon.accountSize }}
+        <div class="value" :class="{ 'multiple-values': isMultipleValues }">
+          <template v-if="displayAccountSizes.length > 0">
+            <span v-for="(size, index) in displayAccountSizes" :key="index">
+              ${{ size }}{{ index < displayAccountSizes.length - 1 ? ',' : '' }}
+            </span>
+          </template>
+          <template v-else>${{ coupon.accountSize }}</template>
         </div>
       </div>
       <div class="expire-time">
@@ -31,6 +36,7 @@
 
 <script setup>
 import { TEXTS } from '@/constants/texts'
+import { computed } from 'vue'
 
 const props = defineProps({
   coupon: {
@@ -52,10 +58,6 @@ const props = defineProps({
   disabled: {
     type: Boolean,
     default: false
-  },
-  formData: {
-    type: Object,
-    default: () => ({})
   }
 })
 
@@ -66,6 +68,26 @@ const handleClick = () => {
     emit('click')
   }
 }
+
+const displayText = computed(() => {
+  if (props.coupon.type === 1) {
+    return 'Free'
+  }
+  // discountRate为0.85时表示15% OFF
+  const offPercent = ((1 - (props.coupon.discountRate || 0)) * 100).toFixed(0)
+  return `${offPercent}% OFF`
+})
+
+const displayAccountSizes = computed(() => {
+  if (props.coupon.applicableProduct && typeof props.coupon.applicableProduct === 'string') {
+    return props.coupon.applicableProduct.split(',')
+  }
+  return []
+})
+
+const isMultipleValues = computed(() => {
+  return displayAccountSizes.value.length > 1
+})
 </script>
 
 <style lang="scss" scoped>
@@ -198,6 +220,15 @@ const handleClick = () => {
         font-family: $font-family-bold;
         font-size: 16px;
         line-height: 19px;
+
+        &.multiple-values {
+          display: flex;
+          justify-content: center;
+          font-size: 11px;
+          line-height: 14px;
+          flex-wrap: wrap;
+          gap: 2px;
+        }
       }
     }
 

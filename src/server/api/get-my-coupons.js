@@ -28,7 +28,7 @@ const transformApiData = (response = {}) => {
       data: data.map(item => {
         // 计算优惠券显示文本
         let displayText = ''
-        if (item.discountRate === 0) {
+        if (item.discountRate === 1) {
           displayText = 'Free'
         } else {
           // discountRate为0.85时表示15% OFF
