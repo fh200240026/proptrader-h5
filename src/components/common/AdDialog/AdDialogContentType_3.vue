@@ -78,9 +78,7 @@ const handleClose = () => {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     overflow: hidden;
-    background: #fff;
   }
 
   .bg-img {
@@ -169,7 +167,7 @@ const handleClose = () => {
     line-height: 38px;
     font-weight: 900;
     letter-spacing: -4px;
-    -webkit-text-stroke: 2.5px #168722;
+    -webkit-text-stroke: 3px #168722;
   }
 
   .up-to {

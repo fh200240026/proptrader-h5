@@ -5,6 +5,7 @@
       :title="TEXTS.ADD_CHALLENGE.TITLE"
       nav-bar-bg-color="#021a1e"
       :callback="handleBack"
+      background="#021a1e"
     >
       <div class="content-container">
         <div class="content">
@@ -56,6 +57,7 @@
             </div>
             <div
               class="account-types"
+              data-v-option-group-2
               v-option-group="{
                 value: formData.accountType,
                 onChange: handleAccountTypeChange
@@ -116,24 +118,20 @@
                     <!-- 标记显示 -->
                     <div class="balance-tags" v-if="getBalanceOption(amount)">
                       <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
-                        <div
-                          class="tag buy-one-get-one"
-                          @mousedown.stop.prevent="showBuyOneGetOneInfo(amount)"
-                          @touchstart.stop.prevent="showBuyOneGetOneInfo(amount)"
-                        >
-                          Buy 1 Get 1 Free
-                        </div>
+                        <div class="tag tag-orange">Buy 1 Get 1 Free</div>
                       </template>
                       <template v-else-if="getBalanceOption(amount).isAvailableCoupon">
-                        <div class="tag available-coupon">Available coupon</div>
+                        <div class="tag tag-green">Available coupon</div>
                       </template>
                       <template v-else-if="getBalanceOption(amount).promotions">
                         <div
-                          class="tag promotion"
+                          v-if="getBalanceOption(amount).promotions.includes('First')"
+                          class="tag tag-green"
                           style="pointer-events: auto"
-                          @mousedown.stop.prevent="showPromotionInfo(amount)"
-                          @touchstart.stop.prevent="showPromotionInfo(amount)"
                         >
+                          {{ getBalanceOption(amount).promotions }}
+                        </div>
+                        <div v-else class="tag tag-blue" style="pointer-events: auto">
                           {{ getBalanceOption(amount).promotions }}
                         </div>
                       </template>
@@ -276,27 +274,42 @@
             <div class="estimated-price">
               <div class="price">
                 <span class="current-price">
+                  <template v-if="formData.paymentMethod === 1">
+                    {{ estimatedPrice }}
+                    <span class="currency-text">U</span>
+                  </template>
                   <template
-                    v-if="
+                    v-else-if="
                       (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
                     "
                   >
-                    <span class="currency-text">PKR </span>
                     {{ actualAmount }}
+                    <span class="currency-text">PKR</span>
                   </template>
                   <template v-else-if="formData.paymentMethod === 4 && actualAmount">
-                    <span class="currency-text">MYR </span>
                     {{ actualAmount }}
+                    <span class="currency-text">MYR </span>
                   </template>
                   <template v-else> ${{ estimatedPrice }} </template>
                 </span>
                 <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
-                  <!-- <template v-if="formData.paymentMethod === 2">
-                    <span class="currency-text">PKR </span>
+                  <template v-if="formData.paymentMethod === 1">
+                    {{ currentPrice }}
+                    <span class="currency-text">U</span>
                   </template>
-                  <template v-else> $ </template>
-                  {{ currentPrice }} -->
-                  ${{ currentPrice }}
+                  <template
+                    v-else-if="
+                      (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
+                    "
+                  >
+                    {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
+                    <span class="currency-text">PKR</span>
+                  </template>
+                  <template v-else-if="formData.paymentMethod === 4 && actualAmount">
+                    {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
+                    <span class="currency-text">MYR</span>
+                  </template>
+                  <template v-else> ${{ currentPrice }} </template>
                 </span>
               </div>
               <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
@@ -860,8 +873,17 @@ const couponOptions = computed(() => {
 
 // 计算当前选中的优惠券显示文本
 const getSelectedCouponText = computed(() => {
-  if (selectedCoupons.value.length === 0) return 'Choose'
-  return `Selected Coupons (${selectedCoupons.value.length})`
+  if (selectedCoupons.value.length > 0) {
+    return `Selected Coupons (${selectedCoupons.value.length})`
+  }
+
+  // 如果有可用优惠券但未选择
+  const availableCouponsCount = couponOptions.value?.length || 0
+  if (availableCouponsCount > 0) {
+    return `${availableCouponsCount} Available`
+  }
+
+  return 'Choose'
 })
 
 const handleCouponSelect = option => {
@@ -1119,9 +1141,7 @@ watch(discountedPrice, async () => {
 .content-container {
   display: flex;
   flex-direction: column;
-
-  // margin: 10px 20px 25px;
-  padding: 0 20px 25px;
+  padding: 0 20px calc(env(safe-area-inset-bottom) + 55px); // 增加底部padding，为固定按钮留出空间
   background: $bg-black-1-2;
 
   .content {
@@ -1129,7 +1149,7 @@ watch(discountedPrice, async () => {
 
     // 每个区块的通用
     .section {
-      margin-bottom: 25px;
+      margin-bottom: 15px;
 
       //   padding: 16px;
       //   background: rgb(255 255 255 / 5%);
@@ -1202,7 +1222,7 @@ watch(discountedPrice, async () => {
       }
 
       .section-title-balance {
-        margin-bottom: 15px;
+        margin-bottom: 17px;
       }
     }
 
@@ -1289,22 +1309,24 @@ watch(discountedPrice, async () => {
               white-space: nowrap;
               cursor: pointer;
 
-              &.buy-one-get-one {
-                background: url('@/assets/images/buy1get1free-coupon-background@2x.png') no-repeat
-                  left/100% 100%;
+              &.tag-orange {
+                width: fit-content;
+                background: url('@/assets/images/tag-orange-background@2x.png') no-repeat left/100%
+                  100%;
                 pointer-events: auto;
               }
 
-              &.available-coupon {
-                background: url('@/assets/images/available-coupon-background@2x.png') no-repeat
-                  left/100% 100%;
+              &.tag-green {
+                width: fit-content;
+                background: url('@/assets/images/tag-green-background@2x.png') no-repeat left/100%
+                  100%;
                 color: #010300;
               }
 
-              &.promotion {
+              &.tag-blue {
                 width: fit-content;
-                background: url('@/assets/images/buy1get1free-coupon-background@2x.png') no-repeat
-                  left/100% 100%;
+                background: url('@/assets/images/tag-blue-background@2x.png') no-repeat left/100%
+                  100%;
                 pointer-events: auto;
 
                 &:active {
@@ -1491,8 +1513,13 @@ watch(discountedPrice, async () => {
           align-items: center;
           gap: 4px;
 
+          &:active {
+            span {
+              color: $primary-color;
+            }
+          }
+
           span {
-            color: $text-white-0;
             font-family: $font-family-sf-medium;
             font-size: 14px;
             font-weight: 500;
@@ -1509,6 +1536,12 @@ watch(discountedPrice, async () => {
 
             &:active {
               opacity: var(--active-opacity);
+            }
+          }
+
+          &.active {
+            span {
+              color: $primary-color;
             }
           }
         }
@@ -1704,16 +1737,19 @@ watch(discountedPrice, async () => {
     }
 
     .bottom-buttons {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 335px;
       height: 50px;
-      margin: 0 auto;
-      padding: 0;
+      margin: 0 0 calc(env(safe-area-inset-bottom) + 20px);
       background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
-      border-radius: 24px;
-      overflow: hidden;
+      border-radius: 50px;
       border: 1px solid $primary-color;
 
       .estimated-price {
@@ -1733,23 +1769,26 @@ watch(discountedPrice, async () => {
 
         .price {
           display: flex;
+          justify-content: center;
           align-items: center;
+          flex-wrap: wrap;
           color: $primary-color;
 
           .current-price {
             color: $primary-color;
-            font-family: $font-family-sf-bold;
+            font-family: $font-family-sf-medium;
             font-size: 16px;
             font-weight: 500;
             line-height: 17px;
 
             .currency-text {
-              font-size: 10px;
+              font-size: 16px;
+              margin-left: -2px;
             }
           }
 
           .original-price {
-            margin: 1px 0 0 4px;
+            margin: 3px 0 0 5px;
             color: #fff;
             font-family: $font-family-sf-medium;
             font-size: 11px;
@@ -1759,6 +1798,7 @@ watch(discountedPrice, async () => {
             line-height: 1;
 
             .currency-text {
+              margin-left: -2px;
               font-size: 10px;
             }
           }
@@ -1766,16 +1806,15 @@ watch(discountedPrice, async () => {
       }
 
       .confirm-button {
-        width: 210px;
-        height: 100%;
-        padding: 0 30px;
+        width: 190px;
+        height: 50px;
+        padding: 0 20px;
         background: $primary-color;
         color: #fff;
         font-size: 16px;
         font-weight: 500;
         line-height: 17px;
-        border: none;
-        border-radius: 0 20px 20px 0;
+        border-radius: 0 50px 50px 0;
 
         :deep(.van-button__text) {
           font-family: $font-family-sf-medium;
@@ -1834,6 +1873,7 @@ watch(discountedPrice, async () => {
           width: 24px;
           height: 24px;
           border-radius: 50%;
+          background: #fff;
 
           &.fpx-icon {
             width: 81px !important;
@@ -1846,12 +1886,16 @@ watch(discountedPrice, async () => {
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          gap: 4px;
-          overflow: hidden;
+          color: $primary-color;
+          color: $text-white-0;
           text-align: center;
+          overflow: hidden;
+
+          &:active {
+            color: $primary-color;
+          }
 
           .payment-name {
-            color: $text-white-0;
             font-family: $font-family-sf-medium;
             font-size: 14px;
             font-weight: 500;
@@ -1861,7 +1905,7 @@ watch(discountedPrice, async () => {
 
           .payment-balance,
           .payment-limit {
-            color: $text-gray-2;
+            opacity: 0.8;
             font-size: 12px;
             line-height: 14px;
             transition: color var(--transition-duration) ease;

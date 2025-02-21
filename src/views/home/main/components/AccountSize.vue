@@ -16,10 +16,10 @@
         </div>
       </div>
       <div style="position: relative; z-index: 1">
-        <div class="con-title">{{ currentTitleText }}</div>
+        <!-- <div class="con-title">{{ currentTitleText }}</div> -->
         <div class="con-desc">{{ currentDescText }}</div>
         <div v-loading="startChallengeLoading" class="con-btn" @click="handleStart()">
-          {{ TEXTS.HOME.ACCOUNTSIZE.START }}
+          {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE_NOW }}
         </div>
         <div v-if="actived !== 2" class="con-btn-list">
           <div class="btn-item" @click="handleStep()">
@@ -236,9 +236,9 @@ const handleChallenge = async () => {
       height: 100%;
       margin-left: 50px;
       color: #010300;
-      font-family: $font-family-sf-medium;
+      font-family: $font-family-sf-heavy;
       font-size: 18px;
-      font-weight: 500;
+      font-weight: 800;
       text-align: center;
       line-height: 24px;
       letter-spacing: 0;
@@ -250,7 +250,7 @@ const handleChallenge = async () => {
     width: 100%;
     margin-top: 70px;
     padding: 0 15px 20px;
-    background: #0d3f3c;
+    background: #083b44;
     border-radius: 20px;
     opacity: 1;
     box-sizing: border-box;
@@ -276,6 +276,7 @@ const handleChallenge = async () => {
         height: 38px;
         padding: 0 10px;
         background: rgb(0 0 0 / 20%);
+        font-family: $font-family-sf-bold;
         font-size: 12px;
         text-align: center;
         border-radius: 24px;
@@ -303,8 +304,9 @@ const handleChallenge = async () => {
 
     .con-desc {
       padding: 0 12px;
+      font-family: $font-family-sf;
       font-size: 15px;
-      text-align: left;
+      text-align: center;
       line-height: 24px;
       margin-bottom: 18px;
     }
@@ -332,6 +334,7 @@ const handleChallenge = async () => {
         width: 140.67px;
         height: 32px;
         background: rgb(0 0 0 / 24%);
+        font-family: $font-family-sf-medium;
         font-size: 13px;
         font-weight: 500;
         text-align: center;

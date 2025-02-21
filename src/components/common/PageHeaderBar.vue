@@ -123,7 +123,7 @@ onMounted(() => {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     width: auto;
     height: 40px;
     padding: 4px 8px;
@@ -134,6 +134,7 @@ onMounted(() => {
     img {
       width: 16px;
       height: 16px;
+      margin-top: 3px;
     }
 
     &:active {

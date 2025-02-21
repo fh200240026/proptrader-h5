@@ -35,7 +35,7 @@
               <img class="avatar" src="@/assets/images/home_head2.png" alt="" />
               <img class="avatar" src="@/assets/images/home_head3.png" alt="" />
             </div>
-            <div class="traders-count">100000+ Traders</div>
+            <div class="traders-count">100,000+ Traders</div>
           </div>
         </div>
 
@@ -51,13 +51,19 @@
           <div class="stat-item">
             <div class="value">
               <span class="prefix">up to</span>
-              <span>$20,0000</span>
+              <span>$200,000</span>
             </div>
             <div class="label">Simulated Funds</div>
           </div>
           <div class="stat-item">
-            <div class="value">Easy Access</div>
-            <div class="label">Start from only $19.8</div>
+            <div class="value">
+              <p>Easy</p>
+              <p>Access</p>
+            </div>
+            <div class="label">
+              <p>Start from</p>
+              <p>$19.80 only</p>
+            </div>
           </div>
         </div>
       </div>
@@ -151,7 +157,7 @@ const handleBannerClick = banner => {
       height: 140px;
       padding: 16px 8px;
       background: #083b44;
-      border: 1.5px solid #247989;
+      border: 1px solid #247989;
       border-radius: 12px;
       margin-top: -75px;
 
@@ -175,7 +181,7 @@ const handleBannerClick = banner => {
             content: '';
             position: absolute;
             top: 15px;
-            right: -10px;
+            right: -20px;
             width: 1px;
             height: 20px;
             background: #fff;
@@ -268,7 +274,7 @@ const handleBannerClick = banner => {
               width: 24px;
               height: 24px;
               border-radius: 50%;
-              border: 2px solid #002329;
+              border: 0.5px solid #fff;
               margin-left: -8px;
 
               &:first-child {
@@ -289,7 +295,7 @@ const handleBannerClick = banner => {
 
       .card-content {
         display: flex;
-        margin-top: -6px;
+        margin-top: -8px;
         gap: 3.5px;
 
         .stat-item {
@@ -305,9 +311,17 @@ const handleBannerClick = banner => {
           font-family: $font-family-sf;
           text-align: center;
 
+          &:nth-child(1) {
+            border-radius: 4px 0 0 4px;
+          }
+
+          &:nth-child(4) {
+            border-radius: 0 4px 4px 0;
+          }
+
           &:nth-child(3) {
             .value {
-              margin-top: -10px;
+              margin-top: -8px;
             }
           }
 
@@ -317,7 +331,8 @@ const handleBannerClick = banner => {
             font-size: 13px;
             font-weight: 800;
             line-height: 12px;
-            margin-bottom: 6px;
+            margin-top: 4px;
+            margin-bottom: 4px;
 
             .prefix {
               display: block;

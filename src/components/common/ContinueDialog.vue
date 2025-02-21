@@ -4,10 +4,11 @@
       <div class="continue-dialog-content">
         <div class="title">80% of your trading profits</div>
         <div class="message">
-          Once you successfully complete the challenge and earn profits, you can receive 80% of your
-          trading profits plus a full refund of your challenge fee.
-          <br /><br />
-          Are you sure you want to give up on this opportunity?
+          <p>
+            Once you successfully complete the challenge and earn profits, you can receive 80% of
+            your trading profits plus a full refund of your challenge fee.
+          </p>
+          <p>Are you sure you want to give up on this opportunity?</p>
         </div>
         <div class="buttons">
           <van-button class="btn confirm" @click="handleConfirm">Continue</van-button>
@@ -46,8 +47,8 @@ const handleConfirm = () => {
   justify-content: space-between;
   align-items: center;
   width: 300px;
-  padding: 25px 20px;
-  border-radius: 30px;
+  height: 300px;
+  padding: 25px 16px 16px;
   background: url('@/assets/images/continue-dialog-background@2x.png') 100% no-repeat;
   background-size: 100% 100%;
   opacity: 1;
@@ -62,7 +63,7 @@ const handleConfirm = () => {
     font-size: 22px;
     font-weight: 900;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     flex-shrink: 0;
     line-height: 24px;
     letter-spacing: 0;
@@ -79,12 +80,16 @@ const handleConfirm = () => {
     font-size: 13px;
     line-height: 16px;
     text-align: left;
+
+    p {
+      margin-bottom: 8px;
+    }
   }
 
   .buttons {
     display: flex;
     flex-direction: column;
-    margin-top: 30px;
+    margin-top: 15px;
     width: 250px;
 
     .btn {

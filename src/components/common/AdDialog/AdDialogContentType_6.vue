@@ -78,9 +78,7 @@ const handleClose = () => {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     overflow: hidden;
-    background: #fff;
   }
 
   .bg-img {

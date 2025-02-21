@@ -1312,6 +1312,7 @@ export const TEXTS = {
       DESC_FREE:
         'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
       START: 'Start',
+      CHALLENGE_NOW: 'Challenge Now',
       STEP: 'Step',
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',

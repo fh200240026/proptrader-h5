@@ -114,25 +114,26 @@ const list = [
 
 <style lang="scss" scoped>
 .step-container {
+  position: relative;
   width: 100vw;
   height: 100%;
-  background-color: $bg-dark-1;
   color: $text-white-0;
-  position: relative;
+  background-color: $bg-dark-1;
+
   .top-title {
     position: relative;
+    z-index: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 31px 0px 34px;
-    z-index: 0;
+    margin: 31px 0 34px;
     padding: 0 10px;
 
     &::before {
       position: absolute;
-      left: -80px;
       top: -28.6px;
+      left: -80px;
       display: block;
       width: 61px;
       height: 89px;
@@ -144,8 +145,8 @@ const list = [
 
     &::after {
       position: absolute;
-      right: -80px;
       top: -28.6px;
+      right: -80px;
       display: block;
       width: 61px;
       height: 89px;
@@ -154,28 +155,31 @@ const list = [
       content: '';
       transform: scale(5);
     }
+
     .title {
+      color: $primary-color;
+      font-family: system-ui;
       font-size: 21px;
       font-weight: 900;
-      line-height: 24px;
       text-align: center;
-      letter-spacing: 0px;
-      color: $primary-color;
+      line-height: 24px;
+      letter-spacing: 0;
       margin-bottom: 8px;
       -webkit-font-smoothing: auto;
       -moz-osx-font-smoothing: auto;
-      font-family: system-ui;
     }
+
     .sub-title {
+      color: #fff;
       font-size: 15px;
       font-weight: normal;
-      line-height: 22px;
       text-align: center;
-      letter-spacing: 0px;
-      color: #ffffff;
+      line-height: 22px;
+      letter-spacing: 0;
       opacity: 0.8;
     }
   }
+
   .step-swipe {
     position: relative;
     z-index: 1;
@@ -190,52 +194,61 @@ const list = [
       transition: all 0.3s;
       overflow: hidden;
       background-color: #fff;
+
       &.last {
         transform: scale(0.8772) translateX(21%);
       }
+
       &.next {
         transform: scale(0.8772) translateX(-7%);
         margin-left: 0;
       }
+
       .head-container {
-        height: 99px;
         display: flex;
         flex-direction: column;
-        align-items: center;
         justify-content: center;
+        align-items: center;
+        height: 99px;
         font-size: 18px;
         font-weight: bold;
         background-size: cover !important;
+
         .mb-4 {
           margin-bottom: 4px;
         }
       }
+
       .content {
         height: 287px;
+
         &.blue {
-          background: linear-gradient(180deg, rgba(#44f1de, 0.2) 0%, #ffffff 37%);
+          background: linear-gradient(180deg, rgba(#44f1de, 0.2) 0%, #fff 37%);
         }
+
         &.green {
-          background: linear-gradient(180deg, rgba(#00ac68, 0.2) 0%, #ffffff 37%);
+          background: linear-gradient(180deg, rgba(#00ac68, 0.2) 0%, #fff 37%);
         }
+
         &.red {
-          background: linear-gradient(180deg, rgba(#f15b44, 0.2) 0%, #ffffff 37%);
+          background: linear-gradient(180deg, rgba(#f15b44, 0.2) 0%, #fff 37%);
         }
+
         .desc {
+          padding: 15px 16px 11px;
+          color: $text-black-1;
           font-size: 14px;
           font-weight: normal;
           line-height: 19px;
-          padding: 15px 16px 11px;
-          color: $text-black-1;
         }
 
         .card-li {
           display: flex;
           align-items: center;
+          padding: 0 16px;
           color: #00a4c3;
           font-size: 15px;
           line-height: 18px;
-          padding: 0 16px;
           margin-bottom: 8px;
 
           &:last-child {
@@ -262,32 +275,38 @@ const list = [
       transform: translateX(-6%);
     }
   }
+
   .btn {
-    margin: 56px 20px 50px;
-    height: 50px;
-    border-radius: 100px;
-    background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
-    box-sizing: border-box;
-    border: 1px solid #ffffff;
+    position: relative;
+    z-index: 2;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    height: 50px;
+    margin: 56px 20px 50px;
+    background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
+    color: $text-red-0;
+    font-family: system-ui;
     font-size: 20px;
     font-weight: 800;
-    color: $text-red-0;
-    position: relative;
-    z-index: 1;
+    border-radius: 100px;
+    box-sizing: border-box;
+    border: 1px solid #fff;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
-    font-family: system-ui;
+    cursor: pointer;
   }
+
   .bottom-container {
     position: fixed;
     bottom: 0;
     left: 0;
+    z-index: 1;
     width: 100%;
     height: 143px;
     overflow: hidden;
+    pointer-events: none;
+
     &::after {
       content: '';
       position: absolute;
@@ -297,6 +316,7 @@ const list = [
       height: 283px;
       background-image: url('@/assets/images/page_footer_bac@2x.png');
       background-size: cover;
+      pointer-events: none;
     }
   }
 }

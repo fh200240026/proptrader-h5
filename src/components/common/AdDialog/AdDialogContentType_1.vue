@@ -13,7 +13,7 @@
           <div class="equal">=</div>
           <div class="amount">$2,000</div>
         </div>
-        <div class="desc">The 2,000 Challenge is now available for just $19.8</div>
+        <div class="desc">The $2,000 Challenge is now available for just $19.8</div>
         <div class="note">Only the first purchase of Vebson's $2000 Challenge is eligible</div>
         <div class="start-btn" @click="handleStart">Start now</div>
       </div>
@@ -61,7 +61,6 @@ const handleClose = () => {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     overflow: hidden;
   }
 
@@ -100,7 +99,7 @@ const handleClose = () => {
     color: transparent;
     font-family: $font-family-sf-black;
     font-size: 48px;
-    font-weight: 800;
+    font-weight: 900;
     text-align: center;
     transform: translateX(-50%);
     border-radius: 4px;
@@ -109,7 +108,7 @@ const handleClose = () => {
     letter-spacing: -3px;
     background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
     background-clip: text;
-    -webkit-text-stroke: 2px #168722;
+    -webkit-text-stroke: 2.5px #168722;
 
     // &::after {
     //   content: '$19.8';
@@ -138,7 +137,7 @@ const handleClose = () => {
     letter-spacing: -2px;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    -webkit-text-stroke: 2px #168722;
+    -webkit-text-stroke: 2.5px #168722;
   }
 
   .equal {

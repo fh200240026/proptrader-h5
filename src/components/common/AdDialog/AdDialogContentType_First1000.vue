@@ -8,7 +8,8 @@
         v-loading="!imageLoaded"
       />
       <teleport to=".van-overlay">
-        <img class="firework-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
+        <img class="light-img" src="@/assets/images/ad-dialog/popup-light@2x.png" />
+        <img class="lihua-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
       </teleport>
       <teleport to=".van-overlay">
         <div class="popup-title">New users only!</div>
@@ -64,13 +65,25 @@ const handleClose = () => {
 </script>
 
 <style lang="scss">
-.firework-img {
+.lihua-img {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 100;
   width: 352px;
   height: 225px;
+  margin-top: -135px;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.light-img {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  z-index: 100;
+  width: 100%;
+  height: 718px;
   margin-top: -135px;
   transform: translate(-50%, -50%);
   object-fit: cover;
@@ -85,9 +98,9 @@ const handleClose = () => {
   height: 330px;
   margin-top: -55px;
   color: #fff;
-  font-family: $font-family-sf-medium;
+  font-family: $font-family-sf;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: bold;
   transform: translate(-50%, -50%);
   text-align: center;
 }
@@ -141,13 +154,13 @@ const handleClose = () => {
         color: transparent;
         font-family: $font-family-sf-black;
         font-size: 16px;
-        font-weight: 700;
+        font-weight: 900;
         line-height: 20px;
         margin-bottom: 5px;
         letter-spacing: -0.5px;
         background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
         background-clip: text;
-        -webkit-text-stroke: 1px #168722;
+        -webkit-text-stroke: 1.5px #168722;
       }
 
       .amount {
@@ -155,12 +168,12 @@ const handleClose = () => {
         color: transparent;
         font-family: $font-family-sf-black;
         font-size: 48px;
-        font-weight: 800;
+        font-weight: 900;
         line-height: 38px;
         letter-spacing: -3px;
         background-image: linear-gradient(180deg, #fef959 0%, #fff 98%);
         background-clip: text;
-        -webkit-text-stroke: 2px #168722;
+        -webkit-text-stroke: 3px #168722;
       }
     }
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="sub-page-layout">
+  <div class="sub-page-layout" :style="{ background: background }">
     <nav-bar :title="title" :show-back="showBack" :callback="callback" :bg-color="navBarBgColor" />
     <div class="sub-page-content" ref="contentRef">
       <slot></slot>
@@ -25,6 +25,10 @@ defineProps({
     type: Function
   },
   navBarBgColor: {
+    type: String,
+    default: ''
+  },
+  background: {
     type: String,
     default: ''
   }
@@ -56,8 +60,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   height: 100%;
+  background: $bg-dark-1;
   color: $text-white-0;
-  background-color: $bg-dark-1;
   overflow: hidden;
 
   .sub-page-content {
