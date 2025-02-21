@@ -4,7 +4,7 @@
       <div class="popup-header">
         <img src="/favicon.svg" class="app-icon" alt="app icon" />
         <div class="app-info">
-          <h3 class="app-name">Vebson Prop Trader</h3>
+          <h3 class="app-name">Prop Trader</h3>
           <p class="app-desc">安装应用以获得最佳体验</p>
         </div>
       </div>

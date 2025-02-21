@@ -17,7 +17,7 @@
     <div class="about-content">
       <meta
         itemprop="description"
-        content="Want to trade for the best prop firm? Install our app & join the Vebson Prop community."
+        content="Want to trade for the best prop firm? Install our app & join the Prop Trader community."
       />
       <div class="description">
         <ul class="feature-list">
@@ -25,10 +25,10 @@
             <span class="normal-text"
               >Want to trade for the best prop firm? Install our app & join the
             </span>
-            <span class="highlight">Vebson Prop</span> <span class="normal-text"> community.</span>
+            <span class="highlight">Prop Trader</span> <span class="normal-text"> community.</span>
           </li>
           <li>
-            <span class="highlight">Vebson Prop </span>
+            <span class="highlight">Prop Trader </span>
             <span class="normal-text">is a forex trading evaluation platform with </span>
             <span class="highlight">the lowest participation funds in the world</span>
             <span class="normal-text"

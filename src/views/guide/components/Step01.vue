@@ -2,7 +2,7 @@
   <div class="step-container">
     <div class="img-container">
       <img class="step-bg" src="@/assets/images/guide_step1.jpg" alt="" />
-      <img class="logo" src="@/assets/images/new_logo.png" alt="" />
+      <img class="logo" src="@/assets/images/logo/logo_white.png" alt="" />
     </div>
     <div class="title">{{ TEXTS.GUIDE.STEP01.TITLE }}</div>
     <div class="desc" v-html="formattedDesc"></div>

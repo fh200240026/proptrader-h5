@@ -28,7 +28,7 @@
                 itemprop="image"
               />
               <div class="app-title-wrapper">
-                <h1 class="app-title" itemprop="name">Vebson Prop</h1>
+                <h1 class="app-title" itemprop="name">Prop Trader</h1>
                 <div class="developer-wrapper">
                   <div class="developer-name">
                     <span>In-app purchases</span>
@@ -182,7 +182,7 @@ import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { TEXTS } from '@/constants/texts'
 import ClipboardJS from 'clipboard'
-import appIcon from '@/assets/images/ad/app_icon.png'
+import appIcon from '@/assets/images/logo/logo_color.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 

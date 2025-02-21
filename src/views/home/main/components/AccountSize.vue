@@ -348,7 +348,7 @@ const handleChallenge = async () => {
   .home-challenge-btn {
     position: fixed;
     right: 20px;
-    bottom: calc(env(safe-area-inset-bottom) + 60px);
+    bottom: calc(env(safe-area-inset-bottom) + 65px);
     left: 20px;
     z-index: 999;
     display: flex;

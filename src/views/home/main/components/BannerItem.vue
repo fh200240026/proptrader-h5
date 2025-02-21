@@ -17,7 +17,7 @@
           <div class="company-info">
             <img class="logo" src="@/assets/images/home_logo.png" alt="" />
             <div class="rating">
-              <div class="name">Vebson Prop Trade</div>
+              <div class="name">Prop Trader</div>
               <div class="stars">
                 <div class="star"><van-icon name="star" /></div>
                 <div class="star"><van-icon name="star" /></div>

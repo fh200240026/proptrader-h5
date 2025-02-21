@@ -57,9 +57,9 @@ export default defineConfig(({ command, mode }) => {
         injectRegister: 'auto',
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
         manifest: {
-          name: 'Vebson Prop Trader',
+          name: 'Prop Trader',
           short_name: 'Prop Trader',
-          description: 'Vebson Prop Trader - Your Trading Partner',
+          description: 'Prop Trader - Your Trading Partner',
           theme_color: '#000000',
           background_color: '#ffffff',
           display: 'standalone',
@@ -67,61 +67,61 @@ export default defineConfig(({ command, mode }) => {
           start_url: '/',
           icons: [
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '48x48',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '72x72',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '96x96',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '128x128',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '144x144',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '180x180',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '384x384',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/logo_color.png',
               sizes: '1024x1024',
               type: 'image/png',
               purpose: 'any'

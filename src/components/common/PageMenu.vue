@@ -20,7 +20,7 @@
               <span>{{ item.text }}</span>
             </div>
           </div>
-          <img class="logo" src="@/assets/images/logo_new2.png" alt="" />
+          <img class="logo" src="@/assets/images/logo/logo_color.png" alt="" />
         </div>
       </div>
 
@@ -209,8 +209,8 @@ watch(route, () => {
 
     .logo {
       position: absolute;
-      bottom: 35px;
-      left: 35px;
+      bottom: 0;
+      left: 25px;
       z-index: 0;
       width: 130px;
       object-fit: contain;

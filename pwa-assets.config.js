@@ -14,6 +14,6 @@ export default defineConfig({
       sizes: [180]
     }
   },
-  images: ['public/logo.png'],
+  images: ['public/logo_color.png'],
   outDir: 'public'
 })

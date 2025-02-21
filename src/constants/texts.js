@@ -93,7 +93,7 @@ export const TEXTS = {
     }
   },
   ACCOUNT: {
-    TITLE: 'Vebson Prop Challenge',
+    TITLE: 'Prop Trader Challenge',
     TRADING_CONDITIONS: 'Trading Conditions',
     ACCOUNT_BALANCE: 'Account Balance（USD）',
     FEES: 'Fees',
@@ -120,7 +120,7 @@ export const TEXTS = {
   CHALLENGE_RULES: {
     TITLE: 'How it works',
     HEADER: {
-      TITLE: 'How the Vebson Prop Trader Challeng Works',
+      TITLE: 'How the Prop Trader Challeng Works',
       DESCRIPTION:
         'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
     },
@@ -139,7 +139,7 @@ export const TEXTS = {
       NUMBER: 'STEP 02',
       TITLE: 'Evaluation Phase',
       DESCRIPTION:
-        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Vebson Prop Traders.',
+        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
       RULES: {
         PROFIT: 'Profit target 5%',
         LOSS: 'Loss limits 10%',
@@ -150,7 +150,7 @@ export const TEXTS = {
       NUMBER: 'STEP 03',
       TITLE: 'Become An Prop Trader',
       DESCRIPTION:
-        'By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+        'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
       RULES: {
         PROFIT: 'No profit target',
         LOSS: 'Loss limits 10%',
@@ -257,8 +257,8 @@ export const TEXTS = {
     },
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
-    TERMS_TITLE: 'VEBSON PROP TRADER TERMS AND CONDITIONS (PTC)',
-    TERMS_CONTENT: `VEBSON PROP TRADER TERMS AND CONDITIONS (PTC) These Vebson Prop Trader Terms and Conditions (the "PTC") govern the rights and obligations in connection with the use of services provided by Vebson Ltd. (the "Services"), offered primarily through the www.vebson.com/prop-trader website (the "Website"). Please read these PTC carefully. You are under no obligation to use the Services if you do not agree or understand any portion of these Terms, nor should you use the Services unless you understand and agree to these Terms. 1. INTRODUCTORY PROVISIONS 1.1. These PTC govern your ("you", "your", or the "Customer") rights and obligations in connection with the use of the Services provided by Vebson Ltd., with its registered office and licensed in Saint Lucia. ("we", "our", or the "Provider"). 1.2. By registering on the Website or, where registration is not required, no later than by your first use of the Services, you are entering into a contract with the Provider for the provision of the Services you select. The PTC form an integral part of such a contract, and by accepting the contract with the Provider, you express your agreement to these PTC. 1.3. The Services are intended only for persons over the age of 18 who reside in countries where the Services are available. By registering on the Website, you confirm that you are over 18 years of age. If you are under 18, you may not use the Services. You agree to access and use the Services only from countries where such use is lawful. 1.4. The Provider shall not offer Services to Customers who are (i) nationals or residents of Restricted Jurisdictions, (ii) subject to international sanctions, or (iii) have a criminal record involving financial crime or terrorism. The Provider reserves the right to refuse, restrict, or terminate the provision of Services to such Customers and to prohibit them from using the Services, including the Client Section and/or Trading Platform. 1.5. The Services consist of providing tools for simulated foreign exchange trading on the FOREX market or simulated trading with other instruments on various financial markets, analytical tools, training materials, access to the Client Section, and other related services. You acknowledge that the trading you conduct using the Services is entirely simulated and that the funds involved are fictional, with no real-world monetary value. 1.6. NONE OF THE SERVICES PROVIDED BY VEBSON LTD. CONSTITUTE INVESTMENT ADVICE OR RECOMMENDATIONS. We do not provide guidance, instructions, or advice on specific transactions, nor do we accept any such guidance or instructions from you. No Vebson employees or representatives are autho`,
+    TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
+    TERMS_CONTENT: `PROP TRADER TERMS AND CONDITIONS (PTC) These Prop Trader Terms and Conditions (the "PTC") govern the rights and obligations in connection with the use of services provided by Vebson Ltd. (the "Services"), offered primarily through the www.vebson.com/prop-trader website (the "Website"). Please read these PTC carefully. You are under no obligation to use the Services if you do not agree or understand any portion of these Terms, nor should you use the Services unless you understand and agree to these Terms. 1. INTRODUCTORY PROVISIONS 1.1. These PTC govern your ("you", "your", or the "Customer") rights and obligations in connection with the use of the Services provided by Vebson Ltd., with its registered office and licensed in Saint Lucia. ("we", "our", or the "Provider"). 1.2. By registering on the Website or, where registration is not required, no later than by your first use of the Services, you are entering into a contract with the Provider for the provision of the Services you select. The PTC form an integral part of such a contract, and by accepting the contract with the Provider, you express your agreement to these PTC. 1.3. The Services are intended only for persons over the age of 18 who reside in countries where the Services are available. By registering on the Website, you confirm that you are over 18 years of age. If you are under 18, you may not use the Services. You agree to access and use the Services only from countries where such use is lawful. 1.4. The Provider shall not offer Services to Customers who are (i) nationals or residents of Restricted Jurisdictions, (ii) subject to international sanctions, or (iii) have a criminal record involving financial crime or terrorism. The Provider reserves the right to refuse, restrict, or terminate the provision of Services to such Customers and to prohibit them from using the Services, including the Client Section and/or Trading Platform. 1.5. The Services consist of providing tools for simulated foreign exchange trading on the FOREX market or simulated trading with other instruments on various financial markets, analytical tools, training materials, access to the Client Section, and other related services. You acknowledge that the trading you conduct using the Services is entirely simulated and that the funds involved are fictional, with no real-world monetary value. 1.6. NONE OF THE SERVICES PROVIDED BY VEBSON LTD. CONSTITUTE INVESTMENT ADVICE OR RECOMMENDATIONS. We do not provide guidance, instructions, or advice on specific transactions, nor do we accept any such guidance or instructions from you. No Vebson employees or representatives are autho`,
     CONFIRM_BUTTON: 'Confirm & Proceed to payment',
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
     PROMOTION_INFO: (balance, price, balance2) =>
@@ -370,7 +370,7 @@ export const TEXTS = {
   ACCOUNT_INTRO: {
     TITLE: 'Account introduction',
     CHALLENGE: {
-      TITLE: 'Vebson Prop Trader Challenge',
+      TITLE: 'Prop Trader Challenge',
       DESCRIPTION:
         'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
       AMOUNT: 'Trade up to $200,000 Prop Trader Account',
@@ -380,7 +380,7 @@ export const TEXTS = {
         'Full Account Analysis',
         'Premium Apps'
       ],
-      BUTTON: 'START Vebson Prop Trader CHALLENGE'
+      BUTTON: 'START Prop Trader CHALLENGE'
     },
     FREE_TRIAL: {
       TITLE: 'Free Trial',
@@ -744,7 +744,7 @@ export const TEXTS = {
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
         TITLE: 'IB Programe',
-        COMMISSION_TITLE: 'Vebson Prop Trader Partner',
+        COMMISSION_TITLE: 'Prop Trader Partner',
         COMMISSION_SUBTITLE: 'Commission Structure',
         COMMISSION_CONTENT:
           'Earn up to 20% in commission paid out for each of your referral efforts!',
@@ -1223,8 +1223,8 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01: {
-      TITLE: 'Vebson Prop',
-      DESC: 'Vebson Prop is a forex trading evaluation platform with {highlight} the lowest participation funds in the world {/highlight}, helping traders obtain funding accounts through evaluation challenges.',
+      TITLE: 'Prop Trader',
+      DESC: 'Prop Trader is a forex trading evaluation platform with {highlight} the lowest participation funds in the world {/highlight}, helping traders obtain funding accounts through evaluation challenges.',
       NEXT_BTN: 'Next',
       LI01: 'Reward up to 80% of simulated profits',
       LI02: 'Refundable Fees',
@@ -1320,7 +1320,7 @@ export const TEXTS = {
     }
   },
   TRADING_CONDITION: {
-    VEBSON_PROP_CHALLENGE: 'Vebson Prop Challenge',
+    VEBSON_PROP_CHALLENGE: 'Prop Trader Challenge',
     TRADING_CONDITION: 'Trading Conditions',
     ACCOUNT_BALANCE: 'Account Balance（USD）',
     STEP_01: 'Step 01',
@@ -1335,7 +1335,7 @@ export const TEXTS = {
     CHALLENGE: 'Challenge'
   },
   STEP: {
-    TITLE: 'How the Vebson Prop Trader Challeng Works',
+    TITLE: 'How the Prop Trader Challeng Works',
     DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
     STEP: 'STEP 0',
     CHALLENGE_PHASE: 'Challenge Phase',
@@ -1343,10 +1343,10 @@ export const TEXTS = {
       'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
     EVALUATION_PHASE: 'Evaluation Phase',
     EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Vebson Prop Traders.',
+      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
     BECOME_PROP_TRADER: 'Become An Prop Trader',
     BECOME_PROP_TRADER_DESC:
-      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
     CHALLENGE: 'Challenge'
   },
   // 正尝试唤起app，请稍等

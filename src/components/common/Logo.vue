@@ -1,6 +1,6 @@
 <template>
   <div class="logo">
-    <img src="@/assets/images/new_logo.png" alt="Vebson Prop Trader" />
+    <img src="@/assets/images/logo/logo_white.png" alt="Prop Trader" />
   </div>
 </template>
 

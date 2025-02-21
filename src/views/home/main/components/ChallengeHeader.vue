@@ -113,7 +113,7 @@ const mockBanners = [
     highlight: 'Never Trade Alone',
     cardTitle: 'Enjoy 80% Profits + Refundable Fees',
     cardDesc:
-      'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Vebson Prop Challenger to gain 80% of your profits and we will get your fees refunded.',
+      'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Prop Trader Challenger to gain 80% of your profits and we will get your fees refunded.',
     bgImage: new URL('@/assets/images/ad-banner.webp', import.meta.url).href
   }
   // {
@@ -161,7 +161,7 @@ const defaultBanners = [
     highlight: 'Never Trade Alone',
     cardTitle: 'Enjoy 80% Profits + Refundable Fees',
     cardDesc:
-      'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Vebson Prop Challenger to gain 80% of your profits and we will get your fees refunded.',
+      'Join our challenge and access up to $200,000 in simulated funds with a low one-time fee. Become a Prop Trader Challenger to gain 80% of your profits and we will get your fees refunded.',
     bgImage: new URL('@/assets/images/ad-banner.webp', import.meta.url).href
   }
 ]

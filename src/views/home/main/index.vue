@@ -131,16 +131,15 @@ const fetchHomeData = async () => {
 //   }
 // }
 
-const scrollFunc = e => {
-  console.log('scroll', e)
-  // 判断距离底部60px时隐藏按钮
-  if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
-    // do something
-    showBtn.value = false
-  } else {
-    showBtn.value = true
-  }
-}
+// const scrollFunc = e => {
+//   // 判断距离底部60px时隐藏按钮
+//   if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
+//     // do something
+//     showBtn.value = false
+//   } else {
+//     showBtn.value = true
+//   }
+// }
 
 onActivated(() => {
   // 监听滚动条
@@ -182,7 +181,7 @@ onBeforeUnmount(() => {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
-    padding-bottom: calc(env(safe-area-inset-bottom));
+    padding-bottom: calc(env(safe-area-inset-bottom) + 45px);
 
     &::-webkit-scrollbar {
       display: none;
