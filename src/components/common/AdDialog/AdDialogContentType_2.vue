@@ -41,7 +41,9 @@ const handleImageLoad = () => {
 }
 
 const handleStart = () => {
-  router.push({ name: ROUTES.ADD_CHALLENGE })
+  router.push({
+    name: ROUTES.FREE_TRIAL
+  })
   emit('close')
 }
 

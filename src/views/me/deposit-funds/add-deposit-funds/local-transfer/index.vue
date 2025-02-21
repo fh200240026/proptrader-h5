@@ -120,7 +120,7 @@
             >
               <template #extra>
                 <div style="display: flex; align-items: center; color: rgb(255 255 255 / 50%)">
-                  {{ route.query.from === 'add-challenge' ? 'USD' : 'PKR' }}
+                  PKR
                 </div>
               </template>
             </number-input>
@@ -147,7 +147,7 @@
           />
 
           <!-- 当前汇率和实际金额 -->
-          <div class="exchange-rate" v-if="route.query.from !== 'add-challenge'">
+          <div class="exchange-rate">
             <div class="exchange-rate-item">
               {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.EXCHANGE_RATE }}:
               {{ localTransferInfo.exchangeRate }}
@@ -236,10 +236,6 @@ const formData = reactive({
 const actualAmount = computed(() => {
   if (!formData.amount || !localTransferInfo.value?.exchangeRate) return null
   const amount = parseFloat(formData.amount)
-  // 如果是从add-challenge页面来的,amount就是USD金额,不需要转换
-  if (route.query.from === 'add-challenge') {
-    return amount.toFixed(2)
-  }
   // 否则需要进行汇率转换
   return (amount / localTransferInfo.value.exchangeRate).toFixed(2)
 })
@@ -317,17 +313,11 @@ const fetchLocalTransferInfo = async () => {
     await localTransferStore.fetchLocalTransferInfo()
     // 得到值了，填充金额默认值
     if (route.query.amount) {
-      if (route.query.from === 'add-challenge') {
-        // 如果是从add-challenge页面来的,amount就是USD金额,直接使用
-        formData.amount = Number(route.query.amount).toFixed(2)
-      } else {
-        // 否则需要进行汇率转换
-        const amount = (
-          (localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)
-        ).toFixed(3)
-        // 对amount保留两位小数,向上取整
-        formData.amount = Number((Math.ceil(amount * 100) / 100).toFixed(2))
-      }
+      const amount = (
+        (localTransferInfo.value?.exchangeRate || 1) * Number(route.query.amount)
+      ).toFixed(3)
+      // 对amount保留两位小数,向上取整
+      formData.amount = Number((Math.ceil(amount * 100) / 100).toFixed(2))
     }
   } catch (error) {
     console.error('Failed to fetch local transfer info:', error)

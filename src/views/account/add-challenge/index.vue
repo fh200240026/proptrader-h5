@@ -276,7 +276,11 @@
             <div class="estimated-price">
               <div class="price">
                 <span class="current-price">
-                  <template v-if="formData.paymentMethod === 2 && actualAmount">
+                  <template
+                    v-if="
+                      (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
+                    "
+                  >
                     <span class="currency-text">PKR </span>
                     {{ actualAmount }}
                   </template>
@@ -600,7 +604,7 @@ const onConfirm = async () => {
         if (params.paymentMethods === 3) {
           router.push({
             name: ROUTES.LOCAL_TRANSFER,
-            query: { id: result.login, amount: discountedPrice.value, from: 'add-challenge' }
+            query: { id: result.login, amount: discountedPrice.value }
           })
         } else {
           router.push({ name: ROUTES.LOCAL_TRANSFER, amount: discountedPrice.value })
@@ -980,13 +984,14 @@ const handleContinueCancel = () => {
 
 // 获取实际支付金额
 const fetchActualAmount = async () => {
-  if (formData.paymentMethod !== 2 && formData.paymentMethod !== 4) return
+  if (formData.paymentMethod !== 2 && formData.paymentMethod !== 3 && formData.paymentMethod !== 4)
+    return
 
   try {
     await actualAmountStore.fetchActualAmount({
       amount: discountedPrice.value,
       type: 0,
-      currency: formData.paymentMethod === 2 ? 1 : 3
+      currency: formData.paymentMethod === 4 ? 3 : 1
     })
   } catch (error) {
     console.error('Failed to fetch actual amount:', error)
@@ -1787,6 +1792,7 @@ watch(discountedPrice, async () => {
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-top: 12px;
+      min-height: 60px;
 
       // 添加loading样式
       :deep([data-v-loading]) {

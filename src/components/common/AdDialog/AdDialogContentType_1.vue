@@ -14,9 +14,7 @@
           <div class="amount">$2,000</div>
         </div>
         <div class="desc">The 2,000 Challenge is now available for just $19.8</div>
-        <div class="note">
-          *Only available for the first purchase of 2000 after registration, limited to one use only
-        </div>
+        <div class="note">Only the first purchase of Vebson's $2000 Challenge is eligible</div>
         <div class="start-btn" @click="handleStart">Start now</div>
       </div>
     </div>
