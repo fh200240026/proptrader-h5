@@ -131,19 +131,19 @@ const fetchHomeData = async () => {
 //   }
 // }
 
-// const scrollFunc = e => {
-//   // 判断距离底部60px时隐藏按钮
-//   if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
-//     // do something
-//     showBtn.value = false
-//   } else {
-//     showBtn.value = true
-//   }
-// }
+const scrollFunc = e => {
+  // 判断距离底部60px时隐藏按钮
+  if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
+    // do something
+    showBtn.value = false
+  } else {
+    showBtn.value = true
+  }
+}
 
 onActivated(() => {
   // 监听滚动条
-  keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
+  // keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
 
   // 获取首页数据
   fetchHomeData()
