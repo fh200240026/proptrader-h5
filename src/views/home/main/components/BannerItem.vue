@@ -15,7 +15,7 @@
       <div class="info-card">
         <div class="card-header">
           <div class="company-info">
-            <img class="logo" src="@/assets/images/home_logo.png" alt="" />
+            <img class="logo" src="@/assets/images/logo/logo_white.png" alt="" />
             <div class="rating">
               <div class="name">Prop Trader</div>
               <div class="stars">
@@ -189,8 +189,10 @@ const handleBannerClick = banner => {
           }
 
           .logo {
-            width: 33.5px;
-            height: 23px;
+            // width: 33.5px;
+            // height: 23px;
+            width: 35px;
+            height: 35px;
           }
 
           .rating {

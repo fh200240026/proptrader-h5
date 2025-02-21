@@ -155,21 +155,33 @@
                     class="info-tooltip"
                     :data-position="(balanceAmounts.indexOf(formData.balance) % 3) + 1"
                     v-show="
-                      formData.balance === balanceAmounts[index - (index % 3)] ||
-                      formData.balance === balanceAmounts[index - (index % 3) + 1] ||
-                      formData.balance === balanceAmounts[index - (index % 3) + 2]
+                      (getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
+                        getBalanceOption(formData.balance)?.promotions?.includes('First')) &&
+                      (formData.balance === balanceAmounts[index - (index % 3)] ||
+                        formData.balance === balanceAmounts[index - (index % 3) + 1] ||
+                        formData.balance === balanceAmounts[index - (index % 3) + 2])
                     "
                   >
                     <div class="tooltip-content">
-                      <span>
-                        {{
-                          TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
-                            formData.balance,
-                            currentPrice,
-                            formData.balance
-                          )
-                        }}</span
+                      <template
+                        v-if="getBalanceOption(formData.balance)?.promotions?.includes('First')"
                       >
+                        <span>
+                          {{
+                            TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
+                              formData.balance,
+                              currentPrice,
+                              formData.balance
+                            )
+                          }}</span
+                        >
+                      </template>
+                      <template
+                        v-else-if="getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon"
+                      >
+                        <span>{{ showBuyOneGetOneInfo(formData.balance) }}</span>
+                      </template>
+                      <template v-else> </template>
                     </div>
                   </div>
                 </template>
@@ -202,13 +214,13 @@
                   src="@/assets/images/payment-method-usdt@2x.png"
                 />
                 <img
-                  v-if="option.value === 3"
+                  v-else-if="option.value === 3"
                   class="payment-icon"
                   src="@/assets/images/payment-method-local-transfer@2x.png"
                 />
                 <img
-                  v-if="option.value === 4"
-                  class="payment-icon fpx-icon"
+                  v-else-if="option.value === 4"
+                  class="fpx-icon"
                   src="@/assets/images/payment-method-FPX@2x.png"
                 />
                 <div v-if="option.value !== 4" class="payment-info">
@@ -949,23 +961,29 @@ const giftAmountMap = new Map([
   [200000, 10000] // 200k赠送10k
 ])
 
-const showBuyOneGetOneInfo = amount => {
+const showBuyOneGetOneInfo = (amount, isShowDialog = false) => {
   console.log('showBuyOneGetOneInfo called with amount:', amount)
-  dialogVisible.value = true
+  if (isShowDialog) {
+    dialogVisible.value = true
+  }
   currentDialogInfo.value = {
     title: 'Buy 1 Get 1 Free',
     message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
   }
+  return currentDialogInfo.value.message
 }
 
-const showPromotionInfo = amount => {
+const showPromotionInfo = (amount, isShowDialog = false) => {
   console.log('showPromotionInfo called with amount:', amount)
+  if (isShowDialog) {
+    dialogVisible.value = true
+  }
   const option = getBalanceOption(amount)
-  dialogVisible.value = true
   currentDialogInfo.value = {
     title: getBalanceOption(amount).promotions,
     message: `The ${amount} funded account is now available for just $ ${option.price}`
   }
+  return currentDialogInfo.value.message
 }
 
 const showProAccountInfo = () => {
@@ -1874,11 +1892,11 @@ watch(discountedPrice, async () => {
           height: 24px;
           border-radius: 50%;
           background: #fff;
+        }
 
-          &.fpx-icon {
-            width: 81px !important;
-            height: 34px !important;
-          }
+        .fpx-icon {
+          width: 81px !important;
+          height: 34px !important;
         }
 
         .payment-info {

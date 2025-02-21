@@ -40,7 +40,10 @@ const handleImageLoad = () => {
 }
 
 const handleStart = () => {
-  router.push({ name: ROUTES.ADD_CHALLENGE })
+  router.push({
+    name: ROUTES.ADD_CHALLENGE,
+    query: { balance: 5000 }
+  })
   emit('close')
 }
 
