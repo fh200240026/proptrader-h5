@@ -3,16 +3,16 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/ad-dialog_1.png"
+        src="@/assets/images/ad-dialog/ad-dialog_1-outline_text@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="price">$19.8</div>
+        <!-- <div class="price">$19.8</div>
         <div class="equal-amount-wrapper">
           <div class="equal">=</div>
           <div class="amount">$2,000</div>
-        </div>
+        </div> -->
         <div class="desc">The $2,000 Challenge is now available for just $19.8</div>
         <div class="note">Only the first purchase of Vebson's $2000 Challenge is eligible</div>
         <div class="start-btn" @click="handleStart">Start now</div>
@@ -51,8 +51,8 @@ const handleClose = () => {
 <style lang="scss" scoped>
 .promotion-dialog {
   position: relative;
-  width: 290px;
-  height: 306px;
+  width: 290.5px;
+  height: 327px;
   margin: 0 auto;
   border-radius: 12px;
   overflow: visible;
@@ -152,15 +152,13 @@ const handleClose = () => {
 
   .desc {
     position: absolute;
-    top: 135px;
+    top: 155px;
     padding: 0 20px;
     color: #333;
     font-family: $font-family-sf-bold;
     font-size: 17px;
     font-weight: 700;
-    font-weight: bold;
     text-align: left;
-    font-variation-settings: 'opsz' auto;
     margin-bottom: 8px;
     line-height: 22px;
     letter-spacing: 0;
@@ -168,7 +166,7 @@ const handleClose = () => {
 
   .note {
     position: absolute;
-    top: 185px;
+    top: 205px;
     padding: 0 20px;
     color: rgb(3 36 42 / 60%);
     font-size: 12px;
@@ -179,7 +177,7 @@ const handleClose = () => {
 
   .start-btn {
     position: absolute;
-    top: 240px;
+    top: 260px;
     width: 250px;
     height: 44px;
     background: #f15b44;

@@ -3,7 +3,7 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/ad-dialog_3@2x.png"
+        src="@/assets/images/ad-dialog/ad-dialog_3-outline_text@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
@@ -13,10 +13,10 @@
           Free Prop Challenge of <span class="highlight">up to</span><br />
           <span class="amount">$10,000</span> to be given away
         </div>
-        <div class="amount-box">
+        <!-- <div class="amount-box">
           <div class="amount-value">$10,000</div>
           <div class="up-to">UP TO</div>
-        </div>
+        </div> -->
         <div class="start-btn" @click="handleStart">Start now</div>
       </div>
     </div>

@@ -48,7 +48,7 @@ const handleConfirm = () => {
   align-items: center;
   width: 300px;
   height: 300px;
-  padding: 25px 16px 16px;
+  padding: 20px 16px 16px;
   background: url('@/assets/images/continue-dialog-background@2x.png') 100% no-repeat;
   background-size: 100% 100%;
   opacity: 1;
@@ -89,7 +89,7 @@ const handleConfirm = () => {
   .buttons {
     display: flex;
     flex-direction: column;
-    margin-top: 15px;
+    margin-top: 10px;
     width: 250px;
 
     .btn {

@@ -3,7 +3,7 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/popup-new_users_only@2x.png"
+        src="@/assets/images/ad-dialog/popup-new_users_only-outline_text@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
@@ -15,10 +15,10 @@
         <div class="popup-title">New users only!</div>
       </teleport>
       <div class="dialog-content">
-        <div class="income-box">
+        <!-- <div class="income-box">
           <div class="label">Average Payout</div>
           <div class="amount">$1,357</div>
-        </div>
+        </div> -->
         <div class="desc">The $1,000 funded account is now available for just</div>
         <div class="price-box">
           <span class="current-price">$ 2.99</span>
@@ -182,7 +182,7 @@ const handleClose = () => {
       font-family: $font-family-sf-medium;
       font-size: 15px;
       font-weight: 500;
-      margin-top: 35px;
+      margin-top: 135px;
       line-height: 16px;
       letter-spacing: 0;
       text-align: left;

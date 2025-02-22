@@ -211,19 +211,31 @@
                 <img
                   v-if="option.value === 1"
                   class="payment-icon"
-                  src="@/assets/images/payment-method-usdt@2x.png"
+                  src="@/assets/images/payment-methods-usdt@2x.png"
                 />
+                <!-- <img
+                  v-else-if="option.value === 2"
+                  class="easypaisa-jazzcash-icon"
+                  src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
+                /> -->
                 <img
                   v-else-if="option.value === 3"
                   class="payment-icon"
-                  src="@/assets/images/payment-method-local-transfer@2x.png"
+                  src="@/assets/images/payment-methods-local-transfer@2x.png"
                 />
                 <img
                   v-else-if="option.value === 4"
                   class="fpx-icon"
-                  src="@/assets/images/payment-method-FPX@2x.png"
+                  src="@/assets/images/payment-methods-FPX@2x.png"
                 />
-                <div v-if="option.value !== 4" class="payment-info">
+                <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
+                  <img
+                    class="easypaisa-jazzcash-icon"
+                    src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
+                  />
+                  <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
+                </div>
+                <div v-else-if="option.value !== 4" class="payment-info">
                   <div class="payment-name">{{ option.label }}</div>
                   <div v-if="option.type === 0" class="payment-balance">
                     (Balance: {{ option.balance }} USD)
@@ -1894,8 +1906,34 @@ watch(discountedPrice, async () => {
         }
 
         .fpx-icon {
-          width: 81px !important;
-          height: 34px !important;
+          width: 81px;
+          height: 34px;
+        }
+
+        .payment-info-easypaisa-jazzcash {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 162px;
+          height: 44px;
+          padding: 12px;
+          gap: 8px;
+
+          .easypaisa-jazzcash-icon {
+            position: absolute;
+            top: -88px;
+            width: 200px;
+          }
+
+          .payment-limit {
+            position: absolute;
+            bottom: 0;
+            font-family: $font-family-sf;
+            font-size: 10px;
+            opacity: 0.8;
+          }
         }
 
         .payment-info {
@@ -1923,7 +1961,7 @@ watch(discountedPrice, async () => {
           .payment-balance,
           .payment-limit {
             opacity: 0.8;
-            font-size: 12px;
+            font-size: 10px;
             line-height: 14px;
             transition: color var(--transition-duration) ease;
           }

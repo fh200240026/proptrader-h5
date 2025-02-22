@@ -38,7 +38,7 @@
   --van-switch-node-border-radius: 2px;
 
   // 遮罩层样式变量
-  --van-overlay-background: rgb(0 0 0 / 85%);
+  --van-overlay-background: rgb(0 0 0 / 70%);
 }
 
 // 输入框样式
@@ -126,4 +126,10 @@
 
 .van-switch__node {
   border-radius: 8px;
+}
+
+// 遮罩层样式
+.van-overlay {
+  background-color: rgb(0 0 0 / 70%);
+  backdrop-filter: blur(16.32px);
 }
