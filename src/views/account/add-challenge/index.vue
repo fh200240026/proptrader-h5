@@ -190,7 +190,7 @@
           </div>
 
           <!-- Payment Method -->
-          <div class="section">
+          <div class="section payment-method-section">
             <div class="section-title">Payment Method</div>
             <div
               class="payment-methods"
@@ -249,7 +249,7 @@
           </div>
 
           <!-- Coupon -->
-          <div class="section">
+          <div class="section coupon-section">
             <div class="section-title">
               <span>Coupon</span>
               <div
@@ -295,7 +295,7 @@
           </div>
 
           <div class="bottom-buttons" v-touch>
-            <div class="estimated-price">
+            <div v-loading="actualAmountLoading" class="estimated-price">
               <div class="price">
                 <span class="current-price">
                   <template v-if="formData.paymentMethod === 1">
@@ -362,8 +362,9 @@
     <!-- 优惠券选择弹窗 -->
     <bottom-action-sheet
       v-model="showCouponSheet"
+      :show-header-btns="true"
       :title="TEXTS.PAY_ORDER.SHEETS.COUPON.TITLE"
-      multiple
+      :multiple="true"
     >
       <div class="coupon-list">
         <template v-if="couponOptions.length">
@@ -798,6 +799,7 @@ const handleInstantPopupClosed = () => {
 }
 
 const handleBalanceChange = value => {
+  console.log('value:############# ', value)
   formData.balance = Number(value)
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -1313,6 +1315,7 @@ watch(discountedPrice, async () => {
 
         .balance-option-container {
           position: relative;
+          z-index: 1;
           width: 105px;
 
           .balance-tags {
@@ -1320,9 +1323,9 @@ watch(discountedPrice, async () => {
             top: -12px;
             right: 0;
             left: 0;
-            z-index: 1;
+            z-index: 2;
             display: flex;
-            pointer-events: auto;
+            pointer-events: none; // 修改为none，让点击事件穿透到底层
 
             .tag {
               display: flex;
@@ -1336,13 +1339,11 @@ watch(discountedPrice, async () => {
               text-align: left;
               line-height: 14px;
               white-space: nowrap;
-              cursor: pointer;
 
               &.tag-orange {
                 width: fit-content;
                 background: url('@/assets/images/tag-orange-background@2x.png') no-repeat left/100%
                   100%;
-                pointer-events: auto;
               }
 
               &.tag-green {
@@ -1356,58 +1357,59 @@ watch(discountedPrice, async () => {
                 width: fit-content;
                 background: url('@/assets/images/tag-blue-background@2x.png') no-repeat left/100%
                   100%;
-                pointer-events: auto;
-
-                &:active {
-                  opacity: 0.8;
-                }
               }
             }
           }
-        }
 
-        .balance-card {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          width: 105px;
-          height: 40px;
-          margin-bottom: 8px;
-          background: $bg-dark-4;
-          border: none;
-          border-radius: 6px;
-          cursor: pointer;
-          transition: all var(--transition-duration) ease;
+          .balance-card {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 105px;
+            height: 40px;
+            margin-bottom: 8px;
+            background: $bg-dark-4;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-duration) ease;
 
-          .balance-value {
-            color: $text-white-0;
-            font-family: $font-family-sf-medium;
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 20px;
-            transition: color var(--transition-duration) ease;
-          }
-
-          .balance-promotion {
-            color: $primary-color;
-            font-size: 12px;
-            line-height: 14px;
-            transition: color var(--transition-duration) ease;
-            margin-top: 4px;
-          }
-
-          &.active {
-            background: rgb(241 91 68 / 14%);
-            border: 1px solid $primary-color;
-            opacity: 0.9;
+            &:active {
+              opacity: var(--active-opacity);
+            }
 
             .balance-value {
-              color: $primary-color;
+              color: $text-white-0;
+              font-family: $font-family-sf-medium;
+              font-size: 14px;
+              font-weight: 500;
+              line-height: 20px;
+              transition: color var(--transition-duration) ease;
             }
 
             .balance-promotion {
               color: $primary-color;
+              font-size: 12px;
+              line-height: 14px;
+              transition: color var(--transition-duration) ease;
+              margin-top: 4px;
+            }
+
+            &.active {
+              background: rgb(241 91 68 / 14%);
+              border: 1px solid $primary-color;
+              opacity: 0.9;
+
+              .balance-value {
+                color: $primary-color;
+              }
+
+              .balance-promotion {
+                color: $primary-color;
+              }
             }
           }
         }
@@ -1473,6 +1475,9 @@ watch(discountedPrice, async () => {
           }
         }
       }
+    }
+
+    .payment-method-section {
     }
 
     .platform-section {
@@ -1923,13 +1928,13 @@ watch(discountedPrice, async () => {
 
           .easypaisa-jazzcash-icon {
             position: absolute;
-            top: -88px;
+            top: -85px;
             width: 200px;
           }
 
           .payment-limit {
             position: absolute;
-            bottom: 0;
+            bottom: 3px;
             font-family: $font-family-sf;
             font-size: 10px;
             opacity: 0.8;

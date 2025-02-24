@@ -52,7 +52,7 @@ const transformApiData = (data = []) => {
               title: 'Challenge Phase',
               originalPrice: item.originalPrice,
               value: `$${item.price}`,
-              tag: 'Buy one Get one Free'
+              tag: item.isBuyOneGetOneCoupon ? 'Buy one Get one Free' : undefined
             },
             {
               step: '02',
@@ -207,7 +207,7 @@ const transformHomeApiData = (data = []) => {
               title: 'Fees',
               value: `$${item.price}`,
               originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
-              tag: 'Buy one Get one Free'
+              tag: item.isBuyOneGetOneCoupon ? 'Buy one Get one Free' : undefined
             },
             {
               title: 'Profit Target',

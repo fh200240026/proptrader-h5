@@ -210,6 +210,8 @@ const currentTitle = computed(() => {
 
     .radio-con {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin: 16px 0 24px;
       flex-wrap: wrap;
       gap: 8px;
@@ -219,8 +221,7 @@ const currentTitle = computed(() => {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 30%;
-        max-width: 105px;
+        width: 105px;
         height: 44px;
         background: rgb(0 0 0 / 10%);
         border-radius: 4px;

@@ -415,7 +415,8 @@ const handleAccountSelect = async account => {
       transform: translateX(-50%) scaleY(0.5);
     }
 
-    &.active {
+    &.active,
+    &:active {
       .account-info {
         .account-info-item {
           .account-type {

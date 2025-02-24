@@ -1,12 +1,18 @@
 <template>
   <van-action-sheet
+    v-bind="$attrs"
     :show="modelValue"
-    :title="title"
+    :title="!showHeaderBtns ? title : undefined"
     class="bottom-action-sheet"
     :closeable="false"
     @click-overlay="$emit('update:modelValue', false)"
     @update:show="$emit('update:modelValue', $event)"
   >
+    <div v-if="showHeaderBtns" class="sheet-header">
+      <div class="cancel-btn" @click="onCancel">{{ cancelText }}</div>
+      <div class="title">{{ title }}</div>
+      <div class="confirm-btn" @click="onConfirm">{{ confirmText }}</div>
+    </div>
     <div class="content">
       <template v-if="$slots.default">
         <slot></slot>
@@ -93,6 +99,10 @@ const props = defineProps({
   multiple: {
     type: Boolean,
     default: false
+  },
+  showHeaderBtns: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -147,6 +157,42 @@ const onCancel = () => {
     text-align: center;
   }
 
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #fff;
+
+    .cancel-btn {
+      color: #666;
+      font-size: 14px;
+      cursor: pointer;
+
+      &:active {
+        opacity: 0.8;
+      }
+    }
+
+    .title {
+      flex: 1;
+      color: #333;
+      font-family: $font-family-bold;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .confirm-btn {
+      color: $primary-color;
+      font-size: 14px;
+      cursor: pointer;
+
+      &:active {
+        opacity: 0.8;
+      }
+    }
+  }
+
   .content {
     padding: 0 0 16px;
     max-height: 400px;
@@ -164,7 +210,8 @@ const onCancel = () => {
     font-size: 14px;
     cursor: pointer;
 
-    &.active {
+    &.active,
+    &:active {
       color: $primary-color;
     }
 
