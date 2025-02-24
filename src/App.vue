@@ -14,6 +14,7 @@ import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useGuideStore } from '@/stores/guide'
+import { useVersionPolling } from '@/composables/useVersionPolling'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 
 // 使用移动端缩放预防
@@ -34,6 +35,10 @@ initApp()
 // 初始化判断是否进入引导页
 const { init } = useGuideStore()
 init()
+
+// 初始化版本更新检测
+// const { initializeVersionPolling } = useVersionPolling()
+// initializeVersionPolling()
 </script>
 
 <style lang="scss">

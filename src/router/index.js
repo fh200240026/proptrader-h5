@@ -24,7 +24,6 @@ import AccountDetail from '@/views/account/detail/index.vue'
 import AddChallenge from '@/views/account/add-challenge/index.vue'
 import PayOrder from '@/views/account/pay-order/index.vue'
 import FreeTrial from '@/views/account/free-trial/index.vue'
-import PayoutSuccess from '@/views/account/payout-success/index.vue'
 import FAQ from '@/views/faq/index.vue'
 import FAQMain from '@/views/faq/main/index.vue'
 import FAQDetail from '@/views/faq/detail/index.vue'
@@ -55,6 +54,7 @@ import Guide from '@/views/guide/index.vue'
 import Chat from '@/views/home/chat/index.vue'
 import APPLink from '@/views/app-link/index.vue'
 import OriginIframe from '@/views/origin-iframe/index.vue'
+import PayoutSuccess from '@/views/payout-success/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {

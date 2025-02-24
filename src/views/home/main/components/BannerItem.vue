@@ -2,11 +2,15 @@
   <div class="banner-item">
     <van-swipe class="banner-swipe" :autoplay="3000" :show-indicators="true" indicator-color="#fff">
       <van-swipe-item
-        v-for="banner in homeNewStore.homeData.banners"
+        v-for="banner in homeData.banners"
         :key="banner.id"
         @click="handleBannerClick(banner)"
+        v-loading="{
+          show: homeDataLoading || imageLoadingMap[banner.id],
+          height: '333px'
+        }"
       >
-        <img class="banner-img" :src="banner.picUrl" alt="" />
+        <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" />
       </van-swipe-item>
     </van-swipe>
 
@@ -72,14 +76,42 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useRouter } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { storeToRefs } from 'pinia'
+import { ref, watch } from 'vue'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
-const rating = ref(4.7)
+const { homeData, loading: homeDataLoading } = storeToRefs(homeNewStore)
+
+const imageLoadingMap = ref({})
+const isFirstLoad = ref(true)
+
+// 初始化所有banner的loading状态，只在第一次加载时设置
+watch(
+  () => homeData.value.banners,
+  newBanners => {
+    if (newBanners && isFirstLoad.value) {
+      newBanners.forEach(banner => {
+        imageLoadingMap.value[banner.id] = true
+      })
+    }
+  },
+  { immediate: true }
+)
+
+// 处理图片加载完成
+const handleImageLoad = bannerId => {
+  if (isFirstLoad.value) {
+    imageLoadingMap.value[bannerId] = false
+    // 检查是否所有图片都加载完成
+    const allLoaded = Object.values(imageLoadingMap.value).every(loading => !loading)
+    if (allLoaded) {
+      isFirstLoad.value = false
+    }
+  }
+}
 
 const handleBannerClick = banner => {
   if (banner.jumpType === 0) {

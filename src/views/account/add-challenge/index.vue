@@ -358,7 +358,7 @@
       </van-button>
     </div>
 
-    <van-button v-if="false" class="pay-button" @click="onTestPay"> Test Pay </van-button>
+    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button> -->
 
     <info-dialog
       v-model="dialogVisible"
@@ -1070,9 +1070,7 @@ const onTestPay = () => {
     name: ROUTES.ORIGIN_IFRAME,
     query: {
       title: 'Pay',
-      link: encodeURIComponent(
-        `https://test.rosygray.com/#/origin-iframe?title=pay&link=https://test.rosygray.com/#/payout-success`
-      )
+      link: encodeURIComponent(`https://test.rosygray.com/#/payout-success`)
     }
   })
 }
@@ -1904,23 +1902,23 @@ const onTestPay = () => {
       }
     }
   }
+}
 
-  // 优惠券列表
-  .coupon-list {
-    padding: 0 20px;
-    max-height: 400px;
-    overflow-y: auto;
+// 优惠券列表
+.coupon-list {
+  padding: 0 20px;
+  max-height: 400px;
+  overflow-y: auto;
 
-    .coupon-card {
-      margin: 10px 0;
-    }
+  .coupon-card {
+    margin: 10px 0;
+  }
 
-    .empty-content {
-      padding: 20px 16px;
-      color: $text-black-2;
-      font-size: 14px;
-      text-align: center;
-    }
+  .empty-content {
+    padding: 20px 16px;
+    color: $text-black-2;
+    font-size: 14px;
+    text-align: center;
   }
 }
 
