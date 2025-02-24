@@ -54,7 +54,6 @@ const handleClose = () => {
   width: 290.5px;
   height: 327px;
   margin: 0 auto;
-  border-radius: 12px;
   overflow: visible;
 
   .bg-wrapper {
@@ -70,7 +69,7 @@ const handleClose = () => {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .dialog-content {

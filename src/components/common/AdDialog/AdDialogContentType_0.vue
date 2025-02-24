@@ -58,7 +58,6 @@ const handleClose = () => {
   width: 320px;
   height: 320px;
   margin: 0 auto;
-  border-radius: 12px;
   overflow: visible;
 }
 
@@ -69,7 +68,7 @@ const handleClose = () => {
   z-index: -1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .dialog-content {

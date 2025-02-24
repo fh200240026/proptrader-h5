@@ -3,7 +3,7 @@
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/ad-dialog_2.png"
+        src="@/assets/images/ad-dialog/ad-dialog_2@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
@@ -56,9 +56,8 @@ const handleClose = () => {
 .promotion-dialog {
   position: relative;
   width: 290px;
-  height: 306px;
+  height: 326px;
   margin: 0 auto;
-  border-radius: 12px;
   overflow: visible;
 
   .bg-wrapper {
@@ -74,7 +73,7 @@ const handleClose = () => {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .dialog-content {
@@ -94,7 +93,7 @@ const handleClose = () => {
 
   .title {
     position: absolute;
-    top: 25px;
+    top: 30px;
     padding: 0 20px;
     color: #333;
     font-family: $font-family-sf-bold;
@@ -107,7 +106,7 @@ const handleClose = () => {
 
   .subtitle {
     position: absolute;
-    top: 70px;
+    top: 80px;
     padding: 0 10px;
     color: #333;
     font-family: $font-family-sf;
@@ -161,7 +160,7 @@ const handleClose = () => {
 
   .start-btn {
     position: absolute;
-    top: 235px;
+    top: 255px;
     width: 250px;
     height: 44px;
     background: #f15b44;

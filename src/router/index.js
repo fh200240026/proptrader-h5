@@ -24,6 +24,7 @@ import AccountDetail from '@/views/account/detail/index.vue'
 import AddChallenge from '@/views/account/add-challenge/index.vue'
 import PayOrder from '@/views/account/pay-order/index.vue'
 import FreeTrial from '@/views/account/free-trial/index.vue'
+import PayoutSuccess from '@/views/account/payout-success/index.vue'
 import FAQ from '@/views/faq/index.vue'
 import FAQMain from '@/views/faq/main/index.vue'
 import FAQDetail from '@/views/faq/detail/index.vue'
@@ -400,6 +401,11 @@ export const nestedRoutes = [
         meta: {
           themeColor: '#03242b'
         }
+      },
+      {
+        path: 'payout-success',
+        name: ROUTES.PAYOUT_SUCCESS,
+        component: PayoutSuccess
       }
     ]
   }

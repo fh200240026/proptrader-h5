@@ -7,349 +7,358 @@
       :callback="handleBack"
       background="#021a1e"
     >
-      <div class="content-container">
-        <div class="content">
-          <!-- Trading Account Currency -->
-          <div class="currency-section section">
-            <div class="currency-content">
-              <div class="left-part">
-                <span class="section-title">{{
-                  TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY
-                }}</span>
-                <img
-                  class="icon-detail"
-                  src="@/assets/images/question-mark@2x.png"
-                  @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
-                />
-              </div>
-              <div class="right-part">
-                <div class="flag us-flag"></div>
-                <span class="currency-text">{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Choose Account Size -->
-          <div class="account-size-section section">
-            <div class="section-title">{{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE }}</div>
-            <div
-              class="size-options"
-              data-v-option-group-2
-              v-option-group="{
-                value: formData.accountSize,
-                onChange: handleAccountSizeChange
-              }"
-            >
-              <div
-                class="size-option"
-                :class="{ active: formData.accountSize === 'phase2' }"
-                data-option="phase2"
-              >
-                {{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Account Type -->
-          <div class="section">
-            <div class="section-title">
-              {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPE }}
-            </div>
-            <div
-              class="account-types"
-              data-v-option-group-2
-              v-option-group="{
-                value: formData.accountType,
-                onChange: handleAccountTypeChange
-              }"
-            >
-              <div
-                class="account-type"
-                :class="{ active: formData.accountType === 'basic' }"
-                data-option="basic"
-              >
-                <div class="option-value">
-                  <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME }}</span>
-                </div>
-                <div class="option-detail">
-                  {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL }}
-                </div>
-              </div>
-              <div
-                class="account-type"
-                :class="{ active: formData.accountType === 'pro' }"
-                data-option="pro"
-              >
-                <div class="option-value">
-                  <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME }}</span>
+      <div class="add-challenge-container">
+        <div class="content-container">
+          <div class="content">
+            <!-- Trading Account Currency -->
+            <div class="currency-section section">
+              <div class="currency-content">
+                <div class="left-part">
+                  <span class="section-title">{{
+                    TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY
+                  }}</span>
                   <img
-                    class="icon-question"
+                    class="icon-detail"
                     src="@/assets/images/question-mark@2x.png"
-                    @click.stop="showProAccountInfo"
+                    @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
                   />
                 </div>
-                <div class="option-detail">{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL }}</div>
+                <div class="right-part">
+                  <div class="flag us-flag"></div>
+                  <span class="currency-text">{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Account Balance -->
-          <div class="section">
-            <div class="section-title section-title-balance">
-              {{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}
-              <!-- <img
+            <!-- Choose Account Size -->
+            <div class="account-size-section section">
+              <div class="section-title">{{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE }}</div>
+              <div
+                class="size-options"
+                data-v-option-group-2
+                v-option-group="{
+                  value: formData.accountSize,
+                  onChange: handleAccountSizeChange
+                }"
+              >
+                <div
+                  class="size-option"
+                  :class="{ active: formData.accountSize === 'phase2' }"
+                  data-option="phase2"
+                >
+                  {{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Type -->
+            <div class="section">
+              <div class="section-title">
+                {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPE }}
+              </div>
+              <div
+                class="account-types"
+                data-v-option-group-2
+                v-option-group="{
+                  value: formData.accountType,
+                  onChange: handleAccountTypeChange
+                }"
+              >
+                <div
+                  class="account-type"
+                  :class="{ active: formData.accountType === 'basic' }"
+                  data-option="basic"
+                >
+                  <div class="option-value">
+                    <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME }}</span>
+                  </div>
+                  <div class="option-detail">
+                    {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL }}
+                  </div>
+                </div>
+                <div
+                  class="account-type"
+                  :class="{ active: formData.accountType === 'pro' }"
+                  data-option="pro"
+                >
+                  <div class="option-value">
+                    <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME }}</span>
+                    <img
+                      class="icon-question"
+                      src="@/assets/images/question-mark@2x.png"
+                      @click.stop="showProAccountInfo"
+                    />
+                  </div>
+                  <div class="option-detail">
+                    {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Balance -->
+            <div class="section">
+              <div class="section-title section-title-balance">
+                {{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}
+                <!-- <img
                 class="icon-detail"
                 src="@/assets/images/icon_xiangqing@2x.png"
                 @click="showInfoDialog(TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE_INFO)"
               /> -->
-            </div>
-            <div
-              class="balance-options-wrapper"
-              data-v-option-group-2
-              v-option-group="{
-                value: formData.balance,
-                onChange: handleBalanceChange
-              }"
-              v-loading="balanceAmountsLoading"
-            >
-              <div class="balance-grid">
-                <template v-for="(amount, index) in balanceAmounts" :key="amount">
-                  <div class="balance-option-container">
-                    <!-- 标记显示 -->
-                    <div class="balance-tags" v-if="getBalanceOption(amount)">
-                      <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
-                        <div class="tag tag-orange">Buy 1 Get 1 Free</div>
-                      </template>
-                      <template v-else-if="getBalanceOption(amount).isAvailableCoupon">
-                        <div class="tag tag-green">Available coupon</div>
-                      </template>
-                      <template v-else-if="getBalanceOption(amount).promotions">
-                        <div
-                          v-if="getBalanceOption(amount).promotions.includes('First')"
-                          class="tag tag-green"
-                          style="pointer-events: auto"
-                        >
-                          {{ getBalanceOption(amount).promotions }}
+              </div>
+              <div
+                class="balance-options-wrapper"
+                data-v-option-group-2
+                v-option-group="{
+                  value: formData.balance,
+                  onChange: handleBalanceChange
+                }"
+                v-loading="balanceAmountsLoading"
+              >
+                <div class="balance-grid">
+                  <template v-for="(amount, index) in balanceAmounts" :key="amount">
+                    <div class="balance-option-container">
+                      <!-- 标记显示 -->
+                      <div class="balance-tags" v-if="getBalanceOption(amount)">
+                        <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
+                          <div class="tag tag-orange">Buy 1 Get 1 Free</div>
+                        </template>
+                        <template v-else-if="getBalanceOption(amount).isAvailableCoupon">
+                          <div class="tag tag-green">Available coupon</div>
+                        </template>
+                        <template v-else-if="getBalanceOption(amount).promotions">
+                          <div
+                            v-if="getBalanceOption(amount).promotions.includes('First')"
+                            class="tag tag-green"
+                            style="pointer-events: auto"
+                          >
+                            {{ getBalanceOption(amount).promotions }}
+                          </div>
+                          <div v-else class="tag tag-blue" style="pointer-events: auto">
+                            {{ getBalanceOption(amount).promotions }}
+                          </div>
+                        </template>
+                      </div>
+                      <div
+                        class="balance-card"
+                        :class="{ active: formData.balance === amount }"
+                        :data-option="amount"
+                      >
+                        <div class="balance-value">
+                          {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
                         </div>
-                        <div v-else class="tag tag-blue" style="pointer-events: auto">
-                          {{ getBalanceOption(amount).promotions }}
-                        </div>
-                      </template>
-                    </div>
-                    <div
-                      class="balance-card"
-                      :class="{ active: formData.balance === amount }"
-                      :data-option="amount"
-                    >
-                      <div class="balance-value">
-                        {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
                       </div>
                     </div>
-                  </div>
-                  <!-- 每3个按钮后添加一个tip容器 -->
-                  <div
-                    v-if="
-                      ((index + 1) % 3 === 0 || index === balanceAmounts.length - 1) &&
-                      originalPrice !== currentPrice
-                    "
-                    class="info-tooltip"
-                    :data-position="(balanceAmounts.indexOf(formData.balance) % 3) + 1"
-                    v-show="
-                      (getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
-                        getBalanceOption(formData.balance)?.promotions?.includes('First')) &&
-                      (formData.balance === balanceAmounts[index - (index % 3)] ||
-                        formData.balance === balanceAmounts[index - (index % 3) + 1] ||
-                        formData.balance === balanceAmounts[index - (index % 3) + 2])
-                    "
-                  >
-                    <div class="tooltip-content">
-                      <template
-                        v-if="getBalanceOption(formData.balance)?.promotions?.includes('First')"
-                      >
-                        <span>
-                          {{
-                            TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
-                              formData.balance,
-                              currentPrice,
-                              formData.balance
-                            )
-                          }}</span
+                    <!-- 每3个按钮后添加一个tip容器 -->
+                    <div
+                      v-if="
+                        ((index + 1) % 3 === 0 || index === balanceAmounts.length - 1) &&
+                        originalPrice !== currentPrice
+                      "
+                      class="info-tooltip"
+                      :data-position="(balanceAmounts.indexOf(formData.balance) % 3) + 1"
+                      v-show="
+                        (getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
+                          getBalanceOption(formData.balance)?.promotions?.includes('First')) &&
+                        (formData.balance === balanceAmounts[index - (index % 3)] ||
+                          formData.balance === balanceAmounts[index - (index % 3) + 1] ||
+                          formData.balance === balanceAmounts[index - (index % 3) + 2])
+                      "
+                    >
+                      <div class="tooltip-content">
+                        <template
+                          v-if="getBalanceOption(formData.balance)?.promotions?.includes('First')"
                         >
-                      </template>
-                      <template
-                        v-else-if="getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon"
-                      >
-                        <span>{{ getBuyOneGetOneInfo(formData.balance) }}</span>
-                      </template>
-                      <template v-else> </template>
+                          <span>
+                            {{
+                              TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
+                                formData.balance,
+                                currentPrice,
+                                formData.balance
+                              )
+                            }}</span
+                          >
+                        </template>
+                        <template
+                          v-else-if="getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon"
+                        >
+                          <span>{{ getBuyOneGetOneInfo(formData.balance) }}</span>
+                        </template>
+                        <template v-else> </template>
+                      </div>
                     </div>
-                  </div>
-                </template>
+                  </template>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Payment Method -->
-          <div class="section payment-method-section">
-            <div class="section-title">Payment Method</div>
-            <div
-              class="payment-methods"
-              data-v-option-group-2
-              v-option-group="{
-                value: formData.paymentMethod,
-                onChange: handlePaymentMethodChange
-              }"
-              v-loading="paymentMethodsLoading"
-            >
+            <!-- Payment Method -->
+            <div class="section payment-method-section">
+              <div class="section-title">Payment Method</div>
               <div
-                v-for="option in filteredPaymentMethods"
-                :key="option.value"
-                class="payment-method-card"
-                :class="{ active: formData.paymentMethod === option.value }"
-                :data-option="option.value"
+                class="payment-methods"
+                data-v-option-group-2
+                v-option-group="{
+                  value: formData.paymentMethod,
+                  onChange: handlePaymentMethodChange
+                }"
+                v-loading="{
+                  show: paymentMethodsLoading,
+                  height: '50px'
+                }"
               >
-                <img
-                  v-if="option.value === 1"
-                  class="payment-icon"
-                  src="@/assets/images/payment-methods-usdt@2x.png"
-                />
-                <!-- <img
+                <div
+                  v-for="option in filteredPaymentMethods"
+                  :key="option.value"
+                  class="payment-method-card"
+                  :class="{ active: formData.paymentMethod === option.value }"
+                  :data-option="option.value"
+                >
+                  <img
+                    v-if="option.value === 1"
+                    class="payment-icon"
+                    src="@/assets/images/payment-methods-usdt@2x.png"
+                  />
+                  <!-- <img
                   v-else-if="option.value === 2"
                   class="easypaisa-jazzcash-icon"
                   src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
                 /> -->
-                <img
-                  v-else-if="option.value === 3"
-                  class="payment-icon"
-                  src="@/assets/images/payment-methods-local-transfer@2x.png"
-                />
-                <img
-                  v-else-if="option.value === 4"
-                  class="fpx-icon"
-                  src="@/assets/images/payment-methods-FPX@2x.png"
-                />
-                <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                   <img
-                    class="easypaisa-jazzcash-icon"
-                    src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
+                    v-else-if="option.value === 3"
+                    class="payment-icon"
+                    src="@/assets/images/payment-methods-local-transfer@2x.png"
                   />
-                  <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
-                </div>
-                <div v-else-if="option.value !== 4" class="payment-info">
-                  <div class="payment-name">{{ option.label }}</div>
-                  <div v-if="option.type === 0" class="payment-balance">
-                    (Balance: {{ option.balance }} USD)
+                  <img
+                    v-else-if="option.value === 4"
+                    class="fpx-icon"
+                    src="@/assets/images/payment-methods-FPX@2x.png"
+                  />
+                  <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
+                    <img
+                      class="easypaisa-jazzcash-icon"
+                      src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
+                    />
+                    <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
                   </div>
-                  <div v-if="option.type === 2" class="payment-limit">
-                    (Limit: {{ option.limits }} PKR)
+                  <div v-else-if="option.value !== 4" class="payment-info">
+                    <div class="payment-name">{{ option.label }}</div>
+                    <div v-if="option.type === 0" class="payment-balance">
+                      (Balance: {{ option.balance }} USD)
+                    </div>
+                    <div v-if="option.type === 2" class="payment-limit">
+                      (Limit: {{ option.limits }} PKR)
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Coupon -->
-          <div class="section coupon-section">
-            <div class="section-title">
-              <span>Coupon</span>
-              <div
-                class="coupon-selector"
-                :class="{ 'no-coupons': !couponOptions.length }"
-                @click="handleCouponSelectorClick"
-              >
-                <template v-if="couponOptions.length">
-                  <img class="choose-icon" src="@/assets/images/choose-coupon@2x.png" />
-                  <span :class="{ highlight: selectedCoupons.length > 0 }">
-                    {{ getSelectedCouponText }}
-                  </span>
-                  <van-icon name="arrow-down" color="rgba(255, 255, 255, 1)" size="18" />
-                </template>
-                <span v-else class="no-coupon">No coupons available yet</span>
+            <!-- Coupon -->
+            <div class="section coupon-section">
+              <div class="section-title">
+                <span>Coupon</span>
+                <div
+                  class="coupon-selector"
+                  :class="{ 'no-coupons': !couponOptions.length }"
+                  @click="handleCouponSelectorClick"
+                >
+                  <template v-if="couponOptions.length">
+                    <img class="choose-icon" src="@/assets/images/choose-coupon@2x.png" />
+                    <span :class="{ highlight: selectedCoupons.length > 0 }">
+                      {{ getSelectedCouponText }}
+                    </span>
+                    <van-icon name="arrow-down" color="rgba(255, 255, 255, 1)" size="18" />
+                  </template>
+                  <span v-else class="no-coupon">No coupons available yet</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Platform -->
-          <div class="section platform-section">
-            <div class="left-part">
-              <span class="section-title">Platform</span>
-            </div>
-            <div class="right-part">
-              <img src="@/assets/images/platform-mt5@2x.png" class="platform-icon" alt="MT5" />
-              <span class="platform-text">MT5</span>
-            </div>
-          </div>
-
-          <!-- Terms and Conditions -->
-          <div class="terms-section">
-            <div class="terms-title">
-              <span class="dot">●</span>
-              <span class="text">Terms and Conditions</span>
-              <span class="dot">●</span>
-            </div>
-            <div class="terms-content">
-              <div class="terms-text">
-                <div id="pdfContainer" ref="pdfContainer" class="pdf-container"></div>
+            <!-- Platform -->
+            <div class="section platform-section">
+              <div class="left-part">
+                <span class="section-title">Platform</span>
+              </div>
+              <div class="right-part">
+                <img src="@/assets/images/platform-mt5@2x.png" class="platform-icon" alt="MT5" />
+                <span class="platform-text">MT5</span>
               </div>
             </div>
-          </div>
 
-          <div class="bottom-buttons" v-touch>
-            <div v-loading="actualAmountLoading" class="estimated-price">
-              <div class="price">
-                <span class="current-price">
-                  <template v-if="formData.paymentMethod === 1">
-                    {{ estimatedPrice }}
-                    <span class="currency-text">U</span>
-                  </template>
-                  <template
-                    v-else-if="
-                      (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
-                    "
-                  >
-                    {{ actualAmount }}
-                    <span class="currency-text">PKR</span>
-                  </template>
-                  <template v-else-if="formData.paymentMethod === 4 && actualAmount">
-                    {{ actualAmount }}
-                    <span class="currency-text">MYR </span>
-                  </template>
-                  <template v-else> ${{ estimatedPrice }} </template>
-                </span>
-                <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
-                  <template v-if="formData.paymentMethod === 1">
-                    {{ currentPrice }}
-                    <span class="currency-text">U</span>
-                  </template>
-                  <template
-                    v-else-if="
-                      (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
-                    "
-                  >
-                    {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
-                    <span class="currency-text">PKR</span>
-                  </template>
-                  <template v-else-if="formData.paymentMethod === 4 && actualAmount">
-                    {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
-                    <span class="currency-text">MYR</span>
-                  </template>
-                  <template v-else> ${{ currentPrice }} </template>
-                </span>
+            <!-- Terms and Conditions -->
+            <div class="terms-section">
+              <div class="terms-title">
+                <span class="dot">●</span>
+                <span class="text">Terms and Conditions</span>
+                <span class="dot">●</span>
               </div>
-              <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
+              <div class="terms-content">
+                <div class="terms-text">
+                  <div id="pdfContainer" ref="pdfContainer" class="pdf-container"></div>
+                </div>
+              </div>
             </div>
-            <van-button
-              class="confirm-button"
-              :loading="addChallengeLoading"
-              :disabled="addChallengeLoading"
-              @click="onConfirm"
-            >
-              {{ TEXTS.ADD_CHALLENGE.BUTTON.CONFIRM }}
-            </van-button>
           </div>
         </div>
       </div>
     </sub-page-layout>
+
+    <div class="bottom-buttons" v-touch>
+      <div v-loading="actualAmountLoading" class="estimated-price">
+        <div class="price">
+          <span class="current-price">
+            <template v-if="formData.paymentMethod === 1">
+              {{ estimatedPrice }}
+              <span class="currency-text">U</span>
+            </template>
+            <template
+              v-else-if="
+                (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
+              "
+            >
+              {{ actualAmount }}
+              <span class="currency-text">PKR</span>
+            </template>
+            <template v-else-if="formData.paymentMethod === 4 && actualAmount">
+              {{ actualAmount }}
+              <span class="currency-text">MYR </span>
+            </template>
+            <template v-else> ${{ estimatedPrice }} </template>
+          </span>
+          <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
+            <template v-if="formData.paymentMethod === 1">
+              {{ currentPrice }}
+              <span class="currency-text">U</span>
+            </template>
+            <template
+              v-else-if="
+                (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
+              "
+            >
+              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
+              <span class="currency-text">PKR</span>
+            </template>
+            <template v-else-if="formData.paymentMethod === 4 && actualAmount">
+              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
+              <span class="currency-text">MYR</span>
+            </template>
+            <template v-else> ${{ currentPrice }} </template>
+          </span>
+        </div>
+        <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
+      </div>
+      <van-button
+        class="confirm-button"
+        :loading="addChallengeLoading"
+        :disabled="addChallengeLoading"
+        @click="onConfirm"
+      >
+        {{ TEXTS.ADD_CHALLENGE.BUTTON.CONFIRM }}
+      </van-button>
+    </div>
+
+    <van-button v-if="false" class="pay-button" @click="onTestPay"> Test Pay </van-button>
 
     <info-dialog
       v-model="dialogVisible"
@@ -1055,6 +1064,18 @@ const fetchActualAmount = async () => {
 watch(discountedPrice, async () => {
   await fetchActualAmount()
 })
+
+const onTestPay = () => {
+  router.push({
+    name: ROUTES.ORIGIN_IFRAME,
+    query: {
+      title: 'Pay',
+      link: encodeURIComponent(
+        `https://test.rosygray.com/#/origin-iframe?title=pay&link=https://test.rosygray.com/#/payout-success`
+      )
+    }
+  })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1072,107 +1093,27 @@ watch(discountedPrice, async () => {
   --transition-duration: 0.12s;
   --active-opacity: 0.8;
   --hover-opacity: 0.8;
+}
 
-  .currency-section {
-    // background: $bg-dark-3;
-    border-radius: 12px;
-    overflow: hidden;
+.add-challenge-container {
+  position: relative;
+  flex: 1;
 
-    .currency-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 50px;
+  // height: calc(100% - var(--van-nav-bar-height) - 25px);
+  height: calc(100%);
+  background: $bg-black-1-2;
+  overflow: hidden auto;
 
-      .left-part {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        .icon-detail {
-          width: 15px;
-          height: 17.5px;
-          margin-top: -3px;
-          cursor: pointer;
-        }
-      }
-
-      .right-part {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        .flag {
-          width: 20px;
-          height: 20px;
-
-          &.us-flag {
-            background: url('@/assets/images/flag-usd@2x.png') no-repeat center/cover;
-          }
-        }
-
-        .currency-text {
-          color: #fff;
-          font-size: 14px;
-          font-weight: 400;
-        }
-      }
-    }
-  }
-
-  .account-size-section {
-    margin: -20px 0;
-
-    .size-options {
-      .size-option {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        width: 162px;
-        height: 40px;
-        background: $primary-color-2;
-        background: rgb(241 91 68 / 14%);
-        color: $primary-color;
-        font-family: $font-family-sf-medium;
-        font-size: 14px;
-        font-weight: 500;
-        border-radius: 6px;
-        cursor: pointer;
-        box-sizing: border-box;
-        border: 1px solid $primary-color;
-        line-height: normal;
-        letter-spacing: 0;
-
-        &.active {
-          opacity: 0.9;
-        }
-      }
-    }
-  }
-
-  // 优惠券列表
-  .coupon-list {
-    padding: 0 20px;
-    max-height: 400px;
-    overflow-y: auto;
-
-    .coupon-card {
-      margin: 10px 0;
-    }
-
-    .empty-content {
-      padding: 20px 16px;
-      color: $text-black-2;
-      font-size: 14px;
-      text-align: center;
-    }
-  }
+  // padding-bottom: env(safe-area-inset-bottom);
+  // padding-bottom: constant(safe-area-inset-bottom);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
 }
 
 .content-container {
   display: flex;
   flex-direction: column;
-  padding: 0 20px calc(env(safe-area-inset-bottom) + 55px); // 增加底部padding，为固定按钮留出空间
+  padding: 0 20px 70px;
   background: $bg-black-1-2;
 
   .content {
@@ -1620,7 +1561,7 @@ watch(discountedPrice, async () => {
     // 条款部分
     .terms-section {
       position: relative;
-      margin: -25px 0 20px;
+      margin: -25px 0 0;
       padding: 10px 0;
       overflow: hidden;
 
@@ -1770,94 +1711,6 @@ watch(discountedPrice, async () => {
       }
     }
 
-    .bottom-buttons {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 99;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 335px;
-      height: 50px;
-      margin: 0 0 calc(env(safe-area-inset-bottom) + 20px);
-      background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
-      border-radius: 50px;
-      border: 1px solid $primary-color;
-
-      .estimated-price {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        flex: 1;
-
-        .label {
-          color: #fff;
-          font-family: $font-family-sf-medium;
-          font-size: 10px;
-          font-weight: 500;
-          line-height: 17px;
-        }
-
-        .price {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          flex-wrap: wrap;
-          color: $primary-color;
-
-          .current-price {
-            color: $primary-color;
-            font-family: $font-family-sf-medium;
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 17px;
-
-            .currency-text {
-              font-size: 16px;
-              margin-left: -2px;
-            }
-          }
-
-          .original-price {
-            margin: 3px 0 0 5px;
-            color: #fff;
-            font-family: $font-family-sf-medium;
-            font-size: 11px;
-            font-weight: 500;
-            text-decoration: line-through;
-            opacity: 0.6;
-            line-height: 1;
-
-            .currency-text {
-              margin-left: -2px;
-              font-size: 10px;
-            }
-          }
-        }
-      }
-
-      .confirm-button {
-        width: 190px;
-        height: 50px;
-        padding: 0 20px;
-        background: $primary-color;
-        color: #fff;
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 17px;
-        border-radius: 0 50px 50px 0;
-
-        :deep(.van-button__text) {
-          font-family: $font-family-sf-medium;
-          font-size: 16px;
-          font-weight: 500;
-        }
-      }
-    }
-
     // 支付方式选择
     .payment-methods {
       position: relative;
@@ -1974,6 +1827,101 @@ watch(discountedPrice, async () => {
       }
     }
   }
+
+  .currency-section {
+    // background: $bg-dark-3;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .currency-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 50px;
+
+      .left-part {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .icon-detail {
+          width: 15px;
+          height: 17.5px;
+          margin-top: -3px;
+          cursor: pointer;
+        }
+      }
+
+      .right-part {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .flag {
+          width: 20px;
+          height: 20px;
+
+          &.us-flag {
+            background: url('@/assets/images/flag-usd@2x.png') no-repeat center/cover;
+          }
+        }
+
+        .currency-text {
+          color: #fff;
+          font-size: 14px;
+          font-weight: 400;
+        }
+      }
+    }
+  }
+
+  .account-size-section {
+    margin: -20px 0;
+
+    .size-options {
+      .size-option {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 162px;
+        height: 40px;
+        background: $primary-color-2;
+        background: rgb(241 91 68 / 14%);
+        color: $primary-color;
+        font-family: $font-family-sf-medium;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 6px;
+        cursor: pointer;
+        box-sizing: border-box;
+        border: 1px solid $primary-color;
+        line-height: normal;
+        letter-spacing: 0;
+
+        &.active {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+
+  // 优惠券列表
+  .coupon-list {
+    padding: 0 20px;
+    max-height: 400px;
+    overflow-y: auto;
+
+    .coupon-card {
+      margin: 10px 0;
+    }
+
+    .empty-content {
+      padding: 20px 16px;
+      color: $text-black-2;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
 }
 
 .coupon-selector {
@@ -2012,5 +1960,103 @@ watch(discountedPrice, async () => {
   &:active:not(.no-coupons) {
     opacity: var(--active-opacity);
   }
+}
+
+.bottom-buttons {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 335px;
+  height: 50px;
+  margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
+  background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
+  transform: translateX(-50%);
+  border-radius: 50px;
+  border: 1px solid $primary-color;
+
+  .estimated-price {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+
+    .label {
+      color: #fff;
+      font-family: $font-family-sf-medium;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 17px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      color: $primary-color;
+
+      .current-price {
+        color: $primary-color;
+        font-family: $font-family-sf-medium;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 17px;
+
+        .currency-text {
+          font-size: 16px;
+          margin-left: -2px;
+        }
+      }
+
+      .original-price {
+        margin: 3px 0 0 5px;
+        color: #fff;
+        font-family: $font-family-sf-medium;
+        font-size: 11px;
+        font-weight: 500;
+        text-decoration: line-through;
+        opacity: 0.6;
+        line-height: 1;
+
+        .currency-text {
+          margin-left: -2px;
+          font-size: 10px;
+        }
+      }
+    }
+  }
+
+  .confirm-button {
+    width: 190px;
+    height: 50px;
+    padding: 0 20px;
+    background: $primary-color;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 17px;
+    border-radius: 0 50px 50px 0;
+
+    :deep(.van-button__text) {
+      font-family: $font-family-sf-medium;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+}
+
+.pay-button {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 190px;
+  height: 50px;
+  padding: 0 20px;
+  background: $primary-color;
 }
 </style>

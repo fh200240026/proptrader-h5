@@ -12,11 +12,12 @@
 <script setup>
 import { showConfirmDialog } from 'vant'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 
 const route = useRoute()
+const router = useRouter()
 
 const title = computed(() => {
   return route.query.title
@@ -28,6 +29,21 @@ const link = computed(() => {
 
 const key = computed(() => {
   return route.query.key
+})
+
+// 处理来自iframe的消息
+const handleMessage = event => {
+  if (event.data?.type === 'navigation') {
+    router.push({ name: event.data.route })
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('message', handleMessage)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('message', handleMessage)
 })
 
 // 返回之前做2次确认的配置

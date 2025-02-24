@@ -47,5 +47,6 @@ export const ROUTES = {
   HOME_TRADING_CONDITION: 'HomeTradingCondition',
   CHAT: 'Chat',
   APP_LINK: 'AppLink',
-  ORIGIN_IFRAME: 'OriginIframe'
+  ORIGIN_IFRAME: 'OriginIframe',
+  PAYOUT_SUCCESS: 'payout-success'
 }

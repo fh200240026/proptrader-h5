@@ -74,7 +74,7 @@ const handleClose = () => {
   height: 225px;
   margin-top: -135px;
   transform: translate(-50%, -50%);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .light-img {
@@ -86,7 +86,7 @@ const handleClose = () => {
   height: 718px;
   margin-top: -135px;
   transform: translate(-50%, -50%);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .popup-title {
@@ -112,14 +112,12 @@ const handleClose = () => {
   width: 272px;
   height: 330px;
   margin: 0 auto;
-  border-radius: 12px;
   overflow: visible;
 
   .bg-wrapper {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     overflow: hidden;
   }
 

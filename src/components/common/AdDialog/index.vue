@@ -27,7 +27,6 @@ import AdDialogContentType0 from './AdDialogContentType_0.vue'
 import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
-import AdDialogContentType4 from './AdDialogContentType_4.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
 import { ROUTES } from '@/constants/routes'
 
