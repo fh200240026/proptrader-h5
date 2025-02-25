@@ -37,8 +37,8 @@ const { init } = useGuideStore()
 init()
 
 // 初始化版本更新检测
-// const { initializeVersionPolling } = useVersionPolling()
-// initializeVersionPolling()
+const { initializeVersionPolling } = useVersionPolling()
+initializeVersionPolling()
 </script>
 
 <style lang="scss">
