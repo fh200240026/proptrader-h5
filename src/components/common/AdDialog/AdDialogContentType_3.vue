@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
@@ -44,15 +44,18 @@ const props = defineProps({
   }
 })
 
-const handleImageLoad = () => {
-  imageLoaded.value = true
-  emit('update:canClose', true)
+onMounted(() => {
   // 非阻塞埋点
   Promise.resolve(
     saveBurialPointLogApi({
       pointType: POPUP_BURIAL_POINT_TYPE.BUY_ONE_GET_ONE_SHOW
     })
   )
+})
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+  emit('update:canClose', true)
 }
 
 const handleStart = () => {

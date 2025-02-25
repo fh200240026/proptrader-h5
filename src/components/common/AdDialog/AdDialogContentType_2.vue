@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
@@ -37,15 +37,18 @@ const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
 
-const handleImageLoad = () => {
-  imageLoaded.value = true
-  emit('update:canClose', true)
+onMounted(() => {
   // 非阻塞埋点
   Promise.resolve(
     saveBurialPointLogApi({
       pointType: POPUP_BURIAL_POINT_TYPE.FREE_TRAIL_SHOW
     })
   )
+})
+
+const handleImageLoad = () => {
+  imageLoaded.value = true
+  emit('update:canClose', true)
 }
 
 const handleStart = () => {
