@@ -153,7 +153,7 @@ import { showToast } from 'vant'
 import Pdfh5 from 'pdfh5'
 import 'pdfh5/css/pdfh5.css'
 import InfoDialog from '@/components/common/InfoDialog.vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
 import { updatePopupApi } from '@/server/api/update-popup'
@@ -168,6 +168,7 @@ import { POPUP_EVENTS } from '@/constants/enums'
 const accountPriceStore = useAccountPriceStore()
 const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
 const router = useRouter()
+const route = useRoute()
 
 const balanceAmountsLoading = ref(false)
 const selectCurrencyLoading = ref(false)
@@ -231,7 +232,8 @@ const createFreeTrialAccount = async () => {
     // 准备参数
     const params = {
       balance: formData.balance,
-      leverage: formData.accountType === 'basic' ? 100 : 30
+      leverage: formData.accountType === 'basic' ? 100 : 30,
+      popupCode: route.query.popupCode
     }
 
     // 调用创建免费试用账户接口

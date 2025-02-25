@@ -69,12 +69,18 @@ export const nestedRoutes = [
       {
         path: '/login',
         name: ROUTES.LOGIN,
-        component: Login
+        component: Login,
+        meta: {
+          themeColor: '#03242a'
+        }
       },
       {
         path: '/forgot-password',
         name: ROUTES.FORGOT_PASSWORD,
-        component: ForgotPassword
+        component: ForgotPassword,
+        meta: {
+          themeColor: '#03242a'
+        }
       },
       {
         path: '/privacy-policy',

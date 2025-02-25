@@ -599,7 +599,8 @@ const onConfirm = async () => {
       balance: formData.balance,
       leverage: formData.accountType === 'basic' ? 100 : 30,
       paymentMethods: formData.paymentMethod,
-      couponsIds: formData.couponsIds
+      couponsIds: formData.couponsIds,
+      popupCode: route.query.popupCode
     }
 
     // 如果有推荐码才添加到参数中

@@ -213,7 +213,7 @@ const handleBannerClick = banner => {
             content: '';
             position: absolute;
             top: 15px;
-            right: -20px;
+            right: -25px;
             width: 1px;
             height: 20px;
             background: #fff;
@@ -223,8 +223,8 @@ const handleBannerClick = banner => {
           .logo {
             // width: 33.5px;
             // height: 23px;
-            width: 35px;
-            height: 35px;
+            width: 45px;
+            height: 45px;
           }
 
           .rating {
@@ -297,6 +297,7 @@ const handleBannerClick = banner => {
           justify-content: center;
           align-items: center;
           gap: 8px;
+          margin-left: 22px;
 
           .avatar-group {
             display: flex;

@@ -479,3 +479,42 @@ export const AD_DIALOG_STORAGE_KEYS = {
   LAST_INDEX: 'AD_DIALOG_LAST_INDEX',
   FINISH_FLAG: 'AD_DIALOG_FINISH_FLAG'
 }
+
+/**
+ * 弹窗埋点事件类型枚举
+ * @enum {number}
+ */
+export const POPUP_BURIAL_POINT_TYPE = {
+  /** 1000弹窗展示 */
+  FIRST1000_SHOW: 10,
+  /** 1000弹窗点击 */
+  FIRST1000_CLICK: 11,
+  /** 2000弹窗展示 */
+  FIRST2000_SHOW: 20,
+  /** 2000弹窗点击 */
+  FIRST2000_CLICK: 21,
+  /** 免费试用弹窗展示 */
+  FREE_TRAIL_SHOW: 30,
+  /** 免费试用弹窗点击 */
+  FREE_TRAIL_CLICK: 31,
+  /** 买一赠一弹窗展示 */
+  BUY_ONE_GET_ONE_SHOW: 40,
+  /** 买一赠一弹窗点击 */
+  BUY_ONE_GET_ONE_CLICK: 41
+}
+
+/**
+ * 弹窗CODE枚举
+ * @enum {string}
+ * @description 用于点击handleStart时路由跳转的query传参
+ */
+export const POPUP_CODE = {
+  /** 1000弹窗 */
+  FIRST1000: 'first1000',
+  /** 2000弹窗 */
+  FIRST2000: 'first2000',
+  /** 免费试用弹窗 */
+  FREE_TRAIL: 'freeTrail',
+  /** 买一赠一弹窗 */
+  BUY_ONE_GET_ONE: 'buyOneGetOne'
+}

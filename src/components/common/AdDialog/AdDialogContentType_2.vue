@@ -30,6 +30,8 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
@@ -38,11 +40,27 @@ const imageLoaded = ref(false)
 const handleImageLoad = () => {
   imageLoaded.value = true
   emit('update:canClose', true)
+  // 非阻塞埋点
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.FREE_TRAIL_SHOW
+    })
+  )
 }
 
 const handleStart = () => {
+  // 非阻塞埋点
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.FREE_TRAIL_CLICK
+    })
+  )
+
   router.push({
-    name: ROUTES.FREE_TRIAL
+    name: ROUTES.FREE_TRIAL,
+    query: {
+      popupCode: POPUP_CODE.FREE_TRAIL
+    }
   })
   emit('close')
 }

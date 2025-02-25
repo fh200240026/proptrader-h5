@@ -331,6 +331,9 @@ const handleChallenge = async () => {
       gap: 8px;
 
       .btn-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 140.67px;
         height: 32px;
         background: rgb(0 0 0 / 24%);

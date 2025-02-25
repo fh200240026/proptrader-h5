@@ -295,6 +295,10 @@ const list = [
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
     cursor: pointer;
+
+    &:active {
+      opacity: 0.9;
+    }
   }
 
   .bottom-container {

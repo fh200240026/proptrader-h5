@@ -320,6 +320,12 @@ const currentTitle = computed(() => {
     border: 1px solid #fff;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+    cursor: pointer;
+    user-select: none;
+
+    &:active {
+      opacity: 0.9;
+    }
   }
 
   .bottom-container {
@@ -329,6 +335,7 @@ const currentTitle = computed(() => {
     width: 100%;
     height: 102px;
     overflow: hidden;
+    pointer-events: none; // 防止底部装饰元素阻挡点击
 
     &::after {
       content: '';
@@ -339,6 +346,7 @@ const currentTitle = computed(() => {
       height: 283px;
       background-image: url('@/assets/images/page_footer_bac@2x.png');
       background-size: cover;
+      pointer-events: none; // 防止背景图片阻挡点击
     }
   }
 }
