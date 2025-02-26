@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { showLoadingToast, closeToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 
 const isRouteLoading = ref(false)
 let loadingTimer = null
@@ -18,7 +18,7 @@ export function showRouteLoading() {
   showLoadingTimer = setTimeout(() => {
     if (isRouteLoading.value) {
       loadingToast = showLoadingToast({
-        message: TEXTS.NETWORK.MESSAGE.SLOW,
+        message: t('NETWORK.MESSAGE.SLOW'),
         duration: 0,
         forbidClick: true
       })
@@ -27,7 +27,7 @@ export function showRouteLoading() {
       loadingTimer = setTimeout(() => {
         hideRouteLoading()
         showLoadingToast({
-          message: TEXTS.NETWORK.MESSAGE.TIMEOUT,
+          message: t('NETWORK.MESSAGE.TIMEOUT'),
           duration: 2000
         })
       }, 5000) // 5秒超时

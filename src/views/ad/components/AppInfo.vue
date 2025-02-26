@@ -176,15 +176,17 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { TEXTS } from '@/constants/texts'
 import ClipboardJS from 'clipboard'
 import appIcon from '@/assets/images/logo/logo_color.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+
+const { t } = useI18n()
 
 // 应用图标
 const downloadLink = ref('')
@@ -222,15 +224,13 @@ const initClipboard = () => {
 
   clipboard.value = new ClipboardJS('.share-btn', {
     text: () => {
-      const channelCode = getChannelCode()
-      const isPwaPath = window.location.pathname.includes('/pwa')
-      return `https://vproptrader.com/ad${isPwaPath ? '/pwa' : ''}?channelCode=${channelCode}`
+      return window.location.href
     }
   })
 
-  clipboard.value.on('success', async () => {
-    showToast('Copied successfully')
-    // 分享按钮点击埋点
+  clipboard.value.on('success', () => {
+    showToast(t('AD.COPY.SUCCESS'))
+    // 分享埋点
     Promise.resolve(
       saveProBurialPointLogApi({
         pointType: BURIAL_POINT_TYPE.LANDING_SHARE_BUTTON,
@@ -240,7 +240,7 @@ const initClipboard = () => {
   })
 
   clipboard.value.on('error', () => {
-    showToast('Copy failed, please try again')
+    showToast(t('AD.COPY.FAILED'))
   })
 }
 
@@ -269,7 +269,7 @@ const fetchDownloadLink = async () => {
     downloadLink.value = data
   } catch (error) {
     console.error('Failed to fetch download link:', error)
-    showToast(TEXTS.AD.ERRORS.FETCH_FAILED)
+    showToast(t('AD.ERRORS.FETCH_FAILED'))
   }
 }
 
@@ -291,8 +291,6 @@ const handleInstall = async () => {
       // PWA 安装逻辑
       installPwa.value?.handleInstallPWA()
     } else {
-      // 监听app下载
-      window.fbq && window.fbq('track', 'Install')
       // 普通下载逻辑
       if (downloadLink.value) {
         asyncWindowOpen(downloadLink.value, false)
@@ -303,13 +301,13 @@ const handleInstall = async () => {
           asyncWindowOpen(downloadLink.value, false)
         } else {
           console.error('Download link not available')
-          showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
+          showToast(t('AD.ERRORS.LINK_NOT_AVAILABLE'))
         }
       }
     }
   } catch (error) {
     console.error('Failed to handle download:', error)
-    showToast(TEXTS.AD.ERRORS.HANDLE_FAILED)
+    showToast(t('AD.ERRORS.HANDLE_FAILED'))
   } finally {
     setTimeout(() => {
       isInstalling.value = false

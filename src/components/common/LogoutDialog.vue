@@ -2,14 +2,14 @@
   <teleport to="body">
     <base-dialog :model-value="modelValue" @update:modelValue="$emit('update:modelValue', $event)">
       <div class="logout-dialog-content">
-        <div class="title">{{ TEXTS.ME.LOGOUT_DIALOG.TITLE }}</div>
-        <div class="message">{{ TEXTS.ME.LOGOUT_DIALOG.MESSAGE }}</div>
+        <div class="title">{{ t('ME.LOGOUT_DIALOG.TITLE') }}</div>
+        <div class="message">{{ t('ME.LOGOUT_DIALOG.MESSAGE') }}</div>
         <div class="buttons">
           <van-button class="btn cancel" @click="handleCancel">
-            {{ TEXTS.ME.LOGOUT_DIALOG.CANCEL }}
+            {{ t('ME.LOGOUT_DIALOG.CANCEL') }}
           </van-button>
           <van-button class="btn confirm" :loading="loading" @click="handleConfirm">
-            {{ TEXTS.ME.LOGOUT_DIALOG.CONFIRM }}
+            {{ t('ME.LOGOUT_DIALOG.CONFIRM') }}
           </van-button>
         </div>
       </div>
@@ -21,10 +21,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseDialog from './BaseDialog.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { logoutApi } from '@/server/api/logout'
 import { showToast } from 'vant'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {

@@ -3,7 +3,7 @@
     <div class="input-wrapper">
       <van-field
         v-model="formData.email"
-        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        :placeholder="t('PLACEHOLDERS.EMAIL')"
         class="email-field"
         clearable
         :error="!!emailError"
@@ -21,7 +21,7 @@
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
-        :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
+        :placeholder="t('PLACEHOLDERS.PASSWORD')"
         class="password-field"
         clearable
         :error="!!passwordError"
@@ -48,10 +48,12 @@
 
 <script setup>
 import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { MESSAGES } from '@constants/messages'
-import { TEXTS } from '@constants/texts'
 import { REGEX, VALIDATION } from '@constants/validation'
+
+const { t } = useI18n()
 
 // 图标资源
 const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
@@ -175,10 +177,10 @@ const handleLogin = async () => {
     })
   } catch (error) {
     if (error.response?.status === 401) {
-      emailError.value = TEXTS.ERRORS.LOGIN.INVALID_CREDENTIALS
-      passwordError.value = TEXTS.ERRORS.LOGIN.INVALID_CREDENTIALS
+      emailError.value = t('ERRORS.LOGIN.INVALID_CREDENTIALS')
+      passwordError.value = t('ERRORS.LOGIN.INVALID_CREDENTIALS')
     } else {
-      showToast(error.message || TEXTS.ERRORS.LOGIN.COMMON)
+      showToast(error.message || t('ERRORS.LOGIN.COMMON'))
     }
   }
 }

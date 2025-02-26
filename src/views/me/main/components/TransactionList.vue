@@ -10,16 +10,16 @@
         >
           <!-- 登录账号 -->
           <div class="login-info">
-            <span class="label">{{ TEXTS.ME.TRANSACTION_LIST.LABELS.LOGIN }}</span>
+            <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.LOGIN') }}</span>
             <span class="value">{{ detail.login }}</span>
           </div>
 
           <!-- 类型、金额、状态表格 -->
           <div class="detail-table">
             <div class="table-header">
-              <div class="col type">{{ TEXTS.ME.TRANSACTION_LIST.LABELS.TYPE }}</div>
-              <div class="col amount">{{ TEXTS.ME.TRANSACTION_LIST.LABELS.AMOUNT }}</div>
-              <div class="col state">{{ TEXTS.ME.TRANSACTION_LIST.LABELS.STATE }}</div>
+              <div class="col type">{{ t('ME.TRANSACTION_LIST.LABELS.TYPE') }}</div>
+              <div class="col amount">{{ t('ME.TRANSACTION_LIST.LABELS.AMOUNT') }}</div>
+              <div class="col state">{{ t('ME.TRANSACTION_LIST.LABELS.STATE') }}</div>
             </div>
             <div class="table-row">
               <div class="col type">{{ detail.typeStr }}</div>
@@ -30,7 +30,7 @@
 
           <!-- 创建时间 -->
           <div class="create-time">
-            <span class="label">{{ TEXTS.ME.TRANSACTION_LIST.LABELS.CREATE_TIME }}</span>
+            <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.CREATE_TIME') }}</span>
             <span class="value">{{ detail.createTime }}</span>
           </div>
         </div>
@@ -42,11 +42,12 @@
 <script setup>
 import { ref, computed, onMounted, onActivated } from 'vue'
 import { storeToRefs } from 'pinia'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
 
 const withdrawLogStore = useWithdrawLogStore()
 const { loading: withdrawLogLoading } = storeToRefs(withdrawLogStore)
+const { t } = useI18n()
 
 // 本地维护列表数据
 const details = ref([])

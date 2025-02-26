@@ -1,10 +1,10 @@
 <!-- Add Challenge Page -->
 <template>
   <div class="free-trial">
-    <sub-page-layout :title="TEXTS.FREE_TRIAL.TITLE">
+    <sub-page-layout :title="t('FREE_TRIAL.TITLE')">
       <!-- 提示内容 -->
       <div class="tips-container" v-pseudo-class:after="'gradient-bg-header'">
-        {{ TEXTS.FREE_TRIAL.TIPS }}
+        {{ t('FREE_TRIAL.TIPS') }}
       </div>
 
       <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
@@ -12,39 +12,39 @@
           <!-- Trading Account Currency -->
           <div class="section">
             <div class="section-title">
-              <h3>{{ TEXTS.FREE_TRIAL.TRADING_ACCOUNT_CURRENCY }}</h3>
+              <h3>{{ t('FREE_TRIAL.TRADING_ACCOUNT_CURRENCY') }}</h3>
               <img
                 class="icon-detail"
                 src="@/assets/images/icon_xiangqing@2x.png"
-                @click="showInfoDialog(TEXTS.FREE_TRIAL.TRADING_ACCOUNT_CURRENCY_INFO)"
+                @click="showInfoDialog(t('FREE_TRIAL.TRADING_ACCOUNT_CURRENCY_INFO'))"
               />
             </div>
             <div class="currency-options">
               <van-button
                 class="currency-item"
-                :class="{ active: formData.currency === TEXTS.FREE_TRIAL.CURRENCY.USD }"
+                :class="{ active: formData.currency === t('FREE_TRIAL.CURRENCY.USD') }"
                 :loading="selectCurrencyLoading"
                 :disabled="selectCurrencyLoading"
-                @click="selectCurrency(TEXTS.FREE_TRIAL.CURRENCY.USD)"
+                @click="selectCurrency(t('FREE_TRIAL.CURRENCY.USD'))"
               >
                 <div class="flag us-flag"></div>
-                <span>{{ TEXTS.FREE_TRIAL.CURRENCY.USD }}</span>
+                <span>{{ t('FREE_TRIAL.CURRENCY.USD') }}</span>
               </van-button>
               <!-- <van-button
                 class="currency-item"
-                :class="{ active: formData.currency === TEXTS.FREE_TRIAL.CURRENCY.KR }"
-                @click="selectCurrency(TEXTS.FREE_TRIAL.CURRENCY.KR)"
+                :class="{ active: formData.currency === t('FREE_TRIAL.CURRENCY.KR') }"
+                @click="selectCurrency(t('FREE_TRIAL.CURRENCY.KR'))"
               >
                 <div class="flag kr-flag"></div>
-                <span>{{ TEXTS.FREE_TRIAL.CURRENCY.KR }}</span>
+                <span>{{ t('FREE_TRIAL.CURRENCY.KR') }}</span>
               </van-button>
               <van-button
                 class="currency-item"
-                :class="{ active: formData.currency === TEXTS.FREE_TRIAL.CURRENCY.GBP }"
-                @click="selectCurrency(TEXTS.FREE_TRIAL.CURRENCY.GBP)"
+                :class="{ active: formData.currency === t('FREE_TRIAL.CURRENCY.GBP') }"
+                @click="selectCurrency(t('FREE_TRIAL.CURRENCY.GBP'))"
               >
                 <div class="flag gb-flag"></div>
-                <span>{{ TEXTS.FREE_TRIAL.CURRENCY.GBP }}</span>
+                <span>{{ t('FREE_TRIAL.CURRENCY.GBP') }}</span>
               </van-button> -->
             </div>
           </div>
@@ -52,7 +52,7 @@
           <!-- Account Balance -->
           <div class="section">
             <div class="section-title">
-              <h3>{{ TEXTS.FREE_TRIAL.ACCOUNT_BALANCE }}</h3>
+              <h3>{{ t('FREE_TRIAL.ACCOUNT_BALANCE') }}</h3>
             </div>
             <div
               class="balance-options"
@@ -69,16 +69,20 @@
                 :class="{ active: formData.balance === amount }"
                 :data-option="amount"
               >
-                <div class="option-value">{{ amount }} {{ TEXTS.FREE_TRIAL.CURRENCY.USD }}</div>
+                <div class="option-value">{{ amount }} {{ t('FREE_TRIAL.CURRENCY.USD') }}</div>
                 <!-- <div class="option-detail">
-                  {{ TEXTS.FREE_TRIAL.BUY_ONE_GET_ONE_FREE }}
+                  {{ t('FREE_TRIAL.BUY_ONE_GET_ONE_FREE') }}
                 </div> -->
               </div>
             </div>
             <!-- <div class="info-text" v-if="originalPrice !== currentPrice">
               <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
               {{
-                TEXTS.FREE_TRIAL.PROMOTION_INFO(formData.balance, currentPrice, formData.balance)
+                t('FREE_TRIAL.PROMOTION_INFO', {
+                  balance: formData.balance,
+                  price: currentPrice,
+                  free: formData.balance
+                })
               }}
             </div> -->
           </div>
@@ -86,7 +90,7 @@
           <!-- Account Type -->
           <div class="section">
             <div class="section-title">
-              <h3>{{ TEXTS.FREE_TRIAL.ACCOUNT_TYPE }}</h3>
+              <h3>{{ t('FREE_TRIAL.ACCOUNT_TYPE') }}</h3>
             </div>
             <div
               class="account-types"
@@ -100,9 +104,11 @@
                 :class="{ active: formData.accountType === 'basic' }"
                 data-option="basic"
               >
-                <div class="option-value">{{ TEXTS.FREE_TRIAL.ACCOUNT_TYPES.BASIC.NAME }}</div>
+                <div class="option-value">
+                  <span>{{ t('FREE_TRIAL.ACCOUNT_TYPES.BASIC.NAME') }}</span>
+                </div>
                 <div class="option-detail">
-                  {{ TEXTS.FREE_TRIAL.ACCOUNT_TYPES.BASIC.DETAIL }}
+                  {{ t('FREE_TRIAL.ACCOUNT_TYPES.BASIC.DETAIL') }}
                 </div>
               </div>
               <div
@@ -110,13 +116,17 @@
                 :class="{ active: formData.accountType === 'pro' }"
                 data-option="pro"
               >
-                <div class="option-value">{{ TEXTS.FREE_TRIAL.ACCOUNT_TYPES.PRO.NAME }}</div>
-                <div class="option-detail">{{ TEXTS.FREE_TRIAL.ACCOUNT_TYPES.PRO.DETAIL }}</div>
+                <div class="option-value">
+                  <span>{{ t('FREE_TRIAL.ACCOUNT_TYPES.PRO.NAME') }}</span>
+                </div>
+                <div class="option-detail">
+                  {{ t('FREE_TRIAL.ACCOUNT_TYPES.PRO.DETAIL') }}
+                </div>
               </div>
             </div>
             <div class="info-text">
               <img class="icon-tips" src="@/assets/images/icon_tips@2x.png" />
-              {{ TEXTS.FREE_TRIAL.PRO_INFO }}
+              {{ t('FREE_TRIAL.PRO_INFO') }}
             </div>
           </div>
 
@@ -127,7 +137,7 @@
               :disabled="createFreeTrialLoading"
               @click="onConfirm"
             >
-              {{ TEXTS.FREE_TRIAL.BUTTON.CONFIRM }}
+              {{ t('FREE_TRIAL.BUTTON.CONFIRM') }}
             </van-button>
           </div>
         </div>
@@ -148,7 +158,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive } from 'vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import Pdfh5 from 'pdfh5'
 import 'pdfh5/css/pdfh5.css'
@@ -169,6 +179,7 @@ const accountPriceStore = useAccountPriceStore()
 const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n()
 
 const balanceAmountsLoading = ref(false)
 const selectCurrencyLoading = ref(false)
@@ -177,7 +188,7 @@ const createFreeTrialLoading = ref(false)
 
 // 表单数据
 const formData = reactive({
-  currency: TEXTS.FREE_TRIAL.CURRENCY.USD,
+  currency: t('FREE_TRIAL.CURRENCY.USD'),
   balance: '',
   accountType: 'basic'
 })
@@ -250,7 +261,7 @@ const createFreeTrialAccount = async () => {
     // router.push({ name: ROUTES.ACCOUNT })
     // window.fbq && window.fbq('track', 'StartTrial')
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.ACCOUNT.CREATE_FAILED)
+    showToast(error.message || t('ERRORS.ACCOUNT.CREATE_FAILED'))
   } finally {
     createFreeTrialLoading.value = false
   }
@@ -270,7 +281,7 @@ const onConfirm = async () => {
 
 // 定义不同类型内容的弹窗配置
 const DIALOG_CONFIG = {
-  [TEXTS.FREE_TRIAL.TRADING_ACCOUNT_CURRENCY]: {
+  [t('FREE_TRIAL.TRADING_ACCOUNT_CURRENCY')]: {
     type: 'long',
     height: 200
   },

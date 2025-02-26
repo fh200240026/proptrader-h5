@@ -5,14 +5,14 @@
 
     <div class="tab-container">
       <div class="tab-item" :class="{ active: currentTab === 'login' }" @click="switchTab('login')">
-        {{ TEXTS.TABS.SIGN_IN }}
+        {{ t('TABS.SIGN_IN') }}
       </div>
       <div
         class="tab-item"
         :class="{ active: currentTab === 'register' }"
         @click="switchTab('register')"
       >
-        {{ TEXTS.TABS.REGISTER }}
+        {{ t('TABS.REGISTER') }}
       </div>
     </div>
 
@@ -40,11 +40,11 @@
           icon-size="12"
           :icon="checked => (checked ? 'success' : '')"
           ><span class="link" style="color: #fff">{{
-            TEXTS.BUTTONS.REMEMBER_ME
+            t('BUTTONS.REMEMBER_ME')
           }}</span></van-checkbox
         >
         <router-link :to="{ name: ROUTES.FORGOT_PASSWORD }" class="link">{{
-          TEXTS.LINKS.FORGOT_PASSWORD
+          t('LINKS.FORGOT_PASSWORD')
         }}</router-link>
       </div>
 
@@ -56,7 +56,7 @@
         :disabled="!canLogin || loginLoading"
         @click="handleSubmit"
       >
-        {{ currentTab === 'login' ? TEXTS.BUTTONS.SIGN_IN : TEXTS.BUTTONS.REGISTER }}
+        {{ currentTab === 'login' ? t('BUTTONS.SIGN_IN') : t('BUTTONS.REGISTER') }}
       </van-button>
     </div>
     <div v-if="currentTab === 'login'" class="bottom-container"></div>
@@ -66,6 +66,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { loginApi } from '@server/api/login'
 import { registerApi } from '@server/api/register'
@@ -73,7 +74,6 @@ import LoginItem from './components/LoginItem.vue'
 import RegisterItem from './components/RegisterItem.vue'
 import { PROP_USER_ACOUNT } from '@constants/enums'
 import { MESSAGES } from '@constants/messages'
-import { TEXTS } from '@constants/texts'
 import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
@@ -81,6 +81,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
+const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const currentTab = ref(route.query.isRegister ? 'register' : 'login')
@@ -173,7 +174,7 @@ const handleLogin = async formData => {
     showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.LOGIN.FAILED)
+    showToast(error.message || t('ERRORS.LOGIN.FAILED'))
   } finally {
     loginLoading.value = false
     // 根据表单验证状态恢复按钮可用性
@@ -236,7 +237,7 @@ const handleRegister = async formData => {
     // 直接跳转到首页
     router.push({ name: ROUTES.HOME })
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
+    showToast(error.message || t('ERRORS.REGISTER.FAILED'))
     if (error.code === '1007') {
       // 前往登录
       switchTab('login')

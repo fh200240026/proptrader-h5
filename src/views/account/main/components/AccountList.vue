@@ -2,7 +2,7 @@
   <div class="account-list">
     <!-- 账户列表标题和筛选器 -->
     <div class="header">
-      <h2 class="title">{{ TEXTS.ACCOUNT_LIST.TITLE }}</h2>
+      <h2 class="title">{{ t('ACCOUNT_LIST.TITLE') }}</h2>
       <div v-touch class="filter" @click="showFilterSheet = true">
         <span>{{ currentFilterText }}</span>
         <van-icon name="arrow-down" />
@@ -23,7 +23,7 @@
         <!-- 账户信息 -->
         <div class="info-row">
           <div class="info-item">
-            <span class="label">{{ TEXTS.ACCOUNT_LIST.LABELS.LOGIN }}</span>
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
             <span class="value">{{ account.login }}</span>
           </div>
           <div class="info-item">
@@ -35,11 +35,11 @@
 
         <div class="info-row">
           <div class="info-item">
-            <span class="label">{{ TEXTS.ACCOUNT_LIST.LABELS.BALANCE }}</span>
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
             <span class="value">${{ account.balance }}</span>
           </div>
           <div class="info-item">
-            <span class="label">{{ TEXTS.ACCOUNT_LIST.LABELS.RESULT }}</span>
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.RESULT') }}</span>
             <span class="value" :class="account.taskStateStr.toLowerCase()">
               {{ account.taskStateStr }}
             </span>
@@ -53,13 +53,13 @@
             class="action-btn"
             :class="{ disabled: actionLoading }"
             @click="handleAction('credentials', account)"
-            >{{ TEXTS.ACCOUNT_LIST.BUTTONS.CREDENTIALS }}</van-button
+            >{{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}</van-button
           >
           <van-button
             class="action-btn"
             :class="{ disabled: actionLoading }"
             @click="handleAction('detail', account)"
-            >{{ TEXTS.ACCOUNT_LIST.BUTTONS.DETAIL }}</van-button
+            >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
           >
         </div>
       </div>
@@ -67,6 +67,7 @@
 
     <!-- 筛选动作面板 -->
     <bottom-action-sheet
+      teleport="body"
       v-model="showFilterSheet"
       :options="filterOptions"
       @select="handleFilterSelect"
@@ -88,23 +89,24 @@ import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { useAccountListStore } from '@/stores/account-list'
 import { storeToRefs } from 'pinia'
 import { ACCOUNT_TASK_STATE, POPUP_EVENTS } from '@/constants/enums'
-import { TEXTS } from '@/constants/texts'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
 import { ROUTES } from '@/constants/routes'
 import { triggerPopup } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
+import { useI18n } from 'vue-i18n'
 
 const accountListStore = useAccountListStore()
 const { accountListData, loading: accountListLoading } = storeToRefs(accountListStore)
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n()
 
 // 筛选选项
 const filterOptions = [
-  { label: TEXTS.ACCOUNT_LIST.FILTER.ALL, value: 'all' },
-  // { label: TEXTS.ACCOUNT_LIST.FILTER.FAILED, value: ACCOUNT_TASK_STATE.FAILED },
-  { label: TEXTS.ACCOUNT_LIST.FILTER.ONGOING, value: ACCOUNT_TASK_STATE.ONGOING },
-  { label: TEXTS.ACCOUNT_LIST.FILTER.UNCHALLENGED, value: ACCOUNT_TASK_STATE.UNCHALLENGED }
+  { label: t('ACCOUNT_LIST.FILTER.ALL'), value: 'all' },
+  // { label: t('ACCOUNT_LIST.FILTER.FAILED'), value: ACCOUNT_TASK_STATE.FAILED },
+  { label: t('ACCOUNT_LIST.FILTER.ONGOING'), value: ACCOUNT_TASK_STATE.ONGOING },
+  { label: t('ACCOUNT_LIST.FILTER.UNCHALLENGED'), value: ACCOUNT_TASK_STATE.UNCHALLENGED }
 ]
 
 // 当前筛选值
@@ -114,7 +116,7 @@ const showFilterSheet = ref(false)
 // 计算当前选中的筛选文本
 const currentFilterText = computed(() => {
   const option = filterOptions.find(option => option.value === filterValue.value)
-  return option ? option.label : TEXTS.ACCOUNT_LIST.FILTER.ALL
+  return option ? option.label : t('ACCOUNT_LIST.FILTER.ALL')
 })
 
 // 处理筛选选择
@@ -156,7 +158,7 @@ const handleAction = async (type, account) => {
           })
         } catch (error) {
           console.error('Navigation failed:', error)
-          showToast(TEXTS.ERRORS.ACCOUNT.FETCH_FAILED)
+          showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
         }
         break
     }
@@ -168,22 +170,26 @@ const handleAction = async (type, account) => {
 const actionList = computed(() => [
   {
     type: 'credentials',
-    text: TEXTS.ACCOUNT_LIST.ACTIONS.CREDENTIALS
+    text: t('ACCOUNT_LIST.ACTIONS.CREDENTIALS')
   },
   {
     type: 'detail',
-    text: TEXTS.ACCOUNT_LIST.ACTIONS.DETAIL
+    text: t('ACCOUNT_LIST.ACTIONS.DETAIL')
   }
 ])
 
 const noAccountListData = computed(() => {
-  return accounts.value.length === 0 && accountListLoading.value === false
+  return (
+    !accountListLoading.value &&
+    (!accountListData.value.list || accountListData.value.list.length === 0)
+  )
 })
 
+// 获取账户列表
 onMounted(async () => {
   try {
     const result = await accountListStore.fetchAccountList()
-    // 处理需要弹窗的账户
+    // 检查是否有需要弹窗的账户
     const popupAccounts = result.list.filter(account => account.isNeedPopup > 0)
     if (popupAccounts.length > 0) {
       // 按顺序触发弹窗并更新状态

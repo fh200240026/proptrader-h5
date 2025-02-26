@@ -3,26 +3,26 @@
     <base-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
       <div class="change-password-dialog">
         <div class="title">
-          {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.TITLE }}
+          {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.TITLE') }}
         </div>
 
         <div class="content">
           <!-- 新密码输入框 -->
           <div class="input-row">
             <div class="label">
-              {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.NEW_PASSWORD }}
+              {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.NEW_PASSWORD') }}
             </div>
             <div class="input-wrapper">
               <van-field
                 v-model="newPassword"
                 :type="showPassword ? 'text' : 'password'"
                 :placeholder="
-                  TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PLACEHOLDERS.PASSWORD
+                  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PLACEHOLDERS.PASSWORD')
                 "
                 :error="passwordError"
                 :error-message="
                   passwordError
-                    ? TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.INVALID_PASSWORD
+                    ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.INVALID_PASSWORD')
                     : ''
                 "
                 @input="validatePassword"
@@ -43,7 +43,7 @@
           <!-- 确认密码输入框 -->
           <div class="input-row">
             <div class="label">
-              {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CONFIRM_PASSWORD }}
+              {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CONFIRM_PASSWORD') }}
             </div>
             <div class="input-wrapper">
               <van-field
@@ -51,12 +51,12 @@
                 v-model="confirmPassword"
                 :type="showConfirmPassword ? 'text' : 'password'"
                 :placeholder="
-                  TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PLACEHOLDERS.PASSWORD
+                  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PLACEHOLDERS.PASSWORD')
                 "
                 :error="confirmError"
                 :error-message="
                   confirmError
-                    ? TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PASSWORD_MISMATCH
+                    ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PASSWORD_MISMATCH')
                     : ''
                 "
                 @input="validateConfirm"
@@ -79,13 +79,13 @@
 
           <!-- 密码规则提示 -->
           <div class="password-rules">
-            {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PASSWORD_RULES }}
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PASSWORD_RULES') }}
           </div>
 
           <!-- 按钮组 -->
           <div class="button-group">
             <van-button class="cancel-btn" :loading="confirmLoading" @click="handleCancel">
-              {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CANCEL }}
+              {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CANCEL') }}
             </van-button>
             <van-button
               type="primary"
@@ -93,7 +93,7 @@
               :loading="confirmLoading"
               @click="handleConfirm"
             >
-              {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CONFIRM }}
+              {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.CONFIRM') }}
             </van-button>
           </div>
         </div>
@@ -106,10 +106,12 @@
 import { ref, watch } from 'vue'
 import { showToast } from 'vant'
 import BaseDialog from './BaseDialog.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { updateMainPasswordApi } from '@/server/api/update-main-password'
 import { updateInvestPasswordApi } from '@/server/api/update-invest-password'
 import { REGEX } from '@/constants/validation'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {
@@ -186,7 +188,7 @@ const handleConfirm = async () => {
   if (confirmLoading.value) return
   if (passwordError.value || confirmError.value || !newPassword.value) {
     showToast({
-      message: TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.INVALID_PASSWORD,
+      message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.INVALID_PASSWORD'),
       position: 'middle'
     })
     return
@@ -204,7 +206,7 @@ const handleConfirm = async () => {
       await updateInvestPasswordApi(props.login, newPassword.value)
     }
     showToast({
-      message: TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.SUCCESS,
+      message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.SUCCESS'),
       position: 'middle'
     })
     emit('password-updated')
@@ -212,7 +214,7 @@ const handleConfirm = async () => {
   } catch (error) {
     console.error('Failed to change password:', error)
     showToast({
-      message: TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.ERROR,
+      message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.ERROR'),
       position: 'middle'
     })
   } finally {

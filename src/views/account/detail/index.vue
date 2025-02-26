@@ -1,6 +1,6 @@
 <template>
   <div class="account-detail">
-    <sub-page-layout :title="TEXTS.ACCOUNT_DETAIL.TITLE">
+    <sub-page-layout :title="t('ACCOUNT_DETAIL.TITLE')">
       <div class="content-container" v-loading="detailLoading" ref="containerRef">
         <!-- Current Results Chart 信息卡片 -->
         <current-results-chart :results="tradeDetail" />
@@ -46,12 +46,12 @@
 <script setup>
 import { ref, onMounted, computed, onUnmounted, nextTick, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import CurrentResultsChart from './components/CurrentResultsChart.vue'
 import TraderChallenge from './components/TraderChallenge.vue'
 import CurrentResults from './components/CurrentResults.vue'
 import ConsistencyScore from './components/ConsistencyScore.vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { useTradingJournalStore } from '@/stores/trading-journal'
 import { showToast } from 'vant'
@@ -60,6 +60,8 @@ import Statistics from './components/Statistics.vue'
 import DailySummary from './components/DailySummary.vue'
 import TradingJournal from './components/TradingJournal.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
+
+const { t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
@@ -92,7 +94,7 @@ const fetchTradeDetail = async () => {
     await initTrades()
   } catch (error) {
     console.error('Failed to fetch trade detail:', error)
-    showToast(error.message || TEXTS.ERRORS.ACCOUNT.FETCH_FAILED)
+    showToast(error.message || t('ERRORS.ACCOUNT.FETCH_FAILED'))
   } finally {
     detailLoading.value = false
   }
@@ -130,7 +132,7 @@ const initTrades = async () => {
     console.error('Failed to load trades:', error)
     trades.value = []
     hasMoreTrades.value = false
-    showToast(TEXTS.ERRORS.TRADES.FETCH_FAILED)
+    showToast(t('ERRORS.TRADES.FETCH_FAILED'))
   } finally {
     tradesLoading.value = false
   }
@@ -158,7 +160,7 @@ const loadMoreTrades = async () => {
     }
   } catch (error) {
     console.error('Failed to load more trades:', error)
-    showToast(TEXTS.ERRORS.TRADES.LOAD_MORE_FAILED)
+    showToast(t('ERRORS.TRADES.LOAD_MORE_FAILED'))
     hasMoreTrades.value = false
   } finally {
     loadingMore.value = false

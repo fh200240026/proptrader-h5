@@ -47,7 +47,7 @@
       @click="toggleExpand"
     >
       <div class="text">
-        {{ expanded ? TEXTS.ACCOUNT.SHOW_LESS : TEXTS.ACCOUNT.SHOW_ALL }}
+        {{ expanded ? t('ACCOUNT.SHOW_LESS') : t('ACCOUNT.SHOW_ALL') }}
         <img :src="iconZhankai" :class="{ expanded }" alt="expand" />
       </div>
     </div>
@@ -64,9 +64,11 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import iconZhankai from '@/assets/images/icon_zhankai@2x.png'
 import InfoDialog from '@/components/common/InfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   sections: {
@@ -141,7 +143,7 @@ const showInfoDialog = async section => {
 
   try {
     showInfoLoading.value = true
-    const dialogContent = TEXTS.TRADING_CONDITIONS_INFO[section.type] || {
+    const dialogContent = t('TRADING_CONDITIONS_INFO')[section.type] || {
       title: section.title,
       message: section.description
     }

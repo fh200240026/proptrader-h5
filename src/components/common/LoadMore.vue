@@ -11,13 +11,15 @@
     }"
   >
     <van-loading v-if="loading" type="spinner" :size="size" />
-    <span v-else class="load-more-text">{{ TEXTS.LOAD_MORE.SWIPE_MORE }}</span>
+    <span v-else class="load-more-text">{{ t('LOAD_MORE.SWIPE_MORE') }}</span>
   </div>
-  <span v-else-if="isShowNoMore" class="no-more">{{ TEXTS.LOAD_MORE.NO_MORE }}</span>
+  <span v-else-if="isShowNoMore" class="no-more">{{ t('LOAD_MORE.NO_MORE') }}</span>
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 defineProps({
   loading: {

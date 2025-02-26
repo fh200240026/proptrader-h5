@@ -62,7 +62,6 @@
 
 <script setup>
 import { ref, watch } from 'vue'
-import { TEXTS } from '@/constants/texts'
 
 const props = defineProps({
   modelValue: {

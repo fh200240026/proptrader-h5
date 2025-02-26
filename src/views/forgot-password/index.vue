@@ -4,12 +4,12 @@
 
     <div class="form-container">
       <Logo />
-      <p class="form-tip">{{ TEXTS.TIPS.FORGOT_PASSWORD }}</p>
+      <p class="form-tip">{{ t('TIPS.FORGOT_PASSWORD') }}</p>
 
       <div class="input-wrapper">
         <van-field
           v-model="formData.email"
-          :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+          :placeholder="t('PLACEHOLDERS.EMAIL')"
           clearable
           :error="!!emailError"
           :error-message="emailError"
@@ -21,7 +21,7 @@
         <div class="verification-container">
           <van-field
             v-model="formData.verificationCode"
-            :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
+            :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
             class="code-input"
             clearable
             :disabled="!formData.email || isVerifying"
@@ -37,7 +37,7 @@
             :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
             @click="handleSendCode"
           >
-            {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
+            {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
           </van-button>
         </div>
       </div>
@@ -46,7 +46,7 @@
         <van-field
           v-model="formData.password"
           :type="showPassword ? 'text' : 'password'"
-          :placeholder="TEXTS.PLACEHOLDERS.NEW_PASSWORD"
+          :placeholder="t('PLACEHOLDERS.NEW_PASSWORD')"
           class="password-field"
           clearable
           :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
@@ -66,7 +66,7 @@
         :disabled="!canSubmit || resetPasswordLoading"
         @click="handleSubmit"
       >
-        {{ TEXTS.BUTTONS.SUBMIT }}
+        {{ t('BUTTONS.SUBMIT') }}
       </van-button>
     </div>
     <div class="bottom-container"></div>
@@ -75,17 +75,18 @@
 
 <script setup>
 import { ref, reactive, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import { sendVerificationCodeApi } from '@server/api/send-verification-code'
 import { forgetPasswordApi } from '@server/api/forget-password'
 import { MESSAGES } from '@constants/messages'
-import { TEXTS } from '@constants/texts'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
 
+const { t } = useI18n()
 const router = useRouter()
 const showPassword = ref(false)
 const cooldown = ref(0)
@@ -127,7 +128,7 @@ const handleSendCode = async () => {
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
+    showToast(error.message || t('ERRORS.VERIFICATION.SEND_FAILED'))
   } finally {
     sendCodeLoading.value = false
   }
@@ -192,7 +193,7 @@ const handleSubmit = async () => {
     // 跳转到登录页面
     router.push({ name: ROUTES.LOGIN })
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.PASSWORD.RESET_FAILED)
+    showToast(error.message || t('ERRORS.PASSWORD.RESET_FAILED'))
   } finally {
     resetPasswordLoading.value = false
   }

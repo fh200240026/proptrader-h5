@@ -6,25 +6,25 @@
       </keep-alive>
     </router-view>
 
-    <sub-page-layout :title="TEXTS.ME.PAY_OUT.TITLE" v-if="$route.name === ROUTES.PAY_OUT">
+    <sub-page-layout :title="t('ME.PAY_OUT.TITLE')" v-if="$route.name === ROUTES.PAY_OUT">
       <div class="pay-out-content-container">
         <div class="pay-out-content">
           <!-- 说明文本 -->
           <div class="description-box" v-pseudo-class:before="'gradient-border-2'">
             <p class="description">
-              {{ TEXTS.ME.PAY_OUT.DESCRIPTION }}
+              {{ t('ME.PAY_OUT.DESCRIPTION') }}
             </p>
           </div>
 
           <!-- 注意事项 -->
           <div class="note-section" v-pseudo-class:before="'gradient-border-2'">
-            <div class="note-title">{{ TEXTS.ME.PAY_OUT.NOTE_TITLE }}</div>
-            <div class="note-mark">{{ TEXTS.ME.PAY_OUT.NOTE }}</div>
+            <div class="note-title">{{ t('ME.PAY_OUT.NOTE_TITLE') }}</div>
+            <div class="note-mark">{{ t('ME.PAY_OUT.NOTE') }}</div>
             <div class="note-list">
-              <div class="note-item">1.{{ TEXTS.ME.PAY_OUT.NOTE_1 }}</div>
-              <div class="note-item">2.{{ TEXTS.ME.PAY_OUT.NOTE_2 }}</div>
-              <div class="note-item">3.{{ TEXTS.ME.PAY_OUT.NOTE_3 }}</div>
-              <div class="note-item">4.{{ TEXTS.ME.PAY_OUT.NOTE_4 }}</div>
+              <div class="note-item">1.{{ t('ME.PAY_OUT.NOTE_1') }}</div>
+              <div class="note-item">2.{{ t('ME.PAY_OUT.NOTE_2') }}</div>
+              <div class="note-item">3.{{ t('ME.PAY_OUT.NOTE_3') }}</div>
+              <div class="note-item">4.{{ t('ME.PAY_OUT.NOTE_4') }}</div>
             </div>
           </div>
 
@@ -32,13 +32,13 @@
           <div class="prop-trader-account" v-loading="loading">
             <div class="section-title">
               <span class="required">*</span>
-              {{ TEXTS.ME.PAY_OUT.PROP_TRADER_ACCOUNT }}
+              {{ t('ME.PAY_OUT.PROP_TRADER_ACCOUNT') }}
             </div>
             <van-field
               v-model="selectedAccount.login"
               readonly
               clickable
-              :placeholder="TEXTS.ME.PAY_OUT.SELECT_ACCOUNT"
+              :placeholder="t('ME.PAY_OUT.SELECT_ACCOUNT')"
               @click="showAccountPicker = true"
             >
               <template #right-icon>
@@ -49,7 +49,7 @@
 
           <!-- 可用金额展示 -->
           <div class="available-cash" v-if="selectedAccount.login">
-            <div class="label">{{ TEXTS.ME.PAY_OUT.AVAILABLE_CASH }}</div>
+            <div class="label">{{ t('ME.PAY_OUT.AVAILABLE_CASH') }}</div>
             <div class="amount">{{ selectedAccount.amount || '-' }}</div>
           </div>
         </div>
@@ -61,7 +61,7 @@
           :disabled="!selectedAccount.login"
           @click="handleSubmit"
         >
-          {{ TEXTS.ME.PAY_OUT.SUBMIT }}
+          {{ t('ME.PAY_OUT.SUBMIT') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -69,7 +69,7 @@
     <!-- 账户选择器 -->
     <bottom-action-sheet
       v-model="showAccountPicker"
-      :title="TEXTS.ME.PAY_OUT.SELECT_ACCOUNT"
+      :title="t('ME.PAY_OUT.SELECT_ACCOUNT')"
       :options="accountOptions"
       :selected-value="selectedAccount.login"
       @select="onAccountSelect"
@@ -81,15 +81,16 @@
 import { ref, computed, onMounted } from 'vue'
 import { showToast } from 'vant'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
-import { TEXTS } from '@/constants/texts'
 import { WITHDRAW_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import { withdrawablePropAccountApi } from '@/server/api/withdrawable-prop-account'
 import { withdrawApi } from '@/server/api/withdraw'
 
 const router = useRouter()
+const { t } = useI18n()
 const loading = ref(false)
 const selectedAccount = ref({})
 const showAccountPicker = ref(false)
@@ -112,7 +113,7 @@ const fetchAccounts = async () => {
     const res = await withdrawablePropAccountApi()
     accountList.value = res.data || []
   } catch (error) {
-    showToast(error.message || TEXTS.ME.PAY_OUT.MESSAGES.ERROR)
+    showToast(error.message || t('ME.PAY_OUT.MESSAGES.ERROR'))
   } finally {
     loading.value = false
   }
@@ -126,7 +127,7 @@ const onAccountSelect = option => {
 
 const handleSubmit = async () => {
   if (!selectedAccount.value.login) {
-    showToast(TEXTS.ME.PAY_OUT.MESSAGES.SELECT_ACCOUNT)
+    showToast(t('ME.PAY_OUT.MESSAGES.SELECT_ACCOUNT'))
     return
   }
 
@@ -136,11 +137,11 @@ const handleSubmit = async () => {
       type: WITHDRAW_TYPE.REWARD,
       login: selectedAccount.value.login
     })
-    showToast(TEXTS.ME.PAY_OUT.MESSAGES.SUCCESS)
+    showToast(t('ME.PAY_OUT.MESSAGES.SUCCESS'))
     // 提现成功后跳转到详情页
     router.push({ name: ROUTES.PAYOUT_DETAIL })
   } catch (error) {
-    showToast(error.message || TEXTS.ME.PAY_OUT.MESSAGES.ERROR)
+    showToast(error.message || t('ME.PAY_OUT.MESSAGES.ERROR'))
   } finally {
     submitLoading.value = false
   }

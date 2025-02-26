@@ -1,6 +1,6 @@
 <template>
   <div class="my-billing">
-    <sub-page-layout :title="TEXTS.MY_BILLING.TITLE">
+    <sub-page-layout :title="t('MY_BILLING.TITLE')">
       <div class="my-billing-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 状态切换 -->
         <div class="status-tabs">
@@ -31,7 +31,7 @@
             <!-- Proforma编号和状态 -->
             <div class="proforma-info">
               <div class="proforma">
-                <span class="label">{{ TEXTS.MY_BILLING.LABELS.PROFORMA_NO }}</span>
+                <span class="label">{{ t('MY_BILLING.LABELS.PROFORMA_NO') }}</span>
                 <span class="value">{{ bill.proformaNo }}</span>
               </div>
               <div class="status-wrapper">
@@ -49,10 +49,10 @@
             <!-- 账户信息表格 -->
             <div class="account-info">
               <div class="info-row">
-                <div class="col account-size">{{ TEXTS.MY_BILLING.LABELS.ACCOUNT_SIZE }}</div>
-                <div class="col amount-to-pay">{{ TEXTS.MY_BILLING.LABELS.AMOUNT_TO_PAY }}</div>
-                <div class="col account">{{ TEXTS.MY_BILLING.LABELS.ACCOUNT }}</div>
-                <div class="col order">{{ TEXTS.MY_BILLING.LABELS.ORDER }}</div>
+                <div class="col account-size">{{ t('MY_BILLING.LABELS.ACCOUNT_SIZE') }}</div>
+                <div class="col amount-to-pay">{{ t('MY_BILLING.LABELS.AMOUNT_TO_PAY') }}</div>
+                <div class="col account">{{ t('MY_BILLING.LABELS.ACCOUNT') }}</div>
+                <div class="col order">{{ t('MY_BILLING.LABELS.ORDER') }}</div>
               </div>
               <div class="value-row">
                 <div class="col account-size">{{ bill.balance }}</div>
@@ -64,7 +64,7 @@
 
             <!-- 日期信息 -->
             <div class="date-info">
-              <span class="label">{{ TEXTS.MY_BILLING.LABELS.DATES }}</span>
+              <span class="label">{{ t('MY_BILLING.LABELS.DATES') }}</span>
               <span class="value">{{ bill.date }}</span>
               <van-button
                 v-if="bill.payState === PAY_STATE.WAITING && !timeUpList[index]"
@@ -72,7 +72,7 @@
                 type="primary"
                 @click="handlePay(bill)"
               >
-                {{ TEXTS.MY_BILLING.BUTTONS.PAY }}
+                {{ t('MY_BILLING.BUTTONS.PAY') }}
               </van-button>
             </div>
           </div>
@@ -90,7 +90,7 @@
 
       <!-- Add Challenge按钮 -->
       <van-button class="add-challenge-btn" type="primary" block @click="handleAddChallenge">
-        {{ TEXTS.MY_BILLING.BUTTONS.ADD_CHALLENGE }}
+        {{ t('MY_BILLING.BUTTONS.ADD_CHALLENGE') }}
       </van-button>
     </sub-page-layout>
   </div>
@@ -100,27 +100,28 @@
 import { ref, computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import CountDown from './components/CountDown.vue'
 import { useUnPaidAccountListStore } from '@/stores/get-unpaid-account-list'
 import { usePayOrderStore } from '@/stores/pay-order'
-import { TEXTS } from '@/constants/texts'
 import { PAY_STATE, PAY_STATE_TEXT } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 
 const router = useRouter()
 const payOrderStore = usePayOrderStore()
+const { t } = useI18n()
 
 const unPaidAccountListStore = useUnPaidAccountListStore()
 const { loading: unPaidAccountListLoading } = storeToRefs(unPaidAccountListStore)
 
 // 状态标签
 const tabs = [
-  { label: TEXTS.MY_BILLING.TABS.ALL, value: '' },
-  { label: TEXTS.MY_BILLING.TABS.WAITING, value: PAY_STATE.WAITING.toString() },
-  { label: TEXTS.MY_BILLING.TABS.SUCCESS, value: PAY_STATE.SUCCESS.toString() },
-  { label: TEXTS.MY_BILLING.TABS.FAIL, value: PAY_STATE.FAIL.toString() }
+  { label: t('MY_BILLING.TABS.ALL'), value: '' },
+  { label: t('MY_BILLING.TABS.WAITING'), value: PAY_STATE.WAITING.toString() },
+  { label: t('MY_BILLING.TABS.SUCCESS'), value: PAY_STATE.SUCCESS.toString() },
+  { label: t('MY_BILLING.TABS.FAIL'), value: PAY_STATE.FAIL.toString() }
 ]
 const currentTab = ref('')
 

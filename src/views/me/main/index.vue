@@ -8,7 +8,7 @@
         <span class="username">{{ userStore.userInfo?.username }}</span>
       </div>
       <van-button size="small" class="check-btn" :loading="checkLoading" @click="handleCheck">
-        {{ TEXTS.ME.BUTTONS.CHECK }}
+        {{ t('ME.BUTTONS.CHECK') }}
       </van-button>
       <van-button
         size="small"
@@ -16,7 +16,7 @@
         :loading="logoutLoading"
         @click="showLogoutDialog"
       >
-        {{ TEXTS.ME.BUTTONS.LOGOUT }}
+        {{ t('ME.BUTTONS.LOGOUT') }}
       </van-button>
     </div>
 
@@ -37,7 +37,7 @@
 
     <!-- Details 按钮 -->
     <van-button class="details-btn" @click="handleDetails">{{
-      TEXTS.ME.BUTTONS.DETAILS
+      t('ME.BUTTONS.DETAILS')
     }}</van-button>
 
     <!-- 退出确认弹窗 -->
@@ -48,9 +48,9 @@
 <script setup name="MeMain">
 import { ref, onMounted, computed, onActivated, onDeactivated } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useInfoStore } from '@/stores/get-info'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 import PageMenu from '@/components/common/PageMenu.vue'
 import NoticeBar from '@/components/common/NoticeBar.vue'
@@ -65,6 +65,7 @@ import { useKeepScroll } from '@/composables/useKeepScroll'
 const router = useRouter()
 const userStore = useCurrentUserInfoStore()
 const infoStore = useInfoStore()
+const { t } = useI18n()
 const { keepScrollWrapper } = useKeepScroll()
 const checkLoading = ref(false)
 const logoutLoading = ref(false)
@@ -201,13 +202,16 @@ const handleUserInfo = () => {
     }
 
     .check-btn {
-      width: 56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       height: 24px;
-      margin-left: 8px;
       padding: 0 17px;
       background: transparent;
       color: $primary-color;
       font-size: 12px;
+      min-width: 56px;
+      margin-left: 8px;
       line-height: 14px;
       border: 1px solid $primary-color;
       border-radius: 12px;
@@ -216,13 +220,16 @@ const handleUserInfo = () => {
     .logout-btn {
       position: absolute;
       right: 20px;
-      width: 56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       height: 24px;
-      margin-left: 8px;
       padding: 0 17px;
       background: $bg-white-0;
       color: $primary-color;
       font-size: 12px;
+      min-width: 56px;
+      margin-left: 8px;
       line-height: 14px;
       border: 0.5px solid $primary-color;
       border-radius: 12px;

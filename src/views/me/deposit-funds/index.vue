@@ -1,19 +1,19 @@
 <template>
   <div class="deposit-funds">
-    <sub-page-layout :title="TEXTS.DEPOSIT_RECORD.TITLE">
+    <sub-page-layout :title="t('DEPOSIT_RECORD.TITLE')">
       <div class="deposit-funds-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 时间范围选择 -->
         <div class="date-range">
           <div class="date-input" @click="showStartPicker = true">
             <span class="placeholder" v-if="!startTime">{{
-              TEXTS.DEPOSIT_RECORD.DATE_RANGE.START_TIME
+              t('DEPOSIT_RECORD.DATE_RANGE.START_TIME')
             }}</span>
             <span v-else>{{ startTime }}</span>
           </div>
           <span class="separator">-</span>
           <div class="date-input" @click="showEndPicker = true">
             <span class="placeholder" v-if="!endTime">{{
-              TEXTS.DEPOSIT_RECORD.DATE_RANGE.DEADLINE
+              t('DEPOSIT_RECORD.DATE_RANGE.DEADLINE')
             }}</span>
             <span v-else>{{ endTime }}</span>
           </div>
@@ -33,15 +33,15 @@
           >
             <!-- 日期 -->
             <div class="date-info">
-              <span class="label">{{ TEXTS.DEPOSIT_RECORD.TABLE.DATE }}:</span>
+              <span class="label">{{ t('DEPOSIT_RECORD.TABLE.DATE') }}:</span>
               <span class="value">{{ record.createTime }}</span>
             </div>
 
             <!-- 表格头部 -->
             <div class="table-header">
-              <div class="col currency">{{ TEXTS.DEPOSIT_RECORD.TABLE.CURRENCY }}</div>
-              <div class="col amount">{{ TEXTS.DEPOSIT_RECORD.TABLE.AMOUNT }}</div>
-              <div class="col status">{{ TEXTS.DEPOSIT_RECORD.TABLE.STATUS }}</div>
+              <div class="col currency">{{ t('DEPOSIT_RECORD.TABLE.CURRENCY') }}</div>
+              <div class="col amount">{{ t('DEPOSIT_RECORD.TABLE.AMOUNT') }}</div>
+              <div class="col status">{{ t('DEPOSIT_RECORD.TABLE.STATUS') }}</div>
             </div>
 
             <!-- 表格内容 -->
@@ -65,7 +65,7 @@
 
       <!-- Add按钮 -->
       <van-button class="add-btn" type="primary" block @click="handleAdd">
-        {{ TEXTS.DEPOSIT_RECORD.BUTTONS.ADD }}
+        {{ t('DEPOSIT_RECORD.BUTTONS.ADD') }}
       </van-button>
     </sub-page-layout>
 
@@ -74,7 +74,7 @@
       v-model="showStartPicker"
       :min-date="minDate"
       :max-date="maxDate"
-      :title="TEXTS.DEPOSIT_RECORD.DATE_RANGE.START_TIME"
+      :title="t('DEPOSIT_RECORD.DATE_RANGE.START_TIME')"
       @confirm="onStartConfirm"
       @cancel="showStartPicker = false"
     />
@@ -84,7 +84,7 @@
       v-model="showEndPicker"
       :min-date="minDate"
       :max-date="maxDate"
-      :title="TEXTS.DEPOSIT_RECORD.DATE_RANGE.DEADLINE"
+      :title="t('DEPOSIT_RECORD.DATE_RANGE.DEADLINE')"
       @confirm="onEndConfirm"
       @cancel="showEndPicker = false"
     />
@@ -94,16 +94,17 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import DatePicker from '@/components/common/DatePicker.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useDepositRecordStore } from '@/stores/deposit-record'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
 import dayjs from 'dayjs'
 
 const router = useRouter()
 const depositRecordStore = useDepositRecordStore()
+const { t } = useI18n()
 
 // 时间选择相关
 const showStartPicker = ref(false)

@@ -2,7 +2,7 @@
   <div class="current-results-chart" v-pseudo-class:before="'gradient-bg-header'">
     <div class="chart-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE }}
+        {{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}
       </h3>
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
@@ -16,7 +16,7 @@
             <van-icon name="warning-o" />
           </div>
           <div class="tip-text">
-            {{ TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.NO_DATA_MESSAGE }}
+            {{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.NO_DATA_MESSAGE') }}
           </div>
         </div>
       </div>
@@ -27,7 +27,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { use } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
 import {
@@ -39,6 +39,8 @@ import {
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import * as echarts from 'echarts/core'
+
+const { t } = useI18n()
 
 use([
   CanvasRenderer,
@@ -401,7 +403,7 @@ const handleResize = () => {
 // 处理信息图标点击
 const handleInfoClick = () => {
   showToast({
-    message: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.INFO_MESSAGE,
+    message: t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.INFO_MESSAGE'),
     position: 'middle'
   })
 }

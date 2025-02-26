@@ -1,40 +1,40 @@
 <template>
   <div class="pay-order">
-    <sub-page-layout :title="TEXTS.PAY_ORDER.TITLE">
+    <sub-page-layout :title="t('PAY_ORDER.TITLE')">
       <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
         <div class="order-container">
           <!-- 订单状态 -->
           <div class="order-status">
-            <div class="title">{{ TEXTS.PAY_ORDER.STATUS.TITLE }}</div>
+            <div class="title">{{ t('PAY_ORDER.STATUS.TITLE') }}</div>
             <div class="description">
-              {{ TEXTS.PAY_ORDER.STATUS.DESCRIPTION }}
+              {{ t('PAY_ORDER.STATUS.DESCRIPTION') }}
             </div>
           </div>
 
           <!-- 订单信息 -->
           <div class="order-info">
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ORDER_NUMBER }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.ORDER_NUMBER') }}</span>
               <span class="value">{{ accountData.proformaNo }}</span>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ACCOUNT_SIZE }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.ACCOUNT_SIZE') }}</span>
               <span class="value highlight">${{ accountData.balance }}</span>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.ACCOUNT_TYPE }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.ACCOUNT_TYPE') }}</span>
               <span class="value">{{ accountData.accountType }}</span>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.PLATFORM }}</span>
-              <span class="value">{{ accountData.platform }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.PLATFORM') }}</span>
+              <span class="value">{{ t('PAY_ORDER.VALUES.PLATFORM') }}</span>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.TRADING_ACCOUNT_CURRENCY }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.TRADING_ACCOUNT_CURRENCY') }}</span>
               <span class="value highlight">{{ accountData.tradingAccountCurrency }}</span>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.PAYMENT_METHOD }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.PAYMENT_METHOD') }}</span>
               <div class="value with-arrow" @click="showWalletSheet = true">
                 <span :class="{ highlight: formData.paymentMethod }">
                   {{ getSelectedWalletLabel }}
@@ -43,7 +43,7 @@
               </div>
             </div>
             <div class="info-item">
-              <span class="label">{{ TEXTS.PAY_ORDER.LABELS.COUPON }}</span>
+              <span class="label">{{ t('PAY_ORDER.LABELS.COUPON') }}</span>
               <div class="value with-arrow" @click="showCouponSheet = true">
                 <span :class="{ highlight: selectedCoupons.length > 0 }">
                   {{ getSelectedCouponText }}
@@ -83,7 +83,7 @@
     <!-- 优惠券选择弹窗 -->
     <bottom-action-sheet
       v-model="showCouponSheet"
-      :title="TEXTS.PAY_ORDER.SHEETS.COUPON.TITLE"
+      :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
       multiple
     >
       <div class="coupon-list">
@@ -100,7 +100,7 @@
           />
         </template>
         <div v-else class="empty-content">
-          {{ TEXTS.PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT }}
+          {{ t('PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT') }}
         </div>
       </div>
     </bottom-action-sheet>
@@ -113,7 +113,8 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useRouter, useRoute } from 'vue-router'
-import { BACK_ORIGIN_IFRAME_KEYS, TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { useCreateAccountStore } from '@/stores/create-account'
 import { useCreateFreeTrialAccountStore } from '@/stores/create-free-trial-account'
 import { usePayOrderStore } from '@/stores/pay-order'
@@ -134,6 +135,9 @@ import {
   POPUP_CLOSED_EVENT
 } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
+
+// 使用i18n
+const { t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
@@ -439,7 +443,7 @@ const handlePay = async () => {
         router.push({
           name: ROUTES.ORIGIN_IFRAME,
           query: {
-            title: TEXTS.ORIGIN_IFRAME.PAY,
+            title: t('ORIGIN_IFRAME.PAY'),
             key: BACK_ORIGIN_IFRAME_KEYS.PAY,
             link: result.payLink ? encodeURIComponent(result.payLink) : ''
           }
@@ -462,7 +466,7 @@ const handlePay = async () => {
       throw new Error('Payment link not found')
     }
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.PAYMENT.FAILED)
+    showToast(error.message || t('ERRORS.PAYMENT.FAILED'))
     // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
     if (formData.paymentMethod === 0 && error.code === '1003') {
       router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
@@ -480,12 +484,12 @@ const getSelectedWalletLabel = computed(() => {
   }
   // 如果没有选中的支付方式,默认显示Wallet支付方式的名称
   const defaultWallet = walletOptions.value.find(option => option.type === 0)
-  return defaultWallet?.label || undefined
+  return defaultWallet?.label || t('PAY_ORDER.VALUES.WALLET')
 })
 
 // 计算当前选中的优惠券显示文本
 const getSelectedCouponText = computed(() => {
-  if (selectedCoupons.value.length === 0) return TEXTS.PAY_ORDER.VALUES.CHOOSE
+  if (selectedCoupons.value.length === 0) return t('PAY_ORDER.VALUES.CHOOSE')
   return `Selected Coupons (${selectedCoupons.value.length})`
 })
 
@@ -504,7 +508,7 @@ const discountedPrice = computed(() => {
 
 // 修改支付按钮文本
 const payButtonText = computed(() => {
-  return `${TEXTS.PAY_ORDER.BUTTON.PAY} ($${discountedPrice.value})`
+  return `${t('PAY_ORDER.BUTTON.PAY')} ($${discountedPrice.value})`
 })
 
 const handleInstantPopupClosed = () => {

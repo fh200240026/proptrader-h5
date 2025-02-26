@@ -7,7 +7,7 @@
       <div class="field-wrapper">
         <van-field
           v-model="formData.country"
-          :placeholder="TEXTS.PLACEHOLDERS.COUNTRY"
+          :placeholder="t('PLACEHOLDERS.COUNTRY')"
           readonly
           @click="showCountryPicker = true"
         >
@@ -19,7 +19,7 @@
 
       <van-field
         v-model="formData.email"
-        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        :placeholder="t('PLACEHOLDERS.EMAIL')"
         clearable
         :disabled="isVerifying"
       />
@@ -27,7 +27,7 @@
       <div class="send-code-wrapper">
         <van-field
           v-model="formData.verificationCode"
-          :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
+          :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
           class="code-input"
           clearable
           :disabled="!formData.email || isVerifying"
@@ -40,14 +40,14 @@
           :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
           @click="handleSendCode"
         >
-          {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
+          {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
         </van-button>
       </div>
 
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
-        :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
+        :placeholder="t('PLACEHOLDERS.PASSWORD')"
         class="password-field"
         clearable
       >
@@ -61,9 +61,9 @@
         </template>
       </van-field>
 
-      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
+      <van-field v-model="formData.referrer" :placeholder="t('PLACEHOLDERS.REFERRER')" clearable />
 
-      <van-field v-model="formData.phone" :placeholder="TEXTS.PLACEHOLDERS.PHONE" clearable />
+      <van-field v-model="formData.phone" :placeholder="t('PLACEHOLDERS.PHONE')" clearable />
 
       <div class="consent-section">
         <van-checkbox
@@ -72,9 +72,9 @@
           :icon="checked => (checked ? 'success' : '')"
         >
           <span class="consent-text">
-            {{ TEXTS.CONSENT.TEXT }}
+            {{ t('CONSENT.TEXT') }}
             <span class="privacy-link" @click="handlePrivacyPolicyClick">{{
-              TEXTS.LINKS.PRIVACY_POLICY
+              t('LINKS.PRIVACY_POLICY')
             }}</span>
           </span>
         </van-checkbox>
@@ -88,7 +88,7 @@
         :disabled="!canRegister || registerLoading"
         @click="handleRegister"
       >
-        {{ TEXTS.BUTTONS.REGISTER_ACCOUNT }}
+        {{ t('BUTTONS.REGISTER_ACCOUNT') }}
       </van-button>
     </div>
 
@@ -105,16 +105,17 @@ import { showToast } from 'vant'
 import { useCountryListStore } from '@/stores/country-list'
 import { sendVerificationCodeApi } from '@api/send-verification-code'
 import { MESSAGES } from '@constants/messages'
-import { TEXTS } from '@constants/texts'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
 import Logo from '@components/common/Logo.vue'
 import BackButton from '@components/common/BackButton.vue'
 import CountryPicker from '@/components/common/CountryPicker.vue'
 import { registerApi } from '@server/api/register'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
@@ -194,7 +195,7 @@ const handleSendCode = async () => {
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
+    showToast(error.message || t('ERRORS.VERIFICATION.SEND_FAILED'))
   } finally {
     sendCodeLoading.value = false
   }
@@ -203,14 +204,14 @@ const handleSendCode = async () => {
 // 验证验证码
 const verifyVerificationCode = async () => {
   if (!formData.verificationCode) {
-    throw new Error(TEXTS.ERRORS.VERIFICATION.VERIFY_FAILED)
+    throw new Error(t('ERRORS.VERIFICATION.VERIFY_FAILED'))
   }
 
   isVerifying.value = true
   try {
     const response = await verifyCode(formData.email, formData.verificationCode)
     if (response.code !== 200) {
-      throw new Error(response.message || TEXTS.ERRORS.VERIFICATION.VERIFY_FAILED)
+      throw new Error(response.message || t('ERRORS.VERIFICATION.VERIFY_FAILED'))
     }
   } finally {
     isVerifying.value = false
@@ -285,7 +286,7 @@ const handleRegister = async () => {
     router.push({ name: ROUTES.LOGIN })
     window.fbq && window.fbq('track', 'CompleteRegistration')
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
+    showToast(error.message || t('ERRORS.REGISTER.FAILED'))
   } finally {
     registerLoading.value = false
   }

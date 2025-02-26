@@ -6,11 +6,11 @@
 
     <div class="challenge-info">
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.STATUS }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.STATUS') }}</span>
         <span
           class="value"
           :class="{
-            canceled: account?.status === TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CANCELED
+            canceled: account?.status === t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CANCELED')
           }"
         >
           {{ account?.status }}
@@ -18,36 +18,36 @@
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.START }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.START') }}</span>
         <span class="value">{{ account?.start }}</span>
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_SIZE }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_SIZE') }}</span>
         <span class="value">${{ account?.accountSize }}</span>
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_TYPE }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_TYPE') }}</span>
         <span class="value">{{ account?.accountType }}</span>
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CURRENT_PHASE }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CURRENT_PHASE') }}</span>
         <span class="value">{{ account?.stepStr }}</span>
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.PLATFORM }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.PLATFORM') }}</span>
         <span class="value download-link" @click="handleDownload">
           <span class="download-text">{{
-            TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.DOWNLOAD
+            t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.DOWNLOAD')
           }}</span>
         </span>
       </div>
 
       <div class="info-row">
-        <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED }}</span>
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED') }}</span>
         <span class="value">{{ account?.lastUpdateTime }}</span>
       </div>
     </div>
@@ -60,8 +60,10 @@
 <script setup>
 import { ref } from 'vue'
 import { Toast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   account: {
@@ -74,7 +76,7 @@ const showCredentialsDialog = ref(false)
 
 const handleDownload = () => {
   if (!props.account?.currentLogin) {
-    Toast(TEXTS.ERRORS.ACCOUNT.FETCH_FAILED)
+    Toast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
     return
   }
   showCredentialsDialog.value = true

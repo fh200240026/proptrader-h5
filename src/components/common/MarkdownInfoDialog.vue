@@ -7,10 +7,10 @@
           <div class="markdown-content" v-html="renderedContent" @click="handleImageClick"></div>
           <div class="dialog-footer">
             <van-button class="footer-btn cancel-btn" @click="emit('update:modelValue', false)">
-              Cancel
+              {{ t('BUTTONS.CANCEL') }}
             </van-button>
             <van-button class="footer-btn confirm-btn" type="primary" @click="handleConfirm">
-              OK
+              {{ t('BUTTONS.OK') }}
             </van-button>
           </div>
         </div>
@@ -24,7 +24,9 @@ import { computed } from 'vue'
 import MarkdownIt from 'markdown-it'
 import { showImagePreview } from 'vant'
 import BaseDialog from './BaseDialog.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const md = new MarkdownIt({
   html: true,

@@ -43,7 +43,7 @@
           :disabled="startChallengeLoading"
           @click="handleBannerClick"
         >
-          {{ TEXTS.BUTTONS.START_CHALLENGE_HEADER }}
+          {{ t('BUTTONS.START_CHALLENGE_HEADER') }}
         </van-button>
       </div>
 
@@ -62,13 +62,14 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { BANNER_CONFIG } from '@/config'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
 import { useHomeStore } from '@/stores/home'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import defaultBannerBg from '@/assets/images/pic_banner_bg_short.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const homeStore = useHomeStore()
 const current = ref(0)

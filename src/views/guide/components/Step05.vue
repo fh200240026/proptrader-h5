@@ -3,34 +3,37 @@
     <div class="img-container">
       <img class="step-bg" src="@/assets/images/guide_step5.jpg" alt="" />
     </div>
-    <div class="title">{{ TEXTS.GUIDE.STEP05.TITLE }}</div>
+    <div class="title">{{ t('GUIDE.STEP05.TITLE') }}</div>
     <div class="desc" v-html="formattedDesc"></div>
     <StepIndicator v-model="currentStep" />
     <van-button class="action-btn" type="primary" @click="handleApply">
-      {{ TEXTS.GUIDE.STEP05.APPLY_BTN }}
+      {{ t('GUIDE.STEP05.APPLY_BTN') }}
     </van-button>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useGuideStore } from '@/stores/guide'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import StepIndicator from './StepIndicator.vue'
 
+const { t, locale } = useI18n()
 const router = useRouter()
 const guideStore = useGuideStore()
 const { currentRouteFullPath } = useGuideStore()
 const { step: currentStep } = storeToRefs(guideStore)
 
+// 修改为使用原始文本，然后再应用高亮格式
 const formattedDesc = computed(() => {
-  return TEXTS.GUIDE.STEP05.DESC.replace(
-    /{highlight}(.*?){\/highlight}/g,
+  const rawText = t('GUIDE.STEP05.DESC')
+  return rawText.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="highlight">$1</span>'
   )
 })

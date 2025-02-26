@@ -1,23 +1,19 @@
 <template>
   <div class="account-intro">
-    <h2 class="title">{{ TEXTS.ACCOUNT_INTRO.TITLE }}</h2>
+    <h2 class="title">{{ t('ACCOUNT_INTRO.TITLE') }}</h2>
 
     <!-- Prop Trader Challenge 卡片 -->
     <div class="intro-card challenge">
       <div class="header">
-        <h3>{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.TITLE }}</h3>
-        <p>{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.DESCRIPTION }}</p>
+        <h3>{{ t('ACCOUNT_INTRO.CHALLENGE.TITLE') }}</h3>
+        <p>{{ t('ACCOUNT_INTRO.CHALLENGE.DESCRIPTION') }}</p>
       </div>
 
       <div class="content">
-        <div class="amount">{{ TEXTS.ACCOUNT_INTRO.CHALLENGE.AMOUNT }}</div>
+        <div class="amount">{{ t('ACCOUNT_INTRO.CHALLENGE.AMOUNT') }}</div>
 
         <div class="features">
-          <div
-            v-for="(feature, index) in TEXTS.ACCOUNT_INTRO.CHALLENGE.FEATURES"
-            :key="index"
-            class="feature-item"
-          >
+          <div v-for="(feature, index) in features.challenge" :key="index" class="feature-item">
             <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
             <span>{{ feature }}</span>
           </div>
@@ -30,7 +26,7 @@
           :disabled="startChallengeLoading"
           @click="handleStartChallenge"
         >
-          {{ TEXTS.ACCOUNT_INTRO.CHALLENGE.BUTTON }}
+          {{ t('ACCOUNT_INTRO.CHALLENGE.BUTTON') }}
         </van-button>
       </div>
     </div>
@@ -38,19 +34,15 @@
     <!-- Free Trial 卡片 -->
     <div class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
       <div class="header">
-        <h3>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.TITLE }}</h3>
-        <p>{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION }}</p>
+        <h3>{{ t('ACCOUNT_INTRO.FREE_TRIAL.TITLE') }}</h3>
+        <p>{{ t('ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION') }}</p>
       </div>
 
       <div class="content">
-        <div class="amount">{{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.AMOUNT }}</div>
+        <div class="amount">{{ t('ACCOUNT_INTRO.FREE_TRIAL.AMOUNT') }}</div>
 
         <div class="features">
-          <div
-            v-for="(feature, index) in TEXTS.ACCOUNT_INTRO.FREE_TRIAL.FEATURES"
-            :key="index"
-            class="feature-item"
-          >
+          <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
             <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
             <span>{{ feature }}</span>
           </div>
@@ -62,7 +54,7 @@
           :disabled="tryFreeLoading"
           @click="handleTryFree"
         >
-          {{ TEXTS.ACCOUNT_INTRO.FREE_TRIAL.BUTTON }}
+          {{ t('ACCOUNT_INTRO.FREE_TRIAL.BUTTON') }}
         </van-button>
       </div>
     </div>
@@ -70,15 +62,33 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
 import { createFreeTrialAccountApi } from '@/server/api/create-free-trial-account'
+
+const { t } = useI18n()
 
 const router = useRouter()
 const startChallengeLoading = ref(false)
 const tryFreeLoading = ref(false)
+
+// 特性列表
+const features = computed(() => ({
+  challenge: [
+    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE3'),
+    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE4')
+  ],
+  freeTrial: [
+    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE3'),
+    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE4')
+  ]
+}))
 
 // 处理开始挑战
 const handleStartChallenge = async () => {

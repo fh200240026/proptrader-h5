@@ -3,7 +3,7 @@ import { showToast } from 'vant'
 import Cookies from 'js-cookie'
 import router from '@/router'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import { canMakeRequest, setNetworkError } from '@/composables/useNetworkStatus'
 import { AUTH_WHITE_LIST } from '@/config/white-list'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
@@ -26,7 +26,7 @@ service.interceptors.request.use(
 
     // 检查网络状态
     if (!canMakeRequest()) {
-      return Promise.reject(new Error(TEXTS.NETWORK.MESSAGE.CHECK_SETTINGS))
+      return Promise.reject(new Error(t('NETWORK.MESSAGE.CHECK_SETTINGS')))
     }
 
     // 从cookies中获取token
@@ -39,7 +39,7 @@ service.interceptors.request.use(
     // 如果token不存在且当前路由不在白名单中，跳转到登录页
     if (!token && !AUTH_WHITE_LIST.includes(currentRoute)) {
       router.replace({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.FAILED))
+      return Promise.reject(new Error(t('ERRORS.AUTH.FAILED')))
     }
 
     if (token) {
@@ -73,10 +73,10 @@ service.interceptors.response.use(
     // 如果返回的状态码表示token无效或过期，也跳转到登录页
     if (res.code === '0003' || res.code === '0004' || res.code === '1001') {
       // 假设这些是token相关的错误码
-      showToast(TEXTS.ERRORS.AUTH.EXPIRED)
+      showToast(t('ERRORS.AUTH.EXPIRED'))
       Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
       router.push({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.EXPIRED))
+      return Promise.reject(new Error(t('ERRORS.AUTH.EXPIRED')))
     }
 
     // 修改判断条件：使用返回数据中的code判断是否成功
@@ -95,16 +95,16 @@ service.interceptors.response.use(
     // 设置网络错误状态
     if (error.message.includes('Network Error') || !navigator.onLine) {
       setNetworkError(true)
-      showToast(TEXTS.NETWORK.MESSAGE.REQUEST_FAILED)
-      return Promise.reject(new Error(TEXTS.NETWORK.MESSAGE.REQUEST_FAILED))
+      showToast(t('NETWORK.MESSAGE.REQUEST_FAILED'))
+      return Promise.reject(new Error(t('NETWORK.MESSAGE.REQUEST_FAILED')))
     }
 
     // 如果是401错误，也跳转到登录页
     if (error.response?.status === 401) {
-      showToast(TEXTS.ERRORS.AUTH.UNAUTHORIZED)
+      showToast(t('ERRORS.AUTH.UNAUTHORIZED'))
       Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
       router.push({ name: ROUTES.LOGIN })
-      return Promise.reject(new Error(TEXTS.ERRORS.AUTH.UNAUTHORIZED))
+      return Promise.reject(new Error(t('ERRORS.AUTH.UNAUTHORIZED')))
     }
 
     // 统一错误消息格式

@@ -1,21 +1,21 @@
 <template>
   <div class="add-bank">
-    <sub-page-layout :title="TEXTS.ME.BANK.ADD_BANK.TITLE">
+    <sub-page-layout :title="t('ME.BANK.ADD_BANK.TITLE')">
       <div class="add-bank-content-container">
         <div class="form-wrapper">
           <!-- 账户类型 -->
           <div class="input-wrapper">
             <van-field
-              v-model="ACCOUNT_TYPE_TEXT[formData.type]"
+              :model-value="displayAccountType"
               is-link
               readonly
-              :label="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL"
-              :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.PLACEHOLDER"
+              :label="t('ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL')"
+              :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_TYPE.PLACEHOLDER')"
               @click="showAccountTypeSheet = true"
             >
               <template #label>
                 <span class="required">*</span>
-                {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL }}
+                {{ t('ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL') }}
               </template>
             </van-field>
           </div>
@@ -26,14 +26,14 @@
               :model-value="displayCurrency"
               :is-link="isCurrencyClickable"
               readonly
-              :label="TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL"
-              :placeholder="TEXTS.ME.BANK.ADD_BANK.CURRENCY.PLACEHOLDER"
+              :label="t('ME.BANK.ADD_BANK.CURRENCY.LABEL')"
+              :placeholder="t('ME.BANK.ADD_BANK.CURRENCY.PLACEHOLDER')"
               :class="{ disabled: formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY }"
               @click="isCurrencyClickable && (showCurrencySheet = true)"
             >
               <template #label>
                 <span class="required">*</span>
-                {{ TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL }}
+                {{ t('ME.BANK.ADD_BANK.CURRENCY.LABEL') }}
               </template>
             </van-field>
           </div>
@@ -46,14 +46,14 @@
             <div class="label-row">
               <span class="required">*</span>
               <span class="label-text">{{
-                TEXTS.ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.LABEL
+                t('ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.LABEL')
               }}</span>
             </div>
             <div class="textarea-container">
               <textarea
                 v-model="formData.usdtUrl"
                 class="custom-textarea"
-                :placeholder="TEXTS.ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.PLACEHOLDER"
+                :placeholder="t('ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.PLACEHOLDER')"
                 rows="4"
               />
               <div v-if="usdtUrlError" class="error-message">{{ usdtUrlError }}</div>
@@ -68,7 +68,7 @@
                 v-model="formData.bankName"
                 readonly
                 is-link
-                :placeholder="TEXTS.ME.BANK.ADD_BANK.BANK_NAME.PLACEHOLDER"
+                :placeholder="t('ME.BANK.ADD_BANK.BANK_NAME.PLACEHOLDER')"
                 :error="!!bankNameError"
                 :error-message="bankNameError"
                 @click="showBankNameSheet = true"
@@ -76,7 +76,7 @@
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.BANK.ADD_BANK.BANK_NAME.LABEL }}
+                  {{ t('ME.BANK.ADD_BANK.BANK_NAME.LABEL') }}
                 </template>
               </van-field>
             </div>
@@ -85,14 +85,14 @@
             <div class="input-wrapper">
               <van-field
                 v-model="formData.accountName"
-                :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NAME.PLACEHOLDER"
+                :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NAME.PLACEHOLDER')"
                 :error="!!accountNameError"
                 :error-message="accountNameError"
                 @focus="accountNameError = ''"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL }}
+                  {{ t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL') }}
                 </template>
               </van-field>
             </div>
@@ -101,14 +101,14 @@
             <div class="input-wrapper">
               <van-field
                 v-model="formData.accountNo"
-                :placeholder="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER"
+                :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER')"
                 :error="!!accountNoError"
                 :error-message="accountNoError"
                 @focus="accountNoError = ''"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL }}
+                  {{ t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL') }}
                 </template>
               </van-field>
             </div>
@@ -117,14 +117,14 @@
             <div v-if="showIfscField" class="input-wrapper">
               <van-field
                 v-model="formData.ifsc"
-                :placeholder="TEXTS.ME.BANK.ADD_BANK.IFSC.PLACEHOLDER"
+                :placeholder="t('ME.BANK.ADD_BANK.IFSC.PLACEHOLDER')"
                 :error="!!ifscError"
                 :error-message="ifscError"
                 @focus="ifscError = ''"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.BANK.ADD_BANK.IFSC.LABEL }}
+                  {{ t('ME.BANK.ADD_BANK.IFSC.LABEL') }}
                 </template>
               </van-field>
             </div>
@@ -139,14 +139,14 @@
         :disabled="!canSubmit || saveLoading"
         @click="handleSave"
       >
-        {{ TEXTS.ME.BANK.ADD_BANK.SAVE }}
+        {{ t('ME.BANK.ADD_BANK.SAVE') }}
       </van-button>
     </sub-page-layout>
 
     <!-- 账户类型选择器 -->
     <bottom-action-sheet
       v-model="showAccountTypeSheet"
-      :title="TEXTS.ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL"
+      :title="t('ME.BANK.ADD_BANK.ACCOUNT_TYPE.LABEL')"
       :options="accountTypeActions"
       :selected-value="formData.type"
       @select="handleSelectAccountType"
@@ -155,7 +155,7 @@
     <!-- 货币类型选择器 -->
     <bottom-action-sheet
       v-model="showCurrencySheet"
-      :title="TEXTS.ME.BANK.ADD_BANK.CURRENCY.LABEL"
+      :title="t('ME.BANK.ADD_BANK.CURRENCY.LABEL')"
       :options="currencyOptions"
       :selected-value="formData.currency"
       @select="handleSelectCurrency"
@@ -164,7 +164,7 @@
     <!-- 银行名称选择器 -->
     <bottom-action-sheet
       v-model="showBankNameSheet"
-      :title="TEXTS.ME.BANK.ADD_BANK.BANK_NAME.LABEL"
+      :title="t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')"
       :options="bankNameOptions"
       :selected-value="formData.bankName"
       @select="handleSelectBankName"
@@ -176,10 +176,10 @@
 import { ref, reactive, computed, onMounted, onDeactivated } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
-import { TEXTS } from '@/constants/texts'
-import { ACCOUNT_TYPE, ACCOUNT_TYPE_TEXT } from '@/constants/enums'
+import { ACCOUNT_TYPE, getAccountTypeText } from '@/constants/enums'
 import { addBankAccountApi } from '@/server/api/add-bank-account'
 import { getCurrencyTypeApi } from '@/server/api/get-currency-type'
 import { useBankNameListStore } from '@/stores/bank-name-list'
@@ -193,6 +193,7 @@ const showAccountTypeSheet = ref(false)
 const showCurrencySheet = ref(false)
 const showBankNameSheet = ref(false)
 const appsFlyerStore = useAppsFlyerStore()
+const { t } = useI18n()
 
 // 货币类型列表
 const currencyList = ref([])
@@ -203,7 +204,7 @@ const fetchCurrencyTypes = async () => {
     const response = await getCurrencyTypeApi()
     currencyList.value = response.data || []
   } catch (error) {
-    showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_CURRENCY_FAILED)
+    showToast(t('ME.BANK.MESSAGES.ERROR.GET_CURRENCY_FAILED'))
   }
 }
 
@@ -267,14 +268,14 @@ const accountTypeActions = computed(() => {
   const { isApp, packageName } = appsFlyerStore
   // 如果是app且包名为com.prop.vebson，则隐藏数字货币选项
   if (isApp && packageName === 'com.prop.vebson') {
-    return [{ label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }]
+    return [{ label: getAccountTypeText(ACCOUNT_TYPE.BANK_CARD), value: ACCOUNT_TYPE.BANK_CARD }]
   }
   return [
     {
-      label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.DIGITAL_CURRENCY],
+      label: getAccountTypeText(ACCOUNT_TYPE.DIGITAL_CURRENCY),
       value: ACCOUNT_TYPE.DIGITAL_CURRENCY
     },
-    { label: ACCOUNT_TYPE_TEXT[ACCOUNT_TYPE.BANK_CARD], value: ACCOUNT_TYPE.BANK_CARD }
+    { label: getAccountTypeText(ACCOUNT_TYPE.BANK_CARD), value: ACCOUNT_TYPE.BANK_CARD }
   ]
 })
 
@@ -300,7 +301,7 @@ const handleSelectAccountType = async action => {
     try {
       await bankNameListStore.fetchBankNameList({ currency: formData.currency })
     } catch (error) {
-      showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED)
+      showToast(t('ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED'))
     }
   }
 
@@ -317,7 +318,7 @@ const handleSelectCurrency = async action => {
     try {
       await bankNameListStore.fetchBankNameList({ currency: action.value })
     } catch (error) {
-      showToast(TEXTS.ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED)
+      showToast(t('ME.BANK.MESSAGES.ERROR.GET_BANK_NAME_FAILED'))
     }
   }
 }
@@ -369,6 +370,9 @@ const showIfscField = computed(() => {
   return formData.type === ACCOUNT_TYPE.BANK_CARD && formData.currency === 2
 })
 
+// 重命名计算属性
+const displayAccountType = computed(() => getAccountTypeText(formData.type))
+
 onMounted(() => {
   fetchCurrencyTypes()
 })
@@ -379,26 +383,26 @@ const validateForm = () => {
 
   if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
     if (!formData.usdtUrl) {
-      usdtUrlError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      usdtUrlError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
       isValid = false
     }
   } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
     // 当货币类型不为 INR 时，验证银行名称
     if (formData.currency !== 2 && !formData.bankName) {
-      bankNameError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
       isValid = false
     }
     if (!formData.accountNo) {
-      accountNoError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      accountNoError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
       isValid = false
     }
     if (!formData.accountName) {
-      accountNameError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
       isValid = false
     }
     // 当货币类型为 INR 时，验证 IFSC
     if (formData.currency === 2 && !formData.ifsc) {
-      ifscError.value = TEXTS.ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD
+      ifscError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
       isValid = false
     }
   }
@@ -435,10 +439,10 @@ const handleSave = async () => {
     }
 
     await addBankAccountApi(submitData)
-    showToast(TEXTS.ME.BANK.MESSAGES.SUCCESS.BANK_ADDED)
+    showToast(t('ME.BANK.MESSAGES.SUCCESS.BANK_ADDED'))
     router.back()
   } catch (error) {
-    showToast(error.message || TEXTS.ME.BANK.MESSAGES.ERROR.ADD_FAILED)
+    showToast(error.message || t('ME.BANK.MESSAGES.ERROR.ADD_FAILED'))
   } finally {
     saveLoading.value = false
   }

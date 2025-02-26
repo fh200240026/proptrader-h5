@@ -13,7 +13,7 @@
       :class="{ active: option.value === selectedValue }"
       :data-option="option.value"
     >
-      <div class="option-value">{{ option.value }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</div>
+      <div class="option-value">{{ option.value }} {{ t('ADD_CHALLENGE.CURRENCY.USD') }}</div>
       <div v-if="option.promotions" class="option-detail">
         {{ option.promotions }}
       </div>
@@ -22,7 +22,9 @@
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 defineProps({
   options: {

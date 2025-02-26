@@ -2,7 +2,7 @@
 <template>
   <div class="add-challenge">
     <sub-page-layout
-      :title="TEXTS.ADD_CHALLENGE.TITLE"
+      :title="t('ADD_CHALLENGE.TITLE')"
       nav-bar-bg-color="#021a1e"
       :callback="handleBack"
       background="#021a1e"
@@ -15,24 +15,24 @@
               <div class="currency-content">
                 <div class="left-part">
                   <span class="section-title">{{
-                    TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY
+                    t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY')
                   }}</span>
                   <img
                     class="icon-detail"
                     src="@/assets/images/question-mark@2x.png"
-                    @click="showInfoDialog(TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO)"
+                    @click="showInfoDialog(t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO'))"
                   />
                 </div>
                 <div class="right-part">
                   <div class="flag us-flag"></div>
-                  <span class="currency-text">{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
+                  <span class="currency-text">{{ t('ADD_CHALLENGE.CURRENCY.USD') }}</span>
                 </div>
               </div>
             </div>
 
             <!-- Choose Account Size -->
             <div class="account-size-section section">
-              <div class="section-title">{{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE }}</div>
+              <div class="section-title">{{ t('ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE') }}</div>
               <div
                 class="size-options"
                 data-v-option-group-2
@@ -46,7 +46,7 @@
                   :class="{ active: formData.accountSize === 'phase2' }"
                   data-option="phase2"
                 >
-                  {{ TEXTS.ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE }}
+                  {{ t('ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE') }}
                 </div>
               </div>
             </div>
@@ -54,7 +54,7 @@
             <!-- Account Type -->
             <div class="section">
               <div class="section-title">
-                {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPE }}
+                {{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}
               </div>
               <div
                 class="account-types"
@@ -70,10 +70,10 @@
                   data-option="basic"
                 >
                   <div class="option-value">
-                    <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME }}</span>
+                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME') }}</span>
                   </div>
                   <div class="option-detail">
-                    {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL }}
+                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL') }}
                   </div>
                 </div>
                 <div
@@ -82,7 +82,7 @@
                   data-option="pro"
                 >
                   <div class="option-value">
-                    <span>{{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME }}</span>
+                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME') }}</span>
                     <img
                       class="icon-question"
                       src="@/assets/images/question-mark@2x.png"
@@ -90,7 +90,7 @@
                     />
                   </div>
                   <div class="option-detail">
-                    {{ TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL }}
+                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL') }}
                   </div>
                 </div>
               </div>
@@ -99,11 +99,11 @@
             <!-- Account Balance -->
             <div class="section">
               <div class="section-title section-title-balance">
-                {{ TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE }}
+                {{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}
                 <!-- <img
                 class="icon-detail"
                 src="@/assets/images/icon_xiangqing@2x.png"
-                @click="showInfoDialog(TEXTS.ADD_CHALLENGE.ACCOUNT_BALANCE_INFO)"
+                @click="showInfoDialog(t('ADD_CHALLENGE.ACCOUNT_BALANCE_INFO'))"
               /> -->
               </div>
               <div
@@ -145,7 +145,7 @@
                         :data-option="amount"
                       >
                         <div class="balance-value">
-                          {{ amount }} {{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}
+                          {{ amount }} {{ t('ADD_CHALLENGE.CURRENCY.USD') }}
                         </div>
                       </div>
                     </div>
@@ -171,11 +171,11 @@
                         >
                           <span>
                             {{
-                              TEXTS.ADD_CHALLENGE.PROMOTION_INFO(
-                                formData.balance,
-                                currentPrice,
-                                formData.balance
-                              )
+                              t('ADD_CHALLENGE.PROMOTION_INFO', {
+                                balance: formData.balance,
+                                price: currentPrice,
+                                balance2: formData.balance
+                              })
                             }}</span
                           >
                         </template>
@@ -346,7 +346,7 @@
             <template v-else> ${{ currentPrice }} </template>
           </span>
         </div>
-        <div class="label">{{ TEXTS.ADD_CHALLENGE.ESTIMATED_PRICE.LABEL }}</div>
+        <div class="label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
       </div>
       <van-button
         class="confirm-button"
@@ -354,7 +354,7 @@
         :disabled="addChallengeLoading"
         @click="onConfirm"
       >
-        {{ TEXTS.ADD_CHALLENGE.BUTTON.CONFIRM }}
+        {{ t('ADD_CHALLENGE.BUTTON.CONFIRM') }}
       </van-button>
     </div>
 
@@ -372,7 +372,7 @@
     <bottom-action-sheet
       v-model="showCouponSheet"
       :show-header-btns="true"
-      :title="TEXTS.PAY_ORDER.SHEETS.COUPON.TITLE"
+      :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
       :multiple="true"
     >
       <div class="coupon-list">
@@ -388,7 +388,7 @@
           />
         </template>
         <div v-else class="empty-content">
-          {{ TEXTS.PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT }}
+          {{ t('PAY_ORDER.SHEETS.COUPON.EMPTY_TEXT') }}
         </div>
       </div>
     </bottom-action-sheet>
@@ -406,7 +406,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive, watch } from 'vue'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
-import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import Pdfh5 from 'pdfh5'
 import 'pdfh5/css/pdfh5.css'
@@ -433,10 +433,10 @@ import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-acc
 import ContinueDialog from '@/components/common/ContinueDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
 
+const { t } = useI18n()
 const accountPriceStore = useAccountPriceStore()
 const myCouponsStore = useMyCouponsStore()
 const { loading: balanceAmountsLoading } = storeToRefs(accountPriceStore)
-
 const appsFlyerStore = useAppsFlyerStore()
 const { isApp, packageName } = storeToRefs(appsFlyerStore)
 
@@ -532,7 +532,7 @@ const initializePaymentMethod = () => {
 
 // 表单数据
 const formData = reactive({
-  currency: TEXTS.ADD_CHALLENGE.CURRENCY.USD,
+  currency: t('ADD_CHALLENGE.CURRENCY.USD'),
   balance: '',
   accountType: 'basic',
   accountSize: 'phase2',
@@ -641,8 +641,8 @@ const onConfirm = async () => {
         router.push({
           name: ROUTES.ORIGIN_IFRAME,
           query: {
-            title: TEXTS.ORIGIN_IFRAME.PAY,
-            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+            title: t('ORIGIN_IFRAME.PAY'),
+            key: t('BACK_ORIGIN_IFRAME_KEYS.PAY'),
             link: result.payLink ? encodeURIComponent(result.payLink) : ''
           }
         })
@@ -664,7 +664,7 @@ const onConfirm = async () => {
       throw new Error('Payment link not found')
     }
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.ACCOUNT.CREATE_FAILED)
+    showToast(error.message || t('ERRORS.ACCOUNT.CREATE_FAILED'))
     // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
     if (formData.paymentMethod === 0 && error.code === '1003') {
       router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
@@ -676,7 +676,7 @@ const onConfirm = async () => {
 
 // 定义不同类型内容的弹窗配置
 const DIALOG_CONFIG = {
-  [TEXTS.ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY]: {
+  [t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY')]: {
     type: 'long',
     height: 200
   },
@@ -1012,8 +1012,8 @@ const showPromotionInfo = amount => {
 const showProAccountInfo = () => {
   dialogVisible.value = true
   currentDialogInfo.value = {
-    title: TEXTS.ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME,
-    message: TEXTS.ADD_CHALLENGE.PRO_INFO,
+    title: t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME'),
+    message: t('ADD_CHALLENGE.PRO_INFO'),
     type: 'default'
   }
 }

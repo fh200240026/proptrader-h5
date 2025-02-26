@@ -7,14 +7,14 @@
     </router-view>
 
     <sub-page-layout
-      :title="TEXTS.ME.PERSONAL_CENTER.CONTACT"
+      :title="t('ME.PERSONAL_CENTER.CONTACT')"
       v-if="$route.name === ROUTES.CONTACT_US"
     >
       <div class="contact-us-content-container">
         <!-- 描述文本 -->
         <div class="description-box" v-pseudo-class:before="'gradient-border-2'">
           <p class="description">
-            {{ TEXTS.ME.PERSONAL_CENTER.CONTACT_DESCRIPTION }}
+            {{ t('ME.PERSONAL_CENTER.CONTACT_DESCRIPTION') }}
           </p>
         </div>
 
@@ -37,7 +37,7 @@
                 </div>
               </template>
               <template #title>
-                <span class="title">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.TITLE }}</span>
+                <span class="title">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
               </template>
               <template #right-icon>
                 <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" />
@@ -58,7 +58,7 @@
                 </div>
               </template>
               <template #title>
-                <span class="title">{{ TEXTS.ME.PERSONAL_CENTER.SUPPORT_EMAIL }}</span>
+                <span class="title">{{ t('ME.PERSONAL_CENTER.SUPPORT_EMAIL') }}</span>
               </template>
               <template #right-icon>
                 <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" />
@@ -79,7 +79,7 @@
                 </div>
               </template>
               <template #title>
-                <span class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAM }}</span>
+                <span class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAM') }}</span>
               </template>
               <template #right-icon>
                 <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" />
@@ -95,13 +95,13 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
-import { Toast } from 'vant'
 import { ROUTES } from '@/constants/routes'
 import { asyncWindowOpen } from '@/utils/window-utils'
 
 const router = useRouter()
+const { t } = useI18n()
 const loading = ref(false)
 const contactList = ref([1, 2, 3]) // 添加默认数据，避免显示无数据状态
 

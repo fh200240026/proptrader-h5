@@ -1,12 +1,13 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from './router'
 import './plugins/app'
 import './plugins/faq'
 import { setupPinia } from './plugins/pinia'
 import { setupVant } from './plugins/vant'
 import { setupDirectives } from './plugins/directives'
 import { setupPWA } from './plugins/pwa'
+import { setupI18n } from './plugins/i18n'
+import { setupRouter } from './router'
 
 // 引入 normalize.css
 import 'normalize.css'
@@ -17,8 +18,11 @@ import './styles/index.scss'
 
 const app = createApp(App)
 
+// 注册i18n
+setupI18n(app)
+
 // 注册路由
-app.use(router)
+setupRouter(app)
 
 // 注册 Pinia
 setupPinia(app)

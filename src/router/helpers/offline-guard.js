@@ -1,6 +1,6 @@
 import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import { showRouteLoading, hideRouteLoading } from '@/composables/useRouteLoadingState'
 import { OFFLINE_BLACKLIST } from './network-listener'
 
@@ -13,13 +13,13 @@ export function setupOfflineGuard(router) {
 
       // 如果目标路由在黑名单中，禁止访问
       if (OFFLINE_BLACKLIST.includes(to.name)) {
-        showToast(TEXTS.NETWORK.MESSAGE.OPERATION_FAILED)
+        showToast(t('NETWORK.MESSAGE.OPERATION_FAILED'))
         next(false)
         return
       }
 
       // 其他路由允许访问，但显示离线提示
-      showToast(TEXTS.NETWORK.MESSAGE.OFFLINE_LIMITED)
+      showToast(t('NETWORK.MESSAGE.OFFLINE_LIMITED'))
       next()
       return
     }

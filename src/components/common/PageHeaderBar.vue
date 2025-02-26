@@ -4,7 +4,7 @@
     <span class="header-actions">
       <div class="icon-btn" @click="handleCopyInviteLink">
         <img class="icon-img" src="@/assets/images/icon_invite.png" alt="" />
-        <span class="icon-text">Invite friends</span>
+        <span class="icon-text">{{ t('BUTTONS.INVITE_FRIENDS') || 'Invite friends' }}</span>
       </div>
       <div class="icon-btn">
         <img
@@ -13,8 +13,9 @@
           alt=""
           @click="handleDownload"
         />
-        <span class="icon-text">Download</span>
+        <span class="icon-text">{{ t('BUTTONS.DOWNLOAD') || 'Download' }}</span>
       </div>
+      <language-switch class="language-switch-container" />
       <!-- <img
         v-show="!isApp"
         class="icon-btn ml-16"
@@ -29,6 +30,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import PageMenu from './PageMenu.vue'
+import LanguageSwitch from './LanguageSwitch.vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { _downloadFile } from '@/utils'
@@ -36,12 +38,13 @@ import { APP_DOWNLOAD_LINK } from '@/config'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 
 const { isApp } = useAppsFlyerStore()
 const router = useRouter()
 const inviteLink = ref('')
 const copyLinkLoading = ref(false)
+const { t } = useI18n()
 
 // 获取邀请链接
 const fetchInviteLink = async () => {
@@ -79,14 +82,14 @@ const handleCopyInviteLink = async () => {
       }
 
       showToast({
-        message: TEXTS.COMMON.COPY_SUCCESS,
+        message: t('COMMON.COPY_SUCCESS'),
         position: 'middle'
       })
     }
   } catch (error) {
     console.error('Failed to copy invitation link:', error)
     showToast({
-      message: TEXTS.COMMON.COPY_FAILED,
+      message: t('COMMON.COPY_FAILED'),
       position: 'middle'
     })
   } finally {
@@ -125,6 +128,7 @@ onMounted(() => {
     align-items: center;
     gap: 3px;
     width: auto;
+    min-width: 50px;
     height: 40px;
     padding: 4px 8px;
     border: 0.5px solid rgb(255 255 255 / 50%);

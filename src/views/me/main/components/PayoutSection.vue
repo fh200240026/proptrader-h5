@@ -1,16 +1,16 @@
 <template>
   <div class="payout-section" v-pseudo-class:before="'gradient-border-1'">
-    <div class="title">{{ TEXTS.ME.PAYOUT_SECTION.TITLE }}</div>
-    <div class="subtitle">{{ TEXTS.ME.PAYOUT_SECTION.SUBTITLE }}</div>
+    <div class="title">{{ t('ME.PAYOUT_SECTION.TITLE') }}</div>
+    <div class="subtitle">{{ t('ME.PAYOUT_SECTION.SUBTITLE') }}</div>
     <div class="description">
-      {{ TEXTS.ME.PAYOUT_SECTION.DESCRIPTION }}
+      {{ t('ME.PAYOUT_SECTION.DESCRIPTION') }}
     </div>
     <van-button
       class="request-payout-btn"
       :loading="requestPayoutLoading"
       @click="handleRequestPayout"
     >
-      {{ TEXTS.ME.PAYOUT_SECTION.BUTTON }}
+      {{ t('ME.PAYOUT_SECTION.BUTTON') }}
     </van-button>
   </div>
 </template>
@@ -18,10 +18,11 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 
 const router = useRouter()
+const { t } = useI18n()
 const requestPayoutLoading = ref(false)
 
 const handleRequestPayout = async () => {

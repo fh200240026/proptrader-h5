@@ -1,6 +1,6 @@
 <template>
   <div class="leaderboard">
-    <sub-page-layout :title="TEXTS.LEADERBOARD.TITLE">
+    <sub-page-layout :title="t('LEADERBOARD.TITLE')">
       <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 账户选择 -->
         <div class="account-filter">
@@ -73,15 +73,15 @@
           <div v-for="item in leaderboardData" :key="item.ranking" class="rank-card">
             <div class="card-header">NO.{{ item.ranking }}</div>
             <van-cell-group inset>
-              <van-cell :title="TEXTS.LEADERBOARD.NAME" :value="item.name" />
-              <van-cell :title="TEXTS.LEADERBOARD.PROFIT" :value="_formatMoney(item.profit)" />
-              <van-cell :title="TEXTS.LEADERBOARD.EQUITY" :value="_formatMoney(item.equity)" />
+              <van-cell :title="t('LEADERBOARD.NAME')" :value="item.name" />
+              <van-cell :title="t('LEADERBOARD.PROFIT')" :value="_formatMoney(item.profit)" />
+              <van-cell :title="t('LEADERBOARD.EQUITY')" :value="_formatMoney(item.equity)" />
               <van-cell
-                :title="TEXTS.LEADERBOARD.ACCOUNT_SIZE"
+                :title="t('LEADERBOARD.ACCOUNT_SIZE')"
                 :value="_formatMoney(item.accountSize)"
               />
-              <van-cell :title="TEXTS.LEADERBOARD.GAIN" :value="_formatPercent(item.gain)" />
-              <van-cell :title="TEXTS.LEADERBOARD.COUNTRY">
+              <van-cell :title="t('LEADERBOARD.GAIN')" :value="_formatPercent(item.gain)" />
+              <van-cell :title="t('LEADERBOARD.COUNTRY')">
                 <template #value>
                   <span class="country">
                     <span
@@ -101,12 +101,14 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useLeaderboardStore } from '@/stores/leaderboard'
 import { storeToRefs } from 'pinia'
-import { TEXTS } from '@/constants/texts'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { _formatMoney, _formatPercent } from '@/utils'
+
+const { t } = useI18n()
 
 // 使用 new URL 导入图片
 const yaAvatar = new URL('@/assets/images/ya@2x.png', import.meta.url).href

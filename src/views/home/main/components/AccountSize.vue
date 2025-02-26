@@ -2,7 +2,7 @@
   <div class="account-size">
     <div class="title-wrapper">
       <div class="title-image"></div>
-      <div class="title">{{ TEXTS.HOME.ACCOUNTSIZE.TITLE }}</div>
+      <div class="title">{{ t('HOME.ACCOUNTSIZE.TITLE') }}</div>
     </div>
     <div class="content">
       <div class="tab-list">
@@ -19,20 +19,20 @@
         <!-- <div class="con-title">{{ currentTitleText }}</div> -->
         <div class="con-desc">{{ currentDescText }}</div>
         <div v-loading="startChallengeLoading" class="con-btn" @click="handleStart()">
-          {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE_NOW }}
+          {{ t('HOME.ACCOUNTSIZE.CHALLENGE_NOW') }}
         </div>
         <div v-if="actived !== 2" class="con-btn-list">
           <div class="btn-item" @click="handleStep()">
-            {{ TEXTS.HOME.ACCOUNTSIZE.STEP }}
+            {{ t('HOME.ACCOUNTSIZE.STEP') }}
           </div>
           <div class="btn-item" @click="handleTradingCondition()">
-            {{ TEXTS.HOME.ACCOUNTSIZE.TRADING_CONDITION }}
+            {{ t('HOME.ACCOUNTSIZE.TRADING_CONDITION') }}
           </div>
         </div>
       </div>
     </div>
     <div v-if="showBtn" class="home-challenge-btn" @click="handleChallenge()">
-      {{ TEXTS.HOME.ACCOUNTSIZE.CHALLENGE }}
+      {{ t('HOME.ACCOUNTSIZE.CHALLENGE') }}
     </div>
   </div>
 </template>
@@ -40,11 +40,13 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@constants/texts'
+import { useI18n } from 'vue-i18n'
 import { computed, ref } from 'vue'
 import { showToast } from 'vant'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+
+const { t } = useI18n()
 
 const props = defineProps({
   showBtn: {
@@ -58,20 +60,20 @@ const router = useRouter()
 const actived = ref(0)
 
 const list = [
-  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE2,
-  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE1,
-  TEXTS.HOME.ACCOUNTSIZE.FREE
+  t('HOME.ACCOUNTSIZE.CHALLENGE2'),
+  t('HOME.ACCOUNTSIZE.CHALLENGE1'),
+  t('HOME.ACCOUNTSIZE.FREE')
 ]
 
 const titleList = [
-  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE2_TITLE,
-  TEXTS.HOME.ACCOUNTSIZE.CHALLENGE1_TITLE,
-  TEXTS.HOME.ACCOUNTSIZE.FREE_TITLE
+  t('HOME.ACCOUNTSIZE.CHALLENGE2_TITLE'),
+  t('HOME.ACCOUNTSIZE.CHALLENGE1_TITLE'),
+  t('HOME.ACCOUNTSIZE.FREE_TITLE')
 ]
 const descList = [
-  TEXTS.HOME.ACCOUNTSIZE.DESC2,
-  TEXTS.HOME.ACCOUNTSIZE.DESC1,
-  TEXTS.HOME.ACCOUNTSIZE.DESC_FREE
+  t('HOME.ACCOUNTSIZE.DESC2'),
+  t('HOME.ACCOUNTSIZE.DESC1'),
+  t('HOME.ACCOUNTSIZE.DESC_FREE')
 ]
 
 const currentTitleText = computed(() => list[actived.value])
@@ -81,7 +83,7 @@ const startChallengeLoading = ref(false)
 
 const handleTip = async () => {
   showToast({
-    message: TEXTS.HOME.ACCOUNTSIZE.TOAST,
+    message: t('HOME.ACCOUNTSIZE.TOAST'),
     position: 'middle'
   })
 }

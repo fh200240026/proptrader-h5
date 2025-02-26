@@ -2,7 +2,7 @@
   <div class="daily-summary" v-pseudo-class:before="'gradient-bg-header'">
     <div class="daily-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE }}
+        {{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE') }}
       </h3>
       <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" />
     </div>
@@ -10,11 +10,11 @@
     <div class="daily-table">
       <!-- 表头 -->
       <div class="table-header">
-        <div class="col date">{{ TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.DATE }}</div>
-        <div class="col trades">{{ TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.TRADES }}</div>
-        <div class="col lots">{{ TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.LOTS }}</div>
+        <div class="col date">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.DATE') }}</div>
+        <div class="col trades">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.TRADES') }}</div>
+        <div class="col lots">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.LOTS') }}</div>
         <div class="col results">
-          {{ TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.RESULTS }}
+          {{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.RESULTS') }}
         </div>
       </div>
 
@@ -34,7 +34,7 @@
         <template v-else>
           <div class="table-row">
             <div class="col empty" style="flex: 1; text-align: center">
-              {{ TEXTS.COMMON.NO_DATA }}
+              {{ t('COMMON.NO_DATA') }}
             </div>
           </div>
         </template>
@@ -44,16 +44,18 @@
 
   <info-dialog
     v-model="showInfoDialog"
-    :title="TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE"
-    :message="TEXTS.ACCOUNT_DETAIL.DAILY_SUMMARY.INFO_MESSAGE"
+    :title="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE')"
+    :message="t('ACCOUNT_DETAIL.DAILY_SUMMARY.INFO_MESSAGE')"
     :height="150"
   />
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import InfoDialog from '@/components/common/InfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   summary: {

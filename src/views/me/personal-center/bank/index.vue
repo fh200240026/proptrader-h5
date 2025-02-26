@@ -6,7 +6,7 @@
       </keep-alive>
     </router-view>
 
-    <sub-page-layout :title="TEXTS.ME.BANK.TITLE" v-if="$route.name === ROUTES.BANK">
+    <sub-page-layout :title="t('ME.BANK.TITLE')" v-if="$route.name === ROUTES.BANK">
       <div
         class="bank-content-container"
         v-loading="bankLoading && !loadingMore"
@@ -22,7 +22,7 @@
           >
             <div class="bank-card-header">
               <div class="account-type">
-                <span class="label">{{ TEXTS.ME.BANK.ACCOUNT_TYPE }}</span>
+                <span class="label">{{ t('ME.BANK.ACCOUNT_TYPE') }}</span>
                 <span class="value">{{ bank.typeStr }}</span>
               </div>
               <van-switch
@@ -36,31 +36,31 @@
 
             <div class="bank-info">
               <div class="info-item">
-                <span class="label">{{ TEXTS.ME.BANK.BANK_NAME }}:</span>
+                <span class="label">{{ t('ME.BANK.BANK_NAME') }}:</span>
                 <span class="value">{{ bank.bankName }}</span>
               </div>
 
               <div class="info-item">
-                <span class="label">{{ TEXTS.ME.BANK.ACCOUNT_NUMBER }}:</span>
+                <span class="label">{{ t('ME.BANK.ACCOUNT_NUMBER') }}:</span>
                 <span class="value">{{ bank.accountNo }}</span>
               </div>
 
               <div class="info-item">
-                <span class="label">{{ TEXTS.ME.BANK.ACCOUNT_NAME }}:</span>
+                <span class="label">{{ t('ME.BANK.ACCOUNT_NAME') }}:</span>
                 <span class="value">{{ bank.accountName }}</span>
               </div>
 
               <div class="info-item">
-                <span class="label">{{ TEXTS.ME.BANK.DIGITAL_CURRENCY_ADDRESS }}:</span>
+                <span class="label">{{ t('ME.BANK.DIGITAL_CURRENCY_ADDRESS') }}:</span>
                 <span class="value">{{ bank.usdtUrl }}</span>
               </div>
 
               <div class="info-item">
-                <span class="label">{{ TEXTS.ME.BANK.STATUS }}</span>
+                <span class="label">{{ t('ME.BANK.STATUS') }}</span>
                 <span class="value">{{
                   Number(bank.state) === BANK_STATE.ENABLED
-                    ? TEXTS.ME.BANK.STATUS_TEXT.ENABLE
-                    : TEXTS.ME.BANK.STATUS_TEXT.DISABLE
+                    ? t('ME.BANK.STATUS_TEXT.ENABLE')
+                    : t('ME.BANK.STATUS_TEXT.DISABLE')
                 }}</span>
               </div>
             </div>
@@ -76,21 +76,21 @@
       </div>
       <!-- 添加银行卡按钮 -->
       <van-button block type="primary" class="add-bank-btn" @click="handleAddBank">
-        {{ TEXTS.ME.BANK.ADD_BANK_BTN }}
+        {{ t('ME.BANK.ADD_BANK_BTN') }}
       </van-button>
     </sub-page-layout>
 
     <!-- 添加确认对话框 -->
     <info-dialog
       v-model="dialogVisible"
-      :title="TEXTS.ME.BANK.DIALOG.TITLE"
-      :message="TEXTS.ME.BANK.DISABLE_CONFIRM"
+      :title="t('ME.BANK.DIALOG.TITLE')"
+      :message="t('ME.BANK.DISABLE_CONFIRM')"
       type="short"
       :height="200"
       :show-actions="true"
       :actionable="true"
-      :confirm-text="TEXTS.ME.BANK.DIALOG.CONFIRM"
-      :cancel-text="TEXTS.ME.BANK.DIALOG.CANCEL"
+      :confirm-text="t('ME.BANK.DIALOG.CONFIRM')"
+      :cancel-text="t('ME.BANK.DIALOG.CANCEL')"
       :loading="dialogLoading"
       @confirm="handleConfirmDisable"
       @cancel="handleCancelDisable"
@@ -101,11 +101,11 @@
 <script setup>
 import { ref, onMounted, computed, onActivated, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { ROUTES } from '@/constants/routes'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
-import { TEXTS } from '@/constants/texts'
-import { ROUTES } from '@/constants/routes'
 import { BANK_STATE } from '@/constants/enums'
 import { useBankAccountListStore } from '@/stores/bank-account-list'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
@@ -113,6 +113,7 @@ import { updateBankAccountApi } from '@/server/api/update-bank-account'
 import { showToast } from 'vant'
 import { storeToRefs } from 'pinia'
 
+const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const bankAccountListStore = useBankAccountListStore()
@@ -206,7 +207,7 @@ const updateBankState = async (bank, newState) => {
     await fetchBankList()
   } catch (error) {
     console.error('Failed to update bank state:', error)
-    showToast(TEXTS.ME.BANK.MESSAGES.ERROR.UPDATE_STATE_FAILED)
+    showToast(t('ME.BANK.MESSAGES.ERROR.UPDATE_STATE_FAILED'))
   } finally {
     bank.switching = false
   }

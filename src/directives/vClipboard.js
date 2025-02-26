@@ -1,6 +1,6 @@
 import Clipboard from 'clipboard'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 
 // 获取要复制的文本内容
 const getCopyText = (trigger, className) => {
@@ -41,7 +41,7 @@ export const vClipboard = {
     // 复制成功回调
     clipboard.on('success', () => {
       showToast({
-        message: TEXTS.COMMON.COPY_SUCCESS,
+        message: t('COMMON.COPY_SUCCESS'),
         position: 'middle'
       })
     })
@@ -49,7 +49,7 @@ export const vClipboard = {
     // 复制失败回调
     clipboard.on('error', () => {
       showToast({
-        message: TEXTS.COMMON.COPY_FAILED,
+        message: t('COMMON.COPY_FAILED'),
         position: 'middle'
       })
     })

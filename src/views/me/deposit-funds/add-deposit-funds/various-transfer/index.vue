@@ -1,6 +1,6 @@
 <template>
   <div class="various-transfer">
-    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.TITLE">
+    <sub-page-layout :title="t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.TITLE')">
       <div
         class="various-transfer-content-container"
         v-pseudo-class:before="'gradient-bg-header'"
@@ -18,17 +18,17 @@
         <!-- 转账说明 -->
         <div class="transfer-notice" v-pseudo-class:before="'gradient-border-2'">
           <div class="notice-title">
-            {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.HOW_TO_DEPOSIT }}
+            {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.HOW_TO_DEPOSIT') }}
           </div>
           <div class="notice-items">
             <div class="notice-item">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_1 }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_1') }}
             </div>
             <div class="notice-item">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_2 }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_2') }}
             </div>
             <div class="notice-item">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_3 }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.NOTICE_ITEMS.STEP_3') }}
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@
           <div class="amount-wrapper">
             <div class="amount-label">
               <span class="required">*</span>
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.LABEL }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.LABEL') }}
               <img
                 class="icon-detail"
                 src="@/assets/images/icon_tips@2x.png"
@@ -51,7 +51,9 @@
               <number-input
                 v-model="formData.amount"
                 :placeholder="
-                  TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.PLACEHOLDER(minAmount)
+                  t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.PLACEHOLDER', {
+                    minAmount: minAmount
+                  })
                 "
                 :error="!!amountError"
                 :error-message="amountError"
@@ -66,11 +68,11 @@
           <!-- 汇率和实际金额 -->
           <div class="exchange-info">
             <div class="exchange-rate">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.EXCHANGE_RATE }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.EXCHANGE_RATE') }}
               <span class="value">{{ exchangeRate }}</span>
             </div>
             <div class="real-amount" v-loading="actualAmountLoading">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT }}
+              {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT') }}
               <span class="value" v-if="actualAmount">{{ actualAmount }} {{ currencyUnit }}</span>
               <span class="value" v-else>—{{ currencyUnit }}</span>
             </div>
@@ -106,7 +108,7 @@
         :disabled="!canSubmit || submitLoading"
         @click="handleSubmit"
       >
-        {{ TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.SUBMIT }}
+        {{ t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.SUBMIT') }}
       </van-button>
     </sub-page-layout>
   </div>
@@ -117,12 +119,13 @@ import { ref, reactive, computed, onMounted, onActivated, onUnmounted } from 'vu
 import { showToast } from 'vant'
 import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import NumberInput from '@/components/common/NumberInput.vue'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
+import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { FUNDS_OPERATION_TYPE } from '@/constants/enums'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
 import { useActualAmountStore } from '@/stores/actual-amount'
@@ -139,6 +142,7 @@ const appsFlyerStore = useAppsFlyerStore()
 const { currentCurrency } = storeToRefs(currencyTypeStore)
 const { actualAmount, loading: actualAmountLoading } = storeToRefs(actualAmountStore)
 const { isApp, packageName } = storeToRefs(appsFlyerStore)
+const { t } = useI18n()
 
 // 获取币种信息
 const currencyIcon = computed(() => currentCurrency.value?.icon || '')
@@ -150,7 +154,7 @@ const exchangeRate = computed(() => currentCurrency.value?.exchangeRate || 1)
 const currencyUnit = computed(() => {
   return isApp.value && packageName.value === 'com.prop.vebson'
     ? 'USD'
-    : TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX
+    : t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX')
 })
 
 const submitLoading = ref(false)
@@ -168,8 +172,10 @@ const DIALOG_CONFIG = {
 const dialogConfig = computed(() => DIALOG_CONFIG.amount)
 
 const dialogContent = computed(() => ({
-  title: TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.LABEL,
-  message: TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT(minAmount.value)
+  title: t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.LABEL'),
+  message: t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+    minAmount: minAmount.value
+  })
 }))
 
 const showInfoDialog = async () => {
@@ -199,14 +205,14 @@ const validateForm = () => {
   let isValid = true
 
   if (!formData.amount) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.AMOUNT_REQUIRED
+    amountError.value = t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.AMOUNT_REQUIRED')
     isValid = false
   } else {
     const amount = parseFloat(formData.amount)
     if (amount < minAmount.value) {
-      amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-        minAmount.value
-      )
+      amountError.value = t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+        minAmount: minAmount.value
+      })
       isValid = false
     }
   }
@@ -235,7 +241,7 @@ const handleSubmit = async () => {
       router.push({
         name: ROUTES.ORIGIN_IFRAME,
         query: {
-          title: TEXTS.ORIGIN_IFRAME.PAY,
+          title: t('ORIGIN_IFRAME.PAY'),
           key: BACK_ORIGIN_IFRAME_KEYS.PAY,
           link: response.data.payLink ? encodeURIComponent(response.data.payLink) : ''
         }
@@ -248,9 +254,9 @@ const handleSubmit = async () => {
       router.back()
     }
 
-    showToast(TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.SUCCESS)
+    showToast(t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.SUCCESS'))
   } catch (error) {
-    showToast(error.message || TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.FAILED)
+    showToast(error.message || t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.FAILED'))
   } finally {
     submitLoading.value = false
   }
@@ -285,9 +291,9 @@ const handleAmountInput = async amount => {
 // 处理金额校验
 const handleAmountValidate = amount => {
   if (amount < minAmount.value) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-      minAmount.value
-    )
+    amountError.value = t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+      minAmount: minAmount.value
+    })
   } else {
     amountError.value = ''
   }

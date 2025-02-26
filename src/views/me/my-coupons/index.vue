@@ -1,6 +1,6 @@
 <template>
   <div class="my-coupons">
-    <sub-page-layout :title="TEXTS.MY_COUPONS.TITLE">
+    <sub-page-layout :title="t('MY_COUPONS.TITLE')">
       <div class="my-coupons-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 优惠券类型切换 -->
         <div class="coupon-type-tabs">
@@ -24,7 +24,7 @@
         <!-- 邀请链接 -->
         <div class="invite-link" v-if="currentTypeTab === COUPON_TYPE.REFERRAL">
           <div class="label">
-            {{ TEXTS.MY_COUPONS.LABELS.INVITE_LINK }}
+            {{ t('MY_COUPONS.LABELS.INVITE_LINK') }}
             <img
               src="@/assets/images/icon_copy@2x.png"
               class="copy-icon"
@@ -81,11 +81,11 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
-import { TEXTS } from '@/constants/texts'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
 import { useRoute } from 'vue-router'
@@ -93,22 +93,23 @@ import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
 
 const myCouponsStore = useMyCouponsStore()
 const { loading: myCouponsLoading } = storeToRefs(myCouponsStore)
+const { t } = useI18n()
 
 const route = useRoute()
 
 // 优惠券类型标签
 const typeTabs = [
-  { label: TEXTS.MY_COUPONS.TABS.REFERRAL, value: COUPON_TYPE.REFERRAL },
-  { label: TEXTS.MY_COUPONS.TABS.LOYALTY, value: COUPON_TYPE.LOYALTY },
-  { label: TEXTS.MY_COUPONS.TABS.VIP, value: COUPON_TYPE.VIP }
+  { label: t('MY_COUPONS.TABS.REFERRAL'), value: COUPON_TYPE.REFERRAL },
+  { label: t('MY_COUPONS.TABS.LOYALTY'), value: COUPON_TYPE.LOYALTY },
+  { label: t('MY_COUPONS.TABS.VIP'), value: COUPON_TYPE.VIP }
 ]
 const currentTypeTab = ref(COUPON_TYPE.REFERRAL)
 
 // 状态标签
 const statusTabs = [
-  { label: TEXTS.MY_COUPONS.STATUS.VALID, value: COUPON_STATE.VALID },
-  { label: TEXTS.MY_COUPONS.STATUS.USED, value: COUPON_STATE.USED },
-  { label: TEXTS.MY_COUPONS.STATUS.EXPIRED, value: COUPON_STATE.INVALID }
+  { label: t('MY_COUPONS.STATUS.VALID'), value: COUPON_STATE.VALID },
+  { label: t('MY_COUPONS.STATUS.USED'), value: COUPON_STATE.USED },
+  { label: t('MY_COUPONS.STATUS.EXPIRED'), value: COUPON_STATE.INVALID }
 ]
 const currentStatusTab = ref(COUPON_STATE.VALID)
 
@@ -201,13 +202,13 @@ const handleLoadMore = async () => {
 const currentDescription = computed(() => {
   switch (currentTypeTab.value) {
     case COUPON_TYPE.REFERRAL:
-      return TEXTS.MY_COUPONS.DESCRIPTION.REFERRAL
+      return t('MY_COUPONS.DESCRIPTION.REFERRAL')
     case COUPON_TYPE.LOYALTY:
-      return TEXTS.MY_COUPONS.DESCRIPTION.LOYALTY
+      return t('MY_COUPONS.DESCRIPTION.LOYALTY')
     case COUPON_TYPE.VIP:
-      return TEXTS.MY_COUPONS.DESCRIPTION.VIP
+      return t('MY_COUPONS.DESCRIPTION.VIP')
     default:
-      return TEXTS.MY_COUPONS.DESCRIPTION.REFERRAL
+      return t('MY_COUPONS.DESCRIPTION.REFERRAL')
   }
 })
 
@@ -343,7 +344,7 @@ onMounted(() => {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 70px;
+        min-width: 70px;
         height: 30px;
         padding: 8px 25px;
         background: $bg-dark-3;

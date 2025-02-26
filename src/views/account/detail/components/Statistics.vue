@@ -2,7 +2,7 @@
   <div class="statistics" v-pseudo-class:before="'gradient-bg-header'">
     <div class="statistics-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.STATISTICS.TITLE }}
+        {{ t('ACCOUNT_DETAIL.STATISTICS.TITLE') }}
       </h3>
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
@@ -11,13 +11,13 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.EQUITY }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.EQUITY') }}</span>
           </div>
           <span class="value">{{ statistics?.equity ? `$${statistics.equity}` : '' }}</span>
         </div>
         <div class="info-item-right">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_PROFIT }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_PROFIT') }}</span>
           </div>
           <span class="value positive">{{
             statistics?.averageProfit ? `$${statistics.averageProfit}` : ''
@@ -28,13 +28,13 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.BALANCE }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.BALANCE') }}</span>
           </div>
           <span class="value">${{ statistics?.balance || 0 }}</span>
         </div>
         <div class="info-item-right">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_LOSS }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_LOSS') }}</span>
           </div>
           <span class="value negative">${{ statistics?.averageLoss || 0 }}</span>
         </div>
@@ -43,13 +43,13 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.TRADES }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.TRADES') }}</span>
           </div>
           <span class="value">{{ statistics?.trades || '' }}</span>
         </div>
         <div class="info-item-right">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR') }}</span>
             <img
               src="@/assets/images/icon_xiangqing@2x.png"
               class="info-icon"
@@ -63,13 +63,13 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.LOTS }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.LOTS') }}</span>
           </div>
           <span class="value">{{ statistics?.lots || 0 }}</span>
         </div>
         <div class="info-item-right">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY') }}</span>
             <img
               src="@/assets/images/icon_xiangqing@2x.png"
               class="info-icon"
@@ -83,13 +83,13 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.WIN_RATE }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.WIN_RATE') }}</span>
           </div>
           <span class="value">{{ statistics?.winRate || 0 }}%</span>
         </div>
         <div class="info-item-right">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR') }}</span>
             <img
               src="@/assets/images/icon_xiangqing@2x.png"
               class="info-icon"
@@ -103,7 +103,7 @@
       <div class="info-row">
         <div class="info-item-left">
           <div class="label-container">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO }}</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO') }}</span>
             <img
               src="@/assets/images/icon_xiangqing@2x.png"
               class="info-icon"
@@ -127,8 +127,10 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import InfoDialog from '@/components/common/InfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   statistics: {
@@ -139,32 +141,32 @@ const props = defineProps({
 
 // 定义不同类型内容的弹窗配置
 const DIALOG_CONFIG = {
-  [TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR]: {
+  [t('ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR')]: {
     type: 'short',
     height: 230
   },
-  [TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY]: {
+  [t('ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY')]: {
     type: 'short',
     height: 200
   },
-  [TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR]: {
+  [t('ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR')]: {
     type: 'short',
     height: 220
   },
-  [TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO]: {
+  [t('ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO')]: {
     type: 'short',
-    height: 150
+    height: 270
   },
   default: {
-    type: 'long',
-    height: 250
+    type: 'short',
+    height: 200
   }
 }
 
 const dialogVisible = ref(false)
 const currentDialogInfo = ref(null)
 
-// 根据当前内容类型计算弹窗配置
+// 根据当前弹窗内容动态计算配置
 const dialogConfig = computed(() => {
   if (!currentDialogInfo.value?.title) return DIALOG_CONFIG.default
   return DIALOG_CONFIG[currentDialogInfo.value.title] || DIALOG_CONFIG.default
@@ -173,29 +175,29 @@ const dialogConfig = computed(() => {
 // 处理各个信息图标的点击事件
 const handleRRRInfoClick = () => {
   showInfoDialog({
-    title: TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR,
-    message: TEXTS.ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.AVG_RRR
+    title: t('ACCOUNT_DETAIL.STATISTICS.LABELS.AVG_RRR'),
+    message: t('ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.AVG_RRR')
   })
 }
 
 const handleExpectancyInfoClick = () => {
   showInfoDialog({
-    title: TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY,
-    message: TEXTS.ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.EXPECTANCY
+    title: t('ACCOUNT_DETAIL.STATISTICS.LABELS.EXPECTANCY'),
+    message: t('ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.EXPECTANCY')
   })
 }
 
 const handleProfitFactorInfoClick = () => {
   showInfoDialog({
-    title: TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR,
-    message: TEXTS.ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.PROFIT_FACTOR
+    title: t('ACCOUNT_DETAIL.STATISTICS.LABELS.PROFIT_FACTOR'),
+    message: t('ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.PROFIT_FACTOR')
   })
 }
 
 const handleSharpeRatioInfoClick = () => {
   showInfoDialog({
-    title: TEXTS.ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO,
-    message: TEXTS.ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.SHARPE_RATIO
+    title: t('ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO'),
+    message: t('ACCOUNT_DETAIL.STATISTICS.INFO_MESSAGES.SHARPE_RATIO')
   })
 }
 

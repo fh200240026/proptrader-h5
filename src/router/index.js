@@ -431,4 +431,8 @@ setupRouterGuards(router)
 // 设置网络状态监听
 setupNetworkListener(router)
 
+export function setupRouter(app) {
+  app.use(router)
+}
+
 export default router

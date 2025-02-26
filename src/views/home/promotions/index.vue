@@ -7,14 +7,14 @@
           :class="{ active: currentTab === 'promotions' }"
           @click="switchTab('promotions')"
         >
-          {{ TEXTS.PROMOTIONS.TITLE }}
+          {{ t('PROMOTIONS.TITLE') }}
         </div>
         <div
           class="tab-item"
           :class="{ active: currentTab === 'coupons' }"
           @click="switchTab('coupons')"
         >
-          {{ TEXTS.MY_COUPONS.TITLE }}
+          {{ t('MY_COUPONS.TITLE') }}
         </div>
       </div>
       <div
@@ -40,7 +40,7 @@
             <div class="promotion-info">
               <div class="promotion-name">{{ promotion.promotionName }}</div>
               <div class="promotion-time">
-                {{ TEXTS.PROMOTIONS.PROMOTION.TIME_LABEL
+                {{ t('PROMOTIONS.PROMOTION.TIME_LABEL')
                 }}{{ promotion.startTimeStr.split(' ')[0] }}-{{
                   promotion.endTimeStr.split(' ')[0]
                 }}
@@ -65,15 +65,16 @@
 <script setup>
 import { ref, onMounted, computed, onActivated } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
 import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
 
+const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const eventListStore = useEventListStore()

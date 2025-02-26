@@ -1,6 +1,6 @@
 import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import { showToast } from 'vant'
 import { AUTH_WHITE_LIST } from '@/config/white-list'
 
@@ -22,7 +22,7 @@ export function setupAuthGuard(router) {
 
     // 其他页面需要验证token
     if (!token) {
-      showToast(TEXTS.ERRORS.AUTH.FAILED)
+      showToast(t('ERRORS.AUTH.FAILED'))
       // 未登录，重定向到登录页
       next({ name: ROUTES.LOGIN })
       return

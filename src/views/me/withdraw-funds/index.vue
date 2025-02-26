@@ -1,19 +1,19 @@
 <template>
   <div class="withdraw-funds">
-    <sub-page-layout :title="TEXTS.WITHDRAW_RECORD.TITLE">
+    <sub-page-layout :title="t('WITHDRAW_RECORD.TITLE')">
       <div class="withdraw-funds-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 时间范围选择 -->
         <div class="date-range">
           <div class="date-input" @click="showStartPicker = true">
             <span class="placeholder" v-if="!startTime">{{
-              TEXTS.WITHDRAW_RECORD.DATE_RANGE.START_TIME
+              t('WITHDRAW_RECORD.DATE_RANGE.START_TIME')
             }}</span>
             <span v-else>{{ startTime }}</span>
           </div>
           <span class="separator">-</span>
           <div class="date-input" @click="showEndPicker = true">
             <span class="placeholder" v-if="!endTime">{{
-              TEXTS.WITHDRAW_RECORD.DATE_RANGE.DEADLINE
+              t('WITHDRAW_RECORD.DATE_RANGE.DEADLINE')
             }}</span>
             <span v-else>{{ endTime }}</span>
           </div>
@@ -33,15 +33,15 @@
           >
             <!-- 日期 -->
             <div class="date-info">
-              <span class="label">{{ TEXTS.WITHDRAW_RECORD.TABLE.DATE }}:</span>
+              <span class="label">{{ t('WITHDRAW_RECORD.TABLE.DATE') }}:</span>
               <span class="value">{{ record.createTime }}</span>
             </div>
 
             <!-- 表格头部 -->
             <div class="table-header">
-              <div class="col account">{{ TEXTS.WITHDRAW_RECORD.TABLE.ACCOUNT_NO }}</div>
-              <div class="col amount">{{ TEXTS.WITHDRAW_RECORD.TABLE.AMOUNT }}</div>
-              <div class="col status">{{ TEXTS.WITHDRAW_RECORD.TABLE.STATUS }}</div>
+              <div class="col account">{{ t('WITHDRAW_RECORD.TABLE.ACCOUNT_NO') }}</div>
+              <div class="col amount">{{ t('WITHDRAW_RECORD.TABLE.AMOUNT') }}</div>
+              <div class="col status">{{ t('WITHDRAW_RECORD.TABLE.STATUS') }}</div>
             </div>
 
             <!-- 表格内容 -->
@@ -67,7 +67,7 @@
 
       <!-- Add按钮 -->
       <van-button class="add-btn" type="primary" block @click="handleAdd">
-        {{ TEXTS.WITHDRAW_RECORD.BUTTONS.ADD }}
+        {{ t('WITHDRAW_RECORD.BUTTONS.ADD') }}
       </van-button>
     </sub-page-layout>
 
@@ -76,7 +76,7 @@
       v-model="showStartPicker"
       :min-date="minDate"
       :max-date="maxDate"
-      :title="TEXTS.WITHDRAW_RECORD.DATE_RANGE.START_TIME"
+      :title="t('WITHDRAW_RECORD.DATE_RANGE.START_TIME')"
       @confirm="onStartConfirm"
       @cancel="showStartPicker = false"
     />
@@ -86,7 +86,7 @@
       v-model="showEndPicker"
       :min-date="minDate"
       :max-date="maxDate"
-      :title="TEXTS.WITHDRAW_RECORD.DATE_RANGE.DEADLINE"
+      :title="t('WITHDRAW_RECORD.DATE_RANGE.DEADLINE')"
       @confirm="onEndConfirm"
       @cancel="showEndPicker = false"
     />
@@ -101,11 +101,12 @@ import DatePicker from '@/components/common/DatePicker.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useWithdrawRecordStore } from '@/stores/withdraw-record'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import dayjs from 'dayjs'
 
 const router = useRouter()
 const withdrawRecordStore = useWithdrawRecordStore()
+const { t } = useI18n()
 
 // 时间选择相关
 const showStartPicker = ref(false)

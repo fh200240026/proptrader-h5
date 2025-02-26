@@ -8,73 +8,34 @@
         <MessageBar />
       </div>
     </div>
-    <!--   <div class="scroll-content">
-        <div class="banner-bg">
-          <challenge-header />
-          <challenge-stats />
-          <quick-actions />
-        </div>
-
-        <notice-bar :messages="homeStore.homeData.notifications" />
-        <coupon-list :loading="homeLoading" :coupons="homeStore.homeData.coupons" />
-        <vebson-prop-challenge />
-        <div class="start-challenge">
-          <van-button
-            type="primary"
-            class="challenge-btn"
-            :loading="startChallengeLoading"
-            :disabled="startChallengeLoading"
-            @click="handleStartChallenge"
-            >{{ TEXTS.BUTTONS.START_CHALLENGE }}</van-button
-          >
-        </div>
-      </div>
-    </div>
-    <tab-bar /> -->
     <ad-dialog />
   </div>
   <tab-bar />
 </template>
 
 <script setup name="HomeMain">
+import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import MessageBar from '@/components/common/MessageBar.vue'
-// import AdDialog from '@/components/common/AdDialog.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
 import BannerItem from './components/BannerItem.vue'
 import AccountSize from './components/AccountSize.vue'
-// import ChallengeHeader from './components/ChallengeHeader.vue'
-// import ChallengeStats from './components/ChallengeStats.vue'
-// import QuickActions from './components/QuickActions.vue'
-// import CouponList from './components/CouponList.vue'
-// import VebsonPropChallenge from './components/vebson-prop-challenge/index.vue'
 import TabBar from '@/components/common/TabBar.vue'
-// import NoticeBar from '@/components/common/NoticeBar.vue'
-// import TouchButton from '@/components/common/TouchButton.vue'
-// import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import { onActivated, onBeforeUnmount, ref } from 'vue'
-// import { useRoute, useRouter } from 'vue-router'
-// import { ROUTES } from '@/constants/routes'
-// import { TEXTS } from '@/constants/texts'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
+const { t } = useI18n()
 defineOptions({
   name: 'HomeMain'
 })
 
-// const router = useRouter()
-// const route = useRoute()
-// const startChallengeLoading = ref(false)
-// const isTouched = ref(false)
-// const scroll = ref(null)
 const { keepScrollWrapper } = useKeepScroll()
 const showBtn = ref(true)
 const homeNewStore = useHomeNewStore()
 const homeLoading = ref(false)
-// let isFirstMount = true
 
 // 获取首页数据
 const fetchHomeData = async () => {
@@ -87,49 +48,6 @@ const fetchHomeData = async () => {
     homeLoading.value = false
   }
 }
-
-// // 初始化
-// const initializeComponent = async () => {
-//   if (isFirstMount) {
-//     await fetchHomeData()
-//     isFirstMount = false
-//   }
-// }
-
-// onMounted(() => {
-//   console.log('HomeMain onMounted - isFirstMount:', isFirstMount)
-//   initializeComponent()
-// })
-
-// onActivated(() => {
-//   console.log('HomeMain onActivated - isFirstMount:', isFirstMount)
-//   // 只有非首次加载时才重新获取数据
-//   if (!isFirstMount) {
-//     fetchHomeData()
-//   }
-// })
-
-// onBeforeUnmount(() => {
-//   console.log('HomeMain onBeforeUnmount')
-//   if (scroll.value) {
-//     scroll.value.destroy()
-//   }
-// })
-
-// onDeactivated(() => {
-//   console.log('HomeMain onDeactivated')
-//   // 重置 loading 状态
-//   homeLoading.value = false
-// })
-
-// const handleStartChallenge = async () => {
-//   try {
-//     startChallengeLoading.value = true
-//     await router.push({ name: ROUTES.ADD_CHALLENGE })
-//   } finally {
-//     startChallengeLoading.value = false
-//   }
-// }
 
 const scrollFunc = e => {
   // 判断距离底部60px时隐藏按钮

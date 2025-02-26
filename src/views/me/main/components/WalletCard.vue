@@ -1,13 +1,13 @@
 <template>
   <div class="wallet-card">
-    <div class="title">{{ TEXTS.ME.WALLET_CARD.TITLE }}</div>
+    <div class="title">{{ t('ME.WALLET_CARD.TITLE') }}</div>
     <div class="balance">{{ balanceStore.balance?.walletBalance || 0 }}</div>
     <div class="actions">
       <van-button class="action-btn withdraw" :loading="withdrawLoading" @click="handleWithdraw">
-        {{ TEXTS.ME.WALLET_CARD.BUTTONS.WITHDRAW }}
+        {{ t('ME.WALLET_CARD.BUTTONS.WITHDRAW') }}
       </van-button>
       <van-button class="action-btn deposit" :loading="depositLoading" @click="handleDeposit">
-        {{ TEXTS.ME.WALLET_CARD.BUTTONS.DEPOSIT }}
+        {{ t('ME.WALLET_CARD.BUTTONS.DEPOSIT') }}
       </van-button>
     </div>
   </div>
@@ -16,13 +16,14 @@
 <script setup>
 import { ref, onMounted, onActivated, onDeactivated } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useBalanceStore } from '@/stores/get-balance'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 import bgWalletBalance from '@images/bg_wallet balance@2x.png'
 
 const router = useRouter()
 const balanceStore = useBalanceStore()
+const { t } = useI18n()
 const withdrawLoading = ref(false)
 const depositLoading = ref(false)
 let isFirstMount = true

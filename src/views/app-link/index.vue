@@ -2,16 +2,18 @@
   <!-- 判断是否跳转app页面 -->
   <div style="width: 100%; height: 100vh; color: #fff">
     <div v-loading="true"></div>
-    <div style="text-align: center">{{ TEXTS.LOADINGSTR }}</div>
+    <div style="text-align: center">{{ t('LOADINGSTR') }}</div>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 // 获取路由上真实地址

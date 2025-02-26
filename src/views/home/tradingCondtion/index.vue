@@ -1,17 +1,17 @@
 <template>
   <div class="step-container">
-    <sub-page-layout :title="TEXTS.HOME.ACCOUNTSIZE.TRADING_CONDITION">
+    <sub-page-layout :title="t('HOME.ACCOUNTSIZE.TRADING_CONDITION')">
       <div class="top-title">
         <div class="title">
-          {{ TEXTS.TRADING_CONDITION.VEBSON_PROP_CHALLENGE }}
+          {{ t('TRADING_CONDITION.VEBSON_PROP_CHALLENGE') }}
         </div>
         <div class="sub-title">
-          {{ TEXTS.TRADING_CONDITION.TRADING_CONDITION }}
+          {{ t('TRADING_CONDITION.TRADING_CONDITION') }}
         </div>
       </div>
       <div class="content">
         <div class="info-title">
-          {{ TEXTS.TRADING_CONDITION.ACCOUNT_BALANCE }}
+          {{ t('TRADING_CONDITION.ACCOUNT_BALANCE') }}
         </div>
         <div class="radio-con">
           <div
@@ -22,7 +22,7 @@
             @click="selectedBalance = option.value"
           >
             <div class="radio-item-name">
-              {{ option.value }} <span class="text-12">{{ TEXTS.ADD_CHALLENGE.CURRENCY.USD }}</span>
+              {{ option.value }} <span class="text-12">{{ t('ADD_CHALLENGE.CURRENCY.USD') }}</span>
             </div>
             <div v-if="option.promotions" class="radio-item-detail">
               {{ option.promotions }}
@@ -53,7 +53,7 @@
         </van-swipe>
       </div>
       <div class="btn" @click="handleGo(ROUTES.ADD_CHALLENGE)">
-        {{ TEXTS.TRADING_CONDITION.CHALLENGE }}
+        {{ t('TRADING_CONDITION.CHALLENGE') }}
       </div>
     </sub-page-layout>
     <div class="bottom-container"></div>
@@ -61,12 +61,13 @@
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
 
+const { t } = useI18n()
 const router = useRouter()
 const handleGo = name => {
   router.push({ name })

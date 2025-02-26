@@ -2,7 +2,7 @@
   <div class="consistency-score" v-pseudo-class:before="'gradient-bg-header'">
     <div class="score-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.CONSISTENCY_SCORE.TITLE }}
+        {{ t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.TITLE') }}
       </h3>
       <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" />
     </div>
@@ -10,11 +10,11 @@
     <div class="score-info">
       <!-- 进度条背景 -->
       <div class="progress-bar">
-        <div class="segment low">{{ TEXTS.ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.LOW }}</div>
+        <div class="segment low">{{ t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.LOW') }}</div>
         <div class="segment medium">
-          {{ TEXTS.ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.MEDIUM }}
+          {{ t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.MEDIUM') }}
         </div>
-        <div class="segment high">{{ TEXTS.ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.HIGH }}</div>
+        <div class="segment high">{{ t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.SEGMENTS.HIGH') }}</div>
       </div>
 
       <!-- 当前得分指示器 -->
@@ -26,15 +26,17 @@
 
   <markdown-info-dialog
     v-model="showInfoDialog"
-    :title="TEXTS.ACCOUNT_DETAIL.CONSISTENCY_SCORE.TITLE"
+    :title="t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.TITLE')"
     :content="markdownContent"
   />
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import MarkdownInfoDialog from '@/components/common/MarkdownInfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   score: {

@@ -1,6 +1,6 @@
 <template>
   <div class="add-withdraw-funds">
-    <sub-page-layout :title="TEXTS.ADD_WITHDRAW_FUNDS.TITLE">
+    <sub-page-layout :title="t('ADD_WITHDRAW_FUNDS.TITLE')">
       <div
         class="add-withdraw-funds-content-container"
         v-pseudo-class:before="'gradient-bg-header'"
@@ -11,14 +11,14 @@
           <div class="account-wrapper">
             <div class="account-label">
               <span class="required">*</span>
-              {{ TEXTS.ADD_WITHDRAW_FUNDS.ACCOUNT.LABEL }}
+              {{ t('ADD_WITHDRAW_FUNDS.ACCOUNT.LABEL') }}
             </div>
             <div class="account-input" @click="showAccountSheet = true">
               <span v-if="selectedAccount">{{
                 selectedAccount.usdtUrl || selectedAccount.accountNo
               }}</span>
               <span v-else class="placeholder">{{
-                TEXTS.ADD_WITHDRAW_FUNDS.ACCOUNT.PLACEHOLDER
+                t('ADD_WITHDRAW_FUNDS.ACCOUNT.PLACEHOLDER')
               }}</span>
               <van-icon name="arrow-down" color="#fff" size="14" />
             </div>
@@ -28,12 +28,12 @@
           <div class="amount-wrapper">
             <div class="amount-label">
               <span class="required">*</span>
-              {{ TEXTS.ADD_WITHDRAW_FUNDS.AMOUNT.LABEL }}
+              {{ t('ADD_WITHDRAW_FUNDS.AMOUNT.LABEL') }}
             </div>
             <div class="amount-input-wrapper">
               <number-input
                 v-model="formData.amount"
-                :placeholder="TEXTS.ADD_WITHDRAW_FUNDS.AMOUNT.PLACEHOLDER"
+                :placeholder="t('ADD_WITHDRAW_FUNDS.AMOUNT.PLACEHOLDER')"
                 :error="!!amountError"
                 :error-message="amountError"
                 :is-active="numKeyboardActive"
@@ -48,11 +48,11 @@
           <!-- 汇率和实际金额 -->
           <div class="exchange-info">
             <div class="exchange-rate">
-              {{ TEXTS.ADD_WITHDRAW_FUNDS.EXCHANGE_RATE }}
+              {{ t('ADD_WITHDRAW_FUNDS.EXCHANGE_RATE') }}
               <span class="value">{{ exchangeRate }}</span>
             </div>
             <div class="real-amount" v-loading="actualAmountLoading">
-              {{ TEXTS.ADD_WITHDRAW_FUNDS.REAL_AMOUNT }}
+              {{ t('ADD_WITHDRAW_FUNDS.REAL_AMOUNT') }}
               <span class="value" v-if="actualAmount"
                 >{{ actualAmount }} {{ selectedAccount?.currencyStr }}</span
               >
@@ -81,12 +81,12 @@
         :disabled="!canSubmit || submitLoading"
         @click="handleSubmit"
       >
-        {{ TEXTS.ADD_WITHDRAW_FUNDS.SUBMIT }}
+        {{ t('ADD_WITHDRAW_FUNDS.SUBMIT') }}
       </van-button>
     </sub-page-layout>
 
     <!-- 账户选择弹窗 -->
-    <bottom-action-sheet v-model="showAccountSheet" :title="TEXTS.ADD_WITHDRAW_FUNDS.ACCOUNT.LABEL">
+    <bottom-action-sheet v-model="showAccountSheet" :title="t('ADD_WITHDRAW_FUNDS.ACCOUNT.LABEL')">
       <template #default>
         <div class="account-list">
           <div
@@ -124,17 +124,18 @@ import { storeToRefs } from 'pinia'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
 import NumberInput from '@/components/common/NumberInput.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { FUNDS_OPERATION_TYPE } from '@/constants/enums'
 import { useActualAmountStore } from '@/stores/actual-amount'
-import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
-import { withdrawFundsApi } from '@/server/api/withdraw-funds'
 import { useWithdrawAccountFilterListStore } from '@/stores/withdraw-account-filter-list'
+import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import { withdrawFundsApi } from '@/server/api/withdraw-funds'
 
 const router = useRouter()
 const actualAmountStore = useActualAmountStore()
 const { actualAmount, loading: actualAmountLoading } = storeToRefs(actualAmountStore)
+const { t } = useI18n()
 
 const withdrawAccountFilterListStore = useWithdrawAccountFilterListStore()
 const { withdrawAccountList } = storeToRefs(withdrawAccountFilterListStore)
@@ -158,7 +159,7 @@ const validateForm = () => {
   let isValid = true
 
   if (!formData.amount) {
-    amountError.value = TEXTS.ADD_WITHDRAW_FUNDS.ERRORS.AMOUNT_REQUIRED
+    amountError.value = t('ADD_WITHDRAW_FUNDS.ERRORS.AMOUNT_REQUIRED')
     isValid = false
   }
 
@@ -178,10 +179,10 @@ const handleSubmit = async () => {
       currency: selectedAccount.value.currency
     })
 
-    showToast(TEXTS.ADD_WITHDRAW_FUNDS.SUCCESS)
+    showToast(t('ADD_WITHDRAW_FUNDS.SUCCESS'))
     router.back()
   } catch (error) {
-    showToast(error.message || TEXTS.ADD_WITHDRAW_FUNDS.FAILED)
+    showToast(error.message || t('ADD_WITHDRAW_FUNDS.FAILED'))
   } finally {
     submitLoading.value = false
   }
@@ -198,7 +199,7 @@ const handleAmountInput = async amount => {
   // 如果金额为空，直接重置实际金额并显示提示
   if (!amount) {
     actualAmountStore.resetState()
-    amountError.value = TEXTS.ADD_WITHDRAW_FUNDS.ERRORS.PLEASE_SELECT_CURRENCY
+    amountError.value = t('ADD_WITHDRAW_FUNDS.ERRORS.PLEASE_SELECT_CURRENCY')
     return
   }
 
@@ -220,7 +221,7 @@ const handleAmountInput = async amount => {
 // 处理金额校验
 const handleAmountValidate = amount => {
   if (!amount) {
-    amountError.value = TEXTS.ADD_WITHDRAW_FUNDS.ERRORS.PLEASE_SELECT_CURRENCY
+    amountError.value = t('ADD_WITHDRAW_FUNDS.ERRORS.PLEASE_SELECT_CURRENCY')
   } else {
     amountError.value = ''
   }

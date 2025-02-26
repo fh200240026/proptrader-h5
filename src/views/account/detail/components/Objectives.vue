@@ -2,7 +2,7 @@
   <div class="objectives" v-pseudo-class:before="'gradient-bg-header'">
     <div class="objectives-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TITLE }}
+        {{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}
       </h3>
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
@@ -10,9 +10,9 @@
     <div class="objectives-table">
       <!-- 表头 -->
       <div class="table-header">
-        <div class="col trading">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING }}</div>
-        <div class="col results">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.RESULTS }}</div>
-        <div class="col summary">{{ TEXTS.ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.SUMMARY }}</div>
+        <div class="col trading">{{ t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING') }}</div>
+        <div class="col results">{{ t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.RESULTS') }}</div>
+        <div class="col summary">{{ t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.SUMMARY') }}</div>
       </div>
 
       <!-- 表格内容 -->
@@ -26,8 +26,8 @@
             <img :src="objectives?.tradeDaysSummary ? passIcon : notPassIcon" class="status-icon" />
             <span>{{
               objectives?.tradeDaysSummary
-                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.PASS
-                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.NOT_PASS
+                ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.PASS')
+                : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.NOT_PASS')
             }}</span>
           </div>
         </div>
@@ -44,8 +44,8 @@
             />
             <span>{{
               objectives?.maxDailyLossAmountSummary
-                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.PASS
-                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.NOT_PASS
+                ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.PASS')
+                : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.NOT_PASS')
             }}</span>
           </div>
         </div>
@@ -62,8 +62,8 @@
             />
             <span>{{
               objectives?.maxLossAmountSummary
-                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.PASS
-                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.NOT_PASS
+                ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.PASS')
+                : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.NOT_PASS')
             }}</span>
           </div>
         </div>
@@ -80,8 +80,8 @@
             />
             <span>{{
               objectives?.profitTargetSummary
-                ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.PASS
-                : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.NOT_PASS
+                ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.PASS')
+                : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.NOT_PASS')
             }}</span>
           </div>
         </div>
@@ -105,10 +105,12 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { _formatText } from '@/utils'
 import { nextLevelApi } from '@/server/api/next-level'
 import { useRouter, useRoute } from 'vue-router'
+
+const { t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
@@ -144,58 +146,71 @@ const notPassIcon = new URL('@/assets/images/icon_no@2x.png', import.meta.url).h
 
 const handleInfoClick = () => {
   showToast({
-    message: TEXTS.ACCOUNT_DETAIL.OBJECTIVES.INFO_MESSAGE,
+    message: t('ACCOUNT_DETAIL.OBJECTIVES.INFO_MESSAGE'),
     position: 'middle'
   })
 }
 
 // 格式化标签文本
 const formattedLabels = computed(() => ({
-  tradingDays: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL, {
-    days: props.objectives?.tradeDays || 4
+  tradingDays: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL'), {
+    days: props.objectives?.tradeDays || 0
   }),
-  maxDailyLoss: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.LABEL, {
-    amount: props.objectives?.maxDailyLossAmount || -250
+  maxDailyLoss: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.LABEL'), {
+    amount: props.objectives?.maxDailyLossAmount || 0
   }),
-  maxLoss: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.LABEL, {
-    amount: props.objectives?.maxLossAmount || -500
+  maxLoss: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.LABEL'), {
+    amount: props.objectives?.maxLossAmount || 0
   }),
-  profitTarget: _formatText(TEXTS.ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.LABEL, {
-    amount: props.objectives?.profitTarget || 500
+  profitTarget: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.LABEL'), {
+    amount: props.objectives?.profitTarget || 0
   })
 }))
 
-// 检查是否所有目标都已通过
-const allObjectivesPassed = computed(() => {
-  return (
-    props.objectives?.tradeDaysSummary &&
-    props.objectives?.maxDailyLossAmountSummary &&
-    props.objectives?.maxLossAmountSummary &&
-    props.objectives?.profitTargetSummary
-  )
-})
-
-// 显示下一阶段按钮的条件
+// 是否显示进入下一阶段按钮
 const showNextLevelButton = computed(() => {
-  console.log('allObjectivesPassed.value: ', allObjectivesPassed.value)
-  console.log('props.step: ', props.step)
-  return allObjectivesPassed.value && (props.step === 1 || props.step === 2)
+  // 如果是第三阶段，不显示按钮
+  if (props.step === 3) return false
+
+  // 如果目标为空，不显示按钮
+  if (!props.objectives) return false
+
+  // 检查所有必要的条件是否都满足
+  let requiredConditions = [
+    props.objectives.maxDailyLossAmountSummary,
+    props.objectives.maxLossAmountSummary
+  ]
+
+  // 对于非第三阶段，还需要检查交易天数和盈利目标
+  if (props.step !== 3) {
+    requiredConditions.push(props.objectives.tradeDaysSummary)
+    requiredConditions.push(props.objectives.profitTargetSummary)
+  }
+
+  // 所有条件都满足才显示按钮
+  return requiredConditions.every(condition => condition)
 })
 
-// 下一阶段按钮文本
+// 按钮文本
 const nextLevelButtonText = computed(() => {
-  return props.step === 1
-    ? TEXTS.ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PHASE_EVALUATION
-    : TEXTS.ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT
+  if (props.step === 1) {
+    return t('ACCOUNT_DETAIL.OBJECTIVES.NEXT_LEVEL.PHASE_1')
+  } else if (props.step === 2) {
+    return t('ACCOUNT_DETAIL.OBJECTIVES.NEXT_LEVEL.PHASE_2')
+  }
+  return ''
 })
 
 // 处理进入下一阶段
 const handleNextLevel = async () => {
-  if (nextLevelLoading.value) return
-
   try {
     nextLevelLoading.value = true
-    const response = await nextLevelApi({ login: route.params.id })
+    const login = route.params.id
+    if (!login) {
+      throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))
+    }
+
+    const response = await nextLevelApi(login)
     console.log('response: ', response)
     // 使用新的login刷新页面
     router.replace({
@@ -204,7 +219,7 @@ const handleNextLevel = async () => {
     })
   } catch (error) {
     console.error('Failed to enter next level:', error)
-    showToast(error.message || TEXTS.ERRORS.NEXT_LEVEL.FAILED)
+    showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
   } finally {
     nextLevelLoading.value = false
   }

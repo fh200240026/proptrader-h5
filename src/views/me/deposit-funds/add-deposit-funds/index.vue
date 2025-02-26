@@ -1,6 +1,6 @@
 <template>
   <div class="add-deposit-funds">
-    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.TITLE">
+    <sub-page-layout :title="t('ADD_DEPOSIT_FUNDS.TITLE')">
       <div class="add-deposit-funds-content-container" ref="keepScrollWrapper">
         <!-- 入金选项列表 -->
         <div class="deposit-list" v-pseudo-class:before="'gradient-bg-header'" v-loading="loading">
@@ -30,7 +30,7 @@
             @click="toggleExpand"
           >
             <div class="text">
-              {{ expanded ? TEXTS.ACCOUNT.SHOW_LESS : TEXTS.ACCOUNT.SHOW_ALL }}
+              {{ expanded ? t('ACCOUNT.SHOW_LESS') : t('ACCOUNT.SHOW_ALL') }}
               <img :src="iconZhankai" :class="{ expanded }" alt="expand" />
             </div>
           </div>
@@ -44,8 +44,8 @@
 import { ref, computed, onMounted, onActivated, watch, getCurrentInstance } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
 import iconZhankai from '@/assets/images/icon_zhankai@2x.png'
@@ -74,6 +74,7 @@ const currentUserInfoStore = useCurrentUserInfoStore()
 const { currencyTypeList, loading } = storeToRefs(currencyTypeStore)
 const { userInfo } = storeToRefs(currentUserInfoStore)
 import { useKeepScroll } from '@/composables/useKeepScroll'
+const { t } = useI18n()
 
 const expanded = ref(false)
 const toggleExpandLoading = ref(false)
@@ -137,7 +138,7 @@ const depositOptions = computed(() => {
   if (userInfo.value?.country === '2') {
     const localTransferOption = {
       currency: 99,
-      currencyName: TEXTS.ADD_DEPOSIT_FUNDS.OPTIONS.LOCAL_TRANSFER,
+      currencyName: t('ADD_DEPOSIT_FUNDS.OPTIONS.LOCAL_TRANSFER'),
       minDepositAmount: 0
     }
     options.push(localTransferOption)

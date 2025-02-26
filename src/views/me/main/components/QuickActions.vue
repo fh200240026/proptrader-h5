@@ -4,23 +4,24 @@
       <div class="icon-wrapper coupons">
         <img src="@images/icon_my coupons.png" alt="My Coupons" />
       </div>
-      <span class="text">{{ TEXTS.ME.QUICK_ACTIONS.COUPONS.TITLE }}</span>
+      <span class="text">{{ t('ME.QUICK_ACTIONS.COUPONS.TITLE') }}</span>
     </div>
     <div class="action-item" @click="handleBilling" v-touch>
       <div class="icon-wrapper billing">
         <img src="@images/icon_my billing@2x.png" alt="My Billing" />
       </div>
-      <span class="text">{{ TEXTS.ME.QUICK_ACTIONS.BILLING.TITLE }}</span>
+      <span class="text">{{ t('ME.QUICK_ACTIONS.BILLING.TITLE') }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 
 const router = useRouter()
+const { t } = useI18n()
 
 const handleCoupons = () => {
   router.push({ name: ROUTES.MY_COUPONS })

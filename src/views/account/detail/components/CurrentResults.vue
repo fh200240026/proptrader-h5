@@ -2,7 +2,7 @@
   <div class="current-results" v-pseudo-class:before="'gradient-bg-header'">
     <div class="results-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.TITLE }}
+        {{ t('ACCOUNT_DETAIL.CURRENT_RESULTS.TITLE') }}
       </h3>
       <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" />
     </div>
@@ -25,8 +25,10 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import SwipeInfoDialog from '@/components/common/SwipeInfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   results: {
@@ -38,15 +40,15 @@ const props = defineProps({
 // 结果项配置
 const resultItems = computed(() => [
   {
-    label: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS,
+    label: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS'),
     value: props.results?.todayResults?.todayPermittedLoss
   },
   {
-    label: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS,
+    label: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS'),
     value: props.results?.todayResults?.maxPermittedLoss
   },
   {
-    label: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT,
+    label: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT'),
     value: props.results?.todayResults?.todayProfit
   }
 ])
@@ -54,16 +56,16 @@ const resultItems = computed(() => [
 const showInfoDialog = ref(false)
 const infoContent = [
   {
-    title: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS,
-    message: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.TODAY_PERMITTED_LOSS
+    title: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS'),
+    message: t('ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.TODAY_PERMITTED_LOSS')
   },
   {
-    title: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS,
-    message: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.MAX_PERMITTED_LOSS
+    title: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS'),
+    message: t('ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.MAX_PERMITTED_LOSS')
   },
   {
-    title: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT,
-    message: TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.TODAY_PROFIT
+    title: t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT'),
+    message: t('ACCOUNT_DETAIL.CURRENT_RESULTS.INFO_MESSAGES.TODAY_PROFIT')
   }
 ]
 

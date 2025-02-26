@@ -1,16 +1,16 @@
 <template>
   <div class="information">
-    <sub-page-layout :title="TEXTS.ME.INFORMATION.TITLE">
+    <sub-page-layout :title="t('ME.INFORMATION.TITLE')">
       <div class="information-content-container" v-loading="fetchInfoLoading">
         <!-- 基本信息 -->
         <div class="info-section">
-          <h2 class="section-title">{{ TEXTS.ME.INFORMATION.BASIC_INFORMATION }}</h2>
+          <h2 class="section-title">{{ t('ME.INFORMATION.BASIC_INFORMATION') }}</h2>
           <div class="form-wrapper">
             <!-- 姓名 -->
             <div class="input-wrapper">
               <van-field
                 v-model="formData.firstName"
-                :placeholder="TEXTS.ME.INFORMATION.FIRST_NAME"
+                :placeholder="t('ME.INFORMATION.FIRST_NAME')"
                 :error="!!firstNameError"
                 :error-message="firstNameError"
                 @focus="firstNameError = ''"
@@ -18,7 +18,7 @@
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.FIRST_NAME }}
+                  {{ t('ME.INFORMATION.FIRST_NAME') }}
                 </template>
               </van-field>
             </div>
@@ -26,7 +26,7 @@
             <div class="input-wrapper">
               <van-field
                 v-model="formData.lastName"
-                :placeholder="TEXTS.ME.INFORMATION.LAST_NAME"
+                :placeholder="t('ME.INFORMATION.LAST_NAME')"
                 :error="!!lastNameError"
                 :error-message="lastNameError"
                 @focus="lastNameError = ''"
@@ -34,7 +34,7 @@
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.LAST_NAME }}
+                  {{ t('ME.INFORMATION.LAST_NAME') }}
                 </template>
               </van-field>
             </div>
@@ -45,14 +45,14 @@
                 readonly
                 clickable
                 v-model="formData.gender"
-                :placeholder="TEXTS.ME.INFORMATION.GENDER"
+                :placeholder="t('ME.INFORMATION.GENDER')"
                 :error="!!genderError"
                 :error-message="genderError"
                 @click="showSaveButton && (showGenderPicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.GENDER }}
+                  {{ t('ME.INFORMATION.GENDER') }}
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
@@ -66,14 +66,14 @@
                 readonly
                 clickable
                 v-model="formData.birthDay"
-                :placeholder="TEXTS.ME.INFORMATION.BIRTH_DAY"
+                :placeholder="t('ME.INFORMATION.BIRTH_DAY')"
                 :error="!!birthDayError"
                 :error-message="birthDayError"
                 @click="showSaveButton && (showDatePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.BIRTH_DAY }}
+                  {{ t('ME.INFORMATION.BIRTH_DAY') }}
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
@@ -87,14 +87,14 @@
                 readonly
                 clickable
                 v-model="formData.nationality"
-                :placeholder="TEXTS.ME.INFORMATION.NATIONALITY"
+                :placeholder="t('ME.INFORMATION.NATIONALITY')"
                 :error="!!nationalityError"
                 :error-message="nationalityError"
                 @click="showSaveButton && (showNationalityPicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.NATIONALITY }}
+                  {{ t('ME.INFORMATION.NATIONALITY') }}
                   <img
                     class="icon-detail"
                     src="@/assets/images/icon_xiangqing@2x.png"
@@ -113,14 +113,14 @@
                 readonly
                 clickable
                 v-model="formData.areaCodeDisplay"
-                :placeholder="TEXTS.ME.INFORMATION.AREA_CODE"
+                :placeholder="t('ME.INFORMATION.AREA_CODE')"
                 :error="!!areaCodeError"
                 :error-message="areaCodeError"
                 @click="showSaveButton && (showAreaCodePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.AREA_CODE }}
+                  {{ t('ME.INFORMATION.AREA_CODE') }}
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
@@ -132,7 +132,7 @@
             <div class="input-wrapper">
               <van-field
                 v-model="formData.phoneNumber"
-                :placeholder="TEXTS.ME.INFORMATION.PHONE_NUMBER"
+                :placeholder="t('ME.INFORMATION.PHONE_NUMBER')"
                 :error="!!phoneNumberError"
                 :error-message="phoneNumberError"
                 @focus="phoneNumberError = ''"
@@ -140,7 +140,7 @@
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.PHONE_NUMBER }}
+                  {{ t('ME.INFORMATION.PHONE_NUMBER') }}
                 </template>
               </van-field>
             </div>
@@ -149,7 +149,7 @@
 
         <!-- 证件信息 -->
         <div class="info-section">
-          <h2 class="section-title">{{ TEXTS.ME.INFORMATION.ID_INFORMATION }}</h2>
+          <h2 class="section-title">{{ t('ME.INFORMATION.ID_INFORMATION') }}</h2>
           <div class="form-wrapper">
             <!-- 证件类型 -->
             <div class="input-wrapper">
@@ -157,14 +157,14 @@
                 readonly
                 clickable
                 v-model="formData.cardType"
-                :placeholder="TEXTS.ME.INFORMATION.CARD_TYPE"
+                :placeholder="t('ME.INFORMATION.CARD_TYPE')"
                 :error="!!cardTypeError"
                 :error-message="cardTypeError"
                 @click="showSaveButton && (showCardTypePicker = true)"
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.CARD_TYPE }}
+                  {{ t('ME.INFORMATION.CARD_TYPE') }}
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />
@@ -176,7 +176,7 @@
             <div class="input-wrapper">
               <van-field
                 v-model="formData.idNumber"
-                :placeholder="TEXTS.ME.INFORMATION.ID_NUMBER"
+                :placeholder="t('ME.INFORMATION.ID_NUMBER')"
                 :error="!!idNumberError"
                 :error-message="idNumberError"
                 @focus="idNumberError = ''"
@@ -184,7 +184,7 @@
               >
                 <template #label>
                   <span class="required">*</span>
-                  {{ TEXTS.ME.INFORMATION.ID_NUMBER }}
+                  {{ t('ME.INFORMATION.ID_NUMBER') }}
                 </template>
               </van-field>
             </div>
@@ -193,7 +193,7 @@
             <div class="upload-wrapper">
               <div class="upload-item">
                 <span class="required">*</span>
-                <span class="upload-label">{{ TEXTS.ME.INFORMATION.FRONT_IMAGE }}</span>
+                <span class="upload-label">{{ t('ME.INFORMATION.FRONT_IMAGE') }}</span>
                 <div
                   class="upload-area"
                   :class="{ error: frontImageError }"
@@ -204,7 +204,7 @@
                 >
                   <div class="content-wrapper">
                     <img v-if="formData.frontImage" :src="formData.frontImage" alt="front" />
-                    <div v-else class="placeholder">{{ TEXTS.ME.INFORMATION.FRONT_IMAGE }}</div>
+                    <div v-else class="placeholder">{{ t('ME.INFORMATION.FRONT_IMAGE') }}</div>
                   </div>
                 </div>
                 <div v-if="frontImageError" class="error-message">{{ frontImageError }}</div>
@@ -212,7 +212,7 @@
 
               <div class="upload-item">
                 <span class="required">*</span>
-                <span class="upload-label">{{ TEXTS.ME.INFORMATION.REVERSE_IMAGE }}</span>
+                <span class="upload-label">{{ t('ME.INFORMATION.REVERSE_IMAGE') }}</span>
                 <div
                   class="upload-area"
                   :class="{ error: reverseImageError }"
@@ -223,7 +223,7 @@
                 >
                   <div class="content-wrapper">
                     <img v-if="formData.reverseImage" :src="formData.reverseImage" alt="reverse" />
-                    <div v-else class="placeholder">{{ TEXTS.ME.INFORMATION.REVERSE_IMAGE }}</div>
+                    <div v-else class="placeholder">{{ t('ME.INFORMATION.REVERSE_IMAGE') }}</div>
                   </div>
                 </div>
                 <div v-if="reverseImageError" class="error-message">{{ reverseImageError }}</div>
@@ -241,7 +241,7 @@
           :disabled="!canSubmit || saveLoading"
           @click="handleSave"
         >
-          {{ TEXTS.ME.INFORMATION.SAVE }}
+          {{ t('ME.INFORMATION.SAVE') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -250,7 +250,7 @@
     <single-picker
       v-model="showGenderPicker"
       :columns="genderColumns"
-      :title="TEXTS.ME.INFORMATION.GENDER"
+      :title="t('ME.INFORMATION.GENDER')"
       @confirm="onGenderConfirm"
     />
 
@@ -258,21 +258,21 @@
       v-model="showDatePicker"
       :min-date="minDate"
       :max-date="maxDate"
-      :title="TEXTS.ME.INFORMATION.BIRTH_DAY"
+      :title="t('ME.INFORMATION.BIRTH_DAY')"
       @confirm="onDateConfirm"
     />
 
     <single-picker
       v-model="showAreaCodePicker"
       :columns="areaCodeColumns"
-      :title="TEXTS.ME.INFORMATION.AREA_CODE"
+      :title="t('ME.INFORMATION.AREA_CODE')"
       @confirm="onAreaCodeConfirm"
     />
 
     <single-picker
       v-model="showCardTypePicker"
       :columns="cardTypeColumns"
-      :title="TEXTS.ME.INFORMATION.CARD_TYPE"
+      :title="t('ME.INFORMATION.CARD_TYPE')"
       @confirm="onCardTypeConfirm"
     />
 
@@ -285,8 +285,8 @@
     <!-- 国籍提示弹窗 -->
     <info-dialog
       v-model="showNationalityInfoDialog"
-      :title="TEXTS.ME.INFORMATION.NATIONALITY"
-      :message="TEXTS.ME.INFORMATION.MESSAGES.NATIONALITY_RESTRICTION"
+      :title="t('ME.INFORMATION.NATIONALITY')"
+      :message="t('ME.INFORMATION.MESSAGES.NATIONALITY_RESTRICTION')"
       type="short"
       :height="238"
     />
@@ -302,14 +302,14 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import CountryPicker from '@/components/common/CountryPicker.vue'
 import DatePicker from '@/components/common/DatePicker.vue'
 import SinglePicker from '@/components/common/SinglePicker.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import {
   CARD_TYPE,
-  CARD_TYPE_OPTIONS,
-  CARD_TYPE_TEXT,
   GENDER,
-  GENDER_OPTIONS,
-  GENDER_TEXT,
+  getCardTypeText,
+  getCardTypeOptions,
+  getGenderText,
+  getGenderOptions,
   INFO_COMPLETE_PROGRESS
 } from '@/constants/enums'
 import { useBaseInfoStore } from '@/stores/base-info'
@@ -323,6 +323,7 @@ const countryListStore = useCountryListStore()
 const currentUserInfoStore = useCurrentUserInfoStore()
 const saveLoading = ref(false)
 const fetchInfoLoading = ref(false)
+const { t } = useI18n()
 
 // 表单错误提示
 const firstNameError = ref('')
@@ -346,16 +347,16 @@ const showCardTypePicker = ref(false)
 
 // 选择器数据
 const genderColumns = [
-  { text: GENDER_TEXT[GENDER.MALE], value: GENDER.MALE },
-  { text: GENDER_TEXT[GENDER.FEMALE], value: GENDER.FEMALE }
+  { text: getGenderText(GENDER.MALE), value: GENDER.MALE },
+  { text: getGenderText(GENDER.FEMALE), value: GENDER.FEMALE }
 ]
 
 const minDate = new Date(1900, 0, 1)
 const maxDate = new Date()
 const areaCodeColumns = ref([])
 const cardTypeColumns = [
-  { text: CARD_TYPE_TEXT[CARD_TYPE.ID_CARD], value: CARD_TYPE.ID_CARD },
-  { text: CARD_TYPE_TEXT[CARD_TYPE.PASSPORT], value: CARD_TYPE.PASSPORT }
+  { text: getCardTypeText(CARD_TYPE.ID_CARD), value: CARD_TYPE.ID_CARD },
+  { text: getCardTypeText(CARD_TYPE.PASSPORT), value: CARD_TYPE.PASSPORT }
 ]
 
 // 表单数据
@@ -397,7 +398,7 @@ const fetchAndFillBaseInfo = async () => {
     if (baseInfo) {
       formData.firstName = baseInfo.firstName || ''
       formData.lastName = baseInfo.lastName || ''
-      formData.gender = baseInfo.sex !== undefined ? GENDER_TEXT[baseInfo.sex] : ''
+      formData.gender = getGenderText(baseInfo.sex)
       formData.genderValue = baseInfo.sex
       formData.birthDay = baseInfo.birthday || ''
       formData.nationality = baseInfo.nationalityCountry || ''
@@ -405,7 +406,7 @@ const fetchAndFillBaseInfo = async () => {
       formData.areaCode = baseInfo.phoneNumberCode || ''
       formData.areaCodeDisplay = baseInfo.phoneNumberCode || ''
       formData.phoneNumber = baseInfo.phone || ''
-      formData.cardType = baseInfo.type !== undefined ? CARD_TYPE_TEXT[baseInfo.type] : ''
+      formData.cardType = getCardTypeText(baseInfo.type)
       formData.cardTypeValue = baseInfo.type
       formData.idNumber = baseInfo.idCard || ''
       formData.frontImage = baseInfo.frontUrl || ''
@@ -413,7 +414,7 @@ const fetchAndFillBaseInfo = async () => {
     }
   } catch (error) {
     console.error('Failed to fetch base info:', error)
-    showToast(TEXTS.ME.INFORMATION.MESSAGES.ERROR.FETCH_FAILED)
+    showToast(t('ME.INFORMATION.MESSAGES.ERROR.FETCH_FAILED'))
   } finally {
     fetchInfoLoading.value = false
   }
@@ -445,7 +446,7 @@ const canSubmit = computed(() => {
 
 // 选择器确认事件
 const onGenderConfirm = value => {
-  formData.gender = GENDER_TEXT[value]
+  formData.gender = getGenderText(value)
   formData.genderValue = value
   genderError.value = ''
 }
@@ -478,7 +479,7 @@ const onAreaCodeConfirm = value => {
 
 const onCardTypeConfirm = value => {
   console.log('value: ', value)
-  formData.cardType = CARD_TYPE_TEXT[value]
+  formData.cardType = getCardTypeText(value)
   formData.cardTypeValue = value
   cardTypeError.value = ''
 }
@@ -499,57 +500,57 @@ const validateForm = () => {
   let isValid = true
 
   if (_isNothing(formData.firstName)) {
-    firstNameError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.FIRST_NAME
+    firstNameError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.FIRST_NAME')
     isValid = false
   }
 
   if (_isNothing(formData.lastName)) {
-    lastNameError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.LAST_NAME
+    lastNameError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.LAST_NAME')
     isValid = false
   }
 
   if (_isNothing(formData.genderValue)) {
-    genderError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.GENDER
+    genderError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.GENDER')
     isValid = false
   }
 
   if (_isNothing(formData.birthDay)) {
-    birthDayError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.BIRTH_DAY
+    birthDayError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.BIRTH_DAY')
     isValid = false
   }
 
   if (_isNothing(formData.nationality)) {
-    nationalityError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.NATIONALITY
+    nationalityError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.NATIONALITY')
     isValid = false
   }
 
   if (_isNothing(formData.areaCode)) {
-    areaCodeError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.AREA_CODE
+    areaCodeError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.AREA_CODE')
     isValid = false
   }
 
   if (_isNothing(formData.phoneNumber)) {
-    phoneNumberError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.PHONE_NUMBER
+    phoneNumberError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.PHONE_NUMBER')
     isValid = false
   }
 
   if (_isNothing(formData.cardTypeValue)) {
-    cardTypeError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.CARD_TYPE
+    cardTypeError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.CARD_TYPE')
     isValid = false
   }
 
   if (_isNothing(formData.idNumber)) {
-    idNumberError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.ID_NUMBER
+    idNumberError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.ID_NUMBER')
     isValid = false
   }
 
   if (_isNothing(formData.frontImage)) {
-    frontImageError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.FRONT_IMAGE
+    frontImageError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.FRONT_IMAGE')
     isValid = false
   }
 
   if (_isNothing(formData.reverseImage)) {
-    reverseImageError.value = TEXTS.ME.INFORMATION.MESSAGES.ERROR.REQUIRED.REVERSE_IMAGE
+    reverseImageError.value = t('ME.INFORMATION.MESSAGES.ERROR.REQUIRED.REVERSE_IMAGE')
     isValid = false
   }
 
@@ -578,10 +579,10 @@ const handleSave = async () => {
     }
     console.log('submitFormData: ', submitFormData)
     await baseInfoStore.updateBaseInfo(submitFormData)
-    showToast(TEXTS.ME.INFORMATION.MESSAGES.SUCCESS.INFO_SAVED)
+    showToast(t('ME.INFORMATION.MESSAGES.SUCCESS.INFO_SAVED'))
     fetchAndFillBaseInfo()
   } catch (error) {
-    showToast(error.message || TEXTS.ME.INFORMATION.MESSAGES.ERROR.SAVE_FAILED)
+    showToast(error.message || t('ME.INFORMATION.MESSAGES.ERROR.SAVE_FAILED'))
   } finally {
     saveLoading.value = false
   }
@@ -598,7 +599,7 @@ const fetchAreaCodes = async () => {
     }))
   } catch (error) {
     console.error('Failed to fetch area codes:', error)
-    showToast(TEXTS.ME.INFORMATION.MESSAGES.ERROR.FETCH_FAILED)
+    showToast(t('ME.INFORMATION.MESSAGES.ERROR.FETCH_FAILED'))
   }
 }
 
@@ -614,6 +615,12 @@ const showNationalityInfoDialog = ref(false)
 const handleNationalityInfoClick = () => {
   showNationalityInfoDialog.value = true
 }
+
+// 修改GENDER_OPTIONS的使用
+const genderOptions = computed(() => getGenderOptions())
+
+// 修改CARD_TYPE_OPTIONS的使用
+const cardTypeOptions = computed(() => getCardTypeOptions())
 </script>
 
 <style lang="scss" scoped>

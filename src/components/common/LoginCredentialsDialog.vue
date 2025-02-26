@@ -2,13 +2,13 @@
   <teleport to="body">
     <base-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
       <div class="credentials-dialog">
-        <div class="title">{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE }}</div>
+        <div class="title">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE') }}</div>
 
         <div class="content">
           <!-- Login -->
           <div class="info-row">
             <div class="row-content">
-              <div class="label">{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.LOGIN }}</div>
+              <div class="label">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.LOGIN') }}</div>
               <div class="value">
                 <span class="copy-text">{{ login }}</span>
                 <img
@@ -26,11 +26,11 @@
             <div class="row-content">
               <div class="label">
                 <span>
-                  {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD }}
+                  {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD') }}
                 </span>
                 <div v-touch class="change-btn" @click="handleChangePassword('master')">
                   <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
-                  <span>{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE }}</span>
+                  <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}</span>
                 </div>
               </div>
               <div class="value">
@@ -61,10 +61,10 @@
           <div class="info-row">
             <div class="row-content">
               <div class="label">
-                <span>{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD }}</span>
+                <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD') }}</span>
                 <div v-touch class="change-btn" @click="handleChangePassword('readonly')">
                   <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
-                  <span>{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE }}</span>
+                  <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}</span>
                 </div>
               </div>
               <div class="value">
@@ -94,10 +94,10 @@
           <!-- Server -->
           <div class="info-row">
             <div class="row-content">
-              <div class="label">{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER }}</div>
+              <div class="label">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER') }}</div>
               <div class="value">
                 <span class="copy-text">{{
-                  TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME
+                  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
                 }}</span>
                 <img
                   v-touch
@@ -112,19 +112,19 @@
           <!-- Platform -->
           <div class="platform">
             <img src="@/assets/images/icon_download@2x.png" class="mt5-icon" />
-            <span>{{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.PLATFORM }}</span>
+            <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PLATFORM') }}</span>
           </div>
 
           <!-- Download Buttons -->
           <div class="download-buttons">
             <div v-touch class="download-btn android" @click="handleDownload('android')">
-              <!-- {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.ANDROID }} -->
+              <!-- {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.ANDROID') }} -->
             </div>
             <div v-touch class="download-btn ios" @click="handleDownload('ios')">
-              <!-- {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.IOS }} -->
+              <!-- {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.IOS') }} -->
             </div>
             <div v-touch class="download-btn web" @click="handleDownload('web')">
-              <!-- {{ TEXTS.ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.WEB_TRADING }} -->
+              <!-- {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.WEB_TRADING') }} -->
             </div>
           </div>
         </div>
@@ -146,20 +146,21 @@ import { ref, watch, onMounted } from 'vue'
 import { showToast } from 'vant'
 import BaseDialog from './BaseDialog.vue'
 import ChangePasswordDialog from './ChangePasswordDialog.vue'
-import { TEXTS } from '@/constants/texts'
 import { getPasswordApi } from '@/server/api/get-password'
 import { useDownloadStore } from '@/stores/download'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { _formatText } from '@/utils'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {
     type: Boolean,
-    default: false
+    required: true
   },
   login: {
-    type: [String, Number],
-    required: false,
+    type: String,
     default: ''
   }
 })
@@ -196,7 +197,7 @@ const fetchPasswords = async () => {
     } catch (error) {
       console.error('Failed to fetch passwords:', error)
       showToast({
-        message: _formatText(TEXTS.ERRORS.FETCH_PASSWORDS_ERROR, {
+        message: _formatText(t('ERRORS.FETCH_PASSWORDS_ERROR'), {
           message: error.message || 'Unknown error'
         }),
         position: 'middle'
@@ -236,7 +237,7 @@ onMounted(async () => {
   } catch (error) {
     console.error('Failed to fetch download links:', error)
     showToast({
-      message: TEXTS.ERRORS.FETCH_DOWNLOAD_LINKS,
+      message: t('ERRORS.FETCH_DOWNLOAD_LINKS'),
       position: 'middle'
     })
   }
@@ -255,13 +256,13 @@ const handleDownload = async platform => {
     } catch (error) {
       console.error('Failed to open download link:', error)
       showToast({
-        message: TEXTS.ERRORS.OPEN_DOWNLOAD_LINK,
+        message: t('ERRORS.OPEN_DOWNLOAD_LINK'),
         position: 'middle'
       })
     }
   } else {
     showToast({
-      message: TEXTS.ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE,
+      message: t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'),
       position: 'middle'
     })
   }

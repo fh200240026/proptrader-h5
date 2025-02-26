@@ -11,9 +11,9 @@
         :columns="columns"
         @confirm="onConfirm"
         @cancel="onCancel"
-        :title="TEXTS.PICKERS.COUNTRY"
-        :confirm-button-text="TEXTS.BUTTONS.CONFIRM"
-        :cancel-button-text="TEXTS.BUTTONS.CANCEL"
+        :title="t('PICKERS.COUNTRY')"
+        :confirm-button-text="t('BUTTONS.CONFIRM')"
+        :cancel-button-text="t('BUTTONS.CANCEL')"
         show-toolbar
       />
     </van-popup>
@@ -21,7 +21,9 @@
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 defineProps({
   modelValue: {

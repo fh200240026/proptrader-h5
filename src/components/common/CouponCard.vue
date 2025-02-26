@@ -11,11 +11,11 @@
   >
     <div class="left-part">
       <div class="type">{{ displayText }}</div>
-      <div class="name">{{ TEXTS.MY_COUPONS.LABELS.COUPON }}</div>
+      <div class="name">{{ t('MY_COUPONS.LABELS.COUPON') }}</div>
     </div>
     <div class="right-part">
       <div class="account-size">
-        <div class="label">{{ TEXTS.MY_COUPONS.LABELS.ACCOUNT_SIZE }}</div>
+        <div class="label">{{ t('MY_COUPONS.LABELS.ACCOUNT_SIZE') }}</div>
         <div class="value" :class="{ 'multiple-values': isMultipleValues }">
           <template v-if="displayAccountSizes.length > 0">
             <span v-for="(size, index) in displayAccountSizes" :key="index">
@@ -26,7 +26,7 @@
         </div>
       </div>
       <div class="expire-time">
-        <div class="label">{{ TEXTS.MY_COUPONS.LABELS.EXPIRE_TIME }}</div>
+        <div class="label">{{ t('MY_COUPONS.LABELS.EXPIRE_TIME') }}</div>
         <div class="value">{{ coupon.expirationTime }}</div>
       </div>
     </div>
@@ -35,8 +35,10 @@
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   coupon: {

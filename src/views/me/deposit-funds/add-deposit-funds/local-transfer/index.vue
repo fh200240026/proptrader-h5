@@ -1,6 +1,6 @@
 <template>
   <div class="local-transfer">
-    <sub-page-layout :title="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE" :callback="handleBack">
+    <sub-page-layout :title="t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TITLE')" :callback="handleBack">
       <div
         class="local-transfer-content-container"
         v-pseudo-class:before="'gradient-bg-header'"
@@ -14,14 +14,14 @@
 
         <!-- 转账说明 -->
         <div class="transfer-notice" v-pseudo-class:before="'gradient-border-2'">
-          {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.NOTICE }}
+          {{ t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.NOTICE') }}
         </div>
 
         <!-- 表单区域 -->
         <div class="form-wrapper">
           <!-- 银行名称 -->
           <div class="input-wrapper">
-            <van-field readonly :label="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.BANK_NAME">
+            <van-field readonly :label="t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.BANK_NAME')">
               <template #input>
                 <div class="field-value">{{ localTransferInfo.bankName }}</div>
               </template>
@@ -33,7 +33,7 @@
 
           <!-- 账户名称 -->
           <div class="input-wrapper">
-            <van-field readonly :label="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACCOUNT_TITLE">
+            <van-field readonly :label="t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACCOUNT_TITLE')">
               <template #input>
                 <div class="field-value">{{ localTransferInfo.bankTitle }}</div>
               </template>
@@ -45,7 +45,7 @@
 
           <!-- 账号 -->
           <div class="input-wrapper">
-            <van-field readonly :label="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACCOUNT_NUMBER">
+            <van-field readonly :label="t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACCOUNT_NUMBER')">
               <template #input>
                 <div class="field-value">{{ localTransferInfo.accountNumber }}</div>
               </template>
@@ -60,7 +60,7 @@
             <div class="upload-item">
               <span class="required">*</span>
               <span class="upload-label">{{
-                TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TRANSFER_SCREENSHOT
+                t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TRANSFER_SCREENSHOT')
               }}</span>
               <div class="screenshots-container">
                 <template v-for="(screenshot, index) in formData.screenshots" :key="index">
@@ -85,10 +85,10 @@
                         class="upload-icon"
                       />
                       <span v-if="formData.screenshots.length">{{
-                        TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.UPLOAD_MORE
+                        t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.UPLOAD_MORE')
                       }}</span>
                       <span v-else>{{
-                        TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TRANSFER_SCREENSHOT
+                        t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.TRANSFER_SCREENSHOT')
                       }}</span>
                     </div>
                   </div>
@@ -102,7 +102,7 @@
           <div class="amount-wrapper">
             <div class="amount-label">
               <span class="required">*</span>
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT }}
+              {{ t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT') }}
               <img
                 class="icon-detail"
                 src="@/assets/images/icon_tips@2x.png"
@@ -112,7 +112,7 @@
             </div>
             <number-input
               v-model="formData.amount"
-              :placeholder="TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT_PLACEHOLDER"
+              :placeholder="t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT_PLACEHOLDER')"
               :error="!!amountError"
               :error-message="amountError"
               :is-active="numKeyboardActive"
@@ -149,11 +149,11 @@
           <!-- 当前汇率和实际金额 -->
           <div class="exchange-rate">
             <div class="exchange-rate-item">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.EXCHANGE_RATE }}:
+              {{ t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.EXCHANGE_RATE') }}:
               {{ localTransferInfo.exchangeRate }}
             </div>
             <div v-if="actualAmount && formData.amount" class="exchange-rate-item">
-              {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACTUAL_AMOUNT }}: {{ actualAmount }} USD
+              {{ t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ACTUAL_AMOUNT') }}: {{ actualAmount }} USD
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@
         :disabled="!canSubmit || submitLoading"
         @click="handleSubmit"
       >
-        {{ TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUBMIT }}
+        {{ t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUBMIT') }}
       </van-button>
     </sub-page-layout>
   </div>
@@ -178,18 +178,19 @@ import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { showToast, showConfirmDialog } from 'vant'
 import { storeToRefs } from 'pinia'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { _isNothing } from '@/utils'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
 import NumberInput from '@/components/common/NumberInput.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
-import { TEXTS } from '@/constants/texts'
 import { useLocalTransferStore } from '@/stores/local-transfer'
 import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import { uploadTransferPicApi } from '@/server/api/upload-transfer-pic'
 
 const localTransferStore = useLocalTransferStore()
 const { localTransferInfo, loading: localTransferLoading } = storeToRefs(localTransferStore)
+const { t } = useI18n()
 
 const submitLoading = ref(false)
 const screenshotError = ref('')
@@ -207,10 +208,10 @@ const DIALOG_CONFIG = {
 const dialogConfig = computed(() => DIALOG_CONFIG.amount)
 
 const dialogContent = computed(() => ({
-  title: TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT,
-  message: TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-    localTransferInfo.value?.minAmount
-  )
+  title: t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.AMOUNT'),
+  message: t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+    minAmount: localTransferInfo.value?.minAmount
+  })
 }))
 
 const showInfoDialog = async () => {
@@ -250,7 +251,7 @@ const canSubmit = computed(() => {
 // 处理截图上传
 const handleScreenshotUploaded = imageUrl => {
   if (formData.screenshots.length >= 3) {
-    showToast('最多只能上传3张截图')
+    showToast(t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MAX_SCREENSHOTS'))
     return
   }
   formData.screenshots.push(imageUrl)
@@ -267,17 +268,19 @@ const validateForm = () => {
   let isValid = true
 
   if (!formData.screenshots.length) {
-    screenshotError.value = TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.SCREENSHOT_REQUIRED
+    screenshotError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.SCREENSHOT_REQUIRED')
     isValid = false
   }
 
   if (_isNothing(formData.amount)) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.AMOUNT_REQUIRED
+    amountError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.AMOUNT_REQUIRED')
     isValid = false
   } else {
     const amount = parseFloat(formData.amount)
     if (amount < localTransferInfo.value?.minAmount) {
-      amountError.value = `最小转账金额为 ${localTransferInfo.value.minAmount}`
+      amountError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+        minAmount: localTransferInfo.value.minAmount
+      })
       isValid = false
     }
   }
@@ -297,11 +300,11 @@ const handleSubmit = async () => {
       transferScreenshot: formData.screenshots.join(','),
       ftmoChallengeOrderId: route.query.id
     })
-    showToast(TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUCCESS)
+    showToast(t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.SUCCESS'))
     // 提交成功后返回上级页面
     router.back()
   } catch (error) {
-    showToast(error.message || TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.SUBMIT_FAILED)
+    showToast(error.message || t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.SUBMIT_FAILED'))
   } finally {
     submitLoading.value = false
   }
@@ -321,7 +324,7 @@ const fetchLocalTransferInfo = async () => {
     }
   } catch (error) {
     console.error('Failed to fetch local transfer info:', error)
-    showToast(error.message || 'Failed to fetch bank information')
+    showToast(error.message || t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.FETCH_FAILED'))
   }
 }
 
@@ -362,9 +365,9 @@ const onInput = value => {
   // 检查最小金额
   const amount = parseFloat(formData.amount)
   if (amount < localTransferInfo.value?.minAmount) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-      localTransferInfo.value.minAmount
-    )
+    amountError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+      minAmount: localTransferInfo.value.minAmount
+    })
   } else {
     amountError.value = ''
   }
@@ -384,9 +387,9 @@ const onDelete = () => {
   // 删除后重新检查最小金额
   const amount = parseFloat(formData.amount)
   if (amount < localTransferInfo.value?.minAmount) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-      localTransferInfo.value.minAmount
-    )
+    amountError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+      minAmount: localTransferInfo.value.minAmount
+    })
   } else {
     amountError.value = ''
   }
@@ -395,9 +398,9 @@ const onDelete = () => {
 // 处理金额校验
 const handleAmountValidate = amount => {
   if (amount < localTransferInfo.value?.minAmount) {
-    amountError.value = TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT(
-      localTransferInfo.value.minAmount
-    )
+    amountError.value = t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
+      minAmount: localTransferInfo.value.minAmount
+    })
   } else {
     amountError.value = ''
   }
@@ -407,9 +410,9 @@ const handleAmountValidate = amount => {
 const handleBack = func => {
   // 二次确认
   showConfirmDialog({
-    message: TEXTS.ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.CONFIRM,
-    confirmButtonText: TEXTS.ORIGIN_IFRAME.CONFIRM_BTN,
-    cancelButtonText: TEXTS.ORIGIN_IFRAME.CANCEL
+    message: t('ADD_DEPOSIT_FUNDS.LOCAL_TRANSFER.CONFIRM'),
+    confirmButtonText: t('ORIGIN_IFRAME.CONFIRM_BTN'),
+    cancelButtonText: t('ORIGIN_IFRAME.CANCEL')
   })
     .then(() => {
       // on confirm
@@ -471,7 +474,7 @@ onUnmounted(() => {
       color: $text-white-0;
       font-size: 13px;
       line-height: 20px;
-      border-radius: 13px;
+      border-radius: 24px;
       text-align: left;
     }
 

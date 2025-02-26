@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { getBalanceApi } from '@/server/api/get-balance'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 
 export const useBalanceStore = defineStore('balance', () => {
   const balance = ref(null)
@@ -17,7 +17,7 @@ export const useBalanceStore = defineStore('balance', () => {
       return balance.value
     } catch (error) {
       console.error('Failed to get balance:', error)
-      showToast(TEXTS.ERRORS.BALANCE.GET_BALANCE_FAILED)
+      showToast(t('ERRORS.BALANCE.GET_BALANCE_FAILED'))
       throw error
     }
   }

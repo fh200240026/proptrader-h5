@@ -1,6 +1,6 @@
 <template>
   <div class="my-tickets">
-    <sub-page-layout :title="TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.TITLE">
+    <sub-page-layout :title="t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE')">
       <div class="my-tickets-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <div
           class="tickets-list"
@@ -15,7 +15,7 @@
           >
             <div class="ticket-header">
               <div class="request-number">
-                <span class="label">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.REQUEST_NUMBER }}:</span>
+                <span class="label">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.REQUEST_NUMBER') }}:</span>
                 <span class="value">{{ ticket.requestNo }}</span>
               </div>
               <div
@@ -27,15 +27,15 @@
             </div>
             <div class="ticket-content">
               <div class="description">
-                <div class="label">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.DESCRIPTION }}:</div>
+                <div class="label">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.DESCRIPTION') }}:</div>
                 <div class="value">{{ ticket.describe }}</div>
               </div>
               <div class="reply">
-                <div class="label">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.REPLY_CONTENT }}:</div>
+                <div class="label">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.REPLY_CONTENT') }}:</div>
                 <div class="value">{{ ticket.replyContent }}</div>
               </div>
               <div class="create-time">
-                <div class="label">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.CREATE_TIME }}:</div>
+                <div class="label">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.CREATE_TIME') }}:</div>
                 <div class="value">{{ ticket.createTime }}</div>
               </div>
             </div>
@@ -51,7 +51,7 @@
       </div>
       <div class="add-button">
         <van-button type="primary" block @click="handleAdd" :loading="addLoading">
-          {{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.ADD }}
+          {{ t('ME.PERSONAL_CENTER.MY_TICKETS.ADD') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -59,22 +59,22 @@
     <!-- 添加工单弹窗 -->
     <info-dialog
       v-model="showAddDialog"
-      :title="TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET"
+      :title="t('ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET')"
       :show-actions="true"
       :loading="addLoading"
       type="short"
       :height="280"
       @confirm="handleAddConfirm"
       @cancel="showAddDialog = false"
-      :confirm-text="TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET_CONFIRM"
+      :confirm-text="t('ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET_CONFIRM')"
     >
       <div class="add-ticket-form">
         <div class="form-item">
-          <div class="label">{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.DESCRIPTION }}</div>
+          <div class="label">{{ t('ME.PERSONAL_CENTER.MY_TICKETS.DESCRIPTION') }}</div>
           <van-field
             v-model="ticketForm.description"
             type="textarea"
-            :placeholder="TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET_DESCRIPTION"
+            :placeholder="t('ME.PERSONAL_CENTER.MY_TICKETS.ADD_TICKET_DESCRIPTION')"
             rows="3"
             class="description-input"
           />
@@ -93,7 +93,7 @@ import { ROUTES } from '@/constants/routes'
 import { storeToRefs } from 'pinia'
 import { useMyTicketsStore } from '@/stores/my-tickets'
 import { TICKET_STATE, TICKET_STATE_TEXT } from '@/constants/enums'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import { showToast } from 'vant'
 
@@ -104,6 +104,7 @@ const currentPage = ref(1)
 const pageSize = ref(5)
 const loadingMore = ref(false)
 const addLoading = ref(false)
+const { t } = useI18n()
 
 // 本地维护列表数据和分页信息
 const ticketsList = ref([])
@@ -166,7 +167,7 @@ const handleAdd = () => {
 // 处理添加确认
 const handleAddConfirm = async () => {
   if (!ticketForm.value.description) {
-    showToast(TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.MESSAGES.REQUIRED.DESCRIPTION)
+    showToast(t('ME.PERSONAL_CENTER.MY_TICKETS.MESSAGES.REQUIRED.DESCRIPTION'))
     return
   }
 
@@ -175,7 +176,7 @@ const handleAddConfirm = async () => {
     await myTicketsStore.addTicket({
       description: ticketForm.value.description
     })
-    showToast(TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.MESSAGES.SUCCESS.CREATED)
+    showToast(t('ME.PERSONAL_CENTER.MY_TICKETS.MESSAGES.SUCCESS.CREATED'))
     showAddDialog.value = false
     ticketForm.value.description = ''
     // 重新获取列表

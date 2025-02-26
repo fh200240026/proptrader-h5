@@ -1,5 +1,5 @@
 <template>
-  <sub-page-layout :title="TEXTS.PRIVACY_POLICY.TITLE" :show-back="Boolean(route.query.showBack)">
+  <sub-page-layout :title="t('PRIVACY_POLICY.TITLE')" :show-back="Boolean(route.query.showBack)">
     <div class="privacy-policy-content" v-html="renderedContent"></div>
   </sub-page-layout>
 </template>
@@ -9,10 +9,11 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MarkdownIt from 'markdown-it'
 import { showToast } from 'vant'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
 
 const route = useRoute()
+const { t } = useI18n()
 
 const md = new MarkdownIt({
   html: true,
@@ -28,7 +29,7 @@ const loadMarkdownContent = async () => {
   try {
     const response = await fetch('/files/privacy-policy.md')
     if (!response.ok) {
-      throw new Error(TEXTS.PRIVACY_POLICY.CONTENT.LOADING_ERROR)
+      throw new Error(t('PRIVACY_POLICY.CONTENT.LOADING_ERROR'))
     }
     const content = await response.text()
     renderedContent.value = md.render(content)

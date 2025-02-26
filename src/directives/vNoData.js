@@ -1,4 +1,4 @@
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 
 export const vNoData = {
   mounted(el, binding) {
@@ -11,7 +11,7 @@ export const vNoData = {
     // 获取配置：如果binding.value是布尔值，则直接作为show使用
     const config =
       typeof binding.value === 'boolean' ? { show: binding.value } : binding.value || {}
-    const { show = true, text = TEXTS.COMMON.NO_DATA, image } = config
+    const { show = true, text = t('COMMON.NO_DATA'), image } = config
 
     // 如果有图片
     if (image) {
@@ -62,7 +62,7 @@ export const vNoData = {
 function createNoDataElement(el, binding) {
   // 获取配置：如果binding.value是布尔值，则直接作为show使用
   const config = typeof binding.value === 'boolean' ? { show: binding.value } : binding.value || {}
-  const { show = true, text = TEXTS.COMMON.NO_DATA, image } = config
+  const { show = true, text = t('COMMON.NO_DATA'), image } = config
 
   // 如果有图片，创建图片元素和容器
   if (image) {

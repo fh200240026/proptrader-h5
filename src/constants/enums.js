@@ -1,4 +1,4 @@
-import { ENUMS } from './texts'
+import { i18n } from '@/plugins/i18n'
 
 export const VERIFICATION_CODE_TYPES = {
   REGISTER: 0,
@@ -11,14 +11,6 @@ export const ACCOUNT_TASK_STATE = {
   CANCELED: 2,
   UNCHALLENGED: 3
 }
-
-export const ACCOUNT_TASK_STATE_TEXT = {
-  [ACCOUNT_TASK_STATE.ONGOING]: ENUMS.ACCOUNT_TASK_STATE.ONGOING,
-  [ACCOUNT_TASK_STATE.FAILED]: ENUMS.ACCOUNT_TASK_STATE.FAILED,
-  [ACCOUNT_TASK_STATE.CANCELED]: ENUMS.ACCOUNT_TASK_STATE.CANCELED,
-  [ACCOUNT_TASK_STATE.UNCHALLENGED]: ENUMS.ACCOUNT_TASK_STATE.UNCHALLENGED
-}
-
 // 支付状态枚举
 export const PAY_STATE = {
   /** fail */
@@ -71,14 +63,18 @@ export const CARD_TYPE = {
   PASSPORT: 1
 }
 
-export const CARD_TYPE_TEXT = {
-  [CARD_TYPE.ID_CARD]: ENUMS.CARD_TYPE.ID_CARD,
-  [CARD_TYPE.PASSPORT]: ENUMS.CARD_TYPE.PASSPORT
+// 懒加载方式获取文本
+export const getCardTypeText = type => {
+  const getText = () => ({
+    [CARD_TYPE.ID_CARD]: i18n.global.t('ENUMS.CARD_TYPE.ID_CARD'),
+    [CARD_TYPE.PASSPORT]: i18n.global.t('ENUMS.CARD_TYPE.PASSPORT')
+  })
+  return getText()[type]
 }
 
-export const CARD_TYPE_OPTIONS = [
-  { text: CARD_TYPE_TEXT[CARD_TYPE.ID_CARD], value: CARD_TYPE.ID_CARD },
-  { text: CARD_TYPE_TEXT[CARD_TYPE.PASSPORT], value: CARD_TYPE.PASSPORT }
+export const getCardTypeOptions = () => [
+  { text: getCardTypeText(CARD_TYPE.ID_CARD), value: CARD_TYPE.ID_CARD },
+  { text: getCardTypeText(CARD_TYPE.PASSPORT), value: CARD_TYPE.PASSPORT }
 ]
 
 export const GENDER = {
@@ -86,14 +82,18 @@ export const GENDER = {
   FEMALE: 1
 }
 
-export const GENDER_TEXT = {
-  [GENDER.MALE]: ENUMS.GENDER.MALE,
-  [GENDER.FEMALE]: ENUMS.GENDER.FEMALE
+// 懒加载方式获取文本
+export const getGenderText = gender => {
+  const getText = () => ({
+    [GENDER.MALE]: i18n.global.t('ENUMS.GENDER.MALE'),
+    [GENDER.FEMALE]: i18n.global.t('ENUMS.GENDER.FEMALE')
+  })
+  return getText()[gender]
 }
 
-export const GENDER_OPTIONS = [
-  { text: GENDER_TEXT[GENDER.MALE], value: GENDER.MALE },
-  { text: GENDER_TEXT[GENDER.FEMALE], value: GENDER.FEMALE }
+export const getGenderOptions = () => [
+  { text: getGenderText(GENDER.MALE), value: GENDER.MALE },
+  { text: getGenderText(GENDER.FEMALE), value: GENDER.FEMALE }
 ]
 
 /**
@@ -115,11 +115,16 @@ export const INFO_COMPLETE_PROGRESS = {
  * 信息完成进度文本
  * @enum {string}
  */
-export const INFO_COMPLETE_PROGRESS_TEXT = {
-  [INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO]: ENUMS.INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO,
-  [INFO_COMPLETE_PROGRESS.PENDING_KYC]: ENUMS.INFO_COMPLETE_PROGRESS.PENDING_KYC,
-  [INFO_COMPLETE_PROGRESS.REVIEWING]: ENUMS.INFO_COMPLETE_PROGRESS.REVIEWING,
-  [INFO_COMPLETE_PROGRESS.COMPLETED]: ENUMS.INFO_COMPLETE_PROGRESS.COMPLETED
+export const getInfoCompleteProgressText = progress => {
+  const getText = () => ({
+    [INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO]: i18n.global.t(
+      'ENUMS.INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO'
+    ),
+    [INFO_COMPLETE_PROGRESS.PENDING_KYC]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.PENDING_KYC'),
+    [INFO_COMPLETE_PROGRESS.REVIEWING]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.REVIEWING'),
+    [INFO_COMPLETE_PROGRESS.COMPLETED]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.COMPLETED')
+  })
+  return getText()[progress]
 }
 
 // 银行卡状态枚举
@@ -134,10 +139,16 @@ export const ACCOUNT_TYPE = {
   BANK_CARD: 1 // 银行卡
 }
 
-export const ACCOUNT_TYPE_TEXT = {
-  [ACCOUNT_TYPE.DIGITAL_CURRENCY]: ENUMS.ACCOUNT_TYPE.DIGITAL_CURRENCY,
-  [ACCOUNT_TYPE.BANK_CARD]: ENUMS.ACCOUNT_TYPE.BANK_CARD
+// 懒加载方式获取文本
+export const getAccountTypeText = type => {
+  const getText = () => ({
+    [ACCOUNT_TYPE.DIGITAL_CURRENCY]: i18n.global.t('ENUMS.ACCOUNT_TYPE.DIGITAL_CURRENCY'),
+    [ACCOUNT_TYPE.BANK_CARD]: i18n.global.t('ENUMS.ACCOUNT_TYPE.BANK_CARD')
+  })
+  return getText()[type]
 }
+
+export const ACCOUNT_TYPE_OPTIONS = [{ text: 'USDT-TRC20', value: ACCOUNT_TYPE.DIGITAL_CURRENCY }]
 
 // 工单状态枚举
 export const TICKET_STATE = {
@@ -166,9 +177,12 @@ export const WITHDRAW_TYPE = {
  * 提现类型文本映射
  * @enum {string}
  */
-export const WITHDRAW_TYPE_TEXT = {
-  [WITHDRAW_TYPE.REWARD]: ENUMS.WITHDRAW_TYPE.REWARD,
-  [WITHDRAW_TYPE.COMMISSION]: ENUMS.WITHDRAW_TYPE.COMMISSION
+export const getWithdrawTypeText = type => {
+  const getText = () => ({
+    [WITHDRAW_TYPE.REWARD]: i18n.global.t('ENUMS.WITHDRAW_TYPE.REWARD'),
+    [WITHDRAW_TYPE.COMMISSION]: i18n.global.t('ENUMS.WITHDRAW_TYPE.COMMISSION')
+  })
+  return getText()[type]
 }
 
 // 优惠券状态枚举
@@ -517,4 +531,30 @@ export const POPUP_CODE = {
   FREE_TRAIL: 'freeTrail',
   /** 买一赠一弹窗 */
   BUY_ONE_GET_ONE: 'buyOneGetOne'
+}
+
+/**
+ * IB项目佣金卡片类型枚举
+ * @enum {string}
+ */
+export const IB_PROGRAME_COMMISSION_CARD_TYPE = {
+  BRONZE: 'BRONZE',
+  SILVER: 'SILVER',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM'
+}
+
+/**
+ * 获取所有IB项目佣金卡片数据
+ * @returns {Object} 包含所有卡片类型的完整本地化数据对象
+ */
+export const getAllIbProgrameCommissionCards = () => {
+  // 确保返回一个标准的JavaScript对象，明确指定每个属性
+  const cardsData = i18n.global.t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_CARDS')
+  return {
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.BRONZE]: { ...cardsData.BRONZE },
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.SILVER]: { ...cardsData.SILVER },
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.GOLD]: { ...cardsData.GOLD },
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.PLATINUM]: { ...cardsData.PLATINUM }
+  }
 }

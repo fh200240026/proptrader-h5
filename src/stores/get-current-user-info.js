@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { getCurrentUserInfoApi } from '@/server/api/get-current-user-info'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import defaultAvatar from '@images/avatar.png'
 
 export const useCurrentUserInfoStore = defineStore(
@@ -20,7 +20,7 @@ export const useCurrentUserInfoStore = defineStore(
         return userInfo.value
       } catch (error) {
         console.error('Failed to get user info:', error)
-        showToast(TEXTS.ERRORS.USER.GET_INFO_FAILED)
+        showToast(t('ERRORS.USER.GET_INFO_FAILED'))
         throw error
       }
     }
@@ -35,7 +35,7 @@ export const useCurrentUserInfoStore = defineStore(
         }
       } catch (error) {
         console.error('Failed to update user info:', error)
-        showToast(TEXTS.ERRORS.USER.UPDATE_INFO_FAILED)
+        showToast(t('ERRORS.USER.UPDATE_INFO_FAILED'))
         throw error
       }
     }
@@ -47,7 +47,7 @@ export const useCurrentUserInfoStore = defineStore(
         userInfo.value = {}
       } catch (error) {
         console.error('Failed to logout:', error)
-        showToast(TEXTS.ERRORS.USER.LOGOUT_FAILED)
+        showToast(t('ERRORS.USER.LOGOUT_FAILED'))
         throw error
       }
     }

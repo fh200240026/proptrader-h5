@@ -1,56 +1,32 @@
 <template>
   <div class="challenge-rules">
-    <sub-page-layout :title="TEXTS.CHALLENGE_RULES.TITLE">
+    <sub-page-layout :title="t('CHALLENGE_RULES.TITLE')">
       <div class="content-container" v-pseudo-class:before="'gradient-bg-header'">
         <div class="header">
-          <h2>{{ TEXTS.CHALLENGE_RULES.HEADER.TITLE }}</h2>
-          <p>{{ TEXTS.CHALLENGE_RULES.HEADER.DESCRIPTION }}</p>
+          <h2>{{ t('CHALLENGE_RULES.HEADER.TITLE') }}</h2>
+          <p>{{ t('CHALLENGE_RULES.HEADER.DESCRIPTION') }}</p>
         </div>
 
         <div class="step-card">
           <div class="step-header">
             <div class="white-bg">
-              <div class="number">{{ TEXTS.CHALLENGE_RULES.STEP_1.NUMBER }}</div>
-              <div class="title">{{ TEXTS.CHALLENGE_RULES.STEP_1.TITLE }}</div>
+              <div class="number">{{ t('CHALLENGE_RULES.STEP_1.NUMBER') }}</div>
+              <div class="title">{{ t('CHALLENGE_RULES.STEP_1.TITLE') }}</div>
             </div>
           </div>
-          <p class="step-desc">{{ TEXTS.CHALLENGE_RULES.STEP_1.DESCRIPTION }}</p>
+          <p class="step-desc">{{ t('CHALLENGE_RULES.STEP_1.DESCRIPTION') }}</p>
           <div class="step-rules">
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_1.RULES.PROFIT }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_1.RULES.PROFIT') }}</span>
             </div>
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_1.RULES.LOSS }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_1.RULES.LOSS') }}</span>
             </div>
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_1.RULES.TIME }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-header">
-            <div class="white-bg">
-              <div class="number">{{ TEXTS.CHALLENGE_RULES.STEP_2.NUMBER }}</div>
-              <div class="title">{{ TEXTS.CHALLENGE_RULES.STEP_2.TITLE }}</div>
-            </div>
-          </div>
-          <p class="step-desc">{{ TEXTS.CHALLENGE_RULES.STEP_2.DESCRIPTION }}</p>
-          <div class="step-rules">
-            <div class="rule-item">
-              <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_2.RULES.PROFIT }}</span>
-            </div>
-            <div class="rule-item">
-              <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_2.RULES.LOSS }}</span>
-            </div>
-            <div class="rule-item">
-              <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_2.RULES.TIME }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_1.RULES.TIME') }}</span>
             </div>
           </div>
         </div>
@@ -58,23 +34,47 @@
         <div class="step-card">
           <div class="step-header">
             <div class="white-bg">
-              <div class="number">{{ TEXTS.CHALLENGE_RULES.STEP_3.NUMBER }}</div>
-              <div class="title">{{ TEXTS.CHALLENGE_RULES.STEP_3.TITLE }}</div>
+              <div class="number">{{ t('CHALLENGE_RULES.STEP_2.NUMBER') }}</div>
+              <div class="title">{{ t('CHALLENGE_RULES.STEP_2.TITLE') }}</div>
             </div>
           </div>
-          <p class="step-desc">{{ TEXTS.CHALLENGE_RULES.STEP_3.DESCRIPTION }}</p>
+          <p class="step-desc">{{ t('CHALLENGE_RULES.STEP_2.DESCRIPTION') }}</p>
           <div class="step-rules">
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_3.RULES.PROFIT }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_2.RULES.PROFIT') }}</span>
             </div>
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_3.RULES.LOSS }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_2.RULES.LOSS') }}</span>
             </div>
             <div class="rule-item">
               <i class="check-icon"></i>
-              <span>{{ TEXTS.CHALLENGE_RULES.STEP_3.RULES.REFUND }}</span>
+              <span>{{ t('CHALLENGE_RULES.STEP_2.RULES.TIME') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="white-bg">
+              <div class="number">{{ t('CHALLENGE_RULES.STEP_3.NUMBER') }}</div>
+              <div class="title">{{ t('CHALLENGE_RULES.STEP_3.TITLE') }}</div>
+            </div>
+          </div>
+          <p class="step-desc">{{ t('CHALLENGE_RULES.STEP_3.DESCRIPTION') }}</p>
+          <div class="step-rules">
+            <div class="rule-item">
+              <i class="check-icon"></i>
+              <span>{{ t('CHALLENGE_RULES.STEP_3.RULES.PROFIT') }}</span>
+            </div>
+            <div class="rule-item">
+              <i class="check-icon"></i>
+              <span>{{ t('CHALLENGE_RULES.STEP_3.RULES.LOSS') }}</span>
+            </div>
+            <div class="rule-item">
+              <i class="check-icon"></i>
+              <span>{{ t('CHALLENGE_RULES.STEP_3.RULES.REFUND') }}</span>
             </div>
           </div>
         </div>
@@ -84,8 +84,10 @@
 </template>
 
 <script setup name="ChallengeRules">
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
+
+const { t } = useI18n()
 </script>
 
 <style lang="scss" scoped>

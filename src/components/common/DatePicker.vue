@@ -12,8 +12,8 @@
         :min-date="minDate"
         :max-date="maxDate"
         :title="title"
-        :confirm-button-text="TEXTS.BUTTONS.CONFIRM"
-        :cancel-button-text="TEXTS.BUTTONS.CANCEL"
+        :confirm-button-text="t('BUTTONS.CONFIRM')"
+        :cancel-button-text="t('BUTTONS.CANCEL')"
         @confirm="onConfirm"
         @cancel="onCancel"
       />
@@ -23,7 +23,9 @@
 
 <script setup>
 import { ref } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {

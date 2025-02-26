@@ -12,7 +12,7 @@
         v-model="formData.phone"
         class="phone-field"
         clearable
-        :placeholder="TEXTS.PLACEHOLDERS.PHONE"
+        :placeholder="t('PLACEHOLDERS.PHONE')"
         left-icon="phone-o"
         :error="!!phoneError"
         :error-message="phoneError"
@@ -29,7 +29,7 @@
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
-        :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
+        :placeholder="t('PLACEHOLDERS.PASSWORD')"
         class="password-field"
         clearable
         :error="!!passwordError"
@@ -54,7 +54,7 @@
     <SinglePicker
       v-model="showAreaPicker"
       :columns="areaColumns"
-      :title="TEXTS.TITLES.AREA_CODE"
+      :title="t('TITLES.AREA_CODE')"
       @confirm="onAreaConfirm"
     />
   </div>
@@ -65,9 +65,11 @@ import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
 import SinglePicker from '@/components/common/SinglePicker.vue'
 import { MESSAGES } from '@constants/messages'
-import { TEXTS } from '@constants/texts'
 import { VALIDATION, REGEX } from '@constants/validation'
 import { useCountryListStore } from '@/stores/country-list'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 // 图标资源
 const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href

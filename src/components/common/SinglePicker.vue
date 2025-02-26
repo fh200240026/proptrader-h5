@@ -10,8 +10,8 @@
       <van-picker
         :columns="formattedColumns"
         :title="title"
-        :confirm-button-text="TEXTS.BUTTONS.CONFIRM"
-        :cancel-button-text="TEXTS.BUTTONS.CANCEL"
+        :confirm-button-text="t('BUTTONS.CONFIRM')"
+        :cancel-button-text="t('BUTTONS.CANCEL')"
         show-toolbar
         @confirm="onConfirm"
         @cancel="onCancel"
@@ -22,7 +22,9 @@
 
 <script setup>
 import { computed } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {

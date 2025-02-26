@@ -1,11 +1,11 @@
 <template>
   <div class="coupon-list" v-pseudo-class:before="'gradient-bg-header'">
-    <h3 class="title">{{ TEXTS.COUPONS.TITLE }}</h3>
+    <h3 class="title">{{ t('COUPONS.TITLE') }}</h3>
 
     <div class="coupon-container">
       <!-- 推荐优惠券 -->
       <div class="referral-coupon">
-        <div class="coupon-title">{{ TEXTS.COUPONS.REFERRAL.TITLE }}</div>
+        <div class="coupon-title">{{ t('COUPONS.REFERRAL.TITLE') }}</div>
         <div
           class="coupon-content"
           :class="{ 'has-coupon': firstReferralCoupon }"
@@ -17,16 +17,16 @@
           <template v-else-if="firstReferralCoupon">
             <div class="left">${{ firstReferralCoupon.accountSize }}</div>
             <div class="right">
-              <div class="free">{{ TEXTS.COUPONS.REFERRAL.FREE }}</div>
-              <div class="desc">{{ TEXTS.COUPONS.REFERRAL.ACCOUNT_SIZE }}</div>
+              <div class="free">{{ t('COUPONS.REFERRAL.FREE') }}</div>
+              <div class="desc">{{ t('COUPONS.REFERRAL.ACCOUNT_SIZE') }}</div>
             </div>
           </template>
           <div v-else class="empty-text">
-            {{ TEXTS.COUPONS.REFERRAL.EMPTY_TEXT }}
+            {{ t('COUPONS.REFERRAL.EMPTY_TEXT') }}
           </div>
         </div>
         <div class="copy-link" :class="{ disabled: copyLinkLoading }" @click="handleCopyLink">
-          {{ TEXTS.COUPONS.REFERRAL.COPY_LINK }}
+          {{ t('COUPONS.REFERRAL.COPY_LINK') }}
           <img src="@/assets/images/icon_jiantoutiaozhuan@2x.png" alt="copy" />
         </div>
       </div>
@@ -55,10 +55,12 @@
 <script setup>
 import { ref, computed, onDeactivated, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { COUPON_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
+
+const { t } = useI18n()
 
 const props = defineProps({
   loading: {
@@ -113,9 +115,9 @@ const handleCopyLink = async () => {
   try {
     copyLinkLoading.value = true
     await navigator.clipboard.writeText(props.coupons.invitationLink || '')
-    showToast(TEXTS.COMMON.COPY_SUCCESS)
+    showToast(t('COMMON.COPY_SUCCESS'))
   } catch (error) {
-    showToast(TEXTS.ERRORS.COPY.LINK_FAILED)
+    showToast(t('ERRORS.COPY.LINK_FAILED'))
   } finally {
     copyLinkLoading.value = false
   }
@@ -125,15 +127,15 @@ const handleCopyLink = async () => {
 const otherCoupons = computed(() => [
   {
     type: 'loyalty',
-    title: TEXTS.COUPONS.LOYALTY.TITLE,
+    title: t('COUPONS.LOYALTY.TITLE'),
     count: props.coupons.loyaltyNum || 0,
-    toBeUsedText: TEXTS.COUPONS.LOYALTY.TO_BE_USED
+    toBeUsedText: t('COUPONS.LOYALTY.TO_BE_USED')
   },
   {
     type: 'vip',
-    title: TEXTS.COUPONS.VIP.TITLE,
+    title: t('COUPONS.VIP.TITLE'),
     count: props.coupons.vipNum || 0,
-    toBeUsedText: TEXTS.COUPONS.VIP.TO_BE_USED
+    toBeUsedText: t('COUPONS.VIP.TO_BE_USED')
   }
 ])
 

@@ -7,7 +7,7 @@
     </router-view>
 
     <sub-page-layout
-      :title="TEXTS.ME.PERSONAL_CENTER.TITLE"
+      :title="t('ME.PERSONAL_CENTER.TITLE')"
       v-if="$route.name === ROUTES.PERSONAL_CENTER"
     >
       <div class="personal-center-content-container">
@@ -16,13 +16,13 @@
           <van-cell
             center
             class="info-cell"
-            :title="TEXTS.ME.PERSONAL_CENTER.INFORMATION"
+            :title="t('ME.PERSONAL_CENTER.INFORMATION')"
             is-link
             @click="handleInformation"
           >
             <template #right-icon>
               <van-button size="small" class="check-btn" :loading="informationLoading">
-                {{ TEXTS.ME.BUTTONS.CHECK }}
+                {{ t('ME.BUTTONS.CHECK') }}
               </van-button>
             </template>
           </van-cell>
@@ -33,13 +33,13 @@
           <van-cell
             center
             class="security-cell"
-            :title="TEXTS.ME.PERSONAL_CENTER.SECURITY"
+            :title="t('ME.PERSONAL_CENTER.SECURITY')"
             is-link
             @click="handleSecurity"
           >
             <template #right-icon>
               <van-button size="small" class="edit-btn">
-                {{ TEXTS.ME.BUTTONS.EDIT }}
+                {{ t('ME.BUTTONS.EDIT') }}
               </van-button>
             </template>
           </van-cell>
@@ -50,13 +50,13 @@
           <van-cell
             center
             class="bank-cell"
-            :title="TEXTS.ME.PERSONAL_CENTER.BANK"
+            :title="t('ME.PERSONAL_CENTER.BANK')"
             is-link
             @click="handleBank"
           >
             <template #right-icon>
               <van-button size="small" class="check-btn" :loading="bankLoading">
-                {{ TEXTS.ME.BUTTONS.CHECK }}
+                {{ t('ME.BUTTONS.CHECK') }}
               </van-button>
             </template>
           </van-cell>
@@ -67,13 +67,13 @@
           <van-cell
             center
             class="contact-cell"
-            :title="TEXTS.ME.PERSONAL_CENTER.CONTACT"
+            :title="t('ME.PERSONAL_CENTER.CONTACT')"
             is-link
             @click="handleContact"
           >
             <template #right-icon>
               <van-button size="small" class="check-btn" :loading="contactLoading">
-                {{ TEXTS.ME.BUTTONS.CHECK }}
+                {{ t('ME.BUTTONS.CHECK') }}
               </van-button>
             </template>
           </van-cell>
@@ -86,11 +86,12 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 
 const router = useRouter()
+const { t } = useI18n()
 const informationLoading = ref(false)
 const bankLoading = ref(false)
 const contactLoading = ref(false)
@@ -172,7 +173,7 @@ const handleContact = async () => {
           }
 
           .van-button {
-            width: 56px;
+            min-width: 56px;
             height: 24px;
             margin-left: 8px;
             padding: 0 17px;

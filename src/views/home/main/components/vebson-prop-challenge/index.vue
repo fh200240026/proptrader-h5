@@ -1,12 +1,12 @@
 <template>
   <div class="vebson-prop-challenge-container">
     <div class="header">
-      <h2>{{ TEXTS.ACCOUNT.TITLE }}</h2>
-      <div class="subtitle">{{ TEXTS.ACCOUNT.TRADING_CONDITIONS }}</div>
+      <h2>{{ t('ACCOUNT.TITLE') }}</h2>
+      <div class="subtitle">{{ t('ACCOUNT.TRADING_CONDITIONS') }}</div>
     </div>
     <div class="vebson-prop-challenge" v-pseudo-class:before="'gradient-bg-header'">
       <div class="account-header">
-        <h2>{{ TEXTS.ACCOUNT.ACCOUNT_BALANCE }}</h2>
+        <h2>{{ t('ACCOUNT.ACCOUNT_BALANCE') }}</h2>
       </div>
       <balance-options
         :options="accountPriceStore.accountPriceData.options"
@@ -22,11 +22,12 @@
 
 <script setup>
 import { ref, computed, onMounted, onActivated, nextTick } from 'vue'
-import { TEXTS } from '@constants/texts'
+import { useI18n } from 'vue-i18n'
 import { useAccountPriceStore } from '@/stores/account-price'
 import BalanceOptions from './BalanceOptions.vue'
 import TradingConditions from './TradingConditions.vue'
 
+const { t } = useI18n()
 const accountPriceStore = useAccountPriceStore()
 console.log('accountPriceStore: ', accountPriceStore)
 const selectedBalance = ref('')

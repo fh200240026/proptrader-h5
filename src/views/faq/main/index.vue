@@ -3,7 +3,7 @@
     <page-header-bar />
     <!-- 头部标题 -->
     <div class="faq-header">
-      <h1>{{ TEXTS.FAQ.TITLE }}</h1>
+      <h1>{{ t('FAQ.TITLE') }}</h1>
       <div class="header-line" />
     </div>
 
@@ -14,7 +14,7 @@
         <div class="search-input">
           <van-field
             v-model="searchQuery"
-            :placeholder="TEXTS.FAQ.SEARCH_PLACEHOLDER"
+            :placeholder="t('FAQ.SEARCH_PLACEHOLDER')"
             class="custom-field"
             clearable
             @clear="handleSearch"
@@ -75,7 +75,7 @@
 
     <!-- 添加固定的跳转按钮 -->
     <div class="fixed-message-btn" v-touch @click="handleMessageClick">
-      <span>{{ TEXTS.ME.PERSONAL_CENTER.MY_TICKETS.TITLE }}</span>
+      <span>{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
     </div>
   </div>
 </template>
@@ -83,12 +83,15 @@
 <script setup name="FAQMain">
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import { ref, computed, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useFaqListStore } from '@/stores/faq-list'
-import { TEXTS } from '@/constants/texts'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+
+const { t } = useI18n()
+
 defineOptions({
   name: 'FAQMain'
 })

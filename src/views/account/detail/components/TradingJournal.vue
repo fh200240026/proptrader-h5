@@ -2,7 +2,7 @@
   <div class="trading-journal" v-pseudo-class:before="'gradient-bg-header'">
     <div class="journal-header">
       <h3 class="title">
-        {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TITLE }}
+        {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TITLE') }}
       </h3>
       <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" />
     </div>
@@ -13,7 +13,7 @@
         <div class="input-wrapper">
           <van-field
             v-model="searchText"
-            :placeholder="TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.SEARCH.PLACEHOLDER"
+            :placeholder="t('ACCOUNT_DETAIL.TRADING_JOURNAL.SEARCH.PLACEHOLDER')"
             clearable
             class="search-field"
           />
@@ -25,7 +25,7 @@
       <div class="sort-select">
         <van-field
           v-model="currentSortLabel"
-          :placeholder="TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.SORT.PLACEHOLDER"
+          :placeholder="t('ACCOUNT_DETAIL.TRADING_JOURNAL.SORT.PLACEHOLDER')"
           readonly
           class="sort-field"
           @click="showSortPicker = true"
@@ -49,7 +49,7 @@
         <div class="trade-header">
           <div class="trade-info">
             <span class="ticket">
-              <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.TICKET }}:</span>
+              <span class="label">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.TICKET') }}:</span>
               <span class="value">{{ trade.ticket }}</span>
             </span>
             <span class="trade-type" :class="getTradeTypeClass(trade.type)">
@@ -58,7 +58,7 @@
           </div>
         </div>
         <div class="trade-time">
-          <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.OPEN }}:</span>
+          <span class="label">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.OPEN') }}:</span>
           <span class="value">{{ trade.openTime }}</span>
         </div>
 
@@ -67,16 +67,16 @@
           <!-- 表头 -->
           <div class="table-header">
             <div class="col volume">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.VOLUME }}
+              {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.VOLUME') }}
             </div>
             <div class="col symbol">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SYMBOL }}
+              {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SYMBOL') }}
             </div>
             <div class="col open-price">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.OPEN_PRICE }}
+              {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.OPEN_PRICE') }}
             </div>
-            <div class="col tp">{{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.TP }}</div>
-            <div class="col sl">{{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SL }}</div>
+            <div class="col tp">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.TP') }}</div>
+            <div class="col sl">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SL') }}</div>
           </div>
           <div class="detail-row">
             <div class="detail-item volume">
@@ -98,32 +98,36 @@
         </div>
 
         <!-- 交易结果信息 -->
-        <div class="trade-result">
+        <div class="trade-result" v-if="trade.closed">
           <div class="close-time">
-            <span class="label">{{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.CLOSE }}:</span>
+            <span class="label">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.CLOSE') }}:</span>
             <span class="value">{{ trade.closeTime }}</span>
           </div>
-          <!-- 表头 -->
-          <div class="table-header">
-            <div class="col close-price">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.CLOSE_PRICE }}
+
+          <div class="trade-details">
+            <div class="table-header">
+              <div class="col close-price">
+                {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.CLOSE_PRICE') }}
+              </div>
+              <div class="col profit">
+                {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.PROFIT') }}
+              </div>
+              <div class="col duration">
+                {{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.DURATION') }}
+              </div>
             </div>
-            <div class="col profit">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.PROFIT }}
-            </div>
-            <div class="col duration">
-              {{ TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.DURATION }}
-            </div>
-          </div>
-          <div class="result-row">
-            <div class="result-item close-price">
-              <span class="value">{{ Number(trade.closePrice).toFixed(5) }}</span>
-            </div>
-            <div class="result-item profit">
-              <span :class="['value']">${{ Number(trade.profit).toFixed(2) }}</span>
-            </div>
-            <div class="result-item duration">
-              <span class="value">{{ trade.duration }}S</span>
+            <div class="result-row">
+              <div class="result-item close-price">
+                <span class="value">{{ Number(trade.closePrice).toFixed(5) }}</span>
+              </div>
+              <div class="result-item profit">
+                <span class="value" :class="{ negative: Number(trade.profit) < 0 }"
+                  >{{ trade.profit > 0 ? '+' : '' }}${{ Number(trade.profit).toFixed(2) }}</span
+                >
+              </div>
+              <div class="result-item duration">
+                <span class="value">{{ formatDuration(trade.duration) }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -133,7 +137,7 @@
     <!-- 排序选择器 -->
     <bottom-action-sheet
       v-model="showSortPicker"
-      :title="TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.SORT.TITLE"
+      :title="t('ACCOUNT_DETAIL.TRADING_JOURNAL.SORT.TITLE')"
       :options="TRADING_JOURNAL_SORT_OPTIONS"
       :selected-value="sortBy"
       @select="handleSortConfirm"
@@ -151,10 +155,12 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { TRADING_JOURNAL_SORT_OPTIONS } from '@/constants/enums'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
+
+const { t } = useI18n()
 
 const props = defineProps({
   trades: {
@@ -179,7 +185,7 @@ const showSortPicker = ref(false)
 // 计算当前选中的排序选项的显示文本
 const currentSortLabel = computed(() => {
   const option = TRADING_JOURNAL_SORT_OPTIONS.find(opt => opt.value === sortBy.value)
-  return option ? option.label : TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.SORT.PLACEHOLDER
+  return option ? option.label : TRADING_JOURNAL_SORT_OPTIONS[0].label
 })
 
 // 处理排序确认
@@ -190,7 +196,7 @@ const handleSortConfirm = option => {
 
 // 定义弹窗配置
 const DIALOG_CONFIG = {
-  [TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TITLE]: {
+  [TRADING_JOURNAL_SORT_OPTIONS[0].label]: {
     type: 'short',
     height: 150
   },
@@ -212,8 +218,8 @@ const dialogConfig = computed(() => {
 const handleInfoClick = () => {
   dialogVisible.value = true
   currentDialogInfo.value = {
-    title: TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.TITLE,
-    message: TEXTS.ACCOUNT_DETAIL.TRADING_JOURNAL.INFO_MESSAGE
+    title: t('ACCOUNT_DETAIL.TRADING_JOURNAL.TITLE'),
+    message: t('ACCOUNT_DETAIL.TRADING_JOURNAL.INFO_MESSAGE')
   }
 }
 
@@ -229,6 +235,23 @@ const getTradeTypeClass = type => {
 
 // 计算属性：是否有交易记录
 const hasTrades = computed(() => props.trades && props.trades.length > 0)
+
+// 格式化持续时间显示
+const formatDuration = duration => {
+  if (!duration) return ''
+  const parts = duration.split(':')
+  if (parts.length !== 3) return duration
+
+  const hours = parseInt(parts[0], 10)
+  const days = Math.floor(hours / 24)
+  const remainingHours = hours % 24
+
+  if (days > 0) {
+    return `${days}d ${remainingHours}h`
+  } else {
+    return `${remainingHours}h ${parts[1]}m`
+  }
+}
 </script>
 
 <style lang="scss" scoped>

@@ -3,7 +3,7 @@
     <div class="input-wrapper">
       <van-field
         v-model="formData.country"
-        :placeholder="TEXTS.PLACEHOLDERS.COUNTRY"
+        :placeholder="t('PLACEHOLDERS.COUNTRY')"
         readonly
         @click="showCountryPicker = true"
       >
@@ -17,7 +17,7 @@
       <van-field
         v-if="registerType === 0"
         v-model="formData.email"
-        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        :placeholder="t('PLACEHOLDERS.EMAIL')"
         clearable
         :disabled="isVerifying"
         @blur="handleContactInfoBlur"
@@ -25,7 +25,7 @@
       <van-field
         v-else
         v-model="formData.phone"
-        :placeholder="registerType === 1 ? TEXTS.PLACEHOLDERS.PHONE : TEXTS.PLACEHOLDERS.WHATSAPP"
+        :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
         clearable
         :disabled="isVerifying"
         @blur="handleContactInfoBlur"
@@ -35,7 +35,7 @@
     <div class="send-code-wrapper input-wrapper password-input-wrapper">
       <van-field
         v-model="formData.verificationCode"
-        :placeholder="TEXTS.PLACEHOLDERS.VERIFICATION_CODE"
+        :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
         class="code-input"
         clearable
         :disabled="!accountFinished || isVerifying"
@@ -49,7 +49,7 @@
         :disabled="!accountFinished || cooldown > 0 || sendCodeLoading"
         @click="handleSendCode"
       >
-        {{ cooldown > 0 ? `${cooldown}s` : TEXTS.BUTTONS.SEND_CODE }}
+        {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
       </van-button>
     </div>
 
@@ -57,7 +57,7 @@
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
-        :placeholder="TEXTS.PLACEHOLDERS.PASSWORD"
+        :placeholder="t('PLACEHOLDERS.PASSWORD')"
         class="password-field"
         clearable
         @blur="handlePasswordBlur"
@@ -77,7 +77,7 @@
       <van-field
         v-if="[1, 2].includes(registerType)"
         v-model="formData.email"
-        :placeholder="TEXTS.PLACEHOLDERS.EMAIL"
+        :placeholder="t('PLACEHOLDERS.EMAIL')"
         clearable
         :disabled="isVerifying"
         @blur="handleAccountInfoBlur"
@@ -85,13 +85,13 @@
       <van-field
         v-else
         v-model="formData.phone"
-        :placeholder="TEXTS.PLACEHOLDERS.PHONE"
+        :placeholder="t('PLACEHOLDERS.PHONE')"
         clearable
         @blur="handleAccountInfoBlur"
       />
     </div>
     <div class="input-wrapper password-input-wrapper">
-      <van-field v-model="formData.referrer" :placeholder="TEXTS.PLACEHOLDERS.REFERRER" clearable />
+      <van-field v-model="formData.referrer" :placeholder="t('PLACEHOLDERS.REFERRER')" clearable />
     </div>
 
     <div class="consent-section">
@@ -101,9 +101,9 @@
         :icon="checked => (checked ? 'success' : '')"
       >
         <span class="consent-text">
-          {{ TEXTS.CONSENT.TEXT }}
+          {{ t('CONSENT.TEXT') }}
           <span class="privacy-link" @click="handlePrivacyPolicyClick">{{
-            TEXTS.LINKS.PRIVACY_POLICY
+            t('LINKS.PRIVACY_POLICY')
           }}</span>
         </span>
       </van-checkbox>
@@ -117,7 +117,7 @@
 import { ref, reactive, watch, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
-import { TEXTS } from '@constants/texts'
+import { t } from '@/plugins/i18n'
 // import { verifyCode } from '@mock/custom'
 import { useCountryListStore } from '@/stores/country-list'
 import { sendVerificationCodeApiV2 } from '@api/send-verification-code'
@@ -332,7 +332,7 @@ const handleSendCode = async () => {
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.VERIFICATION.SEND_FAILED)
+    showToast(error.message || t('ERRORS.VERIFICATION.SEND_FAILED'))
     if (error.code === '1007') {
       // 前往登录
       emit('switch-tab')
@@ -416,7 +416,7 @@ const handleLogin = async () => {
       })
     )
   } catch (error) {
-    showToast(error.message || TEXTS.ERRORS.REGISTER.FAILED)
+    showToast(error.message || t('ERRORS.REGISTER.FAILED'))
   }
 }
 

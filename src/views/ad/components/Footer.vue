@@ -77,13 +77,15 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { TEXTS } from '@/constants/texts'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+
+const { t } = useI18n()
 
 const downloadLink = ref('')
 const isInstalling = ref(false)
@@ -115,7 +117,7 @@ const fetchDownloadLink = async () => {
     downloadLink.value = data
   } catch (error) {
     console.error('Failed to fetch download link:', error)
-    showToast(TEXTS.AD.ERRORS.FETCH_FAILED)
+    showToast(t('AD.ERRORS.FETCH_FAILED'))
   }
 }
 
@@ -147,13 +149,13 @@ const handleInstall = async () => {
           asyncWindowOpen(downloadLink.value, false)
         } else {
           console.error('Download link not available')
-          showToast(TEXTS.AD.ERRORS.LINK_NOT_AVAILABLE)
+          showToast(t('AD.ERRORS.LINK_NOT_AVAILABLE'))
         }
       }
     }
   } catch (error) {
     console.error('Failed to handle download:', error)
-    showToast(TEXTS.AD.ERRORS.HANDLE_FAILED)
+    showToast(t('AD.ERRORS.HANDLE_FAILED'))
   } finally {
     setTimeout(() => {
       isInstalling.value = false

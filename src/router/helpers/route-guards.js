@@ -1,7 +1,7 @@
 import Cookies from 'js-cookie'
 import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import { showRouteLoading, hideRouteLoading } from '@/composables/useRouteLoadingState'
 import { OFFLINE_WHITELIST } from './network-listener'
 
@@ -11,20 +11,20 @@ export function handleOfflineNavigation(to, from, next) {
 
   // 如果目标路由在离线白名单中，允许访问
   if (OFFLINE_WHITELIST.includes(to.name)) {
-    showToast(TEXTS.NETWORK.MESSAGE.OFFLINE_LIMITED)
+    showToast(t('NETWORK.MESSAGE.OFFLINE_LIMITED'))
     next()
     return true
   }
 
   // 如果不在白名单中，且当前页面也不在白名单中，跳转到首页
   if (!OFFLINE_WHITELIST.includes(from.name)) {
-    showToast(TEXTS.NETWORK.MESSAGE.REDIRECT_HOME)
+    showToast(t('NETWORK.MESSAGE.REDIRECT_HOME'))
     next({ name: ROUTES.HOME })
     return true
   }
 
   // 如果当前页面在白名单中，则留在当前页面
-  showToast(TEXTS.NETWORK.MESSAGE.OPERATION_FAILED)
+  showToast(t('NETWORK.MESSAGE.OPERATION_FAILED'))
   next(false)
   return true
 }
@@ -62,7 +62,7 @@ export function handleRouteError(error) {
 
   // 处理组件加载失败
   if (error.message.includes('Failed to fetch dynamically imported module')) {
-    showToast(TEXTS.NETWORK.MESSAGE.CHUNK_LOAD_FAILED)
+    showToast(t('NETWORK.MESSAGE.CHUNK_LOAD_FAILED'))
   }
 }
 

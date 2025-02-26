@@ -1,20 +1,20 @@
 <template>
   <div class="security-management">
-    <sub-page-layout :title="TEXTS.ME.SECURITY_MANAGEMENT.TITLE">
+    <sub-page-layout :title="t('ME.SECURITY_MANAGEMENT.TITLE')">
       <div class="security-management-content-container">
         <div class="form-wrapper">
           <!-- 旧密码 -->
           <div class="input-wrapper">
             <van-field
               v-model="formData.oldPassword"
-              :placeholder="TEXTS.ME.SECURITY_MANAGEMENT.OLD_PASSWORD"
+              :placeholder="t('ME.SECURITY_MANAGEMENT.OLD_PASSWORD')"
               :error="!!oldPasswordError"
               :error-message="oldPasswordError"
               @focus="oldPasswordError = ''"
             >
               <template #label>
                 <span class="required">*</span>
-                {{ TEXTS.ME.SECURITY_MANAGEMENT.OLD_PASSWORD }}
+                {{ t('ME.SECURITY_MANAGEMENT.OLD_PASSWORD') }}
               </template>
             </van-field>
           </div>
@@ -23,14 +23,14 @@
           <div class="input-wrapper">
             <van-field
               v-model="formData.newPassword"
-              :placeholder="TEXTS.ME.SECURITY_MANAGEMENT.NEW_PASSWORD"
+              :placeholder="t('ME.SECURITY_MANAGEMENT.NEW_PASSWORD')"
               :error="!!newPasswordError"
               :error-message="newPasswordError"
               @focus="newPasswordError = ''"
             >
               <template #label>
                 <span class="required">*</span>
-                {{ TEXTS.ME.SECURITY_MANAGEMENT.NEW_PASSWORD }}
+                {{ t('ME.SECURITY_MANAGEMENT.NEW_PASSWORD') }}
               </template>
             </van-field>
           </div>
@@ -39,14 +39,14 @@
           <div class="input-wrapper">
             <van-field
               v-model="formData.confirmPassword"
-              :placeholder="TEXTS.ME.SECURITY_MANAGEMENT.CONFIRM_PASSWORD"
+              :placeholder="t('ME.SECURITY_MANAGEMENT.CONFIRM_PASSWORD')"
               :error="!!confirmPasswordError"
               :error-message="confirmPasswordError"
               @focus="confirmPasswordError = ''"
             >
               <template #label>
                 <span class="required">*</span>
-                {{ TEXTS.ME.SECURITY_MANAGEMENT.CONFIRM_PASSWORD }}
+                {{ t('ME.SECURITY_MANAGEMENT.CONFIRM_PASSWORD') }}
               </template>
             </van-field>
           </div>
@@ -60,7 +60,7 @@
         :disabled="!canSubmit || saveLoading"
         @click="handleSave"
       >
-        {{ TEXTS.ME.SECURITY_MANAGEMENT.SAVE }}
+        {{ t('ME.SECURITY_MANAGEMENT.SAVE') }}
       </van-button>
     </sub-page-layout>
   </div>
@@ -71,7 +71,7 @@ import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { VALIDATION } from '@/constants/validation'
 import { updatePasswordApi } from '@/server/api/update-password'
 
@@ -80,6 +80,7 @@ const saveLoading = ref(false)
 const oldPasswordError = ref('')
 const newPasswordError = ref('')
 const confirmPasswordError = ref('')
+const { t } = useI18n()
 
 const formData = reactive({
   oldPassword: '',
@@ -96,23 +97,23 @@ const validateForm = () => {
   let isValid = true
 
   if (!formData.oldPassword) {
-    oldPasswordError.value = TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD
+    oldPasswordError.value = t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD')
     isValid = false
   }
 
   if (!formData.newPassword) {
-    newPasswordError.value = TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD
+    newPasswordError.value = t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD')
     isValid = false
   } else if (formData.newPassword.length < VALIDATION.PASSWORD.MIN_LENGTH) {
-    newPasswordError.value = TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.INVALID.PASSWORD
+    newPasswordError.value = t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.INVALID.PASSWORD')
     isValid = false
   }
 
   if (!formData.confirmPassword) {
-    confirmPasswordError.value = TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD
+    confirmPasswordError.value = t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.REQUIRED.PASSWORD')
     isValid = false
   } else if (formData.confirmPassword !== formData.newPassword) {
-    confirmPasswordError.value = TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.PASSWORD_MISMATCH
+    confirmPasswordError.value = t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.PASSWORD_MISMATCH')
     isValid = false
   }
 
@@ -140,11 +141,11 @@ const handleSave = async () => {
       oldPassword: formData.oldPassword,
       newPassword: formData.newPassword
     })
-    showToast(TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.SUCCESS.PASSWORD_CHANGED)
+    showToast(t('ME.SECURITY_MANAGEMENT.MESSAGES.SUCCESS.PASSWORD_CHANGED'))
     resetForm()
     router.back()
   } catch (error) {
-    showToast(error.message || TEXTS.ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.PASSWORD_CHANGE_FAILED)
+    showToast(error.message || t('ME.SECURITY_MANAGEMENT.MESSAGES.ERROR.PASSWORD_CHANGE_FAILED'))
   } finally {
     saveLoading.value = false
   }

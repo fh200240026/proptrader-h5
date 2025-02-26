@@ -1,5 +1,5 @@
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 import { ROUTES } from '@/constants/routes'
 
 // 定义离线状态下不可访问的路由黑名单
@@ -17,7 +17,7 @@ export function setupNetworkListener(router) {
 
   networkListener = async () => {
     if (navigator.onLine) {
-      showToast(TEXTS.NETWORK.MESSAGE.ONLINE)
+      showToast(t('NETWORK.MESSAGE.ONLINE'))
       // 网络恢复时，可以执行一些数据刷新操作
       if (router.currentRoute.value) {
         const { matched } = router.currentRoute.value
@@ -27,7 +27,7 @@ export function setupNetworkListener(router) {
         }
       }
     } else {
-      showToast(TEXTS.NETWORK.MESSAGE.OFFLINE)
+      showToast(t('NETWORK.MESSAGE.OFFLINE'))
     }
   }
 

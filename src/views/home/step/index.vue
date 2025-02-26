@@ -1,12 +1,12 @@
 <template>
   <div class="step-container">
-    <sub-page-layout :title="TEXTS.HOME.ACCOUNTSIZE.STEP">
+    <sub-page-layout :title="t('HOME.ACCOUNTSIZE.STEP')">
       <div class="top-title">
         <div class="title">
-          {{ TEXTS.STEP.TITLE }}
+          {{ t('STEP.TITLE') }}
         </div>
         <div class="sub-title">
-          {{ TEXTS.STEP.DESC }}
+          {{ t('STEP.DESC') }}
         </div>
       </div>
       <van-swipe
@@ -23,7 +23,7 @@
             :style="{ borderColor: item.color }"
           >
             <div class="head-container" :style="`background: url(${item.bg}) no-repeat;`">
-              <div class="mb-4">{{ TEXTS.STEP.STEP }}{{ item.key }}</div>
+              <div class="mb-4">{{ t('STEP.STEP') }}{{ item.key }}</div>
               <div>{{ item.title }}</div>
             </div>
             <div class="content" :class="item.contentBg">
@@ -39,14 +39,14 @@
         </van-swipe-item>
         <template #indicator="{ active, total }"> </template>
       </van-swipe>
-      <div class="btn" @click="handleGo(ROUTES.ADD_CHALLENGE)">{{ TEXTS.STEP.CHALLENGE }}</div>
+      <div class="btn" @click="handleGo(ROUTES.ADD_CHALLENGE)">{{ t('STEP.CHALLENGE') }}</div>
     </sub-page-layout>
     <div class="bottom-container"></div>
   </div>
 </template>
 
 <script setup>
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
@@ -54,6 +54,7 @@ import home_step_bg1 from '@/assets/images/home_step_bg1.png'
 import home_step_bg2 from '@/assets/images/home_step_bg2.png'
 import home_step_bg3 from '@/assets/images/home_step_bg3.png'
 
+const { t } = useI18n()
 const router = useRouter()
 const handleGo = name => {
   router.push({ name })
@@ -69,44 +70,43 @@ const onChange = index => (currentIndex.value = index)
 const list = [
   {
     key: 1,
-    title: TEXTS.STEP.CHALLENGE_PHASE,
+    title: t('STEP.CHALLENGE_PHASE'),
     color: '#00A4C3',
     bg: home_step_bg1,
     contentBg: 'blue',
-    desc: TEXTS.STEP.CHALLENGE_PHASE_DESC,
+    desc: t('STEP.CHALLENGE_PHASE_DESC'),
     list: [
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_01,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_02,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_03,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_04
+      t('GUIDE.STEP02.CARD_STEP_LI_01'),
+      t('GUIDE.STEP02.CARD_STEP_LI_02'),
+      t('GUIDE.STEP02.CARD_STEP_LI_03'),
+      t('GUIDE.STEP02.CARD_STEP_LI_04')
     ]
   },
   {
     key: 2,
-    title: TEXTS.STEP.EVALUATION_PHASE,
+    title: t('STEP.EVALUATION_PHASE'),
     color: '#00AC68',
     bg: home_step_bg2,
     contentBg: 'green',
-    desc: TEXTS.STEP.EVALUATION_PHASE_DESC,
+    desc: t('STEP.EVALUATION_PHASE_DESC'),
     list: [
-      TEXTS.GUIDE.STEP02.CARD_STEP_02_LI_01,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_02,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_03,
-      TEXTS.GUIDE.STEP02.CARD_STEP_LI_04
+      t('GUIDE.STEP02.CARD_STEP_02_LI_01'),
+      t('GUIDE.STEP02.CARD_STEP_LI_02'),
+      t('GUIDE.STEP02.CARD_STEP_LI_03'),
+      t('GUIDE.STEP02.CARD_STEP_LI_04')
     ]
   },
   {
     key: 3,
-    title: TEXTS.STEP.BECOME_PROP_TRADER,
+    title: t('STEP.VEBSON_PROP_TRADER'),
     color: '#F15B44',
     bg: home_step_bg3,
     contentBg: 'red',
-    desc: TEXTS.STEP.BECOME_PROP_TRADER_DESC,
+    desc: t('STEP.VEBSON_PROP_TRADER_DESC'),
     list: [
-      TEXTS.GUIDE.STEP03.CARD_LI_01,
-      TEXTS.GUIDE.STEP03.CARD_LI_02,
-      TEXTS.GUIDE.STEP03.CARD_LI_03,
-      TEXTS.GUIDE.STEP03.CARD_LI_04
+      t('GUIDE.STEP03.CARD_STEP_LI_01'),
+      t('GUIDE.STEP03.CARD_STEP_LI_02'),
+      t('GUIDE.STEP03.CARD_STEP_LI_03')
     ]
   }
 ]

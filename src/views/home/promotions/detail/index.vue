@@ -1,6 +1,6 @@
 <template>
   <div class="promotion-detail">
-    <sub-page-layout :title="TEXTS.PROMOTIONS.PROMOTION.DETAIL_TITLE">
+    <sub-page-layout :title="t('PROMOTIONS.PROMOTION.DETAIL_TITLE')">
       <div class="promotion-detail-content-container" v-pseudo-class="'gradient-bg-header'">
         <!-- 活动卡片 -->
         <div class="promotion-card" v-pseudo-class="'gradient-border-1_1'">
@@ -8,7 +8,7 @@
           <div class="card-header">
             <div class="title">{{ promotion?.promotionName }}</div>
             <div class="time">
-              {{ TEXTS.PROMOTIONS.PROMOTION.TIME_LABEL }}
+              {{ t('PROMOTIONS.PROMOTION.TIME_LABEL') }}
               {{ _formatDateStr(promotion?.startTimeStr) }}-{{
                 _formatDateStr(promotion?.endTimeStr)
               }}
@@ -27,7 +27,7 @@
           :disabled="participateLoading"
           @click="handleParticipate"
         >
-          {{ TEXTS.PROMOTIONS.DETAIL.PARTICIPATE_BTN }}
+          {{ t('PROMOTIONS.DETAIL.PARTICIPATE_BTN') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -37,13 +37,14 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
-import { TEXTS } from '@/constants/texts'
 import { ROUTES } from '@/constants/routes'
 import { _formatDateStr } from '@/utils'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const eventListStore = useEventListStore()

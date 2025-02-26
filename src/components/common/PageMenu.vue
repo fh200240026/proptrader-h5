@@ -33,7 +33,7 @@
 <script setup>
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import defaultAvatar from '@images/avatar.png'
-import { TEXTS } from '@constants/texts'
+import { useI18n } from 'vue-i18n'
 import iconHome from '@assets/images/icon_home.png'
 import iconAccount from '@assets/images/icon_account.png'
 import iconPersonal from '@assets/images/icon_person.png'
@@ -46,11 +46,12 @@ import iconLogout from '@assets/images/icon_logout.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
-import { watch } from 'vue'
+import { watch, ref, computed } from 'vue'
 import { showToast } from 'vant'
 
 const router = useRouter()
 const route = useRoute()
+const { t } = useI18n()
 
 const menuShow = ref(false)
 
@@ -64,49 +65,49 @@ const avatar = computed(() => {
 const menuList = [
   {
     icon: iconHome,
-    text: TEXTS.MENU.HOME,
+    text: t('MENU.HOME'),
     href: ROUTES.HOME
   },
   {
     icon: iconBills,
-    text: TEXTS.MENU.BILLING,
+    text: t('MENU.BILLING'),
     href: ROUTES.MY_BILLING
   },
   // {
   //   icon: iconAccount,
-  //   text: TEXTS.MENU.ACCOUNT,
+  //   text: t('MENU.ACCOUNT'),
   //   href: ROUTES.ACCOUNT_MAIN,
   //   bigIcon: true
   // },
   {
     icon: iconPersonal,
-    text: TEXTS.MENU.PERSONAL,
+    text: t('MENU.PERSONAL'),
     href: ROUTES.ME_MAIN,
     bigIcon: true
   },
   {
     icon: iconAcademy,
-    text: TEXTS.MENU.ACADEMY,
+    text: t('MENU.ACADEMY'),
     key: 'academy'
   },
   {
     icon: iconLeaderboard,
-    text: TEXTS.MENU.LEADERBOARD,
+    text: t('MENU.LEADERBOARD'),
     href: ROUTES.LEADERBOARD
   },
   {
     icon: iconFaq,
-    text: TEXTS.MENU.FAQ,
+    text: t('MENU.FAQ'),
     href: ROUTES.FAQ_MAIN
   },
   // {
   //   icon: iconPromotions,
-  //   text: TEXTS.MENU.PROMOTIONS,
+  //   text: t('MENU.PROMOTIONS'),
   //   href: ROUTES.PROMOTIONS
   // },
   {
     icon: iconLogout,
-    text: TEXTS.MENU.LOGOUT,
+    text: t('MENU.LOGOUT'),
     key: 'logout'
   }
 ]
@@ -118,7 +119,7 @@ const handleMenuClick = item => {
     showLogout.value = true
   } else if (item.key === 'academy') {
     showToast({
-      message: TEXTS.HOME.ACCOUNTSIZE.TOAST,
+      message: t('HOME.ACCOUNTSIZE.TOAST'),
       position: 'middle'
     })
   } else {

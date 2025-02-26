@@ -1,12 +1,12 @@
 <template>
   <div class="ib-programe">
-    <sub-page-layout :title="TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.TITLE">
+    <sub-page-layout :title="t('ME.PERSONAL_CENTER.IB_PROGRAME.TITLE')">
       <!-- 标题卡片 -->
       <div class="title-card">
         <div class="text-group">
-          <h2 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_TITLE }}</h2>
-          <p class="subtitle">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_SUBTITLE }}</p>
-          <p class="content">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_CONTENT }}</p>
+          <h2 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_TITLE') }}</h2>
+          <p class="subtitle">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_SUBTITLE') }}</p>
+          <p class="content">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_CONTENT') }}</p>
         </div>
       </div>
 
@@ -14,23 +14,23 @@
         <!-- 加入联盟计划 -->
         <div class="join-section">
           <div class="text-group">
-            <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_TITLE }}</h3>
-            <p class="subtitle">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_SUBTITLE }}</p>
+            <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_TITLE') }}</h3>
+            <p class="subtitle">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_SUBTITLE') }}</p>
           </div>
-          <p class="description">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_DESCRIPTION }}</p>
+          <p class="description">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.JOIN_DESCRIPTION') }}</p>
         </div>
 
         <!-- 11月活动 -->
         <!-- <div class="november-section">
           <div class="text-group">
-            <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.NOVEMBER_TITLE }}</h3>
+            <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.NOVEMBER_TITLE') }}</h3>
             <p class="description">
-              {{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.NOVEMBER_DESCRIPTION }}
+              {{ t('ME.PERSONAL_CENTER.IB_PROGRAME.NOVEMBER_DESCRIPTION') }}
             </p>
           </div>
           <div class="commission-levels">
             <p
-              v-for="(level, key) in TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_LEVELS"
+              v-for="(level, key) in t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_LEVELS')"
               :key="key"
             >
               {{ level }}
@@ -40,11 +40,11 @@
 
         <!-- 业绩竞赛 -->
         <div class="competition-section">
-          <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_TITLE }}</h3>
-          <!-- <p class="subtitle">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_SUBTITLE }}</p>
+          <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_TITLE') }}</h3>
+          <!-- <p class="subtitle">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_SUBTITLE') }}</p>
           <div class="rewards">
             <div
-              v-for="(reward, key) in TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_REWARDS"
+              v-for="(reward, key) in t('ME.PERSONAL_CENTER.IB_PROGRAME.COMPETITION_REWARDS')"
               :key="key"
               class="reward-item"
             >
@@ -56,7 +56,7 @@
           <!-- 佣金卡片列表 -->
           <div class="commission-cards">
             <div
-              v-for="(card, level) in TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_CARDS"
+              v-for="(card, level) in getAllIbProgrameCommissionCards()"
               :key="level"
               class="card"
               :class="level.toLowerCase()"
@@ -80,26 +80,26 @@
 
         <!-- 推荐奖励 -->
         <div class="reward-section">
-          <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REWARD_TITLE }}</h3>
-          <p class="description">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REWARD_DESCRIPTION }}</p>
+          <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.REWARD_TITLE') }}</h3>
+          <p class="description">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.REWARD_DESCRIPTION') }}</p>
         </div>
 
         <!-- 合作等级 -->
         <div class="levels-section">
-          <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.LEVELS_TITLE }}</h3>
-          <p class="description">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.LEVELS_DESCRIPTION }}</p>
+          <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.LEVELS_TITLE') }}</h3>
+          <p class="description">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.LEVELS_DESCRIPTION') }}</p>
         </div>
 
         <!-- 开始注册 -->
         <div class="get-started-section">
-          <h3 class="title">{{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.GET_STARTED_TITLE }}</h3>
+          <h3 class="title">{{ t('ME.PERSONAL_CENTER.IB_PROGRAME.GET_STARTED_TITLE') }}</h3>
           <p class="description">
-            {{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.GET_STARTED_DESCRIPTION }}
+            {{ t('ME.PERSONAL_CENTER.IB_PROGRAME.GET_STARTED_DESCRIPTION') }}
           </p>
         </div>
 
         <van-button type="primary" class="register-btn" @click="handleRegister">
-          {{ TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_BUTTON }}
+          {{ t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_BUTTON') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -107,12 +107,12 @@
     <!-- 注册弹窗 -->
     <info-dialog
       v-model="showRegisterDialog"
-      :title="TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.TITLE"
+      :title="t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.TITLE')"
       type="short"
       :height="280"
       :show-actions="true"
-      :confirm-text="TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.BUTTONS.CONFIRM"
-      :cancel-text="TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.BUTTONS.CANCEL"
+      :confirm-text="t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.BUTTONS.CONFIRM')"
+      :cancel-text="t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.BUTTONS.CANCEL')"
       @confirm="handleConfirmRegister"
       @cancel="handleCancelRegister"
     >
@@ -123,14 +123,14 @@
               <div class="label-group">
                 <span class="required">*</span>
                 <label>{{
-                  TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.FIRST_NAME.LABEL
+                  t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.FIRST_NAME.LABEL')
                 }}</label>
               </div>
               <input
                 type="text"
                 v-model="formData.firstName"
                 :placeholder="
-                  TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.FIRST_NAME.PLACEHOLDER
+                  t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.FIRST_NAME.PLACEHOLDER')
                 "
               />
             </div>
@@ -140,14 +140,14 @@
               <div class="label-group">
                 <span class="required">*</span>
                 <label>{{
-                  TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.LAST_NAME.LABEL
+                  t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.LAST_NAME.LABEL')
                 }}</label>
               </div>
               <input
                 type="text"
                 v-model="formData.lastName"
                 :placeholder="
-                  TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.LAST_NAME.PLACEHOLDER
+                  t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.LAST_NAME.PLACEHOLDER')
                 "
               />
             </div>
@@ -160,12 +160,18 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { showToast } from 'vant'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
-import { TEXTS } from '@/constants/texts'
-import { showToast } from 'vant'
+import { IB_PROGRAME_COMMISSION_CARD_TYPE } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 import { applyIbApi } from '@/server/api/apply-ib'
+import { getAllIbProgrameCommissionCards } from '@/constants/enums'
 
+const router = useRouter()
+const { t } = useI18n()
 const showRegisterDialog = ref(false)
 const formData = ref({
   firstName: '',
@@ -180,7 +186,7 @@ const handleConfirmRegister = async () => {
   try {
     // 表单验证
     if (!formData.value.firstName || !formData.value.lastName) {
-      showToast(TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.REQUIRED_FIELDS)
+      showToast(t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.REQUIRED_FIELDS'))
       return
     }
 
@@ -190,11 +196,11 @@ const handleConfirmRegister = async () => {
       lastName: formData.value.lastName
     })
 
-    showToast(TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.SUBMIT_SUCCESS)
+    showToast(t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.SUBMIT_SUCCESS'))
     showRegisterDialog.value = false
   } catch (error) {
     showToast(
-      error.message || TEXTS.ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.SUBMIT_FAILED
+      error.message || t('ME.PERSONAL_CENTER.IB_PROGRAME.REGISTER_DIALOG.MESSAGES.SUBMIT_FAILED')
     )
   }
 }
@@ -214,12 +220,22 @@ const getRewardIcon = key => {
 
 const getLevelIcon = level => {
   const icons = {
-    BRONZE: new URL('@images/icon_bronze@2x.png', import.meta.url).href,
-    SILVER: new URL('@images/icon_silver@2x.png', import.meta.url).href,
-    GOLD: new URL('@images/icon_gold@2x.png', import.meta.url).href,
-    PLATINUM: new URL('@images/icon_platnum@2x.png', import.meta.url).href
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.BRONZE]: new URL(
+      '@images/icon_bronze@2x.png',
+      import.meta.url
+    ).href,
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.SILVER]: new URL(
+      '@images/icon_silver@2x.png',
+      import.meta.url
+    ).href,
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.GOLD]: new URL('@images/icon_gold@2x.png', import.meta.url)
+      .href,
+    [IB_PROGRAME_COMMISSION_CARD_TYPE.PLATINUM]: new URL(
+      '@images/icon_platnum@2x.png',
+      import.meta.url
+    ).href
   }
-  return icons[level]
+  return icons[level] || ''
 }
 </script>
 

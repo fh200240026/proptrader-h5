@@ -1,6 +1,7 @@
 import { createVersionPolling } from 'version-polling'
 import { showConfirmDialog, showToast } from 'vant'
 import { onMounted, ref, onUnmounted } from 'vue'
+import { t } from '@/plugins/i18n'
 
 let versionPolling = null
 
@@ -15,7 +16,7 @@ export function useVersionPolling() {
     spinner.className = 'loading-spinner'
     const text = document.createElement('div')
     text.className = 'loading-text'
-    text.textContent = 'Updating...'
+    text.textContent = t('MESSAGES.LOADING.UPDATING')
     loadingContainer.appendChild(spinner)
     loadingContainer.appendChild(text)
     mask.appendChild(loadingContainer)
@@ -76,7 +77,7 @@ export function useVersionPolling() {
       if (existingMask) {
         existingMask.remove()
       }
-      showToast('Update successful!')
+      showToast(t('MESSAGES.SUCCESS.UPDATE_SUCCESSFUL'))
       localStorage.removeItem('version_update_success')
     }
   }
@@ -103,16 +104,16 @@ export function useVersionPolling() {
           console.log('self:onUpdate@@@@ ', self)
           console.log('Update detected')
           showConfirmDialog({
-            title: 'Update Available',
-            message: 'A new version is available. Would you like to update now?',
-            confirmButtonText: 'Update Now',
-            cancelButtonText: 'Later',
+            title: t('MESSAGES.UPDATE.TITLE'),
+            message: t('MESSAGES.UPDATE.MESSAGE'),
+            confirmButtonText: t('MESSAGES.UPDATE.UPDATE_NOW'),
+            cancelButtonText: t('MESSAGES.UPDATE.LATER'),
             closeOnPopstate: false,
             closeOnClickOverlay: false
           })
             .then(() => {
               console.log('User clicked Update Now')
-              createLoadingMask()
+              createLoadingMask() // 使用原始方法创建遮罩
               localStorage.setItem('version_update_success', 'true')
               if ('caches' in window) {
                 caches.keys().then(keys => {
@@ -125,7 +126,7 @@ export function useVersionPolling() {
               console.log('versionPolling:catch ', versionPolling)
               console.log('User clicked Later')
               showToast({
-                message: 'You can restart the app to update at any time',
+                message: t('MESSAGES.UPDATE.LATER_HINT'),
                 duration: 3000
               })
               console.log('Calling onCancel')
@@ -139,7 +140,7 @@ export function useVersionPolling() {
                   versionPolling.options.onUpdate(self)
                   console.log('self:setTimeout ', self)
                 },
-                3 * 60 * 1000
+                10 * 60 * 1000
               )
             })
           console.log('versionPolling ', versionPolling)

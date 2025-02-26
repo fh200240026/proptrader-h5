@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { getInfoApi } from '@/server/api/get-info'
 import { showToast } from 'vant'
-import { TEXTS } from '@/constants/texts'
+import { t } from '@/plugins/i18n'
 
 export const useInfoStore = defineStore('info', () => {
   const info = ref(null)
@@ -17,7 +17,7 @@ export const useInfoStore = defineStore('info', () => {
       return info.value
     } catch (error) {
       console.error('Failed to get personal info:', error)
-      showToast(TEXTS.ERRORS.PERSONAL_INFO.GET_INFO_FAILED)
+      showToast(t('ERRORS.PERSONAL_INFO.GET_INFO_FAILED'))
       throw error
     }
   }
@@ -32,7 +32,7 @@ export const useInfoStore = defineStore('info', () => {
       }
     } catch (error) {
       console.error('Failed to update personal info:', error)
-      showToast(TEXTS.ERRORS.PERSONAL_INFO.UPDATE_INFO_FAILED)
+      showToast(t('ERRORS.PERSONAL_INFO.UPDATE_INFO_FAILED'))
       throw error
     }
   }

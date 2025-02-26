@@ -32,7 +32,9 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import BaseDialog from './BaseDialog.vue'
-import { TEXTS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {
@@ -67,13 +69,13 @@ const handleSwipeChange = index => {
 
 // 定义不同类型的弹窗样式配置
 const DIALOG_STYLE_MAP = {
-  [TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS]: {
+  [t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PERMITTED_LOSS')]: {
     className: 'bg-default'
   },
-  [TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS]: {
+  [t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.MAX_PERMITTED_LOSS')]: {
     className: 'bg-default'
   },
-  [TEXTS.ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT]: {
+  [t('ACCOUNT_DETAIL.CURRENT_RESULTS.LABELS.TODAY_PROFIT')]: {
     className: 'bg-default'
   },
   default: {

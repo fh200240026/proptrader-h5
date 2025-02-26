@@ -3,30 +3,32 @@
     <div class="img-container">
       <img class="step-bg" src="@/assets/images/guide_step3.jpg" alt="" />
     </div>
-    <div class="title">{{ TEXTS.GUIDE.STEP03.TITLE }}</div>
+    <div class="title">{{ t('GUIDE.STEP03.TITLE') }}</div>
     <div class="desc" v-html="formattedDesc"></div>
     <StepIndicator v-model="currentStep" />
     <van-button class="action-btn" type="primary" @click="handleNext">
-      {{ TEXTS.GUIDE.STEP03.NEXT_BTN }}
+      {{ t('GUIDE.STEP03.NEXT_BTN') }}
     </van-button>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useGuideStore } from '@/stores/guide'
-import { TEXTS } from '@/constants/texts'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import StepIndicator from './StepIndicator.vue'
 
+const { t, locale } = useI18n()
 const emit = defineEmits(['next'])
 const { step: currentStep } = storeToRefs(useGuideStore())
 
 const formattedDesc = computed(() => {
-  return TEXTS.GUIDE.STEP03.DESC.replace(
-    /{highlight}(.*?){\/highlight}/g,
+  const rawText = t('GUIDE.STEP03.DESC')
+  return rawText.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="highlight">$1</span>'
   )
 })

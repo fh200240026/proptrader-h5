@@ -14,10 +14,12 @@ import { showConfirmDialog } from 'vant'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useRoute, useRouter } from 'vue-router'
 import { computed, onMounted, onBeforeUnmount } from 'vue'
-import { TEXTS, BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
+import { useI18n } from 'vue-i18n'
+import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
 
 const title = computed(() => {
   return route.query.title
@@ -56,9 +58,9 @@ const goBack = func => {
 
   // 二次确认
   showConfirmDialog({
-    message: TEXTS.ORIGIN_IFRAME.CONFIRM[key.value],
-    confirmButtonText: TEXTS.ORIGIN_IFRAME.CONFIRM_BTN,
-    cancelButtonText: TEXTS.ORIGIN_IFRAME.CANCEL
+    message: t(`ORIGIN_IFRAME.CONFIRM.${key.value}`),
+    confirmButtonText: t('ORIGIN_IFRAME.CONFIRM_BTN'),
+    cancelButtonText: t('ORIGIN_IFRAME.CANCEL')
   })
     .then(() => {
       // on confirm
