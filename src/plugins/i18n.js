@@ -3,6 +3,10 @@ import { getBrowserLocale, getStoredLocale, setStoredLocale } from '@/utils/loca
 import zhCN from '@/locales/zh-CN'
 import enUS from '@/locales/en-US'
 import idID from '@/locales/id-ID'
+import hiIN from '@/locales/hi-IN'
+import thTH from '@/locales/th-TH'
+import urPK from '@/locales/ur-PK'
+import viVN from '@/locales/vi-VN'
 
 // 创建一个全局 i18n 实例
 let i18n
@@ -20,7 +24,11 @@ export function t(key) {
 export const SUPPORTED_LOCALES = {
   'zh-CN': '简体中文',
   'en-US': 'English',
-  'id-ID': 'Bahasa Indonesia'
+  'id-ID': 'Bahasa Indonesia',
+  'hi-IN': 'हिंदी',
+  'th-TH': 'ไทย',
+  'ur-PK': 'اردو',
+  'vi-VN': 'Tiếng Việt'
 }
 
 // 创建i18n实例
@@ -39,7 +47,11 @@ export function setupI18n(app) {
       en: enUS,
       'zh-CN': zhCN,
       'en-US': enUS,
-      'id-ID': idID
+      'id-ID': idID,
+      'hi-IN': hiIN,
+      'th-TH': thTH,
+      'ur-PK': urPK,
+      'vi-VN': viVN
     }
   })
 
