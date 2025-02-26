@@ -136,9 +136,7 @@ export function useVersionPolling() {
               // 设置延迟后重新开始检测
               setTimeout(
                 () => {
-                  console.log('versionPolling:setTimeout ', versionPolling)
                   versionPolling.options.onUpdate(self)
-                  console.log('self:setTimeout ', self)
                 },
                 10 * 60 * 1000
               )
