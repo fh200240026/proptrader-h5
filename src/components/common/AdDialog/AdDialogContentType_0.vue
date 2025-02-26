@@ -14,7 +14,7 @@
       v-loading="!imageLoaded"
     />
     <div class="dialog-content">
-      <div class="start-btn" @click="handleStart">Challenge Now</div>
+      <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FREE_1000.BUTTON') }}</div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
       <van-icon name="cross" size="14" />
@@ -26,6 +26,8 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { useI18n } from 'vue-i18n'
+
 const props = defineProps({
   popupData: {
     type: Object,
@@ -36,6 +38,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 const handleImageLoad = () => {
   imageLoaded.value = true

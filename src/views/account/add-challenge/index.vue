@@ -194,7 +194,7 @@
 
             <!-- Payment Method -->
             <div class="section payment-method-section">
-              <div class="section-title">Payment Method</div>
+              <div class="section-title">{{ t('ADD_CHALLENGE.PAYMENT_METHOD') }}</div>
               <div
                 class="payment-methods"
                 data-v-option-group-2
@@ -257,7 +257,7 @@
             <!-- Coupon -->
             <div class="section coupon-section">
               <div class="section-title">
-                <span>Coupon</span>
+                <span>{{ t('ADD_CHALLENGE.COUPON') }}</span>
                 <div
                   class="coupon-selector"
                   :class="{ 'no-coupons': !couponOptions.length }"
@@ -270,7 +270,9 @@
                     </span>
                     <van-icon name="arrow-down" color="rgba(255, 255, 255, 1)" size="18" />
                   </template>
-                  <span v-else class="no-coupon">No coupons available yet</span>
+                  <span v-else class="no-coupon">{{
+                    t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -278,7 +280,7 @@
             <!-- Platform -->
             <div class="section platform-section">
               <div class="left-part">
-                <span class="section-title">Platform</span>
+                <span class="section-title">{{ t('ADD_CHALLENGE.PLATFORM') }}</span>
               </div>
               <div class="right-part">
                 <img src="@/assets/images/platform-mt5@2x.png" class="platform-icon" alt="MT5" />
@@ -290,7 +292,7 @@
             <div class="terms-section">
               <div class="terms-title">
                 <span class="dot">●</span>
-                <span class="text">Terms and Conditions</span>
+                <span class="text">{{ t('ADD_CHALLENGE.TERMS_AND_CONDITIONS') }}</span>
                 <span class="dot">●</span>
               </div>
               <div class="terms-content">
@@ -986,7 +988,10 @@ const giftAmountMap = new Map([
 ])
 
 const getBuyOneGetOneInfo = amount => {
-  const buyOneGetOneInfo = `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
+  const buyOneGetOneInfo = t('ADD_CHALLENGE.BUY_ONE_GET_ONE_INFO', {
+    amount: amount,
+    giftAmount: giftAmountMap.get(amount)
+  })
   return buyOneGetOneInfo
 }
 
@@ -994,18 +999,11 @@ const showBuyOneGetOneInfo = amount => {
   console.log('showBuyOneGetOneInfo called with amount:', amount)
   dialogVisible.value = true
   currentDialogInfo.value = {
-    title: 'Buy 1 Get 1 Free',
-    message: `Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmountMap.get(amount)} prop trader challenge.`
-  }
-}
-
-const showPromotionInfo = amount => {
-  console.log('showPromotionInfo called with amount:', amount)
-  dialogVisible.value = true
-  const option = getBalanceOption(amount)
-  currentDialogInfo.value = {
-    title: getBalanceOption(amount).promotions,
-    message: `The ${amount} funded account is now available for just $ ${option.price}`
+    title: t('ADD_CHALLENGE.BUY_ONE_GET_ONE_TITLE'),
+    message: t('ADD_CHALLENGE.BUY_ONE_GET_ONE_INFO', {
+      amount: amount,
+      giftAmount: giftAmountMap.get(amount)
+    })
   }
 }
 

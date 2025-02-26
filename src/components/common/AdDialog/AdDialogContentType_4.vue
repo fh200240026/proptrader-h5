@@ -8,24 +8,31 @@
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="title">Hey there!</div>
+        <div class="title">{{ t('AD_DIALOG.RETRY_20_OFF.TITLE') }}</div>
         <div class="subtitle">
-          Don't be discouraged!<br />
-          We are giving you a <span class="highlight">20% off discount</span><br />
-          <span class="highlight">coupon</span> to have another try
+          {{ t('AD_DIALOG.RETRY_20_OFF.SUBTITLE_1') }}<br />
+          {{ t('AD_DIALOG.RETRY_20_OFF.SUBTITLE_2') }}
+          <span class="highlight">{{ t('AD_DIALOG.RETRY_20_OFF.DISCOUNT') }}</span
+          ><br />
+          <span class="highlight">{{ t('AD_DIALOG.RETRY_20_OFF.SUBTITLE_3') }}</span>
+          {{ t('AD_DIALOG.RETRY_20_OFF.SUBTITLE_4') }}
         </div>
 
         <div class="coupon">
           <div class="coupon-value">
-            <span class="coupon-value-number">20 </span>
-            <span class="coupon-value-percent">%</span>
-            <span class="coupon-value-off">off</span>
+            <span class="coupon-value-number"
+              >{{ t('AD_DIALOG.RETRY_20_OFF.COUPON_NUMBER') }}
+            </span>
+            <span class="coupon-value-percent">{{
+              t('AD_DIALOG.RETRY_20_OFF.COUPON_PERCENT')
+            }}</span>
+            <span class="coupon-value-off">{{ t('AD_DIALOG.RETRY_20_OFF.COUPON_OFF') }}</span>
           </div>
           <div class="coupon-tip">
-            *This validity period is 7 days. Only<br />applicable to products $500 and above.
+            {{ t('AD_DIALOG.RETRY_20_OFF.COUPON_TIP') }}
           </div>
         </div>
-        <div class="start-btn" @click="handleStart">Use Now</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.RETRY_20_OFF.BUTTON') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -38,10 +45,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 const handleImageLoad = () => {
   imageLoaded.value = true

@@ -21,16 +21,16 @@
           <div class="company-info">
             <img class="logo" src="@/assets/images/logo/logo_white.png" alt="" />
             <div class="rating">
-              <div class="name">Prop Trader</div>
+              <div class="name">{{ t('HOME_BANNER.COMPANY_NAME') }}</div>
               <div class="stars">
                 <div class="star"><van-icon name="star" /></div>
                 <div class="star"><van-icon name="star" /></div>
                 <div class="star"><van-icon name="star" /></div>
                 <div class="star"><van-icon name="star" /></div>
                 <div class="star text-white"><van-icon name="star" /></div>
-                <span class="rate-value">4.7</span>
+                <span class="rate-value">{{ t('HOME_BANNER.RATING') }}</span>
               </div>
-              <div class="platform">Trustpilot</div>
+              <div class="platform">{{ t('HOME_BANNER.PLATFORM') }}</div>
             </div>
           </div>
           <div class="traders">
@@ -39,34 +39,34 @@
               <img class="avatar" src="@/assets/images/home_head2.png" alt="" />
               <img class="avatar" src="@/assets/images/home_head3.png" alt="" />
             </div>
-            <div class="traders-count">100,000+ Traders</div>
+            <div class="traders-count">{{ t('HOME_BANNER.TRADERS_COUNT') }}</div>
           </div>
         </div>
 
         <div class="card-content">
           <div class="stat-item">
-            <div class="value">5-10%</div>
-            <div class="label">Profit Targets</div>
+            <div class="value">{{ t('HOME_BANNER.PROFIT_TARGETS.VALUE') }}</div>
+            <div class="label">{{ t('HOME_BANNER.PROFIT_TARGETS.LABEL') }}</div>
           </div>
           <div class="stat-item">
-            <div class="value">80%</div>
-            <div class="label">High success rate</div>
+            <div class="value">{{ t('HOME_BANNER.SUCCESS_RATE.VALUE') }}</div>
+            <div class="label">{{ t('HOME_BANNER.SUCCESS_RATE.LABEL') }}</div>
           </div>
           <div class="stat-item">
             <div class="value">
-              <span class="prefix">up to</span>
-              <span>$200,000</span>
+              <span class="prefix">{{ t('HOME_BANNER.SIMULATED_FUNDS.PREFIX') }}</span>
+              <span>{{ t('HOME_BANNER.SIMULATED_FUNDS.VALUE') }}</span>
             </div>
-            <div class="label">Simulated Funds</div>
+            <div class="label">{{ t('HOME_BANNER.SIMULATED_FUNDS.LABEL') }}</div>
           </div>
           <div class="stat-item">
             <div class="value">
-              <p>Easy</p>
-              <p>Access</p>
+              <p>{{ t('HOME_BANNER.EASY_ACCESS.VALUE_LINE1') }}</p>
+              <p>{{ t('HOME_BANNER.EASY_ACCESS.VALUE_LINE2') }}</p>
             </div>
             <div class="label">
-              <p>Start from</p>
-              <p>$19.80 only</p>
+              <p>{{ t('HOME_BANNER.EASY_ACCESS.LABEL_LINE1') }}</p>
+              <p>{{ t('HOME_BANNER.EASY_ACCESS.LABEL_LINE2') }}</p>
             </div>
           </div>
         </div>
@@ -80,10 +80,12 @@ import { useHomeNewStore } from '@/stores/home-new'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
 const { homeData, loading: homeDataLoading } = storeToRefs(homeNewStore)
+const { t } = useI18n()
 
 const imageLoadingMap = ref({})
 const isFirstLoad = ref(true)

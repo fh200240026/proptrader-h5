@@ -2,8 +2,11 @@
   <div class="language-switch">
     <div class="icon-btn" @click="showLanguagePicker">
       <!-- <img class="icon-img" src="@/assets/images/icon_invite.png" alt="" /> -->
-      <van-icon class="icon-img" size="18px" name="font-o" />
-      <span class="icon-text">{{ currentLanguageText }}</span>
+      <div class="language-box">
+        <van-icon class="icon-img" size="18px" name="font-o" />
+        <span class="language-text">{{ browserLocale }}</span>
+      </div>
+      <span class="icon-text">{{ t('PICKERS.LANGUAGE') }}</span>
     </div>
 
     <bottom-action-sheet
@@ -31,12 +34,13 @@ import { setStoredLocale } from '@/utils/locale'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 import { showToast } from 'vant'
+import { getBrowserLocale } from '@/utils/locale'
 
 const { locale, t } = useI18n()
 const currentLocale = ref(locale.value)
 const showPopup = ref(false)
 const showLanguageLoadingMask = ref(false)
-
+const browserLocale = getBrowserLocale()
 // 当前语言文本
 const currentLanguageText = computed(() => SUPPORTED_LOCALES[currentLocale.value])
 
@@ -166,6 +170,19 @@ onMounted(() => {
 
   &:active {
     opacity: 0.8;
+  }
+}
+
+.language-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .language-text {
+    color: #fff;
+    font-family: $font-family-sf;
+    font-size: 10px;
+    font-weight: 500;
   }
 }
 

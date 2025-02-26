@@ -54,7 +54,7 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: '选择地区',
     COUNTRY: '选择国家',
-    LANGUAGE: '语言选择'
+    LANGUAGE: '语言切换'
   },
   // 页面标题
   TITLES: {
@@ -259,7 +259,15 @@ export const TEXTS = {
     },
     ESTIMATED_PRICE: {
       LABEL: '预估价格'
-    }
+    },
+    PAYMENT_METHOD: '支付方式',
+    COUPON: '优惠券',
+    NO_COUPONS_AVAILABLE: '暂无可用优惠券',
+    PLATFORM: '平台',
+    TERMS_AND_CONDITIONS: '条款和条件',
+    BUY_ONE_GET_ONE_TITLE: '买一赠一',
+    BUY_ONE_GET_ONE_INFO:
+      '成功购买 ${amount} 美元挑战的用户将有资格获得免费的 ${giftAmount} 美元专业交易员挑战。'
   },
   PAY_ORDER: {
     TITLE: '支付订单',
@@ -1351,6 +1359,121 @@ export const TEXTS = {
       UPDATE_NOW: '立即更新',
       LATER: '稍后再说',
       LATER_HINT: '您可以随时重启应用进行更新'
+    }
+  },
+  HOME_BANNER: {
+    COMPANY_NAME: 'Prop Trader',
+    RATING: '4.7',
+    PLATFORM: 'Trustpilot',
+    TRADERS_COUNT: '100,000+ 交易员',
+    PROFIT_TARGETS: {
+      VALUE: '5-10%',
+      LABEL: '盈利目标'
+    },
+    SUCCESS_RATE: {
+      VALUE: '80%',
+      LABEL: '高成功率'
+    },
+    SIMULATED_FUNDS: {
+      PREFIX: '高达',
+      VALUE: '$200,000',
+      LABEL: '模拟资金'
+    },
+    EASY_ACCESS: {
+      VALUE_LINE1: '轻松',
+      VALUE_LINE2: '访问',
+      LABEL_LINE1: '起价',
+      LABEL_LINE2: '仅需 $19.80'
+    }
+  },
+  ACCOUNT_PRICE: {
+    STEP: {
+      STEP_01: '第 01 步',
+      STEP_02: '第 02 步',
+      STEP_03: '第 03 步'
+    },
+    PHASES: {
+      CHALLENGE: '挑战阶段',
+      EVALUATION: '评估阶段',
+      BECOME_TRADER: '成为专业交易员'
+    },
+    VALUES: {
+      FREE: '免费',
+      REFUNDABLE: '可退款',
+      UNLIMITED: '无限制',
+      NOT_APPLICABLE: '-'
+    },
+    TITLES: {
+      FEES: '费用',
+      PROFIT_TARGET: '盈利目标',
+      MAX_DAILY_LOSS: '最大日亏损',
+      MAX_TOTAL_LOSS: '最大总亏损',
+      MIN_TRADING_DAYS: '最少交易天数',
+      TRADING_PERIOD: '交易周期',
+      // 首页版本的标题
+      MAXIMUM_DAILY_LOSS: '最大日亏损',
+      MAXIMUM_TOTAL_LOSS: '最大总亏损',
+      MINIMUM_TRADING_DAYS: '最少交易天数'
+    },
+    TAGS: {
+      BUY_ONE_GET_ONE_FREE: '买一赠一'
+    }
+  },
+  AD_DIALOG: {
+    FIRST1000: {
+      TITLE: '仅限新用户！',
+      DESC: '$1,000美元资金账户现在仅需',
+      CURRENT_PRICE: '$ 2.99',
+      ORIGINAL_PRICE: '$28.00',
+      BUTTON: '立即挑战',
+      NOTE: '仅限使用一次'
+    },
+    FIRST2000: {
+      DESC: '$2,000美元挑战现在仅需$19.8',
+      NOTE: '仅限首次购买Vebson的$2000挑战',
+      BUTTON: '立即开始'
+    },
+    FREE_TRIAL: {
+      TITLE: '享受您的免费试用账户',
+      SUBTITLE: '获取优惠券',
+      DISCOUNT: '20%折扣',
+      COUPON_OFF: '折',
+      BUTTON: '立即开始'
+    },
+    BUY_ONE_GET_ONE: {
+      TITLE: '买一赠一',
+      SUBTITLE_1: '免费Prop挑战',
+      SUBTITLE_UP_TO: '高达',
+      SUBTITLE_2: '即将送出',
+      AMOUNT: '$10,000',
+      BUTTON: '立即开始'
+    },
+    FREE_1000: {
+      BUTTON: '立即挑战'
+    },
+    RETRY_20_OFF: {
+      TITLE: '嗨！',
+      SUBTITLE_1: '不要气馁！',
+      SUBTITLE_2: '我们给您一张',
+      DISCOUNT: '20%折扣',
+      SUBTITLE_3: '优惠券',
+      SUBTITLE_4: '再试一次',
+      COUPON_NUMBER: '20',
+      COUPON_PERCENT: '%',
+      COUPON_OFF: '折',
+      COUPON_TIP: '*有效期为7天。仅适用于500美元及以上产品。',
+      BUTTON: '立即使用'
+    },
+    WIN_20_OFF: {
+      TITLE: '恭喜！',
+      SUBTITLE: '您获得了20%折扣优惠券',
+      COUPON_NUMBER: '20%',
+      COUPON_OFF: '折',
+      BUTTON: '立即使用'
+    },
+    FREE_CHALLENGE: {
+      TITLE: '恭喜！',
+      BUTTON: '立即开始'
     }
   }
 }

@@ -271,7 +271,15 @@ export const TEXTS = {
     },
     ESTIMATED_PRICE: {
       LABEL: 'Estimated price'
-    }
+    },
+    PAYMENT_METHOD: 'Payment Method',
+    COUPON: 'Coupon',
+    NO_COUPONS_AVAILABLE: 'No coupons available yet',
+    PLATFORM: 'Platform',
+    TERMS_AND_CONDITIONS: 'Terms and Conditions',
+    BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
+    BUY_ONE_GET_ONE_INFO:
+      'Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmount} prop trader challenge.'
   },
   PAY_ORDER: {
     TITLE: 'Pay for the order',
@@ -1380,6 +1388,120 @@ export const TEXTS = {
       UPDATE_NOW: 'Update Now',
       LATER: 'Later',
       LATER_HINT: 'You can restart the app to update at any time'
+    }
+  },
+  HOME_BANNER: {
+    COMPANY_NAME: 'Prop Trader',
+    RATING: '4.7',
+    PLATFORM: 'Trustpilot',
+    TRADERS_COUNT: '100,000+ Traders',
+    PROFIT_TARGETS: {
+      VALUE: '5-10%',
+      LABEL: 'Profit Targets'
+    },
+    SUCCESS_RATE: {
+      VALUE: '80%',
+      LABEL: 'High success rate'
+    },
+    SIMULATED_FUNDS: {
+      PREFIX: 'up to',
+      VALUE: '$200,000',
+      LABEL: 'Simulated Funds'
+    },
+    EASY_ACCESS: {
+      VALUE_LINE1: 'Easy',
+      VALUE_LINE2: 'Access',
+      LABEL_LINE1: 'Start from',
+      LABEL_LINE2: '$19.80 only'
+    }
+  },
+  ACCOUNT_PRICE: {
+    STEP: {
+      STEP_01: 'Step 01',
+      STEP_02: 'Step 02',
+      STEP_03: 'Step 03'
+    },
+    PHASES: {
+      CHALLENGE: 'Challenge Phase',
+      EVALUATION: 'Evaluation Phase',
+      BECOME_TRADER: 'Become An Prop Trader'
+    },
+    VALUES: {
+      FREE: 'Free',
+      REFUNDABLE: 'Refundable',
+      UNLIMITED: 'Unlimited',
+      NOT_APPLICABLE: '-'
+    },
+    TITLES: {
+      FEES: 'Fees',
+      PROFIT_TARGET: 'Profit Target',
+      MAX_DAILY_LOSS: 'Max Daily Loss',
+      MAX_TOTAL_LOSS: 'Max Total Loss',
+      MIN_TRADING_DAYS: 'Min Trading Days',
+      TRADING_PERIOD: 'Total Trading Period',
+      MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
+      MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
+      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+    },
+    TAGS: {
+      BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+    }
+  },
+  AD_DIALOG: {
+    FIRST1000: {
+      TITLE: 'New users only!',
+      DESC: 'The $1,000 funded account is now available for just',
+      CURRENT_PRICE: '$ 2.99',
+      ORIGINAL_PRICE: '$28.00',
+      BUTTON: 'Challenge now',
+      NOTE: 'Only limited to one-time use'
+    },
+    FIRST2000: {
+      DESC: 'The $2,000 Challenge is now available for just $19.8',
+      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
+      BUTTON: 'Start now'
+    },
+    FREE_TRIAL: {
+      TITLE: 'Enjoy your free trial account',
+      SUBTITLE: 'get a coupon for',
+      DISCOUNT: '20% off discount',
+      COUPON_OFF: 'off',
+      BUTTON: 'Start now'
+    },
+    BUY_ONE_GET_ONE: {
+      TITLE: 'Buy one get one',
+      SUBTITLE_1: 'Free Prop Challenge of',
+      SUBTITLE_UP_TO: 'up to',
+      SUBTITLE_2: 'to be given away',
+      AMOUNT: '$10,000',
+      BUTTON: 'Start now'
+    },
+    FREE_1000: {
+      BUTTON: 'Challenge Now'
+    },
+    RETRY_20_OFF: {
+      TITLE: 'Hey there!',
+      SUBTITLE_1: "Don't be discouraged!",
+      SUBTITLE_2: 'We are giving you a',
+      DISCOUNT: '20% off discount',
+      SUBTITLE_3: 'coupon',
+      SUBTITLE_4: 'to have another try',
+      COUPON_NUMBER: '20',
+      COUPON_PERCENT: '%',
+      COUPON_OFF: 'off',
+      COUPON_TIP: '*This validity period is 7 days. Only applicable to products $500 and above.',
+      BUTTON: 'Use Now'
+    },
+    WIN_20_OFF: {
+      TITLE: 'Congratulations!',
+      SUBTITLE: "You've won a 20% off discount coupon",
+      COUPON_NUMBER: '20%',
+      COUPON_OFF: 'off',
+      BUTTON: 'Use Now'
+    },
+    FREE_CHALLENGE: {
+      TITLE: 'Congratulations!',
+      BUTTON: 'Start now'
     }
   }
 }

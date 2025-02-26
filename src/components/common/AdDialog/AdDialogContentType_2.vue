@@ -8,16 +8,19 @@
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="title">Enjoy your free trial account</div>
-        <div class="subtitle">get a coupon for <span class="highlight">20% off discount</span></div>
+        <div class="title">{{ t('AD_DIALOG.FREE_TRIAL.TITLE') }}</div>
+        <div class="subtitle">
+          {{ t('AD_DIALOG.FREE_TRIAL.SUBTITLE') }}
+          <span class="highlight">{{ t('AD_DIALOG.FREE_TRIAL.DISCOUNT') }}</span>
+        </div>
         <div class="coupon">
           <div class="coupon-value">
             <span class="coupon-value-number">20 </span>
             <span class="coupon-value-percent">%</span>
-            <span class="coupon-value-off">off</span>
+            <span class="coupon-value-off">{{ t('AD_DIALOG.FREE_TRIAL.COUPON_OFF') }}</span>
           </div>
         </div>
-        <div class="start-btn" @click="handleStart">Start now</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FREE_TRIAL.BUTTON') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -32,10 +35,12 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 onMounted(() => {
   // 非阻塞埋点

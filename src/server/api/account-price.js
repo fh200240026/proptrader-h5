@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { t } from '@/plugins/i18n'
 
 // 获取账户价格数据
 export const getAccountPriceDataApi = () => {
@@ -44,46 +45,48 @@ const transformApiData = (data = []) => {
     const conditionsMap = data.reduce((acc, item) => {
       acc[item.balance] = [
         {
-          title: 'Fees',
+          title: t('ACCOUNT_PRICE.TITLES.FEES'),
           type: 'fees',
           items: [
             {
               step: '01',
-              title: 'Challenge Phase',
+              title: t('ACCOUNT_PRICE.PHASES.CHALLENGE'),
               originalPrice: item.originalPrice,
               value: `$${item.price}`,
-              tag: item.isBuyOneGetOneCoupon ? 'Buy one Get one Free' : undefined
+              tag: item.isBuyOneGetOneCoupon
+                ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                : undefined
             },
             {
               step: '02',
-              title: 'Evaluation Phase',
-              value: 'Free'
+              title: t('ACCOUNT_PRICE.PHASES.EVALUATION'),
+              value: t('ACCOUNT_PRICE.VALUES.FREE')
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
-              value: 'Refundable'
+              title: t('ACCOUNT_PRICE.PHASES.BECOME_TRADER'),
+              value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
             }
           ]
         },
         {
-          title: 'Profit Target',
+          title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
           type: 'profitTarget',
           items: [
             {
               step: '01',
-              title: 'Challenge Phase',
+              title: t('ACCOUNT_PRICE.PHASES.CHALLENGE'),
               value: `$${item.stepOneProfitTarget}`
             },
             {
               step: '02',
-              title: 'Evaluation Phase',
+              title: t('ACCOUNT_PRICE.PHASES.EVALUATION'),
               value: `$${item.stepTwoProfitTarget}`
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
-              value: '-'
+              title: t('ACCOUNT_PRICE.PHASES.BECOME_TRADER'),
+              value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
             }
           ]
         },
@@ -201,92 +204,94 @@ const transformHomeApiData = (data = []) => {
       acc[item.balance] = [
         {
           key: 1,
-          title: 'Step 01',
+          title: t('ACCOUNT_PRICE.STEP.STEP_01'),
           items: [
             {
-              title: 'Fees',
+              title: t('ACCOUNT_PRICE.TITLES.FEES'),
               value: `$${item.price}`,
               originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
-              tag: item.isBuyOneGetOneCoupon ? 'Buy one Get one Free' : undefined
+              tag: item.isBuyOneGetOneCoupon
+                ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                : undefined
             },
             {
-              title: 'Profit Target',
+              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
               value: `$${item.stepOneProfitTarget}`
             },
             {
-              title: 'Maximum Daily Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
               value: `$${item.stepOneMaxDailyLoss}`
             },
             {
-              title: 'Maximum Total Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
               value: `$${item.stepOneMaxLoss}`
             },
             {
-              title: 'Minimum Trading Days',
+              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
               value: `${item.stepOneTradeDays}`
             },
             {
-              title: 'Total Trading Period',
+              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
               value: 'Unlimited'
             }
           ]
         },
         {
           key: 2,
-          title: 'Step 02',
+          title: t('ACCOUNT_PRICE.STEP.STEP_02'),
           items: [
             {
-              title: 'Fees',
-              value: 'Free'
+              title: t('ACCOUNT_PRICE.TITLES.FEES'),
+              value: t('ACCOUNT_PRICE.VALUES.FREE')
             },
             {
-              title: 'Profit Target',
+              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
               value: `$${item.stepTwoProfitTarget}`
             },
             {
-              title: 'Maximum Daily Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
               value: `$${item.stepTwoMaxDailyLoss}`
             },
             {
-              title: 'Maximum Total Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
               value: `$${item.stepTwoMaxLoss}`
             },
             {
-              title: 'Minimum Trading Days',
+              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
               value: `${item.stepTwoTradeDays}`
             },
             {
-              title: 'Total Trading Period',
+              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
               value: 'Unlimited'
             }
           ]
         },
         {
           key: 3,
-          title: 'Step 03',
+          title: t('ACCOUNT_PRICE.STEP.STEP_03'),
           items: [
             {
-              title: 'Fees',
-              value: 'Refundable'
+              title: t('ACCOUNT_PRICE.TITLES.FEES'),
+              value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
             },
             {
-              title: 'Profit Target',
-              value: '-'
+              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+              value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
             },
             {
-              title: 'Maximum Daily Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
               value: `$${item.stepThreeMaxDailyLoss}`
             },
             {
-              title: 'Maximum Total Loss',
+              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
               value: `$${item.stepThreeMaxLoss}`
             },
             {
-              title: 'Minimum Trading Days',
+              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
               value: '-'
             },
             {
-              title: 'Total Trading Period',
+              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
               value: 'Unlimited'
             }
           ]

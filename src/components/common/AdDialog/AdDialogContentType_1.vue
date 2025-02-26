@@ -13,9 +13,9 @@
           <div class="equal">=</div>
           <div class="amount">$2,000</div>
         </div> -->
-        <div class="desc">The $2,000 Challenge is now available for just $19.8</div>
-        <div class="note">Only the first purchase of Vebson's $2000 Challenge is eligible</div>
-        <div class="start-btn" @click="handleStart">Start now</div>
+        <div class="desc">{{ t('AD_DIALOG.FIRST2000.DESC') }}</div>
+        <div class="note">{{ t('AD_DIALOG.FIRST2000.NOTE') }}</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FIRST2000.BUTTON') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -30,10 +30,12 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 onMounted(() => {
   // 非阻塞埋点

@@ -12,20 +12,20 @@
         <img class="lihua-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
       </teleport>
       <teleport to=".van-overlay">
-        <div class="popup-title">New users only!</div>
+        <div class="popup-title">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
       </teleport>
       <div class="dialog-content">
         <!-- <div class="income-box">
           <div class="label">Average Payout</div>
           <div class="amount">$1,357</div>
         </div> -->
-        <div class="desc">The $1,000 funded account is now available for just</div>
+        <div class="desc">{{ t('AD_DIALOG.FIRST1000.DESC') }}</div>
         <div class="price-box">
-          <span class="current-price">$ 2.99</span>
-          <span class="original-price">$28.00</span>
+          <span class="current-price">{{ t('AD_DIALOG.FIRST1000.CURRENT_PRICE') }}</span>
+          <span class="original-price">{{ t('AD_DIALOG.FIRST1000.ORIGINAL_PRICE') }}</span>
         </div>
-        <div class="start-btn" @click="handleStart">Challenge now</div>
-        <div class="note">Only limited to one-time use</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FIRST1000.BUTTON') }}</div>
+        <div class="note">{{ t('AD_DIALOG.FIRST1000.NOTE') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -40,10 +40,12 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useI18n } from 'vue-i18n'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 onMounted(() => {
   // 非阻塞埋点

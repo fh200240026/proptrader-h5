@@ -2,6 +2,7 @@ import { createI18n } from 'vue-i18n'
 import { getBrowserLocale, getStoredLocale, setStoredLocale } from '@/utils/locale'
 import zhCN from '@/locales/zh-CN'
 import enUS from '@/locales/en-US'
+import idID from '@/locales/id-ID'
 
 // 创建一个全局 i18n 实例
 let i18n
@@ -18,7 +19,8 @@ export function t(key) {
 // 支持的语言列表
 export const SUPPORTED_LOCALES = {
   'zh-CN': '简体中文',
-  'en-US': 'English'
+  'en-US': 'English',
+  'id-ID': 'Bahasa Indonesia'
 }
 
 // 创建i18n实例
@@ -36,7 +38,8 @@ export function setupI18n(app) {
       zh: zhCN,
       en: enUS,
       'zh-CN': zhCN,
-      'en-US': enUS
+      'en-US': enUS,
+      'id-ID': idID
     }
   })
 

@@ -98,15 +98,16 @@ const list = [
   },
   {
     key: 3,
-    title: t('STEP.VEBSON_PROP_TRADER'),
+    title: t('STEP.BECOME_PROP_TRADER'),
     color: '#F15B44',
     bg: home_step_bg3,
     contentBg: 'red',
-    desc: t('STEP.VEBSON_PROP_TRADER_DESC'),
+    desc: t('STEP.BECOME_PROP_TRADER_DESC'),
     list: [
-      t('GUIDE.STEP03.CARD_STEP_LI_01'),
-      t('GUIDE.STEP03.CARD_STEP_LI_02'),
-      t('GUIDE.STEP03.CARD_STEP_LI_03')
+      t('GUIDE.STEP03.CARD_LI_01'),
+      t('GUIDE.STEP03.CARD_LI_02'),
+      t('GUIDE.STEP03.CARD_LI_03'),
+      t('GUIDE.STEP03.CARD_LI_04')
     ]
   }
 ]

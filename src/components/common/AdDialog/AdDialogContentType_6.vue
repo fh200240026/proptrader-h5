@@ -8,16 +8,19 @@
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="title">Congratulations!</div>
+        <div class="title">{{ t('AD_DIALOG.FREE_CHALLENGE.TITLE') }}</div>
         <div class="subtitle">
-          Free Prop Challenge of <span class="highlight">up to</span><br />
-          <span class="amount">$10,000</span> to be given away
+          {{ t('AD_DIALOG.BUY_ONE_GET_ONE.SUBTITLE_1') }}
+          <span class="highlight">{{ t('AD_DIALOG.BUY_ONE_GET_ONE.SUBTITLE_UP_TO') }}</span
+          ><br />
+          <span class="amount">{{ t('AD_DIALOG.BUY_ONE_GET_ONE.AMOUNT') }}</span>
+          {{ t('AD_DIALOG.BUY_ONE_GET_ONE.SUBTITLE_2') }}
         </div>
         <!-- <div class="amount-box">
           <div class="amount-value">$10,000</div>
           <div class="up-to">UP TO</div>
         </div> -->
-        <div class="start-btn" @click="handleStart">Start now</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FREE_CHALLENGE.BUTTON') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -30,10 +33,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { asyncWindowOpen } from '@/utils/window-utils'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 const props = defineProps({
   popupData: {

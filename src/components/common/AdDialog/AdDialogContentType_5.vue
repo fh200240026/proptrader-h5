@@ -8,15 +8,15 @@
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="title">Congratulations!</div>
-        <div class="subtitle">You've won a 20% off discount coupon</div>
+        <div class="title">{{ t('AD_DIALOG.WIN_20_OFF.TITLE') }}</div>
+        <div class="subtitle">{{ t('AD_DIALOG.WIN_20_OFF.SUBTITLE') }}</div>
         <div class="coupon">
           <div class="coupon-value">
-            <span class="coupon-value-number">20%</span>
-            <span class="coupon-value-off">off</span>
+            <span class="coupon-value-number">{{ t('AD_DIALOG.WIN_20_OFF.COUPON_NUMBER') }}</span>
+            <span class="coupon-value-off">{{ t('AD_DIALOG.WIN_20_OFF.COUPON_OFF') }}</span>
           </div>
         </div>
-        <div class="start-btn" @click="handleStart">Use Now</div>
+        <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.WIN_20_OFF.BUTTON') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -29,10 +29,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const emit = defineEmits(['close', 'update:canClose'])
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 const handleImageLoad = () => {
   imageLoaded.value = true
