@@ -6,242 +6,228 @@ export const TEXTS = {
   // 标签页
   TABS: {
     EMAIL: 'Email',
-    PHONE: 'Phone',
-    SIGN_IN: 'Sign in',
-    REGISTER: 'Register'
+    PHONE: 'Điện thoại',
+    SIGN_IN: 'Đăng nhập',
+    REGISTER: 'Đăng ký'
   },
   // 输入框占位符
   PLACEHOLDERS: {
-    LOGIN: 'WhatsApp/Email/Phone',
+    LOGIN: 'WhatsApp/Email/Điện thoại',
     WHATSAPP: 'WhatsApp',
     EMAIL: 'Email',
-    PHONE: 'Phone Number',
-    PASSWORD: 'Password',
-    NEW_PASSWORD: 'New Password',
-    COUNTRY: 'Country',
-    VERIFICATION_CODE: 'Send Code',
-    REFERRER: 'Referrer (Optional)'
+    PHONE: 'Số điện thoại',
+    PASSWORD: 'Mật khẩu',
+    NEW_PASSWORD: 'Mật khẩu mới',
+    COUNTRY: 'Quốc gia',
+    VERIFICATION_CODE: 'Gửi mã',
+    REFERRER: 'Người giới thiệu (Tùy chọn)'
   },
   // 按钮文本
   BUTTONS: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    SUBMIT: 'Submit',
+    LOGIN: 'Đăng nhập',
+    REGISTER: 'Đăng ký',
+    SUBMIT: 'Gửi đi',
     OK: 'OK',
-    CANCEL: 'Cancel',
-    CONFIRM: 'Confirm',
-    BACK: 'Go back',
-    SEND_CODE: 'Send Code',
-    REGISTER_ACCOUNT: 'Register Account',
-    START_CHALLENGE: 'Start Challenge',
-    START_CHALLENGE_HEADER: 'Start Challenge',
-    INSTALL_APP: 'Install App',
-    DOWNLOAD_APP: 'Download App',
-    DOWNLOAD: 'Download',
-    CONTINUE_BROWSER: 'Continue using the browser',
-    SIGN_IN: 'Sign in',
-    REMEMBER_ME: 'Remember me',
-    INVITE_FRIENDS: 'Invite friends'
+    CANCEL: 'Hủy bỏ',
+    CONFIRM: 'Xác nhận',
+    BACK: 'Quay lại',
+    SEND_CODE: 'Gửi mã',
+    REGISTER_ACCOUNT: 'Đăng ký tài khoản',
+    START_CHALLENGE: 'Bắt đầu thử thách',
+    START_CHALLENGE_HEADER: 'Bắt đầu thử thách',
+    INSTALL_APP: 'Cài đặt ứng dụng',
+    DOWNLOAD_APP: 'Tải ứng dụng',
+    DOWNLOAD: 'Tải xuống',
+    CONTINUE_BROWSER: 'Tiếp tục sử dụng trình duyệt',
+    SIGN_IN: 'Đăng nhập',
+    REMEMBER_ME: 'Ghi nhớ tôi',
+    INVITE_FRIENDS: 'Mời bạn bè'
   },
   // 链接文本
   LINKS: {
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot password',
-    BACK: 'Back',
-    PRIVACY_POLICY: 'Privacy Policy'
+    REGISTER: 'Đăng ký',
+    FORGOT_PASSWORD: 'Quên mật khẩu',
+    BACK: 'Quay lại',
+    PRIVACY_POLICY: 'Chính sách bảo mật'
   },
   // 选择器标题
   PICKERS: {
-    AREA_CODE: 'Select Area',
-    COUNTRY: 'Select Country',
-    LANGUAGE: 'Select Language'
+    AREA_CODE: 'Chọn khu vực',
+    COUNTRY: 'Chọn quốc gia',
+    LANGUAGE: 'Chọn ngôn ngữ'
   },
   // 页面标题
   TITLES: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot Password'
+    LOGIN: 'Đăng nhập',
+    REGISTER: 'Đăng ký',
+    FORGOT_PASSWORD: 'Quên mật khẩu'
   },
   // 表单标签
   LABELS: {
     EMAIL: 'Email',
-    PHONE: 'Phone',
-    PASSWORD: 'Password'
+    PHONE: 'Điện thoại',
+    PASSWORD: 'Mật khẩu'
   },
   // 同意条
   CONSENT: {
-    TEXT: 'I consent to Vebson using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
+    TEXT: 'Tôi đồng ý để Vebson sử dụng dữ liệu cho thông tin sản phẩm/dịch vụ, ưu đãi, sự kiện và hỗ trợ ứng dụng. Bạn có thể hủy đăng ký bất cứ lúc nào. Để biết chi tiết, vui lòng tham khảo'
   },
   // 提示文本
   TIPS: {
-    FORGOT_PASSWORD: 'Enter your account email address to reset your password.'
+    FORGOT_PASSWORD: 'Nhập địa chỉ email tài khoản của bạn để đặt lại mật khẩu.'
   },
   // 优惠券相关文本
   COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'Phiếu giảm giá của tôi',
     REFERRAL: {
-      TITLE: 'Referral Coupon',
-      FREE: 'Free',
-      ACCOUNT_SIZE: 'Account Size',
-      COPY_LINK: 'Click to copy the invitation link',
-      EMPTY_TEXT: 'There are no coupons available'
+      TITLE: 'Phiếu giới thiệu',
+      FREE: 'Miễn phí',
+      ACCOUNT_SIZE: 'Quy mô tài khoản',
+      COPY_LINK: 'Nhấp để sao chép liên kết mời',
+      EMPTY_TEXT: 'Không có phiếu giảm giá nào'
     },
     LOYALTY: {
-      TITLE: 'Loyalty Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'Phiếu khách hàng thân thiết',
+      TO_BE_USED: 'Sẽ được sử dụng'
     },
     VIP: {
-      TITLE: 'VIP Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'Phiếu VIP',
+      TO_BE_USED: 'Sẽ được sử dụng'
     }
   },
   ACCOUNT: {
     TITLE: 'Prop Trader Challenge',
-    TRADING_CONDITIONS: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    SHOW_ALL: 'Show all',
-    SHOW_LESS: 'Show less',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+    TRADING_CONDITIONS: 'Điều kiện giao dịch',
+    ACCOUNT_BALANCE: 'Số dư tài khoản (USD)',
+    FEES: 'Phí',
+    PROFIT_TARGET: 'Mục tiêu lợi nhuận',
+    MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
+    MAX_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
+    MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+    TOTAL_TRADING_PERIOD: 'Tổng thời gian giao dịch',
+    SHOW_ALL: 'Hiển thị tất cả',
+    SHOW_LESS: 'Thu gọn',
+    BUY_ONE_GET_ONE_FREE: 'Mua một tặng một'
   },
   // 排行榜相关文本
   LEADERBOARD: {
-    TITLE: 'Leaderboard',
-    NAME: 'Name',
-    PROFIT: 'Profit',
-    EQUITY: 'Equity',
-    ACCOUNT_SIZE: 'Account Size',
-    GAIN: 'Gain %',
-    COUNTRY: 'Country'
+    TITLE: 'Bảng xếp hạng',
+    NAME: 'Tên',
+    PROFIT: 'Lợi nhuận',
+    EQUITY: 'Vốn chủ sở hữu',
+    ACCOUNT_SIZE: 'Quy mô tài khoản',
+    GAIN: 'Tăng %',
+    COUNTRY: 'Quốc gia'
   },
   // Challenge Rules 相关文本
   CHALLENGE_RULES: {
-    TITLE: 'How it works',
+    TITLE: 'Cách thức hoạt động',
     HEADER: {
-      TITLE: 'How the Prop Trader Challeng Works',
+      TITLE: 'Cách thức Prop Trader Challenge hoạt động',
       DESCRIPTION:
-        'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
+        'Vượt qua thành công Giai đoạn Thử thách và Giai đoạn Đánh giá để trở thành Prop Trader.'
     },
     STEP_1: {
-      NUMBER: 'STEP 01',
-      TITLE: 'Challenge Phase',
+      NUMBER: 'BƯỚC 01',
+      TITLE: 'Giai đoạn Thử thách',
       DESCRIPTION:
-        'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+        'Vebson Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công Vebson Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
       RULES: {
-        PROFIT: 'Profit target 10%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'Mục tiêu lợi nhuận 10%',
+        LOSS: 'Giới hạn thua lỗ 10%',
+        TIME: 'Không giới hạn thời gian'
       }
     },
     STEP_2: {
-      NUMBER: 'STEP 02',
-      TITLE: 'Evaluation Phase',
+      NUMBER: 'BƯỚC 02',
+      TITLE: 'Giai đoạn Đánh giá',
       DESCRIPTION:
-        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
+        'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong Vebson Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
       RULES: {
-        PROFIT: 'Profit target 5%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'Mục tiêu lợi nhuận 5%',
+        LOSS: 'Giới hạn thua lỗ 10%',
+        TIME: 'Không giới hạn thời gian'
       }
     },
     STEP_3: {
-      NUMBER: 'STEP 03',
-      TITLE: 'Become An Prop Trader',
+      NUMBER: 'BƯỚC 03',
+      TITLE: 'Trở thành Prop Trader',
       DESCRIPTION:
-        'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+        'Bằng cách hoàn thành thành công cả hai giai đoạn, các nhà giao dịch chứng minh được sự thành thạo trong giao dịch của họ. Với tư cách là Prop Trader, họ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép họ giao dịch và kiếm lợi nhuận. Ngoài ra, Prop Traders còn đủ điều kiện để được hoàn lại khoản phí đã trả trong giai đoạn Thử thách.',
       RULES: {
-        PROFIT: 'No profit target',
-        LOSS: 'Loss limits 10%',
-        REFUND: 'Get refund'
+        PROFIT: 'Không có mục tiêu lợi nhuận',
+        LOSS: 'Giới hạn thua lỗ 10%',
+        REFUND: 'Nhận hoàn tiền'
       }
     }
   },
   TRADING_CONDITIONS_INFO: {
     fees: {
-      title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
+      title: 'Phí',
+      message:
+        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành VEBSON Trader.'
     },
     profitTarget: {
-      title: 'Profit Target',
-      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.`
+      title: 'Mục tiêu Lợi nhuận',
+      message:
+        'Mục tiêu Lợi nhuận trong VEBSON Challenge được đặt ở mức 10% số dư ban đầu và 5% trong Giai đoạn Xác minh. Mục tiêu lợi nhuận có nghĩa là nhà giao dịch đạt được lợi nhuận trong tổng các vị thế đã đóng trên tài khoản giao dịch được chỉ định bất kỳ lúc nào trong Thời gian Giao dịch không giới hạn. Ngoài ra, xin lưu ý rằng để tiến tới giai đoạn tiếp theo, tất cả các vị thế phải được đóng. Ví dụ: Nếu bạn giao dịch VEBSON Challenge với số dư tài khoản $100,000, mục tiêu lợi nhuận của bạn là $10,000 trong VEBSON Challenge và sau đó là $5,000 trong Giai đoạn Xác minh.'
     },
     maxDailyLoss: {
-      title: 'Maximum Daily Loss',
-      message: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% 
-        from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central 
-        European (Summer) Time], the result of all closed positions in sum with the currently open floating 
-        P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      title: 'Thua lỗ Tối đa Hàng ngày',
+      message: `Quy tắc này còn được gọi là "stop-loss hàng ngày của nhà giao dịch". Theo quy tắc của chúng tôi, điều này được đặt ở mức 5% 
+        từ số dư tài khoản ban đầu. Quy tắc nói rằng tại bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ (Mùa hè) Trung Âu], kết quả của tất cả các vị thế đã đóng cộng với P/L (lợi nhuận/thua lỗ) đang mở hiện tại không được chạm đến giới hạn thua lỗ hàng ngày đã định. Công thức tính:
 
-        Current daily loss = results of closed positions of this day + result of open positions.
+        Thua lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày này + kết quả của các vị thế đang mở.
 
-        For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the 
-        Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account 
-        must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating 
-        losses. The limit is inclusive of commissions and swaps.
+        Ví dụ, trong trường hợp VEBSON Challenge với số dư tài khoản ban đầu là $200,000, giới hạn Thua lỗ Tối đa Hàng ngày là $10,000. Nếu bạn thua lỗ $8,000 trong các giao dịch đã đóng, tài khoản của bạn không được giảm quá $2,000 trong ngày này. Nó cũng không được giảm -$2,000 trong các khoản lỗ đang mở của bạn. Giới hạn này bao gồm cả phí hoa hồng và swap.
 
-        Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more 
-        than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. 
-        For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new 
-        trade that goes into a floating loss of some -$5,700 but ends up positive in the end, 
-        unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, 
-        which is more than the permitted loss of $10,000.
+        Ngược lại, nếu bạn lãi $5,000 trong một ngày, thì bạn có thể chịu thua lỗ $15,000, nhưng không được nhiều hơn thế. Một lần nữa, xin nhắc lại rằng Thua lỗ Tối đa Hàng ngày của bạn cũng tính cả các giao dịch đang mở của bạn. Ví dụ, nếu trong một ngày, bạn có các giao dịch đã đóng với khoản lỗ $6,000 và sau đó bạn mở một giao dịch mới đi vào khoản lỗ -$5,700 nhưng cuối cùng lại có lãi, thật không may, đã quá muộn. Tại một thời điểm, thua lỗ hàng ngày của bạn là -$11,700 trên vốn chủ sở hữu, vượt quá mức thua lỗ cho phép là $10,000.
 
-        Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a 
-        profit of $4,000. On the same day, you have an open position with a currently floating loss of 
-        $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 
-        ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open 
-        loss of $13,000 after midnight, the daily loss limit will be violated. This is because your 
-        previous day profit doesn't count to a new day and the open loss of $13,000 exceeds the max daily 
-        permitted loss of $10,000.
+        Hãy cẩn thận vì Thua lỗ Tối đa Hàng ngày được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lợi nhuận $4,000. Trong cùng ngày đó, bạn có một vị thế đang mở với khoản lỗ hiện tại là $13,000. Trong ngày này, thua lỗ tối đa hàng ngày không bị vi phạm. Thua lỗ hàng ngày hiện tại là $9,000 (lợi nhuận đã đóng $4,000 – vị thế đang mở -$13,000). Tuy nhiên, nếu bạn giữ vị thế này với khoản lỗ đang mở $13,000 sau nửa đêm, giới hạn thua lỗ hàng ngày sẽ bị vi phạm. Điều này là do lợi nhuận ngày trước của bạn không được tính vào ngày mới và khoản lỗ đang mở $13,000 vượt quá mức thua lỗ tối đa hàng ngày cho phép là $10,000.
 
-        The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a 
-        clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as 
-        the account value will not drop below the limit. That's also why the Maximum Daily Loss limit 
-        includes your possible floating losses.
+        Mức Thua lỗ Tối đa Hàng ngày cho nhà giao dịch đủ không gian để giao dịch và nó đảm bảo một rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không giảm xuống dưới giới hạn. Đó cũng là lý do tại sao giới hạn Thua lỗ Tối đa Hàng ngày bao gồm cả các khoản lỗ đang mở có thể của bạn.
 
-        You can get more insight into why this rule is in place in this article.`
+        Bạn có thể hiểu rõ hơn về lý do tại sao quy tắc này được áp dụng trong bài viết này.`
     },
     maxTotalLoss: {
-      title: 'Maximum Total Loss',
-      message: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 90% of its value under any circumstance.`
+      title: 'Tổng Thua lỗ Tối đa',
+      message:
+        'Quy tắc này còn được gọi là "stop-loss tài khoản". Vốn chủ sở hữu của tài khoản giao dịch không được, tại bất kỳ thời điểm nào trong thời gian tồn tại của tài khoản, giảm xuống dưới 90% số dư tài khoản ban đầu. Đối với VEBSON Challenge với số dư $100,000, điều này có nghĩa là vốn chủ sở hữu tài khoản thấp nhất có thể là $90,000. Một lần nữa, đây là tổng của cả vị thế đã đóng và đang mở (vốn chủ sở hữu tài khoản, không phải số dư). Logic tính toán giống như với Thua lỗ Tối đa Hàng ngày; sự khác biệt duy nhất là nó không giới hạn trong một ngày mà là toàn bộ thời gian của giai đoạn kiểm tra. Giới hạn bao gồm cả phí hoa hồng và swap. 10% số dư tài khoản ban đầu cho nhà giao dịch đủ không gian để chứng minh rằng tài khoản của họ phù hợp cho đầu tư. Đó là một vùng đệm giúp giữ nhà giao dịch trong cuộc chơi ngay cả khi có một số thua lỗ ban đầu. Nhà đầu tư có sự đảm bảo rằng tài khoản của nhà giao dịch không thể giảm xuống dưới 90% giá trị của nó trong bất kỳ trường hợp nào.'
     },
     minTradingDays: {
-      title: 'Minimum Trading Days',
-      message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
+      title: 'Số ngày Giao dịch Tối thiểu',
+      message:
+        'Để đáp ứng mục tiêu này, bạn phải giao dịch ít nhất 4 ngày trong chu kỳ thời gian hiện tại. Ít nhất một vị thế phải được mở trong mỗi ngày này. Một ngày giao dịch được định nghĩa là một ngày khi ít nhất một giao dịch được thực hiện. Nếu một giao dịch được giữ trong nhiều ngày, chỉ ngày thực hiện giao dịch được coi là ngày giao dịch.'
     },
     tradingPeriod: {
-      title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      title: 'Tổng Thời gian Giao dịch',
+      message:
+        'Sự bình tĩnh là vô cùng quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt các nhà giao dịch của mình dưới áp lực không cần thiết và do đó, Thời gian Giao dịch là hoàn toàn không giới hạn. Với VENSON, bạn có thể dành nhiều thời gian cần thiết để đạt được Mục tiêu Lợi nhuận của mình.'
     }
   },
   ADD_CHALLENGE: {
-    TITLE: 'Add Challenge',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
+    TITLE: 'Thêm thử thách',
+    TRADING_ACCOUNT_CURRENCY: 'Tiền tệ tài khoản giao dịch',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'Tiền tệ tài khoản giao dịch',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Prop Trader Challenge accounts are available."
+        'Tiền tệ tài khoản không thể thay đổi sau này. Các khoản rút tiền sau đó có thể được chuyển đổi sang bất kỳ loại tiền tệ nào có sẵn trong tài khoản Prop Trader Challenge.'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'Số dư tài khoản',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
+      title: 'Số dư tài khoản',
       message:
-        'Select your preferred account balance. Higher balances offer greater trading opportunities but also require larger initial investments.'
+        'Chọn số dư tài khoản ưa thích của bạn. Số dư cao hơn mang lại cơ hội giao dịch lớn hơn nhưng cũng yêu cầu đầu tư ban đầu lớn hơn.'
     },
     CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'Choose Account Size:',
-      TWO_PHASE: '2 Phase Challenge'
+      TITLE: 'Chọn quy mô tài khoản:',
+      TWO_PHASE: 'Thử thách 2 giai đoạn'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'Loại tài khoản',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'Loại tài khoản',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'Chọn giữa VBS Basic (đòn bẩy 1:100) và VBS Pro (đòn bẩy 1:30). Tài khoản Pro cho phép giao dịch qua đêm và giao dịch tin tức với đòn bẩy thận trọng hơn.'
     },
     CURRENCY: {
       USD: 'USD',
@@ -251,291 +237,291 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(Đòn bẩy 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(Đòn bẩy 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
-    TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
-    CONFIRM_BUTTON: 'Confirm & Proceed to payment',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
+      'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian có tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
+    TERMS_TITLE: 'ĐIỀU KHOẢN VÀ ĐIỀU KIỆN PROP TRADER (PTC)',
+    CONFIRM_BUTTON: 'Xác nhận & Tiến hành thanh toán',
+    BUY_ONE_GET_ONE_FREE: 'Mua một tặng một',
     PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`,
+      `Dùng thử VBS ${balance} USD miễn phí có sẵn với giá $${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản dùng thử VBS ${balance2} USD đang hoạt động`,
     BUTTON: {
-      CONFIRM: 'Confirm & Proceed to payment',
-      CONFIRM_WITH_PRICE: price => `Confirm & Proceed to payment ($${price})`
+      CONFIRM: 'Xác nhận & Tiến hành thanh toán',
+      CONFIRM_WITH_PRICE: price => `Xác nhận & Tiến hành thanh toán ($${price})`
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'Giá ước tính'
     },
-    PAYMENT_METHOD: 'Payment Method',
-    COUPON: 'Coupon',
-    NO_COUPONS_AVAILABLE: 'No coupons available yet',
-    PLATFORM: 'Platform',
-    TERMS_AND_CONDITIONS: 'Terms and Conditions',
-    BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
+    PAYMENT_METHOD: 'Phương thức thanh toán',
+    COUPON: 'Phiếu giảm giá',
+    NO_COUPONS_AVAILABLE: 'Chưa có phiếu giảm giá',
+    PLATFORM: 'Nền tảng',
+    TERMS_AND_CONDITIONS: 'Điều khoản và điều kiện',
+    BUY_ONE_GET_ONE_TITLE: 'Mua 1 tặng 1',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmount} prop trader challenge.'
+      'Người dùng đã mua thành công thử thách $${amount} sẽ được nhận miễn phí thử thách prop trader $${giftAmount}.'
   },
   PAY_ORDER: {
-    TITLE: 'Pay for the order',
+    TITLE: 'Thanh toán đơn hàng',
     STATUS: {
-      TITLE: 'The order has been received',
+      TITLE: 'Đơn hàng đã được nhận',
       DESCRIPTION:
-        'We will start processing your Prop Trader Challenge as soon as we receive the payment. Your login credentials will be emailed to you within 24 hours of receiving the payment.'
+        'Chúng tôi sẽ bắt đầu xử lý Prop Trader Challenge của bạn ngay khi nhận được thanh toán. Thông tin đăng nhập của bạn sẽ được gửi qua email trong vòng 24 giờ sau khi nhận được thanh toán.'
     },
     LABELS: {
-      ORDER_NUMBER: 'Order number',
-      ACCOUNT_SIZE: 'Account Size',
-      ACCOUNT_TYPE: 'Account Type',
-      COUPON: 'Coupon',
-      TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-      PLATFORM: 'Platform',
-      PAYMENT_METHOD: 'Payment Method'
+      ORDER_NUMBER: 'Số đơn hàng',
+      ACCOUNT_SIZE: 'Quy mô tài khoản',
+      ACCOUNT_TYPE: 'Loại tài khoản',
+      COUPON: 'Phiếu giảm giá',
+      TRADING_ACCOUNT_CURRENCY: 'Tiền tệ tài khoản giao dịch',
+      PLATFORM: 'Nền tảng',
+      PAYMENT_METHOD: 'Phương thức thanh toán'
     },
     VALUES: {
-      WALLET: 'Wallet',
-      CHOOSE: 'Choose',
+      WALLET: 'Ví',
+      CHOOSE: 'Chọn',
       PLATFORM: 'MT5',
       ACCOUNT_TYPE: 'VBS Basic',
       CURRENCY: 'USD'
     },
     BUTTON: {
-      PAY: 'Pay for the order'
+      PAY: 'Thanh toán đơn hàng'
     },
     SHEETS: {
       WALLET: {
-        TITLE: 'Wallet',
+        TITLE: 'Ví',
         OPTIONS: [
-          { label: 'Wallet', value: 'Wallet' },
+          { label: 'Ví', value: 'Wallet' },
           { label: 'USDT', value: 'USDT' }
         ]
       },
       COUPON: {
-        TITLE: 'Select Available Coupon',
-        EMPTY_TEXT: 'No coupons available yet'
+        TITLE: 'Chọn phiếu giảm giá có sẵn',
+        EMPTY_TEXT: 'Chưa có phiếu giảm giá'
       }
     }
   },
   ACCOUNT_LIST: {
-    TITLE: 'Account purchased',
+    TITLE: 'Tài khoản đã mua',
     LABELS: {
-      LOGIN: 'Login:',
-      BALANCE: 'Balance:',
-      RESULT: 'Result:'
+      LOGIN: 'Đăng nhập:',
+      BALANCE: 'Số dư:',
+      RESULT: 'Kết quả:'
     },
     BUTTONS: {
-      CREDENTIALS: 'Credentials',
-      DETAIL: 'Detail'
+      CREDENTIALS: 'Thông tin đăng nhập',
+      DETAIL: 'Chi tiết'
     },
     FILTER: {
-      ALL: 'ALL',
-      FAILED: 'Failed',
-      ONGOING: 'Ongoing',
-      UNCHALLENGED: 'Unchallenged'
+      ALL: 'TẤT CẢ',
+      FAILED: 'Thất bại',
+      ONGOING: 'Đang diễn ra',
+      UNCHALLENGED: 'Chưa thử thách'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Login Credentials',
+      TITLE: 'Thông tin đăng nhập',
       LABELS: {
-        LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Master Password:',
-        READ_ONLY_PASSWORD: 'Read-only password:',
-        SERVER: 'Server:'
+        LOGIN: 'Đăng nhập:',
+        MASTER_PASSWORD: 'Mật khẩu chính:',
+        READ_ONLY_PASSWORD: 'Mật khẩu chỉ đọc:',
+        SERVER: 'Máy chủ:'
       },
       BUTTONS: {
-        CHANGE: 'CHANGE',
+        CHANGE: 'THAY ĐỔI',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Web trading'
+        WEB_TRADING: 'Giao dịch web'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
       CHANGE_PASSWORD_DIALOG: {
-        TITLE: 'Change Password',
-        NEW_PASSWORD: 'New Password',
-        CONFIRM_PASSWORD: 'Confirm Password',
+        TITLE: 'Đổi mật khẩu',
+        NEW_PASSWORD: 'Mật khẩu mới',
+        CONFIRM_PASSWORD: 'Xác nhận mật khẩu',
         PLACEHOLDERS: {
-          PASSWORD: 'Please enter'
+          PASSWORD: 'Vui lòng nhập'
         },
         PASSWORD_RULES:
-          'Password must be at least 8 characters long and contain a combination of uppercase and lowercase letters, numbers, and special characters.',
-        CANCEL: 'Cancel',
+          'Mật khẩu phải có ít nhất 8 ký tự và chứa sự kết hợp của chữ hoa, chữ thường, số và ký tự đặc biệt.',
+        CANCEL: 'Hủy',
         CONFIRM: 'OK',
-        SUCCESS: 'Password changed successfully',
-        ERROR: 'Failed to change password',
-        EMPTY_PASSWORD: 'Please enter password',
-        PASSWORD_MISMATCH: 'Passwords do not match',
-        INVALID_PASSWORD: 'Password does not meet requirements'
+        SUCCESS: 'Đổi mật khẩu thành công',
+        ERROR: 'Đổi mật khẩu thất bại',
+        EMPTY_PASSWORD: 'Vui lòng nhập mật khẩu',
+        PASSWORD_MISMATCH: 'Mật khẩu không khớp',
+        INVALID_PASSWORD: 'Mật khẩu không đáp ứng yêu cầu'
       }
     },
     ACTIONS: {
-      CREDENTIALS: 'View Credentials',
-      DETAIL: 'View Detail'
+      CREDENTIALS: 'Xem thông tin đăng nhập',
+      DETAIL: 'Xem chi tiết'
     }
   },
   ACCOUNT_INTRO: {
-    TITLE: 'Account introduction',
+    TITLE: 'Giới thiệu tài khoản',
     CHALLENGE: {
       TITLE: 'Prop Trader Challenge',
       DESCRIPTION:
-        'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
-      AMOUNT: 'Trade up to $200,000 Prop Trader Account',
+        'Cho chúng tôi thấy kỹ năng giao dịch của bạn. Vượt qua Khóa Đánh giá và nhận Tài khoản Prop Trader!',
+      AMOUNT: 'Giao dịch lên đến $200,000 Tài khoản Prop Trader',
       FEATURES: {
-        FEATURE1: 'We provide you with up to $200,000 Prop Trader Account',
-        FEATURE2: 'Prove your trading skills',
-        FEATURE3: 'Full Account Analysis',
-        FEATURE4: 'Premium Apps'
+        FEATURE1: 'Chúng tôi cung cấp cho bạn Tài khoản Prop Trader lên đến $200,000',
+        FEATURE2: 'Chứng minh kỹ năng giao dịch của bạn',
+        FEATURE3: 'Phân tích tài khoản đầy đủ',
+        FEATURE4: 'Ứng dụng cao cấp'
       },
-      BUTTON: 'START Prop Trader CHALLENGE'
+      BUTTON: 'BẮT ĐẦU Prop Trader CHALLENGE'
     },
     FREE_TRIAL: {
-      TITLE: 'Free Trial',
-      DESCRIPTION: 'Master your skills',
-      AMOUNT: 'Practice your trading without risking anything',
+      TITLE: 'Dùng thử miễn phí',
+      DESCRIPTION: 'Thành thạo kỹ năng của bạn',
+      AMOUNT: 'Thực hành giao dịch mà không cần rủi ro',
       FEATURES: {
-        FEATURE1: 'No eligibility for an Prop Trader Account',
-        FEATURE2: '14 days',
-        FEATURE3: 'Basic Account Analysis',
-        FEATURE4: 'Limited Apps'
+        FEATURE1: 'Không đủ điều kiện cho Tài khoản Prop Trader',
+        FEATURE2: '14 ngày',
+        FEATURE3: 'Phân tích tài khoản cơ bản',
+        FEATURE4: 'Ứng dụng giới hạn'
       },
-      BUTTON: 'TRY FOR FREE',
-      TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
+      BUTTON: 'DÙNG THỬ MIỄN PHÍ',
+      TIPS: 'Hãy tận dụng cơ hội này để cảm nhận các Mục tiêu Giao dịch của chúng tôi mà không cần rủi ro. Hãy kỷ luật và quản lý rủi ro cẩn thận. Dùng thử miễn phí 14 ngày của chúng tôi là phiên bản rút gọn của Prop Trader Challenge để bạn thực hành giao dịch với chúng tôi. Theo dõi hiệu suất của bạn trong Tài khoản.'
     }
   },
   COMMON: {
-    COPY_SUCCESS: 'Copied successfully',
-    COPY_FAILED: 'Copy failed',
-    NO_CONTENT: 'No content to copy',
-    NO_DATA: 'No data'
+    COPY_SUCCESS: 'Sao chép thành công',
+    COPY_FAILED: 'Sao chép thất bại',
+    NO_CONTENT: 'Không có nội dung để sao chép',
+    NO_DATA: 'Không có dữ liệu'
   },
   ERRORS: {
-    FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
-    FETCH_DOWNLOAD_LINKS: 'Failed to fetch download links',
-    OPEN_DOWNLOAD_LINK: 'Failed to open download link',
-    DOWNLOAD_LINK_NOT_AVAILABLE: 'Download link not available',
+    FETCH_PASSWORDS_ERROR: 'Không thể lấy mật khẩu: {message}',
+    FETCH_DOWNLOAD_LINKS: 'Không thể lấy liên kết tải xuống',
+    OPEN_DOWNLOAD_LINK: 'Không thể mở liên kết tải xuống',
+    DOWNLOAD_LINK_NOT_AVAILABLE: 'Liên kết tải xuống không khả dụng',
     DOWNLOAD: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'Không thể lấy liên kết tải xuống',
+      LINK_NOT_AVAILABLE: 'Liên kết tải xuống không khả dụng',
+      HANDLE_FAILED: 'Không thể xử lý tải xuống'
     },
     // 认证相关错误
     AUTH: {
-      FAILED: 'Authentication failed, please login again',
-      EXPIRED: 'Authentication expired, please login again',
-      UNAUTHORIZED: 'Unauthorized access, please login with appropriate credentials'
+      FAILED: 'Xác thực thất bại, vui lòng đăng nhập lại',
+      EXPIRED: 'Xác thực đã hết hạn, vui lòng đăng nhập lại',
+      UNAUTHORIZED: 'Truy cập không được phép, vui lòng đăng nhập với thông tin xác thực thích hợp'
     },
     // 登录相关错误
     LOGIN: {
-      FAILED: 'Login failed, please try again',
-      INVALID_CREDENTIALS: 'Invalid whatsapp/email/phone or password',
-      COMMON: 'An error occurred during login'
+      FAILED: 'Đăng nhập thất bại, vui lòng thử lại',
+      INVALID_CREDENTIALS: 'WhatsApp/email/số điện thoại hoặc mật khẩu không hợp lệ',
+      COMMON: 'Đã xảy ra lỗi trong quá trình đăng nhập'
     },
     // 注册相关错误
     REGISTER: {
-      FAILED: 'Registration failed',
-      COMMON: 'An error occurred during registration'
+      FAILED: 'Đăng ký thất bại',
+      COMMON: 'Đã xảy ra lỗi trong quá trình đăng ký'
     },
     // 验证码相关错误
     VERIFICATION: {
-      SEND_FAILED: 'Failed to send verification code',
-      VERIFY_FAILED: 'Failed to verify code'
+      SEND_FAILED: 'Không thể gửi mã xác minh',
+      VERIFY_FAILED: 'Không thể xác minh mã'
     },
     // 密码相关错误
     PASSWORD: {
-      RESET_FAILED: 'Failed to reset password',
-      CHANGE_FAILED: 'Failed to change password'
+      RESET_FAILED: 'Không thể đặt lại mật khẩu',
+      CHANGE_FAILED: 'Không thể thay đổi mật khẩu'
     },
     // 账户相关错误
     ACCOUNT: {
-      CREATE_FAILED: 'Failed to create account',
-      FETCH_FAILED: 'Failed to fetch account information'
+      CREATE_FAILED: 'Không thể tạo tài khoản',
+      FETCH_FAILED: 'Không thể lấy thông tin tài khoản'
     },
     // 支付相关错误
     PAYMENT: {
-      FAILED: 'Payment failed',
-      PROCESS_FAILED: 'Failed to process payment'
+      FAILED: 'Thanh toán thất bại',
+      PROCESS_FAILED: 'Không thể xử lý thanh toán'
     },
     // 国家/地区相关错误
     COUNTRY: {
-      FETCH_FAILED: 'Failed to fetch country list'
+      FETCH_FAILED: 'Không thể lấy danh sách quốc gia'
     },
     // 复制相关错误
     COPY: {
-      FAILED: 'Failed to copy',
-      LINK_FAILED: 'Failed to copy link'
+      FAILED: 'Không thể sao chép',
+      LINK_FAILED: 'Không thể sao chép liên kết'
     },
     // 通用错误
     COMMON: {
-      NETWORK_ERROR: 'Network error occurred',
-      SERVER_ERROR: 'Server error occurred',
-      UNKNOWN_ERROR: 'An unknown error occurred'
+      NETWORK_ERROR: 'Đã xảy ra lỗi mạng',
+      SERVER_ERROR: 'Đã xảy ra lỗi máy chủ',
+      UNKNOWN_ERROR: 'Đã xảy ra lỗi không xác định'
     },
     USER: {
-      GET_INFO_FAILED: 'Failed to get user information',
-      UPDATE_INFO_FAILED: 'Failed to update user information',
-      LOGOUT_FAILED: 'Failed to logout'
+      GET_INFO_FAILED: 'Không thể lấy thông tin người dùng',
+      UPDATE_INFO_FAILED: 'Không thể cập nhật thông tin người dùng',
+      LOGOUT_FAILED: 'Không thể đăng xuất'
     },
     PERSONAL_INFO: {
-      GET_INFO_FAILED: 'Failed to get personal information',
-      UPDATE_INFO_FAILED: 'Failed to update personal information'
+      GET_INFO_FAILED: 'Không thể lấy thông tin cá nhân',
+      UPDATE_INFO_FAILED: 'Không thể cập nhật thông tin cá nhân'
     },
     BALANCE: {
-      GET_BALANCE_FAILED: 'Failed to get balance information'
+      GET_BALANCE_FAILED: 'Không thể lấy thông tin số dư'
     },
     NEXT_LEVEL: {
-      FAILED: 'Failed to enter next level'
+      FAILED: 'Không thể vào cấp độ tiếp theo'
     }
   },
   // 添加账户详情相关的文本
   ACCOUNT_DETAIL: {
-    TITLE: 'Account Detail',
+    TITLE: 'Chi tiết tài khoản',
     TRADER_CHALLENGE: {
-      TITLE: 'Challenge',
+      TITLE: 'Thử thách',
       LABELS: {
-        STATUS: 'Status',
-        START: 'Start',
-        ACCOUNT_SIZE: 'Account Size',
-        ACCOUNT_TYPE: 'Account Type',
-        CURRENT_PHASE: 'Current Phase',
-        PLATFORM: 'Platform (MT5)',
-        LAST_UPDATED: 'Last updated'
+        STATUS: 'Trạng thái',
+        START: 'Bắt đầu',
+        ACCOUNT_SIZE: 'Quy mô tài khoản',
+        ACCOUNT_TYPE: 'Loại tài khoản',
+        CURRENT_PHASE: 'Giai đoạn hiện tại',
+        PLATFORM: 'Nền tảng (MT5)',
+        LAST_UPDATED: 'Cập nhật lần cuối'
       },
       VALUES: {
-        DOWNLOAD: 'Download',
-        CANCELED: 'Canceled',
+        DOWNLOAD: 'Tải xuống',
+        CANCELED: 'Đã hủy',
         VBS_BASIC: 'VBS Basic',
-        CHALLENGE_PHASE: 'Challenge Phase'
+        CHALLENGE_PHASE: 'Giai đoạn thử thách'
       }
     },
     CURRENT_RESULTS: {
-      TITLE: 'Current Results',
+      TITLE: 'Kết quả hiện tại',
       LABELS: {
-        TODAY_PERMITTED_LOSS: "Today's permitted loss",
-        MAX_PERMITTED_LOSS: 'Max permitted loss',
-        TODAY_PROFIT: "Today's profit"
+        TODAY_PERMITTED_LOSS: 'Thua lỗ cho phép hôm nay',
+        MAX_PERMITTED_LOSS: 'Thua lỗ tối đa cho phép',
+        TODAY_PROFIT: 'Lợi nhuận hôm nay'
       },
       INFO_MESSAGES: {
         TODAY_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have on any given day, relative to the current equity of your account.',
+          'Giá trị này cho biết số tiền thua lỗ được phép bạn có trong bất kỳ ngày nào, tương đối với vốn chủ sở hữu hiện tại của tài khoản của bạn.',
         MAX_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have in total, relative to the current equity of your account.',
+          'Giá trị này cho biết tổng số tiền thua lỗ được phép bạn có, tương đối với vốn chủ sở hữu hiện tại của tài khoản của bạn.',
         TODAY_PROFIT:
-          'This value shows your closed and floating P/L as measured from the midnight CE(S)T.'
+          'Giá trị này hiển thị P/L đã đóng và đang mở của bạn được tính từ nửa đêm CE(S)T.'
       }
     },
     CURRENT_RESULTS_CHART: {
-      TITLE: 'Current Results',
-      INFO_MESSAGE: 'Trading results chart information',
+      TITLE: 'Kết quả hiện tại',
+      INFO_MESSAGE: 'Thông tin biểu đồ kết quả giao dịch',
       NO_DATA_MESSAGE:
-        'The chart and other MetriX values will be updated with the first closed trade'
+        'Biểu đồ và các giá trị MetriX khác sẽ được cập nhật với giao dịch đầu tiên được đóng'
     },
     CONSISTENCY_SCORE: {
-      TITLE: 'Consistency Score',
-      INFO_MESSAGE: 'Trading consistency score information',
+      TITLE: 'Điểm số nhất quán',
+      INFO_MESSAGE: 'Thông tin điểm số nhất quán trong giao dịch',
       SEGMENTS: {
         LOW: '0-30%',
         MEDIUM: '30%-80%',
@@ -543,132 +529,132 @@ export const TEXTS = {
       }
     },
     OBJECTIVES: {
-      TITLE: 'Objectives',
-      INFO_MESSAGE: 'Trading objectives information',
+      TITLE: 'Mục tiêu',
+      INFO_MESSAGE: 'Thông tin mục tiêu giao dịch',
       TABLE_HEADERS: {
-        TRADING: 'Trading\nObjectives',
-        RESULTS: 'Results',
-        SUMMARY: 'Summary'
+        TRADING: 'Mục tiêu\nGiao dịch',
+        RESULTS: 'Kết quả',
+        SUMMARY: 'Tổng kết'
       },
       ITEMS: {
         TRADING_DAYS: {
-          LABEL: 'Minimum {days}\nTrading Days',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Tối thiểu {days}\nNgày giao dịch',
+          PASS: 'ĐẠT',
+          NOT_PASS: 'KHÔNG ĐẠT'
         },
         MAX_DAILY_LOSS: {
-          LABEL: 'Max Daily\nLoss ${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Thua lỗ tối đa\nhàng ngày ${amount}',
+          PASS: 'ĐẠT',
+          NOT_PASS: 'KHÔNG ĐẠT'
         },
         MAX_LOSS: {
-          LABEL: 'Max Loss\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Thua lỗ tối đa\n${amount}',
+          PASS: 'ĐẠT',
+          NOT_PASS: 'KHÔNG ĐẠT'
         },
         PROFIT_TARGET: {
-          LABEL: 'Profit Target\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Mục tiêu lợi nhuận\n${amount}',
+          PASS: 'ĐẠT',
+          NOT_PASS: 'KHÔNG ĐẠT'
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PHASE_EVALUATION: 'Bắt đầu đánh giá giai đoạn',
+        START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Prop Trader của bạn'
       }
     },
     STATISTICS: {
-      TITLE: 'Statistics',
-      INFO_MESSAGE: 'Trading statistics information',
+      TITLE: 'Thống kê',
+      INFO_MESSAGE: 'Thông tin thống kê giao dịch',
       LABELS: {
-        EQUITY: 'Equity',
-        BALANCE: 'Balance',
-        TRADES: 'No.of trades',
+        EQUITY: 'Vốn chủ sở hữu',
+        BALANCE: 'Số dư',
+        TRADES: 'Số lượng giao dịch',
         LOTS: 'Lots',
-        WIN_RATE: 'Win rate',
-        AVG_PROFIT: 'Average profit',
-        AVG_LOSS: 'Average loss',
-        AVG_RRR: 'Average RRR',
-        EXPECTANCY: 'Expectancy',
-        PROFIT_FACTOR: 'Profit factor',
-        SHARPE_RATIO: 'Sharpe Ratio'
+        WIN_RATE: 'Tỷ lệ thắng',
+        AVG_PROFIT: 'Lợi nhuận trung bình',
+        AVG_LOSS: 'Thua lỗ trung bình',
+        AVG_RRR: 'RRR trung bình',
+        EXPECTANCY: 'Kỳ vọng',
+        PROFIT_FACTOR: 'Hệ số lợi nhuận',
+        SHARPE_RATIO: 'Tỷ số Sharpe'
       },
       INFO_MESSAGES: {
         AVG_RRR:
-          'RRR (Reward-Risk-Ratio) is the ratio between the average profit and average loss of your account positions. RRR alone does not necessarily signify a profitable trading system if not considered together with Win rate.',
+          'RRR (Tỷ lệ Phần thưởng-Rủi ro) là tỷ lệ giữa lợi nhuận trung bình và thua lỗ trung bình của các vị thế tài khoản của bạn. RRR một mình không nhất thiết thể hiện hệ thống giao dịch có lợi nhuận nếu không được xem xét cùng với Tỷ lệ thắng.',
         EXPECTANCY:
-          'Expectancy projects the hypothetical value of any future single trade, based on the ratio of your account win ratio, loss ratio and RRR.',
+          'Kỳ vọng dự đoán giá trị giả thuyết của bất kỳ giao dịch đơn lẻ nào trong tương lai, dựa trên tỷ lệ giữa tỷ lệ thắng, tỷ lệ thua và RRR của tài khoản của bạn.',
         PROFIT_FACTOR:
-          'Profit factor is the ratio of gross profits divided by gross losses. If the Profit factor is above 1, the trading system indicates profitability. The higher the Profit factor, the better.',
-        SHARPE_RATIO: 'Risk-adjusted returns based on daily results.'
+          'Hệ số lợi nhuận là tỷ lệ giữa tổng lợi nhuận chia cho tổng thua lỗ. Nếu Hệ số lợi nhuận trên 1, hệ thống giao dịch cho thấy khả năng sinh lời. Hệ số lợi nhuận càng cao càng tốt.',
+        SHARPE_RATIO: 'Lợi nhuận điều chỉnh rủi ro dựa trên kết quả hàng ngày.'
       }
     },
     TRADING_JOURNAL: {
-      TITLE: 'Trading Journal',
-      INFO_MESSAGE: 'The trades are in the platform time which might differ from CE(S)T',
+      TITLE: 'Nhật ký giao dịch',
+      INFO_MESSAGE: 'Các giao dịch được tính theo thời gian nền tảng có thể khác với CE(S)T',
       SEARCH: {
-        PLACEHOLDER: 'Input Search'
+        PLACEHOLDER: 'Nhập tìm kiếm'
       },
       SORT: {
-        PLACEHOLDER: 'Sort by Open Time',
-        TITLE: 'Sort',
+        PLACEHOLDER: 'Sắp xếp theo thời gian mở',
+        TITLE: 'Sắp xếp',
         OPTIONS: {
-          OPEN_TIME: 'Sort by Open Time',
-          CLOSE_TIME: 'Sort by Close Time',
-          PROFIT: 'Sort by Profit'
+          OPEN_TIME: 'Sắp xếp theo thời gian mở',
+          CLOSE_TIME: 'Sắp xếp theo thời gian đóng',
+          PROFIT: 'Sắp xếp theo lợi nhuận'
         }
       },
       LABELS: {
-        TICKET: 'Ticket',
-        OPEN: 'Open',
-        CLOSE: 'Close'
+        TICKET: 'Mã giao dịch',
+        OPEN: 'Mở',
+        CLOSE: 'Đóng'
       },
       TABLE_HEADERS: {
-        VOLUME: 'Volume',
-        SYMBOL: 'Symbol',
-        OPEN_PRICE: 'Open Price',
+        VOLUME: 'Khối lượng',
+        SYMBOL: 'Mã',
+        OPEN_PRICE: 'Giá mở',
         TP: 'TP',
         SL: 'SL',
-        CLOSE_PRICE: 'Close Price',
-        PROFIT: 'Profit',
-        DURATION: 'Duration'
+        CLOSE_PRICE: 'Giá đóng',
+        PROFIT: 'Lợi nhuận',
+        DURATION: 'Thời gian'
       }
     },
     DAILY_SUMMARY: {
-      TITLE: 'Daily Summary',
-      INFO_MESSAGE: 'Summary of daily results is calculated in CE(S)T time',
+      TITLE: 'Tổng kết hàng ngày',
+      INFO_MESSAGE: 'Tổng kết kết quả hàng ngày được tính theo thời gian CE(S)T',
       TABLE_HEADERS: {
-        DATE: 'Date',
-        TRADES: 'Trades',
+        DATE: 'Ngày',
+        TRADES: 'Giao dịch',
         LOTS: 'Lots',
-        RESULTS: 'Results'
+        RESULTS: 'Kết quả'
       }
     }
   },
   LOAD_MORE: {
-    LOADING: 'Loading...',
-    NO_MORE: 'No more data',
-    SWIPE_MORE: 'Swipe down to see more'
+    LOADING: 'Đang tải...',
+    NO_MORE: 'Không còn dữ liệu',
+    SWIPE_MORE: 'Vuốt xuống để xem thêm'
   },
   FREE_TRIAL: {
-    TITLE: 'Free Trial',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-    TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.',
+    TITLE: 'Dùng thử miễn phí',
+    TRADING_ACCOUNT_CURRENCY: 'Tiền tệ tài khoản giao dịch',
+    TIPS: 'Hãy tận dụng cơ hội này để cảm nhận Mục tiêu Giao dịch của chúng tôi mà không cần rủi ro. Hãy kỷ luật và quản lý rủi ro của bạn một cách cẩn thận. Bản dùng thử miễn phí 14 ngày của chúng tôi là phiên bản rút gọn của Prop Trader Challenge để bạn thực hành giao dịch với chúng tôi. Theo dõi hiệu suất của bạn trong Tài khoản.',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'Tiền tệ tài khoản giao dịch',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Free Trial accounts are available."
+        'Tiền tệ tài khoản không thể thay đổi sau này. Các khoản rút tiền sau đó có thể được chuyển đổi sang bất kỳ loại tiền tệ nào có sẵn trong tài khoản Dùng thử miễn phí.'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'Số dư tài khoản',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
-      message: 'Select your preferred account balance for your free trial account.'
+      title: 'Số dư tài khoản',
+      message: 'Chọn số dư tài khoản ưa thích cho tài khoản dùng thử miễn phí của bạn.'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'Loại tài khoản',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'Loại tài khoản',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'Chọn giữa VBS Basic (đòn bẩy 1:100) và VBS Pro (đòn bẩy 1:30). Tài khoản Pro cho phép giao dịch qua đêm và giao dịch tin tức với đòn bẩy thận trọng hơn.'
     },
     CURRENCY: {
       USD: 'USD',
@@ -678,867 +664,876 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(Đòn bẩy 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(Đòn bẩy 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+      'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian công bố tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
     BUTTON: {
-      CONFIRM: 'Start Free Trial'
+      CONFIRM: 'Bắt đầu dùng thử miễn phí'
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'Giá ước tính'
     },
-    BUY_ONE_GET_ONE_FREE: 'Free Trial',
+    BUY_ONE_GET_ONE_FREE: 'Dùng thử miễn phí',
     PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`
+      `VBS Dùng thử miễn phí ${balance} USD có sẵn với giá $${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản VBS Dùng thử miễn phí ${balance2} USD đang hoạt động`
   },
   ME: {
     WALLET_CARD: {
-      TITLE: 'Wallet Balance',
+      TITLE: 'Số dư ví',
       BUTTONS: {
-        WITHDRAW: 'Withdraw Funds',
-        DEPOSIT: 'Deposit Funds'
+        WITHDRAW: 'Rút tiền',
+        DEPOSIT: 'Nạp tiền'
       }
     },
     QUICK_ACTIONS: {
       COUPONS: {
-        TITLE: 'My Coupons'
+        TITLE: 'Phiếu giảm giá của tôi'
       },
       BILLING: {
-        TITLE: 'My Billing'
+        TITLE: 'Hóa đơn của tôi'
       }
     },
     PAYOUT_SECTION: {
-      TITLE: 'Pay out',
-      SUBTITLE: 'Ready to request your payout?',
+      TITLE: 'Thanh toán',
+      SUBTITLE: 'Sẵn sàng yêu cầu thanh toán?',
       DESCRIPTION:
-        'Please click on the request payout button then proceed to fill the required information, our team will reach out to you for further advancements.',
-      BUTTON: 'Request Payout'
+        'Vui lòng nhấp vào nút yêu cầu thanh toán sau đó tiến hành điền thông tin cần thiết, đội ngũ của chúng tôi sẽ liên hệ với bạn để tiến hành các bước tiếp theo.',
+      BUTTON: 'Yêu cầu thanh toán'
     },
     TRANSACTION_LIST: {
       LABELS: {
-        LOGIN: 'Login:',
-        TYPE: 'Type',
-        AMOUNT: 'Amount',
-        STATE: 'State',
-        CREATE_TIME: 'Create Time:'
+        LOGIN: 'Đăng nhập:',
+        TYPE: 'Loại',
+        AMOUNT: 'Số tiền',
+        STATE: 'Trạng thái',
+        CREATE_TIME: 'Thời gian tạo:'
       },
-      NO_DATA: 'No Data'
+      NO_DATA: 'Không có dữ liệu'
     },
     BUTTONS: {
-      CHECK: 'Check',
-      EDIT: 'Edit',
-      LOGOUT: 'Logout',
-      DETAILS: 'Details'
+      CHECK: 'Kiểm tra',
+      EDIT: 'Chỉnh sửa',
+      LOGOUT: 'Đăng xuất',
+      DETAILS: 'Chi tiết'
     },
     LOGOUT_DIALOG: {
-      TITLE: 'Logout',
-      MESSAGE: 'Are you sure you want to log out?',
-      CANCEL: 'Cancel',
-      CONFIRM: 'Sure'
+      TITLE: 'Đăng xuất',
+      MESSAGE: 'Bạn có chắc chắn muốn đăng xuất?',
+      CANCEL: 'Hủy',
+      CONFIRM: 'Chắc chắn'
     },
     PERSONAL_CENTER: {
-      TITLE: 'Personal center',
-      INFORMATION: 'Information',
-      SECURITY: 'Security Management',
-      BANK: 'Bank',
-      CONTACT: 'Contact us',
+      TITLE: 'Trung tâm cá nhân',
+      INFORMATION: 'Thông tin',
+      SECURITY: 'Quản lý bảo mật',
+      BANK: 'Ngân hàng',
+      CONTACT: 'Liên hệ chúng tôi',
       CONTACT_DESCRIPTION:
-        "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
-      IB_PROGRAM: 'IB Programe',
+        'Đội ngũ đa ngôn ngữ toàn cầu của Vebson luôn sẵn sàng hỗ trợ và phục vụ bạn để có trải nghiệm giao dịch tuyệt vời',
+      IB_PROGRAM: 'Chương trình IB',
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
-        TITLE: 'IB Programe',
-        COMMISSION_TITLE: 'Prop Trader Partner',
-        COMMISSION_SUBTITLE: 'Commission Structure',
-        COMMISSION_CONTENT:
-          'Earn up to 20% in commission paid out for each of your referral efforts!',
-        JOIN_TITLE: 'Join our Affiliate Programme',
-        JOIN_SUBTITLE: 'Fulfill your potential to the maximum!',
-        JOIN_DESCRIPTION: `Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we'll reach out to discuss the next steps.`,
-        NOVEMBER_TITLE: `VEBSON Affiliate November 2024 – raising the stakes!`,
-        NOVEMBER_DESCRIPTION: `To kick things off, we're boosting your commissions by 25% across all tiers for November only.\nDon't miss this limited-time chance to maximize your earnings!`,
+        TITLE: 'Chương trình IB',
+        COMMISSION_TITLE: 'Đối tác Prop Trader',
+        COMMISSION_SUBTITLE: 'Cơ cấu hoa hồng',
+        COMMISSION_CONTENT: 'Kiếm đến 20% hoa hồng được trả cho mỗi nỗ lực giới thiệu của bạn!',
+        JOIN_TITLE: 'Tham gia Chương trình Đối tác của chúng tôi',
+        JOIN_SUBTITLE: 'Phát huy tối đa tiềm năng của bạn!',
+        JOIN_DESCRIPTION:
+          'Hỗ trợ các nhà giao dịch thiếu vốn hoặc gặp rào cản tâm lý để giải phóng tiềm năng giao dịch của họ thông qua Chương trình Đối tác của chúng tôi! Lan truyền thông tin về dự án của chúng tôi để giúp họ phát triển và được thưởng xứng đáng. Chương trình Đối tác của chúng tôi có nhiều cấp độ và lợi ích khác nhau mà bạn có thể đạt được dần dần. Chỉ cần điền vào mẫu đăng ký để bắt đầu, và chúng tôi sẽ liên hệ để thảo luận về các bước tiếp theo.',
+        NOVEMBER_TITLE: 'Đối tác VEBSON tháng 11 năm 2024 – tăng cược!',
+        NOVEMBER_DESCRIPTION:
+          'Để khởi động, chúng tôi đang tăng hoa hồng của bạn lên 25% trên tất cả các cấp độ chỉ trong tháng 11.\nĐừng bỏ lỡ cơ hội có thời hạn này để tối đa hóa thu nhập của bạn!',
         COMMISSION_LEVELS: {
-          BRONZE: 'Bronze: 8% → Bronze +: 10%',
-          SILVER: 'Silver: 10% → Silver +: 12.5%',
-          GOLD: 'Gold: 15% → Gold +: 18.75%',
-          PLATINUM: 'Platinum: 20% → Platinum +: 25%'
+          BRONZE: 'Đồng: 8% → Đồng +: 10%',
+          SILVER: 'Bạc: 10% → Bạc +: 12.5%',
+          GOLD: 'Vàng: 15% → Vàng +: 18.75%',
+          PLATINUM: 'Bạch kim: 20% → Bạch kim +: 25%'
         },
-        COMPETITION_TITLE: 'Performance Competition',
-        COMPETITION_SUBTITLE: 'Rewards for Top 3 Affiliates in Each Level:',
+        COMPETITION_TITLE: 'Cuộc thi hiệu suất',
+        COMPETITION_SUBTITLE: 'Phần thưởng cho Top 3 Đối tác ở mỗi cấp độ:',
         COMPETITION_REWARDS: {
-          FIRST: '1st Place: 1,080 FTMO Points',
-          SECOND: '2nd Place: 540 FTMO Points',
-          THIRD: '3rd Place: 345 FTMO Points'
+          FIRST: 'Hạng 1: 1,080 điểm FTMO',
+          SECOND: 'Hạng 2: 540 điểm FTMO',
+          THIRD: 'Hạng 3: 345 điểm FTMO'
         },
         COMMISSION_CARDS: {
           BRONZE: {
-            TITLE: 'BRONZE+',
+            TITLE: 'ĐỒNG+',
             COMMISSION: '8%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'Hoa hồng hàng tháng yêu cầu',
             AMOUNT: '€0',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'FTMO Challenge miễn phí',
             CHALLENGE_VALUE: '—'
           },
           SILVER: {
-            TITLE: 'SILVER+',
+            TITLE: 'BẠC+',
             COMMISSION: '10%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'Hoa hồng hàng tháng yêu cầu',
             AMOUNT: '€1,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'FTMO Challenge miễn phí',
             CHALLENGE_VALUE: '—'
           },
           GOLD: {
-            TITLE: 'GOLD+',
+            TITLE: 'VÀNG+',
             COMMISSION: '15%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'Hoa hồng hàng tháng yêu cầu',
             AMOUNT: '€2,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'FTMO Challenge miễn phí',
             CHALLENGE_VALUE: '$50,000'
           },
           PLATINUM: {
-            TITLE: 'PLATINUM+',
+            TITLE: 'BẠCH KIM+',
             COMMISSION: '20%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'Hoa hồng hàng tháng yêu cầu',
             AMOUNT: '€5,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'FTMO Challenge miễn phí',
             CHALLENGE_VALUE: '$100,000'
           }
         },
-        REWARD_TITLE: 'Reward for Every New Trader You Recommend',
+        REWARD_TITLE: 'Phần thưởng cho mỗi nhà giao dịch mới bạn giới thiệu',
         REWARD_DESCRIPTION:
-          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
-        LEVELS_TITLE: 'Different levels of partnership',
+          'Chúng tôi sẽ thưởng cho bạn đối với mỗi nhà giao dịch mới và hữu cơ tham gia với chúng tôi thông qua liên kết độc đáo của bạn.\n\nMỗi khách hàng mới và hữu cơ tham gia với chúng tôi từ liên kết giới thiệu của bạn sẽ giúp bạn kiếm được hoa hồng rất hậu hĩnh từ 8% lên đến 20% giá VEBSON Challenge đầu tiên của họ.',
+        LEVELS_TITLE: 'Các cấp độ đối tác khác nhau',
         LEVELS_DESCRIPTION:
-          'Our Affiliate programme now consists of 4 levels that can be achieved on a monthly basis by referring new traders. Each Reward level has its specific conditions. The more clients you refer on a monthly basis, the higher the level you can reach. Each level then brings a different commission percentage ranging from 8% up to 20%.',
-        GET_STARTED_TITLE: 'Ready to Get Started?',
+          'Chương trình Đối tác của chúng tôi hiện có 4 cấp độ có thể đạt được hàng tháng bằng cách giới thiệu các nhà giao dịch mới. Mỗi cấp độ Phần thưởng có các điều kiện cụ thể. Càng giới thiệu nhiều khách hàng hàng tháng, cấp độ bạn có thể đạt được càng cao. Mỗi cấp độ sau đó mang lại tỷ lệ hoa hồng khác nhau từ 8% lên đến 20%.',
+        GET_STARTED_TITLE: 'Sẵn sàng bắt đầu?',
         GET_STARTED_DESCRIPTION:
-          "Once you're ready, fill register to find the registration form of our Affiliate Programme. Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner.",
-        REGISTER_BUTTON: 'REGISTER',
+          'Khi bạn đã sẵn sàng, hãy đăng ký để tìm mẫu đăng ký của Chương trình Đối tác của chúng tôi. Điền vào mẫu và gửi cho chúng tôi. Chúng tôi sẽ nhanh chóng liên hệ để thảo luận về các bước cụ thể và cơ hội đang chờ đợi bạn với tư cách là đối tác quý giá của chúng tôi.',
+        REGISTER_BUTTON: 'ĐĂNG KÝ',
         REGISTER_DIALOG: {
-          TITLE: 'Registration',
+          TITLE: 'Đăng ký',
           FIRST_NAME: {
-            LABEL: 'First Name',
-            PLACEHOLDER: 'First Name'
+            LABEL: 'Tên',
+            PLACEHOLDER: 'Tên'
           },
           LAST_NAME: {
-            LABEL: 'Last Name',
-            PLACEHOLDER: 'Last Name'
+            LABEL: 'Họ',
+            PLACEHOLDER: 'Họ'
           },
           BUTTONS: {
             CONFIRM: 'OK',
-            CANCEL: 'Cancel'
+            CANCEL: 'Hủy'
           },
           MESSAGES: {
-            REQUIRED_FIELDS: 'Please fill in all required fields',
-            SUBMIT_SUCCESS: 'Registration submitted successfully',
-            SUBMIT_FAILED: 'Registration failed'
+            REQUIRED_FIELDS: 'Vui lòng điền vào tất cả các trường bắt buộc',
+            SUBMIT_SUCCESS: 'Đăng ký thành công',
+            SUBMIT_FAILED: 'Đăng ký thất bại'
           }
         }
       },
       MY_TICKETS: {
-        TITLE: 'My Tickets',
-        REQUEST_NUMBER: 'Request Number',
-        DESCRIPTION: 'Description',
-        REPLY_CONTENT: 'Reply Content',
-        CREATE_TIME: 'Create Time',
-        ADD: 'Add',
-        ADD_TICKET: 'Add Ticket',
-        ADD_TICKET_DESCRIPTION: 'Please enter your description',
+        TITLE: 'Phiếu hỗ trợ của tôi',
+        REQUEST_NUMBER: 'Số yêu cầu',
+        DESCRIPTION: 'Mô tả',
+        REPLY_CONTENT: 'Nội dung trả lời',
+        CREATE_TIME: 'Thời gian tạo',
+        ADD: 'Thêm',
+        ADD_TICKET: 'Thêm phiếu hỗ trợ',
+        ADD_TICKET_DESCRIPTION: 'Vui lòng nhập mô tả của bạn',
         ADD_TICKET_CONFIRM: 'OK',
         MESSAGES: {
           REQUIRED: {
-            DESCRIPTION: 'Please enter description'
+            DESCRIPTION: 'Vui lòng nhập mô tả'
           },
           SUCCESS: {
-            CREATED: 'Ticket created successfully'
+            CREATED: 'Tạo phiếu hỗ trợ thành công'
           }
         }
       }
     },
     SECURITY_MANAGEMENT: {
-      TITLE: 'Security Management',
-      OLD_PASSWORD: 'Old Password',
-      NEW_PASSWORD: 'New Password',
-      CONFIRM_PASSWORD: 'Confirm Password',
-      SAVE: 'Save',
+      TITLE: 'Quản lý bảo mật',
+      OLD_PASSWORD: 'Mật khẩu cũ',
+      NEW_PASSWORD: 'Mật khẩu mới',
+      CONFIRM_PASSWORD: 'Xác nhận mật khẩu',
+      SAVE: 'Lưu',
       MESSAGES: {
         SUCCESS: {
-          PASSWORD_CHANGED: 'Password changed successfully'
+          PASSWORD_CHANGED: 'Thay đổi mật khẩu thành công'
         },
         ERROR: {
           REQUIRED: {
-            PASSWORD: 'Please enter password'
+            PASSWORD: 'Vui lòng nhập mật khẩu'
           },
           INVALID: {
-            PASSWORD: 'Password must be at least 8 characters'
+            PASSWORD: 'Mật khẩu phải có ít nhất 8 ký tự'
           },
-          PASSWORD_MISMATCH: 'Passwords do not match',
-          CHANGE_FAILED: 'Failed to change password'
+          PASSWORD_MISMATCH: 'Mật khẩu không khớp',
+          CHANGE_FAILED: 'Thay đổi mật khẩu thất bại'
         }
       }
     },
     INFORMATION: {
-      TITLE: 'Information',
-      BASIC_INFORMATION: 'Basic information',
-      ID_INFORMATION: 'ID information',
-      FIRST_NAME: 'First Name',
-      LAST_NAME: 'Last Name',
-      GENDER: 'Gender',
-      BIRTH_DAY: 'Birth Day',
-      NATIONALITY: 'Nationality',
-      AREA_CODE: 'Area Code',
-      PHONE_NUMBER: 'Phone Number',
-      CARD_TYPE: 'Card Type',
-      ID_NUMBER: 'ID Number',
-      FRONT_IMAGE: 'Front Image',
-      REVERSE_IMAGE: 'Reverse Image',
-      SAVE: 'Save',
+      TITLE: 'Thông tin',
+      BASIC_INFORMATION: 'Thông tin cơ bản',
+      ID_INFORMATION: 'Thông tin CMND/CCCD',
+      FIRST_NAME: 'Tên',
+      LAST_NAME: 'Họ',
+      GENDER: 'Giới tính',
+      BIRTH_DAY: 'Ngày sinh',
+      NATIONALITY: 'Quốc tịch',
+      AREA_CODE: 'Mã vùng',
+      PHONE_NUMBER: 'Số điện thoại',
+      CARD_TYPE: 'Loại thẻ',
+      ID_NUMBER: 'Số CMND/CCCD',
+      FRONT_IMAGE: 'Ảnh mặt trước',
+      REVERSE_IMAGE: 'Ảnh mặt sau',
+      SAVE: 'Lưu',
       MESSAGES: {
         SUCCESS: {
-          INFO_SAVED: 'Information saved successfully'
+          INFO_SAVED: 'Lưu thông tin thành công'
         },
         ERROR: {
           REQUIRED: {
-            FIRST_NAME: 'Please enter first name',
-            LAST_NAME: 'Please enter last name',
-            GENDER: 'Please select gender',
-            BIRTH_DAY: 'Please select birth day',
-            NATIONALITY: 'Please select nationality',
-            AREA_CODE: 'Please select area code',
-            PHONE_NUMBER: 'Please enter phone number',
-            CARD_TYPE: 'Please select card type',
-            ID_NUMBER: 'Please enter ID number',
-            FRONT_IMAGE: 'Please upload front image',
-            REVERSE_IMAGE: 'Please upload reverse image'
+            FIRST_NAME: 'Vui lòng nhập tên',
+            LAST_NAME: 'Vui lòng nhập họ',
+            GENDER: 'Vui lòng chọn giới tính',
+            BIRTH_DAY: 'Vui lòng chọn ngày sinh',
+            NATIONALITY: 'Vui lòng chọn quốc tịch',
+            AREA_CODE: 'Vui lòng chọn mã vùng',
+            PHONE_NUMBER: 'Vui lòng nhập số điện thoại',
+            CARD_TYPE: 'Vui lòng chọn loại thẻ',
+            ID_NUMBER: 'Vui lòng nhập số CMND/CCCD',
+            FRONT_IMAGE: 'Vui lòng tải lên ảnh mặt trước',
+            REVERSE_IMAGE: 'Vui lòng tải lên ảnh mặt sau'
           },
-          SAVE_FAILED: 'Failed to save information'
+          SAVE_FAILED: 'Lưu thông tin thất bại'
         },
         NATIONALITY_RESTRICTION:
-          'We do not offer our services to residents of certain jurisdictions such as Canada, Malaysia, Romania, Singapore, the United States and to jurisdictions on the FATF and EU/UN sanctions lists.'
+          'Chúng tôi không cung cấp dịch vụ cho cư dân của một số khu vực pháp lý như Canada, Malaysia, Romania, Singapore, Hoa Kỳ và các khu vực pháp lý trong danh sách trừng phạt của FATF và EU/UN.'
       }
     },
     BANK: {
-      TITLE: 'Bank',
-      ACCOUNT_TYPE: 'Account type',
-      BANK_NAME: 'Bank name',
-      ACCOUNT_NUMBER: 'Account number',
-      ACCOUNT_NAME: 'Account name',
-      DIGITAL_CURRENCY_ADDRESS: 'Digital currency address',
-      STATUS: 'Status',
-      ADD_BANK_BTN: 'Add bank',
+      TITLE: 'Ngân hàng',
+      ACCOUNT_TYPE: 'Loại tài khoản',
+      BANK_NAME: 'Tên ngân hàng',
+      ACCOUNT_NUMBER: 'Số tài khoản',
+      ACCOUNT_NAME: 'Tên tài khoản',
+      DIGITAL_CURRENCY_ADDRESS: 'Địa chỉ tiền điện tử',
+      STATUS: 'Trạng thái',
+      ADD_BANK_BTN: 'Thêm ngân hàng',
       MESSAGES: {
         SUCCESS: {
-          BANK_ADDED: 'Bank added successfully',
-          BANK_UPDATED: 'Bank updated successfully'
+          BANK_ADDED: 'Thêm ngân hàng thành công',
+          BANK_UPDATED: 'Cập nhật ngân hàng thành công'
         },
         ERROR: {
-          ADD_FAILED: 'Failed to add bank',
-          UPDATE_FAILED: 'Failed to update bank',
-          UPDATE_STATE_FAILED: 'Failed to update bank state'
+          ADD_FAILED: 'Thêm ngân hàng thất bại',
+          UPDATE_FAILED: 'Cập nhật ngân hàng thất bại',
+          UPDATE_STATE_FAILED: 'Cập nhật trạng thái ngân hàng thất bại'
         }
       },
       STATUS_TEXT: {
-        ENABLE: 'Enable',
-        DISABLE: 'Disable'
+        ENABLE: 'Kích hoạt',
+        DISABLE: 'Vô hiệu hóa'
       },
-      DISABLE_CONFIRM: 'Are you sure you want to disable this bank account?',
+      DISABLE_CONFIRM: 'Bạn có chắc chắn muốn vô hiệu hóa tài khoản ngân hàng này?',
       DIALOG: {
-        TITLE: 'illustrate',
-        CONFIRM: 'Sure',
-        CANCEL: 'Cancel'
+        TITLE: 'Minh họa',
+        CONFIRM: 'Chắc chắn',
+        CANCEL: 'Hủy'
       },
       ADD_BANK: {
-        TITLE: 'Add bank',
+        TITLE: 'Thêm ngân hàng',
         ACCOUNT_TYPE: {
-          LABEL: 'Account type',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'Loại tài khoản',
+          PLACEHOLDER: 'Vui lòng chọn'
         },
         CURRENCY: {
-          LABEL: 'Currency',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'Tiền tệ',
+          PLACEHOLDER: 'Vui lòng chọn'
         },
         BANK_NAME: {
-          LABEL: 'Bank name',
-          PLACEHOLDER: 'Please enter bank name'
+          LABEL: 'Tên ngân hàng',
+          PLACEHOLDER: 'Vui lòng nhập tên ngân hàng'
         },
         BANK_CODE: {
-          LABEL: 'Bank code',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Mã ngân hàng',
+          PLACEHOLDER: 'Vui lòng nhập'
         },
         ACCOUNT_NUMBER: {
-          LABEL: 'Account number',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Số tài khoản',
+          PLACEHOLDER: 'Vui lòng nhập'
         },
         ACCOUNT_NAME: {
-          LABEL: 'Account name',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Tên tài khoản',
+          PLACEHOLDER: 'Vui lòng nhập'
         },
         DIGITAL_CURRENCY_ADDRESS: {
-          LABEL: 'Digital currency address',
-          PLACEHOLDER: 'Please enter digital currency address'
+          LABEL: 'Địa chỉ tiền điện tử',
+          PLACEHOLDER: 'Vui lòng nhập địa chỉ tiền điện tử'
         },
         IFSC: {
           LABEL: 'IFSC',
-          PLACEHOLDER: 'Please enter IFSC'
+          PLACEHOLDER: 'Vui lòng nhập IFSC'
         },
-        SAVE: 'Save',
+        SAVE: 'Lưu',
         ACCOUNT_TYPES: {
-          DIGITAL_CURRENCY: 'Digital currency',
-          BANK_CARD: 'Bank card',
+          DIGITAL_CURRENCY: 'Tiền điện tử',
+          BANK_CARD: 'Thẻ ngân hàng',
           PERFECT_MONEY: 'PerfectMoney'
         }
       }
     },
     PAY_OUT: {
-      TITLE: 'Pay out',
+      TITLE: 'Thanh toán',
       DESCRIPTION:
-        'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
-      NOTE_TITLE: 'Trading Account',
-      NOTE: 'Note',
-      NOTE_1: 'ALL TRADES MUST BE CLOSED INCLUDING PENDING ORDERS.',
+        'Sử dụng biểu mẫu này để yêu cầu thanh toán mới, chúng tôi sẽ xác minh và liên hệ với bạn để tiến hành các bước tiếp theo',
+      NOTE_TITLE: 'Tài khoản giao dịch',
+      NOTE: 'Lưu ý',
+      NOTE_1: 'TẤT CẢ CÁC GIAO DỊCH PHẢI ĐƯỢC ĐÓNG BAO GỒM CẢ LỆNH CHỜ.',
       NOTE_2:
-        'Please wait for at least 15 mins after you close your latest trade to request a payout.',
-      NOTE_3: 'Minimum amount for an eligible payout is 50.',
+        'Vui lòng đợi ít nhất 15 phút sau khi đóng giao dịch gần nhất của bạn để yêu cầu thanh toán.',
+      NOTE_3: 'Số tiền tối thiểu cho một khoản thanh toán hợp lệ là 50.',
       NOTE_4:
-        'Cannot trade during the withdrawal process. You can continue trading after the withdrawal is completed.',
-      TRADING_ACCOUNT: 'Trading Account',
-      PROP_TRADER_ACCOUNT: 'Prop Trader Account',
-      SELECT_ACCOUNT: 'Prop Trader Account',
-      AVAILABLE_CASH: 'Amount of cash available:',
-      SUBMIT: 'Submit',
+        'Không thể giao dịch trong quá trình rút tiền. Bạn có thể tiếp tục giao dịch sau khi hoàn tất rút tiền.',
+      TRADING_ACCOUNT: 'Tài khoản giao dịch',
+      PROP_TRADER_ACCOUNT: 'Tài khoản Prop Trader',
+      SELECT_ACCOUNT: 'Tài khoản Prop Trader',
+      AVAILABLE_CASH: 'Số tiền mặt khả dụng:',
+      SUBMIT: 'Gửi',
       MESSAGES: {
-        SELECT_ACCOUNT: 'Please select an account',
-        SUCCESS: 'Request submitted successfully',
-        ERROR: 'Failed to submit request'
+        SELECT_ACCOUNT: 'Vui lòng chọn một tài khoản',
+        SUCCESS: 'Gửi yêu cầu thành công',
+        ERROR: 'Gửi yêu cầu thất bại'
       }
     }
   },
   PROMOTIONS: {
-    TITLE: 'Promotions',
+    TITLE: 'Khuyến mãi',
     PROMOTION: {
-      TIME_LABEL: 'Activity time:',
-      DETAIL_TITLE: 'Detail'
+      TIME_LABEL: 'Thời gian hoạt động:',
+      DETAIL_TITLE: 'Chi tiết'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Participate now'
+      PARTICIPATE_BTN: 'Tham gia ngay'
     }
   },
   MY_BILLING: {
-    TITLE: 'My Billing',
+    TITLE: 'Hóa đơn của tôi',
     TABS: {
-      ALL: 'ALL',
-      WAITING: 'WAITING',
-      SUCCESS: 'SUCCESS',
-      FAIL: 'FAIL'
+      ALL: 'TẤT CẢ',
+      WAITING: 'ĐANG CHỜ',
+      SUCCESS: 'THÀNH CÔNG',
+      FAIL: 'THẤT BẠI'
     },
     LABELS: {
-      PAY: 'Pay',
+      PAY: 'Thanh toán',
       PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
-      ACCOUNT_SIZE: 'Account Size',
-      PROFORMA_NO: 'Proforma no:',
-      DATES: 'Dates:',
-      AMOUNT_TO_PAY: 'Amount To Pay',
-      ORDER: 'Order',
-      ACCOUNT: 'Account'
+      ACCOUNT_SIZE: 'Quy mô tài khoản',
+      PROFORMA_NO: 'Số hóa đơn:',
+      DATES: 'Ngày:',
+      AMOUNT_TO_PAY: 'Số tiền cần thanh toán',
+      ORDER: 'Đơn hàng',
+      ACCOUNT: 'Tài khoản'
     },
     BUTTONS: {
       PAY: '$',
-      ADD_CHALLENGE: 'Add Challenge'
+      ADD_CHALLENGE: 'Thêm thử thách'
     }
   },
   MY_COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'Phiếu giảm giá của tôi',
     TABS: {
-      REFERRAL: 'Referral Coupon',
-      LOYALTY: 'Loyalty Coupon',
-      VIP: 'VIP Coupon'
+      REFERRAL: 'Phiếu giới thiệu',
+      LOYALTY: 'Phiếu khách hàng thân thiết',
+      VIP: 'Phiếu VIP'
     },
     STATUS: {
-      VALID: 'Valid',
-      USED: 'Used',
-      EXPIRED: 'Expired'
+      VALID: 'Còn hiệu lực',
+      USED: 'Đã sử dụng',
+      EXPIRED: 'Đã hết hạn'
     },
     LABELS: {
-      INVITE_LINK: 'Invite Link:',
-      ACCOUNT_SIZE: 'Account Size:',
-      EXPIRE_TIME: 'Expire Time:',
-      COUPON: 'Coupon'
+      INVITE_LINK: 'Liên kết mời:',
+      ACCOUNT_SIZE: 'Quy mô tài khoản:',
+      EXPIRE_TIME: 'Thời gian hết hạn:',
+      COUPON: 'Phiếu giảm giá'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Friend coupons, you can invite friends, and after your friends successfully purchase, you and your friends will both receive a friend coupon.',
+        'Phiếu giảm giá bạn bè, bạn có thể mời bạn bè, và sau khi bạn bè của bạn mua thành công, cả bạn và bạn bè của bạn đều sẽ nhận được phiếu giảm giá bạn bè.',
       LOYALTY:
-        'Loyalty Reward Coupon. VEBSON will evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, giving VEBSON excellent reviews on social media or other platform promotions to get this coupon.',
-      VIP: "VIPExclusive Coupon. VEBSON provides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
+        'Phiếu thưởng khách hàng thân thiết. VEBSON sẽ đánh giá độ trung thành của người dùng và cung cấp phiếu giảm giá cho những người dùng trung thành của nền tảng. Bạn có thể nhận được phiếu giảm giá trong các trường hợp sau: Thất bại trong Challenge, đánh giá tốt về VEBSON trên mạng xã hội hoặc các chương trình khuyến mãi khác của nền tảng để nhận phiếu giảm giá này.',
+      VIP: 'Phiếu độc quyền VIP. VEBSON hợp tác chiến lược với nhiều cộng đồng khác nhau. Khách hàng được giới thiệu bởi các đối tác chiến lược của VEBSON sẽ nhận được phiếu giảm giá độc quyền VIP.'
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'No push messages yet'
+    NO_MESSAGES: 'Chưa có tin nhắn đẩy'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {
-    TITLE: 'Deposit Record',
+    TITLE: 'Lịch sử nạp tiền',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Thời gian bắt đầu',
+      DEADLINE: 'Thời hạn'
     },
     TABLE: {
-      DATE: 'Date',
-      CURRENCY: 'Currency',
-      AMOUNT: 'Amount',
-      STATUS: 'Status'
+      DATE: 'Ngày',
+      CURRENCY: 'Tiền tệ',
+      AMOUNT: 'Số tiền',
+      STATUS: 'Trạng thái'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Thêm'
     }
   },
   ADD_DEPOSIT_FUNDS: {
-    TITLE: 'Add Deposit Funds',
+    TITLE: 'Thêm tiền nạp',
     OPTIONS: {
       USDT: 'USDT-TRC20',
-      LOCAL_TRANSFER: 'Local Transfer'
+      LOCAL_TRANSFER: 'Chuyển khoản nội địa'
     },
     BUTTONS: {
-      SHOW_ALL: 'Show all'
+      SHOW_ALL: 'Hiển thị tất cả'
     },
     LOCAL_TRANSFER: {
-      TITLE: 'Local Transfer',
+      TITLE: 'Chuyển khoản nội địa',
       NOTICE:
-        'Once you have completed the transfer, please complete the form below and attach a screenshot or photo of your transfer receipt. Please ensure that your full name, account number and transfer amount are clearly displayed on the transfer receipt so that we can process your transfer.',
-      BANK_NAME: 'Bank Name',
-      ACCOUNT_TITLE: 'Account Title',
-      ACCOUNT_NUMBER: 'Account Number',
-      TRANSFER_SCREENSHOT: 'Transfer Screenshot',
-      UPLOAD_MORE: 'Upload More',
-      AMOUNT: 'Please input amount',
-      AMOUNT_PLACEHOLDER: 'Please enter',
-      EXCHANGE_RATE: 'The current exchange rate is',
-      ACTUAL_AMOUNT: 'After the transfer is successful, you will receive',
-      MINIMUM_AMOUNT: 'The minimum transfer amount is',
-      SUBMIT: 'Submit',
-      SUCCESS: 'Submit successfully',
+        'Sau khi hoàn tất chuyển khoản, vui lòng điền vào biểu mẫu dưới đây và đính kèm ảnh chụp màn hình hoặc ảnh biên lai chuyển khoản của bạn. Vui lòng đảm bảo rằng họ tên đầy đủ, số tài khoản và số tiền chuyển khoản của bạn được hiển thị rõ ràng trên biên lai chuyển khoản để chúng tôi có thể xử lý chuyển khoản của bạn.',
+      BANK_NAME: 'Tên ngân hàng',
+      ACCOUNT_TITLE: 'Tên tài khoản',
+      ACCOUNT_NUMBER: 'Số tài khoản',
+      TRANSFER_SCREENSHOT: 'Ảnh chụp chuyển khoản',
+      UPLOAD_MORE: 'Tải lên thêm',
+      AMOUNT: 'Vui lòng nhập số tiền',
+      AMOUNT_PLACEHOLDER: 'Vui lòng nhập',
+      EXCHANGE_RATE: 'Tỷ giá hiện tại là',
+      ACTUAL_AMOUNT: 'Sau khi chuyển khoản thành công, bạn sẽ nhận được',
+      MINIMUM_AMOUNT: 'Số tiền chuyển khoản tối thiểu là',
+      SUBMIT: 'Gửi',
+      SUCCESS: 'Gửi thành công',
       CONFIRM:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
+        'Sau khi hoàn thành thành công thử thách và kiếm được lợi nhuận, bạn có thể nhận được 80% lợi nhuận giao dịch của mình cộng với hoàn lại toàn bộ phí thử thách.\nBạn có chắc chắn muốn từ bỏ cơ hội này không?',
       ERRORS: {
-        SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: '{minAmount} is the minimum transfer amount',
-        MAX_SCREENSHOTS: 'You can upload a maximum of 3 screenshots',
-        SUBMIT_FAILED: 'Submit failed'
+        SCREENSHOT_REQUIRED: 'Vui lòng tải lên ảnh chụp chuyển khoản',
+        AMOUNT_REQUIRED: 'Vui lòng nhập số tiền',
+        MINIMUM_AMOUNT: '{minAmount} là số tiền chuyển khoản tối thiểu',
+        MAX_SCREENSHOTS: 'Bạn có thể tải lên tối đa 3 ảnh chụp',
+        SUBMIT_FAILED: 'Gửi thất bại'
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Various Transfer',
-      HOW_TO_DEPOSIT: 'How to deposit',
+      TITLE: 'Các hình thức chuyển khoản',
+      HOW_TO_DEPOSIT: 'Cách nạp tiền',
       NOTICE_ITEMS: {
-        STEP_1: '1. Complete the form below and click "submit"',
-        STEP_2: '2. You will be redirected to a new window',
-        STEP_3: '3. Follow the instructions in the new window to complete the payment'
+        STEP_1: '1. Hoàn thành biểu mẫu dưới đây và nhấp vào "gửi"',
+        STEP_2: '2. Bạn sẽ được chuyển hướng đến cửa sổ mới',
+        STEP_3: '3. Làm theo hướng dẫn trong cửa sổ mới để hoàn tất thanh toán'
       },
       AMOUNT: {
-        LABEL: 'Please input amount',
-        PLACEHOLDER: 'The minimum deposit amount is {minAmount} USD'
+        LABEL: 'Vui lòng nhập số tiền',
+        PLACEHOLDER: 'Số tiền nạp tối thiểu là {minAmount} USD'
       },
-      EXCHANGE_RATE: 'Exchange Rate',
-      REAL_AMOUNT: 'Real Amount',
+      EXCHANGE_RATE: 'Tỷ giá',
+      REAL_AMOUNT: 'Số tiền thực',
       REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-      SUBMIT: 'Submit',
+      SUBMIT: 'Gửi',
       ERRORS: {
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: 'The minimum deposit amount is {minAmount} USD'
+        AMOUNT_REQUIRED: 'Vui lòng nhập số tiền',
+        MINIMUM_AMOUNT: 'Số tiền nạp tối thiểu là {minAmount} USD'
       },
-      SUCCESS: 'Submit successfully',
-      FAILED: 'Submit failed'
+      SUCCESS: 'Gửi thành công',
+      FAILED: 'Gửi thất bại'
     }
   },
   // 出金记录相关文本
   WITHDRAW_RECORD: {
-    TITLE: 'Withdraw Record',
+    TITLE: 'Lịch sử rút tiền',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Thời gian bắt đầu',
+      DEADLINE: 'Thời hạn'
     },
     TABLE: {
-      DATE: 'Date',
-      ACCOUNT_NO: 'Account No',
-      AMOUNT: 'Amount',
-      STATUS: 'Status',
-      USDT_ADDRESS: 'USDT Address'
+      DATE: 'Ngày',
+      ACCOUNT_NO: 'Số tài khoản',
+      AMOUNT: 'Số tiền',
+      STATUS: 'Trạng thái',
+      USDT_ADDRESS: 'Địa chỉ USDT'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Thêm'
     }
   },
   ADD_WITHDRAW_FUNDS: {
-    TITLE: 'Add Withdraw Funds',
+    TITLE: 'Thêm yêu cầu rút tiền',
     ACCOUNT: {
-      LABEL: 'Account',
-      PLACEHOLDER: 'Please select account'
+      LABEL: 'Tài khoản',
+      PLACEHOLDER: 'Vui lòng chọn tài khoản'
     },
     AMOUNT: {
-      LABEL: 'Please input amount',
-      PLACEHOLDER: 'Please enter withdraw amount'
+      LABEL: 'Vui lòng nhập số tiền',
+      PLACEHOLDER: 'Vui lòng nhập số tiền rút'
     },
-    EXCHANGE_RATE: 'Exchange Rate',
-    REAL_AMOUNT: 'Real Amount',
+    EXCHANGE_RATE: 'Tỷ giá',
+    REAL_AMOUNT: 'Số tiền thực',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-    SUBMIT: 'Submit',
-    SUCCESS: 'Withdraw request submitted successfully',
-    FAILED: 'Withdraw request failed',
+    SUBMIT: 'Gửi',
+    SUCCESS: 'Gửi yêu cầu rút tiền thành công',
+    FAILED: 'Yêu cầu rút tiền thất bại',
     ERRORS: {
-      AMOUNT_REQUIRED: 'Please input amount',
-      MINIMUM_AMOUNT: minAmount => `The minimum withdraw amount is ${minAmount} USD`,
-      PLEASE_SELECT_CURRENCY: 'Please select currency'
+      AMOUNT_REQUIRED: 'Vui lòng nhập số tiền',
+      MINIMUM_AMOUNT: minAmount => `Số tiền rút tối thiểu là ${minAmount} USD`,
+      PLEASE_SELECT_CURRENCY: 'Vui lòng chọn tiền tệ'
     }
   },
   FAQ: {
-    TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    TITLE: 'Câu hỏi thường gặp',
+    SEARCH_PLACEHOLDER: 'Vui lòng nhập câu hỏi của bạn'
   },
   // 网络状态相关文本
   NETWORK: {
     MESSAGE: {
-      ONLINE: 'Network connection restored',
-      OFFLINE: 'Network connection lost, some features may be unavailable',
-      OFFLINE_LIMITED: 'You are currently offline, some features are limited',
-      REDIRECT_HOME: 'Network connection lost, redirecting to home page',
-      OPERATION_FAILED: 'Network connection lost, operation cannot be completed',
-      CHECK_SETTINGS: 'Network connection error, please check your network settings',
-      REQUEST_FAILED: 'Network connection error, request failed',
-      SLOW: 'Network is slow, please wait...',
-      TIMEOUT: 'Network timeout, please try again',
-      CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
-      RETRY: 'Retry'
+      ONLINE: 'Kết nối mạng đã được khôi phục',
+      OFFLINE: 'Mất kết nối mạng, một số tính năng có thể không khả dụng',
+      OFFLINE_LIMITED: 'Bạn đang ngoại tuyến, một số tính năng bị hạn chế',
+      REDIRECT_HOME: 'Mất kết nối mạng, đang chuyển hướng về trang chủ',
+      OPERATION_FAILED: 'Mất kết nối mạng, không thể hoàn thành thao tác',
+      CHECK_SETTINGS: 'Lỗi kết nối mạng, vui lòng kiểm tra cài đặt mạng của bạn',
+      REQUEST_FAILED: 'Lỗi kết nối mạng, yêu cầu thất bại',
+      SLOW: 'Mạng chậm, vui lòng đợi...',
+      TIMEOUT: 'Hết thời gian chờ mạng, vui lòng thử lại',
+      CHUNK_LOAD_FAILED: 'Không thể tải tài nguyên, vui lòng kiểm tra mạng của bạn',
+      RETRY: 'Thử lại'
     }
   },
   AD: {
     DOWNLOAD_APP_CONTENT:
-      'Get the best trading experience with our mobile app. Download now for enhanced features and seamless trading on the go.',
+      'Trải nghiệm giao dịch tốt nhất với ứng dụng di động của chúng tôi. Tải xuống ngay để có các tính năng nâng cao và giao dịch mượt mà khi di chuyển.',
     ERRORS: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'Không thể lấy liên kết tải xuống',
+      LINK_NOT_AVAILABLE: 'Liên kết tải xuống không khả dụng',
+      HANDLE_FAILED: 'Không thể xử lý tải xuống'
     }
   },
   PRIVACY_POLICY: {
-    TITLE: 'Privacy Policy',
+    TITLE: 'Chính sách bảo mật',
     CONTENT: {
-      LOADING_ERROR: 'Failed to load privacy policy content'
+      LOADING_ERROR: 'Không thể tải nội dung chính sách bảo mật'
     }
   },
   GUIDE: {
     STEP01: {
       TITLE: 'Prop Trader',
-      DESC: 'Prop Trader is a forex trading evaluation platform with [[highlight]]the lowest participation funds in the world[[/highlight]], helping traders obtain funding accounts through evaluation challenges.',
-      NEXT_BTN: 'Next',
-      LI01: 'Reward up to 80% of simulated profits',
-      LI02: 'Refundable Fees',
-      LI03: 'Performance Coaching Sessions',
-      LI04: 'All - Trading Tools & Services'
+      DESC: 'Prop Trader là nền tảng đánh giá giao dịch forex với [[highlight]]quỹ tham gia thấp nhất thế giới[[/highlight]], giúp các nhà giao dịch có được tài khoản được cấp vốn thông qua các thử thách đánh giá.',
+      NEXT_BTN: 'Tiếp theo',
+      LI01: 'Thưởng lên đến 80% lợi nhuận mô phỏng',
+      LI02: 'Phí hoàn lại được',
+      LI03: 'Các buổi huấn luyện hiệu suất',
+      LI04: 'Tất cả công cụ & dịch vụ giao dịch'
     },
     STEP02: {
-      TITLE: 'Easy Participation',
-      DESC: 'Users only need to pay the minimum challenge fee of [[highlight]]$19.8, which has a lower threshold than other trading platforms and does not require any capital loss[[/highlight]]',
-      NEXT_BTN: 'Next',
+      TITLE: 'Tham gia dễ dàng',
+      DESC: 'Người dùng chỉ cần trả phí thử thách tối thiểu [[highlight]]$19.8, có ngưỡng thấp hơn các nền tảng giao dịch khác và không yêu cầu bất kỳ tổn thất vốn nào[[/highlight]]',
+      NEXT_BTN: 'Tiếp theo',
       DESC1:
-        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
-      CARD_STEP_01: 'STEP 01',
-      CARD_STEP_01_TITLE: 'Challenge Phase',
-      CARD_STEP_LI_01: 'Profit target 10%',
-      CARD_STEP_LI_02: 'Maximum Loss 10%',
-      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
-      CARD_STEP_LI_04: 'Minimum trading days 4',
-      CARD_STEP_02: 'STEP 02',
-      CARD_STEP_02_TITLE: 'Evalution Phase',
-      CARD_STEP_02_LI_01: 'Profit target 5%'
+        'Bao gồm – Mục tiêu lợi nhuận, Thua lỗ tối đa hàng ngày, Thua lỗ tối đa, Số ngày giao dịch tối thiểu',
+      CARD_STEP_01: 'BƯỚC 01',
+      CARD_STEP_01_TITLE: 'Giai đoạn thử thách',
+      CARD_STEP_LI_01: 'Mục tiêu lợi nhuận 10%',
+      CARD_STEP_LI_02: 'Thua lỗ tối đa 10%',
+      CARD_STEP_LI_03: 'Thua lỗ tối đa hàng ngày 5%',
+      CARD_STEP_LI_04: 'Số ngày giao dịch tối thiểu 4',
+      CARD_STEP_02: 'BƯỚC 02',
+      CARD_STEP_02_TITLE: 'Giai đoạn đánh giá',
+      CARD_STEP_02_LI_01: 'Mục tiêu lợi nhuận 5%'
     },
     STEP03: {
-      TITLE: 'High Pass Rate',
-      DESC: '[[highlight]]80%[[/highlight]] of traders pass the second stage challenge to get [[highlight]]up to $200,000[[/highlight]] in funding.',
-      NEXT_BTN: 'Next',
-      BTN: 'Start',
-      CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
-      CARD_LI_01: 'No profit target',
-      CARD_LI_02: 'Maximum Loss 10%',
-      CARD_LI_03: 'Maximum Daily Loss 5%',
-      CARD_LI_04: 'Get refund'
+      TITLE: 'Tỷ lệ vượt qua cao',
+      DESC: '[[highlight]]80%[[/highlight]] nhà giao dịch vượt qua thử thách giai đoạn hai để nhận được [[highlight]]lên đến $200,000[[/highlight]] vốn.',
+      NEXT_BTN: 'Tiếp theo',
+      BTN: 'Bắt đầu',
+      CARD_STEP_03: 'BƯỚC 03',
+      CARD_TITLE: 'Trở thành Prop Trader',
+      CARD_LI_01: 'Không có mục tiêu lợi nhuận',
+      CARD_LI_02: 'Thua lỗ tối đa 10%',
+      CARD_LI_03: 'Thua lỗ tối đa hàng ngày 5%',
+      CARD_LI_04: 'Nhận hoàn tiền'
     },
     STEP04: {
-      TITLE: 'Convenient Payment Options',
-      DESC: 'All payments can be requested through Rise, supporting up to 4 payment methods, [[highlight]]Easypaisa, JazzCash, USDT, local bank transfer[[/highlight]]',
-      NEXT_BTN: 'Next'
+      TITLE: 'Tùy chọn thanh toán thuận tiện',
+      DESC: 'Tất cả các khoản thanh toán có thể được yêu cầu thông qua Rise, hỗ trợ tới 4 phương thức thanh toán, [[highlight]]Easypaisa, JazzCash, USDT, chuyển khoản ngân hàng nội địa[[/highlight]]',
+      NEXT_BTN: 'Tiếp theo'
     },
     STEP05: {
-      TITLE: 'Highly Recognized by Users',
-      DESC: 'Join the choice of over [[highlight]]100,000 traders[[/highlight]] worldwide.',
-      APPLY_BTN: 'Apply Now'
+      TITLE: 'Được người dùng đánh giá cao',
+      DESC: 'Tham gia lựa chọn của hơn [[highlight]]100,000 nhà giao dịch[[/highlight]] trên toàn thế giới.',
+      APPLY_BTN: 'Đăng ký ngay'
     }
   },
   MENU: {
-    HOME: 'Home page',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
-    ACADEMY: 'Academy',
-    LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
-    LOGOUT: 'Logout',
-    PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    HOME: 'Trang chủ',
+    LANGUAGE: 'Ngôn ngữ',
+    ACCOUNT: 'Tổng quan tài khoản',
+    PERSONAL: 'Trung tâm cá nhân',
+    ACADEMY: 'Học viện',
+    LEADERBOARD: 'Bảng xếp hạng',
+    FAQ: 'Câu hỏi thường gặp',
+    LOGOUT: 'Đăng xuất',
+    PROMOTIONS: 'Khuyến mãi',
+    BILLING: 'Hóa đơn'
   },
   HOME: {
     BANNER: {
-      TITLE: 'Your Skills.Big Profit',
-      DESC: 'Master your trading skills to get up to a $200,000 account and up to 80% of your simulated profits.No need for principal. Trade with our funds.',
-      TRADERS: 'Traders',
-      REVIEWS: 'Reviews',
-      ACHIEVABLE: 'Achievable',
-      PROFIT_TARGET: 'Profit Targets',
-      HIGH_SUCCESS: 'High success rate',
-      UP_TO: 'Up to',
-      SIMULATED_FUNDS: 'Simulated Funds',
-      START_FROM: 'Start from only',
-      START_FROM_ONLY: 'Start from only $19.8',
+      TITLE: 'Kỹ năng của bạn. Lợi nhuận lớn',
+      DESC: 'Thành thạo kỹ năng giao dịch của bạn để nhận được tài khoản lên đến $200,000 và lên đến 80% lợi nhuận mô phỏng của bạn. Không cần vốn chính. Giao dịch với quỹ của chúng tôi.',
+      TRADERS: 'Nhà giao dịch',
+      REVIEWS: 'Đánh giá',
+      ACHIEVABLE: 'Có thể đạt được',
+      PROFIT_TARGET: 'Mục tiêu lợi nhuận',
+      HIGH_SUCCESS: 'Tỷ lệ thành công cao',
+      UP_TO: 'Lên đến',
+      SIMULATED_FUNDS: 'Quỹ mô phỏng',
+      START_FROM: 'Chỉ từ',
+      START_FROM_ONLY: 'Chỉ từ $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: '70 đánh giá tuyệt vời'
     },
     ACCOUNTSIZE: {
-      TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challange',
-      CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challange',
-      CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'Free Trial',
-      FREE_TITLE: 'An abridged version of an Challenge',
+      TITLE: 'Chọn quy mô tài khoản của bạn',
+      CHALLENGE2: 'Thử thách 2 giai đoạn',
+      CHALLENGE2_TITLE: 'Quy trình đánh giá 2 bước',
+      CHALLENGE1: 'Thử thách 1 giai đoạn',
+      CHALLENGE1_TITLE: 'Quy trình đánh giá 1 bước',
+      FREE: 'Dùng thử miễn phí',
+      FREE_TITLE: 'Phiên bản rút gọn của một Thử thách',
       DESC2:
-        'We designed a 2-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+        'Chúng tôi thiết kế Quy trình Đánh giá 2 bước dựa trên các Mục tiêu Giao dịch nhất định. Bao gồm – Mục tiêu Lợi nhuận, Thua lỗ Tối đa Hàng ngày, Thua lỗ Tối đa, Số ngày giao dịch tối thiểu',
       DESC1:
-        'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools to succeed.',
+        'Thử thách 1 Giai đoạn là một mô hình đơn giản được thiết kế để giúp các nhà giao dịch đạt được trạng thái tài khoản được cấp vốn với các quy tắc rõ ràng và rào cản tối thiểu. Chương trình này nhấn mạnh kỷ luật và tính nhất quán, cung cấp cho các nhà giao dịch công cụ để thành công.',
       DESC_FREE:
-        'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
-      START: 'Start',
-      CHALLENGE_NOW: 'Challenge Now',
-      STEP: 'Step',
-      TRADING_CONDITION: 'Trading conditions',
-      CHALLENGE: 'Challenge',
-      TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+        'Chúng tôi cung cấp tài khoản Dùng thử Miễn phí, là phiên bản rút gọn của một Thử thách. Mục đích của Dùng thử Miễn phí là phục vụ khách hàng mới của chúng tôi để xem cách nó hoạt động và đánh giá kỹ năng giao dịch của họ để xem liệu họ có đủ khả năng vượt qua Thử thách và Xác minh hay không.',
+      START: 'Bắt đầu',
+      CHALLENGE_NOW: 'Thử thách ngay',
+      STEP: 'Bước',
+      TRADING_CONDITION: 'Điều kiện giao dịch',
+      CHALLENGE: 'Thử thách',
+      TOAST: 'Chức năng vẫn đang được cải thiện',
+      CHAT: 'Trò chuyện trực tiếp'
     }
   },
   TRADING_CONDITION: {
     VEBSON_PROP_CHALLENGE: 'Prop Trader Challenge',
-    TRADING_CONDITION: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    STEP_01: 'Step 01',
-    STEP_02: 'Step 02',
-    STEP_03: 'Step 03',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    CHALLENGE: 'Challenge'
+    TRADING_CONDITION: 'Điều kiện giao dịch',
+    ACCOUNT_BALANCE: 'Số dư tài khoản (USD)',
+    STEP_01: 'Bước 01',
+    STEP_02: 'Bước 02',
+    STEP_03: 'Bước 03',
+    FEES: 'Phí',
+    PROFIT_TARGET: 'Mục tiêu lợi nhuận',
+    MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
+    MAX_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
+    MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+    TOTAL_TRADING_PERIOD: 'Tổng thời gian giao dịch',
+    CHALLENGE: 'Thử thách'
   },
   STEP: {
-    TITLE: 'How the Prop Trader Challeng Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    STEP: 'STEP 0',
-    CHALLENGE_PHASE: 'Challenge Phase',
+    TITLE: 'Cách thức Prop Trader Challenge hoạt động',
+    DESC: 'Vượt qua thành công Giai đoạn Thử thách và Giai đoạn Đánh giá để trở thành Prop Trader.',
+    STEP: 'BƯỚC 0',
+    CHALLENGE_PHASE: 'Giai đoạn Thử thách',
     CHALLENGE_PHASE_DESC:
-      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
-    EVALUATION_PHASE: 'Evaluation Phase',
+      'Vebson Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công Vebson Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
+    EVALUATION_PHASE: 'Giai đoạn Đánh giá',
     EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
+      'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong Vebson Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
+    BECOME_PROP_TRADER: 'Trở thành Prop Trader',
     BECOME_PROP_TRADER_DESC:
-      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
-    CHALLENGE: 'Challenge'
+      'Bằng cách hoàn thành thành công cả hai giai đoạn, các nhà giao dịch chứng minh được sự thành thạo trong giao dịch của họ. Với tư cách là Prop Trader, họ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép họ giao dịch và kiếm lợi nhuận. Ngoài ra, Prop Traders còn đủ điều kiện để được hoàn lại khoản phí đã trả trong giai đoạn Thử thách.',
+    CHALLENGE: 'Thử thách'
   },
   // 正尝试唤起app，请稍等
-  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.',
+  LOADINGSTR: 'Chúng tôi đang cố gắng kích hoạt ứng dụng. Vui lòng đợi trong giây lát.',
   ORIGIN_IFRAME: {
-    PAY: 'pay',
-    DEPOSIT: 'deposit',
-    CANCEL: 'Cancel',
-    CONFIRM_BTN: 'Sure',
+    PAY: 'thanh toán',
+    DEPOSIT: 'nạp tiền',
+    CANCEL: 'Hủy bỏ',
+    CONFIRM_BTN: 'Chắc chắn',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
+        'Sau khi hoàn thành thành công thử thách và kiếm được lợi nhuận, bạn có thể nhận được 80% lợi nhuận giao dịch của mình cộng với hoàn lại toàn bộ phí thử thách.\nBạn có chắc chắn muốn từ bỏ cơ hội này không?'
     }
   },
   MESSAGES: {
     SUCCESS: {
-      LANGUAGE_CHANGED: 'Language changed successfully',
-      UPDATE_SUCCESSFUL: 'Update successful!'
+      LANGUAGE_CHANGED: 'Thay đổi ngôn ngữ thành công',
+      UPDATE_SUCCESSFUL: 'Cập nhật thành công!'
     },
     LOADING: {
-      CHANGING_LANGUAGE: 'Changing language...',
-      UPDATING: 'Updating...'
+      CHANGING_LANGUAGE: 'Đang thay đổi ngôn ngữ...',
+      UPDATING: 'Đang cập nhật...'
     },
     UPDATE: {
-      TITLE: 'Update Available',
-      MESSAGE: 'A new version is available. Would you like to update now?',
-      UPDATE_NOW: 'Update Now',
-      LATER: 'Later',
-      LATER_HINT: 'You can restart the app to update at any time'
+      TITLE: 'Có bản cập nhật mới',
+      MESSAGE: 'Có phiên bản mới. Bạn có muốn cập nhật ngay bây giờ không?',
+      UPDATE_NOW: 'Cập nhật ngay',
+      LATER: 'Để sau',
+      LATER_HINT: 'Bạn có thể khởi động lại ứng dụng để cập nhật bất cứ lúc nào'
     }
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
     RATING: '4.7',
     PLATFORM: 'Trustpilot',
-    TRADERS_COUNT: '100,000+ Traders',
+    TRADERS_COUNT: 'Hơn 100,000 nhà giao dịch',
     PROFIT_TARGETS: {
       VALUE: '5-10%',
-      LABEL: 'Profit Targets'
+      LABEL: 'Mục tiêu lợi nhuận'
     },
     SUCCESS_RATE: {
       VALUE: '80%',
-      LABEL: 'High success rate'
+      LABEL: 'Tỷ lệ thành công cao'
     },
     SIMULATED_FUNDS: {
-      PREFIX: 'up to',
+      PREFIX: 'lên đến',
       VALUE: '$200,000',
-      LABEL: 'Simulated Funds'
+      LABEL: 'Quỹ mô phỏng'
     },
     EASY_ACCESS: {
-      VALUE_LINE1: 'Easy',
-      VALUE_LINE2: 'Access',
-      LABEL_LINE1: 'Start from',
-      LABEL_LINE2: '$19.80 only'
+      VALUE_LINE1: 'Dễ dàng',
+      VALUE_LINE2: 'Truy cập',
+      LABEL_LINE1: 'Chỉ từ',
+      LABEL_LINE2: '$19.80'
     }
   },
   ACCOUNT_PRICE: {
     STEP: {
-      STEP_01: 'Step 01',
-      STEP_02: 'Step 02',
-      STEP_03: 'Step 03'
+      STEP_01: 'Bước 01',
+      STEP_02: 'Bước 02',
+      STEP_03: 'Bước 03'
     },
     PHASES: {
-      CHALLENGE: 'Challenge Phase',
-      EVALUATION: 'Evaluation Phase',
-      BECOME_TRADER: 'Become An Prop Trader'
+      CHALLENGE: 'Giai đoạn Thử thách',
+      EVALUATION: 'Giai đoạn Đánh giá',
+      BECOME_TRADER: 'Trở thành Prop Trader'
     },
     VALUES: {
-      FREE: 'Free',
-      REFUNDABLE: 'Refundable',
-      UNLIMITED: 'Unlimited',
+      FREE: 'Miễn phí',
+      REFUNDABLE: 'Có thể hoàn lại',
+      UNLIMITED: 'Không giới hạn',
       NOT_APPLICABLE: '-'
     },
     TITLES: {
-      FEES: 'Fees',
-      PROFIT_TARGET: 'Profit Target',
-      MAX_DAILY_LOSS: 'Max Daily Loss',
-      MAX_TOTAL_LOSS: 'Max Total Loss',
-      MIN_TRADING_DAYS: 'Min Trading Days',
-      TRADING_PERIOD: 'Total Trading Period',
-      MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
-      MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
-      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+      FEES: 'Phí',
+      PROFIT_TARGET: 'Mục tiêu lợi nhuận',
+      MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
+      MAX_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
+      MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      TRADING_PERIOD: 'Tổng thời gian giao dịch',
+      MAXIMUM_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
+      MAXIMUM_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
+      MINIMUM_TRADING_DAYS: 'Số ngày giao dịch tối thiểu'
     },
     TAGS: {
-      BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+      BUY_ONE_GET_ONE_FREE: 'Mua một tặng một'
     }
   },
   AD_DIALOG: {
     FIRST1000: {
-      TITLE: 'New users only!',
-      DESC: 'The $1,000 funded account is now available for just',
+      TITLE: 'Chỉ dành cho người dùng mới!',
+      DESC: 'Tài khoản được cấp vốn $1,000 hiện có sẵn chỉ với giá',
       CURRENT_PRICE: '$ 2.99',
       ORIGINAL_PRICE: '$28.00',
-      BUTTON: 'Challenge now',
-      NOTE: 'Only limited to one-time use'
+      BUTTON: 'Thử thách ngay',
+      NOTE: 'Chỉ giới hạn sử dụng một lần'
     },
     FIRST2000: {
-      DESC: 'The $2,000 Challenge is now available for just $19.8',
-      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
-      BUTTON: 'Start now'
+      DESC: 'Thử thách $2,000 hiện có sẵn chỉ với giá $19.8',
+      NOTE: 'Chỉ áp dụng cho lần mua Vebson $2000 Challenge đầu tiên',
+      BUTTON: 'Bắt đầu ngay'
     },
     FREE_TRIAL: {
-      TITLE: 'Enjoy your free trial account',
-      SUBTITLE: 'get a coupon for',
-      DISCOUNT: '20% off discount',
-      COUPON_OFF: 'off',
-      BUTTON: 'Start now'
+      TITLE: 'Tận hưởng tài khoản dùng thử miễn phí của bạn',
+      SUBTITLE: 'nhận phiếu giảm giá',
+      DISCOUNT: 'giảm giá 20%',
+      COUPON_OFF: 'giảm',
+      BUTTON: 'Bắt đầu ngay'
     },
     BUY_ONE_GET_ONE: {
-      TITLE: 'Buy one get one',
-      SUBTITLE_1: 'Free Prop Challenge of',
-      SUBTITLE_UP_TO: 'up to',
-      SUBTITLE_2: 'to be given away',
+      TITLE: 'Mua một tặng một',
+      SUBTITLE_1: 'Prop Challenge miễn phí trị giá',
+      SUBTITLE_UP_TO: 'lên đến',
+      SUBTITLE_2: 'sẽ được tặng',
       AMOUNT: '$10,000',
-      BUTTON: 'Start now'
+      BUTTON: 'Bắt đầu ngay'
     },
     FREE_1000: {
-      BUTTON: 'Challenge Now'
+      BUTTON: 'Thử thách ngay'
     },
     RETRY_20_OFF: {
-      TITLE: 'Hey there!',
-      SUBTITLE_1: "Don't be discouraged!",
-      SUBTITLE_2: 'We are giving you a',
-      DISCOUNT: '20% off discount',
-      SUBTITLE_3: 'coupon',
-      SUBTITLE_4: 'to have another try',
+      TITLE: 'Xin chào!',
+      SUBTITLE_1: 'Đừng nản lòng!',
+      SUBTITLE_2: 'Chúng tôi tặng bạn',
+      DISCOUNT: 'phiếu giảm giá 20%',
+      SUBTITLE_3: 'phiếu giảm giá',
+      SUBTITLE_4: 'để thử lại',
       COUPON_NUMBER: '20',
       COUPON_PERCENT: '%',
-      COUPON_OFF: 'off',
-      COUPON_TIP: '*This validity period is 7 days. Only applicable to products $500 and above.',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'giảm',
+      COUPON_TIP: '*Thời hạn hiệu lực là 7 ngày. Chỉ áp dụng cho sản phẩm từ $500 trở lên.',
+      BUTTON: 'Sử dụng ngay'
     },
     WIN_20_OFF: {
-      TITLE: 'Congratulations!',
-      SUBTITLE: "You've won a 20% off discount coupon",
+      TITLE: 'Chúc mừng!',
+      SUBTITLE: 'Bạn đã nhận được phiếu giảm giá 20%',
       COUPON_NUMBER: '20%',
-      COUPON_OFF: 'off',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'giảm',
+      BUTTON: 'Sử dụng ngay'
     },
     FREE_CHALLENGE: {
-      TITLE: 'Congratulations!',
-      BUTTON: 'Start now'
+      TITLE: 'Chúc mừng!',
+      BUTTON: 'Bắt đầu ngay'
     }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    HOME: 'Trang chủ',
+    ACCOUNT: 'Tài khoản',
+    CHAT: 'Trò chuyện',
+    PROMOTIONS: 'Khuyến mãi'
   }
 }
 
 // 枚举文本映射
 export const ENUMS = {
   ACCOUNT_TYPE: {
-    DIGITAL_CURRENCY: 'Digital currency',
-    BANK_CARD: 'Bank card',
+    DIGITAL_CURRENCY: 'Tiền điện tử',
+    BANK_CARD: 'Thẻ ngân hàng',
     PERFECT_MONEY: 'PerfectMoney'
   },
   BANK_STATE: {
-    ENABLED: 'Enable',
-    DISABLED: 'Disable'
+    ENABLED: 'Kích hoạt',
+    DISABLED: 'Vô hiệu hóa'
   },
   CARD_TYPE: {
-    ID_CARD: 'ID Card',
-    PASSPORT: 'Passport'
+    ID_CARD: 'CMND/CCCD',
+    PASSPORT: 'Hộ chiếu'
   },
   GENDER: {
-    MALE: 'Male',
-    FEMALE: 'Female'
+    MALE: 'Nam',
+    FEMALE: 'Nữ'
   },
   INFO_COMPLETE_PROGRESS: {
-    PENDING_BASIC_INFO: 'Pending Basic Info',
-    PENDING_KYC: 'Pending KYC',
-    REVIEWING: 'Reviewing',
-    COMPLETED: 'Completed'
+    PENDING_BASIC_INFO: 'Chờ thông tin cơ bản',
+    PENDING_KYC: 'Chờ xác minh KYC',
+    REVIEWING: 'Đang xem xét',
+    COMPLETED: 'Đã hoàn thành'
   },
   ACCOUNT_TASK_STATE: {
-    ONGOING: 'Ongoing',
-    FAILED: 'Failed',
-    CANCELED: 'Canceled'
+    ONGOING: 'Đang diễn ra',
+    FAILED: 'Thất bại',
+    CANCELED: 'Đã hủy'
   },
   WITHDRAW_TYPE: {
-    REWARD: 'Reward',
-    COMMISSION: 'Commission'
+    REWARD: 'Phần thưởng',
+    COMMISSION: 'Hoa hồng'
   }
 }
 

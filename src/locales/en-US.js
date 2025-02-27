@@ -10,14 +10,6 @@ export const TEXTS = {
     SIGN_IN: 'Sign in',
     REGISTER: 'Register'
   },
-  ccc: {
-    a: {
-      title: 'Trading Account Currency'
-    },
-    b: {
-      title: 'Account Balance'
-    }
-  },
   // 输入框占位符
   PLACEHOLDERS: {
     LOGIN: 'WhatsApp/Email/Phone',

@@ -24,14 +24,13 @@
                   active: activeMenuItem === item.type
                 }"
               >
-                <img class="icon" :class="{ big: item.bigIcon }" :src="item.icon" alt="" />
+                <img
+                  class="icon"
+                  :class="{ big: item.bigIcon, 'flag-icon': item.key === 'language' }"
+                  :src="item.icon"
+                  alt=""
+                />
                 <span>{{ item.text }}</span>
-                <!-- <span
-                  v-if="item.key === 'language'"
-                  class="arrow"
-                  :class="{ 'arrow-down': !showLanguageMenu, 'arrow-up': showLanguageMenu }"
-                  >▼</span
-                > -->
                 <van-icon
                   v-if="item.key === 'language' && showLanguageMenu"
                   class="arrow"
@@ -106,6 +105,26 @@ import { SUPPORTED_LOCALES, setLocale } from '@/plugins/i18n'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 
+// 导入所有国旗图片
+import flagZhCN from '@/assets/images/flags/zh-CN@2x.png'
+import flagEnUK from '@/assets/images/flags/en-UK@2x.png'
+import flagHiIN from '@/assets/images/flags/hi-IN@2x.png'
+import flagMsMY from '@/assets/images/flags/ms-MY@2x.png'
+import flagThTH from '@/assets/images/flags/th-TH@2x.png'
+import flagUrPK from '@/assets/images/flags/ur-PK@2x.png'
+import flagViVN from '@/assets/images/flags/vi-VN@2x.png'
+
+// 国旗图片映射
+const FLAGS = {
+  'zh-CN': flagZhCN,
+  'hi-IN': flagHiIN,
+  'ms-MY': flagMsMY,
+  'th-TH': flagThTH,
+  'ur-PK': flagUrPK,
+  'vi-VN': flagViVN,
+  'en-US': flagEnUK
+}
+
 // 菜单类型枚举
 const MenuType = {
   HOME: 'home',
@@ -155,9 +174,7 @@ const avatar = computed(() => {
 
 // 获取国旗图标
 const getFlagIcon = code => {
-  // 这里应该返回对应语言的国旗图标路径
-  // 可以根据实际情况修改
-  return `@/assets/images/flags/zh-CN.png`
+  return FLAGS[code] || FLAGS['zh-CN']
 }
 
 const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
@@ -168,7 +185,10 @@ const changeLanguage = code => {
   showLanguageMenu.value = false
 }
 
-const menuList = [
+// 获取当前语言的国旗图标
+const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
+
+const menuList = computed(() => [
   {
     icon: iconHome,
     text: t('MENU.HOME'),
@@ -176,8 +196,8 @@ const menuList = [
     type: MenuType.HOME
   },
   {
-    icon: iconHome,
-    text: t('MENU.LANGUAGE') || 'Language',
+    icon: currentLanguageFlag.value,
+    text: t('MENU.LANGUAGE'),
     key: 'language',
     type: MenuType.LANGUAGE,
     bigIcon: true
@@ -230,7 +250,7 @@ const menuList = [
     key: 'logout',
     type: MenuType.LOGOUT
   }
-]
+])
 
 const showLogout = ref(false)
 const logoutLoading = ref(false)
@@ -337,11 +357,10 @@ watch(route, () => {
           align-items: center;
           height: 46px;
           margin: 0;
+          padding: 0 30px;
           font-size: 16px;
           line-height: 22px;
           cursor: pointer;
-          padding-left: 30px;
-          padding-right: 30px;
 
           &.active {
             background: rgb(0 0 0 / 4%);
@@ -383,7 +402,7 @@ watch(route, () => {
     position: relative;
     display: flex;
     align-items: center;
-    padding: 12px 35px;
+    padding: 12px 30px;
 
     // background: rgb(0 0 0 / 4%);
     font-size: 16px;
@@ -399,8 +418,8 @@ watch(route, () => {
     }
 
     .flag-icon {
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
       margin-right: 12px;
       border-radius: 50%;
       object-fit: cover;

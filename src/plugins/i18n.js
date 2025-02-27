@@ -24,12 +24,12 @@ export function t(key) {
 // 支持的语言列表
 export const SUPPORTED_LOCALES = {
   'zh-CN': '中文',
-  'en-US': 'English',
   'ur-PK': 'اردو',
   'hi-IN': 'हिंदी',
   'ms-MY': 'Bahasa Melayu',
   'th-TH': 'ภาษาไทย',
-  'vi-VN': 'Tiếng Việt'
+  'vi-VN': 'Tiếng Việt',
+  'en-US': 'English'
 }
 
 // 创建i18n实例

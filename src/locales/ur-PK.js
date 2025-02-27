@@ -5,243 +5,222 @@ export const BACK_ORIGIN_IFRAME_KEYS = {
 export const TEXTS = {
   // 标签页
   TABS: {
-    EMAIL: 'Email',
-    PHONE: 'Phone',
-    SIGN_IN: 'Sign in',
-    REGISTER: 'Register'
+    EMAIL: 'ای میل',
+    PHONE: 'فون',
+    SIGN_IN: 'سائن ان',
+    REGISTER: 'رجسٹر'
   },
   // 输入框占位符
   PLACEHOLDERS: {
-    LOGIN: 'WhatsApp/Email/Phone',
-    WHATSAPP: 'WhatsApp',
-    EMAIL: 'Email',
-    PHONE: 'Phone Number',
-    PASSWORD: 'Password',
-    NEW_PASSWORD: 'New Password',
-    COUNTRY: 'Country',
-    VERIFICATION_CODE: 'Send Code',
-    REFERRER: 'Referrer (Optional)'
+    LOGIN: 'واٹس ایپ/ای میل/فون',
+    WHATSAPP: 'واٹس ایپ',
+    EMAIL: 'ای میل',
+    PHONE: 'فون نمبر',
+    PASSWORD: 'پاس ورڈ',
+    NEW_PASSWORD: 'نیا پاس ورڈ',
+    COUNTRY: 'ملک',
+    VERIFICATION_CODE: 'کوڈ بھیجیں',
+    REFERRER: 'ریفرر (اختیاری)'
   },
   // 按钮文本
   BUTTONS: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    SUBMIT: 'Submit',
-    OK: 'OK',
-    CANCEL: 'Cancel',
-    CONFIRM: 'Confirm',
-    BACK: 'Go back',
-    SEND_CODE: 'Send Code',
-    REGISTER_ACCOUNT: 'Register Account',
-    START_CHALLENGE: 'Start Challenge',
-    START_CHALLENGE_HEADER: 'Start Challenge',
-    INSTALL_APP: 'Install App',
-    DOWNLOAD_APP: 'Download App',
-    DOWNLOAD: 'Download',
-    CONTINUE_BROWSER: 'Continue using the browser',
-    SIGN_IN: 'Sign in',
-    REMEMBER_ME: 'Remember me',
-    INVITE_FRIENDS: 'Invite friends'
+    LOGIN: 'لاگ ان',
+    REGISTER: 'رجسٹر',
+    SUBMIT: 'جمع کریں',
+    OK: 'ٹھیک ہے',
+    CANCEL: 'منسوخ',
+    CONFIRM: 'تصدیق',
+    BACK: 'واپس جائیں',
+    SEND_CODE: 'کوڈ بھیجیں',
+    REGISTER_ACCOUNT: 'اکاؤنٹ رجسٹر کریں',
+    START_CHALLENGE: 'چیلنج شروع کریں',
+    START_CHALLENGE_HEADER: 'چیلنج شروع کریں',
+    INSTALL_APP: 'ایپ انسٹال کریں',
+    DOWNLOAD_APP: 'ایپ ڈاؤن لوڈ کریں',
+    DOWNLOAD: 'ڈاؤن لوڈ',
+    CONTINUE_BROWSER: 'براؤزر استعمال جاری رکھیں',
+    SIGN_IN: 'سائن ان',
+    REMEMBER_ME: 'مجھے یاد رکھیں',
+    INVITE_FRIENDS: 'دوستوں کو مدعو کریں'
   },
   // 链接文本
   LINKS: {
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot password',
-    BACK: 'Back',
-    PRIVACY_POLICY: 'Privacy Policy'
+    REGISTER: 'رجسٹر',
+    FORGOT_PASSWORD: 'پاس ورڈ بھول گئے',
+    BACK: 'واپس',
+    PRIVACY_POLICY: 'رازداری کی پالیسی'
   },
   // 选择器标题
   PICKERS: {
-    AREA_CODE: 'Select Area',
-    COUNTRY: 'Select Country',
-    LANGUAGE: 'Select Language'
+    AREA_CODE: 'علاقہ منتخب کریں',
+    COUNTRY: 'ملک منتخب کریں',
+    LANGUAGE: 'زبان منتخب کریں'
   },
   // 页面标题
   TITLES: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot Password'
+    LOGIN: 'لاگ ان',
+    REGISTER: 'رجسٹر',
+    FORGOT_PASSWORD: 'پاس ورڈ بھول گئے'
   },
   // 表单标签
   LABELS: {
-    EMAIL: 'Email',
-    PHONE: 'Phone',
-    PASSWORD: 'Password'
+    EMAIL: 'ای میل',
+    PHONE: 'فون',
+    PASSWORD: 'پاس ورڈ'
   },
   // 同意条
   CONSENT: {
-    TEXT: 'I consent to Vebson using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
+    TEXT: 'میں Vebson کو پروڈکٹ/سروس کی معلومات، آفرز، تقریبات اور ایپلیکیشن سپورٹ کے لیے ڈیٹا استعمال کرنے کی اجازت دیتا/دیتی ہوں۔ آپ کسی بھی وقت ان سبسکرائب کر سکتے ہیں۔ تفصیلات کے لیے، براہ کرم ہماری'
   },
   // 提示文本
   TIPS: {
-    FORGOT_PASSWORD: 'Enter your account email address to reset your password.'
+    FORGOT_PASSWORD: 'اپنا پاس ورڈ دوبارہ سیٹ کرنے کے لیے اپنے اکاؤنٹ کا ای میل ایڈریس درج کریں۔'
   },
   // 优惠券相关文本
   COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'میرے کوپن',
     REFERRAL: {
-      TITLE: 'Referral Coupon',
-      FREE: 'Free',
-      ACCOUNT_SIZE: 'Account Size',
-      COPY_LINK: 'Click to copy the invitation link',
-      EMPTY_TEXT: 'There are no coupons available'
+      TITLE: 'ریفرل کوپن',
+      FREE: 'مفت',
+      ACCOUNT_SIZE: 'اکاؤنٹ سائز',
+      COPY_LINK: 'دعوت نامہ لنک کاپی کرنے کے لیے کلک کریں',
+      EMPTY_TEXT: 'کوئی کوپن دستیاب نہیں ہے'
     },
     LOYALTY: {
-      TITLE: 'Loyalty Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'وفاداری کوپن',
+      TO_BE_USED: 'استعمال کے لیے'
     },
     VIP: {
-      TITLE: 'VIP Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'وی آئی پی کوپن',
+      TO_BE_USED: 'استعمال کے لیے'
     }
   },
   ACCOUNT: {
-    TITLE: 'Prop Trader Challenge',
-    TRADING_CONDITIONS: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    SHOW_ALL: 'Show all',
-    SHOW_LESS: 'Show less',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+    TITLE: 'Prop Trader چیلنج',
+    TRADING_CONDITIONS: 'ٹریڈنگ شرائط',
+    ACCOUNT_BALANCE: 'اکاؤنٹ بیلنس (USD)',
+    FEES: 'فیس',
+    PROFIT_TARGET: 'منافع کا ہدف',
+    MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان',
+    MAX_TOTAL_LOSS: 'زیادہ سے زیادہ کل نقصان',
+    MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن',
+    TOTAL_TRADING_PERIOD: 'کل ٹریڈنگ مدت',
+    SHOW_ALL: 'سب دکھائیں',
+    SHOW_LESS: 'کم دکھائیں',
+    BUY_ONE_GET_ONE_FREE: 'ایک خریدیں ایک مفت پائیں'
   },
   // 排行榜相关文本
   LEADERBOARD: {
-    TITLE: 'Leaderboard',
-    NAME: 'Name',
-    PROFIT: 'Profit',
-    EQUITY: 'Equity',
-    ACCOUNT_SIZE: 'Account Size',
-    GAIN: 'Gain %',
-    COUNTRY: 'Country'
+    TITLE: 'لیڈر بورڈ',
+    NAME: 'نام',
+    PROFIT: 'منافع',
+    EQUITY: 'ایکویٹی',
+    ACCOUNT_SIZE: 'اکاؤنٹ سائز',
+    GAIN: 'فائدہ %',
+    COUNTRY: 'ملک'
   },
   // Challenge Rules 相关文本
   CHALLENGE_RULES: {
-    TITLE: 'How it works',
+    TITLE: 'یہ کیسے کام کرتا ہے',
     HEADER: {
-      TITLE: 'How the Prop Trader Challeng Works',
-      DESCRIPTION:
-        'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
+      TITLE: 'Prop Trader چیلنج کیسے کام کرتا ہے',
+      DESCRIPTION: 'چیلنج فیز اور تشخیصی فیز کو کامیابی سے پاس کر کے Prop Trader بنیں۔'
     },
     STEP_1: {
-      NUMBER: 'STEP 01',
-      TITLE: 'Challenge Phase',
+      NUMBER: 'مرحلہ 01',
+      TITLE: 'چیلنج فیز',
       DESCRIPTION:
-        'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+        'Vebson چیلنج ٹریڈرز کو تربیت دینے اور مؤثر ٹریڈنگ عادات کو اپنانے میں مدد کرنے کے لیے ڈیزائن کیا گیا ہے۔ شرکاء ہماری ٹریڈنگ اہداف کی پیروی کرتے ہوئے اپنی صلاحیتوں کا مظاہرہ کرتے ہیں، جو بنیادی رسک مینجمنٹ اصولوں پر مبنی ہیں۔ Vebson چیلنج کو کامیابی سے مکمل کرنے کے بعد، ٹریڈرز تشخیصی مرحلے میں آگے بڑھتے ہیں۔',
       RULES: {
-        PROFIT: 'Profit target 10%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'منافع کا ہدف 10%',
+        LOSS: 'نقصان کی حد 10%',
+        TIME: 'کوئی وقت کی حد نہیں'
       }
     },
     STEP_2: {
-      NUMBER: 'STEP 02',
-      TITLE: 'Evaluation Phase',
+      NUMBER: 'مرحلہ 02',
+      TITLE: 'تشخیصی فیز',
       DESCRIPTION:
-        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
+        'تشخیصی مرحلہ ان مہارتوں کی تصدیق کرتا ہے جو ٹریڈرز نے Vebson چیلنج کے دوران دکھائی تھیں۔ اس مرحلے میں، ٹریڈنگ اہداف کو سادہ بنا دیا جاتا ہے، منافع کے ہدف کو نصف کر دیا جاتا ہے، جبکہ زیادہ سے زیادہ نقصان کے قوانین برقرار رہتے ہیں۔ کامیاب مکمل ہونے پر، ٹریڈرز کو Prop Traders کے طور پر تسلیم کیا جاتا ہے۔',
       RULES: {
-        PROFIT: 'Profit target 5%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'منافع کا ہدف 5%',
+        LOSS: 'نقصان کی حد 10%',
+        TIME: 'کوئی وقت کی حد نہیں'
       }
     },
     STEP_3: {
-      NUMBER: 'STEP 03',
-      TITLE: 'Become An Prop Trader',
+      NUMBER: 'مرحلہ 03',
+      TITLE: 'Prop Trader بنیں',
       DESCRIPTION:
-        'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+        'دونوں مراحل کو کامیابی سے مکمل کرنے سے، ٹریڈرز ٹریڈنگ پر اپنی مہارت کا مظاہرہ کرتے ہیں۔ Prop Trader کے طور پر، انہیں فنڈڈ ٹریڈنگ اکاؤنٹ تک رسائی دی جاتی ہے، جو انہیں ٹریڈ کرنے اور منافع کمانے کی اجازت دیتا ہے۔ اس کے علاوہ، Prop Traders چیلنج فیز کے دوران ادا کی گئی فیس کی واپسی کے اہل ہیں۔',
       RULES: {
-        PROFIT: 'No profit target',
-        LOSS: 'Loss limits 10%',
-        REFUND: 'Get refund'
+        PROFIT: 'کوئی منافع کا ہدف نہیں',
+        LOSS: 'نقصان کی حد 10%',
+        REFUND: 'رقم واپسی حاصل کریں'
       }
     }
   },
   TRADING_CONDITIONS_INFO: {
     fees: {
-      title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
+      title: 'فیس',
+      message: `جب آپ VEBSON ٹریڈر بنتے ہیں تو پہلے انعام کے ساتھ فیس آپ کو واپس کر دی جاتی ہے۔`
     },
     profitTarget: {
-      title: 'Profit Target',
-      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.`
+      title: 'منافع کا ہدف',
+      message: `VEBSON چیلنج میں منافع کا ہدف ابتدائی بیلنس کا 10% اور تصدیق میں 5% مقرر کیا گیا ہے۔ منافع کا ہدف کا مطلب ہے کہ ٹریڈر غیر محدود ٹریڈنگ مدت کے دوران کسی بھی وقت مختص ٹریڈنگ اکاؤنٹ پر بند پوزیشنز کے مجموعے میں منافع حاصل کرتا ہے۔ نیز، براہ کرم نوٹ کریں کہ اگلے مرحلے میں جانے کے لیے، تمام پوزیشنز بند ہونی چاہئیں۔ مثال کے طور پر: اگر آپ $100,000 اکاؤنٹ بیلنس کے ساتھ VEBSON چیلنج ٹریڈ کرتے ہیں، تو آپ کا منافع کا ہدف VEBSON چیلنج میں $10,000 اور پھر تصدیق میں $5,000 ہے۔`
     },
     maxDailyLoss: {
-      title: 'Maximum Daily Loss',
-      message: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% 
-        from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central 
-        European (Summer) Time], the result of all closed positions in sum with the currently open floating 
-        P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      title: 'زیادہ سے زیادہ روزانہ نقصان',
+      message: `اس اصول کو "ٹریڈر کا روزانہ سٹاپ-لاس" بھی کہا جا سکتا ہے۔ ہمارے اصولوں کے مطابق، یہ ابتدائی اکاؤنٹ بیلنس سے 5% مقرر کیا گیا ہے۔ اصول کہتا ہے کہ دن کے کسی بھی لمحے [CE(S)T = سنٹرل یورپین (سمر) ٹائم]، تمام بند پوزیشنز کے نتائج کا مجموعہ موجودہ کھلی فلوٹنگ P/Ls (منافع/نقصانات) کے ساتھ مقررہ روزانہ نقصان کی حد کو نہیں چھونا چاہیے۔ شمار کا فارمولا:
 
-        Current daily loss = results of closed positions of this day + result of open positions.
+        موجودہ روزانہ نقصان = اس دن کی بند پوزیشنز کے نتائج + کھلی پوزیشنز کا نتیجہ۔
 
-        For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the 
-        Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account 
-        must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating 
-        losses. The limit is inclusive of commissions and swaps.
+        مثال کے طور پر، $200,000 کے ابتدائی اکاؤنٹ بیلنس والے VEBSON چیلنج کی صورت میں، زیادہ سے زیادہ روزانہ نقصان کی حد $10,000 ہے۔ اگر آپ اپنی بند ٹریڈز میں $8,000 کھو دیتے ہیں، تو آپ کا اکاؤنٹ اس دن $2,000 سے زیادہ نہیں گرنا چاہیے۔ یہ آپ کے کھلے فلوٹنگ نقصانات میں بھی -$2,000 نہیں جانا چاہیے۔ حد میں کمیشن اور سواپس شامل ہیں۔
 
-        Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more 
-        than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. 
-        For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new 
-        trade that goes into a floating loss of some -$5,700 but ends up positive in the end, 
-        unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, 
-        which is more than the permitted loss of $10,000.
+        اس کے برعکس، اگر آپ ایک دن میں $5,000 کا منافع کماتے ہیں، تو آپ $15,000 کھونے کا متحمل ہو سکتے ہیں، لیکن اس سے زیادہ نہیں۔ ایک بار پھر، یاد رکھیں کہ آپ کا زیادہ سے زیادہ روزانہ نقصان آپ کی کھلی ٹریڈز کو بھی شمار کرتا ہے۔ مثال کے طور پر، اگر ایک دن میں، آپ کے پاس $6,000 کے نقصان کے ساتھ بند ٹریڈز ہیں اور پھر آپ ایک نئی ٹریڈ کھولتے ہیں جو -$5,700 کے فلوٹنگ نقصان میں جاتی ہے لیکن آخر میں مثبت ہو جاتی ہے، بدقسمتی سے، یہ پہلے ہی بہت دیر ہو چکی ہے۔ ایک لمحے میں، آپ کا روزانہ نقصان ایکویٹی پر -$11,700 تھا، جو $10,000 کے مجاز نقصان سے زیادہ ہے۔
 
-        Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a 
-        profit of $4,000. On the same day, you have an open position with a currently floating loss of 
-        $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 
-        ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open 
-        loss of $13,000 after midnight, the daily loss limit will be violated. This is because your 
-        previous day profit doesn't count to a new day and the open loss of $13,000 exceeds the max daily 
-        permitted loss of $10,000.
+        محتاط رہیں کیونکہ زیادہ سے زیادہ روزانہ نقصان CE(S)T کی نصف رات کو ری سیٹ ہو جاتا ہے! فرض کریں کہ ایک دن آپ کو $4,000 کا منافع ہوا۔ اسی دن، آپ کے پاس $13,000 کے موجودہ فلوٹنگ نقصان کے ساتھ ایک کھلی پوزیشن ہے۔ اس دن، زیادہ سے زیادہ روزانہ نقصان کی خلاف ورزی نہیں ہوئی۔ موجودہ روزانہ نقصان $9,000 ہے ($4,000 بند منافع – $13,000 کھلی پوزیشن)۔ تاہم، اگر آپ اس پوزیشن کو $13,000 کے کھلے نقصان کے ساتھ نصف رات کے بعد رکھتے ہیں، تو روزانہ نقصان کی حد کی خلاف ورزی ہو جائے گی۔ یہ اس لیے ہے کہ آپ کا پچھلے دن کا منافع نئے دن میں شمار نہیں ہوتا اور $13,000 کا کھلا نقصان $10,000 کے زیادہ سے زیادہ روزانہ مجاز نقصان سے تجاوز کر جاتا ہے۔
 
-        The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a 
-        clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as 
-        the account value will not drop below the limit. That's also why the Maximum Daily Loss limit 
-        includes your possible floating losses.
+        زیادہ سے زیادہ روزانہ نقصان کی مقدار ٹریڈر کو ٹریڈنگ کے لیے کافی جگہ دیتی ہے اور یہ سرمایہ کار کے لیے ایک واضح طور پر متعین روزانہ خطرہ کی ضمانت دیتی ہے۔ ٹریڈر اور سرمایہ کار دونوں اس اصول سے فائدہ اٹھاتے ہیں کیونکہ اکاؤنٹ کی قیمت حد سے نیچے نہیں گرے گی۔ یہی وجہ ہے کہ زیادہ سے زیادہ روزانہ نقصان کی حد میں آپ کے ممکنہ فلوٹنگ نقصانات شامل ہیں۔
 
-        You can get more insight into why this rule is in place in this article.`
+        آپ اس مضمون میں یہ اصول کیوں موجود ہے اس کے بارے میں مزید جان سکتے ہیں۔`
     },
     maxTotalLoss: {
-      title: 'Maximum Total Loss',
-      message: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 90% of its value under any circumstance.`
+      title: 'زیادہ سے زیادہ کل نقصان',
+      message: `اس اصول کو "اکاؤنٹ سٹاپ-لاس" بھی کہا جا سکتا ہے۔ ٹریڈنگ اکاؤنٹ کی ایکویٹی، اکاؤنٹ کی مدت کے دوران کسی بھی وقت، ابتدائی اکاؤنٹ بیلنس کے 90% سے نیچے نہیں گرنی چاہیے۔ $100,000 کے بیلنس والے VEBSON چیلنج کے لیے، اس کا مطلب ہے کہ اکاؤنٹ کی کم سے کم ممکنہ ایکویٹی $90,000 ہو سکتی ہے۔ ایک بار پھر، یہ بند اور کھلی دونوں پوزیشنز کا مجموعہ ہے (اکاؤنٹ ایکویٹی، نہ کہ بیلنس)۔ حساب کا منطق زیادہ سے زیادہ روزانہ نقصان کے ساتھ ایک جیسا ہے؛ صرف فرق یہ ہے کہ یہ ایک دن تک محدود نہیں ہے بلکہ ٹیسٹنگ مدت کی پوری مدت کے لیے ہے۔ حد میں کمیشن اور سواپس شامل ہیں۔ ابتدائی اکاؤنٹ بیلنس کا 10% ٹریڈر کو یہ ثابت کرنے کے لیے کافی جگہ دیتا ہے کہ اس کا اکاؤنٹ سرمایہ کاری کے لیے موزوں ہے۔ یہ ایک بفر ہے جو ٹریڈر کو کھیل میں رکھنا چاہیے حتی کہ اگر کچھ ابتدائی نقصانات ہوئے ہوں۔ سرمایہ کار کو یقین دہانی ہے کہ ٹریڈر کا اکاؤنٹ کسی بھی صورت میں اپنی قیمت کے 90% سے نیچے نہیں گر سکتا۔`
     },
     minTradingDays: {
-      title: 'Minimum Trading Days',
-      message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
+      title: 'کم از کم ٹریڈنگ دن',
+      message: `اس مقصد کو پورا کرنے کے لیے، آپ کو موجودہ مدت کے دوران کم از کم 4 دن ٹریڈ کرنا ہوگا۔ ان دنوں میں سے ہر ایک پر کم از کم ایک پوزیشن کھولی جانی چاہیے۔ ٹریڈنگ دن کی تعریف ایسے دن کے طور پر کی جاتی ہے جب کم از کم ایک ٹریڈ کی جاتی ہے۔ اگر ایک ٹریڈ کئی دنوں تک رکھی جاتی ہے، تو صرف وہ دن جب ٹریڈ کی گئی تھی ٹریڈنگ دن سمجھا جاتا ہے۔`
     },
     tradingPeriod: {
-      title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      title: 'کل ٹریڈنگ مدت',
+      message: `اپنی ٹریڈنگ کارکردگی پر مکمل توجہ مرکوز کرنے کے لیے ذہنی سکون بالکل ضروری ہے۔ ہم اپنے ٹریڈرز کو غیر ضروری دباؤ میں نہیں ڈالنا چاہتے اور اس لیے، ٹریڈنگ مدت مکمل طور پر غیر محدود ہے۔ VENSON کے ساتھ، آپ اپنے منافع کے ہدف تک پہنچنے کے لیے جتنا وقت چاہیں لے سکتے ہیں۔`
     }
   },
   ADD_CHALLENGE: {
-    TITLE: 'Add Challenge',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
+    TITLE: 'چیلنج شامل کریں',
+    TRADING_ACCOUNT_CURRENCY: 'ٹریڈنگ اکاؤنٹ کرنسی',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'ٹریڈنگ اکاؤنٹ کرنسی',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Prop Trader Challenge accounts are available."
+        'اکاؤنٹ کرنسی کو بعد میں تبدیل نہیں کیا جا سکتا۔ نکاسی کو کسی بھی ایسی کرنسی میں تبدیل کیا جا سکتا ہے جس میں Prop Trader چیلنج اکاؤنٹس دستیاب ہیں۔'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'اکاؤنٹ بیلنس',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
+      title: 'اکاؤنٹ بیلنس',
       message:
-        'Select your preferred account balance. Higher balances offer greater trading opportunities but also require larger initial investments.'
+        'اپنا پسندیدہ اکاؤنٹ بیلنس منتخب کریں۔ زیادہ بیلنس بڑے ٹریڈنگ مواقع فراہم کرتا ہے لیکن اس کے لیے بڑی ابتدائی سرمایہ کاری کی ضرورت ہوتی ہے۔'
     },
     CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'Choose Account Size:',
-      TWO_PHASE: '2 Phase Challenge'
+      TITLE: 'اکاؤنٹ سائز منتخب کریں:',
+      TWO_PHASE: '2 مرحلہ چیلنج'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'اکاؤنٹ کی قسم',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'VBS Basic (1:100 لیوریج) اور VBS Pro (1:30 لیوریج) میں سے انتخاب کریں۔ پرو اکاؤنٹس رات بھر اور ہفتہ وار ٹریڈز رکھ سکتے ہیں۔ آپ خبروں کی ریلیز کے دوران بھی ٹریڈ کر سکتے ہیں۔ پرو اکاؤنٹ کی قسم پر لیوریج 1:30 ہے۔'
     },
     CURRENCY: {
       USD: 'USD',
@@ -251,291 +230,289 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(لیوریج 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(لیوریج 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
-    TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
-    CONFIRM_BUTTON: 'Confirm & Proceed to payment',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
+      'VBS Pro اکاؤنٹ کی قسم کے ساتھ، آپ رات بھر اور ہفتہ وار ٹریڈز رکھ سکتے ہیں۔ آپ خبروں کی ریلیز کے دوران بھی ٹریڈ کر سکتے ہیں۔ پرو اکاؤنٹ کی قسم پر لیوریج 1:30 ہے۔',
+    TERMS_TITLE: 'PROP TRADER شرائط و ضوابط (PTC)',
+    CONFIRM_BUTTON: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں',
+    BUY_ONE_GET_ONE_FREE: 'ایک خریدیں ایک مفت پائیں',
     PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`,
+      `${balance} USD VBS فری ٹرائل $${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے ${balance2} USD VBS فری ٹرائل فعال نہیں ہے۔`,
     BUTTON: {
-      CONFIRM: 'Confirm & Proceed to payment',
-      CONFIRM_WITH_PRICE: price => `Confirm & Proceed to payment ($${price})`
+      CONFIRM: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں',
+      CONFIRM_WITH_PRICE: price => `تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں ($${price})`
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'متوقع قیمت'
     },
-    PAYMENT_METHOD: 'Payment Method',
-    COUPON: 'Coupon',
-    NO_COUPONS_AVAILABLE: 'No coupons available yet',
-    PLATFORM: 'Platform',
-    TERMS_AND_CONDITIONS: 'Terms and Conditions',
-    BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
+    PAYMENT_METHOD: 'ادائیگی کا طریقہ',
+    COUPON: 'کوپن',
+    NO_COUPONS_AVAILABLE: 'ابھی تک کوئی کوپن دستیاب نہیں',
+    PLATFORM: 'پلیٹ فارم',
+    TERMS_AND_CONDITIONS: 'شرائط و ضوابط',
+    BUY_ONE_GET_ONE_TITLE: 'ایک خریدیں 1 مفت پائیں',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmount} prop trader challenge.'
+      'جن صارفین نے $${amount} چیلنج کامیابی سے خریدا ہے وہ $${giftAmount} prop trader چیلنج مفت حاصل کرنے کے مستحق ہوں گے۔'
   },
   PAY_ORDER: {
-    TITLE: 'Pay for the order',
+    TITLE: 'آرڈر کی ادائیگی کریں',
     STATUS: {
-      TITLE: 'The order has been received',
+      TITLE: 'آرڈر موصول ہو گیا ہے',
       DESCRIPTION:
-        'We will start processing your Prop Trader Challenge as soon as we receive the payment. Your login credentials will be emailed to you within 24 hours of receiving the payment.'
+        'ادائیگی موصول ہونے کے بعد ہم آپ کے Prop Trader چیلنج پر کارروائی شروع کر دیں گے۔ ادائیگی موصول ہونے کے 24 گھنٹوں کے اندر آپ کی لاگ ان تفصیلات آپ کو ای میل کر دی جائیں گی۔'
     },
     LABELS: {
-      ORDER_NUMBER: 'Order number',
-      ACCOUNT_SIZE: 'Account Size',
-      ACCOUNT_TYPE: 'Account Type',
-      COUPON: 'Coupon',
-      TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-      PLATFORM: 'Platform',
-      PAYMENT_METHOD: 'Payment Method'
+      ORDER_NUMBER: 'آرڈر نمبر',
+      ACCOUNT_SIZE: 'اکاؤنٹ سائز',
+      ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
+      COUPON: 'کوپن',
+      TRADING_ACCOUNT_CURRENCY: 'ٹریڈنگ اکاؤنٹ کرنسی',
+      PLATFORM: 'پلیٹ فارم',
+      PAYMENT_METHOD: 'ادائیگی کا طریقہ'
     },
     VALUES: {
-      WALLET: 'Wallet',
-      CHOOSE: 'Choose',
+      WALLET: 'والیٹ',
+      CHOOSE: 'منتخب کریں',
       PLATFORM: 'MT5',
       ACCOUNT_TYPE: 'VBS Basic',
       CURRENCY: 'USD'
     },
     BUTTON: {
-      PAY: 'Pay for the order'
+      PAY: 'آرڈر کی ادائیگی کریں'
     },
     SHEETS: {
       WALLET: {
-        TITLE: 'Wallet',
+        TITLE: 'والیٹ',
         OPTIONS: [
-          { label: 'Wallet', value: 'Wallet' },
+          { label: 'والیٹ', value: 'Wallet' },
           { label: 'USDT', value: 'USDT' }
         ]
       },
       COUPON: {
-        TITLE: 'Select Available Coupon',
-        EMPTY_TEXT: 'No coupons available yet'
+        TITLE: 'دستیاب کوپن منتخب کریں',
+        EMPTY_TEXT: 'ابھی تک کوئی کوپن دستیاب نہیں'
       }
     }
   },
   ACCOUNT_LIST: {
-    TITLE: 'Account purchased',
+    TITLE: 'خریدے گئے اکاؤنٹس',
     LABELS: {
-      LOGIN: 'Login:',
-      BALANCE: 'Balance:',
-      RESULT: 'Result:'
+      LOGIN: 'لاگ ان:',
+      BALANCE: 'بیلنس:',
+      RESULT: 'نتیجہ:'
     },
     BUTTONS: {
-      CREDENTIALS: 'Credentials',
-      DETAIL: 'Detail'
+      CREDENTIALS: 'تفصیلات',
+      DETAIL: 'تفصیل'
     },
     FILTER: {
-      ALL: 'ALL',
-      FAILED: 'Failed',
-      ONGOING: 'Ongoing',
-      UNCHALLENGED: 'Unchallenged'
+      ALL: 'تمام',
+      FAILED: 'ناکام',
+      ONGOING: 'جاری',
+      UNCHALLENGED: 'غیر چیلنجڈ'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Login Credentials',
+      TITLE: 'لاگ ان کی تفصیلات',
       LABELS: {
-        LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Master Password:',
-        READ_ONLY_PASSWORD: 'Read-only password:',
-        SERVER: 'Server:'
+        LOGIN: 'لاگ ان:',
+        MASTER_PASSWORD: 'ماسٹر پاس ورڈ:',
+        READ_ONLY_PASSWORD: 'صرف پڑھنے کا پاس ورڈ:',
+        SERVER: 'سرور:'
       },
       BUTTONS: {
-        CHANGE: 'CHANGE',
-        ANDROID: 'Android',
-        IOS: 'IOS',
-        WEB_TRADING: 'Web trading'
+        CHANGE: 'تبدیل کریں',
+        ANDROID: 'اینڈرائیڈ',
+        IOS: 'آئی او ایس',
+        WEB_TRADING: 'ویب ٹریڈنگ'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
       CHANGE_PASSWORD_DIALOG: {
-        TITLE: 'Change Password',
-        NEW_PASSWORD: 'New Password',
-        CONFIRM_PASSWORD: 'Confirm Password',
+        TITLE: 'پاس ورڈ تبدیل کریں',
+        NEW_PASSWORD: 'نیا پاس ورڈ',
+        CONFIRM_PASSWORD: 'پاس ورڈ کی تصدیق کریں',
         PLACEHOLDERS: {
-          PASSWORD: 'Please enter'
+          PASSWORD: 'براہ کرم درج کریں'
         },
         PASSWORD_RULES:
-          'Password must be at least 8 characters long and contain a combination of uppercase and lowercase letters, numbers, and special characters.',
-        CANCEL: 'Cancel',
-        CONFIRM: 'OK',
-        SUCCESS: 'Password changed successfully',
-        ERROR: 'Failed to change password',
-        EMPTY_PASSWORD: 'Please enter password',
-        PASSWORD_MISMATCH: 'Passwords do not match',
-        INVALID_PASSWORD: 'Password does not meet requirements'
+          'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے اور اس میں بڑے اور چھوٹے حروف، نمبر، اور خصوصی حروف کا مجموعہ ہونا چاہیے۔',
+        CANCEL: 'منسوخ کریں',
+        CONFIRM: 'ٹھیک ہے',
+        SUCCESS: 'پاس ورڈ کامیابی سے تبدیل ہو گیا',
+        ERROR: 'پاس ورڈ تبدیل کرنے میں ناکام',
+        EMPTY_PASSWORD: 'براہ کرم پاس ورڈ درج کریں',
+        PASSWORD_MISMATCH: 'پاس ورڈز مماثل نہیں ہیں',
+        INVALID_PASSWORD: 'پاس ورڈ مطلوبہ شرائط پر پورا نہیں اترتا'
       }
     },
     ACTIONS: {
-      CREDENTIALS: 'View Credentials',
-      DETAIL: 'View Detail'
+      CREDENTIALS: 'تفصیلات دیکھیں',
+      DETAIL: 'تفصیل دیکھیں'
     }
   },
   ACCOUNT_INTRO: {
-    TITLE: 'Account introduction',
+    TITLE: 'اکاؤنٹ کا تعارف',
     CHALLENGE: {
-      TITLE: 'Prop Trader Challenge',
+      TITLE: 'Prop Trader چیلنج',
       DESCRIPTION:
-        'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
-      AMOUNT: 'Trade up to $200,000 Prop Trader Account',
+        'ہمیں اپنی ٹریڈنگ مہارتیں دکھائیں۔ تشخیصی کورس پاس کریں اور Prop Trader اکاؤنٹ حاصل کریں!',
+      AMOUNT: '$200,000 تک کے Prop Trader اکاؤنٹ کے ساتھ ٹریڈ کریں',
       FEATURES: {
-        FEATURE1: 'We provide you with up to $200,000 Prop Trader Account',
-        FEATURE2: 'Prove your trading skills',
-        FEATURE3: 'Full Account Analysis',
-        FEATURE4: 'Premium Apps'
+        FEATURE1: 'ہم آپ کو $200,000 تک کا Prop Trader اکاؤنٹ فراہم کرتے ہیں',
+        FEATURE2: 'اپنی ٹریڈنگ مہارتوں کا مظاہرہ کریں',
+        FEATURE3: 'مکمل اکاؤنٹ تجزیہ',
+        FEATURE4: 'پریمیم ایپس'
       },
-      BUTTON: 'START Prop Trader CHALLENGE'
+      BUTTON: 'Prop Trader چیلنج شروع کریں'
     },
     FREE_TRIAL: {
-      TITLE: 'Free Trial',
-      DESCRIPTION: 'Master your skills',
-      AMOUNT: 'Practice your trading without risking anything',
+      TITLE: 'مفت ٹرائل',
+      DESCRIPTION: 'اپنی مہارتیں بہتر بنائیں',
+      AMOUNT: 'بغیر کسی خطرے کے اپنی ٹریڈنگ کی مشق کریں',
       FEATURES: {
-        FEATURE1: 'No eligibility for an Prop Trader Account',
-        FEATURE2: '14 days',
-        FEATURE3: 'Basic Account Analysis',
-        FEATURE4: 'Limited Apps'
+        FEATURE1: 'Prop Trader اکاؤنٹ کے لیے اہلیت نہیں',
+        FEATURE2: '14 دن',
+        FEATURE3: 'بنیادی اکاؤنٹ تجزیہ',
+        FEATURE4: 'محدود ایپس'
       },
-      BUTTON: 'TRY FOR FREE',
-      TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
+      BUTTON: 'مفت آزمائیں',
+      TIPS: 'بغیر کسی خطرے کے ہماری ٹریڈنگ اہداف کا احساس حاصل کرنے کا یہ موقع استعمال کریں۔ منظم رہیں اور اپنے خطرے کو احتیاط سے منظم کریں۔ ہمارا 14 دن کا مفت ٹرائل Prop Trader چیلنج کا مختصر ورژن ہے تاکہ آپ ہمارے ساتھ ٹریڈنگ کی مشق کر سکیں۔ اکاؤنٹ میں اپنی کارکردگی کی نگرانی کریں۔'
     }
   },
   COMMON: {
-    COPY_SUCCESS: 'Copied successfully',
-    COPY_FAILED: 'Copy failed',
-    NO_CONTENT: 'No content to copy',
-    NO_DATA: 'No data'
+    COPY_SUCCESS: 'کامیابی سے کاپی ہو گیا',
+    COPY_FAILED: 'کاپی کرنے میں ناکام',
+    NO_CONTENT: 'کاپی کرنے کے لیے کوئی مواد نہیں',
+    NO_DATA: 'کوئی ڈیٹا نہیں'
   },
   ERRORS: {
-    FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
-    FETCH_DOWNLOAD_LINKS: 'Failed to fetch download links',
-    OPEN_DOWNLOAD_LINK: 'Failed to open download link',
-    DOWNLOAD_LINK_NOT_AVAILABLE: 'Download link not available',
+    FETCH_PASSWORDS_ERROR: 'پاس ورڈز حاصل کرنے میں ناکام: {message}',
+    FETCH_DOWNLOAD_LINKS: 'ڈاؤن لوڈ لنکس حاصل کرنے میں ناکام',
+    OPEN_DOWNLOAD_LINK: 'ڈاؤن لوڈ لنک کھولنے میں ناکام',
+    DOWNLOAD_LINK_NOT_AVAILABLE: 'ڈاؤن لوڈ لنک دستیاب نہیں',
     DOWNLOAD: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'ڈاؤن لوڈ لنک حاصل کرنے میں ناکام',
+      LINK_NOT_AVAILABLE: 'ڈاؤن لوڈ لنک دستیاب نہیں',
+      HANDLE_FAILED: 'ڈاؤن لوڈ کو ہینڈل کرنے میں ناکام'
     },
     // 认证相关错误
     AUTH: {
-      FAILED: 'Authentication failed, please login again',
-      EXPIRED: 'Authentication expired, please login again',
-      UNAUTHORIZED: 'Unauthorized access, please login with appropriate credentials'
+      FAILED: 'تصدیق ناکام، براہ کرم دوبارہ لاگ ان کریں',
+      EXPIRED: 'تصدیق کی میعاد ختم، براہ کرم دوبارہ لاگ ان کریں',
+      UNAUTHORIZED: 'غیر مجاز رسائی، براہ کرم مناسب اسناد کے ساتھ لاگ ان کریں'
     },
     // 登录相关错误
     LOGIN: {
-      FAILED: 'Login failed, please try again',
-      INVALID_CREDENTIALS: 'Invalid whatsapp/email/phone or password',
-      COMMON: 'An error occurred during login'
+      FAILED: 'لاگ ان ناکام، براہ کرم دوبارہ کوشش کریں',
+      INVALID_CREDENTIALS: 'غلط واٹس ایپ/ای میل/فون یا پاس ورڈ',
+      COMMON: 'لاگ ان کے دوران ایک خرابی پیش آئی'
     },
     // 注册相关错误
     REGISTER: {
-      FAILED: 'Registration failed',
-      COMMON: 'An error occurred during registration'
+      FAILED: 'رجسٹریشن ناکام',
+      COMMON: 'رجسٹریشن کے دوران ایک خرابی پیش آئی'
     },
     // 验证码相关错误
     VERIFICATION: {
-      SEND_FAILED: 'Failed to send verification code',
-      VERIFY_FAILED: 'Failed to verify code'
+      SEND_FAILED: 'تصدیقی کوڈ بھیجنے میں ناکام',
+      VERIFY_FAILED: 'کوڈ کی تصدیق میں ناکام'
     },
     // 密码相关错误
     PASSWORD: {
-      RESET_FAILED: 'Failed to reset password',
-      CHANGE_FAILED: 'Failed to change password'
+      RESET_FAILED: 'پاس ورڈ ری سیٹ کرنے میں ناکام',
+      CHANGE_FAILED: 'پاس ورڈ تبدیل کرنے میں ناکام'
     },
     // 账户相关错误
     ACCOUNT: {
-      CREATE_FAILED: 'Failed to create account',
-      FETCH_FAILED: 'Failed to fetch account information'
+      CREATE_FAILED: 'اکاؤنٹ بنانے میں ناکام',
+      FETCH_FAILED: 'اکاؤنٹ کی معلومات حاصل کرنے میں ناکام'
     },
     // 支付相关错误
     PAYMENT: {
-      FAILED: 'Payment failed',
-      PROCESS_FAILED: 'Failed to process payment'
+      FAILED: 'ادائیگی ناکام',
+      PROCESS_FAILED: 'ادائیگی کی کارروائی میں ناکام'
     },
     // 国家/地区相关错误
     COUNTRY: {
-      FETCH_FAILED: 'Failed to fetch country list'
+      FETCH_FAILED: 'ملکوں کی فہرست حاصل کرنے میں ناکام'
     },
     // 复制相关错误
     COPY: {
-      FAILED: 'Failed to copy',
-      LINK_FAILED: 'Failed to copy link'
+      FAILED: 'کاپی کرنے میں ناکام',
+      LINK_FAILED: 'لنک کاپی کرنے میں ناکام'
     },
     // 通用错误
     COMMON: {
-      NETWORK_ERROR: 'Network error occurred',
-      SERVER_ERROR: 'Server error occurred',
-      UNKNOWN_ERROR: 'An unknown error occurred'
+      NETWORK_ERROR: 'نیٹ ورک کی خرابی پیش آئی',
+      SERVER_ERROR: 'سرور کی خرابی پیش آئی',
+      UNKNOWN_ERROR: 'ایک نامعلوم خرابی پیش آئی'
     },
     USER: {
-      GET_INFO_FAILED: 'Failed to get user information',
-      UPDATE_INFO_FAILED: 'Failed to update user information',
-      LOGOUT_FAILED: 'Failed to logout'
+      GET_INFO_FAILED: 'صارف کی معلومات حاصل کرنے میں ناکام',
+      UPDATE_INFO_FAILED: 'صارف کی معلومات اپ ڈیٹ کرنے میں ناکام',
+      LOGOUT_FAILED: 'لاگ آؤٹ میں ناکام'
     },
     PERSONAL_INFO: {
-      GET_INFO_FAILED: 'Failed to get personal information',
-      UPDATE_INFO_FAILED: 'Failed to update personal information'
+      GET_INFO_FAILED: 'ذاتی معلومات حاصل کرنے میں ناکام',
+      UPDATE_INFO_FAILED: 'ذاتی معلومات اپ ڈیٹ کرنے میں ناکام'
     },
     BALANCE: {
-      GET_BALANCE_FAILED: 'Failed to get balance information'
+      GET_BALANCE_FAILED: 'بیلنس کی معلومات حاصل کرنے میں ناکام'
     },
     NEXT_LEVEL: {
-      FAILED: 'Failed to enter next level'
+      FAILED: 'اگلے مرحلے میں داخل ہونے میں ناکام'
     }
   },
   // 添加账户详情相关的文本
   ACCOUNT_DETAIL: {
-    TITLE: 'Account Detail',
+    TITLE: 'اکاؤنٹ کی تفصیل',
     TRADER_CHALLENGE: {
-      TITLE: 'Challenge',
+      TITLE: 'چیلنج',
       LABELS: {
-        STATUS: 'Status',
-        START: 'Start',
-        ACCOUNT_SIZE: 'Account Size',
-        ACCOUNT_TYPE: 'Account Type',
-        CURRENT_PHASE: 'Current Phase',
-        PLATFORM: 'Platform (MT5)',
-        LAST_UPDATED: 'Last updated'
+        STATUS: 'حیثیت',
+        START: 'شروع',
+        ACCOUNT_SIZE: 'اکاؤنٹ سائز',
+        ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
+        CURRENT_PHASE: 'موجودہ مرحلہ',
+        PLATFORM: 'پلیٹ فارم (MT5)',
+        LAST_UPDATED: 'آخری اپ ڈیٹ'
       },
       VALUES: {
-        DOWNLOAD: 'Download',
-        CANCELED: 'Canceled',
+        DOWNLOAD: 'ڈاؤن لوڈ',
+        CANCELED: 'منسوخ',
         VBS_BASIC: 'VBS Basic',
-        CHALLENGE_PHASE: 'Challenge Phase'
+        CHALLENGE_PHASE: 'چیلنج مرحلہ'
       }
     },
     CURRENT_RESULTS: {
-      TITLE: 'Current Results',
+      TITLE: 'موجودہ نتائج',
       LABELS: {
-        TODAY_PERMITTED_LOSS: "Today's permitted loss",
-        MAX_PERMITTED_LOSS: 'Max permitted loss',
-        TODAY_PROFIT: "Today's profit"
+        TODAY_PERMITTED_LOSS: 'آج کا مجاز نقصان',
+        MAX_PERMITTED_LOSS: 'زیادہ سے زیادہ مجاز نقصان',
+        TODAY_PROFIT: 'آج کا منافع'
       },
       INFO_MESSAGES: {
         TODAY_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have on any given day, relative to the current equity of your account.',
+          'یہ قیمت آپ کے اکاؤنٹ کی موجودہ ایکویٹی کے حساب سے کسی بھی دن کے لیے آپ کے پاس موجود مجاز نقصان کی حد کو ظاہر کرتی ہے۔',
         MAX_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have in total, relative to the current equity of your account.',
-        TODAY_PROFIT:
-          'This value shows your closed and floating P/L as measured from the midnight CE(S)T.'
+          'یہ قیمت آپ کے اکاؤنٹ کی موجودہ ایکویٹی کے حساب سے کل مجاز نقصان کی حد کو ظاہر کرتی ہے۔',
+        TODAY_PROFIT: 'یہ قیمت CE(S)T کی نصف رات سے ماپی گئی آپ کی بند اور فلوٹنگ P/L کو دکھاتی ہے۔'
       }
     },
     CURRENT_RESULTS_CHART: {
-      TITLE: 'Current Results',
-      INFO_MESSAGE: 'Trading results chart information',
-      NO_DATA_MESSAGE:
-        'The chart and other MetriX values will be updated with the first closed trade'
+      TITLE: 'موجودہ نتائج',
+      INFO_MESSAGE: 'ٹریڈنگ نتائج چارٹ کی معلومات',
+      NO_DATA_MESSAGE: 'چارٹ اور دیگر MetriX قیمتیں پہلی بند ٹریڈ کے ساتھ اپ ڈیٹ ہوں گی'
     },
     CONSISTENCY_SCORE: {
-      TITLE: 'Consistency Score',
-      INFO_MESSAGE: 'Trading consistency score information',
+      TITLE: 'مستقل مزاجی اسکور',
+      INFO_MESSAGE: 'ٹریڈنگ مستقل مزاجی اسکور کی معلومات',
       SEGMENTS: {
         LOW: '0-30%',
         MEDIUM: '30%-80%',
@@ -543,132 +520,132 @@ export const TEXTS = {
       }
     },
     OBJECTIVES: {
-      TITLE: 'Objectives',
-      INFO_MESSAGE: 'Trading objectives information',
+      TITLE: 'اہداف',
+      INFO_MESSAGE: 'ٹریڈنگ اہداف کی معلومات',
       TABLE_HEADERS: {
-        TRADING: 'Trading\nObjectives',
-        RESULTS: 'Results',
-        SUMMARY: 'Summary'
+        TRADING: 'ٹریڈنگ\nاہداف',
+        RESULTS: 'نتائج',
+        SUMMARY: 'خلاصہ'
       },
       ITEMS: {
         TRADING_DAYS: {
-          LABEL: 'Minimum {days}\nTrading Days',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'کم از کم {days}\nٹریڈنگ دن',
+          PASS: 'پاس',
+          NOT_PASS: 'ناکام'
         },
         MAX_DAILY_LOSS: {
-          LABEL: 'Max Daily\nLoss ${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'زیادہ سے زیادہ روزانہ\nنقصان ${amount}',
+          PASS: 'پاس',
+          NOT_PASS: 'ناکام'
         },
         MAX_LOSS: {
-          LABEL: 'Max Loss\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'زیادہ سے زیادہ نقصان\n${amount}',
+          PASS: 'پاس',
+          NOT_PASS: 'ناکام'
         },
         PROFIT_TARGET: {
-          LABEL: 'Profit Target\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'منافع کا ہدف\n${amount}',
+          PASS: 'پاس',
+          NOT_PASS: 'ناکام'
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PHASE_EVALUATION: 'تشخیصی مرحلہ شروع کریں',
+        START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں'
       }
     },
     STATISTICS: {
-      TITLE: 'Statistics',
-      INFO_MESSAGE: 'Trading statistics information',
+      TITLE: 'شماریات',
+      INFO_MESSAGE: 'ٹریڈنگ شماریات کی معلومات',
       LABELS: {
-        EQUITY: 'Equity',
-        BALANCE: 'Balance',
-        TRADES: 'No.of trades',
-        LOTS: 'Lots',
-        WIN_RATE: 'Win rate',
-        AVG_PROFIT: 'Average profit',
-        AVG_LOSS: 'Average loss',
-        AVG_RRR: 'Average RRR',
-        EXPECTANCY: 'Expectancy',
-        PROFIT_FACTOR: 'Profit factor',
-        SHARPE_RATIO: 'Sharpe Ratio'
+        EQUITY: 'ایکویٹی',
+        BALANCE: 'بیلنس',
+        TRADES: 'ٹریڈز کی تعداد',
+        LOTS: 'لاٹس',
+        WIN_RATE: 'جیت کی شرح',
+        AVG_PROFIT: 'اوسط منافع',
+        AVG_LOSS: 'اوسط نقصان',
+        AVG_RRR: 'اوسط RRR',
+        EXPECTANCY: 'توقع',
+        PROFIT_FACTOR: 'منافع کا عنصر',
+        SHARPE_RATIO: 'شارپ ریشو'
       },
       INFO_MESSAGES: {
         AVG_RRR:
-          'RRR (Reward-Risk-Ratio) is the ratio between the average profit and average loss of your account positions. RRR alone does not necessarily signify a profitable trading system if not considered together with Win rate.',
+          'RRR (ریوارڈ-رسک-ریشو) آپ کے اکاؤنٹ پوزیشنز کے اوسط منافع اور اوسط نقصان کے درمیان تناسب ہے۔ RRR اکیلے ضروری نہیں کہ منافع بخش ٹریڈنگ سسٹم کی نشاندہی کرے اگر اسے جیت کی شرح کے ساتھ مل کر نہ دیکھا جائے۔',
         EXPECTANCY:
-          'Expectancy projects the hypothetical value of any future single trade, based on the ratio of your account win ratio, loss ratio and RRR.',
+          'توقع آپ کے اکاؤنٹ کی جیت کی شرح، نقصان کی شرح اور RRR کے تناسب کی بنیاد پر کسی بھی مستقبل کی واحد ٹریڈ کی مفروضہ قیمت کی پیش گوئی کرتی ہے۔',
         PROFIT_FACTOR:
-          'Profit factor is the ratio of gross profits divided by gross losses. If the Profit factor is above 1, the trading system indicates profitability. The higher the Profit factor, the better.',
-        SHARPE_RATIO: 'Risk-adjusted returns based on daily results.'
+          'منافع کا عنصر مجموعی منافع کو مجموعی نقصان سے تقسیم کرنے کا تناسب ہے۔ اگر منافع کا عنصر 1 سے زیادہ ہے، تو ٹریڈنگ سسٹم منافع بخش ہونے کی نشاندہی کرتا ہے۔ منافع کا عنصر جتنا زیادہ ہو، اتنا ہی بہتر ہے۔',
+        SHARPE_RATIO: 'روزانہ نتائج کی بنیاد پر خطرے سے تعدیل شدہ واپسی۔'
       }
     },
     TRADING_JOURNAL: {
-      TITLE: 'Trading Journal',
-      INFO_MESSAGE: 'The trades are in the platform time which might differ from CE(S)T',
+      TITLE: 'ٹریڈنگ جرنل',
+      INFO_MESSAGE: 'ٹریڈز پلیٹ فارم کے وقت میں ہیں جو CE(S)T سے مختلف ہو سکتا ہے',
       SEARCH: {
-        PLACEHOLDER: 'Input Search'
+        PLACEHOLDER: 'تلاش درج کریں'
       },
       SORT: {
-        PLACEHOLDER: 'Sort by Open Time',
-        TITLE: 'Sort',
+        PLACEHOLDER: 'کھلنے کے وقت کے لحاظ سے ترتیب دیں',
+        TITLE: 'ترتیب',
         OPTIONS: {
-          OPEN_TIME: 'Sort by Open Time',
-          CLOSE_TIME: 'Sort by Close Time',
-          PROFIT: 'Sort by Profit'
+          OPEN_TIME: 'کھلنے کے وقت کے لحاظ سے ترتیب دیں',
+          CLOSE_TIME: 'بند ہونے کے وقت کے لحاظ سے ترتیب دیں',
+          PROFIT: 'منافع کے لحاظ سے ترتیب دیں'
         }
       },
       LABELS: {
-        TICKET: 'Ticket',
-        OPEN: 'Open',
-        CLOSE: 'Close'
+        TICKET: 'ٹکٹ',
+        OPEN: 'کھولیں',
+        CLOSE: 'بند کریں'
       },
       TABLE_HEADERS: {
-        VOLUME: 'Volume',
-        SYMBOL: 'Symbol',
-        OPEN_PRICE: 'Open Price',
+        VOLUME: 'والیوم',
+        SYMBOL: 'سمبل',
+        OPEN_PRICE: 'کھلنے کی قیمت',
         TP: 'TP',
         SL: 'SL',
-        CLOSE_PRICE: 'Close Price',
-        PROFIT: 'Profit',
-        DURATION: 'Duration'
+        CLOSE_PRICE: 'بند ہونے کی قیمت',
+        PROFIT: 'منافع',
+        DURATION: 'دورانیہ'
       }
     },
     DAILY_SUMMARY: {
-      TITLE: 'Daily Summary',
-      INFO_MESSAGE: 'Summary of daily results is calculated in CE(S)T time',
+      TITLE: 'روزانہ خلاصہ',
+      INFO_MESSAGE: 'روزانہ نتائج کا خلاصہ CE(S)T وقت میں شمار کیا جاتا ہے',
       TABLE_HEADERS: {
-        DATE: 'Date',
-        TRADES: 'Trades',
-        LOTS: 'Lots',
-        RESULTS: 'Results'
+        DATE: 'تاریخ',
+        TRADES: 'ٹریڈز',
+        LOTS: 'لاٹس',
+        RESULTS: 'نتائج'
       }
     }
   },
   LOAD_MORE: {
-    LOADING: 'Loading...',
-    NO_MORE: 'No more data',
-    SWIPE_MORE: 'Swipe down to see more'
+    LOADING: 'لوڈ ہو رہا ہے...',
+    NO_MORE: 'مزید ڈیٹا نہیں',
+    SWIPE_MORE: 'مزید دیکھنے کے لیے نیچے سوائپ کریں'
   },
   FREE_TRIAL: {
-    TITLE: 'Free Trial',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-    TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.',
+    TITLE: 'مفت ٹرائل',
+    TRADING_ACCOUNT_CURRENCY: 'ٹریڈنگ اکاؤنٹ کرنسی',
+    TIPS: 'بغیر کسی خطرے کے ہماری ٹریڈنگ اہداف کا احساس حاصل کرنے کا یہ موقع استعمال کریں۔ منظم رہیں اور اپنے خطرے کو احتیاط سے منظم کریں۔ ہمارا 14 دن کا مفت ٹرائل Prop Trader چیلنج کا مختصر ورژن ہے تاکہ آپ ہمارے ساتھ ٹریڈنگ کی مشق کر سکیں۔ اکاؤنٹ میں اپنی کارکردگی کی نگرانی کریں۔',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'ٹریڈنگ اکاؤنٹ کرنسی',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Free Trial accounts are available."
+        'اکاؤنٹ کرنسی کو بعد میں تبدیل نہیں کیا جا سکتا۔ نکاسی کو کسی بھی ایسی کرنسی میں تبدیل کیا جا سکتا ہے جس میں مفت ٹرائل اکاؤنٹس دستیاب ہیں۔'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'اکاؤنٹ بیلنس',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
-      message: 'Select your preferred account balance for your free trial account.'
+      title: 'اکاؤنٹ بیلنس',
+      message: 'اپنے مفت ٹرائل اکاؤنٹ کے لیے پسندیدہ اکاؤنٹ بیلنس منتخب کریں۔'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'اکاؤنٹ کی قسم',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'VBS Basic (1:100 لیوریج) اور VBS Pro (1:30 لیوریج) میں سے انتخاب کریں۔ پرو اکاؤنٹس رات بھر اور خبروں کی ٹریڈنگ کی اجازت دیتے ہیں زیادہ محتاط لیوریج کے ساتھ۔'
     },
     CURRENCY: {
       USD: 'USD',
@@ -678,867 +655,844 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(لیوریج 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(لیوریج 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+      'VBS Pro اکاؤنٹ کی قسم کے ساتھ، آپ رات بھر اور ہفتہ وار ٹریڈز رکھ سکتے ہیں۔ آپ خبروں کی ریلیز کے دوران بھی ٹریڈ کر سکتے ہیں۔ پرو اکاؤنٹ کی قسم پر لیوریج 1:30 ہے۔',
     BUTTON: {
-      CONFIRM: 'Start Free Trial'
+      CONFIRM: 'مفت ٹرائل شروع کریں'
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'متوقع قیمت'
     },
-    BUY_ONE_GET_ONE_FREE: 'Free Trial',
+    BUY_ONE_GET_ONE_FREE: 'مفت ٹرائل',
     PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`
+      `${balance} USD VBS مفت ٹرائل $${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے ${balance2} USD VBS مفت ٹرائل فعال نہیں ہے۔`
   },
   ME: {
     WALLET_CARD: {
-      TITLE: 'Wallet Balance',
+      TITLE: 'والیٹ بیلنس',
       BUTTONS: {
-        WITHDRAW: 'Withdraw Funds',
-        DEPOSIT: 'Deposit Funds'
+        WITHDRAW: 'فنڈز نکالیں',
+        DEPOSIT: 'فنڈز جمع کریں'
       }
     },
     QUICK_ACTIONS: {
       COUPONS: {
-        TITLE: 'My Coupons'
+        TITLE: 'میرے کوپن'
       },
       BILLING: {
-        TITLE: 'My Billing'
+        TITLE: 'میری بلنگ'
       }
     },
     PAYOUT_SECTION: {
-      TITLE: 'Pay out',
-      SUBTITLE: 'Ready to request your payout?',
+      TITLE: 'ادائیگی',
+      SUBTITLE: 'اپنی ادائیگی کی درخواست کرنے کے لیے تیار ہیں؟',
       DESCRIPTION:
-        'Please click on the request payout button then proceed to fill the required information, our team will reach out to you for further advancements.',
-      BUTTON: 'Request Payout'
+        'براہ کرم ادائیگی کی درخواست کے بٹن پر کلک کریں اور پھر مطلوبہ معلومات بھریں، ہماری ٹیم مزید پیش رفت کے لیے آپ سے رابطہ کرے گی۔',
+      BUTTON: 'ادائیگی کی درخواست کریں'
     },
     TRANSACTION_LIST: {
       LABELS: {
-        LOGIN: 'Login:',
-        TYPE: 'Type',
-        AMOUNT: 'Amount',
-        STATE: 'State',
-        CREATE_TIME: 'Create Time:'
+        LOGIN: 'لاگ ان:',
+        TYPE: 'قسم',
+        AMOUNT: 'رقم',
+        STATE: 'حالت',
+        CREATE_TIME: 'تخلیق کا وقت:'
       },
-      NO_DATA: 'No Data'
+      NO_DATA: 'کوئی ڈیٹا نہیں'
     },
     BUTTONS: {
-      CHECK: 'Check',
-      EDIT: 'Edit',
-      LOGOUT: 'Logout',
-      DETAILS: 'Details'
+      CHECK: 'چیک کریں',
+      EDIT: 'ترمیم کریں',
+      LOGOUT: 'لاگ آؤٹ',
+      DETAILS: 'تفصیلات'
     },
     LOGOUT_DIALOG: {
-      TITLE: 'Logout',
-      MESSAGE: 'Are you sure you want to log out?',
-      CANCEL: 'Cancel',
-      CONFIRM: 'Sure'
+      TITLE: 'لاگ آؤٹ',
+      MESSAGE: 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟',
+      CANCEL: 'منسوخ کریں',
+      CONFIRM: 'یقینی'
     },
     PERSONAL_CENTER: {
-      TITLE: 'Personal center',
-      INFORMATION: 'Information',
-      SECURITY: 'Security Management',
-      BANK: 'Bank',
-      CONTACT: 'Contact us',
+      TITLE: 'ذاتی مرکز',
+      INFORMATION: 'معلومات',
+      SECURITY: 'سیکیورٹی مینجمنٹ',
+      BANK: 'بینک',
+      CONTACT: 'ہم سے رابطہ کریں',
       CONTACT_DESCRIPTION:
-        "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
-      IB_PROGRAM: 'IB Programe',
+        'Vebson کی عالمی کثیر لسانی ٹیم بے مثال ٹریڈنگ تجربے کے لیے آپ کی مدد اور خدمت کے لیے موجود ہے',
+      IB_PROGRAM: 'IB پروگرام',
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
-        TITLE: 'IB Programe',
-        COMMISSION_TITLE: 'Prop Trader Partner',
-        COMMISSION_SUBTITLE: 'Commission Structure',
-        COMMISSION_CONTENT:
-          'Earn up to 20% in commission paid out for each of your referral efforts!',
-        JOIN_TITLE: 'Join our Affiliate Programme',
-        JOIN_SUBTITLE: 'Fulfill your potential to the maximum!',
-        JOIN_DESCRIPTION: `Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we'll reach out to discuss the next steps.`,
-        NOVEMBER_TITLE: `VEBSON Affiliate November 2024 – raising the stakes!`,
-        NOVEMBER_DESCRIPTION: `To kick things off, we're boosting your commissions by 25% across all tiers for November only.\nDon't miss this limited-time chance to maximize your earnings!`,
+        TITLE: 'IB پروگرام',
+        COMMISSION_TITLE: 'Prop Trader پارٹنر',
+        COMMISSION_SUBTITLE: 'کمیشن کی ساخت',
+        COMMISSION_CONTENT: 'اپنی ہر ریفرل کوشش کے لیے 20% تک کمیشن کمائیں!',
+        JOIN_TITLE: 'ہمارے ایفیلیٹ پروگرام میں شامل ہوں',
+        JOIN_SUBTITLE: 'اپنی صلاحیتوں کو زیادہ سے زیادہ استعمال کریں!',
+        JOIN_DESCRIPTION: `ہمارے ایفیلیٹ پروگرام کے ذریعے سرمایہ کی کمی یا نفسیاتی رکاوٹوں کا سامنا کرنے والے ٹریڈرز کو ان کی ٹریڈنگ صلاحیتوں کو آزاد کرنے میں مدد کریں! ہمارے پروجیکٹ کے بارے میں بتائیں تاکہ وہ ترقی کر سکیں، اور اس کے لیے مناسب انعام حاصل کریں۔ ہمارا ایفیلیٹ پروگرام مختلف سطحوں اور فوائد پر مشتمل ہے جن تک آپ بتدریج پہنچ سکتے ہیں۔ شروع کرنے کے لیے بس رجسٹریشن فارم بھریں، اور ہم اگلے مراحل پر بات کرنے کے لیے رابطہ کریں گے۔`,
+        NOVEMBER_TITLE: `VEBSON ایفیلیٹ نومبر 2024 - داؤ بڑھا رہے ہیں!`,
+        NOVEMBER_DESCRIPTION: `شروعات کرنے کے لیے، ہم صرف نومبر کے لیے تمام درجوں میں آپ کے کمیشن کو 25% تک بڑھا رہے ہیں۔\nاپنی کمائی کو زیادہ سے زیادہ کرنے کا یہ محدود وقت کا موقع مت کھوئیں!`,
         COMMISSION_LEVELS: {
-          BRONZE: 'Bronze: 8% → Bronze +: 10%',
-          SILVER: 'Silver: 10% → Silver +: 12.5%',
-          GOLD: 'Gold: 15% → Gold +: 18.75%',
-          PLATINUM: 'Platinum: 20% → Platinum +: 25%'
+          BRONZE: 'برونز: 8% → برونز +: 10%',
+          SILVER: 'سلور: 10% → سلور +: 12.5%',
+          GOLD: 'گولڈ: 15% → گولڈ +: 18.75%',
+          PLATINUM: 'پلاٹینم: 20% → پلاٹینم +: 25%'
         },
-        COMPETITION_TITLE: 'Performance Competition',
-        COMPETITION_SUBTITLE: 'Rewards for Top 3 Affiliates in Each Level:',
+        COMPETITION_TITLE: 'کارکردگی مقابلہ',
+        COMPETITION_SUBTITLE: 'ہر سطح میں ٹاپ 3 ایفیلیٹس کے لیے انعامات:',
         COMPETITION_REWARDS: {
-          FIRST: '1st Place: 1,080 FTMO Points',
-          SECOND: '2nd Place: 540 FTMO Points',
-          THIRD: '3rd Place: 345 FTMO Points'
+          FIRST: 'پہلی پوزیشن: 1,080 FTMO پوائنٹس',
+          SECOND: 'دوسری پوزیشن: 540 FTMO پوائنٹس',
+          THIRD: 'تیسری پوزیشن: 345 FTMO پوائنٹس'
         },
         COMMISSION_CARDS: {
           BRONZE: {
-            TITLE: 'BRONZE+',
+            TITLE: 'برونز+',
             COMMISSION: '8%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'مطلوبہ ماہانہ کمیشن',
             AMOUNT: '€0',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'مفت FTMO چیلنج',
             CHALLENGE_VALUE: '—'
           },
           SILVER: {
-            TITLE: 'SILVER+',
+            TITLE: 'سلور+',
             COMMISSION: '10%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'مطلوبہ ماہانہ کمیشن',
             AMOUNT: '€1,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'مفت FTMO چیلنج',
             CHALLENGE_VALUE: '—'
           },
           GOLD: {
-            TITLE: 'GOLD+',
+            TITLE: 'گولڈ+',
             COMMISSION: '15%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'مطلوبہ ماہانہ کمیشن',
             AMOUNT: '€2,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'مفت FTMO چیلنج',
             CHALLENGE_VALUE: '$50,000'
           },
           PLATINUM: {
-            TITLE: 'PLATINUM+',
+            TITLE: 'پلاٹینم+',
             COMMISSION: '20%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'مطلوبہ ماہانہ کمیشن',
             AMOUNT: '€5,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'مفت FTMO چیلنج',
             CHALLENGE_VALUE: '$100,000'
           }
         },
-        REWARD_TITLE: 'Reward for Every New Trader You Recommend',
+        REWARD_TITLE: 'ہر نئے ٹریڈر کی سفارش کے لیے انعام',
         REWARD_DESCRIPTION:
-          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
-        LEVELS_TITLE: 'Different levels of partnership',
+          'ہم آپ کے منفرد لنک کے ذریعے ہمارے ساتھ شامل ہونے والے ہر نئے اور آرگینک ٹریڈر کے لیے آپ کو انعام دیں گے۔\n\nآپ کے ریفرل لنکس سے ہمارے ساتھ شامل ہونے والے ہر نئے اور آرگینک کلائنٹ کے پہلے ادا شدہ VEBSON چیلنج کی قیمت کا 8% سے 20% تک کا سخاوت مندانہ کمیشن کمائیں گے۔',
+        LEVELS_TITLE: 'شراکت داری کی مختلف سطحیں',
         LEVELS_DESCRIPTION:
-          'Our Affiliate programme now consists of 4 levels that can be achieved on a monthly basis by referring new traders. Each Reward level has its specific conditions. The more clients you refer on a monthly basis, the higher the level you can reach. Each level then brings a different commission percentage ranging from 8% up to 20%.',
-        GET_STARTED_TITLE: 'Ready to Get Started?',
+          'ہمارا ایفیلیٹ پروگرام اب 4 سطحوں پر مشتمل ہے جو نئے ٹریڈرز کی سفارش کر کے ماہانہ بنیاد پر حاصل کی جا سکتی ہیں۔ ہر انعامی سطح کی اپنی مخصوص شرائط ہیں۔ جتنے زیادہ کلائنٹس آپ ماہانہ بنیاد پر ریفر کرتے ہیں، اتنی ہی زیادہ سطح تک آپ پہنچ سکتے ہیں۔ پھر ہر سطح 8% سے 20% تک کی مختلف کمیشن شرح لاتی ہے۔',
+        GET_STARTED_TITLE: 'شروع کرنے کے لیے تیار ہیں؟',
         GET_STARTED_DESCRIPTION:
-          "Once you're ready, fill register to find the registration form of our Affiliate Programme. Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner.",
-        REGISTER_BUTTON: 'REGISTER',
+          'جب آپ تیار ہوں، تو ہمارے ایفیلیٹ پروگرام کا رجسٹریشن فارم تلاش کرنے کے لیے رجسٹر کریں۔ فارم بھریں اور ہمیں بھیج دیں۔ ہم ہمارے قدر دان پارٹنر کے طور پر آپ کے لیے مخصوص اقدامات اور مواقع پر بات کرنے کے لیے فوری طور پر رابطہ کریں گے۔',
+        REGISTER_BUTTON: 'رجسٹر کریں',
         REGISTER_DIALOG: {
-          TITLE: 'Registration',
+          TITLE: 'رجسٹریشن',
           FIRST_NAME: {
-            LABEL: 'First Name',
-            PLACEHOLDER: 'First Name'
+            LABEL: 'پہلا نام',
+            PLACEHOLDER: 'پہلا نام'
           },
           LAST_NAME: {
-            LABEL: 'Last Name',
-            PLACEHOLDER: 'Last Name'
+            LABEL: 'آخری نام',
+            PLACEHOLDER: 'آخری نام'
           },
           BUTTONS: {
-            CONFIRM: 'OK',
-            CANCEL: 'Cancel'
+            CONFIRM: 'ٹھیک ہے',
+            CANCEL: 'منسوخ کریں'
           },
           MESSAGES: {
-            REQUIRED_FIELDS: 'Please fill in all required fields',
-            SUBMIT_SUCCESS: 'Registration submitted successfully',
-            SUBMIT_FAILED: 'Registration failed'
+            REQUIRED_FIELDS: 'براہ کرم تمام مطلوبہ فیلڈز بھریں',
+            SUBMIT_SUCCESS: 'رجسٹریشن کامیابی سے جمع کر دی گئی',
+            SUBMIT_FAILED: 'رجسٹریشن ناکام'
           }
         }
       },
       MY_TICKETS: {
-        TITLE: 'My Tickets',
-        REQUEST_NUMBER: 'Request Number',
-        DESCRIPTION: 'Description',
-        REPLY_CONTENT: 'Reply Content',
-        CREATE_TIME: 'Create Time',
-        ADD: 'Add',
-        ADD_TICKET: 'Add Ticket',
-        ADD_TICKET_DESCRIPTION: 'Please enter your description',
-        ADD_TICKET_CONFIRM: 'OK',
+        TITLE: 'میرے ٹکٹس',
+        REQUEST_NUMBER: 'درخواست نمبر',
+        DESCRIPTION: 'تفصیل',
+        REPLY_CONTENT: 'جواب کا مواد',
+        CREATE_TIME: 'تخلیق کا وقت',
+        ADD: 'شامل کریں',
+        ADD_TICKET: 'ٹکٹ شامل کریں',
+        ADD_TICKET_DESCRIPTION: 'براہ کرم اپنی تفصیل درج کریں',
+        ADD_TICKET_CONFIRM: 'ٹھیک ہے',
         MESSAGES: {
           REQUIRED: {
-            DESCRIPTION: 'Please enter description'
+            DESCRIPTION: 'براہ کرم تفصیل درج کریں'
           },
           SUCCESS: {
-            CREATED: 'Ticket created successfully'
+            CREATED: 'ٹکٹ کامیابی سے بنا دی گئی'
           }
         }
       }
     },
     SECURITY_MANAGEMENT: {
-      TITLE: 'Security Management',
-      OLD_PASSWORD: 'Old Password',
-      NEW_PASSWORD: 'New Password',
-      CONFIRM_PASSWORD: 'Confirm Password',
-      SAVE: 'Save',
+      TITLE: 'سیکیورٹی مینجمنٹ',
+      OLD_PASSWORD: 'پرانا پاس ورڈ',
+      NEW_PASSWORD: 'نیا پاس ورڈ',
+      CONFIRM_PASSWORD: 'پاس ورڈ کی تصدیق کریں',
+      SAVE: 'محفوظ کریں',
       MESSAGES: {
         SUCCESS: {
-          PASSWORD_CHANGED: 'Password changed successfully'
+          PASSWORD_CHANGED: 'پاس ورڈ کامیابی سے تبدیل ہو گیا'
         },
         ERROR: {
           REQUIRED: {
-            PASSWORD: 'Please enter password'
+            PASSWORD: 'براہ کرم پاس ورڈ درج کریں'
           },
           INVALID: {
-            PASSWORD: 'Password must be at least 8 characters'
+            PASSWORD: 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے'
           },
-          PASSWORD_MISMATCH: 'Passwords do not match',
-          CHANGE_FAILED: 'Failed to change password'
+          PASSWORD_MISMATCH: 'پاس ورڈز مماثل نہیں ہیں',
+          CHANGE_FAILED: 'پاس ورڈ تبدیل کرنے میں ناکام'
         }
       }
     },
     INFORMATION: {
-      TITLE: 'Information',
-      BASIC_INFORMATION: 'Basic information',
-      ID_INFORMATION: 'ID information',
-      FIRST_NAME: 'First Name',
-      LAST_NAME: 'Last Name',
-      GENDER: 'Gender',
-      BIRTH_DAY: 'Birth Day',
-      NATIONALITY: 'Nationality',
-      AREA_CODE: 'Area Code',
-      PHONE_NUMBER: 'Phone Number',
-      CARD_TYPE: 'Card Type',
-      ID_NUMBER: 'ID Number',
-      FRONT_IMAGE: 'Front Image',
-      REVERSE_IMAGE: 'Reverse Image',
-      SAVE: 'Save',
+      TITLE: 'معلومات',
+      BASIC_INFORMATION: 'بنیادی معلومات',
+      ID_INFORMATION: 'شناختی معلومات',
+      FIRST_NAME: 'پہلا نام',
+      LAST_NAME: 'آخری نام',
+      GENDER: 'جنس',
+      BIRTH_DAY: 'تاریخ پیدائش',
+      NATIONALITY: 'قومیت',
+      AREA_CODE: 'علاقہ کوڈ',
+      PHONE_NUMBER: 'فون نمبر',
+      CARD_TYPE: 'کارڈ کی قسم',
+      ID_NUMBER: 'شناختی نمبر',
+      FRONT_IMAGE: 'سامنے کی تصویر',
+      REVERSE_IMAGE: 'پیچھے کی تصویر',
+      SAVE: 'محفوظ کریں',
       MESSAGES: {
         SUCCESS: {
-          INFO_SAVED: 'Information saved successfully'
+          INFO_SAVED: 'معلومات کامیابی سے محفوظ ہو گئیں'
         },
         ERROR: {
           REQUIRED: {
-            FIRST_NAME: 'Please enter first name',
-            LAST_NAME: 'Please enter last name',
-            GENDER: 'Please select gender',
-            BIRTH_DAY: 'Please select birth day',
-            NATIONALITY: 'Please select nationality',
-            AREA_CODE: 'Please select area code',
-            PHONE_NUMBER: 'Please enter phone number',
-            CARD_TYPE: 'Please select card type',
-            ID_NUMBER: 'Please enter ID number',
-            FRONT_IMAGE: 'Please upload front image',
-            REVERSE_IMAGE: 'Please upload reverse image'
+            FIRST_NAME: 'براہ کرم پہلا نام درج کریں',
+            LAST_NAME: 'براہ کرم آخری نام درج کریں',
+            GENDER: 'براہ کرم جنس منتخب کریں',
+            BIRTH_DAY: 'براہ کرم تاریخ پیدائش منتخب کریں',
+            NATIONALITY: 'براہ کرم قومیت منتخب کریں',
+            AREA_CODE: 'براہ کرم علاقہ کوڈ منتخب کریں',
+            PHONE_NUMBER: 'براہ کرم فون نمبر درج کریں',
+            CARD_TYPE: 'براہ کرم کارڈ کی قسم منتخب کریں',
+            ID_NUMBER: 'براہ کرم شناختی نمبر درج کریں',
+            FRONT_IMAGE: 'براہ کرم سامنے کی تصویر اپ لوڈ کریں',
+            REVERSE_IMAGE: 'براہ کرم پیچھے کی تصویر اپ لوڈ کریں'
           },
-          SAVE_FAILED: 'Failed to save information'
+          SAVE_FAILED: 'معلومات محفوظ کرنے میں ناکام'
         },
         NATIONALITY_RESTRICTION:
-          'We do not offer our services to residents of certain jurisdictions such as Canada, Malaysia, Romania, Singapore, the United States and to jurisdictions on the FATF and EU/UN sanctions lists.'
+          'ہم کچھ مخصوص دائرہ اختیار کے رہائشیوں کو اپنی خدمات پیش نہیں کرتے جیسے کینیڈا، ملائیشیا، رومانیہ، سنگاپور، امریکہ اور FATF اور EU/UN کی پابندیوں کی فہرستوں میں شامل دائرہ اختیار۔'
       }
     },
     BANK: {
-      TITLE: 'Bank',
-      ACCOUNT_TYPE: 'Account type',
-      BANK_NAME: 'Bank name',
-      ACCOUNT_NUMBER: 'Account number',
-      ACCOUNT_NAME: 'Account name',
-      DIGITAL_CURRENCY_ADDRESS: 'Digital currency address',
-      STATUS: 'Status',
-      ADD_BANK_BTN: 'Add bank',
+      TITLE: 'بینک',
+      ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
+      BANK_NAME: 'بینک کا نام',
+      ACCOUNT_NUMBER: 'اکاؤنٹ نمبر',
+      ACCOUNT_NAME: 'اکاؤنٹ کا نام',
+      DIGITAL_CURRENCY_ADDRESS: 'ڈیجیٹل کرنسی کا پتہ',
+      STATUS: 'حیثیت',
+      ADD_BANK_BTN: 'بینک شامل کریں',
       MESSAGES: {
         SUCCESS: {
-          BANK_ADDED: 'Bank added successfully',
-          BANK_UPDATED: 'Bank updated successfully'
+          BANK_ADDED: 'بینک کامیابی سے شامل ہو گیا',
+          BANK_UPDATED: 'بینک کامیابی سے اپ ڈیٹ ہو گیا'
         },
         ERROR: {
-          ADD_FAILED: 'Failed to add bank',
-          UPDATE_FAILED: 'Failed to update bank',
-          UPDATE_STATE_FAILED: 'Failed to update bank state'
+          ADD_FAILED: 'بینک شامل کرنے میں ناکام',
+          UPDATE_FAILED: 'بینک اپ ڈیٹ کرنے میں ناکام',
+          UPDATE_STATE_FAILED: 'بینک کی حالت اپ ڈیٹ کرنے میں ناکام'
         }
       },
       STATUS_TEXT: {
-        ENABLE: 'Enable',
-        DISABLE: 'Disable'
+        ENABLED: 'فعال',
+        DISABLED: 'غیر فعال'
       },
-      DISABLE_CONFIRM: 'Are you sure you want to disable this bank account?',
+      DISABLE_CONFIRM: 'کیا آپ واقعی اس بینک اکاؤنٹ کو غیر فعال کرنا چاہتے ہیں؟',
       DIALOG: {
-        TITLE: 'illustrate',
-        CONFIRM: 'Sure',
-        CANCEL: 'Cancel'
+        TITLE: 'وضاحت',
+        CONFIRM: 'یقینی',
+        CANCEL: 'منسوخ کریں'
       },
       ADD_BANK: {
-        TITLE: 'Add bank',
+        TITLE: 'بینک شامل کریں',
         ACCOUNT_TYPE: {
-          LABEL: 'Account type',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'اکاؤنٹ کی قسم',
+          PLACEHOLDER: 'براہ کرم منتخب کریں'
         },
         CURRENCY: {
-          LABEL: 'Currency',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'کرنسی',
+          PLACEHOLDER: 'براہ کرم منتخب کریں'
         },
         BANK_NAME: {
-          LABEL: 'Bank name',
-          PLACEHOLDER: 'Please enter bank name'
+          LABEL: 'بینک کا نام',
+          PLACEHOLDER: 'براہ کرم بینک کا نام درج کریں'
         },
         BANK_CODE: {
-          LABEL: 'Bank code',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'بینک کوڈ',
+          PLACEHOLDER: 'براہ کرم درج کریں'
         },
         ACCOUNT_NUMBER: {
-          LABEL: 'Account number',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'اکاؤنٹ نمبر',
+          PLACEHOLDER: 'براہ کرم درج کریں'
         },
         ACCOUNT_NAME: {
-          LABEL: 'Account name',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'اکاؤنٹ کا نام',
+          PLACEHOLDER: 'براہ کرم درج کریں'
         },
         DIGITAL_CURRENCY_ADDRESS: {
-          LABEL: 'Digital currency address',
-          PLACEHOLDER: 'Please enter digital currency address'
+          LABEL: 'ڈیجیٹل کرنسی کا پتہ',
+          PLACEHOLDER: 'براہ کرم ڈیجیٹل کرنسی کا پتہ درج کریں'
         },
         IFSC: {
           LABEL: 'IFSC',
-          PLACEHOLDER: 'Please enter IFSC'
+          PLACEHOLDER: 'براہ کرم IFSC درج کریں'
         },
-        SAVE: 'Save',
+        SAVE: 'محفوظ کریں',
         ACCOUNT_TYPES: {
-          DIGITAL_CURRENCY: 'Digital currency',
-          BANK_CARD: 'Bank card',
-          PERFECT_MONEY: 'PerfectMoney'
+          DIGITAL_CURRENCY: 'ڈیجیٹل کرنسی',
+          BANK_CARD: 'بینک کارڈ',
+          PERFECT_MONEY: 'پرفیکٹ منی'
         }
       }
     },
     PAY_OUT: {
-      TITLE: 'Pay out',
+      TITLE: 'ادائیگی',
       DESCRIPTION:
-        'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
-      NOTE_TITLE: 'Trading Account',
-      NOTE: 'Note',
-      NOTE_1: 'ALL TRADES MUST BE CLOSED INCLUDING PENDING ORDERS.',
+        'نئی ادائیگی کی درخواست کے لیے یہ فارم استعمال کریں، ہم تصدیق کریں گے اور مزید پیش رفت کے لیے آپ سے رابطہ کریں گے',
+      NOTE_TITLE: 'ٹریڈنگ اکاؤنٹ',
+      NOTE: 'نوٹ',
+      NOTE_1: 'تمام ٹریڈز بند ہونی چاہئیں بشمول زیر التوا آرڈرز۔',
       NOTE_2:
-        'Please wait for at least 15 mins after you close your latest trade to request a payout.',
-      NOTE_3: 'Minimum amount for an eligible payout is 50.',
+        'براہ کرم اپنی آخری ٹریڈ بند کرنے کے بعد ادائیگی کی درخواست کرنے سے پہلے کم از کم 15 منٹ انتظار کریں۔',
+      NOTE_3: 'اہل ادائیگی کے لیے کم از کم رقم 50 ہے۔',
       NOTE_4:
-        'Cannot trade during the withdrawal process. You can continue trading after the withdrawal is completed.',
-      TRADING_ACCOUNT: 'Trading Account',
-      PROP_TRADER_ACCOUNT: 'Prop Trader Account',
-      SELECT_ACCOUNT: 'Prop Trader Account',
-      AVAILABLE_CASH: 'Amount of cash available:',
-      SUBMIT: 'Submit',
+        'نکاسی کے عمل کے دوران ٹریڈ نہیں کر سکتے۔ نکاسی مکمل ہونے کے بعد آپ ٹریڈنگ جاری رکھ سکتے ہیں۔',
+      TRADING_ACCOUNT: 'ٹریڈنگ اکاؤنٹ',
+      PROP_TRADER_ACCOUNT: 'Prop Trader اکاؤنٹ',
+      SELECT_ACCOUNT: 'Prop Trader اکاؤنٹ',
+      AVAILABLE_CASH: 'دستیاب نقد رقم کی مقدار:',
+      SUBMIT: 'جمع کریں',
       MESSAGES: {
-        SELECT_ACCOUNT: 'Please select an account',
-        SUCCESS: 'Request submitted successfully',
-        ERROR: 'Failed to submit request'
+        SELECT_ACCOUNT: 'براہ کرم اکاؤنٹ منتخب کریں',
+        SUCCESS: 'درخواست کامیابی سے جمع کر دی گئی',
+        ERROR: 'درخواست جمع کرنے میں ناکام'
       }
     }
   },
   PROMOTIONS: {
-    TITLE: 'Promotions',
+    TITLE: 'پروموشنز',
     PROMOTION: {
-      TIME_LABEL: 'Activity time:',
-      DETAIL_TITLE: 'Detail'
+      TIME_LABEL: 'سرگرمی کا وقت:',
+      DETAIL_TITLE: 'تفصیل'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Participate now'
+      PARTICIPATE_BTN: 'ابھی شرکت کریں'
     }
   },
   MY_BILLING: {
-    TITLE: 'My Billing',
+    TITLE: 'میری بلنگ',
     TABS: {
-      ALL: 'ALL',
-      WAITING: 'WAITING',
-      SUCCESS: 'SUCCESS',
-      FAIL: 'FAIL'
+      ALL: 'تمام',
+      WAITING: 'انتظار',
+      SUCCESS: 'کامیاب',
+      FAIL: 'ناکام'
     },
     LABELS: {
-      PAY: 'Pay',
-      PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
-      ACCOUNT_SIZE: 'Account Size',
-      PROFORMA_NO: 'Proforma no:',
-      DATES: 'Dates:',
-      AMOUNT_TO_PAY: 'Amount To Pay',
-      ORDER: 'Order',
-      ACCOUNT: 'Account'
+      PAY: 'ادائیگی',
+      PROP_TRADER_CHALLENGE: 'Prop Trader چیلنج',
+      ACCOUNT_SIZE: 'اکاؤنٹ سائز',
+      PROFORMA_NO: 'پروفارما نمبر:',
+      DATES: 'تاریخیں:',
+      AMOUNT_TO_PAY: 'ادائیگی کی رقم',
+      ORDER: 'آرڈر',
+      ACCOUNT: 'اکاؤنٹ'
     },
     BUTTONS: {
       PAY: '$',
-      ADD_CHALLENGE: 'Add Challenge'
+      ADD_CHALLENGE: 'چیلنج شامل کریں'
     }
   },
   MY_COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'میرے کوپن',
     TABS: {
-      REFERRAL: 'Referral Coupon',
-      LOYALTY: 'Loyalty Coupon',
-      VIP: 'VIP Coupon'
+      REFERRAL: 'ریفرل کوپن',
+      LOYALTY: 'وفاداری کوپن',
+      VIP: 'وی آئی پی کوپن'
     },
     STATUS: {
-      VALID: 'Valid',
-      USED: 'Used',
-      EXPIRED: 'Expired'
+      VALID: 'درست',
+      USED: 'استعمال شدہ',
+      EXPIRED: 'میعاد ختم'
     },
     LABELS: {
-      INVITE_LINK: 'Invite Link:',
-      ACCOUNT_SIZE: 'Account Size:',
-      EXPIRE_TIME: 'Expire Time:',
-      COUPON: 'Coupon'
+      INVITE_LINK: 'دعوت نامہ لنک:',
+      ACCOUNT_SIZE: 'اکاؤنٹ سائز:',
+      EXPIRE_TIME: 'میعاد ختم ہونے کا وقت:',
+      COUPON: 'کوپن'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Friend coupons, you can invite friends, and after your friends successfully purchase, you and your friends will both receive a friend coupon.',
+        'دوست کوپن، آپ دوستوں کو مدعو کر سکتے ہیں، اور آپ کے دوستوں کی کامیاب خریداری کے بعد، آپ اور آپ کے دوست دونوں کو دوست کوپن موصول ہوگا۔',
       LOYALTY:
-        'Loyalty Reward Coupon. VEBSON will evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, giving VEBSON excellent reviews on social media or other platform promotions to get this coupon.',
-      VIP: "VIPExclusive Coupon. VEBSON provides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
+        'وفاداری انعامی کوپن۔ VEBSON صارف کی وفاداری کا جائزہ لے گا اور پلیٹ فارم کے وفادار صارفین کو کوپن فراہم کرے گا۔ آپ کو درج ذیل صورتوں میں کوپن مل سکتے ہیں: چیلنج ناکامی، سوشل میڈیا پر VEBSON کو شاندار جائزے دینے یا دیگر پلیٹ فارم پروموشنز سے یہ کوپن حاصل کرنے کے لیے۔',
+      VIP: 'وی آئی پی خصوصی کوپن۔ VEBSON وسیع کمیونٹیز کے ساتھ حکمت عملی کے تحت تعاون فراہم کرتا ہے۔ VEBSON کے حکمت عملی کے شراکت داروں کی طرف سے تجویز کردہ گاہکوں کو وی آئی پی خصوصی کوپن موصول ہوں گے۔'
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'No push messages yet'
+    NO_MESSAGES: 'ابھی تک کوئی پش پیغامات نہیں'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {
-    TITLE: 'Deposit Record',
+    TITLE: 'جمع کرنے کا ریکارڈ',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'شروع کا وقت',
+      DEADLINE: 'آخری تاریخ'
     },
     TABLE: {
-      DATE: 'Date',
-      CURRENCY: 'Currency',
-      AMOUNT: 'Amount',
-      STATUS: 'Status'
+      DATE: 'تاریخ',
+      CURRENCY: 'کرنسی',
+      AMOUNT: 'رقم',
+      STATUS: 'حیثیت'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'شامل کریں'
     }
   },
   ADD_DEPOSIT_FUNDS: {
-    TITLE: 'Add Deposit Funds',
+    TITLE: 'فنڈز جمع کریں',
     OPTIONS: {
       USDT: 'USDT-TRC20',
-      LOCAL_TRANSFER: 'Local Transfer'
+      LOCAL_TRANSFER: 'مقامی منتقلی'
     },
     BUTTONS: {
-      SHOW_ALL: 'Show all'
+      SHOW_ALL: 'سب دکھائیں'
     },
     LOCAL_TRANSFER: {
-      TITLE: 'Local Transfer',
+      TITLE: 'مقامی منتقلی',
       NOTICE:
-        'Once you have completed the transfer, please complete the form below and attach a screenshot or photo of your transfer receipt. Please ensure that your full name, account number and transfer amount are clearly displayed on the transfer receipt so that we can process your transfer.',
-      BANK_NAME: 'Bank Name',
-      ACCOUNT_TITLE: 'Account Title',
-      ACCOUNT_NUMBER: 'Account Number',
-      TRANSFER_SCREENSHOT: 'Transfer Screenshot',
-      UPLOAD_MORE: 'Upload More',
-      AMOUNT: 'Please input amount',
-      AMOUNT_PLACEHOLDER: 'Please enter',
-      EXCHANGE_RATE: 'The current exchange rate is',
-      ACTUAL_AMOUNT: 'After the transfer is successful, you will receive',
-      MINIMUM_AMOUNT: 'The minimum transfer amount is',
-      SUBMIT: 'Submit',
-      SUCCESS: 'Submit successfully',
+        'منتقلی مکمل ہونے کے بعد، براہ کرم نیچے دیا گیا فارم مکمل کریں اور اپنی منتقلی کی رسید کی اسکرین شاٹ یا تصویر منسلک کریں۔ براہ کرم یقینی بنائیں کہ آپ کا پورا نام، اکاؤنٹ نمبر اور منتقلی کی رقم منتقلی کی رسید پر واضح طور پر دکھائی دے تاکہ ہم آپ کی منتقلی پر کارروائی کر سکیں۔',
+      BANK_NAME: 'بینک کا نام',
+      ACCOUNT_TITLE: 'اکاؤنٹ کا عنوان',
+      ACCOUNT_NUMBER: 'اکاؤنٹ نمبر',
+      TRANSFER_SCREENSHOT: 'منتقلی کی اسکرین شاٹ',
+      UPLOAD_MORE: 'مزید اپ لوڈ کریں',
+      AMOUNT: 'براہ کرم رقم درج کریں',
+      AMOUNT_PLACEHOLDER: 'براہ کرم درج کریں',
+      EXCHANGE_RATE: 'موجودہ شرح تبادلہ ہے',
+      ACTUAL_AMOUNT: 'منتقلی کامیاب ہونے کے بعد، آپ کو موصول ہوگا',
+      MINIMUM_AMOUNT: 'کم از کم منتقلی کی رقم ہے',
+      SUBMIT: 'جمع کریں',
+      SUCCESS: 'کامیابی سے جمع کر دیا گیا',
       CONFIRM:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
+        'چیلنج کو کامیابی سے مکمل کرنے اور منافع کمانے کے بعد، آپ اپنی ٹریڈنگ منافع کا 80% اور اپنی چیلنج فیس کی مکمل واپسی حاصل کر سکتے ہیں۔\nکیا آپ واقعی اس موقع کو چھوڑنا چاہتے ہیں؟',
       ERRORS: {
-        SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: '{minAmount} is the minimum transfer amount',
-        MAX_SCREENSHOTS: 'You can upload a maximum of 3 screenshots',
-        SUBMIT_FAILED: 'Submit failed'
+        SCREENSHOT_REQUIRED: 'براہ کرم منتقلی کی اسکرین شاٹ اپ لوڈ کریں',
+        AMOUNT_REQUIRED: 'براہ کرم رقم درج کریں',
+        MINIMUM_AMOUNT: '{minAmount} کم از کم منتقلی کی رقم ہے',
+        MAX_SCREENSHOTS: 'آپ زیادہ سے زیادہ 3 اسکرین شاٹس اپ لوڈ کر سکتے ہیں',
+        SUBMIT_FAILED: 'جمع کرنے میں ناکام'
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Various Transfer',
-      HOW_TO_DEPOSIT: 'How to deposit',
+      TITLE: 'مختلف منتقلی',
+      HOW_TO_DEPOSIT: 'جمع کرنے کا طریقہ',
       NOTICE_ITEMS: {
-        STEP_1: '1. Complete the form below and click "submit"',
-        STEP_2: '2. You will be redirected to a new window',
-        STEP_3: '3. Follow the instructions in the new window to complete the payment'
+        STEP_1: '1. نیچے دیا گیا فارم مکمل کریں اور "جمع کریں" پر کلک کریں',
+        STEP_2: '2. آپ کو ایک نئی ونڈو میں بھیج دیا جائے گا',
+        STEP_3: '3. ادائیگی مکمل کرنے کے لیے نئی ونڈو میں دی گئی ہدایات پر عمل کریں'
       },
       AMOUNT: {
-        LABEL: 'Please input amount',
-        PLACEHOLDER: 'The minimum deposit amount is {minAmount} USD'
+        LABEL: 'براہ کرم رقم درج کریں',
+        PLACEHOLDER: 'کم از کم جمع کرنے کی رقم {minAmount} USD ہے'
       },
-      EXCHANGE_RATE: 'Exchange Rate',
-      REAL_AMOUNT: 'Real Amount',
+      EXCHANGE_RATE: 'شرح تبادلہ',
+      REAL_AMOUNT: 'حقیقی رقم',
       REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-      SUBMIT: 'Submit',
+      SUBMIT: 'جمع کریں',
       ERRORS: {
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: 'The minimum deposit amount is {minAmount} USD'
+        AMOUNT_REQUIRED: 'براہ کرم رقم درج کریں',
+        MINIMUM_AMOUNT: 'کم از کم جمع کرنے کی رقم {minAmount} USD ہے'
       },
-      SUCCESS: 'Submit successfully',
-      FAILED: 'Submit failed'
+      SUCCESS: 'کامیابی سے جمع کر دیا گیا',
+      FAILED: 'جمع کرنے میں ناکام'
     }
   },
   // 出金记录相关文本
   WITHDRAW_RECORD: {
-    TITLE: 'Withdraw Record',
+    TITLE: 'نکاسی کا ریکارڈ',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'شروع کا وقت',
+      DEADLINE: 'آخری تاریخ'
     },
     TABLE: {
-      DATE: 'Date',
-      ACCOUNT_NO: 'Account No',
-      AMOUNT: 'Amount',
-      STATUS: 'Status',
-      USDT_ADDRESS: 'USDT Address'
+      DATE: 'تاریخ',
+      ACCOUNT_NO: 'اکاؤنٹ نمبر',
+      AMOUNT: 'رقم',
+      STATUS: 'حیثیت',
+      USDT_ADDRESS: 'USDT پتہ'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'شامل کریں'
     }
   },
   ADD_WITHDRAW_FUNDS: {
-    TITLE: 'Add Withdraw Funds',
+    TITLE: 'فنڈز نکالیں',
     ACCOUNT: {
-      LABEL: 'Account',
-      PLACEHOLDER: 'Please select account'
+      LABEL: 'اکاؤنٹ',
+      PLACEHOLDER: 'براہ کرم اکاؤنٹ منتخب کریں'
     },
     AMOUNT: {
-      LABEL: 'Please input amount',
-      PLACEHOLDER: 'Please enter withdraw amount'
+      LABEL: 'براہ کرم رقم درج کریں',
+      PLACEHOLDER: 'براہ کرم نکاسی کی رقم درج کریں'
     },
-    EXCHANGE_RATE: 'Exchange Rate',
-    REAL_AMOUNT: 'Real Amount',
+    EXCHANGE_RATE: 'شرح تبادلہ',
+    REAL_AMOUNT: 'حقیقی رقم',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-    SUBMIT: 'Submit',
-    SUCCESS: 'Withdraw request submitted successfully',
-    FAILED: 'Withdraw request failed',
+    SUBMIT: 'جمع کریں',
+    SUCCESS: 'نکاسی کی درخواست کامیابی سے جمع کر دی گئی',
+    FAILED: 'نکاسی کی درخواست ناکام',
     ERRORS: {
-      AMOUNT_REQUIRED: 'Please input amount',
-      MINIMUM_AMOUNT: minAmount => `The minimum withdraw amount is ${minAmount} USD`,
-      PLEASE_SELECT_CURRENCY: 'Please select currency'
+      AMOUNT_REQUIRED: 'براہ کرم رقم درج کریں',
+      MINIMUM_AMOUNT: minAmount => `کم از کم نکاسی کی رقم ${minAmount} USD ہے`,
+      PLEASE_SELECT_CURRENCY: 'براہ کرم کرنسی منتخب کریں'
     }
   },
   FAQ: {
-    TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    TITLE: 'اکثر پوچھے گئے سوالات',
+    SEARCH_PLACEHOLDER: 'براہ کرم اپنا سوال درج کریں'
   },
   // 网络状态相关文本
   NETWORK: {
     MESSAGE: {
-      ONLINE: 'Network connection restored',
-      OFFLINE: 'Network connection lost, some features may be unavailable',
-      OFFLINE_LIMITED: 'You are currently offline, some features are limited',
-      REDIRECT_HOME: 'Network connection lost, redirecting to home page',
-      OPERATION_FAILED: 'Network connection lost, operation cannot be completed',
-      CHECK_SETTINGS: 'Network connection error, please check your network settings',
-      REQUEST_FAILED: 'Network connection error, request failed',
-      SLOW: 'Network is slow, please wait...',
-      TIMEOUT: 'Network timeout, please try again',
-      CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
-      RETRY: 'Retry'
+      ONLINE: 'نیٹ ورک کنکشن بحال ہو گیا',
+      OFFLINE: 'نیٹ ورک کنکشن ختم ہو گیا، کچھ خصوصیات دستیاب نہیں ہو سکتیں',
+      OFFLINE_LIMITED: 'آپ فی الحال آف لائن ہیں، کچھ خصوصیات محدود ہیں',
+      REDIRECT_HOME: 'نیٹ ورک کنکشن ختم ہو گیا، ہوم پیج پر ری ڈائریکٹ کر رہا ہے',
+      OPERATION_FAILED: 'نیٹ ورک کنکشن ختم ہو گیا، آپریشن مکمل نہیں ہو سکتا',
+      CHECK_SETTINGS: 'نیٹ ورک کنکشن کی خرابی، براہ کرم اپنی نیٹ ورک سیٹنگز چیک کریں',
+      REQUEST_FAILED: 'نیٹ ورک کنکشن کی خرابی، درخواست ناکام',
+      SLOW: 'نیٹ ورک سست ہے، براہ کرم انتظار کریں...',
+      TIMEOUT: 'نیٹ ورک ٹائم آؤٹ، براہ کرم دوبارہ کوشش کریں',
+      CHUNK_LOAD_FAILED: 'وسائل لوڈ کرنے میں ناکام، براہ کرم اپنا نیٹ ورک چیک کریں',
+      RETRY: 'دوبارہ کوشش کریں'
     }
   },
   AD: {
     DOWNLOAD_APP_CONTENT:
-      'Get the best trading experience with our mobile app. Download now for enhanced features and seamless trading on the go.',
+      'ہماری موبائل ایپ کے ساتھ بہترین ٹریڈنگ تجربہ حاصل کریں۔ بہتر خصوصیات اور آسان ٹریڈنگ کے لیے ابھی ڈاؤن لوڈ کریں۔',
     ERRORS: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'ڈاؤن لوڈ لنک حاصل کرنے میں ناکام',
+      LINK_NOT_AVAILABLE: 'ڈاؤن لوڈ لنک دستیاب نہیں',
+      HANDLE_FAILED: 'ڈاؤن لوڈ کو ہینڈل کرنے میں ناکام'
     }
   },
   PRIVACY_POLICY: {
-    TITLE: 'Privacy Policy',
+    TITLE: 'رازداری کی پالیسی',
     CONTENT: {
-      LOADING_ERROR: 'Failed to load privacy policy content'
+      LOADING_ERROR: 'رازداری کی پالیسی کا مواد لوڈ کرنے میں ناکام'
     }
   },
   GUIDE: {
     STEP01: {
       TITLE: 'Prop Trader',
-      DESC: 'Prop Trader is a forex trading evaluation platform with [[highlight]]the lowest participation funds in the world[[/highlight]], helping traders obtain funding accounts through evaluation challenges.',
-      NEXT_BTN: 'Next',
-      LI01: 'Reward up to 80% of simulated profits',
-      LI02: 'Refundable Fees',
-      LI03: 'Performance Coaching Sessions',
-      LI04: 'All - Trading Tools & Services'
+      DESC: 'Prop Trader دنیا کے [[highlight]]کم ترین شرکت فنڈز[[/highlight]] کے ساتھ فاریکس ٹریڈنگ تشخیصی پلیٹ فارم ہے، جو ٹریڈرز کو تشخیصی چیلنجز کے ذریعے فنڈنگ اکاؤنٹس حاصل کرنے میں مدد کرتا ہے۔',
+      NEXT_BTN: 'اگلا',
+      LI01: 'سمیولیٹڈ منافع کا 80% تک انعام',
+      LI02: 'قابل واپسی فیس',
+      LI03: 'کارکردگی کوچنگ سیشنز',
+      LI04: 'تمام - ٹریڈنگ ٹولز اور خدمات'
     },
     STEP02: {
-      TITLE: 'Easy Participation',
-      DESC: 'Users only need to pay the minimum challenge fee of [[highlight]]$19.8, which has a lower threshold than other trading platforms and does not require any capital loss[[/highlight]]',
-      NEXT_BTN: 'Next',
+      TITLE: 'آسان شرکت',
+      DESC: 'صارفین کو صرف [[highlight]]$19.8 کی کم ترین چیلنج فیس ادا کرنی ہوتی ہے، جو دیگر ٹریڈنگ پلیٹ فارمز کے مقابلے میں کم تھریشولڈ ہے اور کسی سرمایہ کے نقصان کی ضرورت نہیں ہے[[/highlight]]',
+      NEXT_BTN: 'اگلا',
       DESC1:
-        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
-      CARD_STEP_01: 'STEP 01',
-      CARD_STEP_01_TITLE: 'Challenge Phase',
-      CARD_STEP_LI_01: 'Profit target 10%',
-      CARD_STEP_LI_02: 'Maximum Loss 10%',
-      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
-      CARD_STEP_LI_04: 'Minimum trading days 4',
-      CARD_STEP_02: 'STEP 02',
-      CARD_STEP_02_TITLE: 'Evalution Phase',
-      CARD_STEP_02_LI_01: 'Profit target 5%'
+        'اس میں شامل ہیں - منافع کا ہدف، زیادہ سے زیادہ روزانہ نقصان، زیادہ سے زیادہ نقصان، کم از کم ٹریڈنگ دن',
+      CARD_STEP_01: 'مرحلہ 01',
+      CARD_STEP_01_TITLE: 'چیلنج فیز',
+      CARD_STEP_LI_01: 'منافع کا ہدف 10%',
+      CARD_STEP_LI_02: 'زیادہ سے زیادہ نقصان 10%',
+      CARD_STEP_LI_03: 'زیادہ سے زیادہ روزانہ نقصان 5%',
+      CARD_STEP_LI_04: 'کم از کم ٹریڈنگ دن 4',
+      CARD_STEP_02: 'مرحلہ 02',
+      CARD_STEP_02_TITLE: 'تشخیصی فیز',
+      CARD_STEP_02_LI_01: 'منافع کا ہدف 5%'
     },
     STEP03: {
-      TITLE: 'High Pass Rate',
-      DESC: '[[highlight]]80%[[/highlight]] of traders pass the second stage challenge to get [[highlight]]up to $200,000[[/highlight]] in funding.',
-      NEXT_BTN: 'Next',
-      BTN: 'Start',
-      CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
-      CARD_LI_01: 'No profit target',
-      CARD_LI_02: 'Maximum Loss 10%',
-      CARD_LI_03: 'Maximum Daily Loss 5%',
-      CARD_LI_04: 'Get refund'
+      TITLE: 'اعلی پاس ریٹ',
+      DESC: 'ٹریڈرز کا [[highlight]]80%[[/highlight]] دوسرے مرحلے کا چیلنج پاس کر کے [[highlight]]$200,000 تک[[/highlight]] کی فنڈنگ حاصل کرتا ہے۔',
+      NEXT_BTN: 'اگلا',
+      BTN: 'شروع کریں',
+      CARD_STEP_03: 'مرحلہ 03',
+      CARD_TITLE: 'Prop Trader بنیں',
+      CARD_LI_01: 'کوئی منافع کا ہدف نہیں',
+      CARD_LI_02: 'زیادہ سے زیادہ نقصان 10%',
+      CARD_LI_03: 'زیادہ سے زیادہ روزانہ نقصان 5%',
+      CARD_LI_04: 'رقم واپسی حاصل کریں'
     },
     STEP04: {
-      TITLE: 'Convenient Payment Options',
-      DESC: 'All payments can be requested through Rise, supporting up to 4 payment methods, [[highlight]]Easypaisa, JazzCash, USDT, local bank transfer[[/highlight]]',
-      NEXT_BTN: 'Next'
+      TITLE: 'آسان ادائیگی کے اختیارات',
+      DESC: 'تمام ادائیگیاں Rise کے ذریعے کی جا سکتی ہیں، 4 ادائیگی کے طریقوں کی حمایت کرتی ہیں، [[highlight]]Easypaisa، JazzCash، USDT، مقامی بینک منتقلی[[/highlight]]',
+      NEXT_BTN: 'اگلا'
     },
     STEP05: {
-      TITLE: 'Highly Recognized by Users',
-      DESC: 'Join the choice of over [[highlight]]100,000 traders[[/highlight]] worldwide.',
-      APPLY_BTN: 'Apply Now'
+      TITLE: 'صارفین کی طرف سے اعلی تسلیم شدہ',
+      DESC: 'دنیا بھر کے [[highlight]]100,000 سے زیادہ ٹریڈرز[[/highlight]] کے انتخاب میں شامل ہوں۔',
+      APPLY_BTN: 'ابھی درخواست دیں'
     }
   },
   MENU: {
-    HOME: 'Home page',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
-    ACADEMY: 'Academy',
-    LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
-    LOGOUT: 'Logout',
-    PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    HOME: 'ہوم پیج',
+    LANGUAGE: 'زبان',
+    ACCOUNT: 'اکاؤنٹس کا جائزہ',
+    PERSONAL: 'ذاتی مرکز',
+    ACADEMY: 'اکیڈمی',
+    LEADERBOARD: 'لیڈر بورڈ',
+    FAQ: 'اکثر پوچھے گئے سوالات',
+    LOGOUT: 'لاگ آؤٹ',
+    PROMOTIONS: 'پروموشنز',
+    BILLING: 'بلنگ'
   },
   HOME: {
     BANNER: {
-      TITLE: 'Your Skills.Big Profit',
-      DESC: 'Master your trading skills to get up to a $200,000 account and up to 80% of your simulated profits.No need for principal. Trade with our funds.',
-      TRADERS: 'Traders',
-      REVIEWS: 'Reviews',
-      ACHIEVABLE: 'Achievable',
-      PROFIT_TARGET: 'Profit Targets',
-      HIGH_SUCCESS: 'High success rate',
-      UP_TO: 'Up to',
-      SIMULATED_FUNDS: 'Simulated Funds',
-      START_FROM: 'Start from only',
-      START_FROM_ONLY: 'Start from only $19.8',
+      TITLE: 'آپ کی مہارتیں۔ بڑا منافع',
+      DESC: '$200,000 تک کے اکاؤنٹ اور اپنے سمیولیٹڈ منافع کے 80% تک حاصل کرنے کے لیے اپنی ٹریڈنگ مہارتوں پر مہارت حاصل کریں۔ سرمایہ کی ضرورت نہیں۔ ہمارے فنڈز کے ساتھ ٹریڈ کریں۔',
+      TRADERS: 'ٹریڈرز',
+      REVIEWS: 'جائزے',
+      ACHIEVABLE: 'قابل حصول',
+      PROFIT_TARGET: 'منافع کے اہداف',
+      HIGH_SUCCESS: 'اعلی کامیابی کی شرح',
+      UP_TO: 'تک',
+      SIMULATED_FUNDS: 'سمیولیٹڈ فنڈز',
+      START_FROM: 'صرف شروع',
+      START_FROM_ONLY: 'صرف $19.8 سے شروع',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: 'جائزے70 شاندار'
     },
     ACCOUNTSIZE: {
-      TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challange',
-      CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challange',
-      CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'Free Trial',
-      FREE_TITLE: 'An abridged version of an Challenge',
+      TITLE: 'اپنا اکاؤنٹ سائز منتخب کریں',
+      CHALLENGE2: '2 مرحلہ چیلنج',
+      CHALLENGE2_TITLE: '2 مرحلہ تشخیصی عمل',
+      CHALLENGE1: '1 مرحلہ چیلنج',
+      CHALLENGE1_TITLE: '1 مرحلہ تشخیصی عمل',
+      FREE: 'مفت ٹرائل',
+      FREE_TITLE: 'چیلنج کا مختصر ورژن',
       DESC2:
-        'We designed a 2-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+        'ہم نے مخصوص ٹریڈنگ اہداف کی بنیاد پر 2 مرحلہ تشخیصی عمل ڈیزائن کیا ہے۔ اس میں شامل ہیں - منافع کا ہدف، زیادہ سے زیادہ روزانہ نقصان، زیادہ سے زیادہ نقصان، کم از کم ٹریڈنگ دن',
       DESC1:
-        'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools to succeed.',
+        '1 مرحلہ چیلنج ایک سیدھا سادہ ماڈل ہے جو ٹریڈرز کو واضح قواعد اور کم رکاوٹوں کے ساتھ فنڈڈ اکاؤنٹ کی حیثیت حاصل کرنے میں مدد کرنے کے لیے ڈیزائن کیا گیا ہے۔ یہ پروگرام نظم و ضبط اور مستقل مزاجی پر زور دیتا ہے، ٹریڈرز کو کامیاب ہونے کے لیے ٹولز فراہم کرتا ہے۔',
       DESC_FREE:
-        'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
-      START: 'Start',
-      CHALLENGE_NOW: 'Challenge Now',
-      STEP: 'Step',
-      TRADING_CONDITION: 'Trading conditions',
-      CHALLENGE: 'Challenge',
-      TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+        'ہم ایک مفت ٹرائل اکاؤنٹ پیش کرتے ہیں، جو چیلنج کا مختصر ورژن ہے۔ مفت ٹرائل کا مقصد ہمارے نئے کلائنٹس کو یہ دیکھنے کے لیے خدمت کرنا ہے کہ یہ کیسے کام کرتا ہے اور ان کی ٹریڈنگ مہارتوں کا جائزہ لینا ہے کہ آیا ان کے پاس چیلنج اور تصدیق کو پاس کرنے کی صلاحیت ہے۔',
+      START: 'شروع کریں',
+      CHALLENGE_NOW: 'ابھی چیلنج کریں',
+      STEP: 'مرحلہ',
+      TRADING_CONDITION: 'ٹریڈنگ شرائط',
+      CHALLENGE: 'چیلنج',
+      TOAST: 'فنکشنلٹی ابھی بہتر کی جا رہی ہے',
+      CHAT: 'لائیو چیٹ'
     }
   },
-  TRADING_CONDITION: {
-    VEBSON_PROP_CHALLENGE: 'Prop Trader Challenge',
-    TRADING_CONDITION: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    STEP_01: 'Step 01',
-    STEP_02: 'Step 02',
-    STEP_03: 'Step 03',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    CHALLENGE: 'Challenge'
-  },
-  STEP: {
-    TITLE: 'How the Prop Trader Challeng Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    STEP: 'STEP 0',
-    CHALLENGE_PHASE: 'Challenge Phase',
-    CHALLENGE_PHASE_DESC:
-      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
-    EVALUATION_PHASE: 'Evaluation Phase',
-    EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
-    BECOME_PROP_TRADER_DESC:
-      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
-    CHALLENGE: 'Challenge'
-  },
   // 正尝试唤起app，请稍等
-  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.',
+  LOADINGSTR: 'ہم ایپ کو فعال کرنے کی کوشش کر رہے ہیں۔ براہ کرم تھوڑی دیر انتظار کریں۔',
   ORIGIN_IFRAME: {
-    PAY: 'pay',
-    DEPOSIT: 'deposit',
-    CANCEL: 'Cancel',
-    CONFIRM_BTN: 'Sure',
+    PAY: 'ادائیگی',
+    DEPOSIT: 'جمع',
+    CANCEL: 'منسوخ کریں',
+    CONFIRM_BTN: 'یقینی',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
+        'چیلنج کو کامیابی سے مکمل کرنے اور منافع کمانے کے بعد، آپ اپنی ٹریڈنگ منافع کا 80% اور اپنی چیلنج فیس کی مکمل واپسی حاصل کر سکتے ہیں۔\nکیا آپ واقعی اس موقع کو چھوڑنا چاہتے ہیں؟'
     }
   },
   MESSAGES: {
     SUCCESS: {
-      LANGUAGE_CHANGED: 'Language changed successfully',
-      UPDATE_SUCCESSFUL: 'Update successful!'
+      LANGUAGE_CHANGED: 'زبان کامیابی سے تبدیل ہو گئی',
+      UPDATE_SUCCESSFUL: 'اپ ڈیٹ کامیاب!'
     },
     LOADING: {
-      CHANGING_LANGUAGE: 'Changing language...',
-      UPDATING: 'Updating...'
+      CHANGING_LANGUAGE: 'زبان تبدیل کر رہا ہے...',
+      UPDATING: 'اپ ڈیٹ کر رہا ہے...'
     },
     UPDATE: {
-      TITLE: 'Update Available',
-      MESSAGE: 'A new version is available. Would you like to update now?',
-      UPDATE_NOW: 'Update Now',
-      LATER: 'Later',
-      LATER_HINT: 'You can restart the app to update at any time'
+      TITLE: 'اپ ڈیٹ دستیاب ہے',
+      MESSAGE: 'ایک نیا ورژن دستیاب ہے۔ کیا آپ ابھی اپ ڈیٹ کرنا چاہیں گے؟',
+      UPDATE_NOW: 'ابھی اپ ڈیٹ کریں',
+      LATER: 'بعد میں',
+      LATER_HINT: 'آپ کسی بھی وقت اپ ڈیٹ کرنے کے لیے ایپ کو دوبارہ شروع کر سکتے ہیں'
     }
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
     RATING: '4.7',
     PLATFORM: 'Trustpilot',
-    TRADERS_COUNT: '100,000+ Traders',
+    TRADERS_COUNT: '100,000+ ٹریڈرز',
     PROFIT_TARGETS: {
       VALUE: '5-10%',
-      LABEL: 'Profit Targets'
+      LABEL: 'منافع کے اہداف'
     },
     SUCCESS_RATE: {
       VALUE: '80%',
-      LABEL: 'High success rate'
+      LABEL: 'اعلی کامیابی کی شرح'
     },
     SIMULATED_FUNDS: {
-      PREFIX: 'up to',
+      PREFIX: 'تک',
       VALUE: '$200,000',
-      LABEL: 'Simulated Funds'
+      LABEL: 'سمیولیٹڈ فنڈز'
     },
     EASY_ACCESS: {
-      VALUE_LINE1: 'Easy',
-      VALUE_LINE2: 'Access',
-      LABEL_LINE1: 'Start from',
-      LABEL_LINE2: '$19.80 only'
+      VALUE_LINE1: 'آسان',
+      VALUE_LINE2: 'رسائی',
+      LABEL_LINE1: 'شروع',
+      LABEL_LINE2: 'صرف $19.80 سے'
     }
   },
   ACCOUNT_PRICE: {
     STEP: {
-      STEP_01: 'Step 01',
-      STEP_02: 'Step 02',
-      STEP_03: 'Step 03'
+      STEP_01: 'مرحلہ 01',
+      STEP_02: 'مرحلہ 02',
+      STEP_03: 'مرحلہ 03'
     },
     PHASES: {
-      CHALLENGE: 'Challenge Phase',
-      EVALUATION: 'Evaluation Phase',
-      BECOME_TRADER: 'Become An Prop Trader'
+      CHALLENGE: 'چیلنج فیز',
+      EVALUATION: 'تشخیصی فیز',
+      BECOME_TRADER: 'Prop Trader بنیں'
     },
     VALUES: {
-      FREE: 'Free',
-      REFUNDABLE: 'Refundable',
-      UNLIMITED: 'Unlimited',
+      FREE: 'مفت',
+      REFUNDABLE: 'قابل واپسی',
+      UNLIMITED: 'غیر محدود',
       NOT_APPLICABLE: '-'
     },
     TITLES: {
-      FEES: 'Fees',
-      PROFIT_TARGET: 'Profit Target',
-      MAX_DAILY_LOSS: 'Max Daily Loss',
-      MAX_TOTAL_LOSS: 'Max Total Loss',
-      MIN_TRADING_DAYS: 'Min Trading Days',
-      TRADING_PERIOD: 'Total Trading Period',
-      MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
-      MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
-      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+      FEES: 'فیس',
+      PROFIT_TARGET: 'منافع کا ہدف',
+      MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان',
+      MAX_TOTAL_LOSS: 'زیادہ سے زیادہ کل نقصان',
+      MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن',
+      TRADING_PERIOD: 'کل ٹریڈنگ مدت',
+      MAXIMUM_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان',
+      MAXIMUM_TOTAL_LOSS: 'زیادہ سے زیادہ کل نقصان',
+      MINIMUM_TRADING_DAYS: 'کم از کم ٹریڈنگ دن'
     },
     TAGS: {
-      BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+      BUY_ONE_GET_ONE_FREE: 'ایک خریدیں ایک مفت پائیں'
     }
   },
   AD_DIALOG: {
     FIRST1000: {
-      TITLE: 'New users only!',
-      DESC: 'The $1,000 funded account is now available for just',
+      TITLE: 'صرف نئے صارفین کے لیے!',
+      DESC: '$1,000 فنڈڈ اکاؤنٹ اب صرف',
       CURRENT_PRICE: '$ 2.99',
       ORIGINAL_PRICE: '$28.00',
-      BUTTON: 'Challenge now',
-      NOTE: 'Only limited to one-time use'
+      BUTTON: 'ابھی چیلنج کریں',
+      NOTE: 'صرف ایک بار استعمال کے لیے محدود'
     },
     FIRST2000: {
-      DESC: 'The $2,000 Challenge is now available for just $19.8',
-      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
-      BUTTON: 'Start now'
+      DESC: '$2,000 چیلنج اب صرف $19.8 کے لیے دستیاب ہے',
+      NOTE: 'صرف Vebson کے $2000 چیلنج کی پہلی خریداری اہل ہے',
+      BUTTON: 'ابھی شروع کریں'
     },
     FREE_TRIAL: {
-      TITLE: 'Enjoy your free trial account',
-      SUBTITLE: 'get a coupon for',
-      DISCOUNT: '20% off discount',
-      COUPON_OFF: 'off',
-      BUTTON: 'Start now'
+      TITLE: 'اپنے مفت ٹرائل اکاؤنٹ سے لطف اندوز ہوں',
+      SUBTITLE: 'کوپن حاصل کریں',
+      DISCOUNT: '20% رعایت',
+      COUPON_OFF: 'رعایت',
+      BUTTON: 'ابھی شروع کریں'
     },
     BUY_ONE_GET_ONE: {
-      TITLE: 'Buy one get one',
-      SUBTITLE_1: 'Free Prop Challenge of',
-      SUBTITLE_UP_TO: 'up to',
-      SUBTITLE_2: 'to be given away',
+      TITLE: 'ایک خریدیں ایک مفت پائیں',
+      SUBTITLE_1: 'مفت Prop چیلنج',
+      SUBTITLE_UP_TO: 'تک',
+      SUBTITLE_2: 'تقسیم کیا جائے گا',
       AMOUNT: '$10,000',
-      BUTTON: 'Start now'
+      BUTTON: 'ابھی شروع کریں'
     },
     FREE_1000: {
-      BUTTON: 'Challenge Now'
+      BUTTON: 'ابھی چیلنج کریں'
     },
     RETRY_20_OFF: {
-      TITLE: 'Hey there!',
-      SUBTITLE_1: "Don't be discouraged!",
-      SUBTITLE_2: 'We are giving you a',
-      DISCOUNT: '20% off discount',
-      SUBTITLE_3: 'coupon',
-      SUBTITLE_4: 'to have another try',
+      TITLE: 'ہیلو!',
+      SUBTITLE_1: 'مایوس نہ ہوں!',
+      SUBTITLE_2: 'ہم آپ کو دے رہے ہیں',
+      DISCOUNT: '20% رعایت',
+      SUBTITLE_3: 'کوپن',
+      SUBTITLE_4: 'دوبارہ کوشش کرنے کے لیے',
       COUPON_NUMBER: '20',
       COUPON_PERCENT: '%',
-      COUPON_OFF: 'off',
-      COUPON_TIP: '*This validity period is 7 days. Only applicable to products $500 and above.',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'رعایت',
+      COUPON_TIP: '*یہ درستگی کی مدت 7 دن ہے۔ صرف $500 اور اس سے زیادہ کی مصنوعات پر قابل اطلاق۔',
+      BUTTON: 'ابھی استعمال کریں'
     },
     WIN_20_OFF: {
-      TITLE: 'Congratulations!',
-      SUBTITLE: "You've won a 20% off discount coupon",
+      TITLE: 'مبارک ہو!',
+      SUBTITLE: 'آپ نے 20% رعایت کوپن جیت لیا ہے',
       COUPON_NUMBER: '20%',
-      COUPON_OFF: 'off',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'رعایت',
+      BUTTON: 'ابھی استعمال کریں'
     },
     FREE_CHALLENGE: {
-      TITLE: 'Congratulations!',
-      BUTTON: 'Start now'
+      TITLE: 'مبارک ہو!',
+      BUTTON: 'ابھی شروع کریں'
     }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    HOME: 'ہوم',
+    ACCOUNT: 'اکاؤنٹ',
+    CHAT: 'چیٹ',
+    PROMOTIONS: 'پروموشنز'
   }
 }
 
 // 枚举文本映射
 export const ENUMS = {
   ACCOUNT_TYPE: {
-    DIGITAL_CURRENCY: 'Digital currency',
-    BANK_CARD: 'Bank card',
-    PERFECT_MONEY: 'PerfectMoney'
+    DIGITAL_CURRENCY: 'ڈیجیٹل کرنسی',
+    BANK_CARD: 'بینک کارڈ',
+    PERFECT_MONEY: 'پرفیکٹ منی'
   },
   BANK_STATE: {
-    ENABLED: 'Enable',
-    DISABLED: 'Disable'
+    ENABLED: 'فعال',
+    DISABLED: 'غیر فعال'
   },
   CARD_TYPE: {
-    ID_CARD: 'ID Card',
-    PASSPORT: 'Passport'
+    ID_CARD: 'شناختی کارڈ',
+    PASSPORT: 'پاسپورٹ'
   },
   GENDER: {
-    MALE: 'Male',
-    FEMALE: 'Female'
+    MALE: 'مرد',
+    FEMALE: 'عورت'
   },
   INFO_COMPLETE_PROGRESS: {
-    PENDING_BASIC_INFO: 'Pending Basic Info',
-    PENDING_KYC: 'Pending KYC',
-    REVIEWING: 'Reviewing',
-    COMPLETED: 'Completed'
+    PENDING_BASIC_INFO: 'بنیادی معلومات زیر التواء',
+    PENDING_KYC: 'KYC زیر التواء',
+    REVIEWING: 'جائزہ لیا جا رہا ہے',
+    COMPLETED: 'مکمل'
   },
   ACCOUNT_TASK_STATE: {
-    ONGOING: 'Ongoing',
-    FAILED: 'Failed',
-    CANCELED: 'Canceled'
+    ONGOING: 'جاری',
+    FAILED: 'ناکام',
+    CANCELED: 'منسوخ'
   },
   WITHDRAW_TYPE: {
-    REWARD: 'Reward',
-    COMMISSION: 'Commission'
+    REWARD: 'انعام',
+    COMMISSION: 'کمیشن'
   }
 }
 

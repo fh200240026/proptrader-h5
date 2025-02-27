@@ -15,7 +15,7 @@
         />
         <span class="icon-text">{{ t('BUTTONS.DOWNLOAD') || 'Download' }}</span>
       </div>
-      <language-switch class="language-switch-container" />
+      <!-- <language-switch class="language-switch-container" /> -->
       <!-- <img
         v-show="!isApp"
         class="icon-btn ml-16"
