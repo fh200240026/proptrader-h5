@@ -117,7 +117,7 @@
 import { ref, reactive, watch, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
-import { t } from '@/plugins/i18n'
+import { useI18n } from 'vue-i18n'
 // import { verifyCode } from '@mock/custom'
 import { useCountryListStore } from '@/stores/country-list'
 import { sendVerificationCodeApiV2 } from '@api/send-verification-code'
@@ -128,6 +128,7 @@ import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import CountryPicker from '@/components/common/CountryPicker.vue'
 
+const { t } = useI18n()
 // 图标资源
 const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
 const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href

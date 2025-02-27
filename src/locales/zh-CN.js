@@ -1254,6 +1254,7 @@ export const TEXTS = {
   },
   MENU: {
     HOME: '首页',
+    LANGUAGE: '语言',
     ACCOUNT: '账户总览',
     PERSONAL: '个人中心',
     ACADEMY: '学院',
@@ -1475,6 +1476,13 @@ export const TEXTS = {
       TITLE: '恭喜！',
       BUTTON: '立即开始'
     }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    HOME: '首页',
+    ACCOUNT: '账户',
+    CHAT: '聊天',
+    PROMOTIONS: '活动'
   }
 }
 

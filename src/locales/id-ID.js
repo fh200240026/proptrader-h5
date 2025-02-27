@@ -1264,6 +1264,7 @@ export const TEXTS = {
   },
   MENU: {
     HOME: 'Halaman utama',
+    LANGUAGE: 'Bahasa',
     ACCOUNT: 'Ikhtisar Akun',
     PERSONAL: 'Pusat Pribadi',
     ACADEMY: 'Akademi',

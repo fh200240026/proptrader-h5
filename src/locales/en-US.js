@@ -10,6 +10,14 @@ export const TEXTS = {
     SIGN_IN: 'Sign in',
     REGISTER: 'Register'
   },
+  ccc: {
+    a: {
+      title: 'Trading Account Currency'
+    },
+    b: {
+      title: 'Account Balance'
+    }
+  },
   // 输入框占位符
   PLACEHOLDERS: {
     LOGIN: 'WhatsApp/Email/Phone',
@@ -1283,6 +1291,7 @@ export const TEXTS = {
   },
   MENU: {
     HOME: 'Home page',
+    LANGUAGE: 'Language',
     ACCOUNT: 'Accounts Overview',
     PERSONAL: 'Personal Center',
     ACADEMY: 'Academy',
@@ -1503,6 +1512,13 @@ export const TEXTS = {
       TITLE: 'Congratulations!',
       BUTTON: 'Start now'
     }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    HOME: 'Home',
+    ACCOUNT: 'Account',
+    CHAT: 'Chat',
+    PROMOTIONS: 'Promotions'
   }
 }
 

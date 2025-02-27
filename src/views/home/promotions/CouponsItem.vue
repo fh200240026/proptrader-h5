@@ -334,7 +334,7 @@ onMounted(() => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 70px;
+      min-width: 70px;
       height: 30px;
       padding: 8px 25px;
       background: $bg-dark-3;

@@ -16,7 +16,7 @@
               <img
                 class="icon-detail"
                 src="@/assets/images/icon_xiangqing@2x.png"
-                @click="showInfoDialog(t('FREE_TRIAL.TRADING_ACCOUNT_CURRENCY_INFO'))"
+                @click="showInfoDialog('TRADING_ACCOUNT_CURRENCY_INFO')"
               />
             </div>
             <div class="currency-options">
@@ -30,22 +30,6 @@
                 <div class="flag us-flag"></div>
                 <span>{{ t('FREE_TRIAL.CURRENCY.USD') }}</span>
               </van-button>
-              <!-- <van-button
-                class="currency-item"
-                :class="{ active: formData.currency === t('FREE_TRIAL.CURRENCY.KR') }"
-                @click="selectCurrency(t('FREE_TRIAL.CURRENCY.KR'))"
-              >
-                <div class="flag kr-flag"></div>
-                <span>{{ t('FREE_TRIAL.CURRENCY.KR') }}</span>
-              </van-button>
-              <van-button
-                class="currency-item"
-                :class="{ active: formData.currency === t('FREE_TRIAL.CURRENCY.GBP') }"
-                @click="selectCurrency(t('FREE_TRIAL.CURRENCY.GBP'))"
-              >
-                <div class="flag gb-flag"></div>
-                <span>{{ t('FREE_TRIAL.CURRENCY.GBP') }}</span>
-              </van-button> -->
             </div>
           </div>
 
@@ -160,8 +144,6 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
-import Pdfh5 from 'pdfh5'
-import 'pdfh5/css/pdfh5.css'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -174,12 +156,11 @@ import {
   POPUP_CLOSED_EVENT
 } from '@/utils/popup-event'
 import { POPUP_EVENTS } from '@/constants/enums'
-
 const accountPriceStore = useAccountPriceStore()
 const createFreeTrialAccountStore = useCreateFreeTrialAccountStore()
 const router = useRouter()
 const route = useRoute()
-const { t } = useI18n()
+const { t, tm } = useI18n()
 
 const balanceAmountsLoading = ref(false)
 const selectCurrencyLoading = ref(false)
@@ -300,18 +281,10 @@ const dialogConfig = computed(() => {
   return DIALOG_CONFIG[currentDialogInfo.value.title] || DIALOG_CONFIG.default
 })
 
-const showInfoDialog = info => {
+const showInfoDialog = type => {
   dialogVisible.value = true
-  currentDialogInfo.value = {
-    ...info,
-    type: info.type || 'default' // 确保有 type 属性
-  }
+  currentDialogInfo.value = tm(`FREE_TRIAL.${type}`)
 }
-
-const pdfUrl = '/gtc.pdf'
-
-const pdfContainer = ref(null)
-let pdfh5Instance = null
 
 // 计算当前选中的价格信息
 const selectedPriceInfo = computed(() => {
@@ -336,30 +309,11 @@ const estimatedPrice = computed(() => {
 })
 
 onMounted(() => {
-  // 确保DOM已经渲染
-  nextTick(() => {
-    pdfh5Instance = new Pdfh5('#pdfContainer', {
-      pdfurl: '/gtc.pdf'
-    })
-
-    pdfh5Instance.on('complete', function (status, msg, time) {
-      console.log('加载完成', status, msg, time)
-    })
-
-    pdfh5Instance.on('error', function (msg) {
-      console.error('PDF加载错误:', msg)
-    })
-  })
-
   // 添加弹窗关闭事件监听
   addPopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
 onBeforeUnmount(() => {
-  if (pdfh5Instance) {
-    pdfh5Instance.destroy()
-  }
-
   // 移除弹窗关闭事件监听
   removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })

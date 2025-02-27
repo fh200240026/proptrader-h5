@@ -20,7 +20,7 @@
                   <img
                     class="icon-detail"
                     src="@/assets/images/question-mark@2x.png"
-                    @click="showInfoDialog(t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO'))"
+                    @click="showInfoDialog(tm('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO'))"
                   />
                 </div>
                 <div class="right-part">
@@ -435,7 +435,7 @@ import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-acc
 import ContinueDialog from '@/components/common/ContinueDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
 
-const { t } = useI18n()
+const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
 const myCouponsStore = useMyCouponsStore()
 const { loading: balanceAmountsLoading } = storeToRefs(accountPriceStore)

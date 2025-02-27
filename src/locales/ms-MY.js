@@ -1,0 +1,1556 @@
+export const BACK_ORIGIN_IFRAME_KEYS = {
+  PAY: 'pay'
+}
+
+export const TEXTS = {
+  // 标签页
+  TABS: {
+    EMAIL: 'E-mel',
+    PHONE: 'Telefon',
+    SIGN_IN: 'Log Masuk',
+    REGISTER: 'Daftar'
+  },
+  // 输入框占位符
+  PLACEHOLDERS: {
+    LOGIN: 'WhatsApp/E-mel/Telefon',
+    WHATSAPP: 'WhatsApp',
+    EMAIL: 'E-mel',
+    PHONE: 'Nombor Telefon',
+    PASSWORD: 'Kata Laluan',
+    NEW_PASSWORD: 'Kata Laluan Baharu',
+    COUNTRY: 'Negara',
+    VERIFICATION_CODE: 'Hantar Kod',
+    REFERRER: 'Perujuk (Pilihan)'
+  },
+  // 按钮文本
+  BUTTONS: {
+    LOGIN: 'Log Masuk',
+    REGISTER: 'Daftar',
+    SUBMIT: 'Hantar',
+    OK: 'OK',
+    CANCEL: 'Batal',
+    CONFIRM: 'Sahkan',
+    BACK: 'Kembali',
+    SEND_CODE: 'Hantar Kod',
+    REGISTER_ACCOUNT: 'Daftar Akaun',
+    START_CHALLENGE: 'Mulakan Cabaran',
+    START_CHALLENGE_HEADER: 'Mulakan Cabaran',
+    INSTALL_APP: 'Pasang Aplikasi',
+    DOWNLOAD_APP: 'Muat Turun Aplikasi',
+    DOWNLOAD: 'Muat Turun',
+    CONTINUE_BROWSER: 'Teruskan menggunakan pelayar',
+    SIGN_IN: 'Log Masuk',
+    REMEMBER_ME: 'Ingat saya',
+    INVITE_FRIENDS: 'Jemput rakan'
+  },
+  // 链接文本
+  LINKS: {
+    REGISTER: 'Daftar',
+    FORGOT_PASSWORD: 'Lupa kata laluan',
+    BACK: 'Kembali',
+    PRIVACY_POLICY: 'Dasar Privasi'
+  },
+  // 选择器标题
+  PICKERS: {
+    AREA_CODE: 'Pilih Kawasan',
+    COUNTRY: 'Pilih Negara',
+    LANGUAGE: 'Pilih Bahasa'
+  },
+  // 页面标题
+  TITLES: {
+    LOGIN: 'Log Masuk',
+    REGISTER: 'Daftar',
+    FORGOT_PASSWORD: 'Lupa Kata Laluan'
+  },
+  // 表单标签
+  LABELS: {
+    EMAIL: 'E-mel',
+    PHONE: 'Telefon',
+    PASSWORD: 'Kata Laluan'
+  },
+  // 同意条
+  CONSENT: {
+    TEXT: 'Saya bersetuju Vebson menggunakan data untuk maklumat produk/perkhidmatan, tawaran, acara dan sokongan aplikasi. Anda boleh berhenti melanggan pada bila-bila masa. Untuk maklumat lanjut, sila rujuk'
+  },
+  // 提示文本
+  TIPS: {
+    FORGOT_PASSWORD: 'Masukkan alamat e-mel akaun anda untuk menetapkan semula kata laluan anda.'
+  },
+  // 优惠券相关文本
+  COUPONS: {
+    TITLE: 'Kupon Saya',
+    REFERRAL: {
+      TITLE: 'Kupon Rujukan',
+      FREE: 'Percuma',
+      ACCOUNT_SIZE: 'Saiz Akaun',
+      COPY_LINK: 'Klik untuk menyalin pautan jemputan',
+      EMPTY_TEXT: 'Tiada kupon tersedia'
+    },
+    LOYALTY: {
+      TITLE: 'Kupon Kesetiaan',
+      TO_BE_USED: 'Akan digunakan'
+    },
+    VIP: {
+      TITLE: 'Kupon VIP',
+      TO_BE_USED: 'Akan digunakan'
+    }
+  },
+  ACCOUNT: {
+    TITLE: 'Cabaran Prop Trader',
+    TRADING_CONDITIONS: 'Syarat Perdagangan',
+    ACCOUNT_BALANCE: 'Baki Akaun（USD）',
+    FEES: 'Yuran',
+    PROFIT_TARGET: 'Sasaran Keuntungan',
+    MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+    MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+    MIN_TRADING_DAYS: 'Hari Perdagangan Minimum',
+    TOTAL_TRADING_PERIOD: 'Tempoh Perdagangan Total',
+    SHOW_ALL: 'Tunjukkan semua',
+    SHOW_LESS: 'Tunjukkan kurang',
+    BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma'
+  },
+  // 排行榜相关文本
+  LEADERBOARD: {
+    TITLE: 'Papan Pendahulu',
+    NAME: 'Nama',
+    PROFIT: 'Keuntungan',
+    EQUITY: 'Ekuiti',
+    ACCOUNT_SIZE: 'Saiz Akaun',
+    GAIN: 'Perolehan %',
+    COUNTRY: 'Negara'
+  },
+  // Challenge Rules 相关文本
+  CHALLENGE_RULES: {
+    TITLE: 'Cara ia berfungsi',
+    HEADER: {
+      TITLE: 'Bagaimana Cabaran Prop Trader Berfungsi',
+      DESCRIPTION: 'Lulus dengan jayanya Fasa Cabaran dan Fasa Penilaian untuk menjadi Prop Trader.'
+    },
+    STEP_1: {
+      NUMBER: 'LANGKAH 01',
+      TITLE: 'Fasa Cabaran',
+      DESCRIPTION:
+        'Cabaran Vebson direka untuk mendidik pedagang dan membantu mereka menguasai tabiat perdagangan yang berkesan. Peserta mempamerkan kemahiran mereka dengan mematuhi Objektif Perdagangan kami, yang berdasarkan prinsip pengurusan risiko yang penting. Setelah berjaya menyelesaikan Cabaran Vebson, pedagang maju ke fasa penilaian.',
+      RULES: {
+        PROFIT: 'Sasaran keuntungan 10%',
+        LOSS: 'Had kerugian 10%',
+        TIME: 'Tiada had masa'
+      }
+    },
+    STEP_2: {
+      NUMBER: 'LANGKAH 02',
+      TITLE: 'Fasa Penilaian',
+      DESCRIPTION:
+        'Fasa penilaian mengesahkan kemahiran pedagang yang dipamerkan semasa Cabaran Vebson. Dalam fasa ini, Objektif Perdagangan dipermudahkan, dengan Sasaran Keuntungan dikurangkan separuh, manakala Peraturan Kerugian Maksimum tetap tidak berubah. Setelah berjaya menyelesaikannya, pedagang diiktiraf sebagai Prop Trader.',
+      RULES: {
+        PROFIT: 'Sasaran keuntungan 5%',
+        LOSS: 'Had kerugian 10%',
+        TIME: 'Tiada had masa'
+      }
+    },
+    STEP_3: {
+      NUMBER: 'LANGKAH 03',
+      TITLE: 'Menjadi Prop Trader',
+      DESCRIPTION:
+        'Dengan berjaya menyelesaikan kedua-dua fasa, pedagang menunjukkan penguasaan mereka dalam perdagangan. Sebagai Prop Trader, mereka diberi akses kepada akaun perdagangan yang dibiayai, membolehkan mereka berdagang dan mendapat keuntungan. Selain itu, Prop Trader layak untuk mendapatkan bayaran balik yuran yang dibayar semasa fasa Cabaran.',
+      RULES: {
+        PROFIT: 'Tiada sasaran keuntungan',
+        LOSS: 'Had kerugian 10%',
+        REFUND: 'Dapat bayaran balik'
+      }
+    }
+  },
+  TRADING_CONDITIONS_INFO: {
+    fees: {
+      title: 'Yuran',
+      message: `Yuran tersebut akan dibayar balik kepada anda dengan ganjaran pertama apabila anda menjadi Pedagang VEBSON.`
+    },
+    profitTarget: {
+      title: 'Sasaran Keuntungan',
+      message: `Sasaran Keuntungan dalam Cabaran VEBSON ditetapkan pada 10% dari baki awal dan 5% dalam Pengesahan. Sasaran keuntungan bermaksud pedagang mencapai keuntungan dalam jumlah kedudukan tertutup pada akaun perdagangan yang ditugaskan pada bila-bila masa dalam Tempoh Perdagangan tanpa had. Juga, sila ambil perhatian bahawa untuk meneruskan ke fasa seterusnya, semua kedudukan mesti ditutup. Contohnya: Jika anda berdagang Cabaran VEBSON dengan baki akaun $100,000, sasaran keuntungan anda adalah $10,000 dalam Cabaran VEBSON dan kemudian $5,000 dalam Pengesahan.`
+    },
+    maxDailyLoss: {
+      title: 'Kerugian Harian Maksimum',
+      message: `Peraturan ini juga boleh disebut "stop-loss harian pedagang". Menurut peraturan kami, ini ditetapkan sebagai 5% 
+        dari baki akaun awal. Peraturan itu menyatakan bahawa pada bila-bila masa sehari [CE(S)T = Masa Eropah Tengah (Musim Panas)], 
+        hasil semua kedudukan tertutup bersama dengan P/L terapung yang sedang dibuka (untung/rugi) tidak boleh mencapai had kerugian harian yang ditetapkan. 
+        Formula pengiraan:
+
+        Kerugian harian semasa = hasil kedudukan tertutup hari ini + hasil kedudukan terbuka.
+
+        Contohnya, dalam kes Cabaran VEBSON dengan baki akaun awal $200,000, had 
+        Kerugian Harian Maksimum adalah $10,000. Jika anda kebetulan kehilangan $8,000 dalam perdagangan tertutup anda, akaun anda 
+        tidak boleh menurun lebih dari $2,000 hari ini. Ia juga tidak boleh pergi -$2,000 dalam kerugian terapung terbuka anda. 
+        Had ini termasuk komisen dan swap.
+
+        Sebaliknya, jika anda mendapat keuntungan $5,000 dalam satu hari, maka anda mampu kehilangan $15,000, tetapi tidak lebih 
+        dari itu. Sekali lagi, diingatkan bahawa Kerugian Harian Maksimum anda juga mengira perdagangan terbuka anda. 
+        Contohnya, jika dalam satu hari, anda mempunyai perdagangan tertutup dengan kerugian $6,000 dan kemudian anda membuka perdagangan baharu 
+        yang memasuki kerugian terapung sebanyak -$5,700 tetapi akhirnya positif, 
+        malangnya, sudah terlambat. Pada satu saat, kerugian harian anda adalah -$11,700 pada ekuiti, 
+        yang lebih dari kerugian yang dibenarkan sebanyak $10,000.
+
+        Berhati-hati kerana Kerugian Harian Maksimum ditetapkan semula pada tengah malam CE(S)T! Katakan suatu hari anda mempunyai 
+        keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai kedudukan terbuka dengan kerugian terapung saat ini sebanyak 
+        $13,000. Pada hari ini, kerugian harian maksimum tidak dilanggar. Kerugian harian semasa adalah $9,000 
+        ($4,000 keuntungan tertutup – $13,000 kedudukan terbuka). Walau bagaimanapun, jika anda memegang kedudukan ini dengan terbuka 
+        kerugian sebanyak $13,000 selepas tengah malam, had kerugian harian akan dilanggar. Ini kerana 
+        keuntungan hari sebelumnya tidak dikira ke hari baharu dan kerugian terbuka sebanyak $13,000 melebihi kerugian harian maksimum 
+        yang dibenarkan sebanyak $10,000.
+
+        Saiz Kerugian Harian Maksimum memberi pedagang ruang yang cukup untuk berdagang dan ia menjamin 
+        risiko harian yang ditentukan dengan jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat dari peraturan ini kerana 
+        nilai akaun tidak akan jatuh di bawah had. Itulah juga mengapa had Kerugian Harian Maksimum 
+        termasuk kemungkinan kerugian terapung anda.
+
+        Anda boleh mendapatkan lebih banyak maklumat tentang mengapa peraturan ini digunakan dalam artikel ini.`
+    },
+    maxTotalLoss: {
+      title: 'Kerugian Total Maksimum',
+      message: `Peraturan ini juga boleh disebut "stop-loss akaun". Ekuiti akaun perdagangan tidak boleh, pada bila-bila masa semasa tempoh akaun, menurun di bawah 90% daripada baki akaun awal. Untuk Cabaran VEBSON dengan baki $100,000, ini bermakna ekuiti terendah yang mungkin untuk akaun boleh menjadi $90,000. Sekali lagi, ini adalah jumlah kedua-dua kedudukan tertutup dan terbuka (ekuiti akaun, bukan baki). Logik pengiraan adalah sama seperti dengan Kerugian Harian Maksimum; satu-satunya perbezaan adalah ia tidak terhad kepada satu hari tetapi seluruh tempoh pengujian. Had ini termasuk komisen dan swap. 10% daripada baki akaun awal memberi pedagang ruang yang cukup untuk membuktikan bahawa akaun beliau sesuai untuk pelaburan. Ini adalah penampan yang sepatutnya mengekalkan pedagang dalam permainan walaupun terdapat beberapa kerugian awal. Pelabur mempunyai jaminan bahawa akaun pedagang tidak boleh menurun di bawah 90% daripada nilainya dalam apa jua keadaan.`
+    },
+    minTradingDays: {
+      title: 'Hari Perdagangan Minimum',
+      message: `Untuk mencapai objektif ini, anda mesti berdagang sekurang-kurangnya 4 hari semasa kitaran tempoh semasa. Sekurang-kurangnya satu kedudukan mesti dibuka pada setiap hari ini. Hari perdagangan ditakrifkan sebagai hari apabila sekurang-kurangnya satu perdagangan dilaksanakan. Jika perdagangan diadakan selama beberapa hari, hanya hari apabila perdagangan dilaksanakan dianggap sebagai hari perdagangan.`
+    },
+    tradingPeriod: {
+      title: 'Tempoh Perdagangan Total',
+      message: `Ketenangan fikiran adalah sangat penting untuk dapat fokus sepenuhnya pada prestasi perdagangan anda. Kami tidak mahu meletakkan pedagang kami di bawah tekanan yang tidak perlu dan oleh itu, Tempoh Perdagangan adalah benar-benar tanpa had. Dengan VENSON, anda boleh mengambil masa sebanyak yang anda perlukan untuk mencapai Sasaran Keuntungan anda.`
+    }
+  },
+  ADD_CHALLENGE: {
+    TITLE: 'Tambah Cabaran',
+    TRADING_ACCOUNT_CURRENCY: 'Mata Wang Akaun Perdagangan',
+    TRADING_ACCOUNT_CURRENCY_INFO: {
+      title: 'Mata Wang Akaun Perdagangan',
+      message:
+        'Mata wang akaun tidak boleh diubah kemudian. Pengeluaran kemudian boleh ditukar kepada mana-mana mata wang di mana akaun Cabaran Prop Trader tersedia.'
+    },
+    ACCOUNT_BALANCE: 'Baki Akaun',
+    ACCOUNT_BALANCE_INFO: {
+      title: 'Baki Akaun',
+      message:
+        'Pilih baki akaun pilihan anda. Baki yang lebih tinggi menawarkan peluang perdagangan yang lebih besar tetapi juga memerlukan pelaburan awal yang lebih besar.'
+    },
+    CHOOSE_ACCOUNT_SIZE: {
+      TITLE: 'Pilih Saiz Akaun:',
+      TWO_PHASE: 'Cabaran 2 Fasa'
+    },
+    ACCOUNT_TYPE: 'Jenis Akaun',
+    ACCOUNT_TYPE_INFO: {
+      title: 'Jenis Akaun',
+      message:
+        'Pilih antara VBS Basic (leverage 1:100) dan VBS Pro (leverage 1:30). Akaun Pro membolehkan perdagangan semalaman dan perdagangan berita dengan leverage yang lebih konservatif.'
+    },
+    CURRENCY: {
+      USD: 'USD',
+      KR: 'KR',
+      GBP: 'GBP'
+    },
+    ACCOUNT_TYPES: {
+      BASIC: {
+        NAME: 'VBS Basic',
+        DETAIL: '(Leverage 1:100)'
+      },
+      PRO: {
+        NAME: 'VBS Pro',
+        DETAIL: '(Leverage 1:30)'
+      }
+    },
+    PRO_INFO:
+      'Dengan jenis akaun VBS Pro, anda boleh memegang perdagangan semalaman dan sepanjang hujung minggu. Anda juga boleh berdagang semasa siaran berita. Leverage pada jenis akaun Pro adalah 1:30.',
+    TERMS_TITLE: 'TERMA DAN SYARAT PROP TRADER (PTC)',
+    CONFIRM_BUTTON: 'Sahkan & Teruskan ke pembayaran',
+    BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma',
+    PROMOTION_INFO: (balance, price, balance2) =>
+      `Percubaan Percuma VBS ${balance} USD tersedia dengan harga $${price}. Promosi ini hanya tersedia untuk pelanggan yang belum mempunyai Percubaan Percuma VBS ${balance2} USD yang aktif`,
+    BUTTON: {
+      CONFIRM: 'Sahkan & Teruskan ke pembayaran',
+      CONFIRM_WITH_PRICE: price => `Sahkan & Teruskan ke pembayaran ($${price})`
+    },
+    ESTIMATED_PRICE: {
+      LABEL: 'Anggaran harga'
+    },
+    PAYMENT_METHOD: 'Kaedah Pembayaran',
+    COUPON: 'Kupon',
+    NO_COUPONS_AVAILABLE: 'Belum ada kupon tersedia',
+    PLATFORM: 'Platform',
+    TERMS_AND_CONDITIONS: 'Terma dan Syarat',
+    BUY_ONE_GET_ONE_TITLE: 'Beli 1 Dapat 1 Percuma',
+    BUY_ONE_GET_ONE_INFO:
+      'Pengguna yang berjaya membeli cabaran $${amount} akan berhak mendapat cabaran prop trader $${giftAmount} percuma.'
+  },
+  PAY_ORDER: {
+    TITLE: 'Bayar untuk pesanan',
+    STATUS: {
+      TITLE: 'Pesanan telah diterima',
+      DESCRIPTION:
+        'Kami akan mula memproses Cabaran Prop Trader anda sebaik sahaja kami menerima pembayaran. Maklumat log masuk anda akan diemelkan kepada anda dalam masa 24 jam selepas menerima pembayaran.'
+    },
+    LABELS: {
+      ORDER_NUMBER: 'Nombor pesanan',
+      ACCOUNT_SIZE: 'Saiz Akaun',
+      ACCOUNT_TYPE: 'Jenis Akaun',
+      COUPON: 'Kupon',
+      TRADING_ACCOUNT_CURRENCY: 'Mata Wang Akaun Perdagangan',
+      PLATFORM: 'Platform',
+      PAYMENT_METHOD: 'Kaedah Pembayaran'
+    },
+    VALUES: {
+      WALLET: 'Dompet',
+      CHOOSE: 'Pilih',
+      PLATFORM: 'MT5',
+      ACCOUNT_TYPE: 'VBS Basic',
+      CURRENCY: 'USD'
+    },
+    BUTTON: {
+      PAY: 'Bayar untuk pesanan'
+    },
+    SHEETS: {
+      WALLET: {
+        TITLE: 'Dompet',
+        OPTIONS: [
+          { label: 'Dompet', value: 'Wallet' },
+          { label: 'USDT', value: 'USDT' }
+        ]
+      },
+      COUPON: {
+        TITLE: 'Pilih Kupon Tersedia',
+        EMPTY_TEXT: 'Belum ada kupon tersedia'
+      }
+    }
+  },
+  ACCOUNT_LIST: {
+    TITLE: 'Akaun Dibeli',
+    LABELS: {
+      LOGIN: 'Log Masuk:',
+      BALANCE: 'Baki:',
+      RESULT: 'Hasil:'
+    },
+    BUTTONS: {
+      CREDENTIALS: 'Kredensial',
+      DETAIL: 'Detail'
+    },
+    FILTER: {
+      ALL: 'SEMUA',
+      FAILED: 'Gagal',
+      ONGOING: 'Berjalan',
+      UNCHALLENGED: 'Tidak Dilantik'
+    },
+    CREDENTIALS_DIALOG: {
+      TITLE: 'Kredensial Log Masuk',
+      LABELS: {
+        LOGIN: 'Log Masuk:',
+        MASTER_PASSWORD: 'Kata Laluan Utama:',
+        READ_ONLY_PASSWORD: 'Kata Laluan Hanya Baca:',
+        SERVER: 'Pelayan:'
+      },
+      BUTTONS: {
+        CHANGE: 'UBAH',
+        ANDROID: 'Android',
+        IOS: 'IOS',
+        WEB_TRADING: 'Perdagangan Web'
+      },
+      SERVER_NAME: 'Pelayan Vebson',
+      PLATFORM: 'MT5',
+      CHANGE_PASSWORD_DIALOG: {
+        TITLE: 'Ubah Kata Laluan',
+        NEW_PASSWORD: 'Kata Laluan Baru',
+        CONFIRM_PASSWORD: 'Sahkan Kata Laluan',
+        PLACEHOLDERS: {
+          PASSWORD: 'Masukkan'
+        },
+        PASSWORD_RULES:
+          'Kata laluan mesti mempunyai panjang 8 karakter atau lebih dan mengandungi gabungan huruf besar, huruf kecil, nombor, dan karakter khas.',
+        CANCEL: 'Batal',
+        CONFIRM: 'OK',
+        SUCCESS: 'Kata laluan berjaya diubah',
+        ERROR: 'Gagal mengubah kata laluan',
+        EMPTY_PASSWORD: 'Masukkan kata laluan',
+        PASSWORD_MISMATCH: 'Kata laluan tidak sesuai',
+        INVALID_PASSWORD: 'Kata laluan tidak memenuhi syarat'
+      }
+    },
+    ACTIONS: {
+      CREDENTIALS: 'Lihat Kredensial',
+      DETAIL: 'Lihat Detail'
+    }
+  },
+  ACCOUNT_INTRO: {
+    TITLE: 'Pengenalan Akaun',
+    CHALLENGE: {
+      TITLE: 'Cabaran Prop Trader',
+      DESCRIPTION:
+        'Tunjukkan kemahiran perdagangan anda kepada kami. Lulus Kursus Penilaian dan terima Akaun Prop Trader!',
+      AMOUNT: 'Berdagang sehingga $200,000 Akaun Prop Trader',
+      FEATURES: {
+        FEATURE1: 'Kami menyediakan untuk anda hingga $200,000 Akaun Prop Trader',
+        FEATURE2: 'Buktikan kemahiran perdagangan anda',
+        FEATURE3: 'Analisis Akaun Lengkap',
+        FEATURE4: 'Aplikasi Premium'
+      },
+      BUTTON: 'MULAI CABARAN PROP TRADER'
+    },
+    FREE_TRIAL: {
+      TITLE: 'Percubaan Percuma',
+      DESCRIPTION: 'Kuasai kemahiran anda',
+      AMOUNT: 'Berdagang tanpa risiko',
+      FEATURES: {
+        FEATURE1: 'Tidak layak untuk Akaun Prop Trader',
+        FEATURE2: '14 hari',
+        FEATURE3: 'Analisis Akaun Dasar',
+        FEATURE4: 'Aplikasi Terhad'
+      },
+      BUTTON: 'COBA GRATIS',
+      TIPS: 'Gunakan peluang ini untuk merasai objektif perdagangan kami tanpa risiko. Jadikan diri anda disiplin dan kawal risiko dengan baik. Percubaan percuma kami 14 hari adalah versi dipendekkan dari Cabaran Prop Trader sehingga anda berlatih perdagangan dengan kami. Pantau prestasi anda dalam Akaun.'
+    }
+  },
+  COMMON: {
+    COPY_SUCCESS: 'Berjaya disalin',
+    COPY_FAILED: 'Gagal menyalin',
+    NO_CONTENT: 'Tidak ada kandungan untuk disalin',
+    NO_DATA: 'Tidak ada data'
+  },
+  ERRORS: {
+    FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata laluan: {message}',
+    FETCH_DOWNLOAD_LINKS: 'Gagal mengambil pautan muat turun',
+    OPEN_DOWNLOAD_LINK: 'Gagal membuka pautan muat turun',
+    DOWNLOAD_LINK_NOT_AVAILABLE: 'Pautan muat turun tidak tersedia',
+    DOWNLOAD: {
+      FETCH_FAILED: 'Gagal mengambil pautan muat turun',
+      LINK_NOT_AVAILABLE: 'Pautan muat turun tidak tersedia',
+      HANDLE_FAILED: 'Gagal menangani muat turun'
+    },
+    // 认证相关错误
+    AUTH: {
+      FAILED: 'Gagal mengautentikasi, sila log masuk semula',
+      EXPIRED: 'Autentikasi telah berakhir, sila log masuk semula',
+      UNAUTHORIZED: 'Akses tidak sah, sila log masuk dengan kredensial yang sesuai'
+    },
+    // 登录相关错误
+    LOGIN: {
+      FAILED: 'Gagal log masuk, sila coba lagi',
+      INVALID_CREDENTIALS: 'Whatsapp/e-mel/nombor telefon tidak sah atau kata laluan',
+      COMMON: 'Ralat berlaku semasa log masuk'
+    },
+    // 注册相关错误
+    REGISTER: {
+      FAILED: 'Gagal mendaftar',
+      COMMON: 'Ralat berlaku semasa mendaftar'
+    },
+    // 验证码相关错误
+    VERIFICATION: {
+      SEND_FAILED: 'Gagal mengirim kod verifikasi',
+      VERIFY_FAILED: 'Gagal memverifikasi kod'
+    },
+    // 密码相关错误
+    PASSWORD: {
+      RESET_FAILED: 'Gagal menetapkan semula kata laluan',
+      CHANGE_FAILED: 'Gagal mengubah kata laluan'
+    },
+    // 账户相关错误
+    ACCOUNT: {
+      CREATE_FAILED: 'Gagal membuat akaun',
+      FETCH_FAILED: 'Gagal mengambil maklumat akaun'
+    },
+    // 支付相关错误
+    PAYMENT: {
+      FAILED: 'Pembayaran gagal',
+      PROCESS_FAILED: 'Gagal memproses pembayaran'
+    },
+    // 国家/地区相关错误
+    COUNTRY: {
+      FETCH_FAILED: 'Gagal mengambil senarai negara'
+    },
+    // 复制相关错误
+    COPY: {
+      FAILED: 'Gagal menyalin',
+      LINK_FAILED: 'Gagal menyalin pautan'
+    },
+    // 通用错误
+    COMMON: {
+      NETWORK_ERROR: 'Ralat jaringan berlaku',
+      SERVER_ERROR: 'Ralat pelayan berlaku',
+      UNKNOWN_ERROR: 'Ralat tidak diketahui berlaku'
+    },
+    USER: {
+      GET_INFO_FAILED: 'Gagal mengambil maklumat pengguna',
+      UPDATE_INFO_FAILED: 'Gagal mengupdate maklumat pengguna',
+      LOGOUT_FAILED: 'Gagal log keluar'
+    },
+    PERSONAL_INFO: {
+      GET_INFO_FAILED: 'Gagal mengambil maklumat peribadi',
+      UPDATE_INFO_FAILED: 'Gagal mengupdate maklumat peribadi'
+    },
+    BALANCE: {
+      GET_BALANCE_FAILED: 'Gagal mengambil maklumat baki'
+    },
+    NEXT_LEVEL: {
+      FAILED: 'Gagal masuk level berikutnya'
+    }
+  },
+  // 添加账户详情相关的文本
+  ACCOUNT_DETAIL: {
+    TITLE: 'Detail Akaun',
+    TRADER_CHALLENGE: {
+      TITLE: 'Cabaran',
+      LABELS: {
+        STATUS: 'Status',
+        START: 'Mulakan',
+        ACCOUNT_SIZE: 'Saiz Akaun',
+        ACCOUNT_TYPE: 'Jenis Akaun',
+        CURRENT_PHASE: 'Fasa Saat Ini',
+        PLATFORM: 'Platform (MT5)',
+        LAST_UPDATED: 'Dikemas kini Terakhir'
+      },
+      VALUES: {
+        DOWNLOAD: 'Muat Turun',
+        CANCELED: 'Dibatalkan',
+        VBS_BASIC: 'VBS Basic',
+        CHALLENGE_PHASE: 'Fasa Cabaran'
+      }
+    },
+    CURRENT_RESULTS: {
+      TITLE: 'Hasil Saat Ini',
+      LABELS: {
+        TODAY_PERMITTED_LOSS: 'Kerugian Harian Dibenarkan',
+        MAX_PERMITTED_LOSS: 'Kerugian Maksimum Dibenarkan',
+        TODAY_PROFIT: 'Keuntungan Hari Ini'
+      },
+      INFO_MESSAGES: {
+        TODAY_PERMITTED_LOSS:
+          'Nilai ini menunjukkan jumlah kerugian buffer yang anda miliki pada setiap hari tertentu, relatif kepada ekuiti saat ini akaun anda.',
+        MAX_PERMITTED_LOSS:
+          'Nilai ini menunjukkan jumlah kerugian buffer yang anda miliki secara keseluruhan, relatif kepada ekuiti saat ini akaun anda.',
+        TODAY_PROFIT:
+          'Nilai ini menunjukkan keuntungan tertutup dan terapung P/L seperti diukur dari tengah malam CE(S)T.'
+      }
+    },
+    CURRENT_RESULTS_CHART: {
+      TITLE: 'Hasil Saat Ini',
+      INFO_MESSAGE: 'Informasi Peta Hasil Perdagangan',
+      NO_DATA_MESSAGE:
+        'Peta dan nilai MetriX lain akan dikemas kini dengan perdagangan tertutup pertama'
+    },
+    CONSISTENCY_SCORE: {
+      TITLE: 'Skor Konsistensi',
+      INFO_MESSAGE: 'Informasi Skor Konsistensi Perdagangan',
+      SEGMENTS: {
+        LOW: '0-30%',
+        MEDIUM: '30%-80%',
+        HIGH: '80%-100%'
+      }
+    },
+    OBJECTIVES: {
+      TITLE: 'Objektif',
+      INFO_MESSAGE: 'Informasi Objektif Perdagangan',
+      TABLE_HEADERS: {
+        TRADING: 'Objektif Perdagangan\n',
+        RESULTS: 'Hasil',
+        SUMMARY: 'Ringkasan'
+      },
+      ITEMS: {
+        TRADING_DAYS: {
+          LABEL: 'Minimum {days}\nHari Perdagangan',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
+        },
+        MAX_DAILY_LOSS: {
+          LABEL: 'Kerugian Harian\nMaksimum ${amount}',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
+        },
+        MAX_LOSS: {
+          LABEL: 'Kerugian\n${amount}',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
+        },
+        PROFIT_TARGET: {
+          LABEL: 'Sasaran Keuntungan\n${amount}',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
+        }
+      },
+      BUTTONS: {
+        START_PHASE_EVALUATION: 'Mulakan Fasa Penilaian',
+        START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda'
+      }
+    },
+    STATISTICS: {
+      TITLE: 'Statistik',
+      INFO_MESSAGE: 'Informasi Statistik Perdagangan',
+      LABELS: {
+        EQUITY: 'Ekuiti',
+        BALANCE: 'Baki',
+        TRADES: 'Jumlah Perdagangan',
+        LOTS: 'LOT',
+        WIN_RATE: 'Kadar Menang',
+        AVG_PROFIT: 'Keuntungan Rata-rata',
+        AVG_LOSS: 'Kerugian Rata-rata',
+        AVG_RRR: 'RRR Rata-rata',
+        EXPECTANCY: 'Harapan',
+        PROFIT_FACTOR: 'Faktor Keuntungan',
+        SHARPE_RATIO: 'Nisbah Sharpe'
+      },
+      INFO_MESSAGES: {
+        AVG_RRR:
+          'RRR (Nisbah Reward-Risk-Ratio) adalah nisbah antara keuntungan rata-rata dan kerugian rata-rata akaun posisi anda. RRR sendiri tidak semestinya menunjukkan sistem perdagangan yang menguntungkan jika tidak dipertimbangkan bersama-sama dengan Kadar Menang.',
+        EXPECTANCY:
+          'Harapan memproyeksikan nilai hipotetikal tunggal perdagangan masa depan, berdasarkan nisbah kemenangan akaun anda, nisbah kerugian dan RRR.',
+        PROFIT_FACTOR:
+          'Faktor Keuntungan adalah nisbah keuntungan kasar dibahagikan dengan kerugian kasar. Jika Faktor Keuntungan di atas 1, menunjukkan bahawa sistem perdagangan menunjukkan keuntungan. Semakin tinggi Faktor Keuntungan, semakin baik.',
+        SHARPE_RATIO: 'Pengembalian yang disesuaikan risiko berdasarkan hasil harian.'
+      }
+    },
+    TRADING_JOURNAL: {
+      TITLE: 'Jurnal Perdagangan',
+      INFO_MESSAGE: 'Perdagangan berlaku dalam masa platform yang mungkin berbeza dari CE(S)T',
+      SEARCH: {
+        PLACEHOLDER: 'Masukkan Pencarian'
+      },
+      SORT: {
+        PLACEHOLDER: 'Urutkan Berdasarkan Masa Buka',
+        TITLE: 'Urutkan',
+        OPTIONS: {
+          OPEN_TIME: 'Urutkan Berdasarkan Masa Buka',
+          CLOSE_TIME: 'Urutkan Berdasarkan Masa Tutup',
+          PROFIT: 'Urutkan Berdasarkan Keuntungan'
+        }
+      },
+      LABELS: {
+        TICKET: 'Tiket',
+        OPEN: 'Buka',
+        CLOSE: 'Tutup'
+      },
+      TABLE_HEADERS: {
+        VOLUME: 'Isi Penuh',
+        SYMBOL: 'Simbol',
+        OPEN_PRICE: 'Harga Buka',
+        TP: 'TP',
+        SL: 'SL',
+        CLOSE_PRICE: 'Harga Tutup',
+        PROFIT: 'Keuntungan',
+        DURATION: 'Durasi'
+      }
+    },
+    DAILY_SUMMARY: {
+      TITLE: 'Ringkasan Harian',
+      INFO_MESSAGE: 'Ringkasan hasil harian dikira dalam masa CE(S)T',
+      TABLE_HEADERS: {
+        DATE: 'Tarikh',
+        TRADES: 'Perdagangan',
+        LOTS: 'LOT',
+        RESULTS: 'Hasil'
+      }
+    }
+  },
+  LOAD_MORE: {
+    LOADING: 'Memuatkan...',
+    NO_MORE: 'Tidak ada data lebih banyak',
+    SWIPE_MORE: 'Geser ke bawah untuk melihat lebih banyak'
+  },
+  FREE_TRIAL: {
+    TITLE: 'Percubaan Percuma',
+    TRADING_ACCOUNT_CURRENCY: 'Mata Wang Akaun Perdagangan',
+    TIPS: 'Gunakan peluang ini untuk merasai objektif perdagangan kami tanpa risiko. Jadikan diri anda disiplin dan kawal risiko dengan baik. Percubaan percuma kami 14 hari adalah versi dipendekkan dari Cabaran Prop Trader sehingga anda berlatih perdagangan dengan kami. Pantau prestasi anda dalam Akaun.',
+    TRADING_ACCOUNT_CURRENCY_INFO: {
+      title: 'Mata Wang Akaun Perdagangan',
+      message:
+        'Mata wang akaun tidak boleh diubah kemudian. Pengeluaran kemudian boleh ditukar kepada mana-mana mata wang di mana akaun Cabaran Prop Trader tersedia.'
+    },
+    ACCOUNT_BALANCE: 'Baki Akaun',
+    ACCOUNT_BALANCE_INFO: {
+      title: 'Baki Akaun',
+      message: 'Pilih baki akaun pilihan anda untuk percubaan percuma akaun anda.'
+    },
+    ACCOUNT_TYPE: 'Jenis Akaun',
+    ACCOUNT_TYPE_INFO: {
+      title: 'Jenis Akaun',
+      message:
+        'Pilih antara VBS Basic (leverage 1:100) dan VBS Pro (leverage 1:30). Akaun Pro membolehkan perdagangan semalaman dan perdagangan berita dengan leverage yang lebih konservatif.'
+    },
+    CURRENCY: {
+      USD: 'USD',
+      KR: 'KR',
+      GBP: 'GBP'
+    },
+    ACCOUNT_TYPES: {
+      BASIC: {
+        NAME: 'VBS Basic',
+        DETAIL: '(Leverage 1:100)'
+      },
+      PRO: {
+        NAME: 'VBS Pro',
+        DETAIL: '(Leverage 1:30)'
+      }
+    },
+    PRO_INFO:
+      'Dengan jenis akaun VBS Pro, anda boleh memegang perdagangan semalaman dan sepanjang hujung minggu. Anda juga boleh berdagang semasa siaran berita. Leverage pada jenis akaun Pro adalah 1:30.',
+    BUTTON: {
+      CONFIRM: 'Mulakan Percubaan Percuma'
+    },
+    ESTIMATED_PRICE: {
+      LABEL: 'Anggaran Harga'
+    },
+    BUY_ONE_GET_ONE_FREE: 'Percubaan Percuma',
+    PROMOTION_INFO: (balance, price, balance2) =>
+      `Percubaan Percuma VBS ${balance} USD tersedia dengan harga $${price}. Promosi ini hanya tersedia untuk pelanggan yang belum mempunyai Percubaan Percuma VBS ${balance2} USD yang aktif`
+  },
+  ME: {
+    WALLET_CARD: {
+      TITLE: 'Baki Dompet',
+      BUTTONS: {
+        WITHDRAW: 'Dengandraw Dana',
+        DEPOSIT: 'Deposit Dana'
+      }
+    },
+    QUICK_ACTIONS: {
+      COUPONS: {
+        TITLE: 'Kupon Saya'
+      },
+      BILLING: {
+        TITLE: 'Pengurusan Penghutang'
+      }
+    },
+    PAYOUT_SECTION: {
+      TITLE: 'Dengandraw',
+      SUBTITLE: 'Siap untuk meminta pembayaran anda?',
+      DESCRIPTION:
+        'Sila klik butang permintaan pembayaran kemudian teruskan untuk mengisi maklumat yang diperlukan, tim kami akan menghubungi anda untuk kemajuan lebih lanjut.',
+      BUTTON: 'Meminta Pembayaran'
+    },
+    TRANSACTION_LIST: {
+      LABELS: {
+        LOGIN: 'Log Masuk:',
+        TYPE: 'Jenis',
+        AMOUNT: 'Jumlah',
+        STATE: 'Status',
+        CREATE_TIME: 'Dibuat Pada:'
+      },
+      NO_DATA: 'Tidak Ada Data'
+    },
+    BUTTONS: {
+      CHECK: 'Semak',
+      EDIT: 'Edit',
+      LOGOUT: 'Log Keluar',
+      DETAILS: 'Detail'
+    },
+    LOGOUT_DIALOG: {
+      TITLE: 'Log Keluar',
+      MESSAGE: 'Adakah anda yakin ingin log keluar?',
+      CANCEL: 'Batal',
+      CONFIRM: 'OK'
+    },
+    PERSONAL_CENTER: {
+      TITLE: 'Tengah Peribadi',
+      INFORMATION: 'Maklumat',
+      SECURITY: 'Pengurusan Kesiagaan',
+      BANK: 'Bank',
+      CONTACT: 'Hubungi Kami',
+      CONTACT_DESCRIPTION:
+        'Tim pelayanan berbahasa global kami di hadapan untuk membantu dan melayani anda untuk pengalaman perdagangan yang tidak tertumpu',
+      IB_PROGRAM: 'IB Programe',
+      SUPPORT_EMAIL: 'support@vebson.com',
+      IB_PROGRAME: {
+        TITLE: 'IB Programe',
+        COMMISSION_TITLE: 'Prop Trader Partner',
+        COMMISSION_SUBTITLE: 'Struktur Komisen',
+        COMMISSION_CONTENT:
+          'Menjana hingga 20% dalam komisen yang dibayar keluar untuk setiap usaha rujukan anda!',
+        JOIN_TITLE: 'Gabung Program Affiliasi Kami',
+        JOIN_SUBTITLE: 'Maksimumkan potensi anda!',
+        JOIN_DESCRIPTION: `Membantu pedagang yang kekurangan modal atau menghadapi hambatan psikologi untuk melepaskan potensi perdagangan mereka melalui Program Affiliasi Kami! Siaran kata tentang projek kami untuk membantu mereka tumbuh, dan dapatkan ganjaran yang layak untuk itu. Program Affiliasi kami mengandungi tahap dan faedah yang berbeza yang anda boleh mencapai secara bertahap. Hanya isi borang pendaftaran untuk memulakan, dan kami akan menghubungi untuk membincangkan langkah-langkah dan peluang yang menanti anda sebagai mitra berharga kami.`,
+        NOVEMBER_TITLE: `VEBSON Affiliat November 2024 – menaikkan taraf!`,
+        NOVEMBER_DESCRIPTION: `Untuk memulakan, kami menaikkan komisen anda sebanyak 25% di semua tahap untuk November sahaja.\nJangan lepaskan peluang masa yang terhad ini untuk memaksimumkan pendapatan anda!`,
+        COMMISSION_LEVELS: {
+          BRONZE: 'Bronze: 8% → Bronze +: 10%',
+          SILVER: 'Silver: 10% → Silver +: 12.5%',
+          GOLD: 'Gold: 15% → Gold +: 18.75%',
+          PLATINUM: 'Platinum: 20% → Platinum +: 25%'
+        },
+        COMPETITION_TITLE: 'Kompetisi Prestasi',
+        COMPETITION_SUBTITLE: 'Ganjaran untuk Top 3 Affiliat di Setiap Tahap:',
+        COMPETITION_REWARDS: {
+          FIRST: '1st Place: 1,080 FTMO Points',
+          SECOND: '2nd Place: 540 FTMO Points',
+          THIRD: '3rd Place: 345 FTMO Points'
+        },
+        COMMISSION_CARDS: {
+          BRONZE: {
+            TITLE: 'BRONZE+',
+            COMMISSION: '8%',
+            MONTHLY: 'Komisen Bulanan Diperlukan',
+            AMOUNT: '€0',
+            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE_VALUE: '—'
+          },
+          SILVER: {
+            TITLE: 'SILVER+',
+            COMMISSION: '10%',
+            MONTHLY: 'Komisen Bulanan Diperlukan',
+            AMOUNT: '€1,000',
+            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE_VALUE: '—'
+          },
+          GOLD: {
+            TITLE: 'GOLD+',
+            COMMISSION: '15%',
+            MONTHLY: 'Komisen Bulanan Diperlukan',
+            AMOUNT: '€2,000',
+            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE_VALUE: '$50,000'
+          },
+          PLATINUM: {
+            TITLE: 'PLATINUM+',
+            COMMISSION: '20%',
+            MONTHLY: 'Komisen Bulanan Diperlukan',
+            AMOUNT: '€5,000',
+            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE_VALUE: '$100,000'
+          }
+        },
+        REWARD_TITLE: 'Ganjaran untuk Setiap Pedagang Baru yang Anda Rujuk',
+        REWARD_DESCRIPTION:
+          'Kami akan memberikan ganjaran untuk setiap pedagang baru dan organik yang bergabung dengan kami melalui pautan unik anda.\n\nSetiap pelanggan baru dan organik yang bergabung dengan kami dari pautan rujukan anda akan mendapat ganjaran komisi yang sangat besar dari 8% hingga 20% harga VEBSON Challenge pertama yang dibayar.',
+        LEVELS_TITLE: 'Tahap Berbeza dalam Kerjasama',
+        LEVELS_DESCRIPTION:
+          'Program Affiliasi kami sekarang terdiri daripada 4 tahap yang dapat dicapai pada dasar bulanan dengan merujuk pedagang baru. Setiap tahap Reward mempunyai syarat khusus. Semakin banyak pelanggan anda merujuk pada dasar bulanan, semakin tinggi tahap yang anda boleh capai. Setiap tahap kemudian membawa persentase komisi yang berbeza yang berkisar dari 8% hingga 20%.',
+        GET_STARTED_TITLE: 'Siap untuk Memulakan?',
+        GET_STARTED_DESCRIPTION:
+          'Sebaik sahaja anda siap, isi untuk mendaftar untuk borang pendaftaran Affiliasi Kami. Isi borang dan kirimkannya kepada kami. Kami akan segera menghubungi untuk membincangkan langkah-langkah dan peluang yang menanti anda sebagai mitra berharga kami.',
+        REGISTER_BUTTON: 'DAFTAR',
+        REGISTER_DIALOG: {
+          TITLE: 'Pendaftaran',
+          FIRST_NAME: {
+            LABEL: 'Nama Pertama',
+            PLACEHOLDER: 'Nama Pertama'
+          },
+          LAST_NAME: {
+            LABEL: 'Nama Belakang',
+            PLACEHOLDER: 'Nama Belakang'
+          },
+          BUTTONS: {
+            CONFIRM: 'OK',
+            CANCEL: 'Batal'
+          },
+          MESSAGES: {
+            REQUIRED_FIELDS: 'Sila isi semua bidang yang diperlukan',
+            SUBMIT_SUCCESS: 'Pendaftaran berjaya dihantar',
+            SUBMIT_FAILED: 'Gagal mendaftar'
+          }
+        }
+      },
+      MY_TICKETS: {
+        TITLE: 'Tiket Saya',
+        REQUEST_NUMBER: 'Nombor Permintaan',
+        DESCRIPTION: 'Deskripsi',
+        REPLY_CONTENT: 'Kandungan Balasan',
+        CREATE_TIME: 'Dibuat Pada',
+        ADD: 'Tambah',
+        ADD_TICKET: 'Tambah Tiket',
+        ADD_TICKET_DESCRIPTION: 'Sila masukkan deskripsi anda',
+        ADD_TICKET_CONFIRM: 'OK',
+        MESSAGES: {
+          REQUIRED: {
+            DESCRIPTION: 'Sila masukkan deskripsi'
+          },
+          SUCCESS: {
+            CREATED: 'Tiket berjaya dibuat'
+          }
+        }
+      }
+    },
+    SECURITY_MANAGEMENT: {
+      TITLE: 'Pengurusan Kesiagaan',
+      OLD_PASSWORD: 'Kata Laluan Lama',
+      NEW_PASSWORD: 'Kata Laluan Baru',
+      CONFIRM_PASSWORD: 'Sahkan Kata Laluan',
+      SAVE: 'Simpan',
+      MESSAGES: {
+        SUCCESS: {
+          PASSWORD_CHANGED: 'Kata laluan berjaya diubah'
+        },
+        ERROR: {
+          REQUIRED: {
+            PASSWORD: 'Sila masukkan kata laluan'
+          },
+          INVALID: {
+            PASSWORD: 'Kata laluan mesti mempunyai panjang 8 karakter atau lebih'
+          },
+          PASSWORD_MISMATCH: 'Kata laluan tidak sesuai',
+          CHANGE_FAILED: 'Gagal mengubah kata laluan'
+        }
+      }
+    },
+    INFORMATION: {
+      TITLE: 'Maklumat',
+      BASIC_INFORMATION: 'Maklumat Dasar',
+      ID_INFORMATION: 'Maklumat ID',
+      FIRST_NAME: 'Nama Pertama',
+      LAST_NAME: 'Nama Belakang',
+      GENDER: 'Gender',
+      BIRTH_DAY: 'Tarikh Lahir',
+      NATIONALITY: 'Kewarganegaraan',
+      AREA_CODE: 'Kod Wilayah',
+      PHONE_NUMBER: 'Nombor Telefon',
+      CARD_TYPE: 'Jenis Kad',
+      ID_NUMBER: 'Nombor ID',
+      FRONT_IMAGE: 'Gambar Depan',
+      REVERSE_IMAGE: 'Gambar Belakang',
+      SAVE: 'Simpan',
+      MESSAGES: {
+        SUCCESS: {
+          INFO_SAVED: 'Maklumat berjaya disimpan'
+        },
+        ERROR: {
+          REQUIRED: {
+            FIRST_NAME: 'Sila masukkan nama pertama',
+            LAST_NAME: 'Sila masukkan nama belakang',
+            GENDER: 'Sila pilih gender',
+            BIRTH_DAY: 'Sila pilih tarikh lahir',
+            NATIONALITY: 'Sila pilih kewarganegaraan',
+            AREA_CODE: 'Sila pilih kod wilayah',
+            PHONE_NUMBER: 'Sila masukkan nombor telefon',
+            CARD_TYPE: 'Sila pilih jenis kad',
+            ID_NUMBER: 'Sila masukkan nombor ID',
+            FRONT_IMAGE: 'Sila unggah gambar depan',
+            REVERSE_IMAGE: 'Sila unggah gambar belakang'
+          },
+          SAVE_FAILED: 'Gagal menyimpan maklumat'
+        },
+        NATIONALITY_RESTRICTION:
+          'Kami tidak menawarkan perkhidmatan kami kepada penduduk yang tertentu seperti Kanada, Malaysia, Romania, Singapura, Amerika Serikat dan kepada wilayah di daftar FATF dan EU/UN.'
+      }
+    },
+    BANK: {
+      TITLE: 'Bank',
+      ACCOUNT_TYPE: 'Jenis Akaun',
+      BANK_NAME: 'Nama Bank',
+      ACCOUNT_NUMBER: 'Nombor Akaun',
+      ACCOUNT_NAME: 'Nama Akaun',
+      DIGITAL_CURRENCY_ADDRESS: 'Alamat Mata Wang Digital',
+      STATUS: 'Status',
+      ADD_BANK_BTN: 'Tambah Bank',
+      MESSAGES: {
+        SUCCESS: {
+          BANK_ADDED: 'Bank berjaya ditambah',
+          BANK_UPDATED: 'Bank berjaya dikemas kini'
+        },
+        ERROR: {
+          ADD_FAILED: 'Gagal menambah bank',
+          UPDATE_FAILED: 'Gagal mengemas kini bank',
+          UPDATE_STATE_FAILED: 'Gagal mengemas kini status bank'
+        }
+      },
+      STATUS_TEXT: {
+        ENABLE: 'Aktif',
+        DISABLE: 'Nonaktif'
+      },
+      DISABLE_CONFIRM: 'Adakah anda yakin ingin menonaktifkan akaun bank ini?',
+      DIALOG: {
+        TITLE: 'ilustrasi',
+        CONFIRM: 'OK',
+        CANCEL: 'Batal'
+      },
+      ADD_BANK: {
+        TITLE: 'Tambah Bank',
+        ACCOUNT_TYPE: {
+          LABEL: 'Jenis Akaun',
+          PLACEHOLDER: 'Sila pilih'
+        },
+        CURRENCY: {
+          LABEL: 'Mata Wang',
+          PLACEHOLDER: 'Sila pilih'
+        },
+        BANK_NAME: {
+          LABEL: 'Nama Bank',
+          PLACEHOLDER: 'Sila masukkan nama bank'
+        },
+        BANK_CODE: {
+          LABEL: 'Kod Bank',
+          PLACEHOLDER: 'Sila masukkan'
+        },
+        ACCOUNT_NUMBER: {
+          LABEL: 'Nombor Akaun',
+          PLACEHOLDER: 'Sila masukkan'
+        },
+        ACCOUNT_NAME: {
+          LABEL: 'Nama Akaun',
+          PLACEHOLDER: 'Sila masukkan'
+        },
+        DIGITAL_CURRENCY_ADDRESS: {
+          LABEL: 'Alamat Mata Wang Digital',
+          PLACEHOLDER: 'Sila masukkan alamat mata wang digital'
+        },
+        IFSC: {
+          LABEL: 'IFSC',
+          PLACEHOLDER: 'Sila masukkan IFSC'
+        },
+        SAVE: 'Simpan',
+        ACCOUNT_TYPES: {
+          DIGITAL_CURRENCY: 'Mata Wang Digital',
+          BANK_CARD: 'Kad Bank',
+          PERFECT_MONEY: 'PerfectMoney'
+        }
+      }
+    },
+    PAY_OUT: {
+      TITLE: 'Dengandraw',
+      DESCRIPTION:
+        'Gunakan borang ini untuk meminta pembayaran baru, kami akan memverifikasi dan menghubungi anda untuk kemajuan lebih lanjut',
+      NOTE_TITLE: 'Akaun Perdagangan',
+      NOTE: 'Nota',
+      NOTE_1: 'SEMULA PERDAGANGAN HARUS DITUTUP TERMASUK PESANAN PENDING.',
+      NOTE_2:
+        'Sila tunggu selama 15 minit setelah anda menutup perdagangan terbaru anda untuk meminta pembayaran.',
+      NOTE_3: 'Jumlah minimum untuk pembayaran yang layak adalah 50.',
+      NOTE_4:
+        'Tidak boleh berdagang semasa proses penarikan. Anda boleh terus berdagang selepas penarikan selesai.',
+      TRADING_ACCOUNT: 'Akaun Perdagangan',
+      PROP_TRADER_ACCOUNT: 'Akaun Prop Trader',
+      SELECT_ACCOUNT: 'Akaun Prop Trader',
+      AVAILABLE_CASH: 'Jumlah tunai yang tersedia:',
+      SUBMIT: 'Kirim',
+      MESSAGES: {
+        SELECT_ACCOUNT: 'Sila pilih akaun',
+        SUCCESS: 'Permintaan berjaya dikirim',
+        ERROR: 'Gagal mengirim permintaan'
+      }
+    }
+  },
+  PROMOTIONS: {
+    TITLE: 'Promosi',
+    PROMOTION: {
+      TIME_LABEL: 'Masa Aktiviti:',
+      DETAIL_TITLE: 'Detail'
+    },
+    DETAIL: {
+      PARTICIPATE_BTN: 'Berpartisipasi Sekarang'
+    }
+  },
+  MY_BILLING: {
+    TITLE: 'Pengurusan Penghutang',
+    TABS: {
+      ALL: 'SEMUA',
+      WAITING: 'MENUNGGU',
+      SUCCESS: 'BERJAYA',
+      FAIL: 'GAGAL'
+    },
+    LABELS: {
+      PAY: 'Bayar',
+      PROP_TRADER_CHALLENGE: 'Cabaran Prop Trader',
+      ACCOUNT_SIZE: 'Saiz Akaun',
+      PROFORMA_NO: 'Proforma No:',
+      DATES: 'Tarikh:',
+      AMOUNT_TO_PAY: 'Jumlah Untuk Bayar',
+      ORDER: 'Pesanan',
+      ACCOUNT: 'Akaun'
+    },
+    BUTTONS: {
+      PAY: '$',
+      ADD_CHALLENGE: 'Tambah Cabaran'
+    }
+  },
+  MY_COUPONS: {
+    TITLE: 'Kupon Saya',
+    TABS: {
+      REFERRAL: 'Kupon Rujukan',
+      LOYALTY: 'Kupon Kesetiaan',
+      VIP: 'Kupon VIP'
+    },
+    STATUS: {
+      VALID: 'Valid',
+      USED: 'Digunakan',
+      EXPIRED: 'Kadaluarsa'
+    },
+    LABELS: {
+      INVITE_LINK: 'Tautan Rujukan:',
+      ACCOUNT_SIZE: 'Saiz Akaun:',
+      EXPIRE_TIME: 'Kadaluarsa Pada:',
+      COUPON: 'Kupon'
+    },
+    DESCRIPTION: {
+      REFERRAL:
+        'Kupon kawan, anda boleh menjemput kawan, dan setelah kawan anda berjaya membeli, anda dan kawan anda akan menerima kupon kawan.',
+      LOYALTY:
+        'Kupon Reward Kesetiaan. VEBSON akan menilai kekhusyuan pengguna dan menyediakan kupon untuk pengguna yang setia platform. Anda mungkin mendapat kupon dalam situasi berikut: kegagalan cabaran, memberikan ulasan yang luar biasa kepada VEBSON di media sosial atau promosi lain untuk mendapatkan kupon ini.',
+      VIP: 'Kupon VIP Eksklusif. VEBSON menyediakan kerjasama strategik dengan berbagai komuniti. Pelanggan yang direkomendasikan oleh mitra strategik VEBSON akan menerima kupon VIP eksklusif.'
+    }
+  },
+  NOTICE_BAR: {
+    NO_MESSAGES: 'Tidak ada pesan push lagi'
+  },
+  // 入金记录相关文本
+  DEPOSIT_RECORD: {
+    TITLE: 'Catatan Deposit',
+    DATE_RANGE: {
+      START_TIME: 'Mulai Waktu',
+      DEADLINE: 'Tarikh Lepas'
+    },
+    TABLE: {
+      DATE: 'Tarikh',
+      CURRENCY: 'Mata Wang',
+      AMOUNT: 'Jumlah',
+      STATUS: 'Status'
+    },
+    BUTTONS: {
+      ADD: 'Tambah'
+    }
+  },
+  ADD_DEPOSIT_FUNDS: {
+    TITLE: 'Tambah Dana Deposit',
+    OPTIONS: {
+      USDT: 'USDT-TRC20',
+      LOCAL_TRANSFER: 'Transfer Lokal'
+    },
+    BUTTONS: {
+      SHOW_ALL: 'Tunjukkan Semua'
+    },
+    LOCAL_TRANSFER: {
+      TITLE: 'Transfer Lokal',
+      NOTICE:
+        'Sebaik sahaja anda menyelesaikan penghantaran, sila isi borang di bawah dan lampirkan gambar atau foto bukti penghantaran. Sila pastikan nama lengkap, nombor akaun dan jumlah penghantaran jelas ditunjukkan pada bukti penghantaran supaya kami dapat memproses penghantaran anda.',
+      BANK_NAME: 'Nama Bank',
+      ACCOUNT_TITLE: 'Nama Akaun',
+      ACCOUNT_NUMBER: 'Nombor Akaun',
+      TRANSFER_SCREENSHOT: 'Gambar Layar',
+      UPLOAD_MORE: 'Unggah Lebih',
+      AMOUNT: 'Sila masukkan jumlah',
+      AMOUNT_PLACEHOLDER: 'Sila masukkan',
+      EXCHANGE_RATE: 'Kadar Pertukaran',
+      ACTUAL_AMOUNT: 'Jumlah Sebenar',
+      MINIMUM_AMOUNT: 'Jumlah Minimum',
+      SUBMIT: 'Kirim',
+      SUCCESS: 'Kirim berjaya',
+      CONFIRM:
+        'Sebaik sahaja anda berjaya menyelesaikan cabaran dan menjana keuntungan, anda boleh menerima 80% daripada keuntungan perdagangan anda plus penuh bayaran balik yuran cabaran.\nAdakah anda yakin ingin menyerahkan peluang ini?',
+      ERRORS: {
+        SCREENSHOT_REQUIRED: 'Sila unggah gambar layar',
+        AMOUNT_REQUIRED: 'Sila masukkan jumlah',
+        MINIMUM_AMOUNT: '{minAmount} adalah jumlah minimum',
+        MAX_SCREENSHOTS: 'Anda boleh unggah sebanyak 3 gambar',
+        SUBMIT_FAILED: 'Kirim gagal'
+      }
+    },
+    VARIOUS_TRANSFER: {
+      TITLE: 'Transfer Berbeza',
+      HOW_TO_DEPOSIT: 'Bagaimana Memasukkan',
+      NOTICE_ITEMS: {
+        STEP_1: '1. Isi borang di bawah dan klik "submit"',
+        STEP_2: '2. Anda akan diarahkan ke jendela baru',
+        STEP_3: '3. Ikuti arahan di jendela baru untuk menyelesaikan pembayaran'
+      },
+      AMOUNT: {
+        LABEL: 'Sila masukkan jumlah',
+        PLACEHOLDER: 'Jumlah deposit minimum adalah {minAmount} USD'
+      },
+      EXCHANGE_RATE: 'Kadar Pertukaran',
+      REAL_AMOUNT: 'Jumlah Sebenar',
+      REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+      SUBMIT: 'Kirim',
+      ERRORS: {
+        AMOUNT_REQUIRED: 'Sila masukkan jumlah',
+        MINIMUM_AMOUNT: 'Jumlah deposit minimum adalah {minAmount} USD'
+      },
+      SUCCESS: 'Kirim berjaya',
+      FAILED: 'Kirim gagal'
+    }
+  },
+  // 出金记录相关文本
+  WITHDRAW_RECORD: {
+    TITLE: 'Catatan Dengandraw',
+    DATE_RANGE: {
+      START_TIME: 'Mulai Waktu',
+      DEADLINE: 'Tarikh Lepas'
+    },
+    TABLE: {
+      DATE: 'Tarikh',
+      ACCOUNT_NO: 'Nombor Akaun',
+      AMOUNT: 'Jumlah',
+      STATUS: 'Status',
+      USDT_ADDRESS: 'Alamat USDT'
+    },
+    BUTTONS: {
+      ADD: 'Tambah'
+    }
+  },
+  ADD_WITHDRAW_FUNDS: {
+    TITLE: 'Tambah Dengandraw Dana',
+    ACCOUNT: {
+      LABEL: 'Akaun',
+      PLACEHOLDER: 'Sila pilih akaun'
+    },
+    AMOUNT: {
+      LABEL: 'Sila masukkan jumlah',
+      PLACEHOLDER: 'Sila masukkan jumlah penarikan'
+    },
+    EXCHANGE_RATE: 'Kadar Pertukaran',
+    REAL_AMOUNT: 'Jumlah Sebenar',
+    REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    SUBMIT: 'Kirim',
+    SUCCESS: 'Permintaan penarikan dengandraw berjaya dikirim',
+    FAILED: 'Permintaan penarikan dengandraw gagal',
+    ERRORS: {
+      AMOUNT_REQUIRED: 'Sila masukkan jumlah',
+      MINIMUM_AMOUNT: minAmount => `Jumlah penarikan minimum adalah ${minAmount} USD`,
+      PLEASE_SELECT_CURRENCY: 'Sila pilih mata wang'
+    }
+  },
+  FAQ: {
+    TITLE: 'Soalan Lazim',
+    SEARCH_PLACEHOLDER: 'Sila masukkan soalan anda'
+  },
+  // 网络状态相关文本
+  NETWORK: {
+    MESSAGE: {
+      ONLINE: 'Koneksi jaringan dipulihkan',
+      OFFLINE: 'Koneksi jaringan hilang, beberapa ciri mungkin tidak tersedia',
+      OFFLINE_LIMITED: 'Anda sedang offline, beberapa ciri terhad',
+      REDIRECT_HOME: 'Koneksi jaringan hilang, membawa anda ke halaman utama',
+      OPERATION_FAILED: 'Koneksi jaringan hilang, operasi tidak dapat diselesaikan',
+      CHECK_SETTINGS: 'Kesalahan koneksi jaringan, sila periksa pengaturan jaringan anda',
+      REQUEST_FAILED: 'Kesalahan koneksi jaringan, permintaan gagal',
+      SLOW: 'Jaringan lambat, sila tunggu...',
+      TIMEOUT: 'Kesalahan waktu tunggu, sila coba lagi',
+      CHUNK_LOAD_FAILED: 'Gagal memuatkan sumber, sila periksa jaringan anda',
+      RETRY: 'Cuba Lagi'
+    }
+  },
+  AD: {
+    DOWNLOAD_APP_CONTENT:
+      'Dapatkan pengalaman perdagangan terbaik dengan aplikasi selular kami. Muat turun sekarang untuk ciri yang diperkukuh dan perdagangan yang lancar di atas.',
+    ERRORS: {
+      FETCH_FAILED: 'Gagal mengambil pautan muat turun',
+      LINK_NOT_AVAILABLE: 'Pautan muat turun tidak tersedia',
+      HANDLE_FAILED: 'Gagal menangani muat turun'
+    }
+  },
+  PRIVACY_POLICY: {
+    TITLE: 'Dasar Privasi',
+    CONTENT: {
+      LOADING_ERROR: 'Gagal memuatkan kandungan dasar privasi'
+    }
+  },
+  GUIDE: {
+    STEP01: {
+      TITLE: 'Prop Trader',
+      DESC: 'Prop Trader adalah platform penilaian perdagangan forex dengan [[highlight]]jumlah investasi yang paling rendah di dunia[[/highlight]], membantu pedagang memperoleh akaun perdagangan yang dibiayai melalui cabaran penilaian.',
+      NEXT_BTN: 'Berikutnya',
+      LI01: 'Menjana hingga 80% daripada keuntungan simulasi',
+      LI02: 'Fees Refundable',
+      LI03: 'Sesi Pembelajaran Prestasi',
+      LI04: 'Semua - Alat dan Perkhidmatan Perdagangan'
+    },
+    STEP02: {
+      TITLE: 'Kepartisipasian Mudah',
+      DESC: 'Pengguna hanya perlu membayar yuran cabaran minimum [[highlight]]$19.8, yang mempunyai ambang yang lebih rendah daripada platform perdagangan lain dan tidak memerlukan kehilangan modal',
+      NEXT_BTN: 'Berikutnya',
+      DESC1:
+        'Ini termasuk – Sasaran Keuntungan, Kerugian Harian Maksimum, Kerugian, Hari Perdagangan Minimum',
+      CARD_STEP_01: 'LANGKAH 01',
+      CARD_STEP_01_TITLE: 'Fasa Cabaran',
+      CARD_STEP_LI_01: 'Sasaran Keuntungan 10%',
+      CARD_STEP_LI_02: 'Kerugian Harian Maksimum 10%',
+      CARD_STEP_LI_03: 'Kerugian Harian Maksimum 5%',
+      CARD_STEP_LI_04: 'Hari Perdagangan Minimum 4',
+      CARD_STEP_02: 'LANGKAH 02',
+      CARD_STEP_02_TITLE: 'Fasa Penilaian',
+      CARD_STEP_02_LI_01: 'Sasaran Keuntungan 5%'
+    },
+    STEP03: {
+      TITLE: 'Kadar Lulus Tinggi',
+      DESC: '[[highlight]]80%[[/highlight]] daripada pedagang lulus cabaran kedua untuk mendapat [[highlight]]hingga $200,000[[/highlight]] dalam dana.',
+      NEXT_BTN: 'Berikutnya',
+      BTN: 'Mulakan',
+      CARD_STEP_03: 'LANGKAH 03',
+      CARD_TITLE: 'Menjadi Prop Trader',
+      CARD_LI_01: 'Tiada Sasaran Keuntungan',
+      CARD_LI_02: 'Kerugian Harian Maksimum 10%',
+      CARD_LI_03: 'Kerugian Harian Maksimum 5%',
+      CARD_LI_04: 'Dapat bayaran balik'
+    },
+    STEP04: {
+      TITLE: 'Pilihan Pembayaran Mudah',
+      DESC: 'Semua pembayaran dapat diminta melalui Rise, mendukung sehingga 4 kaedah pembayaran, [[highlight]]Easypaisa, JazzCash, USDT, transfer bank lokal[[/highlight]]',
+      NEXT_BTN: 'Berikutnya'
+    },
+    STEP05: {
+      TITLE: 'Dikenali Tinggi Pengguna',
+      DESC: 'Gabung pilihan lebih dari [[highlight]]100,000 pedagang[[/highlight]] di seluruh dunia.',
+      APPLY_BTN: 'Terapkan Sekarang'
+    }
+  },
+  MENU: {
+    HOME: 'Halaman Utama',
+    LANGUAGE: 'Bahasa',
+    ACCOUNT: 'Tinjauan Akaun',
+    PERSONAL: 'Tengah Peribadi',
+    ACADEMY: 'Akademi',
+    LEADERBOARD: 'Papan Pendahulu',
+    FAQ: 'FAQ',
+    LOGOUT: 'Log Keluar',
+    PROMOTIONS: 'Promosi',
+    BILLING: 'Pengurusan Penghutang'
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Kemahiran Anda.Keuntungan Besar',
+      DESC: 'Kuasai kemahiran perdagangan anda untuk mendapatkan hingga $200,000 akaun dan hingga 80% daripada keuntungan simulasi anda.Tidak perlu modal. Dagangkan dengan dana kami.',
+      TRADERS: 'Pedagang',
+      REVIEWS: 'Ulasan',
+      ACHIEVABLE: 'Mencapai',
+      PROFIT_TARGET: 'Sasaran Keuntungan',
+      HIGH_SUCCESS: 'Kadar Kejayaan Tinggi',
+      UP_TO: 'Hingga',
+      SIMULATED_FUNDS: 'Dana Simulasi',
+      START_FROM: 'Mulakan dari hanya',
+      START_FROM_ONLY: 'Mulakan dari hanya $19.8',
+      VEBSON_LTD: 'Vebson Ltd',
+      REVIEWS70_GREAT: 'Ulasan70 Hebat'
+    },
+    ACCOUNTSIZE: {
+      TITLE: 'Pilih Saiz Akaun Anda',
+      CHALLENGE2: 'Cabaran 2 Fasa',
+      CHALLENGE2_TITLE: 'Proses Penilaian 2 Langkah',
+      CHALLENGE1: 'Cabaran 1 Fasa',
+      CHALLENGE1_TITLE: 'Proses Penilaian 1 Langkah',
+      FREE: 'Percubaan Percuma',
+      FREE_TITLE: 'Versi Dipendekkan Cabaran',
+      DESC2:
+        'Kami merancang Proses Penilaian 2 Langkah berdasarkan Objektif Perdagangan yang Penting.Ini termasuk – Sasaran Keuntungan, Kerugian Harian Maksimum, Kerugian, Hari Perdagangan Minimum',
+      DESC1:
+        'Cabaran 1 Fasa adalah model yang sederhana yang dirancang untuk membantu pedagang mencapai status akaun yang dibiayai dengan aturan yang jelas dan hambatan yang minimal. Program ini menekankan disiplin dan konsistensi, menyediakan pedagang dengan alat untuk berjaya.',
+      DESC_FREE:
+        'Kami menawarkan akaun percubaan, yang adalah versi dipendekkan dari cabaran. Tujuan percubaan adalah untuk melayani pelanggan baru kami untuk melihat bagaimana ia berfungsi dan menilai kemahiran perdagangan mereka untuk melihat apakah mereka mempunyai apa yang diperlukan untuk lulus cabaran dan pengesahan.',
+      START: 'Mulakan',
+      CHALLENGE_NOW: 'Cabar Sekarang',
+      STEP: 'Langkah',
+      TRADING_CONDITION: 'Syarat Perdagangan',
+      CHALLENGE: 'Cabaran',
+      TOAST: 'Fungsi masih dalam proses peningkatan',
+      CHAT: 'Chat Langsung'
+    }
+  },
+  TRADING_CONDITION: {
+    VEBSON_PROP_CHALLENGE: 'Cabaran Prop Trader',
+    TRADING_CONDITION: 'Syarat Perdagangan',
+    ACCOUNT_BALANCE: 'Baki Akaun（USD）',
+    STEP_01: 'Langkah 01',
+    STEP_02: 'Langkah 02',
+    STEP_03: 'Langkah 03',
+    FEES: 'Yuran',
+    PROFIT_TARGET: 'Sasaran Keuntungan',
+    MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+    MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+    MIN_TRADING_DAYS: 'Hari Perdagangan Minimum',
+    TOTAL_TRADING_PERIOD: 'Tempoh Perdagangan Total',
+    CHALLENGE: 'Cabaran'
+  },
+  STEP: {
+    TITLE: 'Bagaimana Cabaran Prop Trader Berfungsi',
+    DESC: 'Lulus Cabaran dan Fasa Penilaian untuk menjadi Prop Trader.',
+    STEP: 'LANGKAH 0',
+    CHALLENGE_PHASE: 'Fasa Cabaran',
+    CHALLENGE_PHASE_DESC:
+      'Cabaran Vebson direka untuk mendidik pedagang dan membantu mereka menguasai tabiat perdagangan yang berkesan. Peserta mempamerkan kemahiran mereka dengan mematuhi Objektif Perdagangan kami, yang berdasarkan prinsip pengurusan risiko yang penting. Setelah berjaya menyelesaikan Cabaran Vebson, pedagang maju ke fasa penilaian.',
+    EVALUATION_PHASE: 'Fasa Penilaian',
+    EVALUATION_PHASE_DESC:
+      'Fasa penilaian mengesahkan kemahiran pedagang yang dipamerkan semasa Cabaran Vebson. Dalam fasa ini, Objektif Perdagangan dipermudahkan, dengan Sasaran Keuntungan dikurangkan separuh, manakala Peraturan Kerugian Maksimum tetap tidak berubah. Setelah berjaya menyelesaikannya, pedagang diiktiraf sebagai Prop Trader.',
+    BECOME_PROP_TRADER: 'Menjadi Prop Trader',
+    BECOME_PROP_TRADER_DESC:
+      'Dengan berjaya menyelesaikan kedua-dua fasa, pedagang menunjukkan penguasaan mereka dalam perdagangan. Sebagai Prop Trader, mereka diberi akses kepada akaun perdagangan yang dibiayai, membolehkan mereka berdagang dan mendapat keuntungan. Selain itu, Prop Trader layak untuk mendapatkan bayaran balik yuran yang dibayar semasa fasa Cabaran.',
+    CHALLENGE: 'Cabaran'
+  },
+  // 正尝试唤起app，请稍等
+  LOADINGSTR: 'Kami sedang mencuba untuk mengaktifkan aplikasi. Sila tunggu sebentar.',
+  ORIGIN_IFRAME: {
+    PAY: 'pay',
+    DEPOSIT: 'deposit',
+    CANCEL: 'Cancel',
+    CONFIRM_BTN: 'OK',
+    CONFIRM: {
+      [BACK_ORIGIN_IFRAME_KEYS.PAY]:
+        'Sebaik sahaja anda berjaya menyelesaikan cabaran dan menjana keuntungan, anda boleh menerima 80% daripada keuntungan perdagangan anda plus penuh bayaran balik yuran cabaran.\nAdakah anda yakin ingin menyerahkan peluang ini?'
+    }
+  },
+  MESSAGES: {
+    SUCCESS: {
+      LANGUAGE_CHANGED: 'Bahasa berjaya diubah',
+      UPDATE_SUCCESSFUL: 'Kemas kini berjaya!'
+    },
+    LOADING: {
+      CHANGING_LANGUAGE: 'Mengubah bahasa...',
+      UPDATING: 'Mengemas kini...'
+    },
+    UPDATE: {
+      TITLE: 'Kemas kini Tersedia',
+      MESSAGE: 'Versi baru tersedia. Adakah anda ingin mengemas kini sekarang?',
+      UPDATE_NOW: 'Kemas kini Sekarang',
+      LATER: 'Kemudian',
+      LATER_HINT: 'Anda boleh memulakan aplikasi untuk mengemas kini pada bila-bila masa'
+    }
+  },
+  HOME_BANNER: {
+    COMPANY_NAME: 'Prop Trader',
+    RATING: '4.7',
+    PLATFORM: 'Trustpilot',
+    TRADERS_COUNT: '100,000+ Pedagang',
+    PROFIT_TARGETS: {
+      VALUE: '5-10%',
+      LABEL: 'Sasaran Keuntungan'
+    },
+    SUCCESS_RATE: {
+      VALUE: '80%',
+      LABEL: 'Kadar Kejayaan Tinggi'
+    },
+    SIMULATED_FUNDS: {
+      PREFIX: 'hingga',
+      VALUE: '$200,000',
+      LABEL: 'Dana Simulasi'
+    },
+    EASY_ACCESS: {
+      VALUE_LINE1: 'Mudah',
+      VALUE_LINE2: 'Akses',
+      LABEL_LINE1: 'Mulakan dari',
+      LABEL_LINE2: '$19.80 hanya'
+    }
+  },
+  ACCOUNT_PRICE: {
+    STEP: {
+      STEP_01: 'Langkah 01',
+      STEP_02: 'Langkah 02',
+      STEP_03: 'Langkah 03'
+    },
+    PHASES: {
+      CHALLENGE: 'Fasa Cabaran',
+      EVALUATION: 'Fasa Penilaian',
+      BECOME_TRADER: 'Menjadi Prop Trader'
+    },
+    VALUES: {
+      FREE: 'Percuma',
+      REFUNDABLE: 'Refundable',
+      UNLIMITED: 'Tidak Terhad',
+      NOT_APPLICABLE: '-'
+    },
+    TITLES: {
+      FEES: 'Yuran',
+      PROFIT_TARGET: 'Sasaran Keuntungan',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MIN_TRADING_DAYS: 'Hari Perdagangan Minimum',
+      TRADING_PERIOD: 'Tempoh Perdagangan Total',
+      MAXIMUM_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAXIMUM_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MINIMUM_TRADING_DAYS: 'Hari Perdagangan Minimum'
+    },
+    TAGS: {
+      BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma'
+    }
+  },
+  AD_DIALOG: {
+    FIRST1000: {
+      TITLE: 'Hanya untuk pengguna baru!',
+      DESC: 'Akaun $1,000 yang dibiayai sekarang tersedia untuk hanya',
+      CURRENT_PRICE: '$ 2.99',
+      ORIGINAL_PRICE: '$28.00',
+      BUTTON: 'Cabar Sekarang',
+      NOTE: 'Hanya terhad kepada satu kali penggunaan'
+    },
+    FIRST2000: {
+      DESC: 'Cabaran $2,000 sekarang tersedia untuk hanya $19.8',
+      NOTE: "Hanya pembelian pertama Vebson's $2000 Challenge yang layak",
+      BUTTON: 'Mulakan Sekarang'
+    },
+    FREE_TRIAL: {
+      TITLE: 'Nikmati percubaan percuma akaun anda',
+      SUBTITLE: 'dapatkan kupon untuk',
+      DISCOUNT: '20% diskaun',
+      COUPON_OFF: 'off',
+      BUTTON: 'Mulakan Sekarang'
+    },
+    BUY_ONE_GET_ONE: {
+      TITLE: 'Beli Satu Dapat Satu',
+      SUBTITLE_1: 'Cabaran Prop Challenge',
+      SUBTITLE_UP_TO: 'hingga',
+      SUBTITLE_2: 'untuk diberikan',
+      AMOUNT: '$10,000',
+      BUTTON: 'Mulakan Sekarang'
+    },
+    FREE_1000: {
+      BUTTON: 'Cabar Sekarang'
+    },
+    RETRY_20_OFF: {
+      TITLE: 'Hey there!',
+      SUBTITLE_1: 'Jangan disuruh!',
+      SUBTITLE_2: 'Kami memberikan',
+      DISCOUNT: '20% diskaun',
+      SUBTITLE_3: 'kupon',
+      SUBTITLE_4: 'untuk mencuba lagi',
+      COUPON_NUMBER: '20',
+      COUPON_PERCENT: '%',
+      COUPON_OFF: 'off',
+      COUPON_TIP: '*Kegunaan ini adalah 7 hari. Hanya berlaku untuk produk $500 dan di atas.',
+      BUTTON: 'Gunakan Sekarang'
+    },
+    WIN_20_OFF: {
+      TITLE: 'Selamat!',
+      SUBTITLE: 'Anda menang kupon diskaun 20%',
+      COUPON_NUMBER: '20%',
+      COUPON_OFF: 'off',
+      BUTTON: 'Gunakan Sekarang'
+    },
+    FREE_CHALLENGE: {
+      TITLE: 'Selamat!',
+      BUTTON: 'Mulakan Sekarang'
+    }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    HOME: 'Laman Utama',
+    ACCOUNT: 'Akaun',
+    CHAT: 'Sembang',
+    PROMOTIONS: 'Promosi'
+  }
+}
+
+// 枚举文本映射
+export const ENUMS = {
+  ACCOUNT_TYPE: {
+    DIGITAL_CURRENCY: 'Mata Wang Digital',
+    BANK_CARD: 'Kad Bank',
+    PERFECT_MONEY: 'PerfectMoney'
+  },
+  BANK_STATE: {
+    ENABLED: 'Aktif',
+    DISABLED: 'Nonaktif'
+  },
+  CARD_TYPE: {
+    ID_CARD: 'Kad ID',
+    PASSPORT: 'Pasport'
+  },
+  GENDER: {
+    MALE: 'Lelaki',
+    FEMALE: 'Perempuan'
+  },
+  INFO_COMPLETE_PROGRESS: {
+    PENDING_BASIC_INFO: 'Menunggu Maklumat Dasar',
+    PENDING_KYC: 'Menunggu KYC',
+    REVIEWING: 'Menilai',
+    COMPLETED: 'Selesai'
+  },
+  ACCOUNT_TASK_STATE: {
+    ONGOING: 'Berjalan',
+    FAILED: 'Gagal',
+    CANCELED: 'Dibatalkan'
+  },
+  WITHDRAW_TYPE: {
+    REWARD: 'Ganjaran',
+    COMMISSION: 'Komisen'
+  }
+}
+
+export default {
+  ...TEXTS,
+  ENUMS,
+  BACK_ORIGIN_IFRAME_KEYS
+}

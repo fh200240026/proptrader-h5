@@ -10,22 +10,75 @@
       <div class="page-left-layout" v-show="menuShow" @click="menuShow = false">
         <div class="layout-container" @click.stop>
           <div class="layout-content">
-            <van-image
-              class="avatar"
-              :src="avatar"
-              @click="handleMenuClick({ href: ROUTES.ME_MAIN })"
-            />
-            <div v-for="item in menuList" class="menu-item" @click="handleMenuClick(item)">
-              <img class="icon" :class="{ big: item.bigIcon }" :src="item.icon" alt="" />
-              <span>{{ item.text }}</span>
+            <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
+            <div
+              v-for="item in menuList"
+              :key="item.text"
+              class="menu-item"
+              :class="{ 'has-submenu': item.key === 'language' }"
+            >
+              <div
+                class="menu-item-main"
+                @click="handleMenuClick(item)"
+                :class="{
+                  active: activeMenuItem === item.type
+                }"
+              >
+                <img class="icon" :class="{ big: item.bigIcon }" :src="item.icon" alt="" />
+                <span>{{ item.text }}</span>
+                <!-- <span
+                  v-if="item.key === 'language'"
+                  class="arrow"
+                  :class="{ 'arrow-down': !showLanguageMenu, 'arrow-up': showLanguageMenu }"
+                  >▼</span
+                > -->
+                <van-icon
+                  v-if="item.key === 'language' && showLanguageMenu"
+                  class="arrow"
+                  name="arrow-down"
+                  color="#333"
+                  size="14"
+                />
+                <van-icon
+                  v-else-if="item.key === 'language'"
+                  class="arrow"
+                  name="arrow-up"
+                  color="#333"
+                  size="14"
+                />
+              </div>
+              <!-- 语言选择二级菜单 -->
+              <div v-if="item.key === 'language' && showLanguageMenu" class="language-submenu">
+                <div
+                  v-for="(name, code) in SUPPORTED_LOCALES"
+                  :key="code"
+                  class="language-item"
+                  :class="{ active: currentLocale === code }"
+                  @click.stop="changeLanguage(code)"
+                >
+                  <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
+                  <span>{{ name }}</span>
+                  <span v-if="currentLocale === code" class="check-icon">
+                    <van-icon name="success" color="#F15B44" size="18" />
+                  </span>
+                </div>
+              </div>
             </div>
+
+            <!-- 其他菜单项 -->
           </div>
-          <img class="logo" src="@/assets/images/logo/logo_color.png" alt="" />
+          <!-- <img class="logo" src="@/assets/images/logo/logo_color.png" alt="" /> -->
         </div>
       </div>
 
       <!-- 退出确认弹窗 -->
       <logout-dialog v-model="showLogout" @confirm="handleLogout" />
+
+      <!-- 使用全局加载遮罩组件 -->
+      <loading-mask
+        v-model="showLanguageLoadingMask"
+        :text="t('MESSAGES.LOADING.CHANGING_LANGUAGE')"
+      />
     </Teleport>
   </span>
 </template>
@@ -43,17 +96,55 @@ import iconFaq from '@assets/images/icon_faq.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
 import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
+// import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import { watch, ref, computed } from 'vue'
 import { showToast } from 'vant'
+import { SUPPORTED_LOCALES, setLocale } from '@/plugins/i18n'
+import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
+import LoadingMask from '@/components/common/LoadingMask.vue'
+
+// 菜单类型枚举
+const MenuType = {
+  HOME: 'home',
+  LANGUAGE: 'language',
+  BILLING: 'billing',
+  PERSONAL: 'personal',
+  ACADEMY: 'academy',
+  LEADERBOARD: 'leaderboard',
+  FAQ: 'faq',
+  LOGOUT: 'logout'
+}
+
+// 路由名称到MenuType的映射
+const RouteToMenuType = {
+  [ROUTES.HOME]: MenuType.HOME,
+  [ROUTES.HOME_MAIN]: MenuType.HOME,
+  [ROUTES.MY_BILLING]: MenuType.BILLING,
+  [ROUTES.ME_MAIN]: MenuType.PERSONAL,
+  [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
+  [ROUTES.FAQ_MAIN]: MenuType.FAQ
+}
 
 const router = useRouter()
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const menuShow = ref(false)
+const showLanguageMenu = ref(false)
+const currentLocale = computed(() => locale.value)
+
+// 根据当前路由计算激活的菜单项
+const activeMenuItem = computed(() => {
+  // 如果是语言菜单展开状态，返回LANGUAGE类型
+  if (showLanguageMenu.value) {
+    return MenuType.LANGUAGE
+  }
+  // 否则根据当前路由返回对应的菜单类型
+  return RouteToMenuType[route.name] || null
+})
 
 const userStore = useCurrentUserInfoStore()
 
@@ -62,16 +153,40 @@ const avatar = computed(() => {
   return userStore.userInfo?.avatar || defaultAvatar
 })
 
+// 获取国旗图标
+const getFlagIcon = code => {
+  // 这里应该返回对应语言的国旗图标路径
+  // 可以根据实际情况修改
+  return `@/assets/images/flags/zh-CN.png`
+}
+
+const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
+
+// 切换语言
+const changeLanguage = code => {
+  handleLanguageSelect(code)
+  showLanguageMenu.value = false
+}
+
 const menuList = [
   {
     icon: iconHome,
     text: t('MENU.HOME'),
-    href: ROUTES.HOME
+    href: ROUTES.HOME,
+    type: MenuType.HOME
+  },
+  {
+    icon: iconHome,
+    text: t('MENU.LANGUAGE') || 'Language',
+    key: 'language',
+    type: MenuType.LANGUAGE,
+    bigIcon: true
   },
   {
     icon: iconBills,
     text: t('MENU.BILLING'),
-    href: ROUTES.MY_BILLING
+    href: ROUTES.MY_BILLING,
+    type: MenuType.BILLING
   },
   // {
   //   icon: iconAccount,
@@ -83,22 +198,26 @@ const menuList = [
     icon: iconPersonal,
     text: t('MENU.PERSONAL'),
     href: ROUTES.ME_MAIN,
+    type: MenuType.PERSONAL,
     bigIcon: true
   },
   {
     icon: iconAcademy,
     text: t('MENU.ACADEMY'),
-    key: 'academy'
+    key: 'academy',
+    type: MenuType.ACADEMY
   },
   {
     icon: iconLeaderboard,
     text: t('MENU.LEADERBOARD'),
-    href: ROUTES.LEADERBOARD
+    href: ROUTES.LEADERBOARD,
+    type: MenuType.LEADERBOARD
   },
   {
     icon: iconFaq,
     text: t('MENU.FAQ'),
-    href: ROUTES.FAQ_MAIN
+    href: ROUTES.FAQ_MAIN,
+    type: MenuType.FAQ
   },
   // {
   //   icon: iconPromotions,
@@ -108,7 +227,8 @@ const menuList = [
   {
     icon: iconLogout,
     text: t('MENU.LOGOUT'),
-    key: 'logout'
+    key: 'logout',
+    type: MenuType.LOGOUT
   }
 ]
 
@@ -122,6 +242,8 @@ const handleMenuClick = item => {
       message: t('HOME.ACCOUNTSIZE.TOAST'),
       position: 'middle'
     })
+  } else if (item.key === 'language') {
+    showLanguageMenu.value = !showLanguageMenu.value
   } else {
     router.push({ name: item.href })
   }
@@ -138,8 +260,15 @@ const handleLogout = async () => {
   }
 }
 
+// 处理头像点击，也需要设置激活菜单项
+const handleAvatarClick = () => {
+  activeMenuItem.value = MenuType.PERSONAL
+  router.push({ name: ROUTES.ME_MAIN })
+}
+
 watch(route, () => {
   menuShow.value = false
+  showLanguageMenu.value = false
 })
 </script>
 
@@ -168,11 +297,16 @@ watch(route, () => {
     height: 100%;
     opacity: 1;
     background-color: #fff;
+    overflow: hidden auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 65px);
 
     .layout-content {
       width: 100%;
-      height: 100%;
-      padding: 70px 0 0 30px;
+      min-height: 100%;
+      padding: 70px 0 0;
       background: linear-gradient(
         212deg,
         rgb(227 245 129 / 30%) -2%,
@@ -185,24 +319,46 @@ watch(route, () => {
         height: 50px;
         border-radius: 50%;
         margin-bottom: 32px;
+        margin-left: 30px;
       }
 
       .menu-item {
         position: relative;
         z-index: 1;
-        display: flex;
-        align-items: center;
-        font-size: 18px;
-        line-height: 22px;
-        margin-bottom: 26px;
-        cursor: pointer;
+        min-height: 46px;
 
-        .icon {
-          width: 16px;
-          margin-right: 19px;
+        &.has-submenu {
+          margin-bottom: 0;
+        }
 
-          &.big {
-            width: 18px;
+        .menu-item-main {
+          position: relative;
+          display: flex;
+          align-items: center;
+          height: 46px;
+          margin: 0;
+          font-size: 16px;
+          line-height: 22px;
+          cursor: pointer;
+          padding-left: 30px;
+          padding-right: 30px;
+
+          &.active {
+            background: rgb(0 0 0 / 4%);
+          }
+
+          .icon {
+            width: 16px;
+            margin-right: 19px;
+
+            &.big {
+              width: 18px;
+            }
+          }
+
+          .arrow {
+            position: absolute;
+            right: 20px;
           }
         }
       }
@@ -215,6 +371,45 @@ watch(route, () => {
       z-index: 0;
       width: 130px;
       object-fit: contain;
+    }
+  }
+}
+
+.language-submenu {
+  padding: 8px 0;
+  background: rgb(0 0 0 / 4%);
+
+  .language-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 12px 35px;
+
+    // background: rgb(0 0 0 / 4%);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background: rgb(0 0 0 / 5%);
+    }
+
+    &.active {
+      color: var(--primary-color);
+    }
+
+    .flag-icon {
+      width: 24px;
+      height: 24px;
+      margin-right: 12px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .check-icon {
+      position: absolute;
+      right: 20px;
+      color: var(--primary-color);
     }
   }
 }

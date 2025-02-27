@@ -4,7 +4,7 @@
       <!-- <img class="icon-img" src="@/assets/images/icon_invite.png" alt="" /> -->
       <div class="language-box">
         <van-icon class="icon-img" size="18px" name="font-o" />
-        <span class="language-text">{{ browserLocale }}</span>
+        <span class="language-text">local:{{ browserLocale }}</span>
       </div>
       <span class="icon-text">{{ t('PICKERS.LANGUAGE') }}</span>
     </div>
@@ -35,11 +35,12 @@ import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 import { showToast } from 'vant'
 import { getBrowserLocale } from '@/utils/locale'
+import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 
 const { locale, t } = useI18n()
 const currentLocale = ref(locale.value)
 const showPopup = ref(false)
-const showLanguageLoadingMask = ref(false)
+const { showLanguageLoadingMask, handleLanguageSelect: switchLanguage } = useLanguageSwitch()
 const browserLocale = getBrowserLocale()
 // 当前语言文本
 const currentLanguageText = computed(() => SUPPORTED_LOCALES[currentLocale.value])
@@ -65,38 +66,12 @@ const showLanguagePicker = () => {
 // 处理语言选择
 const handleLanguageSelect = option => {
   if (option.value !== locale.value) {
-    locale.value = option.value
-    setStoredLocale(option.value)
+    switchLanguage(option.value)
     showPopup.value = false
-
-    // 显示语言切换遮罩
-    showLanguageLoadingMask.value = true
-    sessionStorage.setItem('language_switching', 'true')
-
-    setTimeout(() => {
-      window.location.reload()
-    }, 300)
   } else {
     showPopup.value = false
   }
 }
-
-// 检查并移除遮罩层
-const checkAndRemoveLanguageMask = () => {
-  if (sessionStorage.getItem('language_switching') === 'true') {
-    // 清除标记
-    sessionStorage.removeItem('language_switching')
-    // 显示语言切换成功的提示
-    showToast(t('MESSAGES.SUCCESS.LANGUAGE_CHANGED'))
-  }
-  // 确保加载遮罩不显示
-  showLanguageLoadingMask.value = false
-}
-
-// 页面加载时检查是否需要清除遮罩
-onMounted(() => {
-  checkAndRemoveLanguageMask()
-})
 </script>
 
 <style lang="scss">

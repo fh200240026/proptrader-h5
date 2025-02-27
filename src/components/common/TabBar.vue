@@ -11,28 +11,28 @@
         <template #icon="props">
           <img :src="getTabIcon('home', active === 0)" />
         </template>
-        <span class="tab-text">Home</span>
+        <span class="tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/account')">
         <template #icon="props">
           <img :src="getTabIcon('account', active === 1)" />
         </template>
-        <span class="tab-text">Account</span>
+        <span class="tab-text">{{ $t('TABBAR.ACCOUNT') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/home/chat')">
         <template #icon="props">
           <img :src="getTabIcon('chat', active === 2)" />
         </template>
-        <span class="tab-text">Chat</span>
+        <span class="tab-text">{{ $t('TABBAR.CHAT') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/home/promotions')">
         <template #icon="props">
           <img :src="getTabIcon('promotions', active === 3)" />
         </template>
-        <span class="tab-text">Promotions</span>
+        <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
       </van-tabbar-item>
     </van-tabbar>
   </div>

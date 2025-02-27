@@ -292,6 +292,10 @@ const handleChallenge = async () => {
           color: #f15b43;
           border-color: #f15b43;
         }
+
+        &:active {
+          opacity: 0.8;
+        }
       }
     }
 
@@ -325,6 +329,10 @@ const handleChallenge = async () => {
       line-height: 44px;
       cursor: pointer;
       margin-bottom: 12px;
+
+      &:active {
+        opacity: 0.8;
+      }
     }
 
     .con-btn-list {
@@ -349,6 +357,10 @@ const handleChallenge = async () => {
         backdrop-filter: blur(10px);
         line-height: 32px;
         letter-spacing: 0;
+
+        &:active {
+          opacity: 0.8;
+        }
       }
     }
   }
@@ -376,6 +388,10 @@ const handleChallenge = async () => {
     cursor: pointer;
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
+
+    &:active {
+      opacity: 0.8;
+    }
   }
 }
 </style>
