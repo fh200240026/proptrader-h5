@@ -48,5 +48,5 @@ export const ROUTES = {
   CHAT: 'Chat',
   APP_LINK: 'AppLink',
   ORIGIN_IFRAME: 'OriginIframe',
-  PAYOUT_SUCCESS: 'payout-success'
+  PAYOUT_RESULT: 'payout-result'
 }

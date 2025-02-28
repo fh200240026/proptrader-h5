@@ -242,11 +242,9 @@ export const TEXTS = {
     TERMS_TITLE: 'PROP TRADER شرائط و ضوابط (PTC)',
     CONFIRM_BUTTON: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں',
     BUY_ONE_GET_ONE_FREE: 'ایک خریدیں ایک مفت پائیں',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS فری ٹرائل $${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے ${balance2} USD VBS فری ٹرائل فعال نہیں ہے۔`,
+    PROMOTION_INFO: `{balance} USD VBS فری ٹرائل \${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے {balance2} USD VBS فری ٹرائل فعال نہیں ہے۔`,
     BUTTON: {
-      CONFIRM: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں',
-      CONFIRM_WITH_PRICE: price => `تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں ($${price})`
+      CONFIRM: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں'
     },
     ESTIMATED_PRICE: {
       LABEL: 'متوقع قیمت'
@@ -676,8 +674,7 @@ export const TEXTS = {
       LABEL: 'متوقع قیمت'
     },
     BUY_ONE_GET_ONE_FREE: 'مفت ٹرائل',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS مفت ٹرائل $${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے ${balance2} USD VBS مفت ٹرائل فعال نہیں ہے۔`
+    PROMOTION_INFO: `{balance} USD VBS مفت ٹرائل \${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے {balance2} USD VBS مفت ٹرائل فعال نہیں ہے۔`
   },
   ME: {
     WALLET_CARD: {
@@ -1174,7 +1171,7 @@ export const TEXTS = {
     FAILED: 'نکاسی کی درخواست ناکام',
     ERRORS: {
       AMOUNT_REQUIRED: 'براہ کرم رقم درج کریں',
-      MINIMUM_AMOUNT: minAmount => `کم از کم نکاسی کی رقم ${minAmount} USD ہے`,
+      MINIMUM_AMOUNT: `کم از کم نکاسی کی رقم {minAmount} USD ہے`,
       PLEASE_SELECT_CURRENCY: 'براہ کرم کرنسی منتخب کریں'
     }
   },

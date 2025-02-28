@@ -244,11 +244,9 @@ export const TEXTS = {
     TERMS_TITLE: 'SYARAT DAN KETENTUAN PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Konfirmasi & Lanjutkan ke pembayaran',
     BUY_ONE_GET_ONE_FREE: 'Beli Satu Gratis Satu',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `Uji Coba Gratis VBS ${balance} USD tersedia dengan harga $${price}. Promosi ini hanya tersedia bagi klien yang belum memiliki Uji Coba Gratis VBS ${balance2} USD yang aktif`,
+    PROMOTION_INFO: `Uji Coba Gratis VBS {balance} USD tersedia dengan harga \${price}. Promosi ini hanya tersedia bagi klien yang belum memiliki Uji Coba Gratis VBS {balance2} USD yang aktif`,
     BUTTON: {
-      CONFIRM: 'Konfirmasi & Lanjutkan ke pembayaran',
-      CONFIRM_WITH_PRICE: price => `Konfirmasi & Lanjutkan ke pembayaran ($${price})`
+      CONFIRM: 'Konfirmasi & Lanjutkan ke pembayaran'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Perkiraan harga'
@@ -680,8 +678,7 @@ export const TEXTS = {
       LABEL: 'Perkiraan harga'
     },
     BUY_ONE_GET_ONE_FREE: 'Uji Coba Gratis',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `Uji Coba Gratis VBS ${balance} USD tersedia dengan harga $${price}. Promosi ini hanya tersedia bagi klien yang belum memiliki Uji Coba Gratis VBS ${balance2} USD yang aktif`
+    PROMOTION_INFO: `Uji Coba Gratis VBS {balance} USD tersedia dengan harga \${price}. Promosi ini hanya tersedia bagi klien yang belum memiliki Uji Coba Gratis VBS {balance2} USD yang aktif`
   },
   ME: {
     WALLET_CARD: {
@@ -1179,7 +1176,7 @@ export const TEXTS = {
     FAILED: 'Permintaan penarikan gagal',
     ERRORS: {
       AMOUNT_REQUIRED: 'Silakan masukkan jumlah',
-      MINIMUM_AMOUNT: minAmount => `Jumlah penarikan minimum adalah ${minAmount} USD`,
+      MINIMUM_AMOUNT: `Jumlah penarikan minimum adalah {minAmount} USD`,
       PLEASE_SELECT_CURRENCY: 'Silakan pilih mata uang'
     }
   },

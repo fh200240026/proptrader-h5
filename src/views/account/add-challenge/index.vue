@@ -234,6 +234,11 @@
                     class="fpx-icon"
                     src="@/assets/images/payment-methods-FPX@2x.png"
                   />
+                  <img
+                    v-else-if="option.value === 5"
+                    class="inr-icon"
+                    src="@/assets/images/payment-methods-inr@2x.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -326,6 +331,10 @@
               {{ actualAmount }}
               <span class="currency-text">MYR </span>
             </template>
+            <template v-else-if="formData.paymentMethod === 5 && actualAmount">
+              {{ actualAmount }}
+              <span class="currency-text">INR</span>
+            </template>
             <template v-else> ${{ estimatedPrice }} </template>
           </span>
           <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
@@ -344,6 +353,10 @@
             <template v-else-if="formData.paymentMethod === 4 && actualAmount">
               {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
               <span class="currency-text">MYR</span>
+            </template>
+            <template v-else-if="formData.paymentMethod === 5 && actualAmount">
+              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
+              <span class="currency-text">INR</span>
             </template>
             <template v-else> ${{ currentPrice }} </template>
           </span>
@@ -1045,14 +1058,19 @@ const handleContinueCancel = () => {
 
 // 获取实际支付金额
 const fetchActualAmount = async () => {
-  if (formData.paymentMethod !== 2 && formData.paymentMethod !== 3 && formData.paymentMethod !== 4)
+  if (
+    formData.paymentMethod !== 2 &&
+    formData.paymentMethod !== 3 &&
+    formData.paymentMethod !== 4 &&
+    formData.paymentMethod !== 5
+  )
     return
 
   try {
     await actualAmountStore.fetchActualAmount({
       amount: discountedPrice.value,
       type: 0,
-      currency: formData.paymentMethod === 4 ? 3 : 1
+      currency: formData.paymentMethod === 4 ? 3 : formData.paymentMethod === 5 ? 2 : 1
     })
   } catch (error) {
     console.error('Failed to fetch actual amount:', error)
@@ -1068,8 +1086,8 @@ const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      title: 'Pay',
-      link: encodeURIComponent(`https://test.rosygray.com/#/payout-success`)
+      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-success`)
+      link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result`)
     }
   })
 }
@@ -1079,7 +1097,7 @@ const onTestPay = () => {
 .add-challenge {
   position: relative;
   height: 100%;
-  background: $bg-black-1-2;
+  background: $bg-dark-1-2;
   overflow: hidden;
 
   &::-webkit-scrollbar {
@@ -1098,7 +1116,7 @@ const onTestPay = () => {
 
   // height: calc(100% - var(--van-nav-bar-height) - 25px);
   height: calc(100%);
-  background: $bg-black-1-2;
+  background: $bg-dark-1-2;
   overflow: hidden auto;
 
   // padding-bottom: env(safe-area-inset-bottom);
@@ -1111,7 +1129,7 @@ const onTestPay = () => {
   display: flex;
   flex-direction: column;
   padding: 0 20px 70px;
-  background: $bg-black-1-2;
+  background: $bg-dark-1-2;
 
   .content {
     color: #fff;
@@ -1758,6 +1776,12 @@ const onTestPay = () => {
           height: 24px;
           border-radius: 50%;
           background: #fff;
+        }
+
+        .inr-icon {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
         }
 
         .fpx-icon {

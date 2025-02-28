@@ -262,11 +262,9 @@ export const TEXTS = {
     TERMS_TITLE: 'PROP TRADER नियम और शर्तें (PTC)',
     CONFIRM_BUTTON: 'पुष्टि करें और भुगतान के लिए आगे बढ़ें',
     BUY_ONE_GET_ONE_FREE: 'एक खरीदें एक मुफ्त पाएं',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS फ्री ट्रायल $${price} में उपलब्ध है। यह प्रमोशन केवल उन ग्राहकों के लिए उपलब्ध है जिनके पास पहले से ही एक सक्रिय ${balance2} USD VBS फ्री ट्रायल नहीं है।`,
+    PROMOTION_INFO: `{balance} USD VBS फ्री ट्रायल \${price} में उपलब्ध है। यह प्रमोशन केवल उन ग्राहकों के लिए उपलब्ध है जिनके पास पहले से ही एक सक्रिय {balance2} USD VBS फ्री ट्रायल नहीं है`,
     BUTTON: {
-      CONFIRM: 'पुष्टि करें और भुगतान के लिए आगे बढ़ें',
-      CONFIRM_WITH_PRICE: price => `पुष्टि करें और भुगतान के लिए आगे बढ़ें ($${price})`
+      CONFIRM: 'पुष्टि करें और भुगतान के लिए आगे बढ़ें'
     },
     ESTIMATED_PRICE: {
       LABEL: 'अनुमानित मूल्य'
@@ -696,8 +694,7 @@ export const TEXTS = {
       LABEL: 'अनुमानित मूल्य'
     },
     BUY_ONE_GET_ONE_FREE: 'फ्री ट्रायल',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS फ्री ट्रायल $${price} में उपलब्ध है। यह प्रमोशन केवल उन ग्राहकों के लिए उपलब्ध है जिनके पास पहले से ही एक सक्रिय ${balance2} USD VBS फ्री ट्रायल नहीं है।`
+    PROMOTION_INFO: `{balance} USD VBS फ्री ट्रायल \${price} में उपलब्ध है। यह प्रमोशन केवल उन ग्राहकों के लिए उपलब्ध है जिनके पास पहले से ही एक सक्रिय {balance2} USD VBS फ्री ट्रायल नहीं है`
   },
   ME: {
     WALLET_CARD: {
@@ -1195,7 +1192,7 @@ export const TEXTS = {
     FAILED: 'निकासी अनुरोध विफल',
     ERRORS: {
       AMOUNT_REQUIRED: 'कृपया राशि दर्ज करें',
-      MINIMUM_AMOUNT: minAmount => `न्यूनतम निकासी राशि ${minAmount} USD है`,
+      MINIMUM_AMOUNT: `न्यूनतम निकासी राशि {minAmount} USD है`,
       PLEASE_SELECT_CURRENCY: 'कृपया मुद्रा चुनें'
     }
   },

@@ -22,7 +22,7 @@ export const useGuideStore = defineStore('guide', () => {
     const isPayoutSuccessPage =
       window.location.pathname.includes('payout-success') || // 处理 /payout-success
       window.location.hash.includes('payout-success') || // 处理 #/payout-success
-      router.currentRoute.value.name === ROUTES.PAYOUT_SUCCESS
+      router.currentRoute.value.name === ROUTES.PAYOUT_RESULT
 
     if (isAppPage) {
       const realUrl = _getUrlParamValue('url')
@@ -31,7 +31,7 @@ export const useGuideStore = defineStore('guide', () => {
     }
 
     if (isPayoutSuccessPage) {
-      router.replace({ name: ROUTES.PAYOUT_SUCCESS })
+      router.replace({ name: ROUTES.PAYOUT_RESULT })
       return
     }
 

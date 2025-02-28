@@ -260,11 +260,9 @@ export const TEXTS = {
     TERMS_TITLE: 'ข้อกำหนดและเงื่อนไข PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'ยืนยันและดำเนินการชำระเงิน',
     BUY_ONE_GET_ONE_FREE: 'ซื้อหนึ่งแถมหนึ่ง',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `VBS Free Trial ${balance} USD มีให้บริการในราคา $${price} โปรโมชั่นนี้มีให้เฉพาะลูกค้าที่ยังไม่มี VBS Free Trial ${balance2} USD ที่ใช้งานอยู่`,
+    PROMOTION_INFO: `VBS Free Trial {balance} USD มีให้บริการในราคา \${price} โปรโมชั่นนี้มีให้เฉพาะลูกค้าที่ยังไม่มี VBS Free Trial {balance2} USD ที่ใช้งานอยู่`,
     BUTTON: {
-      CONFIRM: 'ยืนยันและดำเนินการชำระเงิน',
-      CONFIRM_WITH_PRICE: price => `ยืนยันและดำเนินการชำระเงิน ($${price})`
+      CONFIRM: 'ยืนยันและดำเนินการชำระเงิน'
     },
     ESTIMATED_PRICE: {
       LABEL: 'ราคาประมาณการ'
@@ -692,8 +690,7 @@ export const TEXTS = {
       LABEL: 'ราคาประมาณการ'
     },
     BUY_ONE_GET_ONE_FREE: 'ทดลองใช้ฟรี',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `VBS Free Trial ${balance} USD มีให้บริการในราคา $${price} โปรโมชั่นนี้มีให้เฉพาะลูกค้าที่ยังไม่มี VBS Free Trial ${balance2} USD ที่ใช้งานอยู่`
+    PROMOTION_INFO: `VBS Free Trial {balance} USD มีให้บริการในราคา \${price} โปรโมชั่นนี้มีให้เฉพาะลูกค้าที่ยังไม่มี VBS Free Trial {balance2} USD ที่ใช้งานอยู่`
   },
   ME: {
     WALLET_CARD: {
@@ -1188,7 +1185,7 @@ export const TEXTS = {
     FAILED: 'คำขอถอนเงินล้มเหลว',
     ERRORS: {
       AMOUNT_REQUIRED: 'กรุณาใส่จำนวนเงิน',
-      MINIMUM_AMOUNT: minAmount => `จำนวนเงินถอนขั้นต่ำคือ ${minAmount} USD`,
+      MINIMUM_AMOUNT: `จำนวนเงินถอนขั้นต่ำคือ {minAmount} USD`,
       PLEASE_SELECT_CURRENCY: 'กรุณาเลือกสกุลเงิน'
     }
   },

@@ -249,11 +249,9 @@ export const TEXTS = {
     TERMS_TITLE: 'ĐIỀU KHOẢN VÀ ĐIỀU KIỆN PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Xác nhận & Tiến hành thanh toán',
     BUY_ONE_GET_ONE_FREE: 'Mua một tặng một',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `Dùng thử VBS ${balance} USD miễn phí có sẵn với giá $${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản dùng thử VBS ${balance2} USD đang hoạt động`,
+    PROMOTION_INFO: `Dùng thử VBS {balance} USD miễn phí có sẵn với giá \${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản dùng thử VBS {balance2} USD đang hoạt động`,
     BUTTON: {
-      CONFIRM: 'Xác nhận & Tiến hành thanh toán',
-      CONFIRM_WITH_PRICE: price => `Xác nhận & Tiến hành thanh toán ($${price})`
+      CONFIRM: 'Xác nhận & Tiến hành thanh toán'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Giá ước tính'
@@ -684,8 +682,7 @@ export const TEXTS = {
       LABEL: 'Giá ước tính'
     },
     BUY_ONE_GET_ONE_FREE: 'Dùng thử miễn phí',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `VBS Dùng thử miễn phí ${balance} USD có sẵn với giá $${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản VBS Dùng thử miễn phí ${balance2} USD đang hoạt động`
+    PROMOTION_INFO: `Dùng thử VBS {balance} USD miễn phí có sẵn với giá \${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản dùng thử VBS {balance2} USD đang hoạt động`
   },
   ME: {
     WALLET_CARD: {
@@ -1184,7 +1181,7 @@ export const TEXTS = {
     FAILED: 'Yêu cầu rút tiền thất bại',
     ERRORS: {
       AMOUNT_REQUIRED: 'Vui lòng nhập số tiền',
-      MINIMUM_AMOUNT: minAmount => `Số tiền rút tối thiểu là ${minAmount} USD`,
+      MINIMUM_AMOUNT: `Số tiền rút tối thiểu là {minAmount} USD`,
       PLEASE_SELECT_CURRENCY: 'Vui lòng chọn tiền tệ'
     }
   },

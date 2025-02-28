@@ -1,5 +1,6 @@
 export const BACK_ORIGIN_IFRAME_KEYS = {
-  PAY: 'pay'
+  PAY: 'pay',
+  PAY_TITLE: 'Pay'
 }
 
 export const TEXTS = {
@@ -263,11 +264,9 @@ export const TEXTS = {
     TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
     CONFIRM_BUTTON: 'Confirm & Proceed to payment',
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`,
+    PROMOTION_INFO: `The {balance} USD VBS Free Trial is available for \${price}. This promotion is available only to clients who do not already have an active {balance2} USD VBS Free Trial`,
     BUTTON: {
-      CONFIRM: 'Confirm & Proceed to payment',
-      CONFIRM_WITH_PRICE: price => `Confirm & Proceed to payment ($${price})`
+      CONFIRM: 'Confirm & Proceed to payment'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Estimated price'
@@ -699,8 +698,7 @@ export const TEXTS = {
       LABEL: 'Estimated price'
     },
     BUY_ONE_GET_ONE_FREE: 'Free Trial',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `The ${balance} USD VBS Free Trial is available for $${price}. This promotion is available only to clients who do not already have an active ${balance2} USD VBS Free Trial`
+    PROMOTION_INFO: `The {balance} USD VBS Free Trial is available for \${price}. This promotion is available only to clients who do not already have an active {balance2} USD VBS Free Trial`
   },
   ME: {
     WALLET_CARD: {
@@ -1198,7 +1196,7 @@ export const TEXTS = {
     FAILED: 'Withdraw request failed',
     ERRORS: {
       AMOUNT_REQUIRED: 'Please input amount',
-      MINIMUM_AMOUNT: minAmount => `The minimum withdraw amount is ${minAmount} USD`,
+      MINIMUM_AMOUNT: `The minimum withdraw amount is {minAmount} USD`,
       PLEASE_SELECT_CURRENCY: 'Please select currency'
     }
   },

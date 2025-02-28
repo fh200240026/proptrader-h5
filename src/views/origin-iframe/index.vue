@@ -2,7 +2,7 @@
   <!-- 内嵌iframe -->
   <div class="chat-container">
     <sub-page-layout :title="title" :callback="goBack">
-      <div class="content">
+      <div class="content" :style="{ backgroundColor }">
         <iframe v-if="link" style="width: 100%; height: 100%" :src="link" frameborder="0"></iframe>
       </div>
     </sub-page-layout>
@@ -21,12 +21,27 @@ const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 
+// 统一处理支付相关页面的配置
+const getPageConfig = computed(() => {
+  const isPayPage = link.value.includes('pay')
+  return {
+    backgroundColor: isPayPage ? '#03242a' : '#fff',
+    title: isPayPage
+      ? route.query.title || t('BACK_ORIGIN_IFRAME_KEYS.PAY_TITLE')
+      : route.query.title
+  }
+})
+
 const title = computed(() => {
-  return route.query.title
+  return getPageConfig.value.title
 })
 
 const link = computed(() => {
   return route.query.link ? decodeURIComponent(route.query.link) : ''
+})
+
+const backgroundColor = computed(() => {
+  return getPageConfig.value.backgroundColor
 })
 
 const key = computed(() => {

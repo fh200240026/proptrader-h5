@@ -251,11 +251,9 @@ export const TEXTS = {
     TERMS_TITLE: 'PROP交易员条款和条件(PTC)',
     CONFIRM_BUTTON: '确认并继续支付',
     BUY_ONE_GET_ONE_FREE: '买一赠一',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS挑战赛售价$${price}。此优惠仅适用于尚未拥有${balance2} USD VBS挑战赛账户的客户`,
+    PROMOTION_INFO: `{balance} USD VBS挑战赛售价\${price}。此优惠仅适用于尚未拥有{balance2} USD VBS挑战赛账户的客户`,
     BUTTON: {
-      CONFIRM: '确认并继续支付',
-      CONFIRM_WITH_PRICE: price => `确认并继续支付 ($${price})`
+      CONFIRM: '确认并继续支付'
     },
     ESTIMATED_PRICE: {
       LABEL: '预估价格'
@@ -679,8 +677,7 @@ export const TEXTS = {
       LABEL: '预估价格'
     },
     BUY_ONE_GET_ONE_FREE: '免费试用',
-    PROMOTION_INFO: (balance, price, balance2) =>
-      `${balance} USD VBS免费试用售价$${price}。此优惠仅适用于尚未拥有${balance2} USD VBS免费试用账户的客户`
+    PROMOTION_INFO: `{balance} USD VBS免费试用售价\${price}。此优惠仅适用于尚未拥有{balance2} USD VBS免费试用账户的客户`
   },
   ME: {
     WALLET_CARD: {
@@ -1171,7 +1168,7 @@ export const TEXTS = {
     FAILED: '提现请求失败',
     ERRORS: {
       AMOUNT_REQUIRED: '请输入金额',
-      MINIMUM_AMOUNT: minAmount => `最低提现金额为 ${minAmount} USD`,
+      MINIMUM_AMOUNT: `最低提现金额为 {minAmount} USD`,
       PLEASE_SELECT_CURRENCY: '请选择币种'
     }
   },

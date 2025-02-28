@@ -420,14 +420,14 @@ watch(route, () => {
     .flag-icon {
       width: 18px;
       height: 18px;
-      margin-right: 12px;
+      margin-right: 20px;
       border-radius: 50%;
       object-fit: cover;
     }
 
     .check-icon {
       position: absolute;
-      right: 20px;
+      right: 18px;
       color: var(--primary-color);
     }
   }
