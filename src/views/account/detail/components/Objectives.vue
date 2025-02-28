@@ -99,6 +99,15 @@
     >
       {{ nextLevelButtonText }}
     </van-button>
+    <!-- <van-button
+      type="primary"
+      class="next-level-button"
+      :loading="nextLevelLoading"
+      :disabled="nextLevelLoading"
+      @click="handleNextLevel"
+    >
+      {{ nextLevelButtonText }}
+    </van-button> -->
   </div>
 </template>
 
@@ -205,18 +214,25 @@ const nextLevelButtonText = computed(() => {
 const handleNextLevel = async () => {
   try {
     nextLevelLoading.value = true
+    console.log('route.params: ', route.params)
     const login = route.params.id
+    console.log('login: ', login)
     if (!login) {
       throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))
     }
 
-    const response = await nextLevelApi(login)
-    console.log('response: ', response)
-    // 使用新的login刷新页面
-    router.replace({
-      name: route.name,
-      params: { id: response.data }
+    const response = await nextLevelApi({
+      login
     })
+    // 使用新的login刷新页面
+    if (response?.data) {
+      router.replace({
+        name: route.name,
+        params: { id: response.data }
+      })
+    } else {
+      showToast(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
+    }
   } catch (error) {
     console.error('Failed to enter next level:', error)
     showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))

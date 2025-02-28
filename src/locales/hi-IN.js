@@ -486,7 +486,8 @@ export const TEXTS = {
       GET_BALANCE_FAILED: 'बैलेंस जानकारी प्राप्त करने में विफल'
     },
     NEXT_LEVEL: {
-      FAILED: 'अगले स्तर में प्रवेश करने में विफल'
+      FAILED: 'अगले स्तर में प्रवेश करने में विफल',
+      NO_LOGIN_ID: 'अगले चरण के खाते की जानकारी प्राप्त करने में विफल'
     }
   },
   // 添加账户详情相关的文本
@@ -572,6 +573,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'फेज इवैल्यूएशन शुरू करें',
         START_PROP_TRADER_ACCOUNT: 'अपना Prop Trader खाता शुरू करें'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: 'फेज इवैल्यूएशन शुरू करें',
+        PHASE_2: 'फंडेड अकाउंट शुरू करें'
       }
     },
     STATISTICS: {

@@ -569,6 +569,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'เริ่มขั้นตอนการประเมิน',
         START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชี Prop Trader ของคุณ'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: 'เริ่มขั้นตอนการประเมิน',
+        PHASE_2: 'เริ่มบัญชีที่ได้รับเงินทุน'
       }
     },
     STATISTICS: {

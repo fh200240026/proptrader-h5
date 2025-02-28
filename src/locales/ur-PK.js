@@ -466,7 +466,8 @@ export const TEXTS = {
       GET_BALANCE_FAILED: 'بیلنس کی معلومات حاصل کرنے میں ناکام'
     },
     NEXT_LEVEL: {
-      FAILED: 'اگلے مرحلے میں داخل ہونے میں ناکام'
+      FAILED: 'اگلے مرحلے میں داخل ہونے میں ناکام',
+      NO_LOGIN_ID: 'اگلے مرحلے کے اکاؤنٹ کی معلومات حاصل کرنے میں ناکام'
     }
   },
   // 添加账户详情相关的文本
@@ -552,6 +553,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'تشخیصی مرحلہ شروع کریں',
         START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: 'تشخیصی مرحلہ شروع کریں',
+        PHASE_2: 'فنڈڈ اکاؤنٹ شروع کریں'
       }
     },
     STATISTICS: {

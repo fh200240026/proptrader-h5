@@ -487,7 +487,8 @@ export const TEXTS = {
       GET_BALANCE_FAILED: 'Failed to get balance information'
     },
     NEXT_LEVEL: {
-      FAILED: 'Failed to enter next level'
+      FAILED: 'Failed to enter next level',
+      NO_LOGIN_ID: 'Failed to get next phase account information'
     }
   },
   // 添加账户详情相关的文本
@@ -575,6 +576,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'Start Phase Evaluation',
         START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: 'Start Phase Evaluation',
+        PHASE_2: 'Start Funded Account'
       }
     },
     STATISTICS: {

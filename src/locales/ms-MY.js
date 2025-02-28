@@ -486,7 +486,8 @@ export const TEXTS = {
       GET_BALANCE_FAILED: 'Gagal mengambil maklumat baki'
     },
     NEXT_LEVEL: {
-      FAILED: 'Gagal masuk level berikutnya'
+      FAILED: 'Gagal masuk level berikutnya',
+      NO_LOGIN_ID: 'Gagal mendapatkan maklumat akaun fasa seterusnya'
     }
   },
   // 添加账户详情相关的文本
@@ -574,6 +575,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'Mulakan Fasa Penilaian',
         START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: 'Mulakan Fasa Penilaian',
+        PHASE_2: 'Mulakan Akaun Dana'
       }
     },
     STATISTICS: {

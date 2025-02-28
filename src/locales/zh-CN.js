@@ -473,7 +473,8 @@ export const TEXTS = {
       GET_BALANCE_FAILED: '获取余额信息失败'
     },
     NEXT_LEVEL: {
-      FAILED: '进入下一级失败'
+      FAILED: '进入下一级失败',
+      NO_LOGIN_ID: '未获取到下一阶段账号信息'
     }
   },
   // 添加账户详情相关的文本
@@ -557,6 +558,10 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: '开始阶段评估',
         START_PROP_TRADER_ACCOUNT: '开始您的Prop交易员账户'
+      },
+      NEXT_LEVEL: {
+        PHASE_1: '开始阶段评估',
+        PHASE_2: '开始资金账户'
       }
     },
     STATISTICS: {
