@@ -1062,8 +1062,8 @@ const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-result`)
-      link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result?proformaNo=12345`)
+      link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
+      // link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result?proformaNo=12345`)
     }
   })
 }

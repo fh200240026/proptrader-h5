@@ -2,17 +2,23 @@
   <div class="payout-result">
     <PayoutCompleted v-if="status === 'completed'" />
     <PayoutFailed v-else-if="status === 'failed'" />
-    <PayoutProcessing v-else="status === 'processing'" />
+    <PayoutProcessing v-else />
+    <!-- <aaa />
+    <ccc /> -->
+    <!-- isCompleted: {{ status === 'completed' }} isFailed: {{ status === 'failed' }} isProcessing:
+    {{ status === 'processing' }} status: {{ status }} -- 123 -->
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { getPayStatusApi } from '@/server/api/get-pay-status'
 import PayoutProcessing from './payout-processing.vue'
 import PayoutCompleted from './payout-completed.vue'
 import PayoutFailed from './payout-failed.vue'
+import aaa from './aaa.vue'
+import ccc from './ccc.vue'
 import { showToast } from 'vant'
 const route = useRoute()
 const status = ref('processing') // 默认显示处理中状态
@@ -25,12 +31,11 @@ const useMock = ref(false) // 是否使用mock数据，true用于演示，false�
 const checkPayStatus = async () => {
   try {
     const proformaNo = route.query.proformaNo
-    console.log('route.query: ', route.query)
-    console.log('route: ', route)
-    console.log('proformaNo: ', proformaNo)
     if (!proformaNo) {
+      status.value = 'failed'
       console.error('Missing proformaNo parameter')
       showToast('Missing proformaNo parameter')
+      stopPolling() // 停止轮询
       return
     }
 
@@ -51,12 +56,10 @@ const checkPayStatus = async () => {
         break
     }
   } catch (error) {
+    status.value = 'failed'
     console.error('Failed to check payment status:', error)
     stopPolling() // 停止轮询
-    status.value = 'failed'
     showToast(error.message)
-  } finally {
-    stopPolling() // 停止轮询
   }
 }
 

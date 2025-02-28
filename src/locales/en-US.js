@@ -1519,7 +1519,7 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Processing',
       DESCRIPTION:
-        'The payment is being processed, the estimated waiting time is [[highlight]]30s[[/highlight]]',
+        'The payment is being processed, the estimated waiting time is [[highlight]]{{count}}s[[/highlight]]',
       TIP: 'You may also view the payment status at the order page.',
       PROCEED_BTN: 'Proceed Now'
     },

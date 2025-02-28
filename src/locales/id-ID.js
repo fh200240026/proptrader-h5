@@ -1498,7 +1498,7 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Memproses',
       DESCRIPTION:
-        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]30 detik[[/highlight]]',
+        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]{{count}} detik[[/highlight]]',
       TIP: 'Anda juga dapat melihat status pembayaran di halaman pesanan.',
       PROCEED_BTN: 'Lanjutkan'
     },

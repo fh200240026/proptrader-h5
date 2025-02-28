@@ -1464,7 +1464,7 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'پراسیسنگ',
       DESCRIPTION:
-        'ادائیگی پر کارروائی ہو رہی ہے، متوقع انتظار کا وقت [[highlight]]30 سیکنڈ[[/highlight]] ہے',
+        'ادائیگی پر کارروائی ہو رہی ہے، متوقع انتظار کا وقت [[highlight]]{{count}} سیکنڈ[[/highlight]] ہے',
       TIP: 'آپ آرڈر کی تفصیلات آرڈر کے صفحے پر دیکھ سکتے ہیں',
       PROCEED_BTN: 'آگے بڑھیں'
     },

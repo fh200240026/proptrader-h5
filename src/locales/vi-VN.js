@@ -1504,7 +1504,7 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Đang xử lý',
       DESCRIPTION:
-        'Đang xử lý thanh toán, thời gian chờ ước tính là [[highlight]]30 giây[[/highlight]]',
+        'Đang xử lý thanh toán, thời gian chờ ước tính là [[highlight]]{{count}} giây[[/highlight]]',
       TIP: 'Bạn có thể xem chi tiết đơn hàng tại trang đơn hàng',
       PROCEED_BTN: 'Tiếp tục'
     },

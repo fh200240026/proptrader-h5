@@ -4,39 +4,67 @@
       <img src="@/assets/images/payout-result_processing@2x.png" class="status-icon" />
     </div>
     <div class="status-text">
-      {{ $t('PAYOUT_RESULT.PROCESSING.STATUS')
+      {{ t('PAYOUT_RESULT.PROCESSING.STATUS')
       }}<span class="dots"><span>.</span><span>.</span><span>.</span></span>
     </div>
-    <div class="description">
-      <p v-html="formatHighlightText($t('PAYOUT_RESULT.PROCESSING.DESCRIPTION'))"></p>
-    </div>
-    <div class="tip-box">{{ $t('PAYOUT_RESULT.PROCESSING.TIP') }}</div>
+    <!-- <div class="description">
+      <p v-html="formatHighlightText(t('PAYOUT_RESULT.PROCESSING.DESCRIPTION'))"></p>
+    </div> -->
+    <div class="tip-box">{{ t('PAYOUT_RESULT.PROCESSING.TIP') }}</div>
     <van-button class="proceed-btn" type="primary" block @click="handleProceed">
-      {{ $t('PAYOUT_RESULT.PROCESSING.PROCEED_BTN') }}
+      {{ t('PAYOUT_RESULT.PROCESSING.PROCEED_BTN') }}
     </van-button>
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ROUTES } from '@/constants/routes'
 import { IFRAME_ACTION_TYPE } from '@/constants/enums'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+const countDown = ref(30)
+const timer = ref(null)
 
 const handleProceed = () => {
   window.parent.postMessage(
     {
       type: IFRAME_ACTION_TYPE.NAVIGATE_TO_ROUTE,
-      route: ROUTES.ACCOUNT
+      route: ROUTES.MY_BILLING
     },
     '*'
   )
 }
 
-const formatHighlightText = text => {
-  return text.replace(
-    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
-    '<span class="highlight">$1</span>'
-  )
+// const formatHighlightText = text => {
+//   const interpolatedText = text.replace(/\{\{count\}\}/g, countDown.value)
+//   return interpolatedText.replace(
+//     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+//     '<span class="highlight">$1</span>'
+//   )
+// }
+
+const startCountDown = () => {
+  timer.value = setInterval(() => {
+    if (countDown.value > 0) {
+      countDown.value--
+    } else {
+      clearInterval(timer.value)
+    }
+  }, 1000)
 }
+
+onMounted(() => {
+  startCountDown()
+})
+
+onBeforeUnmount(() => {
+  if (timer.value) {
+    clearInterval(timer.value)
+  }
+})
 </script>
 
 <style lang="scss" scoped>

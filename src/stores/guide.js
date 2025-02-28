@@ -23,18 +23,26 @@ export const useGuideStore = defineStore('guide', () => {
       window.location.pathname.includes('payout-result') || // 处理 /payout-result
       window.location.hash.includes('payout-result') || // 处理 #/payout-result
       router.currentRoute.value.name === ROUTES.PAYOUT_RESULT
+    const isOriginIframePage =
+      window.location.pathname.includes('origin-iframe') || // 处理 /origin-iframe
+      window.location.hash.includes('origin-iframe') || // 处理 #/origin-iframe
+      router.currentRoute.value.name === ROUTES.ORIGIN_IFRAME
 
     if (isAppPage) {
       const realUrl = _getUrlParamValue('url')
       router.replace({ name: ROUTES.APP_LINK, query: { url: realUrl } })
       return
     }
-
     if (isPayoutResultPage) {
+      // 如果当前已经在 PAYOUT_RESULT 路由，则不需要再次跳转
+      if (router.currentRoute.value.name === ROUTES.PAYOUT_RESULT) {
+        return
+      }
+      const proformaNo = _getUrlParamValue('proformaNo')
+      router.replace({ name: ROUTES.PAYOUT_RESULT, query: { proformaNo } })
       return
     }
 
-    // 判断是否第一次进入系统，如果是则进入引导页
     if (isFirstEnter && href.indexOf('/guide') === -1) {
       // 如果是广告页面，则继续保持在广告页面
       if (isAdPage) {
