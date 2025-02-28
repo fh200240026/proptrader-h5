@@ -4,7 +4,8 @@ export const ID_CONFIG = {
   hiya: '966785864966707',
   cyberads_app: '594501863497731',
   firemobo: '1857640194977883',
-  Ahajoy: '1291212495501719'
+  Ahajoy: '1291212495501719',
+  iplayable: '961133495732294'
 }
 
 // 获取是否APP的id
