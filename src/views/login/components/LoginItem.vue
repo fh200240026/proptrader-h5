@@ -46,6 +46,7 @@ import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import { PROP_USER_ACOUNT } from '@constants/enums'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 
 const { t } = useI18n()
 

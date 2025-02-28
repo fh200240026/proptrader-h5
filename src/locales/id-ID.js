@@ -1498,20 +1498,20 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Memproses',
       DESCRIPTION:
-        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]{{count}} detik[[/highlight]]',
+        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]{count} detik[[/highlight]]',
       TIP: 'Anda juga dapat melihat status pembayaran di halaman pesanan.',
       PROCEED_BTN: 'Lanjutkan'
     },
     COMPLETED: {
       STATUS: 'Pembayaran Selesai',
       DESCRIPTION:
-        'Selamat! Pembayaran berhasil. Anda akan dialihkan secara otomatis dalam [[highlight]]{{count}} detik[[/highlight]]',
+        'Selamat! Pembayaran berhasil. Anda akan dialihkan secara otomatis dalam [[highlight]]{count} detik[[/highlight]]',
       PROCEED_BTN: 'Lanjutkan'
     },
     FAILED: {
       STATUS: 'Pembayaran Gagal',
       DESCRIPTION:
-        'Maaf, pembayaran Anda gagal. Anda akan dialihkan secara otomatis dalam [[highlight]]{{count}} detik[[/highlight]]',
+        'Maaf, pembayaran Anda gagal. Anda akan dialihkan secara otomatis dalam [[highlight]]{count} detik[[/highlight]]',
       PROCEED_BTN: 'Lanjutkan'
     }
   }

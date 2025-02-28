@@ -1504,20 +1504,20 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Đang xử lý',
       DESCRIPTION:
-        'Đang xử lý thanh toán, thời gian chờ ước tính là [[highlight]]{{count}} giây[[/highlight]]',
+        'Đang xử lý thanh toán, thời gian chờ ước tính là [[highlight]]{count} giây[[/highlight]]',
       TIP: 'Bạn có thể xem chi tiết đơn hàng tại trang đơn hàng',
       PROCEED_BTN: 'Tiếp tục'
     },
     COMPLETED: {
       STATUS: 'Thanh toán thành công',
       DESCRIPTION:
-        'Chúc mừng! Thanh toán thành công. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{{count}} giây[[/highlight]]',
+        'Chúc mừng! Thanh toán thành công. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{count} giây[[/highlight]]',
       PROCEED_BTN: 'Tiếp tục'
     },
     FAILED: {
       STATUS: 'Thanh toán thất bại',
       DESCRIPTION:
-        'Xin lỗi, thanh toán của bạn đã thất bại. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{{count}} giây[[/highlight]]',
+        'Xin lỗi, thanh toán của bạn đã thất bại. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{count} giây[[/highlight]]',
       PROCEED_BTN: 'Tiếp tục'
     }
   }

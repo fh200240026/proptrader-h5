@@ -1464,20 +1464,20 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'پراسیسنگ',
       DESCRIPTION:
-        'ادائیگی پر کارروائی ہو رہی ہے، متوقع انتظار کا وقت [[highlight]]{{count}} سیکنڈ[[/highlight]] ہے',
+        'ادائیگی پر کارروائی ہو رہی ہے، متوقع انتظار کا وقت [[highlight]]{count} سیکنڈ[[/highlight]] ہے',
       TIP: 'آپ آرڈر کی تفصیلات آرڈر کے صفحے پر دیکھ سکتے ہیں',
       PROCEED_BTN: 'آگے بڑھیں'
     },
     COMPLETED: {
       STATUS: 'ادائیگی مکمل',
       DESCRIPTION:
-        'مبارک ہو! ادائیگی کامیاب رہی۔ آپ [[highlight]]{{count}} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
+        'مبارک ہو! ادائیگی کامیاب رہی۔ آپ [[highlight]]{count} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
       PROCEED_BTN: 'آگے بڑھیں'
     },
     FAILED: {
       STATUS: 'ادائیگی ناکام',
       DESCRIPTION:
-        'معذرت، آپ کی ادائیگی ناکام ہو گئی۔ آپ [[highlight]]{{count}} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
+        'معذرت، آپ کی ادائیگی ناکام ہو گئی۔ آپ [[highlight]]{count} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
       PROCEED_BTN: 'آگے بڑھیں'
     }
   }

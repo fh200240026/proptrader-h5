@@ -3,10 +3,6 @@
     <PayoutCompleted v-if="status === 'completed'" />
     <PayoutFailed v-else-if="status === 'failed'" />
     <PayoutProcessing v-else />
-    <!-- <aaa />
-    <ccc /> -->
-    <!-- isCompleted: {{ status === 'completed' }} isFailed: {{ status === 'failed' }} isProcessing:
-    {{ status === 'processing' }} status: {{ status }} -- 123 -->
   </div>
 </template>
 
@@ -17,8 +13,6 @@ import { getPayStatusApi } from '@/server/api/get-pay-status'
 import PayoutProcessing from './payout-processing.vue'
 import PayoutCompleted from './payout-completed.vue'
 import PayoutFailed from './payout-failed.vue'
-import aaa from './aaa.vue'
-import ccc from './ccc.vue'
 import { showToast } from 'vant'
 const route = useRoute()
 const status = ref('processing') // 默认显示处理中状态

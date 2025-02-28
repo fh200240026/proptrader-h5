@@ -1489,18 +1489,18 @@ export const TEXTS = {
   PAYOUT_RESULT: {
     PROCESSING: {
       STATUS: '处理中',
-      DESCRIPTION: '付款正在处理中，预计等待时间为[[highlight]]{{count}}秒[[/highlight]]',
+      DESCRIPTION: '付款正在处理中，预计等待时间为[[highlight]]{count}秒[[/highlight]]',
       TIP: '您也可以在订单页面查看付款状态。',
       PROCEED_BTN: '立即前往'
     },
     COMPLETED: {
       STATUS: '付款完成',
-      DESCRIPTION: '恭喜！付款成功。您将在[[highlight]]{{count}}秒[[/highlight]]后自动跳转',
+      DESCRIPTION: '恭喜！付款成功。您将在[[highlight]]{count}秒[[/highlight]]后自动跳转',
       PROCEED_BTN: '立即前往'
     },
     FAILED: {
       STATUS: '付款失败',
-      DESCRIPTION: '很抱歉，您的付款失败。您将在[[highlight]]{{count}}秒[[/highlight]]后自动跳转',
+      DESCRIPTION: '很抱歉，您的付款失败。您将在[[highlight]]{count}秒[[/highlight]]后自动跳转',
       PROCEED_BTN: '立即前往'
     }
   }

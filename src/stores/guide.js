@@ -33,13 +33,14 @@ export const useGuideStore = defineStore('guide', () => {
       router.replace({ name: ROUTES.APP_LINK, query: { url: realUrl } })
       return
     }
-    if (isPayoutResultPage) {
-      // 如果当前已经在 PAYOUT_RESULT 路由，则不需要再次跳转
-      if (router.currentRoute.value.name === ROUTES.PAYOUT_RESULT) {
-        return
-      }
-      const proformaNo = _getUrlParamValue('proformaNo')
-      router.replace({ name: ROUTES.PAYOUT_RESULT, query: { proformaNo } })
+    if (isOriginIframePage || isPayoutResultPage) {
+      // // 如果当前已经在 PAYOUT_RESULT 路由，则不需要再次跳转
+      // if (router.currentRoute.value.name === ROUTES.PAYOUT_RESULT) {
+      //   return
+      // }
+      // const proformaNo = _getUrlParamValue('proformaNo')
+      // router.replace({ name: ROUTES.PAYOUT_RESULT, query: { proformaNo } })
+      // return
       return
     }
 

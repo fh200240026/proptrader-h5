@@ -1519,18 +1519,18 @@ export const TEXTS = {
     PROCESSING: {
       STATUS: 'Processing',
       DESCRIPTION:
-        'The payment is being processed, the estimated waiting time is [[highlight]]{{count}}s[[/highlight]]',
+        'The payment is being processed, the estimated waiting time is [[highlight]]{count}s[[/highlight]]',
       TIP: 'You may also view the payment status at the order page.',
       PROCEED_BTN: 'Proceed Now'
     },
     COMPLETED: {
       STATUS: 'Payment Completed',
-      DESCRIPTION: `Congratulations! Payment is successful. You will automatically be redirected in [[highlight]]{{count}}s[[/highlight]]`,
+      DESCRIPTION: `Congratulations! Payment is successful. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
       PROCEED_BTN: 'Proceed Now'
     },
     FAILED: {
       STATUS: 'Payment Failed',
-      DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{{count}}s[[/highlight]]`,
+      DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
       PROCEED_BTN: 'Proceed Now'
     }
   }

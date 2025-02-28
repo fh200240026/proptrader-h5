@@ -339,7 +339,7 @@
       </van-button>
     </div>
 
-    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button> -->
+    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 888 </van-button> -->
 
     <info-dialog
       v-model="dialogVisible"
@@ -1062,8 +1062,8 @@ const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
-      // link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result?proformaNo=12345`)
+      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
+      link: encodeURIComponent(`http://192.168.1.125:5173/#/payout-result?proformaNo=12345`)
     }
   })
 }

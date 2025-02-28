@@ -4,11 +4,9 @@
       <img src="@/assets/images/payout-result_completed@2x.png" class="status-icon" />
     </div>
     <div class="status-text">{{ t('PAYOUT_RESULT.COMPLETED.STATUS') }}</div>
-    <!-- <div class="description">
-      <p
-        v-html="formatHighlightText(t('PAYOUT_RESULT.COMPLETED.DESCRIPTION', { count: countDown }))"
-      ></p>
-    </div> -->
+    <div class="description">
+      <p v-html="formattedDescriptionText"></p>
+    </div>
     <van-button class="proceed-btn" type="primary" block @click="handleProceed">
       {{ t('PAYOUT_RESULT.COMPLETED.PROCEED_BTN') }}
     </van-button>
@@ -16,7 +14,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { ROUTES } from '@/constants/routes'
 import { IFRAME_ACTION_TYPE } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
@@ -36,15 +34,15 @@ const handleProceed = () => {
   )
 }
 
-// const formatHighlightText = text => {
-//   // 先处理插值
-//   const interpolatedText = text.replace(/\{\{count\}\}/g, countDown.value)
-//   // 再处理高亮标签
-//   return interpolatedText.replace(
-//     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
-//     '<span class="highlight">$1</span>'
-//   )
-// }
+const formattedDescriptionText = computed(() => {
+  // 先处理插值
+  const interpolatedText = t('PAYOUT_RESULT.COMPLETED.DESCRIPTION', { count: countDown.value })
+  // 再处理高亮标签
+  return interpolatedText.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+    '<span class="highlight">$1</span>'
+  )
+})
 
 const startCountDown = () => {
   timer.value = setInterval(() => {
