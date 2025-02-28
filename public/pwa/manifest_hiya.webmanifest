@@ -1,7 +1,7 @@
 {
   "name": "Prop Trader",
   "short_name": "Prop Trader",
-  "start_url": "/?proChannelCode=hiya_pwa",
+  "start_url": "/?proChannelCode=hiya",
   "display": "standalone",
   "background_color": "#ffffff",
   "lang": "en",

@@ -1,7 +1,7 @@
 {
   "name": "Prop Trader",
   "short_name": "Prop Trader",
-  "start_url": "/?proChannelCode=cyberads_pwa",
+  "start_url": "/?proChannelCode=cyberads_app",
   "display": "standalone",
   "background_color": "#ffffff",
   "lang": "en",
