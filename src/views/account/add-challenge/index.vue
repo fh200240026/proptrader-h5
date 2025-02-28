@@ -339,7 +339,7 @@
       </van-button>
     </div>
 
-    <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button>
+    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button> -->
 
     <info-dialog
       v-model="dialogVisible"
