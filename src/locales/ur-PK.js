@@ -256,7 +256,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'شرائط و ضوابط',
     BUY_ONE_GET_ONE_TITLE: 'ایک خریدیں 1 مفت پائیں',
     BUY_ONE_GET_ONE_INFO:
-      'جن صارفین نے $${amount} چیلنج کامیابی سے خریدا ہے وہ $${giftAmount} prop trader چیلنج مفت حاصل کرنے کے مستحق ہوں گے۔'
+      'جن صارفین نے ${amount} چیلنج کامیابی سے خریدا ہے وہ ${giftAmount} prop trader چیلنج مفت حاصل کرنے کے مستحق ہوں گے۔'
   },
   PAY_ORDER: {
     TITLE: 'آرڈر کی ادائیگی کریں',
@@ -1459,6 +1459,27 @@ export const TEXTS = {
     ACCOUNT: 'اکاؤنٹ',
     CHAT: 'چیٹ',
     PROMOTIONS: 'پروموشنز'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'پراسیسنگ',
+      DESCRIPTION:
+        'ادائیگی پر کارروائی ہو رہی ہے، متوقع انتظار کا وقت [[highlight]]30 سیکنڈ[[/highlight]] ہے',
+      TIP: 'آپ آرڈر کی تفصیلات آرڈر کے صفحے پر دیکھ سکتے ہیں',
+      PROCEED_BTN: 'آگے بڑھیں'
+    },
+    COMPLETED: {
+      STATUS: 'ادائیگی مکمل',
+      DESCRIPTION:
+        'مبارک ہو! ادائیگی کامیاب رہی۔ آپ [[highlight]]{{count}} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
+      PROCEED_BTN: 'آگے بڑھیں'
+    },
+    FAILED: {
+      STATUS: 'ادائیگی ناکام',
+      DESCRIPTION:
+        'معذرت، آپ کی ادائیگی ناکام ہو گئی۔ آپ [[highlight]]{{count}} سیکنڈ[[/highlight]] میں خود بخود ری ڈائریکٹ ہو جائیں گے',
+      PROCEED_BTN: 'آگے بڑھیں'
+    }
   }
 }
 

@@ -16,6 +16,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
+import { IFRAME_ACTION_TYPE } from '@/constants/enums'
 
 const route = useRoute()
 const router = useRouter()
@@ -50,8 +51,10 @@ const key = computed(() => {
 
 // 处理来自iframe的消息
 const handleMessage = event => {
-  if (event.data?.type === 'navigation') {
+  if (event.data?.type === IFRAME_ACTION_TYPE.NAVIGATE_TO_ROUTE) {
     router.push({ name: event.data.route })
+  } else if (event.data?.type === IFRAME_ACTION_TYPE.NAVIGATE_BACK) {
+    router.back()
   }
 }
 

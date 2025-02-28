@@ -18,10 +18,10 @@ export const useGuideStore = defineStore('guide', () => {
     // 是否前往app页面，app页面不判断
     const isAppPage = window.location.pathname.startsWith('/h5app')
 
-    // 判断是否是支付成功页面(同时处理 /payout-success 和 #/payout-success 两种情况)
-    const isPayoutSuccessPage =
-      window.location.pathname.includes('payout-success') || // 处理 /payout-success
-      window.location.hash.includes('payout-success') || // 处理 #/payout-success
+    // 判断是否是支付成功页面(同时处理 /payout-result 和 #/payout-result 两种情况)
+    const isPayoutResultPage =
+      window.location.pathname.includes('payout-result') || // 处理 /payout-result
+      window.location.hash.includes('payout-result') || // 处理 #/payout-result
       router.currentRoute.value.name === ROUTES.PAYOUT_RESULT
 
     if (isAppPage) {
@@ -30,8 +30,7 @@ export const useGuideStore = defineStore('guide', () => {
       return
     }
 
-    if (isPayoutSuccessPage) {
-      router.replace({ name: ROUTES.PAYOUT_RESULT })
+    if (isPayoutResultPage) {
       return
     }
 

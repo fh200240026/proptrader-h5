@@ -274,7 +274,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'ข้อกำหนดและเงื่อนไข',
     BUY_ONE_GET_ONE_TITLE: 'ซื้อ 1 แถม 1 ฟรี',
     BUY_ONE_GET_ONE_INFO:
-      'ผู้ใช้ที่ซื้อความท้าทาย $${amount} สำเร็จจะได้รับสิทธิ์ในความท้าทาย prop trader $${giftAmount} ฟรี'
+      'ผู้ใช้ที่ซื้อความท้าทาย ${amount} สำเร็จจะได้รับสิทธิ์ในความท้าทาย prop trader ${giftAmount} ฟรี'
   },
   PAY_ORDER: {
     TITLE: 'ชำระเงินสำหรับคำสั่งซื้อ',
@@ -1499,10 +1499,30 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
-    HOME: 'หน้าหลัก',
-    ACCOUNT: 'บัญชี',
+    HOME: 'หน้าแรก',
     CHAT: 'แชท',
     PROMOTIONS: 'โปรโมชั่น'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'กำลังดำเนินการ',
+      DESCRIPTION:
+        'กำลังประมวลผลการชำระเงิน เวลารอโดยประมาณคือ [[highlight]]30 วินาที[[/highlight]]',
+      TIP: 'คุณสามารถดูรายละเอียดคำสั่งซื้อได้ที่หน้าคำสั่งซื้อ',
+      PROCEED_BTN: 'ดำเนินการต่อ'
+    },
+    COMPLETED: {
+      STATUS: 'ชำระเงินสำเร็จ',
+      DESCRIPTION:
+        'ยินดีด้วย! การชำระเงินสำเร็จ คุณจะถูกนำไปยังหน้าถัดไปโดยอัตโนมัติใน [[highlight]]{{count}} วินาที[[/highlight]]',
+      PROCEED_BTN: 'ดำเนินการต่อ'
+    },
+    FAILED: {
+      STATUS: 'ชำระเงินไม่สำเร็จ',
+      DESCRIPTION:
+        'ขออภัย การชำระเงินของคุณไม่สำเร็จ คุณจะถูกนำไปยังหน้าถัดไปโดยอัตโนมัติใน [[highlight]]{{count}} วินาที[[/highlight]]',
+      PROCEED_BTN: 'ดำเนินการต่อ'
+    }
   }
 }
 

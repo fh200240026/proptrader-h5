@@ -263,7 +263,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Điều khoản và điều kiện',
     BUY_ONE_GET_ONE_TITLE: 'Mua 1 tặng 1',
     BUY_ONE_GET_ONE_INFO:
-      'Người dùng đã mua thành công thử thách $${amount} sẽ được nhận miễn phí thử thách prop trader $${giftAmount}.'
+      'Người dùng đã mua thành công thử thách ${amount} sẽ được nhận miễn phí thử thách prop trader ${giftAmount}.'
   },
   PAY_ORDER: {
     TITLE: 'Thanh toán đơn hàng',
@@ -1499,6 +1499,27 @@ export const TEXTS = {
     ACCOUNT: 'Tài khoản',
     CHAT: 'Trò chuyện',
     PROMOTIONS: 'Khuyến mãi'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'Đang xử lý',
+      DESCRIPTION:
+        'Đang xử lý thanh toán, thời gian chờ ước tính là [[highlight]]30 giây[[/highlight]]',
+      TIP: 'Bạn có thể xem chi tiết đơn hàng tại trang đơn hàng',
+      PROCEED_BTN: 'Tiếp tục'
+    },
+    COMPLETED: {
+      STATUS: 'Thanh toán thành công',
+      DESCRIPTION:
+        'Chúc mừng! Thanh toán thành công. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{{count}} giây[[/highlight]]',
+      PROCEED_BTN: 'Tiếp tục'
+    },
+    FAILED: {
+      STATUS: 'Thanh toán thất bại',
+      DESCRIPTION:
+        'Xin lỗi, thanh toán của bạn đã thất bại. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{{count}} giây[[/highlight]]',
+      PROCEED_BTN: 'Tiếp tục'
+    }
   }
 }
 

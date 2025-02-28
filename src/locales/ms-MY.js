@@ -276,7 +276,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Terma dan Syarat',
     BUY_ONE_GET_ONE_TITLE: 'Beli 1 Dapat 1 Percuma',
     BUY_ONE_GET_ONE_INFO:
-      'Pengguna yang berjaya membeli cabaran $${amount} akan berhak mendapat cabaran prop trader $${giftAmount} percuma.'
+      'Pengguna yang berjaya membeli cabaran ${amount} akan berhak mendapat cabaran prop trader ${giftAmount} percuma.'
   },
   PAY_ORDER: {
     TITLE: 'Bayar untuk pesanan',
@@ -1512,6 +1512,27 @@ export const TEXTS = {
     ACCOUNT: 'Akaun',
     CHAT: 'Sembang',
     PROMOTIONS: 'Promosi'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'Sedang Diproses',
+      DESCRIPTION:
+        'Pembayaran sedang diproses, anggaran masa menunggu adalah [[highlight]]30 saat[[/highlight]]',
+      TIP: 'Anda juga boleh melihat status pembayaran di halaman pesanan.',
+      PROCEED_BTN: 'Teruskan'
+    },
+    COMPLETED: {
+      STATUS: 'Pembayaran Selesai',
+      DESCRIPTION:
+        'Tahniah! Pembayaran berjaya. Anda akan dialihkan secara automatik dalam [[highlight]]{{count}} saat[[/highlight]]',
+      PROCEED_BTN: 'Teruskan'
+    },
+    FAILED: {
+      STATUS: 'Pembayaran Gagal',
+      DESCRIPTION:
+        'Maaf, pembayaran anda gagal. Anda akan dialihkan secara automatik dalam [[highlight]]{{count}} saat[[/highlight]]',
+      PROCEED_BTN: 'Teruskan'
+    }
   }
 }
 

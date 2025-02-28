@@ -3,31 +3,38 @@
     <div class="icon-wrapper">
       <img src="@/assets/images/payout-result_processing@2x.png" class="status-icon" />
     </div>
-    <div class="status-text">Processing...</div>
-    <div class="description">
-      <p>The payment is being processed, the</p>
-      <p>estimated waiting time is <span class="highlight">30s</span></p>
+    <div class="status-text">
+      {{ $t('PAYOUT_RESULT.PROCESSING.STATUS')
+      }}<span class="dots"><span>.</span><span>.</span><span>.</span></span>
     </div>
-    <div class="tip-box">You may also view the payment status at the order page.</div>
+    <div class="description">
+      <p v-html="formatHighlightText($t('PAYOUT_RESULT.PROCESSING.DESCRIPTION'))"></p>
+    </div>
+    <div class="tip-box">{{ $t('PAYOUT_RESULT.PROCESSING.TIP') }}</div>
     <van-button class="proceed-btn" type="primary" block @click="handleProceed">
-      Proceed Now
+      {{ $t('PAYOUT_RESULT.PROCESSING.PROCEED_BTN') }}
     </van-button>
   </div>
 </template>
 
 <script setup>
 import { ROUTES } from '@/constants/routes'
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
+import { IFRAME_ACTION_TYPE } from '@/constants/enums'
 
 const handleProceed = () => {
   window.parent.postMessage(
     {
-      type: 'navigation',
+      type: IFRAME_ACTION_TYPE.NAVIGATE_TO_ROUTE,
       route: ROUTES.ACCOUNT
     },
     '*'
+  )
+}
+
+const formatHighlightText = text => {
+  return text.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+    '<span class="highlight">$1</span>'
   )
 }
 </script>
@@ -60,9 +67,48 @@ const handleProceed = () => {
     margin-bottom: 16px;
     line-height: normal;
     letter-spacing: 0;
+
+    .dots {
+      margin-left: 2px;
+      display: inline-block;
+
+      span {
+        opacity: 0;
+        animation: showDot 2s infinite;
+
+        &:nth-child(1) {
+          animation-delay: 0s;
+        }
+
+        &:nth-child(2) {
+          animation-delay: 0.5s;
+        }
+
+        &:nth-child(3) {
+          animation-delay: 1s;
+        }
+      }
+    }
+  }
+
+  @keyframes showDot {
+    0%,
+    20% {
+      opacity: 0;
+    }
+
+    40%,
+    80% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
   }
 
   .description {
+    width: 272px;
     text-align: center;
     margin-bottom: 18px;
 
@@ -75,13 +121,13 @@ const handleProceed = () => {
       line-height: 20px;
       text-align: center;
       letter-spacing: 0;
-    }
 
-    .highlight {
-      color: $primary-color;
-      font-family: $font-family-sf-bold;
-      font-size: 14px;
-      font-weight: 700;
+      :deep(.highlight) {
+        color: #ff8535;
+        font-family: $font-family-sf-bold;
+        font-size: 14px;
+        font-weight: 700;
+      }
     }
   }
 

@@ -558,3 +558,15 @@ export const getAllIbProgrameCommissionCards = () => {
     [IB_PROGRAME_COMMISSION_CARD_TYPE.PLATINUM]: { ...cardsData.PLATINUM }
   }
 }
+
+/**
+ * iframe 消息动作类型枚举
+ * @enum {string}
+ * @description iframe 与父页面通信的消息类型
+ */
+export const IFRAME_ACTION_TYPE = {
+  /** 导航到指定路由 */
+  NAVIGATE_TO_ROUTE: 'IFRAME_ACTION_NAVIGATE_TO_ROUTE',
+  /** 返回上一页 */
+  NAVIGATE_BACK: 'IFRAME_ACTION_NAVIGATE_BACK'
+}

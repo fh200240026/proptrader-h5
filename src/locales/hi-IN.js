@@ -276,7 +276,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'नियम और शर्तें',
     BUY_ONE_GET_ONE_TITLE: '1 खरीदें 1 मुफ्त पाएं',
     BUY_ONE_GET_ONE_INFO:
-      'जिन उपयोगकर्ताओं ने सफलतापूर्वक $${amount} चैलेंज खरीदा है, वे $${giftAmount} prop trader चैलेंज मुफ्त पाने के हकदार होंगे।'
+      'जिन उपयोगकर्ताओं ने सफलतापूर्वक ${amount} चैलेंज खरीदा है, वे ${giftAmount} prop trader चैलेंज मुफ्त पाने के हकदार होंगे।'
   },
   PAY_ORDER: {
     TITLE: 'ऑर्डर के लिए भुगतान करें',
@@ -1508,7 +1508,28 @@ export const TEXTS = {
     HOME: 'होम',
     ACCOUNT: 'खाता',
     CHAT: 'चैट',
-    PROMOTIONS: 'प्रमोशन'
+    PROMOTIONS: 'प्रोमोशन'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'प्रोसेसिंग',
+      DESCRIPTION:
+        'भुगतान प्रोसेस किया जा रहा है, अनुमानित प्रतीक्षा समय है [[highlight]]30 सेकंड[[/highlight]]',
+      TIP: 'आप ऑर्डर पेज पर भी भुगतान की स्थिति देख सकते हैं।',
+      PROCEED_BTN: 'आगे बढ़ें'
+    },
+    COMPLETED: {
+      STATUS: 'भुगतान पूर्ण',
+      DESCRIPTION:
+        'बधाई हो! भुगतान सफल रहा। आप [[highlight]]{{count}} सेकंड[[/highlight]] में स्वचालित रूप से रीडायरेक्ट किए जाएंगे',
+      PROCEED_BTN: 'आगे बढ़ें'
+    },
+    FAILED: {
+      STATUS: 'भुगतान विफल',
+      DESCRIPTION:
+        'क्षमा करें, आपका भुगतान विफल रहा। आप [[highlight]]{{count}} सेकंड[[/highlight]] में स्वचालित रूप से रीडायरेक्ट किए जाएंगे',
+      PROCEED_BTN: 'आगे बढ़ें'
+    }
   }
 }
 

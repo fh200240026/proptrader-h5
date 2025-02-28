@@ -411,7 +411,10 @@ export const nestedRoutes = [
       {
         path: 'payout-result',
         name: ROUTES.PAYOUT_RESULT,
-        component: PayoutResult
+        component: PayoutResult,
+        meta: {
+          themeColor: '#03242b'
+        }
       }
     ]
   }

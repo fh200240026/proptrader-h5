@@ -258,7 +258,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Syarat dan Ketentuan',
     BUY_ONE_GET_ONE_TITLE: 'Beli 1 Gratis 1',
     BUY_ONE_GET_ONE_INFO:
-      'Pengguna yang berhasil membeli tantangan $${amount} akan berhak mendapatkan tantangan prop trader $${giftAmount} gratis.'
+      'Pengguna yang berhasil membeli tantangan ${amount} akan berhak mendapatkan tantangan prop trader ${giftAmount} gratis.'
   },
   PAY_ORDER: {
     TITLE: 'Bayar pesanan',
@@ -1486,6 +1486,33 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'Selamat!',
       BUTTON: 'Mulai sekarang'
+    }
+  },
+  TABBAR: {
+    HOME: 'Beranda',
+    ACCOUNT: 'Akun',
+    CHAT: 'Obrolan',
+    PROMOTIONS: 'Promosi'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'Memproses',
+      DESCRIPTION:
+        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]30 detik[[/highlight]]',
+      TIP: 'Anda juga dapat melihat status pembayaran di halaman pesanan.',
+      PROCEED_BTN: 'Lanjutkan'
+    },
+    COMPLETED: {
+      STATUS: 'Pembayaran Selesai',
+      DESCRIPTION:
+        'Selamat! Pembayaran berhasil. Anda akan dialihkan secara otomatis dalam [[highlight]]{{count}} detik[[/highlight]]',
+      PROCEED_BTN: 'Lanjutkan'
+    },
+    FAILED: {
+      STATUS: 'Pembayaran Gagal',
+      DESCRIPTION:
+        'Maaf, pembayaran Anda gagal. Anda akan dialihkan secara otomatis dalam [[highlight]]{{count}} detik[[/highlight]]',
+      PROCEED_BTN: 'Lanjutkan'
     }
   }
 }

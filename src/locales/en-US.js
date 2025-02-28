@@ -278,7 +278,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Terms and Conditions',
     BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a $${amount} challenge will be entitled to a free $${giftAmount} prop trader challenge.'
+      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'
   },
   PAY_ORDER: {
     TITLE: 'Pay for the order',
@@ -1514,6 +1514,25 @@ export const TEXTS = {
     ACCOUNT: 'Account',
     CHAT: 'Chat',
     PROMOTIONS: 'Promotions'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'Processing',
+      DESCRIPTION:
+        'The payment is being processed, the estimated waiting time is [[highlight]]30s[[/highlight]]',
+      TIP: 'You may also view the payment status at the order page.',
+      PROCEED_BTN: 'Proceed Now'
+    },
+    COMPLETED: {
+      STATUS: 'Payment Completed',
+      DESCRIPTION: `Congratulations! Payment is successful. You will automatically be redirected in [[highlight]]{{count}}s[[/highlight]]`,
+      PROCEED_BTN: 'Proceed Now'
+    },
+    FAILED: {
+      STATUS: 'Payment Failed',
+      DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{{count}}s[[/highlight]]`,
+      PROCEED_BTN: 'Proceed Now'
+    }
   }
 }
 

@@ -315,50 +315,16 @@
       <div v-loading="actualAmountLoading" class="estimated-price">
         <div class="price">
           <span class="current-price">
-            <template v-if="formData.paymentMethod === 1">
-              {{ estimatedPrice }}
-              <span class="currency-text">U</span>
-            </template>
-            <template
-              v-else-if="
-                (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
-              "
-            >
-              {{ actualAmount }}
-              <span class="currency-text">PKR</span>
-            </template>
-            <template v-else-if="formData.paymentMethod === 4 && actualAmount">
-              {{ actualAmount }}
-              <span class="currency-text">MYR </span>
-            </template>
-            <template v-else-if="formData.paymentMethod === 5 && actualAmount">
-              {{ actualAmount }}
-              <span class="currency-text">INR</span>
-            </template>
-            <template v-else> ${{ estimatedPrice }} </template>
+            {{ displayPrice }}
+            <span v-if="formData.paymentMethod !== 0" class="currency-text">{{
+              currentCurrency
+            }}</span>
           </span>
           <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
-            <template v-if="formData.paymentMethod === 1">
-              {{ currentPrice }}
-              <span class="currency-text">U</span>
-            </template>
-            <template
-              v-else-if="
-                (formData.paymentMethod === 2 || formData.paymentMethod === 3) && actualAmount
-              "
-            >
-              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
-              <span class="currency-text">PKR</span>
-            </template>
-            <template v-else-if="formData.paymentMethod === 4 && actualAmount">
-              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
-              <span class="currency-text">MYR</span>
-            </template>
-            <template v-else-if="formData.paymentMethod === 5 && actualAmount">
-              {{ ((currentPrice * actualAmount) / Number(estimatedPrice)).toFixed(2) }}
-              <span class="currency-text">INR</span>
-            </template>
-            <template v-else> ${{ currentPrice }} </template>
+            {{ displayOriginalPrice }}
+            <span v-if="formData.paymentMethod !== 0" class="currency-text">{{
+              currentCurrency
+            }}</span>
           </span>
         </div>
         <div class="label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
@@ -373,7 +339,7 @@
       </van-button>
     </div>
 
-    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button> -->
+    <van-button class="pay-button" @click="onTestPay"> Test Pay 8 </van-button>
 
     <info-dialog
       v-model="dialogVisible"
@@ -1056,21 +1022,31 @@ const handleContinueCancel = () => {
   }
 }
 
+// 支付方式对应的货币类型映射
+const paymentCurrencyMap = {
+  2: 1, // PKR
+  3: 1, // PKR
+  4: 3, // MYR
+  5: 2 // INR
+}
+
+// 判断是否需要获取实际金额的支付方式
+const needActualAmountPayments = [2, 3, 4, 5]
+
+// 获取当前支付方式对应的货币类型
+const currentPaymentCurrency = computed(() => {
+  return paymentCurrencyMap[formData.paymentMethod]
+})
+
 // 获取实际支付金额
 const fetchActualAmount = async () => {
-  if (
-    formData.paymentMethod !== 2 &&
-    formData.paymentMethod !== 3 &&
-    formData.paymentMethod !== 4 &&
-    formData.paymentMethod !== 5
-  )
-    return
+  if (!needActualAmountPayments.includes(formData.paymentMethod)) return
 
   try {
     await actualAmountStore.fetchActualAmount({
       amount: discountedPrice.value,
       type: 0,
-      currency: formData.paymentMethod === 4 ? 3 : formData.paymentMethod === 5 ? 2 : 1
+      currency: currentPaymentCurrency.value
     })
   } catch (error) {
     console.error('Failed to fetch actual amount:', error)
@@ -1086,11 +1062,45 @@ const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-success`)
-      link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result`)
+      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-result`)
+      link: encodeURIComponent(`http://192.168.110.12:5173/#/payout-result?proformaNo=12345`)
     }
   })
 }
+
+const currencyMap = {
+  1: 'U',
+  2: 'PKR',
+  3: 'PKR',
+  4: 'MYR',
+  5: 'INR'
+}
+
+// 获取当前货币单位
+const currentCurrency = computed(() => {
+  return currencyMap[formData.paymentMethod] || '$'
+})
+
+// 判断是否显示实际金额
+const shouldShowActualAmount = computed(() => {
+  return [2, 3, 4, 5].includes(formData.paymentMethod) && actualAmount.value
+})
+
+// 获取显示价格
+const displayPrice = computed(() => {
+  if (shouldShowActualAmount.value) {
+    return actualAmount.value
+  }
+  return formData.paymentMethod === 1 ? estimatedPrice.value : `$${estimatedPrice.value}`
+})
+
+// 获取原始价格
+const displayOriginalPrice = computed(() => {
+  if (shouldShowActualAmount.value) {
+    return ((currentPrice.value * actualAmount.value) / Number(estimatedPrice.value)).toFixed(2)
+  }
+  return formData.paymentMethod === 1 ? currentPrice.value : `$${currentPrice.value}`
+})
 </script>
 
 <style lang="scss" scoped>
