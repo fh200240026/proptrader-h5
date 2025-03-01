@@ -17,6 +17,7 @@ import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { IFRAME_ACTION_TYPE } from '@/constants/enums'
+import { getStoredLocale } from '@/utils/locale'
 
 const route = useRoute()
 const router = useRouter()
@@ -50,25 +51,39 @@ const key = computed(() => {
 })
 
 // 处理来自iframe的消息
-const handleMessage = event => {
+const listenIframePostMessage = event => {
   if (event.data?.type === IFRAME_ACTION_TYPE.NAVIGATE_TO_ROUTE) {
     router.push({ name: event.data.route })
   } else if (event.data?.type === IFRAME_ACTION_TYPE.NAVIGATE_BACK) {
-    router.back()
+    // 支持指定回退层数
+    const steps = event.data.steps || -1
+    router.go(steps)
+  } else if (event.data?.type === IFRAME_ACTION_TYPE.REQUEST_LOCALE) {
+    // 获取当前语言并发送给iframe
+    const locale = getStoredLocale()
+    const iframe = document.querySelector('iframe')
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(
+        {
+          type: IFRAME_ACTION_TYPE.SEND_LOCALE,
+          locale
+        },
+        '*'
+      )
+    }
   }
 }
 
 onMounted(() => {
-  window.addEventListener('message', handleMessage)
+  window.addEventListener('message', listenIframePostMessage)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('message', handleMessage)
+  window.removeEventListener('message', listenIframePostMessage)
 })
 
 // 返回之前做2次确认的配置
 const goBack = func => {
-  console.log(111111, key.value)
   if (!key.value || !Object.values(BACK_ORIGIN_IFRAME_KEYS).includes(key.value)) {
     func()
     return

@@ -52,12 +52,12 @@
                   v-for="(name, code) in SUPPORTED_LOCALES"
                   :key="code"
                   class="language-item"
-                  :class="{ active: currentLocale === code }"
+                  :class="{ active: isLocaleMatch(currentLocale, code) }"
                   @click.stop="changeLanguage(code)"
                 >
                   <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
                   <span>{{ name }}</span>
-                  <span v-if="currentLocale === code" class="check-icon">
+                  <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
                     <van-icon name="success" color="#F15B44" size="18" />
                   </span>
                 </div>
@@ -116,6 +116,13 @@ import flagViVN from '@/assets/images/flags/vi-VN@2x.png'
 
 // 国旗图片映射
 const FLAGS = {
+  en: flagEnUK,
+  zh: flagZhCN,
+  hi: flagHiIN,
+  ms: flagMsMY,
+  th: flagThTH,
+  ur: flagUrPK,
+  vi: flagViVN,
   'zh-CN': flagZhCN,
   'hi-IN': flagHiIN,
   'ms-MY': flagMsMY,
@@ -174,7 +181,8 @@ const avatar = computed(() => {
 
 // 获取国旗图标
 const getFlagIcon = code => {
-  return FLAGS[code] || FLAGS['zh-CN']
+  const mappedCode = LOCALE_MAPPING[code] || 'zh-CN'
+  return FLAGS[mappedCode] || FLAGS['zh-CN']
 }
 
 const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
@@ -290,6 +298,29 @@ watch(route, () => {
   menuShow.value = false
   showLanguageMenu.value = false
 })
+
+// 语言代码映射关系
+const LOCALE_MAPPING = {
+  en: 'en-US',
+  'en-US': 'en-US',
+  zh: 'zh-CN',
+  'zh-CN': 'zh-CN',
+  hi: 'hi-IN',
+  'hi-IN': 'hi-IN',
+  ms: 'ms-MY',
+  'ms-MY': 'ms-MY',
+  th: 'th-TH',
+  'th-TH': 'th-TH',
+  ur: 'ur-PK',
+  'ur-PK': 'ur-PK',
+  vi: 'vi-VN',
+  'vi-VN': 'vi-VN'
+}
+
+// 检查语言代码是否匹配
+const isLocaleMatch = (code1, code2) => {
+  return LOCALE_MAPPING[code1] === LOCALE_MAPPING[code2]
+}
 </script>
 
 <style lang="scss" scoped>

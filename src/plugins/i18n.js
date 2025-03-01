@@ -46,6 +46,14 @@ export function setupI18n(app) {
     locale, // 设置语言
     fallbackLocale: 'en-US', // 设置回退语言
     messages: {
+      en: enUS,
+      zh: zhCN,
+      id: idID,
+      hi: hiIN,
+      ms: msMY,
+      th: thTH,
+      ur: urPK,
+      vi: viVN,
       'zh-CN': zhCN,
       'en-US': enUS,
       'id-ID': idID,

@@ -339,7 +339,7 @@
       </van-button>
     </div>
 
-    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 888 </van-button> -->
+    <!-- <van-button class="pay-button" @click="onTestPay"> Test Pay 99999</van-button> -->
 
     <info-dialog
       v-model="dialogVisible"
@@ -1058,12 +1058,25 @@ watch(discountedPrice, async () => {
   await fetchActualAmount()
 })
 
+// const onTestPay = () => {
+//   router.push({
+//     name: ROUTES.ORIGIN_IFRAME,
+//     query: {
+//       link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
+//       // link: encodeURIComponent(`http://192.168.1.125:5173/#/payout-result?proformaNo=12345`)
+//     }
+//   })
+// }
+
 const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      // link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
-      link: encodeURIComponent(`http://192.168.1.125:5173/#/payout-result?proformaNo=12345`)
+      link: encodeURIComponent(`https://test.rosygray.com/#/test-pay`),
+      // link: encodeURIComponent(`http://192.168.1.125:5173/#/test-pay`),
+      amount: '100',
+      proformaNo: '12345',
+      returnUrl: 'https://test.rosygray.com/#/payout-result'
     }
   })
 }

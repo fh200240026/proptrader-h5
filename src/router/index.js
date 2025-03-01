@@ -55,6 +55,7 @@ import Chat from '@/views/home/chat/index.vue'
 import APPLink from '@/views/app-link/index.vue'
 import OriginIframe from '@/views/origin-iframe/index.vue'
 import PayoutResult from '@/views/payout-result/index.vue'
+import TestPay from '@/views/test-pay/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -412,6 +413,14 @@ export const nestedRoutes = [
         path: 'payout-result',
         name: ROUTES.PAYOUT_RESULT,
         component: PayoutResult,
+        meta: {
+          themeColor: '#03242b'
+        }
+      },
+      {
+        path: 'test-pay',
+        name: ROUTES.TEST_PAY,
+        component: TestPay,
         meta: {
           themeColor: '#03242b'
         }

@@ -27,7 +27,9 @@ const timer = ref(null)
 const handleProceed = () => {
   window.parent.postMessage(
     {
-      type: IFRAME_ACTION_TYPE.NAVIGATE_BACK
+      type: IFRAME_ACTION_TYPE.NAVIGATE_TO_PAGE,
+      page: ROUTES.ADD_CHALLENGE,
+      query: { fromPayment: 'failed' }
     },
     '*'
   )

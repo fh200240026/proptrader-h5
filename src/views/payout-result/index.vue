@@ -14,12 +14,36 @@ import PayoutProcessing from './payout-processing.vue'
 import PayoutCompleted from './payout-completed.vue'
 import PayoutFailed from './payout-failed.vue'
 import { showToast } from 'vant'
+import { IFRAME_ACTION_TYPE } from '@/constants/enums'
+import { i18n } from '@/plugins/i18n'
+import { getStoredLocale } from '@/utils/locale'
+
 const route = useRoute()
 const status = ref('processing') // 默认显示处理中状态
 const pollingTimer = ref(null)
 const pollingInterval = 3000 // 轮询间隔3秒
 const pollCount = ref(0) // 轮询次数计数
 const useMock = ref(false) // 是否使用mock数据，true用于演示，false用于实际对接
+
+// 请求父窗口的语言设置
+const handleRequestParentLocale = () => {
+  window.parent.postMessage(
+    {
+      type: IFRAME_ACTION_TYPE.REQUEST_LOCALE
+    },
+    '*'
+  )
+}
+
+// 监听来自父窗口的消息
+const listenParentPostMessage = event => {
+  if (event.data?.type === IFRAME_ACTION_TYPE.SEND_LOCALE) {
+    const locale = event.data.locale
+    if (locale) {
+      i18n.global.locale.value = locale
+    }
+  }
+}
 
 // 查询支付状态
 const checkPayStatus = async () => {
@@ -97,6 +121,11 @@ const stopPolling = () => {
 }
 
 onMounted(() => {
+  // 添加消息监听
+  window.addEventListener('message', listenParentPostMessage)
+  // 请求父窗口的语言设置
+  handleRequestParentLocale()
+
   // 从路由参数获取状态
   if (route.query.status) {
     status.value = route.query.status
@@ -109,6 +138,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  // 移除消息监听
+  window.removeEventListener('message', listenParentPostMessage)
   // 组件销毁前停止轮询
   stopPolling()
 })

@@ -27,20 +27,16 @@ export const useGuideStore = defineStore('guide', () => {
       window.location.pathname.includes('origin-iframe') || // 处理 /origin-iframe
       window.location.hash.includes('origin-iframe') || // 处理 #/origin-iframe
       router.currentRoute.value.name === ROUTES.ORIGIN_IFRAME
+    const isTestPayPage =
+      window.location.pathname.includes('test') || // 处理 /test
+      window.location.hash.includes('test') // 处理 #/test
 
     if (isAppPage) {
       const realUrl = _getUrlParamValue('url')
       router.replace({ name: ROUTES.APP_LINK, query: { url: realUrl } })
       return
     }
-    if (isOriginIframePage || isPayoutResultPage) {
-      // // 如果当前已经在 PAYOUT_RESULT 路由，则不需要再次跳转
-      // if (router.currentRoute.value.name === ROUTES.PAYOUT_RESULT) {
-      //   return
-      // }
-      // const proformaNo = _getUrlParamValue('proformaNo')
-      // router.replace({ name: ROUTES.PAYOUT_RESULT, query: { proformaNo } })
-      // return
+    if (isOriginIframePage || isPayoutResultPage || isTestPayPage) {
       return
     }
 
