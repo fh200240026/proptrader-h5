@@ -56,7 +56,7 @@
           <!-- 佣金卡片列表 -->
           <div class="commission-cards">
             <div
-              v-for="(card, level) in getAllIbProgrameCommissionCards()"
+              v-for="(card, level) in tm('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSION_CARDS')"
               :key="level"
               class="card"
               :class="level.toLowerCase()"
@@ -65,7 +65,9 @@
                 <img :src="getLevelIcon(level)" :alt="level" class="level-icon" />
                 <h4 class="card-title" :class="level.toLowerCase()">{{ card.TITLE }}</h4>
               </div>
-              <p class="commission-label">Commissions</p>
+              <p class="commission-label">
+                {{ t('ME.PERSONAL_CENTER.IB_PROGRAME.COMMISSIONS_LABEL') }}
+              </p>
               <div class="commission">{{ card.COMMISSION }}</div>
               <div class="monthly">
                 {{ card.MONTHLY }}
@@ -171,7 +173,7 @@ import { applyIbApi } from '@/server/api/apply-ib'
 import { getAllIbProgrameCommissionCards } from '@/constants/enums'
 
 const router = useRouter()
-const { t } = useI18n()
+const { t, tm } = useI18n()
 const showRegisterDialog = ref(false)
 const formData = ref({
   firstName: '',

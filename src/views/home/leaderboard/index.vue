@@ -10,7 +10,7 @@
             :class="{ active: activeAmount === 'all' }"
             @click="handleAmountSelect('all')"
           >
-            All
+            {{ t('LEADERBOARD.ALL') }}
           </van-button>
           <div
             class="amount-list"
@@ -108,7 +108,7 @@ import { storeToRefs } from 'pinia'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { _formatMoney, _formatPercent } from '@/utils'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // 使用 new URL 导入图片
 const yaAvatar = new URL('@/assets/images/ya@2x.png', import.meta.url).href
@@ -130,7 +130,7 @@ const amounts = computed(() => {
 // 获取当前日期
 const currentDate = computed(() => {
   const date = new Date()
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale.value, {
     day: 'numeric',
     month: 'short',
     year: 'numeric'

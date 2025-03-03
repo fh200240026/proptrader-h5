@@ -28,6 +28,12 @@ const config = {
         printWidth: 100,
         proseWrap: 'always'
       }
+    },
+    {
+      files: '*.md',
+      options: {
+        proseWrap: 'preserve'
+      }
     }
   ]
 }

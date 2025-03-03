@@ -1,5 +1,45 @@
 import { i18n } from '@/plugins/i18n'
 
+// 支持的语言列表和语言名称映射放在文件顶部，避免循环依赖
+/**
+ * 支持的语言列表
+ */
+export const SUPPORTED_LOCALES = ['en-US', 'zh-CN', 'hi-IN', 'th-TH', 'ur-PK', 'vi-VN', 'ms-MY']
+
+/**
+ * 语言代码映射表 - 将简短语言代码映射到完整语言代码
+ */
+export const SUPPORTED_LOCALES_MAP = {
+  en: 'en-US',
+  zh: 'zh-CN',
+  hi: 'hi-IN',
+  ms: 'ms-MY',
+  th: 'th-TH',
+  ur: 'ur-PK',
+  vi: 'vi-VN',
+  // 完整语言代码到自身的映射
+  'en-US': 'en-US',
+  'zh-CN': 'zh-CN',
+  'hi-IN': 'hi-IN',
+  'ms-MY': 'ms-MY',
+  'th-TH': 'th-TH',
+  'ur-PK': 'ur-PK',
+  'vi-VN': 'vi-VN'
+}
+
+/**
+ * 支持的语言名称映射
+ */
+export const SUPPORTED_LOCALES_NAME = {
+  'zh-CN': '中文',
+  'ur-PK': 'اردو',
+  'hi-IN': 'हिंदी',
+  'ms-MY': 'Bahasa Melayu',
+  'th-TH': 'ภาษาไทย',
+  'vi-VN': 'Tiếng Việt',
+  'en-US': 'English'
+}
+
 export const VERIFICATION_CODE_TYPES = {
   REGISTER: 0,
   FORGOT_PASSWORD: 1

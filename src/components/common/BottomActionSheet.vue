@@ -62,6 +62,7 @@
 
 <script setup>
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   modelValue: {
@@ -77,15 +78,24 @@ const props = defineProps({
   },
   emptyText: {
     type: String,
-    default: 'No data'
+    default: () => {
+      const { t } = useI18n()
+      return t('COMMON.NO_DATA')
+    }
   },
   cancelText: {
     type: String,
-    default: 'Cancel'
+    default: () => {
+      const { t } = useI18n()
+      return t('BUTTONS.CANCEL')
+    }
   },
   confirmText: {
     type: String,
-    default: 'Confirm'
+    default: () => {
+      const { t } = useI18n()
+      return t('BUTTONS.CONFIRM')
+    }
   },
   selectedValue: {
     type: [String, Number],

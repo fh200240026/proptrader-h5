@@ -50,17 +50,22 @@
     </div>
 
     <!-- 优惠券列表 -->
-    <div
+    <!-- <div
       class="coupons-list"
       v-loading="myCouponsLoading && !loadingMore"
       v-no-data="{ show: noListData, image: noCouponsImage }"
-    >
+    > -->
+    <div class="coupons-list" v-loading="myCouponsLoading && !loadingMore">
       <coupon-card
         v-for="(coupon, index) in coupons"
         :key="index"
         :coupon="coupon"
         :is-expired="currentStatusTab !== COUPON_STATE.VALID"
       />
+      <div class="no-data-container" v-no-data="{ show: noListData, image: noCouponsImage }">
+        <p class="coupon-text">{{ t('MY_COUPONS.LABELS.COUPON') }}</p>
+        <p class="no-data-text">{{ t('MY_COUPONS.LABELS.NO_DATA') }}</p>
+      </div>
 
       <!-- 加载更多 -->
       <load-more
@@ -85,7 +90,7 @@ import { useI18n } from 'vue-i18n'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
 import { useRoute } from 'vue-router'
-import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
+import noCouponsImage from '@/assets/images/no_coupons@2x.png'
 
 const { t } = useI18n()
 const myCouponsStore = useMyCouponsStore()
@@ -469,6 +474,40 @@ onMounted(() => {
         .expire-time {
           margin-bottom: 0;
         }
+      }
+    }
+
+    .no-data-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      .coupon-text {
+        position: absolute;
+        top: 63%;
+        left: 47.5%;
+        color: #cd6e5c;
+        font-family: $font-family-sf-heavy;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+        max-width: 60px;
+        transform: translate(-50%, -50%);
+        line-height: 15px;
+      }
+
+      .no-data-text {
+        position: absolute;
+        bottom: 0;
+        left: 48%;
+        color: rgb(255 255 255 / 80%);
+        font-family: $font-family-sf-medium;
+        font-size: 12px;
+        transform: translate(-50%, -50%);
+        line-height: 15px;
       }
     }
   }

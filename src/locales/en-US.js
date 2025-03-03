@@ -113,6 +113,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Leaderboard',
+    ALL: 'All',
     NAME: 'Name',
     PROFIT: 'Profit',
     EQUITY: 'Equity',
@@ -813,6 +814,7 @@ export const TEXTS = {
             CHALLENGE_VALUE: '$100,000'
           }
         },
+        COMMISSIONS_LABEL: 'Commissions',
         REWARD_TITLE: 'Reward for Every New Trader You Recommend',
         REWARD_DESCRIPTION:
           'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
@@ -1071,14 +1073,15 @@ export const TEXTS = {
       INVITE_LINK: 'Invite Link:',
       ACCOUNT_SIZE: 'Account Size:',
       EXPIRE_TIME: 'Expire Time:',
-      COUPON: 'Coupon'
+      COUPON: 'Coupon',
+      NO_DATA: 'No Data'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Friend coupons, you can invite friends, and after your friends successfully purchase, you and your friends will both receive a friend coupon.',
+        'Friend coupon, you can invite friends, and when your friend successfully purchases, both you and your friend will receive friend coupons.',
       LOYALTY:
-        'Loyalty Reward Coupon. VEBSON will evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, giving VEBSON excellent reviews on social media or other platform promotions to get this coupon.',
-      VIP: "VIPExclusive Coupon. VEBSON provides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
+        'Loyalty reward coupon. VEBSON will evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, giving VEBSON excellent reviews on social media or other platform promotions.',
+      VIP: 'VIP exclusive coupon. VEBSON provides strategic cooperation with extensive communities. Clients recommended by VEBSON strategic partners will receive VIP exclusive coupons.'
     }
   },
   NOTICE_BAR: {
@@ -1377,6 +1380,14 @@ export const TEXTS = {
         'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
     }
   },
+  CONTINUE_DIALOG: {
+    TITLE: '80% of your trading profits',
+    MESSAGE:
+      'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.',
+    QUESTION: 'Are you sure you want to give up on this opportunity?',
+    CONTINUE: 'Continue',
+    LEAVE: 'Leave'
+  },
   MESSAGES: {
     SUCCESS: {
       LANGUAGE_CHANGED: 'Language changed successfully',
@@ -1533,6 +1544,14 @@ export const TEXTS = {
       DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
       PROCEED_BTN: 'Proceed Now'
     }
+  },
+  PAYOUT_DETAIL: {
+    TITLE: 'Details',
+    LOGIN: 'Login:',
+    TYPE: 'Type',
+    AMOUNT: 'Amount',
+    STATE: 'State',
+    CREATE_TIME: 'Create Time:'
   }
 }
 

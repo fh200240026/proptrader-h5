@@ -112,11 +112,12 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Bảng xếp hạng',
+    ALL: 'Tất cả',
     NAME: 'Tên',
     PROFIT: 'Lợi nhuận',
-    EQUITY: 'Vốn chủ sở hữu',
-    ACCOUNT_SIZE: 'Quy mô tài khoản',
-    GAIN: 'Tăng %',
+    EQUITY: 'Vốn',
+    ACCOUNT_SIZE: 'Kích thước tài khoản',
+    GAIN: 'Lợi nhuận %',
     COUNTRY: 'Quốc gia'
   },
   // Challenge Rules 相关文本
@@ -798,6 +799,7 @@ export const TEXTS = {
             CHALLENGE_VALUE: '$100,000'
           }
         },
+        COMMISSIONS_LABEL: 'Hoa hồng',
         REWARD_TITLE: 'Phần thưởng cho mỗi nhà giao dịch mới bạn giới thiệu',
         REWARD_DESCRIPTION:
           'Chúng tôi sẽ thưởng cho bạn đối với mỗi nhà giao dịch mới và hữu cơ tham gia với chúng tôi thông qua liên kết độc đáo của bạn.\n\nMỗi khách hàng mới và hữu cơ tham gia với chúng tôi từ liên kết giới thiệu của bạn sẽ giúp bạn kiếm được hoa hồng rất hậu hĩnh từ 8% lên đến 20% giá VEBSON Challenge đầu tiên của họ.',
@@ -1056,7 +1058,8 @@ export const TEXTS = {
       INVITE_LINK: 'Liên kết mời:',
       ACCOUNT_SIZE: 'Quy mô tài khoản:',
       EXPIRE_TIME: 'Thời gian hết hạn:',
-      COUPON: 'Phiếu giảm giá'
+      COUPON: 'Phiếu giảm giá',
+      NO_DATA: 'Không có dữ liệu'
     },
     DESCRIPTION: {
       REFERRAL:
@@ -1353,14 +1356,22 @@ export const TEXTS = {
   // 正尝试唤起app，请稍等
   LOADINGSTR: 'Chúng tôi đang cố gắng kích hoạt ứng dụng. Vui lòng đợi trong giây lát.',
   ORIGIN_IFRAME: {
-    PAY: 'thanh toán',
-    DEPOSIT: 'nạp tiền',
+    PAY: 'Thanh toán',
+    DEPOSIT: 'Nạp tiền',
     CANCEL: 'Hủy bỏ',
     CONFIRM_BTN: 'Chắc chắn',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
         'Sau khi hoàn thành thành công thử thách và kiếm được lợi nhuận, bạn có thể nhận được 80% lợi nhuận giao dịch của mình cộng với hoàn lại toàn bộ phí thử thách.\nBạn có chắc chắn muốn từ bỏ cơ hội này không?'
     }
+  },
+  CONTINUE_DIALOG: {
+    TITLE: '80% lợi nhuận giao dịch của bạn',
+    MESSAGE:
+      'Sau khi hoàn thành thành công thử thách và kiếm được lợi nhuận, bạn có thể nhận được 80% lợi nhuận giao dịch của mình cộng với hoàn lại toàn bộ phí thử thách.',
+    QUESTION: 'Bạn có chắc chắn muốn từ bỏ cơ hội này không?',
+    CONTINUE: 'Tiếp tục',
+    LEAVE: 'Rời đi'
   },
   MESSAGES: {
     SUCCESS: {
@@ -1520,6 +1531,14 @@ export const TEXTS = {
         'Xin lỗi, thanh toán của bạn đã thất bại. Bạn sẽ được chuyển hướng tự động trong [[highlight]]{count} giây[[/highlight]]',
       PROCEED_BTN: 'Tiếp tục'
     }
+  },
+  PAYOUT_DETAIL: {
+    TITLE: 'Chi tiết',
+    LOGIN: 'Đăng nhập:',
+    TYPE: 'Loại',
+    AMOUNT: 'Số tiền',
+    STATE: 'Trạng thái',
+    CREATE_TIME: 'Thời gian tạo:'
   }
 }
 

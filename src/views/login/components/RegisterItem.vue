@@ -19,7 +19,6 @@
         v-model="formData.email"
         :placeholder="t('PLACEHOLDERS.EMAIL')"
         clearable
-        :disabled="isVerifying"
         @blur="handleContactInfoBlur"
       />
       <van-field
@@ -27,7 +26,6 @@
         v-model="formData.phone"
         :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
         clearable
-        :disabled="isVerifying"
         @blur="handleContactInfoBlur"
       />
     </div>
@@ -38,7 +36,7 @@
         :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
         class="code-input"
         clearable
-        :disabled="!accountFinished || isVerifying"
+        :disabled="!accountFinished"
         @blur="handleVerifyCodeBlur"
       />
       <van-button
@@ -79,7 +77,6 @@
         v-model="formData.email"
         :placeholder="t('PLACEHOLDERS.EMAIL')"
         clearable
-        :disabled="isVerifying"
         @blur="handleAccountInfoBlur"
       />
       <van-field

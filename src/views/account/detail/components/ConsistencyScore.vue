@@ -32,11 +32,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MarkdownInfoDialog from '@/components/common/MarkdownInfoDialog.vue'
+import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const props = defineProps({
   score: {
@@ -48,13 +49,32 @@ const props = defineProps({
 const showInfoDialog = ref(false)
 const markdownContent = ref('')
 
+// 根据当前语言计算 markdown 文件路径
+const markdownPath = computed(() => {
+  // 当前语言
+  const currentLocale = locale.value
+
+  // 使用映射表获取对应的语言代码，如果不存在则使用默认英文
+  const localeCode = SUPPORTED_LOCALES_MAP[currentLocale] || 'en-US'
+  return `/files/consistency-score_${localeCode}.md`
+})
+
 // 加载 markdown 文件内容
 const loadMarkdownContent = async () => {
   try {
-    const response = await fetch('/files/consistency-score.md')
+    // 尝试加载当前语言的 markdown 文件
+    let response = await fetch(markdownPath.value)
+
+    // 如果当前语言的文件不存在，则回退到英文版本
+    if (!response.ok) {
+      // 如果英文版本也不存在，则使用原始文件
+      response = await fetch('/files/consistency-score.md')
+    }
+
     if (!response.ok) {
       throw new Error('Failed to load markdown content')
     }
+
     markdownContent.value = await response.text()
   } catch (error) {
     console.error('Error loading markdown content:', error)
@@ -67,6 +87,11 @@ const handleInfoClick = () => {
 
 // 组件挂载时加载 markdown 内容
 onMounted(() => {
+  loadMarkdownContent()
+})
+
+// 当语言变化时重新加载 markdown 内容
+watch(locale, () => {
   loadMarkdownContent()
 })
 </script>

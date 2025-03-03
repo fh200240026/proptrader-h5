@@ -2,7 +2,6 @@ import { createI18n } from 'vue-i18n'
 import { getBrowserLocale, getStoredLocale, setStoredLocale } from '@/utils/locale'
 import zhCN from '@/locales/zh-CN'
 import enUS from '@/locales/en-US'
-import idID from '@/locales/id-ID'
 import hiIN from '@/locales/hi-IN'
 import thTH from '@/locales/th-TH'
 import urPK from '@/locales/ur-PK'
@@ -21,16 +20,7 @@ export function t(key) {
   return i18n.global.t(key)
 }
 
-// 支持的语言列表
-export const SUPPORTED_LOCALES = {
-  'zh-CN': '中文',
-  'ur-PK': 'اردو',
-  'hi-IN': 'हिंदी',
-  'ms-MY': 'Bahasa Melayu',
-  'th-TH': 'ภาษาไทย',
-  'vi-VN': 'Tiếng Việt',
-  'en-US': 'English'
-}
+// 支持的语言列表名称 - 从enums.js导入
 
 // 创建i18n实例
 export function setupI18n(app) {
@@ -48,7 +38,6 @@ export function setupI18n(app) {
     messages: {
       en: enUS,
       zh: zhCN,
-      id: idID,
       hi: hiIN,
       ms: msMY,
       th: thTH,
@@ -56,7 +45,6 @@ export function setupI18n(app) {
       vi: viVN,
       'zh-CN': zhCN,
       'en-US': enUS,
-      'id-ID': idID,
       'hi-IN': hiIN,
       'ms-MY': msMY,
       'th-TH': thTH,

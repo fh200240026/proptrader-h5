@@ -5,15 +5,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import MarkdownIt from 'markdown-it'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const md = new MarkdownIt({
   html: true,
@@ -24,13 +25,32 @@ const md = new MarkdownIt({
 
 const renderedContent = ref('')
 
+// 根据当前语言计算隐私政策文件路径
+const privacyPolicyPath = computed(() => {
+  // 当前语言
+  const currentLocale = locale.value
+  console.log('currentLocale: ', currentLocale)
+
+  // 使用映射表获取对应的语言代码，如果不存在则使用默认英文
+  const localeCode = SUPPORTED_LOCALES_MAP[currentLocale] || 'en-US'
+  return `/files/privacy-policy_${localeCode}.md`
+})
+
 // 加载 markdown 文件内容
 const loadMarkdownContent = async () => {
   try {
-    const response = await fetch('/files/privacy-policy.md')
+    // 首先尝试加载特定语言版本
+    let response = await fetch(privacyPolicyPath.value)
+
+    // 如果特定语言版本不存在，回退到英文版
+    if (!response.ok) {
+      response = await fetch('/files/privacy-policy.md')
+    }
+
     if (!response.ok) {
       throw new Error(t('PRIVACY_POLICY.CONTENT.LOADING_ERROR'))
     }
+
     const content = await response.text()
     renderedContent.value = md.render(content)
   } catch (error) {
@@ -38,6 +58,14 @@ const loadMarkdownContent = async () => {
     showToast(error.message)
   }
 }
+
+// 当语言变化时重新加载内容
+watch(
+  () => locale.value,
+  () => {
+    loadMarkdownContent()
+  }
+)
 
 // 组件挂载时加载 markdown 内容
 onMounted(() => {

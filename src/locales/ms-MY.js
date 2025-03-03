@@ -112,11 +112,12 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Papan Pendahulu',
+    ALL: 'Semua',
     NAME: 'Nama',
     PROFIT: 'Keuntungan',
     EQUITY: 'Ekuiti',
     ACCOUNT_SIZE: 'Saiz Akaun',
-    GAIN: 'Perolehan %',
+    GAIN: 'Keuntungan %',
     COUNTRY: 'Negara'
   },
   // Challenge Rules 相关文本
@@ -799,7 +800,7 @@ export const TEXTS = {
             COMMISSION: '15%',
             MONTHLY: 'Komisen Bulanan Diperlukan',
             AMOUNT: '€2,000',
-            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE: 'Cabaran FTMO Percuma',
             CHALLENGE_VALUE: '$50,000'
           },
           PLATINUM: {
@@ -807,10 +808,11 @@ export const TEXTS = {
             COMMISSION: '20%',
             MONTHLY: 'Komisen Bulanan Diperlukan',
             AMOUNT: '€5,000',
-            CHALLENGE: 'Cabaran FTMO Percuma Percuma',
+            CHALLENGE: 'Cabaran FTMO Percuma',
             CHALLENGE_VALUE: '$100,000'
           }
         },
+        COMMISSIONS_LABEL: 'Komisen',
         REWARD_TITLE: 'Ganjaran untuk Setiap Pedagang Baru yang Anda Rujuk',
         REWARD_DESCRIPTION:
           'Kami akan memberikan ganjaran untuk setiap pedagang baru dan organik yang bergabung dengan kami melalui pautan unik anda.\n\nSetiap pelanggan baru dan organik yang bergabung dengan kami dari pautan rujukan anda akan mendapat ganjaran komisi yang sangat besar dari 8% hingga 20% harga VEBSON Challenge pertama yang dibayar.',
@@ -1061,22 +1063,23 @@ export const TEXTS = {
       VIP: 'Kupon VIP'
     },
     STATUS: {
-      VALID: 'Valid',
+      VALID: 'Sah',
       USED: 'Digunakan',
-      EXPIRED: 'Kadaluarsa'
+      EXPIRED: 'Tamat Tempoh'
     },
     LABELS: {
-      INVITE_LINK: 'Tautan Rujukan:',
+      INVITE_LINK: 'Pautan Jemputan:',
       ACCOUNT_SIZE: 'Saiz Akaun:',
-      EXPIRE_TIME: 'Kadaluarsa Pada:',
-      COUPON: 'Kupon'
+      EXPIRE_TIME: 'Masa Tamat:',
+      COUPON: 'Kupon',
+      NO_DATA: 'Tiada Data'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Kupon kawan, anda boleh menjemput kawan, dan setelah kawan anda berjaya membeli, anda dan kawan anda akan menerima kupon kawan.',
+        'Kupon rakan, anda boleh menjemput rakan-rakan, dan apabila rakan anda berjaya membuat pembelian, anda dan rakan anda akan menerima kupon rakan.',
       LOYALTY:
-        'Kupon Reward Kesetiaan. VEBSON akan menilai kekhusyuan pengguna dan menyediakan kupon untuk pengguna yang setia platform. Anda mungkin mendapat kupon dalam situasi berikut: kegagalan cabaran, memberikan ulasan yang luar biasa kepada VEBSON di media sosial atau promosi lain untuk mendapatkan kupon ini.',
-      VIP: 'Kupon VIP Eksklusif. VEBSON menyediakan kerjasama strategik dengan berbagai komuniti. Pelanggan yang direkomendasikan oleh mitra strategik VEBSON akan menerima kupon VIP eksklusif.'
+        'Kupon ganjaran kesetiaan. VEBSON akan menilai kesetiaan pengguna dan memberikan kupon kepada pengguna platform yang setia. Anda mungkin menerima kupon dalam kes berikut: kegagalan cabaran, memberikan ulasan cemerlang kepada VEBSON di media sosial atau promosi platform lain.',
+      VIP: 'Kupon eksklusif VIP. VEBSON menyediakan kerjasama strategik dengan komuniti yang luas. Pelanggan yang disyorkan oleh rakan kongsi strategik VEBSON akan menerima kupon eksklusif VIP.'
     }
   },
   NOTICE_BAR: {
@@ -1366,14 +1369,22 @@ export const TEXTS = {
   // 正尝试唤起app，请稍等
   LOADINGSTR: 'Kami sedang mencuba untuk mengaktifkan aplikasi. Sila tunggu sebentar.',
   ORIGIN_IFRAME: {
-    PAY: 'pay',
-    DEPOSIT: 'deposit',
-    CANCEL: 'Cancel',
-    CONFIRM_BTN: 'OK',
+    PAY: 'Bayar',
+    DEPOSIT: 'Deposit',
+    CANCEL: 'Batal',
+    CONFIRM_BTN: 'Pasti',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
-        'Sebaik sahaja anda berjaya menyelesaikan cabaran dan menjana keuntungan, anda boleh menerima 80% daripada keuntungan perdagangan anda plus penuh bayaran balik yuran cabaran.\nAdakah anda yakin ingin menyerahkan peluang ini?'
+        'Setelah anda berjaya menyelesaikan cabaran dan memperoleh keuntungan, anda boleh menerima 80% daripada keuntungan dagangan anda ditambah bayaran balik penuh yuran cabaran anda.\nAdakah anda pasti mahu melepaskan peluang ini?'
     }
+  },
+  CONTINUE_DIALOG: {
+    TITLE: '80% daripada keuntungan dagangan anda',
+    MESSAGE:
+      'Setelah anda berjaya menyelesaikan cabaran dan memperoleh keuntungan, anda boleh menerima 80% daripada keuntungan dagangan anda ditambah bayaran balik penuh yuran cabaran anda.',
+    QUESTION: 'Adakah anda pasti mahu melepaskan peluang ini?',
+    CONTINUE: 'Teruskan',
+    LEAVE: 'Tinggalkan'
   },
   MESSAGES: {
     SUCCESS: {
@@ -1533,6 +1544,14 @@ export const TEXTS = {
         'Maaf, pembayaran anda gagal. Anda akan dialihkan secara automatik dalam [[highlight]]{count} saat[[/highlight]]',
       PROCEED_BTN: 'Teruskan'
     }
+  },
+  PAYOUT_DETAIL: {
+    TITLE: 'Butiran',
+    LOGIN: 'Log Masuk:',
+    TYPE: 'Jenis',
+    AMOUNT: 'Jumlah',
+    STATE: 'Status',
+    CREATE_TIME: 'Masa Dibuat:'
   }
 }
 

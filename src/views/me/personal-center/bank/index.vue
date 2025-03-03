@@ -50,7 +50,7 @@
                 <span class="value">{{ bank.accountName }}</span>
               </div>
 
-              <div class="info-item">
+              <div class="info-item currency-address">
                 <span class="label">{{ t('ME.BANK.DIGITAL_CURRENCY_ADDRESS') }}:</span>
                 <span class="value">{{ bank.usdtUrl }}</span>
               </div>
@@ -338,6 +338,11 @@ watch(
 
           &:last-child {
             margin-bottom: 0;
+          }
+
+          &.currency-address {
+            height: auto;
+            min-height: 62px;
           }
 
           .label {

@@ -2,17 +2,16 @@
   <teleport to="body">
     <base-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
       <div class="continue-dialog-content">
-        <div class="title">80% of your trading profits</div>
+        <div class="title">{{ t('CONTINUE_DIALOG.TITLE') }}</div>
         <div class="message">
-          <p>
-            Once you successfully complete the challenge and earn profits, you can receive 80% of
-            your trading profits plus a full refund of your challenge fee.
-          </p>
-          <p>Are you sure you want to give up on this opportunity?</p>
+          <p>{{ t('CONTINUE_DIALOG.MESSAGE') }}</p>
+          <p>{{ t('CONTINUE_DIALOG.QUESTION') }}</p>
         </div>
         <div class="buttons">
-          <van-button class="btn confirm" @click="handleConfirm">Continue</van-button>
-          <div class="btn cancel" @click="handleCancel">Leave</div>
+          <van-button class="btn confirm" @click="handleConfirm">{{
+            t('CONTINUE_DIALOG.CONTINUE')
+          }}</van-button>
+          <div class="btn cancel" @click="handleCancel">{{ t('CONTINUE_DIALOG.LEAVE') }}</div>
         </div>
       </div>
     </base-dialog>
@@ -21,6 +20,9 @@
 
 <script setup>
 import BaseDialog from './BaseDialog.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {
@@ -47,7 +49,7 @@ const handleConfirm = () => {
   justify-content: space-between;
   align-items: center;
   width: 300px;
-  height: 300px;
+  min-height: 300px;
   padding: 20px 16px 16px;
   background: url('@/assets/images/continue-dialog-background@2x.png') 100% no-repeat;
   background-size: 100% 100%;

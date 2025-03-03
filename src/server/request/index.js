@@ -3,10 +3,11 @@ import { showToast } from 'vant'
 import Cookies from 'js-cookie'
 import router from '@/router'
 import { ROUTES } from '@/constants/routes'
-import { t } from '@/plugins/i18n'
+import { t, i18n } from '@/plugins/i18n'
 import { canMakeRequest, setNetworkError } from '@/composables/useNetworkStatus'
 import { AUTH_WHITE_LIST } from '@/config/white-list'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 
 // 创建 axios 实例
 const service = axios.create({
@@ -52,7 +53,12 @@ service.interceptors.request.use(
     if (deviceId) {
       config.headers['device_id'] = deviceId
     }
-    config.headers['Accept-Language'] = 'en_US'
+
+    // 获取当前语言并映射到完整语言代码
+    const currentLocale = i18n.global.locale.value
+    const fullLocale = SUPPORTED_LOCALES_MAP[currentLocale] || 'en-US'
+    config.headers['Accept-Language'] = fullLocale.replace('-', '_')
+
     return config
   },
   error => {

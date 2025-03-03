@@ -49,7 +49,7 @@
               <!-- 语言选择二级菜单 -->
               <div v-if="item.key === 'language' && showLanguageMenu" class="language-submenu">
                 <div
-                  v-for="(name, code) in SUPPORTED_LOCALES"
+                  v-for="(name, code) in SUPPORTED_LOCALES_NAME"
                   :key="code"
                   class="language-item"
                   :class="{ active: isLocaleMatch(currentLocale, code) }"
@@ -101,7 +101,7 @@ import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import { watch, ref, computed } from 'vue'
 import { showToast } from 'vant'
-import { SUPPORTED_LOCALES, setLocale } from '@/plugins/i18n'
+import { SUPPORTED_LOCALES_NAME } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 

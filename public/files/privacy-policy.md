@@ -74,8 +74,7 @@ Legal ground for the processing: Processing is necessary for the performance of 
 the provision of these personal data is required, as we cannot register your user account without
 them.
 
-- **Provision of services and exercise of rights and obligations under the contract between us and
-  the customer**
+- **Provision of services and exercise of rights and obligations under the contract between us and the customer**
 
 In order to be able to provide you with our services, i.e. in particular to provide you with the
 relevant access, tools and support, and to carry out trades, we need to process your personal data.

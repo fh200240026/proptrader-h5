@@ -7,7 +7,13 @@
         <van-image class="avatar" :src="avatar" />
         <span class="username">{{ userStore.userInfo?.username }}</span>
       </div>
-      <van-button size="small" class="check-btn" :loading="checkLoading" @click="handleCheck">
+      <van-button
+        size="small"
+        class="check-btn"
+        :loading="checkLoading"
+        @click="handleCheck"
+        v-if="isSupportedCheckLanguage"
+      >
         {{ t('ME.BUTTONS.CHECK') }}
       </van-button>
       <van-button
@@ -52,6 +58,7 @@ import { useI18n } from 'vue-i18n'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useInfoStore } from '@/stores/get-info'
 import { ROUTES } from '@/constants/routes'
+import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import PageMenu from '@/components/common/PageMenu.vue'
 import NoticeBar from '@/components/common/NoticeBar.vue'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
@@ -65,7 +72,7 @@ import { useKeepScroll } from '@/composables/useKeepScroll'
 const router = useRouter()
 const userStore = useCurrentUserInfoStore()
 const infoStore = useInfoStore()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { keepScrollWrapper } = useKeepScroll()
 const checkLoading = ref(false)
 const logoutLoading = ref(false)
@@ -81,6 +88,13 @@ const transactions = ref([
     createTime: '2024-10-22 08:52:27'
   }
 ])
+
+// 判断当前语言是否支持Check按钮功能
+const isSupportedCheckLanguage = computed(() => {
+  const currentLocale = SUPPORTED_LOCALES_MAP[locale.value] || locale.value
+  // 扩展支持的语言列表
+  return ['en-US', 'zh-CN' /* 其他支持的语言 */].includes(currentLocale)
+})
 
 // 计算头像路径
 const avatar = computed(() => {
@@ -186,6 +200,14 @@ const handleUserInfo = () => {
       display: flex;
       align-items: center;
       gap: 8px;
+
+      &:active {
+        opacity: 0.9;
+
+        .username {
+          color: $primary-color;
+        }
+      }
 
       .avatar {
         width: 30px;

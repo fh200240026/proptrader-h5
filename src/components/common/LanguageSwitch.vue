@@ -29,7 +29,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { SUPPORTED_LOCALES } from '@/plugins/i18n'
+import { SUPPORTED_LOCALES_NAME } from '@/constants/enums'
 import { setStoredLocale } from '@/utils/locale'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import LoadingMask from '@/components/common/LoadingMask.vue'
@@ -43,7 +43,7 @@ const showPopup = ref(false)
 const { showLanguageLoadingMask, handleLanguageSelect: switchLanguage } = useLanguageSwitch()
 const browserLocale = getBrowserLocale()
 // 当前语言文本
-const currentLanguageText = computed(() => SUPPORTED_LOCALES[currentLocale.value])
+const currentLanguageText = computed(() => SUPPORTED_LOCALES_NAME[currentLocale.value])
 
 // 监听locale变化，同步到currentLocale
 watch(locale, newVal => {
@@ -52,7 +52,7 @@ watch(locale, newVal => {
 
 // 转换语言选项为底部操作表格式
 const languageOptions = computed(() => {
-  return Object.entries(SUPPORTED_LOCALES).map(([value, text]) => ({
+  return Object.entries(SUPPORTED_LOCALES_NAME).map(([value, text]) => ({
     label: text,
     value
   }))

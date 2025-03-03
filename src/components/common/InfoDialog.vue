@@ -31,55 +31,69 @@
   </teleport>
 </template>
 
+<script>
+import { useI18n } from 'vue-i18n'
+
+export default {
+  props: {
+    modelValue: {
+      type: Boolean,
+      required: true
+    },
+    title: {
+      type: String,
+      default: ''
+    },
+    message: {
+      type: String,
+      default: ''
+    },
+    type: {
+      type: String,
+      default: 'long',
+      validator: value => ['short', 'long'].includes(value)
+    },
+    height: {
+      type: [Number, String],
+      default: 200
+    },
+    actionable: {
+      type: Boolean,
+      default: true
+    },
+    showActions: {
+      type: Boolean,
+      default: false
+    },
+    confirmText: {
+      type: String,
+      default() {
+        const { t } = useI18n()
+        return t('BUTTONS.OK')
+      }
+    },
+    cancelText: {
+      type: String,
+      default() {
+        const { t } = useI18n()
+        return t('BUTTONS.CANCEL')
+      }
+    },
+    loading: {
+      type: Boolean,
+      default: false
+    }
+  }
+}
+</script>
+
 <script setup>
 import { computed } from 'vue'
 import BaseDialog from './BaseDialog.vue'
 
-const props = defineProps({
-  modelValue: {
-    type: Boolean,
-    required: true
-  },
-  title: {
-    type: String,
-    default: ''
-  },
-  message: {
-    type: String,
-    default: ''
-  },
-  type: {
-    type: String,
-    default: 'long', // 'short' | 'long'
-    validator: value => ['short', 'long'].includes(value)
-  },
-  height: {
-    type: [Number, String],
-    default: 200
-  },
-  actionable: {
-    type: Boolean,
-    default: true
-  },
-  showActions: {
-    type: Boolean,
-    default: false
-  },
-  confirmText: {
-    type: String,
-    default: 'Sure'
-  },
-  cancelText: {
-    type: String,
-    default: 'Cancel'
-  },
-  loading: {
-    type: Boolean,
-    default: false
-  }
-})
-
 defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+const props = defineProps()
 
 const dialogClass = computed(() => ({
   [`bg-${props.type}`]: true
@@ -113,14 +127,6 @@ const dialogStyle = computed(() => {
     background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
     background-size: 100% 100%;
   }
-
-  // 如果设置了自定义高度，覆盖默认高度
-  // &[style*='height'] {
-  //   &.bg-short,
-  //   &.bg-long {
-  //     height: var(--custom-height);
-  //   }
-  // }
 
   .dialog-title {
     color: $text-black-2;

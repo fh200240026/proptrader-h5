@@ -1,6 +1,6 @@
 <template>
   <div class="payout-detail">
-    <sub-page-layout title="Details">
+    <sub-page-layout :title="t('PAYOUT_DETAIL.TITLE')">
       <div class="payout-detail-content-container">
         <div
           class="detail-list"
@@ -16,16 +16,16 @@
           >
             <!-- 登录账号 -->
             <div class="login-info">
-              <span class="label">Login:</span>
+              <span class="label">{{ t('PAYOUT_DETAIL.LOGIN') }}</span>
               <span class="value">{{ detail.login }}</span>
             </div>
 
             <!-- 类型、金额、状态表格 -->
             <div class="detail-table">
               <div class="table-header">
-                <div class="col type">Type</div>
-                <div class="col amount">Amount</div>
-                <div class="col state">State</div>
+                <div class="col type">{{ t('PAYOUT_DETAIL.TYPE') }}</div>
+                <div class="col amount">{{ t('PAYOUT_DETAIL.AMOUNT') }}</div>
+                <div class="col state">{{ t('PAYOUT_DETAIL.STATE') }}</div>
               </div>
               <div class="table-row">
                 <div class="col type">{{ detail.typeStr }}</div>
@@ -36,7 +36,7 @@
 
             <!-- 创建时间 -->
             <div class="create-time">
-              <span class="label">Create Time:</span>
+              <span class="label">{{ t('PAYOUT_DETAIL.CREATE_TIME') }}</span>
               <span class="value">{{ detail.createTime }}</span>
             </div>
           </div>
@@ -58,10 +58,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
 
+const { t } = useI18n()
 const withdrawLogStore = useWithdrawLogStore()
 const { loading: withdrawLogLoading } = storeToRefs(withdrawLogStore)
 
@@ -144,7 +146,7 @@ onMounted(() => {
         position: relative;
         padding: 16px;
         background: rgb(255 252 252 / 8%);
-        border-radius: 13px;
+        border-radius: 24px;
 
         &:last-child {
           margin-bottom: 0;
