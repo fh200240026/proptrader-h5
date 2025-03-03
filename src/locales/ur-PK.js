@@ -207,6 +207,11 @@ export const TEXTS = {
       message:
         'اکاؤنٹ کرنسی کو بعد میں تبدیل نہیں کیا جا سکتا۔ نکاسی کو کسی بھی ایسی کرنسی میں تبدیل کیا جا سکتا ہے جس میں Prop Trader چیلنج اکاؤنٹس دستیاب ہیں۔'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'منتخب کوپن ({count})',
+      AVAILABLE_COUPONS: '{count} موجود ہے',
+      CHOOSE: 'منتخب کریں'
+    },
     ACCOUNT_BALANCE: 'اکاؤنٹ بیلنس',
     ACCOUNT_BALANCE_INFO: {
       title: 'اکاؤنٹ بیلنس',
@@ -1535,6 +1540,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'انعام',
     COMMISSION: 'کمیشن'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'کلوں کا وقت ↑',
+    OPEN_TIME_DESC: 'کلوں کا وقت ↓',
+    ORDER_TYPE_ASC: 'آرڈر کی قسم ↑',
+    ORDER_TYPE_DESC: 'آرڈر کی قسم ↓',
+    VOLUME_ASC: 'حجم ↑',
+    VOLUME_DESC: 'حجم ↓',
+    CLOSE_TIME_ASC: 'بند کرنے کا وقت ↑',
+    CLOSE_TIME_DESC: 'بند کرنے کا وقت ↓',
+    PROFIT_ASC: 'کمزوری ↑',
+    PROFIT_DESC: 'کمزوری ↓',
+    DURATION_ASC: 'دوران ↑',
+    DURATION_DESC: 'دوران ↓'
   }
 }
 

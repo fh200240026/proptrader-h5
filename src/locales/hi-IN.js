@@ -227,6 +227,11 @@ export const TEXTS = {
       message:
         'खाता मुद्रा बाद में नहीं बदली जा सकती है। निकासी को फिर किसी भी मुद्रा में परिवर्तित किया जा सकता है जिसमें Prop Trader चैलेंज खाते उपलब्ध हैं।'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'चुने गए कूपन ({count})',
+      AVAILABLE_COUPONS: '{count} उपलब्ध',
+      CHOOSE: 'चुनें'
+    },
     ACCOUNT_BALANCE: 'खाता शेष',
     ACCOUNT_BALANCE_INFO: {
       title: 'खाता शेष',
@@ -1585,6 +1590,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'इनाम',
     COMMISSION: 'कमीशन'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'खोलने का समय ↑',
+    OPEN_TIME_DESC: 'खोलने का समय ↓',
+    ORDER_TYPE_ASC: 'आदेश प्रकार ↑',
+    ORDER_TYPE_DESC: 'आदेश प्रकार ↓',
+    VOLUME_ASC: 'आदेश आयतन ↑',
+    VOLUME_DESC: 'आदेश आयतन ↓',
+    CLOSE_TIME_ASC: 'बंद करने का समय ↑',
+    CLOSE_TIME_DESC: 'बंद करने का समय ↓',
+    PROFIT_ASC: 'लाभ ↑',
+    PROFIT_DESC: 'लाभ ↓',
+    DURATION_ASC: 'समय ↑',
+    DURATION_DESC: 'समय ↓'
   }
 }
 

@@ -156,7 +156,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { TRADING_JOURNAL_SORT_OPTIONS } from '@/constants/enums'
+import { getTradingJournalSortOptions } from '@/constants/enums'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 
@@ -181,7 +181,7 @@ const emit = defineEmits(['sort-change'])
 const searchText = ref('')
 const sortBy = ref(0) // 默认使用 OPEN_TIME_ASC
 const showSortPicker = ref(false)
-
+const TRADING_JOURNAL_SORT_OPTIONS = getTradingJournalSortOptions()
 // 计算当前选中的排序选项的显示文本
 const currentSortLabel = computed(() => {
   const option = TRADING_JOURNAL_SORT_OPTIONS.find(opt => opt.value === sortBy.value)

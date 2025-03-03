@@ -83,19 +83,55 @@ export const TRADING_JOURNAL_SORT = {
   DURATION_DESC: 11
 }
 
-export const TRADING_JOURNAL_SORT_OPTIONS = [
-  { label: 'Open Time ↑', value: TRADING_JOURNAL_SORT.OPEN_TIME_ASC },
-  { label: 'Open Time ↓', value: TRADING_JOURNAL_SORT.OPEN_TIME_DESC },
-  { label: 'Order Type ↑', value: TRADING_JOURNAL_SORT.ORDER_TYPE_ASC },
-  { label: 'Order Type ↓', value: TRADING_JOURNAL_SORT.ORDER_TYPE_DESC },
-  { label: 'Volume ↑', value: TRADING_JOURNAL_SORT.VOLUME_ASC },
-  { label: 'Volume ↓', value: TRADING_JOURNAL_SORT.VOLUME_DESC },
-  { label: 'Close Time ↑', value: TRADING_JOURNAL_SORT.CLOSE_TIME_ASC },
-  { label: 'Close Time ↓', value: TRADING_JOURNAL_SORT.CLOSE_TIME_DESC },
-  { label: 'Profit ↑', value: TRADING_JOURNAL_SORT.PROFIT_ASC },
-  { label: 'Profit ↓', value: TRADING_JOURNAL_SORT.PROFIT_DESC },
-  { label: 'Duration ↑', value: TRADING_JOURNAL_SORT.DURATION_ASC },
-  { label: 'Duration ↓', value: TRADING_JOURNAL_SORT.DURATION_DESC }
+export const getTradingJournalSortOptions = () => [
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.OPEN_TIME_ASC'),
+    value: TRADING_JOURNAL_SORT.OPEN_TIME_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.OPEN_TIME_DESC'),
+    value: TRADING_JOURNAL_SORT.OPEN_TIME_DESC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.ORDER_TYPE_ASC'),
+    value: TRADING_JOURNAL_SORT.ORDER_TYPE_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.ORDER_TYPE_DESC'),
+    value: TRADING_JOURNAL_SORT.ORDER_TYPE_DESC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.VOLUME_ASC'),
+    value: TRADING_JOURNAL_SORT.VOLUME_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.VOLUME_DESC'),
+    value: TRADING_JOURNAL_SORT.VOLUME_DESC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.CLOSE_TIME_ASC'),
+    value: TRADING_JOURNAL_SORT.CLOSE_TIME_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.CLOSE_TIME_DESC'),
+    value: TRADING_JOURNAL_SORT.CLOSE_TIME_DESC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.PROFIT_ASC'),
+    value: TRADING_JOURNAL_SORT.PROFIT_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.PROFIT_DESC'),
+    value: TRADING_JOURNAL_SORT.PROFIT_DESC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.DURATION_ASC'),
+    value: TRADING_JOURNAL_SORT.DURATION_ASC
+  },
+  {
+    label: i18n.global.t('ENUMS.TRADING_JOURNAL_SORT.DURATION_DESC'),
+    value: TRADING_JOURNAL_SORT.DURATION_DESC
+  }
 ]
 
 export const CARD_TYPE = {

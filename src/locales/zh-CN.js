@@ -207,6 +207,11 @@ export const TEXTS = {
       title: '交易账户货币',
       message: '账户货币稍后无法更改。提款可以转换为 Prop Trader 挑战赛账户可用的任何货币。'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: '已选择优惠券 ({count})',
+      AVAILABLE_COUPONS: '{count} 张可用',
+      CHOOSE: '选择'
+    },
     ACCOUNT_BALANCE: '账户余额',
     ACCOUNT_BALANCE_INFO: {
       title: '账户余额',
@@ -1550,6 +1555,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: '奖励',
     COMMISSION: '佣金'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: '开仓时间 ↑',
+    OPEN_TIME_DESC: '开仓时间 ↓',
+    ORDER_TYPE_ASC: '订单类型 ↑',
+    ORDER_TYPE_DESC: '订单类型 ↓',
+    VOLUME_ASC: '交易量 ↑',
+    VOLUME_DESC: '交易量 ↓',
+    CLOSE_TIME_ASC: '平仓时间 ↑',
+    CLOSE_TIME_DESC: '平仓时间 ↓',
+    PROFIT_ASC: '盈利 ↑',
+    PROFIT_DESC: '盈利 ↓',
+    DURATION_ASC: '持续时间 ↑',
+    DURATION_DESC: '持续时间 ↓'
   }
 }
 

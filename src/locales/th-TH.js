@@ -225,6 +225,11 @@ export const TEXTS = {
       message:
         'ไม่สามารถเปลี่ยนสกุลเงินของบัญชีได้ในภายหลัง การถอนเงินสามารถแปลงเป็นสกุลเงินใดก็ได้ที่มีบัญชีความท้าทาย Prop Trader'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'คูปองที่เลือก ({count})',
+      AVAILABLE_COUPONS: '{count} รายการที่มีอยู่',
+      CHOOSE: 'เลือก'
+    },
     ACCOUNT_BALANCE: 'ยอดเงินในบัญชี',
     ACCOUNT_BALANCE_INFO: {
       title: 'ยอดเงินในบัญชี',
@@ -1578,6 +1583,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'รางวัล',
     COMMISSION: 'ค่าคอมมิชชั่น'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'เวลาเปิด ↑',
+    OPEN_TIME_DESC: 'เวลาเปิด ↓',
+    ORDER_TYPE_ASC: 'ประเภทคำสั่ง ↑',
+    ORDER_TYPE_DESC: 'ประเภทคำสั่ง ↓',
+    VOLUME_ASC: 'ปริมาณ ↑',
+    VOLUME_DESC: 'ปริมาณ ↓',
+    CLOSE_TIME_ASC: 'เวลาปิด ↑',
+    CLOSE_TIME_DESC: 'เวลาปิด ↓',
+    PROFIT_ASC: 'กำไร ↑',
+    PROFIT_DESC: 'กำไร ↓',
+    DURATION_ASC: 'ระยะเวลา ↑',
+    DURATION_DESC: 'ระยะเวลา ↓'
   }
 }
 

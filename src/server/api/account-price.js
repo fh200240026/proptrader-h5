@@ -160,17 +160,17 @@ const transformApiData = (data = []) => {
             {
               step: '01',
               title: 'Challenge Phase',
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             },
             {
               step: '02',
               title: 'Evaluation Phase',
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             },
             {
               step: '03',
               title: 'Become An Prop Trader',
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             }
           ]
         }
@@ -232,7 +232,7 @@ const transformHomeApiData = (data = []) => {
             },
             {
               title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             }
           ]
         },
@@ -262,7 +262,7 @@ const transformHomeApiData = (data = []) => {
             },
             {
               title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             }
           ]
         },
@@ -292,7 +292,7 @@ const transformHomeApiData = (data = []) => {
             },
             {
               title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: 'Unlimited'
+              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             }
           ]
         }

@@ -214,6 +214,11 @@ export const TEXTS = {
       message:
         'Tiền tệ tài khoản không thể thay đổi sau này. Các khoản rút tiền sau đó có thể được chuyển đổi sang bất kỳ loại tiền tệ nào có sẵn trong tài khoản Prop Trader Challenge.'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'Mã giảm giá đã chọn ({count})',
+      AVAILABLE_COUPONS: '{count} mã giảm giá có sẵn',
+      CHOOSE: 'Chọn'
+    },
     ACCOUNT_BALANCE: 'Số dư tài khoản',
     ACCOUNT_BALANCE_INFO: {
       title: 'Số dư tài khoản',
@@ -1575,6 +1580,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'Phần thưởng',
     COMMISSION: 'Hoa hồng'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'Thời gian mở lệnh ↑',
+    OPEN_TIME_DESC: 'Thời gian mở lệnh ↓',
+    ORDER_TYPE_ASC: 'Loại lệnh ↑',
+    ORDER_TYPE_DESC: 'Loại lệnh ↓',
+    VOLUME_ASC: 'Khối lượng ↑',
+    VOLUME_DESC: 'Khối lượng ↓',
+    CLOSE_TIME_ASC: 'Thời gian đóng lệnh ↑',
+    CLOSE_TIME_DESC: 'Thời gian đóng lệnh ↓',
+    PROFIT_ASC: 'Lợi nhuận ↑',
+    PROFIT_DESC: 'Lợi nhuận ↓',
+    DURATION_ASC: 'Thời gian ↑',
+    DURATION_DESC: 'Thời gian ↓'
   }
 }
 

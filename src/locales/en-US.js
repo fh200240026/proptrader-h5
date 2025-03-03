@@ -229,6 +229,11 @@ export const TEXTS = {
       message:
         "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Prop Trader Challenge accounts are available."
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'Selected Coupons ({count})',
+      AVAILABLE_COUPONS: '{count} available',
+      CHOOSE: 'Choose'
+    },
     ACCOUNT_BALANCE: 'Account Balance',
     ACCOUNT_BALANCE_INFO: {
       title: 'Account Balance',
@@ -1588,6 +1593,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'Reward',
     COMMISSION: 'Commission'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'Open Time ↑',
+    OPEN_TIME_DESC: 'Open Time ↓',
+    ORDER_TYPE_ASC: 'Order Type ↑',
+    ORDER_TYPE_DESC: 'Order Type ↓',
+    VOLUME_ASC: 'Volume ↑',
+    VOLUME_DESC: 'Volume ↓',
+    CLOSE_TIME_ASC: 'Close Time ↑',
+    CLOSE_TIME_DESC: 'Close Time ↓',
+    PROFIT_ASC: 'Profit ↑',
+    PROFIT_DESC: 'Profit ↓',
+    DURATION_ASC: 'Duration ↑',
+    DURATION_DESC: 'Duration ↓'
   }
 }
 

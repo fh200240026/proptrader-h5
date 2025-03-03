@@ -891,16 +891,15 @@ const couponOptions = computed(() => {
 // 计算当前选中的优惠券显示文本
 const getSelectedCouponText = computed(() => {
   if (selectedCoupons.value.length > 0) {
-    return `Selected Coupons (${selectedCoupons.value.length})`
+    return t('ADD_CHALLENGE.COUPON_TEXT.SELECTED_COUPONS', { count: selectedCoupons.value.length })
   }
 
-  // 如果有可用优惠券但未选择
   const availableCouponsCount = couponOptions.value?.length || 0
   if (availableCouponsCount > 0) {
-    return `${availableCouponsCount} Available`
+    return t('ADD_CHALLENGE.COUPON_TEXT.AVAILABLE_COUPONS', { count: availableCouponsCount })
   }
 
-  return 'Choose'
+  return t('ADD_CHALLENGE.COUPON_TEXT.CHOOSE')
 })
 
 const handleCouponSelect = option => {

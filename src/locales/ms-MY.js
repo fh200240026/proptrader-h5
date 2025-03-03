@@ -227,6 +227,11 @@ export const TEXTS = {
       message:
         'Mata wang akaun tidak boleh diubah kemudian. Pengeluaran kemudian boleh ditukar kepada mana-mana mata wang di mana akaun Cabaran Prop Trader tersedia.'
     },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'Kupon yang dipilih ({count})',
+      AVAILABLE_COUPONS: '{count} kupon tersedia',
+      CHOOSE: 'Pilih'
+    },
     ACCOUNT_BALANCE: 'Baki Akaun',
     ACCOUNT_BALANCE_INFO: {
       title: 'Baki Akaun',
@@ -1588,6 +1593,20 @@ export const ENUMS = {
   WITHDRAW_TYPE: {
     REWARD: 'Ganjaran',
     COMMISSION: 'Komisen'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: 'Masa Membuka ↑',
+    OPEN_TIME_DESC: 'Masa Membuka ↓',
+    ORDER_TYPE_ASC: 'Jenis Pesanan ↑',
+    ORDER_TYPE_DESC: 'Jenis Pesanan ↓',
+    VOLUME_ASC: 'Volume ↑',
+    VOLUME_DESC: 'Volume ↓',
+    CLOSE_TIME_ASC: 'Masa Penutupan ↑',
+    CLOSE_TIME_DESC: 'Masa Penutupan ↓',
+    PROFIT_ASC: 'Keuntungan ↑',
+    PROFIT_DESC: 'Keuntungan ↓',
+    DURATION_ASC: 'Durasi ↑',
+    DURATION_DESC: 'Durasi ↓'
   }
 }
 
