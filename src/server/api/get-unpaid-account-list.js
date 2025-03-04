@@ -36,7 +36,8 @@ const transformApiData = (response = {}) => {
         accountTypeStr: item.accountTypeStr || '',
         remainingSeconds: item.remainingSeconds || 0,
         payState: item.payState ?? PAY_STATE.WAITING,
-        payStateStr: PAY_STATE_TEXT[item.payState] || PAY_STATE_TEXT[PAY_STATE.WAITING]
+        // payStateStr: PAY_STATE_TEXT[item.payState] || PAY_STATE_TEXT[PAY_STATE.WAITING]
+        payStateStr: item.payStateStr || ''
       }))
     }
   } catch (error) {

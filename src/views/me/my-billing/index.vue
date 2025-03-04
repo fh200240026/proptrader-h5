@@ -40,7 +40,7 @@
                   :seconds="bill.remainingSeconds"
                   @time-up="handleTimeUp(index)"
                 />
-                <div class="status" :class="bill.payStateStr?.toLowerCase()">
+                <div class="status" :class="`status-${bill.payState}`">
                   {{ bill.payStateStr }}
                 </div>
               </div>
@@ -354,17 +354,17 @@ onMounted(() => {
               line-height: 14px;
               border-radius: 10px;
 
-              &.waiting {
+              &.status-2 {
                 border: 0.5px solid $primary-color;
                 color: $primary-color;
               }
 
-              &.success {
+              &.status-1 {
                 border: 0.5px solid $success-color;
                 color: $success-color;
               }
 
-              &.fail {
+              &.status-0 {
                 border: 0.5px solid $error-color;
                 color: $error-color;
               }

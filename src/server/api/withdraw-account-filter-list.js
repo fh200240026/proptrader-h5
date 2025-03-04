@@ -27,7 +27,7 @@ const transformApiData = (data = []) => {
       usdtUrl: item.usdtUrl || '',
       type: item.type || '',
       typeStr: item.typeStr || '',
-      state: item.state || '',
+      state: item.state,
       stateStr: item.stateStr || '',
       currency: item.currency || 0,
       currencyStr: item.currencyStr || '',

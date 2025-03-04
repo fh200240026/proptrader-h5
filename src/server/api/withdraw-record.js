@@ -42,7 +42,7 @@ const transformApiData = (response = {}) => {
         // 确保state是字符串类型
         const stateCode = Number(item.state)
         const state = WITHDRAW_RECORD_STATE_MAP[stateCode] || 'unknown'
-        const stateStr = WITHDRAW_RECORD_STATE_TEXT[stateCode] || 'Unknown'
+        // const stateStr = WITHDRAW_RECORD_STATE_TEXT[stateCode] || 'Unknown'
 
         return {
           withdrawAccountNo: item.withdrawAccountNo || '',
@@ -55,7 +55,7 @@ const transformApiData = (response = {}) => {
           exchangeRate: item.exchangeRate || 0,
           currencyAmount: item.currencyAmount || 0,
           state,
-          stateStr,
+          stateStr: item.stateStr || '',
           finishTime: item.finishTime || '',
           createTime: item.createTime || ''
         }

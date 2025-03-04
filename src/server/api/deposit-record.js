@@ -42,7 +42,7 @@ const transformApiData = (response = {}) => {
         // 确保state是字符串类型
         const stateCode = Number(item.state)
         const state = DEPOSIT_RECORD_STATE_MAP[stateCode] || 'unknown'
-        const stateStr = DEPOSIT_RECORD_STATE_TEXT[stateCode] || 'Unknown'
+        // const stateStr = DEPOSIT_RECORD_STATE_TEXT[stateCode] || 'Unknown'
 
         return {
           orderNo: item.orderNo || '',
@@ -53,7 +53,7 @@ const transformApiData = (response = {}) => {
           currencyAmount: item.currencyAmount || 0,
           realCurrencyAmount: item.realCurrencyAmount || 0,
           state,
-          stateStr,
+          stateStr: item.stateStr || '',
           finishTime: item.finishTime || '',
           createTime: item.createTime || ''
         }
