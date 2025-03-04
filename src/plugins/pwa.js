@@ -6,7 +6,7 @@ import { _getUrlParamValue } from '@/utils'
 const ID_PWA_CONFIG = {
   prop: '/pwa/manifest.webmanifest',
   hiya: '/pwa/manifest_hiya.webmanifest',
-  hiya_pwa: '/pwa/manifest_hiya.webmanifest',
+  hiya_pwa: '/pwa/manifest_hiya_pwa.webmanifest',
   cyberads_app: '/pwa/manifest_cyberads.webmanifest',
   cyberads_pwa: '/pwa/manifest_cyberads.webmanifest',
   firemobo: '/pwa/manifest_firemobo.webmanifest',
