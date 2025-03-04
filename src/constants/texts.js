@@ -120,7 +120,7 @@ export const TEXTS = {
   CHALLENGE_RULES: {
     TITLE: 'How it works',
     HEADER: {
-      TITLE: 'How the Prop Trader Challeng Works',
+      TITLE: 'How the Prop Trader Challenge Works',
       DESCRIPTION:
         'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
     },

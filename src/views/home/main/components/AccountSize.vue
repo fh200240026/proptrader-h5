@@ -31,9 +31,9 @@
         </div>
       </div>
     </div>
-    <div v-if="showBtn" class="home-challenge-btn" @click="handleChallenge()">
+    <!-- <div v-if="showBtn" class="home-challenge-btn" @click="handleChallenge()">
       {{ t('HOME.ACCOUNTSIZE.CHALLENGE') }}
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -88,10 +88,10 @@ const handleTip = async () => {
   })
 }
 
-const handleGo = async name => {
+const handleGo = async (name, query = {}) => {
   try {
     startChallengeLoading.value = true
-    await router.push({ name })
+    await router.push({ name, query })
   } finally {
     startChallengeLoading.value = false
   }
@@ -106,7 +106,7 @@ const handleStep = async () => {
         type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_STEP_BUTTON]
       })
     )
-    handleTip()
+    handleGo(ROUTES.HOME_STEP_PHASE_ONE)
     return
   }
 
@@ -120,7 +120,7 @@ const handleStep = async () => {
     )
   }
 
-  handleGo(ROUTES.HOME_STEP)
+  handleGo(ROUTES.HOME_STEP_PHASE_TWO)
 }
 
 const handleTradingCondition = async () => {
@@ -132,7 +132,7 @@ const handleTradingCondition = async () => {
         type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_TRADING_CONDITION_BUTTON]
       })
     )
-    handleTip()
+    handleGo(ROUTES.HOME_TRADING_CONDITION_PHASE_ONE)
     return
   }
 
@@ -146,7 +146,7 @@ const handleTradingCondition = async () => {
     )
   }
 
-  handleGo(ROUTES.HOME_TRADING_CONDITION)
+  handleGo(ROUTES.HOME_TRADING_CONDITION_PHASE_TWO)
 }
 
 const handleStart = async () => {
@@ -168,7 +168,10 @@ const handleStart = async () => {
         type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ONE_STEP_START_BUTTON]
       })
     )
-    handleTip()
+    // handleTip()
+    handleGo(ROUTES.ADD_CHALLENGE, {
+      challengeType: 1
+    })
     return
   }
 
@@ -318,20 +321,53 @@ const handleChallenge = async () => {
     }
 
     .con-btn {
+      position: relative;
       width: 290px;
       height: 44px;
       margin: 0 auto;
-      background: #f15b44;
+      border: 1px solid #fff;
+      background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
+      color: #76380b;
+      font-family: $font-family-sf-black;
       font-size: 18px;
-      font-weight: 500;
+      font-weight: 900;
       text-align: center;
       border-radius: 22px;
       line-height: 44px;
       cursor: pointer;
       margin-bottom: 12px;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgb(255 255 255 / 0%) 0%,
+          rgb(255 255 255 / 80%) 50%,
+          rgb(255 255 255 / 0%) 100%
+        );
+        transform: skewX(-25deg);
+        animation: shine 3s linear infinite;
+      }
+
+      @keyframes shine {
+        0%,
+        10% {
+          left: -150%;
+        }
+
+        100% {
+          left: 150%;
+        }
+      }
 
       &:active {
-        opacity: 0.8;
+        opacity: 0.9;
       }
     }
 

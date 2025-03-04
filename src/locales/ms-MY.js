@@ -238,9 +238,10 @@ export const TEXTS = {
       message:
         'Pilih baki akaun pilihan anda. Baki yang lebih tinggi menawarkan peluang perdagangan yang lebih besar tetapi juga memerlukan pelaburan awal yang lebih besar.'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'Pilih Saiz Akaun:',
-      TWO_PHASE: 'Cabaran 2 Fasa'
+    CHALLENGE_TYPE: {
+      TITLE: 'Jenis Cabaran',
+      TWO_PHASE: 'Cabaran 2 Fasa',
+      ONE_PHASE: 'Cabaran 1 Fasa'
     },
     ACCOUNT_TYPE: 'Jenis Akaun',
     ACCOUNT_TYPE_INFO: {
@@ -500,6 +501,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'Cabaran',
       LABELS: {
+        CHALLENGE_TYPE: 'Jenis Cabaran',
         STATUS: 'Status',
         START: 'Mulakan',
         ACCOUNT_SIZE: 'Saiz Akaun',
@@ -509,6 +511,10 @@ export const TEXTS = {
         LAST_UPDATED: 'Dikemas kini Terakhir'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: 'Cabaran 2 Fasa',
+          ONE_PHASE: 'Cabaran 1 Fasa'
+        },
         DOWNLOAD: 'Muat Turun',
         CANCELED: 'Dibatalkan',
         VBS_BASIC: 'VBS Basic',
@@ -579,10 +585,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'Mulakan Fasa Penilaian',
         START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'Mulakan Fasa Penilaian',
-        PHASE_2: 'Mulakan Akaun Dana'
       }
     },
     STATISTICS: {
@@ -1359,7 +1361,26 @@ export const TEXTS = {
   STEP: {
     TITLE: 'Bagaimana Cabaran Prop Trader Berfungsi',
     DESC: 'Lulus Cabaran dan Fasa Penilaian untuk menjadi Prop Trader.',
+    DESC_PHASE_ONE: 'Lulus Cabaran untuk menjadi Prop Trader.',
     STEP: 'LANGKAH 0',
+    STEP_01: {
+      PROFIT_TARGET: 'Sasaran Keuntungan {percent}',
+      MAX_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Hari Perdagangan Minimum {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'Sasaran Keuntungan {percent}',
+      MAX_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Hari Perdagangan Minimum {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'Tiada Sasaran Keuntungan',
+      MAX_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Dapatkan Bayaran Balik'
+    },
     CHALLENGE_PHASE: 'Fasa Cabaran',
     CHALLENGE_PHASE_DESC:
       'Cabaran Vebson direka untuk mendidik pedagang dan membantu mereka menguasai tabiat perdagangan yang berkesan. Peserta mempamerkan kemahiran mereka dengan mematuhi Objektif Perdagangan kami, yang berdasarkan prinsip pengurusan risiko yang penting. Setelah berjaya menyelesaikan Cabaran Vebson, pedagang maju ke fasa penilaian.',

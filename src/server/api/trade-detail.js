@@ -47,7 +47,8 @@ const transformApiData = (data = {}) => {
       profitsAvailable = 0,
       minutesRemaining = 0,
       type = '',
-      typeStr = ''
+      typeStr = '',
+      challengeType = 0
     } = data
 
     return {
@@ -115,7 +116,8 @@ const transformApiData = (data = {}) => {
       profitsAvailable,
       minutesRemaining,
       type,
-      typeStr
+      typeStr,
+      challengeType
     }
   } catch (error) {
     console.error('Error transforming trade detail data:', error)

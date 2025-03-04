@@ -30,23 +30,30 @@
               </div>
             </div>
 
-            <!-- Choose Account Size -->
-            <div class="account-size-section section">
-              <div class="section-title">{{ t('ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TITLE') }}</div>
+            <!-- Challenge Type -->
+            <div class="challenge-type-section section">
+              <div class="section-title">{{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TITLE') }}</div>
               <div
-                class="size-options"
+                class="challenge-types"
                 data-v-option-group-2
                 v-option-group="{
-                  value: formData.accountSize,
-                  onChange: handleAccountSizeChange
+                  value: formData.challengeType,
+                  onChange: handleChallengeTypeChange
                 }"
               >
                 <div
-                  class="size-option"
-                  :class="{ active: formData.accountSize === 'phase2' }"
+                  class="challenge-type"
+                  :class="{ active: formData.challengeType === 1 }"
+                  data-option="phase1"
+                >
+                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE') }}
+                </div>
+                <div
+                  class="challenge-type"
+                  :class="{ active: formData.challengeType === 0 }"
                   data-option="phase2"
                 >
-                  {{ t('ADD_CHALLENGE.CHOOSE_ACCOUNT_SIZE.TWO_PHASE') }}
+                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE') }}
                 </div>
               </div>
             </div>
@@ -516,10 +523,10 @@ const formData = reactive({
   currency: t('ADD_CHALLENGE.CURRENCY.USD'),
   balance: '',
   accountType: 'basic',
-  accountSize: 'phase2',
+  challengeType: Number(route.query.challengeType) || 0,
   referralCode: '',
   paymentMethod: '',
-  couponsIds: [], // 添加优惠券ID数组
+  couponsIds: [],
   platform: 'MT5'
 })
 
@@ -581,7 +588,8 @@ const onConfirm = async () => {
       leverage: formData.accountType === 'basic' ? 100 : 30,
       paymentMethods: formData.paymentMethod,
       couponsIds: formData.couponsIds,
-      popupCode: route.query.popupCode
+      popupCode: route.query.popupCode,
+      challengeType: formData.challengeType
     }
 
     // 如果有推荐码才添加到参数中
@@ -801,8 +809,8 @@ const handleAccountTypeChange = value => {
   formData.accountType = value
 }
 
-const handleAccountSizeChange = value => {
-  formData.accountSize = value
+const handleChallengeTypeChange = value => {
+  formData.challengeType = value === 'phase2' ? 0 : 1
 }
 
 const handlePaymentMethodChange = async value => {
@@ -844,7 +852,8 @@ const fetchValidCoupons = async () => {
     const result = await myCouponsStore.fetchMyCoupons({
       page: 1,
       limit: 9999,
-      state: COUPON_STATE.VALID
+      state: COUPON_STATE.VALID,
+      challengeType: formData.challengeType
     })
     console.log('fetchValidCoupons result:', result)
     myCouponsStore.$patch({
@@ -930,7 +939,7 @@ const initializeData = async () => {
   try {
     balanceAmountsLoading.value = true
     await Promise.all([
-      accountPriceStore.refreshAccountPriceData(),
+      accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType }),
       fetchPaymentMethods(),
       fetchValidCoupons()
     ])
@@ -942,6 +951,29 @@ const initializeData = async () => {
     balanceAmountsLoading.value = false
   }
 }
+
+// 添加 challengeType 变化的监听
+watch(
+  () => formData.challengeType,
+  async newType => {
+    try {
+      balanceAmountsLoading.value = true
+      // 清空已选择的优惠券
+      selectedCoupons.value = []
+      formData.couponsIds = []
+      // 重新获取价格数据和优惠券
+      await Promise.all([
+        accountPriceStore.refreshAccountPriceData({ challengeType: newType }),
+        fetchValidCoupons()
+      ])
+      setDefaultBalance()
+    } catch (error) {
+      showToast(error.message || 'Failed to fetch account price data')
+    } finally {
+      balanceAmountsLoading.value = false
+    }
+  }
+)
 
 // 在 script setup 部分添加处理函数
 const handleCouponSelectorClick = () => {
@@ -1918,30 +1950,32 @@ const displayOriginalPrice = computed(() => {
     }
   }
 
-  .account-size-section {
+  .challenge-type-section {
     margin: -20px 0;
 
-    .size-options {
-      .size-option {
-        display: inline-flex;
+    .challenge-types {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+
+      .challenge-type {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         width: 162px;
         height: 40px;
-        background: $primary-color-2;
-        background: rgb(241 91 68 / 14%);
-        color: $primary-color;
-        font-family: $font-family-sf-medium;
+        background: $bg-dark-4;
         font-size: 14px;
-        font-weight: 500;
+        border: none;
         border-radius: 6px;
         cursor: pointer;
-        box-sizing: border-box;
-        border: 1px solid $primary-color;
-        line-height: normal;
-        letter-spacing: 0;
+        transition: all var(--transition-duration) ease;
 
         &.active {
+          background: rgb(241 91 68 / 14%);
+          border: 1px solid $primary-color;
+          color: $primary-color;
           opacity: 0.9;
         }
       }

@@ -125,7 +125,7 @@ export const TEXTS = {
   CHALLENGE_RULES: {
     TITLE: 'How it works',
     HEADER: {
-      TITLE: 'How the Prop Trader Challeng Works',
+      TITLE: 'How the Prop Trader Challenge Works',
       DESCRIPTION:
         'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
     },
@@ -240,9 +240,10 @@ export const TEXTS = {
       message:
         'Select your preferred account balance. Higher balances offer greater trading opportunities but also require larger initial investments.'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'Choose Account Size:',
-      TWO_PHASE: '2 Phase Challenge'
+    CHALLENGE_TYPE: {
+      TITLE: 'Challenge Type',
+      TWO_PHASE: '2 Phase Challenge',
+      ONE_PHASE: '1 Phase Challenge'
     },
     ACCOUNT_TYPE: 'Account Type',
     ACCOUNT_TYPE_INFO: {
@@ -502,6 +503,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'Challenge',
       LABELS: {
+        CHALLENGE_TYPE: 'Challenge Type',
         STATUS: 'Status',
         START: 'Start',
         ACCOUNT_SIZE: 'Account Size',
@@ -511,6 +513,10 @@ export const TEXTS = {
         LAST_UPDATED: 'Last updated'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: '2 Phase Challenge',
+          ONE_PHASE: '1 Phase Challenge'
+        },
         DOWNLOAD: 'Download',
         CANCELED: 'Canceled',
         VBS_BASIC: 'VBS Basic',
@@ -581,10 +587,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'Start Phase Evaluation',
         START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'Start Phase Evaluation',
-        PHASE_2: 'Start Funded Account'
       }
     },
     STATISTICS: {
@@ -954,7 +956,7 @@ export const TEXTS = {
         }
       },
       STATUS_TEXT: {
-        ENABLE: 'Enable',
+        ENABLED: 'Enable',
         DISABLE: 'Disable'
       },
       DISABLE_CONFIRM: 'Are you sure you want to disable this bank account?',
@@ -1352,16 +1354,35 @@ export const TEXTS = {
     STEP_03: 'Step 03',
     FEES: 'Fees',
     PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
+    MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
+    MAX_TOTAL_LOSS: 'Maximum Total Loss {percent}',
     MIN_TRADING_DAYS: 'Minimum Trading Days',
     TOTAL_TRADING_PERIOD: 'Total Trading Period',
     CHALLENGE: 'Challenge'
   },
   STEP: {
-    TITLE: 'How the Prop Trader Challeng Works',
+    TITLE: 'How the Prop Trader Challenge Works',
     DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    STEP: 'STEP 0',
+    DESC_PHASE_ONE: 'Successfully pass the Challenge Phase to become an Prop Trader.',
+    STEP: 'Step 0',
+    STEP_01: {
+      PROFIT_TARGET: 'Profit target {percent}',
+      MAX_LOSS: 'Maximum Loss {percent}',
+      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
+      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'Profit target {percent}',
+      MAX_LOSS: 'Maximum Loss {percent}',
+      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
+      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'No profit target',
+      MAX_LOSS: 'Maximum Loss {percent}',
+      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
+      MIN_TRADING_DAYS: 'Get refund'
+    },
     CHALLENGE_PHASE: 'Challenge Phase',
     CHALLENGE_PHASE_DESC:
       'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',

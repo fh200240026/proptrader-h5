@@ -13,7 +13,7 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
   const error = ref(null)
 
   // 获取账户价格数据
-  const fetchAccountPriceData = async () => {
+  const fetchAccountPriceData = async (challengeType = 0) => {
     // 如果已有数据则直接返回
     if (accountPriceData.value.options.length > 0) {
       return accountPriceData.value
@@ -22,7 +22,7 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
     try {
       loading.value = true
       error.value = null
-      const { data } = await getAccountPriceDataApi()
+      const { data } = await getAccountPriceDataApi(challengeType)
       console.log('Fetched account price data:', data)
       accountPriceData.value = data
       return accountPriceData.value
@@ -42,11 +42,14 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
   })
 
   // 强制刷新账户价格数据
-  const refreshAccountPriceData = async () => {
+  const refreshAccountPriceData = async (params = {}) => {
     try {
       loading.value = true
       error.value = null
-      const { data } = await getAccountPriceDataApi()
+      const { data } = await getAccountPriceDataApi({
+        challengeType: params.challengeType || 0,
+        ...params
+      })
       console.log('Refreshed account price data:', data)
       accountPriceData.value = data
       return accountPriceData.value

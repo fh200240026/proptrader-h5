@@ -217,9 +217,10 @@ export const TEXTS = {
       title: '账户余额',
       message: '选择您首选的账户余额。更高的余额提供更大的交易机会，但也需要更大的初始投资。'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: '选择账户规模:',
-      TWO_PHASE: '2阶段挑战'
+    CHALLENGE_TYPE: {
+      TITLE: '挑战类型',
+      TWO_PHASE: '2阶段挑战',
+      ONE_PHASE: '1阶段挑战'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -552,10 +553,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: '开始阶段评估',
         START_PROP_TRADER_ACCOUNT: '开始您的 Prop Trader 账户'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: '开始阶段评估',
-        PHASE_2: '开始资金账户'
       }
     },
     STATISTICS: {
@@ -1325,7 +1322,27 @@ export const TEXTS = {
   STEP: {
     TITLE: 'Prop Trader 挑战如何运作',
     DESC: '成功通过挑战阶段和评估阶段成为 Prop Trader。',
+    DESC_PHASE_ONE: '成功通过挑战阶段成为 Prop Trader。',
     STEP: '步骤 0',
+    STEP_01: {
+      PROFIT_TARGET: '利润目标 {percent}',
+      MAX_LOSS: '最大损失 {percent}',
+      MAX_DAILY_LOSS: '最大每日损失 {percent}',
+      MIN_TRADING_DAYS: '最小交易天数 {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: '利润目标 {percent}',
+      MAX_LOSS: '最大损失 {percent}',
+      MAX_DAILY_LOSS: '最大每日损失 {percent}',
+      MIN_TRADING_DAYS: '最小交易天数 {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: '无利润目标',
+      MAX_LOSS: '最大损失 {percent}',
+      MAX_DAILY_LOSS: '最大每日损失 {percent}',
+      MIN_TRADING_DAYS: '获取退款'
+    },
+
     CHALLENGE_PHASE: '挑战阶段',
     CHALLENGE_PHASE_DESC:
       'Vebson 挑战赛旨在教育交易者并帮助他们掌握有效的交易习惯。参与者通过遵守我们基于基本风险管理原则的交易目标来展示他们的技能。成功完成 Vebson 挑战赛后，交易者晋级到评估阶段。',

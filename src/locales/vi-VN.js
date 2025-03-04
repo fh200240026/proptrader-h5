@@ -225,9 +225,10 @@ export const TEXTS = {
       message:
         'Chọn số dư tài khoản ưa thích của bạn. Số dư cao hơn mang lại cơ hội giao dịch lớn hơn nhưng cũng yêu cầu đầu tư ban đầu lớn hơn.'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'Chọn quy mô tài khoản:',
-      TWO_PHASE: 'Thử thách 2 giai đoạn'
+    CHALLENGE_TYPE: {
+      TITLE: 'Loại thử thách',
+      TWO_PHASE: 'Thử thách 2 giai đoạn',
+      ONE_PHASE: 'Thử thách 1 giai đoạn'
     },
     ACCOUNT_TYPE: 'Loại tài khoản',
     ACCOUNT_TYPE_INFO: {
@@ -486,6 +487,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'Thử thách',
       LABELS: {
+        CHALLENGE_TYPE: 'Loại thử thách',
         STATUS: 'Trạng thái',
         START: 'Bắt đầu',
         ACCOUNT_SIZE: 'Quy mô tài khoản',
@@ -495,6 +497,10 @@ export const TEXTS = {
         LAST_UPDATED: 'Cập nhật lần cuối'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: 'Thử thách 2 giai đoạn',
+          ONE_PHASE: 'Thử thách 1 giai đoạn'
+        },
         DOWNLOAD: 'Tải xuống',
         CANCELED: 'Đã hủy',
         VBS_BASIC: 'VBS Basic',
@@ -565,10 +571,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'Bắt đầu đánh giá giai đoạn',
         START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Prop Trader của bạn'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'Bắt đầu đánh giá giai đoạn',
-        PHASE_2: 'Bắt đầu tài khoản được cấp vốn'
       }
     },
     STATISTICS: {
@@ -1346,7 +1348,26 @@ export const TEXTS = {
   STEP: {
     TITLE: 'Cách thức Prop Trader Challenge hoạt động',
     DESC: 'Vượt qua thành công Giai đoạn Thử thách và Giai đoạn Đánh giá để trở thành Prop Trader.',
+    DESC_PHASE_ONE: 'Vượt qua thành công Giai đoạn Thử thách để trở thành Prop Trader.',
     STEP: 'BƯỚC 0',
+    STEP_01: {
+      PROFIT_TARGET: 'Mục tiêu lợi nhuận {percent}',
+      MAX_LOSS: 'Thua lỗ tối đa {percent}',
+      MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày {percent}',
+      MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'Mục tiêu lợi nhuận {percent}',
+      MAX_LOSS: 'Thua lỗ tối đa {percent}',
+      MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày {percent}',
+      MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'Không có mục tiêu lợi nhuận',
+      MAX_LOSS: 'Thua lỗ tối đa {percent}',
+      MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày {percent}',
+      MIN_TRADING_DAYS: 'Hoàn lại phí'
+    },
     CHALLENGE_PHASE: 'Giai đoạn Thử thách',
     CHALLENGE_PHASE_DESC:
       'Vebson Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công Vebson Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',

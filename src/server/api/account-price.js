@@ -2,25 +2,26 @@ import { apiAdapter } from '@/server/request/api-adapter'
 import { t } from '@/plugins/i18n'
 
 // 获取账户价格数据
-export const getAccountPriceDataApi = () => {
+export const getAccountPriceDataApi = (params = {}) => {
   return apiAdapter(
     `/ftmo/getAccountPrice`,
     {
-      method: 'GET'
-      // headers: {
-      //   'Accept-Language': 'zh-CN'
-      // }
+      method: 'GET',
+      params: {
+        challengeType: params.challengeType || 0,
+        ...params
+      }
     },
     {
       path: 'account-price.js',
       delay: 300
     }
   ).then(response => ({
-    data: transformApiData(response.data)
+    data: transformApiData(response.data, params)
   }))
 }
 // 数据转换方法
-const transformApiData = (data = []) => {
+const transformApiData = (data = [], params = {}) => {
   try {
     if (!Array.isArray(data) || !data.length) {
       return {
@@ -181,7 +182,7 @@ const transformApiData = (data = []) => {
     return {
       options,
       conditionsMap,
-      homeData: transformHomeApiData(data)
+      homeData: transformHomeApiData(data, params)
     }
   } catch (error) {
     console.error('Error transforming account price data:', error)
@@ -194,109 +195,181 @@ const transformApiData = (data = []) => {
 }
 
 // 数据转换为主业需要的方法
-const transformHomeApiData = (data = []) => {
+const transformHomeApiData = (data = [], params = {}) => {
   try {
     if (!Array.isArray(data) || !data.length) {
       return []
     }
 
     const conditionsMap = data.reduce((acc, item) => {
-      acc[item.balance] = [
-        {
-          key: 1,
-          title: t('ACCOUNT_PRICE.STEP.STEP_01'),
-          items: [
-            {
-              title: t('ACCOUNT_PRICE.TITLES.FEES'),
-              value: `$${item.price}`,
-              originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
-              tag: item.isBuyOneGetOneCoupon
-                ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
-                : undefined
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
-              value: `$${item.stepOneProfitTarget}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
-              value: `$${item.stepOneMaxDailyLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
-              value: `$${item.stepOneMaxLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
-              value: `${item.stepOneTradeDays}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
-            }
-          ]
-        },
-        {
-          key: 2,
-          title: t('ACCOUNT_PRICE.STEP.STEP_02'),
-          items: [
-            {
-              title: t('ACCOUNT_PRICE.TITLES.FEES'),
-              value: t('ACCOUNT_PRICE.VALUES.FREE')
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
-              value: `$${item.stepTwoProfitTarget}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
-              value: `$${item.stepTwoMaxDailyLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
-              value: `$${item.stepTwoMaxLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
-              value: `${item.stepTwoTradeDays}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
-            }
-          ]
-        },
-        {
-          key: 3,
-          title: t('ACCOUNT_PRICE.STEP.STEP_03'),
-          items: [
-            {
-              title: t('ACCOUNT_PRICE.TITLES.FEES'),
-              value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
-              value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
-              value: `$${item.stepThreeMaxDailyLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
-              value: `$${item.stepThreeMaxLoss}`
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
-              value: '-'
-            },
-            {
-              title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
-              value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
-            }
-          ]
-        }
-      ]
+      // 根据challengeType返回不同的数据结构
+      if (params.challengeType === 1) {
+        // 一阶段挑战只需要两个步骤
+        acc[item.balance] = [
+          {
+            key: 1,
+            title: t('ACCOUNT_PRICE.STEP.STEP_01'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: `$${item.price}`,
+                originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
+                tag: item.isBuyOneGetOneCoupon
+                  ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                  : undefined
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: `$${item.stepOneProfitTarget}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepOneMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepOneMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: `${item.stepOneTradeDays}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          },
+          {
+            key: 2,
+            title: t('ACCOUNT_PRICE.STEP.STEP_02'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepThreeMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepThreeMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: '-'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          }
+        ]
+      } else {
+        // 两阶段挑战保持原有的三个步骤
+        acc[item.balance] = [
+          {
+            key: 1,
+            title: t('ACCOUNT_PRICE.STEP.STEP_01'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: `$${item.price}`,
+                originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
+                tag: item.isBuyOneGetOneCoupon
+                  ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                  : undefined
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: `$${item.stepOneProfitTarget}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepOneMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepOneMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: `${item.stepOneTradeDays}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          },
+          {
+            key: 2,
+            title: t('ACCOUNT_PRICE.STEP.STEP_02'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: t('ACCOUNT_PRICE.VALUES.FREE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: `$${item.stepTwoProfitTarget}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepTwoMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepTwoMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: `${item.stepTwoTradeDays}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          },
+          {
+            key: 3,
+            title: t('ACCOUNT_PRICE.STEP.STEP_03'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepThreeMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepThreeMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: '-'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          }
+        ]
+      }
       return acc
     }, {})
 

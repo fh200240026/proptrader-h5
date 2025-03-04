@@ -87,7 +87,6 @@
         </div>
       </div>
     </div>
-
     <!-- 进入下一阶段按钮 -->
     <van-button
       v-if="showNextLevelButton"
@@ -144,6 +143,10 @@ const props = defineProps({
     })
   },
   step: {
+    type: Number,
+    default: 0
+  },
+  challengeType: {
     type: Number,
     default: 0
   }
@@ -203,9 +206,13 @@ const showNextLevelButton = computed(() => {
 // 按钮文本
 const nextLevelButtonText = computed(() => {
   if (props.step === 1) {
-    return t('ACCOUNT_DETAIL.OBJECTIVES.NEXT_LEVEL.PHASE_1')
+    if (props.challengeType === 1) {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
+    } else {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PHASE_EVALUATION')
+    }
   } else if (props.step === 2) {
-    return t('ACCOUNT_DETAIL.OBJECTIVES.NEXT_LEVEL.PHASE_2')
+    return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
   }
   return ''
 })

@@ -238,9 +238,10 @@ export const TEXTS = {
       message:
         'अपना पसंदीदा खाता शेष चुनें। उच्च शेष राशि अधिक ट्रेडिंग अवसर प्रदान करती है लेकिन साथ ही बड़े प्रारंभिक निवेश की आवश्यकता होती है।'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'खाता आकार चुनें:',
-      TWO_PHASE: '2 फेज चैलेंज'
+    CHALLENGE_TYPE: {
+      TITLE: 'चैलेंज प्रकार',
+      TWO_PHASE: '2 फेज चैलेंज',
+      ONE_PHASE: '1 फेज चैलेंज'
     },
     ACCOUNT_TYPE: 'खाता प्रकार',
     ACCOUNT_TYPE_INFO: {
@@ -500,6 +501,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'चैलेंज',
       LABELS: {
+        CHALLENGE_TYPE: 'चैलेंज प्रकार',
         STATUS: 'स्थिति',
         START: 'शुरू',
         ACCOUNT_SIZE: 'खाता आकार',
@@ -509,6 +511,10 @@ export const TEXTS = {
         LAST_UPDATED: 'अंतिम अपडेट'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: '2 चरण चैलेंज',
+          ONE_PHASE: '1 चरण चैलेंज'
+        },
         DOWNLOAD: 'डाउनलोड',
         CANCELED: 'रद्द',
         VBS_BASIC: 'VBS Basic',
@@ -577,10 +583,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'फेज इवैल्यूएशन शुरू करें',
         START_PROP_TRADER_ACCOUNT: 'अपना Prop Trader खाता शुरू करें'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'फेज इवैल्यूएशन शुरू करें',
-        PHASE_2: 'फंडेड अकाउंट शुरू करें'
       }
     },
     STATISTICS: {
@@ -1356,7 +1358,26 @@ export const TEXTS = {
   STEP: {
     TITLE: 'Prop Trader चैलेंज कैसे काम करता है',
     DESC: 'चैलेंज फेज और इवैल्यूएशन फेज को सफलतापूर्वक पास करके Prop Trader बनें।',
+    DESC_PHASE_ONE: 'चैलेंज फेज को सफलतापूर्वक पास करके Prop Trader बनें।',
     STEP: 'चरण 0',
+    STEP_01: {
+      PROFIT_TARGET: 'लाभ लक्ष्य {percent}',
+      MAX_LOSS: 'अधिकतम हानि {percent}',
+      MAX_DAILY_LOSS: 'अधिकतम दैनिक हानि {percent}',
+      MIN_TRADING_DAYS: 'न्यूनतम ट्रेडिंग दिन {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'लाभ लक्ष्य {percent}',
+      MAX_LOSS: 'अधिकतम हानि {percent}',
+      MAX_DAILY_LOSS: 'अधिकतम दैनिक हानि {percent}',
+      MIN_TRADING_DAYS: 'न्यूनतम ट्रेडिंग दिन {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'कोई लाभ लक्ष्य नहीं',
+      MAX_LOSS: 'अधिकतम हानि {percent}',
+      MAX_DAILY_LOSS: 'अधिकतम दैनिक हानि {percent}',
+      MIN_TRADING_DAYS: 'रिफंड प्राप्त करें'
+    },
     CHALLENGE_PHASE: 'चैलेंज फेज',
     CHALLENGE_PHASE_DESC:
       'Vebson चैलेंज ट्रेडर्स को शिक्षित करने और उन्हें प्रभावी ट्रेडिंग आदतों में महारत हासिल करने में मदद करने के लिए डिज़ाइन किया गया है। प्रतिभागी हमारे ट्रेडिंग उद्देश्यों का पालन करके अपने कौशल का प्रदर्शन करते हैं, जो आवश्यक जोखिम प्रबंधन सिद्धांतों पर आधारित हैं। Vebson चैलेंज को सफलतापूर्वक पूरा करने पर, ट्रेडर्स मूल्यांकन चरण में आगे बढ़ते हैं।',

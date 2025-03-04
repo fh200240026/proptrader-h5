@@ -236,9 +236,10 @@ export const TEXTS = {
       message:
         'เลือกยอดเงินในบัญชีที่คุณต้องการ ยอดเงินที่สูงขึ้นจะเพิ่มโอกาสในการซื้อขายมากขึ้น แต่ก็ต้องใช้เงินลงทุนเริ่มต้นที่มากขึ้นด้วย'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'เลือกขนาดบัญชี:',
-      TWO_PHASE: 'ความท้าทาย 2 ขั้นตอน'
+    CHALLENGE_TYPE: {
+      TITLE: 'ประเภทความท้าทาย',
+      TWO_PHASE: 'ความท้าทาย 2 ขั้นตอน',
+      ONE_PHASE: 'ความท้าทาย 1 ขั้นตอน'
     },
     ACCOUNT_TYPE: 'ประเภทบัญชี',
     ACCOUNT_TYPE_INFO: {
@@ -496,6 +497,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'ความท้าทาย',
       LABELS: {
+        CHALLENGE_TYPE: 'ประเภทความท้าทาย',
         STATUS: 'สถานะ',
         START: 'เริ่มต้น',
         ACCOUNT_SIZE: 'ขนาดบัญชี',
@@ -505,6 +507,10 @@ export const TEXTS = {
         LAST_UPDATED: 'อัปเดตล่าสุด'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: 'ความท้าทาย 2 ขั้นตอน',
+          ONE_PHASE: 'ความท้าทาย 1 ขั้นตอน'
+        },
         DOWNLOAD: 'ดาวน์โหลด',
         CANCELED: 'ยกเลิกแล้ว',
         VBS_BASIC: 'VBS Basic',
@@ -573,10 +579,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'เริ่มขั้นตอนการประเมิน',
         START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชี Prop Trader ของคุณ'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'เริ่มขั้นตอนการประเมิน',
-        PHASE_2: 'เริ่มบัญชีที่ได้รับเงินทุน'
       }
     },
     STATISTICS: {
@@ -1350,7 +1352,26 @@ export const TEXTS = {
   STEP: {
     TITLE: 'ความท้าทาย Prop Trader ทำงานอย่างไร',
     DESC: 'ผ่านช่วงความท้าทายและช่วงการประเมินให้สำเร็จเพื่อเป็น Prop Trader',
+    DESC_PHASE_ONE: 'ผ่านความท้าทายเพื่อเป็น Prop Trader',
     STEP: 'ขั้นตอนที่ 0',
+    STEP_01: {
+      PROFIT_TARGET: 'เป้าหมายกำไร {percent}',
+      MAX_LOSS: 'การขาดทุนสูงสุด {percent}',
+      MAX_DAILY_LOSS: 'การขาดทุนสูงสุดต่อวัน {percent}',
+      MIN_TRADING_DAYS: 'จำนวนวันเทรดขั้นต่ำ {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'เป้าหมายกำไร {percent}',
+      MAX_LOSS: 'การขาดทุนสูงสุด {percent}',
+      MAX_DAILY_LOSS: 'การขาดทุนสูงสุดต่อวัน {percent}',
+      MIN_TRADING_DAYS: 'จำนวนวันเทรดขั้นต่ำ {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'ไม่มีเป้าหมายกำไร',
+      MAX_LOSS: 'การขาดทุนสูงสุด {percent}',
+      MAX_DAILY_LOSS: 'การขาดทุนสูงสุดต่อวัน {percent}',
+      MIN_TRADING_DAYS: 'รับคืนเงินค่าธรรมเนียม'
+    },
     CHALLENGE_PHASE: 'ช่วงความท้าทาย',
     CHALLENGE_PHASE_DESC:
       'ความท้าทาย Vebson ได้รับการออกแบบเพื่อให้ความรู้แก่เทรดเดอร์และช่วยให้พวกเขาเชี่ยวชาญในนิสัยการเทรดที่มีประสิทธิภาพ ผู้เข้าร่วมแสดงทักษะของตนโดยยึดตามวัตถุประสงค์การเทรดของเรา ซึ่งอิงตามหลักการจัดการความเสี่ยงที่สำคัญ เมื่อผ่านความท้าทาย Vebson สำเร็จ เทรดเดอร์จะก้าวไปสู่ช่วงการประเมิน',

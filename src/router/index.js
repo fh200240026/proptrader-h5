@@ -13,8 +13,12 @@ import PrivacyPolicy from '@/views/privacy-policy/index.vue'
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
 import ChallengeRules from '@/views/home/challenge-rules/index.vue'
-import HomeStep from '@/views/home/step/index.vue'
-import HomeTradingCondition from '@/views/home/tradingCondtion/index.vue'
+// import HomeStep from '@/views/home/step/index.vue'
+import HomeStepPhaseOne from '@/views/home/step/PhaseOne.vue'
+import HomeStepPhaseTwo from '@/views/home/step/PhaseTwo.vue'
+// import HomeTradingCondition from '@/views/home/tradingCondition/index.vue'
+import HomeTradingConditionPhaseOne from '@/views/home/tradingCondition/PhaseOne.vue'
+import HomeTradingConditionPhaseTwo from '@/views/home/tradingCondition/PhaseTwo.vue'
 import Leaderboard from '@/views/home/leaderboard/index.vue'
 import Promotions from '@/views/home/promotions/index.vue'
 import PromotionDetail from '@/views/home/promotions/detail/index.vue'
@@ -133,15 +137,35 @@ export const nestedRoutes = [
               }
             ]
           },
+          // {
+          //   path: 'step',
+          //   name: ROUTES.HOME_STEP,
+          //   component: HomeStep
+          // },
           {
-            path: 'step',
-            name: ROUTES.HOME_STEP,
-            component: HomeStep
+            path: 'step-phase-one',
+            name: ROUTES.HOME_STEP_PHASE_ONE,
+            component: HomeStepPhaseOne
           },
           {
-            path: 'trading-condition',
-            name: ROUTES.HOME_TRADING_CONDITION,
-            component: HomeTradingCondition
+            path: 'step-phase-two',
+            name: ROUTES.HOME_STEP_PHASE_TWO,
+            component: HomeStepPhaseTwo
+          },
+          // {
+          //   path: 'trading-condition',
+          //   name: ROUTES.HOME_TRADING_CONDITION,
+          //   component: HomeTradingCondition
+          // },
+          {
+            path: 'trading-condition-phase-one',
+            name: ROUTES.HOME_TRADING_CONDITION_PHASE_ONE,
+            component: HomeTradingConditionPhaseOne
+          },
+          {
+            path: 'trading-condition-phase-two',
+            name: ROUTES.HOME_TRADING_CONDITION_PHASE_TWO,
+            component: HomeTradingConditionPhaseTwo
           },
           {
             path: 'chat',

@@ -345,12 +345,15 @@ onMounted(() => {
               display: flex;
               justify-content: center;
               align-items: center;
-              width: 68px;
-              height: 26px;
+              min-height: 26px;
+              max-height: 32px;
               padding: 4px 8px;
               background: rgb(242 255 248 / 10%);
               color: $text-white-0;
               font-size: 12px;
+              text-align: center;
+              min-width: 68px;
+              max-width: 88px;
               line-height: 14px;
               border-radius: 10px;
 

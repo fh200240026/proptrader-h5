@@ -6,6 +6,11 @@
 
     <div class="challenge-info">
       <div class="info-row">
+        <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CHALLENGE_TYPE') }}</span>
+        <span class="value">{{ getChallengeTypeText }}</span>
+      </div>
+
+      <div class="info-row">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.STATUS') }}</span>
         <span
           class="value"
@@ -58,7 +63,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { Toast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
@@ -70,6 +75,13 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   }
+})
+
+// 添加计算属性来获取挑战类型文本
+const getChallengeTypeText = computed(() => {
+  return props.account?.challengeType === 0
+    ? t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CHALLENGE_TYPE.TWO_PHASE')
+    : t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CHALLENGE_TYPE.ONE_PHASE')
 })
 
 const showCredentialsDialog = ref(false)

@@ -15,7 +15,11 @@
         <consistency-score :score="tradeDetail?.consistencyScore" />
 
         <!-- Objectives 信息卡片 -->
-        <objectives :objectives="tradeDetail?.objectives" :step="tradeDetail?.step" />
+        <objectives
+          :objectives="tradeDetail?.objectives"
+          :step="tradeDetail?.step"
+          :challenge-type="tradeDetail?.challengeType"
+        />
 
         <!-- Statistics 信息卡片 -->
         <statistics :statistics="tradeDetail?.statistics" />

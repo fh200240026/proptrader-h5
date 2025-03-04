@@ -80,10 +80,10 @@ const handleRequestPayout = async () => {
 
   :deep(.request-payout-btn) {
     position: relative;
-    width: 142px;
+    min-width: 142px;
     height: 36px;
     margin: 0 auto;
-    padding: 0;
+    padding: 0 10px;
     background: $primary-color;
     color: $text-white-0;
     font-family: $font-family-bold;
@@ -94,7 +94,7 @@ const handleRequestPayout = async () => {
 
     .van-button__content {
       height: 36px;
-      line-height: 36px;
+      line-height: 18px;
     }
   }
 }

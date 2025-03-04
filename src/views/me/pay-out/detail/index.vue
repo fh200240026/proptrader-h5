@@ -221,7 +221,7 @@ onMounted(() => {
 
             .status {
               &.status-3 {
-                color: $warning-color;
+                // color: $warning-color;
               }
 
               &.status-2 {

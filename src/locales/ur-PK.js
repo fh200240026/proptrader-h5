@@ -218,9 +218,10 @@ export const TEXTS = {
       message:
         'اپنا پسندیدہ اکاؤنٹ بیلنس منتخب کریں۔ زیادہ بیلنس بڑے ٹریڈنگ مواقع فراہم کرتا ہے لیکن اس کے لیے بڑی ابتدائی سرمایہ کاری کی ضرورت ہوتی ہے۔'
     },
-    CHOOSE_ACCOUNT_SIZE: {
-      TITLE: 'اکاؤنٹ سائز منتخب کریں:',
-      TWO_PHASE: '2 مرحلہ چیلنج'
+    CHALLENGE_TYPE: {
+      TITLE: 'چیلنج قسم',
+      TWO_PHASE: '2 مرحلہ چیلنج',
+      ONE_PHASE: '1 مرحلہ چیلنج'
     },
     ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
     ACCOUNT_TYPE_INFO: {
@@ -480,6 +481,7 @@ export const TEXTS = {
     TRADER_CHALLENGE: {
       TITLE: 'چیلنج',
       LABELS: {
+        CHALLENGE_TYPE: 'چیلنج پروگرام',
         STATUS: 'حیثیت',
         START: 'شروع',
         ACCOUNT_SIZE: 'اکاؤنٹ سائز',
@@ -489,6 +491,10 @@ export const TEXTS = {
         LAST_UPDATED: 'آخری اپ ڈیٹ'
       },
       VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: '2 فاز چیلنج',
+          ONE_PHASE: '1 فاز چیلنج'
+        },
         DOWNLOAD: 'ڈاؤن لوڈ',
         CANCELED: 'منسوخ',
         VBS_BASIC: 'VBS Basic',
@@ -557,10 +563,6 @@ export const TEXTS = {
       BUTTONS: {
         START_PHASE_EVALUATION: 'تشخیصی مرحلہ شروع کریں',
         START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں'
-      },
-      NEXT_LEVEL: {
-        PHASE_1: 'تشخیصی مرحلہ شروع کریں',
-        PHASE_2: 'فنڈڈ اکاؤنٹ شروع کریں'
       }
     },
     STATISTICS: {
@@ -1317,6 +1319,55 @@ export const TEXTS = {
       TOAST: 'فنکشنلٹی ابھی بہتر کی جا رہی ہے',
       CHAT: 'لائیو چیٹ'
     }
+  },
+  TRADING_CONDITION: {
+    VEBSON_PROP_CHALLENGE: 'Prop Trader چیلنج',
+    TRADING_CONDITION: 'ٹریڈنگ شرائط',
+    ACCOUNT_BALANCE: 'اکاؤنٹ بیلنس (USD)',
+    STEP_01: 'مرحلہ 01',
+    STEP_02: 'مرحلہ 02',
+    STEP_03: 'مرحلہ 03',
+    FEES: 'فیس',
+    PROFIT_TARGET: 'منافع کا ہدف',
+    MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان',
+    MAX_TOTAL_LOSS: 'زیادہ سے زیادہ کل نقصان',
+    MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن',
+    TOTAL_TRADING_PERIOD: 'کل ٹریڈنگ مدت',
+    CHALLENGE: 'چیلنج'
+  },
+  STEP: {
+    TITLE: 'Prop Trader چیلنج کیسے کام کرتا ہے',
+    DESC: 'چیلنج فیز اور تصدیق فیز کو کامیابی سے پاس کرنے کے لیے Prop Trader بنیں۔',
+    DESC_PHASE_ONE: 'چیلنج فیز کو کامیابی سے پاس کرنے کے لیے Prop Trader بنیں۔',
+    STEP: 'مرحلہ 0',
+    STEP_01: {
+      PROFIT_TARGET: 'منافع کا ہدف {percent}',
+      MAX_LOSS: 'زیادہ سے زیادہ نقصان {percent}',
+      MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان {percent}',
+      MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'منافع کا ہدف {percent}',
+      MAX_LOSS: 'زیادہ سے زیادہ نقصان {percent}',
+      MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان {percent}',
+      MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: 'منافع کا ہدف نہیں',
+      MAX_LOSS: 'زیادہ سے زیادہ نقصان {percent}',
+      MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان {percent}',
+      MIN_TRADING_DAYS: 'واپسی حاصل کریں'
+    },
+    CHALLENGE_PHASE: 'چیلنج فیز',
+    CHALLENGE_PHASE_DESC:
+      'ویبسن چیلنج ٹریڈرز کو تربیت دینے اور مؤثر ٹریڈنگ عادات پر مہارت حاصل کرنے میں مدد کرنے کے لیے ڈیزائن کیا گیا ہے۔ شرکاء ہماری ٹریڈنگ اہداف کی پیروی کرتے ہوئے اپنی صلاحیتوں کا مظاہرہ کرتے ہیں، جو بنیادی رسک مینجمنٹ اصولوں پر مبنی ہیں۔ ویبسن چیلنج کو کامیابی سے مکمل کرنے کے بعد، ٹریڈرز تشخیصی مرحلے میں آگے بڑھتے ہیں۔',
+    EVALUATION_PHASE: 'تشخیصی فیز',
+    EVALUATION_PHASE_DESC:
+      'تشخیصی مرحلہ ان مہارتوں کی تصدیق کرتا ہے جو ٹریڈرز نے ویبسن چیلنج کے دوران دکھائی تھیں۔ اس مرحلے میں، ٹریڈنگ اہداف کو سادہ بنا دیا جاتا ہے، منافع کے ہدف کو نصف کر دیا جاتا ہے، جبکہ زیادہ سے زیادہ نقصان کے قوانین برقرار رہتے ہیں۔ کامیاب مکمل ہونے پر، ٹریڈرز کو پراپ ٹریڈرز کے طور پر تسلیم کیا جاتا ہے۔',
+    BECOME_PROP_TRADER: 'پراپ ٹریڈر بنیں',
+    BECOME_PROP_TRADER_DESC:
+      'دونوں مراحل کو کامیابی سے مکمل کرنے سے، ٹریڈرز ٹریڈنگ پر اپنی مہارت کا مظاہرہ کرتے ہیں۔ پراپ ٹریڈر کے طور پر، انہیں فنڈڈ ٹریڈنگ اکاؤنٹ تک رسائی دی جاتی ہے، جو انہیں ٹریڈ کرنے اور منافع کمانے کی اجازت دیتا ہے۔ اس کے علاوہ، پراپ ٹریڈرز چیلنج فیز کے دوران ادا کی گئی فیس کی واپسی کے اہل ہیں۔',
+    CHALLENGE: 'چیلنج'
   },
   // 正尝试唤起app，请稍等
   LOADINGSTR: 'ہم ایپ کو فعال کرنے کی کوشش کر رہے ہیں۔ براہ کرم تھوڑی دیر انتظار کریں۔',
