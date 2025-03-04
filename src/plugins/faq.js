@@ -2,6 +2,7 @@ import { _getUrlParamValue } from '@/utils'
 
 export const ID_CONFIG = {
   hiya: '966785864966707',
+  hiya_pwa: '3668505873448459',
   cyberads_app: '594501863497731',
   firemobo: '1857640194977883',
   Ahajoy: '1291212495501719',
