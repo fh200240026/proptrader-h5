@@ -31,13 +31,13 @@ export const SUPPORTED_LOCALES_MAP = {
  * 支持的语言名称映射
  */
 export const SUPPORTED_LOCALES_NAME = {
-  'zh-CN': '中文',
+  'en-US': 'English',
   'ur-PK': 'اردو',
   'hi-IN': 'हिंदी',
   'ms-MY': 'Bahasa Melayu',
   'th-TH': 'ภาษาไทย',
   'vi-VN': 'Tiếng Việt',
-  'en-US': 'English'
+  'zh-CN': '中文'
 }
 
 export const VERIFICATION_CODE_TYPES = {

@@ -1252,7 +1252,7 @@ export const TEXTS = {
     },
     STEP05: {
       TITLE: '用户高度认可',
-      DESC: '加入超过 [[highlight]]100,000 交易者的选择。',
+      DESC: '加入超过 [[highlight]]100,000[[/highlight]] 名交易者的选择。',
       APPLY_BTN: '立即申请'
     }
   },
