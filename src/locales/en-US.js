@@ -1324,9 +1324,9 @@ export const TEXTS = {
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challange',
+      CHALLENGE2: '2 Phase Challenge',
       CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challange',
+      CHALLENGE1: '1 Phase Challenge',
       CHALLENGE1_TITLE: '1-step Evaluation Process',
       FREE: 'Free Trial',
       FREE_TITLE: 'An abridged version of an Challenge',
