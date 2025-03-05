@@ -107,7 +107,7 @@ const list = [
     color: '#F15B44',
     bg: home_step_bg3,
     contentBg: 'red',
-    desc: t('STEP.BECOME_PROP_TRADER_DESC'),
+    desc: t('STEP.BECOME_PROP_TRADER_DESC_PHASE_ONE'),
     list: [
       t('STEP.STEP_03.PROFIT_TARGET'),
       t('STEP.STEP_03.MAX_LOSS', { percent: '6%' }),

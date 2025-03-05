@@ -1390,6 +1390,8 @@ export const TEXTS = {
     BECOME_PROP_TRADER: 'Menjadi Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'Dengan berjaya menyelesaikan kedua-dua fasa, pedagang menunjukkan penguasaan mereka dalam perdagangan. Sebagai Prop Trader, mereka diberi akses kepada akaun perdagangan yang dibiayai, membolehkan mereka berdagang dan mendapat keuntungan. Selain itu, Prop Trader layak untuk mendapatkan bayaran balik yuran yang dibayar semasa fasa Cabaran.',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      'Dengan berjaya menyelesaikan fasa cabaran, pedagang menunjukkan penguasaan mereka dalam perdagangan. Sebagai Prop Trader, mereka diberi akses kepada akaun perdagangan yang dibiayai, membolehkan mereka berdagang dan mendapat keuntungan. Selain itu, Prop Trader layak untuk mendapatkan bayaran balik yuran yang dibayar semasa fasa Cabaran.',
     CHALLENGE: 'Cabaran'
   },
   // 正尝试唤起app，请稍等

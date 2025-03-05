@@ -101,7 +101,7 @@ import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
 import { watch, ref, computed } from 'vue'
 import { showToast } from 'vant'
-import { SUPPORTED_LOCALES_NAME } from '@/constants/enums'
+import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 
@@ -117,19 +117,27 @@ import flagViVN from '@/assets/images/flags/vi-VN@2x.png'
 // 国旗图片映射
 const FLAGS = {
   en: flagEnUK,
-  zh: flagZhCN,
   hi: flagHiIN,
   ms: flagMsMY,
   th: flagThTH,
   ur: flagUrPK,
   vi: flagViVN,
-  'zh-CN': flagZhCN,
+  zh: flagZhCN,
+  // id: flagIdID,
+  // fil: flagFilPH,
+  // es: flagEsES,
+  // pt: flagPtPT,
+  'en-US': flagEnUK,
   'hi-IN': flagHiIN,
   'ms-MY': flagMsMY,
   'th-TH': flagThTH,
   'ur-PK': flagUrPK,
   'vi-VN': flagViVN,
-  'en-US': flagEnUK
+  'zh-CN': flagZhCN
+  // 'id-ID': flagIdID,
+  // 'fil-PH': flagFilPH,
+  // 'es-ES': flagEsES,
+  // 'pt-PT': flagPtPT
 }
 
 // 菜单类型枚举
@@ -181,8 +189,8 @@ const avatar = computed(() => {
 
 // 获取国旗图标
 const getFlagIcon = code => {
-  const mappedCode = LOCALE_MAPPING[code] || 'zh-CN'
-  return FLAGS[mappedCode] || FLAGS['zh-CN']
+  const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
+  return FLAGS[mappedCode] || FLAGS['en-US']
 }
 
 const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
@@ -299,27 +307,9 @@ watch(route, () => {
   showLanguageMenu.value = false
 })
 
-// 语言代码映射关系
-const LOCALE_MAPPING = {
-  en: 'en-US',
-  'en-US': 'en-US',
-  zh: 'zh-CN',
-  'zh-CN': 'zh-CN',
-  hi: 'hi-IN',
-  'hi-IN': 'hi-IN',
-  ms: 'ms-MY',
-  'ms-MY': 'ms-MY',
-  th: 'th-TH',
-  'th-TH': 'th-TH',
-  ur: 'ur-PK',
-  'ur-PK': 'ur-PK',
-  vi: 'vi-VN',
-  'vi-VN': 'vi-VN'
-}
-
 // 检查语言代码是否匹配
 const isLocaleMatch = (code1, code2) => {
-  return LOCALE_MAPPING[code1] === LOCALE_MAPPING[code2]
+  return SUPPORTED_LOCALES_MAP[code1] === SUPPORTED_LOCALES_MAP[code2]
 }
 </script>
 

@@ -4,7 +4,19 @@ import { i18n } from '@/plugins/i18n'
 /**
  * 支持的语言列表
  */
-export const SUPPORTED_LOCALES = ['en-US', 'zh-CN', 'hi-IN', 'th-TH', 'ur-PK', 'vi-VN', 'ms-MY']
+export const SUPPORTED_LOCALES = [
+  'en-US',
+  'ur-PK',
+  'hi-IN',
+  'ms-MY',
+  'th-TH',
+  'vi-VN',
+  'zh-CN'
+  // 'id-ID',
+  // 'fil-PH',
+  // 'es-ES',
+  // 'pt-PT'
+]
 
 /**
  * 语言代码映射表 - 将简短语言代码映射到完整语言代码
@@ -17,6 +29,10 @@ export const SUPPORTED_LOCALES_MAP = {
   th: 'th-TH',
   ur: 'ur-PK',
   vi: 'vi-VN',
+  id: 'id-ID',
+  fil: 'fil-PH',
+  es: 'es-ES',
+  pt: 'pt-PT',
   // 完整语言代码到自身的映射
   'en-US': 'en-US',
   'zh-CN': 'zh-CN',
@@ -24,7 +40,11 @@ export const SUPPORTED_LOCALES_MAP = {
   'ms-MY': 'ms-MY',
   'th-TH': 'th-TH',
   'ur-PK': 'ur-PK',
-  'vi-VN': 'vi-VN'
+  'vi-VN': 'vi-VN',
+  'id-ID': 'id-ID',
+  'fil-PH': 'fil-PH',
+  'es-ES': 'es-ES',
+  'pt-PT': 'pt-PT'
 }
 
 /**
@@ -38,6 +58,10 @@ export const SUPPORTED_LOCALES_NAME = {
   'th-TH': 'ภาษาไทย',
   'vi-VN': 'Tiếng Việt',
   'zh-CN': '中文'
+  // 'id-ID': 'Bahasa Indonesia',
+  // 'fil-PH': 'Filipino',
+  // 'es-ES': 'Español',
+  // 'pt-PT': 'Português'
 }
 
 export const VERIFICATION_CODE_TYPES = {

@@ -1352,6 +1352,8 @@ export const TEXTS = {
     BECOME_PROP_TRADER: '成为 Prop Trader',
     BECOME_PROP_TRADER_DESC:
       '通过成功完成两个阶段，交易者展示了他们的交易技能。作为 Prop Trader，他们被授予资金交易账户的访问权限，允许他们进行交易并赚取利润。此外，Prop Traders 有资格获得挑战阶段支付的费用的退款。',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      '通过成功完成挑战阶段，交易者展示了他们的交易技能。作为 Prop Trader，他们被授予资金交易账户的访问权限，允许他们进行交易并赚取利润。此外，Prop Traders 有资格获得挑战阶段支付的费用的退款。',
     CHALLENGE: '挑战'
   },
   // 正尝试唤起app，请稍等
@@ -1411,8 +1413,8 @@ export const TEXTS = {
     EASY_ACCESS: {
       VALUE_LINE1: '轻松',
       VALUE_LINE2: '访问',
-      LABEL_LINE1: '从',
-      LABEL_LINE2: '$19.80 仅'
+      LABEL_LINE1: '仅需$19.80',
+      LABEL_LINE2: '开始'
     }
   },
   ACCOUNT_PRICE: {

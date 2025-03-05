@@ -207,7 +207,9 @@ const handleChallenge = async () => {
   padding: 0 13px;
   color: #fff;
   overflow: hidden;
-  margin-top: -90px;
+
+  // margin-top: -90px;
+  margin-top: -15px;
 
   .title-wrapper {
     position: absolute;
@@ -322,21 +324,24 @@ const handleChallenge = async () => {
 
     .con-btn {
       position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 290px;
       height: 44px;
       margin: 0 auto;
       border: 1px solid #fff;
       background: linear-gradient(168deg, #f1f002 30%, #fab101 70%);
       color: #76380b;
-      font-family: $font-family-sf-black;
+      font-family: $font-family-sf-heavy;
       font-size: 18px;
       font-weight: 900;
       text-align: center;
       border-radius: 22px;
-      line-height: 44px;
       cursor: pointer;
       margin-bottom: 12px;
       overflow: hidden;
+      letter-spacing: 0.5px;
 
       &::before {
         content: '';

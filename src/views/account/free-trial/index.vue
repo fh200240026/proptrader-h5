@@ -231,12 +231,17 @@ const createFreeTrialAccount = async () => {
     // 调用创建免费试用账户接口
     const result = await createFreeTrialAccountStore.createFreeTrialAccount(params)
     // 触发优惠券弹窗事件
-    triggerPopup(POPUP_EVENTS.FREE_TRIAL_CONGRATULATION)
-    // 更新弹窗状态
-    try {
-      await updatePopupApi({ login: result.login })
-    } catch (error) {
-      console.error('Failed to update popup status:', error)
+    if (result.isNeedPopup === 1) {
+      // 先触发弹窗
+      triggerPopup(POPUP_EVENTS.FREE_TRIAL_CONGRATULATION)
+      // 更新弹窗状态
+      try {
+        await updatePopupApi({ login: result.login })
+      } catch (error) {
+        console.error('Failed to update popup status:', error)
+      }
+    } else {
+      router.push({ name: ROUTES.ACCOUNT })
     }
     // 成功后跳转到账户页面,改为handleInstantPopupClosed触发
     // router.push({ name: ROUTES.ACCOUNT })

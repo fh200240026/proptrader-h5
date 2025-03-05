@@ -1377,6 +1377,8 @@ export const TEXTS = {
     BECOME_PROP_TRADER: 'Trở thành Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'Bằng cách hoàn thành thành công cả hai giai đoạn, các nhà giao dịch chứng minh được sự thành thạo trong giao dịch của họ. Với tư cách là Prop Trader, họ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép họ giao dịch và kiếm lợi nhuận. Ngoài ra, Prop Traders còn đủ điều kiện để được hoàn lại khoản phí đã trả trong giai đoạn Thử thách.',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      'Bằng cách thành công hoàn tất các giai đoạn thử thách, các nhà giao dịch chứng minh được sự thành thạo trong giao dịch của họ. Với tư cách là Prop Trader, họ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép họ giao dịch và kiếm lợi nhuận. Ngoài ra, Prop Traders còn đủ điều kiện để được hoàn lại khoản phí đã trả trong giai đoạn Thử thách.',
     CHALLENGE: 'Thử thách'
   },
   // 正尝试唤起app，请稍等

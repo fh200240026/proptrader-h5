@@ -132,7 +132,8 @@ const handleBannerClick = banner => {
 <style lang="scss" scoped>
 .banner-item {
   position: relative;
-  height: 488px;
+
+  // height: 488px;
   margin-top: -55px;
 
   // padding-top: calc(env(safe-area-inset-top) + 69px);
@@ -188,7 +189,7 @@ const handleBannerClick = banner => {
 
     .info-card {
       width: 350px;
-      height: 140px;
+      min-height: 140px;
       padding: 16px 8px;
       background: #083b44;
       border: 1px solid #247989;

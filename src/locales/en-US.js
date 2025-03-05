@@ -1392,6 +1392,8 @@ export const TEXTS = {
     BECOME_PROP_TRADER: 'Become An Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      'By successfully completing challenge phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
     CHALLENGE: 'Challenge'
   },
   // 正尝试唤起app，请稍等

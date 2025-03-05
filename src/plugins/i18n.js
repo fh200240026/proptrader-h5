@@ -7,6 +7,10 @@ import thTH from '@/locales/th-TH'
 import urPK from '@/locales/ur-PK'
 import viVN from '@/locales/vi-VN'
 import msMY from '@/locales/ms-MY'
+import idID from '@/locales/id-ID'
+import filPH from '@/locales/fil-PH'
+import esES from '@/locales/es-ES'
+import ptPT from '@/locales/pt-PT'
 
 // 创建一个全局 i18n 实例
 let i18n
@@ -43,13 +47,21 @@ export function setupI18n(app) {
       th: thTH,
       ur: urPK,
       vi: viVN,
+      id: idID,
+      fil: filPH,
+      es: esES,
+      pt: ptPT,
       'zh-CN': zhCN,
       'en-US': enUS,
       'hi-IN': hiIN,
       'ms-MY': msMY,
       'th-TH': thTH,
       'ur-PK': urPK,
-      'vi-VN': viVN
+      'vi-VN': viVN,
+      'id-ID': idID,
+      'fil-PH': filPH,
+      'es-ES': esES,
+      'pt-PT': ptPT
     }
   })
 
