@@ -1,5 +1,5 @@
 <template>
-  <div class="first-100-dialog">
+  <div class="first-1000-dialog">
     <div class="bg-wrapper">
       <img
         class="bg-img"
@@ -127,7 +127,7 @@ const handleClose = () => {
 </style>
 
 <style lang="scss" scoped>
-.first-100-dialog {
+.first-1000-dialog {
   position: relative;
   width: 272px;
   height: 330px;

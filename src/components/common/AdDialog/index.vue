@@ -28,6 +28,7 @@ import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
+import AdDialogContentTypeBiggestSale from './AdDialogContentType_BiggestSale.vue'
 import { ROUTES } from '@/constants/routes'
 
 const { isApp, packageName } = useAppsFlyerStore()
@@ -40,7 +41,9 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
   [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
   [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
-  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000
+  // [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentTypeBiggestSale,
+  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
+  [POPUP_NAMES.BIGGEST_SALE]: AdDialogContentTypeBiggestSale
 }
 
 // 弹窗类型映射配置
