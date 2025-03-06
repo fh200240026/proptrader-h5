@@ -11,7 +11,9 @@ const ID_PWA_CONFIG = {
   cyberads_pwa: '/pwa/manifest_cyberads.webmanifest',
   firemobo: '/pwa/manifest_firemobo.webmanifest',
   Ahajoy: '/pwa/manifest_Ahajoy.webmanifest',
-  iplayable: '/pwa/manifest_iplayable.webmanifest'
+  iplayable: '/pwa/manifest_iplayable.webmanifest',
+  iplayable_ind: '/pwa/manifest_iplayable_ind.webmanifest',
+  hiya_app_ind: '/pwa/manifest_hiya_app_ind.webmanifest'
 }
 
 export function setupPWA() {
