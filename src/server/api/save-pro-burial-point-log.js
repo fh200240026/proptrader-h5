@@ -4,17 +4,19 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 // 获取渠道码
 const getChannelCode = () => {
-  const queryChannelCode = window.location.href
-    .split('channelCode=')[1]
-    ?.split?.('&')[0]
-    ?.split?.('#/')[0]
-  if (queryChannelCode) {
-    return queryChannelCode
-  }
+  // const queryChannelCode = window.location.href
+  //   .split('channelCode=')[1]
+  //   ?.split?.('&')[0]
+  //   ?.split?.('#/')[0]
+  // if (queryChannelCode) {
+  //   return queryChannelCode
+  // }
 
-  // 如果 URL 参数中没有，则检查路径中是否包含 channelCode
-  const match = window.location.pathname.match(/\/ad\/channelCode=([^/]+)/)
-  return match ? match[1] : 'prop'
+  // // 如果 URL 参数中没有，则检查路径中是否包含 channelCode
+  // const match = window.location.pathname.match(/\/ad\/channelCode=([^/]+)/)
+  // return match ? match[1] : 'prop'
+
+  return localStorage.getItem('uni-pro-channel-code') || 'prop'
 }
 
 /**

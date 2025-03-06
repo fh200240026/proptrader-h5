@@ -1022,628 +1022,615 @@ export const TEXTS = {
         'Tidak dapat trading selama proses penarikan. Anda dapat melanjutkan trading setelah penarikan selesai.',
       TRADING_ACCOUNT: 'Akun Trading',
       PROP_TRADER_ACCOUNT: 'Akun Prop Trader',
-      TITLE: 'Pay out',
-      DESCRIPTION:
-        'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
-      NOTE_TITLE: 'Trading Account',
-      NOTE: 'Note',
-      NOTE_1: 'ALL TRADES MUST BE CLOSED INCLUDING PENDING ORDERS.',
-      NOTE_2:
-        'Please wait for at least 15 mins after you close your latest trade to request a payout.',
-      NOTE_3: 'Minimum amount for an eligible payout is 50.',
-      NOTE_4:
-        'Cannot trade during the withdrawal process. You can continue trading after the withdrawal is completed.',
-      TRADING_ACCOUNT: 'Trading Account',
-      PROP_TRADER_ACCOUNT: 'Prop Trader Account',
-      SELECT_ACCOUNT: 'Prop Trader Account',
-      AVAILABLE_CASH: 'Amount of cash available:',
-      SUBMIT: 'Submit',
+      TRADING_ACCOUNT: 'Akun Trading',
+      PROP_TRADER_ACCOUNT: 'Akun Prop Trader',
+      SELECT_ACCOUNT: 'Akun Prop Trader',
+      AVAILABLE_CASH: 'Jumlah uang yang tersedia:',
+      SUBMIT: 'Kirim',
       MESSAGES: {
-        SELECT_ACCOUNT: 'Please select an account',
-        SUCCESS: 'Request submitted successfully',
-        ERROR: 'Failed to submit request'
+        SELECT_ACCOUNT: 'Silakan pilih akun',
+        SUCCESS: 'Permintaan berhasil dikirim',
+        ERROR: 'Gagal mengirim permintaan'
       }
     }
   },
   PROMOTIONS: {
-    TITLE: 'Promotions',
+    TITLE: 'Promosi',
     PROMOTION: {
-      TIME_LABEL: 'Activity time:',
+      TIME_LABEL: 'Waktu aktivitas:',
       DETAIL_TITLE: 'Detail'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Participate now'
+      PARTICIPATE_BTN: 'Berpartisipasi sekarang'
     }
   },
   MY_BILLING: {
-    TITLE: 'My Billing',
+    TITLE: 'Tagihan Saya',
     TABS: {
-      ALL: 'ALL',
-      WAITING: 'WAITING',
-      SUCCESS: 'SUCCESS',
-      FAIL: 'FAIL'
+      ALL: 'SEMUA',
+      WAITING: 'MENUNGGU',
+      SUCCESS: 'BERHASIL',
+      FAIL: 'GAGAL'
     },
     LABELS: {
-      PAY: 'Pay',
+      PAY: 'Bayar',
       PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
-      ACCOUNT_SIZE: 'Account Size',
-      PROFORMA_NO: 'Proforma no:',
-      DATES: 'Dates:',
-      AMOUNT_TO_PAY: 'Amount To Pay',
-      ORDER: 'Order',
-      ACCOUNT: 'Account'
+      ACCOUNT_SIZE: 'Ukuran Akun',
+      PROFORMA_NO: 'No Proforma:',
+      DATES: 'Tanggal:',
+      AMOUNT_TO_PAY: 'Jumlah Yang Harus Dibayar',
+      ORDER: 'Pesanan',
+      ACCOUNT: 'Akun'
     },
     BUTTONS: {
       PAY: '$',
-      ADD_CHALLENGE: 'Add Challenge'
+      ADD_CHALLENGE: 'Tambah Challenge'
     }
   },
   MY_COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'Kupon Saya',
     TABS: {
-      REFERRAL: 'Referral Coupon',
-      LOYALTY: 'Loyalty Coupon',
-      VIP: 'VIP Coupon'
+      REFERRAL: 'Kupon Referral',
+      LOYALTY: 'Kupon Loyalitas',
+      VIP: 'Kupon VIP'
     },
     STATUS: {
-      VALID: 'Valid',
-      USED: 'Used',
-      EXPIRED: 'Expired'
+      VALID: 'Berlaku',
+      USED: 'Terpakai',
+      EXPIRED: 'Kadaluarsa'
     },
     LABELS: {
-      INVITE_LINK: 'Invite Link:',
-      ACCOUNT_SIZE: 'Account Size:',
-      EXPIRE_TIME: 'Expire Time:',
-      COUPON: 'Coupon',
-      NO_DATA: 'No Data'
+      INVITE_LINK: 'Link Undangan:',
+      ACCOUNT_SIZE: 'Ukuran Akun:',
+      EXPIRE_TIME: 'Waktu Kadaluarsa:',
+      COUPON: 'Kupon',
+      NO_DATA: 'Tidak Ada Data'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Friend coupon, you can invite friends, and when your friend successfully purchases, both you and your friend will receive friend coupons.',
+        'Kupon teman, Anda dapat mengundang teman, dan ketika teman Anda berhasil melakukan pembelian, Anda dan teman Anda akan menerima kupon teman.',
       LOYALTY:
-        'Loyalty reward coupon. VEBSON will evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, giving VEBSON excellent reviews on social media or other platform promotions.',
-      VIP: 'VIP exclusive coupon. VEBSON provides strategic cooperation with extensive communities. Clients recommended by VEBSON strategic partners will receive VIP exclusive coupons.'
+        'Kupon hadiah loyalitas. VEBSON akan mengevaluasi loyalitas pengguna dan memberikan kupon kepada pengguna setia platform. Anda mungkin menerima kupon dalam kasus berikut: kegagalan challenge, memberikan ulasan yang baik tentang VEBSON di media sosial atau promosi platform lainnya.',
+      VIP: 'Kupon eksklusif VIP. VEBSON menyediakan kerja sama strategis dengan komunitas yang luas. Klien yang direkomendasikan oleh mitra strategis VEBSON akan menerima kupon eksklusif VIP.'
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'No push messages yet'
+    NO_MESSAGES: 'Belum ada pesan push'
   },
-  // 入金记录相关文本
   DEPOSIT_RECORD: {
-    TITLE: 'Deposit Record',
+    TITLE: 'Catatan Deposit',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Waktu Mulai',
+      DEADLINE: 'Batas Waktu'
     },
     TABLE: {
-      DATE: 'Date',
-      CURRENCY: 'Currency',
-      AMOUNT: 'Amount',
+      DATE: 'Tanggal',
+      CURRENCY: 'Mata Uang',
+      AMOUNT: 'Jumlah',
       STATUS: 'Status'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Tambah'
     }
   },
   ADD_DEPOSIT_FUNDS: {
-    TITLE: 'Add Deposit Funds',
+    TITLE: 'Tambah Dana Deposit',
     OPTIONS: {
       USDT: 'USDT-TRC20',
-      LOCAL_TRANSFER: 'Local Transfer'
+      LOCAL_TRANSFER: 'Transfer Lokal'
     },
     BUTTONS: {
-      SHOW_ALL: 'Show all'
+      SHOW_ALL: 'Tampilkan semua'
     },
     LOCAL_TRANSFER: {
-      TITLE: 'Local Transfer',
+      TITLE: 'Transfer Lokal',
       NOTICE:
-        'Once you have completed the transfer, please complete the form below and attach a screenshot or photo of your transfer receipt. Please ensure that your full name, account number and transfer amount are clearly displayed on the transfer receipt so that we can process your transfer.',
-      BANK_NAME: 'Bank Name',
-      ACCOUNT_TITLE: 'Account Title',
-      ACCOUNT_NUMBER: 'Account Number',
-      TRANSFER_SCREENSHOT: 'Transfer Screenshot',
-      UPLOAD_MORE: 'Upload More',
-      AMOUNT: 'Please input amount',
-      AMOUNT_PLACEHOLDER: 'Please enter',
-      EXCHANGE_RATE: 'The current exchange rate is',
-      ACTUAL_AMOUNT: 'After the transfer is successful, you will receive',
-      MINIMUM_AMOUNT: 'The minimum transfer amount is',
-      SUBMIT: 'Submit',
-      SUCCESS: 'Submit successfully',
+        'Setelah Anda menyelesaikan transfer, silakan lengkapi formulir di bawah ini dan lampirkan tangkapan layar atau foto bukti transfer Anda. Pastikan nama lengkap, nomor rekening, dan jumlah transfer Anda ditampilkan dengan jelas pada bukti transfer agar kami dapat memproses transfer Anda.',
+      BANK_NAME: 'Nama Bank',
+      ACCOUNT_TITLE: 'Nama Rekening',
+      ACCOUNT_NUMBER: 'Nomor Rekening',
+      TRANSFER_SCREENSHOT: 'Tangkapan Layar Transfer',
+      UPLOAD_MORE: 'Unggah Lagi',
+      AMOUNT: 'Silakan masukkan jumlah',
+      AMOUNT_PLACEHOLDER: 'Silakan masukkan',
+      EXCHANGE_RATE: 'Kurs saat ini adalah',
+      ACTUAL_AMOUNT: 'Setelah transfer berhasil, Anda akan menerima',
+      MINIMUM_AMOUNT: 'Jumlah transfer minimum adalah',
+      SUBMIT: 'Kirim',
+      SUCCESS: 'Berhasil dikirim',
       CONFIRM:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
+        'Setelah Anda berhasil menyelesaikan challenge dan mendapatkan keuntungan, Anda dapat menerima 80% dari keuntungan trading Anda ditambah pengembalian penuh biaya challenge Anda.\nApakah Anda yakin ingin melewatkan kesempatan ini?',
       ERRORS: {
-        SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: '{minAmount} is the minimum transfer amount',
-        MAX_SCREENSHOTS: 'You can upload a maximum of 3 screenshots',
-        SUBMIT_FAILED: 'Submit failed'
+        SCREENSHOT_REQUIRED: 'Silakan unggah tangkapan layar transfer',
+        AMOUNT_REQUIRED: 'Silakan masukkan jumlah',
+        MINIMUM_AMOUNT: '{minAmount} adalah jumlah transfer minimum',
+        MAX_SCREENSHOTS: 'Anda dapat mengunggah maksimal 3 tangkapan layar',
+        SUBMIT_FAILED: 'Pengiriman gagal'
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Various Transfer',
-      HOW_TO_DEPOSIT: 'How to deposit',
+      TITLE: 'Berbagai Transfer',
+      HOW_TO_DEPOSIT: 'Cara deposit',
       NOTICE_ITEMS: {
-        STEP_1: '1. Complete the form below and click "submit"',
-        STEP_2: '2. You will be redirected to a new window',
-        STEP_3: '3. Follow the instructions in the new window to complete the payment'
+        STEP_1: '1. Lengkapi formulir di bawah ini dan klik "kirim"',
+        STEP_2: '2. Anda akan diarahkan ke jendela baru',
+        STEP_3: '3. Ikuti petunjuk di jendela baru untuk menyelesaikan pembayaran'
       },
       AMOUNT: {
-        LABEL: 'Please input amount',
-        PLACEHOLDER: 'The minimum deposit amount is {minAmount} USD'
+        LABEL: 'Silakan masukkan jumlah',
+        PLACEHOLDER: 'Jumlah deposit minimum adalah {minAmount} USD'
       },
-      EXCHANGE_RATE: 'Exchange Rate',
-      REAL_AMOUNT: 'Real Amount',
+      EXCHANGE_RATE: 'Kurs',
+      REAL_AMOUNT: 'Jumlah Sebenarnya',
       REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-      SUBMIT: 'Submit',
+      SUBMIT: 'Kirim',
       ERRORS: {
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: 'The minimum deposit amount is {minAmount} USD'
+        AMOUNT_REQUIRED: 'Silakan masukkan jumlah',
+        MINIMUM_AMOUNT: 'Jumlah deposit minimum adalah {minAmount} USD'
       },
-      SUCCESS: 'Submit successfully',
-      FAILED: 'Submit failed'
+      SUCCESS: 'Berhasil dikirim',
+      FAILED: 'Pengiriman gagal'
     }
   },
-  // 出金记录相关文本
   WITHDRAW_RECORD: {
-    TITLE: 'Withdraw Record',
+    TITLE: 'Catatan Penarikan',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Waktu Mulai',
+      DEADLINE: 'Batas Waktu'
     },
     TABLE: {
-      DATE: 'Date',
-      ACCOUNT_NO: 'Account No',
-      AMOUNT: 'Amount',
+      DATE: 'Tanggal',
+      ACCOUNT_NO: 'No Akun',
+      AMOUNT: 'Jumlah',
       STATUS: 'Status',
-      USDT_ADDRESS: 'USDT Address'
+      USDT_ADDRESS: 'Alamat USDT'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Tambah'
     }
   },
   ADD_WITHDRAW_FUNDS: {
-    TITLE: 'Add Withdraw Funds',
+    TITLE: 'Tambah Dana Penarikan',
     ACCOUNT: {
-      LABEL: 'Account',
-      PLACEHOLDER: 'Please select account'
+      LABEL: 'Akun',
+      PLACEHOLDER: 'Silakan pilih akun'
     },
     AMOUNT: {
-      LABEL: 'Please input amount',
-      PLACEHOLDER: 'Please enter withdraw amount'
+      LABEL: 'Silakan masukkan jumlah',
+      PLACEHOLDER: 'Silakan masukkan jumlah penarikan'
     },
-    EXCHANGE_RATE: 'Exchange Rate',
-    REAL_AMOUNT: 'Real Amount',
+    EXCHANGE_RATE: 'Kurs',
+    REAL_AMOUNT: 'Jumlah Sebenarnya',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-    SUBMIT: 'Submit',
-    SUCCESS: 'Withdraw request submitted successfully',
-    FAILED: 'Withdraw request failed',
+    SUBMIT: 'Kirim',
+    SUCCESS: 'Permintaan penarikan berhasil dikirim',
+    FAILED: 'Permintaan penarikan gagal',
     ERRORS: {
-      AMOUNT_REQUIRED: 'Please input amount',
-      MINIMUM_AMOUNT: `The minimum withdraw amount is {minAmount} USD`,
-      PLEASE_SELECT_CURRENCY: 'Please select currency'
+      AMOUNT_REQUIRED: 'Silakan masukkan jumlah',
+      MINIMUM_AMOUNT: 'Jumlah penarikan minimum adalah {minAmount} USD',
+      PLEASE_SELECT_CURRENCY: 'Silakan pilih mata uang'
     }
   },
   FAQ: {
-    TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    TITLE: 'Pertanyaan yang Sering Diajukan',
+    SEARCH_PLACEHOLDER: 'Silakan masukkan pertanyaan Anda'
   },
   // 网络状态相关文本
   NETWORK: {
     MESSAGE: {
-      ONLINE: 'Network connection restored',
-      OFFLINE: 'Network connection lost, some features may be unavailable',
-      OFFLINE_LIMITED: 'You are currently offline, some features are limited',
-      REDIRECT_HOME: 'Network connection lost, redirecting to home page',
-      OPERATION_FAILED: 'Network connection lost, operation cannot be completed',
-      CHECK_SETTINGS: 'Network connection error, please check your network settings',
-      REQUEST_FAILED: 'Network connection error, request failed',
-      SLOW: 'Network is slow, please wait...',
-      TIMEOUT: 'Network timeout, please try again',
-      CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
-      RETRY: 'Retry'
+      ONLINE: 'Koneksi jaringan dipulihkan',
+      OFFLINE: 'Koneksi jaringan terputus, beberapa fitur mungkin tidak tersedia',
+      OFFLINE_LIMITED: 'Anda sedang offline, beberapa fitur terbatas',
+      REDIRECT_HOME: 'Koneksi jaringan terputus, mengarahkan ke halaman utama',
+      OPERATION_FAILED: 'Koneksi jaringan terputus, operasi tidak dapat diselesaikan',
+      CHECK_SETTINGS: 'Kesalahan koneksi jaringan, silakan periksa pengaturan jaringan Anda',
+      REQUEST_FAILED: 'Kesalahan koneksi jaringan, permintaan gagal',
+      SLOW: 'Jaringan lambat, mohon tunggu...',
+      TIMEOUT: 'Waktu koneksi habis, silakan coba lagi',
+      CHUNK_LOAD_FAILED: 'Gagal memuat sumber daya, silakan periksa jaringan Anda',
+      RETRY: 'Coba lagi'
     }
   },
   AD: {
     DOWNLOAD_APP_CONTENT:
-      'Get the best trading experience with our mobile app. Download now for enhanced features and seamless trading on the go.',
+      'Dapatkan pengalaman trading terbaik dengan aplikasi mobile kami. Unduh sekarang untuk fitur yang ditingkatkan dan trading yang lancar saat bepergian.',
     ERRORS: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'Gagal mendapatkan link unduhan',
+      LINK_NOT_AVAILABLE: 'Link unduhan tidak tersedia',
+      HANDLE_FAILED: 'Gagal menangani unduhan'
     }
   },
   PRIVACY_POLICY: {
-    TITLE: 'Privacy Policy',
+    TITLE: 'Kebijakan Privasi',
     CONTENT: {
-      LOADING_ERROR: 'Failed to load privacy policy content'
+      LOADING_ERROR: 'Gagal memuat konten kebijakan privasi'
     }
   },
   GUIDE: {
     STEP01: {
       TITLE: 'Prop Trader',
-      DESC: 'Prop Trader is a forex trading evaluation platform with [[highlight]]the lowest participation funds in the world[[/highlight]], helping traders obtain funding accounts through evaluation challenges.',
-      NEXT_BTN: 'Next',
-      LI01: 'Reward up to 80% of simulated profits',
-      LI02: 'Refundable Fees',
-      LI03: 'Performance Coaching Sessions',
-      LI04: 'All - Trading Tools & Services'
+      DESC: 'Prop Trader adalah platform evaluasi trading forex dengan [[highlight]]dana partisipasi terendah di dunia[[/highlight]], membantu trader mendapatkan akun pendanaan melalui tantangan evaluasi.',
+      NEXT_BTN: 'Selanjutnya',
+      LI01: 'Reward hingga 80% dari keuntungan simulasi',
+      LI02: 'Biaya Dapat Dikembalikan',
+      LI03: 'Sesi Pembinaan Kinerja',
+      LI04: 'Semua - Alat & Layanan Trading'
     },
     STEP02: {
-      TITLE: 'Easy Participation',
-      DESC: 'Users only need to pay the minimum challenge fee of [[highlight]]$19.8, which has a lower threshold than other trading platforms and does not require any capital loss[[/highlight]]',
-      NEXT_BTN: 'Next',
+      TITLE: 'Partisipasi Mudah',
+      DESC: 'Pengguna hanya perlu membayar biaya tantangan minimum [[highlight]]$19.8, yang memiliki ambang batas lebih rendah dari platform trading lain dan tidak memerlukan kerugian modal[[/highlight]]',
+      NEXT_BTN: 'Selanjutnya',
       DESC1:
-        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
-      CARD_STEP_01: 'STEP 01',
-      CARD_STEP_01_TITLE: 'Challenge Phase',
-      CARD_STEP_LI_01: 'Profit target 10%',
-      CARD_STEP_LI_02: 'Maximum Loss 10%',
-      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
-      CARD_STEP_LI_04: 'Minimum trading days 4',
-      CARD_STEP_02: 'STEP 02',
-      CARD_STEP_02_TITLE: 'Evalution Phase',
-      CARD_STEP_02_LI_01: 'Profit target 5%'
+        'Ini termasuk – Target Keuntungan, Kerugian Harian Maksimum, Kerugian Maksimum, Hari trading minimum',
+      CARD_STEP_01: 'LANGKAH 01',
+      CARD_STEP_01_TITLE: 'Fase Tantangan',
+      CARD_STEP_LI_01: 'Target keuntungan 10%',
+      CARD_STEP_LI_02: 'Kerugian Maksimum 10%',
+      CARD_STEP_LI_03: 'Kerugian Harian Maksimum 5%',
+      CARD_STEP_LI_04: 'Minimal 4 hari trading',
+      CARD_STEP_02: 'LANGKAH 02',
+      CARD_STEP_02_TITLE: 'Fase Evaluasi',
+      CARD_STEP_02_LI_01: 'Target keuntungan 5%'
     },
     STEP03: {
-      TITLE: 'High Pass Rate',
-      DESC: '[[highlight]]80%[[/highlight]] of traders pass the second stage challenge to get [[highlight]]up to $200,000[[/highlight]] in funding.',
-      NEXT_BTN: 'Next',
-      BTN: 'Start',
-      CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
-      CARD_LI_01: 'No profit target',
-      CARD_LI_02: 'Maximum Loss 10%',
-      CARD_LI_03: 'Maximum Daily Loss 5%',
-      CARD_LI_04: 'Get refund'
+      TITLE: 'Tingkat Kelulusan Tinggi',
+      DESC: '[[highlight]]80%[[/highlight]] trader lulus tantangan tahap kedua untuk mendapatkan pendanaan [[highlight]]hingga $200,000[[/highlight]].',
+      NEXT_BTN: 'Selanjutnya',
+      BTN: 'Mulai',
+      CARD_STEP_03: 'LANGKAH 03',
+      CARD_TITLE: 'Menjadi Prop Trader',
+      CARD_LI_01: 'Tanpa target keuntungan',
+      CARD_LI_02: 'Kerugian Maksimum 10%',
+      CARD_LI_03: 'Kerugian Harian Maksimum 5%',
+      CARD_LI_04: 'Dapatkan pengembalian dana'
     },
     STEP04: {
-      TITLE: 'Convenient Payment Options',
-      DESC: 'All payments can be requested through Rise, supporting up to 4 payment methods, [[highlight]]Easypaisa, JazzCash, USDT, local bank transfer[[/highlight]]',
-      NEXT_BTN: 'Next'
+      TITLE: 'Pilihan Pembayaran yang Nyaman',
+      DESC: 'Semua pembayaran dapat diminta melalui Rise, mendukung hingga 4 metode pembayaran, [[highlight]]Easypaisa, JazzCash, USDT, transfer bank lokal[[/highlight]]',
+      NEXT_BTN: 'Selanjutnya'
     },
     STEP05: {
-      TITLE: 'Highly Recognized by Users',
-      DESC: 'Join the choice of over [[highlight]]100,000 traders[[/highlight]] worldwide.',
-      APPLY_BTN: 'Apply Now'
+      TITLE: 'Sangat Diakui oleh Pengguna',
+      DESC: 'Bergabunglah dengan pilihan lebih dari [[highlight]]100.000 trader[[/highlight]] di seluruh dunia.',
+      APPLY_BTN: 'Daftar Sekarang'
     }
   },
   MENU: {
-    HOME: 'Home page',
-    LANGUAGE: 'Language',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
-    ACADEMY: 'Academy',
-    LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
-    LOGOUT: 'Logout',
-    PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    HOME: 'Halaman utama',
+    LANGUAGE: 'Bahasa',
+    ACCOUNT: 'Ikhtisar Akun',
+    PERSONAL: 'Pusat Personal',
+    ACADEMY: 'Akademi',
+    LEADERBOARD: 'Papan Peringkat',
+    FAQ: 'FAQ',
+    LOGOUT: 'Keluar',
+    PROMOTIONS: 'Promosi',
+    BILLING: 'Tagihan'
   },
   HOME: {
     BANNER: {
-      TITLE: 'Your Skills.Big Profit',
-      DESC: 'Master your trading skills to get up to a $200,000 account and up to 80% of your simulated profits.No need for principal. Trade with our funds.',
-      TRADERS: 'Traders',
-      REVIEWS: 'Reviews',
-      ACHIEVABLE: 'Achievable',
-      PROFIT_TARGET: 'Profit Targets',
-      HIGH_SUCCESS: 'High success rate',
-      UP_TO: 'Up to',
-      SIMULATED_FUNDS: 'Simulated Funds',
-      START_FROM: 'Start from only',
-      START_FROM_ONLY: 'Start from only $19.8',
+      TITLE: 'Keahlian Anda. Keuntungan Besar',
+      DESC: 'Kuasai keahlian trading Anda untuk mendapatkan akun hingga $200.000 dan hingga 80% dari keuntungan simulasi Anda. Tanpa perlu modal. Trading dengan dana kami.',
+      TRADERS: 'Trader',
+      REVIEWS: 'Ulasan',
+      ACHIEVABLE: 'Dapat Dicapai',
+      PROFIT_TARGET: 'Target Keuntungan',
+      HIGH_SUCCESS: 'Tingkat keberhasilan tinggi',
+      UP_TO: 'Hingga',
+      SIMULATED_FUNDS: 'Dana Simulasi',
+      START_FROM: 'Mulai dari',
+      START_FROM_ONLY: 'Mulai dari hanya $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: 'Ulasan70 Bagus'
     },
     ACCOUNTSIZE: {
-      TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challenge',
-      CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challenge',
-      CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'Free Trial',
-      FREE_TITLE: 'An abridged version of an Challenge',
+      TITLE: 'Pilih Ukuran Akun Anda',
+      CHALLENGE2: 'Tantangan 2 Fase',
+      CHALLENGE2_TITLE: 'Proses Evaluasi 2 langkah',
+      CHALLENGE1: 'Tantangan 1 Fase',
+      CHALLENGE1_TITLE: 'Proses Evaluasi 1 langkah',
+      FREE: 'Uji Coba Gratis',
+      FREE_TITLE: 'Versi singkat dari Tantangan',
       DESC2:
-        'We designed a 2-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+        'Kami merancang Proses Evaluasi 2 langkah berdasarkan Tujuan Trading tertentu. Ini termasuk – Target Keuntungan, Kerugian Harian Maksimum, Kerugian Maksimum, Hari trading minimum',
       DESC1:
-        'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools to succeed.',
+        'Tantangan 1 Fase adalah model langsung yang dirancang untuk membantu trader mencapai status akun terdanai dengan aturan yang jelas dan hambatan minimal. Program ini menekankan disiplin dan konsistensi, memberikan trader alat untuk sukses.',
       DESC_FREE:
-        'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
-      START: 'Start',
-      CHALLENGE_NOW: 'Challenge Now',
-      STEP: 'Step',
-      TRADING_CONDITION: 'Trading conditions',
-      CHALLENGE: 'Challenge',
-      TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+        'Kami menawarkan akun Uji Coba Gratis, yang merupakan versi singkat dari Tantangan. Tujuan Uji Coba Gratis adalah untuk melayani klien baru kami untuk melihat cara kerjanya dan menilai kemampuan trading mereka untuk melihat apakah mereka memiliki apa yang diperlukan untuk lulus Tantangan dan Verifikasi.',
+      START: 'Mulai',
+      CHALLENGE_NOW: 'Tantangan Sekarang',
+      STEP: 'Langkah',
+      TRADING_CONDITION: 'Kondisi trading',
+      CHALLENGE: 'Tantangan',
+      TOAST: 'Fungsionalitas masih dalam perbaikan',
+      CHAT: 'Obrolan Langsung'
     }
   },
   TRADING_CONDITION: {
     VEBSON_PROP_CHALLENGE: 'Prop Trader Challenge',
-    TRADING_CONDITION: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    STEP_01: 'Step 01',
-    STEP_02: 'Step 02',
-    STEP_03: 'Step 03',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss {percent}',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    CHALLENGE: 'Challenge'
+    TRADING_CONDITION: 'Kondisi Trading',
+    ACCOUNT_BALANCE: 'Saldo Akun (USD)',
+    STEP_01: 'Langkah 01',
+    STEP_02: 'Langkah 02',
+    STEP_03: 'Langkah 03',
+    FEES: 'Biaya',
+    PROFIT_TARGET: 'Target Keuntungan',
+    MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+    MAX_TOTAL_LOSS: 'Kerugian Total Maksimum {percent}',
+    MIN_TRADING_DAYS: 'Minimal Hari Trading',
+    TOTAL_TRADING_PERIOD: 'Total Periode Trading',
+    CHALLENGE: 'Tantangan'
   },
   STEP: {
-    TITLE: 'How the Prop Trader Challenge Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    DESC_PHASE_ONE: 'Successfully pass the Challenge Phase to become an Prop Trader.',
-    STEP: 'Step 0',
+    TITLE: 'Bagaimana Cara Kerja Prop Trader Challenge',
+    DESC: 'Berhasil lulus Fase Tantangan dan Fase Evaluasi untuk menjadi Prop Trader.',
+    DESC_PHASE_ONE: 'Berhasil lulus Fase Tantangan untuk menjadi Prop Trader.',
+    STEP: 'Langkah 0',
     STEP_01: {
-      PROFIT_TARGET: 'Profit target {percent}',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+      PROFIT_TARGET: 'Target keuntungan {percent}',
+      MAX_LOSS: 'Kerugian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Minimal hari trading {days}'
     },
     STEP_02: {
-      PROFIT_TARGET: 'Profit target {percent}',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+      PROFIT_TARGET: 'Target keuntungan {percent}',
+      MAX_LOSS: 'Kerugian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Minimal hari trading {days}'
     },
     STEP_03: {
-      PROFIT_TARGET: 'No profit target',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Get refund'
+      PROFIT_TARGET: 'Tanpa target keuntungan',
+      MAX_LOSS: 'Kerugian Maksimum {percent}',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum {percent}',
+      MIN_TRADING_DAYS: 'Dapatkan pengembalian dana'
     },
-    CHALLENGE_PHASE: 'Challenge Phase',
+    CHALLENGE_PHASE: 'Fase Tantangan',
     CHALLENGE_PHASE_DESC:
-      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
-    EVALUATION_PHASE: 'Evaluation Phase',
+      'Vebson Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko yang penting. Setelah berhasil menyelesaikan Vebson Challenge, trader melanjutkan ke fase evaluasi.',
+    EVALUATION_PHASE: 'Fase Evaluasi',
     EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
+      'Tahap evaluasi mengkonfirmasi keterampilan trader yang ditunjukkan selama Vebson Challenge. Dalam fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil menyelesaikan, trader diakui sebagai Prop Trader.',
+    BECOME_PROP_TRADER: 'Menjadi Prop Trader',
     BECOME_PROP_TRADER_DESC:
-      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+      'Dengan berhasil menyelesaikan kedua fase, trader menunjukkan penguasaan mereka dalam trading. Sebagai Prop Trader, mereka diberikan akses ke akun trading terdanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian dana yang dibayarkan selama fase Tantangan.',
     BECOME_PROP_TRADER_DESC_PHASE_ONE:
-      'By successfully completing challenge phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
-    CHALLENGE: 'Challenge'
+      'Dengan berhasil menyelesaikan fase tantangan, trader menunjukkan penguasaan mereka dalam trading. Sebagai Prop Trader, mereka diberikan akses ke akun trading terdanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian dana yang dibayarkan selama fase Tantangan.',
+    CHALLENGE: 'Tantangan'
   },
-  // 正尝试唤起app，请稍等
-  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.',
+  LOADINGSTR: 'Kami sedang mencoba mengaktifkan aplikasi. Mohon tunggu sebentar.',
   ORIGIN_IFRAME: {
-    PAY: 'pay',
+    PAY: 'bayar',
     DEPOSIT: 'deposit',
-    CANCEL: 'Cancel',
-    CONFIRM_BTN: 'Sure',
+    CANCEL: 'Batal',
+    CONFIRM_BTN: 'Yakin',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
+        'Setelah Anda berhasil menyelesaikan tantangan dan mendapatkan keuntungan, Anda dapat menerima 80% dari keuntungan trading Anda ditambah pengembalian penuh biaya tantangan Anda.\nApakah Anda yakin ingin melewatkan kesempatan ini?'
     }
   },
   CONTINUE_DIALOG: {
-    TITLE: '80% of your trading profits',
+    TITLE: '80% dari keuntungan trading Anda',
     MESSAGE:
-      'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.',
-    QUESTION: 'Are you sure you want to give up on this opportunity?',
-    CONTINUE: 'Continue',
-    LEAVE: 'Leave'
+      'Setelah Anda berhasil menyelesaikan tantangan dan mendapatkan keuntungan, Anda dapat menerima 80% dari keuntungan trading Anda ditambah pengembalian penuh biaya tantangan Anda.',
+    QUESTION: 'Apakah Anda yakin ingin melewatkan kesempatan ini?',
+    CONTINUE: 'Lanjutkan',
+    LEAVE: 'Tinggalkan'
   },
   MESSAGES: {
     SUCCESS: {
-      LANGUAGE_CHANGED: 'Language changed successfully',
-      UPDATE_SUCCESSFUL: 'Update successful!'
+      LANGUAGE_CHANGED: 'Bahasa berhasil diubah',
+      UPDATE_SUCCESSFUL: 'Pembaruan berhasil!'
     },
     LOADING: {
-      CHANGING_LANGUAGE: 'Changing language...',
-      UPDATING: 'Updating...'
+      CHANGING_LANGUAGE: 'Mengubah bahasa...',
+      UPDATING: 'Memperbarui...'
     },
     UPDATE: {
-      TITLE: 'Update Available',
-      MESSAGE: 'A new version is available. Would you like to update now?',
-      UPDATE_NOW: 'Update Now',
-      LATER: 'Later',
-      LATER_HINT: 'You can restart the app to update at any time'
+      TITLE: 'Pembaruan Tersedia',
+      MESSAGE: 'Versi baru tersedia. Apakah Anda ingin memperbarui sekarang?',
+      UPDATE_NOW: 'Perbarui Sekarang',
+      LATER: 'Nanti',
+      LATER_HINT: 'Anda dapat memulai ulang aplikasi untuk memperbarui kapan saja'
     }
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
     RATING: '4.7',
     PLATFORM: 'Trustpilot',
-    TRADERS_COUNT: '100,000+ Traders',
+    TRADERS_COUNT: '100.000+ Trader',
     PROFIT_TARGETS: {
       VALUE: '5-10%',
-      LABEL: 'Profit Targets'
+      LABEL: 'Target Keuntungan'
     },
     SUCCESS_RATE: {
       VALUE: '80%',
-      LABEL: 'High success rate'
+      LABEL: 'Tingkat keberhasilan tinggi'
     },
     SIMULATED_FUNDS: {
-      PREFIX: 'up to',
-      VALUE: '$200,000',
-      LABEL: 'Simulated Funds'
+      PREFIX: 'hingga',
+      VALUE: '$200.000',
+      LABEL: 'Dana Simulasi'
     },
     EASY_ACCESS: {
-      VALUE_LINE1: 'Easy',
-      VALUE_LINE2: 'Access',
-      LABEL_LINE1: 'Start from',
-      LABEL_LINE2: '$19.80 only'
+      VALUE_LINE1: 'Akses',
+      VALUE_LINE2: 'Mudah',
+      LABEL_LINE1: 'Mulai dari',
+      LABEL_LINE2: 'hanya $19,80'
     }
   },
   ACCOUNT_PRICE: {
     STEP: {
-      STEP_01: 'Step 01',
-      STEP_02: 'Step 02',
-      STEP_03: 'Step 03'
+      STEP_01: 'Langkah 01',
+      STEP_02: 'Langkah 02',
+      STEP_03: 'Langkah 03'
     },
     PHASES: {
-      CHALLENGE: 'Challenge Phase',
-      EVALUATION: 'Evaluation Phase',
-      BECOME_TRADER: 'Become An Prop Trader'
+      CHALLENGE: 'Fase Tantangan',
+      EVALUATION: 'Fase Evaluasi',
+      BECOME_TRADER: 'Menjadi Prop Trader'
     },
     VALUES: {
-      FREE: 'Free',
-      REFUNDABLE: 'Refundable',
-      UNLIMITED: 'Unlimited',
+      FREE: 'Gratis',
+      REFUNDABLE: 'Dapat Dikembalikan',
+      UNLIMITED: 'Tidak Terbatas',
       NOT_APPLICABLE: '-'
     },
     TITLES: {
-      FEES: 'Fees',
-      PROFIT_TARGET: 'Profit Target',
-      MAX_DAILY_LOSS: 'Max Daily Loss',
-      MAX_TOTAL_LOSS: 'Max Total Loss',
-      MIN_TRADING_DAYS: 'Min Trading Days',
-      TRADING_PERIOD: 'Total Trading Period',
-      MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
-      MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
-      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+      FEES: 'Biaya',
+      PROFIT_TARGET: 'Target Keuntungan',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MIN_TRADING_DAYS: 'Minimal Hari Trading',
+      TRADING_PERIOD: 'Total Periode Trading',
+      MAXIMUM_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAXIMUM_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MINIMUM_TRADING_DAYS: 'Minimal Hari Trading'
     },
     TAGS: {
-      BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+      BUY_ONE_GET_ONE_FREE: 'Beli Satu Gratis Satu'
     }
   },
   AD_DIALOG: {
     FIRST1000: {
-      TITLE: 'New users only!',
-      DESC: 'The $1,000 funded account is now available for just',
-      CURRENT_PRICE: '$ 2.99',
-      ORIGINAL_PRICE: '$28.00',
-      BUTTON: 'Challenge now',
-      NOTE: 'Only limited to one-time use'
+      TITLE: 'Hanya untuk pengguna baru!',
+      DESC: 'Akun terdanai $1.000 sekarang tersedia hanya dengan',
+      CURRENT_PRICE: '$ 2,99',
+      ORIGINAL_PRICE: '$28,00',
+      BUTTON: 'Tantangan sekarang',
+      NOTE: 'Hanya terbatas untuk penggunaan satu kali'
     },
     FIRST2000: {
-      DESC: 'The $2,000 Challenge is now available for just $19.8',
-      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
-      BUTTON: 'Start now'
+      DESC: 'Tantangan $2.000 sekarang tersedia hanya dengan $19,8',
+      NOTE: 'Hanya pembelian pertama Vebson Challenge $2000 yang memenuhi syarat',
+      BUTTON: 'Mulai sekarang'
     },
     FREE_TRIAL: {
-      TITLE: 'Enjoy your free trial account',
-      SUBTITLE: 'get a coupon for',
-      DISCOUNT: '20% off discount',
-      COUPON_OFF: 'off',
-      BUTTON: 'Start now'
+      TITLE: 'Nikmati akun uji coba gratis Anda',
+      SUBTITLE: 'dapatkan kupon',
+      DISCOUNT: 'diskon 20%',
+      COUPON_OFF: 'diskon',
+      BUTTON: 'Mulai sekarang'
     },
     BUY_ONE_GET_ONE: {
-      TITLE: 'Buy one get one',
-      SUBTITLE_1: 'Free Prop Challenge of',
-      SUBTITLE_UP_TO: 'up to',
-      SUBTITLE_2: 'to be given away',
-      AMOUNT: '$10,000',
-      BUTTON: 'Start now'
+      TITLE: 'Beli satu gratis satu',
+      SUBTITLE_1: 'Prop Challenge Gratis senilai',
+      SUBTITLE_UP_TO: 'hingga',
+      SUBTITLE_2: 'akan dibagikan',
+      AMOUNT: '$10.000',
+      BUTTON: 'Mulai sekarang'
     },
     FREE_1000: {
-      BUTTON: 'Challenge Now'
+      BUTTON: 'Tantangan Sekarang'
     },
     RETRY_20_OFF: {
-      TITLE: 'Hey there!',
-      SUBTITLE_1: "Don't be discouraged!",
-      SUBTITLE_2: 'We are giving you a',
-      DISCOUNT: '20% off discount',
-      SUBTITLE_3: 'coupon',
-      SUBTITLE_4: 'to have another try',
+      TITLE: 'Hai!',
+      SUBTITLE_1: 'Jangan putus asa!',
+      SUBTITLE_2: 'Kami memberikan Anda',
+      DISCOUNT: 'diskon 20%',
+      SUBTITLE_3: 'kupon',
+      SUBTITLE_4: 'untuk mencoba lagi',
       COUPON_NUMBER: '20',
       COUPON_PERCENT: '%',
-      COUPON_OFF: 'off',
-      COUPON_TIP: '*This validity period is 7 days. Only applicable to products $500 and above.',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'diskon',
+      COUPON_TIP: '*Masa berlaku 7 hari. Hanya berlaku untuk produk $500 ke atas.',
+      BUTTON: 'Gunakan Sekarang'
     },
     WIN_20_OFF: {
-      TITLE: 'Congratulations!',
-      SUBTITLE: "You've won a 20% off discount coupon",
+      TITLE: 'Selamat!',
+      SUBTITLE: 'Anda telah memenangkan kupon diskon 20%',
       COUPON_NUMBER: '20%',
-      COUPON_OFF: 'off',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'diskon',
+      BUTTON: 'Gunakan Sekarang'
     },
     FREE_CHALLENGE: {
-      TITLE: 'Congratulations!',
-      BUTTON: 'Start now'
+      TITLE: 'Selamat!',
+      BUTTON: 'Mulai sekarang'
     }
   },
-  // TabBar相关文本
   TABBAR: {
-    HOME: 'Home',
-    ACCOUNT: 'Account',
-    CHAT: 'Chat',
-    PROMOTIONS: 'Promotions'
+    HOME: 'Beranda',
+    ACCOUNT: 'Akun',
+    CHAT: 'Obrolan',
+    PROMOTIONS: 'Promosi'
   },
   PAYOUT_RESULT: {
     PROCESSING: {
-      STATUS: 'Processing',
+      STATUS: 'Memproses',
       DESCRIPTION:
-        'The payment is being processed, the estimated waiting time is [[highlight]]{count}s[[/highlight]]',
-      TIP: 'You may also view the payment status at the order page.',
-      PROCEED_BTN: 'Proceed Now'
+        'Pembayaran sedang diproses, estimasi waktu tunggu adalah [[highlight]]{count}d[[/highlight]]',
+      TIP: 'Anda juga dapat melihat status pembayaran di halaman pesanan.',
+      PROCEED_BTN: 'Lanjutkan Sekarang'
     },
     COMPLETED: {
-      STATUS: 'Payment Completed',
-      DESCRIPTION: `Congratulations! Payment is successful. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
-      PROCEED_BTN: 'Proceed Now'
+      STATUS: 'Pembayaran Selesai',
+      DESCRIPTION:
+        'Selamat! Pembayaran berhasil. Anda akan dialihkan secara otomatis dalam [[highlight]]{count}d[[/highlight]]',
+      PROCEED_BTN: 'Lanjutkan Sekarang'
     },
     FAILED: {
-      STATUS: 'Payment Failed',
-      DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
-      PROCEED_BTN: 'Proceed Now'
+      STATUS: 'Pembayaran Gagal',
+      DESCRIPTION:
+        'Maaf, pembayaran Anda gagal. Silakan coba lagi. Anda akan dialihkan secara otomatis dalam [[highlight]]{count}d[[/highlight]]',
+      PROCEED_BTN: 'Lanjutkan Sekarang'
     }
   },
   PAYOUT_DETAIL: {
-    TITLE: 'Details',
+    TITLE: 'Detail',
     LOGIN: 'Login:',
-    TYPE: 'Type',
-    AMOUNT: 'Amount',
-    STATE: 'State',
-    CREATE_TIME: 'Create Time:'
+    TYPE: 'Tipe',
+    AMOUNT: 'Jumlah',
+    STATE: 'Status',
+    CREATE_TIME: 'Waktu Dibuat:'
   }
 }
 
 // 枚举文本映射
 export const ENUMS = {
   ACCOUNT_TYPE: {
-    DIGITAL_CURRENCY: 'Digital currency',
-    BANK_CARD: 'Bank card',
+    DIGITAL_CURRENCY: 'Mata uang digital',
+    BANK_CARD: 'Kartu bank',
     PERFECT_MONEY: 'PerfectMoney'
   },
   BANK_STATE: {
-    ENABLED: 'Enable',
-    DISABLED: 'Disable'
+    ENABLED: 'Aktif',
+    DISABLED: 'Nonaktif'
   },
   CARD_TYPE: {
-    ID_CARD: 'ID Card',
-    PASSPORT: 'Passport'
+    ID_CARD: 'KTP',
+    PASSPORT: 'Paspor'
   },
   GENDER: {
-    MALE: 'Male',
-    FEMALE: 'Female'
+    MALE: 'Laki-laki',
+    FEMALE: 'Perempuan'
   },
   INFO_COMPLETE_PROGRESS: {
-    PENDING_BASIC_INFO: 'Pending Basic Info',
-    PENDING_KYC: 'Pending KYC',
-    REVIEWING: 'Reviewing',
-    COMPLETED: 'Completed'
+    PENDING_BASIC_INFO: 'Menunggu Info Dasar',
+    PENDING_KYC: 'Menunggu KYC',
+    REVIEWING: 'Sedang Ditinjau',
+    COMPLETED: 'Selesai'
   },
   ACCOUNT_TASK_STATE: {
-    ONGOING: 'Ongoing',
-    FAILED: 'Failed',
-    CANCELED: 'Canceled'
+    ONGOING: 'Sedang Berlangsung',
+    FAILED: 'Gagal',
+    CANCELED: 'Dibatalkan'
   },
   WITHDRAW_TYPE: {
-    REWARD: 'Reward',
-    COMMISSION: 'Commission'
+    REWARD: 'Hadiah',
+    COMMISSION: 'Komisi'
   },
   TRADING_JOURNAL_SORT: {
-    OPEN_TIME_ASC: 'Open Time ↑',
-    OPEN_TIME_DESC: 'Open Time ↓',
-    ORDER_TYPE_ASC: 'Order Type ↑',
-    ORDER_TYPE_DESC: 'Order Type ↓',
+    OPEN_TIME_ASC: 'Waktu Buka ↑',
+    OPEN_TIME_DESC: 'Waktu Buka ↓',
+    ORDER_TYPE_ASC: 'Tipe Order ↑',
+    ORDER_TYPE_DESC: 'Tipe Order ↓',
     VOLUME_ASC: 'Volume ↑',
     VOLUME_DESC: 'Volume ↓',
-    CLOSE_TIME_ASC: 'Close Time ↑',
-    CLOSE_TIME_DESC: 'Close Time ↓',
-    PROFIT_ASC: 'Profit ↑',
-    PROFIT_DESC: 'Profit ↓',
-    DURATION_ASC: 'Duration ↑',
-    DURATION_DESC: 'Duration ↓'
+    CLOSE_TIME_ASC: 'Waktu Tutup ↑',
+    CLOSE_TIME_DESC: 'Waktu Tutup ↓',
+    PROFIT_ASC: 'Keuntungan ↑',
+    PROFIT_DESC: 'Keuntungan ↓',
+    DURATION_ASC: 'Durasi ↑',
+    DURATION_DESC: 'Durasi ↓'
   }
 }
 
