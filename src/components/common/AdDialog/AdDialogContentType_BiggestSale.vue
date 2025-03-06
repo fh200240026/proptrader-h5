@@ -8,17 +8,17 @@
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="sale-title" data-text="BIGGEST SALE">BIGGEST SALE</div>
-        <div class="discount">
-          <span class="number">
-            <span class="number-unit">50</span>
-            <span class="off">%</span>
-          </span>
-          <span class="up-to">UP TO<br /></span>
+        <div class="sale-title" :data-text="t('AD_DIALOG.BIGGEST_SALE.TITLE')">
+          {{ t('AD_DIALOG.BIGGEST_SALE.TITLE') }}
         </div>
-        <div class="desc">Only 100 quote places</div>
-        <div class="grab-btn" @click="handleStart">Grab Now</div>
-        <div class="note">SALE is on all challenges</div>
+        <div class="discount">
+          <span class="percent">{{ t('AD_DIALOG.BIGGEST_SALE.PERCENT') }}</span>
+          <span class="off">{{ t('AD_DIALOG.BIGGEST_SALE.OFF') }}</span>
+          <span class="up-to">{{ t('AD_DIALOG.BIGGEST_SALE.UP_TO') }}</span>
+        </div>
+        <div class="desc">{{ t('AD_DIALOG.BIGGEST_SALE.DESC') }}</div>
+        <div class="grab-btn" @click="handleStart">{{ t('AD_DIALOG.BIGGEST_SALE.BUTTON') }}</div>
+        <div class="note">{{ t('AD_DIALOG.BIGGEST_SALE.NOTE') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -30,21 +30,23 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+// import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
+const { t } = useI18n()
 
 onMounted(() => {
   // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_SHOW
-    })
-  )
+  //   Promise.resolve(
+  //     saveBurialPointLogApi({
+  //       pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_SHOW
+  //     })
+  //   )
 })
 
 const handleImageLoad = () => {
@@ -54,11 +56,11 @@ const handleImageLoad = () => {
 
 const handleStart = () => {
   // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_CLICK
-    })
-  )
+  //   Promise.resolve(
+  //     saveBurialPointLogApi({
+  //       pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_CLICK
+  //     })
+  //   )
 
   router.push({
     name: ROUTES.ADD_CHALLENGE,
@@ -87,7 +89,6 @@ const handleClose = () => {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #00a551;
     border-radius: 12px;
   }
 
@@ -119,7 +120,7 @@ const handleClose = () => {
       font-family: $font-family-sf-black;
       font-size: 24px;
       font-weight: 900;
-      margin-top: 15px;
+      margin-top: 10px;
       line-height: 30px;
 
       //   text-shadow:
@@ -149,57 +150,59 @@ const handleClose = () => {
 
     .discount {
       position: relative;
-      margin-top: 20px;
-
-      .number {
-        color: #157b2f;
-        font-family: $font-family-sf-black;
-        font-size: 72px;
-        font-weight: 900;
-        line-height: 1;
-      }
+      margin-top: 40px;
 
       .percent {
         color: #157b2f;
         font-family: $font-family-sf-black;
-        font-size: 36px;
-        font-weight: 900;
-        margin-left: 5px;
+        font-size: 56px;
+        line-height: 1;
       }
 
       .off {
+        color: #157b2f;
+        font-family: $font-family-sf-black;
+        font-size: 34px;
+        margin-left: 5px;
+      }
+
+      .up-to {
         position: absolute;
         top: 0;
-        right: -40px;
-        color: #00a551;
-        font-family: $font-family-sf-black;
-        font-size: 20px;
-        font-weight: 900;
+        right: 0;
+        color: #157b2f;
+        font-family: $font-family-sf;
+        font-size: 16px;
+        font-weight: 600;
         text-align: left;
-        line-height: 1.2;
       }
     }
 
     .desc {
-      color: #063;
-      font-family: $font-family-sf-medium;
-      font-size: 16px;
-      margin-top: 20px;
+      color: #157b2f;
+      font-family: $font-family-sf;
+      font-size: 12px;
+      margin-top: 0;
     }
 
     .grab-btn {
-      width: 212px;
-      height: 48px;
-      background: #ffd700;
-      color: #00a551;
-      font-family: $font-family-sf-black;
-      font-size: 20px;
-      font-weight: 900;
-      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 157px;
+      height: 38px;
+      background: linear-gradient(174deg, #ffba2f 25%, #f15b44 85%);
+      color: #fff;
+      font-family: $font-family-sf-bold;
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 20px;
       line-height: 48px;
       border-radius: 24px;
       cursor: pointer;
-      box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+      box-sizing: border-box;
+      border: 1px solid #fff;
+      box-shadow: 0 8px 22px 0 #1a8b3c;
 
       &:active {
         opacity: 0.9;
@@ -207,9 +210,9 @@ const handleClose = () => {
     }
 
     .note {
-      color: #063;
+      color: #fff;
       font-family: $font-family-sf;
-      font-size: 14px;
+      font-size: 12px;
       margin-top: 15px;
     }
   }

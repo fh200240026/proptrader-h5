@@ -1543,6 +1543,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'Selamat!',
       BUTTON: 'Mulakan Sekarang'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'JUALAN TERBESAR',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'SEHINGGA',
+      DESC: 'Hanya 100 tempat kuota',
+      BUTTON: 'Dapatkan Sekarang',
+      NOTE: 'JUALAN untuk semua cabaran'
     }
   },
   // TabBar相关文本

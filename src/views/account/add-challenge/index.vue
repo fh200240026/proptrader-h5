@@ -317,7 +317,6 @@
         </div>
       </div>
     </sub-page-layout>
-
     <div class="bottom-buttons" v-touch>
       <div v-loading="actualAmountLoading" class="estimated-price">
         <div class="price">
@@ -327,7 +326,8 @@
               currentCurrency
             }}</span>
           </span>
-          <span v-if="Number(estimatedPrice) !== currentPrice" class="original-price">
+
+          <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
             {{ displayOriginalPrice }}
             <span v-if="formData.paymentMethod !== 0" class="currency-text">{{
               currentCurrency
@@ -717,6 +717,7 @@ let pdfh5Instance = null
 
 // 计算当前选中的价格信息
 const selectedPriceInfo = computed(() => {
+  console.log('accountPriceStore.accountPriceData:##### ', accountPriceStore.accountPriceData)
   if (!formData.balance) return null
   return accountPriceStore.accountPriceData.options.find(
     option => option.value === formData.balance
@@ -743,11 +744,6 @@ const discountedPrice = computed(() => {
 
   const finalPrice = currentPrice.value * finalDiscount
   return Math.max(finalPrice, 0).toFixed(2)
-})
-
-// 更新estimatedPrice计算属性
-const estimatedPrice = computed(() => {
-  return discountedPrice.value
 })
 
 onMounted(async () => {
@@ -1135,15 +1131,15 @@ const displayPrice = computed(() => {
   if (shouldShowActualAmount.value) {
     return actualAmount.value
   }
-  return formData.paymentMethod === 1 ? estimatedPrice.value : `$${estimatedPrice.value}`
+  return formData.paymentMethod === 1 ? discountedPrice.value : `$${discountedPrice.value}`
 })
 
 // 获取原始价格
 const displayOriginalPrice = computed(() => {
   if (shouldShowActualAmount.value) {
-    return ((currentPrice.value * actualAmount.value) / Number(estimatedPrice.value)).toFixed(2)
+    return ((originalPrice.value * actualAmount.value) / Number(discountedPrice.value)).toFixed(2)
   }
-  return formData.paymentMethod === 1 ? currentPrice.value : `$${currentPrice.value}`
+  return formData.paymentMethod === 1 ? originalPrice.value : `$${originalPrice.value}`
 })
 </script>
 

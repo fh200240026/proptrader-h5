@@ -1530,6 +1530,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'Chúc mừng!',
       BUTTON: 'Bắt đầu ngay'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'GIẢM GIÁ LỚN NHẤT',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'LÊN ĐẾN',
+      DESC: 'Chỉ còn 100 suất',
+      BUTTON: 'Nhận Ngay',
+      NOTE: 'GIẢM GIÁ áp dụng cho mọi thử thách'
     }
   },
   // TabBar相关文本

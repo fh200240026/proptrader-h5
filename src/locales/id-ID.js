@@ -1545,6 +1545,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'Selamat!',
       BUTTON: 'Mulai sekarang'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'PENJUALAN TERBESAR',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'HINGGA',
+      DESC: 'Hanya 100 tempat kuota',
+      BUTTON: 'Ambil Sekarang',
+      NOTE: 'PENJUALAN berlaku untuk semua tantangan'
     }
   },
   TABBAR: {

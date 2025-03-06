@@ -1545,6 +1545,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'Congratulations!',
       BUTTON: 'Start now'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'BIGGEST SALE',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'UP TO',
+      DESC: 'Only 100 quote places',
+      BUTTON: 'Grab Now',
+      NOTE: 'SALE is on all challenges'
     }
   },
   // TabBar相关文本

@@ -1504,6 +1504,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: '恭喜！',
       BUTTON: '立即开始'
+    },
+    BIGGEST_SALE: {
+      TITLE: '最大优惠',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: '高达',
+      DESC: '仅限100个名额',
+      BUTTON: '立即抢购',
+      NOTE: '所有挑战均可参与'
     }
   },
   // TabBar相关文本

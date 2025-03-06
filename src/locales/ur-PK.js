@@ -1520,6 +1520,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'مبارک ہو!',
       BUTTON: 'ابھی شروع کریں'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'سب سے بڑی سیل',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'تک',
+      DESC: 'صرف 100 کوٹہ مقامات',
+      BUTTON: 'ابھی حاصل کریں',
+      NOTE: 'سیل تمام چیلنجز پر لاگو ہے'
     }
   },
   // TabBar相关文本

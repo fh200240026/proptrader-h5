@@ -1540,6 +1540,15 @@ export const TEXTS = {
     FREE_CHALLENGE: {
       TITLE: 'बधाई हो!',
       BUTTON: 'अभी शुरू करें'
+    },
+    BIGGEST_SALE: {
+      TITLE: 'सबसे बड़ी बिक्री',
+      PERCENT: '50%',
+      OFF: 'Off',
+      UP_TO: 'तक',
+      DESC: 'केवल 100 कोटा स्थान',
+      BUTTON: 'अभी प्राप्त करें',
+      NOTE: 'सभी चुनौतियों पर बिक्री'
     }
   },
   // TabBar相关文本
