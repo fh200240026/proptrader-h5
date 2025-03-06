@@ -13,7 +13,9 @@ const ID_PWA_CONFIG = {
   Ahajoy: '/pwa/manifest_Ahajoy.webmanifest',
   iplayable: '/pwa/manifest_iplayable.webmanifest',
   iplayable_ind: '/pwa/manifest_iplayable_ind.webmanifest',
-  hiya_app_ind: '/pwa/manifest_hiya_app_ind.webmanifest'
+  hiya_app_ind: '/pwa/manifest_hiya_app_ind.webmanifest',
+  mf: '/pwa/manifest_mf.webmanifest',
+  mf_ind: '/pwa/manifest_mf_ind.webmanifest'
 }
 
 export function setupPWA() {

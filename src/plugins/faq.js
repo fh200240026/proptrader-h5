@@ -8,7 +8,9 @@ export const ID_CONFIG = {
   Ahajoy: '1291212495501719',
   iplayable: '961133495732294',
   iplayable_ind: '944106247833689',
-  hiya_app_ind: '1181152143660871'
+  hiya_app_ind: '1181152143660871',
+  mf: '9504511069610324',
+  mf_ind: '1193922335421335'
 }
 
 // 获取是否APP的id
