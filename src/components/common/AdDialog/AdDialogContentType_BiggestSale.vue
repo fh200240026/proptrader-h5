@@ -189,7 +189,7 @@ const handleClose = () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 157px;
+      min-width: 157px;
       height: 38px;
       background: linear-gradient(174deg, #ffba2f 25%, #f15b44 85%);
       color: #fff;

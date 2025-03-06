@@ -196,6 +196,7 @@ const isPwaPath = computed(() => window.location.pathname.includes('/pwa'))
 const clipboard = ref(null)
 
 onMounted(async () => {
+  handleInstall()
   await fetchDownloadLink()
   initClipboard()
   // 页面访问埋点
