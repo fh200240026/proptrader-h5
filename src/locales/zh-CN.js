@@ -1505,7 +1505,7 @@ export const TEXTS = {
       TITLE: '恭喜！',
       BUTTON: '立即开始'
     },
-    BIGGEST_SALE: {
+    WEEKEND_OFF: {
       TITLE: '最大优惠',
       PERCENT: '50%',
       OFF: 'Off',

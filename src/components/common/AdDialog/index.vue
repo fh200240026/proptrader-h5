@@ -28,7 +28,7 @@ import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
-import AdDialogContentTypeBiggestSale from './AdDialogContentType_BiggestSale.vue'
+import AdDialogContentTypeWeekendOff from './AdDialogContentType_WeekendOff.vue'
 import AdDialogContentTypeCombinationCoupons from './AdDialogContentType_CombinationCoupons.vue'
 import { ROUTES } from '@/constants/routes'
 
@@ -45,7 +45,7 @@ const POPUP_COMPONENTS = {
   // [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentTypeBiggestSale,
   // [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentTypeCombinationCoupons,
   [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
-  [POPUP_NAMES.BIGGEST_SALE]: AdDialogContentTypeBiggestSale,
+  [POPUP_NAMES.WEEKEND_OFF]: AdDialogContentTypeWeekendOff,
   [POPUP_NAMES.COMBINATION_COUPONS]: AdDialogContentTypeCombinationCoupons
 }
 

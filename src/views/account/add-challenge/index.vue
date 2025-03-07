@@ -10,6 +10,8 @@
       <div class="add-challenge-container">
         <div class="content-container">
           <div class="content">
+            {{ route.query.bannerId === '1897639122125926401' }}
+            {{ formData.challengeType }}
             <!-- Trading Account Currency -->
             <div class="currency-section section">
               <div class="currency-content">
@@ -44,14 +46,14 @@
                 <div
                   class="challenge-type"
                   :class="{ active: formData.challengeType === 1 }"
-                  data-option="phase1"
+                  :data-option="1"
                 >
                   {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE') }}
                 </div>
                 <div
                   class="challenge-type"
                   :class="{ active: formData.challengeType === 0 }"
-                  data-option="phase2"
+                  :data-option="0"
                 >
                   {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE') }}
                 </div>
@@ -442,6 +444,13 @@ const isBuyOneGetOne = computed(() => {
   )
 })
 
+const setChallengeType = () => {
+  if (route.query.bannerId === '1897639122125926401') {
+    return 1
+  }
+  return Number(route.query.challengeType) || 0
+}
+
 // 修改setDefaultBalance函数
 const setDefaultBalance = () => {
   let availableAmounts =
@@ -523,7 +532,7 @@ const formData = reactive({
   currency: t('ADD_CHALLENGE.CURRENCY.USD'),
   balance: '',
   accountType: 'basic',
-  challengeType: Number(route.query.challengeType) || 0,
+  challengeType: setChallengeType(),
   referralCode: '',
   paymentMethod: '',
   couponsIds: [],
@@ -806,7 +815,7 @@ const handleAccountTypeChange = value => {
 }
 
 const handleChallengeTypeChange = value => {
-  formData.challengeType = value === 'phase2' ? 0 : 1
+  formData.challengeType = Number(value)
 }
 
 const handlePaymentMethodChange = async value => {
@@ -833,6 +842,7 @@ const currentPromotions = computed(() => {
 watch(
   () => route.query,
   () => {
+    setChallengeType()
     setDefaultBalance()
   },
   { deep: true }

@@ -630,7 +630,9 @@ export const POPUP_CODE = {
   /** 免费试用弹窗 */
   FREE_TRAIL: 'freeTrail',
   /** 买一赠一弹窗 */
-  BUY_ONE_GET_ONE: 'buyOneGetOne'
+  BUY_ONE_GET_ONE: 'buyOneGetOne',
+  /** 最大折扣弹窗 */
+  WEEKEND_OFF: 'weekendOff'
 }
 
 /**

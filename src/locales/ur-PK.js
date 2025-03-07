@@ -1521,7 +1521,7 @@ export const TEXTS = {
       TITLE: 'مبارک ہو!',
       BUTTON: 'ابھی شروع کریں'
     },
-    BIGGEST_SALE: {
+    WEEKEND_OFF: {
       TITLE: 'سب سے بڑی سیل',
       PERCENT: '50%',
       OFF: 'Off',

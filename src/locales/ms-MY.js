@@ -1544,7 +1544,7 @@ export const TEXTS = {
       TITLE: 'Selamat!',
       BUTTON: 'Mulakan Sekarang'
     },
-    BIGGEST_SALE: {
+    WEEKEND_OFF: {
       TITLE: 'JUALAN TERBESAR',
       PERCENT: '50%',
       OFF: 'Off',

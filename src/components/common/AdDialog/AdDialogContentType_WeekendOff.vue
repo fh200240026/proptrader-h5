@@ -1,24 +1,24 @@
 <template>
-  <div class="biggest-sale-dialog">
+  <div class="weekend-off-dialog">
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/popup-biggest_sale@2x.png"
+        src="@/assets/images/ad-dialog/popup-weekend_off@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="sale-title" :data-text="t('AD_DIALOG.BIGGEST_SALE.TITLE')">
-          {{ t('AD_DIALOG.BIGGEST_SALE.TITLE') }}
+        <div class="sale-title" :data-text="t('AD_DIALOG.WEEKEND_OFF.TITLE')">
+          {{ t('AD_DIALOG.WEEKEND_OFF.TITLE') }}
         </div>
         <div class="discount">
-          <span class="percent">{{ t('AD_DIALOG.BIGGEST_SALE.PERCENT') }}</span>
-          <span class="off">{{ t('AD_DIALOG.BIGGEST_SALE.OFF') }}</span>
-          <span class="up-to">{{ t('AD_DIALOG.BIGGEST_SALE.UP_TO') }}</span>
+          <span class="percent">{{ t('AD_DIALOG.WEEKEND_OFF.PERCENT') }}</span>
+          <span class="off">{{ t('AD_DIALOG.WEEKEND_OFF.OFF') }}</span>
+          <span class="up-to">{{ t('AD_DIALOG.WEEKEND_OFF.UP_TO') }}</span>
         </div>
-        <div class="desc">{{ t('AD_DIALOG.BIGGEST_SALE.DESC') }}</div>
-        <div class="grab-btn" @click="handleStart">{{ t('AD_DIALOG.BIGGEST_SALE.BUTTON') }}</div>
-        <div class="note">{{ t('AD_DIALOG.BIGGEST_SALE.NOTE') }}</div>
+        <div class="desc">{{ t('AD_DIALOG.WEEKEND_OFF.DESC') }}</div>
+        <div class="grab-btn" @click="handleStart">{{ t('AD_DIALOG.WEEKEND_OFF.BUTTON') }}</div>
+        <div class="note">{{ t('AD_DIALOG.WEEKEND_OFF.NOTE') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -44,7 +44,7 @@ onMounted(() => {
   // 非阻塞埋点
   //   Promise.resolve(
   //     saveBurialPointLogApi({
-  //       pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_SHOW
+  //       pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_SHOW
   //     })
   //   )
 })
@@ -58,14 +58,14 @@ const handleStart = () => {
   // 非阻塞埋点
   //   Promise.resolve(
   //     saveBurialPointLogApi({
-  //       pointType: POPUP_BURIAL_POINT_TYPE.BIGGEST_SALE_CLICK
+  //       pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_CLICK
   //     })
   //   )
 
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {
-      popupCode: POPUP_CODE.BIGGEST_SALE
+      popupCode: POPUP_CODE.WEEKEND_OFF
     }
   })
   emit('close')
@@ -77,7 +77,7 @@ const handleClose = () => {
 </script>
 
 <style lang="scss" scoped>
-.biggest-sale-dialog {
+.weekend-off-dialog {
   position: relative;
   width: 300px;
   height: 300px;
