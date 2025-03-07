@@ -1041,7 +1041,10 @@ export const TEXTS = {
       DETAIL_TITLE: 'Detail'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Berpartisipasi sekarang'
+      PARTICIPATE_BTN: 'Berpartisipasi sekarang',
+      RECEIVE_BTN: 'Terima',
+      RECEIVE_SUCCESS: 'Terima berhasil',
+      RECEIVE_FAILED: 'Terima gagal, semua kupon telah diterima atau masa terima telah berlalu'
     }
   },
   MY_BILLING: {
@@ -1554,6 +1557,14 @@ export const TEXTS = {
       DESC: 'Hanya 100 tempat kuota',
       BUTTON: 'Ambil Sekarang',
       NOTE: 'PENJUALAN berlaku untuk semua tantangan'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'Hingga 50% Diskaun',
+      NEW_USER_TAG: 'Hanya untuk pengguna baru',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'Saiz Akaun',
+      USE_BTN: 'Gunakan Sekarang',
+      RECEIVE_BTN: 'Dapatkan Kupon'
     }
   },
   TABBAR: {

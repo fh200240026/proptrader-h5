@@ -938,6 +938,19 @@ const handleCouponSelect = option => {
   formData.couponsIds = selectedCoupons.value.map(c => c.id)
 }
 
+// 设置选中的优惠券
+const setSelectedCoupon = couponId => {
+  if (!couponId) return
+
+  // 在优惠券列表中查找匹配的优惠券
+  const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
+  if (matchedCoupon) {
+    // 如果找到匹配的优惠券，自动选中它
+    selectedCoupons.value = [matchedCoupon]
+    formData.couponsIds = [matchedCoupon.id]
+  }
+}
+
 // 在初始化函数中添加获取优惠券列表
 const initializeData = async () => {
   try {
@@ -949,6 +962,9 @@ const initializeData = async () => {
     ])
     setDefaultBalance()
     initializePaymentMethod()
+
+    // 检查路由参数中是否有优惠券ID并设置
+    setSelectedCoupon(route.query.couponId)
   } catch (error) {
     showToast(error.message || 'Failed to fetch account price data')
   } finally {

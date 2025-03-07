@@ -26,30 +26,40 @@ export async function getHomeNewApi() {
       path: 'home-new.js',
       delay: 300
     }
-  ).then(response => ({
-    data: transformApiData(response.data)
-  }))
+  ).then(response => {
+    console.log('getHomeNewApi response:', response)
+    return {
+      data: transformApiData(response.data)
+    }
+  })
 }
 
 // 数据转换方法
 const transformApiData = (data = {}) => {
+  console.log('transformApiData input:', data)
   try {
-    const { banners = [], popUps = [] } = data
+    const { banners = [], popUps = [], couponCount = 0, combineCoupons = [] } = data
 
-    return {
+    const result = {
       banners: banners.map(banner => ({
         picUrl: banner.picUrl,
         jumpType: banner.jumpType,
         url: banner.url,
         id: banner.id
       })),
-      popUps: popUps || []
+      popUps: popUps || [],
+      couponCount: couponCount || 0,
+      combineCoupons: combineCoupons || []
     }
+    console.log('transformApiData output:', result)
+    return result
   } catch (error) {
     console.error('Error transforming home new data:', error)
     return {
       banners: [],
-      popUps: []
+      popUps: [],
+      couponCount: 0,
+      combineCoupons: []
     }
   }
 }

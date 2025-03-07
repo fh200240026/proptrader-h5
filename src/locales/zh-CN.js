@@ -998,7 +998,10 @@ export const TEXTS = {
       DETAIL_TITLE: '详细信息'
     },
     DETAIL: {
-      PARTICIPATE_BTN: '立即参与'
+      PARTICIPATE_BTN: '立即参与',
+      RECEIVE_BTN: '领取',
+      RECEIVE_SUCCESS: '领取成功',
+      RECEIVE_FAILED: '领取失败，所有优惠券已领取或领取时间已过期'
     }
   },
   MY_BILLING: {
@@ -1513,6 +1516,14 @@ export const TEXTS = {
       DESC: '仅限100个名额',
       BUTTON: '立即抢购',
       NOTE: '所有挑战均可参与'
+    },
+    COMBINED_COUPON: {
+      TITLE: '高达50%优惠',
+      NEW_USER_TAG: '仅限新用户',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: '账户规模',
+      USE_BTN: '使用',
+      RECEIVE_BTN: '领取优惠券'
     }
   },
   // TabBar相关文本

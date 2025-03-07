@@ -1036,7 +1036,10 @@ export const TEXTS = {
       DETAIL_TITLE: 'Detail'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Berpartisipasi Sekarang'
+      PARTICIPATE_BTN: 'Berpartisipasi Sekarang',
+      RECEIVE_BTN: 'Terima',
+      RECEIVE_SUCCESS: 'Terima berjaya',
+      RECEIVE_FAILED: 'Terima gagal, semua kupon telah diterima atau masa terima telah berlalu'
     }
   },
   MY_BILLING: {
@@ -1552,6 +1555,14 @@ export const TEXTS = {
       DESC: 'Hanya 100 tempat kuota',
       BUTTON: 'Dapatkan Sekarang',
       NOTE: 'JUALAN untuk semua cabaran'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'Hingga 50% Diskaun',
+      NEW_USER_TAG: 'Hanya untuk pengguna baru',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'Saiz Akaun',
+      USE_BTN: 'Gunakan Sekarang',
+      RECEIVE_BTN: 'Dapatkan Kupon'
     }
   },
   // TabBar相关文本

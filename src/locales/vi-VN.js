@@ -1023,7 +1023,11 @@ export const TEXTS = {
       DETAIL_TITLE: 'Chi tiết'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Tham gia ngay'
+      PARTICIPATE_BTN: 'Tham gia ngay',
+      RECEIVE_BTN: 'Nhận',
+      RECEIVE_SUCCESS: 'Nhận thành công',
+      RECEIVE_FAILED:
+        'Nhận thất bại, tất cả phiếu giảm giá đã được nhận hoặc thời gian nhận đã hết hạn'
     }
   },
   MY_BILLING: {
@@ -1539,6 +1543,14 @@ export const TEXTS = {
       DESC: 'Chỉ còn 100 suất',
       BUTTON: 'Nhận Ngay',
       NOTE: 'GIẢM GIÁ áp dụng cho mọi thử thách'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'LÊN ĐẾN 50% GIẢM GIÁ',
+      NEW_USER_TAG: 'Chỉ dành cho người dùng mới',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'Quy mô tài khoản',
+      USE_BTN: 'Sử dụng',
+      RECEIVE_BTN: 'Nhận phiếu giảm giá'
     }
   },
   // TabBar相关文本

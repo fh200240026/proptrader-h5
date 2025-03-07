@@ -30,7 +30,10 @@
 
       <van-tabbar-item @click="handleTabClick('/home/promotions')">
         <template #icon="props">
-          <img :src="getTabIcon('promotions', active === 3)" />
+          <div class="icon-wrapper">
+            <img :src="getTabIcon('promotions', active === 3)" />
+            <div v-if="couponCount > 0" class="badge">{{ couponCount }}</div>
+          </div>
         </template>
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
       </van-tabbar-item>
@@ -39,8 +42,9 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useHomeNewStore } from '@/stores/home-new'
 
 // 导入新的图标
 import homeIcon from '@/assets/images/tabbar/home@2x.png'
@@ -55,6 +59,10 @@ import promotionsActiveIcon from '@/assets/images/tabbar/promotions_active@2x.pn
 const route = useRoute()
 const router = useRouter()
 const active = ref(0)
+const homeStore = useHomeNewStore()
+
+// 获取优惠券数量
+const couponCount = computed(() => homeStore.homeData.couponCount || 0)
 
 // 监听路由变化，更新active值
 watch(
@@ -122,6 +130,32 @@ const getTabIcon = (type, isActive) => {
       width: 18px;
       height: 18px;
       margin-bottom: 4px;
+    }
+
+    .icon-wrapper {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      .badge {
+        position: absolute;
+        top: -2px;
+        right: -20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 12px;
+        padding: 0 4px;
+        background: $primary-color;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 500;
+        text-align: center;
+        border-radius: 8px;
+        line-height: 24px;
+      }
     }
   }
 

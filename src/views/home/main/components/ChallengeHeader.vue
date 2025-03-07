@@ -65,13 +65,13 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { BANNER_CONFIG } from '@/config'
 import { ROUTES } from '@/constants/routes'
-import { useHomeStore } from '@/stores/home'
+import { useHomeNewStore } from '@/stores/home-new'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import defaultBannerBg from '@/assets/images/pic_banner_bg_short.png'
 
 const { t } = useI18n()
 const router = useRouter()
-const homeStore = useHomeStore()
+const homeStore = useHomeNewStore()
 const current = ref(0)
 const autoplay = ref(BANNER_CONFIG.AUTO_PLAY_DURATION)
 const contentSwipe = ref(null)

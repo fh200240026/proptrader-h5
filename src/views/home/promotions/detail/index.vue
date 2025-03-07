@@ -15,12 +15,14 @@
             </div>
           </div>
           <!-- 内容区域 -->
-          <div class="card-content">{{ promotion?.content }}</div>
+          <div class="card-content">
+            <div v-html="promotion?.content" class="rich-text-content"></div>
+          </div>
         </div>
 
         <!-- 参与按钮 - 根据路由参数控制显示 -->
         <van-button
-          v-if="!Boolean(route.query.fromAd)"
+          v-if="!Boolean(route.query.fromAd) && promotion?.promotionType === 0"
           block
           class="participate-btn"
           :loading="participateLoading"
@@ -28,6 +30,18 @@
           @click="handleParticipate"
         >
           {{ t('PROMOTIONS.DETAIL.PARTICIPATE_BTN') }}
+        </van-button>
+
+        <!-- 领取按钮 -->
+        <van-button
+          v-if="promotion?.promotionType === 1"
+          block
+          class="receive-btn"
+          :loading="receiveLoading"
+          :disabled="receiveLoading"
+          @click="handleReceive"
+        >
+          {{ t('PROMOTIONS.DETAIL.RECEIVE_BTN') }}
         </van-button>
       </div>
     </sub-page-layout>
@@ -43,6 +57,8 @@ import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import { _formatDateStr } from '@/utils'
+import { joinPromotionsApi } from '@/server/api/join-promotions'
+import { showToast } from 'vant'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -52,6 +68,7 @@ const { eventList } = storeToRefs(eventListStore)
 
 const promotion = ref(null)
 const participateLoading = ref(false)
+const receiveLoading = ref(false)
 
 // 获取活动详情
 const getPromotionDetail = () => {
@@ -86,6 +103,23 @@ const handleParticipate = async () => {
     })
   } finally {
     participateLoading.value = false
+  }
+}
+
+// 领取活动优惠券
+const handleReceive = async () => {
+  if (receiveLoading.value) return
+  try {
+    receiveLoading.value = true
+    await joinPromotionsApi({
+      ftmoPromotionsLogId: promotion.value?.id
+    })
+    showToast(t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS'))
+  } catch (error) {
+    console.error('Failed to receive promotion:', error)
+    showToast(t('PROMOTIONS.DETAIL.RECEIVE_FAILED'))
+  } finally {
+    receiveLoading.value = false
   }
 }
 
@@ -162,11 +196,29 @@ onMounted(() => {
         font-size: 14px;
         text-align: left;
         line-height: 21px;
-        white-space: pre-wrap;
+        overflow-y: auto;
+
+        :deep(.rich-text-content) {
+          /* 富文本内容的样式 */
+          img {
+            max-width: 100%;
+            height: auto;
+          }
+
+          p {
+            margin-bottom: 10px;
+          }
+
+          a {
+            color: $primary-color;
+            text-decoration: none;
+          }
+        }
       }
     }
 
-    .participate-btn {
+    .participate-btn,
+    .receive-btn {
       width: 100%;
       height: 44px;
       background: $primary-color;

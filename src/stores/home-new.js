@@ -6,7 +6,9 @@ export const useHomeNewStore = defineStore('homeNew', () => {
   // 状态
   const homeData = ref({
     banners: [],
-    popUps: []
+    popUps: [],
+    couponCount: 0,
+    combineCoupons: []
   })
   const loading = ref(false)
   const error = ref(null)

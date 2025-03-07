@@ -1013,7 +1013,10 @@ export const TEXTS = {
       DETAIL_TITLE: 'تفصیل'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'ابھی شرکت کریں'
+      PARTICIPATE_BTN: 'ابھی شرکت کریں',
+      RECEIVE_BTN: 'لیں',
+      RECEIVE_SUCCESS: 'لیں کرنے کا وقت ختم ہو چکا ہے',
+      RECEIVE_FAILED: 'تمام چیلنجز لیں گئے ہوں یا لیں کرنے کا وقت ختم ہو چکا ہے'
     }
   },
   MY_BILLING: {
@@ -1529,6 +1532,14 @@ export const TEXTS = {
       DESC: 'صرف 100 کوٹہ مقامات',
       BUTTON: 'ابھی حاصل کریں',
       NOTE: 'سیل تمام چیلنجز پر لاگو ہے'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'سب سے بڑی سیل',
+      NEW_USER_TAG: 'صرف نئے صارفین کے لیے',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'کوٹہ مقامات',
+      USE_BTN: 'استعمال کریں',
+      RECEIVE_BTN: 'کوپن حاصل کریں'
     }
   },
   // TabBar相关文本

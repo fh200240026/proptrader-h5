@@ -1034,7 +1034,11 @@ export const TEXTS = {
       DETAIL_TITLE: 'विवरण'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'अभी भाग लें'
+      PARTICIPATE_BTN: 'अभी भाग लें',
+      RECEIVE_BTN: 'प्राप्त करें',
+      RECEIVE_SUCCESS: 'प्राप्त करने का समय समाप्त हो गया',
+      RECEIVE_FAILED:
+        'प्राप्त करने का समय समाप्त हो गया, सभी कूपन प्राप्त हो गए या प्राप्त करने का समय समाप्त हो गया'
     }
   },
   MY_BILLING: {
@@ -1549,6 +1553,14 @@ export const TEXTS = {
       DESC: 'केवल 100 कोटा स्थान',
       BUTTON: 'अभी प्राप्त करें',
       NOTE: 'सभी चुनौतियों पर बिक्री'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'तक 50% छूट',
+      NEW_USER_TAG: 'केवल नए उपयोगकर्ताओं के लिए',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'खाता आकार',
+      USE_BTN: 'अभी उपयोग करें',
+      RECEIVE_BTN: 'कूपन प्राप्त करें'
     }
   },
   // TabBar相关文本

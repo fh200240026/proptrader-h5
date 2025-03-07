@@ -1027,7 +1027,10 @@ export const TEXTS = {
       DETAIL_TITLE: 'รายละเอียด'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'เข้าร่วมเลย'
+      PARTICIPATE_BTN: 'เข้าร่วมเลย',
+      RECEIVE_BTN: 'รับ',
+      RECEIVE_SUCCESS: 'รับสำเร็จ',
+      RECEIVE_FAILED: 'รับล้มเหลว, ทั้งหมดคูปองลดราคาถูกรับหรือระยะเวลารับผ่าน'
     }
   },
   MY_BILLING: {
@@ -1543,6 +1546,14 @@ export const TEXTS = {
       DESC: 'เหลือเพียง 100 ที่นั่ง',
       BUTTON: 'รับสิทธิ์เลย',
       NOTE: 'ลดราคาสำหรับทุกความท้าทาย'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'ลดราคาสูงสุด 50%',
+      NEW_USER_TAG: 'สำหรับผู้ใช้ใหม่เท่านั้น',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'ขนาดบัญชี',
+      USE_BTN: 'ใช้เลย',
+      RECEIVE_BTN: 'รับคูปอง'
     }
   },
   // TabBar相关文本

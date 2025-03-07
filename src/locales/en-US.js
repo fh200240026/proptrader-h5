@@ -1038,7 +1038,11 @@ export const TEXTS = {
       DETAIL_TITLE: 'Detail'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Participate now'
+      PARTICIPATE_BTN: 'Participate now',
+      RECEIVE_BTN: 'Receive',
+      RECEIVE_SUCCESS: 'Received successfully',
+      RECEIVE_FAILED:
+        'Collection failed, all coupons have been collected or the collection time has passed'
     }
   },
   MY_BILLING: {
@@ -1554,6 +1558,14 @@ export const TEXTS = {
       DESC: 'Only 100 quote places',
       BUTTON: 'Grab Now',
       NOTE: 'SALE is on all challenges'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'Up To 50% Off',
+      NEW_USER_TAG: 'New User Only',
+      OFF: 'OFF',
+      ACCOUNT_SIZE: 'Account Size',
+      USE_BTN: 'Use',
+      RECEIVE_BTN: 'Receive Coupon'
     }
   },
   // TabBar相关文本

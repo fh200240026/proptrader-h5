@@ -33,7 +33,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-// import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
@@ -42,11 +42,11 @@ const { t } = useI18n()
 
 onMounted(() => {
   // 非阻塞埋点
-  //   Promise.resolve(
-  //     saveBurialPointLogApi({
-  //       pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_SHOW
-  //     })
-  //   )
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_SHOW
+    })
+  )
 })
 
 const handleImageLoad = () => {
@@ -56,11 +56,11 @@ const handleImageLoad = () => {
 
 const handleStart = () => {
   // 非阻塞埋点
-  //   Promise.resolve(
-  //     saveBurialPointLogApi({
-  //       pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_CLICK
-  //     })
-  //   )
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_CLICK
+    })
+  )
 
   router.push({
     name: ROUTES.ADD_CHALLENGE,

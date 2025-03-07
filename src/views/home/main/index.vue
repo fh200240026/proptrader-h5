@@ -39,6 +39,7 @@ const homeLoading = ref(false)
 
 // 获取首页数据
 const fetchHomeData = async () => {
+  console.log('fetchHomeData: ', 1111111)
   try {
     homeLoading.value = true
     await homeNewStore.fetchHomeData()

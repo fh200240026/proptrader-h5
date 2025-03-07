@@ -29,7 +29,7 @@ import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
 import AdDialogContentTypeWeekendOff from './AdDialogContentType_WeekendOff.vue'
-import AdDialogContentTypeCombinationCoupons from './AdDialogContentType_CombinationCoupons.vue'
+import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
 import { ROUTES } from '@/constants/routes'
 
 const { isApp, packageName } = useAppsFlyerStore()
@@ -42,11 +42,9 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
   [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
   [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
-  // [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentTypeBiggestSale,
-  // [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentTypeCombinationCoupons,
   [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
   [POPUP_NAMES.WEEKEND_OFF]: AdDialogContentTypeWeekendOff,
-  [POPUP_NAMES.COMBINATION_COUPONS]: AdDialogContentTypeCombinationCoupons
+  [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon
 }
 
 // 弹窗类型映射配置
@@ -81,6 +79,22 @@ const POPUP_TYPE_MAP = {
     query: {
       type: POPUP_NAMES.FIRST_1000,
       balance: 1000
+    }
+  },
+  [POPUP_NAMES.WEEKEND_OFF]: {
+    name: POPUP_NAMES.WEEKEND_OFF,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
+    query: {
+      type: POPUP_NAMES.WEEKEND_OFF
+    }
+  },
+  [POPUP_NAMES.COMBINED_COUPON]: {
+    name: POPUP_NAMES.COMBINED_COUPON,
+    linkType: 0,
+    link: ROUTES.PROMOTIONS,
+    query: {
+      type: POPUP_NAMES.COMBINED_COUPON
     }
   }
 }
@@ -128,8 +142,10 @@ const fetchPopUps = async () => {
 
   try {
     const popUpsList = homeNewStore.homeData.popUps
+    console.log('popUpsList:######### ', popUpsList)
     if (popUpsList?.length) {
       popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
+      console.log('popUps.value:@@@@ ', popUps.value)
 
       if (!popUps.value.length) {
         return
