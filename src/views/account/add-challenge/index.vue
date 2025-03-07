@@ -10,8 +10,6 @@
       <div class="add-challenge-container">
         <div class="content-container">
           <div class="content">
-            {{ route.query.bannerId === '1897639122125926401' }}
-            {{ formData.challengeType }}
             <!-- Trading Account Currency -->
             <div class="currency-section section">
               <div class="currency-content">
