@@ -37,8 +37,9 @@
           v-if="promotion?.promotionType === 1"
           block
           class="receive-btn"
+          :class="{ 'not-receivable': !canReceive }"
           :loading="receiveLoading"
-          :disabled="receiveLoading"
+          :disabled="receiveLoading || !canReceive"
           @click="handleReceive"
         >
           {{ t('PROMOTIONS.DETAIL.RECEIVE_BTN') }}
@@ -58,6 +59,7 @@ import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import { _formatDateStr } from '@/utils'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
+import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { showToast } from 'vant'
 
 const { t } = useI18n()
@@ -69,22 +71,38 @@ const { eventList } = storeToRefs(eventListStore)
 const promotion = ref(null)
 const participateLoading = ref(false)
 const receiveLoading = ref(false)
+const canReceive = ref(false)
+
+// 检查是否可以参加领取优惠券
+const checkCanReceive = async () => {
+  try {
+    const res = await checkJoinPromotionsApi({
+      ftmoPromotionsLogId: promotion.value?.id
+    })
+    canReceive.value = res.code === '0000'
+  } catch (error) {
+    console.error('Failed to check promotion status:', error)
+    canReceive.value = false
+  }
+}
 
 // 获取活动详情
-const getPromotionDetail = () => {
+const getPromotionDetail = async () => {
   const index = Number(route.params.index)
   promotion.value = eventListStore.getEventDetail(index)
 
   // 如果数据不存在，重新获取列表数据
   if (!promotion.value) {
-    eventListStore
-      .fetchEventList({
-        page: 1,
-        limit: 10
-      })
-      .then(() => {
-        promotion.value = eventListStore.getEventDetail(index)
-      })
+    await eventListStore.fetchEventList({
+      page: 1,
+      limit: 10
+    })
+    promotion.value = eventListStore.getEventDetail(index)
+  }
+
+  // 检查是否可以参加活动
+  if (promotion.value?.promotionType === 1) {
+    await checkCanReceive()
   }
 }
 
@@ -229,6 +247,11 @@ onMounted(() => {
 
       &:active {
         opacity: 0.9;
+      }
+
+      &.not-receivable {
+        filter: grayscale(100%);
+        opacity: 0.6;
       }
     }
   }
