@@ -246,6 +246,11 @@
                     class="inr-icon"
                     src="@/assets/images/payment-methods-inr@2x.png"
                   />
+                  <img
+                    v-else-if="option.value === 6"
+                    class="payment-icon"
+                    src="@/assets/images/payment-methods-THB@2x.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -1078,11 +1083,12 @@ const paymentCurrencyMap = {
   2: 1, // PKR
   3: 1, // PKR
   4: 3, // MYR
-  5: 2 // INR
+  5: 2, // INR
+  6: 11 // THB
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5]
+const needActualAmountPayments = [2, 3, 4, 5, 6]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1137,7 +1143,8 @@ const currencyMap = {
   2: 'PKR',
   3: 'PKR',
   4: 'MYR',
-  5: 'INR'
+  5: 'INR',
+  6: 'THB'
 }
 
 // 获取当前货币单位
@@ -1147,7 +1154,7 @@ const currentCurrency = computed(() => {
 
 // 判断是否显示实际金额
 const shouldShowActualAmount = computed(() => {
-  return [2, 3, 4, 5].includes(formData.paymentMethod) && actualAmount.value
+  return needActualAmountPayments.includes(formData.paymentMethod) && actualAmount.value
 })
 
 // 获取显示价格
@@ -1849,7 +1856,6 @@ const displayOriginalPrice = computed(() => {
           width: 24px;
           height: 24px;
           border-radius: 50%;
-          background: #fff;
         }
 
         .inr-icon {

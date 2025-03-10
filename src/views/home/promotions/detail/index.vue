@@ -206,7 +206,7 @@ onMounted(() => {
       }
 
       .card-content {
-        height: calc(100% - 90px);
+        height: calc(100% - 100px);
         padding: 16px;
         background: $bg-dark-3;
         border-radius: 0 0 30px 30px;

@@ -254,6 +254,7 @@ const handleClose = () => {
           align-items: flex-start;
           height: 100%;
           padding: 0 15px;
+          text-align: left;
 
           //   transform: translateY(-50%);
 
@@ -261,7 +262,7 @@ const handleClose = () => {
             display: flex;
             align-items: baseline;
             line-height: 1;
-            margin-top: 8px;
+            margin-top: 10px;
 
             .percent {
               color: #692700;
@@ -330,7 +331,8 @@ const handleClose = () => {
       cursor: pointer;
       margin-top: -2px;
       box-sizing: border-box;
-      box-shadow: 0 8px 22px 0 rgb(241 91 68 / 30%);
+
+      // box-shadow: 0 8px 22px 0 rgb(241 91 68 / 30%);
 
       &:active {
         opacity: 0.8;
