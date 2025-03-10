@@ -62,7 +62,11 @@
         :coupon="coupon"
         :is-expired="currentStatusTab !== COUPON_STATE.VALID"
       />
-      <div class="no-data-container" v-no-data="{ show: noListData, image: noCouponsImage }">
+      <div
+        v-if="noListData"
+        class="no-data-container"
+        v-no-data="{ show: noListData, image: noCouponsImage }"
+      >
         <p class="coupon-text">{{ t('MY_COUPONS.LABELS.COUPON') }}</p>
         <p class="no-data-text">{{ t('MY_COUPONS.LABELS.NO_DATA') }}</p>
       </div>
