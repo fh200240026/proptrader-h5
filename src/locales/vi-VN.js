@@ -937,7 +937,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'Thêm ngân hàng thất bại',
           UPDATE_FAILED: 'Cập nhật ngân hàng thất bại',
-          UPDATE_STATE_FAILED: 'Cập nhật trạng thái ngân hàng thất bại'
+          UPDATE_STATE_FAILED: 'Cập nhật trạng thái ngân hàng thất bại',
+          REQUIRED_FIELD: 'Vui lòng nhập {field}'
         }
       },
       STATUS_TEXT: {
@@ -983,6 +984,10 @@ export const TEXTS = {
         IFSC: {
           LABEL: 'IFSC',
           PLACEHOLDER: 'Vui lòng nhập IFSC'
+        },
+        CITY: {
+          LABEL: 'Thành phố',
+          PLACEHOLDER: 'Vui lòng nhập thành phố'
         },
         SAVE: 'Lưu',
         ACCOUNT_TYPES: {

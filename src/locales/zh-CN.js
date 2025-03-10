@@ -915,7 +915,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: '银行添加失败',
           UPDATE_FAILED: '银行更新失败',
-          UPDATE_STATE_FAILED: '银行状态更新失败'
+          UPDATE_STATE_FAILED: '银行状态更新失败',
+          REQUIRED_FIELD: '请输入{field}'
         }
       },
       STATUS_TEXT: {
@@ -961,6 +962,10 @@ export const TEXTS = {
         IFSC: {
           LABEL: 'IFSC',
           PLACEHOLDER: '请输入IFSC'
+        },
+        CITY: {
+          LABEL: '城市',
+          PLACEHOLDER: '请输入城市'
         },
         SAVE: '保存',
         ACCOUNT_TYPES: {

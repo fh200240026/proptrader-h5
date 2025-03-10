@@ -415,6 +415,7 @@ import { storeToRefs } from 'pinia'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
+import { asyncWindowOpen } from '@/utils/window-utils'
 import {
   triggerPopup,
   addPopupListener,
@@ -638,6 +639,11 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
+        // 泰铢支付方式需要在新窗口打开
+        if (params.paymentMethods === 6) {
+          await asyncWindowOpen(result.payLink)
+          return
+        }
         // 外部链接 - USDT或Easypaisa/Jazzcash
         router.push({
           name: ROUTES.ORIGIN_IFRAME,

@@ -927,7 +927,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'بینک شامل کرنے میں ناکام',
           UPDATE_FAILED: 'بینک اپ ڈیٹ کرنے میں ناکام',
-          UPDATE_STATE_FAILED: 'بینک کی حالت اپ ڈیٹ کرنے میں ناکام'
+          UPDATE_STATE_FAILED: 'بینک کی حالت اپ ڈیٹ کرنے میں ناکام',
+          REQUIRED_FIELD: 'براہ کرم {field} درج کریں'
         }
       },
       STATUS_TEXT: {
@@ -973,6 +974,10 @@ export const TEXTS = {
         IFSC: {
           LABEL: 'IFSC',
           PLACEHOLDER: 'براہ کرم IFSC درج کریں'
+        },
+        CITY: {
+          LABEL: 'شہر',
+          PLACEHOLDER: 'براہ کرم شہر درج کریں'
         },
         SAVE: 'محفوظ کریں',
         ACCOUNT_TYPES: {

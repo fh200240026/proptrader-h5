@@ -943,7 +943,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'ไม่สามารถเพิ่มธนาคาร',
           UPDATE_FAILED: 'ไม่สามารถอัปเดตธนาคาร',
-          UPDATE_STATE_FAILED: 'ไม่สามารถอัปเดตสถานะธนาคาร'
+          UPDATE_STATE_FAILED: 'ไม่สามารถอัปเดตสถานะธนาคาร',
+          REQUIRED_FIELD: 'กรุณากรอก{field}'
         }
       },
       STATUS_TEXT: {
@@ -989,6 +990,10 @@ export const TEXTS = {
         IFSC: {
           LABEL: 'IFSC',
           PLACEHOLDER: 'กรุณากรอก IFSC'
+        },
+        CITY: {
+          LABEL: 'เมือง',
+          PLACEHOLDER: 'กรุณากรอกเมือง'
         },
         SAVE: 'บันทึก',
         ACCOUNT_TYPES: {

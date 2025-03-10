@@ -947,7 +947,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'बैंक जोड़ने में विफल',
           UPDATE_FAILED: 'बैंक अपडेट करने में विफल',
-          UPDATE_STATE_FAILED: 'बैंक स्थिति अपडेट करने में विफल'
+          UPDATE_STATE_FAILED: 'बैंक स्थिति अपडेट करने में विफल',
+          REQUIRED_FIELD: 'कृपया {field} दर्ज करें'
         }
       },
       STATUS_TEXT: {
@@ -992,6 +993,10 @@ export const TEXTS = {
         },
         IFSC: {
           LABEL: 'IFSC',
+          PLACEHOLDER: 'कृपया दर्ज करें'
+        },
+        CITY: {
+          LABEL: 'शहर',
           PLACEHOLDER: 'कृपया दर्ज करें'
         },
         SAVE: 'सहेजें',

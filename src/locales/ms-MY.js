@@ -950,7 +950,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'Gagal menambah bank',
           UPDATE_FAILED: 'Gagal mengemas kini bank',
-          UPDATE_STATE_FAILED: 'Gagal mengemas kini status bank'
+          UPDATE_STATE_FAILED: 'Gagal mengemas kini status bank',
+          REQUIRED_FIELD: 'Sila masukkan {field}'
         }
       },
       STATUS_TEXT: {
@@ -996,6 +997,10 @@ export const TEXTS = {
         IFSC: {
           LABEL: 'IFSC',
           PLACEHOLDER: 'Sila masukkan IFSC'
+        },
+        CITY: {
+          LABEL: 'Kota',
+          PLACEHOLDER: 'Sila masukkan kota'
         },
         SAVE: 'Simpan',
         ACCOUNT_TYPES: {
