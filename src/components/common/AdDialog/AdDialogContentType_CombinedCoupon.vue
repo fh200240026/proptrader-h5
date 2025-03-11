@@ -113,8 +113,9 @@ const handleUse = item => {
     name: ROUTES.ADD_CHALLENGE,
     query: {
       popupCode: POPUP_CODE.COMBINED_COUPON,
-      couponId: item.id,
-      balance: defaultBalance
+      couponId: item.id
+      // 改为跳转后从可用优惠券接口里获取匹配优惠券的applicableProduct字段的第一个默认档位就可以了，无需路由传默认档位了
+      // balance: defaultBalance
     }
   })
   emit('close')

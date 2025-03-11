@@ -959,6 +959,14 @@ const setSelectedCoupon = couponId => {
     // 如果找到匹配的优惠券，自动选中它
     selectedCoupons.value = [matchedCoupon]
     formData.couponsIds = [matchedCoupon.id]
+
+    // 如果优惠券有适用产品，自动选择第一个适用的余额
+    if (matchedCoupon.applicableProduct) {
+      const firstApplicableBalance = Number(matchedCoupon.applicableProduct.split(',')[0])
+      if (firstApplicableBalance && balanceAmounts.value.includes(firstApplicableBalance)) {
+        formData.balance = firstApplicableBalance
+      }
+    }
   }
 }
 
