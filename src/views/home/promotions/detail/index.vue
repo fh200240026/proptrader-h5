@@ -79,7 +79,7 @@ const canReceive = ref(false)
 const checkCanReceive = async () => {
   try {
     const res = await checkJoinPromotionsApi({
-      ftmoPromotionsLogId: promotion.value?.id
+      ftmoPromotionsLogId: promotion.value?.promotionsId
     })
     canReceive.value = res.code === '0000'
   } catch (error) {
