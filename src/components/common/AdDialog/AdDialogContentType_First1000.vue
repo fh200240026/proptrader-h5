@@ -35,26 +35,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
-import { getFirstAdCurrentPriceApi } from '@/server/api/ad-dialog'
 import { useI18n } from 'vue-i18n'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
 const { t } = useI18n()
-const currentPrice = ref(2.99)
+const homeStore = useHomeNewStore()
 
-// 获取当前价格
-const getPrice = async () => {
-  const res = await getFirstAdCurrentPriceApi()
-  currentPrice.value = 2.99
-}
-// getPrice()
+const currentPrice = computed(() => homeStore?.homeData?.firstPrice || 0)
 
 onMounted(() => {
   // 非阻塞埋点
