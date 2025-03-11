@@ -7,13 +7,16 @@ const ID_PWA_CONFIG = {
   prop: '/pwa/manifest.webmanifest',
   hiya: '/pwa/manifest_hiya.webmanifest',
   hiya_pwa: '/pwa/manifest_hiya_pwa.webmanifest',
+  hiya_app_ind: '/pwa/manifest_hiya_app_ind.webmanifest',
+  hiya_pk: '/pwa/manifest_hiya_pk.webmanifest',
+  hiya_ind: '/pwa/manifest_hiya_ind.webmanifest',
+  hiya_tha: '/pwa/manifest_hiya_tha.webmanifest',
   cyberads_app: '/pwa/manifest_cyberads.webmanifest',
   cyberads_pwa: '/pwa/manifest_cyberads.webmanifest',
   firemobo: '/pwa/manifest_firemobo.webmanifest',
   Ahajoy: '/pwa/manifest_Ahajoy.webmanifest',
   iplayable: '/pwa/manifest_iplayable.webmanifest',
   iplayable_ind: '/pwa/manifest_iplayable_ind.webmanifest',
-  hiya_app_ind: '/pwa/manifest_hiya_app_ind.webmanifest',
   mf: '/pwa/manifest_mf.webmanifest',
   mf_ind: '/pwa/manifest_mf_ind.webmanifest'
 }
