@@ -1029,7 +1029,14 @@ export const TEXTS = {
     TITLE: 'โปรโมชั่น',
     PROMOTION: {
       TIME_LABEL: 'ระยะเวลากิจกรรม:',
-      DETAIL_TITLE: 'รายละเอียด'
+      DETAIL_TITLE: 'รายละเอียด',
+      MONDAY: 'วันจันทร์',
+      TUESDAY: 'วันอังคาร',
+      WEDNESDAY: 'วันพุธ',
+      THURSDAY: 'วันพฤหัสบดี',
+      FRIDAY: 'วันศุกร์',
+      SATURDAY: 'วันเสาร์',
+      SUNDAY: 'วันอาทิตย์'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'เข้าร่วมเลย',
@@ -1543,7 +1550,7 @@ export const TEXTS = {
       TITLE: 'ยินดีด้วย!',
       BUTTON: 'เริ่มต้นเลย'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'ลดราคาครั้งใหญ่',
       PERCENT: '50%',
       OFF: 'Off',

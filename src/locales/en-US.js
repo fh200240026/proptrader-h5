@@ -1040,7 +1040,14 @@ export const TEXTS = {
     TITLE: 'Promotions',
     PROMOTION: {
       TIME_LABEL: 'Activity time:',
-      DETAIL_TITLE: 'Detail'
+      DETAIL_TITLE: 'Detail',
+      MONDAY: 'Monday',
+      TUESDAY: 'Tuesday',
+      WEDNESDAY: 'Wednesday',
+      THURSDAY: 'Thursday',
+      FRIDAY: 'Friday',
+      SATURDAY: 'Saturday',
+      SUNDAY: 'Sunday'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Participate now',
@@ -1555,7 +1562,7 @@ export const TEXTS = {
       TITLE: 'Congratulations!',
       BUTTON: 'Start now'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'BIGGEST SALE',
       PERCENT: '50%',
       OFF: 'Off',

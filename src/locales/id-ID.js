@@ -1043,7 +1043,14 @@ export const TEXTS = {
     TITLE: 'Promosi',
     PROMOTION: {
       TIME_LABEL: 'Waktu aktivitas:',
-      DETAIL_TITLE: 'Detail'
+      DETAIL_TITLE: 'Detail',
+      MONDAY: 'Senin',
+      TUESDAY: 'Selasa',
+      WEDNESDAY: 'Rabu',
+      THURSDAY: 'Kamis',
+      FRIDAY: 'Jumat',
+      SATURDAY: 'Sabtu',
+      SUNDAY: 'Minggu'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Berpartisipasi sekarang',
@@ -1554,7 +1561,7 @@ export const TEXTS = {
       TITLE: 'Selamat!',
       BUTTON: 'Mulai sekarang'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'PENJUALAN TERBESAR',
       PERCENT: '50%',
       OFF: 'Off',

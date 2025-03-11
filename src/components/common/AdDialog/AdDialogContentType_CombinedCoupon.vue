@@ -112,6 +112,7 @@ const handleUse = item => {
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {
+      popupCode: POPUP_CODE.COMBINED_COUPON,
       couponId: item.id,
       balance: defaultBalance
     }

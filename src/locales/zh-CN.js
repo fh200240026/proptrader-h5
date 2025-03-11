@@ -1000,7 +1000,14 @@ export const TEXTS = {
     TITLE: '促销',
     PROMOTION: {
       TIME_LABEL: '活动时间:',
-      DETAIL_TITLE: '详细信息'
+      DETAIL_TITLE: '详细信息',
+      MONDAY: '周一',
+      TUESDAY: '周二',
+      WEDNESDAY: '周三',
+      THURSDAY: '周四',
+      FRIDAY: '周五',
+      SATURDAY: '周六',
+      SUNDAY: '周日'
     },
     DETAIL: {
       PARTICIPATE_BTN: '立即参与',
@@ -1513,7 +1520,7 @@ export const TEXTS = {
       TITLE: '恭喜！',
       BUTTON: '立即开始'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: '最大优惠',
       PERCENT: '50%',
       OFF: 'Off',

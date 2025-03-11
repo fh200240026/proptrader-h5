@@ -40,9 +40,11 @@
             <div class="promotion-info">
               <div class="promotion-name">{{ promotion.promotionName }}</div>
               <div class="promotion-time">
-                {{ t('PROMOTIONS.PROMOTION.TIME_LABEL')
-                }}{{ promotion.startTimeStr.split(' ')[0] }}-{{
-                  promotion.endTimeStr.split(' ')[0]
+                {{ t('PROMOTIONS.PROMOTION.TIME_LABEL') }}
+                {{
+                  promotion?.durationType === 0
+                    ? `${_formatDateStr(promotion?.startTimeStr)}-${_formatDateStr(promotion?.endTimeStr)}`
+                    : formatWeekDays(promotion?.weekDays)
                 }}
               </div>
             </div>
@@ -73,7 +75,7 @@ import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
-
+import { _formatDateStr } from '@/utils'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
@@ -159,9 +161,32 @@ onActivated(() => {
 const handleClickPromotion = (promotion, index) => {
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
-    params: { index: String(index) },
+    params: { id: String(promotion.promotionsId) },
     query: route.query.fromAd ? { fromAd: true } : undefined
   })
+}
+
+// 格式化每周几的显示
+const formatWeekDays = weekDays => {
+  if (!weekDays) return '--'
+
+  const weekMap = {
+    1: t('PROMOTIONS.PROMOTION.MONDAY'),
+    2: t('PROMOTIONS.PROMOTION.TUESDAY'),
+    3: t('PROMOTIONS.PROMOTION.WEDNESDAY'),
+    4: t('PROMOTIONS.PROMOTION.THURSDAY'),
+    5: t('PROMOTIONS.PROMOTION.FRIDAY'),
+    6: t('PROMOTIONS.PROMOTION.SATURDAY'),
+    7: t('PROMOTIONS.PROMOTION.SUNDAY')
+  }
+
+  // 将星期几按照数字大小排序（从小到大）
+  return weekDays
+    .split(',')
+    .map(day => Number(day))
+    .sort((a, b) => a - b)
+    .map(day => weekMap[day] || day)
+    .join(',')
 }
 </script>
 
@@ -273,6 +298,7 @@ const handleClickPromotion = (promotion, index) => {
           color: $text-gray-2;
           font-size: 12px;
           line-height: 14px;
+          word-break: break-all;
         }
       }
     }

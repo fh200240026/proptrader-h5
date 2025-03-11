@@ -29,6 +29,7 @@ export const getEventListApi = params => {
 const transformApiData = (data = []) => {
   try {
     return data.map(item => ({
+      promotionsId: item.promotionsId,
       promotionName: item.promotionName || '',
       startTime: item.startTime || '',
       startTimeStr: item.startTimeStr || '',
@@ -38,7 +39,8 @@ const transformApiData = (data = []) => {
       picUrl: item.picUrl || '',
       content: item.content || '',
       promotionType: item.promotionType ?? 0, // 活动类型：0-营销活动，1-优惠券活动
-      durationType: item.durationType ?? 0, // 活动时长类型：0-时间段，1-每周末
+      durationType: item.durationType ?? 0, // 活动时长类型：0-时间段，1-每周几
+      weekDays: item.weekDays || '', // 活动时间：每周几（逗号分隔）
       ftmoCouponsTypeConfigId: item.ftmoCouponsTypeConfigId || null // 优惠券ID
     }))
   } catch (error) {

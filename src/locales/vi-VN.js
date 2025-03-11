@@ -1025,7 +1025,14 @@ export const TEXTS = {
     TITLE: 'Khuyến mãi',
     PROMOTION: {
       TIME_LABEL: 'Thời gian hoạt động:',
-      DETAIL_TITLE: 'Chi tiết'
+      DETAIL_TITLE: 'Chi tiết',
+      MONDAY: 'Thứ hai',
+      TUESDAY: 'Thứ ba',
+      WEDNESDAY: 'Thứ tư',
+      THURSDAY: 'Thứ năm',
+      FRIDAY: 'Thứ sáu',
+      SATURDAY: 'Thứ bảy',
+      SUNDAY: 'Chủ nhật'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Tham gia ngay',
@@ -1540,7 +1547,7 @@ export const TEXTS = {
       TITLE: 'Chúc mừng!',
       BUTTON: 'Bắt đầu ngay'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'GIẢM GIÁ LỚN NHẤT',
       PERCENT: '50%',
       OFF: 'Off',

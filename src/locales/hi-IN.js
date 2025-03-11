@@ -1036,7 +1036,14 @@ export const TEXTS = {
     TITLE: 'प्रमोशन',
     PROMOTION: {
       TIME_LABEL: 'गतिविधि समय:',
-      DETAIL_TITLE: 'विवरण'
+      DETAIL_TITLE: 'विवरण',
+      MONDAY: 'सोमवार',
+      TUESDAY: 'मंगलवार',
+      WEDNESDAY: 'बुधवार',
+      THURSDAY: 'गुरुवार',
+      FRIDAY: 'शुक्रवार',
+      SATURDAY: 'शनिवार',
+      SUNDAY: 'रविवार'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'अभी भाग लें',
@@ -1550,7 +1557,7 @@ export const TEXTS = {
       TITLE: 'बधाई हो!',
       BUTTON: 'अभी शुरू करें'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'सबसे बड़ी बिक्री',
       PERCENT: '50%',
       OFF: 'Off',
