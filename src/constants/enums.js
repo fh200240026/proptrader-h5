@@ -572,7 +572,7 @@ export const POPUP_NAMES = {
   FREE_TRAIL: 'freeTrail',
   BUY_ONE_GET_ONE: 'buyOneGetOne',
   FIRST_1000: 'first1000',
-  WEEKEND_OFF: 'weekendOff',
+  PROMOTIONS_OFF: 'promotionsOff',
   COMBINED_COUPON: 'combinedCoupon'
 }
 
@@ -618,9 +618,9 @@ export const POPUP_BURIAL_POINT_TYPE = {
   /** 买一赠一弹窗点击 */
   BUY_ONE_GET_ONE_CLICK: 41,
   /** 周末五折弹窗展示 */
-  WEEKEND_OFF_SHOW: 50,
+  PROMOTIONS_OFF_SHOW: 50,
   /** 周末五折弹窗点击 */
-  WEEKEND_OFF_CLICK: 51,
+  PROMOTIONS_OFF_CLICK: 51,
   /** 组合优惠券弹窗展示 */
   COMBINED_COUPON_SHOW: 60,
   /** 组合优惠券弹窗点击 */
@@ -642,7 +642,7 @@ export const POPUP_CODE = {
   /** 买一赠一弹窗 */
   BUY_ONE_GET_ONE: 'buyOneGetOne',
   /** 最大折扣弹窗 */
-  WEEKEND_OFF: 'weekendOff',
+  PROMOTIONS_OFF: 'promotionsOff',
   /** 组合优惠券弹窗 */
   COMBINED_COUPON: 'combinedCoupon'
 }

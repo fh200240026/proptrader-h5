@@ -9,8 +9,10 @@
             <div class="title">{{ promotion?.promotionName }}</div>
             <div class="time">
               {{ t('PROMOTIONS.PROMOTION.TIME_LABEL') }}
-              {{ _formatDateStr(promotion?.startTimeStr) }}-{{
-                _formatDateStr(promotion?.endTimeStr)
+              {{
+                promotion?.durationType === 0
+                  ? `${_formatDateStr(promotion?.startTimeStr)}-${_formatDateStr(promotion?.endTimeStr)}`
+                  : formatWeekDays(promotion?.weekDays)
               }}
             </div>
           </div>
@@ -88,8 +90,8 @@ const checkCanReceive = async () => {
 
 // 获取活动详情
 const getPromotionDetail = async () => {
-  const index = Number(route.params.index)
-  promotion.value = eventListStore.getEventDetail(index)
+  const id = route.params.id
+  promotion.value = eventListStore.getEventDetail(id)
 
   // 如果数据不存在，重新获取列表数据
   if (!promotion.value) {
@@ -97,7 +99,7 @@ const getPromotionDetail = async () => {
       page: 1,
       limit: 10
     })
-    promotion.value = eventListStore.getEventDetail(index)
+    promotion.value = eventListStore.getEventDetail(id)
   }
 
   // 检查是否可以参加活动
@@ -141,6 +143,29 @@ const handleReceive = async () => {
   }
 }
 
+// 格式化每周几的显示
+const formatWeekDays = weekDays => {
+  if (!weekDays) return '--'
+
+  const weekMap = {
+    1: t('PROMOTIONS.PROMOTION.MONDAY'),
+    2: t('PROMOTIONS.PROMOTION.TUESDAY'),
+    3: t('PROMOTIONS.PROMOTION.WEDNESDAY'),
+    4: t('PROMOTIONS.PROMOTION.THURSDAY'),
+    5: t('PROMOTIONS.PROMOTION.FRIDAY'),
+    6: t('PROMOTIONS.PROMOTION.SATURDAY'),
+    7: t('PROMOTIONS.PROMOTION.SUNDAY')
+  }
+
+  // 将星期几按照数字大小排序（从小到大）
+  return weekDays
+    .split(',')
+    .map(day => Number(day))
+    .sort((a, b) => a - b)
+    .map(day => weekMap[day] || day)
+    .join(',')
+}
+
 onMounted(() => {
   getPromotionDetail()
 })
@@ -164,8 +189,10 @@ onMounted(() => {
 
     .promotion-card {
       position: relative;
-      flex: 1;
+      display: flex;
+      flex-direction: column;
       width: 100%;
+      height: 100%;
       padding: 4px;
       border-radius: 30px;
       overflow: hidden;
@@ -206,7 +233,7 @@ onMounted(() => {
       }
 
       .card-content {
-        height: calc(100% - 100px);
+        flex: 1;
         padding: 16px;
         background: $bg-dark-3;
         border-radius: 0 0 30px 30px;
@@ -217,19 +244,194 @@ onMounted(() => {
         overflow-y: auto;
 
         :deep(.rich-text-content) {
-          /* 富文本内容的样式 */
-          img {
-            max-width: 100%;
-            height: auto;
+          /* 基础文本样式 */
+          color: $text-white-0;
+          font-size: 14px;
+          line-height: 1.6;
+          word-break: break-word;
+
+          /* 段落和标题间距 */
+          > * {
+            margin-bottom: 16px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
           }
 
+          /* 标题样式 */
+          h1,
+          h2,
+          h3,
+          h4,
+          h5,
+          h6 {
+            color: $primary-color;
+            font-family: $font-family-bold;
+            margin-top: 24px;
+            margin-bottom: 16px;
+            line-height: 1.4;
+          }
+
+          h1 {
+            font-size: 24px;
+          }
+
+          h2 {
+            font-size: 20px;
+          }
+
+          h3 {
+            font-size: 18px;
+          }
+
+          h4 {
+            font-size: 16px;
+          }
+
+          h5,
+          h6 {
+            font-size: 14px;
+          }
+
+          /* 段落样式 */
           p {
-            margin-bottom: 10px;
+            margin-bottom: 16px;
+            line-height: 1.6;
           }
 
+          /* 列表样式 */
+          ul,
+          ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+
+            li {
+              margin-bottom: 8px;
+              line-height: 1.6;
+
+              &:last-child {
+                margin-bottom: 0;
+              }
+            }
+          }
+
+          ul {
+            list-style-type: disc;
+
+            ul {
+              list-style-type: circle;
+            }
+          }
+
+          ol {
+            list-style-type: decimal;
+          }
+
+          /* 图片样式 */
+          img {
+            display: block;
+            height: auto;
+            margin: 16px 0;
+            max-width: 100%;
+            border-radius: 8px;
+          }
+
+          /* 链接样式 */
           a {
             color: $primary-color;
             text-decoration: none;
+            transition: opacity 0.2s ease;
+
+            &:hover,
+            &:active {
+              opacity: 0.8;
+            }
+          }
+
+          /* 引用样式 */
+          blockquote {
+            margin: 16px 0;
+            padding: 12px 20px;
+            background: rgb(255 255 255 / 5%);
+            border-left: 4px solid $primary-color;
+            border-radius: 4px;
+            font-style: italic;
+          }
+
+          /* 代码样式 */
+          pre,
+          code {
+            background: rgb(0 0 0 / 20%);
+            font-family: monospace;
+            border-radius: 4px;
+          }
+
+          pre {
+            margin: 16px 0;
+            padding: 16px;
+            overflow-x: auto;
+
+            code {
+              padding: 0;
+              background: none;
+            }
+          }
+
+          code {
+            padding: 2px 6px;
+          }
+
+          /* 表格样式 */
+          table {
+            width: 100%;
+            margin: 16px 0;
+            border-collapse: collapse;
+
+            th,
+            td {
+              padding: 12px;
+              border: 1px solid rgb(255 255 255 / 10%);
+              text-align: left;
+            }
+
+            th {
+              background: rgb(255 255 255 / 5%);
+              font-weight: bold;
+            }
+
+            tr:nth-child(even) {
+              background: rgb(255 255 255 / 2%);
+            }
+          }
+
+          /* 分割线样式 */
+          hr {
+            margin: 24px 0;
+            border: none;
+            border-top: 1px solid rgb(255 255 255 / 10%);
+          }
+
+          /* 强调文本样式 */
+          strong,
+          b {
+            color: $text-white-0;
+            font-weight: bold;
+          }
+
+          em,
+          i {
+            font-style: italic;
+          }
+
+          /* 删除线和下划线 */
+          del {
+            text-decoration: line-through;
+            opacity: 0.7;
+          }
+
+          u {
+            text-decoration: underline;
           }
         }
       }

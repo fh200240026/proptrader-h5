@@ -32,8 +32,8 @@ export const useEventListStore = defineStore(
     }
 
     // 获取单个活动详情
-    const getEventDetail = index => {
-      return eventList.value[index] || null
+    const getEventDetail = id => {
+      return eventList.value.find(item => item.promotionsId === id) || null
     }
 
     return {
