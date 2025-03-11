@@ -95,6 +95,7 @@ import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
 import { useRoute } from 'vue-router'
 import noCouponsImage from '@/assets/images/no_coupons@2x.png'
+import { POPUP_CODE } from '@/constants/enums'
 
 const { t } = useI18n()
 const myCouponsStore = useMyCouponsStore()
@@ -219,9 +220,14 @@ const currentDescription = computed(() => {
 
 // 监听路由参数
 watch(
-  () => route.query.type,
-  newType => {
-    if (newType !== undefined && newType !== currentTypeTab.value) {
+  [() => route.query.type, () => route.query.popupCode],
+  ([newType, newPopupCode]) => {
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON) {
+      currentTypeTab.value = COUPON_TYPE.LOYALTY
+      currentPage.value = 1
+      coupons.value = []
+      fetchCoupons()
+    } else if (newType !== undefined && newType !== currentTypeTab.value) {
       currentTypeTab.value = Number(newType)
       currentPage.value = 1
       coupons.value = []

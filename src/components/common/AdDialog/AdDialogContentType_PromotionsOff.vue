@@ -34,11 +34,13 @@ import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
 const { t } = useI18n()
+const homeStore = useHomeNewStore()
 
 onMounted(() => {
   // 非阻塞埋点
@@ -62,12 +64,21 @@ const handleStart = () => {
     })
   )
 
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
-    query: {
-      popupCode: POPUP_CODE.PROMOTIONS_OFF
-    }
-  })
+  // 如果有活动ID，跳转到活动详情页
+  if (homeStore.homeData.promotionsLogId) {
+    router.push({
+      name: ROUTES.PROMOTION_DETAIL,
+      params: { id: String(homeStore.homeData.promotionsLogId) }
+    })
+  } else {
+    // 如果没有活动ID，跳转到活动页面
+    router.push({
+      name: ROUTES.PROMOTIONS,
+      query: {
+        popupCode: POPUP_CODE.PROMOTIONS_OFF
+      }
+    })
+  }
   emit('close')
 }
 

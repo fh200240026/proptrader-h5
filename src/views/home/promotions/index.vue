@@ -65,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, onActivated } from 'vue'
+import { ref, onMounted, computed, onActivated, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
@@ -73,6 +73,7 @@ import LoadMore from '@/components/common/LoadMore.vue'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
+import { POPUP_CODE } from '@/constants/enums'
 import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import { _formatDateStr } from '@/utils'
@@ -188,6 +189,17 @@ const formatWeekDays = weekDays => {
     .map(day => weekMap[day] || day)
     .join(',')
 }
+
+// 监听路由参数
+watch(
+  () => route.query.popupCode,
+  newPopupCode => {
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON) {
+      currentTab.value = 'coupons'
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <style lang="scss" scoped>
