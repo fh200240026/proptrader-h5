@@ -8,7 +8,8 @@ export const useHomeNewStore = defineStore('homeNew', () => {
     banners: [],
     popUps: [],
     couponCount: 0,
-    combineCoupons: []
+    combineCoupons: [],
+    firstPrice: 0
   })
   const loading = ref(false)
   const error = ref(null)
