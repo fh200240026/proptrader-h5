@@ -38,7 +38,14 @@ export async function getHomeNewApi() {
 const transformApiData = (data = {}) => {
   console.log('transformApiData input:', data)
   try {
-    const { banners = [], popUps = [], couponCount = 0, combineCoupons = [], firstPrice = 0 } = data
+    const {
+      banners = [],
+      popUps = [],
+      couponCount = 0,
+      combineCoupons = [],
+      promotionsLogId,
+      firstPrice = 0
+    } = data
 
     const result = {
       banners: banners.map(banner => ({
@@ -50,6 +57,7 @@ const transformApiData = (data = {}) => {
       popUps: popUps || [],
       couponCount: couponCount || 0,
       combineCoupons: combineCoupons || [],
+      promotionsLogId: promotionsLogId,
       firstPrice
     }
     console.log('transformApiData output:', result)
