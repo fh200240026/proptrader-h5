@@ -21,7 +21,7 @@
         </div> -->
         <div class="desc">{{ t('AD_DIALOG.FIRST1000.DESC') }}</div>
         <div class="price-box">
-          <span class="current-price">{{ t('AD_DIALOG.FIRST1000.CURRENT_PRICE') }}</span>
+          <span class="current-price">$ {{ currentPrice }}</span>
           <span class="original-price">{{ t('AD_DIALOG.FIRST1000.ORIGINAL_PRICE') }}</span>
         </div>
         <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FIRST1000.BUTTON') }}</div>
@@ -40,12 +40,21 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { getFirstAdCurrentPriceApi } from '@/server/api/ad-dialog'
 import { useI18n } from 'vue-i18n'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
 const { t } = useI18n()
+const currentPrice = ref(2.99)
+
+// 获取当前价格
+const getPrice = async () => {
+  const res = await getFirstAdCurrentPriceApi()
+  currentPrice.value = 2.99
+}
+// getPrice()
 
 onMounted(() => {
   // 非阻塞埋点
