@@ -1042,6 +1042,8 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'เข้าร่วมเลย',
       RECEIVE_BTN: 'รับ',
       RECEIVE_SUCCESS: 'รับสำเร็จ',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'รับสำเร็จ, จะนำท่านไปยังหน้าหน้าที่ท้าทายใน {seconds} วินาที',
       RECEIVE_FAILED: 'รับล้มเหลว, ทั้งหมดคูปองลดราคาถูกรับหรือระยะเวลารับผ่าน'
     }
   },

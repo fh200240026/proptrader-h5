@@ -1038,6 +1038,8 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'Tham gia ngay',
       RECEIVE_BTN: 'Nhận',
       RECEIVE_SUCCESS: 'Nhận thành công',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Nhận thành công, sẽ chuyển hướng đến trang thử thách trong {seconds}s',
       RECEIVE_FAILED:
         'Nhận thất bại, tất cả phiếu giảm giá đã được nhận hoặc thời gian nhận đã hết hạn'
     }

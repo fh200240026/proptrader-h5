@@ -1028,6 +1028,8 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'ابھی شرکت کریں',
       RECEIVE_BTN: 'لیں',
       RECEIVE_SUCCESS: 'لیں کرنے کا وقت ختم ہو چکا ہے',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'لیں کرنے کا وقت ختم ہو چکا ہے، {seconds}s پر چیلنج پیج پر جائیں گے',
       RECEIVE_FAILED: 'تمام چیلنجز لیں گئے ہوں یا لیں کرنے کا وقت ختم ہو چکا ہے'
     }
   },

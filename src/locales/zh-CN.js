@@ -1013,6 +1013,7 @@ export const TEXTS = {
       PARTICIPATE_BTN: '立即参与',
       RECEIVE_BTN: '领取',
       RECEIVE_SUCCESS: '领取成功',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN: '领取成功，{seconds}秒后将跳转至挑战页面',
       RECEIVE_FAILED: '领取失败，所有优惠券已领取或领取时间已过期'
     }
   },

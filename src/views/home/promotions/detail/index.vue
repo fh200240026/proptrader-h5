@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
@@ -62,7 +62,7 @@ import { ROUTES } from '@/constants/routes'
 import { _formatDateStr } from '@/utils'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
-import { showToast } from 'vant'
+import { showToast, showLoadingToast, closeToast } from 'vant'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -74,6 +74,16 @@ const promotion = ref(null)
 const participateLoading = ref(false)
 const receiveLoading = ref(false)
 const canReceive = ref(false)
+const countdownTimer = ref(null)
+
+// 清理倒计时和toast
+const clearCountdownAndToast = () => {
+  if (countdownTimer.value) {
+    clearInterval(countdownTimer.value)
+    countdownTimer.value = null
+    closeToast()
+  }
+}
 
 // 检查是否可以参加领取优惠券
 const checkCanReceive = async () => {
@@ -132,9 +142,37 @@ const handleReceive = async () => {
   try {
     receiveLoading.value = true
     await joinPromotionsApi({
-      ftmoPromotionsLogId: promotion.value?.id
+      ftmoPromotionsLogId: promotion.value?.promotionsId
     })
-    showToast(t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS'))
+    await checkCanReceive()
+
+    // 清除可能存在的旧定时器
+    clearCountdownAndToast()
+
+    // 显示倒计时 Toast
+    const countdownSeconds = 8
+    const toast = showLoadingToast({
+      duration: 0,
+      forbidClick: false,
+      message: t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS_WITH_COUNTDOWN', { seconds: countdownSeconds })
+    })
+
+    let second = countdownSeconds
+    countdownTimer.value = setInterval(() => {
+      second--
+      if (second) {
+        toast.message = t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS_WITH_COUNTDOWN', { seconds: second })
+      } else {
+        clearCountdownAndToast()
+        // 倒计时结束后跳转
+        router.push({
+          name: ROUTES.ADD_CHALLENGE,
+          query: {
+            couponId: promotion.value?.ftmoCouponsTypeConfigId
+          }
+        })
+      }
+    }, 1000)
   } catch (error) {
     console.error('Failed to receive promotion:', error)
     showToast(t('PROMOTIONS.DETAIL.RECEIVE_FAILED'))
@@ -168,6 +206,11 @@ const formatWeekDays = weekDays => {
 
 onMounted(() => {
   getPromotionDetail()
+})
+
+// 组件卸载前清理定时器和toast
+onBeforeUnmount(() => {
+  clearCountdownAndToast()
 })
 </script>
 

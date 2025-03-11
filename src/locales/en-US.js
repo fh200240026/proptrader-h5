@@ -1053,8 +1053,10 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'Participate now',
       RECEIVE_BTN: 'Receive',
       RECEIVE_SUCCESS: 'Received successfully',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Received successfully, will redirect to challenge page in {seconds}s',
       RECEIVE_FAILED:
-        'Collection failed, all coupons have been collected or the collection time has passed'
+        'Received failed, all coupons have been collected or the collection time has passed'
     }
   },
   MY_BILLING: {

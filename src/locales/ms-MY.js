@@ -1051,6 +1051,8 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'Berpartisipasi Sekarang',
       RECEIVE_BTN: 'Terima',
       RECEIVE_SUCCESS: 'Terima berjaya',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Terima berjaya, akan dialihkan ke halaman tantangan dalam {seconds}s',
       RECEIVE_FAILED: 'Terima gagal, semua kupon telah diterima atau masa terima telah berlalu'
     }
   },

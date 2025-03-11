@@ -1049,6 +1049,8 @@ export const TEXTS = {
       PARTICIPATE_BTN: 'अभी भाग लें',
       RECEIVE_BTN: 'प्राप्त करें',
       RECEIVE_SUCCESS: 'प्राप्त करने का समय समाप्त हो गया',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'प्राप्त करने का समय समाप्त हो गया, {seconds}s बाद चैलेंज पेज पर जाएंगे',
       RECEIVE_FAILED:
         'प्राप्त करने का समय समाप्त हो गया, सभी कूपन प्राप्त हो गए या प्राप्त करने का समय समाप्त हो गया'
     }
