@@ -2,10 +2,14 @@
   <div class="home-main">
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
-        <page-header-bar />
-        <banner-item />
-        <account-size :showBtn="showBtn" />
-        <MessageBar />
+        <notification />
+        <banner />
+        <why-choose-us />
+        <!-- <account-size :showBtn="showBtn" /> -->
+        <trader-testimonials />
+        <global-earnings />
+        <community-reviews />
+        <div class="bottom-space"></div>
       </div>
     </div>
     <ad-dialog />
@@ -13,14 +17,19 @@
   <tab-bar />
 </template>
 
-<script setup name="HomeMain">
+<script setup>
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import MessageBar from '@/components/common/MessageBar.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
-import BannerItem from './components/BannerItem.vue'
-import AccountSize from './components/AccountSize.vue'
 import TabBar from '@/components/common/TabBar.vue'
+// import AccountSize from './components/AccountSize.vue'
+import Notification from './components/Notification.vue'
+import Banner from './components/Banner.vue'
+import WhyChooseUs from './components/WhyChooseUs.vue'
+import TraderTestimonials from './components/TraderTestimonials.vue'
+import GlobalEarnings from './components/GlobalEarnings.vue'
+import CommunityReviews from './components/CommunityReviews.vue'
+
 import { onActivated, onBeforeUnmount, ref } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useKeepScroll } from '@/composables/useKeepScroll'
@@ -39,7 +48,6 @@ const homeLoading = ref(false)
 
 // 获取首页数据
 const fetchHomeData = async () => {
-  console.log('fetchHomeData: ', 1111111)
   try {
     homeLoading.value = true
     await homeNewStore.fetchHomeData()
@@ -53,7 +61,6 @@ const fetchHomeData = async () => {
 const scrollFunc = e => {
   // 判断距离底部60px时隐藏按钮
   if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
-    // do something
     showBtn.value = false
   } else {
     showBtn.value = true
@@ -61,9 +68,6 @@ const scrollFunc = e => {
 }
 
 onActivated(() => {
-  // 监听滚动条
-  // keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
-
   // 获取首页数据
   fetchHomeData()
 
@@ -78,7 +82,9 @@ onActivated(() => {
 
 onBeforeUnmount(() => {
   // 取消监听滚动条
-  keepScrollWrapper.value.removeEventListener('scroll', scrollFunc)
+  if (keepScrollWrapper.value) {
+    keepScrollWrapper.value.removeEventListener('scroll', scrollFunc)
+  }
 })
 </script>
 
@@ -87,16 +93,18 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100vw;
   height: 100%;
-  background-color: $bg-dark-1;
+
+  // background-color: $bg-dark-1;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
+  background: linear-gradient(180deg, #082535 2%, #0b2334 41%);
 
   .scroll-wrapper {
     position: absolute;
     z-index: 1;
     inset: 0;
-    overflow: auto;
+    overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
@@ -115,31 +123,8 @@ onBeforeUnmount(() => {
     z-index: 1;
   }
 
-  .banner-bg {
-    position: relative;
-    z-index: 100;
-    width: 100%;
-  }
-
-  .start-challenge {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    // margin: 0 16px;
-
-    .challenge-btn {
-      width: 200px;
-      height: 44px;
-      background: $primary-color;
-      font-family: $font-family-semibold;
-      font-size: 18px;
-      border-radius: 22px;
-
-      &:active {
-        opacity: 0.8;
-      }
-    }
+  .bottom-space {
+    height: 50px;
   }
 }
 </style>

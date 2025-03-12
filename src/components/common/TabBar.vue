@@ -7,11 +7,11 @@
       active-color="$primary-color"
       class="app-tabbar"
     >
-      <van-tabbar-item @click="handleTabClick('/home/main')">
+      <van-tabbar-item @click="openPageMenu">
         <template #icon="props">
-          <img :src="getTabIcon('home', active === 0)" />
+          <img :src="getTabIcon('navigation', active === 0)" />
         </template>
-        <span class="tab-text">{{ $t('TABBAR.HOME') }}</span>
+        <span class="tab-text">{{ $t('TABBAR.NAVIGATION') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/account')">
@@ -21,9 +21,14 @@
         <span class="tab-text">{{ $t('TABBAR.ACCOUNT') }}</span>
       </van-tabbar-item>
 
+      <van-tabbar-item class="home-tab" @click="handleTabClick('/home/main')">
+        <img src="@/assets/images/logo/logo_white.png" class="home-icon" />
+        <!-- <span class="tab-text">{{ $t('TABBAR.HOME') }}</span> -->
+      </van-tabbar-item>
+
       <van-tabbar-item @click="handleTabClick('/home/chat')">
         <template #icon="props">
-          <img :src="getTabIcon('chat', active === 2)" />
+          <img :src="getTabIcon('chat', active === 3)" />
         </template>
         <span class="tab-text">{{ $t('TABBAR.CHAT') }}</span>
       </van-tabbar-item>
@@ -31,13 +36,15 @@
       <van-tabbar-item @click="handleTabClick('/home/promotions')">
         <template #icon="props">
           <div class="icon-wrapper">
-            <img :src="getTabIcon('promotions', active === 3)" />
+            <img :src="getTabIcon('promotions', active === 4)" />
             <div v-if="couponCount > 0" class="badge">{{ couponCount }}</div>
           </div>
         </template>
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
       </van-tabbar-item>
     </van-tabbar>
+
+    <page-menu v-model="menuShow" :is-tabbar-menu="true" />
   </div>
 </template>
 
@@ -45,8 +52,10 @@
 import { ref, watch, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useHomeNewStore } from '@/stores/home-new'
-
+import PageMenu from './PageMenu.vue'
 // 导入新的图标
+import navigationIcon from '@/assets/images/tabbar/navigation@2x.png'
+import navigationActiveIcon from '@/assets/images/tabbar/navigation@2x.png'
 import homeIcon from '@/assets/images/tabbar/home@2x.png'
 import homeActiveIcon from '@/assets/images/tabbar/home_active@2x.png'
 import accountIcon from '@/assets/images/tabbar/account@2x.png'
@@ -60,6 +69,7 @@ const route = useRoute()
 const router = useRouter()
 const active = ref(0)
 const homeStore = useHomeNewStore()
+const menuShow = ref(false)
 
 // 获取优惠券数量
 const couponCount = computed(() => homeStore.homeData.couponCount || 0)
@@ -68,11 +78,11 @@ const couponCount = computed(() => homeStore.homeData.couponCount || 0)
 watch(
   () => route.path,
   path => {
-    if (path.startsWith('/home/main')) active.value = 0
+    if (path.startsWith('/home/main')) active.value = 2
     else if (path.startsWith('/account')) active.value = 1
-    else if (path.startsWith('/home/chat')) active.value = 2
-    else if (path.startsWith('/home/promotions')) active.value = 3
-    else active.value = 0
+    else if (path.startsWith('/home/chat')) active.value = 3
+    else if (path.startsWith('/home/promotions')) active.value = 4
+    else active.value = 2
   },
   { immediate: true }
 )
@@ -82,8 +92,17 @@ const handleTabClick = path => {
   router.push(path)
 }
 
+// 打开PageMenu组件
+const openPageMenu = () => {
+  menuShow.value = true
+}
+
 // 统一管理图标配置
 const tabIcons = {
+  navigation: {
+    active: navigationActiveIcon,
+    default: navigationIcon
+  },
   home: {
     active: homeActiveIcon,
     default: homeIcon
@@ -132,6 +151,12 @@ const getTabIcon = (type, isActive) => {
       margin-bottom: 4px;
     }
 
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+    }
+
     .icon-wrapper {
       position: relative;
       display: inline-flex;
@@ -168,6 +193,32 @@ const getTabIcon = (type, isActive) => {
     font-family: $font-family-sf-medium;
     font-size: 12px;
     font-weight: 500;
+  }
+
+  .home-tab {
+    position: relative;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    background: #000;
+    border-radius: 50%;
+    margin-top: -15px;
+    overflow: hidden;
+
+    .home-icon {
+      position: absolute;
+      top: 50%;
+      left: 70%;
+      transform: translate(-50%, -50%);
+      width: 93px;
+      height: 89px;
+    }
+
+    .tab-text {
+      font-family: $font-family-sf-medium;
+      font-size: 12px;
+      font-weight: 500;
+    }
   }
 }
 </style>

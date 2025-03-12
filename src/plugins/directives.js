@@ -6,7 +6,8 @@ import {
   vUpload,
   vLoadMore,
   vNoData,
-  vPseudoClass
+  vPseudoClass,
+  vOptionalScroll
 } from '@/directives'
 
 export function setupDirectives(app) {
@@ -18,4 +19,5 @@ export function setupDirectives(app) {
   app.directive('load-more', vLoadMore)
   app.directive('no-data', vNoData)
   app.directive('pseudo-class', vPseudoClass)
+  app.directive('optional-scroll', vOptionalScroll)
 }

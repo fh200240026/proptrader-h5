@@ -1570,6 +1570,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'Navigation',
     HOME: 'Home',
     ACCOUNT: 'Account',
     CHAT: 'Chat',

@@ -10,16 +10,17 @@ import Register from '@/views/register/index.vue'
 import Login from '@/views/login/index.vue'
 import ForgotPassword from '@/views/forgot-password/index.vue'
 import PrivacyPolicy from '@/views/privacy-policy/index.vue'
+import HomeOld from '@/views/home_old/index.vue'
+import HomeOldMain from '@/views/home_old/main/index.vue'
+import ChallengeRules from '@/views/home_old/challenge-rules/index.vue'
+import HomeStepPhaseOne from '@/views/home_old/step/PhaseOne.vue'
+import HomeStepPhaseTwo from '@/views/home_old/step/PhaseTwo.vue'
+import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/PhaseOne.vue'
+import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
+
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
-import ChallengeRules from '@/views/home/challenge-rules/index.vue'
-// import HomeStep from '@/views/home/step/index.vue'
-import HomeStepPhaseOne from '@/views/home/step/PhaseOne.vue'
-import HomeStepPhaseTwo from '@/views/home/step/PhaseTwo.vue'
-// import HomeTradingCondition from '@/views/home/tradingCondition/index.vue'
-import HomeTradingConditionPhaseOne from '@/views/home/tradingCondition/PhaseOne.vue'
-import HomeTradingConditionPhaseTwo from '@/views/home/tradingCondition/PhaseTwo.vue'
-import Leaderboard from '@/views/home/leaderboard/index.vue'
+import Leaderboard from '@/views/home_old/leaderboard/index.vue'
 import Promotions from '@/views/home/promotions/index.vue'
 import PromotionDetail from '@/views/home/promotions/detail/index.vue'
 import Account from '@/views/account/index.vue'
@@ -97,10 +98,10 @@ export const nestedRoutes = [
         }
       },
       {
-        path: '/home',
-        name: ROUTES.HOME,
-        component: Home,
-        redirect: '/home/main',
+        path: '/home-old',
+        name: ROUTES.HOME_OLD,
+        component: HomeOld,
+        redirect: '/home-old/main',
         meta: {
           keepAlive: true,
           themeColor: '#03242a'
@@ -108,8 +109,8 @@ export const nestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.HOME_MAIN,
-            component: HomeMain,
+            name: ROUTES.HOME_OLD_MAIN,
+            component: HomeOldMain,
             meta: {
               keepAlive: true
               // themeColor: '#0c0c0c'
@@ -171,6 +172,36 @@ export const nestedRoutes = [
             path: 'chat',
             name: ROUTES.CHAT,
             component: Chat
+          }
+        ]
+      },
+      {
+        path: '/home',
+        name: ROUTES.HOME,
+        component: Home,
+        redirect: '/home/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.HOME_MAIN,
+            component: HomeMain,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'chat',
+            name: ROUTES.CHAT,
+            component: Chat
+          },
+          {
+            path: 'promotions',
+            name: ROUTES.PROMOTIONS,
+            component: Promotions
           }
         ]
       },

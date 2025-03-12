@@ -218,7 +218,6 @@ const fetchValidCoupons = async () => {
       limit: 9999,
       state: COUPON_STATE.VALID
     })
-    console.log('fetchValidCoupons result:', result)
     // 将返回的数据保存到 store
     myCouponsStore.$patch({
       myCoupons: result
@@ -243,7 +242,6 @@ const couponOptions = computed(() => {
     return coupon.accountSize === accountData.value.balance
   })
 
-  console.log('selectedCoupons: ', selectedCoupons)
   // 检查是否有不可叠加的优惠券被选中
   const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
 

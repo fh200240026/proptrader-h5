@@ -1,13 +1,14 @@
 <template>
   <span>
     <img
-      @click="menuShow = true"
+      v-if="!isTabbarMenu"
+      @click="updateShow(true)"
       class="icon-btn small"
       src="@/assets/images/icon_menu.png"
       alt=""
     />
     <Teleport to="body">
-      <div class="page-left-layout" v-show="menuShow" @click="menuShow = false">
+      <div class="page-left-layout" v-show="modelValue" @click="updateShow(false)">
         <div class="layout-container" @click.stop>
           <div class="layout-content">
             <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
@@ -99,7 +100,7 @@ import iconLogout from '@assets/images/icon_logout.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
-import { watch, ref, computed } from 'vue'
+import { watch, ref, computed, onMounted, onUnmounted, defineProps, defineEmits } from 'vue'
 import { showToast } from 'vant'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
@@ -166,7 +167,23 @@ const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
 
-const menuShow = ref(false)
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    default: false
+  },
+  isTabbarMenu: {
+    type: Boolean,
+    default: false
+  }
+})
+
+const emit = defineEmits(['update:modelValue'])
+
+const updateShow = value => {
+  emit('update:modelValue', value)
+}
+
 const showLanguageMenu = ref(false)
 const currentLocale = computed(() => locale.value)
 
@@ -303,7 +320,7 @@ const handleAvatarClick = () => {
 }
 
 watch(route, () => {
-  menuShow.value = false
+  updateShow(false)
   showLanguageMenu.value = false
 })
 
@@ -311,6 +328,19 @@ watch(route, () => {
 const isLocaleMatch = (code1, code2) => {
   return SUPPORTED_LOCALES_MAP[code1] === SUPPORTED_LOCALES_MAP[code2]
 }
+
+// 添加事件监听器来打开菜单
+onMounted(() => {
+  document.addEventListener('open-page-menu', () => {
+    updateShow(true)
+  })
+})
+
+onUnmounted(() => {
+  document.removeEventListener('open-page-menu', () => {
+    updateShow(true)
+  })
+})
 </script>
 
 <style lang="scss" scoped>

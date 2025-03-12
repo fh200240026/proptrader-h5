@@ -864,7 +864,6 @@ const fetchValidCoupons = async () => {
       state: COUPON_STATE.VALID,
       challengeType: formData.challengeType
     })
-    console.log('fetchValidCoupons result:', result)
     myCouponsStore.$patch({
       myCoupons: result
     })
@@ -888,7 +887,6 @@ const couponOptions = computed(() => {
     return coupon.accountSize === formData.balance
   })
 
-  console.log('selectedCoupons: ', selectedCoupons)
   // 检查是否有不可叠加的优惠券被选中
   const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
 

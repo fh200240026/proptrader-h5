@@ -15,7 +15,6 @@ import { shouldUseOfflineCache } from '@config/offline-cache-api'
 export const apiAdapter = async (url, options = {}, mockConfig) => {
   // 只有在满足所有 mock 条件时才使用 mock 数据
   const shouldUseMock = import.meta.env.VITE_API_MODE === 'mock' && mockConfig?.path
-  console.log('shouldUseMock: ', shouldUseMock)
   if (shouldUseMock) {
     try {
       // 动态导入 mock 数据，使用相对路径
