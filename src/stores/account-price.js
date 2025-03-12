@@ -50,7 +50,6 @@ export const useAccountPriceStore = defineStore('accountPrice', () => {
         challengeType: params.challengeType || 0,
         ...params
       })
-      console.log('Refreshed account price data:', data)
       accountPriceData.value = data
       return accountPriceData.value
     } catch (err) {

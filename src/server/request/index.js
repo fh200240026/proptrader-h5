@@ -21,8 +21,6 @@ const service = axios.create({
 // 请求拦截器
 service.interceptors.request.use(
   config => {
-    console.log('config:request ', config)
-
     const { appsflyerid, deviceId } = useAppsFlyerStore()
 
     // 检查网络状态
@@ -71,7 +69,6 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     const res = response.data
-    console.log('res:response:request ', res)
 
     // 重置网络错误状态
     setNetworkError(false)
