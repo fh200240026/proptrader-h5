@@ -6,7 +6,7 @@
     class-name="ad-modal"
     @closed="handleDialogClosed"
   >
-    <div v-if="currentPopUp" class="ad-content" :key="currentIndex">
+    <div v-if="currentPopUp" class="ad-content" :key="currentIndex" ref="adContentRef">
       <component
         :is="getPopupComponent(currentPopUp.name)"
         :popup-data="currentPopUp"
@@ -31,6 +31,7 @@ import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
 import AdDialogContentTypeWeekendOff from './AdDialogContentType_WeekendOff.vue'
 import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
 import { ROUTES } from '@/constants/routes'
+import gsap from 'gsap'
 
 const { isApp, packageName } = useAppsFlyerStore()
 const homeNewStore = useHomeNewStore()
@@ -103,6 +104,7 @@ const show = ref(false)
 const popUps = ref([])
 const currentIndex = ref(0)
 const popupCanClose = ref(false)
+const adContentRef = ref(null)
 
 // 获取上次查看的索引
 const getLastViewedIndex = () => {
@@ -184,7 +186,48 @@ watch(
 
 // 处理弹窗关闭
 const handleClose = () => {
-  show.value = false
+  // 获取目标元素位置（红框区域）
+  const targetElement = document.querySelector('[data-target="promotion-box"]')
+
+  if (adContentRef.value && targetElement) {
+    // 获取弹窗和目标元素的位置信息
+    const dialogRect = adContentRef.value.getBoundingClientRect()
+    const targetRect = targetElement.getBoundingClientRect()
+
+    console.log('Dialog rect:', dialogRect)
+    console.log('Target rect:', targetRect)
+
+    // 计算缩放比例和位移
+    const scaleX = targetRect.width / dialogRect.width
+    const scaleY = targetRect.height / dialogRect.height
+    const scale = Math.min(scaleX, scaleY) * 0.9 // 稍微缩小一点，确保完全适应目标区域
+
+    // 计算中心点位移
+    const dialogCenterX = dialogRect.left + dialogRect.width / 2
+    const dialogCenterY = dialogRect.top + dialogRect.height / 2
+    const targetCenterX = targetRect.left + targetRect.width / 2
+    const targetCenterY = targetRect.top + targetRect.height / 2
+
+    // 使用GSAP创建动画
+    gsap.to(adContentRef.value, {
+      duration: 0.6,
+      scale: scale,
+      x: targetCenterX - dialogCenterX,
+      y: targetCenterY - dialogCenterY,
+      opacity: 0,
+      ease: 'power2.out',
+      onComplete: () => {
+        // 动画完成后关闭弹窗
+        show.value = false
+        // 重置变换
+        gsap.set(adContentRef.value, { clearProps: 'all' })
+      }
+    })
+  } else {
+    console.warn('Target element or dialog content not found')
+    // 如果找不到目标元素，直接关闭弹窗
+    show.value = false
+  }
 }
 
 // 弹窗完全关闭后的回调
@@ -204,6 +247,10 @@ const handleDialogClosed = () => {
 .ad-content {
   width: 100%;
   height: 100%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 </style>
 
@@ -219,12 +266,14 @@ const handleDialogClosed = () => {
   max-width: calc(100% - 40px) !important;
   background-color: transparent !important;
   pointer-events: none;
+  overflow: visible !important;
 
   .van-dialog__content {
     position: relative;
     width: 100%;
     background-color: transparent;
     pointer-events: auto;
+    overflow: visible !important;
   }
 
   .van-dialog__footer {
