@@ -458,7 +458,6 @@ onBeforeUnmount(() => {
           /* 强调文本样式 */
           strong,
           b {
-            color: $text-white-0;
             font-weight: bold;
           }
 
