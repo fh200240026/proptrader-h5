@@ -135,15 +135,14 @@ const depositOptions = computed(() => {
 
   // 只有当用户国家为2时才添加本地转账选项
   const options = [...currencyTypeList.value]
-  // 本地转账银行账户挂了,暂时隐藏
-  // if (userInfo.value?.country === '2') {
-  //   const localTransferOption = {
-  //     currency: 99,
-  //     currencyName: t('ADD_DEPOSIT_FUNDS.OPTIONS.LOCAL_TRANSFER'),
-  //     minDepositAmount: 0
-  //   }
-  //   options.push(localTransferOption)
-  // }
+  if (userInfo.value?.country === '2') {
+    const localTransferOption = {
+      currency: 99,
+      currencyName: t('ADD_DEPOSIT_FUNDS.OPTIONS.LOCAL_TRANSFER'),
+      minDepositAmount: 0
+    }
+    options.push(localTransferOption)
+  }
 
   return options
 })
