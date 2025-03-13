@@ -90,7 +90,7 @@ defineOptions({
   }
 
   .reviews-slider {
-    overflow-x: auto;
+    // overflow-x: auto;
     margin: 0 -16px;
     padding: 0 16px;
 

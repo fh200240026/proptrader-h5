@@ -21,7 +21,7 @@
         <div class="note">{{ t('AD_DIALOG.PROMOTIONS_OFF.NOTE') }}</div>
       </div>
     </div>
-    <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
+    <div class="close-btn" v-show="imageLoaded && !isMinimized" @click.stop="handleClose">
       <van-icon name="cross" size="14" />
     </div>
   </div>
@@ -35,6 +35,13 @@ import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import { useHomeNewStore } from '@/stores/home-new'
+
+const props = defineProps({
+  isMinimized: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
@@ -56,7 +63,12 @@ const handleImageLoad = () => {
   emit('update:canClose', true)
 }
 
-const handleStart = () => {
+const handleStart = event => {
+  // 如果是最小化状态，不执行任何操作
+  if (props.isMinimized) {
+    return
+  }
+
   // 非阻塞埋点
   Promise.resolve(
     saveBurialPointLogApi({
@@ -83,6 +95,11 @@ const handleStart = () => {
 }
 
 const handleClose = () => {
+  // 如果是最小化状态，不执行关闭操作
+  if (props.isMinimized) {
+    return
+  }
+
   emit('close')
 }
 </script>

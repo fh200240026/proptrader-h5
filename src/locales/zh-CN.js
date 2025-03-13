@@ -220,7 +220,7 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: '挑战类型',
       TWO_PHASE: '2阶段挑战',
-      ONE_PHASE: '1阶段挑战'
+      ONE_PHASE: '11阶挑战段挑战'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -1317,7 +1317,25 @@ export const TEXTS = {
       TRADING_CONDITION: '交易条件',
       CHALLENGE: '挑战',
       TOAST: '功能仍在改进中',
-      CHAT: '实时聊天'
+      CHAT: '实时聊天',
+      // 新增的翻译
+      CHOOSE_YOUR_ACCOUNT_SIZE: '选择您的账户规模',
+      ONE_PHASE: '1阶段挑战',
+      TWO_PHASE: '2阶段挑战',
+      VBS_BASIC: 'VBS 基础版',
+      VBS_PRO: 'VBS 专业版',
+      LEVERAGE_1_100: '杠杆 1:100',
+      CHALLENGE_PHASE: '挑战阶段',
+      EVALUATION_PHASE: '评估阶段',
+      PROP_TRADER: 'Prop交易员',
+      FEES: '费用',
+      PROFIT_TARGET: '利润目标',
+      MAX_DAILY_LOSS: '最大每日损失',
+      MAX_TOTAL_LOSS: '最大总损失',
+      MIN_TRADING_DAYS: '最小交易天数',
+      TOTAL_PERIOD: '总交易周期',
+      START_CHALLENGE: '开始挑战',
+      BUY_CHALLENGE: '购买挑战'
     }
   },
   TRADING_CONDITION: {

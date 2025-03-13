@@ -36,7 +36,9 @@ defineOptions({
     margin: 0 -16px;
     padding: 4px;
     padding: 0 16px;
-    overflow-x: auto;
+    overflow: hidden;
+
+    // overflow-x: auto;
 
     &::-webkit-scrollbar {
       display: none;

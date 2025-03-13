@@ -3,38 +3,45 @@
     v-model:show="show"
     :show-confirm-button="false"
     :close-on-click-overlay="canCloseOnOverlay"
+    :overlay="!isMinimized"
     class-name="ad-modal"
+    :class="{ 'minimized-dialog': isMinimized }"
     @closed="handleDialogClosed"
   >
-    <div v-if="currentPopUp" class="ad-content" :key="currentIndex" ref="adContentRef">
+    <div v-if="currentPopUp" class="ad-content" :key="currentIndex">
       <component
         :is="getPopupComponent(currentPopUp.name)"
         :popup-data="currentPopUp"
         v-model:canClose="popupCanClose"
+        ref="popupContentRef"
+        @click="handleClick"
         @close="handleClose"
+        :class="{ 'popup-minimized': isMinimized }"
+        :is-minimized="isMinimized"
       />
     </div>
   </van-dialog>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { POPUP_NAMES, POPUP_LINK_TYPES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
+import { POPUP_NAMES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
+import gsap from 'gsap'
+
+// 导入弹窗内容组件
 import AdDialogContentType0 from './AdDialogContentType_0.vue'
 import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
-
 import AdDialogContentTypePromotionsOff from './AdDialogContentType_PromotionsOff.vue'
-
 import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
-import { ROUTES } from '@/constants/routes'
-import gsap from 'gsap'
 
+// 获取store和router
 const { isApp, packageName } = useAppsFlyerStore()
 const homeNewStore = useHomeNewStore()
 const router = useRouter()
@@ -102,43 +109,39 @@ const POPUP_TYPE_MAP = {
   }
 }
 
+// 响应式状态
 const show = ref(false)
 const popUps = ref([])
 const currentIndex = ref(0)
 const popupCanClose = ref(false)
-const adContentRef = ref(null)
+const popupContentRef = ref(null)
+const isMinimized = ref(false)
+const windowHeight = ref(window.innerHeight)
 
-// 获取上次查看的索引
+// 会话存储相关方法
 const getLastViewedIndex = () => {
   const lastIndex = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
   return lastIndex ? parseInt(lastIndex) : 0
 }
 
-// 保存当前查看的索引
 const saveCurrentIndex = index => {
   sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX, index)
 }
 
-// 标记弹窗浏览完成
 const markPopupsAsFinished = () => {
   sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG, 'true')
 }
 
-// 当前弹窗数据
+// 计算属性
 const currentPopUp = computed(() => {
   if (currentIndex.value === undefined) return false
   return popUps.value[currentIndex.value]
 })
 
-// 是否允许点击遮罩层关闭
-const canCloseOnOverlay = computed(() => {
-  return popupCanClose.value
-})
+const canCloseOnOverlay = computed(() => popupCanClose.value)
 
 // 根据弹窗name获取对应的组件
-const getPopupComponent = name => {
-  return POPUP_COMPONENTS[name] || null
-}
+const getPopupComponent = name => POPUP_COMPONENTS[name] || null
 
 // 获取弹窗数据
 const fetchPopUps = async () => {
@@ -146,10 +149,9 @@ const fetchPopUps = async () => {
 
   try {
     const popUpsList = homeNewStore.homeData.popUps
-    console.log('popUpsList:######### ', popUpsList)
+
     if (popUpsList?.length) {
       popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
-      console.log('popUps.value:@@@@ ', popUps.value)
 
       if (!popUps.value.length) {
         return
@@ -186,78 +188,151 @@ watch(
   { immediate: true }
 )
 
-// 处理弹窗关闭
-const handleClose = () => {
-  // 获取目标元素位置（红框区域）
-  const targetElement = document.querySelector('[data-target="promotion-box"]')
+// 弹窗缩放相关方法
+const adDialogPopOut = () => {
+  try {
+    // 确保内容组件存在
+    if (!popupContentRef.value || !popupContentRef.value.$el) {
+      return
+    }
 
-  if (adContentRef.value && targetElement) {
-    // 获取弹窗和目标元素的位置信息
-    const dialogRect = adContentRef.value.getBoundingClientRect()
-    const targetRect = targetElement.getBoundingClientRect()
+    // 设置缩放状态
+    isMinimized.value = true
 
-    console.log('Dialog rect:', dialogRect)
-    console.log('Target rect:', targetRect)
+    // 更新当前窗口高度
+    windowHeight.value = window.innerHeight
 
-    // 计算缩放比例和位移
-    const scaleX = targetRect.width / dialogRect.width
-    const scaleY = targetRect.height / dialogRect.height
-    const scale = Math.min(scaleX, scaleY) * 0.9 // 稍微缩小一点，确保完全适应目标区域
+    // 缩放因子
+    const scaleFactor = 0.25
 
-    // 计算中心点位移
-    const dialogCenterX = dialogRect.left + dialogRect.width / 2
-    const dialogCenterY = dialogRect.top + dialogRect.height / 2
-    const targetCenterX = targetRect.left + targetRect.width / 2
-    const targetCenterY = targetRect.top + targetRect.height / 2
+    // 获取实际内容元素
+    const contentElement = popupContentRef.value.$el
 
-    // 使用GSAP创建动画
-    gsap.to(adContentRef.value, {
-      duration: 0.6,
-      scale: scale,
-      x: targetCenterX - dialogCenterX,
-      y: targetCenterY - dialogCenterY,
-      opacity: 0,
+    // 执行缩放动画
+    gsap.to(contentElement, {
+      duration: 0.5,
+      x: -35, // 距离左边缘固定距离
+      scale: scaleFactor,
+      zIndex: 2001,
       ease: 'power2.out',
-      onComplete: () => {
-        // 动画完成后关闭弹窗
-        show.value = false
-        // 重置变换
-        gsap.set(adContentRef.value, { clearProps: 'all' })
-      }
+      force3D: true,
+      transformOrigin: '0% 50%'
     })
-  } else {
-    console.warn('Target element or dialog content not found')
-    // 如果找不到目标元素，直接关闭弹窗
-    show.value = false
+  } catch (error) {
+    isMinimized.value = false
   }
 }
 
-// 弹窗完全关闭后的回调
+// 恢复到原来的位置
+const adDialogPopIn = () => {
+  try {
+    if (!isMinimized.value) {
+      return
+    }
+
+    if (!popupContentRef.value || !popupContentRef.value.$el) {
+      isMinimized.value = false
+      return
+    }
+
+    // 获取实际内容元素
+    const contentElement = popupContentRef.value.$el
+
+    // 执行放大动画，恢复到原位置
+    gsap.to(contentElement, {
+      duration: 0.5,
+      x: 0,
+      scale: 1,
+      ease: 'power2.out',
+      force3D: true,
+      transformOrigin: '0% 50%',
+      onComplete: () => {
+        contentElement.style.zIndex = 'auto'
+        // 设置缩放状态
+        isMinimized.value = false
+      }
+    })
+  } catch (error) {
+    isMinimized.value = true
+  }
+}
+
+// 事件处理方法
+const handleClose = () => {
+  adDialogPopOut()
+}
+
+const handleClick = event => {
+  // 仅当处于最小化状态时，点击才会触发恢复
+  if (isMinimized.value) {
+    // 防止事件冒泡，确保子组件的点击事件不会同时触发
+    event.stopPropagation()
+    event.preventDefault()
+    // isMinimized.value = false
+
+    adDialogPopIn()
+    return false // 防止默认行为
+  }
+}
+
 const handleDialogClosed = () => {
+  // 如果是缩小状态，不执行下一轮弹窗逻辑
+  if (isMinimized.value) {
+    return
+  }
+
   if (currentIndex.value < popUps.value.length - 1) {
     saveCurrentIndex(currentIndex.value + 1)
     currentIndex.value++
     popupCanClose.value = false
     show.value = true
   } else {
-    markPopupsAsFinished()
+    adDialogPopOut()
+    // markPopupsAsFinished()
   }
 }
+
+// 生命周期钩子
+onMounted(() => {
+  // 更新窗口高度初始值
+  windowHeight.value = window.innerHeight
+})
+
+onUnmounted(() => {
+  // 确保清理任何可能的动画
+  if (popupContentRef.value && popupContentRef.value.$el) {
+    gsap.killTweensOf(popupContentRef.value.$el)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
 .ad-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   height: 100%;
   transform-origin: center center;
   will-change: transform, opacity;
   backface-visibility: hidden;
   perspective: 1000px;
+  pointer-events: auto; // 默认状态允许点击
+}
+
+:deep(.popup-minimized) {
+  cursor: pointer;
+  overflow: hidden;
+  transform-origin: center center;
+  transform: translateZ(0);
+  pointer-events: auto; // 保持点击能力
+  z-index: 2001; // 确保在最上层
 }
 </style>
 
 <style lang="scss">
 .ad-modal {
+  position: relative;
   top: 50% !important;
   z-index: 2001;
   display: flex;
@@ -267,15 +342,52 @@ const handleDialogClosed = () => {
   margin: 0;
   max-width: calc(100% - 40px) !important;
   background-color: transparent !important;
-  pointer-events: none;
+  pointer-events: auto;
   overflow: visible !important;
+  transform: translateZ(0); // 强制使用GPU加速
+
+  &.minimized-dialog {
+    position: absolute; // 改用absolute定位
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; // 确保整个弹窗容器允许点击穿透
+    overflow: visible;
+
+    // 确保容器在最小化时不会干扰内容定位
+    .van-dialog__content {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      overflow: visible;
+      pointer-events: none; // 允许点击穿透到内容以外的区域
+      will-change: transform;
+      transform: none;
+
+      // 确保内部实际内容区域可接收点击
+      .ad-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; // 确保ad-content也允许点击穿透
+
+        // 只有实际的弹窗内容可以接收点击
+        > * {
+          pointer-events: auto; // 只有实际内容区域接收点击
+          position: relative; // 确保内容保持在正确的层级
+          z-index: 2001; // 保持内容在最上层
+        }
+      }
+    }
+  }
 
   .van-dialog__content {
     position: relative;
     width: 100%;
+    height: 100%;
     background-color: transparent;
     pointer-events: auto;
-    overflow: visible !important;
+    overflow: visible;
   }
 
   .van-dialog__footer {

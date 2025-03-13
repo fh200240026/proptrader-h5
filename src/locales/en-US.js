@@ -1360,7 +1360,24 @@ export const TEXTS = {
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',
       TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+      CHAT: 'Live Chat',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Choose Your Account Size',
+      ONE_PHASE: 'One-Phase',
+      TWO_PHASE: 'Two-Phase',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Leverage 1:100',
+      CHALLENGE_PHASE: 'Challenge Phase',
+      EVALUATION_PHASE: 'Evaluation Phase',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Fees',
+      PROFIT_TARGET: 'Profit Target',
+      MAX_DAILY_LOSS: 'Max Daily Loss',
+      MAX_TOTAL_LOSS: 'Max Total Loss',
+      MIN_TRADING_DAYS: 'Min Trading Days',
+      TOTAL_PERIOD: 'Total Period',
+      START_CHALLENGE: 'Start Challenge',
+      BUY_CHALLENGE: 'Buy Challenge'
     }
   },
   TRADING_CONDITION: {
