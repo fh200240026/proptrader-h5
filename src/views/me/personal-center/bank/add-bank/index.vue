@@ -128,6 +128,22 @@
                 </template>
               </van-field>
             </div>
+
+            <!-- 城市输入框 - 仅泰铢货币类型显示 -->
+            <div v-if="formData.currency === 11" class="input-wrapper">
+              <van-field
+                v-model="formData.city"
+                :placeholder="t('ME.BANK.ADD_BANK.CITY.PLACEHOLDER')"
+                :error="!!cityError"
+                :error-message="cityError"
+                @focus="cityError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  {{ t('ME.BANK.ADD_BANK.CITY.LABEL') }}
+                </template>
+              </van-field>
+            </div>
           </template>
         </div>
       </div>
@@ -253,7 +269,8 @@ const formData = reactive({
   accountNo: '',
   accountName: '',
   usdtUrl: '',
-  ifsc: ''
+  ifsc: '',
+  city: ''
 })
 
 // 错误信息
@@ -262,6 +279,7 @@ const accountNoError = ref('')
 const accountNameError = ref('')
 const usdtUrlError = ref('')
 const ifscError = ref('')
+const cityError = ref('')
 
 // 账户类型选项
 const accountTypeActions = computed(() => {
@@ -326,7 +344,7 @@ const handleSelectCurrency = async action => {
 // 银行名称列表选项
 const bankNameOptions = computed(() => {
   return bankNameListStore.bankNameList.map(item => ({
-    label: item.bankName,
+    label: formData.currency === 11 ? `${item.bankName} (${item.bankCode})` : item.bankName,
     value: item.bankName
   }))
 })
@@ -349,6 +367,10 @@ const canSubmit = computed(() => {
     // 当货币类型为 INR 时，不需要验证 bankName
     if (formData.currency === 2) {
       return !!(formData.accountNo && formData.accountName && formData.ifsc)
+    }
+    // 当货币类型为 THB 时，需要验证城市
+    if (formData.currency === 11) {
+      return !!(formData.bankName && formData.accountNo && formData.accountName && formData.city)
     }
     return !!(formData.bankName && formData.accountNo && formData.accountName)
   }
@@ -383,26 +405,43 @@ const validateForm = () => {
 
   if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
     if (!formData.usdtUrl) {
-      usdtUrlError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
+      usdtUrlError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.DIGITAL_CURRENCY_ADDRESS.LABEL')
+      })
       isValid = false
     }
   } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
     // 当货币类型不为 INR 时，验证银行名称
     if (formData.currency !== 2 && !formData.bankName) {
-      bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
+      bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')
+      })
       isValid = false
     }
     if (!formData.accountNo) {
-      accountNoError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
+      accountNoError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL')
+      })
       isValid = false
     }
     if (!formData.accountName) {
-      accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
+      accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL')
+      })
       isValid = false
     }
     // 当货币类型为 INR 时，验证 IFSC
     if (formData.currency === 2 && !formData.ifsc) {
-      ifscError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD')
+      ifscError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.IFSC.LABEL')
+      })
+      isValid = false
+    }
+    // 当货币类型为 THB 时，验证城市
+    if (formData.currency === 11 && !formData.city) {
+      cityError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+        field: t('ME.BANK.ADD_BANK.CITY.LABEL')
+      })
       isValid = false
     }
   }
@@ -435,6 +474,10 @@ const handleSave = async () => {
       // 当货币类型为 INR 时，添加 IFSC
       if (formData.currency === 2) {
         submitData.ifsc = formData.ifsc
+      }
+      // 当货币类型为 THB 时，添加城市
+      if (formData.currency === 11) {
+        submitData.city = formData.city
       }
     }
 
@@ -469,7 +512,8 @@ const resetForm = () => {
     accountNo: '',
     accountName: '',
     usdtUrl: '',
-    ifsc: ''
+    ifsc: '',
+    city: ''
   })
 
   // 重置错误信息
@@ -478,6 +522,7 @@ const resetForm = () => {
   accountNameError.value = ''
   usdtUrlError.value = ''
   ifscError.value = ''
+  cityError.value = ''
 
   // 重置其他状态
   showAccountTypeSheet.value = false

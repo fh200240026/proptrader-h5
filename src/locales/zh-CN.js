@@ -915,7 +915,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: '银行添加失败',
           UPDATE_FAILED: '银行更新失败',
-          UPDATE_STATE_FAILED: '银行状态更新失败'
+          UPDATE_STATE_FAILED: '银行状态更新失败',
+          REQUIRED_FIELD: '请输入{field}'
         }
       },
       STATUS_TEXT: {
@@ -962,6 +963,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: '请输入IFSC'
         },
+        CITY: {
+          LABEL: '城市',
+          PLACEHOLDER: '请输入城市'
+        },
         SAVE: '保存',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: '数字货币',
@@ -995,12 +1000,20 @@ export const TEXTS = {
     TITLE: '促销',
     PROMOTION: {
       TIME_LABEL: '活动时间:',
-      DETAIL_TITLE: '详细信息'
+      DETAIL_TITLE: '详细信息',
+      MONDAY: '周一',
+      TUESDAY: '周二',
+      WEDNESDAY: '周三',
+      THURSDAY: '周四',
+      FRIDAY: '周五',
+      SATURDAY: '周六',
+      SUNDAY: '周日'
     },
     DETAIL: {
       PARTICIPATE_BTN: '立即参与',
       RECEIVE_BTN: '领取',
       RECEIVE_SUCCESS: '领取成功',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN: '领取成功，{seconds}秒后将跳转至挑战页面',
       RECEIVE_FAILED: '领取失败，所有优惠券已领取或领取时间已过期'
     }
   },
@@ -1508,7 +1521,7 @@ export const TEXTS = {
       TITLE: '恭喜！',
       BUTTON: '立即开始'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: '最大优惠',
       PERCENT: '50%',
       OFF: 'Off',

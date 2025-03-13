@@ -950,7 +950,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'Gagal menambah bank',
           UPDATE_FAILED: 'Gagal mengemas kini bank',
-          UPDATE_STATE_FAILED: 'Gagal mengemas kini status bank'
+          UPDATE_STATE_FAILED: 'Gagal mengemas kini status bank',
+          REQUIRED_FIELD: 'Sila masukkan {field}'
         }
       },
       STATUS_TEXT: {
@@ -997,6 +998,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'Sila masukkan IFSC'
         },
+        CITY: {
+          LABEL: 'Kota',
+          PLACEHOLDER: 'Sila masukkan kota'
+        },
         SAVE: 'Simpan',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Mata Wang Digital',
@@ -1033,12 +1038,21 @@ export const TEXTS = {
     TITLE: 'Promosi',
     PROMOTION: {
       TIME_LABEL: 'Masa Aktiviti:',
-      DETAIL_TITLE: 'Detail'
+      DETAIL_TITLE: 'Detail',
+      MONDAY: 'Ahad',
+      TUESDAY: 'Isnin',
+      WEDNESDAY: 'Selasa',
+      THURSDAY: 'Rabu',
+      FRIDAY: 'Khamis',
+      SATURDAY: 'Jumaat',
+      SUNDAY: 'Sabtu'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Berpartisipasi Sekarang',
       RECEIVE_BTN: 'Terima',
       RECEIVE_SUCCESS: 'Terima berjaya',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Terima berjaya, akan dialihkan ke halaman tantangan dalam {seconds}s',
       RECEIVE_FAILED: 'Terima gagal, semua kupon telah diterima atau masa terima telah berlalu'
     }
   },
@@ -1547,7 +1561,7 @@ export const TEXTS = {
       TITLE: 'Selamat!',
       BUTTON: 'Mulakan Sekarang'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'JUALAN TERBESAR',
       PERCENT: '50%',
       OFF: 'Off',

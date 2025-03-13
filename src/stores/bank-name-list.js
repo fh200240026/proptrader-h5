@@ -9,7 +9,7 @@ export const useBankNameListStore = defineStore('bankNameList', () => {
   /**
    * 获取银行名称列表
    * @param {Object} params
-   * @param {number} params.currency - 币种：0.usdt，1.pkr，2.inr，3.myr
+   * @param {number} params.currency - 币种：0.usdt，1.pkr，2.inr，3.myr, 11.thb
    * @param {number} [params.type] - 0.代付，1.代收
    */
   const fetchBankNameList = async params => {

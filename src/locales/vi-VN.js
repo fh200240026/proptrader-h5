@@ -937,7 +937,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'Thêm ngân hàng thất bại',
           UPDATE_FAILED: 'Cập nhật ngân hàng thất bại',
-          UPDATE_STATE_FAILED: 'Cập nhật trạng thái ngân hàng thất bại'
+          UPDATE_STATE_FAILED: 'Cập nhật trạng thái ngân hàng thất bại',
+          REQUIRED_FIELD: 'Vui lòng nhập {field}'
         }
       },
       STATUS_TEXT: {
@@ -984,6 +985,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'Vui lòng nhập IFSC'
         },
+        CITY: {
+          LABEL: 'Thành phố',
+          PLACEHOLDER: 'Vui lòng nhập thành phố'
+        },
         SAVE: 'Lưu',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Tiền điện tử',
@@ -1020,12 +1025,21 @@ export const TEXTS = {
     TITLE: 'Khuyến mãi',
     PROMOTION: {
       TIME_LABEL: 'Thời gian hoạt động:',
-      DETAIL_TITLE: 'Chi tiết'
+      DETAIL_TITLE: 'Chi tiết',
+      MONDAY: 'Thứ hai',
+      TUESDAY: 'Thứ ba',
+      WEDNESDAY: 'Thứ tư',
+      THURSDAY: 'Thứ năm',
+      FRIDAY: 'Thứ sáu',
+      SATURDAY: 'Thứ bảy',
+      SUNDAY: 'Chủ nhật'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Tham gia ngay',
       RECEIVE_BTN: 'Nhận',
       RECEIVE_SUCCESS: 'Nhận thành công',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Nhận thành công, sẽ chuyển hướng đến trang thử thách trong {seconds}s',
       RECEIVE_FAILED:
         'Nhận thất bại, tất cả phiếu giảm giá đã được nhận hoặc thời gian nhận đã hết hạn'
     }
@@ -1535,7 +1549,7 @@ export const TEXTS = {
       TITLE: 'Chúc mừng!',
       BUTTON: 'Bắt đầu ngay'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'GIẢM GIÁ LỚN NHẤT',
       PERCENT: '50%',
       OFF: 'Off',

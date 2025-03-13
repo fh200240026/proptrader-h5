@@ -40,9 +40,11 @@
             <div class="promotion-info">
               <div class="promotion-name">{{ promotion.promotionName }}</div>
               <div class="promotion-time">
-                {{ t('PROMOTIONS.PROMOTION.TIME_LABEL')
-                }}{{ promotion.startTimeStr.split(' ')[0] }}-{{
-                  promotion.endTimeStr.split(' ')[0]
+                {{ t('PROMOTIONS.PROMOTION.TIME_LABEL') }}
+                {{
+                  promotion?.durationType === 0
+                    ? `${_formatDateStr(promotion?.startTimeStr)}-${_formatDateStr(promotion?.endTimeStr)}`
+                    : formatWeekDays(promotion?.weekDays)
                 }}
               </div>
             </div>
@@ -63,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, onActivated } from 'vue'
+import { ref, onMounted, computed, onActivated, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
@@ -71,9 +73,10 @@ import LoadMore from '@/components/common/LoadMore.vue'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
+import { POPUP_CODE } from '@/constants/enums'
 import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
-
+import { _formatDateStr } from '@/utils'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
@@ -159,10 +162,44 @@ onActivated(() => {
 const handleClickPromotion = (promotion, index) => {
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
-    params: { index: String(index) },
+    params: { id: String(promotion.promotionsId) },
     query: route.query.fromAd ? { fromAd: true } : undefined
   })
 }
+
+// 格式化每周几的显示
+const formatWeekDays = weekDays => {
+  if (!weekDays) return '--'
+
+  const weekMap = {
+    1: t('PROMOTIONS.PROMOTION.MONDAY'),
+    2: t('PROMOTIONS.PROMOTION.TUESDAY'),
+    3: t('PROMOTIONS.PROMOTION.WEDNESDAY'),
+    4: t('PROMOTIONS.PROMOTION.THURSDAY'),
+    5: t('PROMOTIONS.PROMOTION.FRIDAY'),
+    6: t('PROMOTIONS.PROMOTION.SATURDAY'),
+    7: t('PROMOTIONS.PROMOTION.SUNDAY')
+  }
+
+  // 将星期几按照数字大小排序（从小到大）
+  return weekDays
+    .split(',')
+    .map(day => Number(day))
+    .sort((a, b) => a - b)
+    .map(day => weekMap[day] || day)
+    .join(',')
+}
+
+// 监听路由参数
+watch(
+  () => route.query.popupCode,
+  newPopupCode => {
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON) {
+      currentTab.value = 'coupons'
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <style lang="scss" scoped>
@@ -273,6 +310,7 @@ const handleClickPromotion = (promotion, index) => {
           color: $text-gray-2;
           font-size: 12px;
           line-height: 14px;
+          word-break: break-all;
         }
       }
     }

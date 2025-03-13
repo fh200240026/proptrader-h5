@@ -415,6 +415,7 @@ import { storeToRefs } from 'pinia'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
+import { asyncWindowOpen } from '@/utils/window-utils'
 import {
   triggerPopup,
   addPopupListener,
@@ -638,6 +639,11 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
+        // 泰铢支付方式需要在新窗口打开
+        if (params.paymentMethods === 6) {
+          await asyncWindowOpen(result.payLink)
+          return
+        }
         // 外部链接 - USDT或Easypaisa/Jazzcash
         router.push({
           name: ROUTES.ORIGIN_IFRAME,
@@ -729,7 +735,6 @@ let pdfh5Instance = null
 
 // 计算当前选中的价格信息
 const selectedPriceInfo = computed(() => {
-  console.log('accountPriceStore.accountPriceData:##### ', accountPriceStore.accountPriceData)
   if (!formData.balance) return null
   return accountPriceStore.accountPriceData.options.find(
     option => option.value === formData.balance
@@ -806,7 +811,6 @@ const handleInstantPopupClosed = () => {
 }
 
 const handleBalanceChange = value => {
-  console.log('value:############# ', value)
   formData.balance = Number(value)
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -875,7 +879,6 @@ const fetchValidCoupons = async () => {
 // 优惠券选项
 const couponOptions = computed(() => {
   const coupons = myCouponsStore.myCoupons?.data || []
-  console.log('coupons:### ', coupons)
 
   const filteredCoupons = coupons.filter(coupon => {
     // 如果有applicableProduct字段，检查当前balance是否在适用范围内
@@ -942,36 +945,98 @@ const handleCouponSelect = option => {
 }
 
 // 设置选中的优惠券
-const setSelectedCoupon = couponId => {
+const setSelectedCoupon = async couponId => {
   if (!couponId) return
 
   // 在优惠券列表中查找匹配的优惠券
   const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
   if (matchedCoupon) {
-    // 如果找到匹配的优惠券，自动选中它
+    // 如果找到匹配的优惠券，设置对应的挑战类型
+    if (matchedCoupon.challengeType !== undefined) {
+      // 根据优惠券的challengeType设置正确的挑战类型
+      // 当challengeType为1时，选择一步挑战
+      // 当challengeType为0或2时，选择两步挑战（阶段2）
+      if (matchedCoupon.challengeType === 1) {
+        formData.challengeType = 1 // 一步挑战
+      } else {
+        formData.challengeType = 0 // 两步挑战
+      }
+    }
+
+    // 根据设置的挑战类型获取价格数据
+    await accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType })
+
+    // 如果优惠券有适用产品，自动选择第一个适用的余额
+    if (matchedCoupon.applicableProduct) {
+      const firstApplicableBalance = Number(matchedCoupon.applicableProduct.split(',')[0])
+      if (firstApplicableBalance && balanceAmounts.value.includes(firstApplicableBalance)) {
+        formData.balance = firstApplicableBalance
+      }
+    }
+
+    // 自动选中优惠券
     selectedCoupons.value = [matchedCoupon]
     formData.couponsIds = [matchedCoupon.id]
   }
 }
 
+// 添加一个标志位，用于防止watch触发多次fetchValidCoupons
+const isInitializing = ref(false)
+
+// 正常初始化流程
+const normalInitialization = async () => {
+  await Promise.all([
+    accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType }),
+    fetchPaymentMethods(),
+    fetchValidCoupons()
+  ])
+  setDefaultBalance()
+}
+
 // 在初始化函数中添加获取优惠券列表
 const initializeData = async () => {
   try {
+    isInitializing.value = true
     balanceAmountsLoading.value = true
-    await Promise.all([
-      accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType }),
-      fetchPaymentMethods(),
-      fetchValidCoupons()
-    ])
-    setDefaultBalance()
-    initializePaymentMethod()
 
-    // 检查路由参数中是否有优惠券ID并设置
-    setSelectedCoupon(route.query.couponId)
+    // 检查路由参数中是否有优惠券ID
+    const couponId = route.query.couponId
+
+    if (couponId) {
+      // 如果有优惠券ID，先将challengeType设置为undefined以获取所有优惠券
+      const originalChallengeType = formData.challengeType
+      formData.challengeType = undefined
+
+      // 获取所有优惠券列表
+      await fetchValidCoupons()
+
+      // 恢复原始challengeType
+      formData.challengeType = originalChallengeType
+
+      // 查找匹配的优惠券
+      const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
+
+      if (matchedCoupon) {
+        // 设置优惠券（这会自动设置正确的挑战类型和获取价格数据）
+        await setSelectedCoupon(couponId)
+
+        // 获取支付方式
+        await fetchPaymentMethods()
+      } else {
+        // 如果没有找到匹配的优惠券，按照正常流程初始化
+        await normalInitialization()
+      }
+    } else {
+      // 如果没有优惠券ID，按照正常流程初始化
+      await normalInitialization()
+    }
+
+    initializePaymentMethod()
   } catch (error) {
     showToast(error.message || 'Failed to fetch account price data')
   } finally {
     balanceAmountsLoading.value = false
+    isInitializing.value = false
   }
 }
 
@@ -979,6 +1044,9 @@ const initializeData = async () => {
 watch(
   () => formData.challengeType,
   async newType => {
+    // 如果正在初始化，不触发监听器
+    if (isInitializing.value) return
+
     try {
       balanceAmountsLoading.value = true
       // 清空已选择的优惠券

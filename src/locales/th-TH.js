@@ -943,7 +943,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'ไม่สามารถเพิ่มธนาคาร',
           UPDATE_FAILED: 'ไม่สามารถอัปเดตธนาคาร',
-          UPDATE_STATE_FAILED: 'ไม่สามารถอัปเดตสถานะธนาคาร'
+          UPDATE_STATE_FAILED: 'ไม่สามารถอัปเดตสถานะธนาคาร',
+          REQUIRED_FIELD: 'กรุณากรอก{field}'
         }
       },
       STATUS_TEXT: {
@@ -990,6 +991,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'กรุณากรอก IFSC'
         },
+        CITY: {
+          LABEL: 'เมือง',
+          PLACEHOLDER: 'กรุณากรอกเมือง'
+        },
         SAVE: 'บันทึก',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'สกุลเงินดิจิทัล',
@@ -1024,12 +1029,21 @@ export const TEXTS = {
     TITLE: 'โปรโมชั่น',
     PROMOTION: {
       TIME_LABEL: 'ระยะเวลากิจกรรม:',
-      DETAIL_TITLE: 'รายละเอียด'
+      DETAIL_TITLE: 'รายละเอียด',
+      MONDAY: 'วันจันทร์',
+      TUESDAY: 'วันอังคาร',
+      WEDNESDAY: 'วันพุธ',
+      THURSDAY: 'วันพฤหัสบดี',
+      FRIDAY: 'วันศุกร์',
+      SATURDAY: 'วันเสาร์',
+      SUNDAY: 'วันอาทิตย์'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'เข้าร่วมเลย',
       RECEIVE_BTN: 'รับ',
       RECEIVE_SUCCESS: 'รับสำเร็จ',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'รับสำเร็จ, จะนำท่านไปยังหน้าหน้าที่ท้าทายใน {seconds} วินาที',
       RECEIVE_FAILED: 'รับล้มเหลว, ทั้งหมดคูปองลดราคาถูกรับหรือระยะเวลารับผ่าน'
     }
   },
@@ -1538,7 +1552,7 @@ export const TEXTS = {
       TITLE: 'ยินดีด้วย!',
       BUTTON: 'เริ่มต้นเลย'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'ลดราคาครั้งใหญ่',
       PERCENT: '50%',
       OFF: 'Off',

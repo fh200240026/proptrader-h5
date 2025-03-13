@@ -927,7 +927,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'بینک شامل کرنے میں ناکام',
           UPDATE_FAILED: 'بینک اپ ڈیٹ کرنے میں ناکام',
-          UPDATE_STATE_FAILED: 'بینک کی حالت اپ ڈیٹ کرنے میں ناکام'
+          UPDATE_STATE_FAILED: 'بینک کی حالت اپ ڈیٹ کرنے میں ناکام',
+          REQUIRED_FIELD: 'براہ کرم {field} درج کریں'
         }
       },
       STATUS_TEXT: {
@@ -974,6 +975,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'براہ کرم IFSC درج کریں'
         },
+        CITY: {
+          LABEL: 'شہر',
+          PLACEHOLDER: 'براہ کرم شہر درج کریں'
+        },
         SAVE: 'محفوظ کریں',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'ڈیجیٹل کرنسی',
@@ -1010,12 +1015,21 @@ export const TEXTS = {
     TITLE: 'پروموشنز',
     PROMOTION: {
       TIME_LABEL: 'سرگرمی کا وقت:',
-      DETAIL_TITLE: 'تفصیل'
+      DETAIL_TITLE: 'تفصیل',
+      MONDAY: 'ہموئی',
+      TUESDAY: 'اتوار',
+      WEDNESDAY: 'پیر',
+      THURSDAY: 'منگل',
+      FRIDAY: 'بدھ',
+      SATURDAY: 'جمعرات',
+      SUNDAY: 'ہفتہ'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'ابھی شرکت کریں',
       RECEIVE_BTN: 'لیں',
       RECEIVE_SUCCESS: 'لیں کرنے کا وقت ختم ہو چکا ہے',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'لیں کرنے کا وقت ختم ہو چکا ہے، {seconds}s پر چیلنج پیج پر جائیں گے',
       RECEIVE_FAILED: 'تمام چیلنجز لیں گئے ہوں یا لیں کرنے کا وقت ختم ہو چکا ہے'
     }
   },
@@ -1524,7 +1538,7 @@ export const TEXTS = {
       TITLE: 'مبارک ہو!',
       BUTTON: 'ابھی شروع کریں'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'سب سے بڑی سیل',
       PERCENT: '50%',
       OFF: 'Off',

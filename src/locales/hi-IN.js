@@ -947,7 +947,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'बैंक जोड़ने में विफल',
           UPDATE_FAILED: 'बैंक अपडेट करने में विफल',
-          UPDATE_STATE_FAILED: 'बैंक स्थिति अपडेट करने में विफल'
+          UPDATE_STATE_FAILED: 'बैंक स्थिति अपडेट करने में विफल',
+          REQUIRED_FIELD: 'कृपया {field} दर्ज करें'
         }
       },
       STATUS_TEXT: {
@@ -994,6 +995,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'कृपया दर्ज करें'
         },
+        CITY: {
+          LABEL: 'शहर',
+          PLACEHOLDER: 'कृपया दर्ज करें'
+        },
         SAVE: 'सहेजें',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'डिजिटल मुद्रा',
@@ -1031,12 +1036,21 @@ export const TEXTS = {
     TITLE: 'प्रमोशन',
     PROMOTION: {
       TIME_LABEL: 'गतिविधि समय:',
-      DETAIL_TITLE: 'विवरण'
+      DETAIL_TITLE: 'विवरण',
+      MONDAY: 'सोमवार',
+      TUESDAY: 'मंगलवार',
+      WEDNESDAY: 'बुधवार',
+      THURSDAY: 'गुरुवार',
+      FRIDAY: 'शुक्रवार',
+      SATURDAY: 'शनिवार',
+      SUNDAY: 'रविवार'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'अभी भाग लें',
       RECEIVE_BTN: 'प्राप्त करें',
       RECEIVE_SUCCESS: 'प्राप्त करने का समय समाप्त हो गया',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'प्राप्त करने का समय समाप्त हो गया, {seconds}s बाद चैलेंज पेज पर जाएंगे',
       RECEIVE_FAILED:
         'प्राप्त करने का समय समाप्त हो गया, सभी कूपन प्राप्त हो गए या प्राप्त करने का समय समाप्त हो गया'
     }
@@ -1545,7 +1559,7 @@ export const TEXTS = {
       TITLE: 'बधाई हो!',
       BUTTON: 'अभी शुरू करें'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'सबसे बड़ी बिक्री',
       PERCENT: '50%',
       OFF: 'Off',

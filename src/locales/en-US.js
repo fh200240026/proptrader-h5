@@ -952,7 +952,8 @@ export const TEXTS = {
         ERROR: {
           ADD_FAILED: 'Failed to add bank',
           UPDATE_FAILED: 'Failed to update bank',
-          UPDATE_STATE_FAILED: 'Failed to update bank state'
+          UPDATE_STATE_FAILED: 'Failed to update bank state',
+          REQUIRED_FIELD: 'Please enter {field}'
         }
       },
       STATUS_TEXT: {
@@ -999,6 +1000,10 @@ export const TEXTS = {
           LABEL: 'IFSC',
           PLACEHOLDER: 'Please enter IFSC'
         },
+        CITY: {
+          LABEL: 'City',
+          PLACEHOLDER: 'Please enter city'
+        },
         SAVE: 'Save',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Digital currency',
@@ -1035,14 +1040,23 @@ export const TEXTS = {
     TITLE: 'Promotions',
     PROMOTION: {
       TIME_LABEL: 'Activity time:',
-      DETAIL_TITLE: 'Detail'
+      DETAIL_TITLE: 'Detail',
+      MONDAY: 'Monday',
+      TUESDAY: 'Tuesday',
+      WEDNESDAY: 'Wednesday',
+      THURSDAY: 'Thursday',
+      FRIDAY: 'Friday',
+      SATURDAY: 'Saturday',
+      SUNDAY: 'Sunday'
     },
     DETAIL: {
       PARTICIPATE_BTN: 'Participate now',
       RECEIVE_BTN: 'Receive',
       RECEIVE_SUCCESS: 'Received successfully',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Received successfully, will redirect to challenge page in {seconds}s',
       RECEIVE_FAILED:
-        'Collection failed, all coupons have been collected or the collection time has passed'
+        'Received failed, all coupons have been collected or the collection time has passed'
     }
   },
   MY_BILLING: {
@@ -1550,7 +1564,7 @@ export const TEXTS = {
       TITLE: 'Congratulations!',
       BUTTON: 'Start now'
     },
-    WEEKEND_OFF: {
+    PROMOTIONS_OFF: {
       TITLE: 'BIGGEST SALE',
       PERCENT: '50%',
       OFF: 'Off',

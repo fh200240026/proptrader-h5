@@ -1,24 +1,24 @@
 <template>
-  <div class="weekend-off-dialog">
+  <div class="promotions-off-dialog">
     <div class="bg-wrapper">
       <img
         class="bg-img"
-        src="@/assets/images/ad-dialog/popup-weekend_off@2x.png"
+        src="@/assets/images/ad-dialog/popup-promotions_off@2x.png"
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
       <div class="dialog-content">
-        <div class="sale-title" :data-text="t('AD_DIALOG.WEEKEND_OFF.TITLE')">
-          {{ t('AD_DIALOG.WEEKEND_OFF.TITLE') }}
+        <div class="sale-title" :data-text="t('AD_DIALOG.PROMOTIONS_OFF.TITLE')">
+          {{ t('AD_DIALOG.PROMOTIONS_OFF.TITLE') }}
         </div>
         <div class="discount">
-          <span class="percent">{{ t('AD_DIALOG.WEEKEND_OFF.PERCENT') }}</span>
-          <span class="off">{{ t('AD_DIALOG.WEEKEND_OFF.OFF') }}</span>
-          <span class="up-to">{{ t('AD_DIALOG.WEEKEND_OFF.UP_TO') }}</span>
+          <span class="percent">{{ t('AD_DIALOG.PROMOTIONS_OFF.PERCENT') }}</span>
+          <span class="off">{{ t('AD_DIALOG.PROMOTIONS_OFF.OFF') }}</span>
+          <span class="up-to">{{ t('AD_DIALOG.PROMOTIONS_OFF.UP_TO') }}</span>
         </div>
-        <div class="desc">{{ t('AD_DIALOG.WEEKEND_OFF.DESC') }}</div>
-        <div class="grab-btn" @click="handleStart">{{ t('AD_DIALOG.WEEKEND_OFF.BUTTON') }}</div>
-        <div class="note">{{ t('AD_DIALOG.WEEKEND_OFF.NOTE') }}</div>
+        <div class="desc">{{ t('AD_DIALOG.PROMOTIONS_OFF.DESC') }}</div>
+        <div class="grab-btn" @click="handleStart">{{ t('AD_DIALOG.PROMOTIONS_OFF.BUTTON') }}</div>
+        <div class="note">{{ t('AD_DIALOG.PROMOTIONS_OFF.NOTE') }}</div>
       </div>
     </div>
     <div class="close-btn" v-show="imageLoaded" @click.stop="handleClose">
@@ -34,17 +34,19 @@ import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
 const { t } = useI18n()
+const homeStore = useHomeNewStore()
 
 onMounted(() => {
   // 非阻塞埋点
   Promise.resolve(
     saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_SHOW
+      pointType: POPUP_BURIAL_POINT_TYPE.PROMOTIONS_OFF_SHOW
     })
   )
 })
@@ -58,16 +60,25 @@ const handleStart = () => {
   // 非阻塞埋点
   Promise.resolve(
     saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.WEEKEND_OFF_CLICK
+      pointType: POPUP_BURIAL_POINT_TYPE.PROMOTIONS_OFF_CLICK
     })
   )
 
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
-    query: {
-      popupCode: POPUP_CODE.WEEKEND_OFF
-    }
-  })
+  // 如果有活动ID，跳转到活动详情页
+  if (homeStore.homeData.promotionsLogId) {
+    router.push({
+      name: ROUTES.PROMOTION_DETAIL,
+      params: { id: String(homeStore.homeData.promotionsLogId) }
+    })
+  } else {
+    // 如果没有活动ID，跳转到活动页面
+    router.push({
+      name: ROUTES.PROMOTIONS,
+      query: {
+        popupCode: POPUP_CODE.PROMOTIONS_OFF
+      }
+    })
+  }
   emit('close')
 }
 
@@ -77,7 +88,7 @@ const handleClose = () => {
 </script>
 
 <style lang="scss" scoped>
-.weekend-off-dialog {
+.promotions-off-dialog {
   position: relative;
   width: 300px;
   height: 300px;

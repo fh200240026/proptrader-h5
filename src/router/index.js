@@ -132,7 +132,7 @@ export const nestedRoutes = [
             component: Promotions,
             children: [
               {
-                path: 'detail/:index',
+                path: 'detail/:id',
                 name: ROUTES.PROMOTION_DETAIL,
                 component: PromotionDetail
               }

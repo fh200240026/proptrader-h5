@@ -28,7 +28,9 @@ import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
-import AdDialogContentTypeWeekendOff from './AdDialogContentType_WeekendOff.vue'
+
+import AdDialogContentTypePromotionsOff from './AdDialogContentType_PromotionsOff.vue'
+
 import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
 import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
@@ -44,7 +46,7 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
   [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
   [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
-  [POPUP_NAMES.WEEKEND_OFF]: AdDialogContentTypeWeekendOff,
+  [POPUP_NAMES.PROMOTIONS_OFF]: AdDialogContentTypePromotionsOff,
   [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon
 }
 
@@ -82,12 +84,12 @@ const POPUP_TYPE_MAP = {
       balance: 1000
     }
   },
-  [POPUP_NAMES.WEEKEND_OFF]: {
-    name: POPUP_NAMES.WEEKEND_OFF,
+  [POPUP_NAMES.PROMOTIONS_OFF]: {
+    name: POPUP_NAMES.PROMOTIONS_OFF,
     linkType: 0,
     link: ROUTES.ADD_CHALLENGE,
     query: {
-      type: POPUP_NAMES.WEEKEND_OFF
+      type: POPUP_NAMES.PROMOTIONS_OFF
     }
   },
   [POPUP_NAMES.COMBINED_COUPON]: {
