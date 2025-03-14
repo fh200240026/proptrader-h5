@@ -12,9 +12,6 @@
         <div class="bottom-space"></div>
       </div>
     </div>
-    <div class="start-challenge-container" v-show="showBtn">
-      <start-challenge-button />
-    </div>
     <ad-dialog />
   </div>
   <tab-bar />
@@ -25,7 +22,6 @@ import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
 import TabBar from '@/components/common/TabBar.vue'
-import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
 import AccountSize from './components/AccountSize.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'

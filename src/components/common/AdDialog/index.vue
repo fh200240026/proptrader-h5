@@ -20,7 +20,7 @@
         :is-minimized="isMinimized"
         v-drag="{
           enabled: isMinimized,
-          snapEnabled: false,
+          snapEnabled: true,
           scale: 0.25,
           position: position,
           onClick: handleClick

@@ -52,7 +52,7 @@ const navigate = () => {
 
   // 导航到目标页面
   router.push({
-    path: props.to,
+    name: props.to,
     query: props.query
   })
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="trader-testimonials">
-    <h2 class="section-title">What our Traders are saying {{ currentIndex }}</h2>
+    <h2 class="section-title">What our Traders are saying</h2>
     <div class="testimonials-slider" ref="sliderRef">
       <div
         v-for="(trader, index) in videoData"
@@ -10,24 +10,24 @@
         @click="setActiveCard(index)"
         ref="cardRefs"
       >
-        <div class="video-preview" :style="{ backgroundImage: `url(${trader.picUrl})` }">
+        <div class="video-preview">
+          <img :src="trader.picUrl" class="trader-image" alt="trader" />
           <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
         </div>
         <div class="trader-info">
           <div class="name-country">
-            <span class="name">{{ trader.name }}</span>
-            <img
+            <span
               v-if="trader.countryCode"
-              :src="`https://flagcdn.com/w20/${trader.countryCode.toLowerCase()}.png`"
-              class="country-flag"
-              :alt="trader.countryCode"
-            />
+              :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
+            ></span>
+            <span class="name">{{ trader.name }}</span>
           </div>
-          <span class="payout"
-            >Payout ${{ getPayoutByName(trader.name)?.toLocaleString() || '0' }}</span
-          >
+          <span class="payout">Payout: ${{ trader.payout?.toLocaleString() || '0' }}</span>
         </div>
       </div>
+    </div>
+    <div class="button-container">
+      <StartChallengeButton />
     </div>
   </div>
 </template>
@@ -35,6 +35,7 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
+import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
 
 defineOptions({
   name: 'TraderTestimonials'
@@ -42,16 +43,21 @@ defineOptions({
 
 const homeDataStore = useHomeDataStore()
 const videoData = computed(() => homeDataStore.homeData?.videoData || [])
-const payoutData = computed(() => homeDataStore.homeData?.payoutData || [])
-
-// 根据名字获取payout信息
-const getPayoutByName = name => {
-  return payoutData.value.find(item => item.name.trim() === name.trim())?.payout
-}
 
 const currentIndex = ref(1) // 默认中间卡片为活跃状态
 const sliderRef = ref(null)
 const cardRefs = ref([])
+
+// 防抖函数
+const debounce = (fn, delay) => {
+  let timer = null
+  return function (...args) {
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => {
+      fn.apply(this, args)
+    }, delay)
+  }
+}
 
 // 设置活跃卡片并滚动到中间
 const setActiveCard = index => {
@@ -81,26 +87,45 @@ const scrollToCard = index => {
 const handleScroll = () => {
   if (!sliderRef.value || !cardRefs.value.length) return
 
-  const scrollLeft = sliderRef.value.scrollLeft
-  const cardWidth = 170 // 卡片宽度（包含gap）
+  const sliderRect = sliderRef.value.getBoundingClientRect()
+  const centerX = sliderRect.left + sliderRect.width / 2
 
-  // 计算当前显示的卡片索引
-  const index = Math.round(scrollLeft / cardWidth)
-  if (index >= 0 && index < cardRefs.value.length) {
-    currentIndex.value = index
+  // 找到最接近中心的卡片
+  let closestCard = null
+  let minDistance = Infinity
+
+  cardRefs.value.forEach((card, index) => {
+    const cardRect = card.getBoundingClientRect()
+    const cardCenter = cardRect.left + cardRect.width / 2
+    const distance = Math.abs(cardCenter - centerX)
+
+    if (distance < minDistance) {
+      minDistance = distance
+      closestCard = index
+    }
+  })
+
+  if (closestCard !== null) {
+    currentIndex.value = closestCard
   }
 }
 
 // 初始化滚动到中间位置
 onMounted(() => {
-  // 设置一个延时，确保数据加载完成
-  setTimeout(() => {
-    if (videoData.value.length) {
-      currentIndex.value = 1
-      scrollToCard(1)
-      sliderRef.value?.addEventListener('scroll', handleScroll)
-    }
-  }, 100)
+  // 等待数据加载完成
+  watch(
+    () => videoData.value.length,
+    newLength => {
+      if (newLength > 0) {
+        currentIndex.value = 1
+        nextTick(() => {
+          scrollToCard(currentIndex.value)
+          sliderRef.value?.addEventListener('scroll', handleScroll)
+        })
+      }
+    },
+    { immediate: true }
+  )
 })
 
 onBeforeUnmount(() => {
@@ -110,12 +135,38 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .trader-testimonials {
-  padding: 24px 16px;
+  position: relative;
+  margin-top: -15px;
+  padding: 52px 16px 0;
+  overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: -44px;
+    z-index: -1;
+    width: 419px;
+    height: 289px;
+    content: '';
+    background-image: url('@/assets/images/home/home-background-traders@2x.png');
+    background-size: 100% 100%;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
 
   .section-title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
     color: #fff;
-    font-family: $font-family-semibold;
-    font-size: 20px;
+    font-family: $font-family-sf;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
     margin-bottom: 16px;
   }
 
@@ -123,6 +174,7 @@ onBeforeUnmount(() => {
     position: relative;
     display: flex;
     align-items: center;
+    height: 190px;
     margin: 0 -16px;
     padding: 0 16px;
     overflow-x: auto;
@@ -140,12 +192,12 @@ onBeforeUnmount(() => {
       flex: 0 0 140px;
       width: 140px;
       height: 170px;
-      border-radius: 12px;
+      border-radius: 8px;
       overflow: hidden;
-      background: rgb(255 255 255 / 10%);
       scroll-snap-align: center;
       transition: all 0.3s ease;
       transform-origin: center;
+      background: #d8d8d8;
 
       &.active {
         height: 190px;
@@ -157,23 +209,24 @@ onBeforeUnmount(() => {
         justify-content: center;
         align-items: center;
         height: 100%;
-        background-color: rgb(0 0 0 / 20%);
         background-size: cover;
         background-position: center;
         transition: height 0.3s ease;
 
-        &::before {
+        .trader-image {
           position: absolute;
-          inset: 0;
-          background: rgb(0 0 0 / 30%);
-          content: '';
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
         }
 
         .play-icon {
           position: relative;
           z-index: 1;
-          width: 48px;
-          height: 48px;
+          width: 38px;
+          height: 38px;
         }
       }
 
@@ -182,31 +235,56 @@ onBeforeUnmount(() => {
         right: 0;
         bottom: 0;
         left: 0;
-        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        padding: 8px;
 
         .name-country {
           display: flex;
           align-items: center;
-          gap: 6px;
-          margin-bottom: 4px;
+          gap: 4px;
+          color: #fff;
+
+          .flag-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            background-origin: content-box;
+            padding: 1px;
+            background-color: #fff;
+            box-sizing: border-box;
+          }
         }
 
         .name {
-          color: #fff;
-          font-size: 16px;
-        }
-
-        .country-flag {
-          width: 20px;
-          height: auto;
+          font-family: $font-family-sf;
+          font-size: 13px;
+          font-weight: 600;
         }
 
         .payout {
-          color: $primary-color;
-          font-size: 14px;
+          color: #fff;
+          font-family: $font-family-sf;
+          font-size: 10px;
         }
       }
     }
+  }
+
+  .button-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 0 16px;
   }
 }
 </style>

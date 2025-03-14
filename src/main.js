@@ -14,9 +14,6 @@ import 'normalize.css'
 
 import './styles/index.scss'
 
-// 添加 vue-draggable-plus 导入
-import { vDraggable } from 'vue-draggable-plus'
-
 // 设置路由守卫（在使用路由之前）
 
 const app = createApp(App)
@@ -38,9 +35,6 @@ setupDirectives(app)
 
 // 注册 PWA
 setupPWA()
-
-// 注册全局指令
-app.directive('draggable', vDraggable)
 
 // 挂载应用
 app.mount('#app')

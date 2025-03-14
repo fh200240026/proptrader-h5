@@ -687,16 +687,17 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .account-size-container {
   position: relative;
-  margin-top: 40px;
-  padding: 10px;
+  padding: 10px 10px 0;
   color: #fff;
+  margin-top: 40px;
   border-radius: 12px;
   overflow: hidden;
 }
 
 .account-size-title {
-  font-size: 20px;
-  font-weight: bold;
+  font-family: $font-family-sf;
+  font-size: 22px;
+  font-weight: 800;
   margin-bottom: 32px;
   text-align: center;
 }
