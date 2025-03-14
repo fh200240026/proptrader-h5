@@ -1,7 +1,8 @@
 /**
  * 选项组事件委托指令
- * 使用方式：v-option-group="{ value: modelValue, onChange: handleChange }"
+ * 使用方式：v-option-group="{ value: modelValue, onChange: handleChange, showSelectedIcon: true }"
  * 子元素需要有 data-option 属性来标识选项值
+ * 当 showSelectedIcon 为 true 时，会在选中的选项右上角显示打钩图标
  */
 
 // 常量配置
@@ -126,15 +127,66 @@ function removeHandlers(el) {
   delete el._optionGroupHandlers
 }
 
+/**
+ * 更新选中图标
+ */
+function updateSelectedIcons(el, binding) {
+  // 如果没有showSelectedIcon选项或为false，则不处理
+  if (!binding.value?.showSelectedIcon) return
+
+  const currentValue = binding.value.value
+
+  // 清除旧的选中图标
+  el.querySelectorAll('.v-option-selected-icon').forEach(icon => {
+    icon.parentElement.removeChild(icon)
+  })
+
+  // 为当前选中项添加图标
+  if (currentValue) {
+    const options = el.querySelectorAll('[data-option]')
+    options.forEach(option => {
+      const isSelected = option.dataset.option === currentValue
+      option.dataset.selected = isSelected ? 'true' : 'false'
+
+      if (isSelected) {
+        // 创建并添加选中图标
+        const iconWrapper = document.createElement('div')
+        iconWrapper.className = 'v-option-selected-icon'
+
+        const iconElement = document.createElement('div')
+        iconElement.className = 'selected-icon-inner'
+
+        iconWrapper.appendChild(iconElement)
+        option.appendChild(iconWrapper)
+
+        // 确保选项使用相对定位
+        if (getComputedStyle(option).position === 'static') {
+          option.style.position = 'relative'
+        }
+      }
+    })
+  }
+}
+
 export const vOptionGroup = {
   mounted(el, binding) {
     el.dataset.vOptionGroup = ''
     initializeHandlers(el, binding)
+    updateSelectedIcons(el, binding)
   },
 
   updated(el, binding) {
-    if (binding.value?.value !== binding.oldValue?.value) {
+    // 如果onChange回调发生变化，重新初始化事件处理器
+    if (binding.value?.onChange !== binding.oldValue?.onChange) {
       initializeHandlers(el, binding)
+    }
+
+    // 当选中值变化或showSelectedIcon选项变化时，更新选中图标
+    if (
+      binding.value?.value !== binding.oldValue?.value ||
+      binding.value?.showSelectedIcon !== binding.oldValue?.showSelectedIcon
+    ) {
+      updateSelectedIcons(el, binding)
     }
   },
 

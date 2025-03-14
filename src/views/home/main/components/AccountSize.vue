@@ -8,53 +8,47 @@
     <div v-if="hasBuyOneGetOne" class="buy-one-get-one-tag">Buy 1 Get 1 Free</div>
 
     <!-- 账户类型选择 -->
-    <div class="phase-selector">
+    <div
+      class="phase-selector"
+      v-option-group="{
+        value: selectedPhase,
+        onChange: val => (selectedPhase = val),
+        showSelectedIcon: true
+      }"
+    >
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'one-phase' }"
-        @click="selectedPhase = 'one-phase'"
+        data-option="one-phase"
       >
         <div class="popular-tag">
           <img src="@/assets/images/home/home-popular@2x.png" alt="popular" class="popular-icon" />
         </div>
         {{ t('HOME.ACCOUNTSIZE.ONE_PHASE') }}
-        <div class="selected-icon" v-if="selectedPhase === 'one-phase'">
-          <img src="@/assets/images/home/home-option-seleted@2x.png" alt="selected" />
-        </div>
       </div>
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'two-phase' }"
-        @click="selectedPhase = 'two-phase'"
+        data-option="two-phase"
       >
         {{ t('HOME.ACCOUNTSIZE.TWO_PHASE') }}
-        <div class="selected-icon" v-if="selectedPhase === 'two-phase'">
-          <img src="@/assets/images/home/home-option-seleted@2x.png" alt="selected" />
-        </div>
       </div>
     </div>
 
     <!-- 账户子类型选择 -->
-    <div class="vbs-selector">
-      <div
-        class="vbs-option"
-        :class="{ active: selectedVbsType === 'basic' }"
-        @click="selectedVbsType = 'basic'"
-      >
+    <div
+      class="vbs-selector"
+      v-option-group="{
+        value: selectedVbsType,
+        onChange: val => (selectedVbsType = val),
+        showSelectedIcon: true
+      }"
+    >
+      <div class="vbs-option" :class="{ active: selectedVbsType === 'basic' }" data-option="basic">
         {{ t('HOME.ACCOUNTSIZE.VBS_BASIC') }}
-        <div class="selected-icon" v-if="selectedVbsType === 'basic'">
-          <img src="@/assets/images/home/home-option-seleted@2x.png" alt="selected" />
-        </div>
       </div>
-      <div
-        class="vbs-option"
-        :class="{ active: selectedVbsType === 'pro' }"
-        @click="selectedVbsType = 'pro'"
-      >
+      <div class="vbs-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
         {{ t('HOME.ACCOUNTSIZE.VBS_PRO') }}
-        <div class="selected-icon" v-if="selectedVbsType === 'pro'">
-          <img src="@/assets/images/home/home-option-seleted@2x.png" alt="selected" />
-        </div>
       </div>
     </div>
 
@@ -64,13 +58,20 @@
     </div>
 
     <!-- 账户金额选择 -->
-    <div class="balance-selector">
+    <div
+      class="balance-selector"
+      v-option-group="{
+        value: selectedBalance,
+        onChange: val => (selectedBalance = val),
+        showSelectedIcon: true
+      }"
+    >
       <div
         v-for="balance in balanceOptions"
         :key="balance"
         class="balance-option"
         :class="{ active: selectedBalance === balance }"
-        @click="selectedBalance = balance"
+        :data-option="balance"
       >
         ${{ balance }}
         <div v-if="isBuyOneGetOne(balance)" class="buy-one-indicator"></div>
@@ -312,51 +313,66 @@ const tableRows = [
   { key: 'TOTAL_PERIOD' }
 ]
 
-// 翻转表格
+// 处理翻转动画
 const flipTable = newValue => {
-  // 如果已经在翻转中，不要重复触发
-  if (isFlipping.value) return
+  if (!tableRef.value) return
 
+  // 获取卡片元素
+  const flipCardInner = tableRef.value?.querySelector('.flip-card-inner')
   const frontCard = tableRef.value?.querySelector('.flip-card-front')
   const backCard = tableRef.value?.querySelector('.flip-card-back')
 
-  if (!frontCard || !backCard) return
+  if (!flipCardInner || !frontCard || !backCard) return
 
+  // 如果正在翻转中，立即取消当前动画并重置状态
+  if (isFlipping.value) {
+    // 立即清除当前的所有动画
+    gsap.killTweensOf(flipCardInner)
+
+    // 根据目标状态立即设置正确的显示状态
+    if (newValue === 'one-phase') {
+      flipCardInner.style.transform = 'rotateY(0deg)'
+      frontCard.style.display = ''
+      backCard.style.display = 'none'
+    } else {
+      flipCardInner.style.transform = 'rotateY(180deg)'
+      frontCard.style.display = 'none'
+      backCard.style.display = ''
+    }
+
+    // 重置翻转状态，准备新的动画
+    isFlipping.value = false
+  }
+
+  // 设置翻转中状态
   isFlipping.value = true
-  console.log(`开始翻转: ${newValue}, 当前翻转状态: ${isFlipping.value}`)
 
   // 确保两个卡片都可见
   frontCard.style.display = ''
   backCard.style.display = ''
 
   if (newValue === 'one-phase') {
-    // 从双阶段到单阶段（简化为直接修改整个inner元素）
-    const flipCardInner = tableRef.value?.querySelector('.flip-card-inner')
+    // 从双阶段到单阶段
     gsap.to(flipCardInner, {
       rotateY: 0,
-      duration: 0.6,
-      ease: 'power1.inOut',
+      duration: 0.4, // 缩短动画时间以便快速响应
+      ease: 'power2.inOut',
       onComplete: () => {
         backCard.style.display = 'none'
-        setTimeout(() => {
-          isFlipping.value = false
-          console.log('翻转到阶段一完成')
-        }, 100)
+        isFlipping.value = false
+        console.log('翻转到阶段一完成')
       }
     })
   } else {
-    // 从单阶段到双阶段（简化为直接修改整个inner元素）
-    const flipCardInner = tableRef.value?.querySelector('.flip-card-inner')
+    // 从单阶段到双阶段
     gsap.to(flipCardInner, {
       rotateY: 180,
-      duration: 0.6,
-      ease: 'power1.inOut',
+      duration: 0.4, // 缩短动画时间以便快速响应
+      ease: 'power2.inOut',
       onComplete: () => {
         frontCard.style.display = 'none'
-        setTimeout(() => {
-          isFlipping.value = false
-          console.log('翻转到阶段二完成')
-        }, 100)
+        isFlipping.value = false
+        console.log('翻转到阶段二完成')
       }
     })
   }
@@ -626,13 +642,17 @@ const isBuyOneGetOne = balance => {
 // 监听阶段变化
 watch(selectedPhase, async newValue => {
   if (newValue) {
-    // 先触发翻转动画
+    // 先触发翻转动画，立即响应视觉变化
     flipTable(newValue)
 
-    // 等待动画开始后再获取数据，确保不影响动画流畅度
-    setTimeout(async () => {
-      await fetchAccountPriceData()
-    }, 300)
+    // 使用 requestAnimationFrame 确保动画开始后再获取数据
+    // 这比 setTimeout 更可靠，因为它会与浏览器的渲染周期同步
+    requestAnimationFrame(() => {
+      // 下一帧再请求数据，不影响当前帧的动画
+      fetchAccountPriceData().catch(err => {
+        console.error('获取账户价格数据失败:', err)
+      })
+    })
   }
 })
 
@@ -793,21 +813,6 @@ onMounted(async () => {
         object-fit: contain;
       }
     }
-
-    .selected-icon {
-      position: absolute;
-      top: 0;
-      right: 0;
-      z-index: 2;
-      width: 18px;
-      height: 16px;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    }
   }
 }
 
@@ -843,19 +848,6 @@ onMounted(async () => {
 
     &.active {
       background: #005561;
-    }
-
-    .selected-icon {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 18px;
-      height: 16px;
-
-      img {
-        width: 100%;
-        height: 100%;
-      }
     }
   }
 }
