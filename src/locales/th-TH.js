@@ -1308,6 +1308,7 @@ export const TEXTS = {
     ACADEMY: 'สถาบัน',
     LEADERBOARD: 'กระดานผู้นำ',
     FAQ: 'คำถามที่พบบ่อย',
+    CHAT: 'แชท',
     LOGOUT: 'ออกจากระบบ',
     PROMOTIONS: 'โปรโมชั่น',
     BILLING: 'การเรียกเก็บเงิน'

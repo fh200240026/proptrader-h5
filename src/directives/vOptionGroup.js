@@ -142,10 +142,10 @@ function updateSelectedIcons(el, binding) {
   })
 
   // 为当前选中项添加图标
-  if (currentValue) {
+  if (currentValue !== undefined && currentValue !== null) {
     const options = el.querySelectorAll('[data-option]')
     options.forEach(option => {
-      const isSelected = option.dataset.option === currentValue
+      const isSelected = option.dataset.option === String(currentValue)
       option.dataset.selected = isSelected ? 'true' : 'false'
 
       if (isSelected) {
@@ -170,7 +170,11 @@ function updateSelectedIcons(el, binding) {
 
 export const vOptionGroup = {
   mounted(el, binding) {
-    el.dataset.vOptionGroup = ''
+    if (el.classList.contains('challenge-types')) {
+      el.dataset.vOptionGroup2 = ''
+    } else {
+      el.dataset.vOptionGroup = ''
+    }
     initializeHandlers(el, binding)
     updateSelectedIcons(el, binding)
   },

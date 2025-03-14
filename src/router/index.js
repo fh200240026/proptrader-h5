@@ -190,7 +190,8 @@ export const nestedRoutes = [
             name: ROUTES.HOME_MAIN,
             component: HomeMain,
             meta: {
-              keepAlive: true
+              keepAlive: true,
+              themeColor: '#0b2334'
             }
           },
           {
@@ -236,7 +237,7 @@ export const nestedRoutes = [
             name: ROUTES.ADD_CHALLENGE,
             component: AddChallenge,
             meta: {
-              themeColor: '#021a1e'
+              themeColor: '#0b2334'
             }
           },
           {

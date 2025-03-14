@@ -229,7 +229,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: 'चुने गए कूपन ({count})',
-      AVAILABLE_COUPONS: '{count} उपलब्ध',
+      AVAILABLE_COUPONS: '{count} उपलब्ध कूपन',
       CHOOSE: 'चुनें'
     },
     ACCOUNT_BALANCE: 'खाता शेष',
@@ -1315,6 +1315,7 @@ export const TEXTS = {
     ACADEMY: 'अकादमी',
     LEADERBOARD: 'लीडरबोर्ड',
     FAQ: 'अक्सर पूछे जाने वाले प्रश्न',
+    CHAT: 'चैट',
     LOGOUT: 'लॉगआउट',
     PROMOTIONS: 'प्रमोशन',
     BILLING: 'बिलिंग'

@@ -12,6 +12,9 @@
         <div class="bottom-space"></div>
       </div>
     </div>
+    <div class="start-challenge-container" v-show="showBtn">
+      <start-challenge-button />
+    </div>
     <ad-dialog />
   </div>
   <tab-bar />
@@ -22,6 +25,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
 import TabBar from '@/components/common/TabBar.vue'
+import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
 import AccountSize from './components/AccountSize.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'
@@ -30,8 +34,9 @@ import TraderTestimonials from './components/TraderTestimonials.vue'
 import GlobalEarnings from './components/GlobalEarnings.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
 
-import { onActivated, onBeforeUnmount, ref } from 'vue'
+import { onActivated, onBeforeUnmount, ref, onMounted } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
+import { useHomeDataStore } from '@/stores/home-data'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
@@ -42,8 +47,8 @@ defineOptions({
 })
 
 const { keepScrollWrapper } = useKeepScroll()
-const showBtn = ref(true)
 const homeNewStore = useHomeNewStore()
+const homeDataStore = useHomeDataStore()
 const homeLoading = ref(false)
 const homeMainRef = ref(null)
 
@@ -51,20 +56,11 @@ const homeMainRef = ref(null)
 const fetchHomeData = async () => {
   try {
     homeLoading.value = true
-    await homeNewStore.fetchHomeData()
+    await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
   } catch (error) {
     console.error('获取首页数据失败:', error)
   } finally {
     homeLoading.value = false
-  }
-}
-
-const scrollFunc = e => {
-  // 判断距离底部60px时隐藏按钮
-  if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
-    showBtn.value = false
-  } else {
-    showBtn.value = true
   }
 }
 
@@ -79,13 +75,6 @@ onActivated(() => {
       type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
     })
   )
-})
-
-onBeforeUnmount(() => {
-  // 取消监听滚动条
-  if (keepScrollWrapper.value) {
-    keepScrollWrapper.value.removeEventListener('scroll', scrollFunc)
-  }
 })
 </script>
 
@@ -126,6 +115,20 @@ onBeforeUnmount(() => {
 
   .bottom-space {
     height: 50px;
+  }
+
+  .start-challenge-container {
+    position: fixed;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    left: 0;
+    z-index: 99;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 20px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
   }
 }
 </style>

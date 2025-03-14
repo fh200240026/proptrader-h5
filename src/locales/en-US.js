@@ -231,7 +231,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: 'Selected Coupons ({count})',
-      AVAILABLE_COUPONS: '{count} available',
+      AVAILABLE_COUPONS: '{count} coupons available',
       CHOOSE: 'Choose'
     },
     ACCOUNT_BALANCE: 'Account Balance',
@@ -1320,6 +1320,7 @@ export const TEXTS = {
     ACADEMY: 'Academy',
     LEADERBOARD: 'Leaderboard',
     FAQ: 'FAQS',
+    CHAT: 'Chat',
     LOGOUT: 'Logout',
     PROMOTIONS: 'Promotions',
     BILLING: 'Billing'

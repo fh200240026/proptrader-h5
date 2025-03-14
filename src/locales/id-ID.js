@@ -230,7 +230,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: 'Kupon Terpilih ({count})',
-      AVAILABLE_COUPONS: '{count} tersedia',
+      AVAILABLE_COUPONS: '{count} kupon tersedia',
       CHOOSE: 'Pilih'
     },
     ACCOUNT_BALANCE: 'Saldo Akun',
@@ -1320,6 +1320,7 @@ export const TEXTS = {
     ACADEMY: 'Akademi',
     LEADERBOARD: 'Papan Peringkat',
     FAQ: 'FAQ',
+    CHAT: 'Obrolan',
     LOGOUT: 'Keluar',
     PROMOTIONS: 'Promosi',
     BILLING: 'Tagihan'

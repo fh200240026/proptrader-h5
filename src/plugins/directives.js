@@ -8,7 +8,8 @@ import {
   vNoData,
   vPseudoClass,
   vOptionalScroll,
-  vOptionSelected
+  vOptionSelected,
+  vDrag
 } from '@/directives'
 
 export function setupDirectives(app) {
@@ -22,4 +23,5 @@ export function setupDirectives(app) {
   app.directive('pseudo-class', vPseudoClass)
   app.directive('optional-scroll', vOptionalScroll)
   app.directive('option-selected', vOptionSelected)
+  app.directive('drag', vDrag)
 }

@@ -93,6 +93,7 @@ import iconPersonal from '@assets/images/icon_person.png'
 import iconAcademy from '@assets/images/icon_academy.png'
 import iconLeaderboard from '@assets/images/icon_leaderboard.png'
 import iconFaq from '@assets/images/icon_faq.png'
+import iconChat from '@/assets/images/chat@2x.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
 import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
@@ -150,6 +151,7 @@ const MenuType = {
   ACADEMY: 'academy',
   LEADERBOARD: 'leaderboard',
   FAQ: 'faq',
+  CHAT: 'chat',
   LOGOUT: 'logout'
 }
 
@@ -160,7 +162,8 @@ const RouteToMenuType = {
   [ROUTES.MY_BILLING]: MenuType.BILLING,
   [ROUTES.ME_MAIN]: MenuType.PERSONAL,
   [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
-  [ROUTES.FAQ_MAIN]: MenuType.FAQ
+  [ROUTES.FAQ_MAIN]: MenuType.FAQ,
+  [ROUTES.CHAT]: MenuType.CHAT
 }
 
 const router = useRouter()
@@ -222,12 +225,12 @@ const changeLanguage = code => {
 const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
 
 const menuList = computed(() => [
-  {
-    icon: iconHome,
-    text: t('MENU.HOME'),
-    href: ROUTES.HOME,
-    type: MenuType.HOME
-  },
+  // {
+  //   icon: iconHome,
+  //   text: t('MENU.HOME'),
+  //   href: ROUTES.HOME,
+  //   type: MenuType.HOME
+  // },
   {
     icon: currentLanguageFlag.value,
     text: t('MENU.LANGUAGE'),
@@ -254,23 +257,29 @@ const menuList = computed(() => [
     type: MenuType.PERSONAL,
     bigIcon: true
   },
-  {
-    icon: iconAcademy,
-    text: t('MENU.ACADEMY'),
-    key: 'academy',
-    type: MenuType.ACADEMY
-  },
+  // {
+  //   icon: iconAcademy,
+  //   text: t('MENU.ACADEMY'),
+  //   key: 'academy',
+  //   type: MenuType.ACADEMY
+  // },
   {
     icon: iconLeaderboard,
     text: t('MENU.LEADERBOARD'),
     href: ROUTES.LEADERBOARD,
     type: MenuType.LEADERBOARD
   },
+  // {
+  //   icon: iconFaq,
+  //   text: t('MENU.FAQ'),
+  //   href: ROUTES.FAQ_MAIN,
+  //   type: MenuType.FAQ
+  // },
   {
-    icon: iconFaq,
-    text: t('MENU.FAQ'),
-    href: ROUTES.FAQ_MAIN,
-    type: MenuType.FAQ
+    icon: iconChat,
+    text: t('MENU.CHAT'),
+    href: ROUTES.CHAT,
+    type: MenuType.CHAT
   },
   // {
   //   icon: iconPromotions,
@@ -357,7 +366,7 @@ onUnmounted(() => {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 999;
+  z-index: 2200;
   width: 100%;
   height: 100%;
   background: rgb(0 0 0 / 70%);

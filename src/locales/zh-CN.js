@@ -209,7 +209,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: '已选择优惠券 ({count})',
-      AVAILABLE_COUPONS: '{count} 张可用',
+      AVAILABLE_COUPONS: '{count} 张可用优惠券',
       CHOOSE: '选择'
     },
     ACCOUNT_BALANCE: '账户余额',
@@ -1277,6 +1277,7 @@ export const TEXTS = {
     ACADEMY: '学院',
     LEADERBOARD: '排行榜',
     FAQ: '常见问题',
+    CHAT: '聊天',
     LOGOUT: '退出登录',
     PROMOTIONS: '促销',
     BILLING: '账单'

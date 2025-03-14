@@ -92,8 +92,8 @@ export default defineComponent({
       },
       {
         type: 'average-return',
-        highlight: '$100+ Million',
-        description: 'Average Return'
+        highlight: '100,000+',
+        description: 'Vebson Prop Trader Users'
       },
       {
         type: 'countries-worldwide',

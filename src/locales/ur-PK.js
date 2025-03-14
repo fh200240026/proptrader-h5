@@ -1294,6 +1294,7 @@ export const TEXTS = {
     ACADEMY: 'اکیڈمی',
     LEADERBOARD: 'لیڈر بورڈ',
     FAQ: 'اکثر پوچھے گئے سوالات',
+    CHAT: 'چیٹ',
     LOGOUT: 'لاگ آؤٹ',
     PROMOTIONS: 'پروموشنز',
     BILLING: 'بلنگ'

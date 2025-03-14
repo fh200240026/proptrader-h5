@@ -35,7 +35,7 @@ div[data-v-option-group] {
       .selected-icon-inner {
         width: 100%;
         height: 100%;
-        background-image: url("@/assets/images/home/home-option-seleted@2x.png");
+        background-image: url("@/assets/images/common/common-option-seleted@2x.png");
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center;
@@ -69,6 +69,25 @@ div[data-v-option-group-2] {
       &:hover {
         transform: scale(0.98);
         opacity: var(--hover-opacity);
+      }
+    }
+
+    // 添加选中图标样式
+    .v-option-selected-icon {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      z-index: 2;
+      width: 18px;
+      height: 16px;
+      pointer-events: none;
+
+      .selected-icon-inner {
+        width: 100%;
+        height: 100%;
+        background-image: url("@/assets/images/common/common-option-seleted@2x.png");
+        background-size: contain;
+        background-repeat: no-repeat;
       }
     }
   }
@@ -365,7 +384,7 @@ div[data-v-loading] {
     .selected-icon-inner {
       width: 100%;
       height: 100%;
-      background-image: url("@/assets/images/home/home-option-seleted@2x.png");
+      background-image: url("@/assets/images/common/common-option-seleted@2x.png");
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
@@ -375,5 +394,20 @@ div[data-v-loading] {
   // 选中状态时的样式
   &[data-selected="true"] {
     // 可以添加选中时的额外样式，如背景色变化等
+  }
+}
+
+// vDrag 指令样式
+[v-drag] {
+  position: relative;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transition: transform 0.3s ease; // 平滑过渡
+  transform-origin: center;
+
+  &[data-drag-enabled="true"] {
+    cursor: move;
+    z-index: 2001; // 确保拖动时在最上层
   }
 }

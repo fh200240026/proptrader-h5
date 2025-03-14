@@ -1317,6 +1317,7 @@ export const TEXTS = {
     ACADEMY: 'Akademi',
     LEADERBOARD: 'Papan Pendahulu',
     FAQ: 'FAQ',
+    CHAT: 'Obrolan',
     LOGOUT: 'Log Keluar',
     PROMOTIONS: 'Promosi',
     BILLING: 'Pengurusan Penghutang'

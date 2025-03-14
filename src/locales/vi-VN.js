@@ -1305,6 +1305,7 @@ export const TEXTS = {
     ACADEMY: 'Học viện',
     LEADERBOARD: 'Bảng xếp hạng',
     FAQ: 'Câu hỏi thường gặp',
+    CHAT: 'Trò chuyện',
     LOGOUT: 'Đăng xuất',
     PROMOTIONS: 'Khuyến mãi',
     BILLING: 'Hóa đơn'

@@ -150,7 +150,7 @@ const transformApiData = (data = [], params = {}) => {
             {
               step: '03',
               title: 'Become An Prop Trader',
-              value: '-'
+              value: '/'
             }
           ]
         },
@@ -250,7 +250,7 @@ const transformHomeApiData = (data = [], params = {}) => {
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
-                value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
+                value: '/'
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
@@ -262,7 +262,7 @@ const transformHomeApiData = (data = [], params = {}) => {
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
-                value: '-'
+                value: '/'
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
@@ -348,7 +348,7 @@ const transformHomeApiData = (data = [], params = {}) => {
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
-                value: t('ACCOUNT_PRICE.VALUES.NOT_APPLICABLE')
+                value: '/'
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
@@ -360,7 +360,7 @@ const transformHomeApiData = (data = [], params = {}) => {
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
-                value: '-'
+                value: '/'
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),

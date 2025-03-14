@@ -18,6 +18,13 @@
         @close="handleClose"
         :class="{ 'popup-minimized': isMinimized }"
         :is-minimized="isMinimized"
+        v-drag="{
+          enabled: isMinimized,
+          snapEnabled: true,
+          scale: 0.25,
+          position: position,
+          onClick: handleClick
+        }"
       />
     </div>
   </van-dialog>
@@ -31,6 +38,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { POPUP_NAMES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
+// import { useDraggable } from 'vue-draggable-plus' // 不再需要此库，已实现自己的拖拽指令
 
 // 导入弹窗内容组件
 import AdDialogContentType0 from './AdDialogContentType_0.vue'
@@ -117,6 +125,9 @@ const popupCanClose = ref(false)
 const popupContentRef = ref(null)
 const isMinimized = ref(false)
 const windowHeight = ref(window.innerHeight)
+
+// 拖动相关状态 - 简化为单一坐标
+const position = ref({ x: 0, y: 0 })
 
 // 会话存储相关方法
 const getLastViewedIndex = () => {
@@ -208,17 +219,45 @@ const adDialogPopOut = () => {
     // 获取实际内容元素
     const contentElement = popupContentRef.value.$el
 
+    // 获取元素原始尺寸
+    const rect = contentElement.getBoundingClientRect()
+    const elementWidth = rect.width
+    const elementHeight = rect.height
+
+    // 计算缩放后的尺寸
+    const scaledWidth = elementWidth * scaleFactor
+    const scaledHeight = elementHeight * scaleFactor
+
+    // 计算初始位置 - 确保在左侧边界且垂直居中
+    // 由于transform-origin: 0% 50%，需要减去缩放后宽度的一半才能完全贴边
+    const initialX = -scaledWidth / 2
+    // 同样需要减去缩放后高度的一半来确保垂直居中
+    const initialY = -scaledHeight / 2
+
+    console.log('弹窗初始位置计算:', {
+      windowSize: { width: window.innerWidth, height: window.innerHeight },
+      elementSize: { width: elementWidth, height: elementHeight },
+      scaledSize: { width: scaledWidth, height: scaledHeight },
+      initialPosition: { x: initialX, y: initialY }
+    })
+
     // 执行缩放动画
     gsap.to(contentElement, {
       duration: 0.5,
-      x: -35, // 距离左边缘固定距离
+      x: initialX,
+      y: initialY,
       scale: scaleFactor,
       zIndex: 2001,
       ease: 'power2.out',
       force3D: true,
-      transformOrigin: '0% 50%'
+      transformOrigin: '0% 50%',
+      onComplete: () => {
+        // 设置初始拖动位置
+        position.value = { x: initialX, y: initialY }
+      }
     })
   } catch (error) {
+    console.error('最小化弹窗失败:', error)
     isMinimized.value = false
   }
 }
@@ -242,6 +281,7 @@ const adDialogPopIn = () => {
     gsap.to(contentElement, {
       duration: 0.5,
       x: 0,
+      y: 0,
       scale: 1,
       ease: 'power2.out',
       force3D: true,
@@ -250,6 +290,8 @@ const adDialogPopIn = () => {
         contentElement.style.zIndex = 'auto'
         // 设置缩放状态
         isMinimized.value = false
+        // 重置位置
+        position.value = { x: 0, y: 0 }
       }
     })
   } catch (error) {
@@ -262,16 +304,10 @@ const handleClose = () => {
   adDialogPopOut()
 }
 
-const handleClick = event => {
+const handleClick = () => {
   // 仅当处于最小化状态时，点击才会触发恢复
   if (isMinimized.value) {
-    // 防止事件冒泡，确保子组件的点击事件不会同时触发
-    event.stopPropagation()
-    event.preventDefault()
-    // isMinimized.value = false
-
     adDialogPopIn()
-    return false // 防止默认行为
   }
 }
 
@@ -317,16 +353,18 @@ onUnmounted(() => {
   will-change: transform, opacity;
   backface-visibility: hidden;
   perspective: 1000px;
-  pointer-events: auto; // 默认状态允许点击
+  pointer-events: auto;
+  touch-action: none; // 防止触摸设备上的默认行为
 }
 
 :deep(.popup-minimized) {
-  cursor: pointer;
+  cursor: move; // 改为move光标
   overflow: hidden;
   transform-origin: center center;
   transform: translateZ(0);
-  pointer-events: auto; // 保持点击能力
-  z-index: 2001; // 确保在最上层
+  pointer-events: auto;
+  z-index: 2001;
+  user-select: none; // 防止拖动时选中文本
 }
 </style>
 

@@ -73,7 +73,7 @@
         :class="{ active: selectedBalance === balance }"
         :data-option="balance"
       >
-        ${{ balance }}
+        {{ balance }}
         <div v-if="isBuyOneGetOne(balance)" class="buy-one-indicator"></div>
       </div>
     </div>
@@ -88,18 +88,20 @@
             <div class="steps-header">
               <div class="label-column"></div>
               <div class="step-header step1">
-                <div class="step-icon">
-                  <div class="circle-number">1</div>
+                <div class="title-container">
+                  <div class="step-icon"></div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 1</div>
                 </div>
-                <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 1</div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE') }}</div>
+                <div class="arrow"></div>
               </div>
               <div class="step-header step2">
-                <div class="step-icon">
-                  <div class="circle-number">2</div>
+                <div class="title-container">
+                  <div class="step-icon"></div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
                 </div>
-                <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.EVALUATION_PHASE') }}</div>
+                <div class="arrow"></div>
               </div>
             </div>
 
@@ -110,17 +112,17 @@
                 <div class="step-values">
                   <div class="step1-value">
                     <template v-if="row.key === 'FEES'">
-                      ${{ fees.step1 }}
-                      <span class="original-price" v-if="originalPrice">${{ originalPrice }}</span>
+                      <span class="price-text">{{ fees.step1 }}</span>
+                      <span class="original-price" v-if="originalPrice">{{ originalPrice }}</span>
                     </template>
                     <template v-else-if="row.key === 'PROFIT_TARGET'">
-                      ${{ profitTarget.step1 }}
+                      {{ profitTarget.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_DAILY_LOSS'">
-                      ${{ maxDailyLoss.step1 }}
+                      {{ maxDailyLoss.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_TOTAL_LOSS'">
-                      ${{ maxTotalLoss.step1 }}
+                      {{ maxTotalLoss.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MIN_TRADING_DAYS'">
                       {{ minTradingDays.step1 }}
@@ -134,13 +136,13 @@
                       {{ fees.step2 }}
                     </template>
                     <template v-else-if="row.key === 'PROFIT_TARGET'">
-                      ${{ profitTarget.step2 }}
+                      {{ profitTarget.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_DAILY_LOSS'">
-                      ${{ maxDailyLoss.step2 }}
+                      {{ maxDailyLoss.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_TOTAL_LOSS'">
-                      ${{ maxTotalLoss.step2 }}
+                      {{ maxTotalLoss.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MIN_TRADING_DAYS'">
                       {{ minTradingDays.step2 }}
@@ -160,24 +162,26 @@
             <div class="steps-header">
               <div class="label-column"></div>
               <div class="step-header step1">
-                <div class="step-icon">
-                  <div class="circle-number">1</div>
+                <div class="title-container">
+                  <div class="step-icon"></div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 1</div>
                 </div>
-                <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 1</div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE') }}</div>
+                <div class="arrow"></div>
               </div>
               <div class="step-header step2">
-                <div class="step-icon">
-                  <div class="circle-number">2</div>
+                <div class="title-container">
+                  <div class="step-icon"></div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
                 </div>
-                <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.EVALUATION_PHASE') }}</div>
+                <div class="arrow"></div>
               </div>
               <div class="step-header step3">
-                <div class="step-icon">
-                  <div class="circle-number">3</div>
+                <div class="title-container">
+                  <div class="step-icon"></div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 3</div>
                 </div>
-                <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 3</div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</div>
               </div>
             </div>
@@ -189,17 +193,17 @@
                 <div class="step-values">
                   <div class="step1-value">
                     <template v-if="row.key === 'FEES'">
-                      ${{ fees.step1 }}
-                      <span class="original-price" v-if="originalPrice">${{ originalPrice }}</span>
+                      <span class="price-text">{{ fees.step1 }}</span>
+                      <span class="original-price" v-if="originalPrice">{{ originalPrice }}</span>
                     </template>
                     <template v-else-if="row.key === 'PROFIT_TARGET'">
-                      ${{ profitTarget.step1 }}
+                      {{ profitTarget.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_DAILY_LOSS'">
-                      ${{ maxDailyLoss.step1 }}
+                      {{ maxDailyLoss.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_TOTAL_LOSS'">
-                      ${{ maxTotalLoss.step1 }}
+                      {{ maxTotalLoss.step1 }}
                     </template>
                     <template v-else-if="row.key === 'MIN_TRADING_DAYS'">
                       {{ minTradingDays.step1 }}
@@ -213,13 +217,13 @@
                       {{ fees.step2 }}
                     </template>
                     <template v-else-if="row.key === 'PROFIT_TARGET'">
-                      ${{ profitTarget.step2 }}
+                      {{ profitTarget.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_DAILY_LOSS'">
-                      ${{ maxDailyLoss.step2 }}
+                      {{ maxDailyLoss.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MAX_TOTAL_LOSS'">
-                      ${{ maxTotalLoss.step2 }}
+                      {{ maxTotalLoss.step2 }}
                     </template>
                     <template v-else-if="row.key === 'MIN_TRADING_DAYS'">
                       {{ minTradingDays.step2 }}
@@ -236,10 +240,10 @@
                       {{ profitTarget.step3 || '/' }}
                     </template>
                     <template v-else-if="row.key === 'MAX_DAILY_LOSS'">
-                      ${{ maxDailyLoss.step3 || '-100' }}
+                      {{ maxDailyLoss.step3 || '-100' }}
                     </template>
                     <template v-else-if="row.key === 'MAX_TOTAL_LOSS'">
-                      ${{ maxTotalLoss.step3 || '-200' }}
+                      {{ maxTotalLoss.step3 || '-200' }}
                     </template>
                     <template v-else-if="row.key === 'MIN_TRADING_DAYS'">
                       {{ minTradingDays.step3 || '/' }}
@@ -263,7 +267,7 @@
           <div class="button-text-group">
             <span class="button-text-main">{{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}</span>
             <span class="button-text-sub"
-              >${{ currentPrice }} for {{ selectedBalance }} account</span
+              >{{ currentPrice }} for {{ selectedBalance }} account</span
             >
           </div>
           <span v-if="hasBuyOneGetOne" class="promotion-tag buy-one-tag">Buy 1 Get 1 Free</span>
@@ -360,7 +364,6 @@ const flipTable = newValue => {
       onComplete: () => {
         backCard.style.display = 'none'
         isFlipping.value = false
-        console.log('翻转到阶段一完成')
       }
     })
   } else {
@@ -372,7 +375,6 @@ const flipTable = newValue => {
       onComplete: () => {
         frontCard.style.display = 'none'
         isFlipping.value = false
-        console.log('翻转到阶段二完成')
       }
     })
   }
@@ -430,62 +432,47 @@ const currentConditionData = computed(() => {
 const fees = computed(() => {
   const data = currentConditionData.value
 
-  if (!data.length) {
-    return { step1: '19.8', step2: 'Free', step3: 'Refundable' }
-  }
-
   try {
     const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
     const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
     const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
 
     return {
-      step1: step1?.value?.replace('$', '') || '19.8',
-      step2: step2?.value || 'Free',
-      step3: step3?.value || 'Refundable'
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    console.error('计算费用出错:', e)
-    return { step1: '19.8', step2: 'Free', step3: 'Refundable' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
 // 原价
 const originalPrice = computed(() => {
   const data = currentConditionData.value
-  if (!data.length) return ''
 
   try {
     const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-    return step1?.originalPrice?.replace('$', '') || ''
+    return step1?.originalPrice || '/'
   } catch (e) {
-    return ''
+    return 'N/A'
   }
 })
 
 // 计算当前价格（用于显示在按钮上）
 const currentPrice = computed(() => {
   const data = currentConditionData.value
-  if (!data.length) {
-    return selectedBalance.value === '5K' ? '36' : '19.8'
-  }
-
   try {
     const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-    return step1?.value?.replace('$', '') || '19.8'
+    return step1?.value || '/'
   } catch (e) {
-    return '19.8'
+    return 'N/A'
   }
 })
 
 // 计算利润目标
 const profitTarget = computed(() => {
   const data = currentConditionData.value
-
-  if (!data.length) {
-    return { step1: '200', step2: '100', step3: 'N/A' }
-  }
-
   try {
     const step1 = data[0]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
@@ -496,14 +483,16 @@ const profitTarget = computed(() => {
     const step3 = data[2]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
     )
-
+    console.log('step2:@@@@@@@@ ', step2)
+    console.log('step2?.value:@@@@@ ', step2?.value)
+    console.log('step2?.value?.replace####', step2?.value)
     return {
-      step1: step1?.value?.replace('$', '') || '200',
-      step2: step2?.value?.replace('$', '') || '100',
-      step3: step3?.value?.replace('$', '') || 'N/A'
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    return { step1: '200', step2: '100', step3: 'N/A' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
@@ -511,10 +500,6 @@ const profitTarget = computed(() => {
 const maxDailyLoss = computed(() => {
   const data = currentConditionData.value
 
-  if (!data.length) {
-    return { step1: '-100', step2: '-100', step3: '-100' }
-  }
-
   try {
     const step1 = data[0]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
@@ -527,12 +512,12 @@ const maxDailyLoss = computed(() => {
     )
 
     return {
-      step1: step1?.value?.replace('$', '') || '-100',
-      step2: step2?.value?.replace('$', '') || '-100',
-      step3: step3?.value?.replace('$', '') || '-100'
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    return { step1: '-100', step2: '-100', step3: '-100' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
@@ -540,10 +525,6 @@ const maxDailyLoss = computed(() => {
 const maxTotalLoss = computed(() => {
   const data = currentConditionData.value
 
-  if (!data.length) {
-    return { step1: '-200', step2: '-200', step3: '-200' }
-  }
-
   try {
     const step1 = data[0]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
@@ -554,25 +535,19 @@ const maxTotalLoss = computed(() => {
     const step3 = data[2]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
     )
-
     return {
-      step1: step1?.value?.replace('$', '') || '-200',
-      step2: step2?.value?.replace('$', '') || '-200',
-      step3: step3?.value?.replace('$', '') || '-200'
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    return { step1: '-200', step2: '-200', step3: '-200' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
 // 计算最小交易天数
 const minTradingDays = computed(() => {
   const data = currentConditionData.value
-
-  if (!data.length) {
-    return { step1: '4', step2: '4', step3: '-' }
-  }
-
   try {
     const step1 = data[0]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
@@ -587,20 +562,16 @@ const minTradingDays = computed(() => {
     return {
       step1: step1?.value || '4',
       step2: step2?.value || '4',
-      step3: step3?.value || '-'
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    return { step1: '4', step2: '4', step3: '-' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
 // 计算交易周期
 const tradingPeriod = computed(() => {
   const data = currentConditionData.value
-
-  if (!data.length) {
-    return { step1: 'Unlimited', step2: 'Unlimited', step3: 'Unlimited' }
-  }
 
   try {
     const step1 = data[0]?.items.find(
@@ -619,7 +590,7 @@ const tradingPeriod = computed(() => {
       step3: step3?.value || 'Unlimited'
     }
   } catch (e) {
-    return { step1: 'Unlimited', step2: 'Unlimited', step3: 'Unlimited' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
 
@@ -649,9 +620,7 @@ watch(selectedPhase, async newValue => {
     // 这比 setTimeout 更可靠，因为它会与浏览器的渲染周期同步
     requestAnimationFrame(() => {
       // 下一帧再请求数据，不影响当前帧的动画
-      fetchAccountPriceData().catch(err => {
-        console.error('获取账户价格数据失败:', err)
-      })
+      fetchAccountPriceData()
     })
   }
 })
@@ -711,8 +680,6 @@ onMounted(async () => {
         rotateY: 180,
         translateZ: 1
       })
-
-      console.log('初始化卡片显示状态完成 - 设置为阶段一')
     }
   }, 100)
 })
@@ -1032,6 +999,7 @@ onMounted(async () => {
   }
 
   .step-header {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1039,12 +1007,17 @@ onMounted(async () => {
     flex: 1;
     width: 0;
     min-width: 0;
+    padding: 4px 0;
+
+    &:last-child .arrow {
+      display: none; // 最后一个步骤不显示箭头
+    }
 
     &.step1 {
       position: relative;
       color: #00b7ff;
 
-      &::after {
+      &::before {
         position: absolute;
         z-index: -1;
         height: 188px;
@@ -1058,12 +1031,13 @@ onMounted(async () => {
       position: relative;
       color: #fdec52;
 
-      &::after {
-        content: '';
+      &::before {
         position: absolute;
+        z-index: -1;
         height: 188px;
-        inset: 0;
         background: linear-gradient(180deg, rgb(255 178 0 / 35%) 0%, rgb(16 49 70 / 0%) 97%);
+        content: '';
+        inset: 0;
       }
     }
 
@@ -1071,39 +1045,98 @@ onMounted(async () => {
       position: relative;
       color: #ff56a8;
 
-      &::after {
-        content: '';
+      &::before {
         position: absolute;
+        z-index: -1;
         height: 188px;
-        inset: 0;
         background: linear-gradient(177deg, rgb(255 20 71 / 34%) 6%, rgb(16 49 70 / 0%) 97%);
+        content: '';
+        inset: 0;
       }
     }
 
-    .step-icon {
-      display: none;
-      font-size: 24px;
-      margin-bottom: 4px;
+    // 箭头元素样式
+    .arrow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 10;
+      width: 30px;
+      height: 100%;
+      pointer-events: none;
 
-      .circle-number {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background-color: rgb(255 255 255 / 30%);
-        color: #fff;
-        font-size: 18px;
-        font-weight: bold;
+      // 第一个箭头(右侧)
+      &::after {
+        position: absolute;
+        top: 35%;
+        right: -6px;
+        z-index: 10;
+        width: 8px;
+        height: 11px;
+        content: '';
+        background-image: url('@/assets/images/home/home-step-arrow@2x.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        transform: translateY(-50%);
+        opacity: 1;
       }
+
+      // 第二个箭头(右侧偏左)
+      &::before {
+        position: absolute;
+        top: 35%;
+        right: 0;
+        z-index: 10;
+        width: 8px;
+        height: 11px;
+        content: '';
+        background-image: url('@/assets/images/home/home-step-arrow@2x.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        transform: translateY(-50%);
+        opacity: 0.4;
+      }
+    }
+
+    // 标题容器 - 添加新元素
+    .title-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .step-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 16px;
+      height: 18px;
+      margin-right: 5px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    &.step1 .step-icon {
+      background-image: url('@/assets/images/home/home-step1-icon@2x.png');
+    }
+
+    &.step2 .step-icon {
+      background-image: url('@/assets/images/home/home-step2-icon@2x.png');
+    }
+
+    &.step3 .step-icon {
+      background-image: url('@/assets/images/home/home-step3-icon@2x.png');
     }
 
     .step-title {
       font-family: $font-family-sf;
       font-size: 12px;
       font-weight: bold;
-      margin-bottom: 2px;
     }
 
     .step-subtitle {
@@ -1165,11 +1198,21 @@ onMounted(async () => {
           border-right: none;
         }
 
-        .original-price {
-          color: rgb(255 255 255 / 60%);
+        .price-text {
+          color: $primary-color;
+          font-family: $font-family-sf;
           font-size: 12px;
+          font-weight: 800;
+          line-height: 1;
+        }
+
+        .original-price {
+          margin: 0 0 0 4px;
+          color: rgb(255 255 255 / 60%);
+          font-family: $font-family-sf;
+          font-size: 11px;
+          font-weight: 400;
           text-decoration: line-through;
-          margin-left: 4px;
         }
       }
     }
