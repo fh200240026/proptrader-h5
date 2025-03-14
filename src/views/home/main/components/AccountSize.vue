@@ -62,8 +62,7 @@
       class="balance-selector"
       v-option-group="{
         value: selectedBalance,
-        onChange: val => (selectedBalance = val),
-        showSelectedIcon: true
+        onChange: val => (selectedBalance = val)
       }"
     >
       <div

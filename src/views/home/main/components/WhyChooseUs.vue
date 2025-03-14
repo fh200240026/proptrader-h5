@@ -69,45 +69,56 @@
 </template>
 
 <script>
-import { defineComponent, ref } from 'vue'
+import { defineComponent, ref, computed } from 'vue'
+import { useHomeDataStore } from '@/stores/home-data'
 
 export default defineComponent({
   name: 'WhyChooseUs',
   setup() {
-    const baseItems = [
-      {
-        type: 'rating',
-        score: '4.7',
-        description: 'Trustpilot'
-      },
-      {
-        type: 'cumulative-revenue',
-        highlight: '$100+ Million',
-        description: 'Cumulative Revenue'
-      },
-      {
-        type: 'top-earning',
-        highlight: '$403,335+',
-        description: 'Top-Earning Trader'
-      },
-      {
-        type: 'average-return',
-        highlight: '100,000+',
-        description: 'Vebson Prop Trader Users'
-      },
-      {
-        type: 'countries-worldwide',
-        highlight: '195+',
-        description: 'Countries Worldwide'
-      },
-      {
-        type: 'high-success-rate',
-        highlight: '80%',
-        description: 'High success rate'
-      }
-    ]
+    const homeDataStore = useHomeDataStore()
 
-    const statItems = ref([...baseItems])
+    // 从store中获取productData数据
+    const productData = computed(() => {
+      return homeDataStore.homeData?.productData || []
+    })
+
+    // 将API数据映射到组件所需的格式
+    const statItems = computed(() => {
+      if (!productData.value || productData.value.length === 0) {
+        return []
+      }
+
+      // 预定义类型映射数组，按照接口返回的数组顺序
+      const typeMap = [
+        'rating', // Trustpilot
+        'cumulative-revenue', // Cumulative Revenue
+        'top-earning', // Top-Earning Trader
+        'average-return', // Vebson Users
+        'countries-worldwide', // Countries Worldwide
+        'high-success-rate' // High success rate
+      ]
+
+      return productData.value.map((item, index) => {
+        const dataContent = item.dataContent
+        const name = item.name
+        const type = index < typeMap.length ? typeMap[index] : 'default'
+
+        // 根据类型返回不同格式的数据
+        if (type === 'rating') {
+          return {
+            type,
+            score: dataContent,
+            description: name
+          }
+        } else {
+          return {
+            type,
+            highlight: dataContent,
+            description: name
+          }
+        }
+      })
+    })
 
     const getIconPath = type => {
       const iconMap = {
@@ -130,7 +141,8 @@ export default defineComponent({
         'high-success-rate': new URL(
           '@/assets/images/home/home-high-success-rate@2x.png',
           import.meta.url
-        ).href
+        ).href,
+        default: new URL('@/assets/images/home/home-default@2x.png', import.meta.url).href
       }
       return iconMap[type] || new URL('@/assets/images/logo/logo_white.png', import.meta.url).href
     }

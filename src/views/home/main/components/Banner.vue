@@ -10,13 +10,13 @@
           height: '383px'
         }"
       >
-        <!-- <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" /> -->
-        <img
+        <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" />
+        <!-- <img
           class="banner-img"
           src="@/assets/images/home/banner@2x.png"
           alt=""
           @load="handleImageLoad(banner.id)"
-        />
+        /> -->
       </van-swipe-item>
     </van-swipe>
 

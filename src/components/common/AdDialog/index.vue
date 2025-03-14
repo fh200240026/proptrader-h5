@@ -20,7 +20,7 @@
         :is-minimized="isMinimized"
         v-drag="{
           enabled: isMinimized,
-          snapEnabled: true,
+          snapEnabled: false,
           scale: 0.25,
           position: position,
           onClick: handleClick
@@ -31,14 +31,13 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onUnmounted, onMounted } from 'vue'
+import { ref, computed, watch, onUnmounted, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { POPUP_NAMES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
-// import { useDraggable } from 'vue-draggable-plus' // 不再需要此库，已实现自己的拖拽指令
 
 // 导入弹窗内容组件
 import AdDialogContentType0 from './AdDialogContentType_0.vue'
@@ -168,10 +167,7 @@ const fetchPopUps = async () => {
         return
       }
 
-      if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
-        return
-      }
-
+      const isFinished = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true'
       currentIndex.value = getLastViewedIndex()
 
       if (currentIndex.value >= popUps.value.length) {
@@ -181,6 +177,14 @@ const fetchPopUps = async () => {
       }
 
       show.value = true
+
+      // 如果已经查看过全部弹窗，直接以缩小状态显示
+      if (isFinished) {
+        // 使用 nextTick 确保弹窗元素已经渲染完成
+        nextTick(() => {
+          adDialogPopOut()
+        })
+      }
     }
   } catch (error) {
     console.error('Failed to fetch pop-ups:', error)
@@ -302,6 +306,7 @@ const adDialogPopIn = () => {
 // 事件处理方法
 const handleClose = () => {
   adDialogPopOut()
+  markPopupsAsFinished()
 }
 
 const handleClick = () => {
@@ -324,7 +329,7 @@ const handleDialogClosed = () => {
     show.value = true
   } else {
     adDialogPopOut()
-    // markPopupsAsFinished()
+    markPopupsAsFinished()
   }
 }
 
