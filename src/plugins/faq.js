@@ -13,7 +13,8 @@ export const ID_CONFIG = {
   iplayable_ind: '944106247833689',
   hiya_app_ind: '1181152143660871',
   mf: '9504511069610324',
-  mf_ind: '1193922335421335'
+  mf_ind: '1193922335421335',
+  iplayable_tha: '1152583722986471'
 }
 
 // 获取是否APP的id
