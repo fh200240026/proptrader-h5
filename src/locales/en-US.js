@@ -1379,6 +1379,13 @@ export const TEXTS = {
       TOTAL_PERIOD: 'Total Period',
       START_CHALLENGE: 'Start Challenge',
       BUY_CHALLENGE: 'Buy Challenge'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Earned by Traders Globally',
+      PAYOUT_CERTIFICATE: 'Payout Certificate',
+      TRADER_INFO: 'Trader Info',
+      TRADER_NAME: 'Trader Name',
+      TRADER_COUNTRY: 'Trader Country'
     }
   },
   TRADING_CONDITION: {

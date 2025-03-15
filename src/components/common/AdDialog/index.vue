@@ -134,7 +134,6 @@ const popupCanClose = ref(false)
 const popupContentRef = ref(null)
 const contentRef = ref(null) // 内容元素引用
 const adDialogRef = ref(null)
-const windowHeight = ref(window.innerHeight)
 const scaleFactor = ref(0.2)
 
 // 拖动相关状态 - 简化为单一坐标
@@ -335,10 +334,7 @@ const handleDialogClosed = () => {
 }
 
 // 生命周期钩子
-onMounted(() => {
-  // 更新窗口高度初始值
-  windowHeight.value = window.innerHeight
-})
+onMounted(() => {})
 
 onUnmounted(() => {
   // 清理由Composable管理的动画 - 已在Composable中处理

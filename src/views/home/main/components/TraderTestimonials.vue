@@ -224,7 +224,7 @@ onBeforeUnmount(() => {
       scroll-snap-align: center;
       transition: all 0.3s ease;
       transform-origin: center;
-      background: #d8d8d8;
+      background: transparent;
 
       &.active {
         height: 190px;

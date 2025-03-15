@@ -265,18 +265,18 @@
         <!-- 添加烟花元素 -->
         <div class="firework-container">
           <!-- 左边固定礼花图片 -->
-          <img
+          <!-- <img
             src="@/assets/images/home/home-buy-btn-firework-left@2x.png"
             alt="firework-left"
             class="firework-image firework-left-static"
-          />
+          /> -->
 
           <!-- 右边固定礼花图片 -->
-          <img
+          <!-- <img
             src="@/assets/images/home/home-buy-btn-firework-right@2x.png"
             alt="firework-right"
             class="firework-image firework-right-static"
-          />
+          /> -->
 
           <!-- 中间动态礼花图片 -->
           <img
@@ -1404,12 +1404,12 @@ const goToChallenge = () => {
 
     // 中间动态烟花
     .firework-center-dynamic {
-      top: -70px;
+      top: -80px;
       left: 50%;
       z-index: 2; // 确保在其他烟花上方
       transform: translateX(-50%);
-      width: 110px;
-      height: 110px;
+      width: 135px;
+      height: 135px;
       visibility: hidden; // 初始隐藏
     }
 
