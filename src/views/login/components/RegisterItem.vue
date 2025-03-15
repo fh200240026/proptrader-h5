@@ -105,7 +105,13 @@
         :placeholder="t('PLACEHOLDERS.PHONE')"
         clearable
         @blur="handleAccountInfoBlur"
-      />
+      >
+        <template #left-icon>
+          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
+            phoneNumberCode
+          }}</span>
+        </template>
+      </van-field>
     </div>
     <div class="input-wrapper password-input-wrapper">
       <van-field v-model="formData.referrer" :placeholder="t('PLACEHOLDERS.REFERRER')" clearable />
@@ -173,8 +179,8 @@ const phoneNumberCode = ref('')
 const countryCode = ref('')
 
 const formData = reactive({
-  country: 'Pakistan',
-  countryId: '2',
+  country: '',
+  countryId: '',
   email: '',
   verificationCode: '',
   password: '',
@@ -205,14 +211,14 @@ const fetchCountries = async () => {
   try {
     countries.value = await countryListStore.fetchCountryListOptions()
     // 默认选择巴基斯坦
-    onConfirmCountry(countries.value.find(item => item.value === '2') || {}, 1)
+    onConfirmCountry(countries.value.find(item => item.selectedState === 1) || {})
   } catch (error) {
     console.error('Failed to fetch countries:', error)
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
   }
 }
 // 国家选择器确认事件
-const onConfirmCountry = (value, index) => {
+const onConfirmCountry = value => {
   const selectedCountry = value
   if (selectedCountry) {
     formData.country = selectedCountry.text

@@ -32,7 +32,8 @@ export function transformCountryOptions(data = []) {
       dialCode: item.phoneNumberCode,
       whatsappRegister: item.whatsappRegister,
       registerType: item.registerType,
-      countryCode: item.countryCode
+      countryCode: item.countryCode,
+      selectedState: item.selectedState
     }))
   } catch (error) {
     console.error('transformCountryOptions error: ', error)
