@@ -195,7 +195,9 @@ const handleDialogClosed = () => {
   width: 100% !important;
   height: 100%;
   margin: 0;
-  max-width: calc(100% - 40px) !important;
+
+  // max-width: calc(100% - 40px) !important;
+  max-width: 100% !important;
   background-color: transparent !important;
   pointer-events: none;
 

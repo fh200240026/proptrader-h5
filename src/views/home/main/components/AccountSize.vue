@@ -262,6 +262,30 @@
     <!-- 价格按钮 -->
     <div class="price-button-container">
       <van-button class="start-challenge-button" type="primary" block @click="goToChallenge">
+        <!-- 添加烟花元素 -->
+        <div class="firework-container">
+          <!-- 左边固定礼花图片 -->
+          <img
+            src="@/assets/images/home/home-buy-btn-firework-left@2x.png"
+            alt="firework-left"
+            class="firework-image firework-left-static"
+          />
+
+          <!-- 右边固定礼花图片 -->
+          <img
+            src="@/assets/images/home/home-buy-btn-firework-right@2x.png"
+            alt="firework-right"
+            class="firework-image firework-right-static"
+          />
+
+          <!-- 中间动态礼花图片 -->
+          <img
+            src="@/assets/images/home/home-buy-btn-firework-effects@2x.png"
+            alt="firework"
+            class="firework-image firework-center-dynamic"
+            ref="fireworkCenterRef"
+          />
+        </div>
         <div class="button-content">
           <div class="button-text-group">
             <span class="button-text-main">{{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}</span>
@@ -287,6 +311,9 @@ import gsap from 'gsap'
 const { t } = useI18n()
 const router = useRouter()
 const accountPriceStore = useAccountPriceStore()
+
+// 烟花元素引用
+const fireworkCenterRef = ref(null)
 
 // 选项状态
 const selectedPhase = ref('one-phase')
@@ -378,6 +405,54 @@ const flipTable = newValue => {
     })
   }
 }
+
+// 创建烟花动画
+const animateFireworks = () => {
+  if (!fireworkCenterRef.value) return
+
+  // 清除之前的动画
+  gsap.killTweensOf(fireworkCenterRef.value)
+
+  // 先将烟花设置为不可见
+  gsap.set(fireworkCenterRef.value, {
+    scale: 0,
+    opacity: 0,
+    rotate: 0,
+    visibility: 'visible'
+  })
+
+  // 中间动态烟花动画
+  gsap.to(fireworkCenterRef.value, {
+    scale: 1.2,
+    opacity: 1,
+    duration: 0.5,
+    ease: 'power1.out',
+    onComplete: () => {
+      // 完成后淡出
+      gsap.to(fireworkCenterRef.value, {
+        scale: 1.4,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.6,
+        ease: 'power1.in',
+        onComplete: () => {
+          // 动画完全结束后隐藏
+          gsap.set(fireworkCenterRef.value, {
+            visibility: 'hidden'
+          })
+        }
+      })
+    }
+  })
+}
+
+// 添加监听余额变化，触发烟花动画
+watch(selectedBalance, (newValue, oldValue) => {
+  if (newValue && oldValue && newValue !== oldValue) {
+    // 价格变更时，触发烟花动画
+    animateFireworks()
+  }
+})
 
 // 获取账户价格数据
 const fetchAccountPriceData = async () => {
@@ -609,35 +684,6 @@ const isBuyOneGetOne = balance => {
   return option?.isBuyOneGetOneCoupon === 1
 }
 
-// 监听阶段变化
-watch(selectedPhase, async newValue => {
-  if (newValue) {
-    // 先触发翻转动画，立即响应视觉变化
-    flipTable(newValue)
-
-    // 使用 requestAnimationFrame 确保动画开始后再获取数据
-    // 这比 setTimeout 更可靠，因为它会与浏览器的渲染周期同步
-    requestAnimationFrame(() => {
-      // 下一帧再请求数据，不影响当前帧的动画
-      fetchAccountPriceData()
-    })
-  }
-})
-
-// 跳转到挑战页面
-const goToChallenge = () => {
-  const params = {
-    phase: selectedPhase.value,
-    type: selectedVbsType.value,
-    balance: currentBalanceValue.value
-  }
-
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
-    query: params
-  })
-}
-
 // 组件挂载时获取数据
 onMounted(async () => {
   // 设置默认值
@@ -680,18 +726,87 @@ onMounted(async () => {
         translateZ: 1
       })
     }
+
+    // 初始时隐藏烟花元素
+    if (fireworkCenterRef.value) {
+      gsap.set(fireworkCenterRef.value, {
+        opacity: 0,
+        scale: 0,
+        visibility: 'hidden'
+      })
+    }
   }, 100)
 })
+
+// 监听阶段变化
+watch(selectedPhase, async newValue => {
+  if (newValue) {
+    // 先触发翻转动画，立即响应视觉变化
+    flipTable(newValue)
+
+    // 使用 requestAnimationFrame 确保动画开始后再获取数据
+    // 这比 setTimeout 更可靠，因为它会与浏览器的渲染周期同步
+    requestAnimationFrame(() => {
+      // 下一帧再请求数据，不影响当前帧的动画
+      fetchAccountPriceData()
+    })
+
+    // 如果不是初始化引起的变化，显示烟花特效
+    if (document.visibilityState !== 'hidden') {
+      animateFireworks()
+    }
+  }
+})
+
+// 也监听方案类型变化
+watch(selectedVbsType, (newValue, oldValue) => {
+  if (newValue && oldValue && newValue !== oldValue) {
+    // 方案类型变更时，触发烟花动画
+    animateFireworks()
+  }
+})
+
+// 跳转到挑战页面
+const goToChallenge = () => {
+  const params = {
+    phase: selectedPhase.value,
+    type: selectedVbsType.value,
+    balance: currentBalanceValue.value
+  }
+
+  router.push({
+    name: ROUTES.ADD_CHALLENGE,
+    query: params
+  })
+}
 </script>
 
 <style lang="scss" scoped>
 .account-size-container {
   position: relative;
-  padding: 10px 10px 0;
+
+  // padding: 10px 10px 0;
+  padding: 100px 10px 0;
   color: #fff;
-  margin-top: 40px;
-  border-radius: 12px;
+
+  // margin-top: 40px;
+  margin-top: -55px;
   overflow: hidden;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    width: 715px;
+    height: 223px;
+    content: '';
+    background-image: url('@/assets/images/home/home-background-account-size@2x.png');
+    background-size: 100% 100%;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
 }
 
 .account-size-title {
@@ -927,7 +1042,8 @@ onMounted(async () => {
   backface-visibility: hidden;
   transform-style: preserve-3d;
   border: 0.5px solid rgb(255 255 255 / 10%);
-  box-shadow: 0 4px 8px rgb(0 0 0 / 30%);
+
+  // box-shadow: 0 4px 8px rgb(0 0 0 / 30%);
   transition:
     transform 0.1s,
     opacity 0.3s;
@@ -1227,14 +1343,16 @@ onMounted(async () => {
   margin-top: 50px;
 
   .start-challenge-button {
+    position: relative; // 确保按钮是相对定位的
     width: 260px;
     height: 64px;
     padding: 4px 0;
     background: linear-gradient(178deg, #e5f102 -11%, #fab101 111%);
     color: #76380b;
     font-family: $font-family-sf;
-    border-radius: 8px;
+    border-radius: 2px;
     border: none;
+    overflow: visible; // 确保烟花可以溢出按钮边界
 
     &:hover,
     &:active {
@@ -1242,7 +1360,62 @@ onMounted(async () => {
       transform: scale(0.98);
     }
 
+    // 烟花容器
+    .firework-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; // 确保不会干扰按钮点击
+    }
+
+    // 烟花图片样式
+    .firework-image {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 3px rgb(255 255 255 / 50%));
+    }
+
+    // 左边固定礼花图片
+    .firework-left-static {
+      top: -50px;
+      left: -55px;
+      z-index: 1;
+      width: 90px;
+      height: 90px;
+      visibility: visible;
+    }
+
+    // 右边固定礼花图片
+    .firework-right-static {
+      top: -50px;
+      right: -55px;
+      z-index: 1;
+      width: 90px;
+      height: 90px;
+      visibility: visible;
+    }
+
+    // 中间动态烟花
+    .firework-center-dynamic {
+      top: -70px;
+      left: 50%;
+      z-index: 2; // 确保在其他烟花上方
+      transform: translateX(-50%);
+      width: 110px;
+      height: 110px;
+      visibility: hidden; // 初始隐藏
+    }
+
     .button-content {
+      position: relative;
+      z-index: 2; // 确保内容在烟花之上
       display: flex;
       justify-content: center;
       align-items: center;

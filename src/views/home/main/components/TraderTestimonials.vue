@@ -12,7 +12,9 @@
       >
         <div class="video-preview">
           <img :src="trader.picUrl" class="trader-image" alt="trader" />
-          <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+          <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+            <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+          </div>
         </div>
         <div class="trader-info">
           <div class="name-country">
@@ -29,6 +31,13 @@
     <div class="button-container">
       <StartChallengeButton />
     </div>
+
+    <!-- 视频播放器组件 -->
+    <VideoPlayer
+      v-model:visible="videoPlayerVisible"
+      :video-url="currentVideoUrl"
+      @close="closeVideoPlayer"
+    />
   </div>
 </template>
 
@@ -36,6 +45,7 @@
 import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import VideoPlayer from '@/components/common/VideoPlayer.vue'
 
 defineOptions({
   name: 'TraderTestimonials'
@@ -47,6 +57,23 @@ const videoData = computed(() => homeDataStore.homeData?.videoData || [])
 const currentIndex = ref(1) // 默认中间卡片为活跃状态
 const sliderRef = ref(null)
 const cardRefs = ref([])
+
+// 视频播放相关状态
+const videoPlayerVisible = ref(false)
+const currentVideoUrl = ref('')
+
+// 播放视频
+const playVideo = videoUrl => {
+  if (!videoUrl) return
+  currentVideoUrl.value = videoUrl
+  videoPlayerVisible.value = true
+}
+
+// 关闭视频播放器
+const closeVideoPlayer = () => {
+  videoPlayerVisible.value = false
+  currentVideoUrl.value = ''
+}
 
 // 防抖函数
 const debounce = (fn, delay) => {
@@ -222,11 +249,28 @@ onBeforeUnmount(() => {
           object-fit: cover;
         }
 
-        .play-icon {
+        .play-button {
           position: relative;
           z-index: 1;
-          width: 38px;
-          height: 38px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background-color: rgb(0 0 0 / 40%);
+          cursor: pointer;
+          transition: transform 0.2s;
+
+          &:hover {
+            transform: scale(1.1);
+          }
+
+          .play-icon {
+            position: relative;
+            width: 38px;
+            height: 38px;
+          }
         }
       }
 

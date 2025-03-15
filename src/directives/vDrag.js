@@ -1,11 +1,12 @@
 /**
  * v-drag 自定义指令
- * 用法：v-drag="{ enabled: isMinimized, scale: 0.25, snapEnabled: true }"
+ * 用法：v-drag="{ enabled: isMinimized, scaleFactor: 0.25, snapEnabled: true, boundaryPadding: 10 }"
  * 参数：
  * - enabled: 是否启用拖拽
- * - scale: 拖拽时的缩放比例
+ * - scaleFactor: 拖拽时的缩放比例
  * - snapEnabled: 是否启用边界吸附功能
  * - snapThreshold: 吸附的阈值距离（像素）
+ * - boundaryPadding: 元素与视口边缘的安全距离（像素）
  * - onDragStart: 拖拽开始时的回调函数
  * - onDragEnd: 拖拽结束时的回调函数
  * - onClick: 点击时的回调函数
@@ -17,7 +18,7 @@ export const vDrag = {
     // 初始化拖拽数据
     const dragData = {
       enabled: false,
-      scale: 1,
+      scaleFactor: 1,
       initialX: 0,
       initialY: 0,
       startX: 0,
@@ -34,6 +35,8 @@ export const vDrag = {
       snapEnabled: false,
       // 吸附的阈值距离（像素）
       snapThreshold: 50,
+      // 元素与视口边缘的安全距离（像素）
+      boundaryPadding: 0,
       position: { x: 0, y: 0 },
       // 添加offsetX和offsetY来跟踪鼠标点击位置与元素左上角的偏移
       offsetX: 0,
@@ -77,7 +80,7 @@ function updateDragState(el, binding) {
 
   // 更新拖拽参数
   dragData.enabled = value.enabled !== undefined ? value.enabled : false
-  dragData.scale = value.scale !== undefined ? value.scale : 1
+  dragData.scaleFactor = value.scaleFactor !== undefined ? value.scaleFactor : 1
   dragData.onDragStart = value.onDragStart
   dragData.onDragEnd = value.onDragEnd
   dragData.onClick = value.onClick
@@ -88,6 +91,11 @@ function updateDragState(el, binding) {
   // 如果提供了自定义吸附阈值，使用它
   if (value.snapThreshold !== undefined) {
     dragData.snapThreshold = value.snapThreshold
+  }
+
+  // 如果提供了自定义边缘安全距离，使用它
+  if (value.boundaryPadding !== undefined) {
+    dragData.boundaryPadding = value.boundaryPadding
   }
 
   // 如果位置是从外部传入的，使用它
@@ -200,7 +208,7 @@ function attachEvents(el) {
       const offsetY = adjustedPos.y - dragData.initialPosY + initialY
 
       // 更新元素位置
-      updateElementPosition(el, offsetX, offsetY, dragData.scale)
+      updateElementPosition(el, offsetX, offsetY, dragData.scaleFactor)
 
       // 更新保存的位置
       dragData.position = { x: offsetX, y: offsetY }
@@ -277,29 +285,29 @@ function adjustPosition(el, x, y) {
   const elementWidth = rect.width
   const elementHeight = rect.height
 
-  const padding = 10 // 边缘安全距离
+  const boundaryPadding = el._vDrag.boundaryPadding // 边缘安全距离
   let newX = x
   let newY = y
 
   // 边界检查 - 使用绝对坐标，确保不超出屏幕
   // 左边界检查
-  if (newX < padding) {
-    newX = padding
+  if (newX < boundaryPadding) {
+    newX = boundaryPadding
   }
 
   // 右边界检查 - 考虑元素宽度
-  if (newX + elementWidth > viewportWidth - padding) {
-    newX = viewportWidth - elementWidth - padding
+  if (newX + elementWidth > viewportWidth - boundaryPadding) {
+    newX = viewportWidth - elementWidth - boundaryPadding
   }
 
   // 上边界检查
-  if (newY < padding) {
-    newY = padding
+  if (newY < boundaryPadding) {
+    newY = boundaryPadding
   }
 
   // 下边界检查 - 考虑元素高度
-  if (newY + elementHeight > viewportHeight - padding) {
-    newY = viewportHeight - elementHeight - padding
+  if (newY + elementHeight > viewportHeight - boundaryPadding) {
+    newY = viewportHeight - elementHeight - boundaryPadding
   }
 
   return { x: newX, y: newY }
@@ -319,11 +327,11 @@ function snapToEdge(el, dragData) {
   const viewportHeight = window.innerHeight
 
   // 计算到各边界的距离
-  const padding = 10 // 和调整位置时使用相同的边界内边距
-  const distanceToLeft = currentX - padding
-  const distanceToRight = viewportWidth - padding - (currentX + elementWidth)
-  const distanceToTop = currentY - padding
-  const distanceToBottom = viewportHeight - padding - (currentY + elementHeight)
+  const boundaryPadding = dragData.boundaryPadding // 边缘安全距离
+  const distanceToLeft = currentX - boundaryPadding
+  const distanceToRight = viewportWidth - boundaryPadding - (currentX + elementWidth)
+  const distanceToTop = currentY - boundaryPadding
+  const distanceToBottom = viewportHeight - boundaryPadding - (currentY + elementHeight)
 
   // 调试日志
   console.log('边界吸附调试：', {
@@ -360,28 +368,28 @@ function snapToEdge(el, dragData) {
   switch (nearestEdge) {
     case 'left':
       // 吸附到左边界
-      const leftX = padding
+      const leftX = boundaryPadding
       snapX = leftX - dragData.initialPosX + dragData.initialX
       console.log('吸附到左边界', { newX: leftX, snapX })
       break
 
     case 'right':
       // 吸附到右边界
-      const rightX = viewportWidth - elementWidth - padding
+      const rightX = viewportWidth - elementWidth - boundaryPadding
       snapX = rightX - dragData.initialPosX + dragData.initialX
       console.log('吸附到右边界', { newX: rightX, snapX })
       break
 
     case 'top':
       // 吸附到上边界
-      const topY = padding
+      const topY = boundaryPadding
       snapY = topY - dragData.initialPosY + dragData.initialY
       console.log('吸附到上边界', { newY: topY, snapY })
       break
 
     case 'bottom':
       // 吸附到下边界
-      const bottomY = viewportHeight - elementHeight - padding
+      const bottomY = viewportHeight - elementHeight - boundaryPadding
       snapY = bottomY - dragData.initialPosY + dragData.initialY
       console.log('吸附到下边界', { newY: bottomY, snapY })
       break
@@ -399,7 +407,7 @@ function snapToEdge(el, dragData) {
     el.style.transition = 'transform 0.3s ease-out'
 
     // 更新元素位置
-    updateElementPosition(el, snapX, snapY, dragData.scale)
+    updateElementPosition(el, snapX, snapY, dragData.scaleFactor)
 
     // 更新存储的位置
     dragData.position = { x: snapX, y: snapY }
@@ -414,7 +422,7 @@ function snapToEdge(el, dragData) {
 }
 
 // 更新元素位置 - 直接使用 x, y 坐标和缩放值
-function updateElementPosition(el, x, y, scale) {
+function updateElementPosition(el, x, y, scaleFactor) {
   // 直接设置transform
-  el.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
+  el.style.transform = `translate(${x}px, ${y}px) scale(${scaleFactor})`
 }
