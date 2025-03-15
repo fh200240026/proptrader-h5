@@ -1,7 +1,7 @@
 <template>
   <div class="step-indicator">
     <div
-      v-for="index in 5"
+      v-for="index in 2"
       :key="index"
       class="dot"
       :class="{ active: modelValue === index - 1 }"
@@ -26,7 +26,7 @@ defineEmits(['update:modelValue'])
   display: flex;
   justify-content: center;
   gap: 5px;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 
   .dot {
     width: 7px;

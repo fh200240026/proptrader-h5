@@ -203,8 +203,8 @@ const handleSubmit = async () => {
 <style lang="scss" scoped>
 .forgot-password-page {
   height: 100%;
-  padding: 87px 24px 0;
-  background: #03242a;
+  padding: 44px 24px 0;
+  background: #0d1b36;
   color: $text-white-0;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
@@ -231,8 +231,8 @@ const handleSubmit = async () => {
       :deep(.van-field) {
         height: 50px;
         padding: 0 10px;
-        background-color: $field-bg-2;
-        border-radius: 8px;
+        background-color: $field-bg-3;
+        border-radius: 2px;
 
         &::after {
           display: none;
@@ -311,7 +311,7 @@ const handleSubmit = async () => {
         }
 
         .send-code-btn {
-          border-radius: 8px;
+          border-radius: 2px;
           padding: 0 20px;
         }
       }
@@ -319,6 +319,7 @@ const handleSubmit = async () => {
 
     .submit-button {
       margin: 40px 0;
+      border-radius: 2px;
 
       &.van-button--disabled {
         background-color: $bg-dark-7;
@@ -331,7 +332,7 @@ const handleSubmit = async () => {
   .bottom-container {
     position: fixed;
     bottom: -76px;
-    opacity: 0.5;
+    opacity: 0.3;
     left: 0;
     width: 100%;
     height: 422px;

@@ -1,7 +1,7 @@
 <template>
   <div class="login-page">
-    <BackButton :visible="false" />
-    <Logo />
+    <Logo v-if="currentTab === 'login'" />
+    <RegisterLogo v-else />
 
     <div class="tab-container">
       <div class="tab-item" :class="{ active: currentTab === 'login' }" @click="switchTab('login')">
@@ -72,11 +72,11 @@ import { loginApi } from '@server/api/login'
 import { registerApi } from '@server/api/register'
 import LoginItem from './components/LoginItem.vue'
 import RegisterItem from './components/RegisterItem.vue'
+import RegisterLogo from './components/RegisterLogo.vue'
 import { PROP_USER_ACOUNT } from '@constants/enums'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
-import BackButton from '@components/common/BackButton.vue'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
@@ -273,8 +273,8 @@ onMounted(() => {
 .login-page {
   position: relative;
   height: 100%;
-  padding: 89px 22px 40px;
-  background: #03242a;
+  padding: 44px 22px 40px;
+  background: #0d1b36;
   color: $text-white-0;
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
@@ -284,7 +284,7 @@ onMounted(() => {
   .bottom-container {
     position: fixed;
     bottom: -76px;
-    opacity: 0.5;
+    opacity: 0.3;
     left: 0;
     width: 100%;
     height: 422px;
@@ -295,7 +295,6 @@ onMounted(() => {
   .tab-container {
     display: flex;
     gap: 40px;
-    margin-top: -20px;
     margin-bottom: 24px;
 
     .tab-item {
@@ -396,7 +395,7 @@ onMounted(() => {
     }
 
     :deep(.login-button) {
-      margin-top: -20px;
+      border-radius: 2px;
 
       &.van-button--disabled {
         background-color: $bg-dark-7;

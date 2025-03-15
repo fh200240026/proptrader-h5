@@ -11,12 +11,12 @@
 <style lang="scss" scoped>
 .logo {
   // margin: 20px 0 38px;
-  margin: 0 auto 59.16px;
+  margin: 0 auto;
   text-align: center;
 
   img {
-    width: 169.04px;
-    height: 44.84px;
+    width: 166px;
+    height: 166px;
     object-fit: cover;
   }
 }

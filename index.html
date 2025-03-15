@@ -12,9 +12,25 @@
     <meta name="apple-touch-fullscreen" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Prop Trader</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div
+        style="
+          height: 100vh;
+          background-image: url('/start-page.png');
+          background-size: cover;
+          background-position: center;
+        "
+      ></div>
+    </div>
     <script src="/uni.webview.1.5.1.js"></script>
     <script type="module" src="/src/main.js"></script>
   </body>

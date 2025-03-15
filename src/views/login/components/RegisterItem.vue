@@ -7,8 +7,22 @@
         readonly
         @click="showCountryPicker = true"
       >
+        <template #left-icon>
+          <div style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">
+            <span
+              style="margin-right: 8px"
+              :class="['flag-icon', `flag-icon-${countryCode.toLowerCase()}`]"
+            ></span>
+            <span>{{ formData.country }}</span>
+          </div>
+        </template>
+        <template #input
+          ><div style="text-align: right; width: 100%; color: rgba(255, 255, 255, 0.5)">
+            {{ t('REGISTER.COUNTRY_ANOTHER') }}
+          </div></template
+        >
         <template #right-icon>
-          <van-icon name="arrow-down" color="#fff" size="16" />
+          <van-icon name="arrow" color="#fff" size="16" />
         </template>
       </van-field>
     </div>
@@ -27,7 +41,13 @@
         :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
         clearable
         @blur="handleContactInfoBlur"
-      />
+      >
+        <template #left-icon>
+          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
+            phoneNumberCode
+          }}</span>
+        </template>
+      </van-field>
     </div>
 
     <div class="send-code-wrapper input-wrapper password-input-wrapper">
@@ -106,7 +126,12 @@
       </van-checkbox>
     </div>
     <!-- 使用公共的国家选择器组件 -->
-    <CountryPicker v-model="showCountryPicker" :columns="countries" @confirm="onConfirmCountry" />
+    <CountryPicker
+      v-model="showCountryPicker"
+      v-model:countryId="formData.countryId"
+      :columns="countries"
+      @confirm="onConfirmCountry"
+    />
   </div>
 </template>
 
@@ -144,6 +169,8 @@ const whatsappRegister = ref(0)
 const registerType = ref(0)
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
+const phoneNumberCode = ref('')
+const countryCode = ref('')
 
 const formData = reactive({
   country: 'Pakistan',
@@ -178,7 +205,7 @@ const fetchCountries = async () => {
   try {
     countries.value = await countryListStore.fetchCountryListOptions()
     // 默认选择巴基斯坦
-    onConfirmCountry({ selectedOptions: [countries.value.find(item => item.value === '2')] }, 1)
+    onConfirmCountry(countries.value.find(item => item.value === '2') || {}, 1)
   } catch (error) {
     console.error('Failed to fetch countries:', error)
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
@@ -186,12 +213,14 @@ const fetchCountries = async () => {
 }
 // 国家选择器确认事件
 const onConfirmCountry = (value, index) => {
-  const selectedCountry = value.selectedOptions[0]
+  const selectedCountry = value
   if (selectedCountry) {
     formData.country = selectedCountry.text
     formData.countryId = selectedCountry.value
     whatsappRegister.value = selectedCountry.whatsappRegister
     registerType.value = selectedCountry.registerType
+    phoneNumberCode.value = selectedCountry.dialCode
+    countryCode.value = selectedCountry.countryCode
   }
 }
 
@@ -468,8 +497,8 @@ defineExpose({
   :deep(.van-field) {
     height: 50px;
     padding: 0 10px;
-    background-color: $field-bg-2;
-    border-radius: 8px;
+    background-color: $field-bg-3;
+    border-radius: 2px;
 
     &::after {
       display: none;
@@ -516,7 +545,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-2 inset !important;
+        box-shadow: 0 0 0 30px $field-bg-3 inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -606,7 +635,7 @@ defineExpose({
     font-family: AppleSDGothicNeo-SemiBold;
     font-size: 15px;
     border: none;
-    border-radius: 8px;
+    border-radius: 2px;
     line-height: 50px;
     white-space: nowrap;
     min-width: 90px;

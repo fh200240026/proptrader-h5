@@ -1602,6 +1602,9 @@ export const TEXTS = {
     AMOUNT: 'Số tiền',
     STATE: 'Trạng thái',
     CREATE_TIME: 'Thời gian tạo:'
+  },
+  REGISTER: {
+    INFO: 'Nhận giảm giá lớn, lên đến 50%!'
   }
 }
 

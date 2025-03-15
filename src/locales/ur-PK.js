@@ -1591,6 +1591,9 @@ export const TEXTS = {
     AMOUNT: 'رقم',
     STATE: 'حالت',
     CREATE_TIME: 'تخلیق کا وقت:'
+  },
+  REGISTER: {
+    INFO: 'بڑی رعایت حاصل کریں، 50% تک کی چھوٹ!'
   }
 }
 

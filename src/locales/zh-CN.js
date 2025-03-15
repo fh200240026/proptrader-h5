@@ -1571,6 +1571,10 @@ export const TEXTS = {
     AMOUNT: '金额',
     STATE: '状态',
     CREATE_TIME: '创建时间:'
+  },
+  REGISTER: {
+    INFO: '享受大折扣，低至5折！',
+    COUNTRY_ANOTHER: '选择其他国家'
   }
 }
 

@@ -1578,6 +1578,9 @@ export const TEXTS = {
     AMOUNT: 'Amount',
     STATE: 'State',
     CREATE_TIME: 'Create Time:'
+  },
+  REGISTER: {
+    INFO: 'Get the big discount,up to 50%off'
   }
 }
 

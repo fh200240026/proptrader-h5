@@ -1,0 +1,56 @@
+<template>
+  <div class="btn-group">
+    <div class="btn login" @click="handleGoLogin()">
+      {{ t('BUTTONS.LOGIN') }}
+    </div>
+    <div class="btn register" @click="handleGoLogin(true)">
+      {{ t('BUTTONS.REGISTER') }}
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ROUTES } from '@/constants/routes'
+import router from '@/router'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+
+const handleGoLogin = isRegister => {
+  router.push({
+    name: ROUTES.LOGIN,
+    query: {
+      isRegister
+    }
+  })
+}
+</script>
+
+<style lang="scss" scoped>
+.btn-group {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 30px 75px;
+  gap: 15px;
+  @media screen and (max-height: 700px) {
+    padding-bottom: 30px;
+  }
+  .btn {
+    flex: 1;
+    height: 48px;
+    color: $text-white-0;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 2px;
+    border: 1px solid #979797;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &.register {
+      background-color: $primary-color;
+      border-color: transparent;
+    }
+  }
+}
+</style>
