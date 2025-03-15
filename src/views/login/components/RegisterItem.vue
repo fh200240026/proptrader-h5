@@ -707,10 +707,9 @@ defineExpose({
 
   .consent-text {
     display: inline-block;
-    margin-top: -2px;
     font-family: ArialMT;
     font-size: 13px;
-    line-height: 15.5px;
+    line-height: 16.5px;
   }
 
   .privacy-link {
