@@ -1641,6 +1641,13 @@ export const TEXTS = {
     AMOUNT: 'Amount',
     STATE: 'State',
     CREATE_TIME: 'Create Time:'
+  },
+  REGISTER: {
+    INFO: 'Get the big discount,up to 50%off',
+    COUNTRY_ANOTHER: 'Select Another Country'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'We Trust Vebson'
   }
 }
 

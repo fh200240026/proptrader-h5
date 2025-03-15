@@ -1615,6 +1615,9 @@ export const TEXTS = {
     AMOUNT: 'Jumlah',
     STATE: 'Status',
     CREATE_TIME: 'Masa Dibuat:'
+  },
+  REGISTER: {
+    INFO: 'Dapatkan diskaun besar, sehingga 50%!'
   }
 }
 

@@ -1613,6 +1613,9 @@ export const TEXTS = {
     AMOUNT: 'राशि',
     STATE: 'स्थिति',
     CREATE_TIME: 'बनाने का समय:'
+  },
+  REGISTER: {
+    INFO: 'बड़ी छूट पाएं, 50% तक की छूट!'
   }
 }
 

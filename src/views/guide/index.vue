@@ -13,15 +13,6 @@
       <van-swipe-item>
         <Step02 @next="handleNext" />
       </van-swipe-item>
-      <van-swipe-item>
-        <Step03 @next="handleNext" />
-      </van-swipe-item>
-      <van-swipe-item>
-        <Step04 @next="handleNext" />
-      </van-swipe-item>
-      <van-swipe-item>
-        <Step05 />
-      </van-swipe-item>
     </van-swipe>
   </div>
 </template>
