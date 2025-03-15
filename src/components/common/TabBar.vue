@@ -26,11 +26,18 @@
         <span class="tab-text home-tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 
-      <van-tabbar-item @click="handleTabClick('/home/chat')">
+      <!-- <van-tabbar-item @click="handleTabClick('/home/chat')">
         <template #icon="props">
           <img :src="getTabIcon('chat', active === 3)" />
         </template>
         <span class="tab-text">{{ $t('TABBAR.CHAT') }}</span>
+      </van-tabbar-item> -->
+
+      <van-tabbar-item @click="handleTabClick('/faq')">
+        <template #icon="props">
+          <img :src="getTabIcon('faq', active === 3)" class="faq-icon" />
+        </template>
+        <span class="tab-text">{{ $t('TABBAR.FAQ') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/home/promotions')">
@@ -55,13 +62,15 @@ import { useHomeNewStore } from '@/stores/home-new'
 import PageMenu from './PageMenu.vue'
 // 导入新的图标
 import navigationIcon from '@/assets/images/tabbar/navigation@2x.png'
-import navigationActiveIcon from '@/assets/images/tabbar/navigation@2x.png'
+import navigationActiveIcon from '@/assets/images/tabbar/navigation_active@2x.png'
 import homeIcon from '@/assets/images/tabbar/home@2x.png'
 import homeActiveIcon from '@/assets/images/tabbar/home_active@2x.png'
 import accountIcon from '@/assets/images/tabbar/account@2x.png'
 import accountActiveIcon from '@/assets/images/tabbar/account_active@2x.png'
 import chatIcon from '@/assets/images/tabbar/chat@2x.png'
 import chatActiveIcon from '@/assets/images/tabbar/chat_active@2x.png'
+import faqIcon from '@/assets/images/tabbar/faq@2x.png'
+import faqActiveIcon from '@/assets/images/tabbar/faq_active@2x.png'
 import promotionsIcon from '@/assets/images/tabbar/promotions@2x.png'
 import promotionsActiveIcon from '@/assets/images/tabbar/promotions_active@2x.png'
 
@@ -80,7 +89,8 @@ watch(
   path => {
     if (path.startsWith('/home/main')) active.value = 2
     else if (path.startsWith('/account')) active.value = 1
-    else if (path.startsWith('/home/chat')) active.value = 3
+    else if (path.startsWith('/chat')) active.value = 3
+    else if (path.startsWith('/faq')) active.value = 3
     else if (path.startsWith('/home/promotions')) active.value = 4
     else active.value = 2
   },
@@ -111,9 +121,13 @@ const tabIcons = {
     active: accountActiveIcon,
     default: accountIcon
   },
-  chat: {
-    active: chatActiveIcon,
-    default: chatIcon
+  // chat: {
+  //     active: chatActiveIcon,
+  //     default: chatIcon
+  // },
+  faq: {
+    active: faqActiveIcon,
+    default: faqIcon
   },
   promotions: {
     active: promotionsActiveIcon,
@@ -149,6 +163,13 @@ const getTabIcon = (type, isActive) => {
       width: 18px;
       height: 18px;
       margin-bottom: 4px;
+    }
+
+    .faq-icon {
+      width: 18px;
+      height: 23px;
+      margin-top: -4px;
+      margin-bottom: 2px;
     }
 
     .logo-icon {
@@ -226,6 +247,8 @@ const getTabIcon = (type, isActive) => {
       font-family: $font-family-sf-medium;
       font-size: 12px;
       font-weight: 500;
+      min-width: 80px;
+      text-align: center;
     }
   }
 }

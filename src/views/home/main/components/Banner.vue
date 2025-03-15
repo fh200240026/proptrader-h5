@@ -44,7 +44,7 @@
           </div>
         </div>
       </div>
-      <div class="traders-count">{{ t('HOME_BANNER.TRADERS_COUNT') }}</div>
+      <div class="traders-count">{{ t('HOME.BANNER.JOIN_TRADERS_COUNT') }}</div>
     </div>
   </div>
 </template>
@@ -82,15 +82,15 @@ const avatarList = computed(() => {
 
   // 否则使用备用数据
   return [
-    { src: 'https://randomuser.me/api/portraits/men/1.jpg' },
-    { src: 'https://randomuser.me/api/portraits/women/2.jpg' },
-    { src: 'https://randomuser.me/api/portraits/men/3.jpg' },
-    { src: 'https://randomuser.me/api/portraits/women/4.jpg' },
-    { src: 'https://randomuser.me/api/portraits/men/5.jpg' },
-    { src: 'https://randomuser.me/api/portraits/women/6.jpg' },
-    { src: 'https://randomuser.me/api/portraits/men/7.jpg' },
-    { src: 'https://randomuser.me/api/portraits/women/8.jpg' },
-    { src: 'https://randomuser.me/api/portraits/men/9.jpg' }
+    // { src: 'https://randomuser.me/api/portraits/men/1.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/women/2.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/men/3.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/women/4.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/men/5.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/women/6.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/men/7.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/women/8.jpg' },
+    // { src: 'https://randomuser.me/api/portraits/men/9.jpg' }
   ]
 })
 

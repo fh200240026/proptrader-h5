@@ -1324,7 +1324,8 @@ export const TEXTS = {
       START_FROM: 'Chỉ từ',
       START_FROM_ONLY: 'Chỉ từ $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: '70 đánh giá tuyệt vời'
+      REVIEWS70_GREAT: '70 đánh giá tuyệt vời',
+      JOIN_TRADERS_COUNT: 'Tham gia 100,000+ nhà giao dịch'
     },
     ACCOUNTSIZE: {
       TITLE: 'Chọn quy mô tài khoản của bạn',
@@ -1346,7 +1347,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'Điều kiện giao dịch',
       CHALLENGE: 'Thử thách',
       TOAST: 'Chức năng vẫn đang được cải thiện',
-      CHAT: 'Trò chuyện trực tiếp'
+      CHAT: 'Trò chuyện trực tiếp',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Chọn quy mô tài khoản của bạn',
+      ONE_PHASE: 'Một giai đoạn',
+      TWO_PHASE: 'Hai giai đoạn',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Đòn bẩy 1:100',
+      LEVERAGE_1_30: 'Đòn bẩy 1:30',
+      OVERNIGHT_WEEKEND: 'Qua đêm và cuối tuần',
+      DURING_NEWS_RELEASES: 'Trong thời gian phát hành tin tức',
+      CHALLENGE_PHASE: 'Giai đoạn thử thách',
+      EVALUATION_PHASE: 'Giai đoạn đánh giá',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Phí',
+      PROFIT_TARGET: 'Mục tiêu lợi nhuận',
+      MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
+      MAX_TOTAL_LOSS: 'Thua lỗ tối đa tổng cộng',
+      MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      TOTAL_PERIOD: 'Tổng thời gian',
+      START_CHALLENGE: 'Bắt đầu thử thách',
+      BUY_CHALLENGE: 'Mua thử thách',
+      FOR_ACCOUNT: 'cho tài khoản {balance}',
+      BUY_ONE_GET_ONE_FREE: 'Mua 1 tặng 1'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Thu nhập của Trader trên toàn cầu',
+      PAYOUT_CERTIFICATE: 'Chứng nhận thanh toán',
+      TRADER_INFO: 'Thông tin Trader',
+      TRADER_NAME: 'Tên Trader',
+      TRADER_COUNTRY: 'Quốc gia Trader'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Tại sao chọn Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'Các Trader của chúng tôi nói gì',
+      PAYOUT: 'Thanh toán: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Nghe từ cộng đồng của chúng tôi',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} đánh giá'
     }
   },
   TRADING_CONDITION: {
@@ -1573,6 +1616,7 @@ export const TEXTS = {
     HOME: 'Trang chủ',
     ACCOUNT: 'Tài khoản',
     CHAT: 'Trò chuyện',
+    FAQ: 'Hỏi đáp',
     PROMOTIONS: 'Khuyến mãi'
   },
   PAYOUT_RESULT: {

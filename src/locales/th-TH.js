@@ -1327,7 +1327,8 @@ export const TEXTS = {
       START_FROM: 'เริ่มต้นเพียง',
       START_FROM_ONLY: 'เริ่มต้นเพียง $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'รีวิว70 ยอดเยี่ยม'
+      REVIEWS70_GREAT: 'รีวิว70 ยอดเยี่ยม',
+      JOIN_TRADERS_COUNT: 'ร่วมกับ 100,000+ เทรดเดอร์'
     },
     ACCOUNTSIZE: {
       TITLE: 'เลือกขนาดบัญชีของคุณ',
@@ -1349,7 +1350,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'เงื่อนไขการเทรด',
       CHALLENGE: 'ความท้าทาย',
       TOAST: 'ฟังก์ชันนี้กำลังได้รับการปรับปรุง',
-      CHAT: 'แชทสด'
+      CHAT: 'แชทสด',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'เลือกขนาดบัญชีของคุณ',
+      ONE_PHASE: 'ขั้นตอนเดียว',
+      TWO_PHASE: 'สองขั้นตอน',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'เลเวอเรจ 1:100',
+      LEVERAGE_1_30: 'เลเวอเรจ 1:30',
+      OVERNIGHT_WEEKEND: 'ข้ามคืนและวันหยุดสุดสัปดาห์',
+      DURING_NEWS_RELEASES: 'ในช่วงประกาศข่าว',
+      CHALLENGE_PHASE: 'ช่วงความท้าทาย',
+      EVALUATION_PHASE: 'ช่วงการประเมิน',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'ค่าธรรมเนียม',
+      PROFIT_TARGET: 'เป้าหมายกำไร',
+      MAX_DAILY_LOSS: 'การขาดทุนสูงสุดต่อวัน',
+      MAX_TOTAL_LOSS: 'การขาดทุนสูงสุดรวม',
+      MIN_TRADING_DAYS: 'จำนวนวันเทรดขั้นต่ำ',
+      TOTAL_PERIOD: 'ระยะเวลาทั้งหมด',
+      START_CHALLENGE: 'เริ่มความท้าทาย',
+      BUY_CHALLENGE: 'ซื้อความท้าทาย',
+      FOR_ACCOUNT: 'สำหรับบัญชี {balance}',
+      BUY_ONE_GET_ONE_FREE: 'ซื้อ 1 แถม 1 ฟรี'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'รายได้จากเทรดเดอร์ทั่วโลก',
+      PAYOUT_CERTIFICATE: 'ใบรับรองการจ่ายเงิน',
+      TRADER_INFO: 'ข้อมูลเทรดเดอร์',
+      TRADER_NAME: 'ชื่อเทรดเดอร์',
+      TRADER_COUNTRY: 'ประเทศของเทรดเดอร์'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'ทำไมต้องเลือก Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'เทรดเดอร์ของเรากล่าวว่า',
+      PAYOUT: 'การจ่ายเงิน: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'ฟังจากชุมชนของเรา',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} รีวิว'
     }
   },
   TRADING_CONDITION: {
@@ -1575,6 +1618,7 @@ export const TEXTS = {
   TABBAR: {
     HOME: 'หน้าแรก',
     CHAT: 'แชท',
+    FAQ: 'FAQ',
     PROMOTIONS: 'โปรโมชั่น'
   },
   PAYOUT_RESULT: {

@@ -1339,7 +1339,8 @@ export const TEXTS = {
       START_FROM: 'Start from only',
       START_FROM_ONLY: 'Start from only $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: 'Reviews70 Great',
+      JOIN_TRADERS_COUNT: 'Join 100,000+ Traders'
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
@@ -1631,6 +1632,7 @@ export const TEXTS = {
     HOME: 'Home',
     ACCOUNT: 'Account',
     CHAT: 'Chat',
+    FAQ: 'FAQ',
     PROMOTIONS: 'Promotions'
   },
   PAYOUT_RESULT: {

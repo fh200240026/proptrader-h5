@@ -195,16 +195,16 @@ export const nestedRoutes = [
             }
           },
           {
-            path: 'chat',
-            name: ROUTES.CHAT,
-            component: Chat
-          },
-          {
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
             component: Promotions
           }
         ]
+      },
+      {
+        path: 'chat',
+        name: ROUTES.CHAT,
+        component: Chat
       },
       {
         path: '/account',

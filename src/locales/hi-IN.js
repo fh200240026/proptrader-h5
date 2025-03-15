@@ -1334,7 +1334,8 @@ export const TEXTS = {
       START_FROM: 'केवल से शुरू',
       START_FROM_ONLY: 'केवल $19.8 से शुरू',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'समीक्षाएँ70 महान'
+      REVIEWS70_GREAT: 'समीक्षाएँ70 महान',
+      JOIN_TRADERS_COUNT: '100,000+ ट्रेडर्स शामिल हों'
     },
     ACCOUNTSIZE: {
       TITLE: 'अपना खाता आकार चुनें',
@@ -1360,8 +1361,8 @@ export const TEXTS = {
       CHOOSE_YOUR_ACCOUNT_SIZE: 'अपना खाता आकार चुनें',
       ONE_PHASE: 'एक चरण',
       TWO_PHASE: 'दो चरण',
-      VBS_BASIC: 'VBS Basic',
-      VBS_PRO: 'VBS Pro',
+      VBS_BASIC: 'VBS बेसिक',
+      VBS_PRO: 'VBS प्रो',
       LEVERAGE_1_100: 'लीवरेज 1:100',
       LEVERAGE_1_30: 'लीवरेज 1:30',
       OVERNIGHT_WEEKEND: 'ओवरनाइट और विघटन',
@@ -1379,6 +1380,26 @@ export const TEXTS = {
       BUY_CHALLENGE: 'चैलेंज खरीदें',
       FOR_ACCOUNT: 'खाते के लिए {balance}',
       BUY_ONE_GET_ONE_FREE: '1 खरीदें और 1 मुफ्त'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'वैश्विक स्तर पर ट्रेडर्स द्वारा अर्जित',
+      PAYOUT_CERTIFICATE: 'भुगतान प्रमाणपत्र',
+      TRADER_INFO: 'ट्रेडर जानकारी',
+      TRADER_NAME: 'ट्रेडर का नाम',
+      TRADER_COUNTRY: 'ट्रेडर का देश'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Vebson को क्यों चुनें?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'हमारे ट्रेडर्स क्या कह रहे हैं',
+      PAYOUT: 'भुगतान: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'हमारे समुदाय से सुनें',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} समीक्षाएँ'
     }
   },
   TRADING_CONDITION: {
@@ -1605,6 +1626,7 @@ export const TEXTS = {
     HOME: 'होम',
     ACCOUNT: 'खाता',
     CHAT: 'चैट',
+    FAQ: 'FAQ',
     PROMOTIONS: 'प्रोमोशन'
   },
   PAYOUT_RESULT: {

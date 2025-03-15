@@ -1296,7 +1296,8 @@ export const TEXTS = {
       START_FROM: '从只有',
       START_FROM_ONLY: '从只有 $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: '评论70 Great'
+      REVIEWS70_GREAT: '评论70 Great',
+      JOIN_TRADERS_COUNT: '加入100,000+交易者'
     },
     ACCOUNTSIZE: {
       TITLE: '选择您的账户规模',
@@ -1336,7 +1337,29 @@ export const TEXTS = {
       MIN_TRADING_DAYS: '最小交易天数',
       TOTAL_PERIOD: '总交易周期',
       START_CHALLENGE: '开始挑战',
-      BUY_CHALLENGE: '购买挑战'
+      BUY_CHALLENGE: '购买挑战',
+      FOR_ACCOUNT: '{balance} 账户',
+      BUY_ONE_GET_ONE_FREE: '买1送1'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: '全球交易者收益',
+      PAYOUT_CERTIFICATE: '支付证书',
+      TRADER_INFO: '交易者信息',
+      TRADER_NAME: '交易者姓名',
+      TRADER_COUNTRY: '交易者国家'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: '为什么选择Vebson？',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: '我们的交易者怎么说',
+      PAYOUT: '支付: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: '听听我们社区的声音',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count}条评论'
     }
   },
   TRADING_CONDITION: {
@@ -1563,6 +1586,7 @@ export const TEXTS = {
     HOME: '主页',
     ACCOUNT: '账户',
     CHAT: '聊天',
+    FAQ: 'FAQ',
     PROMOTIONS: '促销'
   },
   PAYOUT_RESULT: {

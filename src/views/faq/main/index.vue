@@ -1,86 +1,89 @@
 <template>
   <div class="faq-main" ref="keepScrollWrapper">
-    <page-header-bar />
-    <!-- 头部标题 -->
-    <div class="faq-header">
-      <h1>{{ t('FAQ.TITLE') }}</h1>
-      <div class="header-line" />
-    </div>
-
-    <!-- FAQ 内容 -->
-    <div class="faq-content-container">
-      <!-- 搜索框 -->
-      <div class="search-box">
-        <div class="search-input">
-          <van-field
-            v-model="searchQuery"
-            :placeholder="t('FAQ.SEARCH_PLACEHOLDER')"
-            class="custom-field"
-            clearable
-            @clear="handleSearch"
-          />
-        </div>
-        <div class="search-btn" @click="handleSearch">
-          <img src="@/assets/images/icon_search@2x.png" alt="search" />
-        </div>
+    <sub-page-layout :title="t('FAQ.TITLE')" :show-back="true">
+      <!-- <page-header-bar /> -->
+      <!-- 头部标题 -->
+      <div class="faq-header">
+        <h1>{{ t('FAQ.TITLE') }}</h1>
+        <div class="header-line" />
       </div>
 
-      <!-- 搜索结果容器 -->
-      <div
-        v-if="searchQuery && searchResults.length > 0"
-        class="search-results"
-        v-pseudo-class:before="'gradient-border-1'"
-      >
-        <div class="search-title">{{ searchQuery }}</div>
-        <div class="results-list">
-          <div
-            v-for="(item, index) in searchResults"
-            :key="index"
-            class="question-item"
-            :class="{
-              clicked: clickedQuestion.question === item.question
-            }"
-            @click="handleQuestionClick(item.sectionIndex, item.itemIndex, item.question)"
-          >
-            <div class="question-arrow" />
-            <div class="question-text" v-html="highlightText(item.question)"></div>
+      <!-- FAQ 内容 -->
+      <div class="faq-content-container">
+        <!-- 搜索框 -->
+        <div class="search-box">
+          <div class="search-input">
+            <van-field
+              v-model="searchQuery"
+              :placeholder="t('FAQ.SEARCH_PLACEHOLDER')"
+              class="custom-field"
+              clearable
+              @clear="handleSearch"
+            />
+          </div>
+          <div class="search-btn" @click="handleSearch">
+            <img src="@/assets/images/icon_search@2x.png" alt="search" />
           </div>
         </div>
-      </div>
 
-      <!-- FAQ 列表 -->
-      <div class="faq-list" v-loading="faqLoading">
-        <div v-for="(section, index) in faqSections" :key="index" class="faq-section">
-          <!-- 分类标题 -->
-          <div class="section-title">{{ section.faqType }}</div>
-
-          <!-- 问题列表 -->
-          <div class="question-list">
+        <!-- 搜索结果容器 -->
+        <div
+          v-if="searchQuery && searchResults.length > 0"
+          class="search-results"
+          v-pseudo-class:before="'gradient-border-1'"
+        >
+          <div class="search-title">{{ searchQuery }}</div>
+          <div class="results-list">
             <div
-              v-for="(item, itemIndex) in section.list"
-              :key="itemIndex"
+              v-for="(item, index) in searchResults"
+              :key="index"
               class="question-item"
               :class="{
                 clicked: clickedQuestion.question === item.question
               }"
-              @click="handleQuestionClick(index, itemIndex, item.question)"
+              @click="handleQuestionClick(item.sectionIndex, item.itemIndex, item.question)"
             >
               <div class="question-arrow" />
               <div class="question-text" v-html="highlightText(item.question)"></div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- 添加固定的跳转按钮 -->
-    <div class="fixed-message-btn" v-touch @click="handleMessageClick">
-      <span>{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
-    </div>
+        <!-- FAQ 列表 -->
+        <div class="faq-list" v-loading="faqLoading">
+          <div v-for="(section, index) in faqSections" :key="index" class="faq-section">
+            <!-- 分类标题 -->
+            <div class="section-title">{{ section.faqType }}</div>
+
+            <!-- 问题列表 -->
+            <div class="question-list">
+              <div
+                v-for="(item, itemIndex) in section.list"
+                :key="itemIndex"
+                class="question-item"
+                :class="{
+                  clicked: clickedQuestion.question === item.question
+                }"
+                @click="handleQuestionClick(index, itemIndex, item.question)"
+              >
+                <div class="question-arrow" />
+                <div class="question-text" v-html="highlightText(item.question)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 添加固定的跳转按钮 -->
+      <div class="fixed-message-btn" v-touch @click="handleMessageClick">
+        <span>{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
+      </div>
+    </sub-page-layout>
   </div>
 </template>
 
 <script setup name="FAQMain">
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'

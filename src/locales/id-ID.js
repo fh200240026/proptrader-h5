@@ -1339,7 +1339,8 @@ export const TEXTS = {
       START_FROM: 'Mulai dari',
       START_FROM_ONLY: 'Mulai dari hanya $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Ulasan70 Bagus'
+      REVIEWS70_GREAT: 'Ulasan70 Bagus',
+      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader'
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Ukuran Akun Anda',
@@ -1361,7 +1362,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'Kondisi trading',
       CHALLENGE: 'Tantangan',
       TOAST: 'Fungsionalitas masih dalam perbaikan',
-      CHAT: 'Obrolan Langsung'
+      CHAT: 'Obrolan Langsung',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Pilih Ukuran Akun Anda',
+      ONE_PHASE: 'Satu-Fase',
+      TWO_PHASE: 'Dua-Fase',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Leverage 1:100',
+      LEVERAGE_1_30: 'Leverage 1:30',
+      OVERNIGHT_WEEKEND: 'Overnight dan Weekend',
+      DURING_NEWS_RELEASES: 'Selama rilis berita',
+      CHALLENGE_PHASE: 'Fase Tantangan',
+      EVALUATION_PHASE: 'Fase Evaluasi',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Biaya',
+      PROFIT_TARGET: 'Target Keuntungan',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MIN_TRADING_DAYS: 'Minimal Hari Trading',
+      TOTAL_PERIOD: 'Total Periode',
+      START_CHALLENGE: 'Mulai Tantangan',
+      BUY_CHALLENGE: 'Beli Tantangan',
+      FOR_ACCOUNT: 'untuk akun {balance}',
+      BUY_ONE_GET_ONE_FREE: 'Beli 1 Gratis 1'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Diperoleh oleh Trader Secara Global',
+      PAYOUT_CERTIFICATE: 'Sertifikat Pembayaran',
+      TRADER_INFO: 'Info Trader',
+      TRADER_NAME: 'Nama Trader',
+      TRADER_COUNTRY: 'Negara Trader'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Mengapa Memilih Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'Apa kata Trader kami',
+      PAYOUT: 'Pembayaran: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Dengarkan dari komunitas kami',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} Ulasan'
     }
   },
   TRADING_CONDITION: {
@@ -1586,6 +1629,7 @@ export const TEXTS = {
     HOME: 'Beranda',
     ACCOUNT: 'Akun',
     CHAT: 'Obrolan',
+    FAQ: 'FAQ',
     PROMOTIONS: 'Promosi'
   },
   PAYOUT_RESULT: {

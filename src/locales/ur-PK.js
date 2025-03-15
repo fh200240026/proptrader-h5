@@ -1335,7 +1335,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'ٹریڈنگ شرائط',
       CHALLENGE: 'چیلنج',
       TOAST: 'فنکشنلٹی ابھی بہتر کی جا رہی ہے',
-      CHAT: 'لائیو چیٹ'
+      CHAT: 'لائیو چیٹ',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'اپنا اکاؤنٹ سائز منتخب کریں',
+      ONE_PHASE: 'ایک مرحلہ',
+      TWO_PHASE: 'دو مرحلہ',
+      VBS_BASIC: 'VBS بنیادی',
+      VBS_PRO: 'VBS پروفیشنل',
+      LEVERAGE_1_100: 'لیوریج 1:100',
+      LEVERAGE_1_30: 'لیوریج 1:30',
+      OVERNIGHT_WEEKEND: 'اوورنائٹ اور ویکینڈ',
+      DURING_NEWS_RELEASES: 'خبروں کی ریلیز کے دوران',
+      CHALLENGE_PHASE: 'چیلنج فیز',
+      EVALUATION_PHASE: 'تشخیصی فیز',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'فیس',
+      PROFIT_TARGET: 'منافع کا ہدف',
+      MAX_DAILY_LOSS: 'زیادہ سے زیادہ روزانہ نقصان',
+      MAX_TOTAL_LOSS: 'زیادہ سے زیادہ کل نقصان',
+      MIN_TRADING_DAYS: 'کم از کم ٹریڈنگ دن',
+      TOTAL_PERIOD: 'کل مدت',
+      START_CHALLENGE: 'چیلنج شروع کریں',
+      BUY_CHALLENGE: 'چیلنج خریدیں',
+      FOR_ACCOUNT: '{balance} اکاؤنٹ کے لیے',
+      BUY_ONE_GET_ONE_FREE: '1 خریدیں 1 مفت پائیں'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'عالمی سطح پر ٹریڈرز کی آمدنی',
+      PAYOUT_CERTIFICATE: 'ادائیگی سرٹیفکیٹ',
+      TRADER_INFO: 'ٹریڈر کی معلومات',
+      TRADER_NAME: 'ٹریڈر کا نام',
+      TRADER_COUNTRY: 'ٹریڈر کا ملک'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Vebson کو کیوں منتخب کریں؟',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'ہمارے ٹریڈرز کیا کہہ رہے ہیں',
+      PAYOUT: 'ادائیگی: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'ہماری کمیونٹی سے سنیں',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} جائزے'
     }
   },
   TRADING_CONDITION: {
@@ -1562,6 +1604,7 @@ export const TEXTS = {
     HOME: 'ہوم',
     ACCOUNT: 'اکاؤنٹ',
     CHAT: 'چیٹ',
+    FAQ: 'FAQ',
     PROMOTIONS: 'پروموشنز'
   },
   PAYOUT_RESULT: {
