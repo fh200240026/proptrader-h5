@@ -1,6 +1,6 @@
 <template>
   <div class="why-choose-us">
-    <h2 class="section-title">Why Choose Vebson?</h2>
+    <h2 class="section-title">{{ t('HOME.WHY_CHOOSE_US.TITLE') }}</h2>
     <div
       class="stats-container"
       v-optional-scroll="{
@@ -51,7 +51,7 @@
                   alt="trustpilot"
                   class="trustpilot-icon"
                 />
-                <span class="trustpilot-text">Trustpilot</span>
+                <span class="trustpilot-text">{{ t('HOME.WHY_CHOOSE_US.TRUSTPILOT') }}</span>
               </div>
             </div>
           </template>
@@ -68,91 +68,83 @@
   </div>
 </template>
 
-<script>
-import { defineComponent, ref, computed } from 'vue'
+<script setup>
+import { computed } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
+import { useI18n } from 'vue-i18n'
 
-export default defineComponent({
-  name: 'WhyChooseUs',
-  setup() {
-    const homeDataStore = useHomeDataStore()
-
-    // 从store中获取productData数据
-    const productData = computed(() => {
-      return homeDataStore.homeData?.productData || []
-    })
-
-    // 将API数据映射到组件所需的格式
-    const statItems = computed(() => {
-      if (!productData.value || productData.value.length === 0) {
-        return []
-      }
-
-      // 预定义类型映射数组，按照接口返回的数组顺序
-      const typeMap = [
-        'rating', // Trustpilot
-        'cumulative-revenue', // Cumulative Revenue
-        'top-earning', // Top-Earning Trader
-        'average-return', // Vebson Users
-        'countries-worldwide', // Countries Worldwide
-        'high-success-rate' // High success rate
-      ]
-
-      return productData.value.map((item, index) => {
-        const dataContent = item.dataContent
-        const name = item.name
-        const type = index < typeMap.length ? typeMap[index] : 'default'
-
-        // 根据类型返回不同格式的数据
-        if (type === 'rating') {
-          return {
-            type,
-            score: dataContent,
-            description: name
-          }
-        } else {
-          return {
-            type,
-            highlight: dataContent,
-            description: name
-          }
-        }
-      })
-    })
-
-    const getIconPath = type => {
-      const iconMap = {
-        'cumulative-revenue': new URL(
-          '@/assets/images/home/home-cumulative-revenue@2x.png',
-          import.meta.url
-        ).href,
-        'top-earning': new URL(
-          '@/assets/images/home/home-top-earning-trader@2x.png',
-          import.meta.url
-        ).href,
-        'average-return': new URL(
-          '@/assets/images/home/home-average-return@2x.png',
-          import.meta.url
-        ).href,
-        'countries-worldwide': new URL(
-          '@/assets/images/home/home-countries-worldwide@2x.png',
-          import.meta.url
-        ).href,
-        'high-success-rate': new URL(
-          '@/assets/images/home/home-high-success-rate@2x.png',
-          import.meta.url
-        ).href,
-        default: new URL('@/assets/images/home/home-default@2x.png', import.meta.url).href
-      }
-      return iconMap[type] || new URL('@/assets/images/logo/logo_white.png', import.meta.url).href
-    }
-
-    return {
-      statItems,
-      getIconPath
-    }
-  }
+defineOptions({
+  name: 'WhyChooseUs'
 })
+
+const homeDataStore = useHomeDataStore()
+const { t } = useI18n()
+
+// 从store中获取productData数据
+const productData = computed(() => {
+  return homeDataStore.homeData?.productData || []
+})
+
+// 将API数据映射到组件所需的格式
+const statItems = computed(() => {
+  if (!productData.value || productData.value.length === 0) {
+    return []
+  }
+
+  // 预定义类型映射数组，按照接口返回的数组顺序
+  const typeMap = [
+    'rating', // Trustpilot
+    'cumulative-revenue', // Cumulative Revenue
+    'top-earning', // Top-Earning Trader
+    'average-return', // Vebson Users
+    'countries-worldwide', // Countries Worldwide
+    'high-success-rate' // High success rate
+  ]
+
+  return productData.value.map((item, index) => {
+    const dataContent = item.dataContent
+    const name = item.name
+    const type = index < typeMap.length ? typeMap[index] : 'default'
+
+    // 根据类型返回不同格式的数据
+    if (type === 'rating') {
+      return {
+        type,
+        score: dataContent,
+        description: name
+      }
+    } else {
+      return {
+        type,
+        highlight: dataContent,
+        description: name
+      }
+    }
+  })
+})
+
+const getIconPath = type => {
+  const iconMap = {
+    'cumulative-revenue': new URL(
+      '@/assets/images/home/home-cumulative-revenue@2x.png',
+      import.meta.url
+    ).href,
+    'top-earning': new URL('@/assets/images/home/home-top-earning-trader@2x.png', import.meta.url)
+      .href,
+    'average-return': new URL('@/assets/images/home/home-average-return@2x.png', import.meta.url)
+      .href,
+    'countries-worldwide': new URL(
+      '@/assets/images/home/home-countries-worldwide@2x.png',
+      import.meta.url
+    ).href,
+    'high-success-rate': new URL(
+      '@/assets/images/home/home-high-success-rate@2x.png',
+      import.meta.url
+    ).href,
+    default: new URL('@/assets/images/home/home-default@2x.png', import.meta.url).href
+  }
+  return iconMap[type] || new URL('@/assets/images/logo/logo_white.png', import.meta.url).href
+}
 </script>
 
 <style lang="scss" scoped>

@@ -1,6 +1,6 @@
 <template>
   <div class="trader-testimonials">
-    <h2 class="section-title">What our Traders are saying</h2>
+    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}</h2>
     <div class="testimonials-slider" ref="sliderRef">
       <div
         v-for="(trader, index) in videoData"
@@ -24,7 +24,9 @@
             ></span>
             <span class="name">{{ trader.name }}</span>
           </div>
-          <span class="payout">Payout: ${{ trader.payout?.toLocaleString() || '0' }}</span>
+          <span class="payout">{{
+            t('HOME.TRADER_TESTIMONIALS.PAYOUT', { amount: trader.payout?.toLocaleString() || '0' })
+          }}</span>
         </div>
       </div>
     </div>
@@ -44,6 +46,7 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
+import { useI18n } from 'vue-i18n'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
 import VideoPlayer from '@/components/common/VideoPlayer.vue'
 
@@ -52,6 +55,7 @@ defineOptions({
 })
 
 const homeDataStore = useHomeDataStore()
+const { t } = useI18n()
 const videoData = computed(() => homeDataStore.homeData?.videoData || [])
 
 const currentIndex = ref(1) // 默认中间卡片为活跃状态
@@ -137,23 +141,21 @@ const handleScroll = () => {
   }
 }
 
-// 初始化滚动到中间位置
-onMounted(() => {
-  // 等待数据加载完成
-  watch(
-    () => videoData.value.length,
-    newLength => {
-      if (newLength > 0) {
-        currentIndex.value = 1
-        nextTick(() => {
-          scrollToCard(currentIndex.value)
-          sliderRef.value?.addEventListener('scroll', handleScroll)
-        })
-      }
-    },
-    { immediate: true }
-  )
-})
+watch(
+  () => videoData.value.length,
+  newLength => {
+    if (newLength > 0) {
+      currentIndex.value = 1
+      nextTick(() => {
+        scrollToCard(currentIndex.value)
+        sliderRef.value?.addEventListener('scroll', handleScroll)
+      })
+    }
+  },
+  { immediate: true, deep: true }
+)
+
+onMounted(() => {})
 
 onBeforeUnmount(() => {
   sliderRef.value?.removeEventListener('scroll', handleScroll)

@@ -27,11 +27,15 @@
           speed: 5,
           direction: 'left',
           hover: true,
-          infinite: true,
+          infinite: false,
           inertia: {
             enabled: false
           },
-          reset: false
+          reset: {
+            enabled: true,
+            resetStartPauseTime: 1000,
+            resetEndPauseTime: 1000
+          }
         }"
       >
         <div class="avatar-list">

@@ -9,7 +9,6 @@
         <trader-testimonials />
         <global-earnings />
         <community-reviews />
-        <div class="bottom-space"></div>
       </div>
     </div>
     <ad-dialog />
@@ -49,7 +48,7 @@ const homeLoading = ref(false)
 const homeMainRef = ref(null)
 
 // 获取首页数据
-const fetchHomeData = async () => {
+const fetchAllHomeData = async () => {
   try {
     homeLoading.value = true
     await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
@@ -60,9 +59,16 @@ const fetchHomeData = async () => {
   }
 }
 
+// 在组件挂载时就获取数据，不只在 activated 时
+onMounted(async () => {
+  await fetchAllHomeData()
+})
+
 onActivated(() => {
-  // 获取首页数据
-  fetchHomeData()
+  // 再次检查数据，如果需要则刷新
+  if (!homeDataStore.homeData || !homeNewStore.homeData) {
+    fetchAllHomeData()
+  }
 
   // 访问首页埋点
   Promise.resolve(
@@ -107,10 +113,6 @@ onActivated(() => {
     overscroll-behavior: none;
     position: relative;
     z-index: 1;
-  }
-
-  .bottom-space {
-    height: 50px;
   }
 
   .start-challenge-container {

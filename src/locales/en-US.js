@@ -1368,6 +1368,9 @@ export const TEXTS = {
       VBS_BASIC: 'VBS Basic',
       VBS_PRO: 'VBS Pro',
       LEVERAGE_1_100: 'Leverage 1:100',
+      LEVERAGE_1_30: 'Leverage 1:30',
+      OVERNIGHT_WEEKEND: 'Overnight and Weekend',
+      DURING_NEWS_RELEASES: 'During news releases',
       CHALLENGE_PHASE: 'Challenge Phase',
       EVALUATION_PHASE: 'Evaluation Phase',
       PROP_TRADER: 'Prop Trader',
@@ -1378,7 +1381,9 @@ export const TEXTS = {
       MIN_TRADING_DAYS: 'Min Trading Days',
       TOTAL_PERIOD: 'Total Period',
       START_CHALLENGE: 'Start Challenge',
-      BUY_CHALLENGE: 'Buy Challenge'
+      BUY_CHALLENGE: 'Buy Challenge',
+      FOR_ACCOUNT: 'for {balance} account',
+      BUY_ONE_GET_ONE_FREE: 'Buy 1 Get 1 Free'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Earned by Traders Globally',
@@ -1386,6 +1391,19 @@ export const TEXTS = {
       TRADER_INFO: 'Trader Info',
       TRADER_NAME: 'Trader Name',
       TRADER_COUNTRY: 'Trader Country'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Why Choose Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'What our Traders are saying',
+      PAYOUT: 'Payout: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Hear it from our community',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} Reviews'
     }
   },
   TRADING_CONDITION: {

@@ -34,7 +34,7 @@
                 <span class="name">{{ trader.name }}</span>
               </div>
               <div class="vebson-logo">
-                <img src="@/assets/images/logo/logo_white.png" alt="Vebson" />
+                <img src="@/assets/images/logo/vlogo.png" alt="Vebson" />
               </div>
             </div>
           </div>
@@ -115,7 +115,7 @@ watch(
 
   &::before {
     position: absolute;
-    top: -100px;
+    top: -95px;
     left: 50%;
     transform: translateX(-50%);
     z-index: -1;
@@ -133,7 +133,7 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 30px 0 24px;
+    margin: 15px 0;
     padding: 10px 0;
     color: #fff;
     font-family: $font-family-sf;
@@ -155,8 +155,9 @@ watch(
 
   .earnings-list {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     height: 100%;
+    padding: 0 8px;
   }
 
   /* 添加空状态样式 */
@@ -172,7 +173,7 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    flex: 0 0 130px;
+    flex: 0 0 auto;
     width: 130px;
     height: 65px;
     background: linear-gradient(
@@ -181,11 +182,6 @@ watch(
       rgb(34 85 99 / 80%) 46%,
       rgb(14 42 56 / 80%) 97%
     );
-
-    // background: url('@/assets/images/home/home-earning-card@2x.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
     border-radius: 4px;
     overflow: hidden;
     box-sizing: border-box;
@@ -196,20 +192,21 @@ watch(
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      align-items: start;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
       height: 100%;
-      padding: 16px 12px;
+      padding: 10px 8px;
     }
 
     .payout-label {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
       font-family: $font-family-sf;
       font-size: 9px;
       font-weight: 300;
       margin-bottom: 8px;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .amount {
@@ -217,19 +214,22 @@ watch(
       font-family: $font-family-sf;
       font-size: 14px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .trader-info {
+      position: absolute;
+      bottom: 5px;
+      left: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 2px;
+      max-width: 80%;
 
       .flag-icon {
         display: inline-block;
-        width: 20px;
-        height: 20px;
+        width: 12px;
+        height: 8px;
         border-radius: 50%;
         background-size: cover;
         background-position: center;
@@ -237,25 +237,23 @@ watch(
         overflow: hidden;
         background-origin: content-box;
         padding: 1px;
-        background-color: #fff;
         box-sizing: border-box;
       }
 
       .name {
-        color: #fff;
+        color: rgb(255 255 255 / 70%);
         font-family: $font-family-sf;
-        font-size: 14px;
+        font-size: 8px;
         font-weight: 500;
       }
     }
 
     .vebson-logo {
       position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 32px;
-      height: 32px;
+      right: 3px;
+      bottom: 3px;
+      width: 30px;
+      height: 30px;
 
       img {
         width: 100%;

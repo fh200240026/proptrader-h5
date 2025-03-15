@@ -52,9 +52,22 @@
       </div>
     </div>
 
-    <!-- 杠杆提示 -->
-    <div class="leverage-info">
-      <van-icon name="success" /> {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
+    <!-- 账户特性说明 -->
+    <div v-if="selectedVbsType === 'basic'" class="account-features">
+      <van-icon name="success" class="success-icon" /> {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
+    </div>
+    <div v-else class="account-features pro-features">
+      <div class="feature-item">
+        <van-icon name="success" class="success-icon" />
+        {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
+      </div>
+      <div class="feature-item">
+        <van-icon name="success" class="success-icon" />
+        {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
+      </div>
+      <div class="feature-item">
+        <van-icon name="success" class="success-icon" /> {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_30') }}
+      </div>
     </div>
 
     <!-- 账户金额选择 -->
@@ -290,10 +303,13 @@
           <div class="button-text-group">
             <span class="button-text-main">{{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}</span>
             <span class="button-text-sub"
-              >{{ currentPrice }} for {{ selectedBalance }} account</span
+              >{{ currentPrice }}
+              {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}</span
             >
           </div>
-          <span v-if="hasBuyOneGetOne" class="promotion-tag buy-one-tag">Buy 1 Get 1 Free</span>
+          <span v-if="hasBuyOneGetOne" class="promotion-tag buy-one-tag">{{
+            t('HOME.ACCOUNTSIZE.BUY_ONE_GET_ONE_FREE')
+          }}</span>
         </div>
       </van-button>
     </div>
@@ -934,18 +950,38 @@ const goToChallenge = () => {
   }
 }
 
-// 杠杆信息
-.leverage-info {
+// 账户特性说明
+.account-features {
   color: #07b67a;
   font-size: 9px;
   line-height: 10px;
   text-align: center;
   margin-bottom: 16px;
 
-  .van-icon {
-    color: #07b67a;
-    vertical-align: middle;
+  .success-icon {
     margin-right: 4px;
+    font-size: 12px;
+  }
+}
+
+// Pro特性
+.pro-features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 16px;
+  text-align: left;
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    font-size: 9px;
+
+    .success-icon {
+      margin-right: 4px;
+      font-size: 12px;
+    }
   }
 }
 

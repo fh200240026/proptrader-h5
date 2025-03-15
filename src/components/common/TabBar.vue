@@ -22,8 +22,8 @@
       </van-tabbar-item>
 
       <van-tabbar-item class="home-tab" @click="handleTabClick('/home/main')">
-        <img src="@/assets/images/logo/logo_white.png" class="home-icon" />
-        <!-- <span class="tab-text">{{ $t('TABBAR.HOME') }}</span> -->
+        <img src="@/assets/images/logo/vlogo.png" class="home-icon" />
+        <span class="tab-text home-tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 
       <van-tabbar-item @click="handleTabClick('/home/chat')">
@@ -197,24 +197,32 @@ const getTabIcon = (type, isActive) => {
 
   .home-tab {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     flex: none;
     width: 60px;
     height: 60px;
     background: #000;
     border-radius: 50%;
     margin-top: -15px;
-    overflow: hidden;
+    overflow: visible;
 
     .home-icon {
       position: absolute;
-      top: 50%;
-      left: 70%;
+      top: 40%;
+      left: 53%;
       transform: translate(-50%, -50%);
-      width: 93px;
-      height: 89px;
+      width: 40px;
+      height: 35px;
     }
 
-    .tab-text {
+    .home-tab-text {
+      position: absolute;
+      bottom: 0;
+      left: 53%;
+      transform: translateX(-50%);
       font-family: $font-family-sf-medium;
       font-size: 12px;
       font-weight: 500;
