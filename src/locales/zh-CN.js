@@ -1622,6 +1622,9 @@ export const TEXTS = {
   REGISTER: {
     INFO: '享受大折扣，低至5折！',
     COUNTRY_ANOTHER: '选择其他国家'
+  },
+  GUIDE: {
+    STEP01_TITLE: '我们相信VEBSON'
   }
 }
 

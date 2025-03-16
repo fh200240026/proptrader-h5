@@ -32,7 +32,7 @@ const handleGoLogin = isRegister => {
   align-items: center;
   padding: 0 30px 75px;
   gap: 15px;
-  @media screen and (max-height: 700px) {
+  @media screen and (max-height: 800px) {
     padding-bottom: 30px;
   }
   .btn {

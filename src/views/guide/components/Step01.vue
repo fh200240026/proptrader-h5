@@ -1,10 +1,7 @@
 <template>
   <div class="step-container">
     <div class="title">{{ t('GUIDE.STEP01_TITLE') }}</div>
-    <div>
-      <StepIndicator v-model="currentStep" />
-      <BtnGroup />
-    </div>
+    <div class="img-con"></div>
   </div>
 </template>
 
@@ -46,11 +43,7 @@ const handleNext = async () => {
 .step-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100vh;
-  background: url('@/assets/images/guide/step1.png') no-repeat;
-  background-size: cover;
-  background-position: center;
+  height: 100%;
 
   .title {
     color: $text-white-0;
@@ -59,9 +52,17 @@ const handleNext = async () => {
     text-align: center;
     padding-top: 40px;
 
-    @media screen and (height <= 700px) {
+    @media screen and (height <= 800px) {
       padding-top: 10px;
     }
+  }
+
+  .img-con {
+    flex: 1;
+    background-image: url('@/assets/images/guide/step1-img.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
   }
 }
 </style>

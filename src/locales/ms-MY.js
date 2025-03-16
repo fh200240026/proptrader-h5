@@ -1661,27 +1661,11 @@ export const TEXTS = {
     CREATE_TIME: 'Masa Dibuat:'
   },
   REGISTER: {
-    INFO: 'Dapatkan diskaun besar, sehingga 50%!'
+    INFO: 'Dapatkan diskaun besar, sehingga 50%!',
+    COUNTRY_ANOTHER: 'Pilih Negara Lain'
   },
-  GLOBAL_EARNINGS: {
-    TITLE: 'Diperoleh oleh Pedagang Secara Global',
-    PAYOUT_CERTIFICATE: 'Sijil Pembayaran',
-    TRADER_INFO: 'Maklumat Pedagang',
-    TRADER_NAME: 'Nama Pedagang',
-    TRADER_COUNTRY: 'Negara Pedagang'
-  },
-  WHY_CHOOSE_US: {
-    TITLE: 'Mengapa Memilih Vebson?',
-    TRUSTPILOT: 'Trustpilot'
-  },
-  TRADER_TESTIMONIALS: {
-    TITLE: 'Apa yang dikatakan oleh Pedagang kami',
-    PAYOUT: 'Pembayaran: ${amount}'
-  },
-  COMMUNITY_REVIEWS: {
-    TITLE: 'Dengar dari komuniti kami',
-    TRUSTPILOT: 'Trustpilot',
-    RATING_SCORE: '4.6/5 {count} Ulasan'
+  GUIDE: {
+    STEP01_TITLE: 'Kami Percaya Vebson'
   }
 }
 

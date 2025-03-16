@@ -1662,7 +1662,11 @@ export const TEXTS = {
     CREATE_TIME: 'Waktu Dibuat:'
   },
   REGISTER: {
-    INFO: 'Dapatkan diskon besar, hingga 50%!'
+    INFO: 'Dapatkan diskon besar, hingga 50%!',
+    COUNTRY_ANOTHER: 'Pilih Negara Lain'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'Kami Percaya Vebson'
   }
 }
 

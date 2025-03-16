@@ -1,65 +1,70 @@
 <template>
-  <div class="login-page">
+  <div class="login-page" :class="{ 'register-page': currentTab === 'register' }">
     <Logo v-if="currentTab === 'login'" />
     <RegisterLogo v-else />
-
-    <div class="tab-container">
-      <div class="tab-item" :class="{ active: currentTab === 'login' }" @click="switchTab('login')">
-        {{ t('TABS.SIGN_IN') }}
-      </div>
-      <div
-        class="tab-item"
-        :class="{ active: currentTab === 'register' }"
-        @click="switchTab('register')"
-      >
-        {{ t('TABS.REGISTER') }}
-      </div>
-    </div>
-
-    <div class="form-container">
-      <!-- 根据当前标签显示对应的登录组件 -->
-      <login-item
-        v-if="currentTab === 'login'"
-        v-model:loading="loginLoading"
-        v-model:can-login="canLogin"
-        @login="handleLogin"
-        ref="loginRef"
-      />
-      <register-item
-        v-else
-        v-model:loading="loginLoading"
-        v-model:can-login="canLogin"
-        @register="handleRegister"
-        @switch-tab="() => switchTab('login')"
-        ref="phoneLoginRef"
-      />
-
-      <div v-if="currentTab === 'login'" class="action-links">
-        <van-checkbox
-          v-model="isRemember"
-          icon-size="12"
-          :icon="checked => (checked ? 'success' : '')"
-          ><span class="link" style="color: #fff">{{
-            t('BUTTONS.REMEMBER_ME')
-          }}</span></van-checkbox
+    <div>
+      <div class="tab-container">
+        <div
+          class="tab-item"
+          :class="{ active: currentTab === 'login' }"
+          @click="switchTab('login')"
         >
-        <router-link :to="{ name: ROUTES.FORGOT_PASSWORD }" class="link">{{
-          t('LINKS.FORGOT_PASSWORD')
-        }}</router-link>
+          {{ t('TABS.SIGN_IN') }}
+        </div>
+        <div
+          class="tab-item"
+          :class="{ active: currentTab === 'register' }"
+          @click="switchTab('register')"
+        >
+          {{ t('TABS.REGISTER') }}
+        </div>
       </div>
 
-      <van-button
-        block
-        type="primary"
-        class="login-button"
-        :loading="loginLoading"
-        :disabled="!canLogin || loginLoading"
-        @click="handleSubmit"
-      >
-        {{ currentTab === 'login' ? t('BUTTONS.SIGN_IN') : t('BUTTONS.REGISTER') }}
-      </van-button>
+      <div class="form-container">
+        <!-- 根据当前标签显示对应的登录组件 -->
+        <login-item
+          v-if="currentTab === 'login'"
+          v-model:loading="loginLoading"
+          v-model:can-login="canLogin"
+          @login="handleLogin"
+          ref="loginRef"
+        />
+        <register-item
+          v-else
+          v-model:loading="loginLoading"
+          v-model:can-login="canLogin"
+          @register="handleRegister"
+          @switch-tab="() => switchTab('login')"
+          ref="phoneLoginRef"
+        />
+
+        <div v-if="currentTab === 'login'" class="action-links">
+          <van-checkbox
+            v-model="isRemember"
+            icon-size="12"
+            :icon="checked => (checked ? 'success' : '')"
+            ><span class="link" style="color: #fff">{{
+              t('BUTTONS.REMEMBER_ME')
+            }}</span></van-checkbox
+          >
+          <router-link :to="{ name: ROUTES.FORGOT_PASSWORD }" class="link">{{
+            t('LINKS.FORGOT_PASSWORD')
+          }}</router-link>
+        </div>
+
+        <van-button
+          block
+          type="primary"
+          class="login-button"
+          :loading="loginLoading"
+          :disabled="!canLogin || loginLoading"
+          @click="handleSubmit"
+        >
+          {{ currentTab === 'login' ? t('BUTTONS.SIGN_IN') : t('BUTTONS.REGISTER') }}
+        </van-button>
+      </div>
+      <div v-if="currentTab === 'login'" class="bottom-container"></div>
     </div>
-    <div v-if="currentTab === 'login'" class="bottom-container"></div>
   </div>
 </template>
 
@@ -273,13 +278,17 @@ onMounted(() => {
 .login-page {
   position: relative;
   height: 100%;
-  padding: 44px 22px 40px;
+  padding: 0 22px 40px;
   background: #0d1b36;
   color: $text-white-0;
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
   overflow: hidden auto;
+  &.register-page {
+    display: flex;
+    flex-direction: column;
+  }
 
   .bottom-container {
     position: fixed;
