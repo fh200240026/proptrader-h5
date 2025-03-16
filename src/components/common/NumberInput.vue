@@ -12,6 +12,9 @@
       @click="$emit('click', $event)"
       v-bind="$attrs"
     >
+      <template #left-icon>
+        <slot name="left-icon"></slot>
+      </template>
       <template #input>
         <div class="input-wrapper">
           <span class="input-text">{{ modelValue }}</span>

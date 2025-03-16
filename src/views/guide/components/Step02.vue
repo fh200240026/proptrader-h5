@@ -1,7 +1,6 @@
 <template>
   <div class="step-container">
-    <StepIndicator v-model="currentStep" />
-    <BtnGroup />
+    <div class="img-con"></div>
   </div>
 </template>
 
@@ -41,12 +40,15 @@ const handleNext = async () => {
 
 <style lang="scss" scoped>
 .step-container {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: url('@/assets/images/guide/step2.png') no-repeat;
-  background-size: cover;
-  background-position: center;
+  .img-con {
+    flex: 1;
+    background-image: url('@/assets/images/guide/step2-img.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 }
 </style>

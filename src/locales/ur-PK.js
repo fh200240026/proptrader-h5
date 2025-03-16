@@ -1593,7 +1593,11 @@ export const TEXTS = {
     CREATE_TIME: 'تخلیق کا وقت:'
   },
   REGISTER: {
-    INFO: 'بڑی رعایت حاصل کریں، 50% تک کی چھوٹ!'
+    INFO: 'بڑی رعایت حاصل کریں، 50% تک کی چھوٹ!',
+    COUNTRY_ANOTHER: 'دوسرا ملک منتخب کریں'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'ہمیں Vebson پر بھروسہ ہے'
   }
 }
 

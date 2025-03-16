@@ -15,8 +15,12 @@ const { t } = useI18n()
 
 <style lang="scss" scoped>
 .register-logo {
-  padding: 50px 0;
+  min-height: 130px;
   line-height: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   .logo-item {
     display: flex;
     align-items: center;

@@ -1615,6 +1615,13 @@ export const TEXTS = {
   },
   REGISTER: {
     INFO: 'बड़ी छूट पाएं, 50% तक की छूट!'
+  },
+  REGISTER: {
+    INFO: 'बड़ी छूट पाएं, 50% तक की छूट!',
+    COUNTRY_ANOTHER: 'दूसरा देश चुनें'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'हमें Vebson पर भरोसा है'
   }
 }
 

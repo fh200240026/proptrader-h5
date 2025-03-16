@@ -1604,7 +1604,11 @@ export const TEXTS = {
     CREATE_TIME: 'Thời gian tạo:'
   },
   REGISTER: {
-    INFO: 'Nhận giảm giá lớn, lên đến 50%!'
+    INFO: 'Nhận giảm giá lớn, lên đến 50%!',
+    COUNTRY_ANOTHER: 'Chọn Quốc Gia Khác'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'Chúng Tôi Tin Tưởng Vebson'
   }
 }
 

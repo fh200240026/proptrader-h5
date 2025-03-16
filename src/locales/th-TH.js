@@ -1606,7 +1606,11 @@ export const TEXTS = {
     CREATE_TIME: 'เวลาที่สร้าง:'
   },
   REGISTER: {
-    INFO: 'รับส่วนลดใหญ่สูงสุด 50%!'
+    INFO: 'รับส่วนลดใหญ่สูงสุด 50%!',
+    COUNTRY_ANOTHER: 'เลือกประเทศอื่น'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'เราเชื่อใจ Vebson'
   }
 }
 

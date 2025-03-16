@@ -20,9 +20,9 @@
     </van-picker> -->
       <div class="country-picker-container">
         <div class="top-con">
-          <span class="btn" @click="onCancel">{{ t('BUTTONS.CANCEL') }}</span>
+          <!-- <span class="btn" @click="onCancel">{{ t('BUTTONS.CANCEL') }}</span> -->
           <span>{{ t('PICKERS.COUNTRY') }}</span>
-          <span class="btn" @click="onConfirm">{{ t('BUTTONS.CONFIRM') }}</span>
+          <!-- <span class="btn" @click="onConfirm">{{ t('BUTTONS.CONFIRM') }}</span> -->
         </div>
         <div class="container">
           <div :ref="el => (contentRef = el)" class="content">
@@ -139,6 +139,8 @@ watch([() => props.modelValue, () => props.columns], newVal => {
 const handleChoose = (item, index) => {
   currentCountry.value = item
   currentCountryIndex.value = index
+  emit('confirm', currentCountry.value, currentCountryIndex.value)
+  emit('update:modelValue', false)
 }
 
 const onConfirm = () => {
@@ -204,7 +206,7 @@ const onCancel = () => {
     .top-con {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       padding: 18px;
       font-size: 18px;
       font-weight: 600;
@@ -258,6 +260,9 @@ const onCancel = () => {
         }
         &.active {
           color: $primary-color;
+          .phone-code {
+            color: $primary-color;
+          }
         }
       }
     }

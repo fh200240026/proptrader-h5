@@ -33,7 +33,8 @@ export function transformCountryOptions(data = []) {
       whatsappRegister: item.whatsappRegister,
       registerType: item.registerType,
       countryCode: item.countryCode,
-      selectedState: item.selectedState
+      selectedState: item.selectedState,
+      phoneNumberLength: item.phoneNumberLength
     }))
   } catch (error) {
     console.error('transformCountryOptions error: ', error)

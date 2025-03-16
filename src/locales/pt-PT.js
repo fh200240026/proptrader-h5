@@ -1580,7 +1580,11 @@ export const TEXTS = {
     CREATE_TIME: 'Create Time:'
   },
   REGISTER: {
-    INFO: 'Get the big discount,up to 50%off'
+    INFO: 'Obtenha um grande desconto, até 50% de desconto!',
+    COUNTRY_ANOTHER: 'Selecione Outro País'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'Nós Confiamos na Vebson'
   }
 }
 
