@@ -20,7 +20,7 @@
       }
     </style>
   </head>
-  <body>
+  <body onload="initDom()">
     <div id="app"></div>
     <div
       id="welcome"
@@ -38,6 +38,7 @@
         padding-bottom: calc(env(safe-area-inset-bottom));
         padding-bottom: calc(constant(safe-area-inset-bottom));
         background-color: #214090;
+        display: none;
       "
     >
       <div
@@ -116,19 +117,28 @@
       </div>
     </div>
     <script>
-      var time = 2
-      var t = setInterval(function () {
-        var timeDom = document.getElementById('timer')
-        if (timeDom && time) {
-          time -= 1
-          timeDom.innerText = time + 's'
+      const language_switching = sessionStorage.getItem('language_switching')
+      function initDom() {
+        const welDom = document.getElementById('welcome')
+        if (language_switching === 'true' && welDom) {
+          welDom.remove()
+          return
         }
-        var dom = document.getElementById('app')
-        if (dom?.innerHTML && time <= 0) {
-          document.getElementById('welcome').remove()
-          clearInterval(t)
-        }
-      }, 1000)
+        welDom.style.display = 'block'
+        var time = 2
+        var t = setInterval(function () {
+          var timeDom = document.getElementById('timer')
+          if (timeDom && time) {
+            time -= 1
+            timeDom.innerText = time + 's'
+          }
+          var dom = document.getElementById('app')
+          if (dom?.innerHTML && time <= 0) {
+            welDom.remove()
+            clearInterval(t)
+          }
+        }, 1000)
+      }
     </script>
     <script src="/uni.webview.1.5.1.js"></script>
     <script type="module" src="/src/main.js"></script>

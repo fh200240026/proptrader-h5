@@ -278,7 +278,8 @@ const canRegister = computed(() => {
     accountFinished.value &&
     formData.verificationCode &&
     formData.password &&
-    formData.consent
+    formData.consent &&
+    formData.email
   )
 })
 
