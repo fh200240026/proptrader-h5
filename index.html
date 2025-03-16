@@ -37,6 +37,7 @@
         padding-top: calc(constant(safe-area-inset-top));
         padding-bottom: calc(env(safe-area-inset-bottom));
         padding-bottom: calc(constant(safe-area-inset-bottom));
+        background-color: #214090;
       "
     >
       <div
@@ -118,7 +119,7 @@
       var time = 2
       var t = setInterval(function () {
         var timeDom = document.getElementById('timer')
-        if (timeDom) {
+        if (timeDom && time) {
           time -= 1
           timeDom.innerText = time + 's'
         }
