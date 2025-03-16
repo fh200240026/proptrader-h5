@@ -44,20 +44,22 @@ const handleNext = async () => {
 
 <style lang="scss" scoped>
 .step-container {
-  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100vh;
   background: url('@/assets/images/guide/step1.png') no-repeat;
   background-size: cover;
   background-position: center;
+
   .title {
-    text-align: center;
+    color: $text-white-0;
     font-size: 34px;
     font-weight: bold;
-    color: $text-white-0;
+    text-align: center;
     padding-top: 40px;
-    @media screen and (max-height: 700px) {
+
+    @media screen and (height <= 700px) {
       padding-top: 10px;
     }
   }

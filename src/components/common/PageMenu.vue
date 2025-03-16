@@ -97,6 +97,7 @@ import iconChat from '@/assets/images/chat@2x.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
 import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
+import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -152,6 +153,7 @@ const MenuType = {
   LEADERBOARD: 'leaderboard',
   FAQ: 'faq',
   CHAT: 'chat',
+  FREE_TRIAL: 'free_trial',
   LOGOUT: 'logout'
 }
 
@@ -163,7 +165,8 @@ const RouteToMenuType = {
   [ROUTES.ME_MAIN]: MenuType.PERSONAL,
   [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
   [ROUTES.FAQ_MAIN]: MenuType.FAQ,
-  [ROUTES.CHAT]: MenuType.CHAT
+  [ROUTES.CHAT]: MenuType.CHAT,
+  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL
 }
 
 const router = useRouter()
@@ -244,6 +247,7 @@ const menuList = computed(() => [
     href: ROUTES.MY_BILLING,
     type: MenuType.BILLING
   },
+
   // {
   //   icon: iconAccount,
   //   text: t('MENU.ACCOUNT'),
@@ -286,6 +290,12 @@ const menuList = computed(() => [
   //   text: t('MENU.PROMOTIONS'),
   //   href: ROUTES.PROMOTIONS
   // },
+  {
+    icon: iconFreeTrial,
+    text: t('MENU.FREE_TRIAL'),
+    href: ROUTES.FREE_TRIAL,
+    type: MenuType.FREE_TRIAL
+  },
   {
     icon: iconLogout,
     text: t('MENU.LOGOUT'),

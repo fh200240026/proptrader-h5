@@ -87,6 +87,9 @@ const couponCount = computed(() => homeStore.homeData.couponCount || 0)
 watch(
   () => route.path,
   path => {
+    // 如果菜单是打开的，不更新active值
+    if (menuShow.value) return
+
     if (path.startsWith('/home/main')) active.value = 2
     else if (path.startsWith('/account')) active.value = 1
     else if (path.startsWith('/chat')) active.value = 3
@@ -97,13 +100,37 @@ watch(
   { immediate: true }
 )
 
+// 当菜单关闭时，根据当前路由重新设置激活项
+watch(
+  () => menuShow.value,
+  (newVal, oldVal) => {
+    if (!newVal) {
+      // 当menuShow为false时（关闭时）
+      // 菜单已关闭，重新根据路由设置高亮项
+      const path = route.path
+      if (path.startsWith('/home/main')) active.value = 2
+      else if (path.startsWith('/account')) active.value = 1
+      else if (path.startsWith('/chat')) active.value = 3
+      else if (path.startsWith('/faq')) active.value = 3
+      else if (path.startsWith('/home/promotions')) active.value = 4
+      else active.value = 2
+    }
+  }
+)
+
 // 处理标签点击
 const handleTabClick = path => {
+  // 如果菜单是打开的，关闭它
+  if (menuShow.value) {
+    menuShow.value = false
+  }
   router.push(path)
 }
 
 // 打开PageMenu组件
 const openPageMenu = () => {
+  // 在打开菜单时将active设为0 (NAVIGATION)
+  active.value = 0
   menuShow.value = true
 }
 
@@ -153,16 +180,24 @@ const getTabIcon = (type, isActive) => {
   border-top: none;
 
   :deep(.van-tabbar-item) {
+    position: relative;
     height: $tabbar-height;
+    padding-bottom: 0;
     background: transparent;
     color: #fff;
     font-size: 10px;
-    padding-bottom: 0;
+    transition: transform 0.15s ease;
+
+    &:active {
+      transform: scale(0.95);
+      background-color: rgb(255 255 255 / 2%);
+    }
 
     img {
       width: 18px;
       height: 18px;
       margin-bottom: 4px;
+      transition: transform 0.2s ease;
     }
 
     .faq-icon {
@@ -214,6 +249,7 @@ const getTabIcon = (type, isActive) => {
     font-family: $font-family-sf-medium;
     font-size: 12px;
     font-weight: 500;
+    transition: transform 0.15s ease;
   }
 
   .home-tab {
@@ -225,29 +261,42 @@ const getTabIcon = (type, isActive) => {
     flex: none;
     width: 60px;
     height: 60px;
+    margin-top: -15px;
     background: #000;
     border-radius: 50%;
-    margin-top: -15px;
     overflow: visible;
+    transition: transform 0.15s ease;
+
+    // 为home-tab覆盖全局的active样式
+    &.van-tabbar-item:active,
+    &:active {
+      transform: scale(0.95);
+      background-color: #000 !important; // 强制保持黑色背景
+
+      .home-icon {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+    }
 
     .home-icon {
       position: absolute;
       top: 40%;
       left: 53%;
-      transform: translate(-50%, -50%);
       width: 40px;
       height: 35px;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease;
     }
 
     .home-tab-text {
       position: absolute;
       bottom: 0;
       left: 53%;
+      min-width: 80px;
       transform: translateX(-50%);
       font-family: $font-family-sf-medium;
       font-size: 12px;
       font-weight: 500;
-      min-width: 80px;
       text-align: center;
     }
   }

@@ -120,7 +120,16 @@
             <!-- 步骤内容 -->
             <div class="steps-content">
               <div class="step-row" v-for="(row, index) in tableRows" :key="index">
-                <div class="row-label">{{ t(`HOME.ACCOUNTSIZE.${row.key}`) }}</div>
+                <div class="row-label">
+                  {{ t(`HOME.ACCOUNTSIZE.${row.key}`) }}
+                  <img
+                    v-if="row.type"
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="info-icon"
+                    :class="{ disabled: showInfoLoading }"
+                    @click.stop="showInfoDialog(row)"
+                  />
+                </div>
                 <div class="step-values">
                   <div class="step1-value">
                     <template v-if="row.key === 'FEES'">
@@ -201,7 +210,16 @@
             <!-- 步骤内容 -->
             <div class="steps-content">
               <div class="step-row" v-for="(row, index) in tableRows" :key="index">
-                <div class="row-label">{{ t(`HOME.ACCOUNTSIZE.${row.key}`) }}</div>
+                <div class="row-label">
+                  {{ t(`HOME.ACCOUNTSIZE.${row.key}`) }}
+                  <img
+                    v-if="row.type"
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="info-icon"
+                    :class="{ disabled: showInfoLoading }"
+                    @click.stop="showInfoDialog(row)"
+                  />
+                </div>
                 <div class="step-values">
                   <div class="step1-value">
                     <template v-if="row.key === 'FEES'">
@@ -313,6 +331,15 @@
         </div>
       </van-button>
     </div>
+
+    <!-- 添加信息弹窗组件 -->
+    <info-dialog
+      v-model="dialogVisible"
+      :title="currentDialog?.title"
+      :message="currentDialog?.message"
+      :type="dialogConfig.type"
+      :height="dialogConfig.height"
+    />
   </div>
 </template>
 
@@ -323,6 +350,8 @@ import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
+// 导入InfoDialog组件
+import InfoDialog from '@/components/common/InfoDialog.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -351,13 +380,79 @@ const isFlipping = ref(false)
 
 // 表格行配置
 const tableRows = [
-  { key: 'FEES' },
-  { key: 'PROFIT_TARGET' },
-  { key: 'MAX_DAILY_LOSS' },
-  { key: 'MAX_TOTAL_LOSS' },
-  { key: 'MIN_TRADING_DAYS' },
-  { key: 'TOTAL_PERIOD' }
+  { key: 'FEES', type: 'fees' },
+  { key: 'PROFIT_TARGET', type: 'profitTarget' },
+  { key: 'MAX_DAILY_LOSS', type: 'maxDailyLoss' },
+  { key: 'MAX_TOTAL_LOSS', type: 'maxTotalLoss' },
+  { key: 'MIN_TRADING_DAYS', type: 'minTradingDays' },
+  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
 ]
+
+// 添加弹窗相关状态
+const dialogVisible = ref(false)
+const currentDialog = ref(null)
+const showInfoLoading = ref(false)
+
+// 弹窗配置
+const DIALOG_CONFIG = {
+  fees: {
+    type: 'short',
+    height: 160
+  },
+  profitTarget: {
+    type: 'long',
+    height: 400
+  },
+  maxDailyLoss: {
+    type: 'long',
+    height: 500
+  },
+  maxTotalLoss: {
+    type: 'long',
+    height: 500
+  },
+  minTradingDays: {
+    type: 'long',
+    height: 300
+  },
+  tradingPeriod: {
+    type: 'long',
+    height: 265
+  },
+  default: {
+    type: 'long',
+    height: 200
+  }
+}
+
+// 计算弹窗配置
+const dialogConfig = computed(() => {
+  if (!currentDialog.value?.type) return DIALOG_CONFIG.default
+  return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
+})
+
+// 显示信息弹窗
+const showInfoDialog = async row => {
+  if (showInfoLoading.value) return
+
+  try {
+    showInfoLoading.value = true
+    // 直接使用t函数获取对应的翻译内容
+    const translationKey = `TRADING_CONDITIONS_INFO.${row.type}`
+    const dialogContent = {
+      title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message`)
+    }
+
+    currentDialog.value = {
+      ...dialogContent,
+      type: row.type
+    }
+    dialogVisible.value = true
+  } finally {
+    showInfoLoading.value = false
+  }
+}
 
 // 处理翻转动画
 const flipTable = newValue => {
@@ -970,7 +1065,6 @@ const goToChallenge = () => {
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 8px 16px;
   text-align: left;
 
   .feature-item {
@@ -1315,14 +1409,36 @@ const goToChallenge = () => {
     }
 
     .row-label {
+      position: relative;
       display: flex;
       align-items: center;
       width: 25%;
-      padding: 4px 8px;
+      padding: 6px 16px 6px 4px;
       color: #fff;
       font-family: $font-family-sf;
       font-size: 10px;
       font-weight: 500;
+
+      .info-icon {
+        position: absolute;
+        top: 48%;
+        right: 2px;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 15px;
+        margin: 2px 0 0 2px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 0.8;
+        }
+
+        &.disabled {
+          opacity: 0.5;
+          pointer-events: none;
+        }
+      }
     }
 
     .step-values {

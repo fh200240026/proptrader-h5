@@ -1313,17 +1313,18 @@ export const TEXTS = {
     }
   },
   MENU: {
-    HOME: 'Home page',
+    HOME: 'Home',
     LANGUAGE: 'Language',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
+    BILLING: 'Billing',
+    ACCOUNT: 'Account',
+    PERSONAL: 'Personal',
     ACADEMY: 'Academy',
     LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
+    FAQ: 'FAQ',
     CHAT: 'Chat',
-    LOGOUT: 'Logout',
     PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    LOGOUT: 'Logout',
+    FREE_TRIAL: 'Free Trial'
   },
   HOME: {
     BANNER: {

@@ -1270,17 +1270,18 @@ export const TEXTS = {
     }
   },
   MENU: {
-    HOME: '主页',
+    HOME: '首页',
     LANGUAGE: '语言',
-    ACCOUNT: '账户概览',
+    BILLING: '账单',
+    ACCOUNT: '账户',
     PERSONAL: '个人中心',
     ACADEMY: '学院',
     LEADERBOARD: '排行榜',
     FAQ: '常见问题',
     CHAT: '聊天',
+    PROMOTIONS: '促销活动',
     LOGOUT: '退出登录',
-    PROMOTIONS: '促销',
-    BILLING: '账单'
+    FREE_TRIAL: '免费试用'
   },
   HOME: {
     BANNER: {
@@ -1327,6 +1328,9 @@ export const TEXTS = {
       VBS_BASIC: 'VBS 基础版',
       VBS_PRO: 'VBS 专业版',
       LEVERAGE_1_100: '杠杆 1:100',
+      LEVERAGE_1_30: '杠杆 1:30',
+      OVERNIGHT_WEEKEND: '隔夜和周末',
+      DURING_NEWS_RELEASES: '新闻发布期间',
       CHALLENGE_PHASE: '挑战阶段',
       EVALUATION_PHASE: '评估阶段',
       PROP_TRADER: 'Prop交易员',

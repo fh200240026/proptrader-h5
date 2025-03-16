@@ -1,6 +1,6 @@
 <template>
   <div class="page-header-bar">
-    <page-menu />
+    <page-menu v-model="menuShow" />
     <span class="header-actions">
       <div class="icon-btn" @click="handleCopyInviteLink">
         <img class="icon-img" src="@/assets/images/icon_invite.png" alt="" />
@@ -45,7 +45,7 @@ const router = useRouter()
 const inviteLink = ref('')
 const copyLinkLoading = ref(false)
 const { t } = useI18n()
-
+const menuShow = ref(false)
 // 获取邀请链接
 const fetchInviteLink = async () => {
   try {

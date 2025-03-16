@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
       scroll-snap-align: center;
       transition: all 0.3s ease;
       transform-origin: center;
-      background: transparent;
+      background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
 
       &.active {
         height: 190px;
@@ -283,9 +283,11 @@ onBeforeUnmount(() => {
         left: 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: end;
         align-items: start;
-        padding: 8px;
+        height: 100%;
+        padding: 10px;
+        background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
 
         .name-country {
           display: flex;
@@ -295,8 +297,8 @@ onBeforeUnmount(() => {
 
           .flag-icon {
             display: inline-block;
-            width: 16px;
-            height: 16px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background-size: cover;
             background-position: center;

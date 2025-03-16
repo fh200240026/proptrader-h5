@@ -1,6 +1,6 @@
 <template>
   <div class="account" ref="keepScrollWrapper">
-    <page-header-bar />
+    <!-- <page-header-bar /> -->
     <!-- 账户列表组件 -->
     <account-list />
 

@@ -387,6 +387,7 @@ watch(
 
     .review-text {
       // flex: 1;
+      display: -webkit-box;
       color: #fff;
       font-size: 5px;
       margin-bottom: 7px;
