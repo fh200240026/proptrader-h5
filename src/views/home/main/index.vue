@@ -1,31 +1,42 @@
 <template>
-  <div class="home-main">
+  <div class="home-main" ref="homeMainRef">
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
-        <page-header-bar />
-        <banner-item />
-        <account-size :showBtn="showBtn" />
-        <MessageBar />
+        <notification />
+        <banner />
+        <why-choose-us />
+        <account-size />
+        <trader-testimonials />
+        <global-earnings />
+        <community-reviews />
       </div>
     </div>
-    <ad-dialog />
+    <ad-dialog v-if="showAdDialog" />
   </div>
   <tab-bar />
 </template>
 
-<script setup name="HomeMain">
+<script setup>
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import MessageBar from '@/components/common/MessageBar.vue'
 import AdDialog from '@/components/common/AdDialog/index.vue'
-import BannerItem from './components/BannerItem.vue'
-import AccountSize from './components/AccountSize.vue'
 import TabBar from '@/components/common/TabBar.vue'
-import { onActivated, onBeforeUnmount, ref } from 'vue'
+import AccountSize from './components/AccountSize.vue'
+import Notification from './components/Notification.vue'
+import Banner from './components/Banner.vue'
+import WhyChooseUs from './components/WhyChooseUs.vue'
+import TraderTestimonials from './components/TraderTestimonials.vue'
+import GlobalEarnings from './components/GlobalEarnings.vue'
+import CommunityReviews from './components/CommunityReviews.vue'
+
+import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
+import { useHomeDataStore } from '@/stores/home-data'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { useRouter, useRoute } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
 defineOptions({
@@ -33,16 +44,21 @@ defineOptions({
 })
 
 const { keepScrollWrapper } = useKeepScroll()
-const showBtn = ref(true)
 const homeNewStore = useHomeNewStore()
+const homeDataStore = useHomeDataStore()
 const homeLoading = ref(false)
+const homeMainRef = ref(null)
+const router = useRouter()
+const route = useRoute()
+const showAdDialog = ref(false) // 初始设置为false，不显示AdDialog
 
 // 获取首页数据
-const fetchHomeData = async () => {
-  console.log('fetchHomeData: ', 1111111)
+const fetchAllHomeData = async () => {
   try {
     homeLoading.value = true
-    await homeNewStore.fetchHomeData()
+    await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
+    // 数据加载完成后才显示AdDialog
+    showAdDialog.value = true
   } catch (error) {
     console.error('获取首页数据失败:', error)
   } finally {
@@ -50,35 +66,36 @@ const fetchHomeData = async () => {
   }
 }
 
-const scrollFunc = e => {
-  // 判断距离底部60px时隐藏按钮
-  if (e.target.scrollTop + e.target.clientHeight >= e.target.scrollHeight - 100) {
-    // do something
-    showBtn.value = false
-  } else {
-    showBtn.value = true
-  }
+// 检查是否是从登录页跳转来的
+const isFromLogin = () => {
+  return router.currentRoute.value.meta?.fromRoute === ROUTES.LOGIN
 }
 
-onActivated(() => {
-  // 监听滚动条
-  // keepScrollWrapper.value.addEventListener('scroll', scrollFunc)
-
-  // 获取首页数据
-  fetchHomeData()
-
-  // 访问首页埋点
+// 发送埋点数据
+const sendBurialPoint = () => {
   Promise.resolve(
     saveProBurialPointLogApi({
       pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
       type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
     })
   )
+}
+
+// 在组件挂载时获取数据
+onMounted(async () => {
+  await fetchAllHomeData()
+  // 发送埋点数据
+  sendBurialPoint()
 })
 
-onBeforeUnmount(() => {
-  // 取消监听滚动条
-  keepScrollWrapper.value.removeEventListener('scroll', scrollFunc)
+onActivated(() => {
+  // 再次检查数据，如果需要则刷新
+  if (!homeDataStore.homeData || !homeNewStore.homeData) {
+    fetchAllHomeData()
+  }
+
+  // 发送埋点数据
+  sendBurialPoint()
 })
 </script>
 
@@ -87,16 +104,18 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100vw;
   height: 100%;
-  background-color: $bg-dark-1;
+
+  // background-color: $bg-dark-1;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
+  background: linear-gradient(180deg, #082535 2%, #0b2334 41%);
 
   .scroll-wrapper {
     position: absolute;
     z-index: 1;
     inset: 0;
-    overflow: auto;
+    overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
@@ -115,31 +134,18 @@ onBeforeUnmount(() => {
     z-index: 1;
   }
 
-  .banner-bg {
-    position: relative;
-    z-index: 100;
-    width: 100%;
-  }
-
-  .start-challenge {
+  .start-challenge-container {
+    position: fixed;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    left: 0;
+    z-index: 99;
     display: flex;
     justify-content: center;
-    align-items: center;
-
-    // margin: 0 16px;
-
-    .challenge-btn {
-      width: 200px;
-      height: 44px;
-      background: $primary-color;
-      font-family: $font-family-semibold;
-      font-size: 18px;
-      border-radius: 22px;
-
-      &:active {
-        opacity: 0.8;
-      }
-    }
+    width: 100%;
+    padding: 0 20px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
   }
 }
 </style>

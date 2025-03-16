@@ -231,7 +231,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: 'Selected Coupons ({count})',
-      AVAILABLE_COUPONS: '{count} available',
+      AVAILABLE_COUPONS: '{count} coupons available',
       CHOOSE: 'Choose'
     },
     ACCOUNT_BALANCE: 'Account Balance',
@@ -1313,16 +1313,18 @@ export const TEXTS = {
     }
   },
   MENU: {
-    HOME: 'Home page',
+    HOME: 'Home',
     LANGUAGE: 'Language',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
+    BILLING: 'Billing',
+    ACCOUNT: 'Account',
+    PERSONAL: 'Personal',
     ACADEMY: 'Academy',
     LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
-    LOGOUT: 'Logout',
+    FAQ: 'FAQ',
+    CHAT: 'Chat',
     PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    LOGOUT: 'Logout',
+    FREE_TRIAL: 'Free Trial'
   },
   HOME: {
     BANNER: {
@@ -1338,7 +1340,8 @@ export const TEXTS = {
       START_FROM: 'Start from only',
       START_FROM_ONLY: 'Start from only $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: 'Reviews70 Great',
+      JOIN_TRADERS_COUNT: 'Join 100,000+ Traders'
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
@@ -1360,7 +1363,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',
       TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+      CHAT: 'Live Chat',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Choose Your Account Size',
+      ONE_PHASE: 'One-Phase',
+      TWO_PHASE: 'Two-Phase',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Leverage 1:100',
+      LEVERAGE_1_30: 'Leverage 1:30',
+      OVERNIGHT_WEEKEND: 'Overnight and Weekend',
+      DURING_NEWS_RELEASES: 'During news releases',
+      CHALLENGE_PHASE: 'Challenge Phase',
+      EVALUATION_PHASE: 'Evaluation Phase',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Fees',
+      PROFIT_TARGET: 'Profit Target',
+      MAX_DAILY_LOSS: 'Max Daily Loss',
+      MAX_TOTAL_LOSS: 'Max Total Loss',
+      MIN_TRADING_DAYS: 'Min Trading Days',
+      TOTAL_PERIOD: 'Total Period',
+      START_CHALLENGE: 'Start Challenge',
+      BUY_CHALLENGE: 'Buy Challenge',
+      FOR_ACCOUNT: 'for {balance} account',
+      BUY_ONE_GET_ONE_FREE: 'Buy 1 Get 1 Free'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Earned by Traders Globally',
+      PAYOUT_CERTIFICATE: 'Payout Certificate',
+      TRADER_INFO: 'Trader Info',
+      TRADER_NAME: 'Trader Name',
+      TRADER_COUNTRY: 'Trader Country'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Why Choose Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'What our Traders are saying',
+      PAYOUT: 'Payout: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Hear it from our community',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} Reviews'
     }
   },
   TRADING_CONDITION: {
@@ -1584,9 +1629,11 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'Navigation',
     HOME: 'Home',
     ACCOUNT: 'Account',
     CHAT: 'Chat',
+    FAQ: 'FAQ',
     PROMOTIONS: 'Promotions'
   },
   PAYOUT_RESULT: {

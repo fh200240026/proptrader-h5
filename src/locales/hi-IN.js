@@ -229,7 +229,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: 'चुने गए कूपन ({count})',
-      AVAILABLE_COUPONS: '{count} उपलब्ध',
+      AVAILABLE_COUPONS: '{count} उपलब्ध कूपन',
       CHOOSE: 'चुनें'
     },
     ACCOUNT_BALANCE: 'खाता शेष',
@@ -1315,6 +1315,7 @@ export const TEXTS = {
     ACADEMY: 'अकादमी',
     LEADERBOARD: 'लीडरबोर्ड',
     FAQ: 'अक्सर पूछे जाने वाले प्रश्न',
+    CHAT: 'चैट',
     LOGOUT: 'लॉगआउट',
     PROMOTIONS: 'प्रमोशन',
     BILLING: 'बिलिंग'
@@ -1333,7 +1334,8 @@ export const TEXTS = {
       START_FROM: 'केवल से शुरू',
       START_FROM_ONLY: 'केवल $19.8 से शुरू',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'समीक्षाएँ70 महान'
+      REVIEWS70_GREAT: 'समीक्षाएँ70 महान',
+      JOIN_TRADERS_COUNT: '100,000+ ट्रेडर्स शामिल हों'
     },
     ACCOUNTSIZE: {
       TITLE: 'अपना खाता आकार चुनें',
@@ -1355,7 +1357,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'ट्रेडिंग शर्तें',
       CHALLENGE: 'चैलेंज',
       TOAST: 'फ़ंक्शनैलिटी अभी भी सुधार की जा रही है',
-      CHAT: 'लाइव चैट'
+      CHAT: 'लाइव चैट',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'अपना खाता आकार चुनें',
+      ONE_PHASE: 'एक चरण',
+      TWO_PHASE: 'दो चरण',
+      VBS_BASIC: 'VBS बेसिक',
+      VBS_PRO: 'VBS प्रो',
+      LEVERAGE_1_100: 'लीवरेज 1:100',
+      LEVERAGE_1_30: 'लीवरेज 1:30',
+      OVERNIGHT_WEEKEND: 'ओवरनाइट और विघटन',
+      DURING_NEWS_RELEASES: 'न्यूस रिलीज़ के दौरान',
+      CHALLENGE_PHASE: 'चैलेंज फेज',
+      EVALUATION_PHASE: 'इवैल्यूएशन फेज',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'शुल्क',
+      PROFIT_TARGET: 'लाभ लक्ष्य',
+      MAX_DAILY_LOSS: 'अधिकतम दैनिक हानि',
+      MAX_TOTAL_LOSS: 'अधिकतम कुल हानि',
+      MIN_TRADING_DAYS: 'न्यूनतम ट्रेडिंग दिन',
+      TOTAL_PERIOD: 'कुल अवधि',
+      START_CHALLENGE: 'चैलेंज शुरू करें',
+      BUY_CHALLENGE: 'चैलेंज खरीदें',
+      FOR_ACCOUNT: 'खाते के लिए {balance}',
+      BUY_ONE_GET_ONE_FREE: '1 खरीदें और 1 मुफ्त'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'वैश्विक स्तर पर ट्रेडर्स द्वारा अर्जित',
+      PAYOUT_CERTIFICATE: 'भुगतान प्रमाणपत्र',
+      TRADER_INFO: 'ट्रेडर जानकारी',
+      TRADER_NAME: 'ट्रेडर का नाम',
+      TRADER_COUNTRY: 'ट्रेडर का देश'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Vebson को क्यों चुनें?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'हमारे ट्रेडर्स क्या कह रहे हैं',
+      PAYOUT: 'भुगतान: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'हमारे समुदाय से सुनें',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} समीक्षाएँ'
     }
   },
   TRADING_CONDITION: {
@@ -1582,6 +1626,7 @@ export const TEXTS = {
     HOME: 'होम',
     ACCOUNT: 'खाता',
     CHAT: 'चैट',
+    FAQ: 'FAQ',
     PROMOTIONS: 'प्रोमोशन'
   },
   PAYOUT_RESULT: {

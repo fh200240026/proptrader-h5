@@ -7,12 +7,12 @@
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
-      <teleport to=".van-overlay">
-        <img
-          class="popup-combined-coupon-header-img"
-          src="@/assets/images/ad-dialog/popup-combination_coupons_header@2x.png"
-        />
-      </teleport>
+      <!-- <teleport to=".van-overlay"> -->
+      <img
+        class="popup-combined-coupon-header-img"
+        src="@/assets/images/ad-dialog/popup-combination_coupons_header@2x.png"
+      />
+      <!-- </teleport> -->
       <div class="dialog-content">
         <div class="title">{{ t('AD_DIALOG.COMBINED_COUPON.TITLE') }}</div>
         <div class="coupon-list">
@@ -148,7 +148,7 @@ const handleClose = () => {
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 100;
+  z-index: 10;
   width: 300px;
   height: 80px;
   margin-top: -228px;
@@ -161,13 +161,12 @@ const handleClose = () => {
   position: relative;
   width: 300px;
   height: 396px;
-  margin: 0 auto;
   overflow: visible;
 
   .bg-wrapper {
     position: relative;
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
     border-radius: 12px;
   }
 

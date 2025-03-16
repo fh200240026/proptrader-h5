@@ -1317,6 +1317,7 @@ export const TEXTS = {
     ACADEMY: 'Akademi',
     LEADERBOARD: 'Papan Pendahulu',
     FAQ: 'FAQ',
+    CHAT: 'Obrolan',
     LOGOUT: 'Log Keluar',
     PROMOTIONS: 'Promosi',
     BILLING: 'Pengurusan Penghutang'
@@ -1335,7 +1336,8 @@ export const TEXTS = {
       START_FROM: 'Mulakan dari hanya',
       START_FROM_ONLY: 'Mulakan dari hanya $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Ulasan70 Hebat'
+      REVIEWS70_GREAT: 'Ulasan70 Hebat',
+      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader'
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Saiz Akaun Anda',
@@ -1357,7 +1359,49 @@ export const TEXTS = {
       TRADING_CONDITION: 'Syarat Perdagangan',
       CHALLENGE: 'Cabaran',
       TOAST: 'Fungsi masih dalam proses peningkatan',
-      CHAT: 'Chat Langsung'
+      CHAT: 'Chat Langsung',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Pilih Saiz Akaun Anda',
+      ONE_PHASE: 'Satu-Fasa',
+      TWO_PHASE: 'Dua-Fasa',
+      VBS_BASIC: 'VBS Asas',
+      VBS_PRO: 'VBS Profesional',
+      LEVERAGE_1_100: 'Leveraj 1:100',
+      LEVERAGE_1_30: 'Leveraj 1:30',
+      OVERNIGHT_WEEKEND: 'Semalaman dan Hujung Minggu',
+      DURING_NEWS_RELEASES: 'Semasa penerbitan berita',
+      CHALLENGE_PHASE: 'Fasa Cabaran',
+      EVALUATION_PHASE: 'Fasa Penilaian',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Yuran',
+      PROFIT_TARGET: 'Sasaran Keuntungan',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
+      MIN_TRADING_DAYS: 'Hari Perdagangan Minimum',
+      TOTAL_PERIOD: 'Tempoh Total',
+      START_CHALLENGE: 'Mulakan Cabaran',
+      BUY_CHALLENGE: 'Beli Cabaran',
+      FOR_ACCOUNT: 'untuk akaun {balance}',
+      BUY_ONE_GET_ONE_FREE: 'Beli 1 Percuma 1'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Diperoleh oleh Pedagang Secara Global',
+      PAYOUT_CERTIFICATE: 'Sijil Pembayaran',
+      TRADER_INFO: 'Maklumat Pedagang',
+      TRADER_NAME: 'Nama Pedagang',
+      TRADER_COUNTRY: 'Negara Pedagang'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Mengapa Memilih Vebson?',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'Apa yang dikatakan oleh Pedagang kami',
+      PAYOUT: 'Pembayaran: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Dengar dari komuniti kami',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count} Ulasan'
     }
   },
   TRADING_CONDITION: {
@@ -1584,6 +1628,7 @@ export const TEXTS = {
     HOME: 'Laman Utama',
     ACCOUNT: 'Akaun',
     CHAT: 'Sembang',
+    FAQ: 'FAQ',
     PROMOTIONS: 'Promosi'
   },
   PAYOUT_RESULT: {

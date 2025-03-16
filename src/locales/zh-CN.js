@@ -209,7 +209,7 @@ export const TEXTS = {
     },
     COUPON_TEXT: {
       SELECTED_COUPONS: '已选择优惠券 ({count})',
-      AVAILABLE_COUPONS: '{count} 张可用',
+      AVAILABLE_COUPONS: '{count} 张可用优惠券',
       CHOOSE: '选择'
     },
     ACCOUNT_BALANCE: '账户余额',
@@ -220,7 +220,7 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: '挑战类型',
       TWO_PHASE: '2阶段挑战',
-      ONE_PHASE: '1阶段挑战'
+      ONE_PHASE: '11阶挑战段挑战'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -1270,16 +1270,18 @@ export const TEXTS = {
     }
   },
   MENU: {
-    HOME: '主页',
+    HOME: '首页',
     LANGUAGE: '语言',
-    ACCOUNT: '账户概览',
+    BILLING: '账单',
+    ACCOUNT: '账户',
     PERSONAL: '个人中心',
     ACADEMY: '学院',
     LEADERBOARD: '排行榜',
     FAQ: '常见问题',
+    CHAT: '聊天',
+    PROMOTIONS: '促销活动',
     LOGOUT: '退出登录',
-    PROMOTIONS: '促销',
-    BILLING: '账单'
+    FREE_TRIAL: '免费试用'
   },
   HOME: {
     BANNER: {
@@ -1295,7 +1297,8 @@ export const TEXTS = {
       START_FROM: '从只有',
       START_FROM_ONLY: '从只有 $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: '评论70 Great'
+      REVIEWS70_GREAT: '评论70 Great',
+      JOIN_TRADERS_COUNT: '加入100,000+交易者'
     },
     ACCOUNTSIZE: {
       TITLE: '选择您的账户规模',
@@ -1317,7 +1320,50 @@ export const TEXTS = {
       TRADING_CONDITION: '交易条件',
       CHALLENGE: '挑战',
       TOAST: '功能仍在改进中',
-      CHAT: '实时聊天'
+      CHAT: '实时聊天',
+      // 新增的翻译
+      CHOOSE_YOUR_ACCOUNT_SIZE: '选择您的账户规模',
+      ONE_PHASE: '1阶段挑战',
+      TWO_PHASE: '2阶段挑战',
+      VBS_BASIC: 'VBS 基础版',
+      VBS_PRO: 'VBS 专业版',
+      LEVERAGE_1_100: '杠杆 1:100',
+      LEVERAGE_1_30: '杠杆 1:30',
+      OVERNIGHT_WEEKEND: '隔夜和周末',
+      DURING_NEWS_RELEASES: '新闻发布期间',
+      CHALLENGE_PHASE: '挑战阶段',
+      EVALUATION_PHASE: '评估阶段',
+      PROP_TRADER: 'Prop交易员',
+      FEES: '费用',
+      PROFIT_TARGET: '利润目标',
+      MAX_DAILY_LOSS: '最大每日损失',
+      MAX_TOTAL_LOSS: '最大总损失',
+      MIN_TRADING_DAYS: '最小交易天数',
+      TOTAL_PERIOD: '总交易周期',
+      START_CHALLENGE: '开始挑战',
+      BUY_CHALLENGE: '购买挑战',
+      FOR_ACCOUNT: '{balance} 账户',
+      BUY_ONE_GET_ONE_FREE: '买1送1'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: '全球交易者收益',
+      PAYOUT_CERTIFICATE: '支付证书',
+      TRADER_INFO: '交易者信息',
+      TRADER_NAME: '交易者姓名',
+      TRADER_COUNTRY: '交易者国家'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: '为什么选择Vebson？',
+      TRUSTPILOT: 'Trustpilot'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: '我们的交易者怎么说',
+      PAYOUT: '支付: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: '听听我们社区的声音',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '4.6/5 {count}条评论'
     }
   },
   TRADING_CONDITION: {
@@ -1544,6 +1590,7 @@ export const TEXTS = {
     HOME: '主页',
     ACCOUNT: '账户',
     CHAT: '聊天',
+    FAQ: 'FAQ',
     PROMOTIONS: '促销'
   },
   PAYOUT_RESULT: {

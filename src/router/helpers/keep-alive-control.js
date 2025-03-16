@@ -20,6 +20,12 @@ export const REMOVE_KEEP_ALIVE_RULES = [
     from: ROUTES.FAQ_MAIN,
     exclude: [ROUTES.FAQ_DETAIL],
     removeKeepAliveComponents: [ROUTES.FAQ_MAIN]
+  },
+  // 从登录页跳转到首页时，移除 HomeMain 组件的缓存
+  {
+    from: ROUTES.LOGIN,
+    to: [ROUTES.HOME_MAIN],
+    removeKeepAliveComponents: [ROUTES.HOME_MAIN]
   }
 ]
 
@@ -37,7 +43,8 @@ export const ADD_KEEP_ALIVE_RULES = [
 const COMPONENT_ROUTE_MAP = {
   AddDepositFunds: ROUTES.ADD_DEPOSIT_FUNDS,
   AccountMain: ROUTES.ACCOUNT_MAIN,
-  FAQMain: ROUTES.FAQ_MAIN
+  FAQMain: ROUTES.FAQ_MAIN,
+  HomeMain: ROUTES.HOME_MAIN
 }
 
 /**

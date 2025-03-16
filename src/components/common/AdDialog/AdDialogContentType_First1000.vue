@@ -7,13 +7,13 @@
         @load="handleImageLoad"
         v-loading="!imageLoaded"
       />
-      <teleport to=".van-overlay">
-        <img class="light-img" src="@/assets/images/ad-dialog/popup-light@2x.png" />
-        <img class="lihua-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
-      </teleport>
-      <teleport to=".van-overlay">
-        <div class="popup-title">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
-      </teleport>
+      <!-- <teleport to=".van-overlay"> -->
+      <img class="light-img" src="@/assets/images/ad-dialog/popup-light@2x.png" />
+      <img class="lihua-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
+      <!-- </teleport> -->
+      <!-- <teleport to=".van-overlay"> -->
+      <div class="popup-title">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
+      <!-- </teleport> -->
       <div class="dialog-content">
         <!-- <div class="income-box">
           <div class="label">Average Payout</div>
@@ -88,7 +88,7 @@ const handleClose = () => {
 }
 </script>
 
-<style lang="scss">
+<!-- <style lang="scss">
 .lihua-img {
   position: absolute;
   top: 50%;
@@ -128,7 +128,7 @@ const handleClose = () => {
   transform: translate(-50%, -50%);
   text-align: center;
 }
-</style>
+</style> -->
 
 <style lang="scss" scoped>
 .first-1000-dialog {
@@ -142,7 +142,47 @@ const handleClose = () => {
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: visible;
+
+    .lihua-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: -1;
+      width: 352px;
+      height: 225px;
+      margin-top: -135px;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+    }
+
+    .light-img {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      z-index: -1;
+      width: 100vw;
+      height: 718px;
+      margin-top: -135px;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+    }
+
+    .popup-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: 272px;
+      height: 330px;
+      margin-top: -55px;
+      color: #fff;
+      font-family: $font-family-sf;
+      font-size: 24px;
+      font-weight: bold;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
   }
 
   .bg-img {

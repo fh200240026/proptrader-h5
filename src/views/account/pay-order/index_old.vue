@@ -211,7 +211,6 @@ const fetchValidCoupons = async () => {
       limit: 9999,
       state: COUPON_STATE.VALID
     })
-    console.log('fetchValidCoupons result:', result)
     // 将返回的数据保存到 store
     myCouponsStore.$patch({
       myCoupons: result

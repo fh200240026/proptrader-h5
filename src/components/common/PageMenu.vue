@@ -1,13 +1,14 @@
 <template>
   <span>
     <img
-      @click="menuShow = true"
+      v-if="!isTabbarMenu"
+      @click="updateShow(true)"
       class="icon-btn small"
       src="@/assets/images/icon_menu.png"
       alt=""
     />
     <Teleport to="body">
-      <div class="page-left-layout" v-show="menuShow" @click="menuShow = false">
+      <div class="page-left-layout" v-show="modelValue" @click="updateShow(false)">
         <div class="layout-container" @click.stop>
           <div class="layout-content">
             <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
@@ -92,14 +93,16 @@ import iconPersonal from '@assets/images/icon_person.png'
 import iconAcademy from '@assets/images/icon_academy.png'
 import iconLeaderboard from '@assets/images/icon_leaderboard.png'
 import iconFaq from '@assets/images/icon_faq.png'
+import iconChat from '@/assets/images/chat@2x.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
 import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
+import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import LogoutDialog from '@/components/common/LogoutDialog.vue'
-import { watch, ref, computed } from 'vue'
+import { watch, ref, computed, onMounted, onUnmounted, defineProps, defineEmits } from 'vue'
 import { showToast } from 'vant'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
@@ -149,6 +152,8 @@ const MenuType = {
   ACADEMY: 'academy',
   LEADERBOARD: 'leaderboard',
   FAQ: 'faq',
+  CHAT: 'chat',
+  FREE_TRIAL: 'free_trial',
   LOGOUT: 'logout'
 }
 
@@ -159,14 +164,32 @@ const RouteToMenuType = {
   [ROUTES.MY_BILLING]: MenuType.BILLING,
   [ROUTES.ME_MAIN]: MenuType.PERSONAL,
   [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
-  [ROUTES.FAQ_MAIN]: MenuType.FAQ
+  [ROUTES.FAQ_MAIN]: MenuType.FAQ,
+  [ROUTES.CHAT]: MenuType.CHAT,
+  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL
 }
 
 const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
 
-const menuShow = ref(false)
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    default: false
+  },
+  isTabbarMenu: {
+    type: Boolean,
+    default: false
+  }
+})
+
+const emit = defineEmits(['update:modelValue'])
+
+const updateShow = value => {
+  emit('update:modelValue', value)
+}
+
 const showLanguageMenu = ref(false)
 const currentLocale = computed(() => locale.value)
 
@@ -205,12 +228,12 @@ const changeLanguage = code => {
 const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
 
 const menuList = computed(() => [
-  {
-    icon: iconHome,
-    text: t('MENU.HOME'),
-    href: ROUTES.HOME,
-    type: MenuType.HOME
-  },
+  // {
+  //   icon: iconHome,
+  //   text: t('MENU.HOME'),
+  //   href: ROUTES.HOME,
+  //   type: MenuType.HOME
+  // },
   {
     icon: currentLanguageFlag.value,
     text: t('MENU.LANGUAGE'),
@@ -224,6 +247,7 @@ const menuList = computed(() => [
     href: ROUTES.MY_BILLING,
     type: MenuType.BILLING
   },
+
   // {
   //   icon: iconAccount,
   //   text: t('MENU.ACCOUNT'),
@@ -237,29 +261,41 @@ const menuList = computed(() => [
     type: MenuType.PERSONAL,
     bigIcon: true
   },
-  {
-    icon: iconAcademy,
-    text: t('MENU.ACADEMY'),
-    key: 'academy',
-    type: MenuType.ACADEMY
-  },
+  // {
+  //   icon: iconAcademy,
+  //   text: t('MENU.ACADEMY'),
+  //   key: 'academy',
+  //   type: MenuType.ACADEMY
+  // },
   {
     icon: iconLeaderboard,
     text: t('MENU.LEADERBOARD'),
     href: ROUTES.LEADERBOARD,
     type: MenuType.LEADERBOARD
   },
+  // {
+  //   icon: iconFaq,
+  //   text: t('MENU.FAQ'),
+  //   href: ROUTES.FAQ_MAIN,
+  //   type: MenuType.FAQ
+  // },
   {
-    icon: iconFaq,
-    text: t('MENU.FAQ'),
-    href: ROUTES.FAQ_MAIN,
-    type: MenuType.FAQ
+    icon: iconChat,
+    text: t('MENU.CHAT'),
+    href: ROUTES.CHAT,
+    type: MenuType.CHAT
   },
   // {
   //   icon: iconPromotions,
   //   text: t('MENU.PROMOTIONS'),
   //   href: ROUTES.PROMOTIONS
   // },
+  {
+    icon: iconFreeTrial,
+    text: t('MENU.FREE_TRIAL'),
+    href: ROUTES.FREE_TRIAL,
+    type: MenuType.FREE_TRIAL
+  },
   {
     icon: iconLogout,
     text: t('MENU.LOGOUT'),
@@ -303,7 +339,7 @@ const handleAvatarClick = () => {
 }
 
 watch(route, () => {
-  menuShow.value = false
+  updateShow(false)
   showLanguageMenu.value = false
 })
 
@@ -311,6 +347,19 @@ watch(route, () => {
 const isLocaleMatch = (code1, code2) => {
   return SUPPORTED_LOCALES_MAP[code1] === SUPPORTED_LOCALES_MAP[code2]
 }
+
+// 添加事件监听器来打开菜单
+onMounted(() => {
+  document.addEventListener('open-page-menu', () => {
+    updateShow(true)
+  })
+})
+
+onUnmounted(() => {
+  document.removeEventListener('open-page-menu', () => {
+    updateShow(true)
+  })
+})
 </script>
 
 <style lang="scss" scoped>
@@ -327,7 +376,7 @@ const isLocaleMatch = (code1, code2) => {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 999;
+  z-index: 2200;
   width: 100%;
   height: 100%;
   background: rgb(0 0 0 / 70%);

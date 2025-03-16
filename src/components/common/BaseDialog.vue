@@ -34,6 +34,7 @@ defineEmits(['update:modelValue'])
 <style lang="scss" scoped>
 .base-dialog-container {
   position: relative;
+  z-index: 3001;
 }
 
 .base-dialog {

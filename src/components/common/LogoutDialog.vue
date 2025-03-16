@@ -25,6 +25,7 @@ import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { logoutApi } from '@/server/api/logout'
 import { showToast } from 'vant'
+import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 
 const { t } = useI18n()
 
@@ -50,6 +51,10 @@ const handleConfirm = async () => {
     await logoutApi()
     isLogoutSuccess.value = true
     emit('confirm')
+
+    // 销毁HomeMain组件的keepAlive缓存
+    keepAliveViewsManager.remove(ROUTES.HOME_MAIN)
+    console.log('已移除HomeMain组件的keepAlive缓存')
 
     // 等待淡出动画完成后再关闭对话框和跳转
     setTimeout(() => {

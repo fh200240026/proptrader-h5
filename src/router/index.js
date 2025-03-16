@@ -10,16 +10,17 @@ import Register from '@/views/register/index.vue'
 import Login from '@/views/login/index.vue'
 import ForgotPassword from '@/views/forgot-password/index.vue'
 import PrivacyPolicy from '@/views/privacy-policy/index.vue'
+import HomeOld from '@/views/home_old/index.vue'
+import HomeOldMain from '@/views/home_old/main/index.vue'
+import ChallengeRules from '@/views/home_old/challenge-rules/index.vue'
+import HomeStepPhaseOne from '@/views/home_old/step/PhaseOne.vue'
+import HomeStepPhaseTwo from '@/views/home_old/step/PhaseTwo.vue'
+import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/PhaseOne.vue'
+import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
+
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
-import ChallengeRules from '@/views/home/challenge-rules/index.vue'
-// import HomeStep from '@/views/home/step/index.vue'
-import HomeStepPhaseOne from '@/views/home/step/PhaseOne.vue'
-import HomeStepPhaseTwo from '@/views/home/step/PhaseTwo.vue'
-// import HomeTradingCondition from '@/views/home/tradingCondition/index.vue'
-import HomeTradingConditionPhaseOne from '@/views/home/tradingCondition/PhaseOne.vue'
-import HomeTradingConditionPhaseTwo from '@/views/home/tradingCondition/PhaseTwo.vue'
-import Leaderboard from '@/views/home/leaderboard/index.vue'
+import Leaderboard from '@/views/home_old/leaderboard/index.vue'
 import Promotions from '@/views/home/promotions/index.vue'
 import PromotionDetail from '@/views/home/promotions/detail/index.vue'
 import Account from '@/views/account/index.vue'
@@ -76,7 +77,7 @@ export const nestedRoutes = [
         name: ROUTES.LOGIN,
         component: Login,
         meta: {
-          themeColor: '#03242a'
+          themeColor: '#0d1b36'
         }
       },
       {
@@ -84,7 +85,7 @@ export const nestedRoutes = [
         name: ROUTES.FORGOT_PASSWORD,
         component: ForgotPassword,
         meta: {
-          themeColor: '#03242a'
+          themeColor: '#0d1b36'
         }
       },
       {
@@ -97,10 +98,10 @@ export const nestedRoutes = [
         }
       },
       {
-        path: '/home',
-        name: ROUTES.HOME,
-        component: Home,
-        redirect: '/home/main',
+        path: '/home-old',
+        name: ROUTES.HOME_OLD,
+        component: HomeOld,
+        redirect: '/home-old/main',
         meta: {
           keepAlive: true,
           themeColor: '#03242a'
@@ -108,8 +109,8 @@ export const nestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.HOME_MAIN,
-            component: HomeMain,
+            name: ROUTES.HOME_OLD_MAIN,
+            component: HomeOldMain,
             meta: {
               keepAlive: true
               // themeColor: '#0c0c0c'
@@ -175,6 +176,37 @@ export const nestedRoutes = [
         ]
       },
       {
+        path: '/home',
+        name: ROUTES.HOME,
+        component: Home,
+        redirect: '/home/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.HOME_MAIN,
+            component: HomeMain,
+            meta: {
+              keepAlive: true,
+              themeColor: '#0b2334'
+            }
+          },
+          {
+            path: 'promotions',
+            name: ROUTES.PROMOTIONS,
+            component: Promotions
+          }
+        ]
+      },
+      {
+        path: 'chat',
+        name: ROUTES.CHAT,
+        component: Chat
+      },
+      {
         path: '/account',
         name: ROUTES.ACCOUNT,
         component: Account,
@@ -205,7 +237,7 @@ export const nestedRoutes = [
             name: ROUTES.ADD_CHALLENGE,
             component: AddChallenge,
             meta: {
-              themeColor: '#021a1e'
+              themeColor: '#0b2334'
             }
           },
           {
@@ -414,7 +446,7 @@ export const nestedRoutes = [
         name: ROUTES.GUIDE,
         component: Guide,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#183381'
         }
       },
       {
@@ -463,6 +495,15 @@ const router = createRouter({
 
 // 设置路由守卫
 setupRouterGuards(router)
+
+// 添加全局前置守卫，记录路由来源
+router.beforeEach((to, from, next) => {
+  // 如果是从登录页跳转到其他页面，记录来源
+  if (from.name === ROUTES.LOGIN) {
+    to.meta.fromRoute = ROUTES.LOGIN
+  }
+  next()
+})
 
 // 设置网络状态监听
 setupNetworkListener(router)

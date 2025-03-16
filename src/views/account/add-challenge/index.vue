@@ -3,9 +3,9 @@
   <div class="add-challenge">
     <sub-page-layout
       :title="t('ADD_CHALLENGE.TITLE')"
-      nav-bar-bg-color="#021a1e"
+      nav-bar-bg-color="#0b2334"
       :callback="handleBack"
-      background="#021a1e"
+      background="#0b2334"
     >
       <div class="add-challenge-container">
         <div class="content-container">
@@ -38,7 +38,8 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.challengeType,
-                  onChange: handleChallengeTypeChange
+                  onChange: handleChallengeTypeChange,
+                  showSelectedIcon: true
                 }"
               >
                 <div
@@ -68,7 +69,8 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.accountType,
-                  onChange: handleAccountTypeChange
+                  onChange: handleAccountTypeChange,
+                  showSelectedIcon: true
                 }"
               >
                 <div
@@ -118,7 +120,8 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.balance,
-                  onChange: handleBalanceChange
+                  onChange: handleBalanceChange,
+                  showSelectedIcon: true
                 }"
                 v-loading="balanceAmountsLoading"
               >
@@ -207,7 +210,8 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.paymentMethod,
-                  onChange: handlePaymentMethodChange
+                  onChange: handlePaymentMethodChange,
+                  showSelectedIcon: true
                 }"
                 v-loading="{
                   show: paymentMethodsLoading,
@@ -277,15 +281,18 @@
                 <span>{{ t('ADD_CHALLENGE.COUPON') }}</span>
                 <div
                   class="coupon-selector"
-                  :class="{ 'no-coupons': !couponOptions.length }"
+                  :class="{
+                    'no-coupons': !couponOptions.length,
+                    'has-coupons': couponOptions.length
+                  }"
                   @click="handleCouponSelectorClick"
                 >
                   <template v-if="couponOptions.length">
-                    <img class="choose-icon" src="@/assets/images/choose-coupon@2x.png" />
-                    <span :class="{ highlight: selectedCoupons.length > 0 }">
+                    <img class="choose-coupon-icon" src="@/assets/images/choose-coupon@2x.png" />
+                    <span class="coupon-text" :class="{ highlight: selectedCoupons.length > 0 }">
                       {{ getSelectedCouponText }}
                     </span>
-                    <van-icon name="arrow-down" color="rgba(255, 255, 255, 1)" size="18" />
+                    <van-icon name="arrow" class="arrow-icon" size="12" />
                   </template>
                   <span v-else class="no-coupon">{{
                     t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')
@@ -868,7 +875,6 @@ const fetchValidCoupons = async () => {
       state: COUPON_STATE.VALID,
       challengeType: formData.challengeType
     })
-    console.log('fetchValidCoupons result:', result)
     myCouponsStore.$patch({
       myCoupons: result
     })
@@ -891,7 +897,6 @@ const couponOptions = computed(() => {
     return coupon.accountSize === formData.balance
   })
 
-  console.log('selectedCoupons: ', selectedCoupons)
   // 检查是否有不可叠加的优惠券被选中
   const hasSelectedNonOverlay = selectedCoupons.value.some(c => c.overlayState === 0)
 
@@ -1246,7 +1251,7 @@ const displayOriginalPrice = computed(() => {
 .add-challenge {
   position: relative;
   height: 100%;
-  background: $bg-dark-1-2;
+  background: $bg-dark-1-3;
   overflow: hidden;
 
   &::-webkit-scrollbar {
@@ -1265,7 +1270,7 @@ const displayOriginalPrice = computed(() => {
 
   // height: calc(100% - var(--van-nav-bar-height) - 25px);
   height: calc(100%);
-  background: $bg-dark-1-2;
+  background: $bg-dark-1-3;
   overflow: hidden auto;
 
   // padding-bottom: env(safe-area-inset-bottom);
@@ -1278,7 +1283,7 @@ const displayOriginalPrice = computed(() => {
   display: flex;
   flex-direction: column;
   padding: 0 20px 70px;
-  background: $bg-dark-1-2;
+  background: $bg-dark-1-3;
 
   .content {
     color: #fff;
@@ -1324,17 +1329,37 @@ const displayOriginalPrice = computed(() => {
           cursor: pointer;
           transition: all var(--transition-duration) ease;
 
-          .choose-icon {
+          &.has-coupons {
+            position: relative;
+
+            &::after {
+              content: '';
+              position: absolute;
+              top: 8px;
+              left: 16px;
+              z-index: 1;
+              width: 120px;
+              height: 20px;
+              background: linear-gradient(90deg, #005490 4%, rgb(16 29 43 / 0%) 102%);
+            }
+          }
+
+          .choose-coupon-icon {
+            z-index: 100;
             width: 32px;
             height: 32px;
           }
 
-          span {
+          .coupon-text {
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            margin-top: 2px;
             color: $text-white-0;
             font-family: $font-family-sf;
             font-size: 14px;
             font-weight: 400;
-            line-height: 22px;
+            line-height: 20px;
             transition: color var(--transition-duration) ease;
 
             &.highlight {
@@ -1347,8 +1372,7 @@ const displayOriginalPrice = computed(() => {
           }
 
           .arrow-icon {
-            width: 12px;
-            height: 7px;
+            margin-top: 2px;
           }
 
           &:active {
@@ -1476,9 +1500,9 @@ const displayOriginalPrice = computed(() => {
             width: 105px;
             height: 40px;
             margin-bottom: 8px;
-            background: $bg-dark-4;
+            background: $bg-dark-4-1;
             border: none;
-            border-radius: 6px;
+            border-radius: 2px;
             cursor: pointer;
             transition: all var(--transition-duration) ease;
 
@@ -1524,7 +1548,7 @@ const displayOriginalPrice = computed(() => {
           z-index: 1;
           margin: -8px 0 10px;
           padding: 12px;
-          background: #142c2f;
+          background: $bg-dark-4-2;
           grid-column: span 3; // 跨越3列
           box-sizing: border-box;
           border: 0.5px solid rgb(255 255 255 / 16%);
@@ -1537,7 +1561,7 @@ const displayOriginalPrice = computed(() => {
             z-index: -1;
             width: 12px;
             height: 12px;
-            background: #142c2f;
+            background: $bg-dark-4-2;
             content: '';
             border-right: 0.5px solid rgb(255 255 255 / 16%);
             border-top: 0.5px solid rgb(255 255 255 / 16%);
@@ -1641,9 +1665,9 @@ const displayOriginalPrice = computed(() => {
         align-items: center;
         width: 162px;
         height: 40px;
-        background: $bg-dark-4;
+        background: $bg-dark-4-1;
         border: none;
-        border-radius: 6px;
+        border-radius: 2px;
         cursor: pointer;
         transition: all var(--transition-duration) ease;
 
@@ -1904,9 +1928,9 @@ const displayOriginalPrice = computed(() => {
         width: 162px;
         height: 44px;
         padding: 12px;
-        background: $bg-dark-4;
+        background: $bg-dark-4-1;
         border: none;
-        border-radius: 6px;
+        border-radius: 2px;
 
         &.active {
           background: rgb(241 91 68 / 14%);
@@ -2059,10 +2083,10 @@ const displayOriginalPrice = computed(() => {
         align-items: center;
         width: 162px;
         height: 40px;
-        background: $bg-dark-4;
+        background: $bg-dark-4-1;
         font-size: 14px;
         border: none;
-        border-radius: 6px;
+        border-radius: 2px;
         cursor: pointer;
         transition: all var(--transition-duration) ease;
 
@@ -2095,44 +2119,6 @@ const displayOriginalPrice = computed(() => {
   }
 }
 
-.coupon-selector {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: all var(--transition-duration) ease;
-
-  &.no-coupons {
-    cursor: default;
-  }
-
-  .choose-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  span {
-    color: $text-white-0;
-    font-family: $font-family-sf;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 22px;
-    transition: color var(--transition-duration) ease;
-
-    &.highlight {
-      color: $primary-color;
-    }
-
-    &.no-coupon {
-      color: rgb(255 255 255 / 40%);
-    }
-  }
-
-  &:active:not(.no-coupons) {
-    opacity: var(--active-opacity);
-  }
-}
-
 .bottom-buttons {
   position: absolute;
   bottom: 0;
@@ -2140,13 +2126,15 @@ const displayOriginalPrice = computed(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 335px;
-  height: 50px;
+  width: 345px;
+  height: 56px;
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
-  background: linear-gradient(90deg, #03242a 0%, #03242a 100%);
   transform: translateX(-50%);
-  border-radius: 50px;
-  border: 1px solid $primary-color;
+  border-radius: 2px;
+
+  // border: 1px solid $primary-color;
+  border: 0.5px solid #57708f;
+  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
 
   .estimated-price {
     display: flex;
@@ -2154,6 +2142,8 @@ const displayOriginalPrice = computed(() => {
     justify-content: center;
     align-items: center;
     flex: 1;
+    height: 100%;
+    padding: 0 4px;
 
     .label {
       color: #fff;
@@ -2203,14 +2193,14 @@ const displayOriginalPrice = computed(() => {
 
   .confirm-button {
     width: 190px;
-    height: 50px;
+    height: 56px;
     padding: 0 20px;
     background: $primary-color;
     color: #fff;
     font-size: 16px;
     font-weight: 500;
     line-height: 17px;
-    border-radius: 0 50px 50px 0;
+    border-radius: 0 2px 2px 0;
 
     :deep(.van-button__text) {
       font-family: $font-family-sf-medium;

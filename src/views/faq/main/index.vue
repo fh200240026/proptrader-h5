@@ -1,6 +1,7 @@
 <template>
   <div class="faq-main" ref="keepScrollWrapper">
-    <page-header-bar />
+    <!-- <sub-page-layout :title="t('FAQ.TITLE')" :show-back="true"> -->
+    <!-- <page-header-bar /> -->
     <!-- 头部标题 -->
     <div class="faq-header">
       <h1>{{ t('FAQ.TITLE') }}</h1>
@@ -77,11 +78,15 @@
     <div class="fixed-message-btn" v-touch @click="handleMessageClick">
       <span>{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
     </div>
+    <!-- </sub-page-layout> -->
   </div>
+  <tab-bar />
 </template>
 
 <script setup name="FAQMain">
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
+import TabBar from '@/components/common/TabBar.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
@@ -211,13 +216,10 @@ const handleMessageClick = () => {
 }
 
 onMounted(() => {
-  console.log('onMounted: ', 111)
   fetchFaqList()
 })
 
-onActivated(() => {
-  console.log('onActivated: ', 222)
-})
+onActivated(() => {})
 </script>
 
 <style lang="scss" scoped>
