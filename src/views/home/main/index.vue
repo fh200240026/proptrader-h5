@@ -11,7 +11,7 @@
         <community-reviews />
       </div>
     </div>
-    <ad-dialog />
+    <ad-dialog v-if="showAdDialog" />
   </div>
   <tab-bar />
 </template>
@@ -29,12 +29,14 @@ import TraderTestimonials from './components/TraderTestimonials.vue'
 import GlobalEarnings from './components/GlobalEarnings.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
 
-import { onActivated, onBeforeUnmount, ref, onMounted } from 'vue'
+import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { useRouter, useRoute } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
 defineOptions({
@@ -46,12 +48,17 @@ const homeNewStore = useHomeNewStore()
 const homeDataStore = useHomeDataStore()
 const homeLoading = ref(false)
 const homeMainRef = ref(null)
+const router = useRouter()
+const route = useRoute()
+const showAdDialog = ref(false) // 初始设置为false，不显示AdDialog
 
 // 获取首页数据
 const fetchAllHomeData = async () => {
   try {
     homeLoading.value = true
     await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
+    // 数据加载完成后才显示AdDialog
+    showAdDialog.value = true
   } catch (error) {
     console.error('获取首页数据失败:', error)
   } finally {
@@ -59,9 +66,26 @@ const fetchAllHomeData = async () => {
   }
 }
 
-// 在组件挂载时就获取数据，不只在 activated 时
+// 检查是否是从登录页跳转来的
+const isFromLogin = () => {
+  return router.currentRoute.value.meta?.fromRoute === ROUTES.LOGIN
+}
+
+// 发送埋点数据
+const sendBurialPoint = () => {
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
+    })
+  )
+}
+
+// 在组件挂载时获取数据
 onMounted(async () => {
   await fetchAllHomeData()
+  // 发送埋点数据
+  sendBurialPoint()
 })
 
 onActivated(() => {
@@ -70,13 +94,8 @@ onActivated(() => {
     fetchAllHomeData()
   }
 
-  // 访问首页埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
-    })
-  )
+  // 发送埋点数据
+  sendBurialPoint()
 })
 </script>
 

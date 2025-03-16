@@ -3,10 +3,10 @@
     v-model:show="show"
     :show-confirm-button="false"
     :close-on-click-overlay="canCloseOnOverlay"
-    :overlay="!isMinimized"
+    :overlay="!isMinimized && !isOpacity"
     class-name="ad-modal"
     ref="adDialogRef"
-    :class="{ 'minimized-dialog': isMinimized }"
+    :class="{ 'minimized-dialog': isMinimized, 'is-opacity': isOpacity }"
     @closed="handleDialogClosed"
   >
     <div
@@ -135,7 +135,7 @@ const popupContentRef = ref(null)
 const contentRef = ref(null) // 内容元素引用
 const adDialogRef = ref(null)
 const scaleFactor = ref(0.2)
-
+const isOpacity = ref(false)
 // 拖动相关状态 - 简化为单一坐标
 const position = ref({ x: 0, y: 0 })
 
@@ -197,10 +197,8 @@ const fetchPopUps = async () => {
 
   try {
     const popUpsList = homeNewStore.homeData.popUps
-
     if (popUpsList?.length) {
       popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
-
       if (!popUps.value.length) {
         return
       }
@@ -218,6 +216,7 @@ const fetchPopUps = async () => {
 
       // 如果已经查看过全部弹窗，直接以缩小状态显示
       if (isFinished) {
+        isOpacity.value = true
         // 使用 nextTick 确保弹窗元素已经渲染完成
         nextTick(() => {
           adDialogPopOut()
@@ -333,6 +332,12 @@ const handleDialogClosed = () => {
   }
 }
 
+watch(isMinimized, newVal => {
+  if (newVal) {
+    isOpacity.value = false
+  }
+})
+
 // 生命周期钩子
 onMounted(() => {})
 
@@ -380,6 +385,14 @@ onUnmounted(() => {
 </style>
 
 <style lang="scss">
+.ad-dialog-container {
+  position: relative;
+  z-index: 2001;
+  width: 100%;
+  height: 70vh;
+  background-color: red;
+}
+
 .ad-modal {
   position: relative;
   top: 50% !important;
@@ -458,5 +471,9 @@ onUnmounted(() => {
       background-color: $primary-color;
     }
   }
+}
+
+.is-opacity {
+  opacity: 0;
 }
 </style>

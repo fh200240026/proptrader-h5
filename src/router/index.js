@@ -77,7 +77,7 @@ export const nestedRoutes = [
         name: ROUTES.LOGIN,
         component: Login,
         meta: {
-          themeColor: '#03242a'
+          themeColor: '#0d1b36'
         }
       },
       {
@@ -85,7 +85,7 @@ export const nestedRoutes = [
         name: ROUTES.FORGOT_PASSWORD,
         component: ForgotPassword,
         meta: {
-          themeColor: '#03242a'
+          themeColor: '#0d1b36'
         }
       },
       {
@@ -446,7 +446,7 @@ export const nestedRoutes = [
         name: ROUTES.GUIDE,
         component: Guide,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#0d1b36'
         }
       },
       {
@@ -495,6 +495,15 @@ const router = createRouter({
 
 // 设置路由守卫
 setupRouterGuards(router)
+
+// 添加全局前置守卫，记录路由来源
+router.beforeEach((to, from, next) => {
+  // 如果是从登录页跳转到其他页面，记录来源
+  if (from.name === ROUTES.LOGIN) {
+    to.meta.fromRoute = ROUTES.LOGIN
+  }
+  next()
+})
 
 // 设置网络状态监听
 setupNetworkListener(router)

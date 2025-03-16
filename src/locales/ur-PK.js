@@ -1313,7 +1313,8 @@ export const TEXTS = {
       START_FROM: 'صرف شروع',
       START_FROM_ONLY: 'صرف $19.8 سے شروع',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'جائزے70 شاندار'
+      REVIEWS70_GREAT: 'جائزے70 شاندار',
+      JOIN_TRADERS_COUNT: '100,000+ ٹریڈرز سے شامل ہوں'
     },
     ACCOUNTSIZE: {
       TITLE: 'اپنا اکاؤنٹ سائز منتخب کریں',
