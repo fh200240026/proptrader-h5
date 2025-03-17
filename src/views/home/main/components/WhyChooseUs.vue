@@ -5,7 +5,7 @@
       class="stats-container"
       v-optional-scroll="{
         enabled: true,
-        speed: 15,
+        speed: 8,
         direction: 'left',
         hover: false,
         inertia: {
@@ -14,6 +14,7 @@
           threshold: 0.5
         },
         infinite: false,
+        manualScroll: true,
         // alternate: {
         //   enabled: false,
         //   pauseTime: 2000
@@ -101,23 +102,33 @@ const statItems = computed(() => {
     'high-success-rate' // High success rate
   ]
 
+  // 预定义描述文本，不再使用API返回的name
+  const descriptionMap = [
+    t('HOME.WHY_CHOOSE_US.TRUSTPILOT'),
+    t('HOME.WHY_CHOOSE_US.CUMULATIVE_REVENUE'),
+    t('HOME.WHY_CHOOSE_US.TOP_EARNING_TRADER'),
+    t('HOME.WHY_CHOOSE_US.VEBSON_USERS'),
+    t('HOME.WHY_CHOOSE_US.COUNTRIES_WORLDWIDE'),
+    t('HOME.WHY_CHOOSE_US.HIGH_SUCCESS_RATE')
+  ]
+
   return productData.value.map((item, index) => {
     const dataContent = item.dataContent
-    const name = item.name
     const type = index < typeMap.length ? typeMap[index] : 'default'
+    const description = index < descriptionMap.length ? descriptionMap[index] : 'Default'
 
     // 根据类型返回不同格式的数据
     if (type === 'rating') {
       return {
         type,
         score: dataContent,
-        description: name
+        description
       }
     } else {
       return {
         type,
         highlight: dataContent,
-        description: name
+        description
       }
     }
   })
@@ -148,11 +159,14 @@ const getIconPath = type => {
 </script>
 
 <style lang="scss" scoped>
+@import 'https://fonts.cdnfonts.com/css/sf-ui-display';
+
 .why-choose-us {
   position: relative;
   z-index: 1000;
   margin-top: -110px;
-  padding: 0 0 0 16px;
+
+  // padding: 0 0 0 16px;
 
   .section-title {
     color: #fff;
@@ -195,7 +209,7 @@ const getIconPath = type => {
     .icon-container {
       display: flex;
       align-items: center;
-      margin-bottom: 13px;
+      margin-bottom: 10px;
 
       .stat-icon {
         width: 16px;
@@ -278,9 +292,8 @@ const getIconPath = type => {
     }
 
     .highlight {
-      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 108%);
-      color: #fff;
-      font-family: $font-family-sf-bold;
+      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
+      font-family: 'SF UI Display', $font-family-sf;
       font-size: 12px;
       line-height: 20px;
       font-weight: 600;
@@ -292,8 +305,10 @@ const getIconPath = type => {
 
     .description {
       color: rgb(255 255 255 / 70%);
-      font-size: 12px;
-      line-height: 12px;
+      font-family: 'SF UI Display', $font-family-sf;
+      font-size: 10px;
+      font-weight: normal;
+      line-height: 10px;
     }
   }
 }

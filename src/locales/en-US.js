@@ -1397,7 +1397,12 @@ export const TEXTS = {
     },
     WHY_CHOOSE_US: {
       TITLE: 'Why Choose Vebson?',
-      TRUSTPILOT: 'Trustpilot'
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: 'Cumulative Revenue',
+      TOP_EARNING_TRADER: 'Top-Earning Trader',
+      VEBSON_USERS: 'Vebson Users',
+      COUNTRIES_WORLDWIDE: 'Countries Worldwide',
+      HIGH_SUCCESS_RATE: 'High success rate'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'What our Traders are saying',

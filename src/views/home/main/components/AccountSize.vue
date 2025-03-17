@@ -83,8 +83,7 @@
         :class="{ active: selectedBalance === balance }"
         :data-option="balance"
       >
-        {{ balance }}
-        <div v-if="isBuyOneGetOne(balance)" class="buy-one-indicator"></div>
+        ${{ balance }}
       </div>
     </div>
 
@@ -1132,7 +1131,7 @@ const goToChallenge = () => {
 
     &.active {
       background: transparent;
-      color: #f47653;
+      color: #e25728;
       font-weight: 500;
 
       &::after {
@@ -1143,19 +1142,19 @@ const goToChallenge = () => {
         transform: translateX(-50%);
         width: 100%;
         height: 1px; // 更粗的下划线
-        background-color: #f47653;
+        background-color: #e25728;
       }
     }
 
-    .buy-one-indicator {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 6px;
-      height: 6px;
-      background-color: #f47653;
-      border-radius: 50%;
-    }
+    // .buy-one-indicator {
+    //   position: absolute;
+    //   top: 2px;
+    //   right: 2px;
+    //   width: 6px;
+    //   height: 6px;
+    //   background-color: #f47653;
+    //   border-radius: 50%;
+    // }
   }
 }
 
@@ -1170,7 +1169,7 @@ const goToChallenge = () => {
 .flip-card {
   position: relative;
   width: 100%;
-  height: 300px;
+  height: 270px;
   transform-style: preserve-3d;
   transition: transform 0.1s;
   will-change: transform;
@@ -1263,7 +1262,7 @@ const goToChallenge = () => {
 // 步骤头部
 .steps-header {
   display: flex;
-  height: 50px;
+  height: 58px;
 
   .label-column {
     width: 25%;
@@ -1279,7 +1278,7 @@ const goToChallenge = () => {
     flex: 1;
     width: 0;
     min-width: 0;
-    padding: 4px 0;
+    padding: 10px 0 4px;
 
     &:last-child .arrow {
       display: none; // 最后一个步骤不显示箭头
@@ -1439,7 +1438,7 @@ const goToChallenge = () => {
       display: flex;
       align-items: center;
       width: 25%;
-      padding: 6px 16px 6px 4px;
+      padding: 6px 6px 6px 4px;
       color: #fff;
       font-family: $font-family-sf;
       font-size: 10px;
@@ -1479,7 +1478,7 @@ const goToChallenge = () => {
         align-items: center;
         flex: 1;
         width: 0;
-        padding: 12px 6px;
+        padding: 8px 6px;
         color: #fff;
         font-family: $font-family-sf;
         font-size: 11px;
@@ -1518,7 +1517,7 @@ const goToChallenge = () => {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 50px;
+  margin-top: 20px;
 
   .start-challenge-button {
     position: relative; // 确保按钮是相对定位的

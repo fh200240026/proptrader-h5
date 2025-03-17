@@ -1370,7 +1370,12 @@ export const TEXTS = {
     },
     WHY_CHOOSE_US: {
       TITLE: 'Vebson کو کیوں منتخب کریں؟',
-      TRUSTPILOT: 'Trustpilot'
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: 'جملہ آمدنی',
+      TOP_EARNING_TRADER: 'اوپر آمدنی والا ٹریڈر',
+      VEBSON_USERS: 'ویبسن استعمال کرنے والے',
+      COUNTRIES_WORLDWIDE: 'دنیا کے سب سے بڑے ملک',
+      HIGH_SUCCESS_RATE: 'ہمیشہ کے پاس ہے'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'ہمارے ٹریڈرز کیا کہہ رہے ہیں',

@@ -1355,7 +1355,12 @@ export const TEXTS = {
     },
     WHY_CHOOSE_US: {
       TITLE: '为什么选择Vebson？',
-      TRUSTPILOT: 'Trustpilot'
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: '累计收入',
+      TOP_EARNING_TRADER: '顶级盈利交易者',
+      VEBSON_USERS: 'Vebson用户',
+      COUNTRIES_WORLDWIDE: '全球国家',
+      HIGH_SUCCESS_RATE: '高成功率'
     },
     TRADER_TESTIMONIALS: {
       TITLE: '我们的交易者怎么说',

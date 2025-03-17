@@ -24,7 +24,7 @@
       <div
         class="avatar-container"
         v-optional-scroll="{
-          speed: 5,
+          speed: 8,
           direction: 'left',
           hover: true,
           infinite: true,

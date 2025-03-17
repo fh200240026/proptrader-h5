@@ -1393,7 +1393,12 @@ export const TEXTS = {
     },
     WHY_CHOOSE_US: {
       TITLE: 'Mengapa Memilih Vebson?',
-      TRUSTPILOT: 'Trustpilot'
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: 'Pendapatan Kumulatif',
+      TOP_EARNING_TRADER: 'Pedagang Pendapatan Tertinggi',
+      VEBSON_USERS: 'Pengguna Vebson',
+      COUNTRIES_WORLDWIDE: 'Negara di Seluruh Dunia',
+      HIGH_SUCCESS_RATE: 'Kadar Kejayaan Tinggi'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Apa yang dikatakan oleh Pedagang kami',
