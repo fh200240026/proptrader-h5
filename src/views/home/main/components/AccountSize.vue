@@ -924,18 +924,13 @@ const goToChallenge = () => {
 <style lang="scss" scoped>
 .account-size-container {
   position: relative;
-
-  // padding: 10px 10px 0;
-  padding: 100px 10px 0;
+  padding: 40px 10px 0;
   color: #fff;
-
-  // margin-top: 40px;
-  margin-top: -55px;
   overflow: hidden;
 
   &::before {
     position: absolute;
-    top: 0;
+    top: -55px;
     left: 50%;
     transform: translateX(-50%);
     z-index: -1;

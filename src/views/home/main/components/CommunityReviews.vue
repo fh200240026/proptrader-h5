@@ -263,7 +263,7 @@ watch(
 
   .trustpilot-container {
     display: flex;
-    margin-top: -10px;
+    margin: -10px 0 0 15px;
 
     .logo-box {
       display: flex;
@@ -274,8 +274,9 @@ watch(
       padding: 0;
 
       .vebson-logo {
-        width: 50px;
-        height: 50px;
+        margin-top: 5px;
+        width: 60px;
+        height: 60px;
         object-fit: contain;
       }
     }
@@ -284,17 +285,16 @@ watch(
       display: flex;
       flex-direction: column;
       justify-content: center;
-      flex: 1;
       margin-left: -10px;
 
       .trustpilot-info {
         display: flex;
         align-items: center;
-        margin-bottom: 6px;
+        margin-bottom: 2px;
 
         .trustpilot-star {
-          width: 12px;
-          height: 12px;
+          width: 10px;
+          height: 10px;
           margin-right: 4px;
         }
 
@@ -311,8 +311,6 @@ watch(
         align-items: center;
         flex-wrap: nowrap;
         width: auto;
-        min-width: 100px;
-        max-width: 125px;
         min-height: 20px;
         border-radius: 2px;
         padding: 6px;
@@ -369,7 +367,8 @@ watch(
       z-index: 1;
 
       .quote-img {
-        width: 12px;
+        margin-top: 8px;
+        width: 14px;
         height: 12px;
         object-fit: contain;
       }

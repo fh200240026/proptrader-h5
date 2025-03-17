@@ -1,6 +1,6 @@
 <template>
   <div class="trader-testimonials">
-    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}{{ currentIndex }}</h2>
+    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}</h2>
     <div class="testimonials-slider" ref="sliderRef">
       <div
         v-for="(trader, index) in videoData"
