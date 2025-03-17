@@ -37,9 +37,10 @@
         clearable
         @blur="handleContactInfoBlur"
       />
-      <!-- <van-field
+      <van-field
         v-else
         v-model="formData.phone"
+        type="number"
         :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
         clearable
         @blur="handleContactInfoBlur"
@@ -49,39 +50,18 @@
             phoneNumberCode
           }}</span>
         </template>
-      </van-field> -->
-      <number-input
-        v-else
-        v-model="formData.phone"
-        :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
-        :is-active="numKeyboardActivePhone"
-        @click="handlePhoneInputClick"
-        @blur="handleContactInfoBlur"
-      >
-        <template #left-icon>
-          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
-            phoneNumberCode
-          }}</span>
-        </template>
-      </number-input>
+      </van-field>
     </div>
 
     <div class="send-code-wrapper input-wrapper password-input-wrapper">
-      <!-- <van-field
+      <van-field
         v-model="formData.verificationCode"
+        type="number"
         :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
         class="code-input"
         clearable
         :disabled="!accountFinished"
         @blur="handleVerifyCodeBlur"
-      /> -->
-      <number-input
-        v-model="formData.verificationCode"
-        :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
-        class="code-input"
-        :is-active="numKeyboardActive"
-        :disabled="!accountFinished"
-        @click="e => accountFinished && handleInputClick(e)"
       />
       <van-button
         size="small"
@@ -123,9 +103,10 @@
         clearable
         @blur="handleAccountInfoBlur"
       />
-      <!-- <van-field
+      <van-field
         v-else
         v-model="formData.phone"
+        type="number"
         :placeholder="t('PLACEHOLDERS.PHONE')"
         clearable
         @blur="handleAccountInfoBlur"
@@ -135,21 +116,7 @@
             phoneNumberCode
           }}</span>
         </template>
-      </van-field> -->
-      <number-input
-        v-else
-        v-model="formData.phone"
-        :placeholder="t('PLACEHOLDERS.PHONE')"
-        :is-active="numKeyboardActivePhone"
-        @click="handlePhoneInputClick"
-        @blur="handleContactInfoBlur"
-      >
-        <template #left-icon>
-          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
-            phoneNumberCode
-          }}</span>
-        </template>
-      </number-input>
+      </van-field>
     </div>
     <div class="input-wrapper password-input-wrapper">
       <van-field v-model="formData.referrer" :placeholder="t('PLACEHOLDERS.REFERRER')" clearable />
@@ -176,26 +143,6 @@
       :columns="countries"
       @confirm="onConfirmCountry"
     />
-    <!-- 数字键盘 -->
-    <number-keyboard
-      v-model="formData.verificationCode"
-      v-model:show="numKeyboardActive"
-      :max-length="6"
-      :max-decimal="0"
-      :minAmount="0"
-      @validate="handleAmountValidate"
-      @input="handleAmountInput"
-    />
-    <!-- 数字键盘/手机 -->
-    <number-keyboard
-      v-model="formData.phone"
-      v-model:show="numKeyboardActivePhone"
-      :max-length="registerType === 0 ? 99 : phoneNumberLength"
-      :max-decimal="0"
-      :minAmount="0"
-      @validate="handleAmountValidate"
-      @input="handleAmountInput"
-    />
   </div>
 </template>
 
@@ -213,9 +160,6 @@ import { REGEX, VALIDATION } from '@constants/validation'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import CountryPicker from '@/components/common/CountryPicker.vue'
-import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
-import NumberInput from '@/components/common/NumberInput.vue'
-import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 
 const { t } = useI18n()
 // 图标资源
@@ -239,22 +183,6 @@ const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')
 const countryCode = ref('')
 const phoneNumberLength = ref(0)
-
-// 使用数字键盘组合式函数
-const { numKeyboardActive, activeTranslateY, handleInputClick, reset } = useNumberKeyboard({
-  extraPadding: 180,
-  forceUp: true
-})
-
-// 使用数字键盘组合式函数处理电话
-const {
-  numKeyboardActive: numKeyboardActivePhone,
-  handleInputClick: handlePhoneInputClick,
-  reset: resetPhone
-} = useNumberKeyboard({
-  extraPadding: 180,
-  forceUp: true
-})
 
 const formData = reactive({
   country: '',
@@ -563,8 +491,6 @@ onUnmounted(() => {
   if (passwordInput) {
     passwordInput.removeEventListener('animationstart', handleAutoFill)
   }
-  reset()
-  resetPhone()
 })
 
 // 暴露登录方法给父组件
@@ -577,11 +503,6 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-.email-login {
-  &.keyboard-active {
-    transform: translateY(v-bind('`${-activeTranslateY}px`'));
-  }
-}
 .password-input-wrapper {
   margin-top: 12px;
 }
