@@ -1482,7 +1482,7 @@ export const TEXTS = {
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
-    RATING: '4.7',
+    RATING: '4.8',
     PLATFORM: 'Trustpilot',
     TRADERS_COUNT: 'Hơn 100,000 nhà giao dịch',
     PROFIT_TARGETS: {

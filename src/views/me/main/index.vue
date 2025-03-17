@@ -2,7 +2,7 @@
   <div class="me-main" ref="keepScrollWrapper">
     <!-- 顶部用户信息 -->
     <div class="header">
-      <page-menu class="mr-8" />
+      <page-menu class="mr-8" v-model="menuShow" />
       <div class="user-info" @click="handleUserInfo">
         <van-image class="avatar" :src="avatar" />
         <span class="username">{{ userStore.userInfo?.username }}</span>
@@ -78,6 +78,7 @@ const checkLoading = ref(false)
 const logoutLoading = ref(false)
 const showLogout = ref(false)
 let isFirstMount = true
+const menuShow = ref(false)
 
 const transactions = ref([
   {

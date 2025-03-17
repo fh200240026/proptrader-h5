@@ -105,6 +105,26 @@
               </div>
             </div>
 
+            <!-- 账户特性说明 -->
+            <div v-if="formData.accountType === 'basic'" class="account-features">
+              <van-icon name="success" class="success-icon" />
+              {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
+            </div>
+            <div v-else class="account-features pro-features">
+              <div class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
+              </div>
+              <div class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
+              </div>
+              <div class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_30') }}
+              </div>
+            </div>
+
             <!-- Account Balance -->
             <div class="section">
               <div class="section-title section-title-balance">
@@ -459,7 +479,16 @@ const setChallengeType = () => {
   if (route.query.bannerId === '1897639122125926401') {
     return 1
   }
+  // 优先使用路由参数中的 challengeType
   return Number(route.query.challengeType) || 0
+}
+
+// 添加新函数设置账户类型
+const setAccountType = () => {
+  // 如果路由参数中有 accountType，则使用该值
+  if (route.query.accountType && ['basic', 'pro'].includes(route.query.accountType)) {
+    formData.accountType = route.query.accountType
+  }
 }
 
 // 修改setDefaultBalance函数
@@ -858,6 +887,7 @@ watch(
   () => {
     setChallengeType()
     setDefaultBalance()
+    setAccountType() // 添加调用新函数
   },
   { deep: true }
 )
@@ -998,6 +1028,7 @@ const normalInitialization = async () => {
     fetchValidCoupons()
   ])
   setDefaultBalance()
+  setAccountType() // 添加初始化账户类型
 }
 
 // 在初始化函数中添加获取优惠券列表
@@ -1400,6 +1431,7 @@ const displayOriginalPrice = computed(() => {
         border: none;
         border-radius: 14px;
         font-size: 14px;
+        font-weight: 500;
         line-height: 13px;
 
         &.active {
@@ -1460,32 +1492,54 @@ const displayOriginalPrice = computed(() => {
               display: flex;
               justify-content: center;
               align-items: center;
-              min-width: 90px;
+              min-width: 77px;
               height: 16px;
-              padding: 0 8px;
+              padding: 0 4px;
               color: #fff;
               font-size: 10px;
               text-align: left;
               line-height: 14px;
               white-space: nowrap;
 
+              // &.tag-orange {
+              //   width: fit-content;
+              //   background: url('@/assets/images/tag-orange-background@2x.png') no-repeat left/100%
+              //     100%;
+              // }
               &.tag-orange {
                 width: fit-content;
-                background: url('@/assets/images/tag-orange-background@2x.png') no-repeat left/100%
-                  100%;
+                background: #ff9e0e;
+                color: #fff;
+                border-radius: 0 4px 4px 0;
+                font-size: 9px;
               }
+
+              // &.tag-green {
+              //   width: fit-content;
+              //   background: url('@/assets/images/tag-green-background@2x.png') no-repeat left/100%
+              //     100%;
+              //   color: #010300;
+              // }
 
               &.tag-green {
                 width: fit-content;
-                background: url('@/assets/images/tag-green-background@2x.png') no-repeat left/100%
-                  100%;
-                color: #010300;
+                background: #53b54e;
+                color: #fff;
+                border-radius: 0 4px 4px 0;
+                font-size: 9px;
               }
 
+              // &.tag-blue {
+              //   width: fit-content;
+              //   background: url('@/assets/images/tag-blue-background@2x.png') no-repeat left/100%
+              //     100%;
+              // }
               &.tag-blue {
                 width: fit-content;
-                background: url('@/assets/images/tag-blue-background@2x.png') no-repeat left/100%
-                  100%;
+                background: #41aaff;
+                color: #fff;
+                border-radius: 0 4px 4px 0;
+                font-size: 9px;
               }
             }
           }
@@ -1512,7 +1566,7 @@ const displayOriginalPrice = computed(() => {
 
             .balance-value {
               color: $text-white-0;
-              font-family: $font-family-sf-medium;
+              font-family: $font-family-sf;
               font-size: 14px;
               font-weight: 500;
               line-height: 20px;
@@ -1607,6 +1661,7 @@ const displayOriginalPrice = computed(() => {
     }
 
     .payment-method-section {
+      margin-top: -5px;
     }
 
     .platform-section {
@@ -1739,11 +1794,51 @@ const displayOriginalPrice = computed(() => {
       color: $text-gray-2;
       font-size: 12px;
       line-height: 15px;
+
+      .icon-tips {
+        width: 16px;
+        height: 16px;
+      }
     }
 
-    .icon-tips {
-      width: 16px;
-      height: 16px;
+    // 账户特性说明
+    .account-features {
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      color: #07b67a;
+      font-size: 9px;
+      text-align: center;
+      margin-bottom: 16px;
+      margin-top: 8px;
+
+      .success-icon {
+        margin-right: 4px;
+        font-size: 12px;
+      }
+    }
+
+    // Pro特性
+    .pro-features {
+      display: flex;
+      justify-content: start;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: left;
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        font-size: 9px;
+
+        .success-icon {
+          margin-right: 4px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .coupon-selector {
     }
 
     // 条款部分
@@ -1772,26 +1867,6 @@ const displayOriginalPrice = computed(() => {
           font-size: 12px;
           font-weight: 400;
         }
-
-        // &::before,
-        // &::after {
-        //   content: '';
-        //   position: absolute;
-        //   top: 50%;
-        //   width: 4px;
-        //   height: 4px;
-        //   background-color: #fdfdb4;
-        //   border-radius: 50%;
-        //   transform: translateY(-50%);
-        // }
-
-        // &::before {
-        //   left: 30%;
-        // }
-
-        // &::after {
-        //   right: 30%;
-        // }
       }
 
       .terms-content {
@@ -2085,6 +2160,7 @@ const displayOriginalPrice = computed(() => {
         height: 40px;
         background: $bg-dark-4-1;
         font-size: 14px;
+        font-weight: 500;
         border: none;
         border-radius: 2px;
         cursor: pointer;
