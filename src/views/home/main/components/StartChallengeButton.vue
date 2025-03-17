@@ -68,10 +68,10 @@ const navigate = () => {
   height: 34px;
   background: #e25728;
   color: #fff;
-  font-family: $font-family-sf;
   font-size: 14px;
   font-weight: 600;
-  line-height: 18px;
+  text-align: center;
+  vertical-align: middle;
   border-radius: 4px;
   cursor: pointer;
   user-select: none;
@@ -86,7 +86,8 @@ const navigate = () => {
   }
 
   .btn-text {
-    margin-right: 8px;
+    font-family: $font-family-sf-ui;
+    margin-right: 3px;
   }
 
   .btn-arrow {

@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
         position: absolute;
         width: 100%;
         color: #fff;
-        font-family: $font-family-sf;
+        font-family: $font-family-sf-ui;
         font-size: 12px;
         font-weight: 400;
         line-height: 14px;

@@ -1336,7 +1336,7 @@ const displayOriginalPrice = computed(() => {
         justify-content: space-between;
         align-items: center;
         color: #fff;
-        font-family: $font-family-sf;
+        font-family: $font-family-sf-ui;
         font-size: 13px;
         font-weight: 400;
         font-weight: normal;
@@ -1391,7 +1391,7 @@ const displayOriginalPrice = computed(() => {
             align-items: center;
             margin-top: 2px;
             color: $text-white-0;
-            font-family: $font-family-sf;
+            font-family: $font-family-sf-ui;
             font-size: 14px;
             font-weight: 400;
             line-height: 20px;
@@ -1476,7 +1476,7 @@ const displayOriginalPrice = computed(() => {
       .balance-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        gap: 9px;
 
         .balance-option-container {
           position: relative;
@@ -1570,7 +1570,7 @@ const displayOriginalPrice = computed(() => {
 
             .balance-value {
               color: $text-white-0;
-              font-family: $font-family-sf;
+              font-family: $font-family-sf-ui;
               font-size: 14px;
               font-weight: 500;
               line-height: 20px;
@@ -1586,7 +1586,7 @@ const displayOriginalPrice = computed(() => {
             }
 
             &.active {
-              background: rgb(241 91 68 / 14%);
+              background: $bg-dark-1-3;
               border: 1px solid $primary-color;
               opacity: 0.9;
 
@@ -1604,7 +1604,7 @@ const displayOriginalPrice = computed(() => {
         .info-tooltip {
           position: relative;
           z-index: 1;
-          margin: -8px 0 10px;
+          margin: -2px 0 4px;
           padding: 12px;
           background: $bg-dark-4-2;
           grid-column: span 3; // 跨越3列
@@ -1692,7 +1692,7 @@ const displayOriginalPrice = computed(() => {
 
       .platform-text {
         color: #fff;
-        font-family: $font-family-sf;
+        font-family: $font-family-sf-ui;
         font-size: 14px;
         font-weight: 400;
         line-height: 22px;
@@ -1776,7 +1776,7 @@ const displayOriginalPrice = computed(() => {
         }
 
         &.active {
-          background: rgb(241 91 68 / 14%);
+          background: $bg-dark-1-3;
           border: 1px solid $primary-color;
           opacity: 0.9;
 
@@ -2012,7 +2012,7 @@ const displayOriginalPrice = computed(() => {
         border-radius: 2px;
 
         &.active {
-          background: rgb(241 91 68 / 14%);
+          background: $bg-dark-1-3;
           border: 1px solid $primary-color;
           opacity: 0.9;
 
@@ -2060,7 +2060,7 @@ const displayOriginalPrice = computed(() => {
           .payment-limit {
             position: absolute;
             bottom: 3px;
-            font-family: $font-family-sf;
+            font-family: $font-family-sf-ui;
             font-size: 10px;
             opacity: 0.8;
           }
@@ -2171,7 +2171,7 @@ const displayOriginalPrice = computed(() => {
         transition: all var(--transition-duration) ease;
 
         &.active {
-          background: rgb(241 91 68 / 14%);
+          background: $bg-dark-1-3;
           border: 1px solid $primary-color;
           color: $primary-color;
           opacity: 0.9;

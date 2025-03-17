@@ -1,7 +1,61 @@
 <template>
   <div class="banner-item">
-    <van-swipe class="banner-swipe" :autoplay="3000" :show-indicators="true" indicator-color="#fff">
-      <van-swipe-item
+    <van-swipe
+      class="banner-swipe"
+      :autoplay="3000"
+      :show-indicators="true"
+      indicator-color="#fff"
+      @change="handleSwiperChange"
+    >
+      <!-- 第一个固定banner -->
+      <van-swipe-item>
+        <img
+          class="banner-img"
+          src="@/assets/images/home/home-banner@2x.png"
+          alt=""
+          @load="handleImageLoad('default')"
+        />
+        <div class="banner-content">
+          <h1 class="banner-title">
+            <span class="normal-text">Your Skill</span><span class="bold-text">, Big Profit</span>
+          </h1>
+          <p class="banner-subtitle">
+            We fund traders like you to leverage your skills to make big profits
+          </p>
+          <div class="challenge-btn-wrapper">
+            <start-challenge-button />
+          </div>
+
+          <div class="traders">
+            <div
+              class="avatar-container"
+              v-optional-scroll="{
+                speed: 8,
+                direction: 'left',
+                hover: true,
+                infinite: true,
+                inertia: {
+                  enabled: false
+                }
+              }"
+            >
+              <div class="avatar-list">
+                <div
+                  v-for="(avatar, index) in avatarList"
+                  :key="`avatar-${index}`"
+                  class="avatar-slot"
+                >
+                  <img :src="avatar.src" class="avatar" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="traders-count">{{ t('HOME.BANNER.JOIN_TRADERS_COUNT') }}</div>
+          </div>
+        </div>
+      </van-swipe-item>
+
+      <!-- 其他banner -->
+      <!-- <van-swipe-item
         v-for="banner in homeData.banners"
         :key="banner.id"
         @click="handleBannerClick(banner)"
@@ -11,41 +65,8 @@
         }"
       >
         <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" />
-        <!-- <img
-          class="banner-img"
-          src="@/assets/images/home/banner@2x.png"
-          alt=""
-          @load="handleImageLoad(banner.id)"
-        /> -->
-      </van-swipe-item>
+      </van-swipe-item> -->
     </van-swipe>
-
-    <div class="traders">
-      <div
-        class="avatar-container"
-        v-optional-scroll="{
-          speed: 8,
-          direction: 'left',
-          hover: true,
-          infinite: true,
-          inertia: {
-            enabled: false
-          }
-          // reset: {
-          //   enabled: true,
-          //   resetStartPauseTime: 1000,
-          //   resetEndPauseTime: 1000
-          // }
-        }"
-      >
-        <div class="avatar-list">
-          <div v-for="(avatar, index) in avatarList" :key="`avatar-${index}`" class="avatar-slot">
-            <img :src="avatar.src" class="avatar" alt="" />
-          </div>
-        </div>
-      </div>
-      <div class="traders-count">{{ t('HOME.BANNER.JOIN_TRADERS_COUNT') }}</div>
-    </div>
   </div>
 </template>
 
@@ -56,6 +77,7 @@ import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import StartChallengeButton from './StartChallengeButton.vue'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
@@ -66,6 +88,7 @@ const { t } = useI18n()
 
 const imageLoadingMap = ref({})
 const isFirstLoad = ref(true)
+const currentBannerIndex = ref(0)
 
 // 头像列表数据从API获取
 const avatarList = computed(() => {
@@ -94,11 +117,20 @@ const avatarList = computed(() => {
   ]
 })
 
+// 处理轮播切换事件
+const handleSwiperChange = index => {
+  currentBannerIndex.value = index
+}
+
 // 初始化所有banner的loading状态，只在第一次加载时设置
 watch(
   () => homeData.value.banners,
   newBanners => {
     if (newBanners && isFirstLoad.value) {
+      // 添加默认banner的loading状态
+      imageLoadingMap.value['default'] = true
+
+      // 添加其他banner的loading状态
       newBanners.forEach(banner => {
         imageLoadingMap.value[banner.id] = true
       })
@@ -136,7 +168,8 @@ const handleBannerClick = banner => {
 <style lang="scss" scoped>
 .banner-item {
   position: relative;
-  margin-top: -55px;
+
+  // margin-top: -55px;
 
   .banner-swipe {
     position: relative;
@@ -147,6 +180,106 @@ const handleBannerClick = banner => {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .banner-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: start;
+      width: 100%;
+      height: 100%;
+      padding: 0 14px;
+
+      .banner-title {
+        display: flex;
+        margin: 60px 0 10px;
+        color: #fff;
+        font-size: 24px;
+        line-height: 30px;
+
+        .normal-text {
+          font-family: $font-family-sf-ui;
+          font-weight: 500;
+        }
+
+        .bold-text {
+          font-family: $font-family-sf-ui;
+          font-weight: 800;
+        }
+      }
+
+      .banner-subtitle {
+        margin: 0;
+        color: #fff;
+        opacity: 0.8;
+        font-family: $font-family-sf-ui;
+        font-size: 12px;
+        font-weight: normal;
+        line-height: 16px;
+        letter-spacing: 0;
+        max-width: 252px;
+      }
+
+      .challenge-btn-wrapper {
+        margin-top: 20px;
+      }
+
+      // 修改traders样式以适应新的位置
+      .traders {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 7px;
+        margin-top: 25px;
+
+        .avatar-container {
+          position: relative;
+          width: 38px;
+          height: 24px;
+          border-radius: 50%;
+          overflow: hidden;
+        }
+
+        .avatar-list {
+          position: relative;
+          display: flex;
+          align-items: center;
+          height: 100%;
+
+          .avatar-slot {
+            position: relative;
+            width: 17px;
+            height: 17px;
+            margin-left: -4px;
+            flex-shrink: 0;
+
+            &:first-child {
+              margin-left: 0;
+            }
+
+            .avatar {
+              width: 100%;
+              height: 100%;
+              border-radius: 50%;
+              border: 1px solid #fff;
+              object-fit: cover;
+            }
+          }
+        }
+
+        .traders-count {
+          color: #fff;
+          font-family: $font-family-sf-medium;
+          font-size: 9px;
+          font-weight: 600;
+          text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+        }
+      }
     }
 
     :deep(.van-swipe__indicators) {
@@ -164,61 +297,6 @@ const handleBannerClick = banner => {
           background: #fff;
         }
       }
-    }
-  }
-
-  .traders {
-    position: absolute;
-    bottom: 130px;
-    left: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
-    margin-left: 22px;
-
-    .avatar-container {
-      position: relative;
-      width: 50px;
-      height: 24px;
-      border-radius: 45%;
-      overflow: hidden;
-    }
-
-    .avatar-list {
-      position: relative;
-      display: flex;
-      align-items: center;
-      height: 100%;
-
-      .avatar-slot {
-        position: relative;
-        width: 17px;
-        height: 17px;
-        margin-left: -4px;
-        flex-shrink: 0;
-
-        &:first-child {
-          margin-left: 0;
-        }
-
-        .avatar {
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          border: 1px solid #fff;
-          object-fit: cover;
-        }
-      }
-    }
-
-    .traders-count {
-      color: #fff;
-      font-family: $font-family-sf-medium;
-      font-size: 12px;
-      font-weight: 600;
-      text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
     }
   }
 }

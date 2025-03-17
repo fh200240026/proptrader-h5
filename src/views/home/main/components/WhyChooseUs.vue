@@ -159,8 +159,6 @@ const getIconPath = type => {
 </script>
 
 <style lang="scss" scoped>
-@import 'https://fonts.cdnfonts.com/css/sf-ui-display';
-
 .why-choose-us {
   position: relative;
   z-index: 1000;
@@ -170,7 +168,7 @@ const getIconPath = type => {
 
   .section-title {
     color: #fff;
-    font-family: $font-family-sf;
+    font-family: $font-family-sf-ui;
     font-size: 14px;
     font-weight: 600;
     line-height: 18px;
@@ -266,7 +264,7 @@ const getIconPath = type => {
 
         .trustpilot-text {
           color: #fff;
-          font-family: $font-family-sf;
+          font-family: $font-family-sf-ui;
           font-size: 10px;
           line-height: 1;
         }
@@ -274,7 +272,7 @@ const getIconPath = type => {
 
       .score {
         color: #fff;
-        font-family: $font-family-sf;
+        font-family: $font-family-sf-ui;
         font-size: 10px;
         line-height: 1;
       }
@@ -293,7 +291,7 @@ const getIconPath = type => {
 
     .highlight {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
-      font-family: 'SF UI Display', $font-family-sf;
+      font-family: $font-family-sf-ui;
       font-size: 12px;
       line-height: 20px;
       font-weight: 600;
@@ -305,7 +303,7 @@ const getIconPath = type => {
 
     .description {
       color: rgb(255 255 255 / 70%);
-      font-family: 'SF UI Display', $font-family-sf;
+      font-family: $font-family-sf-ui;
       font-size: 10px;
       font-weight: normal;
       line-height: 10px;

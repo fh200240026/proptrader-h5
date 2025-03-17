@@ -136,7 +136,7 @@ watch(
     margin: 15px 0;
     padding: 10px 0;
     color: #fff;
-    font-family: $font-family-sf;
+    font-family: $font-family-sf-ui;
     font-size: 22px;
     font-weight: 800;
     text-align: center;
@@ -201,7 +201,7 @@ watch(
 
     .payout-label {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
-      font-family: $font-family-sf;
+      font-family: $font-family-sf-ui;
       font-size: 9px;
       font-weight: 300;
       margin-bottom: 8px;
@@ -211,10 +211,10 @@ watch(
 
     .amount {
       color: #fff;
-      font-family: $font-family-sf;
+      font-family: $font-family-sf-ui;
       font-size: 14px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .trader-info {
@@ -229,21 +229,19 @@ watch(
       .flag-icon {
         display: inline-block;
         width: 12px;
-        height: 8px;
+        height: 12px;
         border-radius: 50%;
         background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
         overflow: hidden;
-        background-origin: content-box;
-        padding: 1px;
         box-sizing: border-box;
       }
 
       .name {
+        margin-left: 2px;
         color: rgb(255 255 255 / 70%);
-        font-family: $font-family-sf;
+        font-family: $font-family-sf-ui;
         font-size: 8px;
+        line-height: 5px;
         font-weight: 500;
       }
     }
