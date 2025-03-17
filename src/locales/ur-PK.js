@@ -1358,7 +1358,8 @@ export const TEXTS = {
       START_CHALLENGE: 'چیلنج شروع کریں',
       BUY_CHALLENGE: 'چیلنج خریدیں',
       FOR_ACCOUNT: '{balance} اکاؤنٹ کے لیے',
-      BUY_ONE_GET_ONE_FREE: '1 خریدیں 1 مفت پائیں'
+      BUY_ONE_GET_ONE_FREE: '1 خریدیں 1 مفت پائیں',
+      AVAILABLE_COUPON: 'موجودہ کوپن'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'عالمی سطح پر ٹریڈرز کی آمدنی',
@@ -1378,7 +1379,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'ہماری کمیونٹی سے سنیں',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} جائزے'
+      RATING_SCORE: '{score}/5 {count} جائزے'
     }
   },
   TRADING_CONDITION: {
@@ -1602,6 +1603,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'نیویگیشن',
     HOME: 'ہوم',
     ACCOUNT: 'اکاؤنٹ',
     CHAT: 'چیٹ',

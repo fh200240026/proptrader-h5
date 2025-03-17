@@ -1369,7 +1369,8 @@ export const TEXTS = {
       START_CHALLENGE: 'Bắt đầu thử thách',
       BUY_CHALLENGE: 'Mua thử thách',
       FOR_ACCOUNT: 'cho tài khoản {balance}',
-      BUY_ONE_GET_ONE_FREE: 'Mua 1 tặng 1'
+      BUY_ONE_GET_ONE_FREE: 'Mua 1 tặng 1',
+      AVAILABLE_COUPON: 'Có khả năng sử dụng'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Thu nhập của Trader trên toàn cầu',
@@ -1389,7 +1390,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Nghe từ cộng đồng của chúng tôi',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} đánh giá'
+      RATING_SCORE: '{score}/5 {count} đánh giá'
     }
   },
   TRADING_CONDITION: {
@@ -1613,6 +1614,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'Trang chủ',
     HOME: 'Trang chủ',
     ACCOUNT: 'Tài khoản',
     CHAT: 'Trò chuyện',

@@ -151,10 +151,14 @@
                       <!-- 标记显示 -->
                       <div class="balance-tags" v-if="getBalanceOption(amount)">
                         <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
-                          <div class="tag tag-orange">Buy 1 Get 1 Free</div>
+                          <div class="tag tag-orange">
+                            {{ t('HOME.ACCOUNTSIZE.BUY_ONE_GET_ONE_FREE') }}
+                          </div>
                         </template>
                         <template v-else-if="getBalanceOption(amount).isAvailableCoupon">
-                          <div class="tag tag-green">Available coupon</div>
+                          <div class="tag tag-green">
+                            {{ t('HOME.ACCOUNTSIZE.AVAILABLE_COUPON') }}
+                          </div>
                         </template>
                         <template v-else-if="getBalanceOption(amount).promotions">
                           <div

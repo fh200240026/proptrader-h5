@@ -1385,7 +1385,8 @@ export const TEXTS = {
       START_CHALLENGE: 'Start Challenge',
       BUY_CHALLENGE: 'Buy Challenge',
       FOR_ACCOUNT: 'for {balance} account',
-      BUY_ONE_GET_ONE_FREE: 'Buy 1 Get 1 Free'
+      BUY_ONE_GET_ONE_FREE: 'Buy 1 Get 1 Free',
+      AVAILABLE_COUPON: 'Available coupon'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Earned by Traders Globally',
@@ -1405,7 +1406,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Hear it from our community',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} Reviews'
+      RATING_SCORE: '{score}/5 {count} Reviews'
     }
   },
   TRADING_CONDITION: {

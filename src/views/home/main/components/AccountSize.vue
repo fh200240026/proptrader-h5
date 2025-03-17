@@ -335,7 +335,7 @@
           v-else-if="getCurrentOption && getCurrentOption.isAvailableCoupon"
           class="promotion-tag tag-green"
         >
-          Available coupon
+          {{ t('HOME.ACCOUNTSIZE.AVAILABLE_COUPON') }}
         </span>
         <span
           v-else-if="getCurrentOption && getCurrentOption.promotions"

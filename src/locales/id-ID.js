@@ -1384,7 +1384,8 @@ export const TEXTS = {
       START_CHALLENGE: 'Mulai Tantangan',
       BUY_CHALLENGE: 'Beli Tantangan',
       FOR_ACCOUNT: 'untuk akun {balance}',
-      BUY_ONE_GET_ONE_FREE: 'Beli 1 Gratis 1'
+      BUY_ONE_GET_ONE_FREE: 'Beli 1 Gratis 1',
+      AVAILABLE_COUPON: 'Kupon Tersedia'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Diperoleh oleh Trader Secara Global',
@@ -1404,7 +1405,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Dengarkan dari komunitas kami',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} Ulasan'
+      RATING_SCORE: '{score}/5 {count} Ulasan'
     }
   },
   TRADING_CONDITION: {
@@ -1626,6 +1627,7 @@ export const TEXTS = {
     }
   },
   TABBAR: {
+    NAVIGATION: 'Navigasi',
     HOME: 'Beranda',
     ACCOUNT: 'Akun',
     CHAT: 'Obrolan',

@@ -11,7 +11,9 @@
           <span class="trustpilot-text">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</span>
         </div>
         <div class="rating-score">
-          {{ t('HOME.COMMUNITY_REVIEWS.RATING_SCORE', { count: totalReviews }) }}
+          {{
+            t('HOME.COMMUNITY_REVIEWS.RATING_SCORE', { count: totalReviews, score: actualRating })
+          }}
         </div>
       </div>
     </div>
@@ -127,6 +129,26 @@ const reviewsList = ref([
       'March 1, 2025||I love trading with Vebson. The platform is user-friendly and payouts are fast.'
   }
 ])
+
+// 从store中获取productData数据
+const productData = computed(() => {
+  return homeDataStore.homeData?.productData || []
+})
+
+// 获取实际的评分数值
+const actualRating = computed(() => {
+  if (!productData.value || productData.value.length === 0) {
+    return '4.6'
+  }
+
+  // 获取第一个元素作为评分数据，通常是Trustpilot评分
+  const ratingItem = productData.value[0]
+  if (ratingItem && ratingItem.dataContent) {
+    return ratingItem.dataContent
+  }
+
+  return '4.6'
+})
 
 // 总评论数
 const totalReviews = computed(() => {
@@ -438,6 +460,7 @@ watch(
         color: #fff;
         font-size: 6px;
         font-weight: 500;
+        line-height: 1;
       }
     }
   }
