@@ -168,8 +168,7 @@ const handleBannerClick = banner => {
 <style lang="scss" scoped>
 .banner-item {
   position: relative;
-
-  // margin-top: -55px;
+  margin-top: -50px;
 
   .banner-swipe {
     position: relative;
@@ -197,7 +196,7 @@ const handleBannerClick = banner => {
 
       .banner-title {
         display: flex;
-        margin: 60px 0 10px;
+        margin: 100px 0 10px;
         color: #fff;
         font-size: 24px;
         line-height: 30px;
@@ -235,7 +234,7 @@ const handleBannerClick = banner => {
         justify-content: flex-start;
         align-items: center;
         gap: 7px;
-        margin-top: 25px;
+        margin-top: 10px;
 
         .avatar-container {
           position: relative;

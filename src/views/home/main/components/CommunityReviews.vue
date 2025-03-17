@@ -23,7 +23,7 @@
         class="reviews-container"
         v-optional-scroll="{
           enabled: true,
-          speed: 15,
+          speed: 8,
           direction: 'right',
           hover: true,
           inertia: {

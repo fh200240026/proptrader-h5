@@ -4,9 +4,6 @@
       {{ t('HOME.ACCOUNTSIZE.CHOOSE_YOUR_ACCOUNT_SIZE') }}
     </div>
 
-    <!-- 买一送一标签 -->
-    <div v-if="hasBuyOneGetOne" class="buy-one-get-one-tag">Buy 1 Get 1 Free</div>
-
     <div
       class="phase-selector"
       v-option-group="{
@@ -951,21 +948,6 @@ const goToChallenge = () => {
   text-align: center;
 }
 
-// 买一送一标签
-.buy-one-get-one-tag {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 10;
-  padding: 4px 8px;
-  background: #f47653;
-  color: #fff;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 0 0 0 8px;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
-}
-
 // 阶段选择器
 .phase-selector {
   position: relative;
@@ -1108,7 +1090,7 @@ const goToChallenge = () => {
 .balance-selector {
   display: flex;
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   background-color: #0a2234; // 更深的背景色
   overflow: auto hidden;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
@@ -1160,16 +1142,15 @@ const goToChallenge = () => {
 
 // 步骤比较
 .steps-comparison {
-  margin-top: 20px;
+  margin-top: 0;
   position: relative;
-  min-height: 300px;
   perspective: 1200px;
 }
 
 .flip-card {
   position: relative;
   width: 100%;
-  height: 270px;
+  min-height: 270px;
   transform-style: preserve-3d;
   transition: transform 0.1s;
   will-change: transform;
@@ -1178,7 +1159,6 @@ const goToChallenge = () => {
 .flip-card-inner {
   position: relative;
   width: 100%;
-  height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform: translateZ(0);
@@ -1190,7 +1170,6 @@ const goToChallenge = () => {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
   background-color: rgb(255 255 255 / 2%);
   border-radius: 4px;
   overflow: hidden;
@@ -1232,7 +1211,7 @@ const goToChallenge = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 80px;
+  height: 60px;
   padding: 0 20px;
 
   //   border-bottom: 1px solid rgb(255 255 255 / 10%);
@@ -1242,7 +1221,7 @@ const goToChallenge = () => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: calc(100% - 80px);
+  height: calc(100% - 60px);
   padding: 0 20px;
 }
 
@@ -1265,7 +1244,7 @@ const goToChallenge = () => {
   height: 58px;
 
   .label-column {
-    width: 25%;
+    width: 26.5%;
     background: transparent;
   }
 
@@ -1423,11 +1402,12 @@ const goToChallenge = () => {
   display: flex;
   flex-direction: column;
   flex: 1;
-  height: calc(100% - 80px);
+  height: calc(100% - 60px);
 
   .step-row {
     display: flex;
     flex: 1;
+    min-height: 35px;
 
     &:last-child {
       border-bottom: none;
@@ -1437,8 +1417,8 @@ const goToChallenge = () => {
       position: relative;
       display: flex;
       align-items: center;
-      width: 25%;
-      padding: 6px 6px 6px 4px;
+      width: 26.5%;
+      padding: 6px 12px 6px 4px;
       color: #fff;
       font-family: $font-family-sf-ui;
       font-size: 10px;
@@ -1446,8 +1426,8 @@ const goToChallenge = () => {
 
       .info-icon {
         position: absolute;
-        top: 48%;
-        right: 2px;
+        top: 50%;
+        right: 0;
         transform: translateY(-50%);
         width: 12px;
         height: 15px;
@@ -1517,12 +1497,12 @@ const goToChallenge = () => {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 50px;
 
   .start-challenge-button {
     position: relative; // 确保按钮是相对定位的
     width: 260px;
-    height: 64px;
+    height: 54px;
     padding: 4px 0;
     background: linear-gradient(178deg, #e5f102 -11%, #fab101 111%);
     color: #76380b;
@@ -1610,8 +1590,6 @@ const goToChallenge = () => {
         font-family: $font-family-sf-ui;
         font-size: 22px;
         font-weight: 800;
-        line-height: 22px;
-        margin-bottom: 4px;
       }
 
       .button-text-sub {
@@ -1619,8 +1597,6 @@ const goToChallenge = () => {
         font-family: $font-family-sf-ui;
         font-size: 14px;
         font-weight: 500;
-        line-height: 14px;
-        letter-spacing: 0;
       }
     }
 
@@ -1634,7 +1610,6 @@ const goToChallenge = () => {
       align-items: center;
       min-width: 110px;
       height: 22px;
-      margin-top: 5px;
       padding: 2px 10px;
       background: #ff5900;
       color: #fff;

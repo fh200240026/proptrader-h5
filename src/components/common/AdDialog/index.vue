@@ -381,6 +381,10 @@ onUnmounted(() => {
   .close-btn {
     display: none;
   }
+
+  .bg-element {
+    display: none;
+  }
 }
 </style>
 

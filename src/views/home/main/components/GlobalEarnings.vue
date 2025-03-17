@@ -5,7 +5,7 @@
       <div
         class="earnings-container"
         v-optional-scroll="{
-          speed: 15,
+          speed: 8,
           direction: 'left',
           hover: true,
           inertia: {

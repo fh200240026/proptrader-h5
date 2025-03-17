@@ -8,11 +8,11 @@
         v-loading="!imageLoaded"
       />
       <!-- <teleport to=".van-overlay"> -->
-      <img class="light-img" src="@/assets/images/ad-dialog/popup-light@2x.png" />
-      <img class="lihua-img" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
+      <img class="light-img bg-element" src="@/assets/images/ad-dialog/popup-light@2x.png" />
+      <img class="lihua-img bg-element" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
       <!-- </teleport> -->
       <!-- <teleport to=".van-overlay"> -->
-      <div class="popup-title">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
+      <div class="popup-title bg-element">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
       <!-- </teleport> -->
       <div class="dialog-content">
         <!-- <div class="income-box">
