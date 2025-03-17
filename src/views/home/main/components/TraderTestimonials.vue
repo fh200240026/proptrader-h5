@@ -1,6 +1,6 @@
 <template>
   <div class="trader-testimonials">
-    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}</h2>
+    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}{{ currentIndex }}</h2>
     <div class="testimonials-slider" ref="sliderRef">
       <div
         v-for="(trader, index) in videoData"
@@ -141,21 +141,30 @@ const handleScroll = () => {
   }
 }
 
+const setDefaultIndex = () => {
+  currentIndex.value = 1
+  nextTick(() => {
+    scrollToCard(currentIndex.value)
+  })
+}
+
 watch(
   () => videoData.value.length,
   newLength => {
     if (newLength > 0) {
-      currentIndex.value = 1
-      nextTick(() => {
-        scrollToCard(currentIndex.value)
-        sliderRef.value?.addEventListener('scroll', handleScroll)
-      })
+      setDefaultIndex()
     }
   },
   { immediate: true, deep: true }
 )
 
-onMounted(() => {})
+onActivated(() => {
+  setDefaultIndex()
+})
+
+onMounted(() => {
+  sliderRef.value?.addEventListener('scroll', handleScroll)
+})
 
 onBeforeUnmount(() => {
   sliderRef.value?.removeEventListener('scroll', handleScroll)

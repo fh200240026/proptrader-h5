@@ -93,11 +93,11 @@ import iconPersonal from '@assets/images/icon_person.png'
 import iconAcademy from '@assets/images/icon_academy.png'
 import iconLeaderboard from '@assets/images/icon_leaderboard.png'
 import iconFaq from '@assets/images/icon_faq.png'
-import iconChat from '@/assets/images/chat@2x.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
 import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
 import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
+import iconChat from '@/assets/images/icon_chat@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -279,12 +279,6 @@ const menuList = computed(() => [
   //   href: ROUTES.FAQ_MAIN,
   //   type: MenuType.FAQ
   // },
-  {
-    icon: iconChat,
-    text: t('MENU.CHAT'),
-    href: ROUTES.CHAT,
-    type: MenuType.CHAT
-  },
   // {
   //   icon: iconPromotions,
   //   text: t('MENU.PROMOTIONS'),
@@ -295,6 +289,12 @@ const menuList = computed(() => [
     text: t('MENU.FREE_TRIAL'),
     href: ROUTES.FREE_TRIAL,
     type: MenuType.FREE_TRIAL
+  },
+  {
+    icon: iconChat,
+    text: t('MENU.CHAT'),
+    href: ROUTES.CHAT,
+    type: MenuType.CHAT
   },
   {
     icon: iconLogout,

@@ -6,14 +6,14 @@
       </div>
     </sub-page-layout>
   </div>
-  <tab-bar />
+  <!-- <tab-bar /> -->
 </template>
 
 <script setup>
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { CHAT_LINK } from '@config'
-import TabBar from '@/components/common/TabBar.vue'
+// import TabBar from '@/components/common/TabBar.vue'
 
 const { t } = useI18n() // 添加i18n的t函数
 </script>
@@ -24,7 +24,9 @@ const { t } = useI18n() // 添加i18n的t函数
   height: 100%;
   background-color: $bg-dark-1;
   color: $text-white-0;
-  padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
+
+  // padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
 
   .content {
     height: 100%;
