@@ -1381,7 +1381,8 @@ export const TEXTS = {
       START_CHALLENGE: 'Mulakan Cabaran',
       BUY_CHALLENGE: 'Beli Cabaran',
       FOR_ACCOUNT: 'untuk akaun {balance}',
-      BUY_ONE_GET_ONE_FREE: 'Beli 1 Percuma 1'
+      BUY_ONE_GET_ONE_FREE: 'Beli 1 Percuma 1',
+      AVAILABLE_COUPON: 'Kupon Tersedia'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Diperoleh oleh Pedagang Secara Global',
@@ -1401,7 +1402,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Dengar dari komuniti kami',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} Ulasan'
+      RATING_SCORE: '{score}/5 {count} Ulasan'
     }
   },
   TRADING_CONDITION: {
@@ -1494,7 +1495,7 @@ export const TEXTS = {
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
-    RATING: '4.7',
+    RATING: '4.8',
     PLATFORM: 'Trustpilot',
     TRADERS_COUNT: '100,000+ Pedagang',
     PROFIT_TARGETS: {
@@ -1625,6 +1626,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'Navigasi',
     HOME: 'Laman Utama',
     ACCOUNT: 'Akaun',
     CHAT: 'Sembang',

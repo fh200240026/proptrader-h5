@@ -1343,7 +1343,8 @@ export const TEXTS = {
       START_CHALLENGE: '开始挑战',
       BUY_CHALLENGE: '购买挑战',
       FOR_ACCOUNT: '{balance} 账户',
-      BUY_ONE_GET_ONE_FREE: '买1送1'
+      BUY_ONE_GET_ONE_FREE: '买1送1',
+      AVAILABLE_COUPON: '可用优惠券'
     },
     GLOBAL_EARNINGS: {
       TITLE: '全球交易者收益',
@@ -1363,7 +1364,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: '听听我们社区的声音',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count}条评论'
+      RATING_SCORE: '{score}/5 {count}条评论'
     }
   },
   TRADING_CONDITION: {
@@ -1456,7 +1457,7 @@ export const TEXTS = {
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
-    RATING: '4.7',
+    RATING: '4.8',
     PLATFORM: 'Trustpilot',
     TRADERS_COUNT: '100,000+ 交易者',
     PROFIT_TARGETS: {
@@ -1587,6 +1588,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: '导航',
     HOME: '主页',
     ACCOUNT: '账户',
     CHAT: '聊天',

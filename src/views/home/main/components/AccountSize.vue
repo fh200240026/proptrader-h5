@@ -7,7 +7,6 @@
     <!-- 买一送一标签 -->
     <div v-if="hasBuyOneGetOne" class="buy-one-get-one-tag">Buy 1 Get 1 Free</div>
 
-    <!-- 账户类型选择 -->
     <div
       class="phase-selector"
       v-option-group="{
@@ -35,7 +34,6 @@
       </div>
     </div>
 
-    <!-- 账户子类型选择 -->
     <div
       class="vbs-selector"
       v-option-group="{
@@ -94,7 +92,7 @@
     <div class="steps-comparison" ref="tableRef">
       <div class="flip-card" :class="{ 'is-flipping': isFlipping }">
         <div class="flip-card-inner">
-          <!-- 正面 - 单阶段 -->
+          <!-- 正面 - 1步阶段 -->
           <div class="flip-card-front">
             <!-- 步骤标题 -->
             <div class="steps-header">
@@ -112,7 +110,7 @@
                   <div class="step-icon"></div>
                   <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
                 </div>
-                <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.EVALUATION_PHASE') }}</div>
+                <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</div>
                 <div class="arrow"></div>
               </div>
             </div>
@@ -177,7 +175,7 @@
             </div>
           </div>
 
-          <!-- 背面 - 双阶段 -->
+          <!-- 背面 - 2步阶段 -->
           <div class="flip-card-back">
             <!-- 步骤标题 -->
             <div class="steps-header">
@@ -325,10 +323,29 @@
               {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}</span
             >
           </div>
-          <span v-if="hasBuyOneGetOne" class="promotion-tag buy-one-tag">{{
-            t('HOME.ACCOUNTSIZE.BUY_ONE_GET_ONE_FREE')
-          }}</span>
         </div>
+        <!-- 修改标签部分 - 根据不同情况显示不同标签 -->
+        <span
+          v-if="getCurrentOption && getCurrentOption.isBuyOneGetOneCoupon"
+          class="promotion-tag tag-orange"
+        >
+          {{ t('HOME.ACCOUNTSIZE.BUY_ONE_GET_ONE_FREE') }}
+        </span>
+        <span
+          v-else-if="getCurrentOption && getCurrentOption.isAvailableCoupon"
+          class="promotion-tag tag-green"
+        >
+          {{ t('HOME.ACCOUNTSIZE.AVAILABLE_COUPON') }}
+        </span>
+        <span
+          v-else-if="getCurrentOption && getCurrentOption.promotions"
+          :class="[
+            'promotion-tag',
+            getCurrentOption.promotions.includes('First') ? 'tag-green' : 'tag-blue'
+          ]"
+        >
+          {{ getCurrentOption.promotions }}
+        </span>
       </van-button>
     </div>
 
@@ -795,6 +812,15 @@ const isBuyOneGetOne = balance => {
   return option?.isBuyOneGetOneCoupon === 1
 }
 
+// 获取当前选择账户的选项信息
+const getCurrentOption = computed(() => {
+  if (!selectedBalance.value) return null
+  const option = accountPriceStore.accountPriceData.options.find(
+    option => formatBalanceToDisplay(option.value) === selectedBalance.value
+  )
+  return option
+})
+
 // 组件挂载时获取数据
 onMounted(async () => {
   // 设置默认值
@@ -880,8 +906,11 @@ watch(selectedVbsType, (newValue, oldValue) => {
 // 跳转到挑战页面
 const goToChallenge = () => {
   const params = {
-    phase: selectedPhase.value,
-    type: selectedVbsType.value,
+    // 将 phase 映射为 challengeType：one-phase -> 1, two-phase -> 0
+    challengeType: selectedPhase.value === 'one-phase' ? 1 : 0,
+    // 将 type 保持为 accountType: basic 或 pro
+    accountType: selectedVbsType.value,
+    // 保持 balance 不变
     balance: currentBalanceValue.value
   }
 
@@ -1047,9 +1076,11 @@ const goToChallenge = () => {
 
 // 账户特性说明
 .account-features {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: #07b67a;
   font-size: 9px;
-  line-height: 10px;
   text-align: center;
   margin-bottom: 16px;
 
@@ -1517,7 +1548,7 @@ const goToChallenge = () => {
       position: absolute;
       top: 0;
       left: 0;
-      z-index: 1;
+      z-index: 100;
       width: 100%;
       height: 100%;
       pointer-events: none; // 确保不会干扰按钮点击
@@ -1556,6 +1587,7 @@ const goToChallenge = () => {
 
     // 中间动态烟花
     .firework-center-dynamic {
+      position: absolute;
       top: -80px;
       left: 50%;
       z-index: 2; // 确保在其他烟花上方
@@ -1597,27 +1629,47 @@ const goToChallenge = () => {
         line-height: 14px;
         letter-spacing: 0;
       }
+    }
 
-      .promotion-tag {
-        position: absolute;
-        top: -14px;
-        right: 50%;
-        z-index: 1;
-        padding: 2px 10px;
-        background: #f47653;
-        color: #fff;
-        font-size: 12px;
-        font-weight: bold;
-        transform: translateX(50%);
-        border-radius: 3px;
-        white-space: nowrap;
-        box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
-      }
+    .promotion-tag {
+      position: absolute;
+      top: -50%;
+      right: 0;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 110px;
+      height: 22px;
+      margin-top: 5px;
+      padding: 2px 10px;
+      background: #ff5900;
+      color: #fff;
+      font-family: $font-family-sf;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      transform: translateY(50%);
+      line-height: 22px;
+      border-radius: 0 4px 0 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    }
 
-      .buy-one-tag {
-        background: #f47653;
-        color: #fff;
-      }
+    // 添加新标签样式 暂不区分先
+    .tag-orange {
+      // background: #ff9e0e;
+      color: #fff;
+    }
+
+    .tag-green {
+      // background: #53b54e;
+      color: #fff;
+    }
+
+    .tag-blue {
+      // background: #41aaff;
+      color: #fff;
     }
   }
 }

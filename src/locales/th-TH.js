@@ -1372,7 +1372,8 @@ export const TEXTS = {
       START_CHALLENGE: 'เริ่มความท้าทาย',
       BUY_CHALLENGE: 'ซื้อความท้าทาย',
       FOR_ACCOUNT: 'สำหรับบัญชี {balance}',
-      BUY_ONE_GET_ONE_FREE: 'ซื้อ 1 แถม 1 ฟรี'
+      BUY_ONE_GET_ONE_FREE: 'ซื้อ 1 แถม 1 ฟรี',
+      AVAILABLE_COUPON: 'คูปองที่มีอยู่'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'รายได้จากเทรดเดอร์ทั่วโลก',
@@ -1392,7 +1393,7 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'ฟังจากชุมชนของเรา',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '4.6/5 {count} รีวิว'
+      RATING_SCORE: '{score}/5 {count} รีวิว'
     }
   },
   TRADING_CONDITION: {
@@ -1485,7 +1486,7 @@ export const TEXTS = {
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
-    RATING: '4.7',
+    RATING: '4.8',
     PLATFORM: 'Trustpilot',
     TRADERS_COUNT: 'เทรดเดอร์มากกว่า 100,000 คน',
     PROFIT_TARGETS: {
@@ -1616,6 +1617,7 @@ export const TEXTS = {
   },
   // TabBar相关文本
   TABBAR: {
+    NAVIGATION: 'นิวิกิเกอร์',
     HOME: 'หน้าแรก',
     CHAT: 'แชท',
     FAQ: 'FAQ',

@@ -228,12 +228,12 @@ const changeLanguage = code => {
 const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
 
 const menuList = computed(() => [
-  // {
-  //   icon: iconHome,
-  //   text: t('MENU.HOME'),
-  //   href: ROUTES.HOME,
-  //   type: MenuType.HOME
-  // },
+  {
+    icon: iconHome,
+    text: t('MENU.HOME'),
+    href: ROUTES.HOME,
+    type: MenuType.HOME
+  },
   {
     icon: currentLanguageFlag.value,
     text: t('MENU.LANGUAGE'),
