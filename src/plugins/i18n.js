@@ -30,9 +30,9 @@ export function t(key) {
 export function setupI18n(app) {
   const storedLocale = getStoredLocale()
   const browserLocale = getBrowserLocale()
-  console.log('browserLocale: ', browserLocale)
   // 优先使用存储的语言,其次使用浏览器语言,最后默认英文
-  const locale = storedLocale || browserLocale || 'en-US'
+  // const locale = storedLocale || browserLocale || 'en-US'
+  const locale = 'en-US'
   console.log('locale: ', locale)
   i18n = createI18n({
     legacy: false,

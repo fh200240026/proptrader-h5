@@ -215,15 +215,8 @@ onBeforeUnmount(() => {
     height: 190px;
     margin: 0 -16px;
     padding: 0 16px;
-    overflow-x: auto;
+    overflow: auto hidden;
     gap: 12px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    /* 隐藏滚动条 */
-    &::-webkit-scrollbar {
-      display: none;
-    }
 
     .testimonial-card {
       position: relative;

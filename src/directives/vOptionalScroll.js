@@ -9,7 +9,8 @@ export const vOptionalScroll = {
         direction = 'left', // 滚动方向：left, right
         hover = true, // 是否在鼠标悬停时暂停
         pauseTime = 1000, // 滑动停止后的暂停时间(毫秒)
-        infinite = false // 是否启用无缝无限循环
+        infinite = false, // 是否启用无缝无限循环
+        manualScroll = true // 是否允许手动滑动
       } = config
 
       // 如果功能被禁用，直接返回
@@ -88,9 +89,14 @@ export const vOptionalScroll = {
 
       // 只有在启用无限循环或内容宽度小于容器宽度时才克隆内容
       if (infinite || originalContentWidth < containerWidth) {
-        // 简单的克隆方法 - 避免复杂的DOM操作
-        const originalContent = scrollContent.innerHTML
-        scrollContent.innerHTML = originalContent + originalContent
+        // 使用更安全的DOM克隆方式，而不是innerHTML
+        const originalChildren = Array.from(scrollContent.children)
+
+        // 使用深度克隆方法复制所有子元素
+        originalChildren.forEach(child => {
+          const clonedNode = child.cloneNode(true)
+          scrollContent.appendChild(clonedNode)
+        })
       }
 
       // 计算滚动步长
@@ -130,9 +136,19 @@ export const vOptionalScroll = {
         const halfWidth = contentWidth / 2
 
         if (position >= halfWidth) {
-          return 0
+          // 不要立即重置位置，使用requestAnimationFrame确保DOM操作同步
+          requestAnimationFrame(() => {
+            scrollLeft = 0
+            el.scrollLeft = 0
+          })
+          return position
         } else if (position < 0) {
-          return halfWidth - 1
+          // 不要立即重置位置，使用requestAnimationFrame确保DOM操作同步
+          requestAnimationFrame(() => {
+            scrollLeft = halfWidth - 1
+            el.scrollLeft = halfWidth - 1
+          })
+          return position
         }
 
         return position
@@ -556,13 +572,22 @@ export const vOptionalScroll = {
         el.addEventListener('mouseleave', mouseLeaveHandler, { passive: true })
       }
 
-      el.addEventListener('touchstart', touchStartHandler, { passive: true })
-      el.addEventListener('touchmove', touchMoveHandler, { passive: true })
-      el.addEventListener('touchend', touchEndHandler, { passive: true })
+      // 只有在允许手动滚动时才添加触摸事件监听
+      if (manualScroll) {
+        el.addEventListener('touchstart', touchStartHandler, { passive: true })
+        el.addEventListener('touchmove', touchMoveHandler, { passive: true })
+        el.addEventListener('touchend', touchEndHandler, { passive: true })
+      } else {
+        // 如果不允许手动滚动，添加阻止默认行为的处理函数
+        // el._preventDefaultHandler = e => e.preventDefault()
+        el.addEventListener('touchstart', el._preventDefaultHandler, { passive: false })
+        el.addEventListener('touchmove', el._preventDefaultHandler, { passive: false })
+      }
 
       // 自动滚动动画函数
       const animate = () => {
-        if (!isUsing && !isInertiaScrolling) {
+        // 如果不允许手动滚动，或者当前没有用户交互和惯性滚动，则执行自动滚动
+        if (!manualScroll || (!isUsing && !isInertiaScrolling)) {
           // 从当前位置继续滚动
           scrollLeft += scrollStep
 
@@ -622,6 +647,11 @@ export const vOptionalScroll = {
       }
       if (el._touchendHandler) {
         el.removeEventListener('touchend', el._touchendHandler)
+      }
+      // 移除阻止默认行为的事件监听
+      if (el._preventDefaultHandler) {
+        el.removeEventListener('touchstart', el._preventDefaultHandler)
+        el.removeEventListener('touchmove', el._preventDefaultHandler)
       }
     } catch (error) {
       console.error('Error cleaning up vScroll directive:', error)

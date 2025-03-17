@@ -1111,7 +1111,7 @@ const goToChallenge = () => {
   width: 100%;
   margin-bottom: 20px;
   background-color: #0a2234; // 更深的背景色
-  overflow: auto;
+  overflow: auto hidden;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
 
   .balance-option {

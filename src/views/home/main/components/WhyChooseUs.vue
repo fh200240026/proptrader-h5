@@ -7,13 +7,13 @@
         enabled: true,
         speed: 15,
         direction: 'left',
-        hover: true,
+        hover: false,
         inertia: {
           enabled: true,
           force: 0.1,
           threshold: 0.5
         },
-        // infinite: false,
+        infinite: false,
         // alternate: {
         //   enabled: false,
         //   pauseTime: 2000
