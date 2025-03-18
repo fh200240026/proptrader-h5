@@ -82,9 +82,20 @@ const handleStart = event => {
   emit('close')
 }
 
+// 缩小状态下的点击处理方法
+const handleMinimizedClick = () => {
+  // 复用原有的点击处理逻辑
+  handleStart()
+}
+
 const handleClose = () => {
   emit('close')
 }
+
+// 暴露方法给父组件
+defineExpose({
+  handleMinimizedClick
+})
 </script>
 
 <style lang="scss" scoped>

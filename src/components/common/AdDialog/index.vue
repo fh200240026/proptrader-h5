@@ -6,7 +6,11 @@
     :overlay="!isMinimized && !isOpacity"
     class-name="ad-modal"
     ref="adDialogRef"
-    :class="{ 'minimized-dialog': isMinimized, 'is-opacity': isOpacity }"
+    :class="{
+      'minimized-dialog': isMinimized,
+      'is-opacity': isOpacity,
+      'is-hidden': isMinimized && !isVisible
+    }"
     @closed="handleDialogClosed"
   >
     <div
@@ -36,6 +40,11 @@
       />
     </div>
   </van-dialog>
+  <div v-if="false" class="debug-info">
+    <div>isVisible: {{ isVisible }}</div>
+    <div>isMinimized: {{ isMinimized }}</div>
+    <div>isScaling: {{ isScaling }}</div>
+  </div>
 </template>
 
 <script setup>
@@ -144,6 +153,7 @@ const {
   isMinimized,
   isScaling,
   lastPosition,
+  isVisible,
   scaleOut: elementScaleOut,
   scaleIn: elementScaleIn,
   setLastPosition
@@ -154,6 +164,12 @@ const {
     defaultPosition: { x: -35, y: 0 }, // 默认缩放位置
     transformOrigin: '0% 78%', // 变换原点
     duration: 0.5, // 动画持续时间
+    scrollVisibilityOptions: {
+      enabled: true,
+      containerSelector: '.scroll-wrapper',
+      threshold: 30,
+      hideDelay: 150
+    },
     onScaleEnd: (direction, pos) => {
       if (direction === 'out') {
         // 缩小完成
@@ -309,9 +325,9 @@ const handleClose = () => {
 }
 
 const handleClick = () => {
-  // 仅当处于最小化状态时，且不在动画过程中，点击才会触发恢复
-  if (isMinimized.value && !isScaling.value) {
-    adDialogPopIn()
+  // 仅当处于最小化状态时，触发子组件的点击处理方法
+  if (isMinimized.value) {
+    popupContentRef.value?.handleMinimizedClick()
   }
 }
 
@@ -347,6 +363,14 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.bg-red {
+  position: fixed;
+  z-index: 1000;
+  width: 100px;
+  height: 100px;
+  background: red;
+}
+
 .ad-content {
   display: flex;
   justify-content: center;
@@ -386,6 +410,19 @@ onUnmounted(() => {
     display: none;
   }
 }
+
+.debug-info {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2002;
+  padding: 10px;
+  background: rgb(0 0 0 / 70%);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
 </style>
 
 <style lang="scss">
@@ -413,6 +450,14 @@ onUnmounted(() => {
   pointer-events: auto;
   overflow: visible !important;
   transform: translateZ(0); // 强制使用GPU加速
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
 
   &.minimized-dialog {
     position: absolute; // 改用absolute定位
@@ -446,6 +491,14 @@ onUnmounted(() => {
           z-index: 2001; // 保持内容在最上层
         }
       }
+    }
+
+    &:not(.is-hidden) {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
     }
   }
 

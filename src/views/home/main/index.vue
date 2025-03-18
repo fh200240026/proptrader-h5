@@ -11,7 +11,7 @@
         <community-reviews />
       </div>
     </div>
-    <ad-dialog v-if="showAdDialog" />
+    <home-popup-dialog v-if="showAdDialog" />
   </div>
   <tab-bar />
 </template>
@@ -19,7 +19,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import AdDialog from '@/components/common/AdDialog/index.vue'
+import HomePopupDialog from '@/components/common/AdDialog/HomePopupDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import AccountSize from './components/AccountSize.vue'
 import Notification from './components/Notification.vue'
@@ -93,9 +93,6 @@ onActivated(() => {
   if (!homeDataStore.homeData || !homeNewStore.homeData) {
     fetchAllHomeData()
   }
-
-  // 发送埋点数据
-  sendBurialPoint()
 })
 </script>
 

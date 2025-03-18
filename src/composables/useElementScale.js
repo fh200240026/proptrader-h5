@@ -7,6 +7,14 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import gsap from 'gsap'
 
 /**
+ * @typedef {Object} ScrollVisibilityOptions
+ * @property {boolean} [enabled=false] - 是否启用滚动时显示/隐藏功能
+ * @property {string} [containerSelector='.scroll-wrapper'] - 滚动容器选择器
+ * @property {number} [threshold=30] - 滚动触发阈值（像素）
+ * @property {number} [hideDelay=150] - 滚动停止后显示延迟（毫秒）
+ */
+
+/**
  * @typedef {Object} ScaleOptions
  * @property {number} [toScale=0.2] - 目标缩放比例
  * @property {number} [fromScale=1] - 初始缩放比例
@@ -15,6 +23,7 @@ import gsap from 'gsap'
  * @property {string} [transformOrigin='0% 50%'] - 变换原点
  * @property {Function} [onScaleStart] - 缩放开始回调
  * @property {Function} [onScaleEnd] - 缩放结束回调
+ * @property {ScrollVisibilityOptions} [scrollVisibilityOptions] - 滚动显示/隐藏相关配置
  */
 
 /**
@@ -32,7 +41,13 @@ export default function useElementScale(options = {}) {
     duration: 0.5, // 动画持续时间（秒）
     transformOrigin: '0% 0%', // 变换原点
     onScaleStart: null, // 缩放开始回调
-    onScaleEnd: null // 缩放结束回调
+    onScaleEnd: null, // 缩放结束回调
+    scrollVisibilityOptions: {
+      enabled: false,
+      containerSelector: '.scroll-wrapper',
+      threshold: 30,
+      hideDelay: 150
+    }
   }
 
   // 合并选项
@@ -44,10 +59,160 @@ export default function useElementScale(options = {}) {
   const lastPosition = ref({ x: 0, y: 0 }) // 上次缩放位置
   const currentTimeline = ref(null) // 当前GSAP时间线
 
-  // 在组件卸载时清理
+  // 新增滚动相关状态
+  const isScrolling = ref(false)
+  const scrollTimeout = ref(null)
+  const isVisible = ref(true)
+  const lastScrollTop = ref(0)
+  const lastTouchY = ref(0)
+  const touchStartY = ref(0)
+  const scrollContainer = ref(null)
+
+  /**
+   * 处理滚动隐藏逻辑
+   */
+  const handleScrollHide = scrollDiff => {
+    // 如果未启用滚动隐藏功能，直接返回
+    if (!scaleOptions.scrollVisibilityOptions.enabled) return
+
+    if (scrollDiff > scaleOptions.scrollVisibilityOptions.threshold && isVisible.value) {
+      isScrolling.value = true
+      isVisible.value = false
+      console.log('[useElementScale] 触发隐藏:', { scrollDiff, isVisible: isVisible.value })
+    }
+
+    // 清除之前的定时器
+    if (scrollTimeout.value) {
+      clearTimeout(scrollTimeout.value)
+    }
+
+    // 设置新的定时器
+    scrollTimeout.value = setTimeout(() => {
+      isScrolling.value = false
+      isVisible.value = true
+      console.log('[useElementScale] 延时显示:', { isVisible: isVisible.value })
+    }, scaleOptions.scrollVisibilityOptions.hideDelay)
+  }
+
+  /**
+   * 处理触摸开始事件
+   */
+  const handleTouchStart = event => {
+    // 如果未启用滚动隐藏功能或未处于缩小状态，直接返回
+    if (!scaleOptions.scrollVisibilityOptions.enabled || !isMinimized.value) return
+
+    touchStartY.value = event.touches[0].clientY
+    lastTouchY.value = touchStartY.value
+  }
+
+  /**
+   * 处理触摸移动事件
+   */
+  const handleTouchMove = event => {
+    // 如果未启用滚动隐藏功能或未处于缩小状态，直接返回
+    if (!scaleOptions.scrollVisibilityOptions.enabled || !isMinimized.value) return
+
+    const currentTouchY = event.touches[0].clientY
+    const touchDiff = Math.abs(currentTouchY - lastTouchY.value)
+
+    console.log('[useElementScale] 触摸移动:', {
+      currentTouchY,
+      lastTouchY: lastTouchY.value,
+      touchDiff,
+      threshold: scaleOptions.scrollVisibilityOptions.threshold
+    })
+
+    if (touchDiff > scaleOptions.scrollVisibilityOptions.threshold) {
+      handleScrollHide(touchDiff)
+    }
+
+    lastTouchY.value = currentTouchY
+  }
+
+  /**
+   * 处理容器滚动事件
+   */
+  const handleScroll = event => {
+    // 如果未启用滚动隐藏功能或未处于缩小状态，直接返回
+    if (!scaleOptions.scrollVisibilityOptions.enabled || !isMinimized.value) {
+      console.log('[useElementScale] 滚动处理被跳过:', {
+        enabled: scaleOptions.scrollVisibilityOptions.enabled,
+        isMinimized: isMinimized.value
+      })
+      return
+    }
+
+    const container = event.target
+    const currentScrollTop = container.scrollTop
+    const scrollDiff = Math.abs(currentScrollTop - lastScrollTop.value)
+
+    console.log('[useElementScale] 滚动检测:', {
+      currentScrollTop,
+      lastScrollTop: lastScrollTop.value,
+      scrollDiff,
+      threshold: scaleOptions.scrollVisibilityOptions.threshold
+    })
+
+    handleScrollHide(scrollDiff)
+    lastScrollTop.value = currentScrollTop
+  }
+
+  // 初始化滚动监听
+  const initScrollListener = () => {
+    // 如果未启用滚动隐藏功能，不初始化监听器
+    if (!scaleOptions.scrollVisibilityOptions.enabled) {
+      console.log('[useElementScale] 滚动隐藏功能未启用，跳过初始化监听器')
+      return
+    }
+
+    // 查找滚动容器
+    const container = document.querySelector(scaleOptions.scrollVisibilityOptions.containerSelector)
+    if (container) {
+      console.log('[useElementScale] 找到滚动容器，添加事件监听')
+      scrollContainer.value = container
+
+      // 添加滚动事件监听
+      container.addEventListener('scroll', handleScroll, { passive: true })
+
+      // 添加触摸事件监听
+      container.addEventListener('touchstart', handleTouchStart, { passive: true })
+      container.addEventListener('touchmove', handleTouchMove, { passive: true })
+    } else {
+      console.warn(
+        '[useElementScale] 未找到滚动容器:',
+        scaleOptions.scrollVisibilityOptions.containerSelector
+      )
+    }
+  }
+
+  // 在组件挂载时添加事件监听
+  onMounted(() => {
+    console.log('[useElementScale] 组件挂载，初始化事件监听')
+    initScrollListener()
+  })
+
+  // 在组件卸载时移除事件监听和清理定时器
   onUnmounted(() => {
+    console.log('[useElementScale] 组件卸载，清理监听器')
+    if (scrollContainer.value) {
+      scrollContainer.value.removeEventListener('scroll', handleScroll)
+      scrollContainer.value.removeEventListener('touchstart', handleTouchStart)
+      scrollContainer.value.removeEventListener('touchmove', handleTouchMove)
+    }
+    if (scrollTimeout.value) {
+      clearTimeout(scrollTimeout.value)
+    }
     if (currentTimeline.value) {
       currentTimeline.value.kill()
+    }
+  })
+
+  // 监听 isMinimized 的变化
+  watch(isMinimized, newVal => {
+    console.log('[useElementScale] isMinimized 变化:', newVal)
+    if (!newVal) {
+      // 如果不是缩小状态，确保元素可见
+      isVisible.value = true
     }
   })
 
@@ -407,6 +572,7 @@ export default function useElementScale(options = {}) {
     isScaling,
     isMinimized,
     lastPosition,
+    isVisible,
 
     // 方法
     scaleOut,

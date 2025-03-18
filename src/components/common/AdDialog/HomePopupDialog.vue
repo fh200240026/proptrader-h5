@@ -3,34 +3,71 @@
     v-model:show="show"
     :show-confirm-button="false"
     :close-on-click-overlay="canCloseOnOverlay"
+    :overlay="!isMinimized && !isOpacity"
     class-name="ad-modal"
+    ref="adDialogRef"
+    :class="{
+      'minimized-dialog': isMinimized,
+      'is-opacity': isOpacity,
+      'is-hidden': isMinimized && !isVisible
+    }"
     @closed="handleDialogClosed"
   >
-    <div v-if="currentPopUp" class="ad-content" :key="currentIndex">
+    <div
+      v-if="currentPopUp"
+      class="ad-content"
+      :class="{ 'ad-content-minimized': isMinimized }"
+      :key="currentIndex"
+      ref="contentRef"
+    >
       <component
         :is="getPopupComponent(currentPopUp.name)"
         :popup-data="currentPopUp"
         v-model:canClose="popupCanClose"
+        ref="popupContentRef"
+        @click="handleClick"
         @close="handleClose"
+        :class="{ 'popup-minimized': isMinimized }"
+        :is-minimized="isMinimized"
+        v-drag="{
+          enabled: isMinimized,
+          snapEnabled: true,
+          scaleFactor: scaleFactor,
+          position: position,
+          onClick: handleClick,
+          onDragEnd: onDragEnd
+        }"
       />
     </div>
   </van-dialog>
+  <div v-if="false" class="debug-info">
+    <div>isVisible: {{ isVisible }}</div>
+    <div>isMinimized: {{ isMinimized }}</div>
+    <div>isScaling: {{ isScaling }}</div>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, watch, onUnmounted, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { POPUP_NAMES, POPUP_LINK_TYPES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
+import { POPUP_NAMES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
+import gsap from 'gsap'
+// 导入自定义缩放Composable
+import useElementScale from '@/composables/useElementScale'
+
+// 导入弹窗内容组件
 import AdDialogContentType0 from './AdDialogContentType_0.vue'
 import AdDialogContentType1 from './AdDialogContentType_1.vue'
 import AdDialogContentType2 from './AdDialogContentType_2.vue'
 import AdDialogContentType3 from './AdDialogContentType_3.vue'
-import AdDialogContentType4 from './AdDialogContentType_4.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
-import { ROUTES } from '@/constants/routes'
+import AdDialogContentTypePromotionsOff from './AdDialogContentType_PromotionsOff.vue'
+import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
 
+// 获取store和router
 const { isApp, packageName } = useAppsFlyerStore()
 const homeNewStore = useHomeNewStore()
 const router = useRouter()
@@ -41,7 +78,9 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
   [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
   [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
-  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000
+  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
+  [POPUP_NAMES.PROMOTIONS_OFF]: AdDialogContentTypePromotionsOff,
+  [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon
 }
 
 // 弹窗类型映射配置
@@ -77,45 +116,96 @@ const POPUP_TYPE_MAP = {
       type: POPUP_NAMES.FIRST_1000,
       balance: 1000
     }
+  },
+  [POPUP_NAMES.PROMOTIONS_OFF]: {
+    name: POPUP_NAMES.PROMOTIONS_OFF,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
+    query: {
+      type: POPUP_NAMES.PROMOTIONS_OFF
+    }
+  },
+  [POPUP_NAMES.COMBINED_COUPON]: {
+    name: POPUP_NAMES.COMBINED_COUPON,
+    linkType: 0,
+    link: ROUTES.PROMOTIONS,
+    query: {
+      type: POPUP_NAMES.COMBINED_COUPON
+    }
   }
 }
 
+// 响应式状态
 const show = ref(false)
 const popUps = ref([])
 const currentIndex = ref(0)
 const popupCanClose = ref(false)
+const popupContentRef = ref(null)
+const contentRef = ref(null) // 内容元素引用
+const adDialogRef = ref(null)
+const scaleFactor = ref(0.2)
+const isOpacity = ref(false)
+// 拖动相关状态 - 简化为单一坐标
+const position = ref({ x: 0, y: 0 })
 
-// 获取上次查看的索引
+// 初始化缩放Composable
+const {
+  isMinimized,
+  isScaling,
+  lastPosition,
+  isVisible,
+  scaleOut: elementScaleOut,
+  scaleIn: elementScaleIn,
+  setLastPosition
+} = useElementScale({
+  initialOptions: {
+    toScale: scaleFactor.value, // 目标缩放比例
+    fromScale: 1, // 初始缩放比例
+    defaultPosition: { x: -35, y: 0 }, // 默认缩放位置
+    transformOrigin: '0% 78%', // 变换原点
+    duration: 0.5, // 动画持续时间
+    scrollVisibilityOptions: {
+      enabled: true,
+      containerSelector: '.scroll-wrapper',
+      threshold: 30,
+      hideDelay: 150
+    },
+    onScaleEnd: (direction, pos) => {
+      if (direction === 'out') {
+        // 缩小完成
+        position.value = { ...pos }
+      } else {
+        // 恢复完成
+        position.value = { x: 0, y: 0 }
+      }
+    }
+  }
+})
+
+// 会话存储相关方法
 const getLastViewedIndex = () => {
   const lastIndex = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
   return lastIndex ? parseInt(lastIndex) : 0
 }
 
-// 保存当前查看的索引
 const saveCurrentIndex = index => {
   sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX, index)
 }
 
-// 标记弹窗浏览完成
 const markPopupsAsFinished = () => {
   sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG, 'true')
 }
 
-// 当前弹窗数据
+// 计算属性
 const currentPopUp = computed(() => {
   if (currentIndex.value === undefined) return false
   return popUps.value[currentIndex.value]
 })
 
-// 是否允许点击遮罩层关闭
-const canCloseOnOverlay = computed(() => {
-  return popupCanClose.value
-})
+const canCloseOnOverlay = computed(() => popupCanClose.value)
 
 // 根据弹窗name获取对应的组件
-const getPopupComponent = name => {
-  return POPUP_COMPONENTS[name] || null
-}
+const getPopupComponent = name => POPUP_COMPONENTS[name] || null
 
 // 获取弹窗数据
 const fetchPopUps = async () => {
@@ -125,15 +215,11 @@ const fetchPopUps = async () => {
     const popUpsList = homeNewStore.homeData.popUps
     if (popUpsList?.length) {
       popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
-
       if (!popUps.value.length) {
         return
       }
 
-      if (sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true') {
-        return
-      }
-
+      const isFinished = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true'
       currentIndex.value = getLastViewedIndex()
 
       if (currentIndex.value >= popUps.value.length) {
@@ -143,6 +229,15 @@ const fetchPopUps = async () => {
       }
 
       show.value = true
+
+      // 如果已经查看过全部弹窗，直接以缩小状态显示
+      if (isFinished) {
+        isOpacity.value = true
+        // 使用 nextTick 确保弹窗元素已经渲染完成
+        nextTick(() => {
+          adDialogPopOut()
+        })
+      }
     }
   } catch (error) {
     console.error('Failed to fetch pop-ups:', error)
@@ -161,33 +256,186 @@ watch(
   { immediate: true }
 )
 
-// 处理弹窗关闭
-const handleClose = () => {
-  show.value = false
+// vDrag指令的onDragEnd回调函数，记录最终拖拽位置
+const onDragEnd = pos => {
+  console.log('拖拽结束，最终位置:', pos)
+  // 使用Composable的方法更新位置
+  setLastPosition(pos)
+  // 更新位置状态
+  position.value = { ...pos }
 }
 
-// 弹窗完全关闭后的回调
+// 弹窗缩放相关方法 - 使用Composable
+const adDialogPopOut = () => {
+  // 获取内容元素
+  const contentElement = popupContentRef.value?.$el
+
+  if (!contentElement) {
+    console.warn('缩小失败: 内容元素不存在')
+    return
+  }
+
+  console.log('开始缩小弹窗，元素状态:', {
+    transform: contentElement.style.transform,
+    computed: window.getComputedStyle(contentElement).transform,
+    position: position.value,
+    lastPosition: lastPosition.value
+  })
+
+  // 调用Composable方法执行缩小
+  const success = elementScaleOut(contentElement)
+
+  if (success) {
+    console.log('缩小操作已启动')
+  } else {
+    console.warn('缩小操作未能启动')
+  }
+}
+
+// 恢复到原来的位置 - 使用Composable
+const adDialogPopIn = () => {
+  // 获取内容元素
+  const contentElement = popupContentRef.value?.$el
+
+  if (!contentElement) {
+    console.warn('放大失败: 内容元素不存在')
+    return
+  }
+
+  console.log('开始放大弹窗，元素状态:', {
+    transform: contentElement.style.transform,
+    computed: window.getComputedStyle(contentElement).transform,
+    position: position.value
+  })
+
+  // 调用Composable方法执行放大
+  const success = elementScaleIn(contentElement)
+
+  if (success) {
+    console.log('放大操作已启动')
+  } else {
+    console.warn('放大操作未能启动')
+  }
+}
+
+// 事件处理方法
+const handleClose = () => {
+  adDialogPopOut()
+  markPopupsAsFinished()
+}
+
+const handleClick = () => {
+  // 仅当处于最小化状态时，触发子组件的点击处理方法
+  if (isMinimized.value) {
+    popupContentRef.value?.handleMinimizedClick()
+  }
+}
+
 const handleDialogClosed = () => {
+  // 如果是缩小状态，不执行下一轮弹窗逻辑
+  if (isMinimized.value) {
+    return
+  }
+
   if (currentIndex.value < popUps.value.length - 1) {
     saveCurrentIndex(currentIndex.value + 1)
     currentIndex.value++
     popupCanClose.value = false
     show.value = true
   } else {
+    adDialogPopOut()
     markPopupsAsFinished()
   }
 }
+
+watch(isMinimized, newVal => {
+  if (newVal) {
+    isOpacity.value = false
+  }
+})
+
+// 生命周期钩子
+onMounted(() => {})
+
+onUnmounted(() => {
+  // 清理由Composable管理的动画 - 已在Composable中处理
+})
 </script>
 
 <style lang="scss" scoped>
+.bg-red {
+  position: fixed;
+  z-index: 1000;
+  width: 100px;
+  height: 100px;
+  background: red;
+}
+
 .ad-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   height: 100%;
+  margin: 0 auto;
+}
+
+.ad-content-minimized {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+
+  // // perspective: 1000px;
+  pointer-events: auto;
+  touch-action: none; // 防止触摸设备上的默认行为
+}
+
+:deep(.popup-minimized) {
+  z-index: 2001;
+  cursor: move; // 改为move光标
+  overflow: visible;
+  transform-origin: center center;
+  transform: translateZ(0);
+  pointer-events: auto;
+  user-select: none; // 防止拖动时选中文本
+
+  .close-btn {
+    display: none;
+  }
+
+  .bg-element {
+    display: none;
+  }
+}
+
+.debug-info {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2002;
+  padding: 10px;
+  background: rgb(0 0 0 / 70%);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
 }
 </style>
 
 <style lang="scss">
+.ad-dialog-container {
+  position: relative;
+  z-index: 2001;
+  width: 100%;
+  height: 70vh;
+  background-color: red;
+}
+
 .ad-modal {
+  position: relative;
   top: 50% !important;
   z-index: 2001;
   display: flex;
@@ -199,20 +447,75 @@ const handleDialogClosed = () => {
   // max-width: calc(100% - 40px) !important;
   max-width: 100% !important;
   background-color: transparent !important;
-  pointer-events: none;
+  pointer-events: auto;
+  overflow: visible !important;
+  transform: translateZ(0); // 强制使用GPU加速
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  &.minimized-dialog {
+    position: absolute; // 改用absolute定位
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; // 确保整个弹窗容器允许点击穿透
+    overflow: visible;
+
+    // 确保容器在最小化时不会干扰内容定位
+    .van-dialog__content {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      overflow: visible;
+      pointer-events: none; // 允许点击穿透到内容以外的区域
+      will-change: transform;
+      transform: none;
+
+      // 确保内部实际内容区域可接收点击
+      .ad-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; // 确保ad-content也允许点击穿透
+
+        // 只有实际的弹窗内容可以接收点击
+        > * {
+          pointer-events: auto; // 只有实际内容区域接收点击
+          position: relative; // 确保内容保持在正确的层级
+          z-index: 2001; // 保持内容在最上层
+        }
+      }
+    }
+
+    &:not(.is-hidden) {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+    }
+  }
 
   .van-dialog__content {
     position: relative;
     width: 100%;
+    height: 100%;
     background-color: transparent;
     pointer-events: auto;
+    overflow: visible;
   }
 
   .van-dialog__footer {
     display: none;
   }
 
-  .van-swipe__indicator {
+  .van-dialog__indicator {
     width: 6px;
     height: 6px;
     background-color: rgb(255 255 255 / 40%);
@@ -225,5 +528,9 @@ const handleDialogClosed = () => {
       background-color: $primary-color;
     }
   }
+}
+
+.is-opacity {
+  opacity: 0;
 }
 </style>
