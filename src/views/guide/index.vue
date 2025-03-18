@@ -24,8 +24,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { useGuideStore } from '@/stores/guide'
 import StepIndicator from './components/StepIndicator.vue'
 import BtnGroup from './components/BtnGroup.vue'
@@ -40,9 +42,30 @@ const handleNext = () => {
   swipeRef.value?.next()
 }
 
+const isVisitStep2 = ref(false)
 const handleChange = index => {
   step.value = index
+  if (step.value === 1 && !isVisitStep2.value) {
+    isVisitStep2.value = true
+    // 引导页第二步按钮点击埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE_2,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE_2]
+      })
+    )
+  }
 }
+
+onMounted(() => {
+  // 引导页第一步按钮点击埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE_1,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE_1]
+    })
+  )
+})
 </script>
 
 <style lang="scss" scoped>

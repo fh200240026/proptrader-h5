@@ -20,6 +20,18 @@
         padding: 0;
       }
     </style>
+
+    <script>
+      const welDom = document.getElementById('welcome')
+      const language_switching = sessionStorage.getItem('language_switching')
+      window.checkIsShowWelcome = () => {
+        if (language_switching === 'true' && welDom) {
+          return false
+        }
+
+        return true
+      }
+    </script>
   </head>
   <body onload="initDom()">
     <div id="app"></div>
@@ -130,10 +142,9 @@
       </div>
     </div>
     <script>
-      const language_switching = sessionStorage.getItem('language_switching')
       function initDom() {
         const welDom = document.getElementById('welcome')
-        if (language_switching === 'true' && welDom) {
+        if (!window.checkIsShowWelcome()) {
           welDom.remove()
           return
         }
