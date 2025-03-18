@@ -1325,7 +1325,10 @@ export const TEXTS = {
       START_FROM_ONLY: 'Chỉ từ $19.8',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: '70 đánh giá tuyệt vời',
-      JOIN_TRADERS_COUNT: 'Tham gia 100,000+ nhà giao dịch'
+      JOIN_TRADERS_COUNT: 'Tham gia 100,000+ nhà giao dịch',
+      NORMAL_TEXT: 'Kỹ năng của bạn',
+      BOLD_TEXT: ',Lợi nhuận lớn',
+      SUBTITLE: 'Chúng tôi hỗ trợ bạn như bạn để thành công'
     },
     ACCOUNTSIZE: {
       TITLE: 'Chọn quy mô tài khoản của bạn',

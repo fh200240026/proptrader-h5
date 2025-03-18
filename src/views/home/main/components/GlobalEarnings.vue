@@ -118,7 +118,7 @@ watch(
     top: -95px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: -1;
+    z-index: -10;
     width: 354px;
     height: 320px;
     content: '';
@@ -126,6 +126,18 @@ watch(
     background-size: 100% 100%;
     background-position: top center;
     background-repeat: no-repeat;
+  }
+
+  &::after {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 143px;
+    background: linear-gradient(180deg, #0b2334 22%, rgb(11 35 52 / 0%) 100%);
+    content: '';
+    filter: blur(20px);
   }
 
   .section-title {

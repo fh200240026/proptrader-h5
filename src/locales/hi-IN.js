@@ -1335,7 +1335,10 @@ export const TEXTS = {
       START_FROM_ONLY: 'केवल $19.8 से शुरू',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: 'समीक्षाएँ70 महान',
-      JOIN_TRADERS_COUNT: '100,000+ ट्रेडर्स शामिल हों'
+      JOIN_TRADERS_COUNT: '100,000+ ट्रेडर्स शामिल हों',
+      NORMAL_TEXT: 'आपके कौशल',
+      BOLD_TEXT: ',बड़ा लाभ',
+      SUBTITLE: 'हम आपके कौशल के साथ आपको बड़ा लाभ देते हैं'
     },
     ACCOUNTSIZE: {
       TITLE: 'अपना खाता आकार चुनें',

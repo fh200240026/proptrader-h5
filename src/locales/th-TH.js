@@ -1328,7 +1328,10 @@ export const TEXTS = {
       START_FROM_ONLY: 'เริ่มต้นเพียง $19.8',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: 'รีวิว70 ยอดเยี่ยม',
-      JOIN_TRADERS_COUNT: 'ร่วมกับ 100,000+ เทรดเดอร์'
+      JOIN_TRADERS_COUNT: 'ร่วมกับ 100,000+ เทรดเดอร์',
+      NORMAL_TEXT: 'ทักษะของคุณ',
+      BOLD_TEXT: ',กำไรมหาศาล',
+      SUBTITLE: 'เราสนับสนุนคุณเป็นเทรดเดอร์เพื่อให้คุณสามารถทำให้กำไรมหาศาล'
     },
     ACCOUNTSIZE: {
       TITLE: 'เลือกขนาดบัญชีของคุณ',

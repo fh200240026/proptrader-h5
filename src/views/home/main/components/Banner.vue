@@ -17,13 +17,14 @@
         />
         <div class="banner-content">
           <h1 class="banner-title">
-            <span class="normal-text">Your Skill</span><span class="bold-text">, Big Profit</span>
+            <span class="normal-text">{{ t('HOME.BANNER.NORMAL_TEXT') }}</span
+            ><span class="bold-text">{{ t('HOME.BANNER.BOLD_TEXT') }}</span>
           </h1>
           <p class="banner-subtitle">
-            We fund traders like you to leverage your skills to make big profits
+            {{ t('HOME.BANNER.SUBTITLE') }}
           </p>
           <div class="challenge-btn-wrapper">
-            <start-challenge-button />
+            <start-challenge-button type="icon" />
           </div>
 
           <div class="traders">
@@ -54,8 +55,8 @@
         </div>
       </van-swipe-item>
 
-      <!-- 其他banner -->
-      <!-- <van-swipe-item
+      <!-- 活动banner -->
+      <van-swipe-item
         v-for="banner in homeData.banners"
         :key="banner.id"
         @click="handleBannerClick(banner)"
@@ -65,7 +66,7 @@
         }"
       >
         <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" />
-      </van-swipe-item> -->
+      </van-swipe-item>
     </van-swipe>
   </div>
 </template>

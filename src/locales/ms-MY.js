@@ -1337,7 +1337,10 @@ export const TEXTS = {
       START_FROM_ONLY: 'Mulakan dari hanya $19.8',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: 'Ulasan70 Hebat',
-      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader'
+      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader',
+      NORMAL_TEXT: 'Kemahiran Anda',
+      BOLD_TEXT: ',Keuntungan Besar',
+      SUBTITLE: 'Kami membantu Anda menjadi trader untuk memperoleh keuntungan besar'
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Saiz Akaun Anda',

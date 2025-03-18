@@ -1,0 +1,201 @@
+<template>
+  <teleport to="body">
+    <base-dialog
+      :model-value="modelValue"
+      :type="'type2'"
+      @update:model-value="$emit('update:modelValue', $event)"
+    >
+      <div class="info-dialog-content-container" :class="dialogClass" :style="dialogStyle">
+        <div class="dialog-title">{{ title }}</div>
+        <div class="dialog-content">
+          <slot>{{ message }}</slot>
+        </div>
+        <div v-if="showActions" class="action-buttons">
+          <van-button
+            block
+            class="cancel-btn"
+            :disabled="!actionable || loading"
+            @click="$emit('cancel')"
+          >
+            {{ cancelText }}
+          </van-button>
+          <van-button
+            block
+            type="primary"
+            class="confirm-btn"
+            :disabled="!actionable || loading"
+            :loading="loading"
+            @click="$emit('confirm')"
+          >
+            {{ confirmText }}
+          </van-button>
+        </div>
+      </div>
+    </base-dialog>
+  </teleport>
+</template>
+
+<script>
+import { useI18n } from 'vue-i18n'
+
+export default {
+  props: {
+    modelValue: {
+      type: Boolean,
+      required: true
+    },
+    title: {
+      type: String,
+      default: ''
+    },
+    message: {
+      type: String,
+      default: ''
+    },
+    type: {
+      type: String,
+      default: 'long',
+      validator: value => ['short', 'long'].includes(value)
+    },
+    height: {
+      type: [Number, String],
+      default: 0
+    },
+    actionable: {
+      type: Boolean,
+      default: true
+    },
+    showActions: {
+      type: Boolean,
+      default: false
+    },
+    confirmText: {
+      type: String,
+      default() {
+        const { t } = useI18n()
+        return t('BUTTONS.OK')
+      }
+    },
+    cancelText: {
+      type: String,
+      default() {
+        const { t } = useI18n()
+        return t('BUTTONS.CANCEL')
+      }
+    },
+    loading: {
+      type: Boolean,
+      default: false
+    }
+  }
+}
+</script>
+
+<script setup>
+import { computed } from 'vue'
+import BaseDialog from './BaseDialog.vue'
+
+defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+const props = defineProps()
+
+const dialogClass = computed(() => ({
+  [`bg-${props.type}`]: true
+}))
+
+const dialogStyle = computed(() => {
+  if (props.height) {
+    // return { height: typeof props.height === 'number' ? `${props.height}px` : props.height }
+  }
+  return {}
+})
+</script>
+
+<style lang="scss" scoped>
+.info-dialog-content-container {
+  display: flex;
+  flex-direction: column;
+  width: 295px;
+  padding: 24px 16px;
+  background-size: cover;
+  border-radius: 8px;
+  max-height: 65vh;
+
+  &.bg-short {
+    // height: 150px;
+
+    // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    // background-size: 100% 100%;
+    background: linear-gradient(126deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 37%),
+      linear-gradient(
+        215deg,
+        rgb(255 243 23 / 23.5%) -1%,
+        rgb(255 255 255 / 0%) 38%,
+        rgb(255 255 255 / 0%) 38%
+      ),
+      linear-gradient(178deg, #ffd19f -14%, #fff 45%);
+  }
+
+  &.bg-long {
+    // height: 538px;
+
+    // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    // background-size: 100% 100%;
+    background: linear-gradient(161deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 19%),
+      linear-gradient(
+        195deg,
+        rgb(255 243 23 / 23.5%) -3%,
+        rgb(255 255 255 / 0%) 15%,
+        rgb(255 255 255 / 0%) 15%
+      ),
+      linear-gradient(179deg, #ffd19f -18%, #fff 19%);
+  }
+
+  .dialog-title {
+    color: $text-black-2;
+    font-family: $font-family-sf-ui;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    margin-bottom: 13px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .dialog-content {
+    flex: 1;
+    color: #000;
+    font-family: $font-family-sf;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0.8;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+
+    .cancel-btn,
+    .confirm-btn {
+      flex: 1;
+      height: 40px;
+      font-size: 16px;
+      border-radius: 22px;
+    }
+
+    .cancel-btn {
+      background: transparent;
+      color: $text-black-3;
+      border: 0.5px solid $text-gray-1;
+    }
+
+    .confirm-btn {
+      border: none;
+    }
+  }
+}
+</style>

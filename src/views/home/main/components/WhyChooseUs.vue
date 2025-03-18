@@ -232,7 +232,7 @@ const getIconPath = type => {
 
       .logo-container {
         position: absolute;
-        top: -15px;
+        top: -20px;
         left: -5px;
         display: flex;
         align-items: center;
@@ -246,7 +246,7 @@ const getIconPath = type => {
       }
 
       .rating-container {
-        margin-top: 30px;
+        margin-top: 25px;
         display: flex;
         align-items: flex-start;
         gap: 4px;
@@ -255,11 +255,12 @@ const getIconPath = type => {
       .trustpilot-container {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
+        margin-top: -2px;
 
         .trustpilot-icon {
-          width: 12px;
-          height: 12px;
+          width: 9px;
+          height: 9px;
         }
 
         .trustpilot-text {
@@ -267,6 +268,7 @@ const getIconPath = type => {
           font-family: $font-family-sf-ui;
           font-size: 10px;
           line-height: 1;
+          opacity: 0.8;
         }
       }
 
@@ -290,12 +292,12 @@ const getIconPath = type => {
     }
 
     .highlight {
-      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
+      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 108%);
       font-family: $font-family-sf-ui;
       font-size: 12px;
-      line-height: 20px;
       font-weight: 600;
       -webkit-text-fill-color: transparent;
+      line-height: 20px;
       background-clip: text;
 
       // text-fill-color: transparent;

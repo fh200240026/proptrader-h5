@@ -11,8 +11,15 @@
       <div class="dialog-wrapper">
         <slot></slot>
         <img
+          v-if="type === 'type1'"
           class="close-icon"
           src="@/assets/images/icon_close@2x.png"
+          @click="$emit('update:modelValue', false)"
+        />
+        <van-icon
+          v-else-if="type === 'type2'"
+          name="cross"
+          class="close-icon-type2"
           @click="$emit('update:modelValue', false)"
         />
       </div>
@@ -25,6 +32,11 @@ defineProps({
   modelValue: {
     type: Boolean,
     required: true
+  },
+  type: {
+    type: String,
+    default: 'type1',
+    validator: value => ['type1', 'type2'].includes(value)
   }
 })
 
@@ -74,5 +86,14 @@ defineEmits(['update:modelValue'])
   width: 28px;
   height: 28px;
   cursor: pointer;
+}
+
+.close-icon-type2 {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 2999;
+  color: #000;
+  font-size: 18px;
 }
 </style>

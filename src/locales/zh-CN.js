@@ -1298,7 +1298,10 @@ export const TEXTS = {
       START_FROM_ONLY: '从只有 $19.8',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: '评论70 Great',
-      JOIN_TRADERS_COUNT: '加入100,000+交易者'
+      JOIN_TRADERS_COUNT: '加入100,000+交易者',
+      NORMAL_TEXT: '您的技能',
+      BOLD_TEXT: ',大利润',
+      SUBTITLE: '我们资助您这样的交易者，利用您的技能赚取大利润'
     },
     ACCOUNTSIZE: {
       TITLE: '选择您的账户规模',

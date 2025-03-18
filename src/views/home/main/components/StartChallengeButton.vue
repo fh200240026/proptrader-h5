@@ -2,10 +2,12 @@
   <div class="start-challenge-btn" @click="navigate">
     <span class="btn-text">{{ t('BUTTONS.START_CHALLENGE') }}</span>
     <img
+      v-if="type === 'image'"
       src="@/assets/images/home/home-start-challenge-btn-arrow@2x.png"
       alt="arrow"
       class="btn-arrow"
     />
+    <van-icon v-else class="btn-arrow-type2" name="arrow" color="#fff" size="12" />
   </div>
 </template>
 
@@ -21,6 +23,12 @@ const { t } = useI18n()
 
 // 定义props
 const props = defineProps({
+  // 箭头类型：'image' 使用图片箭头，'icon' 使用图标箭头
+  type: {
+    type: String,
+    default: 'image',
+    validator: value => ['image', 'icon'].includes(value)
+  },
   // 是否携带查询参数
   query: {
     type: Object,
@@ -94,6 +102,10 @@ const navigate = () => {
     width: 13px;
     height: 13px;
     object-fit: contain;
+  }
+
+  .btn-arrow-type2 {
+    margin-top: 1px;
   }
 }
 </style>

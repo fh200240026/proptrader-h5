@@ -346,7 +346,7 @@
     </div>
 
     <!-- 添加信息弹窗组件 -->
-    <info-dialog
+    <info-dialog-type2
       v-model="dialogVisible"
       :title="currentDialog?.title"
       :message="currentDialog?.message"
@@ -364,7 +364,7 @@ import { useAccountPriceStore } from '@/stores/account-price'
 import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
 // 导入InfoDialog组件
-import InfoDialog from '@/components/common/InfoDialog.vue'
+import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -409,32 +409,32 @@ const showInfoLoading = ref(false)
 // 弹窗配置
 const DIALOG_CONFIG = {
   fees: {
-    type: 'short',
-    height: 160
+    type: 'short'
+    // height: 160
   },
   profitTarget: {
-    type: 'long',
-    height: 400
+    type: 'long'
+    // height: 380
   },
   maxDailyLoss: {
-    type: 'long',
-    height: 500
+    type: 'long'
+    // height: 500
   },
   maxTotalLoss: {
-    type: 'long',
-    height: 500
+    type: 'long'
+    // height: 500
   },
   minTradingDays: {
-    type: 'long',
-    height: 300
+    type: 'long'
+    // height: 300
   },
   tradingPeriod: {
-    type: 'long',
-    height: 265
+    type: 'long'
+    // height: 265
   },
   default: {
-    type: 'long',
-    height: 200
+    type: 'long'
+    // height: 200
   }
 }
 

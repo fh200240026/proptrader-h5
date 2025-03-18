@@ -1340,7 +1340,11 @@ export const TEXTS = {
       START_FROM_ONLY: 'Mulai dari hanya $19.8',
       VEBSON_LTD: 'Vebson Ltd',
       REVIEWS70_GREAT: 'Ulasan70 Bagus',
-      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader'
+      JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader',
+      NORMAL_TEXT: 'Keahlian Anda',
+      BOLD_TEXT: ',Keuntungan Besar',
+      SUBTITLE:
+        'Kuasai keahlian trading Anda untuk mendapatkan akun hingga $200.000 dan hingga 80% dari keuntungan simulasi Anda. Tanpa perlu modal. Trading dengan dana kami.'
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Ukuran Akun Anda',
