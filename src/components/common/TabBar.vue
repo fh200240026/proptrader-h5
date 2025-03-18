@@ -124,7 +124,16 @@ const handleTabClick = path => {
   if (menuShow.value) {
     menuShow.value = false
   }
-  router.push(path)
+
+  // 如果是点击活动按钮且有优惠券，自动跳转到优惠券标签页
+  if (path === '/home/promotions' && couponCount.value > 0) {
+    router.push({
+      path,
+      query: { showTab: 'coupons' }
+    })
+  } else {
+    router.push(path)
+  }
 }
 
 // 打开PageMenu组件

@@ -226,7 +226,7 @@ const isMultipleValues = computed(() => {
         &.multiple-values {
           display: flex;
           justify-content: center;
-          font-size: 11px;
+          font-size: 9px;
           line-height: 14px;
           flex-wrap: wrap;
           gap: 2px;
