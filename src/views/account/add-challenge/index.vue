@@ -1983,7 +1983,7 @@ const displayOriginalPrice = computed(() => {
       position: relative;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 8px;
       margin-top: 12px;
       min-height: 60px;
 

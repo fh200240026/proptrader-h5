@@ -83,6 +83,18 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon
 }
 
+// 弹窗类型对应的最小化位置配置
+const POPUP_POSITIONS = {
+  [POPUP_NAMES.FREE_1000]: { x: -35, y: 255 },
+  [POPUP_NAMES.FIRST_2000]: { x: -35, y: 255 },
+  [POPUP_NAMES.FREE_TRAIL]: { x: -35, y: 255 },
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: { x: -35, y: 255 },
+  [POPUP_NAMES.FIRST_1000]: { x: -50, y: 255 },
+  [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 255 },
+  [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 255 },
+  default: { x: -35, y: 255 } // 默认位置
+}
+
 // 弹窗类型映射配置
 const POPUP_TYPE_MAP = {
   [POPUP_NAMES.FREE_1000]: {
@@ -161,8 +173,8 @@ const {
   initialOptions: {
     toScale: scaleFactor.value, // 目标缩放比例
     fromScale: 1, // 初始缩放比例
-    defaultPosition: { x: -35, y: 0 }, // 默认缩放位置
-    transformOrigin: '0% 78%', // 变换原点
+    // 不设置默认位置，每次缩放时动态传入
+    transformOrigin: '0% 0%', // 变换原点统一为左上角
     duration: 0.5, // 动画持续时间
     scrollVisibilityOptions: {
       enabled: true,
@@ -275,6 +287,15 @@ const adDialogPopOut = () => {
     return
   }
 
+  // 根据当前弹窗类型获取对应的位置
+  const popupType = currentPopUp.value?.name
+  const targetPosition = POPUP_POSITIONS[popupType] || POPUP_POSITIONS.default
+
+  console.log('当前弹窗类型及目标位置:', {
+    type: popupType,
+    position: targetPosition
+  })
+
   console.log('开始缩小弹窗，元素状态:', {
     transform: contentElement.style.transform,
     computed: window.getComputedStyle(contentElement).transform,
@@ -282,11 +303,14 @@ const adDialogPopOut = () => {
     lastPosition: lastPosition.value
   })
 
-  // 调用Composable方法执行缩小
-  const success = elementScaleOut(contentElement)
+  // 调用Composable方法执行缩小，传入当前弹窗类型对应的位置
+  const success = elementScaleOut(contentElement, {
+    defaultPosition: targetPosition,
+    transformOrigin: '0% 0%' // 统一变换原点为左上角
+  })
 
   if (success) {
-    console.log('缩小操作已启动')
+    console.log('缩小操作已启动，目标位置:', targetPosition)
   } else {
     console.warn('缩小操作未能启动')
   }
@@ -329,6 +353,10 @@ const handleClick = () => {
   if (isMinimized.value) {
     popupContentRef.value?.handleMinimizedClick()
   }
+
+  // if (isMinimized.value) {
+  //   adDialogPopIn()
+  // }
 }
 
 const handleDialogClosed = () => {
@@ -363,44 +391,37 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.bg-red {
-  position: fixed;
-  z-index: 1000;
-  width: 100px;
-  height: 100px;
-  background: red;
-}
-
 .ad-content {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   height: 100%;
-  margin: 0 auto;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
 }
 
 .ad-content-minimized {
   display: flex;
   width: 100%;
   height: 100%;
-  transform-origin: center center;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
   will-change: transform, opacity;
   backface-visibility: hidden;
-
-  // // perspective: 1000px;
   pointer-events: auto;
-  touch-action: none; // 防止触摸设备上的默认行为
+  touch-action: none; /* 防止触摸设备上的默认行为 */
 }
 
 :deep(.popup-minimized) {
+  position: absolute; /* 使用绝对定位 */
+  top: 0; /* 确保靠上 */
+  left: 0; /* 确保靠左 */
   z-index: 2001;
-  cursor: move; // 改为move光标
+  cursor: move; /* 改为move光标 */
   overflow: visible;
-  transform-origin: center center;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
   transform: translateZ(0);
   pointer-events: auto;
-  user-select: none; // 防止拖动时选中文本
+  user-select: none; /* 防止拖动时选中文本 */
 
   .close-btn {
     display: none;

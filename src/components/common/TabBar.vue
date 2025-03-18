@@ -246,7 +246,7 @@ const getTabIcon = (type, isActive) => {
   }
 
   .tab-text {
-    font-family: $font-family-sf-medium;
+    font-family: $font-family-sf-ui;
     font-size: 12px;
     font-weight: 500;
     transition: transform 0.15s ease;
@@ -290,11 +290,11 @@ const getTabIcon = (type, isActive) => {
 
     .home-tab-text {
       position: absolute;
-      bottom: 0;
+      bottom: -1px;
       left: 53%;
       min-width: 80px;
       transform: translateX(-50%);
-      font-family: $font-family-sf-medium;
+      font-family: $font-family-sf-ui;
       font-size: 12px;
       font-weight: 500;
       text-align: center;
