@@ -220,18 +220,36 @@ const currentDescription = computed(() => {
 
 // 监听路由参数
 watch(
-  [() => route.query.type, () => route.query.popupCode],
-  ([newType, newPopupCode]) => {
-    if (newPopupCode === POPUP_CODE.COMBINED_COUPON) {
+  [() => route.query.type, () => route.query.popupCode, () => route.query.showTab],
+  async ([newType, newPopupCode, newShowTab]) => {
+    // 当是从组合优惠券弹窗跳转或者从TabBar点击活动按钮跳转时
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON || newShowTab === 'coupons') {
+      // 先切换到 LOYALTY 类型
       currentTypeTab.value = COUPON_TYPE.LOYALTY
       currentPage.value = 1
       coupons.value = []
-      fetchCoupons()
+      await fetchCoupons()
+
+      // 如果没有数据，切换到 REFERRAL 类型
+      if (coupons.value.length === 0) {
+        currentTypeTab.value = COUPON_TYPE.REFERRAL
+        currentPage.value = 1
+        coupons.value = []
+        await fetchCoupons()
+
+        // 如果还是没有数据，切换到 VIP 类型
+        if (coupons.value.length === 0) {
+          currentTypeTab.value = COUPON_TYPE.VIP
+          currentPage.value = 1
+          coupons.value = []
+          await fetchCoupons()
+        }
+      }
     } else if (newType !== undefined && newType !== currentTypeTab.value) {
       currentTypeTab.value = Number(newType)
       currentPage.value = 1
       coupons.value = []
-      fetchCoupons()
+      await fetchCoupons()
     }
   },
   { immediate: true }

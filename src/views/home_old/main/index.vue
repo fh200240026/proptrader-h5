@@ -8,7 +8,7 @@
         <MessageBar />
       </div>
     </div>
-    <ad-dialog />
+    <!-- <ad-dialog /> -->
   </div>
   <tab-bar />
 </template>
@@ -17,7 +17,7 @@
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import MessageBar from '@/components/common/MessageBar.vue'
-import AdDialog from '@/components/common/AdDialog/index.vue'
+// import AdDialog from '@/components/common/AdDialog/index.vue'
 import BannerItem from './components/BannerItem.vue'
 import AccountSize from './components/AccountSize.vue'
 import TabBar from '@/components/common/TabBar.vue'

@@ -15,6 +15,7 @@
           @click="switchTab('coupons')"
         >
           {{ t('MY_COUPONS.TITLE') }}
+          <div v-if="couponCount > 0" class="badge">{{ couponCount }}</div>
         </div>
       </div>
       <div
@@ -71,6 +72,7 @@ import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useEventListStore } from '@/stores/event-list'
+import { useHomeNewStore } from '@/stores/home-new'
 import { storeToRefs } from 'pinia'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_CODE } from '@/constants/enums'
@@ -81,7 +83,9 @@ const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const eventListStore = useEventListStore()
+const homeStore = useHomeNewStore()
 const { loading } = storeToRefs(eventListStore)
+const { loading: homeLoading } = storeToRefs(homeStore)
 
 const promotionList = ref([])
 const dataCount = ref(0)
@@ -90,6 +94,9 @@ const currentPage = ref(1)
 const pageSize = ref(5)
 
 const currentTab = ref('promotions')
+
+// 获取优惠券数量
+const couponCount = computed(() => homeStore.homeData.couponCount || 0)
 
 // 切换标签
 const switchTab = tab => {
@@ -143,6 +150,13 @@ const handleLoadMore = async () => {
 
 // 初始化数据
 const initData = async () => {
+  try {
+    // 直接获取homeStore的最新数据
+    await homeStore.fetchHomeData()
+  } catch (error) {
+    console.error('获取首页数据失败:', error)
+  }
+
   currentPage.value = 1
   await fetchPromotionList()
 }
@@ -153,6 +167,9 @@ onMounted(() => {
 
 // 组件激活时重新获取列表数据
 onActivated(() => {
+  // 获取最新的homeStore数据
+  homeStore.fetchHomeData()
+
   // 重置页码并重新获取列表
   currentPage.value = 1
   fetchPromotionList()
@@ -192,9 +209,9 @@ const formatWeekDays = weekDays => {
 
 // 监听路由参数
 watch(
-  () => route.query.popupCode,
-  newPopupCode => {
-    if (newPopupCode === POPUP_CODE.COMBINED_COUPON) {
+  [() => route.query.popupCode, () => route.query.showTab],
+  ([newPopupCode, newShowTab]) => {
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON || newShowTab === 'coupons') {
       currentTab.value = 'coupons'
     }
   },
@@ -214,6 +231,7 @@ watch(
     align-items: center;
     gap: 40px;
     margin-bottom: 24px;
+    padding: 6px 0 0;
 
     .tab-item {
       position: relative;
@@ -222,6 +240,25 @@ watch(
       line-height: 21px;
       padding-bottom: 8px;
       cursor: pointer;
+
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+        height: 12px;
+        padding: 0 4px;
+        background: $primary-color;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 500;
+        text-align: center;
+        border-radius: 8px;
+        line-height: 24px;
+      }
 
       &.active {
         color: $primary-color;

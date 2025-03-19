@@ -76,9 +76,10 @@ import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
-import { ref, watch, onMounted, onBeforeUnmount, computed } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from './StartChallengeButton.vue'
+import { useThemeColor } from '@/composables/useThemeColor'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
@@ -90,6 +91,9 @@ const { t } = useI18n()
 const imageLoadingMap = ref({})
 const isFirstLoad = ref(true)
 const currentBannerIndex = ref(0)
+
+// 使用 useThemeColor hook
+const { setThemeColor } = useThemeColor()
 
 // 头像列表数据从API获取
 const avatarList = computed(() => {
@@ -105,22 +109,42 @@ const avatarList = computed(() => {
   }
 
   // 否则使用备用数据
-  return [
-    // { src: 'https://randomuser.me/api/portraits/men/1.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/women/2.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/men/3.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/women/4.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/men/5.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/women/6.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/men/7.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/women/8.jpg' },
-    // { src: 'https://randomuser.me/api/portraits/men/9.jpg' }
-  ]
+  return []
 })
 
 // 处理轮播切换事件
-const handleSwiperChange = index => {
+const handleSwiperChange = async index => {
   currentBannerIndex.value = index
+
+  // 根据当前轮播图的索引设置对应的主题色
+  // if (index === 0) {
+  //   // 默认banner
+  //   updateBannerThemeColor('default')
+  // } else {
+  //   // 活动banner
+  //   const banner = homeData.value.banners[index - 1]
+  //   if (banner) {
+  //     updateBannerThemeColor(banner.id)
+  //   }
+  // }
+}
+
+// 根据banner id更新主题色
+const updateBannerThemeColor = bannerId => {
+  // 这里根据banner id设置不同的颜色，可由用户在此处提供实际的颜色值
+  const themeColors = {
+    default: '#082536', // 默认banner的颜色，用户可以修改此值
+    '1889994941626826753': '#282224',
+    '1889995309895106561': '#003942',
+    '1897639122125926401': '#191919',
+    '1897842354458652674': '#111717'
+    // 其他banner的颜色可以通过id进行映射
+    // 例如: 'banner-id-1': '#2c5282'
+  }
+
+  // 根据bannerId获取颜色
+  const color = themeColors[bannerId] || themeColors.default
+  setThemeColor(color)
 }
 
 // 初始化所有banner的loading状态，只在第一次加载时设置
@@ -141,7 +165,7 @@ watch(
 )
 
 // 处理图片加载完成
-const handleImageLoad = bannerId => {
+const handleImageLoad = async bannerId => {
   if (isFirstLoad.value) {
     imageLoadingMap.value[bannerId] = false
     // 检查是否所有图片都加载完成
@@ -150,6 +174,15 @@ const handleImageLoad = bannerId => {
       isFirstLoad.value = false
     }
   }
+
+  // 如果是当前显示的banner，则更新主题色
+  // if (
+  //   (bannerId === 'default' && currentBannerIndex.value === 0) ||
+  //   homeData.value.banners.findIndex(banner => banner.id === bannerId) ===
+  //     currentBannerIndex.value - 1
+  // ) {
+  //   updateBannerThemeColor(bannerId)
+  // }
 }
 
 const handleBannerClick = banner => {
@@ -164,6 +197,11 @@ const handleBannerClick = banner => {
     window.open(banner.url, '_blank')
   }
 }
+
+// 在组件挂载时初始化第一张轮播图的主题色
+onMounted(() => {
+  updateBannerThemeColor('default')
+})
 </script>
 
 <style lang="scss" scoped>

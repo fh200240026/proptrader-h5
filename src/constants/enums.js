@@ -633,7 +633,9 @@ export const POPUP_BURIAL_POINT_TYPE = {
   /** 组合优惠券弹窗展示 */
   COMBINED_COUPON_SHOW: 60,
   /** 组合优惠券弹窗点击 */
-  COMBINED_COUPON_CLICK: 61
+  COMBINED_COUPON_CLICK: 61,
+  /** 活动详情页访问 */
+  EVENT_DETAIL_SHOW: 100
 }
 
 /**

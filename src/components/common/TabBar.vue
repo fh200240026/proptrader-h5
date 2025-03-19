@@ -124,7 +124,16 @@ const handleTabClick = path => {
   if (menuShow.value) {
     menuShow.value = false
   }
-  router.push(path)
+
+  // 如果是点击活动按钮且有优惠券，自动跳转到优惠券标签页
+  if (path === '/home/promotions' && couponCount.value > 0) {
+    router.push({
+      path,
+      query: { showTab: 'coupons' }
+    })
+  } else {
+    router.push(path)
+  }
 }
 
 // 打开PageMenu组件
@@ -246,7 +255,7 @@ const getTabIcon = (type, isActive) => {
   }
 
   .tab-text {
-    font-family: $font-family-sf-medium;
+    font-family: $font-family-sf-ui;
     font-size: 12px;
     font-weight: 500;
     transition: transform 0.15s ease;
@@ -290,11 +299,11 @@ const getTabIcon = (type, isActive) => {
 
     .home-tab-text {
       position: absolute;
-      bottom: 0;
+      bottom: -1px;
       left: 53%;
       min-width: 80px;
       transform: translateX(-50%);
-      font-family: $font-family-sf-medium;
+      font-family: $font-family-sf-ui;
       font-size: 12px;
       font-weight: 500;
       text-align: center;

@@ -5,6 +5,7 @@
       <div
         class="earnings-container"
         v-optional-scroll="{
+          enabled: true,
           speed: 8,
           direction: 'left',
           hover: true,
@@ -249,11 +250,12 @@ watch(
       }
 
       .name {
-        margin-left: 2px;
+        max-width: 80px;
+        margin: 2px 0 0 2px;
         color: rgb(255 255 255 / 70%);
         font-family: $font-family-sf-ui;
         font-size: 8px;
-        line-height: 5px;
+        line-height: 7px;
         font-weight: 500;
       }
     }

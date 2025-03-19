@@ -175,7 +175,10 @@
                       </div>
                       <div
                         class="balance-card"
-                        :class="{ active: formData.balance === amount }"
+                        :class="{
+                          active: formData.balance === amount,
+                          'no-tags-row': shouldApplyNoTagsMargin(index)
+                        }"
                         :data-option="amount"
                       >
                         <div class="balance-value">
@@ -560,7 +563,7 @@ const filteredPaymentMethods = computed(() => {
 })
 
 // 初始化支付方式
-const initializePaymentMethod = () => {
+const initializePaymentMethod = async () => {
   if (Number(discountedPrice.value) === 0) {
     // 如果支付金额为0,默认选择钱包支付方式
     formData.paymentMethod = 0
@@ -569,6 +572,7 @@ const initializePaymentMethod = () => {
   } else if (filteredPaymentMethods.value.length > 0) {
     formData.paymentMethod = filteredPaymentMethods.value[0].value
   }
+  await fetchActualAmount()
 }
 
 // 表单数据
@@ -1280,6 +1284,24 @@ const displayOriginalPrice = computed(() => {
   }
   return formData.paymentMethod === 1 ? originalPrice.value : `$${originalPrice.value}`
 })
+
+// 添加一个新的计算函数来检查同一行是否所有卡片都没有标签
+const shouldApplyNoTagsMargin = index => {
+  const rowStartIndex = index - (index % 3)
+  const rowEndIndex = Math.min(rowStartIndex + 2, balanceAmounts.value.length - 1)
+
+  // 检查这一行的所有卡片是否都没有标签
+  for (let i = rowStartIndex; i <= rowEndIndex; i++) {
+    const amount = balanceAmounts.value[i]
+    const option = getBalanceOption(amount)
+    if (option && (option.isBuyOneGetOneCoupon || option.isAvailableCoupon || option.promotions)) {
+      // 如果有任何卡片有标签，返回false
+      return false
+    }
+  }
+  // 如果所有卡片都没有标签，返回true
+  return true
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1476,7 +1498,7 @@ const displayOriginalPrice = computed(() => {
       .balance-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 9px;
+        gap: 12px;
 
         .balance-option-container {
           position: relative;
@@ -1564,6 +1586,11 @@ const displayOriginalPrice = computed(() => {
             cursor: pointer;
             transition: all var(--transition-duration) ease;
 
+            // 添加新的样式类
+            &.no-tags-row {
+              margin-top: -8px;
+            }
+
             &:active {
               opacity: var(--active-opacity);
             }
@@ -1604,7 +1631,7 @@ const displayOriginalPrice = computed(() => {
         .info-tooltip {
           position: relative;
           z-index: 1;
-          margin: -2px 0 4px;
+          margin: -8px 0 8px;
           padding: 12px;
           background: $bg-dark-4-2;
           grid-column: span 3; // 跨越3列
@@ -1983,7 +2010,7 @@ const displayOriginalPrice = computed(() => {
       position: relative;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 8px;
       margin-top: 12px;
       min-height: 60px;
 

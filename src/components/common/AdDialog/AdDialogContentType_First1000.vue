@@ -146,7 +146,8 @@ defineExpose({
   position: relative;
   width: 272px;
   height: 330px;
-  margin: 0 auto;
+
+  // margin: 0 auto;
   overflow: visible;
 
   .bg-wrapper {

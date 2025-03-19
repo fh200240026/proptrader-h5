@@ -758,8 +758,8 @@ const minTradingDays = computed(() => {
     )
 
     return {
-      step1: step1?.value || '4',
-      step2: step2?.value || '4',
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
       step3: step3?.value || '/'
     }
   } catch (e) {
@@ -1318,7 +1318,7 @@ const goToChallenge = () => {
       // 第一个箭头(右侧)
       &::after {
         position: absolute;
-        top: 35%;
+        top: 42%;
         right: -6px;
         z-index: 10;
         width: 8px;
@@ -1335,7 +1335,7 @@ const goToChallenge = () => {
       // 第二个箭头(右侧偏左)
       &::before {
         position: absolute;
-        top: 35%;
+        top: 42%;
         right: 0;
         z-index: 10;
         width: 8px;

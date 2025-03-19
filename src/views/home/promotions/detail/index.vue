@@ -63,6 +63,8 @@ import { _formatDateStr } from '@/utils'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { showToast, showLoadingToast, closeToast } from 'vant'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -101,6 +103,13 @@ const checkCanReceive = async () => {
 // 获取活动详情
 const getPromotionDetail = async () => {
   const id = route.params.id
+  // 记录埋点 - 活动详情页访问（非阻塞方式）
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.EVENT_DETAIL_SHOW,
+      remark: String(id || '')
+    })
+  )
   promotion.value = eventListStore.getEventDetail(id)
 
   // 如果数据不存在，重新获取列表数据
