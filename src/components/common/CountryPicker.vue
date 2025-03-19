@@ -30,7 +30,7 @@
               v-for="(item, index) in columns"
               :key="item.value"
               class="item"
-              :class="{ active: item.value === currentCountry.value }"
+              :class="{ active: currentCountry && item.value === currentCountry.value }"
               :data-id="item.text"
               @click="handleChoose(item, index)"
             >
@@ -131,8 +131,9 @@ watch([() => props.modelValue, () => props.columns], newVal => {
   if (newVal) {
     currentAz.value = null
     currentCountry.value = props.columns?.find(item => item.value == props.countryId) || null
-    currentCountryIndex.value =
-      props.columns?.findIndex(item => item.value == currentCountry.value) || null
+    currentCountryIndex.value = currentCountry.value
+      ? props.columns?.findIndex(item => item.value == currentCountry.value.value) || null
+      : null
   }
 })
 
@@ -196,70 +197,83 @@ const onCancel = () => {
     display: flex;
     flex-direction: column;
   }
+
   .country-picker-container {
-    color: $text-black-0;
-    flex: 1;
     display: flex;
     flex-direction: column;
+    flex: 1;
     height: 100%;
+    color: $text-black-0;
     overflow: hidden;
+
     .top-con {
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       padding: 18px;
       font-size: 18px;
       font-weight: 600;
+
       .btn {
-        font-size: 14px;
         color: $primary-color;
+        font-size: 14px;
       }
     }
+
     .container {
-      flex: 1;
+      position: relative;
       display: flex;
       flex-direction: column;
-      position: relative;
+      flex: 1;
       height: 100%;
       overflow: hidden;
+
       .index-bar {
         position: absolute;
         top: 0;
-        bottom: 0;
         right: 0;
-        height: 100%;
+        bottom: 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        height: 100%;
         overflow-y: auto;
+
         .index-item {
-          font-size: 12px;
           padding: 0 5px;
-          text-align: center;
           color: #0084ff;
+          font-size: 12px;
+          text-align: center;
+
           &.active {
             color: $primary-color;
           }
         }
       }
     }
+
     .content {
+      position: relative;
       flex: 1;
       overflow-y: auto;
-      position: relative;
+
       .item {
-        padding: 6px 23px;
         display: flex;
         align-items: center;
+        padding: 6px 23px;
         font-size: 15px;
+
         .text {
           margin-left: 12px;
         }
+
         .phone-code {
           color: $text-gray-5;
         }
+
         &.active {
           color: $primary-color;
+
           .phone-code {
             color: $primary-color;
           }

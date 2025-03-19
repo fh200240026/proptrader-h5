@@ -458,12 +458,13 @@ const onDateConfirm = value => {
 }
 
 const onNationalityConfirm = (value, index) => {
-  const selectedCountry = value?.selectedOptions[0]
+  // value是直接传递的国家对象
+  const selectedCountry = value
   if (selectedCountry) {
     formData.nationality = selectedCountry.text
     formData.nationalityCountryId = selectedCountry.value
+    console.log('formData: ', formData)
     nationalityError.value = ''
-    showNationalityPicker.value = false
   }
 }
 
