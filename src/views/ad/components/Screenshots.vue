@@ -85,8 +85,6 @@ import screenshot4 from '@/assets/images/ad/4@0.75x.jpg'
 import screenshot5 from '@/assets/images/ad/5@0.75x.jpg'
 import screenshot6 from '@/assets/images/ad/6@0.75x.jpg'
 import screenshot7 from '@/assets/images/ad/7@0.75x.jpg'
-import screenshot8 from '@/assets/images/ad/8@0.75x.jpg'
-import screenshot9 from '@/assets/images/ad/9@0.75x.jpg'
 
 const screenshots = ref([
   { title: '', image: screenshot1 },
@@ -95,9 +93,7 @@ const screenshots = ref([
   { title: '', image: screenshot4 },
   { title: '', image: screenshot5 },
   { title: '', image: screenshot6 },
-  { title: '', image: screenshot7 },
-  { title: '', image: screenshot8 },
-  { title: '', image: screenshot9 }
+  { title: '', image: screenshot7 }
 ])
 
 const previewImages = ref(screenshots.value.map(item => item.image))

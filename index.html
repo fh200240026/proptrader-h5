@@ -51,7 +51,6 @@
         padding-bottom: calc(env(safe-area-inset-bottom));
         padding-bottom: calc(constant(safe-area-inset-bottom));
         background-color: #214090;
-        display: none;
       "
     >
       <div
@@ -144,11 +143,11 @@
     <script>
       function initDom() {
         const welDom = document.getElementById('welcome')
-        if (!window.checkIsShowWelcome()) {
-          welDom.remove()
-          return
-        }
-        welDom.style.display = 'block'
+        // if (!window.checkIsShowWelcome()) {
+        //   welDom.remove()
+        //   return
+        // }
+        // welDom.style.display = 'block'
         var time = 2
         var t = setInterval(function () {
           var timeDom = document.getElementById('timer')
