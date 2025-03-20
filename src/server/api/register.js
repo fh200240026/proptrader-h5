@@ -15,8 +15,6 @@ import { getDeviceId } from '@/utils/device'
  * @returns {Promise<{token: string}>} 返回包含token的对象
  */
 export async function registerApi(params) {
-  const { isApp } = useAppsFlyerStore()
-
   // 添加通用参数
   const commonParams = {
     deviceId: await getDeviceId()
