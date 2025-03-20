@@ -23,7 +23,6 @@ export async function registerApi(params) {
     proDeviceId: await getDeviceId(),
     deviceType
   }
-  console.log('commonParams:##### ', commonParams)
 
   const response = await apiAdapter(
     '/user/registerV2',

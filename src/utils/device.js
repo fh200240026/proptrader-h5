@@ -1,4 +1,5 @@
 import FingerprintJS from '@fingerprintjs/fingerprintjs'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 const DEVICE_ID_KEY = 'vebson_device_id'
 
@@ -8,7 +9,9 @@ const DEVICE_ID_KEY = 'vebson_device_id'
  * @returns {Promise<string>} 设备ID
  */
 export async function getDeviceId() {
-  let deviceId = localStorage.getItem(DEVICE_ID_KEY)
+  const { deviceId: uniDeviceId } = useAppsFlyerStore()
+
+  let deviceId = uniDeviceId || localStorage.getItem(DEVICE_ID_KEY)
   if (!deviceId) {
     // 初始化 FingerprintJS
     const fp = await FingerprintJS.load()
