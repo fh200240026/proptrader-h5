@@ -1577,6 +1577,7 @@ const goToChallenge = () => {
       justify-content: center;
       align-items: center;
       height: 100%;
+      line-height: 1.2;
 
       .button-text-group {
         display: flex;

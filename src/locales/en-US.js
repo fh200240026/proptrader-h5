@@ -1678,6 +1678,22 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'We Trust Vebson'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'FREE ACCOUNT',
+    ACCOUNT: 'Account',
+    TWO_STEP: 'Two-Step',
+    VALID_DAYS: 'Valid for 30 days',
+    UP_TO: 'Up to 50',
+    ONE_WITHDRAWAL: 'One Withdrawal',
+    END_UP: 'End Up',
+    GET_NOW: 'Get Now',
+    REMAINING: 'Remaining',
+    RADEEM_NOW: 'Radeem Now',
+    ACCOUNT_LABEL: 'Account',
+    NO_WAIT_NOTE: "No need to wait for a friend's boost",
+    INVITE_FRIENDS: 'Invite Friends',
+    FRIENDS_SUPPORT_LIST: 'Friends Support List'
   }
 }
 

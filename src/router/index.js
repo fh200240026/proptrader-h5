@@ -17,6 +17,7 @@ import HomeStepPhaseOne from '@/views/home_old/step/PhaseOne.vue'
 import HomeStepPhaseTwo from '@/views/home_old/step/PhaseTwo.vue'
 import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/PhaseOne.vue'
 import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
+import FreeAccount from '@/views/free-account/index.vue'
 
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
@@ -67,11 +68,12 @@ export const nestedRoutes = [
     path: '/',
     name: ROUTES.ROOT,
     children: [
-      {
-        path: '/register',
-        name: ROUTES.REGISTER,
-        component: Register
-      },
+      // 注册页面合并到登录页面，屏蔽注册页面路由先
+      // {
+      //   path: '/register',
+      //   name: ROUTES.REGISTER,
+      //   component: Register
+      // },
       {
         path: '/login',
         name: ROUTES.LOGIN,
@@ -479,6 +481,14 @@ export const nestedRoutes = [
         component: TestPay,
         meta: {
           themeColor: '#03242b'
+        }
+      },
+      {
+        path: '/free-account',
+        name: ROUTES.FREE_ACCOUNT,
+        component: FreeAccount,
+        meta: {
+          themeColor: '#f1295e'
         }
       }
     ]
