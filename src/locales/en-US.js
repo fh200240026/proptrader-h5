@@ -1681,7 +1681,7 @@ export const TEXTS = {
   },
   FREE_ACCOUNT: {
     TITLE: 'FREE ACCOUNT',
-    ACCOUNT: 'Account',
+    ACCOUNT: 'ACCOUNT',
     TWO_STEP: 'Two-Step',
     VALID_DAYS: 'Valid for 30 days',
     UP_TO: 'Up to 50',
@@ -1691,6 +1691,7 @@ export const TEXTS = {
     REMAINING: 'Remaining',
     RADEEM_NOW: 'Radeem Now',
     ACCOUNT_LABEL: 'Account',
+    NO_NEED_WAIT: 'No need to wait',
     NO_WAIT_NOTE: "No need to wait for a friend's boost",
     INVITE_FRIENDS: 'Invite Friends',
     FRIENDS_SUPPORT_LIST: 'Friends Support List'

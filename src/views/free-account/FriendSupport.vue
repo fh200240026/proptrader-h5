@@ -1,0 +1,360 @@
+<template>
+  <div class="invite-section">
+    <!-- 顶部区域：No need to wait -->
+    <div class="tip-title">
+      {{ t('FREE_ACCOUNT.NO_NEED_WAIT') }}
+    </div>
+
+    <!-- 中间区域：账户信息与邀请按钮 -->
+    <div class="account-invite-container">
+      <div class="account-text">
+        <div class="label">
+          {{ t('FREE_ACCOUNT.ACCOUNT_LABEL') }}: <span class="value">500</span>
+        </div>
+        <div class="note">{{ t('FREE_ACCOUNT.NO_WAIT_NOTE') }}</div>
+      </div>
+
+      <div class="invite-button" @click="handleInvite">
+        {{ t('FREE_ACCOUNT.INVITE_FRIENDS') }}
+      </div>
+    </div>
+
+    <!-- 底部区域：好友支持列表 -->
+    <div class="friends-support">
+      <div class="support-title">{{ t('FREE_ACCOUNT.FRIENDS_SUPPORT_LIST') }}</div>
+
+      <div class="support-progress">
+        <div class="progress-bar" ref="progressBarRef">
+          <div class="progress" :style="{ width: `${progressPercentage}%` }"></div>
+          <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33}%` }"></span>
+          <!-- 进度指示器小圆点 -->
+          <div class="progress-indicator" ref="indicatorRef"></div>
+        </div>
+        <div class="progress-labels">
+          <span class="label" style="left: 0">0</span>
+          <span class="label" style="left: 33%">1</span>
+          <span class="label" style="left: 67%">2</span>
+          <span class="label" style="right: 0">3</span>
+        </div>
+        <div class="progress-value">500</div>
+      </div>
+
+      <!-- 好友列表 -->
+      <div class="friends-list">
+        <div class="friend-item" v-for="(friend, index) in friendsList" :key="index">
+          <div class="phone">{{ friend.phone }}</div>
+          <div class="status">{{ friend.status }}</div>
+          <div class="date">{{ friend.date }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { gsap } from 'gsap'
+
+const { t } = useI18n()
+
+// DOM引用
+const progressBarRef = ref(null)
+const indicatorRef = ref(null)
+
+// 好友邀请进度
+const invitedFriends = ref(2)
+// 用于动画的进度值
+const animatedProgress = ref(0)
+const progressPercentage = computed(() => (animatedProgress.value / 3) * 100)
+
+// 好友列表
+const friendsList = ref([
+  { phone: '782****8399', status: 'Enabling Success', date: '02/03/2025' },
+  { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' },
+  { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' }
+])
+
+// 邀请按钮点击事件
+const handleInvite = () => {
+  console.log('Invite Friends clicked')
+  // 实际逻辑需要调用API，如分享功能
+  emit('invite')
+}
+
+// 更新指示器位置
+const updateIndicatorPosition = progress => {
+  if (!progressBarRef.value || !indicatorRef.value) return
+
+  // 计算进度百分比
+  const percentage = (progress / 3) * 100
+  // 获取进度条宽度
+  const barWidth = progressBarRef.value.offsetWidth
+  // 计算指示器位置
+  const position = (percentage / 100) * barWidth
+
+  // 使用GSAP直接动画指示器位置
+  gsap.to(indicatorRef.value, {
+    left: `${percentage}%`,
+    duration: 0.3,
+    ease: 'power1.out'
+  })
+}
+
+// 执行进度条动画
+const animateProgress = targetValue => {
+  // 使用GSAP动画，从当前值增长到目标值
+  gsap.to(animatedProgress, {
+    value: targetValue,
+    duration: 1.5, // 动画持续时间
+    ease: 'power2.out', // 缓动函数，先快后慢
+    onUpdate: () => {
+      // 动画过程中持续更新指示器位置
+      updateIndicatorPosition(animatedProgress.value)
+    }
+  })
+}
+
+// 监听邀请好友数量变化，实时更新动画
+watch(invitedFriends, newValue => {
+  animateProgress(newValue)
+})
+
+// 定义事件
+const emit = defineEmits(['invite'])
+
+// 组件挂载后执行动画
+onMounted(() => {
+  // 重置动画起点
+  animatedProgress.value = 0
+  // 初始化指示器位置
+  updateIndicatorPosition(0)
+
+  // 延迟执行动画，给页面渲染留出时间
+  setTimeout(() => {
+    animateProgress(invitedFriends.value)
+  }, 300)
+})
+</script>
+
+<style lang="scss" scoped>
+// 邀请部分样式
+.invite-section {
+  position: absolute;
+  top: 455px;
+  left: 16px;
+  width: 345px;
+  height: 285px;
+  padding: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+
+  // 顶部区域：No need to wait
+  .tip-title {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 186px;
+    height: 45px;
+    padding: 10px 0;
+    background: linear-gradient(180deg, #fefefc 0%, #fff4eb 3%, #ffe2ca 100%);
+    color: #c52a00;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    border-radius: 0 0 24px 24px;
+  }
+
+  // 中间区域：账户信息与邀请按钮
+  .account-invite-container {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 330px;
+    height: 72px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #fff4ee;
+    background-color: #fff4ee;
+
+    .account-text {
+      .label {
+        color: #ff0c0c;
+        font-size: 15px;
+        font-weight: 500;
+
+        .value {
+          font-size: 15px;
+          font-weight: bold;
+          margin-left: 5px;
+        }
+      }
+
+      .note {
+        color: #666;
+        font-size: 11px;
+        margin-top: 4px;
+      }
+    }
+
+    .invite-button {
+      display: inline-block;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100px;
+      height: 33px;
+      background: linear-gradient(184deg, #ffb623 11%, #ff3d20 91%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 100px;
+      box-shadow: 0 5px 15px rgb(255 102 0 / 30%);
+      box-sizing: border-box;
+      border: 1px solid #fff;
+    }
+  }
+
+  // 底部区域：好友支持列表
+  .friends-support {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 160px;
+    padding: 15px 20px 5px;
+    background-color: #fff;
+    overflow: hidden;
+
+    .support-title {
+      color: #333;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .support-progress {
+      position: relative;
+      margin: -10px 0 16px;
+
+      .progress-bar {
+        position: relative;
+        height: 8px;
+        background: #fff4ee;
+        border-radius: 4px;
+        overflow: visible; /* 修改为visible，让指示器可以显示在进度条外 */
+
+        .progress {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          background: linear-gradient(90deg, #ffb623 1%, #ff3d20 100%);
+          border-radius: 4px;
+          transition: width 0.3s ease;
+        }
+
+        .mark {
+          position: absolute;
+          top: 0;
+          z-index: 1;
+          width: 2px;
+          height: 8px;
+          background-color: #fff;
+        }
+
+        // 进度指示器小圆点
+        .progress-indicator {
+          position: absolute;
+          top: 50%;
+          left: 0; /* 初始位置为0 */
+          z-index: 2;
+          width: 8px;
+          height: 8px;
+          background-color: #fff;
+          border: 2px solid #ff3d20;
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          box-shadow: 0 0 4px rgb(255 61 32 / 50%);
+          pointer-events: none; /* 防止指示器阻挡点击事件 */
+        }
+      }
+
+      .progress-labels {
+        position: relative;
+        height: 20px;
+
+        .label {
+          position: absolute;
+          top: 5px;
+          transform: translateX(-50%);
+          color: #666;
+          font-size: 11px;
+
+          &:first-child,
+          &:last-child {
+            transform: none;
+          }
+        }
+      }
+
+      .progress-value {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 16.5px;
+        padding: 2px 4px;
+        background: linear-gradient(182deg, #ffb623 6%, #ff3d20 97%);
+        color: #fff;
+        font-size: 9px;
+        font-weight: bold;
+        transform: translateY(-50%);
+        min-width: 24px;
+        margin-top: -10px;
+        border-radius: 2.5px;
+        box-sizing: border-box;
+        border: 0.5px solid #fff;
+      }
+    }
+
+    .friends-list {
+      height: 80px;
+      overflow: hidden auto;
+
+      .friend-item {
+        display: flex;
+        justify-content: space-between;
+        margin: 0 0 12px;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .phone,
+        .status,
+        .date {
+          color: #666;
+          font-size: 10px;
+        }
+
+        .status {
+          color: #f60;
+        }
+      }
+    }
+  }
+}
+</style>

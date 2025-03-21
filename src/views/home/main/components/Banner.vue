@@ -8,7 +8,7 @@
       @change="handleSwiperChange"
     >
       <!-- 第一个固定banner -->
-      <van-swipe-item>
+      <van-swipe-item @click="handleDefaultBannerClick()">
         <img
           class="banner-img"
           src="@/assets/images/home/home-banner@2x.png"
@@ -196,6 +196,13 @@ const handleBannerClick = banner => {
     // 外部跳转
     window.open(banner.url, '_blank')
   }
+}
+
+const handleDefaultBannerClick = () => {
+  router.push({
+    path: '/free-account',
+    query: { bannerId: 'default' }
+  })
 }
 
 // 在组件挂载时初始化第一张轮播图的主题色
