@@ -41,3 +41,9 @@ const packageName = _getUrlParamValue('packageName')
 if (packageName) {
   localStorage.setItem('uni-packageName', packageName)
 }
+
+// 设置appurl上的referrer
+const referrer = _getUrlParamValue('referrer')
+if (referrer) {
+  localStorage.setItem('uni-referrer', referrer)
+}

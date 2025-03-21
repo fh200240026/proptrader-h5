@@ -14,6 +14,7 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
   const channelCode = ref('')
   const packageName = ref('')
   const isApp = ref(false)
+  const referrer = ref('')
 
   // 获取设备信息
   const initApp = () => {
@@ -27,6 +28,7 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     const uniVersionId = localStorage.getItem('uni-versionId')
     const uniChannelCode = localStorage.getItem('uni-pro-channel-code')
     const uniPackageName = localStorage.getItem('uni-packageName')
+    const uniReferrer = localStorage.getItem('uni-referrer')
     const realUrl = _getUrlParamValue('realUrl')
 
     if (uniChannelCode) {
@@ -45,6 +47,10 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
       appsflyerid.value = uniAppsflyerid
     }
 
+    if (uniReferrer) {
+      referrer.value = uniReferrer
+    }
+
     // 如果是app里面，有realUrl参数，则跳转url
     if (realUrl) {
       router.replace(realUrl)
@@ -58,5 +64,5 @@ export const useAppsFlyerStore = defineStore('adjust', () => {
     }
   }
 
-  return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, initApp }
+  return { appsflyerid, deviceId, versionId, isApp, channelCode, packageName, referrer, initApp }
 })
