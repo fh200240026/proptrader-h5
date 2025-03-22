@@ -1565,11 +1565,13 @@ export const TEXTS = {
   AD_DIALOG: {
     FIRST1000: {
       TITLE: 'New users only!',
+      LUCKY_TITLE: 'Lucky You!',
       DESC: 'The $1,000 funded account is now available for just',
       CURRENT_PRICE: '$ 2.99',
       ORIGINAL_PRICE: '$28.00',
       BUTTON: 'Challenge now',
-      NOTE: 'Only limited to one-time use'
+      NOTE: 'Only limited to one-time use',
+      FREE: 'Free'
     },
     FIRST2000: {
       DESC: 'The $2,000 Challenge is now available for just $19.8',

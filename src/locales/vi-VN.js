@@ -1549,11 +1549,13 @@ export const TEXTS = {
   AD_DIALOG: {
     FIRST1000: {
       TITLE: 'Chỉ dành cho người dùng mới!',
+      LUCKY_TITLE: 'Chúc mừng!',
       DESC: 'Tài khoản được cấp vốn $1,000 hiện có sẵn chỉ với giá',
       CURRENT_PRICE: '$ 2.99',
       ORIGINAL_PRICE: '$28.00',
       BUTTON: 'Thử thách ngay',
-      NOTE: 'Chỉ giới hạn sử dụng một lần'
+      NOTE: 'Chỉ giới hạn sử dụng một lần',
+      FREE: 'Miễn phí'
     },
     FIRST2000: {
       DESC: 'Thử thách $2,000 hiện có sẵn chỉ với giá $19.8',

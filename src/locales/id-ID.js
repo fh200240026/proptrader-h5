@@ -1564,11 +1564,13 @@ export const TEXTS = {
   AD_DIALOG: {
     FIRST1000: {
       TITLE: 'Hanya untuk pengguna baru!',
+      LUCKY_TITLE: 'Beruntungnya Anda!',
       DESC: 'Akun terdanai $1.000 sekarang tersedia hanya dengan',
       CURRENT_PRICE: '$ 2,99',
       ORIGINAL_PRICE: '$28,00',
       BUTTON: 'Tantangan sekarang',
-      NOTE: 'Hanya terbatas untuk penggunaan satu kali'
+      NOTE: 'Hanya terbatas untuk penggunaan satu kali',
+      FREE: 'Gratis'
     },
     FIRST2000: {
       DESC: 'Tantangan $2.000 sekarang tersedia hanya dengan $19,8',

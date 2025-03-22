@@ -1523,11 +1523,13 @@ export const TEXTS = {
   AD_DIALOG: {
     FIRST1000: {
       TITLE: '仅限新用户！',
+      LUCKY_TITLE: '你真幸运！',
       DESC: '现在可用 $1,000 资金账户只需',
       CURRENT_PRICE: '$ 2.99',
       ORIGINAL_PRICE: '$28.00',
       BUTTON: '立即挑战',
-      NOTE: '仅限于一次性使用'
+      NOTE: '仅限于一次性使用',
+      FREE: '免费'
     },
     FIRST2000: {
       DESC: '现在可用 $19.8 的 $2,000 挑战',
