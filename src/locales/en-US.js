@@ -1696,7 +1696,13 @@ export const TEXTS = {
     NO_NEED_WAIT: 'No need to wait',
     NO_WAIT_NOTE: "No need to wait for a friend's boost",
     INVITE_FRIENDS: 'Invite Friends',
-    FRIENDS_SUPPORT_LIST: 'Friends Support List'
+    FRIENDS_SUPPORT_LIST: 'Friends Support List',
+    LOG_TEXT:
+      '<span class="user-name">{username}</span> Gets a <span class="account-balance">${balance}</span> Funded Account <span class="create-time">{date}</span>',
+    RECEIVED: 'Received',
+    NOT_STARTED: 'Not started',
+    CLOSED: 'Closed',
+    SOLD_OUT: 'Sold Out'
   }
 }
 

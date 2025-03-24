@@ -9,7 +9,8 @@
     <div class="account-invite-container">
       <div class="account-text">
         <div class="label">
-          {{ t('FREE_ACCOUNT.ACCOUNT_LABEL') }}: <span class="value">500</span>
+          {{ t('FREE_ACCOUNT.ACCOUNT_LABEL') }}:
+          <span class="value">{{ freeAccountStore.freeAccountData.accountBalance }}</span>
         </div>
         <div class="note">{{ t('FREE_ACCOUNT.NO_WAIT_NOTE') }}</div>
       </div>
@@ -25,10 +26,9 @@
 
       <div class="support-progress">
         <div class="progress-bar" ref="progressBarRef">
-          <div class="progress" :style="{ width: `${progressPercentage}%` }"></div>
+          <!-- 合并进度条和指示器 -->
+          <div class="progress-with-indicator" :style="{ width: `${progressPercentage}%` }"></div>
           <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33}%` }"></span>
-          <!-- 进度指示器小圆点 -->
-          <div class="progress-indicator" ref="indicatorRef"></div>
         </div>
         <div class="progress-labels">
           <span class="label" style="left: 0">0</span>
@@ -36,7 +36,7 @@
           <span class="label" style="left: 67%">2</span>
           <span class="label" style="right: 0">3</span>
         </div>
-        <div class="progress-value">500</div>
+        <div class="progress-value">{{ freeAccountStore.freeAccountData.accountBalance }}</div>
       </div>
 
       <!-- 好友列表 -->
@@ -55,12 +55,13 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
+import { useFreeAccountStore } from '@/stores/free-account'
 
 const { t } = useI18n()
+const freeAccountStore = useFreeAccountStore()
 
 // DOM引用
 const progressBarRef = ref(null)
-const indicatorRef = ref(null)
 
 // 好友邀请进度
 const invitedFriends = ref(2)
@@ -82,36 +83,13 @@ const handleInvite = () => {
   emit('invite')
 }
 
-// 更新指示器位置
-const updateIndicatorPosition = progress => {
-  if (!progressBarRef.value || !indicatorRef.value) return
-
-  // 计算进度百分比
-  const percentage = (progress / 3) * 100
-  // 获取进度条宽度
-  const barWidth = progressBarRef.value.offsetWidth
-  // 计算指示器位置
-  const position = (percentage / 100) * barWidth
-
-  // 使用GSAP直接动画指示器位置
-  gsap.to(indicatorRef.value, {
-    left: `${percentage}%`,
-    duration: 0.3,
-    ease: 'power1.out'
-  })
-}
-
 // 执行进度条动画
 const animateProgress = targetValue => {
   // 使用GSAP动画，从当前值增长到目标值
   gsap.to(animatedProgress, {
     value: targetValue,
     duration: 1.5, // 动画持续时间
-    ease: 'power2.out', // 缓动函数，先快后慢
-    onUpdate: () => {
-      // 动画过程中持续更新指示器位置
-      updateIndicatorPosition(animatedProgress.value)
-    }
+    ease: 'power2.out' // 缓动函数，先快后慢
   })
 }
 
@@ -124,11 +102,21 @@ watch(invitedFriends, newValue => {
 const emit = defineEmits(['invite'])
 
 // 组件挂载后执行动画
-onMounted(() => {
+onMounted(async () => {
+  // 确保免费账户数据已加载
+  if (
+    freeAccountStore.freeAccountData.accountBalance === 500 &&
+    freeAccountStore.freeAccountData.giveTimeList.length === 0
+  ) {
+    try {
+      await freeAccountStore.fetchFreeAccountGiveDetail()
+    } catch (error) {
+      console.error('Failed to fetch free account details:', error)
+    }
+  }
+
   // 重置动画起点
   animatedProgress.value = 0
-  // 初始化指示器位置
-  updateIndicatorPosition(0)
 
   // 延迟执行动画，给页面渲染留出时间
   setTimeout(() => {
@@ -253,14 +241,42 @@ onMounted(() => {
         border-radius: 4px;
         overflow: visible; /* 修改为visible，让指示器可以显示在进度条外 */
 
-        .progress {
+        // 整合后的进度条和指示器
+        .progress-with-indicator {
           position: absolute;
           top: 0;
           left: 0;
+          z-index: 2;
           height: 100%;
-          background: linear-gradient(90deg, #ffb623 1%, #ff3d20 100%);
-          border-radius: 4px;
           transition: width 0.3s ease;
+          border-radius: 4px;
+
+          // 进度条背景
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffb623 1%, #ff3d20 100%);
+            border-radius: 4px;
+          }
+
+          // 指示器小圆点
+          &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 4px;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border: 2px solid #ff3d20;
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+            box-shadow: 0 0 4px rgb(255 61 32 / 50%);
+          }
         }
 
         .mark {
@@ -270,22 +286,6 @@ onMounted(() => {
           width: 2px;
           height: 8px;
           background-color: #fff;
-        }
-
-        // 进度指示器小圆点
-        .progress-indicator {
-          position: absolute;
-          top: 50%;
-          left: 0; /* 初始位置为0 */
-          z-index: 2;
-          width: 8px;
-          height: 8px;
-          background-color: #fff;
-          border: 2px solid #ff3d20;
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
-          box-shadow: 0 0 4px rgb(255 61 32 / 50%);
-          pointer-events: none; /* 防止指示器阻挡点击事件 */
         }
       }
 

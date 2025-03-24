@@ -31,14 +31,17 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import ActivityCard from './ActivityCard.vue'
 import FriendSupport from './FriendSupport.vue'
+import { useFreeAccountStore } from '@/stores/free-account'
 
 const { t } = useI18n()
 const router = useRouter()
+const freeAccountStore = useFreeAccountStore()
+const loading = ref(false)
 
 // 返回按钮点击事件
 const handleBack = () => {
@@ -59,6 +62,26 @@ const handleCountdownEnd = () => {
 const handleInvite = () => {
   console.log('Parent: Invite Friends clicked')
 }
+
+// 获取所有必要数据的方法
+const fetchAllData = async () => {
+  if (loading.value) return
+
+  loading.value = true
+  try {
+    // 一次性获取所有需要的数据
+    await freeAccountStore.fetchFreeAccountGiveDetail()
+  } catch (error) {
+    console.error('Failed to fetch required data:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
+// 组件挂载时获取数据
+onMounted(() => {
+  fetchAllData()
+})
 </script>
 
 <style lang="scss" scoped>

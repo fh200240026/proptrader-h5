@@ -3,7 +3,7 @@
     <div class="account-value">
       <span class="label">{{ t('FREE_ACCOUNT.ACCOUNT') }}</span>
       <span class="unit">$</span>
-      <span class="value">500</span>
+      <span class="value">{{ freeAccountStore.freeAccountData.accountBalance }}</span>
     </div>
 
     <div class="account-features">
@@ -29,27 +29,24 @@
 
     <!-- 时间段区域 -->
     <div class="time-slots-container">
-      <div class="time-slots">
-        <div
-          class="time-slot"
-          :class="{ active: currentTimeSlot === 0, closed: timeSlotStatus[0] === 'Closed' }"
-        >
-          <div class="time">10:00-11:00</div>
-          <div class="status">{{ timeSlotStatus[0] }}</div>
-        </div>
-        <div
-          class="time-slot"
-          :class="{ active: currentTimeSlot === 1, closed: timeSlotStatus[1] === 'Closed' }"
-        >
-          <div class="time">14:00-15:00</div>
-          <div class="status">{{ timeSlotStatus[1] }}</div>
-        </div>
-        <div
-          class="time-slot"
-          :class="{ active: currentTimeSlot === 2, closed: timeSlotStatus[2] === 'Closed' }"
-        >
-          <div class="time">20:00-21:00</div>
-          <div class="status">{{ timeSlotStatus[2] }}</div>
+      <div class="time-slots-scroll">
+        <div class="time-slots">
+          <div
+            v-for="(timeSlot, index) in freeAccountStore.freeAccountData.giveTimeList"
+            :key="timeSlot.timeCode"
+            class="time-slot"
+            :class="{
+              active: freeAccountStore.isTimeSlotOngoing(timeSlot.giveState),
+              closed:
+                timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.CLOSED ||
+                timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+            }"
+          >
+            <div class="time">{{ timeSlot.timePoint }}</div>
+            <div class="status">
+              {{ freeAccountStore.getTimeSlotStatusText(timeSlot.giveState) }}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -61,46 +58,119 @@
     </div>
 
     <!-- 获取按钮 -->
-    <div class="get-now-button" @click="handleGetNow">
+    <div v-if="freeAccountStore.isButtonDisabled()" class="button-disabled">
+      <span class="button-text">{{ freeAccountStore.getButtonText() }}</span>
+    </div>
+    <div
+      v-else
+      class="get-now-button"
+      :class="{ disabled: freeAccountStore.isButtonDisabled() }"
+      @click="handleGetNow"
+    >
       <img
         class="button-bg"
         src="@/assets/images/free-account/free-account-btn-get-now@2x.png"
         alt=""
       />
       <div class="button-text-container">
-        <span class="button-text">{{ t('FREE_ACCOUNT.GET_NOW') }}</span>
-        <span class="remaining">{{ t('FREE_ACCOUNT.REMAINING') }}: {{ remainingAccounts }}</span>
+        <span class="button-text">{{ freeAccountStore.getButtonText() }}</span>
+        <span
+          class="remaining"
+          v-if="
+            !freeAccountStore.isButtonDisabled() &&
+            freeAccountStore.freeAccountData.userGiveState ===
+              freeAccountStore.USER_GIVE_STATE.UN_RECEIVED
+          "
+        >
+          {{ t('FREE_ACCOUNT.REMAINING') }}: {{ freeAccountStore.getRemainingAccounts() }}
+        </span>
       </div>
     </div>
 
     <!-- 获取成功信息 -->
-    <div class="success-info" v-if="lastSuccessInfo">
-      {{ lastSuccessInfo }}
+    <div
+      class="success-info"
+      v-if="
+        freeAccountStore.freeAccountData.userGiveState === freeAccountStore.USER_GIVE_STATE.RECEIVED
+      "
+    >
+      <div class="success-info-content">
+        <transition-group name="slide-fade" tag="div" class="messages-wrapper">
+          <div
+            v-for="(logItem, index) in displayLogList"
+            :key="index"
+            class="message-item"
+            v-show="currentLogIndex === index"
+            v-html="logItem.html"
+          ></div>
+        </transition-group>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Countdown from './Countdown.vue'
+import { useFreeAccountStore } from '@/stores/free-account'
 
 const { t } = useI18n()
+const freeAccountStore = useFreeAccountStore()
 
-// 时间段状态
-const timeSlotStatus = ref(['Closed', 'OnGoing', 'Not started'])
-const currentTimeSlot = ref(1) // 当前激活的时间段（14:00-15:00）
+// 获取领取记录状态
+const displayLogList = ref([])
+const currentLogIndex = ref(0)
+let logRotationTimer = null
 
-// 剩余账户数量
-const remainingAccounts = ref(200)
+// 初始化领取记录并开始轮播
+const initGiveLogList = async () => {
+  try {
+    await freeAccountStore.fetchFreeAccountGiveLogList()
 
-// 上一个成功获取账户的信息
-const lastSuccessInfo = ref('Clare lu Gets a $500 Funded Account 2025/2/25')
+    // 构建显示文本列表
+    if (freeAccountStore.giveLogList.length > 0) {
+      displayLogList.value = freeAccountStore.giveLogList.map(item =>
+        freeAccountStore.formatGiveLogText(item)
+      )
+    } else {
+      // 如果没有记录，使用store中的模拟数据
+      displayLogList.value = freeAccountStore.mockLogs.map(mockItem =>
+        freeAccountStore.formatMockLogText(mockItem)
+      )
+    }
+
+    // 开始轮播
+    startLogRotation()
+  } catch (error) {
+    console.error('Failed to fetch free account give log list:', error)
+    // 出错时使用store中的模拟数据
+    displayLogList.value = freeAccountStore.mockLogs.map(mockItem =>
+      freeAccountStore.formatMockLogText(mockItem)
+    )
+    startLogRotation()
+  }
+}
+
+// 开始轮播
+const startLogRotation = () => {
+  if (displayLogList.value.length <= 1) return
+
+  logRotationTimer = setInterval(() => {
+    currentLogIndex.value = (currentLogIndex.value + 1) % displayLogList.value.length
+  }, 3000)
+}
 
 // 获取按钮点击事件
 const handleGetNow = () => {
+  // 如果按钮已禁用，则不执行操作
+  if (freeAccountStore.isButtonDisabled()) {
+    return
+  }
+
   console.log('Get Now clicked')
   // 实际逻辑需要调用API
+  emit('getNow')
 }
 
 // 倒计时结束回调
@@ -112,6 +182,19 @@ const handleCountdownEnd = () => {
 
 // 定义事件
 const emit = defineEmits(['countdownEnd', 'getNow'])
+
+// 组件挂载时初始化领取记录
+onMounted(() => {
+  // 不再重复调用fetchFreeAccountGiveDetail，由父组件统一调用
+  initGiveLogList()
+})
+
+// 组件卸载前清除定时器
+onBeforeUnmount(() => {
+  if (logRotationTimer) {
+    clearInterval(logRotationTimer)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -219,17 +302,31 @@ const emit = defineEmits(['countdownEnd', 'getNow'])
     width: 100%;
     padding: 0 10px;
     border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .time-slots-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    &::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
   }
 
   .time-slots {
     display: flex;
-    justify-content: space-between;
+    width: max-content;
+    min-width: 100%;
 
     .time-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
-      flex: 1;
+      flex: 0 0 auto;
+      width: 110px; /* 固定宽度，保证最多显示3个 */
       padding: 8px 4px;
       text-align: center;
       border-radius: 8px;
@@ -307,8 +404,20 @@ const emit = defineEmits(['countdownEnd', 'getNow'])
     transform: translateX(-50%);
     margin-top: 20px;
     will-change: transform;
+    cursor: pointer;
 
-    &:active {
+    &.disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+
+      .button-text-container {
+        .button-text {
+          color: #999;
+        }
+      }
+    }
+
+    &:active:not(.disabled) {
       opacity: 0.9;
     }
 
@@ -320,7 +429,7 @@ const emit = defineEmits(['countdownEnd', 'getNow'])
       width: 280px;
       height: 82px;
 
-      &:active {
+      &:active:not(.disabled) {
         transform: scale(0.98);
         opacity: 0.9;
       }
@@ -355,6 +464,22 @@ const emit = defineEmits(['countdownEnd', 'getNow'])
     }
   }
 
+  .button-disabled {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 230px;
+    height: 50px;
+    background: #b5b5b5;
+    transform: translateX(-50%);
+    border-radius: 182px;
+    border: 2px solid #fff;
+    color: #fff;
+  }
+
   // 成功信息样式
   .success-info {
     position: absolute;
@@ -362,11 +487,135 @@ const emit = defineEmits(['countdownEnd', 'getNow'])
     left: 50%;
     z-index: 2;
     width: 100%;
+    height: 20px; // 固定高度以容纳轮播
     color: #333;
     font-size: 10px;
     text-align: center;
     transform: translateX(-50%);
     margin-top: 15px;
+    overflow: hidden;
+
+    .success-info-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+
+      .messages-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .message-item {
+        position: absolute;
+        width: 100%;
+        font-size: 10px;
+        line-height: 20px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        .user-name {
+          position: relative;
+          display: inline-block;
+          padding: 0 2px;
+          color: #d83122;
+          font-weight: 600;
+          margin-right: 3px;
+
+          &::before,
+          &::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #d83122;
+            box-sizing: border-box;
+          }
+
+          &::before {
+            top: -4px;
+            left: -4px;
+            border-right: none;
+            border-bottom: none;
+          }
+
+          &::after {
+            right: -4px;
+            bottom: -4px;
+            border-left: none;
+            border-top: none;
+          }
+        }
+
+        .user-info {
+          color: #333;
+        }
+      }
+    }
   }
+}
+
+// 添加动画
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all 0.5s ease;
+}
+
+.slide-fade-enter-from {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.slide-fade-leave-to {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+// 使用:deep()让样式穿透v-html插入的内容
+:deep(.user-name) {
+  position: relative;
+  display: inline-block;
+  padding: 0 2px;
+  color: #d83122;
+  font-weight: 600;
+  margin-right: 3px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border: 1px solid #d83122;
+    box-sizing: border-box;
+  }
+
+  &::before {
+    top: 3px;
+    left: -3px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  &::after {
+    right: -2px;
+    bottom: 4px;
+    border-left: none;
+    border-top: none;
+  }
+}
+
+:deep(.account-balance) {
+  color: #333;
+  font-family: $font-family-sf-ui;
+  font-weight: normal;
+}
+
+:deep(.create-time) {
+  color: #333;
+  font-family: $font-family-sf-ui;
+  font-weight: normal;
 }
 </style>
