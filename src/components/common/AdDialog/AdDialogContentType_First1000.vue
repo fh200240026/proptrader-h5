@@ -12,7 +12,7 @@
       <img class="lihua-img bg-element" src="@/assets/images/ad-dialog/popup-lihua@2x.png" />
       <!-- </teleport> -->
       <!-- <teleport to=".van-overlay"> -->
-      <div class="popup-title bg-element">{{ t('AD_DIALOG.FIRST1000.TITLE') }}</div>
+      <div class="popup-title bg-element">{{ titleDisplay }}</div>
       <!-- </teleport> -->
       <div class="dialog-content">
         <!-- <div class="income-box">
@@ -21,7 +21,7 @@
         </div> -->
         <div class="desc">{{ t('AD_DIALOG.FIRST1000.DESC') }}</div>
         <div class="price-box">
-          <span class="current-price">$ {{ currentPrice }}</span>
+          <span class="current-price">{{ priceDisplay }}</span>
           <span class="original-price">{{ t('AD_DIALOG.FIRST1000.ORIGINAL_PRICE') }}</span>
         </div>
         <div class="start-btn" @click="handleStart">{{ t('AD_DIALOG.FIRST1000.BUTTON') }}</div>
@@ -50,6 +50,16 @@ const { t } = useI18n()
 const homeStore = useHomeNewStore()
 
 const currentPrice = computed(() => homeStore?.homeData?.firstPrice || 0)
+
+const priceDisplay = computed(() => {
+  return currentPrice.value <= 0 ? t('AD_DIALOG.FIRST1000.FREE') : `$ ${currentPrice.value}`
+})
+
+const titleDisplay = computed(() => {
+  return currentPrice.value <= 0
+    ? t('AD_DIALOG.FIRST1000.LUCKY_TITLE')
+    : t('AD_DIALOG.FIRST1000.TITLE')
+})
 
 onMounted(() => {
   // 非阻塞埋点

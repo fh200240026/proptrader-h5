@@ -119,7 +119,12 @@
       </van-field>
     </div>
     <div class="input-wrapper password-input-wrapper">
-      <van-field v-model="formData.referrer" :placeholder="t('PLACEHOLDERS.REFERRER')" clearable />
+      <van-field
+        v-model="formData.referrer"
+        :placeholder="t('PLACEHOLDERS.REFERRER')"
+        clearable
+        :disabled="!!referrer"
+      />
     </div>
 
     <div class="consent-section">
@@ -160,6 +165,8 @@ import { REGEX, VALIDATION } from '@constants/validation'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import CountryPicker from '@/components/common/CountryPicker.vue'
+import { _getUrlParamValue } from '@/utils'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
 const { t } = useI18n()
 // 图标资源
@@ -184,13 +191,15 @@ const phoneNumberCode = ref('')
 const countryCode = ref('')
 const phoneNumberLength = ref(0)
 
+const { referrer } = useAppsFlyerStore()
+
 const formData = reactive({
   country: '',
   countryId: '',
   email: '',
   verificationCode: '',
   password: '',
-  referrer: '',
+  referrer: referrer || '',
   phone: '',
   consent: true
 })
