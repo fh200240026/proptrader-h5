@@ -48,6 +48,13 @@
         </div>
       </div>
     </div>
+
+    <!-- 邀请二维码对话框 -->
+    <InviteQRCodeDialog
+      :visible="showInviteDialog"
+      @update:visible="showInviteDialog = $event"
+      @close="onDialogClose"
+    />
   </div>
 </template>
 
@@ -56,6 +63,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
 import { useFreeAccountStore } from '@/stores/free-account'
+import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
 
 const { t } = useI18n()
 const freeAccountStore = useFreeAccountStore()
@@ -76,11 +84,21 @@ const friendsList = ref([
   { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' }
 ])
 
+// 邀请对话框显示状态
+const showInviteDialog = ref(false)
+
 // 邀请按钮点击事件
 const handleInvite = () => {
   console.log('Invite Friends clicked')
-  // 实际逻辑需要调用API，如分享功能
+  // 显示邀请二维码对话框
+  showInviteDialog.value = true
+  // 触发邀请事件
   emit('invite')
+}
+
+// 对话框关闭事件
+const onDialogClose = () => {
+  showInviteDialog.value = false
 }
 
 // 执行进度条动画

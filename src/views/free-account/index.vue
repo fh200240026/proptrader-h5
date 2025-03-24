@@ -92,7 +92,7 @@ onMounted(() => {
   font-family: $font-family-sf-ui;
   background-color: #fffdfd;
 
-  * {
+  *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-ui;
   }
 
