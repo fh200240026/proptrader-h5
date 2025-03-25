@@ -1637,6 +1637,26 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: '我们相信VEBSON'
+  },
+  FREE_ACCOUNT: {
+    RESULT_DIALOG: {
+      // 弹窗标题
+      CONGRATULATIONS: '恭喜',
+      PROMOTION: '提示',
+      SORRY: '抱歉',
+
+      // 弹窗描述文本
+      SUCCESS_DESCRIPTION: '您已成功领取免费账户！立即查看！',
+      ALREADY_EXIST_DESCRIPTION: '您已拥有一个免费账户，请先使用该账户，然后再获取新账户',
+      SOLD_OUT_DESCRIPTION: '免费账户已领完。您可以通过好友帮助立即获取账户！',
+      FAIL_DESCRIPTION: '领取免费账户失败。请稍后再试。',
+
+      // 按钮文本
+      CHECK_IT_NOW: '立即查看',
+      CHALLENGE_NOW: '立即挑战',
+      INVITE_FRIEND: '邀请好友',
+      LATER: '稍后'
+    }
   }
 }
 

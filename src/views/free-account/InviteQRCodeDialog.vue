@@ -20,13 +20,24 @@
           </div>
 
           <div class="invite-text">
-            I am geting a Free Funded Account now, come and get it together!
+            {{ t('FREE_ACCOUNT.INVITE_TEXT') }}
           </div>
 
-          <div class="qrcode-container">
+          <!-- image-settings设置logo图片在html2canvas截图保存中无法显示，暂时不使用该方式 -->
+          <!-- <div class="qrcode-container">
             <qrcode-vue
               :value="inviteUrl"
               :size="120"
+              level="H"
+              render-as="svg"
+              class="qrcode"
+              :image-settings="imgSettings"
+            ></qrcode-vue>
+          </div> -->
+          <div class="qrcode-container">
+            <qrcode-vue
+              :value="inviteUrl"
+              :size="114"
               level="H"
               render-as="svg"
               class="qrcode"
@@ -35,25 +46,31 @@
           </div>
 
           <div class="instructions">
-            <div class="step step-1">1. Scan the QR code</div>
-            <div class="step step-2">2. Download and get the Free Funded Account</div>
+            <div class="step step-1">{{ t('FREE_ACCOUNT.SCAN_QR_CODE') }}</div>
+            <div class="step step-2">{{ t('FREE_ACCOUNT.DOWNLOAD_AND_GET') }}</div>
           </div>
 
-          <div class="trustpilot">
-            <div class="trustpilot-container">
-              <!-- <img
-                class="trustpilot-logo"
-                src="@/assets/images/trustpilot-logo.png"
-                alt="Trustpilot"
-              /> -->
-              <div class="rating">★ Trustpilot</div>
+          <div class="trustpilot-container">
+            <img class="logo" src="@/assets/images/logo/logo_color.png" />
+            <div class="trustpilot-content">
+              <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
+              <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>
             </div>
-            <div class="rating-score">4.6/5 1,032 Reviews</div>
+            <div class="rating-score">
+              {{
+                t('HOME.COMMUNITY_REVIEWS.RATING_SCORE', {
+                  count: totalReviews,
+                  score: actualRating
+                })
+              }}
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="save-button" @click="saveImage">Save this Picture</div>
+      <van-button class="save-button" type="primary" :loading="saving" @click="saveImage">
+        {{ t('FREE_ACCOUNT.SAVE_THIS_PICTURE') }}
+      </van-button>
 
       <div class="close-btn" v-show="imageLoaded" @click.stop="handleCustomClose">
         <van-icon name="cross" size="16" />
@@ -63,10 +80,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import QrcodeVue from 'qrcode.vue'
 import html2canvas from 'html2canvas'
+import { useHomeDataStore } from '@/stores/home-data'
+import logoColor from '@/assets/images/logo/logo_color.png'
 
 // 对话框props
 const props = defineProps({
@@ -83,7 +102,14 @@ const props = defineProps({
 // 对话框事件
 const emit = defineEmits(['update:visible', 'close'])
 const show = ref(false)
-
+const homeDataStore = useHomeDataStore()
+const imgSettings = ref({
+  // src: new URL('@/assets/images/logo/logo_color.png', import.meta.url).href,
+  src: logoColor,
+  width: 30,
+  height: 30,
+  excavate: true
+})
 // 监听visible属性变化
 watch(
   () => props.visible,
@@ -102,7 +128,33 @@ watch(show, newVal => {
 const { t } = useI18n()
 const contentRef = ref(null)
 const imageLoaded = ref(false)
+const saving = ref(false)
 const inviteUrl = 'http://test.rosygray.com/login'
+
+// 从store中获取productData数据
+const productData = computed(() => {
+  return homeDataStore.homeData?.productData || []
+})
+
+// 获取实际的评分数值
+const actualRating = computed(() => {
+  if (!productData.value || productData.value.length === 0) {
+    return '4.8'
+  }
+
+  // 获取第一个元素作为评分数据，通常是Trustpilot评分
+  const ratingItem = productData.value[0]
+  if (ratingItem && ratingItem.dataContent) {
+    return ratingItem.dataContent
+  }
+
+  return '4.8'
+})
+
+// 总评论数
+const totalReviews = computed(() => {
+  return '4,032'
+})
 
 onMounted(() => {
   // 可以在这里添加埋点逻辑
@@ -125,7 +177,10 @@ const handleClose = () => {
 
 // 保存图片到相册
 const saveImage = async () => {
+  if (saving.value) return
+
   try {
+    saving.value = true
     if (!contentRef.value) return
 
     // 使用html2canvas将DOM元素转为canvas
@@ -159,6 +214,8 @@ const saveImage = async () => {
     console.log('Image saved successfully')
   } catch (error) {
     console.error('Failed to save image:', error)
+  } finally {
+    saving.value = false
   }
 }
 </script>
@@ -190,7 +247,7 @@ const saveImage = async () => {
 <style lang="scss" scoped>
 .invite-qrcode-dialog {
   position: relative;
-  width: 300px;
+  width: 290px;
   max-width: 90vw;
   margin: 0 auto;
   overflow: visible;
@@ -251,13 +308,9 @@ const saveImage = async () => {
       color: #333;
       font-size: 18px;
       margin-top: -20px;
-      line-height: 22px;
+      line-height: 20px;
       font-weight: bold;
       letter-spacing: 0;
-
-      strong {
-        color: #d83122;
-      }
     }
 
     .qrcode-container {
@@ -303,55 +356,86 @@ const saveImage = async () => {
 
       .step-2 {
         font-size: 12px;
-        font-weight: 300;
+        font-weight: normal;
       }
     }
 
-    .trustpilot {
-      margin-top: auto;
-      margin-bottom: 10px;
+    .trustpilot-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      margin-top: 20px;
 
-      .trustpilot-container {
+      .logo {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 80px;
+        height: 80px;
+        margin: 40px 130px;
+        transform: translate(-50%, -50%);
+      }
+
+      .trustpilot-content {
         display: flex;
         justify-content: center;
         align-items: center;
+        margin: 0 0 0 80px;
 
         .trustpilot-logo {
-          width: auto;
-          height: 20px;
-          margin-right: 5px;
+          width: 8px;
+          height: 8px;
+          margin-right: 2px;
         }
 
         .rating {
-          color: #00b67a;
-          font-size: 14px;
-          font-weight: bold;
+          color: #333;
+          font-size: 10px;
         }
       }
 
       .rating-score {
-        color: #666;
-        font-size: 12px;
-        margin-top: 3px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 108px;
+        height: 20px;
+        margin: 0 0 0 80px;
+        background-color: #ff9b71;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 500;
+        border-radius: 2px;
       }
     }
   }
 
   .save-button {
-    width: 80%;
-    margin: 15px auto 0;
-    padding: 12px 0;
-    background: #ff5e37;
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 8px rgb(255 94 55 / 30%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px !important;
+    height: 44px !important;
+    margin: 30px auto 0 !important;
+    padding: 12px 0 !important;
+    background: #ff5e37 !important;
+    border-color: #ff5e37 !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    border-radius: 22px !important;
+    box-shadow: 0 4px 8px rgb(255 94 55 / 30%) !important;
 
     &:active {
       opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.8;
+      background: #ff5e37 !important;
+      border-color: #ff5e37 !important;
     }
   }
 

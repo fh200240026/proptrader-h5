@@ -1,6 +1,16 @@
 <template>
   <div class="invite-section">
-    <!-- 顶部区域：No need to wait -->
+    <!-- 当用户已领取时显示的蒙版 -->
+    <div
+      class="invite-section-overlay"
+      v-if="
+        freeAccountStore.freeAccountData.userGiveState === freeAccountStore.USER_GIVE_STATE.RECEIVED
+      "
+    >
+      <div class="invite-section-overlay-text">{{ t('FREE_ACCOUNT.FREE_ACCOUNT_RECEIVED') }}</div>
+    </div>
+
+    <!-- 顶部区域：Radeem Now -->
     <div class="tip-title">
       {{ t('FREE_ACCOUNT.NO_NEED_WAIT') }}
     </div>
@@ -79,7 +89,7 @@ const progressPercentage = computed(() => (animatedProgress.value / 3) * 100)
 
 // 好友列表
 const friendsList = ref([
-  { phone: '782****8399', status: 'Enabling Success', date: '02/03/2025' },
+  { phone: '782****8399', status: 'Support Successfully', date: '02/03/2025' },
   { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' },
   { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' }
 ])
@@ -148,14 +158,38 @@ onMounted(async () => {
 .invite-section {
   position: absolute;
   top: 455px;
-  left: 16px;
-  width: 345px;
+  left: 15px;
+  width: 350px;
   height: 285px;
   padding: 0;
-  border-radius: 24px;
+  border-radius: 22px;
   overflow: hidden;
   background-color: #fff;
   box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+
+  // 蒙版样式
+  .invite-section-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 50%);
+
+    .invite-section-overlay-text {
+      width: 250px;
+      height: 80px;
+      color: #fff;
+      font-size: 30px;
+      font-weight: bold;
+      line-height: normal;
+      text-align: center;
+    }
+  }
 
   // 顶部区域：No need to wait
   .tip-title {
@@ -163,6 +197,9 @@ onMounted(async () => {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 186px;
     height: 45px;
     padding: 10px 0;
@@ -211,7 +248,6 @@ onMounted(async () => {
     }
 
     .invite-button {
-      display: inline-block;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -226,6 +262,11 @@ onMounted(async () => {
       box-shadow: 0 5px 15px rgb(255 102 0 / 30%);
       box-sizing: border-box;
       border: 1px solid #fff;
+
+      &:active {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
     }
   }
 

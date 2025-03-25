@@ -138,7 +138,7 @@ const productData = computed(() => {
 // 获取实际的评分数值
 const actualRating = computed(() => {
   if (!productData.value || productData.value.length === 0) {
-    return '4.6'
+    return '4.8'
   }
 
   // 获取第一个元素作为评分数据，通常是Trustpilot评分
@@ -147,7 +147,7 @@ const actualRating = computed(() => {
     return ratingItem.dataContent
   }
 
-  return '4.6'
+  return '4.8'
 })
 
 // 总评论数

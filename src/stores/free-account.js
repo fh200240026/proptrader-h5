@@ -2,9 +2,10 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import {
   getFreeAccountGiveDetailApi,
-  getFreeAccountGiveLogListApi
+  getFreeAccountGiveLogListApi,
+  giveFreeAccountApi
 } from '@/server/api/free-account'
-import { FREE_ACCOUNT_GIVE_STATE, USER_GIVE_STATE } from '@/constants/enums'
+import { FREE_ACCOUNT_GIVE_STATE, USER_GIVE_STATE, USER_GIVE_RESULT } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
 
 export const useFreeAccountStore = defineStore('free-account', () => {
@@ -16,7 +17,8 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     giveTimeList: [],
     remainingCount: 0,
     userGiveState: USER_GIVE_STATE.UN_RECEIVED,
-    giveState: FREE_ACCOUNT_GIVE_STATE.NOT_STARTED
+    giveState: FREE_ACCOUNT_GIVE_STATE.NOT_STARTED,
+    countDownSeconds: 0
   })
   const giveLogList = ref([])
   const loading = ref(false)
@@ -92,13 +94,14 @@ export const useFreeAccountStore = defineStore('free-account', () => {
   const getTimeSlotStatusText = giveState => {
     switch (giveState) {
       case FREE_ACCOUNT_GIVE_STATE.ON_GOING:
-        return 'OnGoing'
+        return t('FREE_ACCOUNT.ONGOING')
       case FREE_ACCOUNT_GIVE_STATE.NOT_STARTED:
-        return 'Not started'
+        return t('FREE_ACCOUNT.NOT_STARTED')
       case FREE_ACCOUNT_GIVE_STATE.CLOSED:
-        return 'Closed'
+        return t('FREE_ACCOUNT.CLOSED')
       case FREE_ACCOUNT_GIVE_STATE.SOLD_OUT:
-        return 'Sold Out'
+        // 在时间段区域，已领光状态也显示为进行中
+        return t('FREE_ACCOUNT.ONGOING')
       default:
         return ''
     }
@@ -106,42 +109,74 @@ export const useFreeAccountStore = defineStore('free-account', () => {
 
   // 获取按钮文本
   const getButtonText = () => {
+    // 1. 首先检查用户是否已领取
     if (freeAccountData.value.userGiveState === USER_GIVE_STATE.RECEIVED) {
       return t('FREE_ACCOUNT.RECEIVED')
     }
 
-    if (freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING) {
-      return t('FREE_ACCOUNT.GET_NOW')
+    // 2. 获取活动状态
+    const timeSlots = freeAccountData.value.giveTimeList || []
+    if (timeSlots.length === 0) {
+      return t('FREE_ACCOUNT.NOT_STARTED') // 默认为未开始
     }
 
-    if (freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.NOT_STARTED) {
-      return t('FREE_ACCOUNT.NOT_STARTED')
-    }
-
-    if (freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.CLOSED) {
-      return t('FREE_ACCOUNT.CLOSED')
-    }
-
-    if (freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.SOLD_OUT) {
+    // 检查是否有已领光的时间段
+    const hasSoldOut = timeSlots.some(
+      timeSlot => timeSlot.giveState === FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+    )
+    // 如果有已领光的时间段，显示"Already sold out"
+    if (hasSoldOut) {
       return t('FREE_ACCOUNT.SOLD_OUT')
     }
 
-    return t('FREE_ACCOUNT.GET_NOW')
+    // 检查是否有正在进行的时间段
+    const hasOngoing = timeSlots.some(
+      timeSlot => timeSlot.giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING
+    )
+    // 如果有正在进行的时间段，显示"Get Now"
+    if (hasOngoing) {
+      return t('FREE_ACCOUNT.GET_NOW')
+    }
+
+    // 检查是否有未开始的时间段
+    const hasNotStarted = timeSlots.some(
+      timeSlot => timeSlot.giveState === FREE_ACCOUNT_GIVE_STATE.NOT_STARTED
+    )
+
+    // 如果有未开始的时间段，显示"Not started"
+    if (hasNotStarted) {
+      return t('FREE_ACCOUNT.NOT_STARTED')
+    }
+
+    // 默认情况
+    return t('FREE_ACCOUNT.NOT_STARTED')
   }
 
   // 按钮是否禁用
   const isButtonDisabled = () => {
-    return (
-      freeAccountData.value.userGiveState === USER_GIVE_STATE.RECEIVED ||
-      freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.NOT_STARTED ||
-      freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.CLOSED ||
-      freeAccountData.value.giveState === FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+    // 1. 如果用户已领取，按钮禁用
+    if (freeAccountData.value.userGiveState === USER_GIVE_STATE.RECEIVED) {
+      return true
+    }
+
+    // 2. 检查是否有进行中的时间段，如果有则按钮启用
+    const hasOngoingTimeSlot = freeAccountData.value.giveTimeList.some(
+      timeSlot => timeSlot.giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING
     )
+    if (hasOngoingTimeSlot) {
+      return false
+    }
+
+    // 3. 如果没有进行中的时间段，按钮禁用
+    return true
   }
 
   // 判断时间段是否正在进行中
   const isTimeSlotOngoing = giveState => {
-    return giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING
+    return (
+      giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING ||
+      giveState === FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+    )
   }
 
   // 获取剩余账户数量
@@ -154,6 +189,29 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     return fetchFreeAccountGiveDetail()
   }
 
+  // 领取免费账户
+  const giveFreeAccount = async timeCode => {
+    loading.value = true
+    error.value = null
+
+    try {
+      const response = await giveFreeAccountApi(timeCode)
+
+      // 领取成功后刷新数据
+      if (response.data?.userGiveResult === USER_GIVE_RESULT.SUCCESS) {
+        await fetchFreeAccountGiveDetail()
+      }
+
+      return response
+    } catch (err) {
+      console.error('Failed to give free account:', err)
+      error.value = err.message || 'An error occurred'
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
   return {
     // 状态
     freeAccountData,
@@ -164,6 +222,7 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     // 枚举
     FREE_ACCOUNT_GIVE_STATE,
     USER_GIVE_STATE,
+    USER_GIVE_RESULT,
     // 方法
     fetchFreeAccountGiveDetail,
     fetchFreeAccountGiveLogList,
@@ -174,6 +233,7 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     getRemainingAccounts,
     refreshFreeAccountGiveDetail,
     formatGiveLogText,
-    formatMockLogText
+    formatMockLogText,
+    giveFreeAccount
   }
 })

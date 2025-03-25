@@ -13,11 +13,12 @@
       </div>
       <div class="feature-item">
         <span class="dot"></span>
-        <span class="text">{{ t('FREE_ACCOUNT.VALID_DAYS') }}</span>
+        <span class="text">{{ t('FREE_ACCOUNT.UP_TO') }}</span>
       </div>
+
       <div class="feature-item">
         <span class="dot"></span>
-        <span class="text">{{ t('FREE_ACCOUNT.UP_TO') }}</span>
+        <span class="text">{{ t('FREE_ACCOUNT.VALID_DAYS') }}</span>
       </div>
       <div class="feature-item">
         <span class="dot"></span>
@@ -54,19 +55,18 @@
     <!-- 倒计时部分 -->
     <div class="countdown">
       <span class="end-up">{{ t('FREE_ACCOUNT.END_UP') }}</span>
-      <Countdown :time="3615" :enable-flip="true" @end="handleCountdownEnd" />
+      <Countdown
+        :time="freeAccountStore.freeAccountData.countDownSeconds"
+        :enable-flip="true"
+        @end="handleCountdownEnd"
+      />
     </div>
 
     <!-- 获取按钮 -->
     <div v-if="freeAccountStore.isButtonDisabled()" class="button-disabled">
       <span class="button-text">{{ freeAccountStore.getButtonText() }}</span>
     </div>
-    <div
-      v-else
-      class="get-now-button"
-      :class="{ disabled: freeAccountStore.isButtonDisabled() }"
-      @click="handleGetNow"
-    >
+    <div v-else class="get-now-button" @click="handleGetNow">
       <img
         class="button-bg"
         src="@/assets/images/free-account/free-account-btn-get-now@2x.png"
@@ -88,12 +88,7 @@
     </div>
 
     <!-- 获取成功信息 -->
-    <div
-      class="success-info"
-      v-if="
-        freeAccountStore.freeAccountData.userGiveState === freeAccountStore.USER_GIVE_STATE.RECEIVED
-      "
-    >
+    <div class="success-info">
       <div class="success-info-content">
         <transition-group name="slide-fade" tag="div" class="messages-wrapper">
           <div
@@ -162,15 +157,56 @@ const startLogRotation = () => {
 }
 
 // 获取按钮点击事件
-const handleGetNow = () => {
+const handleGetNow = async () => {
   // 如果按钮已禁用，则不执行操作
   if (freeAccountStore.isButtonDisabled()) {
     return
   }
 
-  console.log('Get Now clicked')
-  // 实际逻辑需要调用API
-  emit('getNow')
+  // 找到正在进行中的时间段
+  const ongoingTimeSlot = freeAccountStore.freeAccountData.giveTimeList.find(
+    timeSlot => timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.ON_GOING
+  )
+
+  // 如果找不到进行中的时间段，则不执行操作
+  if (!ongoingTimeSlot) {
+    console.error('No ongoing time slot found')
+    return
+  }
+
+  try {
+    // 调用领取免费账户API
+    const response = await freeAccountStore.giveFreeAccount(ongoingTimeSlot.timeCode)
+
+    // 根据领取结果处理
+    const result = response.data?.userGiveResult
+
+    switch (result) {
+      case freeAccountStore.USER_GIVE_RESULT.SUCCESS:
+        console.log('Get Now success')
+        // 领取成功后刷新日志列表
+        await initGiveLogList()
+        break
+      case freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST:
+        console.log('User already has a free account')
+        break
+      case freeAccountStore.USER_GIVE_RESULT.SOLD_OUT:
+        console.log('Free accounts sold out')
+        break
+      case freeAccountStore.USER_GIVE_RESULT.FAIL:
+        console.log('Failed to get free account')
+        break
+      default:
+        console.log('Unknown result', result)
+    }
+
+    // 通知父组件显示对应弹窗
+    emit('getNow', result)
+  } catch (error) {
+    console.error('Failed to get free account:', error)
+    // 发生错误时，显示领取失败的弹窗
+    emit('getNow', freeAccountStore.USER_GIVE_RESULT.FAIL)
+  }
 }
 
 // 倒计时结束回调
@@ -220,7 +256,6 @@ onBeforeUnmount(() => {
     height: 90px;
 
     .label {
-      margin: 4px 5px 0;
       color: #fefee6;
       font-size: 14px;
       font-weight: 600;
@@ -255,15 +290,16 @@ onBeforeUnmount(() => {
     left: 16px;
     display: flex;
     flex-wrap: wrap;
-    width: 170px;
+    width: 220px;
     margin: 10px 0 0 20px;
 
     .feature-item {
       display: flex;
       align-items: center;
       height: 20px;
-      min-width: 60px;
-      max-width: 100px;
+      min-width: 70px;
+
+      // max-width: 110px;
       margin: 0 4px;
 
       .dot {
@@ -271,7 +307,7 @@ onBeforeUnmount(() => {
         height: 4px;
         background-color: #fff;
         border-radius: 50%;
-        margin-right: 4px;
+        margin: 1.5px 4px 0 0;
       }
 
       .text {
@@ -300,7 +336,7 @@ onBeforeUnmount(() => {
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: 12px;
     overflow: hidden;
   }
@@ -341,17 +377,21 @@ onBeforeUnmount(() => {
         display: flex;
         justify-content: center;
         align-items: center;
+        width: 82px;
+        height: 24px;
         color: #333;
+        font-family: $font-family-sf-ui;
         font-size: 13px;
         font-weight: normal;
         line-height: normal;
-        margin-top: 4px;
       }
 
       &.active {
+        .time {
+          color: #ff0c0c;
+        }
+
         .status {
-          width: 82px;
-          height: 24px;
           color: #fff;
           background-color: #ff0c0c;
           border-radius: 376px;
@@ -375,9 +415,8 @@ onBeforeUnmount(() => {
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin: 0 auto;
+    margin: -4px auto 0;
     padding: 8px 15px;
-    margin-top: 0;
     border-radius: 8px;
 
     .end-up {
@@ -406,21 +445,6 @@ onBeforeUnmount(() => {
     will-change: transform;
     cursor: pointer;
 
-    &.disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-
-      .button-text-container {
-        .button-text {
-          color: #999;
-        }
-      }
-    }
-
-    &:active:not(.disabled) {
-      opacity: 0.9;
-    }
-
     .button-bg {
       position: absolute;
       top: 2px;
@@ -428,11 +452,6 @@ onBeforeUnmount(() => {
       z-index: -1;
       width: 280px;
       height: 82px;
-
-      &:active:not(.disabled) {
-        transform: scale(0.98);
-        opacity: 0.9;
-      }
     }
 
     .button-text-container {
@@ -492,7 +511,6 @@ onBeforeUnmount(() => {
     font-size: 10px;
     text-align: center;
     transform: translateX(-50%);
-    margin-top: 15px;
     overflow: hidden;
 
     .success-info-content {
@@ -515,39 +533,6 @@ onBeforeUnmount(() => {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-
-        .user-name {
-          position: relative;
-          display: inline-block;
-          padding: 0 2px;
-          color: #d83122;
-          font-weight: 600;
-          margin-right: 3px;
-
-          &::before,
-          &::after {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border: 2px solid #d83122;
-            box-sizing: border-box;
-          }
-
-          &::before {
-            top: -4px;
-            left: -4px;
-            border-right: none;
-            border-bottom: none;
-          }
-
-          &::after {
-            right: -4px;
-            bottom: -4px;
-            border-left: none;
-            border-top: none;
-          }
-        }
 
         .user-info {
           color: #333;
@@ -593,8 +578,8 @@ onBeforeUnmount(() => {
   }
 
   &::before {
-    top: 3px;
-    left: -3px;
+    top: 4px;
+    left: -1px;
     border-right: none;
     border-bottom: none;
   }

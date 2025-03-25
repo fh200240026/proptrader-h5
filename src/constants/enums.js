@@ -707,14 +707,10 @@ export const IFRAME_ACTION_TYPE = {
  * @enum {number}
  */
 export const FREE_ACCOUNT_GIVE_STATE = {
-  /** 进行中 */
-  ON_GOING: 0,
-  /** 未开始 */
-  NOT_STARTED: 1,
-  /** 已关闭 */
-  CLOSED: 2,
-  /** 已领光 */
-  SOLD_OUT: 3
+  ON_GOING: 0, // 进行中
+  NOT_STARTED: 1, // 未开始
+  CLOSED: 2, // 已关闭
+  SOLD_OUT: 3 // 已领光
 }
 
 /**
@@ -726,4 +722,12 @@ export const USER_GIVE_STATE = {
   UN_RECEIVED: 0,
   /** 已领取 */
   RECEIVED: 1
+}
+
+// 用户免费账户领取结果
+export const USER_GIVE_RESULT = {
+  SUCCESS: 0, // 领取成功
+  ALREADY_EXIST: 1, // 已存在
+  SOLD_OUT: 2, // 已领光
+  FAIL: 3 // 领取失败
 }

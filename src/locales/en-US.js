@@ -1684,10 +1684,10 @@ export const TEXTS = {
   FREE_ACCOUNT: {
     TITLE: 'FREE ACCOUNT',
     ACCOUNT: 'ACCOUNT',
-    TWO_STEP: 'Two-Step',
-    VALID_DAYS: 'Valid for 30 days',
-    UP_TO: 'Up to 50',
-    ONE_WITHDRAWAL: 'One Withdrawal',
+    TWO_STEP: '2-Step',
+    VALID_DAYS: '30 Valid days',
+    UP_TO: 'Max $50 Withdawable',
+    ONE_WITHDRAWAL: 'One time withdraw',
     END_UP: 'End Up',
     GET_NOW: 'Get Now',
     REMAINING: 'Remaining',
@@ -1699,10 +1699,37 @@ export const TEXTS = {
     FRIENDS_SUPPORT_LIST: 'Friends Support List',
     LOG_TEXT:
       '<span class="user-name">{username}</span> Gets a <span class="account-balance">${balance}</span> Funded Account <span class="create-time">{date}</span>',
-    RECEIVED: 'Received',
+    RECEIVED: 'Done',
     NOT_STARTED: 'Not started',
     CLOSED: 'Closed',
-    SOLD_OUT: 'Sold Out'
+    SOLD_OUT: 'Out of Stock',
+    ONGOING: 'OnGoing',
+    INVITE_TEXT: 'I am getting a Free Funded Account now, come and get it together!',
+    SCAN_QR_CODE: '1. Scan the QR code',
+    DOWNLOAD_AND_GET: '2. Download and get the Free Funded Account',
+    SAVE_THIS_PICTURE: 'Save this Picture',
+    FREE_ACCOUNT_RECEIVED: 'Free account received',
+    RESULT_DIALOG: {
+      // 弹窗标题
+      CONGRATULATIONS: 'Congratulations',
+      PROMOTION: 'Promot',
+      SORRY: 'Sorry',
+
+      // 弹窗描述文本
+      SUCCESS_DESCRIPTION: 'You Received Free Account! Check now!',
+      ALREADY_EXIST_DESCRIPTION:
+        'You have one Free Account now, Use that first then get another new one',
+      SOLD_OUT_DESCRIPTION:
+        "Free Account is out of stock now. You can get account instantly by friends' help!",
+      FAIL_DESCRIPTION:
+        'Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.',
+
+      // 按钮文本
+      CHECK_IT_NOW: 'Check it now',
+      CHALLENGE_NOW: 'Challenge now',
+      INVITE_FRIEND: 'Invite Friend',
+      LATER: 'Later'
+    }
   }
 }
 

@@ -5,10 +5,7 @@ export const getFreeAccountGiveDetailApi = () => {
   return apiAdapter(
     `/ftmo/getFreeAccountGiveDetail`,
     {
-      method: 'GET',
-      headers: {
-        'Accept-Language': 'zh-CN' // 可以根据实际需求动态设置
-      }
+      method: 'GET'
     },
     {
       path: 'free-account.js',
@@ -24,10 +21,7 @@ export const getFreeAccountGiveLogListApi = () => {
   return apiAdapter(
     `/ftmo/getFreeAccountGiveLogList`,
     {
-      method: 'GET',
-      headers: {
-        'Accept-Language': 'zh-CN' // 可以根据实际需求动态设置
-      }
+      method: 'GET'
     },
     {
       path: 'free-account-give-log.js',
@@ -38,10 +32,32 @@ export const getFreeAccountGiveLogListApi = () => {
   }))
 }
 
+// 领取免费账户
+export const giveFreeAccountApi = timeCode => {
+  return apiAdapter(
+    `/ftmo/giveFreeAccount`,
+    {
+      method: 'POST',
+      data: { timeCode }
+    },
+    {
+      path: 'free-account-give.js',
+      delay: 300
+    }
+  ).then(response => ({
+    data: response.data
+  }))
+}
+
 // 数据转换方法
 const transformApiData = (data = {}) => {
   try {
-    const { giveTimeList = [], userGiveState = 0, accountBalance = 500 } = data
+    const {
+      giveTimeList = [],
+      userGiveState = 0,
+      accountBalance = 500,
+      countDownSeconds = 0
+    } = data
 
     return {
       giveTimeList: giveTimeList.map(item => ({
@@ -52,14 +68,16 @@ const transformApiData = (data = {}) => {
         giveState: item.giveState || 0
       })),
       userGiveState,
-      accountBalance
+      accountBalance,
+      countDownSeconds
     }
   } catch (error) {
     console.error('Error transforming free account give detail data:', error)
     return {
       giveTimeList: [],
       userGiveState: 0,
-      accountBalance: 500
+      accountBalance: 500,
+      countDownSeconds: 0
     }
   }
 }

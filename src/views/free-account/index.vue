@@ -19,13 +19,16 @@
       <!-- 上半部分：活动卡片 -->
       <ActivityCard @countdown-end="handleCountdownEnd" @get-now="handleGetNow" />
 
-      <!-- 中间按钮 -->
-      <!-- <div class="radeem-button" @click="handleRadeem">
-        {{ t('FREE_ACCOUNT.RADEEM_NOW') }}
-      </div> -->
-
       <!-- 下半部分：好友助力区域 -->
       <FriendSupport @invite="handleInvite" />
+
+      <!-- 结果弹窗 -->
+      <ReceiveResultDialog
+        v-model="showResultDialog"
+        :result-type="resultType"
+        @primary-action="handleResultPrimaryAction"
+        @secondary-action="handleResultSecondaryAction"
+      />
     </div>
   </div>
 </template>
@@ -36,6 +39,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import ActivityCard from './ActivityCard.vue'
 import FriendSupport from './FriendSupport.vue'
+import ReceiveResultDialog from './ReceiveResultDialog.vue'
 import { useFreeAccountStore } from '@/stores/free-account'
 
 const { t } = useI18n()
@@ -43,24 +47,50 @@ const router = useRouter()
 const freeAccountStore = useFreeAccountStore()
 const loading = ref(false)
 
+// 添加结果弹窗状态
+const showResultDialog = ref(false)
+const resultType = ref(0)
+
 // 返回按钮点击事件
 const handleBack = () => {
   router.push('/')
 }
 
 // 获取按钮点击事件
-const handleGetNow = () => {
-  console.log('Parent: Get Now clicked')
+const handleGetNow = result => {
+  resultType.value = result
+  showResultDialog.value = true
 }
 
 // 倒计时结束回调
 const handleCountdownEnd = () => {
   console.log('Parent: 倒计时结束')
+  // 倒计时结束后刷新页面数据
+  fetchAllData()
 }
 
 // 邀请按钮点击事件
 const handleInvite = () => {
   console.log('Parent: Invite Friends clicked')
+}
+
+// 主按钮点击事件
+const handleResultPrimaryAction = type => {
+  if (type === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
+    // 成功领取，跳转到我的账户页面
+    router.push('/me/myaccount')
+  } else if (type === freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST) {
+    // 已有账户，跳转到MT4/MT5下载页面
+    router.push('/download')
+  } else {
+    // 已领完或失败，打开邀请弹窗
+    console.log('打开邀请弹窗')
+  }
+}
+
+// 次要按钮点击事件
+const handleResultSecondaryAction = () => {
+  // 关闭弹窗即可，不做其他处理
 }
 
 // 获取所有必要数据的方法
@@ -184,19 +214,6 @@ onMounted(() => {
     text-align: center;
     text-shadow: 2px 2px 4px rgb(0 0 0 / 30%);
     -webkit-text-stroke: 2px #fff;
-  }
-
-  // 兑换按钮样式
-  .radeem-button {
-    margin: 15px 0;
-    padding: 15px;
-    color: #f60;
-    font-size: 18px;
-    font-weight: 600;
-    text-align: center;
-    background-color: rgb(255 255 255 / 90%);
-    border-radius: 30px;
-    box-shadow: 0 5px 15px rgb(0 0 0 / 10%);
   }
 }
 </style>
