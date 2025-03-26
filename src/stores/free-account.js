@@ -3,7 +3,9 @@ import { ref, computed } from 'vue'
 import {
   getFreeAccountGiveDetailApi,
   getFreeAccountGiveLogListApi,
-  giveFreeAccountApi
+  giveFreeAccountApi,
+  getPropInviteLinkApi,
+  getPropInviteUserListApi
 } from '@/server/api/free-account'
 import { FREE_ACCOUNT_GIVE_STATE, USER_GIVE_STATE, USER_GIVE_RESULT } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
@@ -13,16 +15,27 @@ export const useFreeAccountStore = defineStore('free-account', () => {
 
   // 状态
   const freeAccountData = ref({
-    accountBalance: 0,
     giveTimeList: [],
-    remainingCount: 0,
     userGiveState: USER_GIVE_STATE.UN_RECEIVED,
     giveState: FREE_ACCOUNT_GIVE_STATE.NOT_STARTED,
-    countDownSeconds: 0
+    countDownSeconds: 0,
+    accountBalance: 0,
+    remainNum: 0
   })
   const giveLogList = ref([])
   const loading = ref(false)
   const error = ref(null)
+  const inviteLink = ref('')
+  const inviteUserList = ref([])
+
+  // 状态计算属性
+  const successInviteCount = computed(() => {
+    return inviteUserList.value.filter(user => user.userInviteState === 1).length
+  })
+
+  const canGetFreeAccountByInvites = computed(() => {
+    return successInviteCount.value >= 3
+  })
 
   // 模拟日志数据
   const mockLogs = [
@@ -61,6 +74,42 @@ export const useFreeAccountStore = defineStore('free-account', () => {
       return response
     } catch (err) {
       console.error('Failed to fetch free account give log list:', err)
+      error.value = err.message || 'An error occurred'
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  // 获取Prop邀请链接
+  const fetchPropInviteLink = async () => {
+    loading.value = true
+    error.value = null
+
+    try {
+      const response = await getPropInviteLinkApi()
+      inviteLink.value = response.data || ''
+      return response
+    } catch (err) {
+      console.error('Failed to fetch prop invite link:', err)
+      error.value = err.message || 'An error occurred'
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  // 获取Prop邀请用户列表
+  const fetchPropInviteUserList = async () => {
+    loading.value = true
+    error.value = null
+
+    try {
+      const response = await getPropInviteUserListApi()
+      inviteUserList.value = response.data || []
+      return response
+    } catch (err) {
+      console.error('Failed to fetch prop invite user list:', err)
       error.value = err.message || 'An error occurred'
       throw err
     } finally {
@@ -179,29 +228,18 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     )
   }
 
-  // 获取剩余账户数量
-  const getRemainingAccounts = () => {
-    return freeAccountData.value.remainingCount || 0
-  }
-
   // 刷新免费账户领取详情
   const refreshFreeAccountGiveDetail = () => {
     return fetchFreeAccountGiveDetail()
   }
 
   // 领取免费账户
-  const giveFreeAccount = async timeCode => {
+  const giveFreeAccount = async () => {
     loading.value = true
     error.value = null
 
     try {
-      const response = await giveFreeAccountApi(timeCode)
-
-      // 领取成功后刷新数据
-      if (response.data?.userGiveResult === USER_GIVE_RESULT.SUCCESS) {
-        await fetchFreeAccountGiveDetail()
-      }
-
+      const response = await giveFreeAccountApi()
       return response
     } catch (err) {
       console.error('Failed to give free account:', err)
@@ -209,6 +247,13 @@ export const useFreeAccountStore = defineStore('free-account', () => {
       throw err
     } finally {
       loading.value = false
+      // 无论成功失败，都刷新数据
+      try {
+        await fetchFreeAccountGiveDetail()
+        await fetchFreeAccountGiveLogList()
+      } catch (refreshError) {
+        console.error('Failed to refresh data after give free account:', refreshError)
+      }
     }
   }
 
@@ -219,6 +264,11 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     loading,
     error,
     mockLogs,
+    inviteLink,
+    inviteUserList,
+    // 计算属性
+    successInviteCount,
+    canGetFreeAccountByInvites,
     // 枚举
     FREE_ACCOUNT_GIVE_STATE,
     USER_GIVE_STATE,
@@ -226,11 +276,12 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     // 方法
     fetchFreeAccountGiveDetail,
     fetchFreeAccountGiveLogList,
+    fetchPropInviteLink,
+    fetchPropInviteUserList,
     getTimeSlotStatusText,
     getButtonText,
     isButtonDisabled,
     isTimeSlotOngoing,
-    getRemainingAccounts,
     refreshFreeAccountGiveDetail,
     formatGiveLogText,
     formatMockLogText,

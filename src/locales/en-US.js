@@ -1721,14 +1721,33 @@ export const TEXTS = {
         'You have one Free Account now, Use that first then get another new one',
       SOLD_OUT_DESCRIPTION:
         "Free Account is out of stock now. You can get account instantly by friends' help!",
-      FAIL_DESCRIPTION:
-        'Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.Failed to get Free Account. Please try again later.',
+      FAIL_DESCRIPTION: 'Failed to get Free Account. Please try again later.',
 
       // 按钮文本
       CHECK_IT_NOW: 'Check it now',
       CHALLENGE_NOW: 'Challenge now',
       INVITE_FRIEND: 'Invite Friend',
       LATER: 'Later'
+    },
+    // 邀请用户状态枚举
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'Waiting for KYC',
+      SUPPORT_SUCCESSFULLY: 'Support Successfully'
+    },
+    // Add quiz translations
+    FREE_ACCOUNT_QUIZ: {
+      QUESTIONS: {
+        VALID_DURATION: 'Account Valid Period',
+        MAX_WITHDRAWALS: 'Maximum Withdrawals',
+        MAX_PAYOUT: 'Maximum Payout Amount'
+      },
+      TITLE: 'Account Verification',
+      DAYS: 'days',
+      TIMES: 'time(s)',
+      ERROR_MESSAGE: 'Incorrect answer',
+      VIEW_MT5_INFO: 'View MT5 Information',
+      TRY_AGAIN: 'Try Again',
+      CANCEL: 'Cancel'
     }
   }
 }

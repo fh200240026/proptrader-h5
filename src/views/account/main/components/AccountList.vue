@@ -17,7 +17,8 @@
         class="account-card"
         :class="{
           failed: account.taskState === ACCOUNT_TASK_STATE.FAILED,
-          ongoing: account.taskState === ACCOUNT_TASK_STATE.ONGOING
+          ongoing: account.taskState === ACCOUNT_TASK_STATE.ONGOING,
+          free: account.type === 2
         }"
       >
         <!-- 账户信息 -->
@@ -25,6 +26,7 @@
           <div class="info-item">
             <span class="label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
             <span class="value">{{ account.login }}</span>
+            <span v-if="account.type === 2" class="free-tag">Free</span>
           </div>
           <div class="info-item">
             <span class="label account-type">{{
@@ -49,7 +51,6 @@
         <!-- 操作按钮 -->
         <div class="button-group">
           <van-button
-            type="primary"
             class="action-btn"
             :class="{ disabled: actionLoading }"
             @click="handleAction('credentials', account)"
@@ -77,6 +78,13 @@
     <!-- 登录凭证弹窗 -->
     <login-credentials-dialog v-model="showCredentialsDialog" :login="currentAccount?.login" />
 
+    <!-- 免费账户问答弹窗 -->
+    <free-account-quiz-dialog
+      v-model="showFreeAccountQuizDialog"
+      :login="currentAccount?.login"
+      @quiz-passed="handleQuizPassed"
+    />
+
     <!-- 底部操作表 -->
     <bottom-action-sheet v-model="showActionSheet" :actions="actionList" @select="handleAction" />
   </div>
@@ -90,6 +98,7 @@ import { useAccountListStore } from '@/stores/account-list'
 import { storeToRefs } from 'pinia'
 import { ACCOUNT_TASK_STATE, POPUP_EVENTS } from '@/constants/enums'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
+import FreeAccountQuizDialog from '@/components/common/FreeAccountQuizDialog.vue'
 import { ROUTES } from '@/constants/routes'
 import { triggerPopup } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
@@ -137,6 +146,7 @@ const actionLoading = ref(false)
 
 // 凭证弹窗相关
 const showCredentialsDialog = ref(false)
+const showFreeAccountQuizDialog = ref(false)
 const currentAccount = ref(null)
 const showActionSheet = ref(false)
 
@@ -145,10 +155,17 @@ const handleAction = async (type, account) => {
   if (actionLoading.value || !account) return
   try {
     actionLoading.value = true
+    currentAccount.value = account
+
     switch (type) {
       case 'credentials':
-        currentAccount.value = account
-        showCredentialsDialog.value = true
+        // 如果是免费账户类型，先显示问答弹窗
+        if (account.type === 2) {
+          showFreeAccountQuizDialog.value = true
+        } else {
+          // 其他账户类型直接显示凭证弹窗
+          showCredentialsDialog.value = true
+        }
         break
       case 'detail':
         try {
@@ -165,6 +182,14 @@ const handleAction = async (type, account) => {
   } finally {
     actionLoading.value = false
   }
+}
+
+// 问答通过后的处理
+const handleQuizPassed = () => {
+  // 关闭问答弹窗
+  showFreeAccountQuizDialog.value = false
+  // 显示凭证弹窗
+  showCredentialsDialog.value = true
 }
 
 const actionList = computed(() => [
@@ -217,6 +242,11 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .account-list {
   padding: 25px 20px;
+  font-family: $font-family-sf-ui;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui;
+  }
 
   .header {
     display: flex;
@@ -272,7 +302,7 @@ onMounted(async () => {
     margin: 0 auto;
     padding: 15px 20px;
     background: rgb(255 252 252 / 8%);
-    border-radius: 24px;
+    border-radius: 16px;
 
     &::before {
       position: absolute;
@@ -280,7 +310,7 @@ onMounted(async () => {
       padding: 1px;
       content: '';
       mask-composite: xor;
-      border-radius: 24px;
+      border-radius: 16px;
     }
 
     &.failed {
@@ -295,8 +325,9 @@ onMounted(async () => {
 
     &.ongoing {
       &::before {
-        background: url('@/assets/images/bg@2x(1).png') 100% no-repeat;
-        background-size: 100% 100%;
+        // background: url('@/assets/images/bg@2x(1).png') 100% no-repeat;
+        // background-size: 100% 100%;
+        background: linear-gradient(122deg, #fdb839 6%, #f26643 81%);
       }
 
       .account-type {
@@ -305,7 +336,24 @@ onMounted(async () => {
 
       .action-btn {
         background: $bg-white-0;
-        color: $primary-color !important;
+
+        // color: $primary-color !important;
+      }
+    }
+
+    &.free {
+      &::before {
+        background: linear-gradient(122deg, #0ff0b3 6%, #036ed9 79%);
+      }
+
+      .account-type {
+        background: rgb($text-white-0, 50%) !important;
+      }
+
+      .action-btn {
+        background: $bg-white-0;
+
+        // color: $primary-color !important;
       }
     }
 
@@ -320,24 +368,25 @@ onMounted(async () => {
         .label {
           color: #fff;
           font-size: 13px;
-          line-height: 15px;
+          font-weight: 800;
+          line-height: normal;
         }
 
         .account-type {
           padding: 6px;
           border-radius: 10px;
           background: rgb($text-white-0, 10%);
-          font-family: $font-family-bold;
           font-size: 12px;
-          line-height: 14px;
+          font-weight: bold;
+          line-height: normal;
         }
 
         .value {
           margin-left: 8px;
           color: #fff;
-          font-family: $font-family-bold;
           font-size: 13px;
-          line-height: 15px;
+          font-weight: bold;
+          line-height: normal;
 
           &.failed {
             color: $error-color;
@@ -346,6 +395,24 @@ onMounted(async () => {
           &.ongoing {
             color: #ffe600;
           }
+        }
+
+        .free-tag {
+          display: inline-block;
+          padding: 2px 8px;
+          background: rgb(0 95 114 / 70%);
+          color: #00ff73;
+          font-size: 15px;
+          font-weight: bold;
+          text-align: center;
+          margin-left: 8px;
+          border-radius: 4px;
+          vertical-align: middle;
+          box-sizing: border-box;
+          border: 0.5px solid rgb(255 255 255 / 60%);
+          line-height: normal;
+          text-transform: capitalize;
+          letter-spacing: 0;
         }
       }
     }
@@ -359,11 +426,13 @@ onMounted(async () => {
       .action-btn {
         flex: 1;
         height: 36px;
+        color: #000;
         font-family: $font-family-semibold;
         font-size: 13px;
+        font-weight: bold;
         border: none;
         border-radius: 18px;
-        line-height: 16px;
+        line-height: normal;
       }
     }
   }

@@ -85,7 +85,9 @@ import { useI18n } from 'vue-i18n'
 import QrcodeVue from 'qrcode.vue'
 import html2canvas from 'html2canvas'
 import { useHomeDataStore } from '@/stores/home-data'
+import { useFreeAccountStore } from '@/stores/free-account'
 import logoColor from '@/assets/images/logo/logo_color.png'
+import { _getUrlParamValue } from '@/utils'
 
 // 对话框props
 const props = defineProps({
@@ -103,6 +105,7 @@ const props = defineProps({
 const emit = defineEmits(['update:visible', 'close'])
 const show = ref(false)
 const homeDataStore = useHomeDataStore()
+const freeAccountStore = useFreeAccountStore()
 const imgSettings = ref({
   // src: new URL('@/assets/images/logo/logo_color.png', import.meta.url).href,
   src: logoColor,
@@ -129,7 +132,11 @@ const { t } = useI18n()
 const contentRef = ref(null)
 const imageLoaded = ref(false)
 const saving = ref(false)
-const inviteUrl = 'http://test.rosygray.com/login'
+
+// 获取邀请链接
+const inviteUrl = computed(() => {
+  return freeAccountStore.inviteLink || '' // 默认值，防止链接为空
+})
 
 // 从store中获取productData数据
 const productData = computed(() => {
@@ -156,8 +163,13 @@ const totalReviews = computed(() => {
   return '4,032'
 })
 
-onMounted(() => {
-  // 可以在这里添加埋点逻辑
+onMounted(async () => {
+  // 组件挂载后获取邀请链接
+  try {
+    await freeAccountStore.fetchPropInviteLink()
+  } catch (error) {
+    console.error('Failed to fetch invite link:', error)
+  }
 })
 
 // 图片加载完成

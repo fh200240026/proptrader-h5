@@ -18,7 +18,7 @@
         </template>
         <template #input
           ><div
-            style="text-align: right; width: 100%; color: rgba(255, 255, 255, 0.5); line-height: 1"
+            style="width: 100%; color: rgb(255 255 255 / 50%); text-align: right; line-height: 1"
           >
             {{ t('REGISTER.COUNTRY_ANOTHER') }}
           </div></template
@@ -174,7 +174,11 @@ const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
 const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href
 
 const props = defineProps({
-  loading: Boolean
+  loading: Boolean,
+  inviteCode: {
+    type: String,
+    default: ''
+  }
 })
 
 const emit = defineEmits(['update:loading', 'update:canLogin', 'login', 'switch-tab'])
@@ -191,7 +195,9 @@ const phoneNumberCode = ref('')
 const countryCode = ref('')
 const phoneNumberLength = ref(0)
 
+// 从appsFlyerStore或props获取referrer
 const { referrer } = useAppsFlyerStore()
+const initialReferrer = props.inviteCode || referrer || ''
 
 const formData = reactive({
   country: '',
@@ -199,7 +205,7 @@ const formData = reactive({
   email: '',
   verificationCode: '',
   password: '',
-  referrer: referrer || '',
+  referrer: initialReferrer,
   phone: '',
   consent: true
 })
@@ -666,7 +672,7 @@ defineExpose({
 }
 
 .consent-section {
-  margin: 15px 0 15px;
+  margin: 15px 0;
   padding: 0 9px;
 
   :deep(.van-checkbox) {

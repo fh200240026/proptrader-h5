@@ -15,10 +15,13 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import CommonDialog from '@/components/common/CommonDialog.vue'
 import { USER_GIVE_RESULT } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
+const router = useRouter()
 
 const props = defineProps({
   modelValue: {
@@ -41,25 +44,37 @@ const dialogConfigMap = computed(() => ({
     resultClass: 'success',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.CONGRATULATIONS'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.SUCCESS_DESCRIPTION'),
-    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHECK_IT_NOW')
+    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHECK_IT_NOW'),
+    onPrimaryAction: () => {
+      router.push({ name: ROUTES.ACCOUNT })
+    }
   },
   [USER_GIVE_RESULT.ALREADY_EXIST]: {
     resultClass: 'promo',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.PROMOTION'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.ALREADY_EXIST_DESCRIPTION'),
-    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHALLENGE_NOW')
+    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHALLENGE_NOW'),
+    onPrimaryAction: () => {
+      router.push({ name: ROUTES.ACCOUNT })
+    }
   },
   [USER_GIVE_RESULT.SOLD_OUT]: {
     resultClass: 'error',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.SORRY'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.SOLD_OUT_DESCRIPTION'),
-    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND')
+    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND'),
+    onPrimaryAction: () => {
+      emit('invite')
+    }
   },
   [USER_GIVE_RESULT.FAIL]: {
     resultClass: 'error',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.SORRY'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.FAIL_DESCRIPTION'),
-    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND')
+    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND'),
+    onPrimaryAction: () => {
+      emit('invite')
+    }
   }
 }))
 
@@ -86,6 +101,10 @@ const secondaryButtonText = computed(() => t('FREE_ACCOUNT.RESULT_DIALOG.LATER')
 
 // 主按钮点击事件
 const handlePrimaryAction = () => {
+  const config = currentDialogConfig.value
+  if (config.onPrimaryAction) {
+    config.onPrimaryAction()
+  }
   emit('primary-action', props.resultType)
 }
 

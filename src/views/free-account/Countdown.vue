@@ -48,7 +48,8 @@ import { gsap } from 'gsap'
 const props = defineProps({
   time: {
     type: Number,
-    default: 0
+    default: 0,
+    validator: value => value >= 0
   },
   enableFlip: {
     type: Boolean,
@@ -133,6 +134,13 @@ const flipDigit = (element, newValue, oldValue, digitKey) => {
 
 // 更新倒计时
 const updateCountdown = () => {
+  // 如果剩余时间小于等于0，直接结束
+  if (remainingTime.value <= 0) {
+    clearInterval(timer)
+    emit('end')
+    return
+  }
+
   // 保存当前显示的数字作为旧值
   const prevTime = {
     hoursFirst: hoursFirst.value,
@@ -179,11 +187,6 @@ const updateCountdown = () => {
       prevTime.secondsSecond,
       'secondsSecond'
     )
-
-  if (remainingTime.value <= 0) {
-    clearInterval(timer)
-    emit('end')
-  }
 }
 
 let timer = null

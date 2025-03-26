@@ -79,7 +79,7 @@ const handleSecondaryAction = () => {
   align-items: center;
   width: 280px;
   padding: 24px 16px 8px;
-  border-radius: 12px;
+  border-radius: 8px;
   text-align: center;
 
   &::before {
@@ -90,7 +90,7 @@ const handleSecondaryAction = () => {
     width: 100%;
     height: 100%;
     background-color: #fff;
-    border-radius: 12px;
+    border-radius: 8px;
     content: '';
   }
 
@@ -101,7 +101,7 @@ const handleSecondaryAction = () => {
     z-index: -1;
     width: 100%;
     height: 210px;
-    border-radius: 12px;
+    border-radius: 8px;
     background: linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
       linear-gradient(
         202deg,

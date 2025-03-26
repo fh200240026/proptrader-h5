@@ -33,12 +33,11 @@ export const getFreeAccountGiveLogListApi = () => {
 }
 
 // 领取免费账户
-export const giveFreeAccountApi = timeCode => {
+export const giveFreeAccountApi = () => {
   return apiAdapter(
     `/ftmo/giveFreeAccount`,
     {
-      method: 'POST',
-      data: { timeCode }
+      method: 'POST'
     },
     {
       path: 'free-account-give.js',
@@ -49,35 +48,68 @@ export const giveFreeAccountApi = timeCode => {
   }))
 }
 
+// 获取Prop邀请链接
+export const getPropInviteLinkApi = () => {
+  return apiAdapter(
+    `/ftmo/getPropInviteLink`,
+    {
+      method: 'GET'
+    },
+    {
+      path: 'prop-invite-link.js',
+      delay: 300
+    }
+  ).then(response => ({
+    data: response.data
+  }))
+}
+
+// 获取Prop邀请用户列表
+export const getPropInviteUserListApi = () => {
+  return apiAdapter(
+    `/ftmo/getPropInviteUserList`,
+    {
+      method: 'GET'
+    },
+    {
+      path: 'prop-invite-user-list.js',
+      delay: 300
+    }
+  ).then(response => ({
+    data: response.data
+  }))
+}
+
 // 数据转换方法
 const transformApiData = (data = {}) => {
   try {
-    const {
-      giveTimeList = [],
-      userGiveState = 0,
-      accountBalance = 500,
-      countDownSeconds = 0
-    } = data
+    const { giveTimeList = [], userGiveState = 0, countDownSeconds = 0, remainNum = 0 } = data
+
+    const mappedTimeList = giveTimeList.map(item => ({
+      timeCode: item.timeCode,
+      timePoint: item.timePoint,
+      accountBalance: item.accountBalance,
+      giveState: item.giveState
+    }))
+
+    // 从第一个时间段获取accountBalance
+    const accountBalance = mappedTimeList.length > 0 ? mappedTimeList[0].accountBalance : 500
 
     return {
-      giveTimeList: giveTimeList.map(item => ({
-        timeCode: item.timeCode || '',
-        timePoint: item.timePoint || '',
-        accountBalance: item.accountBalance || 0,
-        remainNum: item.remainNum || 0,
-        giveState: item.giveState || 0
-      })),
+      giveTimeList: mappedTimeList,
       userGiveState,
       accountBalance,
-      countDownSeconds
+      countDownSeconds: Number(countDownSeconds),
+      remainNum
     }
   } catch (error) {
     console.error('Error transforming free account give detail data:', error)
     return {
       giveTimeList: [],
       userGiveState: 0,
-      accountBalance: 500,
-      countDownSeconds: 0
+      accountBalance: 0,
+      countDownSeconds: 0,
+      remainNum: 0
     }
   }
 }

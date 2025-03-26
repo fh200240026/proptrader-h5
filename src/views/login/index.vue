@@ -35,6 +35,7 @@
           v-model:can-login="canLogin"
           @register="handleRegister"
           @switch-tab="() => switchTab('login')"
+          :invite-code="inviteCode"
           ref="phoneLoginRef"
         />
 
@@ -95,6 +96,7 @@ const loginLoading = ref(false)
 const canLogin = ref(false)
 const loginRef = ref(null)
 const phoneLoginRef = ref(null)
+const inviteCode = ref(route.query.inviteCode || '')
 
 // 切换标签
 const switchTab = tab => {
@@ -285,6 +287,7 @@ onMounted(() => {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
   overflow: hidden auto;
+
   &.register-page {
     display: flex;
     flex-direction: column;

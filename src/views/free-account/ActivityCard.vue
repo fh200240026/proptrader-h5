@@ -26,8 +26,6 @@
       </div>
     </div>
 
-    <div class="gift-icon"></div>
-
     <!-- 时间段区域 -->
     <div class="time-slots-container">
       <div class="time-slots-scroll">
@@ -66,23 +64,26 @@
     <div v-if="freeAccountStore.isButtonDisabled()" class="button-disabled">
       <span class="button-text">{{ freeAccountStore.getButtonText() }}</span>
     </div>
-    <div v-else class="get-now-button" @click="handleGetNow">
+    <div
+      v-else
+      class="get-now-button"
+      @click="handleGetNow"
+      :class="{ disabled: isGetNowButtonLoading }"
+    >
       <img
         class="button-bg"
         src="@/assets/images/free-account/free-account-btn-get-now@2x.png"
         alt=""
       />
-      <div class="button-text-container">
+      <div v-if="!isGetNowButtonLoading" class="button-text-container">
         <span class="button-text">{{ freeAccountStore.getButtonText() }}</span>
-        <span
-          class="remaining"
-          v-if="
-            !freeAccountStore.isButtonDisabled() &&
-            freeAccountStore.freeAccountData.userGiveState ===
-              freeAccountStore.USER_GIVE_STATE.UN_RECEIVED
-          "
-        >
-          {{ t('FREE_ACCOUNT.REMAINING') }}: {{ freeAccountStore.getRemainingAccounts() }}
+        <span class="remaining">
+          {{ t('FREE_ACCOUNT.REMAINING') }}: {{ freeAccountStore.freeAccountData.remainNum }}
+        </span>
+      </div>
+      <div v-else class="button-text-container">
+        <span class="button-text loading-text">
+          <span class="loading-spinner"></span>
         </span>
       </div>
     </div>
@@ -117,6 +118,8 @@ const freeAccountStore = useFreeAccountStore()
 const displayLogList = ref([])
 const currentLogIndex = ref(0)
 let logRotationTimer = null
+// 添加获取按钮loading状态
+const isGetNowButtonLoading = ref(false)
 
 // 初始化领取记录并开始轮播
 const initGiveLogList = async () => {
@@ -158,25 +161,11 @@ const startLogRotation = () => {
 
 // 获取按钮点击事件
 const handleGetNow = async () => {
-  // 如果按钮已禁用，则不执行操作
-  if (freeAccountStore.isButtonDisabled()) {
-    return
-  }
-
-  // 找到正在进行中的时间段
-  const ongoingTimeSlot = freeAccountStore.freeAccountData.giveTimeList.find(
-    timeSlot => timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.ON_GOING
-  )
-
-  // 如果找不到进行中的时间段，则不执行操作
-  if (!ongoingTimeSlot) {
-    console.error('No ongoing time slot found')
-    return
-  }
-
   try {
+    // 设置加载状态为true
+    isGetNowButtonLoading.value = true
     // 调用领取免费账户API
-    const response = await freeAccountStore.giveFreeAccount(ongoingTimeSlot.timeCode)
+    const response = await freeAccountStore.giveFreeAccount()
 
     // 根据领取结果处理
     const result = response.data?.userGiveResult
@@ -206,6 +195,9 @@ const handleGetNow = async () => {
     console.error('Failed to get free account:', error)
     // 发生错误时，显示领取失败的弹窗
     emit('getNow', freeAccountStore.USER_GIVE_RESULT.FAIL)
+  } finally {
+    // 无论成功失败，都设置加载状态为false
+    isGetNowButtonLoading.value = false
   }
 }
 
@@ -317,16 +309,6 @@ onBeforeUnmount(() => {
         line-height: 20px;
       }
     }
-  }
-
-  .gift-icon {
-    position: absolute;
-    top: 30px;
-    right: 30px;
-    width: 100px;
-    height: 100px;
-    background: url('@/assets/images/gift-ribbon.png') no-repeat center;
-    background-size: contain;
   }
 
   // 时间段容器和样式
@@ -445,6 +427,13 @@ onBeforeUnmount(() => {
     will-change: transform;
     cursor: pointer;
 
+    &.disabled {
+      // background-color: rgb(255 255 255 / 30%);
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     .button-bg {
       position: absolute;
       top: 2px;
@@ -473,6 +462,23 @@ onBeforeUnmount(() => {
         font-weight: bold;
       }
 
+      .loading-text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border: 3px solid rgb(255 255 255 / 30%);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s linear infinite;
+      }
+
       .remaining {
         z-index: 1;
         color: #fff;
@@ -480,6 +486,16 @@ onBeforeUnmount(() => {
         font-weight: normal;
         opacity: 0.9;
       }
+    }
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
     }
   }
 

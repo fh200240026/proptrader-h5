@@ -116,12 +116,19 @@ const handleTryFree = async () => {
 <style lang="scss" scoped>
 .account-intro {
   padding: 0 20px 9px;
+  font-family: $font-family-sf-ui;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui;
+  }
 
   .title {
     margin: 0 0 16px;
     color: #fff;
-    font-family: $font-family-bold;
     font-size: 18px;
+
+    // font-family: $font-family-bold;
+    font-weight: bold;
     line-height: 21px;
   }
 
@@ -144,8 +151,10 @@ const handleTryFree = async () => {
         border-radius: 29px 29px 0 0;
 
         h3 {
-          font-family: $font-family-bold;
           font-size: 15px;
+
+          // font-family: $font-family-bold;
+          font-weight: bold;
           line-height: 17px;
         }
 
@@ -161,8 +170,10 @@ const handleTryFree = async () => {
 
         .amount {
           margin: 16px 0;
-          font-family: $font-family-bold;
           font-size: 12px;
+
+          // font-family: $font-family-bold;
+          font-weight: bold;
           border-radius: 15px;
           border: 0.5px solid $text-gray-1;
           line-height: 16px;
@@ -197,8 +208,10 @@ const handleTryFree = async () => {
         border-radius: 29px 29px 0 0;
 
         h3 {
-          font-family: $font-family-bold;
           font-size: 15px;
+
+          // font-family: $font-family-bold;
+          font-weight: bold;
           line-height: 17px;
         }
 
@@ -214,8 +227,10 @@ const handleTryFree = async () => {
 
         .amount {
           margin: 16px 0;
-          font-family: $font-family-bold;
           font-size: 12px;
+
+          // font-family: $font-family-bold;
+          font-weight: bold;
           border-radius: 15px;
           border: 0.5px solid $text-gray-1;
           line-height: 16px;
@@ -234,8 +249,10 @@ const handleTryFree = async () => {
       h3 {
         margin: 0 0 8px;
         color: #fff;
-        font-family: $font-family-bold;
         font-size: 20px;
+
+        // font-family: $font-family-bold;
+        font-weight: bold;
         line-height: 24px;
       }
 
@@ -249,13 +266,15 @@ const handleTryFree = async () => {
 
     .content {
       .amount {
-        margin-bottom: 20px;
         padding: 12px;
-        border-radius: 10px;
-        font-family: $font-family-bold;
         font-size: 16px;
-        line-height: 19px;
+
+        // font-family: $font-family-bold;
+        font-weight: bold;
         text-align: center;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        line-height: 19px;
       }
 
       .features {
@@ -287,9 +306,11 @@ const handleTryFree = async () => {
       .action-btn {
         width: 100%;
         height: 40px;
-        margin-bottom: 16px;
-        font-family: $font-family-bold;
         font-size: 14px;
+
+        // font-family: $font-family-bold;
+        font-weight: bold;
+        margin-bottom: 16px;
         line-height: 17px;
         border-radius: 22px;
       }

@@ -25,8 +25,16 @@
         <div class="note">{{ t('FREE_ACCOUNT.NO_WAIT_NOTE') }}</div>
       </div>
 
-      <div class="invite-button" @click="handleInvite">
-        {{ t('FREE_ACCOUNT.INVITE_FRIENDS') }}
+      <div
+        class="invite-button"
+        :class="{ 'get-now': freeAccountStore.canGetFreeAccountByInvites }"
+        @click="freeAccountStore.canGetFreeAccountByInvites ? handleGetNow() : handleInvite()"
+      >
+        {{
+          freeAccountStore.canGetFreeAccountByInvites
+            ? t('FREE_ACCOUNT.GET_NOW')
+            : t('FREE_ACCOUNT.INVITE_FRIENDS')
+        }}
       </div>
     </div>
 
@@ -37,7 +45,11 @@
       <div class="support-progress">
         <div class="progress-bar" ref="progressBarRef">
           <!-- 合并进度条和指示器 -->
-          <div class="progress-with-indicator" :style="{ width: `${progressPercentage}%` }"></div>
+          <div
+            class="progress-with-indicator"
+            :style="{ width: `${progressPercentage}%` }"
+            :class="{ 'zero-progress': progressPercentage === 0 }"
+          ></div>
           <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33}%` }"></span>
         </div>
         <div class="progress-labels">
@@ -51,10 +63,20 @@
 
       <!-- 好友列表 -->
       <div class="friends-list">
-        <div class="friend-item" v-for="(friend, index) in friendsList" :key="index">
+        <div
+          class="friend-item"
+          v-for="(friend, index) in freeAccountStore.inviteUserList"
+          :key="index"
+        >
           <div class="phone">{{ friend.phone }}</div>
-          <div class="status">{{ friend.status }}</div>
-          <div class="date">{{ friend.date }}</div>
+          <div class="status" :class="{ success: friend.userInviteState === 1 }">
+            {{
+              friend.userInviteState === 1
+                ? t('FREE_ACCOUNT.INVITE_USER_STATE.SUPPORT_SUCCESSFULLY')
+                : t('FREE_ACCOUNT.INVITE_USER_STATE.WAITING_FOR_KYC')
+            }}
+          </div>
+          <div class="date">{{ friend.inviteTime }}</div>
         </div>
       </div>
     </div>
@@ -81,18 +103,9 @@ const freeAccountStore = useFreeAccountStore()
 // DOM引用
 const progressBarRef = ref(null)
 
-// 好友邀请进度
-const invitedFriends = ref(2)
 // 用于动画的进度值
 const animatedProgress = ref(0)
 const progressPercentage = computed(() => (animatedProgress.value / 3) * 100)
-
-// 好友列表
-const friendsList = ref([
-  { phone: '782****8399', status: 'Support Successfully', date: '02/03/2025' },
-  { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' },
-  { phone: '782****8399', status: 'Waiting for KYC', date: '02/03/2025' }
-])
 
 // 邀请对话框显示状态
 const showInviteDialog = ref(false)
@@ -104,6 +117,23 @@ const handleInvite = () => {
   showInviteDialog.value = true
   // 触发邀请事件
   emit('invite')
+}
+
+// 立即获取按钮点击事件
+const handleGetNow = async () => {
+  try {
+    const response = await freeAccountStore.giveFreeAccount()
+
+    // 根据领取结果处理
+    const result = response.data?.userGiveResult
+
+    // 通知父组件显示对应弹窗
+    emit('getNow', result)
+  } catch (error) {
+    console.error('Failed to get free account through invites:', error)
+    // 发生错误时，显示领取失败的弹窗
+    emit('getNow', freeAccountStore.USER_GIVE_RESULT.FAIL)
+  }
 }
 
 // 对话框关闭事件
@@ -121,19 +151,22 @@ const animateProgress = targetValue => {
   })
 }
 
-// 监听邀请好友数量变化，实时更新动画
-watch(invitedFriends, newValue => {
-  animateProgress(newValue)
-})
+// 监听成功邀请人数变化，实时更新动画
+watch(
+  () => freeAccountStore.successInviteCount,
+  newValue => {
+    animateProgress(newValue)
+  }
+)
 
 // 定义事件
-const emit = defineEmits(['invite'])
+const emit = defineEmits(['invite', 'getNow'])
 
 // 组件挂载后执行动画
 onMounted(async () => {
   // 确保免费账户数据已加载
   if (
-    freeAccountStore.freeAccountData.accountBalance === 500 &&
+    freeAccountStore.freeAccountData.accountBalance === 0 &&
     freeAccountStore.freeAccountData.giveTimeList.length === 0
   ) {
     try {
@@ -143,12 +176,19 @@ onMounted(async () => {
     }
   }
 
+  // 获取邀请用户列表
+  try {
+    await freeAccountStore.fetchPropInviteUserList()
+  } catch (error) {
+    console.error('Failed to fetch invite user list:', error)
+  }
+
   // 重置动画起点
   animatedProgress.value = 0
 
   // 延迟执行动画，给页面渲染留出时间
   setTimeout(() => {
-    animateProgress(invitedFriends.value)
+    animateProgress(freeAccountStore.successInviteCount)
   }, 300)
 })
 </script>
@@ -222,7 +262,7 @@ onMounted(async () => {
     align-items: center;
     width: 330px;
     height: 72px;
-    padding: 16px 20px;
+    padding: 20px 12px;
     border-radius: 12px;
     background: #fff4ee;
     background-color: #fff4ee;
@@ -267,6 +307,11 @@ onMounted(async () => {
         opacity: 0.9;
         transform: scale(0.98);
       }
+
+      &.get-now {
+        background: linear-gradient(184deg, #07c557 11%, #05a141 91%);
+        box-shadow: 0 5px 15px rgb(5 161 65 / 30%);
+      }
     }
   }
 
@@ -304,7 +349,7 @@ onMounted(async () => {
         .progress-with-indicator {
           position: absolute;
           top: 0;
-          left: 0;
+          left: 2px;
           z-index: 2;
           height: 100%;
           transition: width 0.3s ease;
@@ -335,6 +380,11 @@ onMounted(async () => {
             border-radius: 50%;
             transform: translate(50%, -50%);
             box-shadow: 0 0 4px rgb(255 61 32 / 50%);
+          }
+
+          // 进度为0时指示器位置调整
+          &.zero-progress::after {
+            right: 0;
           }
         }
 
@@ -411,6 +461,10 @@ onMounted(async () => {
 
         .status {
           color: #f60;
+
+          &.success {
+            color: #07c557;
+          }
         }
       }
     }

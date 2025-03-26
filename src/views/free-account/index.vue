@@ -20,7 +20,7 @@
       <ActivityCard @countdown-end="handleCountdownEnd" @get-now="handleGetNow" />
 
       <!-- 下半部分：好友助力区域 -->
-      <FriendSupport @invite="handleInvite" />
+      <FriendSupport @invite="handleInvite" @get-now="handleGetNow" />
 
       <!-- 结果弹窗 -->
       <ReceiveResultDialog
@@ -58,7 +58,9 @@ const handleBack = () => {
 
 // 获取按钮点击事件
 const handleGetNow = result => {
+  console.log('result:@@@@ ', result)
   resultType.value = result
+  console.log('  resultType.value: ', resultType.value)
   showResultDialog.value = true
 }
 
@@ -76,16 +78,16 @@ const handleInvite = () => {
 
 // 主按钮点击事件
 const handleResultPrimaryAction = type => {
-  if (type === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
-    // 成功领取，跳转到我的账户页面
-    router.push('/me/myaccount')
-  } else if (type === freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST) {
-    // 已有账户，跳转到MT4/MT5下载页面
-    router.push('/download')
-  } else {
-    // 已领完或失败，打开邀请弹窗
-    console.log('打开邀请弹窗')
-  }
+  // if (type === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
+  //   // 成功领取，跳转到我的账户页面
+  //   router.push('/me/myaccount')
+  // } else if (type === freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST) {
+  //   // 已有账户，跳转到MT4/MT5下载页面
+  //   router.push('/download')
+  // } else {
+  //   // 已领完或失败，打开邀请弹窗
+  //   console.log('打开邀请弹窗')
+  // }
 }
 
 // 次要按钮点击事件

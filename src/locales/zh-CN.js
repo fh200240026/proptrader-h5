@@ -1656,7 +1656,22 @@ export const TEXTS = {
       CHALLENGE_NOW: '立即挑战',
       INVITE_FRIEND: '邀请好友',
       LATER: '稍后'
-    }
+    },
+    // 邀请用户状态枚举
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: '等待KYC',
+      SUPPORT_SUCCESSFULLY: '助力成功'
+    },
+
+    // 好友助力相关文本
+    SUPPORT_SUCCESSFULLY: '助力成功',
+    WAITING_FOR_KYC: '等待KYC',
+    FREE_ACCOUNT_RECEIVED: '已领取免费账户',
+    NO_NEED_WAIT: '无需等待',
+    ACCOUNT_LABEL: '账户',
+    NO_WAIT_NOTE: '邀请好友立即获得免费账户',
+    INVITE_FRIENDS: '邀请好友',
+    FRIENDS_SUPPORT_LIST: '好友助力列表'
   }
 }
 

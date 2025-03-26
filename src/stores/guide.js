@@ -17,6 +17,8 @@ export const useGuideStore = defineStore('guide', () => {
     const isAdPage = window.location.pathname.startsWith('/ad')
     // 是否前往app页面，app页面不判断
     const isAppPage = window.location.pathname.startsWith('/h5app')
+    // 检查URL中是否包含inviteCode参数
+    const inviteCode = _getUrlParamValue('inviteCode')
 
     // 判断是否是支付成功页面(同时处理 /payout-result 和 #/payout-result 两种情况)
     const isPayoutResultPage =
@@ -37,6 +39,17 @@ export const useGuideStore = defineStore('guide', () => {
       return
     }
     if (isOriginIframePage || isPayoutResultPage || isTestPayPage) {
+      return
+    }
+
+    // 如果URL中包含邀请码，跳转到登录页面而不是引导页
+    if (inviteCode) {
+      const channelCode = _getUrlParamValue('channelCode') || 'prop'
+      router.replace({ name: ROUTES.LOGIN, query: { isRegister: true, inviteCode, channelCode } })
+      // 记录首次进入标记，避免下次再进入引导页
+      if (isFirstEnter) {
+        localStorage.setItem(PROP_IS_FIRST, 'true')
+      }
       return
     }
 

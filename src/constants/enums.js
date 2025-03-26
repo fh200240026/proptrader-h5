@@ -211,22 +211,6 @@ export const INFO_COMPLETE_PROGRESS = {
   COMPLETED: 3
 }
 
-/**
- * 信息完成进度文本
- * @enum {string}
- */
-export const getInfoCompleteProgressText = progress => {
-  const getText = () => ({
-    [INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO]: i18n.global.t(
-      'ENUMS.INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO'
-    ),
-    [INFO_COMPLETE_PROGRESS.PENDING_KYC]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.PENDING_KYC'),
-    [INFO_COMPLETE_PROGRESS.REVIEWING]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.REVIEWING'),
-    [INFO_COMPLETE_PROGRESS.COMPLETED]: i18n.global.t('ENUMS.INFO_COMPLETE_PROGRESS.COMPLETED')
-  })
-  return getText()[progress]
-}
-
 // 银行卡状态枚举
 export const BANK_STATE = {
   DISABLED: 0,
