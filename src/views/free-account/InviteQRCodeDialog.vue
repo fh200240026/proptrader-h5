@@ -278,7 +278,7 @@ const saveImage = async () => {
     height: 430px;
     margin: 0 auto; /* 确保居中 */
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 16px;
   }
 
   .bg-img {
@@ -300,13 +300,13 @@ const saveImage = async () => {
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 20px;
+    padding: 10px 20px 0;
     text-align: center;
 
     .logo-container {
       display: flex;
       align-items: center;
-      margin-top: -45px;
+      margin-top: -35px;
 
       .logo {
         width: 138px;
@@ -316,13 +316,18 @@ const saveImage = async () => {
     }
 
     .invite-text {
+      display: -webkit-box;
       width: 235px;
       color: #333;
       font-size: 18px;
+      font-weight: bold;
       margin-top: -20px;
       line-height: 20px;
-      font-weight: bold;
       letter-spacing: 0;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .qrcode-container {
@@ -369,6 +374,9 @@ const saveImage = async () => {
       .step-2 {
         font-size: 12px;
         font-weight: normal;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
 

@@ -173,8 +173,6 @@ const handleGetNow = async () => {
     switch (result) {
       case freeAccountStore.USER_GIVE_RESULT.SUCCESS:
         console.log('Get Now success')
-        // 领取成功后刷新日志列表
-        await initGiveLogList()
         break
       case freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST:
         console.log('User already has a free account')
@@ -359,13 +357,14 @@ onBeforeUnmount(() => {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 82px;
-        height: 24px;
+        min-width: 82px;
+        min-height: 24px;
+        padding: 2px;
         color: #333;
         font-family: $font-family-sf-ui;
         font-size: 13px;
         font-weight: normal;
-        line-height: normal;
+        line-height: 1;
       }
 
       &.active {
@@ -452,6 +451,7 @@ onBeforeUnmount(() => {
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
       margin-top: 12px;
 
       .button-text {
@@ -594,8 +594,8 @@ onBeforeUnmount(() => {
   }
 
   &::before {
-    top: 4px;
-    left: -1px;
+    top: 3px;
+    left: -1.5px;
     border-right: none;
     border-bottom: none;
   }

@@ -5,7 +5,7 @@
       @update:model-value="$emit('update:modelValue', $event)"
       type="type2"
     >
-      <div class="result-dialog-content">
+      <div class="common-dialog-content">
         <!-- 标题 -->
         <div class="title">{{ title }}</div>
 
@@ -14,10 +14,10 @@
 
         <!-- 按钮区域 -->
         <div class="buttons">
-          <div class="primary-button" @click="handlePrimaryAction">
+          <div v-if="primaryButtonText" class="primary-button" @click="handlePrimaryAction">
             {{ primaryButtonText }}
           </div>
-          <div class="secondary-button" @click="handleSecondaryAction">
+          <div v-if="secondaryButtonText" class="secondary-button" @click="handleSecondaryAction">
             {{ secondaryButtonText }}
           </div>
         </div>
@@ -47,12 +47,14 @@ defineProps({
   // 主按钮文本
   primaryButtonText: {
     type: String,
-    required: true
+    required: false,
+    default: null
   },
   // 次要按钮文本
   secondaryButtonText: {
     type: String,
-    default: '稍后'
+    required: false,
+    default: null
   }
 })
 
@@ -72,13 +74,13 @@ const handleSecondaryAction = () => {
 </script>
 
 <style lang="scss" scoped>
-.result-dialog-content {
+.common-dialog-content {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 280px;
-  padding: 24px 16px 8px;
+  padding: 24px 20px 16px;
   border-radius: 8px;
   text-align: center;
 
@@ -138,6 +140,10 @@ const handleSecondaryAction = () => {
   font-weight: normal;
   margin-bottom: 25px;
   line-height: 18px;
+  text-align: left;
+  min-height: 56px;
+  max-height: 50vh;
+  overflow-y: auto;
 }
 
 .buttons {

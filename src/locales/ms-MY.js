@@ -414,7 +414,9 @@ export const TEXTS = {
     COPY_SUCCESS: 'Berjaya disalin',
     COPY_FAILED: 'Gagal menyalin',
     NO_CONTENT: 'Tidak ada kandungan untuk disalin',
-    NO_DATA: 'Tidak ada data'
+    NO_DATA: 'Tidak ada data',
+    VERIFY: 'Memverifikasi',
+    VERIFIED: 'Terverifikasi'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata laluan: {message}',
@@ -1678,6 +1680,72 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'Kami Percaya Vebson'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'Akaun Percuma',
+    ACCOUNT: 'Akaun',
+    TWO_STEP: 'Cabaran Dua Langkah',
+    VALID_DAYS: 'Sah selama 30 hari',
+    UP_TO: 'Pengeluaran maksimum $50',
+    ONE_WITHDRAWAL: 'Sekali pengeluaran',
+    END_UP: 'Tamat',
+    GET_NOW: 'Dapatkan Sekarang',
+    REMAINING: 'Baki',
+    RADEEM_NOW: 'Tebus Sekarang',
+    ACCOUNT_LABEL: 'Akaun',
+    NO_NEED_WAIT: 'Tidak perlu menunggu',
+    NO_WAIT_NOTE: 'Tidak perlu menunggu bantuan rakan',
+    INVITE_FRIENDS: 'Jemput Rakan',
+    FRIENDS_SUPPORT_LIST: 'Senarai Sokongan Rakan',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Mendapat Akaun Bermodal [[account-balance]]${balance}[[/account-balance]] [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'Selesai',
+    NOT_STARTED: 'Belum bermula',
+    CLOSED: 'Ditutup',
+    SOLD_OUT: 'Kehabisan Stok',
+    ONGOING: 'Sedang Berlangsung',
+    INVITE_TEXT: 'Saya sedang mendapatkan Akaun Bermodal Percuma, mari dapatkannya bersama!',
+    SCAN_QR_CODE: '1. Imbas kod QR',
+    DOWNLOAD_AND_GET: '2. Muat turun dan dapatkan Akaun Bermodal Percuma',
+    SAVE_THIS_PICTURE: 'Simpan Gambar Ini',
+    FREE_ACCOUNT_RECEIVED: 'Akaun percuma telah diterima',
+    RESULT_DIALOG: {
+      // Tajuk dialog
+      CONGRATULATIONS: 'Tahniah',
+      PROMOT: 'Promosi',
+      SORRY: 'Maaf',
+      FAILED: 'Gagal',
+
+      // Teks penerangan dialog
+      SUCCESS_DESCRIPTION: 'Anda telah menerima Akaun Percuma! Semak sekarang!',
+      ALREADY_EXIST_DESCRIPTION:
+        'Anda sudah mempunyai satu Akaun Percuma, gunakan itu dahulu kemudian dapatkan yang baru',
+      SOLD_OUT_DESCRIPTION:
+        'Akaun Percuma telah kehabisan stok. Anda boleh mendapatkan akaun dengan segera melalui bantuan rakan!',
+      FAIL_DESCRIPTION: 'Gagal mendapatkan Akaun Percuma. Sila cuba lagi kemudian.',
+
+      // Teks butang
+      CHECK_IT_NOW: 'Semak sekarang',
+      CHALLENGE_NOW: 'Cabaran sekarang',
+      INVITE_FRIEND: 'Jemput Rakan',
+      LATER: 'Kemudian'
+    },
+    // Status pengguna jemputan
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'Menunggu KYC',
+      SUPPORT_SUCCESSFULLY: 'Sokongan Berjaya'
+    },
+    // Teks berkaitan kuiz
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. Berapa lama tempoh sah akaun percuma?',
+      MAX_WITHDRAWALS: '2. Berapa kali anda boleh mengeluarkan dari akaun percuma ini?',
+      MAX_PAYOUT:
+        '3. Berapa jumlah maksimum keuntungan yang boleh anda keluarkan dari akaun percuma?',
+      DAYS: '{number} hari',
+      TIMES: '{number} kali',
+      ERROR_MESSAGE: 'Jawapan Salah',
+      VIEW_MT5_INFO: 'Semak maklumat log masuk MT5'
+    }
   }
 }
 

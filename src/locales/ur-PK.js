@@ -394,7 +394,9 @@ export const TEXTS = {
     COPY_SUCCESS: 'کامیابی سے کاپی ہو گیا',
     COPY_FAILED: 'کاپی کرنے میں ناکام',
     NO_CONTENT: 'کاپی کرنے کے لیے کوئی مواد نہیں',
-    NO_DATA: 'کوئی ڈیٹا نہیں'
+    NO_DATA: 'کوئی ڈیٹا نہیں',
+    VERIFY: 'تصدیق کریں',
+    VERIFIED: 'تصدیق شدہ'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'پاس ورڈز حاصل کرنے میں ناکام: {message}',
@@ -1655,6 +1657,71 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'ہمیں Vebson پر بھروسہ ہے'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'مفت اکاؤنٹ',
+    ACCOUNT: 'اکاؤنٹ',
+    TWO_STEP: 'دو مرحلہ چیلنج',
+    VALID_DAYS: '30 دن کی مدت',
+    UP_TO: 'زیادہ سے زیادہ $50 نکالنے کی حد',
+    ONE_WITHDRAWAL: 'ایک بار نکالنے کی سہولت',
+    END_UP: 'ختم ہو گیا',
+    GET_NOW: 'ابھی حاصل کریں',
+    REMAINING: 'باقی',
+    RADEEM_NOW: 'ابھی حاصل کریں',
+    ACCOUNT_LABEL: 'اکاؤنٹ',
+    NO_NEED_WAIT: 'انتظار کرنے کی ضرورت نہیں',
+    NO_WAIT_NOTE: 'دوست کی مدد کا انتظار کرنے کی ضرورت نہیں',
+    INVITE_FRIENDS: 'دوستوں کو مدعو کریں',
+    FRIENDS_SUPPORT_LIST: 'دوستوں کی مدد کی فہرست',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] نے [[account-balance]]${balance}[[/account-balance]] فنڈڈ اکاؤنٹ حاصل کیا [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'مکمل',
+    NOT_STARTED: 'شروع نہیں ہوا',
+    CLOSED: 'بند ہو گیا',
+    SOLD_OUT: 'سٹاک ختم',
+    ONGOING: 'جاری ہے',
+    INVITE_TEXT: 'میں ابھی مفت فنڈڈ اکاؤنٹ حاصل کر رہا ہوں، آئیں اور ساتھ حاصل کریں!',
+    SCAN_QR_CODE: '1. کیو آر کوڈ اسکین کریں',
+    DOWNLOAD_AND_GET: '2. ڈاؤن لوڈ کریں اور مفت فنڈڈ اکاؤنٹ حاصل کریں',
+    SAVE_THIS_PICTURE: 'یہ تصویر محفوظ کریں',
+    FREE_ACCOUNT_RECEIVED: 'مفت اکاؤنٹ موصول ہو گیا',
+    RESULT_DIALOG: {
+      // ڈائیلاگ ٹائٹل
+      CONGRATULATIONS: 'مبارک ہو',
+      PROMOT: 'اطلاع',
+      SORRY: 'معذرت',
+      FAILED: 'ناکام',
+
+      // ڈائیلاگ تفصیل
+      SUCCESS_DESCRIPTION: 'آپ نے مفت اکاؤنٹ حاصل کر لیا ہے! ابھی چیک کریں!',
+      ALREADY_EXIST_DESCRIPTION:
+        'آپ کے پاس پہلے سے ایک مفت اکاؤنٹ موجود ہے، پہلے اس کو استعمال کریں پھر نیا حاصل کریں',
+      SOLD_OUT_DESCRIPTION:
+        'مفت اکاؤنٹ سٹاک میں نہیں ہے۔ آپ دوستوں کی مدد سے فوری طور پر اکاؤنٹ حاصل کر سکتے ہیں!',
+      FAIL_DESCRIPTION: 'مفت اکاؤنٹ حاصل کرنے میں ناکام۔ براہ کرم بعد میں دوبارہ کوشش کریں۔',
+
+      // بٹن ٹیکسٹ
+      CHECK_IT_NOW: 'ابھی چیک کریں',
+      CHALLENGE_NOW: 'ابھی چیلنج کریں',
+      INVITE_FRIEND: 'دوست کو مدعو کریں',
+      LATER: 'بعد میں'
+    },
+    // مدعو صارفین کی حالت
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'KYC کا انتظار',
+      SUPPORT_SUCCESSFULLY: 'کامیابی سے مدد ملی'
+    },
+    // کوئز سے متعلق متن
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. مفت اکاؤنٹ کی مدت کتنی ہے؟',
+      MAX_WITHDRAWALS: '2. آپ اس مفت اکاؤنٹ سے کتنی بار رقم نکال سکتے ہیں؟',
+      MAX_PAYOUT: '3. آپ مفت اکاؤنٹ سے زیادہ سے زیادہ کتنا منافع نکال سکتے ہیں؟',
+      DAYS: '{number} دن',
+      TIMES: '{number} مرتبہ',
+      ERROR_MESSAGE: 'غلط جواب',
+      VIEW_MT5_INFO: 'MT5 لاگ ان معلومات چیک کریں'
+    }
   }
 }
 

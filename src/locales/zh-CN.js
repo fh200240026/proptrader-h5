@@ -391,7 +391,9 @@ export const TEXTS = {
     COPY_SUCCESS: '复制成功',
     COPY_FAILED: '复制失败',
     NO_CONTENT: '没有内容可复制',
-    NO_DATA: '无数据'
+    NO_DATA: '无数据',
+    VERIFY: '认证',
+    VERIFIED: '已认证'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: '获取密码失败: {message}',
@@ -1639,16 +1641,44 @@ export const TEXTS = {
     STEP01_TITLE: '我们相信VEBSON'
   },
   FREE_ACCOUNT: {
+    TITLE: '免费账户',
+    ACCOUNT: '账户',
+    TWO_STEP: '两步挑战',
+    VALID_DAYS: '30天有效期',
+    UP_TO: '最高提现$50',
+    ONE_WITHDRAWAL: '一次提现',
+    END_UP: '结束',
+    GET_NOW: '立即获取',
+    REMAINING: '剩余',
+    RADEEM_NOW: '好友助力无需等待',
+    ACCOUNT_LABEL: '账户',
+    NO_NEED_WAIT: '无需等待',
+    NO_WAIT_NOTE: '好友助力无需等待',
+    INVITE_FRIENDS: '邀请好友',
+    FRIENDS_SUPPORT_LIST: '好友助力列表',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] 获得了 [[account-balance]]${balance}[[/account-balance]] 的账户 [[create-time]]{date}[[/create-time]]',
+    RECEIVED: '已完成',
+    NOT_STARTED: '未开始',
+    CLOSED: '已关闭',
+    SOLD_OUT: '已领光',
+    ONGOING: '进行中',
+    INVITE_TEXT: '我正在领取免费账户，邀请你一起领取！',
+    SCAN_QR_CODE: '1. 扫描二维码',
+    DOWNLOAD_AND_GET: '2. 下载并获取免费资金账户',
+    SAVE_THIS_PICTURE: '保存图片',
+    FREE_ACCOUNT_RECEIVED: '已领取免费账户',
     RESULT_DIALOG: {
       // 弹窗标题
       CONGRATULATIONS: '恭喜',
-      PROMOTION: '提示',
+      PROMOT: '提示',
       SORRY: '抱歉',
+      FAILED: '失败',
 
       // 弹窗描述文本
-      SUCCESS_DESCRIPTION: '您已成功领取免费账户！立即查看！',
-      ALREADY_EXIST_DESCRIPTION: '您已拥有一个免费账户，请先使用该账户，然后再获取新账户',
-      SOLD_OUT_DESCRIPTION: '免费账户已领完。您可以通过好友帮助立即获取账户！',
+      SUCCESS_DESCRIPTION: '您已领取免费账户！立即查看！',
+      ALREADY_EXIST_DESCRIPTION: '您已有一个免费账户，请先使用该账户，然后再获取新账户',
+      SOLD_OUT_DESCRIPTION: '免费账户已售罄。您可以通过好友帮助立即获取账户！',
       FAIL_DESCRIPTION: '领取免费账户失败。请稍后再试。',
 
       // 按钮文本
@@ -1662,16 +1692,16 @@ export const TEXTS = {
       WAITING_FOR_KYC: '等待KYC',
       SUPPORT_SUCCESSFULLY: '助力成功'
     },
-
-    // 好友助力相关文本
-    SUPPORT_SUCCESSFULLY: '助力成功',
-    WAITING_FOR_KYC: '等待KYC',
-    FREE_ACCOUNT_RECEIVED: '已领取免费账户',
-    NO_NEED_WAIT: '无需等待',
-    ACCOUNT_LABEL: '账户',
-    NO_WAIT_NOTE: '邀请好友立即获得免费账户',
-    INVITE_FRIENDS: '邀请好友',
-    FRIENDS_SUPPORT_LIST: '好友助力列表'
+    // 问答测验相关文本
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. 本账号有效期？',
+      MAX_WITHDRAWALS: '2. 本账户可提现次数？',
+      MAX_PAYOUT: '3. 本账户最大可提现金额？',
+      DAYS: '{number} 天',
+      TIMES: '{number} 次',
+      ERROR_MESSAGE: '回答错误',
+      VIEW_MT5_INFO: '查看MT5信息'
+    }
   }
 }
 

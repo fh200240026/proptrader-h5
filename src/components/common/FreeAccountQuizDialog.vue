@@ -4,7 +4,7 @@
       <div class="quiz-dialog">
         <!-- 问题1 -->
         <div class="question-container">
-          <div class="question-title">1、{{ getTranslation('VALID_DURATION') }}</div>
+          <div class="question-title">{{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.VALID_DURATION') }}</div>
           <div class="options-container">
             <div
               class="option"
@@ -19,7 +19,7 @@
                 name="cross"
                 class="icon-error"
               />
-              1{{ getTranslation('DAYS') }}
+              {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.DAYS', { number: 1 }) }}
             </div>
             <div
               class="option"
@@ -34,14 +34,16 @@
                 name="success"
                 class="icon-success"
               />
-              30{{ getTranslation('DAYS') }}
+              {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.DAYS', { number: 30 }) }}
             </div>
           </div>
         </div>
 
         <!-- 问题2 -->
         <div class="question-container">
-          <div class="question-title">2、{{ getTranslation('MAX_WITHDRAWALS') }}</div>
+          <div class="question-title">
+            {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.MAX_WITHDRAWALS') }}
+          </div>
           <div class="options-container">
             <div
               class="option"
@@ -56,7 +58,7 @@
                 name="success"
                 class="icon-success"
               />
-              1{{ getTranslation('TIMES') }}
+              {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.TIMES', { number: 1 }) }}
             </div>
             <div
               class="option"
@@ -71,14 +73,14 @@
                 name="cross"
                 class="icon-error"
               />
-              0{{ getTranslation('TIMES') }}
+              {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.TIMES', { number: 0 }) }}
             </div>
           </div>
         </div>
 
         <!-- 问题3 -->
         <div class="question-container">
-          <div class="question-title">3、{{ getTranslation('MAX_PAYOUT') }}</div>
+          <div class="question-title">{{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.MAX_PAYOUT') }}</div>
           <div class="options-container">
             <div
               class="option"
@@ -113,14 +115,16 @@
           </div>
         </div>
 
-        <!-- 错误提示 -->
-        <div v-if="showResults && !allCorrect" class="error-message">
-          {{ getTranslation('ERROR_MESSAGE') }}
-        </div>
+        <div class="footer">
+          <!-- 错误提示 -->
+          <div v-if="(showResults || showErrorMessage) && !allCorrect" class="error-message">
+            {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.ERROR_MESSAGE') }}
+          </div>
 
-        <!-- MT5信息链接 -->
-        <div class="mt5-info-link" @click="goToMT5Info">
-          {{ getTranslation('VIEW_MT5_INFO') }} <van-icon name="arrow" />
+          <!-- MT5信息链接 -->
+          <div class="mt5-info-link" @click="goToMT5Info">
+            {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.VIEW_MT5_INFO') }} <van-icon name="arrow" />
+          </div>
         </div>
       </div>
     </base-dialog>
@@ -151,6 +155,7 @@ const emit = defineEmits(['update:modelValue', 'quiz-passed'])
 // 选项答案和状态
 const selectedOptions = ref([null, null, null]) // [问题1答案, 问题2答案, 问题3答案]
 const showResults = ref(false)
+const showErrorMessage = ref(false) // 新增：控制错误消息显示
 
 // 是否全部回答正确
 const allCorrect = computed(() => {
@@ -165,6 +170,7 @@ const allCorrect = computed(() => {
 const selectOption = (questionIndex, value) => {
   // 允许重新选择，移除了对showResults的判断
   selectedOptions.value[questionIndex] = value
+  showErrorMessage.value = false // 选择新选项时隐藏错误消息
 
   // 如果三个问题都已选择，检查答案
   if (!selectedOptions.value.includes(null)) {
@@ -192,6 +198,7 @@ const handleDialogChange = val => {
 const resetQuiz = () => {
   selectedOptions.value = [null, null, null]
   showResults.value = false
+  showErrorMessage.value = false // 重置错误消息状态
 }
 
 // 跳转到MT5信息页面
@@ -200,33 +207,9 @@ const goToMT5Info = () => {
   if (allCorrect.value) {
     emit('quiz-passed')
   } else {
-    // 回答错误，提示用户
-    showToast('请先正确回答问题')
+    // 显示错误提示
+    showErrorMessage.value = true
   }
-}
-
-// 获取翻译文本，兼容中文和英文版本
-const getTranslation = key => {
-  // 先尝试直接从FREE_ACCOUNT_QUIZ获取（中文）
-  const directPath = t(`FREE_ACCOUNT_QUIZ.${key}`)
-  if (directPath !== `FREE_ACCOUNT_QUIZ.${key}`) {
-    return directPath
-  }
-
-  // 尝试从FREE_ACCOUNT_QUIZ.QUESTIONS获取（中文）
-  const questionsPath = t(`FREE_ACCOUNT_QUIZ.QUESTIONS.${key}`)
-  if (questionsPath !== `FREE_ACCOUNT_QUIZ.QUESTIONS.${key}`) {
-    return questionsPath
-  }
-
-  // 尝试从FREE_ACCOUNT.FREE_ACCOUNT_QUIZ获取（英文）
-  const enPath = t(`FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.${key}`)
-  if (enPath !== `FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.${key}`) {
-    return enPath
-  }
-
-  // 尝试从FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.QUESTIONS获取（英文）
-  return t(`FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.QUESTIONS.${key}`)
 }
 
 // 监听modelValue的变化，当弹窗再次打开时确保状态重置
@@ -244,18 +227,41 @@ watch(
 .quiz-dialog {
   position: relative;
   width: 280px;
-  height: 310px;
-  padding: 20px 15px;
-  background: linear-gradient(152deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 47%),
-    linear-gradient(
-      195deg,
-      rgb(255 243 23 / 23.5%) -3%,
-      rgb(255 255 255 / 0%) 58%,
-      rgb(255 255 255 / 0%) 58%
-    ),
-    linear-gradient(179deg, #ffd19f -18%, #fff 44%);
+  min-height: 310px;
+  padding: 25px 16px 20px;
   border-radius: 8px;
   overflow: auto;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -10;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 8px;
+    content: '';
+  }
+
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 210px;
+    border-radius: 8px;
+    background: linear-gradient(152deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 47%),
+      linear-gradient(
+        195deg,
+        rgb(255 243 23 / 23.5%) -3%,
+        rgb(255 255 255 / 0%) 58%,
+        rgb(255 255 255 / 0%) 58%
+      ),
+      linear-gradient(179deg, #ffd19f -18%, #fff 44%);
+    content: '';
+  }
 
   .close-button {
     position: absolute;
@@ -277,13 +283,13 @@ watch(
   }
 
   .question-container {
-    margin-bottom: 15px;
+    margin: 0 0 16px;
 
     .question-title {
       color: #333;
       font-size: 13px;
       font-weight: 500;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       line-height: 22px;
       letter-spacing: 0;
     }
@@ -291,7 +297,7 @@ watch(
     .options-container {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
 
       .option {
         position: relative;
@@ -299,14 +305,15 @@ watch(
         justify-content: center;
         align-items: center;
         flex: 1;
+        width: 120px;
         height: 36px;
         color: #333;
         font-size: 14px;
         font-weight: 600;
         text-align: center;
-        border: 1px solid #ccc;
+        border: 0.5px solid #ccc;
 
-        // border: 0.5px solid rgba(9, 9, 9, 0.4);
+        // border: 0.5px solid rgb(9 9 9 / 40%);
         border-radius: 2px;
         cursor: pointer;
         transition: all 0.2s;
@@ -314,7 +321,7 @@ watch(
         letter-spacing: 0;
 
         &.selected {
-          border-color: #f26643;
+          border: 1px solid #e25828;
         }
 
         &.correct {
@@ -352,40 +359,50 @@ watch(
     }
   }
 
-  .error-message {
-    color: #e25828;
-    font-size: 13px;
-    font-weight: 500;
-    text-align: center;
-    margin-top: -5px;
-    line-height: 22px;
-    letter-spacing: 0;
-  }
-
-  .mt5-info-link {
-    position: absolute;
-    right: 0;
-    bottom: 15px;
-    left: 0;
+  .footer {
+    position: relative;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    color: #333;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 22px;
-    letter-spacing: 0;
+    margin-top: -15px;
 
-    &:active {
-      opacity: 0.8;
-      transform: scale(0.98);
+    .error-message {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: #e25828;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 22px;
+      letter-spacing: 0;
     }
 
-    .van-icon {
-      margin: 1px 3px 0;
-      font-size: 16px;
-      font-weight: 800;
+    .mt5-info-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      color: #333;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      line-height: 22px;
+      letter-spacing: 0;
+      margin-top: 20px;
+
+      &:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+      }
+
+      .van-icon {
+        margin: 1px 3px 0;
+        font-size: 16px;
+        font-weight: 800;
+      }
     }
   }
 }

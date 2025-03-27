@@ -412,11 +412,14 @@ export const TEXTS = {
       TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
     }
   },
+  // 公共文本
   COMMON: {
     COPY_SUCCESS: 'Copied successfully',
     COPY_FAILED: 'Copy failed',
     NO_CONTENT: 'No content to copy',
-    NO_DATA: 'No data'
+    NO_DATA: 'No data',
+    VERIFY: 'Verify',
+    VERIFIED: 'Verified'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
@@ -1698,7 +1701,7 @@ export const TEXTS = {
     INVITE_FRIENDS: 'Invite Friends',
     FRIENDS_SUPPORT_LIST: 'Friends Support List',
     LOG_TEXT:
-      '<span class="user-name">{username}</span> Gets a <span class="account-balance">${balance}</span> Funded Account <span class="create-time">{date}</span>',
+      '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]${balance}[[/account-balance]] Funded Account [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'Done',
     NOT_STARTED: 'Not started',
     CLOSED: 'Closed',
@@ -1712,8 +1715,9 @@ export const TEXTS = {
     RESULT_DIALOG: {
       // 弹窗标题
       CONGRATULATIONS: 'Congratulations',
-      PROMOTION: 'Promot',
+      PROMOT: 'Promot',
       SORRY: 'Sorry',
+      FAILED: 'Failed',
 
       // 弹窗描述文本
       SUCCESS_DESCRIPTION: 'You Received Free Account! Check now!',
@@ -1734,20 +1738,15 @@ export const TEXTS = {
       WAITING_FOR_KYC: 'Waiting for KYC',
       SUPPORT_SUCCESSFULLY: 'Support Successfully'
     },
-    // Add quiz translations
+    // 问答测验相关文本
     FREE_ACCOUNT_QUIZ: {
-      QUESTIONS: {
-        VALID_DURATION: 'Account Valid Period',
-        MAX_WITHDRAWALS: 'Maximum Withdrawals',
-        MAX_PAYOUT: 'Maximum Payout Amount'
-      },
-      TITLE: 'Account Verification',
-      DAYS: 'days',
-      TIMES: 'time(s)',
-      ERROR_MESSAGE: 'Incorrect answer',
-      VIEW_MT5_INFO: 'View MT5 Information',
-      TRY_AGAIN: 'Try Again',
-      CANCEL: 'Cancel'
+      VALID_DURATION: '1. How long is the free account validity period?',
+      MAX_WITHDRAWALS: '2. How many times you can withdraw from this free account?',
+      MAX_PAYOUT: '3. How much maximum profit you can withdraw from free account?',
+      DAYS: '{number} days',
+      TIMES: '{number} times',
+      ERROR_MESSAGE: 'Incorrect Answer',
+      VIEW_MT5_INFO: 'Check MT5 Login information'
     }
   }
 }

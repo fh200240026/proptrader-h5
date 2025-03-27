@@ -42,7 +42,7 @@
           </div>
           <div class="info-item">
             <span class="label">{{ t('ACCOUNT_LIST.LABELS.RESULT') }}</span>
-            <span class="value" :class="account.taskStateStr.toLowerCase()">
+            <span class="value result" :class="account.taskStateStr.toLowerCase()">
               {{ account.taskStateStr }}
             </span>
           </div>
@@ -324,6 +324,10 @@ onMounted(async () => {
     }
 
     &.ongoing {
+      .value {
+        font-weight: bold !important;
+      }
+
       &::before {
         // background: url('@/assets/images/bg@2x(1).png') 100% no-repeat;
         // background-size: 100% 100%;
@@ -331,7 +335,8 @@ onMounted(async () => {
       }
 
       .account-type {
-        background: rgb($text-white-0, 50%) !important;
+        // background: rgb($text-white-0, 50%) !important;
+        background: rgb(#a92e0f, 60%) !important;
       }
 
       .action-btn {
@@ -339,21 +344,34 @@ onMounted(async () => {
 
         // color: $primary-color !important;
       }
+
+      .result {
+        color: #fffc2a !important;
+      }
     }
 
     &.free {
+      .value {
+        font-weight: bold !important;
+      }
+
       &::before {
         background: linear-gradient(122deg, #0ff0b3 6%, #036ed9 79%);
       }
 
       .account-type {
-        background: rgb($text-white-0, 50%) !important;
+        // background: rgb($text-white-0, 50%) !important;
+        background: rgb(#0051a2, 60%) !important;
       }
 
       .action-btn {
         background: $bg-white-0;
 
         // color: $primary-color !important;
+      }
+
+      .result {
+        color: #fffc2a !important;
       }
     }
 
@@ -374,10 +392,12 @@ onMounted(async () => {
 
         .account-type {
           padding: 6px;
-          border-radius: 10px;
-          background: rgb($text-white-0, 10%);
+          border-radius: 4px;
+
+          // background: rgb($text-white-0, 10%);
+          background: rgb(#041d1f, 60%);
           font-size: 12px;
-          font-weight: bold;
+          font-weight: 500;
           line-height: normal;
         }
 
@@ -385,7 +405,7 @@ onMounted(async () => {
           margin-left: 8px;
           color: #fff;
           font-size: 13px;
-          font-weight: bold;
+          font-weight: normal;
           line-height: normal;
 
           &.failed {

@@ -48,14 +48,17 @@
           <div
             class="progress-with-indicator"
             :style="{ width: `${progressPercentage}%` }"
-            :class="{ 'zero-progress': progressPercentage === 0 }"
+            :class="{
+              'zero-progress': progressPercentage === 0,
+              'full-progress': progressPercentage === 100
+            }"
           ></div>
-          <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33}%` }"></span>
+          <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33.3}%` }"></span>
         </div>
         <div class="progress-labels">
           <span class="label" style="left: 0">0</span>
-          <span class="label" style="left: 33%">1</span>
-          <span class="label" style="left: 67%">2</span>
+          <span class="label" style="left: 33.3%">1</span>
+          <span class="label" style="left: 66.6%">2</span>
           <span class="label" style="right: 0">3</span>
         </div>
         <div class="progress-value">{{ freeAccountStore.freeAccountData.accountBalance }}</div>
@@ -105,7 +108,13 @@ const progressBarRef = ref(null)
 
 // 用于动画的进度值
 const animatedProgress = ref(0)
-const progressPercentage = computed(() => (animatedProgress.value / 3) * 100)
+const progressPercentage = computed(() => {
+  // 进度值最大为3（100%）
+  const offset = 1
+  const cappedProgress = Math.min(animatedProgress.value, 3)
+  const progress = (3 / 3) * 100
+  return progress === 100 ? progress : progress + offset
+})
 
 // 邀请对话框显示状态
 const showInviteDialog = ref(false)
@@ -151,9 +160,9 @@ const animateProgress = targetValue => {
   })
 }
 
-// 监听成功邀请人数变化，实时更新动画
+// 监听邀请人数变化，实时更新动画
 watch(
-  () => freeAccountStore.successInviteCount,
+  () => freeAccountStore.inviteNum,
   newValue => {
     animateProgress(newValue)
   }
@@ -161,6 +170,28 @@ watch(
 
 // 定义事件
 const emit = defineEmits(['invite', 'getNow'])
+
+// 打开邀请对话框方法
+const openInviteDialog = async () => {
+  try {
+    // 确保邀请链接已加载
+    if (!freeAccountStore.inviteLink) {
+      await freeAccountStore.fetchPropInviteLink()
+    }
+    // 显示邀请二维码对话框
+    showInviteDialog.value = true
+    console.log('Invite dialog opened')
+    return true
+  } catch (error) {
+    console.error('Failed to open invite dialog:', error)
+    return false
+  }
+}
+
+// 暴露方法给父组件
+defineExpose({
+  openInviteDialog
+})
 
 // 组件挂载后执行动画
 onMounted(async () => {
@@ -188,7 +219,7 @@ onMounted(async () => {
 
   // 延迟执行动画，给页面渲染留出时间
   setTimeout(() => {
-    animateProgress(freeAccountStore.successInviteCount)
+    animateProgress(freeAccountStore.inviteNum)
   }, 300)
 })
 </script>
@@ -222,7 +253,6 @@ onMounted(async () => {
 
     .invite-section-overlay-text {
       width: 250px;
-      height: 80px;
       color: #fff;
       font-size: 30px;
       font-weight: bold;
@@ -247,6 +277,7 @@ onMounted(async () => {
     color: #c52a00;
     font-size: 20px;
     font-weight: 800;
+    line-height: 1;
     text-align: center;
     border-radius: 0 0 24px 24px;
   }
@@ -298,6 +329,7 @@ onMounted(async () => {
       font-size: 13px;
       font-weight: bold;
       text-align: center;
+      line-height: 1;
       border-radius: 100px;
       box-shadow: 0 5px 15px rgb(255 102 0 / 30%);
       box-sizing: border-box;
@@ -349,7 +381,7 @@ onMounted(async () => {
         .progress-with-indicator {
           position: absolute;
           top: 0;
-          left: 2px;
+          left: 0;
           z-index: 2;
           height: 100%;
           transition: width 0.3s ease;
@@ -386,6 +418,10 @@ onMounted(async () => {
           &.zero-progress::after {
             right: 0;
           }
+
+          // 进度为100时
+          &.full-progress {
+          }
         }
 
         .mark {
@@ -420,7 +456,7 @@ onMounted(async () => {
         position: absolute;
         top: 50%;
         right: 0;
-        z-index: 1;
+        z-index: 10;
         display: flex;
         justify-content: center;
         align-items: center;

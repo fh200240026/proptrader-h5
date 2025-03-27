@@ -401,7 +401,9 @@ export const TEXTS = {
     COPY_SUCCESS: 'Sao chép thành công',
     COPY_FAILED: 'Sao chép thất bại',
     NO_CONTENT: 'Không có nội dung để sao chép',
-    NO_DATA: 'Không có dữ liệu'
+    NO_DATA: 'Không có dữ liệu',
+    VERIFY: 'Xác thực',
+    VERIFIED: 'Đã xác thực'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Không thể lấy mật khẩu: {message}',
@@ -1666,6 +1668,71 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'Chúng Tôi Tin Tưởng Vebson'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'Tài khoản miễn phí',
+    ACCOUNT: 'Tài khoản',
+    TWO_STEP: 'Thử thách hai bước',
+    VALID_DAYS: 'Hiệu lực 30 ngày',
+    UP_TO: 'Rút tiền tối đa $50',
+    ONE_WITHDRAWAL: 'Một lần rút tiền',
+    END_UP: 'Kết thúc',
+    GET_NOW: 'Nhận ngay',
+    REMAINING: 'Còn lại',
+    RADEEM_NOW: 'Không cần chờ hỗ trợ từ bạn bè',
+    ACCOUNT_LABEL: 'Tài khoản',
+    NO_NEED_WAIT: 'Không cần chờ đợi',
+    NO_WAIT_NOTE: 'Không cần chờ hỗ trợ từ bạn bè',
+    INVITE_FRIENDS: 'Mời bạn bè',
+    FRIENDS_SUPPORT_LIST: 'Danh sách hỗ trợ từ bạn bè',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] đã nhận được tài khoản [[account-balance]]${balance}[[/account-balance]] vào [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'Đã hoàn thành',
+    NOT_STARTED: 'Chưa bắt đầu',
+    CLOSED: 'Đã đóng',
+    SOLD_OUT: 'Đã hết',
+    ONGOING: 'Đang diễn ra',
+    INVITE_TEXT: 'Tôi đang nhận tài khoản miễn phí, mời bạn cùng tham gia!',
+    SCAN_QR_CODE: '1. Quét mã QR',
+    DOWNLOAD_AND_GET: '2. Tải xuống và nhận tài khoản tiền miễn phí',
+    SAVE_THIS_PICTURE: 'Lưu hình ảnh này',
+    FREE_ACCOUNT_RECEIVED: 'Đã nhận tài khoản miễn phí',
+    RESULT_DIALOG: {
+      // Tiêu đề hộp thoại
+      CONGRATULATIONS: 'Chúc mừng',
+      PROMOT: 'Thông báo',
+      SORRY: 'Xin lỗi',
+      FAILED: 'Thất bại',
+
+      // Nội dung mô tả
+      SUCCESS_DESCRIPTION: 'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!',
+      ALREADY_EXIST_DESCRIPTION:
+        'Bạn đã có một tài khoản miễn phí, vui lòng sử dụng tài khoản đó trước khi nhận tài khoản mới',
+      SOLD_OUT_DESCRIPTION:
+        'Tài khoản miễn phí đã hết. Bạn có thể nhận ngay tài khoản thông qua sự hỗ trợ của bạn bè!',
+      FAIL_DESCRIPTION: 'Nhận tài khoản miễn phí thất bại. Vui lòng thử lại sau.',
+
+      // Nút bấm
+      CHECK_IT_NOW: 'Kiểm tra ngay',
+      CHALLENGE_NOW: 'Thử thách ngay',
+      INVITE_FRIEND: 'Mời bạn bè',
+      LATER: 'Để sau'
+    },
+    // Trạng thái người dùng được mời
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'Đang chờ KYC',
+      SUPPORT_SUCCESSFULLY: 'Hỗ trợ thành công'
+    },
+    // Nội dung câu hỏi kiểm tra
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. Thời hạn hiệu lực của tài khoản này?',
+      MAX_WITHDRAWALS: '2. Số lần rút tiền cho phép của tài khoản này?',
+      MAX_PAYOUT: '3. Số tiền rút tối đa của tài khoản này?',
+      DAYS: '{number} ngày',
+      TIMES: '{number} lần',
+      ERROR_MESSAGE: 'Câu trả lời sai',
+      VIEW_MT5_INFO: 'Xem thông tin MT5'
+    }
   }
 }
 

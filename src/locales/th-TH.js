@@ -411,7 +411,9 @@ export const TEXTS = {
     COPY_SUCCESS: 'คัดลอกสำเร็จ',
     COPY_FAILED: 'คัดลอกล้มเหลว',
     NO_CONTENT: 'ไม่มีเนื้อหาให้คัดลอก',
-    NO_DATA: 'ไม่มีข้อมูล'
+    NO_DATA: 'ไม่มีข้อมูล',
+    VERIFY: 'ยืนยัน',
+    VERIFIED: 'ยืนยันแล้ว'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'ไม่สามารถดึงรหัสผ่าน: {message}',
@@ -1668,6 +1670,69 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'เราเชื่อใจ Vebson'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'บัญชีฟรี',
+    ACCOUNT: 'บัญชี',
+    TWO_STEP: 'ความท้าทายสองขั้นตอน',
+    VALID_DAYS: 'อายุใช้งาน 30 วัน',
+    UP_TO: 'ถอนได้สูงสุด $50',
+    ONE_WITHDRAWAL: 'ถอนได้หนึ่งครั้ง',
+    END_UP: 'สิ้นสุด',
+    GET_NOW: 'รับทันที',
+    REMAINING: 'คงเหลือ',
+    RADEEM_NOW: 'แลกตอนนี้',
+    ACCOUNT_LABEL: 'บัญชี',
+    NO_NEED_WAIT: 'ไม่ต้องรอ',
+    NO_WAIT_NOTE: 'ไม่ต้องรอการสนับสนุนจากเพื่อน',
+    INVITE_FRIENDS: 'เชิญเพื่อน',
+    FRIENDS_SUPPORT_LIST: 'รายชื่อเพื่อนที่สนับสนุน',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] ได้รับบัญชีที่มีทุน [[account-balance]]${balance}[[/account-balance]] เมื่อ [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'เสร็จสิ้น',
+    NOT_STARTED: 'ยังไม่เริ่ม',
+    CLOSED: 'ปิดแล้ว',
+    SOLD_OUT: 'หมดแล้ว',
+    ONGOING: 'กำลังดำเนินการ',
+    INVITE_TEXT: 'ฉันกำลังรับบัญชีเงินทุนฟรี มาร่วมรับด้วยกันเถอะ!',
+    SCAN_QR_CODE: '1. สแกนคิวอาร์โค้ด',
+    DOWNLOAD_AND_GET: '2. ดาวน์โหลดและรับบัญชีเงินทุนฟรี',
+    SAVE_THIS_PICTURE: 'บันทึกภาพนี้',
+    FREE_ACCOUNT_RECEIVED: 'ได้รับบัญชีฟรีแล้ว',
+    RESULT_DIALOG: {
+      // หัวข้อกล่องโต้ตอบ
+      CONGRATULATIONS: 'ยินดีด้วย',
+      PROMOT: 'การแจ้งเตือน',
+      SORRY: 'ขออภัย',
+      FAILED: 'ล้มเหลว',
+
+      // ข้อความคำอธิบายกล่องโต้ตอบ
+      SUCCESS_DESCRIPTION: 'คุณได้รับบัญชีฟรีแล้ว! ตรวจสอบทันที!',
+      ALREADY_EXIST_DESCRIPTION: 'ตอนนี้คุณมีบัญชีฟรีอยู่แล้ว ใช้บัญชีนั้นก่อนแล้วค่อยรับบัญชีใหม่',
+      SOLD_OUT_DESCRIPTION: 'บัญชีฟรีหมดแล้ว คุณสามารถรับบัญชีได้ทันทีด้วยความช่วยเหลือจากเพื่อน!',
+      FAIL_DESCRIPTION: 'การรับบัญชีฟรีล้มเหลว โปรดลองอีกครั้งในภายหลัง',
+
+      // ข้อความปุ่ม
+      CHECK_IT_NOW: 'ตรวจสอบทันที',
+      CHALLENGE_NOW: 'ร่วมท้าทายทันที',
+      INVITE_FRIEND: 'เชิญเพื่อน',
+      LATER: 'ภายหลัง'
+    },
+    // สถานะผู้ใช้ที่ได้รับเชิญ
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'รอการยืนยัน KYC',
+      SUPPORT_SUCCESSFULLY: 'สนับสนุนสำเร็จ'
+    },
+    // ข้อความเกี่ยวกับแบบทดสอบ
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. บัญชีฟรีมีระยะเวลาการใช้งานเท่าไร?',
+      MAX_WITHDRAWALS: '2. คุณสามารถถอนเงินจากบัญชีฟรีนี้ได้กี่ครั้ง?',
+      MAX_PAYOUT: '3. คุณสามารถถอนกำไรสูงสุดเท่าไรจากบัญชีฟรี?',
+      DAYS: '{number} วัน',
+      TIMES: '{number} ครั้ง',
+      ERROR_MESSAGE: 'คำตอบไม่ถูกต้อง',
+      VIEW_MT5_INFO: 'ดูข้อมูลการเข้าสู่ระบบ MT5'
+    }
   }
 }
 

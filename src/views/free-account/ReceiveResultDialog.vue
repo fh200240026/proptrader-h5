@@ -41,40 +41,38 @@ const emit = defineEmits(['update:modelValue', 'primary-action', 'secondary-acti
 // 使用Map对象集中管理所有弹窗配置
 const dialogConfigMap = computed(() => ({
   [USER_GIVE_RESULT.SUCCESS]: {
-    resultClass: 'success',
+    resultClass: 'congratulations',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.CONGRATULATIONS'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.SUCCESS_DESCRIPTION'),
     primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHECK_IT_NOW'),
+    secondaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {
       router.push({ name: ROUTES.ACCOUNT })
     }
   },
   [USER_GIVE_RESULT.ALREADY_EXIST]: {
-    resultClass: 'promo',
-    title: t('FREE_ACCOUNT.RESULT_DIALOG.PROMOTION'),
+    resultClass: 'promot',
+    title: t('FREE_ACCOUNT.RESULT_DIALOG.PROMOT'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.ALREADY_EXIST_DESCRIPTION'),
     primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHALLENGE_NOW'),
+    secondaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {
       router.push({ name: ROUTES.ACCOUNT })
     }
   },
   [USER_GIVE_RESULT.SOLD_OUT]: {
-    resultClass: 'error',
+    resultClass: 'sorry',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.SORRY'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.SOLD_OUT_DESCRIPTION'),
     primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND'),
-    onPrimaryAction: () => {
-      emit('invite')
-    }
+    onPrimaryAction: () => {}
   },
   [USER_GIVE_RESULT.FAIL]: {
-    resultClass: 'error',
-    title: t('FREE_ACCOUNT.RESULT_DIALOG.SORRY'),
+    resultClass: 'failed',
+    title: t('FREE_ACCOUNT.RESULT_DIALOG.FAILED'),
     description: t('FREE_ACCOUNT.RESULT_DIALOG.FAIL_DESCRIPTION'),
-    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.INVITE_FRIEND'),
-    onPrimaryAction: () => {
-      emit('invite')
-    }
+    primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.LATER'),
+    onPrimaryAction: () => {}
   }
 }))
 
@@ -96,8 +94,8 @@ const description = computed(() => currentDialogConfig.value.description)
 // 根据结果类型获取主按钮文本
 const primaryButtonText = computed(() => currentDialogConfig.value.primaryButtonText)
 
-// 次要按钮文本（所有类型都是相同的）
-const secondaryButtonText = computed(() => t('FREE_ACCOUNT.RESULT_DIALOG.LATER'))
+// 根据结果类型获取次要按钮文本
+const secondaryButtonText = computed(() => currentDialogConfig.value.secondaryButtonText)
 
 // 主按钮点击事件
 const handlePrimaryAction = () => {

@@ -414,7 +414,9 @@ export const TEXTS = {
     COPY_SUCCESS: 'सफलतापूर्वक कॉपी किया गया',
     COPY_FAILED: 'कॉपी विफल',
     NO_CONTENT: 'कॉपी करने के लिए कोई सामग्री नहीं',
-    NO_DATA: 'कोई डेटा नहीं'
+    NO_DATA: 'कोई डेटा नहीं',
+    VERIFY: 'सत्यापित करें',
+    VERIFIED: 'सत्यापित है'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'पासवर्ड प्राप्त करने में विफल: {message}',
@@ -1679,6 +1681,71 @@ export const TEXTS = {
   },
   GUIDE: {
     STEP01_TITLE: 'हमें Vebson पर भरोसा है'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'मुफ्त खाता',
+    ACCOUNT: 'खाता',
+    TWO_STEP: 'दो चरण चुनौती',
+    VALID_DAYS: '30 दिन की वैधता',
+    UP_TO: 'अधिकतम $50 निकासी',
+    ONE_WITHDRAWAL: 'एक बार निकासी',
+    END_UP: 'समाप्त',
+    GET_NOW: 'अभी प्राप्त करें',
+    REMAINING: 'शेष',
+    RADEEM_NOW: 'तुरंत भुनाएं',
+    ACCOUNT_LABEL: 'खाता',
+    NO_NEED_WAIT: 'प्रतीक्षा करने की आवश्यकता नहीं',
+    NO_WAIT_NOTE: 'दोस्त के सहयोग के लिए प्रतीक्षा करने की आवश्यकता नहीं',
+    INVITE_FRIENDS: 'दोस्तों को आमंत्रित करें',
+    FRIENDS_SUPPORT_LIST: 'दोस्त सहायता सूची',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] ने [[account-balance]]${balance}[[/account-balance]] का खाता [[create-time]]{date}[[/create-time]] प्राप्त किया',
+    RECEIVED: 'पूरा हुआ',
+    NOT_STARTED: 'शुरू नहीं हुआ',
+    CLOSED: 'बंद',
+    SOLD_OUT: 'स्टॉक ख़त्म',
+    ONGOING: 'जारी',
+    INVITE_TEXT: 'मैं अभी मुफ्त फंडेड खाता प्राप्त कर रहा हूँ, आइए साथ में प्राप्त करें!',
+    SCAN_QR_CODE: '1. क्यूआर कोड स्कैन करें',
+    DOWNLOAD_AND_GET: '2. डाउनलोड करें और मुफ्त फंडेड खाता प्राप्त करें',
+    SAVE_THIS_PICTURE: 'यह चित्र सहेजें',
+    FREE_ACCOUNT_RECEIVED: 'मुफ्त खाता प्राप्त हो गया',
+    RESULT_DIALOG: {
+      // डायलॉग शीर्षक
+      CONGRATULATIONS: 'बधाई हो',
+      PROMOT: 'सूचना',
+      SORRY: 'क्षमा करें',
+      FAILED: 'विफल',
+
+      // डायलॉग विवरण
+      SUCCESS_DESCRIPTION: 'आपने मुफ्त खाता प्राप्त किया है! अभी देखें!',
+      ALREADY_EXIST_DESCRIPTION:
+        'आपके पास पहले से एक मुफ्त खाता है, पहले उसका उपयोग करें फिर नया प्राप्त करें',
+      SOLD_OUT_DESCRIPTION:
+        'मुफ्त खाता स्टॉक से बाहर है। आप दोस्तों की मदद से तुरंत खाता प्राप्त कर सकते हैं!',
+      FAIL_DESCRIPTION: 'मुफ्त खाता प्राप्त करने में विफल। कृपया बाद में पुनः प्रयास करें।',
+
+      // बटन टेक्स्ट
+      CHECK_IT_NOW: 'अभी देखें',
+      CHALLENGE_NOW: 'अभी चुनौती लें',
+      INVITE_FRIEND: 'दोस्त को आमंत्रित करें',
+      LATER: 'बाद में'
+    },
+    // निमंत्रित उपयोगकर्ता स्थिति
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'KYC के लिए प्रतीक्षा',
+      SUPPORT_SUCCESSFULLY: 'सफलतापूर्वक सहायता की'
+    },
+    // प्रश्नोत्तरी संबंधित टेक्स्ट
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. मुफ्त खाते की वैधता अवधि कितनी है?',
+      MAX_WITHDRAWALS: '2. आप इस मुफ्त खाते से कितनी बार निकासी कर सकते हैं?',
+      MAX_PAYOUT: '3. आप मुफ्त खाते से अधिकतम कितना लाभ निकाल सकते हैं?',
+      DAYS: '{number} दिन',
+      TIMES: '{number} बार',
+      ERROR_MESSAGE: 'गलत उत्तर',
+      VIEW_MT5_INFO: 'MT5 लॉगिन जानकारी देखें'
+    }
   }
 }
 

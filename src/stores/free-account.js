@@ -20,13 +20,16 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     giveState: FREE_ACCOUNT_GIVE_STATE.NOT_STARTED,
     countDownSeconds: 0,
     accountBalance: 0,
-    remainNum: 0
+    remainNum: 0,
+    inviteNum: 0,
+    inviteUserList: []
   })
   const giveLogList = ref([])
   const loading = ref(false)
   const error = ref(null)
   const inviteLink = ref('')
   const inviteUserList = ref([])
+  const inviteNum = ref(0) // 邀请人数量
 
   // 状态计算属性
   const successInviteCount = computed(() => {
@@ -34,7 +37,7 @@ export const useFreeAccountStore = defineStore('free-account', () => {
   })
 
   const canGetFreeAccountByInvites = computed(() => {
-    return successInviteCount.value >= 3
+    return inviteNum.value >= 3
   })
 
   // 模拟日志数据
@@ -106,7 +109,8 @@ export const useFreeAccountStore = defineStore('free-account', () => {
 
     try {
       const response = await getPropInviteUserListApi()
-      inviteUserList.value = response.data || []
+      inviteUserList.value = response.data?.inviteUserList || []
+      inviteNum.value = response.data?.inviteNum || 0
       return response
     } catch (err) {
       console.error('Failed to fetch prop invite user list:', err)
@@ -119,24 +123,50 @@ export const useFreeAccountStore = defineStore('free-account', () => {
 
   // 格式化领取记录的文本
   const formatGiveLogText = item => {
-    return {
-      html: t('FREE_ACCOUNT.LOG_TEXT', {
-        username: item.vebsonUserName,
-        balance: item.accountBalance,
-        date: item.createTime.split(' ')[0]
-      })
-    }
+    // 先处理插值
+    const interpolatedText = t('FREE_ACCOUNT.LOG_TEXT', {
+      username: item.vebsonUserName,
+      balance: item.accountBalance,
+      date: item.createTime.split(' ')[0]
+    })
+
+    // 再处理高亮标签
+    const formattedHtml = interpolatedText
+      .replace(/\[\[user-name\]\](.*?)\[\[\/user-name\]\]/g, '<span class="user-name">$1</span>')
+      .replace(
+        /\[\[account-balance\]\](.*?)\[\[\/account-balance\]\]/g,
+        '<span class="account-balance">$1</span>'
+      )
+      .replace(
+        /\[\[create-time\]\](.*?)\[\[\/create-time\]\]/g,
+        '<span class="create-time">$1</span>'
+      )
+
+    return { html: formattedHtml }
   }
 
   // 格式化模拟日志数据的文本
   const formatMockLogText = mockItem => {
-    return {
-      html: t('FREE_ACCOUNT.LOG_TEXT', {
-        username: mockItem.username,
-        balance: mockItem.balance,
-        date: mockItem.date
-      })
-    }
+    // 先处理插值
+    const interpolatedText = t('FREE_ACCOUNT.LOG_TEXT', {
+      username: mockItem.username,
+      balance: mockItem.balance,
+      date: mockItem.date
+    })
+
+    // 再处理高亮标签
+    const formattedHtml = interpolatedText
+      .replace(/\[\[user-name\]\](.*?)\[\[\/user-name\]\]/g, '<span class="user-name">$1</span>')
+      .replace(
+        /\[\[account-balance\]\](.*?)\[\[\/account-balance\]\]/g,
+        '<span class="account-balance">$1</span>'
+      )
+      .replace(
+        /\[\[create-time\]\](.*?)\[\[\/create-time\]\]/g,
+        '<span class="create-time">$1</span>'
+      )
+
+    return { html: formattedHtml }
   }
 
   // 获取时间段状态文本
@@ -266,6 +296,7 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     mockLogs,
     inviteLink,
     inviteUserList,
+    inviteNum,
     // 计算属性
     successInviteCount,
     canGetFreeAccountByInvites,

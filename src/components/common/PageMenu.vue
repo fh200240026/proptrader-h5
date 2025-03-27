@@ -11,7 +11,18 @@
       <div class="page-left-layout" v-show="modelValue" @click="updateShow(false)">
         <div class="layout-container" @click.stop>
           <div class="layout-content">
-            <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
+            <div class="avatar-container">
+              <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
+              <div class="verify-badge" :class="{ verified: isUserVerified }">
+                <span v-if="!isUserVerified" class="icon-circle">
+                  <van-icon name="cross" size="8" color="#fff" />
+                </span>
+                <span v-else class="icon-circle verified-icon">
+                  <van-icon name="success" size="8" color="#fff" />
+                </span>
+                {{ isUserVerified ? t('COMMON.VERIFIED') : t('COMMON.VERIFY') }}
+              </div>
+            </div>
             <div
               v-for="item in menuList"
               :key="item.text"
@@ -210,6 +221,11 @@ const avatar = computed(() => {
   return userStore.userInfo?.avatar || defaultAvatar
 })
 
+// 计算用户是否已认证
+const isUserVerified = computed(() => {
+  return userStore.userInfo?.infoCompleteProgress === 3
+})
+
 // 获取国旗图标
 const getFlagIcon = code => {
   const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
@@ -349,10 +365,11 @@ const isLocaleMatch = (code1, code2) => {
 }
 
 // 添加事件监听器来打开菜单
-onMounted(() => {
+onMounted(async () => {
   document.addEventListener('open-page-menu', () => {
     updateShow(true)
   })
+  await userStore.getUserInfo()
 })
 
 onUnmounted(() => {
@@ -381,6 +398,11 @@ onUnmounted(() => {
   height: 100%;
   background: rgb(0 0 0 / 70%);
   backdrop-filter: blur(16.32px);
+  font-family: $font-family-sf-ui;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui;
+  }
 
   .layout-container {
     width: 80%;
@@ -404,12 +426,66 @@ onUnmounted(() => {
         rgb(255 255 255 / 30%) 81%
       );
 
+      .avatar-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-left: 30px;
+        margin-bottom: 32px;
+      }
+
       .avatar {
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        margin-bottom: 32px;
-        margin-left: 30px;
+      }
+
+      .verify-badge {
+        /* 自动布局 */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 24px;
+        padding: 8px 12px;
+        background: #ffdcdd;
+        color: #f90000;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        min-width: 74px;
+        background-color: #ffdcdd;
+        border-radius: 4px;
+        opacity: 1;
+        box-sizing: border-box;
+        border: 1px solid rgb(255 0 0 / 37%);
+        line-height: 24px;
+        letter-spacing: 0.35px;
+        margin-left: 10px;
+
+        .icon-circle {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 12px;
+          height: 12px;
+          background-color: #f90000;
+          border-radius: 50%;
+          margin-right: 4px;
+
+          .van-icon {
+            margin-left: 1px;
+          }
+
+          &.verified-icon {
+            background-color: #009303;
+          }
+        }
+
+        &.verified {
+          border: 1px solid #009303;
+          background-color: #dcffe0;
+          color: #009303;
+        }
       }
 
       .menu-item {
