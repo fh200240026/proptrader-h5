@@ -112,7 +112,7 @@ const progressPercentage = computed(() => {
   // 进度值最大为3（100%）
   const offset = 1
   const cappedProgress = Math.min(animatedProgress.value, 3)
-  const progress = (3 / 3) * 100
+  const progress = (cappedProgress / 3) * 100
   return progress === 100 ? progress : progress + offset
 })
 
