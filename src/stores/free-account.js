@@ -7,7 +7,12 @@ import {
   getPropInviteLinkApi,
   getPropInviteUserListApi
 } from '@/server/api/free-account'
-import { FREE_ACCOUNT_GIVE_STATE, USER_GIVE_STATE, USER_GIVE_RESULT } from '@/constants/enums'
+import {
+  FREE_ACCOUNT_GIVE_STATE,
+  USER_GIVE_STATE,
+  USER_GIVE_RESULT,
+  FREE_ACCOUNT_GIVE_WAY
+} from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
 
 export const useFreeAccountStore = defineStore('free-account', () => {
@@ -264,12 +269,12 @@ export const useFreeAccountStore = defineStore('free-account', () => {
   }
 
   // 领取免费账户
-  const giveFreeAccount = async () => {
+  const giveFreeAccount = async (giveWay = 0) => {
     loading.value = true
     error.value = null
 
     try {
-      const response = await giveFreeAccountApi()
+      const response = await giveFreeAccountApi({ giveWay })
       return response
     } catch (err) {
       console.error('Failed to give free account:', err)
@@ -304,6 +309,7 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     FREE_ACCOUNT_GIVE_STATE,
     USER_GIVE_STATE,
     USER_GIVE_RESULT,
+    FREE_ACCOUNT_GIVE_WAY,
     // 方法
     fetchFreeAccountGiveDetail,
     fetchFreeAccountGiveLogList,

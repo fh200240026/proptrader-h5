@@ -33,11 +33,12 @@ export const getFreeAccountGiveLogListApi = () => {
 }
 
 // 领取免费账户
-export const giveFreeAccountApi = () => {
+export const giveFreeAccountApi = (params = {}) => {
   return apiAdapter(
     `/ftmo/giveFreeAccount`,
     {
-      method: 'POST'
+      method: 'POST',
+      data: params
     },
     {
       path: 'free-account-give.js',

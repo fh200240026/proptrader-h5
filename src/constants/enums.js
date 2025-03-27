@@ -715,3 +715,14 @@ export const USER_GIVE_RESULT = {
   SOLD_OUT: 2, // 已领光
   FAIL: 3 // 领取失败
 }
+
+/**
+ * 免费账户领取方式枚举
+ * @enum {number}
+ */
+export const FREE_ACCOUNT_GIVE_WAY = {
+  /** 时间点领取 */
+  TIME_POINT: 0,
+  /** 邀请好友领取 */
+  INVITE_FRIENDS: 1
+}

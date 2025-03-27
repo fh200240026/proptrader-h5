@@ -131,7 +131,9 @@ const handleInvite = () => {
 // 立即获取按钮点击事件
 const handleGetNow = async () => {
   try {
-    const response = await freeAccountStore.giveFreeAccount()
+    const response = await freeAccountStore.giveFreeAccount(
+      freeAccountStore.FREE_ACCOUNT_GIVE_WAY.INVITE_FRIENDS
+    )
 
     // 根据领取结果处理
     const result = response.data?.userGiveResult
@@ -341,8 +343,8 @@ onMounted(async () => {
       }
 
       &.get-now {
-        background: linear-gradient(184deg, #07c557 11%, #05a141 91%);
-        box-shadow: 0 5px 15px rgb(5 161 65 / 30%);
+        // background: linear-gradient(184deg, #07c557 11%, #05a141 91%);
+        // box-shadow: 0 5px 15px rgb(5 161 65 / 30%);
       }
     }
   }

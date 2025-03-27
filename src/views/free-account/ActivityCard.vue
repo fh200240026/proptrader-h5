@@ -164,8 +164,10 @@ const handleGetNow = async () => {
   try {
     // 设置加载状态为true
     isGetNowButtonLoading.value = true
-    // 调用领取免费账户API
-    const response = await freeAccountStore.giveFreeAccount()
+    // 调用领取免费账户API，使用时间点领取方式
+    const response = await freeAccountStore.giveFreeAccount(
+      freeAccountStore.FREE_ACCOUNT_GIVE_WAY.TIME_POINT
+    )
 
     // 根据领取结果处理
     const result = response.data?.userGiveResult
