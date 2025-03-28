@@ -393,7 +393,7 @@ onBeforeUnmount(() => {
     position: absolute;
     top: 235px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -423,13 +423,11 @@ onBeforeUnmount(() => {
     width: 258px;
     height: 56px;
     text-align: center;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
     margin-top: 20px;
-    will-change: transform;
     cursor: pointer;
 
     &.disabled {
-      // background-color: rgb(255 255 255 / 30%);
       opacity: 0.3;
       cursor: not-allowed;
       pointer-events: none;
@@ -515,6 +513,14 @@ onBeforeUnmount(() => {
     border-radius: 182px;
     border: 2px solid #fff;
     color: #fff;
+
+    .button-text {
+      z-index: 1;
+      display: block;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+    }
   }
 
   // 成功信息样式

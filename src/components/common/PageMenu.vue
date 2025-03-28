@@ -372,6 +372,17 @@ onMounted(async () => {
   await userStore.getUserInfo()
 })
 
+// 监听菜单打开状态，当菜单打开时重新获取用户信息
+watch(
+  () => props.modelValue,
+  async (newValue, oldValue) => {
+    // 只有当菜单从关闭变为打开时才刷新用户信息
+    if (newValue && !oldValue) {
+      await userStore.getUserInfo()
+    }
+  }
+)
+
 onUnmounted(() => {
   document.removeEventListener('open-page-menu', () => {
     updateShow(true)
@@ -458,7 +469,7 @@ onUnmounted(() => {
         opacity: 1;
         box-sizing: border-box;
         border: 1px solid rgb(255 0 0 / 37%);
-        line-height: 24px;
+        line-height: normal;
         letter-spacing: 0.35px;
         margin-left: 10px;
 
@@ -483,7 +494,7 @@ onUnmounted(() => {
 
         &.verified {
           border: 1px solid #009303;
-          background-color: #dcffe0;
+          background-color: rgba(#ccffda, 0.4);
           color: #009303;
         }
       }

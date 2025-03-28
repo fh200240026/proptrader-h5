@@ -245,9 +245,7 @@ onBeforeUnmount(() => {
       height: 17px;
       transform-style: preserve-3d;
       transform-origin: center center;
-      will-change: transform;
-
-      //   box-shadow: 0 2px 5px rgb(0 0 0 / 20%);
+      transform: translateZ(0);
 
       .digit-front,
       .digit-back {
@@ -274,7 +272,7 @@ onBeforeUnmount(() => {
       }
 
       .digit-back {
-        transform: rotateX(180deg);
+        transform: rotateX(180deg) translateZ(0);
       }
     }
   }

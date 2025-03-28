@@ -127,39 +127,6 @@ onMounted(async () => {
     font-family: $font-family-sf-ui;
   }
 
-  //   .scroll-wrapper {
-  //     position: absolute;
-  //     z-index: 1;
-  //     inset: 0;
-  //     overflow: hidden auto;
-  //     -webkit-overflow-scrolling: touch;
-  //     overscroll-behavior: none;
-  //     scroll-behavior: auto;
-  //     padding-bottom: calc(env(safe-area-inset-bottom) + 45px);
-
-  //     &::-webkit-scrollbar {
-  //       display: none;
-  //     }
-  //   }
-
-  //   .scroll-content {
-  //     min-height: 100%;
-  //     padding-bottom: 25px;
-  //     overscroll-behavior: none;
-  //     position: relative;
-  //     z-index: 1;
-
-  //     // 背景图片
-  //     .background-image {
-  //       position: absolute;
-  //       top: 0;
-  //       left: 0;
-  //       z-index: 0;
-  //       width: 100%;
-  //       object-fit: contain;
-  //     }
-  //   }
-
   .free-account-container {
     position: relative;
     z-index: 1;

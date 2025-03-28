@@ -123,7 +123,7 @@
         v-model="formData.referrer"
         :placeholder="t('PLACEHOLDERS.REFERRER')"
         clearable
-        :disabled="!!referrer"
+        :disabled="!!props.inviteCode"
       />
     </div>
 
