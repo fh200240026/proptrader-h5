@@ -43,7 +43,7 @@
           >
             <div class="time">{{ timeSlot.timePoint }}</div>
             <div class="status">
-              {{ freeAccountStore.getTimeSlotStatusText(timeSlot.giveState) }}
+              {{ freeAccountStore.getTimeSlotStatusText(timeSlot.giveState, timeSlot) }}
             </div>
           </div>
         </div>
@@ -52,7 +52,7 @@
 
     <!-- 倒计时部分 -->
     <div class="countdown">
-      <span class="end-up">{{ t('FREE_ACCOUNT.END_UP') }}</span>
+      <span class="end-up">{{ t('FREE_ACCOUNT.COUNTDOWN') }}</span>
       <Countdown
         :time="freeAccountStore.freeAccountData.countDownSeconds"
         :enable-flip="true"
@@ -203,7 +203,6 @@ const handleGetNow = async () => {
 
 // 倒计时结束回调
 const handleCountdownEnd = () => {
-  console.log('倒计时结束')
   // 向父组件通知倒计时结束
   emit('countdownEnd')
 }

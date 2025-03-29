@@ -80,6 +80,8 @@ const handleSecondaryAction = () => {
   flex-direction: column;
   align-items: center;
   width: 280px;
+  min-height: 210px;
+  max-height: 50vh;
   padding: 24px 20px 16px;
   border-radius: 8px;
   text-align: center;
@@ -138,15 +140,17 @@ const handleSecondaryAction = () => {
   color: rgb(0 0 0 / 80%);
   font-size: 15px;
   font-weight: normal;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
   line-height: 18px;
   text-align: left;
   min-height: 56px;
-  max-height: 50vh;
+  max-height: calc(100% - 120px);
   overflow-y: auto;
 }
 
 .buttons {
+  position: absolute;
+  bottom: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -159,6 +163,7 @@ const handleSecondaryAction = () => {
   align-items: center;
   width: 250px;
   height: 44px;
+  margin-bottom: 8px;
   background-color: #f15c43;
   color: white;
   font-size: 18px;
@@ -174,7 +179,7 @@ const handleSecondaryAction = () => {
 }
 
 .secondary-button {
-  padding: 8px;
+  padding: 0 8px;
   color: #999;
   font-size: 15px;
   font-weight: normal;

@@ -175,20 +175,54 @@ export const useFreeAccountStore = defineStore('free-account', () => {
   }
 
   // 获取时间段状态文本
-  const getTimeSlotStatusText = giveState => {
-    switch (giveState) {
-      case FREE_ACCOUNT_GIVE_STATE.ON_GOING:
-        return t('FREE_ACCOUNT.ONGOING')
-      case FREE_ACCOUNT_GIVE_STATE.NOT_STARTED:
-        return t('FREE_ACCOUNT.NOT_STARTED')
-      case FREE_ACCOUNT_GIVE_STATE.CLOSED:
-        return t('FREE_ACCOUNT.CLOSED')
-      case FREE_ACCOUNT_GIVE_STATE.SOLD_OUT:
-        // 在时间段区域，已领光状态也显示为进行中
-        return t('FREE_ACCOUNT.ONGOING')
-      default:
-        return ''
+  const getTimeSlotStatusText = (giveState, timeSlot) => {
+    // 状态文本映射
+    const statusTextMap = {
+      [FREE_ACCOUNT_GIVE_STATE.ON_GOING]: t('FREE_ACCOUNT.ONGOING'),
+      [FREE_ACCOUNT_GIVE_STATE.NOT_STARTED]: t('FREE_ACCOUNT.NOT_STARTED'),
+      [FREE_ACCOUNT_GIVE_STATE.CLOSED]: t('FREE_ACCOUNT.CLOSED'),
+      [FREE_ACCOUNT_GIVE_STATE.SOLD_OUT]: t('FREE_ACCOUNT.ONGOING')
     }
+
+    // 检查是否有正在进行中的时间段（包括已领光状态）
+    const hasOngoingTimeSlot = freeAccountData.value.giveTimeList.some(
+      slot =>
+        slot.giveState === FREE_ACCOUNT_GIVE_STATE.ON_GOING ||
+        slot.giveState === FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+    )
+
+    // 如果有进行中的时间段，直接返回常规状态文本
+    if (hasOngoingTimeSlot) {
+      return statusTextMap[giveState] || ''
+    }
+
+    // 确定下一个即将开始的时间段
+    const nextTimeSlot = getNextTimeSlot()
+
+    // 如果当前时间段是下一个即将开始的时间段，显示为"Coming"
+    if (nextTimeSlot && timeSlot.timeCode === nextTimeSlot.timeCode) {
+      return t('FREE_ACCOUNT.COMING')
+    }
+
+    // 否则返回常规状态文本
+    return statusTextMap[giveState] || ''
+  }
+
+  // 获取下一个即将开始的时间段
+  const getNextTimeSlot = () => {
+    const { giveTimeList } = freeAccountData.value
+
+    // 优先查找未开始的时间段
+    const firstNotStartedSlot = giveTimeList.find(
+      slot => slot.giveState === FREE_ACCOUNT_GIVE_STATE.NOT_STARTED
+    )
+
+    if (firstNotStartedSlot) {
+      return firstNotStartedSlot
+    }
+
+    // 如果没有未开始的时间段，返回第一个已关闭的时间段
+    return giveTimeList.find(slot => slot.giveState === FREE_ACCOUNT_GIVE_STATE.CLOSED)
   }
 
   // 获取按钮文本

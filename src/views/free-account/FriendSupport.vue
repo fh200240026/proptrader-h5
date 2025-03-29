@@ -44,16 +44,24 @@
 
       <div class="support-progress">
         <div class="progress-bar" ref="progressBarRef">
-          <!-- 合并进度条和指示器 -->
+          <!-- 进度条 -->
           <div
             class="progress-with-indicator"
             :style="{ width: `${progressPercentage}%` }"
             :class="{
-              'zero-progress': progressPercentage === 0,
+              'zero-progress': progressPercentage === 0 + 1,
               'full-progress': progressPercentage === 100
             }"
           ></div>
-          <span class="mark" v-for="i in 3" :key="i" :style="{ left: `${i * 33.3}%` }"></span>
+
+          <!-- 节点标记 - 修改节点样式 -->
+          <span
+            v-for="i in 3"
+            :key="i"
+            class="mark"
+            :class="{ completed: successInviteCount >= i }"
+            :style="{ left: `${i * 33.3}%` }"
+          ></span>
         </div>
         <div class="progress-labels">
           <span class="label" style="left: 0">0</span>
@@ -304,7 +312,7 @@ onMounted(async () => {
       .label {
         color: #ff0c0c;
         font-size: 15px;
-        font-weight: 500;
+        font-weight: bold;
 
         .value {
           font-size: 15px;
@@ -370,38 +378,23 @@ onMounted(async () => {
 
     .support-progress {
       position: relative;
-      margin: -10px 0 16px;
+      margin: 15px 0;
 
       .progress-bar {
         position: relative;
+        width: 100%;
         height: 8px;
-        background: #fff4ee;
+        background-color: rgb(255 255 255 / 50%);
         border-radius: 4px;
-        overflow: visible; /* 修改为visible，让指示器可以显示在进度条外 */
+        overflow: visible; // 修改为visible以显示溢出的节点圆点
 
-        // 整合后的进度条和指示器
         .progress-with-indicator {
-          position: absolute;
-          top: 0;
-          left: 0;
-          z-index: 2;
+          position: relative;
           height: 100%;
-          transition: width 0.3s ease;
+          background: linear-gradient(90deg, #ffa726, #ff5722);
           border-radius: 4px;
+          transition: width 0.5s ease;
 
-          // 进度条背景
-          &::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #ffb623 1%, #ff3d20 100%);
-            border-radius: 4px;
-          }
-
-          // 指示器小圆点
           &::after {
             content: '';
             position: absolute;
@@ -418,21 +411,27 @@ onMounted(async () => {
 
           // 进度为0时指示器位置调整
           &.zero-progress::after {
-            right: 0;
-          }
-
-          // 进度为100时
-          &.full-progress {
+            right: 0 !important;
           }
         }
 
         .mark {
           position: absolute;
-          top: 0;
-          z-index: 1;
-          width: 2px;
-          height: 8px;
+          top: 50%;
+          z-index: 2;
+          width: 4px;
+          height: 4px;
+          margin-left: -2px; // 居中对齐
           background-color: #fff;
+          border: 2px solid #fff;
+          border-radius: 50%;
+          transform: translateY(-50%);
+          box-sizing: border-box;
+
+          &.completed {
+            background-color: #fff;
+            border-color: #fff;
+          }
         }
       }
 

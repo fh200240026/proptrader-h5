@@ -42,7 +42,7 @@
               render-as="svg"
               class="qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo_color.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
           </div>
 
           <div class="instructions">
@@ -51,7 +51,7 @@
           </div>
 
           <div class="trustpilot-container">
-            <img class="logo" src="@/assets/images/logo/logo_color.png" />
+            <img class="logo" src="@/assets/images/logo/vlogo_color.png" />
             <div class="trustpilot-content">
               <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
               <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>
@@ -348,7 +348,7 @@ const saveImage = async () => {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 30px;
+        width: 35px;
         height: 30px;
         padding: 2px;
         transform: translate(-50%, -50%);
@@ -391,8 +391,8 @@ const saveImage = async () => {
         position: absolute;
         top: -50%;
         left: -50%;
-        width: 80px;
-        height: 80px;
+        width: 48px;
+        height: 40px;
         margin: 40px 130px;
         transform: translate(-50%, -50%);
       }
@@ -401,7 +401,7 @@ const saveImage = async () => {
         display: flex;
         justify-content: center;
         align-items: center;
-        margin: 0 0 0 80px;
+        margin: 0 0 0 70px;
 
         .trustpilot-logo {
           width: 8px;
@@ -421,7 +421,7 @@ const saveImage = async () => {
         align-items: center;
         width: 108px;
         height: 20px;
-        margin: 0 0 0 80px;
+        margin: 0 0 0 70px;
         background-color: #ff9b71;
         color: #fff;
         font-size: 10px;

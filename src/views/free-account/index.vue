@@ -10,7 +10,7 @@
 
       <img
         class="background-image"
-        src="@/assets/images/free-account/free-account-background@2x.png"
+        src="@/assets/images/free-account/free-account-background@2x.jpg"
         alt=""
       />
       <!-- 顶部标题 -->
@@ -111,7 +111,8 @@ const fetchAllData = async () => {
 // 组件挂载时获取数据
 onMounted(async () => {
   await fetchAllData()
-  // handleGetNow(freeAccountStore.USER_GIVE_RESULT.SOLD_OUT)
+  // 测试用
+  // handleGetNow(freeAccountStore.USER_GIVE_RESULT.SUCCESS)
 })
 </script>
 

@@ -303,6 +303,7 @@ onMounted(async () => {
     padding: 15px 20px;
     background: rgb(255 252 252 / 8%);
     border-radius: 16px;
+    border: 0.5px solid rgb(255 255 255 / 40%);
 
     &::before {
       position: absolute;
@@ -314,16 +315,18 @@ onMounted(async () => {
     }
 
     &.failed {
-      &::before {
-        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: exclude;
-      }
+      // &::before {
+      //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+      //   mask:
+      //     linear-gradient(#fff 0 0) content-box,
+      //     linear-gradient(#fff 0 0);
+      //   mask-composite: exclude;
+      // }
     }
 
     &.ongoing {
+      border: none;
+
       .value {
         font-weight: bold !important;
       }
@@ -351,6 +354,8 @@ onMounted(async () => {
     }
 
     &.free {
+      border: none;
+
       .value {
         font-weight: bold !important;
       }

@@ -14,11 +14,9 @@
               }"
               @click="selectOption(0, 1)"
             >
-              <van-icon
-                v-if="showResults && selectedOptions[0] === 1"
-                name="cross"
-                class="icon-error"
-              />
+              <template v-if="showResults && selectedOptions[0] === 1">
+                <van-icon name="cross" class="icon-error" />
+              </template>
               {{ t('FREE_ACCOUNT.FREE_ACCOUNT_QUIZ.DAYS', { number: 1 }) }}
             </div>
             <div
@@ -304,9 +302,10 @@ watch(
         display: flex;
         justify-content: center;
         align-items: center;
-        flex: 1;
+        box-sizing: border-box;
         width: 120px;
         height: 36px;
+        padding: 10px 2px;
         color: #333;
         font-size: 14px;
         font-weight: 600;
@@ -322,6 +321,7 @@ watch(
 
         &.selected {
           border: 1px solid #e25828;
+          color: #e25828;
         }
 
         &.correct {
@@ -342,18 +342,12 @@ watch(
           color: #fff;
         }
 
-        .icon-success {
-          position: absolute;
-          left: 8px;
-
-          //   color: #07c557;
-        }
-
+        .icon-success,
         .icon-error {
-          position: absolute;
-          left: 8px;
-
-          //   color: #f26643;
+          display: inline-block;
+          vertical-align: middle;
+          margin-right: 2px;
+          font-size: 18px;
         }
       }
     }
