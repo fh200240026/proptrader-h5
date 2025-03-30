@@ -619,7 +619,15 @@ export const POPUP_BURIAL_POINT_TYPE = {
   /** 组合优惠券弹窗点击 */
   COMBINED_COUPON_CLICK: 61,
   /** 活动详情页访问 */
-  EVENT_DETAIL_SHOW: 100
+  EVENT_DETAIL_SHOW: 100,
+  /** 免费账户领取页面展示 */
+  FREE_ACCOUNT_GIVE_PAGE_SHOW: 110,
+  /** 免费账户领取页面点击邀请好友 */
+  FREE_ACCOUNT_GIVE_PAGE_INVITE_CLICK: 111,
+  /** 免费账户领取页面点击领取按钮 */
+  FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK: 112,
+  /** 免费账户领取页面领取成功 */
+  FREE_ACCOUNT_GIVE_PAGE_SUCCESS: 113
 }
 
 /**

@@ -41,6 +41,8 @@ import ActivityCard from './ActivityCard.vue'
 import FriendSupport from './FriendSupport.vue'
 import ReceiveResultDialog from './ReceiveResultDialog.vue'
 import { useFreeAccountStore } from '@/stores/free-account'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -110,6 +112,13 @@ const fetchAllData = async () => {
 
 // 组件挂载时获取数据
 onMounted(async () => {
+  // 记录埋点 - 免费账户领取页面展示（非阻塞方式）
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SHOW
+    })
+  )
+
   await fetchAllData()
   // 测试用
   // handleGetNow(freeAccountStore.USER_GIVE_RESULT.SUCCESS)

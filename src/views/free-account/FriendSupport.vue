@@ -107,6 +107,8 @@ import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
 import { useFreeAccountStore } from '@/stores/free-account'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const freeAccountStore = useFreeAccountStore()
@@ -130,6 +132,14 @@ const showInviteDialog = ref(false)
 // 邀请按钮点击事件
 const handleInvite = () => {
   console.log('Invite Friends clicked')
+
+  // 记录埋点 - 免费账户领取页面点击邀请好友（非阻塞方式）
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_INVITE_CLICK
+    })
+  )
+
   // 显示邀请二维码对话框
   showInviteDialog.value = true
   // 触发邀请事件
@@ -139,12 +149,28 @@ const handleInvite = () => {
 // 立即获取按钮点击事件
 const handleGetNow = async () => {
   try {
+    // 记录埋点 - 免费账户领取页面点击领取按钮（非阻塞方式）
+    Promise.resolve(
+      saveBurialPointLogApi({
+        pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK
+      })
+    )
+
     const response = await freeAccountStore.giveFreeAccount(
       freeAccountStore.FREE_ACCOUNT_GIVE_WAY.INVITE_FRIENDS
     )
 
     // 根据领取结果处理
     const result = response.data?.userGiveResult
+
+    // 如果领取成功，记录埋点 - 免费账户领取页面领取成功
+    if (result === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
+      Promise.resolve(
+        saveBurialPointLogApi({
+          pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SUCCESS
+        })
+      )
+    }
 
     // 通知父组件显示对应弹窗
     emit('getNow', result)
@@ -205,18 +231,6 @@ defineExpose({
 
 // 组件挂载后执行动画
 onMounted(async () => {
-  // 确保免费账户数据已加载
-  if (
-    freeAccountStore.freeAccountData.accountBalance === 0 &&
-    freeAccountStore.freeAccountData.giveTimeList.length === 0
-  ) {
-    try {
-      await freeAccountStore.fetchFreeAccountGiveDetail()
-    } catch (error) {
-      console.error('Failed to fetch free account details:', error)
-    }
-  }
-
   // 获取邀请用户列表
   try {
     await freeAccountStore.fetchPropInviteUserList()
@@ -384,7 +398,7 @@ onMounted(async () => {
         position: relative;
         width: 100%;
         height: 8px;
-        background-color: rgb(255 255 255 / 50%);
+        background: #fff4ee;
         border-radius: 4px;
         overflow: visible; // 修改为visible以显示溢出的节点圆点
 

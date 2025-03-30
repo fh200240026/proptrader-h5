@@ -110,6 +110,8 @@ import { ref, computed, onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Countdown from './Countdown.vue'
 import { useFreeAccountStore } from '@/stores/free-account'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const freeAccountStore = useFreeAccountStore()
@@ -162,6 +164,13 @@ const startLogRotation = () => {
 // 获取按钮点击事件
 const handleGetNow = async () => {
   try {
+    // 记录埋点 - 免费账户领取页面点击领取按钮（非阻塞方式）
+    Promise.resolve(
+      saveBurialPointLogApi({
+        pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK
+      })
+    )
+
     // 设置加载状态为true
     isGetNowButtonLoading.value = true
     // 调用领取免费账户API，使用时间点领取方式
@@ -172,21 +181,13 @@ const handleGetNow = async () => {
     // 根据领取结果处理
     const result = response.data?.userGiveResult
 
-    switch (result) {
-      case freeAccountStore.USER_GIVE_RESULT.SUCCESS:
-        console.log('Get Now success')
-        break
-      case freeAccountStore.USER_GIVE_RESULT.ALREADY_EXIST:
-        console.log('User already has a free account')
-        break
-      case freeAccountStore.USER_GIVE_RESULT.SOLD_OUT:
-        console.log('Free accounts sold out')
-        break
-      case freeAccountStore.USER_GIVE_RESULT.FAIL:
-        console.log('Failed to get free account')
-        break
-      default:
-        console.log('Unknown result', result)
+    // 如果领取成功，记录埋点 - 免费账户领取页面领取成功
+    if (result === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
+      Promise.resolve(
+        saveBurialPointLogApi({
+          pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SUCCESS
+        })
+      )
     }
 
     // 通知父组件显示对应弹窗
