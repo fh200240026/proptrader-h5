@@ -36,11 +36,10 @@
             class="time-slot"
             :class="{
               active: freeAccountStore.isTimeSlotOngoing(timeSlot.giveState),
-              closed:
-                timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.CLOSED ||
-                timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.SOLD_OUT
+              closed: timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.CLOSED
             }"
           >
+            <div class="timezone">UTC/GMT</div>
             <div class="time">{{ timeSlot.timePoint }}</div>
             <div class="status">
               {{ freeAccountStore.getTimeSlotStatusText(timeSlot.giveState, timeSlot) }}
@@ -314,7 +313,7 @@ onBeforeUnmount(() => {
   // 时间段容器和样式
   .time-slots-container {
     position: absolute;
-    top: 170px;
+    top: 165px;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
@@ -349,6 +348,11 @@ onBeforeUnmount(() => {
       text-align: center;
       border-radius: 8px;
 
+      .timezone {
+        font-size: 10px;
+        font-weight: normal;
+      }
+
       .time {
         color: #333;
         font-size: 15px;
@@ -370,6 +374,10 @@ onBeforeUnmount(() => {
       }
 
       &.active {
+        .timezone {
+          color: #ff0c0c;
+        }
+
         .time {
           color: #ff0c0c;
         }
@@ -391,7 +399,7 @@ onBeforeUnmount(() => {
   // 倒计时样式
   .countdown {
     position: absolute;
-    top: 235px;
+    top: 245px;
     left: 50%;
     transform: translateX(-50%) translateZ(0);
     display: flex;

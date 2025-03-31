@@ -8,7 +8,7 @@
       @change="handleSwiperChange"
     >
       <!-- 第一个固定banner -->
-      <van-swipe-item @click="handleDefaultBannerClick()">
+      <van-swipe-item>
         <img
           class="banner-img"
           src="@/assets/images/home/home-banner@2x.png"
@@ -137,7 +137,8 @@ const updateBannerThemeColor = bannerId => {
     '1889994941626826753': '#282224',
     '1889995309895106561': '#003942',
     '1897639122125926401': '#191919',
-    '1897842354458652674': '#111717'
+    '1897842354458652674': '#111717',
+    '1906562605190934529': '#f1295e'
     // 其他banner的颜色可以通过id进行映射
     // 例如: 'banner-id-1': '#2c5282'
   }
@@ -196,13 +197,6 @@ const handleBannerClick = banner => {
     // 外部跳转
     window.open(banner.url, '_blank')
   }
-}
-
-const handleDefaultBannerClick = () => {
-  router.push({
-    path: '/free-account',
-    query: { bannerId: 'default' }
-  })
 }
 
 // 在组件挂载时初始化第一张轮播图的主题色

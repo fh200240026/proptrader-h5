@@ -10,7 +10,7 @@
 
       <img
         class="background-image"
-        src="@/assets/images/free-account/free-account-background@2x.jpg"
+        src="@/assets/images/free-account/free-account-background@2x_high.jpg"
         alt=""
       />
       <!-- 顶部标题 -->
