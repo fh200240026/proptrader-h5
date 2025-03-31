@@ -8,7 +8,7 @@
       @change="handleSwiperChange"
     >
       <!-- 第一个固定banner -->
-      <van-swipe-item>
+      <!-- <van-swipe-item>
         <img
           class="banner-img"
           src="@/assets/images/home/home-banner@2x.png"
@@ -53,7 +53,7 @@
             <div class="traders-count">{{ t('HOME.BANNER.JOIN_TRADERS_COUNT') }}</div>
           </div>
         </div>
-      </van-swipe-item>
+      </van-swipe-item> -->
 
       <!-- 活动banner -->
       <van-swipe-item
