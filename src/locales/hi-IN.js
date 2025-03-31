@@ -1699,6 +1699,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: 'दोस्त के सहयोग के लिए प्रतीक्षा करने की आवश्यकता नहीं',
     INVITE_FRIENDS: 'दोस्तों को आमंत्रित करें',
     FRIENDS_SUPPORT_LIST: 'दोस्त सहायता सूची',
+    TIMEZONE: 'दबाई समय (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] ने [[account-balance]]${balance}[[/account-balance]] का खाता [[create-time]]{date}[[/create-time]] प्राप्त किया',
     RECEIVED: 'पूरा हुआ',

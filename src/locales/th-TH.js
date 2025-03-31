@@ -1688,6 +1688,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: 'ไม่ต้องรอการสนับสนุนจากเพื่อน',
     INVITE_FRIENDS: 'เชิญเพื่อน',
     FRIENDS_SUPPORT_LIST: 'รายชื่อเพื่อนที่สนับสนุน',
+    TIMEZONE: 'เวลาที่ต้องการ (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] ได้รับบัญชีที่มีทุน [[account-balance]]${balance}[[/account-balance]] เมื่อ [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'เสร็จสิ้น',

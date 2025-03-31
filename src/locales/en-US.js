@@ -1701,6 +1701,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: "No need to wait for a friend's boost",
     INVITE_FRIENDS: 'Invite Friends',
     FRIENDS_SUPPORT_LIST: 'Friends Support List',
+    TIMEZONE: 'Dubai Time (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]${balance}[[/account-balance]] Funded Account [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'Done',

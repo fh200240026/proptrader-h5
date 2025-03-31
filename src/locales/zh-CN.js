@@ -1657,6 +1657,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: '好友助力无需等待',
     INVITE_FRIENDS: '邀请好友',
     FRIENDS_SUPPORT_LIST: '好友助力列表',
+    TIMEZONE: '迪拜时间 (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] 获得了 [[account-balance]]${balance}[[/account-balance]] 的账户 [[create-time]]{date}[[/create-time]]',
     RECEIVED: '已完成',

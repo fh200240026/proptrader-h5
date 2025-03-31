@@ -1700,6 +1700,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: 'Tidak perlu menunggu bantuan teman',
     INVITE_FRIENDS: 'Undang Teman',
     FRIENDS_SUPPORT_LIST: 'Daftar Dukungan Teman',
+    TIMEZONE: 'Waktu Dubai (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Mendapatkan Akun Bermodal [[account-balance]]${balance}[[/account-balance]] [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'Selesai',

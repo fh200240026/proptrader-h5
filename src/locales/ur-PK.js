@@ -1675,6 +1675,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: 'دوست کی مدد کا انتظار کرنے کی ضرورت نہیں',
     INVITE_FRIENDS: 'دوستوں کو مدعو کریں',
     FRIENDS_SUPPORT_LIST: 'دوستوں کی مدد کی فہرست',
+    TIMEZONE: 'دبائی سمولہ (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] نے [[account-balance]]${balance}[[/account-balance]] فنڈڈ اکاؤنٹ حاصل کیا [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'مکمل',

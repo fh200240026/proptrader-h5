@@ -1686,6 +1686,7 @@ export const TEXTS = {
     NO_WAIT_NOTE: 'Không cần chờ hỗ trợ từ bạn bè',
     INVITE_FRIENDS: 'Mời bạn bè',
     FRIENDS_SUPPORT_LIST: 'Danh sách hỗ trợ từ bạn bè',
+    TIMEZONE: 'Giờ Dubai (GMT+4)',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] đã nhận được tài khoản [[account-balance]]${balance}[[/account-balance]] vào [[create-time]]{date}[[/create-time]]',
     RECEIVED: 'Đã hoàn thành',
