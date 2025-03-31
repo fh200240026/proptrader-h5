@@ -39,7 +39,7 @@
               closed: timeSlot.giveState === freeAccountStore.FREE_ACCOUNT_GIVE_STATE.CLOSED
             }"
           >
-            <div class="timezone">UTC/GMT</div>
+            <div class="timezone">UTC/GMT +4</div>
             <div class="time">{{ timeSlot.timePoint }}</div>
             <div class="status">
               {{ freeAccountStore.getTimeSlotStatusText(timeSlot.giveState, timeSlot) }}
