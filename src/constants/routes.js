@@ -54,5 +54,6 @@ export const ROUTES = {
   ORIGIN_IFRAME: 'OriginIframe',
   PAYOUT_RESULT: 'PayoutResult',
   FREE_ACCOUNT: 'FreeAccount',
+  PAY_LATER: 'PayLater',
   TEST_PAY: 'TestPay'
 }

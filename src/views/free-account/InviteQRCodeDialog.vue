@@ -263,13 +263,13 @@ const saveImage = async () => {
   max-width: 90vw;
   margin: 0 auto;
   overflow: visible;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
 
   /* 为关闭按钮提供空间 */
   padding-top: 50px;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
   }
 
   .bg-wrapper {

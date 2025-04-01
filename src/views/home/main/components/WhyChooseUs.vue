@@ -168,7 +168,7 @@ const getIconPath = type => {
 
   .section-title {
     color: #fff;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 14px;
     font-weight: 600;
     line-height: 18px;
@@ -265,7 +265,7 @@ const getIconPath = type => {
 
         .trustpilot-text {
           color: #fff;
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-size: 10px;
           line-height: 1;
           opacity: 0.8;
@@ -274,7 +274,7 @@ const getIconPath = type => {
 
       .score {
         color: #fff;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 10px;
         line-height: 1;
       }
@@ -293,7 +293,7 @@ const getIconPath = type => {
 
     .highlight {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 108%);
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 12px;
       font-weight: 600;
       -webkit-text-fill-color: transparent;
@@ -305,7 +305,7 @@ const getIconPath = type => {
 
     .description {
       color: rgb(255 255 255 / 70%);
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 10px;
       font-weight: normal;
       line-height: 10px;

@@ -1358,7 +1358,7 @@ const shouldApplyNoTagsMargin = index => {
         justify-content: space-between;
         align-items: center;
         color: #fff;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 13px;
         font-weight: 400;
         font-weight: normal;
@@ -1413,7 +1413,7 @@ const shouldApplyNoTagsMargin = index => {
             align-items: center;
             margin-top: 2px;
             color: $text-white-0;
-            font-family: $font-family-sf-ui;
+            font-family: $font-family-sf-ui-display;
             font-size: 14px;
             font-weight: 400;
             line-height: 20px;
@@ -1597,7 +1597,7 @@ const shouldApplyNoTagsMargin = index => {
 
             .balance-value {
               color: $text-white-0;
-              font-family: $font-family-sf-ui;
+              font-family: $font-family-sf-ui-display;
               font-size: 14px;
               font-weight: 500;
               line-height: 20px;
@@ -1719,7 +1719,7 @@ const shouldApplyNoTagsMargin = index => {
 
       .platform-text {
         color: #fff;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 14px;
         font-weight: 400;
         line-height: 22px;
@@ -2087,7 +2087,7 @@ const shouldApplyNoTagsMargin = index => {
           .payment-limit {
             position: absolute;
             bottom: 3px;
-            font-family: $font-family-sf-ui;
+            font-family: $font-family-sf-ui-display;
             font-size: 10px;
             opacity: 0.8;
           }

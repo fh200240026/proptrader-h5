@@ -941,7 +941,7 @@ const goToChallenge = () => {
 }
 
 .account-size-title {
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
   font-size: 22px;
   font-weight: 800;
   margin-bottom: 32px;
@@ -979,7 +979,7 @@ const goToChallenge = () => {
     min-width: 120px;
     height: 34px;
     background: #103146;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 15px;
 
     &:active {
@@ -1028,7 +1028,7 @@ const goToChallenge = () => {
     min-width: 120px;
     height: 34px;
     background: #103146;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 15px;
 
     &:active {
@@ -1105,7 +1105,7 @@ const goToChallenge = () => {
     padding: 6px 0;
     background: transparent;
     color: #fff;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 15px; // 更大的字体
     font-weight: 400;
     text-align: center;
@@ -1384,7 +1384,7 @@ const goToChallenge = () => {
     }
 
     .step-title {
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 12px;
       font-weight: bold;
     }
@@ -1420,7 +1420,7 @@ const goToChallenge = () => {
       width: 26.5%;
       padding: 6px 12px 6px 4px;
       color: #fff;
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 10px;
       font-weight: 500;
 
@@ -1460,7 +1460,7 @@ const goToChallenge = () => {
         width: 0;
         padding: 8px 6px;
         color: #fff;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 11px;
         font-weight: 500;
         text-align: center;
@@ -1473,7 +1473,7 @@ const goToChallenge = () => {
 
         .price-text {
           color: $primary-color;
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-size: 12px;
           font-weight: 800;
           line-height: 1;
@@ -1482,7 +1482,7 @@ const goToChallenge = () => {
         .original-price {
           margin: 0 0 0 4px;
           color: rgb(255 255 255 / 60%);
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-size: 11px;
           font-weight: 400;
           text-decoration: line-through;
@@ -1588,14 +1588,14 @@ const goToChallenge = () => {
       }
 
       .button-text-main {
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 22px;
         font-weight: 800;
       }
 
       .button-text-sub {
         color: #76380b;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 14px;
         font-weight: 500;
       }
@@ -1614,7 +1614,7 @@ const goToChallenge = () => {
       padding: 2px 10px;
       background: #ff5900;
       color: #fff;
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 14px;
       font-weight: 500;
       text-align: center;

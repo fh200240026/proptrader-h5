@@ -367,7 +367,7 @@ onBeforeUnmount(() => {
         min-height: 24px;
         padding: 2px;
         color: #333;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 13px;
         font-weight: normal;
         line-height: 1;
@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
   // 倒计时样式
   .countdown {
     position: absolute;
-    top: 245px;
+    top: 240px;
     left: 50%;
     transform: translateX(-50%) translateZ(0);
     display: flex;
@@ -626,13 +626,13 @@ onBeforeUnmount(() => {
 
 :deep(.account-balance) {
   color: #333;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
   font-weight: normal;
 }
 
 :deep(.create-time) {
   color: #333;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
   font-weight: normal;
 }
 </style>

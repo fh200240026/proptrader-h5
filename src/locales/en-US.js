@@ -1751,6 +1751,47 @@ export const TEXTS = {
       ERROR_MESSAGE: 'Incorrect Answer',
       VIEW_MT5_INFO: 'Check MT5 Login information'
     }
+  },
+  PAY_LATER: {
+    TITLE: 'Challenge first, pay later',
+    ACCOUNT: 'Account',
+    TWO_STEP: '2-Step challenge',
+    VALID_DAYS: '30 Valid days',
+    CLAIM_FOR_FREE: 'Claim for free',
+    COMPLETE_STEP: 'Complete the first step, then pay to proceed',
+    TIMEZONE: 'Dubai Time (GMT+4)',
+    CLAIM_TIME: 'Claim Time',
+    CLAIM_NOW: 'Claim Now',
+    REMAINING: 'Remaining',
+    ONGOING: 'Ongoing',
+    NOT_STARTED: 'Not Started',
+    CLOSED: 'Closed',
+    SOLD_OUT: 'Sold Out',
+    COMING: 'Coming',
+    RECEIVED: 'Done',
+    LIMITED_ACCOUNTS: 'Limited accounts left, claim now!',
+    HOURS: 'hr',
+    MINUTES: 'min',
+    SECONDS: 'sec',
+    DAYS: 'd',
+    RESULT_DIALOG: {
+      SUCCESS_TITLE: 'Claimed Successfully',
+      SUCCESS_MESSAGE: 'Congratulations!',
+      SUCCESS_DESCRIPTION:
+        'You have successfully claimed a $2,000 challenge first, pay later account!',
+      FAIL_TITLE: 'Claim Failed',
+      FAIL_MESSAGE: 'Oops!',
+      FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
+      EXISTS_TITLE: 'Already Claimed',
+      EXISTS_MESSAGE: 'Oops!',
+      EXISTS_DESCRIPTION: 'You have already claimed the challenge first, pay later account.',
+      SOLD_OUT_TITLE: 'Sold Out',
+      SOLD_OUT_MESSAGE: 'Oops!',
+      SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
+      GO_TO_ACCOUNT: 'Go to Account',
+      TRY_AGAIN: 'Try Again',
+      CLOSE: 'Close'
+    }
   }
 }
 

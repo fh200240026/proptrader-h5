@@ -116,10 +116,10 @@ const handleTryFree = async () => {
 <style lang="scss" scoped>
 .account-intro {
   padding: 0 20px 9px;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
   }
 
   .title {

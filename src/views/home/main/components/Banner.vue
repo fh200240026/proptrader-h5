@@ -8,7 +8,7 @@
       @change="handleSwiperChange"
     >
       <!-- 第一个固定banner -->
-      <!-- <van-swipe-item>
+      <van-swipe-item @click="handleDefaultBannerClick">
         <img
           class="banner-img"
           src="@/assets/images/home/home-banner@2x.png"
@@ -53,7 +53,7 @@
             <div class="traders-count">{{ t('HOME.BANNER.JOIN_TRADERS_COUNT') }}</div>
           </div>
         </div>
-      </van-swipe-item> -->
+      </van-swipe-item>
 
       <!-- 活动banner -->
       <van-swipe-item
@@ -186,6 +186,10 @@ const handleImageLoad = async bannerId => {
   // }
 }
 
+const handleDefaultBannerClick = () => {
+  router.push('/pay-later')
+}
+
 const handleBannerClick = banner => {
   if (banner.jumpType === 0) {
     // 内部跳转
@@ -242,12 +246,12 @@ onMounted(() => {
         line-height: 30px;
 
         .normal-text {
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-weight: 500;
         }
 
         .bold-text {
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-weight: 800;
         }
       }
@@ -256,7 +260,7 @@ onMounted(() => {
         margin: 0;
         color: #fff;
         opacity: 0.8;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 12px;
         font-weight: normal;
         line-height: 16px;

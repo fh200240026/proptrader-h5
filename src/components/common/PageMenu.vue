@@ -409,10 +409,10 @@ onUnmounted(() => {
   height: 100%;
   background: rgb(0 0 0 / 70%);
   backdrop-filter: blur(16.32px);
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
   }
 
   .layout-container {

@@ -627,7 +627,13 @@ export const POPUP_BURIAL_POINT_TYPE = {
   /** 免费账户领取页面点击领取按钮 */
   FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK: 112,
   /** 免费账户领取页面领取成功 */
-  FREE_ACCOUNT_GIVE_PAGE_SUCCESS: 113
+  FREE_ACCOUNT_GIVE_PAGE_SUCCESS: 113,
+  /** 后付费页面展示 */
+  PAY_LATER_PAGE_SHOW: 120,
+  /** 后付费页面点击领取按钮 */
+  PAY_LATER_CLAIM_BUTTON_CLICK: 121,
+  /** 后付费领取成功 */
+  PAY_LATER_CLAIM_SUCCESS: 122
 }
 
 /**
@@ -733,4 +739,32 @@ export const FREE_ACCOUNT_GIVE_WAY = {
   TIME_POINT: 0,
   /** 邀请好友领取 */
   INVITE_FRIENDS: 1
+}
+
+// 后付费领取状态
+export const PAY_LATER_CLAIM_STATE = {
+  NOT_STARTED: 0, // 未开始
+  ON_GOING: 1, // 进行中
+  CLOSED: 2, // 已关闭
+  SOLD_OUT: 3 // 已售罄
+}
+
+// 用户领取状态
+export const USER_CLAIM_STATE = {
+  UN_RECEIVED: 0, // 未领取
+  RECEIVED: 1 // 已领取
+}
+
+// 用户领取结果
+export const USER_CLAIM_RESULT = {
+  SUCCESS: 1, // 成功
+  FAIL: 2, // 失败
+  EXISTS: 3, // 已存在
+  SOLD_OUT: 4 // 已售罄
+}
+
+// 后付费领取方式
+export const PAY_LATER_CLAIM_WAY = {
+  TIME_POINT: 0, // 时间点领取
+  INVITE_FRIENDS: 1 // 邀请好友领取
 }

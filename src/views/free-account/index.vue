@@ -130,11 +130,11 @@ onMounted(async () => {
   position: relative;
   height: 100%;
   overflow: hidden;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
   background-color: #fffdfd;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
   }
 
   .free-account-container {
