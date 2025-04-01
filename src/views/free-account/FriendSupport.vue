@@ -149,12 +149,12 @@ const handleInvite = () => {
 // 立即获取按钮点击事件
 const handleGetNow = async () => {
   try {
-    // 记录埋点 - 免费账户领取页面点击领取按钮（非阻塞方式）
-    Promise.resolve(
-      saveBurialPointLogApi({
-        pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK
-      })
-    )
+    // 记录埋点 - 免费账户领取页面点击领取按钮（非阻塞方式）。后端加了，这里先注释
+    // Promise.resolve(
+    //   saveBurialPointLogApi({
+    //     pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK
+    //   })
+    // )
 
     const response = await freeAccountStore.giveFreeAccount(
       freeAccountStore.FREE_ACCOUNT_GIVE_WAY.INVITE_FRIENDS
@@ -163,14 +163,14 @@ const handleGetNow = async () => {
     // 根据领取结果处理
     const result = response.data?.userGiveResult
 
-    // 如果领取成功，记录埋点 - 免费账户领取页面领取成功
-    if (result === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
-      Promise.resolve(
-        saveBurialPointLogApi({
-          pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SUCCESS
-        })
-      )
-    }
+    // 如果领取成功，记录埋点 - 免费账户领取页面领取成功。后端加了，这里先注释
+    // if (result === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
+    //   Promise.resolve(
+    //     saveBurialPointLogApi({
+    //       pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SUCCESS
+    //     })
+    //   )
+    // }
 
     // 通知父组件显示对应弹窗
     emit('getNow', result)
