@@ -17,12 +17,11 @@ export const getPayLaterDetailApi = () => {
 }
 
 // 领取后付费账户
-export const claimPayLaterAccountApi = (params = {}) => {
+export const claimPayLaterAccountApi = () => {
   return apiAdapter(
     `/ftmo/givePayLaterAccount`,
     {
-      method: 'POST',
-      data: params
+      method: 'POST'
     },
     {
       path: 'pay-later-claim.js',
@@ -62,7 +61,7 @@ const transformApiData = (data = {}) => {
         timeCode: giveTime.timeCode || '',
         timePoint: giveTime.timePoint || '',
         accountBalance: giveTime.accountBalance || 2000,
-        claimState: giveTime.giveState || 0
+        claimState: giveTime.giveState
       }
     ]
 
@@ -70,7 +69,8 @@ const transformApiData = (data = {}) => {
     const accountBalance = giveTime.accountBalance || 2000
 
     // 直接从giveTime中获取giveState作为claimState
-    const claimState = giveTime.giveState !== undefined ? giveTime.giveState : 0
+    const claimState = giveTime.giveState
+    // const claimState = 0
 
     return {
       claimTimeList: mappedTimeList,

@@ -1,37 +1,27 @@
 <template>
-  <div class="receive-result-dialog">
-    <van-dialog
-      v-model:show="show"
-      :title="dialogTitle"
-      :showConfirmButton="false"
-      :showCancelButton="false"
-      :closeOnClickOverlay="false"
-      className="result-dialog"
-    >
-      <div class="dialog-content">
-        <div class="result-message">{{ dialogMessage }}</div>
-        <div class="result-description">{{ dialogDescription }}</div>
-
-        <div class="action-buttons">
-          <div class="primary-button" @click="handlePrimaryAction">
-            {{ primaryButtonText }}
-          </div>
-
-          <div v-if="showSecondaryButton" class="secondary-button" @click="handleSecondaryAction">
-            {{ secondaryButtonText }}
-          </div>
-        </div>
-      </div>
-    </van-dialog>
-  </div>
+  <CommonDialog
+    :model-value="modelValue"
+    @update:model-value="$emit('update:modelValue', $event)"
+    :title="dialogTitle"
+    :title-class="resultClass"
+    :description="dialogDescription"
+    :primary-button-text="primaryButtonText"
+    :secondary-button-text="secondaryButtonText"
+    @primary-action="handlePrimaryAction"
+    @secondary-action="handleSecondaryAction"
+  />
 </template>
 
 <script setup>
 import { usePayLaterStore } from '@/stores/pay-later'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { computed } from 'vue'
+import CommonDialog from '@/components/common/CommonDialog.vue'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
+const router = useRouter()
 const payLaterStore = usePayLaterStore()
 
 const props = defineProps({
@@ -47,164 +37,87 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'primary-action', 'secondary-action'])
 
-// 计算属性：对话框是否显示
-const show = computed({
-  get: () => props.modelValue,
-  set: value => emit('update:modelValue', value)
-})
-
-// 计算属性：对话框标题
-const dialogTitle = computed(() => {
-  switch (props.resultType) {
-    case payLaterStore.USER_CLAIM_RESULT.SUCCESS:
-      return t('PAY_LATER.RESULT_DIALOG.SUCCESS_TITLE')
-    case payLaterStore.USER_CLAIM_RESULT.FAIL:
-      return t('PAY_LATER.RESULT_DIALOG.FAIL_TITLE')
-    case payLaterStore.USER_CLAIM_RESULT.EXISTS:
-      return t('PAY_LATER.RESULT_DIALOG.EXISTS_TITLE')
-    case payLaterStore.USER_CLAIM_RESULT.SOLD_OUT:
-      return t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_TITLE')
-    default:
-      return ''
+// 使用Map对象集中管理所有弹窗配置
+const dialogConfigMap = computed(() => ({
+  [payLaterStore.USER_CLAIM_RESULT.SUCCESS]: {
+    resultClass: 'congratulations',
+    title: t('PAY_LATER.RESULT_DIALOG.CONGRATULATIONS'),
+    description: t('PAY_LATER.RESULT_DIALOG.SUCCESS_DESCRIPTION', {
+      replace: 'You Received Free Account! Check now!'
+    }),
+    primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CHECK_IT_NOW'),
+    secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.LATER'),
+    onPrimaryAction: () => {
+      router.push({ name: ROUTES.ACCOUNT })
+    }
+  },
+  [payLaterStore.USER_CLAIM_RESULT.EXISTS]: {
+    resultClass: 'sorry',
+    title: t('PAY_LATER.RESULT_DIALOG.SORRY'),
+    description: t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION', {
+      replace:
+        'You already have a $2,000 challenge account with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.'
+    }),
+    primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CHALLENGE_NOW'),
+    secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.LATER'),
+    onPrimaryAction: () => {
+      router.push({ name: ROUTES.ACCOUNT })
+    }
+  },
+  [payLaterStore.USER_CLAIM_RESULT.SOLD_OUT]: {
+    resultClass: 'sorry',
+    title: t('PAY_LATER.RESULT_DIALOG.SORRY'),
+    description: t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_DESCRIPTION'),
+    primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CLOSE'),
+    onPrimaryAction: () => {}
+  },
+  [payLaterStore.USER_CLAIM_RESULT.FAIL]: {
+    resultClass: 'failed',
+    title: t('PAY_LATER.RESULT_DIALOG.FAILED'),
+    description: t('PAY_LATER.RESULT_DIALOG.FAIL_DESCRIPTION'),
+    primaryButtonText: t('PAY_LATER.RESULT_DIALOG.TRY_AGAIN'),
+    secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.CLOSE'),
+    onPrimaryAction: () => {}
   }
+}))
+
+// 获取当前弹窗配置
+const currentDialogConfig = computed(() => {
+  // 如果配置中没有对应的类型，返回默认配置（失败状态）
+  return (
+    dialogConfigMap.value[props.resultType] ||
+    dialogConfigMap.value[payLaterStore.USER_CLAIM_RESULT.FAIL]
+  )
 })
 
-// 计算属性：对话框消息
-const dialogMessage = computed(() => {
-  switch (props.resultType) {
-    case payLaterStore.USER_CLAIM_RESULT.SUCCESS:
-      return t('PAY_LATER.RESULT_DIALOG.SUCCESS_MESSAGE')
-    case payLaterStore.USER_CLAIM_RESULT.FAIL:
-      return t('PAY_LATER.RESULT_DIALOG.FAIL_MESSAGE')
-    case payLaterStore.USER_CLAIM_RESULT.EXISTS:
-      return t('PAY_LATER.RESULT_DIALOG.EXISTS_MESSAGE')
-    case payLaterStore.USER_CLAIM_RESULT.SOLD_OUT:
-      return t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_MESSAGE')
-    default:
-      return ''
-  }
-})
+// 根据结果类型获取样式类名
+const resultClass = computed(() => currentDialogConfig.value.resultClass)
 
-// 计算属性：对话框描述
-const dialogDescription = computed(() => {
-  switch (props.resultType) {
-    case payLaterStore.USER_CLAIM_RESULT.SUCCESS:
-      return t('PAY_LATER.RESULT_DIALOG.SUCCESS_DESCRIPTION')
-    case payLaterStore.USER_CLAIM_RESULT.FAIL:
-      return t('PAY_LATER.RESULT_DIALOG.FAIL_DESCRIPTION')
-    case payLaterStore.USER_CLAIM_RESULT.EXISTS:
-      return t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION')
-    case payLaterStore.USER_CLAIM_RESULT.SOLD_OUT:
-      return t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_DESCRIPTION')
-    default:
-      return ''
-  }
-})
+// 根据结果类型获取标题
+const dialogTitle = computed(() => currentDialogConfig.value.title)
 
-// 计算属性：主按钮文本
-const primaryButtonText = computed(() => {
-  switch (props.resultType) {
-    case payLaterStore.USER_CLAIM_RESULT.SUCCESS:
-      return t('PAY_LATER.RESULT_DIALOG.GO_TO_ACCOUNT')
-    case payLaterStore.USER_CLAIM_RESULT.FAIL:
-      return t('PAY_LATER.RESULT_DIALOG.TRY_AGAIN')
-    case payLaterStore.USER_CLAIM_RESULT.EXISTS:
-      return t('PAY_LATER.RESULT_DIALOG.GO_TO_ACCOUNT')
-    case payLaterStore.USER_CLAIM_RESULT.SOLD_OUT:
-      return t('PAY_LATER.RESULT_DIALOG.CLOSE')
-    default:
-      return t('PAY_LATER.RESULT_DIALOG.CLOSE')
-  }
-})
+// 根据结果类型获取描述文本
+const dialogDescription = computed(() => currentDialogConfig.value.description)
 
-// 计算属性：是否显示次要按钮
-const showSecondaryButton = computed(() => {
-  return props.resultType === payLaterStore.USER_CLAIM_RESULT.FAIL
-})
+// 根据结果类型获取主按钮文本
+const primaryButtonText = computed(() => currentDialogConfig.value.primaryButtonText)
 
-// 计算属性：次要按钮文本
-const secondaryButtonText = computed(() => {
-  return t('PAY_LATER.RESULT_DIALOG.CLOSE')
-})
+// 根据结果类型获取次要按钮文本
+const secondaryButtonText = computed(() => currentDialogConfig.value.secondaryButtonText)
 
 // 主按钮点击事件
 const handlePrimaryAction = () => {
+  const config = currentDialogConfig.value
+  if (config.onPrimaryAction) {
+    config.onPrimaryAction()
+  }
   emit('primary-action', props.resultType)
-  show.value = false
 }
 
 // 次要按钮点击事件
 const handleSecondaryAction = () => {
-  emit('secondary-action')
-  show.value = false
+  emit('secondary-action', props.resultType)
 }
 </script>
 
-<style lang="scss" scoped>
-:deep(.result-dialog) {
-  border-radius: 16px;
-  overflow: hidden;
-
-  .van-dialog__header {
-    padding: 24px 16px 0;
-    font-size: 18px;
-    font-weight: 600;
-    text-align: center;
-  }
-}
-
-.dialog-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px;
-
-  .result-message {
-    color: #333;
-    font-size: 18px;
-    font-weight: 600;
-    text-align: center;
-    margin-bottom: 8px;
-  }
-
-  .result-description {
-    color: #666;
-    font-size: 14px;
-    text-align: center;
-    margin-bottom: 24px;
-  }
-
-  .action-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-
-    .primary-button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 44px;
-      background-color: #066df1;
-      color: white;
-      font-size: 16px;
-      font-weight: 500;
-      border-radius: 22px;
-      cursor: pointer;
-    }
-
-    .secondary-button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 44px;
-      background-color: #f5f5f5;
-      color: #333;
-      font-size: 16px;
-      font-weight: 500;
-      border-radius: 22px;
-      cursor: pointer;
-    }
-  }
-}
-</style>
+<style lang="scss" scoped></style>

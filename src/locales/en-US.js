@@ -1775,27 +1775,35 @@ export const TEXTS = {
     MINUTES: 'min',
     SECONDS: 'sec',
     DAYS: 'd',
-    EVENT_NOT_STARTED: 'The event has not started yet, please wait',
     EVENT_NOT_STARTED_YET:
       'The event has not started yet, and it is temporarily unavailable for claiming.',
     SUCCESSFUL_COLLECTION: 'Successful Collection',
+    EVENT_EXISTS:
+      'You have already claimed the $2,000 challenge first, pay later account and cannot claim it again.',
     RESULT_DIALOG: {
       SUCCESS_TITLE: 'Claimed Successfully',
       SUCCESS_MESSAGE: 'Congratulations!',
-      SUCCESS_DESCRIPTION:
-        'You have successfully claimed a $2,000 challenge first, pay later account!',
+      SUCCESS_DESCRIPTION: 'You Received Free Account ! Check now!',
       FAIL_TITLE: 'Claim Failed',
       FAIL_MESSAGE: 'Oops!',
       FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
       EXISTS_TITLE: 'Already Claimed',
       EXISTS_MESSAGE: 'Oops!',
-      EXISTS_DESCRIPTION: 'You have already claimed the challenge first, pay later account.',
+      EXISTS_DESCRIPTION:
+        'You already have a $2,000 challenge account with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
       SOLD_OUT_TITLE: 'Sold Out',
       SOLD_OUT_MESSAGE: 'Oops!',
       SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
       GO_TO_ACCOUNT: 'Go to Account',
       TRY_AGAIN: 'Try Again',
-      CLOSE: 'Close'
+      CLOSE: 'Close',
+      // 新增的翻译
+      CONGRATULATIONS: 'Congratulations',
+      SORRY: 'Sorry',
+      FAILED: 'Failed',
+      CHECK_IT_NOW: 'Check it now',
+      CHALLENGE_NOW: 'Challenge now',
+      LATER: 'Later'
     }
   }
 }

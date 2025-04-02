@@ -49,7 +49,8 @@ const resultType = ref(0)
 
 // 领取按钮点击事件
 const handleClaimNow = result => {
-  resultType.value = result
+  // resultType.value = result
+  resultType.value = payLaterStore.USER_CLAIM_RESULT.EXISTS
   showResultDialog.value = true
 }
 

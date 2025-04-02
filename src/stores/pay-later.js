@@ -190,6 +190,22 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     return t('PAY_LATER.NOT_STARTED')
   }
 
+  // 获取禁用按钮文本
+  const getDisabledButtonText = () => {
+    // 如果状态是已售罄，返回"Sold Out"
+    if (payLaterData.value.claimState === PAY_LATER_CLAIM_STATE.SOLD_OUT) {
+      return t('PAY_LATER.SOLD_OUT')
+    }
+    // 如果状态是已关闭，返回"Closed"
+    else if (payLaterData.value.claimState === PAY_LATER_CLAIM_STATE.CLOSED) {
+      return t('PAY_LATER.CLOSED')
+    }
+    // 其他情况（包括未开始）返回"Not Started"
+    else {
+      return t('PAY_LATER.NOT_STARTED')
+    }
+  }
+
   // 按钮是否禁用
   const isButtonDisabled = () => {
     // 1. 如果用户已领取，按钮禁用
@@ -217,12 +233,12 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   }
 
   // 领取后付费账户
-  const claimPayLaterAccount = async (claimWay = 0) => {
+  const claimPayLaterAccount = async () => {
     loading.value = true
     error.value = null
 
     try {
-      const response = await claimPayLaterAccountApi({ claimWay })
+      const response = await claimPayLaterAccountApi()
       return response
     } catch (err) {
       console.error('Failed to claim pay later account:', err)
@@ -258,6 +274,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     formatMockLogText,
     getTimeSlotStatusText,
     getButtonText,
+    getDisabledButtonText,
     isButtonDisabled,
     isTimeSlotOngoing,
     claimPayLaterAccount

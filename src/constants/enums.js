@@ -745,8 +745,7 @@ export const FREE_ACCOUNT_GIVE_WAY = {
 export const PAY_LATER_CLAIM_STATE = {
   NOT_STARTED: 1, // 未开始
   ON_GOING: 0, // 进行中
-  CLOSED: 2, // 已关闭
-  SOLD_OUT: 3 // 已售罄
+  CLOSED: 2 // 已关闭
 }
 
 // 用户领取状态
@@ -759,8 +758,7 @@ export const USER_CLAIM_STATE = {
 export const USER_CLAIM_RESULT = {
   SUCCESS: 1, // 成功
   FAIL: 2, // 失败
-  EXISTS: 3, // 已存在
-  SOLD_OUT: 4 // 已售罄
+  EXISTS: 3 // 已存在
 }
 
 // 后付费领取方式

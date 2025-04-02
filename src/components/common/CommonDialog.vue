@@ -80,11 +80,16 @@ const handleSecondaryAction = () => {
   flex-direction: column;
   align-items: center;
   width: 280px;
+  padding: 24px 20px 16px;
+  font-family: $font-family-sf-ui-display;
+  text-align: center;
   min-height: 210px;
   max-height: 50vh;
-  padding: 24px 20px 16px;
   border-radius: 8px;
-  text-align: center;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   &::before {
     position: absolute;

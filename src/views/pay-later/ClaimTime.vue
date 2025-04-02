@@ -62,12 +62,7 @@
           <div v-else class="disabled-button">
             <div class="circle-image"></div>
             <span class="button-text">
-              {{
-                payLaterStore.payLaterData.claimState ===
-                payLaterStore.PAY_LATER_CLAIM_STATE.SOLD_OUT
-                  ? t('PAY_LATER.SOLD_OUT')
-                  : t('PAY_LATER.NOT_STARTED')
-              }}
+              {{ payLaterStore.getDisabledButtonText() }}
             </span>
           </div>
         </template>
@@ -83,10 +78,19 @@
               />
             </div>
             <div class="countdown-text">
-              <div class="countdown-timer">
-                {{ formattedTime }}
-              </div>
+              <Countdown
+                :time="remainingSeconds"
+                :not-started="
+                  payLaterStore.payLaterData.claimState ===
+                  payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED
+                "
+                @end="handleCountdownEnd"
+              />
               <div class="countdown-label">{{ t('PAY_LATER.CLAIM') }}</div>
+              <!-- 调试信息 -->
+              <div class="debug-info" style="color: white; font-size: 10px; margin-top: 4px">
+                秒数: {{ remainingSeconds }} | 状态: {{ payLaterStore.payLaterData.claimState }}
+              </div>
             </div>
           </div>
         </div>
@@ -100,15 +104,10 @@
 
       <!-- 底部提示文本 -->
       <div class="bottom-text">
-        <!-- 未开始倒计时状态 -->
-        <template v-if="!isCountdownMode && !isDoneMode">
-          <div
-            v-if="
-              payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.SOLD_OUT
-            "
-            class="sold-out-text"
-          >
-            {{ t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_DESCRIPTION') }}
+        <!-- 已存在状态 -->
+        <template v-if="isDoneMode">
+          <div class="event-not-started-text">
+            {{ t('PAY_LATER.EVENT_EXISTS') }}
           </div>
         </template>
 
@@ -116,13 +115,6 @@
         <template v-else-if="isCountdownMode">
           <div class="counting-text">
             {{ t('PAY_LATER.EVENT_NOT_STARTED_YET') }}
-          </div>
-        </template>
-
-        <!-- 已领取状态 -->
-        <template v-else>
-          <div class="success-text">
-            {{ t('PAY_LATER.RESULT_DIALOG.SUCCESS_DESCRIPTION') }}
           </div>
         </template>
       </div>
@@ -136,6 +128,7 @@ import { useI18n } from 'vue-i18n'
 import { usePayLaterStore } from '@/stores/pay-later'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
+import Countdown from './Countdown.vue'
 
 const { t } = useI18n()
 const payLaterStore = usePayLaterStore()
@@ -161,24 +154,6 @@ const isDoneMode = computed(() => {
   return payLaterStore.payLaterData.userClaimState === payLaterStore.USER_CLAIM_STATE.RECEIVED
 })
 
-// 格式化剩余时间
-const formattedTime = computed(() => {
-  // 当状态为未开始但没有倒计时时，默认显示3天倒计时
-  if (
-    payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED &&
-    remainingSeconds.value <= 0
-  ) {
-    return '3d : 0h : 00m : 00s'
-  }
-
-  const days = Math.floor(remainingSeconds.value / (24 * 60 * 60))
-  const hours = Math.floor((remainingSeconds.value % (24 * 60 * 60)) / (60 * 60))
-  const minutes = Math.floor((remainingSeconds.value % (60 * 60)) / 60)
-  const seconds = remainingSeconds.value % 60
-
-  return `${days}d : ${hours}h : ${minutes < 10 ? '0' + minutes : minutes}m : ${seconds < 10 ? '0' + seconds : seconds}s`
-})
-
 // 启动倒计时
 const startCountdown = () => {
   // 清除已有的倒计时
@@ -186,13 +161,27 @@ const startCountdown = () => {
     clearInterval(countdownTimer)
   }
 
-  // 设置倒计时初始值 - 添加测试值以确保倒计时正常工作
-  // 如果接口返回的countDownSeconds为0，则使用默认的测试值259200（3天）
+  // 使用接口返回的countDownSeconds，并确保它已经加载完成
   if (payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED) {
-    remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 259200 // 3天 = 3*24*60*60
+    // 只使用接口返回的值，避免使用默认值
+    if (payLaterStore.payLaterData.countDownSeconds > 0) {
+      remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds
+    } else {
+      console.log('接口返回的倒计时秒数为0或未定义，使用测试值')
+      remainingSeconds.value = 172800 // 仅用于测试的2天倒计时
+    }
   } else {
     remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
   }
+
+  console.log(
+    'ClaimTime设置倒计时秒数:',
+    remainingSeconds.value,
+    '原始数据:',
+    payLaterStore.payLaterData.countDownSeconds,
+    '状态:',
+    payLaterStore.payLaterData.claimState
+  )
 
   // 如果秒数大于0，则启动倒计时
   if (remainingSeconds.value > 0) {
@@ -213,17 +202,15 @@ const handleClaimNow = async () => {
 
   isLoading.value = true
   try {
-    // 记录埋点 - 点击领取按钮
-    Promise.resolve(
-      saveBurialPointLogApi({
-        pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_BUTTON_CLICK
-      })
-    )
+    // // 记录埋点 - 点击领取按钮
+    // Promise.resolve(
+    //   saveBurialPointLogApi({
+    //     pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_BUTTON_CLICK
+    //   })
+    // )
 
     // 调用领取API
-    const response = await payLaterStore.claimPayLaterAccount(
-      payLaterStore.PAY_LATER_CLAIM_WAY.TIME_POINT
-    )
+    const response = await payLaterStore.claimPayLaterAccount()
 
     // 领取结果
     const result = response.data?.userClaimResult || payLaterStore.USER_CLAIM_RESULT.FAIL
@@ -232,13 +219,13 @@ const handleClaimNow = async () => {
     emit('claim-now', result)
 
     // 如果领取成功，记录成功埋点
-    if (result === payLaterStore.USER_CLAIM_RESULT.SUCCESS) {
-      Promise.resolve(
-        saveBurialPointLogApi({
-          pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_SUCCESS
-        })
-      )
-    }
+    // if (result === payLaterStore.USER_CLAIM_RESULT.SUCCESS) {
+    //   Promise.resolve(
+    //     saveBurialPointLogApi({
+    //       pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_SUCCESS
+    //     })
+    //   )
+    // }
   } catch (error) {
     console.error('Failed to claim pay later account:', error)
     // 发送失败结果到父组件
@@ -248,8 +235,25 @@ const handleClaimNow = async () => {
   }
 }
 
-// 组件挂载时启动倒计时
-onMounted(() => {
+// 倒计时结束的回调
+const handleCountdownEnd = () => {
+  emit('countdown-end')
+}
+
+// 组件挂载时启动倒计时，但确保在 store 加载完成后
+onMounted(async () => {
+  // 如果数据还未加载，先尝试获取数据
+  if (!payLaterStore.payLaterData.countDownSeconds && !payLaterStore.loading) {
+    try {
+      console.log('开始加载 payLater 数据')
+      await payLaterStore.fetchPayLaterDetail()
+      console.log('加载完成，倒计时秒数:', payLaterStore.payLaterData.countDownSeconds)
+    } catch (error) {
+      console.error('加载 payLater 数据出错:', error)
+    }
+  }
+
+  // 启动倒计时
   startCountdown()
 })
 
@@ -315,7 +319,7 @@ onBeforeUnmount(() => {
       &::after {
         content: '';
         position: absolute;
-        bottom: -10px;
+        bottom: -8px;
         left: 50%;
         transform: translateX(-50%);
         width: 0;
@@ -345,6 +349,11 @@ onBeforeUnmount(() => {
       align-items: center;
       width: 229.5px;
       height: 221px;
+
+      &:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+      }
 
       .wrapper-image {
         position: absolute;
@@ -400,8 +409,8 @@ onBeforeUnmount(() => {
 
         .loading-spinner {
           display: inline-block;
-          width: 24px;
-          height: 24px;
+          width: 32px;
+          height: 32px;
           border: 3px solid rgb(255 255 255 / 30%);
           border-radius: 50%;
           border-top-color: #fff;
@@ -420,10 +429,11 @@ onBeforeUnmount(() => {
       }
 
       .disabled-button {
-        opacity: 0.7;
+        // opacity: 0.7;
 
         .button-text {
-          font-size: 18px;
+          font-size: 30px;
+          font-weight: bold;
         }
       }
 
@@ -468,39 +478,75 @@ onBeforeUnmount(() => {
           flex-direction: column;
           align-items: center;
 
-          .countdown-timer {
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            white-space: nowrap;
-            text-shadow: 0 1px 0.45px #04295b;
-          }
+          // .countdown-timer {
+          //   display: flex;
+          //   justify-content: center;
+          //   align-items: center;
+          //   color: #fff;
+          //   font-size: 16px;
+          //   font-weight: 600;
+          //   text-shadow: 0 1px 0.45px #04295b;
+
+          //   .timer-unit {
+          //     display: flex;
+          //     align-items: center;
+
+          //     .timer-value {
+          //       min-width: 12px;
+          //       text-align: right;
+          //     }
+
+          //     .timer-label {
+          //       margin-left: 2px;
+          //     }
+          //   }
+
+          //   .timer-separator {
+          //     margin: 0 2px;
+          //   }
+          // }
 
           .countdown-label {
             color: #fff;
             font-size: 16px;
             font-weight: 600;
+            margin-top: 8px;
           }
         }
       }
     }
 
     .bottom-text {
-      margin-top: 15px;
+      width: 318px;
+      height: 48px;
       text-align: center;
 
-      .sold-out-text,
+      .event-not-started-text,
       .counting-text,
       .success-text {
+        position: relative;
         margin: 0 auto;
-        padding: 14px 16px;
+        padding: 8px 26px;
+        background: rgb(0 0 0 / 40%);
         color: #fff;
-        font-size: 14px;
+        font-size: 11px;
         font-weight: 500;
-        opacity: 0.95;
-        max-width: 350px;
-        background-color: rgb(8 8 75 / 70%);
+        backdrop-filter: blur(10px);
         border-radius: 8px;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 0;
+          height: 0;
+          border-left: 10px solid transparent;
+          border-right: 10px solid transparent;
+          border-bottom: 10px solid rgb(0 0 0 / 40%);
+          backdrop-filter: blur(10px);
+        }
       }
     }
   }
