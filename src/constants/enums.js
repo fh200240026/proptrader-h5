@@ -743,8 +743,8 @@ export const FREE_ACCOUNT_GIVE_WAY = {
 
 // 后付费领取状态
 export const PAY_LATER_CLAIM_STATE = {
-  NOT_STARTED: 0, // 未开始
-  ON_GOING: 1, // 进行中
+  NOT_STARTED: 1, // 未开始
+  ON_GOING: 0, // 进行中
   CLOSED: 2, // 已关闭
   SOLD_OUT: 3 // 已售罄
 }

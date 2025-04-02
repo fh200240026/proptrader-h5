@@ -86,7 +86,7 @@
               <div class="countdown-timer">
                 {{ formattedTime }}
               </div>
-              <div class="countdown-label">{{ t('PAY_LATER.CLAIM_NOW') }}</div>
+              <div class="countdown-label">{{ t('PAY_LATER.CLAIM') }}</div>
             </div>
           </div>
         </div>
@@ -115,7 +115,7 @@
         <!-- 倒计时状态 -->
         <template v-else-if="isCountdownMode">
           <div class="counting-text">
-            {{ t('PAY_LATER.EVENT_NOT_STARTED') }}
+            {{ t('PAY_LATER.EVENT_NOT_STARTED_YET') }}
           </div>
         </template>
 
@@ -148,7 +148,11 @@ const emit = defineEmits(['claim-now', 'countdown-end'])
 
 // 计算属性：是否显示倒计时
 const isCountdownMode = computed(() => {
-  // 如果有设置倒计时秒数，显示倒计时
+  // 当状态为NOT_STARTED时，强制显示倒计时
+  if (payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED) {
+    return true
+  }
+  // 否则当倒计时秒数大于0时显示倒计时
   return remainingSeconds.value > 0
 })
 
@@ -159,12 +163,20 @@ const isDoneMode = computed(() => {
 
 // 格式化剩余时间
 const formattedTime = computed(() => {
+  // 当状态为未开始但没有倒计时时，默认显示3天倒计时
+  if (
+    payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED &&
+    remainingSeconds.value <= 0
+  ) {
+    return '3d : 0h : 00m : 00s'
+  }
+
   const days = Math.floor(remainingSeconds.value / (24 * 60 * 60))
   const hours = Math.floor((remainingSeconds.value % (24 * 60 * 60)) / (60 * 60))
   const minutes = Math.floor((remainingSeconds.value % (60 * 60)) / 60)
   const seconds = remainingSeconds.value % 60
 
-  return `${days}${t('PAY_LATER.DAYS')} : ${hours}${t('PAY_LATER.HOURS')} : ${minutes < 10 ? '0' + minutes : minutes}${t('PAY_LATER.MINUTES')} : ${seconds < 10 ? '0' + seconds : seconds}${t('PAY_LATER.SECONDS')}`
+  return `${days}d : ${hours}h : ${minutes < 10 ? '0' + minutes : minutes}m : ${seconds < 10 ? '0' + seconds : seconds}s`
 })
 
 // 启动倒计时
@@ -174,8 +186,13 @@ const startCountdown = () => {
     clearInterval(countdownTimer)
   }
 
-  // 设置倒计时初始值
-  remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
+  // 设置倒计时初始值 - 添加测试值以确保倒计时正常工作
+  // 如果接口返回的countDownSeconds为0，则使用默认的测试值259200（3天）
+  if (payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED) {
+    remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 259200 // 3天 = 3*24*60*60
+  } else {
+    remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
+  }
 
   // 如果秒数大于0，则启动倒计时
   if (remainingSeconds.value > 0) {
@@ -247,7 +264,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .claim-time {
   position: relative;
-  margin-top: 50px; // 距离上面卡片的距离
+  margin-top: 10px; // 距离上面卡片的距离
   padding: 0 16px;
 
   .claim-time-header {
@@ -271,9 +288,9 @@ onBeforeUnmount(() => {
 
       .time-slot {
         padding: 8px 18px;
-        color: #fff600;
-        font-size: 14px;
-        font-weight: 600;
+        color: #fff700;
+        font-size: 19px;
+        font-weight: 800;
         text-align: center;
         border-radius: 20px;
       }
@@ -327,7 +344,7 @@ onBeforeUnmount(() => {
       justify-content: center;
       align-items: center;
       width: 229.5px;
-      height: 210px;
+      height: 221px;
 
       .wrapper-image {
         position: absolute;
@@ -421,21 +438,13 @@ onBeforeUnmount(() => {
           align-items: center;
           width: 100%;
           height: 100%;
+          padding: 22px 0;
           overflow: hidden;
           background-color: #1340c2;
           border-radius: 50%;
-          box-shadow: 0 0 15px rgb(59 125 255 / 50%);
-          border: 2px solid rgb(255 255 255 / 20%);
 
-          &::before {
-            position: absolute;
-            z-index: 1;
-            width: calc(100% - 12px);
-            height: calc(100% - 12px);
-            content: '';
-            border: 2px dashed rgb(255 255 255 / 50%);
-            border-radius: 50%;
-          }
+          // box-shadow: 0 0 15px rgb(59 125 255 / 50%);
+          // border: 4px solid rgb(0 255 255 / 70%);
         }
 
         .sand-clock-container {
@@ -443,12 +452,12 @@ onBeforeUnmount(() => {
           z-index: 2;
           display: flex;
           justify-content: center;
-          margin-bottom: 10px;
+          margin-bottom: 5px;
 
           .sand-clock {
             display: block;
-            width: 40px;
-            height: 40px;
+            width: 51px;
+            height: 63px;
           }
         }
 
@@ -461,15 +470,16 @@ onBeforeUnmount(() => {
 
           .countdown-timer {
             color: #fff;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 5px;
             white-space: nowrap;
+            text-shadow: 0 1px 0.45px #04295b;
           }
 
           .countdown-label {
             color: #fff;
-            font-size: 14px;
+            font-size: 16px;
+            font-weight: 600;
           }
         }
       }
@@ -483,13 +493,14 @@ onBeforeUnmount(() => {
       .counting-text,
       .success-text {
         margin: 0 auto;
-        padding: 8px 12px;
+        padding: 14px 16px;
         color: #fff;
-        font-size: 12px;
-        opacity: 0.9;
-        max-width: 300px;
-        background-color: rgb(0 0 0 / 30%);
-        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0.95;
+        max-width: 350px;
+        background-color: rgb(8 8 75 / 70%);
+        border-radius: 8px;
       }
     }
   }

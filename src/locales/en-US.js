@@ -1762,6 +1762,7 @@ export const TEXTS = {
     TIMEZONE: 'Dubai Time (GMT+4)',
     CLAIM_TIME: 'Claim Time',
     CLAIM_NOW: 'Claim Now',
+    CLAIM: 'Claim',
     REMAINING: 'Remaining',
     ONGOING: 'Ongoing',
     NOT_STARTED: 'Not Started',
@@ -1774,6 +1775,10 @@ export const TEXTS = {
     MINUTES: 'min',
     SECONDS: 'sec',
     DAYS: 'd',
+    EVENT_NOT_STARTED: 'The event has not started yet, please wait',
+    EVENT_NOT_STARTED_YET:
+      'The event has not started yet, and it is temporarily unavailable for claiming.',
+    SUCCESSFUL_COLLECTION: 'Successful Collection',
     RESULT_DIALOG: {
       SUCCESS_TITLE: 'Claimed Successfully',
       SUCCESS_MESSAGE: 'Congratulations!',

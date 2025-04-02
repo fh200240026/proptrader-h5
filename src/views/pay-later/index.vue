@@ -80,7 +80,10 @@ const fetchAllData = async () => {
   loading.value = true
   try {
     // 获取所有需要的数据
-    await payLaterStore.fetchPayLaterDetail()
+    const response = await payLaterStore.fetchPayLaterDetail()
+    console.log('获取数据成功:', response)
+    console.log('倒计时秒数:', payLaterStore.payLaterData.countDownSeconds)
+    console.log('领取状态:', payLaterStore.payLaterData.claimState)
   } catch (error) {
     console.error('Failed to fetch required data:', error)
   } finally {
@@ -90,7 +93,8 @@ const fetchAllData = async () => {
 
 // 组件挂载时获取数据
 onMounted(async () => {
-  // await fetchAllData()
+  console.log('组件挂载，开始获取数据')
+  await fetchAllData()
 })
 </script>
 

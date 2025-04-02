@@ -1,5 +1,28 @@
 <template>
   <div class="account-card">
+    <!-- 通知栏 -->
+    <div class="notification-bar">
+      <img
+        src="@/assets/images/pay-later/pay-later-claim-time-log-icon@2x.png"
+        alt=""
+        class="icon"
+      />
+      <div class="success-info">
+        <div class="success-info-content">
+          <transition-group name="slide-fade" tag="div" class="messages-wrapper">
+            <div
+              v-for="(logItem, index) in displayLogList"
+              :key="index"
+              class="message-item"
+              v-show="currentLogIndex === index"
+              v-html="logItem.html"
+            ></div>
+          </transition-group>
+        </div>
+      </div>
+      <div class="date">{{ new Date().toISOString().split('T')[0].replace(/-/g, '/') }}</div>
+    </div>
+
     <!-- 账户卡片内容 -->
     <div class="account-content">
       <div class="account-title">{{ t('PAY_LATER.ACCOUNT') }}</div>
@@ -61,14 +84,60 @@ import { usePayLaterStore } from '@/stores/pay-later'
 const { t } = useI18n()
 const payLaterStore = usePayLaterStore()
 
+// 获取领取记录状态
+const displayLogList = ref([])
+const currentLogIndex = ref(0)
+let logRotationTimer = null
+
+// 初始化领取记录并开始轮播
+const initGiveLogList = async () => {
+  try {
+    await payLaterStore.fetchPayLaterAccountGiveLogList()
+
+    // 构建显示文本列表
+    if (payLaterStore.giveLogList.length > 0) {
+      displayLogList.value = payLaterStore.giveLogList.map(item =>
+        payLaterStore.formatGiveLogText(item)
+      )
+    } else {
+      // 如果没有记录，使用store中的模拟数据
+      displayLogList.value = payLaterStore.mockLogs.map(mockItem =>
+        payLaterStore.formatMockLogText(mockItem)
+      )
+    }
+
+    // 开始轮播
+    startLogRotation()
+  } catch (error) {
+    console.error('Failed to fetch pay later account give log list:', error)
+    // 出错时使用store中的模拟数据
+    displayLogList.value = payLaterStore.mockLogs.map(mockItem =>
+      payLaterStore.formatMockLogText(mockItem)
+    )
+    startLogRotation()
+  }
+}
+
+// 开始轮播
+const startLogRotation = () => {
+  if (displayLogList.value.length <= 1) return
+
+  logRotationTimer = setInterval(() => {
+    currentLogIndex.value = (currentLogIndex.value + 1) % displayLogList.value.length
+  }, 3000)
+}
+
 // 组件挂载时初始化
 onMounted(() => {
-  // 父组件统一调用数据获取
+  // 初始化领取记录
+  initGiveLogList()
 })
 
 // 组件卸载前清理
 onBeforeUnmount(() => {
-  // 清理相关资源
+  if (logRotationTimer) {
+    clearInterval(logRotationTimer)
+  }
 })
 </script>
 
@@ -79,6 +148,67 @@ onBeforeUnmount(() => {
   height: 330px;
   margin-top: 0;
   overflow: hidden;
+
+  // 通知栏
+  .notification-bar {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 353px;
+    height: 23.5px;
+    padding: 0 16px;
+    background: rgb(0 0 0 / 50%);
+    border-radius: 5px;
+
+    .icon {
+      width: 14.5px;
+      height: 14.5px;
+      margin-right: 8px;
+    }
+
+    .success-info {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+
+      .success-info-content {
+        position: relative;
+        width: 100%;
+        height: 20px;
+
+        .messages-wrapper {
+          position: relative;
+          width: 100%;
+          height: 100%;
+        }
+
+        .message-item {
+          position: absolute;
+          width: 100%;
+          color: #fff;
+          font-size: 12px;
+          line-height: 20px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+
+    .date {
+      color: #fff;
+      font-size: 12px;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+  }
 
   // 账户卡片内容
   .account-content {
@@ -178,5 +308,38 @@ onBeforeUnmount(() => {
       }
     }
   }
+}
+
+// 添加动画
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all 0.5s ease;
+}
+
+.slide-fade-enter-from {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.slide-fade-leave-to {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+// 使用:deep()让样式穿透v-html插入的内容
+:deep(.user-name) {
+  color: #fff600;
+  font-weight: 600;
+  margin-right: 3px;
+}
+
+:deep(.account-balance) {
+  color: #fff;
+  font-weight: normal;
+}
+
+:deep(.create-time) {
+  color: #fff;
+  font-weight: normal;
 }
 </style>

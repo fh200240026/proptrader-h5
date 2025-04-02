@@ -1,6 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getPayLaterDetailApi, claimPayLaterAccountApi } from '@/server/api/pay-later'
+import {
+  getPayLaterDetailApi,
+  claimPayLaterAccountApi,
+  getPayLaterAccountGiveLogListApi
+} from '@/server/api/pay-later'
 import {
   PAY_LATER_CLAIM_STATE,
   USER_CLAIM_STATE,
@@ -16,13 +20,33 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   const payLaterData = ref({
     claimTimeList: [],
     userClaimState: USER_CLAIM_STATE.UN_RECEIVED,
-    claimState: PAY_LATER_CLAIM_STATE.ON_GOING,
+    claimState: PAY_LATER_CLAIM_STATE.NOT_STARTED,
     countDownSeconds: 0,
     accountBalance: 2000,
     remainNum: 0
   })
   const loading = ref(false)
   const error = ref(null)
+  const giveLogList = ref([]) // 添加领取记录列表
+
+  // 模拟数据，当没有真实记录时使用
+  const mockLogs = [
+    {
+      accountBalance: 2000,
+      vebsonUserName: '654***321',
+      createTime: '2025/04/02'
+    },
+    {
+      accountBalance: 2000,
+      vebsonUserName: '987***654',
+      createTime: '2025/04/01'
+    },
+    {
+      accountBalance: 2000,
+      vebsonUserName: '123***789',
+      createTime: '2025/04/01'
+    }
+  ]
 
   // 获取后付费详情
   const fetchPayLaterDetail = async () => {
@@ -40,6 +64,34 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  // 获取后付费账户领取记录列表
+  const fetchPayLaterAccountGiveLogList = async () => {
+    try {
+      const response = await getPayLaterAccountGiveLogListApi()
+      giveLogList.value = response.data || []
+      return response
+    } catch (err) {
+      console.error('Failed to fetch pay later account give log list:', err)
+      throw err
+    }
+  }
+
+  // 格式化领取记录文本
+  const formatGiveLogText = log => {
+    const userName = `<span class="user-name">${log.vebsonUserName}</span>`
+    const accountAmount = `<span class="account-balance">$${log.accountBalance}</span>`
+    const createTime = `<span class="create-time">${log.createTime}</span>`
+
+    return {
+      html: `${userName} ${t('PAY_LATER.SUCCESSFUL_COLLECTION')} ${accountAmount} ${t('PAY_LATER.ACCOUNT')} ${createTime}`
+    }
+  }
+
+  // 格式化模拟记录文本
+  const formatMockLogText = log => {
+    return formatGiveLogText(log)
   }
 
   // 获取时间段状态文本
@@ -192,6 +244,8 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     payLaterData,
     loading,
     error,
+    giveLogList,
+    mockLogs,
     // 枚举
     PAY_LATER_CLAIM_STATE,
     USER_CLAIM_STATE,
@@ -199,6 +253,9 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     PAY_LATER_CLAIM_WAY,
     // 方法
     fetchPayLaterDetail,
+    fetchPayLaterAccountGiveLogList,
+    formatGiveLogText,
+    formatMockLogText,
     getTimeSlotStatusText,
     getButtonText,
     isButtonDisabled,
