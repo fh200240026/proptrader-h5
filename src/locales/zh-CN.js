@@ -220,7 +220,7 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: '挑战类型',
       TWO_PHASE: '2阶段挑战',
-      ONE_PHASE: '11阶挑战段挑战'
+      ONE_PHASE: '1阶段挑战'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -262,7 +262,14 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: '条款和条件',
     BUY_ONE_GET_ONE_TITLE: '买一赠一',
     BUY_ONE_GET_ONE_INFO:
-      '成功购买 ${amount} 挑战的用户将有权获得免费的 ${giftAmount} prop trader 挑战。'
+      '成功购买 ${amount} 挑战的用户将有权获得免费的 ${giftAmount} prop trader 挑战。',
+    CONTINUE_DIALOG: {
+      TITLE: '确定要放弃吗？',
+      DESCRIPTION:
+        '您已经完成了挑战的第一步。购买后，您只需完成一个步骤即可从您的[[highlight]]{amount}[[/highlight]]挑战账户中获得奖励并获得[[highlight]]100%退款[[/highlight]]。',
+      CONTINUE: '继续',
+      LEAVE: '离开'
+    }
   },
   PAY_ORDER: {
     TITLE: '支付订单',
@@ -1744,6 +1751,13 @@ export const TEXTS = {
       GO_TO_ACCOUNT: '前往账户',
       TRY_AGAIN: '重试',
       CLOSE: '关闭'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: '确定要放弃吗？',
+      DESCRIPTION:
+        '您已经完成了挑战的第一步。购买后，您只需完成一个步骤即可从您的[[highlight]]{amount}[[/highlight]]挑战账户中获得奖励并获得[[highlight]]100%退款[[/highlight]]。',
+      CONTINUE: '继续',
+      LEAVE: '离开'
     }
   }
 }

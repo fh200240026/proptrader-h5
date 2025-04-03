@@ -26,8 +26,9 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useHomeNewStore } from '@/stores/home-new'
+import { ROUTES } from '@/constants/routes'
+import { POPUP_CODE } from '@/constants/enums'
 
 // 接收HomePopupDialog传递的props
 const props = defineProps({
@@ -49,13 +50,10 @@ const props = defineProps({
 const emit = defineEmits(['update:canClose', 'close', 'click'])
 const { t } = useI18n()
 const router = useRouter()
+const homeNewStore = useHomeNewStore() // 获取homeNewStore
 
 // 处理文本高亮的方法
 const formatHighlightText = text => {
-  if (!text) return ''
-
-  // 正则表达式已经可以正确处理文本替换
-  // 它会保留所有非高亮部分，并将高亮部分替换为带span标签的内容
   return text.replace(
     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="dialog-highlight">$1</span>'
@@ -72,33 +70,30 @@ const formattedDescription = computed(() => {
 
 // 处理支付按钮点击
 const handlePay = () => {
-  // 记录埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_PAY_CLICK
-    })
-  )
+  // 获取挑战订单ID
+  const ftmoChallengeOrderId = homeNewStore.homeData.ftmoChallengeOrderId
 
-  // 触发pay事件，通知父组件处理支付
-  if (props.popupData && props.popupData.link) {
-    router.push({
-      name: props.popupData.link,
-      query: props.popupData.query || {}
-    })
+  // 准备查询参数
+  const query = {
+    popupCode: POPUP_CODE.PAY_LATER_ACCOUNT_PAY
   }
+
+  // 如果存在挑战订单ID，添加到查询参数中
+  if (ftmoChallengeOrderId) {
+    query.ftmoChallengeOrderId = ftmoChallengeOrderId
+  }
+
+  // 直接跳转到购买挑战页面
+  router.push({
+    name: ROUTES.ADD_CHALLENGE,
+    query
+  })
 
   emit('close')
 }
 
 // 处理关闭按钮点击
 const handleClose = () => {
-  // 记录关闭埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_PAY_CLOSE
-    })
-  )
-
   emit('update:canClose', true)
   emit('close')
 }
@@ -111,13 +106,6 @@ const handleMinimizedClick = () => {
 
 // 组件挂载时更新父组件状态
 onMounted(() => {
-  // 记录埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_PAY_SHOW
-    })
-  )
-
   emit('update:canClose', true)
 })
 

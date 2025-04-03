@@ -426,6 +426,13 @@
       @confirm="handleContinueConfirm"
       @cancel="handleContinueCancel"
     />
+
+    <!-- 添加 PayLaterContinueDialog -->
+    <pay-later-continue-dialog
+      v-model="showPayLaterContinueDialog"
+      @confirm="handleContinueConfirm"
+      @cancel="handleContinueCancel"
+    />
   </div>
 </template>
 
@@ -442,7 +449,7 @@ import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_NAMES, COUPON_STATE } from '@/constants/enums'
+import { POPUP_NAMES, COUPON_STATE, POPUP_CODE } from '@/constants/enums'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { storeToRefs } from 'pinia'
@@ -460,6 +467,7 @@ import { updatePopupApi } from '@/server/api/update-popup'
 import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-account-and-confirm-pay'
 import ContinueDialog from '@/components/common/ContinueDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
+import PayLaterContinueDialog from '@/components/common/PayLaterContinueDialog.vue'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -1009,7 +1017,11 @@ const setSelectedCoupon = async couponId => {
     }
 
     // 根据设置的挑战类型获取价格数据
-    await accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType })
+    const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
+    await accountPriceStore.refreshAccountPriceData({
+      challengeType: formData.challengeType,
+      ftmoChallengeOrderId: ftmoChallengeOrderId
+    })
 
     // 如果优惠券有适用产品，自动选择第一个适用的余额
     if (matchedCoupon.applicableProduct) {
@@ -1030,8 +1042,12 @@ const isInitializing = ref(false)
 
 // 正常初始化流程
 const normalInitialization = async () => {
+  const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
   await Promise.all([
-    accountPriceStore.refreshAccountPriceData({ challengeType: formData.challengeType }),
+    accountPriceStore.refreshAccountPriceData({
+      challengeType: formData.challengeType,
+      ftmoChallengeOrderId: ftmoChallengeOrderId
+    }),
     fetchPaymentMethods(),
     fetchValidCoupons()
   ])
@@ -1099,8 +1115,12 @@ watch(
       selectedCoupons.value = []
       formData.couponsIds = []
       // 重新获取价格数据和优惠券
+      const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
       await Promise.all([
-        accountPriceStore.refreshAccountPriceData({ challengeType: newType }),
+        accountPriceStore.refreshAccountPriceData({
+          challengeType: newType,
+          ftmoChallengeOrderId: ftmoChallengeOrderId
+        }),
         fetchValidCoupons()
       ])
       setDefaultBalance()
@@ -1169,22 +1189,35 @@ const handlePlatformChange = platform => {
 
 // 添加状态
 const showContinueDialog = ref(false)
+const showPayLaterContinueDialog = ref(false) // 新增支付后返回确认弹窗的状态
+const backCallback = ref(null)
+
+// 添加计算属性，判断是否是从支付后弹窗跳转过来的
+const isFromPayLaterPay = computed(() => {
+  return route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY
+})
 
 // 添加处理函数
 const handleBack = next => {
-  showContinueDialog.value = true
   // 保存 next 函数以便后续调用
   backCallback.value = next
-}
 
-const backCallback = ref(null)
+  // 根据来源路由判断显示哪种确认对话框
+  if (isFromPayLaterPay.value) {
+    showPayLaterContinueDialog.value = true
+  } else {
+    showContinueDialog.value = true
+  }
+}
 
 const handleContinueConfirm = () => {
   showContinueDialog.value = false
+  showPayLaterContinueDialog.value = false
 }
 
 const handleContinueCancel = () => {
   showContinueDialog.value = false
+  showPayLaterContinueDialog.value = false
   if (backCallback.value) {
     backCallback.value()
   }

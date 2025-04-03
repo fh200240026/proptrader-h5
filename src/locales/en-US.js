@@ -285,7 +285,14 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Terms and Conditions',
     BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'
+      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.',
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Are you sure you want to give up?',
+      DESCRIPTION:
+        'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]$2,000 challenge account[[/highlight]] and receive a [[highlight]]100% refund[[/highlight]].',
+      CONTINUE: 'Continue',
+      LEAVE: 'Leave'
+    }
   },
   PAY_ORDER: {
     TITLE: 'Pay for the order',
@@ -1812,6 +1819,13 @@ export const TEXTS = {
       CHECK_IT_NOW: 'Check it now',
       CHALLENGE_NOW: 'Challenge now',
       LATER: 'Later'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Are you sure you want to give up?',
+      DESCRIPTION:
+        'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
+      CONTINUE: 'Continue',
+      LEAVE: 'Leave'
     }
   }
 }

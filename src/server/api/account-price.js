@@ -3,14 +3,28 @@ import { t } from '@/plugins/i18n'
 
 // 获取账户价格数据
 export const getAccountPriceDataApi = (params = {}) => {
+  // 构建请求参数，只包含必要的参数
+  const requestParams = {
+    challengeType: params.challengeType || 0
+  }
+
+  // 只有当ftmoChallengeOrderId存在且有值时，才添加到请求参数中
+  if (params.ftmoChallengeOrderId) {
+    requestParams.ftmoChallengeOrderId = params.ftmoChallengeOrderId
+  }
+
+  // 添加其他参数
+  Object.keys(params).forEach(key => {
+    if (key !== 'challengeType' && key !== 'ftmoChallengeOrderId') {
+      requestParams[key] = params[key]
+    }
+  })
+
   return apiAdapter(
     `/ftmo/getAccountPrice`,
     {
       method: 'GET',
-      params: {
-        challengeType: params.challengeType || 0,
-        ...params
-      }
+      params: requestParams
     },
     {
       path: 'account-price.js',

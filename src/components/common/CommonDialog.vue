@@ -3,7 +3,7 @@
     <base-dialog
       :model-value="modelValue"
       @update:model-value="$emit('update:modelValue', $event)"
-      type="type2"
+      :type="type"
     >
       <div class="common-dialog-content">
         <!-- 标题 - 仅在提供title时显示 -->
@@ -31,6 +31,11 @@ import BaseDialog from './BaseDialog.vue'
 import { onMounted, watch, ref } from 'vue'
 
 const props = defineProps({
+  type: {
+    type: String,
+    required: false,
+    default: 'type2'
+  },
   modelValue: {
     type: Boolean,
     required: true
