@@ -37,6 +37,8 @@ import AccountCard from './AccountCard.vue'
 import ClaimTime from './ClaimTime.vue'
 import ReceiveResultDialog from './ReceiveResultDialog.vue'
 import { usePayLaterStore } from '@/stores/pay-later'
+import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -49,8 +51,7 @@ const resultType = ref(0)
 
 // 领取按钮点击事件
 const handleClaimNow = result => {
-  // resultType.value = result
-  resultType.value = payLaterStore.USER_CLAIM_RESULT.EXISTS
+  resultType.value = result
   showResultDialog.value = true
 }
 
@@ -81,10 +82,7 @@ const fetchAllData = async () => {
   loading.value = true
   try {
     // 获取所有需要的数据
-    const response = await payLaterStore.fetchPayLaterDetail()
-    console.log('获取数据成功:', response)
-    console.log('倒计时秒数:', payLaterStore.payLaterData.countDownSeconds)
-    console.log('领取状态:', payLaterStore.payLaterData.claimState)
+    await payLaterStore.fetchPayLaterDetail()
   } catch (error) {
     console.error('Failed to fetch required data:', error)
   } finally {
@@ -94,18 +92,24 @@ const fetchAllData = async () => {
 
 // 组件挂载时获取数据
 onMounted(async () => {
-  console.log('组件挂载，开始获取数据')
+  // 记录页面浏览埋点
+  Promise.resolve(
+    saveBurialPointLogApi({
+      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_GIVE_PAGE_SHOW
+    })
+  )
   await fetchAllData()
+  // handleClaimNow(payLaterStore.USER_CLAIM_RESULT.EXISTS)
 })
 </script>
 
 <style lang="scss" scoped>
 .pay-later {
   position: relative;
-  height: 100%;
+  height: calc(100vh - 24px);
   overflow: hidden;
   font-family: $font-family-sf-pro-display;
-  background-color: #5b82eb;
+  background-color: #fff;
 
   *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-pro-display;

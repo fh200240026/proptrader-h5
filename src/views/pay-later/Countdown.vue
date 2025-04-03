@@ -1,10 +1,12 @@
 <template>
   <div class="countdown">
-    <div class="countdown-group">
-      <div class="countdown-value">{{ formattedCountdown.days }}</div>
-      <div class="countdown-label">d</div>
-    </div>
-    <div class="countdown-separator separator-first">:</div>
+    <template v-if="Number(formattedCountdown.days) > 0">
+      <div class="countdown-group">
+        <div class="countdown-value">{{ formattedCountdown.days }}</div>
+        <div class="countdown-label">d</div>
+      </div>
+      <div class="countdown-separator separator-first">:</div>
+    </template>
     <div class="countdown-group">
       <div class="countdown-value">{{ formattedCountdown.hours }}</div>
       <div class="countdown-label">h</div>
@@ -125,14 +127,21 @@ onBeforeUnmount(() => {
   // padding: 0 5px;
   color: #fff;
   gap: 0;
-  margin-left: -8px;
 
   .countdown-group {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 32px;
+    min-width: 28px;
     text-align: center;
+
+    &:first-child {
+      text-align: right;
+    }
+
+    &:last-child {
+      text-align: left;
+    }
 
     // white-space: nowrap;
 
@@ -158,20 +167,20 @@ onBeforeUnmount(() => {
     text-align: center;
     line-height: 1;
 
-    &.separator-first {
-      margin-left: -2px;
-      margin-right: -3px;
-    }
+    // &.separator-first {
+    //   margin-left: -2px;
+    //   margin-right: -4px;
+    // }
 
-    &.separator-second {
-      margin-left: -3px;
-      margin-right: 4px;
-    }
+    // &.separator-second {
+    //   margin-left: -4px;
+    //   margin-right: 4px;
+    // }
 
-    &.separator-third {
-      margin-left: 3px;
-      margin-right: -1px;
-    }
+    // &.separator-third {
+    //   margin-left: 3px;
+    //   margin-right: 0;
+    // }
   }
 }
 </style>

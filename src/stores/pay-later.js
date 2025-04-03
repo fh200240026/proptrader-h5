@@ -20,12 +20,17 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   const payLaterData = ref({
     claimTimeList: [],
     userClaimState: USER_CLAIM_STATE.UN_RECEIVED,
-    claimState: PAY_LATER_CLAIM_STATE.NOT_STARTED,
+    claimState: PAY_LATER_CLAIM_STATE.CLOSED,
     countDownSeconds: 0,
     accountBalance: 2000,
     remainNum: 0
   })
   const loading = ref(false)
+  // 细分各个loading状态
+  const detailLoading = ref(false) // 获取详情的loading状态
+  const claimLoading = ref(false) // 领取账户的loading状态
+  const logListLoading = ref(false) // 获取领取记录的loading状态
+
   const error = ref(null)
   const giveLogList = ref([]) // 添加领取记录列表
 
@@ -51,6 +56,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   // 获取后付费详情
   const fetchPayLaterDetail = async () => {
     loading.value = true
+    detailLoading.value = true
     error.value = null
 
     try {
@@ -63,11 +69,14 @@ export const usePayLaterStore = defineStore('pay-later', () => {
       throw err
     } finally {
       loading.value = false
+      detailLoading.value = false
     }
   }
 
   // 获取后付费账户领取记录列表
   const fetchPayLaterAccountGiveLogList = async () => {
+    logListLoading.value = true
+
     try {
       const response = await getPayLaterAccountGiveLogListApi()
       giveLogList.value = response.data || []
@@ -75,6 +84,8 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     } catch (err) {
       console.error('Failed to fetch pay later account give log list:', err)
       throw err
+    } finally {
+      logListLoading.value = false
     }
   }
 
@@ -235,6 +246,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   // 领取后付费账户
   const claimPayLaterAccount = async () => {
     loading.value = true
+    claimLoading.value = true
     error.value = null
 
     try {
@@ -246,6 +258,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
       throw err
     } finally {
       loading.value = false
+      claimLoading.value = false
       // 无论成功失败，都刷新数据
       try {
         await fetchPayLaterDetail()
@@ -259,6 +272,9 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     // 状态
     payLaterData,
     loading,
+    detailLoading,
+    claimLoading,
+    logListLoading,
     error,
     giveLogList,
     mockLogs,

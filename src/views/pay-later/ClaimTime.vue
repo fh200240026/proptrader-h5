@@ -1,12 +1,41 @@
 <template>
   <div class="claim-time">
-    <div class="claim-time-header">{{ t('PAY_LATER.CLAIM_TIME') }}</div>
+    <div class="claim-time-header">
+      <img
+        src="@/assets/images/pay-later/pay-later-claim-time-title-line-left@2x.png"
+        alt=""
+        class="header-line left-line"
+      />
+      {{ t('PAY_LATER.CLAIM_TIME') }}
+      <img
+        src="@/assets/images/pay-later/pay-later-claim-time-title-line-right@2x.png"
+        alt=""
+        class="header-line right-line"
+      />
+    </div>
 
-    <div class="claim-time-container">
+    <div
+      class="claim-time-container"
+      v-loading="{
+        show: payLaterStore.detailLoading,
+        size: '28',
+        height: 350
+      }"
+    >
       <!-- 领取时间显示 -->
       <div class="time-slot-display">
         <div class="time-slot">
-          <span class="time-value">2025.03.01 09:00:00-10:00:00</span>
+          <template
+            v-if="
+              payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.CLOSED
+            "
+          >
+            <span class="time-value">{{ t('PAY_LATER.COMING_SOON') }}</span>
+          </template>
+          <template v-else>
+            <span class="time-value date-part">{{ displayDate }}</span>
+            <span class="time-value time-part">{{ displayTime }}</span>
+          </template>
         </div>
       </div>
 
@@ -45,14 +74,16 @@
             "
             class="claim-now-button"
             @click="handleClaimNow"
-            :class="{ loading: isLoading }"
+            :class="{ loading: isHandleClaimNowLoading }"
           >
             <img
               class="circle-image-mask"
               src="@/assets/images/pay-later/pay-later-claim-time-circle-mask@2x.png"
               alt=""
             />
-            <span class="button-text" v-if="!isLoading">{{ t('PAY_LATER.CLAIM_NOW') }}</span>
+            <span class="button-text" v-if="!isHandleClaimNowLoading">{{
+              t('PAY_LATER.CLAIM_NOW')
+            }}</span>
             <span class="button-text loading-text" v-else>
               <span class="loading-spinner"></span>
             </span>
@@ -88,9 +119,9 @@
               />
               <div class="countdown-label">{{ t('PAY_LATER.CLAIM') }}</div>
               <!-- 调试信息 -->
-              <div class="debug-info" style="color: white; font-size: 10px; margin-top: 4px">
+              <!-- <div class="debug-info" style="color: white; font-size: 10px; margin-top: 4px">
                 秒数: {{ remainingSeconds }} | 状态: {{ payLaterStore.payLaterData.claimState }}
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
@@ -106,9 +137,7 @@
       <div class="bottom-text">
         <!-- 已存在状态 -->
         <template v-if="isDoneMode">
-          <div class="event-not-started-text">
-            {{ t('PAY_LATER.EVENT_EXISTS') }}
-          </div>
+          <div class="event-not-started-text" v-html="formattedEventExistsText"></div>
         </template>
 
         <!-- 倒计时状态 -->
@@ -132,9 +161,42 @@ import Countdown from './Countdown.vue'
 
 const { t } = useI18n()
 const payLaterStore = usePayLaterStore()
-const isLoading = ref(false)
+const isHandleClaimNowLoading = ref(false)
 const remainingSeconds = ref(0)
 let countdownTimer = null
+
+// 获取活动时间的日期和时间部分
+const getActivityTimeParts = () => {
+  if (
+    payLaterStore.payLaterData.claimTimeList &&
+    payLaterStore.payLaterData.claimTimeList.length > 0
+  ) {
+    const timePoint = payLaterStore.payLaterData.claimTimeList[0].timePoint || ''
+    // 直接用空格分割
+    const parts = timePoint.split(' ')
+
+    if (parts.length >= 2) {
+      return {
+        date: parts[0], // 日期部分
+        time: parts[1] // 时间部分
+      }
+    }
+
+    return { date: timePoint, time: '' }
+  }
+
+  return { date: '', time: '' }
+}
+
+// 计算属性：显示的日期
+const displayDate = computed(() => {
+  return getActivityTimeParts().date
+})
+
+// 计算属性：显示的时间
+const displayTime = computed(() => {
+  return getActivityTimeParts().time
+})
 
 // 定义组件接收的props
 const emit = defineEmits(['claim-now', 'countdown-end'])
@@ -142,11 +204,13 @@ const emit = defineEmits(['claim-now', 'countdown-end'])
 // 计算属性：是否显示倒计时
 const isCountdownMode = computed(() => {
   // 当状态为NOT_STARTED时，强制显示倒计时
-  if (payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED) {
+  if (
+    payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED &&
+    remainingSeconds.value > 0
+  ) {
     return true
   }
-  // 否则当倒计时秒数大于0时显示倒计时
-  return remainingSeconds.value > 0
+  return false
 })
 
 // 计算属性：是否是已完成模式
@@ -167,21 +231,11 @@ const startCountdown = () => {
     if (payLaterStore.payLaterData.countDownSeconds > 0) {
       remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds
     } else {
-      console.log('接口返回的倒计时秒数为0或未定义，使用测试值')
       remainingSeconds.value = 172800 // 仅用于测试的2天倒计时
     }
   } else {
     remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
   }
-
-  console.log(
-    'ClaimTime设置倒计时秒数:',
-    remainingSeconds.value,
-    '原始数据:',
-    payLaterStore.payLaterData.countDownSeconds,
-    '状态:',
-    payLaterStore.payLaterData.claimState
-  )
 
   // 如果秒数大于0，则启动倒计时
   if (remainingSeconds.value > 0) {
@@ -198,40 +252,24 @@ const startCountdown = () => {
 
 // 领取按钮点击事件
 const handleClaimNow = async () => {
-  if (isLoading.value) return
+  if (isHandleClaimNowLoading.value) return
 
-  isLoading.value = true
+  isHandleClaimNowLoading.value = true
   try {
-    // // 记录埋点 - 点击领取按钮
-    // Promise.resolve(
-    //   saveBurialPointLogApi({
-    //     pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_BUTTON_CLICK
-    //   })
-    // )
-
     // 调用领取API
     const response = await payLaterStore.claimPayLaterAccount()
 
     // 领取结果
-    const result = response.data?.userClaimResult || payLaterStore.USER_CLAIM_RESULT.FAIL
+    const result = response.data?.userClaimResult
 
     // 发送结果到父组件
     emit('claim-now', result)
-
-    // 如果领取成功，记录成功埋点
-    // if (result === payLaterStore.USER_CLAIM_RESULT.SUCCESS) {
-    //   Promise.resolve(
-    //     saveBurialPointLogApi({
-    //       pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_CLAIM_SUCCESS
-    //     })
-    //   )
-    // }
   } catch (error) {
     console.error('Failed to claim pay later account:', error)
     // 发送失败结果到父组件
     emit('claim-now', payLaterStore.USER_CLAIM_RESULT.FAIL)
   } finally {
-    isLoading.value = false
+    isHandleClaimNowLoading.value = false
   }
 }
 
@@ -245,12 +283,8 @@ onMounted(async () => {
   // 如果数据还未加载，先尝试获取数据
   if (!payLaterStore.payLaterData.countDownSeconds && !payLaterStore.loading) {
     try {
-      console.log('开始加载 payLater 数据')
       await payLaterStore.fetchPayLaterDetail()
-      console.log('加载完成，倒计时秒数:', payLaterStore.payLaterData.countDownSeconds)
-    } catch (error) {
-      console.error('加载 payLater 数据出错:', error)
-    }
+    } catch (error) {}
   }
 
   // 启动倒计时
@@ -263,20 +297,47 @@ onBeforeUnmount(() => {
     clearInterval(countdownTimer)
   }
 })
+
+// 处理文本高亮的计算属性
+const formattedEventExistsText = computed(() => {
+  // 获取原始文本
+  const rawText = t('PAY_LATER.EVENT_EXISTS')
+  // 处理高亮标签
+  return rawText.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+    '<span class="highlight">$1</span>'
+  )
+})
 </script>
 
 <style lang="scss" scoped>
 .claim-time {
   position: relative;
-  margin-top: 10px; // 距离上面卡片的距离
+  height: 395px;
   padding: 0 16px;
 
   .claim-time-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0 0;
     color: #fff;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: bold;
     text-align: center;
-    margin-bottom: 15px;
+
+    .header-line {
+      width: 76.5px;
+      height: auto;
+    }
+
+    .left-line {
+      // margin-right: 10px;
+    }
+
+    .right-line {
+      // margin-left: 10px;
+    }
   }
 
   .claim-time-container {
@@ -284,11 +345,12 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 350px;
 
     .time-slot-display {
       display: flex;
       justify-content: center;
-      margin-bottom: 15px;
+      align-items: center;
 
       .time-slot {
         padding: 8px 18px;
@@ -297,6 +359,18 @@ onBeforeUnmount(() => {
         font-weight: 800;
         text-align: center;
         border-radius: 20px;
+        white-space: nowrap;
+
+        .time-value {
+        }
+
+        .date-part {
+          margin-right: 12px; // 调整这里的间距大小
+        }
+
+        .time-part {
+          // 时间部分的样式
+        }
       }
     }
 
@@ -308,12 +382,12 @@ onBeforeUnmount(() => {
       justify-content: center;
       align-items: center;
       width: 210px;
+      margin: -8px 0 0;
       padding: 4px 17px;
       background: linear-gradient(90deg, #fff2b1 19%, #fffbe8 56%, #ffe76c 91%);
       gap: 8px;
       min-height: 50px;
       border-radius: 4px;
-      margin-bottom: 20px;
       box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
 
       &::after {
@@ -335,10 +409,18 @@ onBeforeUnmount(() => {
       }
 
       span {
-        max-width: 136px;
+        display: -webkit-box;
         color: #472c00;
         font-size: 14px;
         font-weight: bold;
+        line-height: 1.2;
+        max-width: 136px;
+        max-height: 38px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-clamp: 2;
       }
     }
 
@@ -349,17 +431,20 @@ onBeforeUnmount(() => {
       align-items: center;
       width: 229.5px;
       height: 221px;
-
-      &:active {
-        opacity: 0.8;
-        transform: scale(0.98);
-      }
+      margin: -4px 0 0;
 
       .wrapper-image {
         position: absolute;
         width: 100%;
         height: 100%;
         object-fit: contain;
+      }
+
+      .claim-now-button {
+        &:active {
+          opacity: 0.8;
+          transform: scale(0.98);
+        }
       }
 
       .claim-now-button,
@@ -388,8 +473,8 @@ onBeforeUnmount(() => {
         .circle-image-mask {
           position: absolute;
           z-index: 1;
-          width: 100%;
-          height: 100%;
+          width: 167.5px;
+          height: 167.5px;
           object-fit: contain;
         }
 
@@ -477,48 +562,25 @@ onBeforeUnmount(() => {
           display: flex;
           flex-direction: column;
           align-items: center;
-
-          // .countdown-timer {
-          //   display: flex;
-          //   justify-content: center;
-          //   align-items: center;
-          //   color: #fff;
-          //   font-size: 16px;
-          //   font-weight: 600;
-          //   text-shadow: 0 1px 0.45px #04295b;
-
-          //   .timer-unit {
-          //     display: flex;
-          //     align-items: center;
-
-          //     .timer-value {
-          //       min-width: 12px;
-          //       text-align: right;
-          //     }
-
-          //     .timer-label {
-          //       margin-left: 2px;
-          //     }
-          //   }
-
-          //   .timer-separator {
-          //     margin: 0 2px;
-          //   }
-          // }
+          margin-top: 2px;
 
           .countdown-label {
             color: #fff;
             font-size: 16px;
             font-weight: 600;
-            margin-top: 8px;
+            margin-top: 2px;
           }
         }
       }
     }
 
     .bottom-text {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 318px;
-      height: 48px;
+      height: 40px;
+      margin: 10px 0 0;
       text-align: center;
 
       .event-not-started-text,
@@ -526,7 +588,7 @@ onBeforeUnmount(() => {
       .success-text {
         position: relative;
         margin: 0 auto;
-        padding: 8px 26px;
+        padding: 4px 26px;
         background: rgb(0 0 0 / 40%);
         color: #fff;
         font-size: 11px;
@@ -534,18 +596,22 @@ onBeforeUnmount(() => {
         backdrop-filter: blur(10px);
         border-radius: 8px;
 
+        :deep(.highlight) {
+          color: #ff6060;
+          font-weight: bold;
+        }
+
         &::before {
           content: '';
           position: absolute;
-          top: -10px;
+          top: -4px;
           left: 50%;
-          transform: translateX(-50%);
+          transform: translate(-50%, -50%);
           width: 0;
           height: 0;
           border-left: 10px solid transparent;
           border-right: 10px solid transparent;
-          border-bottom: 10px solid rgb(0 0 0 / 40%);
-          backdrop-filter: blur(10px);
+          border-bottom: 8.5px solid rgb(0 0 0 / 40%);
         }
       }
     }

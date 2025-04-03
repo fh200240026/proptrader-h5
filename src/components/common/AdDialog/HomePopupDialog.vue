@@ -66,6 +66,8 @@ import AdDialogContentType3 from './AdDialogContentType_3.vue'
 import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
 import AdDialogContentTypePromotionsOff from './AdDialogContentType_PromotionsOff.vue'
 import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
+import AdDialogContentTypePayLaterAccountGive from './AdDialogContentType_PayLaterAccountGive.vue'
+import AdDialogContentTypePayLaterAccountPay from './AdDialogContentType_PayLaterAccountPay.vue'
 
 // 获取store和router
 const { isApp, packageName } = useAppsFlyerStore()
@@ -80,7 +82,10 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
   [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
   [POPUP_NAMES.PROMOTIONS_OFF]: AdDialogContentTypePromotionsOff,
-  [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon
+  [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon,
+  // [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountGive,
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountPay,
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: AdDialogContentTypePayLaterAccountPay
 }
 
 // 弹窗类型对应的最小化位置配置
@@ -92,6 +97,8 @@ const POPUP_POSITIONS = {
   [POPUP_NAMES.FIRST_1000]: { x: -50, y: 255 },
   [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 255 },
   [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 255 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: { x: -35, y: 255 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 255 },
   default: { x: -35, y: 255 } // 默认位置
 }
 
@@ -143,6 +150,22 @@ const POPUP_TYPE_MAP = {
     link: ROUTES.PROMOTIONS,
     query: {
       type: POPUP_NAMES.COMBINED_COUPON
+    }
+  },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: {
+    name: POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE,
+    linkType: 0,
+    link: ROUTES.PAY_LATER,
+    query: {
+      type: POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE
+    }
+  },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: {
+    name: POPUP_NAMES.PAY_LATER_ACCOUNT_PAY,
+    linkType: 0,
+    link: ROUTES.PAY_LATER,
+    query: {
+      type: POPUP_NAMES.PAY_LATER_ACCOUNT_PAY
     }
   }
 }

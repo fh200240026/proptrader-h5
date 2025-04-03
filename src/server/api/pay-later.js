@@ -29,7 +29,7 @@ export const claimPayLaterAccountApi = () => {
     }
   ).then(response => ({
     data: {
-      userClaimResult: response.data?.userGiveResult || 0
+      userClaimResult: response.data?.userGiveResult
     }
   }))
 }
@@ -70,15 +70,16 @@ const transformApiData = (data = {}) => {
 
     // 直接从giveTime中获取giveState作为claimState
     const claimState = giveTime.giveState
-    // const claimState = 0
 
     return {
       claimTimeList: mappedTimeList,
       userClaimState: userGiveState,
+      // userClaimState: 1,
       accountBalance,
       countDownSeconds: Number(countDownSeconds),
       remainNum: 0, // 由于新接口没有这个字段，设置默认值
       claimState // 直接从giveTime中获取状态
+      // claimState: 0
     }
   } catch (error) {
     console.error('Error transforming pay later detail data:', error)

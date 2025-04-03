@@ -1639,6 +1639,15 @@ export const TEXTS = {
       ACCOUNT_SIZE: 'Account Size',
       USE_BTN: 'Use',
       RECEIVE_BTN: 'Receive Coupon'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'You have been selected!',
+      DESC: "Congratulations! You've won a chance to get a [[highlight]]free $2000 challenge account[[/highlight]]. Limited-time offer! Pay only after a successful challenge.",
+      BUTTON: 'Claim Now'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Your first step in the $2000 challenge account was successful！[[highlight]]Just one more step to earn your rewards.[[/highlight]] Pay now to continue the challenge!',
+      BUTTON: 'Pay Now'
     }
   },
   // TabBar相关文本
@@ -1767,8 +1776,7 @@ export const TEXTS = {
     ONGOING: 'Ongoing',
     NOT_STARTED: 'Not Started',
     CLOSED: 'Closed',
-    SOLD_OUT: 'Sold Out',
-    COMING: 'Coming',
+    COMING_SOON: 'Coming soon',
     RECEIVED: 'Done',
     LIMITED_ACCOUNTS: 'Limited accounts left, claim now!',
     HOURS: 'hr',
@@ -1790,7 +1798,7 @@ export const TEXTS = {
       EXISTS_TITLE: 'Already Claimed',
       EXISTS_MESSAGE: 'Oops!',
       EXISTS_DESCRIPTION:
-        'You already have a $2,000 challenge account with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
+        'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
       SOLD_OUT_TITLE: 'Sold Out',
       SOLD_OUT_MESSAGE: 'Oops!',
       SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',

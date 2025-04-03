@@ -15,12 +15,13 @@
               :key="index"
               class="message-item"
               v-show="currentLogIndex === index"
-              v-html="logItem.html"
-            ></div>
+            >
+              <div class="message-text" v-html="logItem.html"></div>
+              <div class="message-date">{{ logItem.date }}</div>
+            </div>
           </transition-group>
         </div>
       </div>
-      <div class="date">{{ new Date().toISOString().split('T')[0].replace(/-/g, '/') }}</div>
     </div>
 
     <!-- 账户卡片内容 -->
@@ -28,8 +29,9 @@
       <div class="account-title">{{ t('PAY_LATER.ACCOUNT') }}</div>
       <div class="account-amount">
         <span class="currency">$</span>
-        <!-- <span class="value">{{ payLaterStore.payLaterData.accountBalance }}</span> -->
-        <span class="value">2,000</span>
+        <span class="value">{{
+          formatAccountBalance(payLaterStore.payLaterData.accountBalance)
+        }}</span>
       </div>
 
       <div class="account-features">
@@ -77,17 +79,38 @@
 </template>
 
 <script setup>
-import { ref, onBeforeUnmount, onMounted } from 'vue'
+import { ref, onBeforeUnmount, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePayLaterStore } from '@/stores/pay-later'
 
 const { t } = useI18n()
 const payLaterStore = usePayLaterStore()
 
+// 格式化账户余额，添加千位分隔符
+const formatAccountBalance = balance => {
+  return balance ? balance.toLocaleString() : '2,000'
+}
+
 // 获取领取记录状态
 const displayLogList = ref([])
 const currentLogIndex = ref(0)
 let logRotationTimer = null
+
+// 格式化领取记录文本
+const formatGiveLogText = log => {
+  const userName = `<span class="user-name">${log.vebsonUserName}</span>`
+  const accountAmount = `<span class="account-balance">$${log.accountBalance}</span>`
+
+  return {
+    html: `${userName} ${t('PAY_LATER.SUCCESSFUL_COLLECTION')} ${accountAmount} ${t('PAY_LATER.ACCOUNT')}`,
+    date: log.createTime
+  }
+}
+
+// 格式化模拟记录文本
+const formatMockLogText = log => {
+  return formatGiveLogText(log)
+}
 
 // 初始化领取记录并开始轮播
 const initGiveLogList = async () => {
@@ -96,14 +119,10 @@ const initGiveLogList = async () => {
 
     // 构建显示文本列表
     if (payLaterStore.giveLogList.length > 0) {
-      displayLogList.value = payLaterStore.giveLogList.map(item =>
-        payLaterStore.formatGiveLogText(item)
-      )
+      displayLogList.value = payLaterStore.giveLogList.map(item => formatGiveLogText(item))
     } else {
       // 如果没有记录，使用store中的模拟数据
-      displayLogList.value = payLaterStore.mockLogs.map(mockItem =>
-        payLaterStore.formatMockLogText(mockItem)
-      )
+      displayLogList.value = payLaterStore.mockLogs.map(mockItem => formatMockLogText(mockItem))
     }
 
     // 开始轮播
@@ -111,9 +130,7 @@ const initGiveLogList = async () => {
   } catch (error) {
     console.error('Failed to fetch pay later account give log list:', error)
     // 出错时使用store中的模拟数据
-    displayLogList.value = payLaterStore.mockLogs.map(mockItem =>
-      payLaterStore.formatMockLogText(mockItem)
-    )
+    displayLogList.value = payLaterStore.mockLogs.map(mockItem => formatMockLogText(mockItem))
     startLogRotation()
   }
 }
@@ -157,7 +174,6 @@ onBeforeUnmount(() => {
     transform: translateX(-50%);
     z-index: 3;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     width: 353px;
     height: 23.5px;
@@ -191,22 +207,29 @@ onBeforeUnmount(() => {
 
         .message-item {
           position: absolute;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           width: 100%;
           color: #fff;
           font-size: 12px;
           line-height: 20px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+
+          .message-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+          }
+
+          .message-date {
+            white-space: nowrap;
+            color: #fff;
+            margin-left: 8px;
+            font-size: 12px;
+          }
         }
       }
-    }
-
-    .date {
-      color: #fff;
-      font-size: 12px;
-      white-space: nowrap;
-      margin-left: 8px;
     }
   }
 
@@ -334,11 +357,6 @@ onBeforeUnmount(() => {
 }
 
 :deep(.account-balance) {
-  color: #fff;
-  font-weight: normal;
-}
-
-:deep(.create-time) {
   color: #fff;
   font-weight: normal;
 }

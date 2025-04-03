@@ -7,6 +7,7 @@
     :description="dialogDescription"
     :primary-button-text="primaryButtonText"
     :secondary-button-text="secondaryButtonText"
+    :highlight-color="'#FF6060'"
     @primary-action="handlePrimaryAction"
     @secondary-action="handleSecondaryAction"
   />
@@ -37,14 +38,20 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'primary-action', 'secondary-action'])
 
+// 处理文本高亮的方法
+const formatHighlightText = text => {
+  return text.replace(
+    /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+    '<span class="dialog-highlight">$1</span>'
+  )
+}
+
 // 使用Map对象集中管理所有弹窗配置
 const dialogConfigMap = computed(() => ({
   [payLaterStore.USER_CLAIM_RESULT.SUCCESS]: {
     resultClass: 'congratulations',
     title: t('PAY_LATER.RESULT_DIALOG.CONGRATULATIONS'),
-    description: t('PAY_LATER.RESULT_DIALOG.SUCCESS_DESCRIPTION', {
-      replace: 'You Received Free Account! Check now!'
-    }),
+    description: formatHighlightText(t('PAY_LATER.RESULT_DIALOG.SUCCESS_DESCRIPTION')),
     primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CHECK_IT_NOW'),
     secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {
@@ -54,10 +61,7 @@ const dialogConfigMap = computed(() => ({
   [payLaterStore.USER_CLAIM_RESULT.EXISTS]: {
     resultClass: 'sorry',
     title: t('PAY_LATER.RESULT_DIALOG.SORRY'),
-    description: t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION', {
-      replace:
-        'You already have a $2,000 challenge account with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.'
-    }),
+    description: formatHighlightText(t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION')),
     primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CHALLENGE_NOW'),
     secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {
@@ -67,14 +71,14 @@ const dialogConfigMap = computed(() => ({
   [payLaterStore.USER_CLAIM_RESULT.SOLD_OUT]: {
     resultClass: 'sorry',
     title: t('PAY_LATER.RESULT_DIALOG.SORRY'),
-    description: t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_DESCRIPTION'),
+    description: formatHighlightText(t('PAY_LATER.RESULT_DIALOG.SOLD_OUT_DESCRIPTION')),
     primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CLOSE'),
     onPrimaryAction: () => {}
   },
   [payLaterStore.USER_CLAIM_RESULT.FAIL]: {
     resultClass: 'failed',
     title: t('PAY_LATER.RESULT_DIALOG.FAILED'),
-    description: t('PAY_LATER.RESULT_DIALOG.FAIL_DESCRIPTION'),
+    description: formatHighlightText(t('PAY_LATER.RESULT_DIALOG.FAIL_DESCRIPTION')),
     primaryButtonText: t('PAY_LATER.RESULT_DIALOG.TRY_AGAIN'),
     secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.CLOSE'),
     onPrimaryAction: () => {}
@@ -120,4 +124,4 @@ const handleSecondaryAction = () => {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss"></style>
