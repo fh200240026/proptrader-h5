@@ -3,14 +3,14 @@
     <base-dialog
       :model-value="modelValue"
       @update:model-value="$emit('update:modelValue', $event)"
-      type="type2"
+      :type="type"
     >
       <div class="common-dialog-content">
-        <!-- 标题 -->
-        <div class="title">{{ title }}</div>
+        <!-- 标题 - 仅在提供title时显示 -->
+        <div class="title" v-if="title">{{ title }}</div>
 
         <!-- 描述文本 -->
-        <div class="description">{{ description }}</div>
+        <div class="description" v-html="description"></div>
 
         <!-- 按钮区域 -->
         <div class="buttons">
@@ -28,16 +28,23 @@
 
 <script setup>
 import BaseDialog from './BaseDialog.vue'
+import { onMounted, watch, ref } from 'vue'
 
-defineProps({
+const props = defineProps({
+  type: {
+    type: String,
+    required: false,
+    default: 'type2'
+  },
   modelValue: {
     type: Boolean,
     required: true
   },
-  // 标题
+  // 标题 - 更改为非必传
   title: {
     type: String,
-    required: true
+    required: false,
+    default: ''
   },
   // 描述文本
   description: {
@@ -55,6 +62,12 @@ defineProps({
     type: String,
     required: false,
     default: null
+  },
+  // 高亮文本颜色
+  highlightColor: {
+    type: String,
+    required: false,
+    default: '#FF6060'
   }
 })
 
@@ -71,6 +84,38 @@ const handleSecondaryAction = () => {
   emit('secondary-action')
   emit('update:modelValue', false)
 }
+
+// 动态样式处理
+const styleEl = ref(null)
+
+const updateHighlightStyle = () => {
+  if (styleEl.value) {
+    styleEl.value.textContent = `
+      .dialog-highlight {
+        color: ${props.highlightColor} !important;
+        font-weight: bold;
+      }
+    `
+  }
+}
+
+onMounted(() => {
+  // 创建动态样式标签
+  styleEl.value = document.createElement('style')
+  styleEl.value.id = 'dialog-highlight-style'
+  document.head.appendChild(styleEl.value)
+
+  // 初始更新样式
+  updateHighlightStyle()
+})
+
+// 监听颜色变化
+watch(
+  () => props.highlightColor,
+  () => {
+    updateHighlightStyle()
+  }
+)
 </script>
 
 <style lang="scss" scoped>
@@ -80,11 +125,16 @@ const handleSecondaryAction = () => {
   flex-direction: column;
   align-items: center;
   width: 280px;
+  padding: 24px 18px 16px;
+  font-family: $font-family-sf-pro-display;
+  text-align: center;
   min-height: 210px;
   max-height: 50vh;
-  padding: 24px 20px 16px;
   border-radius: 8px;
-  text-align: center;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-pro-display;
+  }
 
   &::before {
     position: absolute;
@@ -140,12 +190,13 @@ const handleSecondaryAction = () => {
   color: rgb(0 0 0 / 80%);
   font-size: 15px;
   font-weight: normal;
-  margin-bottom: 24px;
-  line-height: 18px;
   text-align: left;
+  margin-bottom: 90px;
+  line-height: 18px;
   min-height: 56px;
   max-height: calc(100% - 120px);
   overflow-y: auto;
+  letter-spacing: 0;
 }
 
 .buttons {
@@ -189,5 +240,12 @@ const handleSecondaryAction = () => {
     opacity: 0.9;
     transform: scale(0.98);
   }
+}
+</style>
+
+<style>
+/* 高亮文本样式，不使用scoped以确保在所有组件中可见 */
+.dialog-highlight {
+  font-weight: 700;
 }
 </style>

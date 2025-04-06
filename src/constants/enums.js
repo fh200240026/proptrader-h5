@@ -566,7 +566,9 @@ export const POPUP_NAMES = {
   BUY_ONE_GET_ONE: 'buyOneGetOne',
   FIRST_1000: 'first1000',
   PROMOTIONS_OFF: 'promotionsOff',
-  COMBINED_COUPON: 'combinedCoupon'
+  COMBINED_COUPON: 'combinedCoupon',
+  PAY_LATER_ACCOUNT_GIVE: 'payLaterAccountGive',
+  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay'
 }
 
 // 弹窗链接类型枚举
@@ -627,7 +629,15 @@ export const POPUP_BURIAL_POINT_TYPE = {
   /** 免费账户领取页面点击领取按钮 */
   FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK: 112,
   /** 免费账户领取页面领取成功 */
-  FREE_ACCOUNT_GIVE_PAGE_SUCCESS: 113
+  FREE_ACCOUNT_GIVE_PAGE_SUCCESS: 113,
+  /** 先用后付账户领取页面次数 */
+  PAY_LATER_ACCOUNT_GIVE_PAGE_SHOW: 120,
+  /** 先用后付账户支付弹窗展示 */
+  PAY_LATER_ACCOUNT_PAY_SHOW: 122,
+  /** 先用后付账户支付弹窗点击支付 */
+  PAY_LATER_ACCOUNT_PAY_CLICK: 123,
+  /** 先用后付账户支付弹窗关闭 */
+  PAY_LATER_ACCOUNT_PAY_CLOSE: 124
 }
 
 /**
@@ -647,7 +657,11 @@ export const POPUP_CODE = {
   /** 最大折扣弹窗 */
   PROMOTIONS_OFF: 'promotionsOff',
   /** 组合优惠券弹窗 */
-  COMBINED_COUPON: 'combinedCoupon'
+  COMBINED_COUPON: 'combinedCoupon',
+  /** 先用后付账户领取弹窗 */
+  PAY_LATER_ACCOUNT_GIVE: 'payLaterAccountGive',
+  /** 先用后付账户支付弹窗 */
+  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay'
 }
 
 /**
@@ -733,4 +747,30 @@ export const FREE_ACCOUNT_GIVE_WAY = {
   TIME_POINT: 0,
   /** 邀请好友领取 */
   INVITE_FRIENDS: 1
+}
+
+// 后付费领取状态
+export const PAY_LATER_CLAIM_STATE = {
+  NOT_STARTED: 1, // 未开始
+  ON_GOING: 0, // 进行中
+  CLOSED: 2 // 已关闭
+}
+
+// 用户领取状态
+export const USER_CLAIM_STATE = {
+  UN_RECEIVED: 0, // 未领取
+  RECEIVED: 1 // 已领取
+}
+
+// 用户领取结果
+export const USER_CLAIM_RESULT = {
+  SUCCESS: 0, // 成功
+  EXISTS: 1, // 已存在
+  FAIL: 3 // 失败
+}
+
+// 后付费领取方式
+export const PAY_LATER_CLAIM_WAY = {
+  TIME_POINT: 0, // 时间点领取
+  INVITE_FRIENDS: 1 // 邀请好友领取
 }

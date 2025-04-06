@@ -285,7 +285,14 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Terms and Conditions',
     BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'
+      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.',
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Are you sure you want to give up?',
+      DESCRIPTION:
+        'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]$2,000 challenge account[[/highlight]] and receive a [[highlight]]100% refund[[/highlight]].',
+      CONTINUE: 'Continue',
+      LEAVE: 'Leave'
+    }
   },
   PAY_ORDER: {
     TITLE: 'Pay for the order',
@@ -1639,6 +1646,15 @@ export const TEXTS = {
       ACCOUNT_SIZE: 'Account Size',
       USE_BTN: 'Use',
       RECEIVE_BTN: 'Receive Coupon'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'You have been selected!',
+      DESC: "Congratulations! You've won a chance to get a [[highlight]]free $2000 challenge account[[/highlight]]. Limited-time offer! Pay only after a successful challenge.",
+      BUTTON: 'Claim Now'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Your first step in the $2000 challenge account was successful！[[highlight]]Just one more step to earn your rewards.[[/highlight]] Pay now to continue the challenge!',
+      BUTTON: 'Pay Now'
     }
   },
   // TabBar相关文本
@@ -1750,6 +1766,66 @@ export const TEXTS = {
       TIMES: '{number} times',
       ERROR_MESSAGE: 'Incorrect Answer',
       VIEW_MT5_INFO: 'Check MT5 Login information'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'Challenge first, pay later',
+    ACCOUNT: 'Account',
+    TWO_STEP: '2-Step challenge',
+    VALID_DAYS: '30 Valid days',
+    CLAIM_FOR_FREE: 'Claim for free',
+    COMPLETE_STEP: 'Complete the first step, then pay to proceed',
+    TIMEZONE: 'Dubai Time (GMT+4)',
+    CLAIM_TIME: 'Claim Time',
+    CLAIM_NOW: 'Claim Now',
+    CLAIM: 'Claim',
+    REMAINING: 'Remaining',
+    ONGOING: 'Ongoing',
+    NOT_STARTED: 'Not Started',
+    CLOSED: 'Closed',
+    COMING_SOON: 'Coming soon',
+    RECEIVED: 'Done',
+    LIMITED_ACCOUNTS: 'Limited accounts left, claim now!',
+    HOURS: 'hr',
+    MINUTES: 'min',
+    SECONDS: 'sec',
+    DAYS: 'd',
+    EVENT_NOT_STARTED_YET:
+      'The event has not started yet, and it is temporarily unavailable for claiming.',
+    SUCCESSFUL_COLLECTION: 'Successful Collection',
+    EVENT_EXISTS:
+      'You have already claimed the $2,000 challenge first, pay later account and cannot claim it again.',
+    RESULT_DIALOG: {
+      SUCCESS_TITLE: 'Claimed Successfully',
+      SUCCESS_MESSAGE: 'Congratulations!',
+      SUCCESS_DESCRIPTION: 'You Received Free Account ! Check now!',
+      FAIL_TITLE: 'Claim Failed',
+      FAIL_MESSAGE: 'Oops!',
+      FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
+      EXISTS_TITLE: 'Already Claimed',
+      EXISTS_MESSAGE: 'Oops!',
+      EXISTS_DESCRIPTION:
+        'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
+      SOLD_OUT_TITLE: 'Sold Out',
+      SOLD_OUT_MESSAGE: 'Oops!',
+      SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
+      GO_TO_ACCOUNT: 'Go to Account',
+      TRY_AGAIN: 'Try Again',
+      CLOSE: 'Close',
+      // 新增的翻译
+      CONGRATULATIONS: 'Congratulations',
+      SORRY: 'Sorry',
+      FAILED: 'Failed',
+      CHECK_IT_NOW: 'Check it now',
+      CHALLENGE_NOW: 'Challenge now',
+      LATER: 'Later'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Are you sure you want to give up?',
+      DESCRIPTION:
+        'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
+      CONTINUE: 'Continue',
+      LEAVE: 'Leave'
     }
   }
 }

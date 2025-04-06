@@ -226,7 +226,7 @@ watch(
     height: 48px;
     margin: 0 24px 20px;
     color: #fff;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 22px;
     font-weight: 800;
     text-align: left;
@@ -316,7 +316,7 @@ watch(
         padding: 6px;
         background: #103146;
         color: #fff;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 10px;
         font-weight: 500;
         text-align: center;

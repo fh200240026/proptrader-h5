@@ -18,6 +18,7 @@ import HomeStepPhaseTwo from '@/views/home_old/step/PhaseTwo.vue'
 import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/PhaseOne.vue'
 import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
 import FreeAccount from '@/views/free-account/index.vue'
+import PayLater from '@/views/pay-later/index.vue'
 
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
@@ -489,6 +490,14 @@ export const nestedRoutes = [
         component: FreeAccount,
         meta: {
           themeColor: '#f1295e'
+        }
+      },
+      {
+        path: '/pay-later',
+        name: ROUTES.PAY_LATER,
+        component: PayLater,
+        meta: {
+          themeColor: '#2258df'
         }
       }
     ]

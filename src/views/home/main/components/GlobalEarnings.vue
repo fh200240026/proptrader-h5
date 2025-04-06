@@ -149,7 +149,7 @@ watch(
     margin: 15px 0;
     padding: 10px 0;
     color: #fff;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 22px;
     font-weight: 800;
     text-align: center;
@@ -214,7 +214,7 @@ watch(
 
     .payout-label {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 9px;
       font-weight: 300;
       margin-bottom: 8px;
@@ -224,7 +224,7 @@ watch(
 
     .amount {
       color: #fff;
-      font-family: $font-family-sf-ui;
+      font-family: $font-family-sf-ui-display;
       font-size: 14px;
       font-weight: 800;
       margin-bottom: 10px;
@@ -253,7 +253,7 @@ watch(
         max-width: 80px;
         margin: 2px 0 0 2px;
         color: rgb(255 255 255 / 70%);
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 8px;
         line-height: 7px;
         font-weight: 500;

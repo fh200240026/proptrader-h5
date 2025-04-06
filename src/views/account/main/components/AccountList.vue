@@ -242,10 +242,10 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .account-list {
   padding: 25px 20px;
-  font-family: $font-family-sf-ui;
+  font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
   }
 
   .header {

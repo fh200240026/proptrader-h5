@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
     align-items: center;
     padding: 10px 0;
     color: #fff;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 22px;
     font-weight: 800;
     text-align: center;
@@ -314,14 +314,14 @@ onBeforeUnmount(() => {
         }
 
         .name {
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-size: 13px;
           font-weight: 600;
         }
 
         .payout {
           color: #fff;
-          font-family: $font-family-sf-ui;
+          font-family: $font-family-sf-ui-display;
           font-size: 10px;
         }
       }

@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
         background: rgb(255 255 255 / 90%);
         border-radius: 3px;
         color: #333;
-        font-family: $font-family-sf-ui;
+        font-family: $font-family-sf-ui-display;
         font-size: 12.8px;
         font-weight: bold;
         backface-visibility: hidden;

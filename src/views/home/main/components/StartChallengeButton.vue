@@ -94,7 +94,7 @@ const navigate = () => {
   }
 
   .btn-text {
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     margin-right: 3px;
   }
 

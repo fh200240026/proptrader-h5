@@ -153,7 +153,7 @@ const dialogStyle = computed(() => {
 
   .dialog-title {
     color: $text-black-2;
-    font-family: $font-family-sf-ui;
+    font-family: $font-family-sf-ui-display;
     font-size: 18px;
     font-weight: 600;
     line-height: 24px;
