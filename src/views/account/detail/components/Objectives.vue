@@ -178,6 +178,10 @@ const handleInfoClick = () => {
   })
 }
 
+// onMounted(async () => {
+//   showPayLaterBuyNowDialog.value = true
+// })
+
 // 格式化标签文本
 const formattedLabels = computed(() => ({
   tradingDays: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL'), {

@@ -93,12 +93,23 @@ const startCountdown = () => {
 watch(
   () => props.time,
   newTime => {
-    console.log('Countdown检测到time变化:', newTime)
+    console.log('Countdown检测到time变化:', newTime, '当前剩余秒数:', remainingSeconds.value)
+
+    // 当检测到时间变化，立即停止当前计时器并重置
+    if (timer) {
+      clearInterval(timer)
+      timer = null
+    }
+
+    // 重置倒计时值
     remainingSeconds.value = newTime
+
+    // 如果新值有效，则启动新的倒计时
     if (newTime > 0) {
       startCountdown()
     }
-  }
+  },
+  { immediate: true } // 立即执行一次
 )
 
 // 组件挂载时启动倒计时

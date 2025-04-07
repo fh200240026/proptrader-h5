@@ -15,7 +15,11 @@
       <AccountCard />
 
       <!-- 下半部分：领取时间 -->
-      <ClaimTime @claim-now="handleClaimNow" @countdown-end="handleCountdownEnd" />
+      <ClaimTime
+        @claim-now="handleClaimNow"
+        @countdown-end="handleCountdownEnd"
+        ref="claimTimeRef"
+      />
 
       <!-- 结果弹窗 -->
       <ReceiveResultDialog
@@ -29,7 +33,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onActivated } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import NavBar from '@/components/common/NavBar.vue'
@@ -44,6 +48,7 @@ const { t } = useI18n()
 const router = useRouter()
 const payLaterStore = usePayLaterStore()
 const loading = ref(false)
+const claimTimeRef = ref(null)
 
 // 添加结果弹窗状态
 const showResultDialog = ref(false)
@@ -83,6 +88,10 @@ const fetchAllData = async () => {
   try {
     // 获取所有需要的数据
     await payLaterStore.fetchPayLaterDetail()
+    // // 如果ClaimTime组件已引用，刷新其倒计时
+    // if (claimTimeRef.value) {
+    //   claimTimeRef.value.refreshCountdown()
+    // }
   } catch (error) {
     console.error('Failed to fetch required data:', error)
   } finally {

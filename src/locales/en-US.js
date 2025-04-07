@@ -1775,6 +1775,8 @@ export const TEXTS = {
     VALID_DAYS: '30 Valid days',
     CLAIM_FOR_FREE: 'Claim for free',
     COMPLETE_STEP: 'Complete the first step, then pay to proceed',
+    COMPLETE_STEP_TIP:
+      'After purchasing, simply complete step 2 challenge to earn the rewards from your $2,000 challenge account.',
     TIMEZONE: 'Dubai Time (GMT+4)',
     CLAIM_TIME: 'Claim Time',
     CLAIM_NOW: 'Claim Now',
