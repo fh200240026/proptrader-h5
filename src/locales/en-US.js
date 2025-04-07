@@ -1790,9 +1790,10 @@ export const TEXTS = {
     DAYS: 'd',
     EVENT_NOT_STARTED_YET:
       'The event has not started yet, and it is temporarily unavailable for claiming.',
-    SUCCESSFUL_COLLECTION: 'Successful Collection',
     EVENT_EXISTS:
       'You have already claimed the $2,000 challenge first, pay later account and cannot claim it again.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]{balance}[[/account-balance]] Funded Account',
     RESULT_DIALOG: {
       SUCCESS_TITLE: 'Claimed Successfully',
       SUCCESS_MESSAGE: 'Congratulations!',

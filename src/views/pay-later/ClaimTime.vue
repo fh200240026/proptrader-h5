@@ -313,7 +313,7 @@ const formattedEventExistsText = computed(() => {
 <style lang="scss" scoped>
 .claim-time {
   position: relative;
-  height: 395px;
+  height: 365px;
   padding: 0 16px;
 
   .claim-time-header {
@@ -345,7 +345,7 @@ const formattedEventExistsText = computed(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 350px;
+    height: 340px;
 
     .time-slot-display {
       display: flex;
@@ -482,8 +482,8 @@ const formattedEventExistsText = computed(() => {
           position: relative;
           z-index: 2;
           color: #fff;
-          font-size: 26px;
-          font-weight: 800;
+          font-size: 30px;
+          font-weight: bold;
         }
 
         .loading-text {

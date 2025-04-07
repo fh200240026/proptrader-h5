@@ -106,7 +106,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .pay-later {
   position: relative;
-  height: calc(100vh - 24px);
+  height: 100%;
   overflow: hidden;
   font-family: $font-family-sf-pro-display;
   background-color: #fff;
@@ -118,7 +118,8 @@ onMounted(async () => {
   .van-nav-bar {
     position: relative;
     z-index: 10;
-    margin-top: 5px;
+
+    // padding: 5px 0 0;
     background-color: transparent !important;
 
     :deep(.van-nav-bar__content) {
@@ -130,11 +131,12 @@ onMounted(async () => {
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 100%;
+    height: calc(100% - env(safe-area-inset-top) + env(safe-area-inset-bottom));
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
-    padding-top: 0; /* 移除顶部内边距 */
+    padding-top: calc(env(safe-area-inset-top));
+    padding-bottom: calc(env(safe-area-inset-bottom));
 
     // 背景图片
     .background-image {
