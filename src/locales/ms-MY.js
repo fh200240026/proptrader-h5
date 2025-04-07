@@ -1634,6 +1634,15 @@ export const TEXTS = {
       ACCOUNT_SIZE: 'Saiz Akaun',
       USE_BTN: 'Gunakan Sekarang',
       RECEIVE_BTN: 'Dapatkan Kupon'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'Anda telah dipilih!',
+      DESC: 'Tahniah! Anda telah memenangi peluang untuk mendapatkan [[highlight]]akaun cabaran $2000 percuma[[/highlight]]. Tawaran masa terhad! Bayar hanya selepas cabaran berjaya.',
+      BUTTON: 'Tuntut Sekarang'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Langkah pertama anda dalam akaun cabaran $2000 telah berjaya! [[highlight]]Hanya satu langkah lagi untuk mendapatkan ganjaran anda.[[/highlight]] Bayar sekarang untuk meneruskan cabaran!',
+      BUTTON: 'Bayar Sekarang'
     }
   },
   // TabBar相关文本
@@ -1748,6 +1757,58 @@ export const TEXTS = {
       TIMES: '{number} kali',
       ERROR_MESSAGE: 'Jawapan Salah',
       VIEW_MT5_INFO: 'Semak maklumat log masuk MT5'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'Cabaran dahulu, bayar kemudian',
+    ACCOUNT: 'Akaun',
+    TWO_STEP: 'Cabaran 2 langkah',
+    VALID_DAYS: '30 hari sah',
+    CLAIM_FOR_FREE: 'Tuntut secara percuma',
+    COMPLETE_STEP: 'Selesaikan langkah pertama, kemudian bayar untuk meneruskan',
+    COMPLETE_STEP_TIP:
+      'Selepas membeli, hanya perlu selesaikan cabaran langkah 2 untuk mendapatkan ganjaran daripada akaun cabaran $2,000 anda.',
+    TIMEZONE: 'Waktu Dubai (GMT+4)',
+    CLAIM_TIME: 'Masa Tuntutan',
+    CLAIM_NOW: 'Tuntut Sekarang',
+    CLAIM: 'Tuntut',
+    NOT_STARTED: 'Belum Bermula',
+    CLOSED: 'Ditutup',
+    COMING_SOON: 'Akan Datang',
+    RECEIVED: 'Selesai',
+    LIMITED_ACCOUNTS: 'Akaun terhad tinggal, tuntut sekarang!',
+    EVENT_NOT_STARTED_YET: 'Acara belum bermula, dan ia sementara tidak tersedia untuk dituntut.',
+    EVENT_EXISTS:
+      'Anda telah menuntut akaun cabaran $2,000 bayar kemudian dan tidak boleh menuntutnya lagi.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Mendapat [[account-balance]]{balance}[[/account-balance]] Akaun Bermodal',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION: 'Anda Menerima Akaun Percuma! Semak sekarang!',
+      FAIL_DESCRIPTION: 'Gagal menuntut akaun. Sila cuba lagi kemudian.',
+      EXISTS_DESCRIPTION:
+        'Anda sudah [[highlight]]mempunyai akaun cabaran $2,000[[/highlight]] dengan promosi "cabaran dahulu, bayar kemudian". Sila selesaikan cabaran sebelum menuntut yang lain.',
+      SOLD_OUT_DESCRIPTION: 'Semua akaun telah dituntut. Sila semak semula kemudian.',
+      TRY_AGAIN: 'Cuba Lagi',
+      CLOSE: 'Tutup',
+      CONGRATULATIONS: 'Tahniah',
+      SORRY: 'Maaf',
+      FAILED: 'Gagal',
+      CHECK_IT_NOW: 'Semak sekarang',
+      CHALLENGE_NOW: 'Cabaran sekarang',
+      LATER: 'Kemudian'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Adakah anda pasti mahu menyerah?',
+      DESCRIPTION:
+        'Anda telah menyelesaikan langkah pertama cabaran. Selepas membeli, anda hanya perlu menyelesaikan satu langkah lagi untuk mendapatkan ganjaran daripada [[highlight]]akaun cabaran {amount} anda dan menerima bayaran balik 100%[[/highlight]].',
+      CONTINUE: 'Teruskan',
+      LEAVE: 'Tinggalkan'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Tahniah',
+      DESCRIPTION:
+        'Tahniah kerana menyelesaikan langkah pertama cabaran! Selesaikan satu langkah lagi untuk mendapatkan ganjaran daripada [[highlight]]akaun cabaran {amount} anda dan menerima bayaran balik 100%[[/highlight]].\nSegeralah membeli akaun untuk meneruskan cabaran!',
+      BUY_NOW: 'Beli Sekarang'
     }
   }
 }

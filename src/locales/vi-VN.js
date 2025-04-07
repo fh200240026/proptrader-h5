@@ -1622,6 +1622,15 @@ export const TEXTS = {
       ACCOUNT_SIZE: 'Quy mô tài khoản',
       USE_BTN: 'Sử dụng',
       RECEIVE_BTN: 'Nhận phiếu giảm giá'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'Bạn đã được chọn!',
+      DESC: 'Chúc mừng! Bạn đã nhận được cơ hội nhận [[highlight]]tài khoản thử thách $2000 miễn phí[[/highlight]]. Đề xuất thời gian hạn chế! Chỉ cần thanh toán sau khi thành công thử thách.',
+      BUTTON: 'Nhận ngay'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Bước đầu tiên của tài khoản thử thách $2000 đã thành công! [[highlight]]Chỉ cần một bước nữa để kiếm lợi nhuận của bạn.[[/highlight]] Thanh toán ngay để tiếp tục thử thách!',
+      BUTTON: 'Thanh toán ngay'
     }
   },
   // TabBar相关文本
@@ -1735,6 +1744,57 @@ export const TEXTS = {
       TIMES: '{number} lần',
       ERROR_MESSAGE: 'Câu trả lời sai',
       VIEW_MT5_INFO: 'Xem thông tin MT5'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'Thử thách trước, thanh toán sau',
+    ACCOUNT: 'Tài khoản',
+    TWO_STEP: 'Thử thách 2 bước',
+    VALID_DAYS: '30 ngày hiệu lực',
+    CLAIM_FOR_FREE: 'Nhận miễn phí',
+    COMPLETE_STEP: 'Hoàn thành bước đầu tiên, sau đó thanh toán để tiếp tục',
+    COMPLETE_STEP_TIP:
+      'Sau khi mua, chỉ cần hoàn thành thử thách bước 2 để nhận phần thưởng từ tài khoản thử thách $2,000 của bạn.',
+    TIMEZONE: 'Giờ Dubai (GMT+4)',
+    CLAIM_TIME: 'Thời gian nhận',
+    CLAIM_NOW: 'Nhận ngay',
+    CLAIM: 'Nhận',
+    NOT_STARTED: 'Chưa bắt đầu',
+    CLOSED: 'Đã đóng',
+    COMING_SOON: 'Sắp ra mắt',
+    RECEIVED: 'Hoàn thành',
+    LIMITED_ACCOUNTS: 'Số lượng tài khoản còn hạn chế, nhận ngay!',
+    EVENT_NOT_STARTED_YET: 'Sự kiện chưa bắt đầu và tạm thời không khả dụng để nhận.',
+    EVENT_EXISTS: 'Bạn đã nhận tài khoản thử thách $2,000 thanh toán sau và không thể nhận lại.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Nhận được [[account-balance]]{balance}[[/account-balance]] Tài khoản được tài trợ',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION: 'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!',
+      FAIL_DESCRIPTION: 'Không thể nhận tài khoản. Vui lòng thử lại sau.',
+      EXISTS_DESCRIPTION:
+        'Bạn đã có [[highlight]]tài khoản thử thách $2,000[[/highlight]] với chương trình "thử thách trước, thanh toán sau". Vui lòng hoàn thành thử thách trước khi nhận tài khoản khác.',
+      SOLD_OUT_DESCRIPTION: 'Tất cả tài khoản đã được nhận hết. Vui lòng quay lại sau.',
+      TRY_AGAIN: 'Thử lại',
+      CLOSE: 'Đóng',
+      CONGRATULATIONS: 'Chúc mừng',
+      SORRY: 'Xin lỗi',
+      FAILED: 'Thất bại',
+      CHECK_IT_NOW: 'Kiểm tra ngay',
+      CHALLENGE_NOW: 'Thử thách ngay',
+      LATER: 'Để sau'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Bạn có chắc chắn muốn từ bỏ?',
+      DESCRIPTION:
+        'Bạn đã hoàn thành bước đầu tiên của thử thách. Sau khi mua, bạn chỉ cần hoàn thành thêm một bước nữa để nhận phần thưởng từ [[highlight]]tài khoản thử thách {amount} và nhận hoàn tiền 100%[[/highlight]].',
+      CONTINUE: 'Tiếp tục',
+      LEAVE: 'Rời đi'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Chúc mừng',
+      DESCRIPTION:
+        'Chúc mừng bạn đã hoàn thành bước đầu tiên của thử thách! Hoàn thành thêm một bước nữa để nhận phần thưởng từ [[highlight]]tài khoản thử thách {amount} và nhận hoàn tiền 100%[[/highlight]].\nNhanh chóng mua tài khoản để tiếp tục thử thách!',
+      BUY_NOW: 'Mua ngay'
     }
   }
 }

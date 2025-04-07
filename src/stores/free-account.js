@@ -45,14 +45,6 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     return inviteNum.value >= 3
   })
 
-  // 模拟日志数据
-  const mockLogs = [
-    { username: 'Clare Lu', balance: '500', date: '2025/2/25' },
-    { username: 'John Smith', balance: '1000', date: '2025/2/24' },
-    { username: 'Emma Watson', balance: '2000', date: '2025/2/23' },
-    { username: 'Michael Brown', balance: '5000', date: '2025/2/22' }
-  ]
-
   // 获取免费账户领取详情
   const fetchFreeAccountGiveDetail = async () => {
     loading.value = true
@@ -332,7 +324,6 @@ export const useFreeAccountStore = defineStore('free-account', () => {
     giveLogList,
     loading,
     error,
-    mockLogs,
     inviteLink,
     inviteUserList,
     inviteNum,

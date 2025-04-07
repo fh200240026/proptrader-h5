@@ -1757,59 +1757,59 @@ export const TEXTS = {
       TIMES: '{number} बार',
       ERROR_MESSAGE: 'गलत उत्तर',
       VIEW_MT5_INFO: 'MT5 लॉगिन जानकारी देखें'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'पहले चुनौती लें, बाद में भुगतान करें',
+    ACCOUNT: 'खाता',
+    TWO_STEP: '2-चरण चुनौती',
+    VALID_DAYS: '30 दिन की वैधता',
+    CLAIM_FOR_FREE: 'मुफ्त अवश्य लें',
+    COMPLETE_STEP: 'पहला चरण पूरा करें, फिर भुगतान करें',
+    COMPLETE_STEP_TIP:
+      'खरीदने के बाद, बस दूसरा चरण पूरा करें और आपको $2,000 चुनौती खाते से इनाम मिलेंगे।',
+    TIMEZONE: 'दबाई समय (GMT+4)',
+    CLAIM_TIME: 'अवश्य लें',
+    CLAIM_NOW: 'अवश्य लें',
+    CLAIM: 'अवश्य लें',
+    NOT_STARTED: 'शुरू नहीं हुआ',
+    CLOSED: 'बंद',
+    COMING_SOON: 'आगे बढ़ने वाला',
+    RECEIVED: 'पूरा हुआ',
+    LIMITED_ACCOUNTS: 'सीमित खाते बाकी हैं, अभी अवश्य लें!',
+    EVENT_NOT_STARTED_YET:
+      'इस घटना अभी शुरू नहीं हुई है, और इसे अभी अवश्य लेने के लिए अस्थायी रूप से उपलब्ध नहीं है।',
+    EVENT_EXISTS:
+      'आपने पहले से एक $2,000 चुनौती खाता अवश्य ले चुके हैं, और अभी अवश्य लेने के लिए अस्थायी रूप से उपलब्ध नहीं है।',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] को [[account-balance]]{balance}[[/account-balance]] फंडेड खाता प्राप्त होता है',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION: 'आपको मुफ्त खाता मिल गया है! अभी देखें!',
+      FAIL_DESCRIPTION: 'खाता प्राप्त करने में विफल। कृपया बाद में पुनः प्रयास करें।',
+      EXISTS_DESCRIPTION:
+        'आपके पास पहले से ही "पहले चुनौती लें, बाद में भुगतान करें" प्रमोशन के साथ एक [[highlight]]$2,000 चुनौती खाता[[/highlight]] है। कृपया दूसरा खाता प्राप्त करने से पहले चुनौती पूरी करें।',
+      SOLD_OUT_DESCRIPTION: 'सभी खाते प्राप्त किए जा चुके हैं। कृपया बाद में फिर से देखें।',
+      TRY_AGAIN: 'पुनः प्रयास करें',
+      CLOSE: 'बंद करें',
+      CONGRATULATIONS: 'बधाई हो',
+      SORRY: 'क्षमा करें',
+      FAILED: 'विफल',
+      CHECK_IT_NOW: 'अभी देखें',
+      CHALLENGE_NOW: 'अभी चुनौती लें',
+      LATER: 'बाद में'
     },
-    PAY_LATER: {
-      TITLE: 'पहले चुनौती लें, बाद में भुगतान करें',
-      ACCOUNT: 'खाता',
-      TWO_STEP: '2-Step challenge',
-      VALID_DAYS: '30 दिन की वैधता',
-      CLAIM_FOR_FREE: 'मुफ्त अवश्य लें',
-      COMPLETE_STEP: 'पहला चरण पूरा करें, फिर भुगतान करें',
-      COMPLETE_STEP_TIP:
-        'खरीदने के बाद, बस दूसरा चरण पूरा करें और आपको $2,000 चुनौती खाते से इनाम मिलेंगे।',
-      TIMEZONE: 'दबाई समय (GMT+4)',
-      CLAIM_TIME: 'अवश्य लें',
-      CLAIM_NOW: 'अवश्य लें',
-      CLAIM: 'अवश्य लें',
-      NOT_STARTED: 'शुरू नहीं हुआ',
-      CLOSED: 'बंद',
-      COMING_SOON: 'आगे बढ़ने वाला',
-      RECEIVED: 'पूरा हुआ',
-      LIMITED_ACCOUNTS: 'सीमित खाते बाकी हैं, अभी अवश्य लें!',
-      EVENT_NOT_STARTED_YET:
-        'इस घटना अभी शुरू नहीं हुई है, और इसे अभी अवश्य लेने के लिए अस्थायी रूप से उपलब्ध नहीं है।',
-      EVENT_EXISTS:
-        'आपने पहले से एक $2,000 चुनौती खाता अवश्य ले चुके हैं, और अभी अवश्य लेने के लिए अस्थायी रूप से उपलब्ध नहीं है।',
-      LOG_TEXT:
-        '[[user-name]]{username}[[/user-name]] को [[account-balance]]{balance}[[/account-balance]] फंडेड खाता प्राप्त होता है',
-      RESULT_DIALOG: {
-        SUCCESS_DESCRIPTION: 'You Received Free Account ! Check now!',
-        FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
-        EXISTS_DESCRIPTION:
-          'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
-        SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
-        TRY_AGAIN: 'Try Again',
-        CLOSE: 'Close',
-        CONGRATULATIONS: 'Congratulations',
-        SORRY: 'Sorry',
-        FAILED: 'Failed',
-        CHECK_IT_NOW: 'Check it now',
-        CHALLENGE_NOW: 'Challenge now',
-        LATER: 'Later'
-      },
-      PAY_LATER_CONTINUE_DIALOG: {
-        TITLE: 'Are you sure you want to give up?',
-        DESCRIPTION:
-          'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
-        CONTINUE: 'Continue',
-        LEAVE: 'Leave'
-      },
-      PAY_NOW_DIALOG: {
-        TITLE: 'Congratulations',
-        DESCRIPTION:
-          'Congratulations on completing the first step of the challenge! Complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].\nHurry and purchase the account to continue the challenge!',
-        BUY_NOW: 'Buy Now'
-      }
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'क्या आप वाकई छोड़ना चाहते हैं?',
+      DESCRIPTION:
+        'आपने पहले ही चुनौती का पहला चरण पूरा कर लिया है। खरीदने के बाद, आपको बस एक और चरण पूरा करना होगा ताकि आप अपने [[highlight]]{amount} चुनौती खाते से इनाम और 100% रिफंड[[/highlight]] प्राप्त कर सकें।',
+      CONTINUE: 'जारी रखें',
+      LEAVE: 'छोड़ें'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'बधाई हो',
+      DESCRIPTION:
+        'चुनौती का पहला चरण पूरा करने के लिए बधाई! एक और चरण पूरा करें ताकि आप अपने [[highlight]]{amount} चुनौती खाते से इनाम और 100% रिफंड[[/highlight]] प्राप्त कर सकें।\nजल्दी करें और चुनौती जारी रखने के लिए खाता खरीदें!',
+      BUY_NOW: 'अभी खरीदें'
     }
   }
 }

@@ -50,16 +50,6 @@ let timer = null
 
 // 格式化倒计时
 const formattedCountdown = computed(() => {
-  // 如果是未开始状态且没有倒计时，显示默认的3天倒计时
-  if (props.notStarted && remainingSeconds.value <= 0) {
-    return {
-      days: '0',
-      hours: '2',
-      minutes: '03',
-      seconds: '03'
-    }
-  }
-
   const days = Math.floor(remainingSeconds.value / (60 * 60 * 24))
   const hours = Math.floor((remainingSeconds.value % (60 * 60 * 24)) / (60 * 60))
   const minutes = Math.floor((remainingSeconds.value % (60 * 60)) / 60)
@@ -75,7 +65,6 @@ const formattedCountdown = computed(() => {
 
 // 启动倒计时
 const startCountdown = () => {
-  console.log('Countdown开始倒计时, 秒数:', remainingSeconds.value)
   if (timer) clearInterval(timer)
 
   timer = setInterval(() => {
@@ -93,8 +82,6 @@ const startCountdown = () => {
 watch(
   () => props.time,
   newTime => {
-    console.log('Countdown检测到time变化:', newTime, '当前剩余秒数:', remainingSeconds.value)
-
     // 当检测到时间变化，立即停止当前计时器并重置
     if (timer) {
       clearInterval(timer)
@@ -114,7 +101,6 @@ watch(
 
 // 组件挂载时启动倒计时
 onMounted(() => {
-  console.log('Countdown组件挂载, 接收的time:', props.time, 'notStarted:', props.notStarted)
   remainingSeconds.value = props.time
   if (props.time > 0) {
     startCountdown()

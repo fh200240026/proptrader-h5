@@ -66,39 +66,13 @@
         />
 
         <!-- 按钮显示 - 使用v-if/v-else-if/v-else确保只显示一个按钮 -->
-        <!-- Claim Now按钮 -->
-        <template v-if="!isCountdownMode && !isDoneMode">
-          <div
-            v-if="
-              payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.ON_GOING
-            "
-            class="claim-now-button"
-            @click="handleClaimNow"
-            :class="{ loading: isHandleClaimNowLoading }"
-          >
-            <img
-              class="circle-image-mask"
-              src="@/assets/images/pay-later/pay-later-claim-time-circle-mask@2x.png"
-              alt=""
-            />
-            <span class="button-text" v-if="!isHandleClaimNowLoading">{{
-              t('PAY_LATER.CLAIM_NOW')
-            }}</span>
-            <span class="button-text loading-text" v-else>
-              <span class="loading-spinner"></span>
-            </span>
-          </div>
+        <!-- 已完成状态 - 最优先判断 -->
+        <div v-if="isDoneMode" class="done-button">
+          <div class="circle-image"></div>
+          <span class="button-text">{{ t('PAY_LATER.RECEIVED') }}</span>
+        </div>
 
-          <!-- 按钮禁用状态 -->
-          <div v-else class="disabled-button">
-            <div class="circle-image"></div>
-            <span class="button-text">
-              {{ payLaterStore.getDisabledButtonText() }}
-            </span>
-          </div>
-        </template>
-
-        <!-- 倒计时 -->
+        <!-- 倒计时状态 -->
         <div v-else-if="isCountdownMode" class="countdown-container">
           <div class="circle-image-countdown">
             <div class="sand-clock-container">
@@ -118,18 +92,38 @@
                 @end="handleCountdownEnd"
               />
               <div class="countdown-label">{{ t('PAY_LATER.CLAIM') }}</div>
-              <!-- 调试信息 -->
-              <!-- <div class="debug-info" style="color: white; font-size: 10px; margin-top: 4px">
-                秒数: {{ remainingSeconds }} | 状态: {{ payLaterStore.payLaterData.claimState }}
-              </div> -->
             </div>
           </div>
         </div>
 
-        <!-- 已完成 -->
-        <div v-else class="done-button">
+        <!-- Claim Now按钮 -->
+        <div
+          v-else-if="
+            payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.ON_GOING
+          "
+          class="claim-now-button"
+          @click="handleClaimNow"
+          :class="{ loading: isHandleClaimNowLoading }"
+        >
+          <img
+            class="circle-image-mask"
+            src="@/assets/images/pay-later/pay-later-claim-time-circle-mask@2x.png"
+            alt=""
+          />
+          <span class="button-text" v-if="!isHandleClaimNowLoading">{{
+            t('PAY_LATER.CLAIM_NOW')
+          }}</span>
+          <span class="button-text loading-text" v-else>
+            <span class="loading-spinner"></span>
+          </span>
+        </div>
+
+        <!-- 按钮禁用状态 - 最后判断 -->
+        <div v-else class="disabled-button">
           <div class="circle-image"></div>
-          <span class="button-text">{{ t('PAY_LATER.RECEIVED') }}</span>
+          <span class="button-text">
+            {{ payLaterStore.getDisabledButtonText() }}
+          </span>
         </div>
       </div>
 
@@ -152,7 +146,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePayLaterStore } from '@/stores/pay-later'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
@@ -218,17 +212,14 @@ const isDoneMode = computed(() => {
   return payLaterStore.payLaterData.userClaimState === payLaterStore.USER_CLAIM_STATE.RECEIVED
 })
 
-// 启动倒计时
-const startCountdown = () => {
-  // 清除已有的倒计时
-  if (countdownTimer) {
-    clearInterval(countdownTimer)
-  }
+// 改为计算属性 + watch 的方式
+const storeCountDown = computed(() => payLaterStore.payLaterData.countDownSeconds || 0)
 
-  // 每次都从Store获取最新的倒计时数据，只使用接口返回的值
-  remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
+// 先定义restartCountdown函数
+const restartCountdown = () => {
+  // 清除现有计时器并重新开始
+  if (countdownTimer) clearInterval(countdownTimer)
 
-  // 如果秒数大于0，则启动倒计时
   if (remainingSeconds.value > 0) {
     countdownTimer = setInterval(() => {
       if (remainingSeconds.value <= 0) {
@@ -241,17 +232,16 @@ const startCountdown = () => {
   }
 }
 
-// 添加刷新倒计时的方法
-const refreshCountdown = async () => {
-  // 先获取最新数据
-  try {
-    await payLaterStore.fetchPayLaterDetail()
-    // 然后重新启动倒计时
-    startCountdown()
-  } catch (error) {
-    console.error('Failed to refresh countdown data:', error)
-  }
-}
+// 监听store的变化并更新
+watch(
+  storeCountDown,
+  newVal => {
+    // 当store值变化时重置倒计时
+    remainingSeconds.value = newVal
+    restartCountdown()
+  },
+  { immediate: true }
+)
 
 // 领取按钮点击事件
 const handleClaimNow = async () => {
@@ -281,19 +271,6 @@ const handleCountdownEnd = () => {
   emit('countdown-end')
 }
 
-// 组件挂载时启动倒计时，但确保在 store 加载完成后
-onMounted(async () => {
-  // 如果数据还未加载，先尝试获取数据
-  if (!payLaterStore.payLaterData.countDownSeconds && !payLaterStore.loading) {
-    try {
-      await payLaterStore.fetchPayLaterDetail()
-    } catch (error) {}
-  }
-
-  // 启动倒计时
-  startCountdown()
-})
-
 // 组件卸载前清除倒计时
 onBeforeUnmount(() => {
   if (countdownTimer) {
@@ -310,11 +287,6 @@ const formattedEventExistsText = computed(() => {
     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="highlight">$1</span>'
   )
-})
-
-// 导出刷新方法给父组件
-defineExpose({
-  refreshCountdown
 })
 </script>
 
@@ -492,6 +464,8 @@ defineExpose({
           color: #fff;
           font-size: 30px;
           font-weight: bold;
+          text-align: center;
+          line-height: 1;
         }
 
         .loading-text {
@@ -527,6 +501,7 @@ defineExpose({
         .button-text {
           font-size: 30px;
           font-weight: bold;
+          text-align: center;
         }
       }
 

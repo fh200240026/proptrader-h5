@@ -33,25 +33,6 @@ export const usePayLaterStore = defineStore('pay-later', () => {
   const error = ref(null)
   const giveLogList = ref([]) // 添加领取记录列表
 
-  // 模拟数据，当没有真实记录时使用
-  const mockLogs = [
-    {
-      accountBalance: 2000,
-      vebsonUserName: '654***321',
-      createTime: '2025/04/02'
-    },
-    {
-      accountBalance: 2000,
-      vebsonUserName: '987***654',
-      createTime: '2025/04/01'
-    },
-    {
-      accountBalance: 2000,
-      vebsonUserName: '123***789',
-      createTime: '2025/04/01'
-    }
-  ]
-
   // 获取后付费详情
   const fetchPayLaterDetail = async () => {
     loading.value = true
@@ -221,7 +202,6 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     logListLoading,
     error,
     giveLogList,
-    mockLogs,
     // 枚举
     PAY_LATER_CLAIM_STATE,
     USER_CLAIM_STATE,

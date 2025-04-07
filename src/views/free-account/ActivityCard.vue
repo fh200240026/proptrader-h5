@@ -132,21 +132,11 @@ const initGiveLogList = async () => {
       displayLogList.value = freeAccountStore.giveLogList.map(item =>
         freeAccountStore.formatGiveLogText(item)
       )
-    } else {
-      // 如果没有记录，使用store中的模拟数据
-      displayLogList.value = freeAccountStore.mockLogs.map(mockItem =>
-        freeAccountStore.formatMockLogText(mockItem)
-      )
     }
-
     // 开始轮播
     startLogRotation()
   } catch (error) {
     console.error('Failed to fetch free account give log list:', error)
-    // 出错时使用store中的模拟数据
-    displayLogList.value = freeAccountStore.mockLogs.map(mockItem =>
-      freeAccountStore.formatMockLogText(mockItem)
-    )
     startLogRotation()
   }
 }

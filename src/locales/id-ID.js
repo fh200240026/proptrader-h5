@@ -1637,6 +1637,15 @@ export const TEXTS = {
       ACCOUNT_SIZE: 'Saiz Akaun',
       USE_BTN: 'Gunakan Sekarang',
       RECEIVE_BTN: 'Dapatkan Kupon'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'Anda telah dipilih!',
+      DESC: 'Selamat! Anda telah memenangkan kesempatan untuk mendapatkan akun [[highlight]]gratis $2000 tantangan[[/highlight]]. Penawaran waktu terbatas!',
+      BUTTON: 'Tantangan Sekarang'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Langkah pertama Anda dalam $2000 tantangan akun berhasil! [[highlight]]Hanya satu langkah lagi untuk memperoleh hadiah.[[/highlight]] Bayar sekarang untuk melanjutkan tantangan!',
+      BUTTON: 'Bayar Sekarang'
     }
   },
   TABBAR: {
@@ -1749,6 +1758,58 @@ export const TEXTS = {
       TIMES: '{number} kali',
       ERROR_MESSAGE: 'Jawaban Salah',
       VIEW_MT5_INFO: 'Periksa informasi login MT5'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'Tantang dulu, bayar kemudian',
+    ACCOUNT: 'Akun',
+    TWO_STEP: 'Tantangan 2 langkah',
+    VALID_DAYS: '30 Hari berlaku',
+    CLAIM_FOR_FREE: 'Klaim gratis',
+    COMPLETE_STEP: 'Selesaikan langkah pertama, lalu bayar untuk melanjutkan',
+    COMPLETE_STEP_TIP:
+      'Setelah membeli, cukup selesaikan tantangan langkah 2 untuk mendapatkan hadiah dari akun tantangan $2.000 Anda.',
+    TIMEZONE: 'Waktu Dubai (GMT+4)',
+    CLAIM_TIME: 'Waktu Klaim',
+    CLAIM_NOW: 'Klaim Sekarang',
+    CLAIM: 'Klaim',
+    NOT_STARTED: 'Belum Dimulai',
+    CLOSED: 'Ditutup',
+    COMING_SOON: 'Segera Hadir',
+    RECEIVED: 'Selesai',
+    LIMITED_ACCOUNTS: 'Akun terbatas tersisa, klaim sekarang!',
+    EVENT_NOT_STARTED_YET: 'Acara belum dimulai, dan untuk sementara tidak tersedia untuk diklaim.',
+    EVENT_EXISTS:
+      'Anda sudah mengklaim akun tantangan $2.000 bayar kemudian dan tidak dapat mengklaimnya lagi.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Mendapatkan [[account-balance]]{balance}[[/account-balance]] Akun Bermodal',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION: 'Anda Menerima Akun Gratis! Periksa sekarang!',
+      FAIL_DESCRIPTION: 'Gagal mengklaim akun. Silakan coba lagi nanti.',
+      EXISTS_DESCRIPTION:
+        'Anda sudah [[highlight]]memiliki akun tantangan $2.000[[/highlight]] dengan promosi "tantang dulu, bayar kemudian". Harap selesaikan tantangan sebelum mengklaim yang lain.',
+      SOLD_OUT_DESCRIPTION: 'Semua akun telah diklaim. Silakan periksa kembali nanti.',
+      TRY_AGAIN: 'Coba Lagi',
+      CLOSE: 'Tutup',
+      CONGRATULATIONS: 'Selamat',
+      SORRY: 'Maaf',
+      FAILED: 'Gagal',
+      CHECK_IT_NOW: 'Periksa sekarang',
+      CHALLENGE_NOW: 'Tantang sekarang',
+      LATER: 'Nanti'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Apakah Anda yakin ingin menyerah?',
+      DESCRIPTION:
+        'Anda sudah menyelesaikan langkah pertama tantangan. Setelah membeli, Anda hanya perlu menyelesaikan satu langkah lagi untuk mendapatkan hadiah dari [[highlight]]akun tantangan {amount} Anda dan menerima pengembalian dana 100%[[/highlight]].',
+      CONTINUE: 'Lanjutkan',
+      LEAVE: 'Tinggalkan'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Selamat',
+      DESCRIPTION:
+        'Selamat atas penyelesaian langkah pertama tantangan! Selesaikan satu langkah lagi untuk mendapatkan hadiah dari [[highlight]]akun tantangan {amount} Anda dan menerima pengembalian dana 100%[[/highlight]].\nSegeralah membeli akun untuk melanjutkan tantangan!',
+      BUY_NOW: 'Beli Sekarang'
     }
   }
 }
