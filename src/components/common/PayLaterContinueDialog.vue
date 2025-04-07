@@ -6,6 +6,7 @@
     :description="formattedDescription"
     :primary-button-text="primaryButtonText"
     :secondary-button-text="secondaryButtonText"
+    :custom-class="'pay-later-continue-dialog-content'"
     highlight-color="#F15C43"
     @primary-action="$emit('confirm')"
     @secondary-action="$emit('cancel')"
@@ -66,9 +67,15 @@ const secondaryButtonText = computed(() => {
 })
 </script>
 
-<style lang="scss" scoped>
-:deep(.dialog-highlight) {
-  color: #f15c43;
-  font-weight: 700;
+<style lang="scss">
+.pay-later-continue-dialog-content {
+  width: 300px !important;
+
+  .title {
+    width: 212px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 24px;
+  }
 }
 </style>

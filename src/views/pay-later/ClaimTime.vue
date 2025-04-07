@@ -225,17 +225,8 @@ const startCountdown = () => {
     clearInterval(countdownTimer)
   }
 
-  // 使用接口返回的countDownSeconds，并确保它已经加载完成
-  if (payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.NOT_STARTED) {
-    // 只使用接口返回的值，避免使用默认值
-    if (payLaterStore.payLaterData.countDownSeconds > 0) {
-      remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds
-    } else {
-      remainingSeconds.value = 172800 // 仅用于测试的2天倒计时
-    }
-  } else {
-    remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
-  }
+  // 每次都从Store获取最新的倒计时数据，只使用接口返回的值
+  remainingSeconds.value = payLaterStore.payLaterData.countDownSeconds || 0
 
   // 如果秒数大于0，则启动倒计时
   if (remainingSeconds.value > 0) {
@@ -247,6 +238,18 @@ const startCountdown = () => {
       }
       remainingSeconds.value--
     }, 1000)
+  }
+}
+
+// 添加刷新倒计时的方法
+const refreshCountdown = async () => {
+  // 先获取最新数据
+  try {
+    await payLaterStore.fetchPayLaterDetail()
+    // 然后重新启动倒计时
+    startCountdown()
+  } catch (error) {
+    console.error('Failed to refresh countdown data:', error)
   }
 }
 
@@ -308,12 +311,17 @@ const formattedEventExistsText = computed(() => {
     '<span class="highlight">$1</span>'
   )
 })
+
+// 导出刷新方法给父组件
+defineExpose({
+  refreshCountdown
+})
 </script>
 
 <style lang="scss" scoped>
 .claim-time {
   position: relative;
-  height: 395px;
+  height: 365px;
   padding: 0 16px;
 
   .claim-time-header {
@@ -345,7 +353,7 @@ const formattedEventExistsText = computed(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 350px;
+    height: 340px;
 
     .time-slot-display {
       display: flex;
@@ -482,8 +490,8 @@ const formattedEventExistsText = computed(() => {
           position: relative;
           z-index: 2;
           color: #fff;
-          font-size: 26px;
-          font-weight: 800;
+          font-size: 30px;
+          font-weight: bold;
         }
 
         .loading-text {

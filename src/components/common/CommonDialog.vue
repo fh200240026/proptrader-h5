@@ -5,7 +5,7 @@
       @update:model-value="$emit('update:modelValue', $event)"
       :type="type"
     >
-      <div class="common-dialog-content">
+      <div class="common-dialog-content" :class="customClass">
         <!-- 标题 - 仅在提供title时显示 -->
         <div class="title" v-if="title">{{ title }}</div>
 
@@ -68,6 +68,12 @@ const props = defineProps({
     type: String,
     required: false,
     default: '#FF6060'
+  },
+  // 添加自定义类名支持
+  customClass: {
+    type: String,
+    required: false,
+    default: ''
   }
 })
 

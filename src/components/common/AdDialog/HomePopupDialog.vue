@@ -83,8 +83,7 @@ const POPUP_COMPONENTS = {
   [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
   [POPUP_NAMES.PROMOTIONS_OFF]: AdDialogContentTypePromotionsOff,
   [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon,
-  // [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountGive,
-  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountPay,
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountGive,
   [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: AdDialogContentTypePayLaterAccountPay
 }
 

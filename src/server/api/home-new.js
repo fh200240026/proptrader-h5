@@ -44,7 +44,8 @@ const transformApiData = (data = {}) => {
       couponCount = 0,
       combineCoupons = [],
       promotionsLogId,
-      firstPrice = 0
+      firstPrice = 0,
+      ftmoChallengeOrderId = ''
     } = data
 
     const result = {
@@ -58,6 +59,7 @@ const transformApiData = (data = {}) => {
       couponCount: couponCount || 0,
       combineCoupons: combineCoupons || [],
       promotionsLogId: promotionsLogId,
+      ftmoChallengeOrderId: ftmoChallengeOrderId,
       firstPrice
     }
     console.log('transformApiData output:', result)

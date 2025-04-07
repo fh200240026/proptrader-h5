@@ -1775,44 +1775,31 @@ export const TEXTS = {
     VALID_DAYS: '30 Valid days',
     CLAIM_FOR_FREE: 'Claim for free',
     COMPLETE_STEP: 'Complete the first step, then pay to proceed',
+    COMPLETE_STEP_TIP:
+      'After purchasing, simply complete step 2 challenge to earn the rewards from your $2,000 challenge account.',
     TIMEZONE: 'Dubai Time (GMT+4)',
     CLAIM_TIME: 'Claim Time',
     CLAIM_NOW: 'Claim Now',
     CLAIM: 'Claim',
-    REMAINING: 'Remaining',
-    ONGOING: 'Ongoing',
     NOT_STARTED: 'Not Started',
     CLOSED: 'Closed',
     COMING_SOON: 'Coming soon',
     RECEIVED: 'Done',
     LIMITED_ACCOUNTS: 'Limited accounts left, claim now!',
-    HOURS: 'hr',
-    MINUTES: 'min',
-    SECONDS: 'sec',
-    DAYS: 'd',
     EVENT_NOT_STARTED_YET:
       'The event has not started yet, and it is temporarily unavailable for claiming.',
-    SUCCESSFUL_COLLECTION: 'Successful Collection',
     EVENT_EXISTS:
       'You have already claimed the $2,000 challenge first, pay later account and cannot claim it again.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]{balance}[[/account-balance]] Funded Account',
     RESULT_DIALOG: {
-      SUCCESS_TITLE: 'Claimed Successfully',
-      SUCCESS_MESSAGE: 'Congratulations!',
       SUCCESS_DESCRIPTION: 'You Received Free Account ! Check now!',
-      FAIL_TITLE: 'Claim Failed',
-      FAIL_MESSAGE: 'Oops!',
       FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
-      EXISTS_TITLE: 'Already Claimed',
-      EXISTS_MESSAGE: 'Oops!',
       EXISTS_DESCRIPTION:
         'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
-      SOLD_OUT_TITLE: 'Sold Out',
-      SOLD_OUT_MESSAGE: 'Oops!',
       SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
-      GO_TO_ACCOUNT: 'Go to Account',
       TRY_AGAIN: 'Try Again',
       CLOSE: 'Close',
-      // 新增的翻译
       CONGRATULATIONS: 'Congratulations',
       SORRY: 'Sorry',
       FAILED: 'Failed',
@@ -1826,6 +1813,12 @@ export const TEXTS = {
         'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
       CONTINUE: 'Continue',
       LEAVE: 'Leave'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Congratulations',
+      DESCRIPTION:
+        'Congratulations on completing the first step of the challenge! Complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].\nHurry and purchase the account to continue the challenge!',
+      BUY_NOW: 'Buy Now'
     }
   }
 }

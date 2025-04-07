@@ -9,7 +9,8 @@ export const useHomeNewStore = defineStore('homeNew', () => {
     popUps: [],
     couponCount: 0,
     combineCoupons: [],
-    firstPrice: 0
+    firstPrice: 0,
+    ftmoChallengeOrderId: ''
   })
   const loading = ref(false)
   const error = ref(null)
@@ -20,7 +21,9 @@ export const useHomeNewStore = defineStore('homeNew', () => {
       loading.value = true
       error.value = null
       const { data } = await getHomeNewApi()
+      console.log('data:getHomeNewApi ', data)
       homeData.value = data
+      console.log('homeData.value:getHomeNewApi ', homeData.value)
       return homeData.value
     } catch (err) {
       console.error('Error fetching home data:', err)

@@ -15,7 +15,11 @@
       <AccountCard />
 
       <!-- 下半部分：领取时间 -->
-      <ClaimTime @claim-now="handleClaimNow" @countdown-end="handleCountdownEnd" />
+      <ClaimTime
+        @claim-now="handleClaimNow"
+        @countdown-end="handleCountdownEnd"
+        ref="claimTimeRef"
+      />
 
       <!-- 结果弹窗 -->
       <ReceiveResultDialog
@@ -29,7 +33,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onActivated } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import NavBar from '@/components/common/NavBar.vue'
@@ -44,6 +48,7 @@ const { t } = useI18n()
 const router = useRouter()
 const payLaterStore = usePayLaterStore()
 const loading = ref(false)
+const claimTimeRef = ref(null)
 
 // 添加结果弹窗状态
 const showResultDialog = ref(false)
@@ -83,6 +88,10 @@ const fetchAllData = async () => {
   try {
     // 获取所有需要的数据
     await payLaterStore.fetchPayLaterDetail()
+    // // 如果ClaimTime组件已引用，刷新其倒计时
+    // if (claimTimeRef.value) {
+    //   claimTimeRef.value.refreshCountdown()
+    // }
   } catch (error) {
     console.error('Failed to fetch required data:', error)
   } finally {
@@ -106,7 +115,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .pay-later {
   position: relative;
-  height: calc(100vh - 24px);
+  height: 100%;
   overflow: hidden;
   font-family: $font-family-sf-pro-display;
   background-color: #fff;
@@ -118,7 +127,8 @@ onMounted(async () => {
   .van-nav-bar {
     position: relative;
     z-index: 10;
-    margin-top: 5px;
+
+    // padding: 5px 0 0;
     background-color: transparent !important;
 
     :deep(.van-nav-bar__content) {
@@ -130,11 +140,12 @@ onMounted(async () => {
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 100%;
+    height: calc(100% - env(safe-area-inset-top) + env(safe-area-inset-bottom));
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
-    padding-top: 0; /* 移除顶部内边距 */
+    padding-top: calc(env(safe-area-inset-top));
+    padding-bottom: calc(env(safe-area-inset-bottom));
 
     // 背景图片
     .background-image {

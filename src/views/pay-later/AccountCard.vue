@@ -98,18 +98,33 @@ let logRotationTimer = null
 
 // 格式化领取记录文本
 const formatGiveLogText = log => {
-  const userName = `<span class="user-name">${log.vebsonUserName}</span>`
-  const accountAmount = `<span class="account-balance">$${log.accountBalance}</span>`
+  // 格式化日期，只显示年月日
+  const date = new Date(log.createTime)
+  const formattedDate = `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`
+
+  // 获取翻译文本
+  const text = t('PAY_LATER.LOG_TEXT', {
+    username: log.vebsonUserName,
+    balance: `$${log.accountBalance}`,
+    date: formattedDate
+  })
+
+  // 替换标签为样式标签
+  const formattedText = text
+    .replace(/\[\[user-name\]\](.*?)\[\[\/user-name\]\]/g, '<span class="user-name">$1</span>')
+    .replace(
+      /\[\[account-balance\]\](.*?)\[\[\/account-balance\]\]/g,
+      '<span class="account-balance">$1</span>'
+    )
+    .replace(
+      /\[\[create-time\]\](.*?)\[\[\/create-time\]\]/g,
+      '<span class="create-time">$1</span>'
+    )
 
   return {
-    html: `${userName} ${t('PAY_LATER.SUCCESSFUL_COLLECTION')} ${accountAmount} ${t('PAY_LATER.ACCOUNT')}`,
-    date: log.createTime
+    html: formattedText,
+    date: formattedDate
   }
-}
-
-// 格式化模拟记录文本
-const formatMockLogText = log => {
-  return formatGiveLogText(log)
 }
 
 // 初始化领取记录并开始轮播
@@ -120,18 +135,11 @@ const initGiveLogList = async () => {
     // 构建显示文本列表
     if (payLaterStore.giveLogList.length > 0) {
       displayLogList.value = payLaterStore.giveLogList.map(item => formatGiveLogText(item))
-    } else {
-      // 如果没有记录，使用store中的模拟数据
-      displayLogList.value = payLaterStore.mockLogs.map(mockItem => formatMockLogText(mockItem))
     }
-
     // 开始轮播
     startLogRotation()
   } catch (error) {
     console.error('Failed to fetch pay later account give log list:', error)
-    // 出错时使用store中的模拟数据
-    displayLogList.value = payLaterStore.mockLogs.map(mockItem => formatMockLogText(mockItem))
-    startLogRotation()
   }
 }
 
@@ -212,8 +220,8 @@ onBeforeUnmount(() => {
           align-items: center;
           width: 100%;
           color: #fff;
-          font-size: 12px;
-          line-height: 20px;
+          font-size: 10px;
+          line-height: 21px;
 
           .message-text {
             white-space: nowrap;
@@ -226,7 +234,6 @@ onBeforeUnmount(() => {
             white-space: nowrap;
             color: #fff;
             margin-left: 8px;
-            font-size: 12px;
           }
         }
       }
@@ -351,8 +358,8 @@ onBeforeUnmount(() => {
 
 // 使用:deep()让样式穿透v-html插入的内容
 :deep(.user-name) {
-  color: #fff600;
-  font-weight: 600;
+  // color: #fff600;
+  font-weight: 400;
   margin-right: 3px;
 }
 

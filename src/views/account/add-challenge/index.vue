@@ -38,20 +38,27 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.challengeType,
-                  onChange: handleChallengeTypeChange,
-                  showSelectedIcon: true
+                  onChange: isFromPayLaterPay ? undefined : handleChallengeTypeChange,
+                  showSelectedIcon: true,
+                  disabled: isFromPayLaterPay
                 }"
               >
                 <div
                   class="challenge-type"
-                  :class="{ active: formData.challengeType === 1 }"
+                  :class="{
+                    active: formData.challengeType === 1,
+                    disabled: isFromPayLaterPay
+                  }"
                   :data-option="1"
                 >
                   {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE') }}
                 </div>
                 <div
                   class="challenge-type"
-                  :class="{ active: formData.challengeType === 0 }"
+                  :class="{
+                    active: formData.challengeType === 0,
+                    disabled: isFromPayLaterPay
+                  }"
                   :data-option="0"
                 >
                   {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE') }}
@@ -69,13 +76,17 @@
                 data-v-option-group-2
                 v-option-group="{
                   value: formData.accountType,
-                  onChange: handleAccountTypeChange,
-                  showSelectedIcon: true
+                  onChange: isFromPayLaterPay ? undefined : handleAccountTypeChange,
+                  showSelectedIcon: true,
+                  disabled: isFromPayLaterPay
                 }"
               >
                 <div
                   class="account-type"
-                  :class="{ active: formData.accountType === 'basic' }"
+                  :class="{
+                    active: formData.accountType === 'basic',
+                    disabled: isFromPayLaterPay
+                  }"
                   data-option="basic"
                 >
                   <div class="option-value">
@@ -87,7 +98,10 @@
                 </div>
                 <div
                   class="account-type"
-                  :class="{ active: formData.accountType === 'pro' }"
+                  :class="{
+                    active: formData.accountType === 'pro',
+                    disabled: isFromPayLaterPay
+                  }"
                   data-option="pro"
                 >
                   <div class="option-value">
@@ -149,7 +163,10 @@
                   <template v-for="(amount, index) in balanceAmounts" :key="amount">
                     <div class="balance-option-container">
                       <!-- 标记显示 -->
-                      <div class="balance-tags" v-if="getBalanceOption(amount)">
+                      <div
+                        class="balance-tags"
+                        v-if="getBalanceOption(amount) && !isFromPayLaterPay"
+                      >
                         <template v-if="getBalanceOption(amount).isBuyOneGetOneCoupon">
                           <div class="tag tag-orange">
                             {{ t('HOME.ACCOUNTSIZE.BUY_ONE_GET_ONE_FREE') }}
@@ -195,7 +212,8 @@
                       class="info-tooltip"
                       :data-position="(balanceAmounts.indexOf(formData.balance) % 3) + 1"
                       v-show="
-                        (getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
+                        (isFromPayLaterPay ||
+                          getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
                           getBalanceOption(formData.balance)?.promotions?.includes('First')) &&
                         (formData.balance === balanceAmounts[index - (index % 3)] ||
                           formData.balance === balanceAmounts[index - (index % 3) + 1] ||
@@ -203,8 +221,13 @@
                       "
                     >
                       <div class="tooltip-content">
+                        <template v-if="isFromPayLaterPay">
+                          <span>{{ t('PAY_LATER.COMPLETE_STEP_TIP') }}</span>
+                        </template>
                         <template
-                          v-if="getBalanceOption(formData.balance)?.promotions?.includes('First')"
+                          v-else-if="
+                            getBalanceOption(formData.balance)?.promotions?.includes('First')
+                          "
                         >
                           <span>
                             {{
@@ -468,6 +491,7 @@ import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-acc
 import ContinueDialog from '@/components/common/ContinueDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
 import PayLaterContinueDialog from '@/components/common/PayLaterContinueDialog.vue'
+import { useConfirmPayStore } from '@/stores/confirm-pay'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -491,6 +515,10 @@ const isBuyOneGetOne = computed(() => {
 })
 
 const setChallengeType = () => {
+  if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
+    // 当来自PayLaterPay时，固定为2阶段挑战
+    return 0
+  }
   if (route.query.bannerId === '1897639122125926401') {
     return 1
   }
@@ -500,6 +528,12 @@ const setChallengeType = () => {
 
 // 添加新函数设置账户类型
 const setAccountType = () => {
+  // 当来自PayLaterPay时，固定为基础账户类型
+  if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
+    formData.accountType = 'basic'
+    return
+  }
+
   // 如果路由参数中有 accountType，则使用该值
   if (route.query.accountType && ['basic', 'pro'].includes(route.query.accountType)) {
     formData.accountType = route.query.accountType
@@ -616,6 +650,9 @@ const createRealAccountAndConfirmPayStore = useCreateRealAccountAndConfirmPaySto
 const actualAmountStore = useActualAmountStore()
 const { actualAmount, loading: actualAmountLoading } = storeToRefs(actualAmountStore)
 
+// 初始化 confirmPayStore
+const confirmPayStore = useConfirmPayStore()
+
 const onConfirm = async () => {
   if (addChallengeLoading.value) return
 
@@ -647,26 +684,40 @@ const onConfirm = async () => {
       return
     }
 
-    // 准备创建账户和支付的统一参数
-    const params = {
-      balance: formData.balance,
-      leverage: formData.accountType === 'basic' ? 100 : 30,
-      paymentMethods: formData.paymentMethod,
-      couponsIds: formData.couponsIds,
-      popupCode: route.query.popupCode,
-      challengeType: formData.challengeType
-    }
+    let result
 
-    // 如果有推荐码才添加到参数中
-    if (formData.referralCode) {
-      params.referralCode = formData.referralCode
-    }
+    // 判断是否是从PayLaterPay页面进入
+    if (isFromPayLaterPay.value) {
+      // 使用 confirmPay 接口
+      const confirmPayParams = {
+        id: route.query.ftmoChallengeOrderId, // 从路由获取 ftmoChallengeOrderId 参数
+        paymentMethods: formData.paymentMethod,
+        couponsIds: formData.couponsIds
+      }
 
-    // 调用统一接口
-    const result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
+      result = await confirmPayStore.confirmPay(confirmPayParams)
+    } else {
+      // 准备创建账户和支付的统一参数
+      const params = {
+        balance: formData.balance,
+        leverage: formData.accountType === 'basic' ? 100 : 30,
+        paymentMethods: formData.paymentMethod,
+        couponsIds: formData.couponsIds,
+        popupCode: route.query.popupCode,
+        challengeType: formData.challengeType
+      }
+
+      // 如果有推荐码才添加到参数中
+      if (formData.referralCode) {
+        params.referralCode = formData.referralCode
+      }
+
+      // 调用统一接口
+      result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
+    }
 
     // 根据支付方式和返回结果处理不同的跳转逻辑
-    if (params.paymentMethods === 0) {
+    if (formData.paymentMethod === 0) {
       // 钱包支付方式
       // 购买成功埋点
       Promise.resolve(
@@ -692,7 +743,7 @@ const onConfirm = async () => {
     } else if (result.payLink) {
       if (result.linkType === 0) {
         // 泰铢支付方式需要在新窗口打开
-        if (params.paymentMethods === 6) {
+        if (formData.paymentMethod === 6) {
           await asyncWindowOpen(result.payLink)
           return
         }
@@ -708,7 +759,7 @@ const onConfirm = async () => {
         return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
-        if (params.paymentMethods === 3) {
+        if (formData.paymentMethod === 3) {
           router.push({
             name: ROUTES.LOCAL_TRANSFER,
             query: { id: result.login, amount: discountedPrice.value }
@@ -2359,5 +2410,21 @@ const shouldApplyNoTagsMargin = index => {
   height: 50px;
   padding: 0 20px;
   background: $primary-color;
+}
+
+.challenge-type.disabled,
+.account-type.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  position: relative;
+}
+
+.challenge-type.disabled::after,
+.account-type.disabled::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 10%);
+  content: '';
+  pointer-events: none;
 }
 </style>
