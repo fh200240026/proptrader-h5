@@ -98,15 +98,15 @@
     >
       {{ nextLevelButtonText }}
     </van-button>
-    <!-- <van-button
-      type="primary"
-      class="next-level-button"
-      :loading="nextLevelLoading"
-      :disabled="nextLevelLoading"
-      @click="handleNextLevel"
-    >
-      {{ nextLevelButtonText }}
-    </van-button> -->
+
+    <!-- 支付弹窗 -->
+    <pay-later-buy-now-dialog
+      v-model="showPayLaterBuyNowDialog"
+      :challenge-amount="accountBalance"
+      :ftmo-challenge-order-id="ftmoChallengeOrderId"
+      @confirm="handlePayLaterBuyNowConfirm"
+      @cancel="handlePayLaterBuyNowCancel"
+    />
   </div>
 </template>
 
@@ -117,12 +117,27 @@ import { useI18n } from 'vue-i18n'
 import { _formatText } from '@/utils'
 import { nextLevelApi } from '@/server/api/next-level'
 import { useRouter, useRoute } from 'vue-router'
+import PayLaterBuyNowDialog from '@/components/common/PayLaterBuyNowDialog.vue'
+import { useTradeDetailStore } from '@/stores/trade-detail'
+import { getPayLaterDetailApi } from '@/server/api/pay-later'
 
 const { t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
+const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
+const showPayLaterBuyNowDialog = ref(false)
+const accountBalance = ref(2000) // 默认值，将从API获取
+
+// 从store获取交易详情数据
+const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
+
+// 获取挑战订单ID和账户规模
+const ftmoChallengeOrderId = computed(() => {
+  const id = tradeDetail.value?.ftmoChallengeOrderId
+  return id !== undefined ? id : null // 返回null而不是默认值0
+})
 
 const props = defineProps({
   objectives: {
@@ -221,9 +236,7 @@ const nextLevelButtonText = computed(() => {
 const handleNextLevel = async () => {
   try {
     nextLevelLoading.value = true
-    console.log('route.params: ', route.params)
     const login = route.params.id
-    console.log('login: ', login)
     if (!login) {
       throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))
     }
@@ -231,6 +244,7 @@ const handleNextLevel = async () => {
     const response = await nextLevelApi({
       login
     })
+
     // 使用新的login刷新页面
     if (response?.data) {
       router.replace({
@@ -242,10 +256,38 @@ const handleNextLevel = async () => {
     }
   } catch (error) {
     console.error('Failed to enter next level:', error)
-    showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
+
+    // 检查错误码是否为2000，如果是则显示支付弹窗
+    if (error.code === '2000') {
+      try {
+        // 直接从API获取数据
+        const payLaterResponse = await getPayLaterDetailApi()
+        if (payLaterResponse?.data) {
+          // 更新账户余额数据
+          accountBalance.value = payLaterResponse.data.accountBalance || 2000
+        }
+        // 显示支付弹窗
+        showPayLaterBuyNowDialog.value = true
+      } catch (payLaterError) {
+        console.error('Failed to fetch pay later data:', payLaterError)
+        showToast(t('ERRORS.NEXT_LEVEL.FAILED'))
+      }
+    } else {
+      showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
+    }
   } finally {
     nextLevelLoading.value = false
   }
+}
+
+// 处理支付弹窗确认
+const handlePayLaterBuyNowConfirm = () => {
+  showPayLaterBuyNowDialog.value = false
+}
+
+// 处理支付弹窗取消
+const handlePayLaterBuyNowCancel = () => {
+  showPayLaterBuyNowDialog.value = false
 }
 </script>
 

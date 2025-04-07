@@ -22,8 +22,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     userClaimState: USER_CLAIM_STATE.UN_RECEIVED,
     claimState: PAY_LATER_CLAIM_STATE.CLOSED,
     countDownSeconds: 0,
-    accountBalance: 2000,
-    remainNum: 0
+    accountBalance: 2000
   })
   const loading = ref(false)
   // 细分各个loading状态
@@ -105,57 +104,6 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     return formatGiveLogText(log)
   }
 
-  // 获取时间段状态文本
-  const getTimeSlotStatusText = (claimState, timeSlot) => {
-    // 状态文本映射
-    const statusTextMap = {
-      [PAY_LATER_CLAIM_STATE.ON_GOING]: t('PAY_LATER.ONGOING'),
-      [PAY_LATER_CLAIM_STATE.NOT_STARTED]: t('PAY_LATER.NOT_STARTED'),
-      [PAY_LATER_CLAIM_STATE.CLOSED]: t('PAY_LATER.CLOSED'),
-      [PAY_LATER_CLAIM_STATE.SOLD_OUT]: t('PAY_LATER.ONGOING')
-    }
-
-    // 检查是否有正在进行中的时间段（包括已领光状态）
-    const hasOngoingTimeSlot = payLaterData.value.claimTimeList.some(
-      slot =>
-        slot.claimState === PAY_LATER_CLAIM_STATE.ON_GOING ||
-        slot.claimState === PAY_LATER_CLAIM_STATE.SOLD_OUT
-    )
-
-    // 如果有进行中的时间段，直接返回常规状态文本
-    if (hasOngoingTimeSlot) {
-      return statusTextMap[claimState] || ''
-    }
-
-    // 确定下一个即将开始的时间段
-    const nextTimeSlot = getNextTimeSlot()
-
-    // 如果当前时间段是下一个即将开始的时间段，显示为"Coming"
-    if (nextTimeSlot && timeSlot.timeCode === nextTimeSlot.timeCode) {
-      return t('PAY_LATER.COMING')
-    }
-
-    // 否则返回常规状态文本
-    return statusTextMap[claimState] || ''
-  }
-
-  // 获取下一个即将开始的时间段
-  const getNextTimeSlot = () => {
-    const { claimTimeList } = payLaterData.value
-
-    // 优先查找未开始的时间段
-    const firstNotStartedSlot = claimTimeList.find(
-      slot => slot.claimState === PAY_LATER_CLAIM_STATE.NOT_STARTED
-    )
-
-    if (firstNotStartedSlot) {
-      return firstNotStartedSlot
-    }
-
-    // 如果没有未开始的时间段，返回第一个已关闭的时间段
-    return claimTimeList.find(slot => slot.claimState === PAY_LATER_CLAIM_STATE.CLOSED)
-  }
-
   // 获取按钮文本
   const getButtonText = () => {
     // 1. 首先检查用户是否已领取
@@ -203,12 +151,8 @@ export const usePayLaterStore = defineStore('pay-later', () => {
 
   // 获取禁用按钮文本
   const getDisabledButtonText = () => {
-    // 如果状态是已售罄，返回"Sold Out"
-    if (payLaterData.value.claimState === PAY_LATER_CLAIM_STATE.SOLD_OUT) {
-      return t('PAY_LATER.SOLD_OUT')
-    }
     // 如果状态是已关闭，返回"Closed"
-    else if (payLaterData.value.claimState === PAY_LATER_CLAIM_STATE.CLOSED) {
+    if (payLaterData.value.claimState === PAY_LATER_CLAIM_STATE.CLOSED) {
       return t('PAY_LATER.CLOSED')
     }
     // 其他情况（包括未开始）返回"Not Started"
@@ -288,7 +232,6 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     fetchPayLaterAccountGiveLogList,
     formatGiveLogText,
     formatMockLogText,
-    getTimeSlotStatusText,
     getButtonText,
     getDisabledButtonText,
     isButtonDisabled,

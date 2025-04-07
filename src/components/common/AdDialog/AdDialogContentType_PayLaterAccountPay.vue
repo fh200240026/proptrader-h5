@@ -136,11 +136,11 @@ defineExpose({
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 280px;
+    width: 294px;
     padding: 24px 18px 16px;
     font-family: $font-family-sf-pro-display;
     text-align: center;
-    min-height: 210px;
+    min-height: 214px;
     border-radius: 8px;
 
     *:not(.van-icon, .van-icon *) {
@@ -167,12 +167,12 @@ defineExpose({
       width: 100%;
       height: 210px;
       border-radius: 8px;
-      background: linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+      background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
         linear-gradient(
-          202deg,
+          203deg,
           rgb(255 243 23 / 23.5%) -2%,
-          rgb(255 255 255 / 0%) 51%,
-          rgb(255 255 255 / 0%) 51%
+          rgb(255 255 255 / 0%) 50%,
+          rgb(255 255 255 / 0%) 50%
         ),
         linear-gradient(179deg, #ffd19f -17%, #fff 45%);
       content: '';
@@ -185,10 +185,11 @@ defineExpose({
     font-size: 15px;
     font-weight: normal;
     text-align: left;
-    margin-bottom: 90px;
-    line-height: 18px;
+    margin-bottom: 84px;
+    line-height: 20px;
     min-height: 56px;
-    max-height: calc(100% - 120px);
+
+    // max-height: calc(100% - 125px);
     overflow-y: auto;
     letter-spacing: 0;
 
@@ -213,7 +214,7 @@ defineExpose({
     align-items: center;
     width: 250px;
     height: 44px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     background-color: #f15c43;
     color: white;
     font-size: 18px;
@@ -243,7 +244,7 @@ defineExpose({
 
     :deep(.van-icon) {
       color: #000;
-      font-size: 14px;
+      font-size: 16px;
     }
 
     &:active {

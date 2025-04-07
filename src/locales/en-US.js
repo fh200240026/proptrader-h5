@@ -1779,8 +1779,6 @@ export const TEXTS = {
     CLAIM_TIME: 'Claim Time',
     CLAIM_NOW: 'Claim Now',
     CLAIM: 'Claim',
-    REMAINING: 'Remaining',
-    ONGOING: 'Ongoing',
     NOT_STARTED: 'Not Started',
     CLOSED: 'Closed',
     COMING_SOON: 'Coming soon',
@@ -1806,8 +1804,6 @@ export const TEXTS = {
       EXISTS_MESSAGE: 'Oops!',
       EXISTS_DESCRIPTION:
         'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
-      SOLD_OUT_TITLE: 'Sold Out',
-      SOLD_OUT_MESSAGE: 'Oops!',
       SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
       GO_TO_ACCOUNT: 'Go to Account',
       TRY_AGAIN: 'Try Again',
@@ -1826,6 +1822,12 @@ export const TEXTS = {
         'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
       CONTINUE: 'Continue',
       LEAVE: 'Leave'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Congratulations',
+      DESCRIPTION:
+        'Congratulations on completing the first step of the challenge! Complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].\nHurry and purchase the account to continue the challenge!',
+      BUY_NOW: 'Buy Now'
     }
   }
 }
