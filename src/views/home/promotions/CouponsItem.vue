@@ -29,6 +29,7 @@
           v-touch
           v-clipboard="'invite-link-url'"
         />
+        <van-icon name="qr" class="qr-icon" size="16" @click="showQRCodeDialog = true" />
       </div>
       <div class="invite-link-url">
         {{ inviteLink }}
@@ -81,6 +82,13 @@
       />
     </div>
   </div>
+
+  <!-- 二维码弹窗 -->
+  <InviteQRCodeDialog
+    :visible="showQRCodeDialog"
+    @update:visible="showQRCodeDialog = $event"
+    :invite-url="inviteLink"
+  />
 </template>
 
 <script setup>
@@ -96,6 +104,7 @@ import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
 import { useRoute } from 'vue-router'
 import noCouponsImage from '@/assets/images/no_coupons@2x.png'
 import { POPUP_CODE } from '@/constants/enums'
+import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
 
 const { t } = useI18n()
 const myCouponsStore = useMyCouponsStore()
@@ -123,6 +132,9 @@ const currentStatusTab = ref(COUPON_STATE.VALID)
 const currentPage = ref(1)
 const pageSize = ref(5)
 const loadingMore = ref(false)
+
+// 二维码弹窗显示控制
+const showQRCodeDialog = ref(false)
 
 // 本地维护列表数据
 const coupons = ref([])
@@ -347,6 +359,14 @@ onMounted(() => {
         height: 13px;
         cursor: pointer;
         filter: brightness(0) invert(1);
+      }
+
+      .qr-icon {
+        width: 16px;
+        height: 16px;
+        margin-left: 2px;
+        color: $text-white-0;
+        cursor: pointer;
       }
     }
 

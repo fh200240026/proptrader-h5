@@ -1094,6 +1094,13 @@ export const TEXTS = {
       LOYALTY:
         'Phiếu thưởng khách hàng thân thiết. VEBSON sẽ đánh giá độ trung thành của người dùng và cung cấp phiếu giảm giá cho những người dùng trung thành của nền tảng. Bạn có thể nhận được phiếu giảm giá trong các trường hợp sau: Thất bại trong Challenge, đánh giá tốt về VEBSON trên mạng xã hội hoặc các chương trình khuyến mãi khác của nền tảng để nhận phiếu giảm giá này.',
       VIP: 'Phiếu độc quyền VIP. VEBSON hợp tác chiến lược với nhiều cộng đồng khác nhau. Khách hàng được giới thiệu bởi các đối tác chiến lược của VEBSON sẽ nhận được phiếu giảm giá độc quyền VIP.'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT:
+        'Bạn bè, tham gia [[highlight]]Vebson[[/highlight]] và mua được 2 tài khoản miễn phí',
+      SCAN_QR_CODE: '1. Quét mã QR',
+      REGISTER_AND_GET: '2. Đăng ký và bắt đầu thử thách',
+      SAVE_THIS_PICTURE: 'Lưu hình ảnh này'
     }
   },
   NOTICE_BAR: {

@@ -1111,6 +1111,13 @@ export const TEXTS = {
       LOYALTY:
         'Kupon hadiah loyalitas. VEBSON akan mengevaluasi loyalitas pengguna dan memberikan kupon kepada pengguna setia platform. Anda mungkin menerima kupon dalam kasus berikut: kegagalan challenge, memberikan ulasan yang baik tentang VEBSON di media sosial atau promosi platform lainnya.',
       VIP: 'Kupon eksklusif VIP. VEBSON menyediakan kerja sama strategis dengan komunitas yang luas. Klien yang direkomendasikan oleh mitra strategis VEBSON akan menerima kupon eksklusif VIP.'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT:
+        'Teman, Bergabunglah dengan [[highlight]]Vebson[[/highlight]] dan Beli Dapatkan 2 Akun Gratis Masing-masing',
+      SCAN_QR_CODE: '1. Pindai kode QR',
+      REGISTER_AND_GET: '2. Daftar dan mulai tantangan Anda',
+      SAVE_THIS_PICTURE: 'Simpan Gambar Ini'
     }
   },
   NOTICE_BAR: {

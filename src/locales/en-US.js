@@ -1117,6 +1117,12 @@ export const TEXTS = {
       LOYALTY:
         'Loyalty reward coupon. VEBSON will evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, giving VEBSON excellent reviews on social media or other platform promotions.',
       VIP: 'VIP exclusive coupon. VEBSON provides strategic cooperation with extensive communities. Clients recommended by VEBSON strategic partners will receive VIP exclusive coupons.'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT: 'Bhai, Join [[highlight]]Vebson[[/highlight]] and Buy Get 2 Free Accounts Each',
+      SCAN_QR_CODE: '1. Scan the QR code',
+      REGISTER_AND_GET: '2. Register and start your challenge',
+      SAVE_THIS_PICTURE: 'Save this Picture'
     }
   },
   NOTICE_BAR: {

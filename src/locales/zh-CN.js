@@ -1074,6 +1074,12 @@ export const TEXTS = {
       LOYALTY:
         '忠诚度奖励优惠券。VEBSON 将评估用户忠诚度并提供优惠券给平台忠诚用户。您可能会在以下情况下获得优惠券：挑战失败、在社交媒体或其他平台促销中给 VEBSON 好评。',
       VIP: 'VIP 独家优惠券。VEBSON 与广泛社区的战略合作。VEBSON 战略合作伙伴推荐的客户将获得 VIP 独家优惠券。'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT: '朋友，加入[[highlight]]Vebson[[/highlight]]并购买即可获得2个免费账户',
+      SCAN_QR_CODE: '1. 扫描二维码',
+      REGISTER_AND_GET: '2. 注册并开始您的挑战',
+      SAVE_THIS_PICTURE: '保存图片'
     }
   },
   NOTICE_BAR: {
