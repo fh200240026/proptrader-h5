@@ -291,7 +291,7 @@ onBeforeUnmount(() => {
   // 账户特性列表
   .account-features {
     position: absolute;
-    bottom: 20px;
+    bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
