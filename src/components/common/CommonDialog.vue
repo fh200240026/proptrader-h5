@@ -254,4 +254,10 @@ watch(
 .dialog-highlight {
   font-weight: 700;
 }
+
+.dialog-tip {
+  color: #888;
+  font-size: 12px;
+  font-weight: normal;
+}
 </style>

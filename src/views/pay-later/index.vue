@@ -99,7 +99,8 @@ onMounted(async () => {
     })
   )
   await fetchAllData()
-  // handleClaimNow(payLaterStore.USER_CLAIM_RESULT.EXISTS)
+  // 测试用
+  // handleClaimNow(payLaterStore.USER_CLAIM_RESULT.SUCCESS)
 })
 </script>
 

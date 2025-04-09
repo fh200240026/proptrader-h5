@@ -1745,7 +1745,8 @@ export const TEXTS = {
       FAILED: 'Failed',
 
       // 弹窗描述文本
-      SUCCESS_DESCRIPTION: 'You Received Free Account! Check now!',
+      SUCCESS_DESCRIPTION:
+        'You Received Free Account! Check now!\n[[tip]]* You must check the account information within 7 days, otherwise the challenge opportunity will expire.[[/tip]]',
       ALREADY_EXIST_DESCRIPTION:
         'You have one Free Account now, Use that first then get another new one',
       SOLD_OUT_DESCRIPTION:
@@ -1799,7 +1800,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]{balance}[[/account-balance]] Funded Account',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: 'You Received Free Account ! Check now!',
+      SUCCESS_DESCRIPTION:
+        'You Received Free Account ! Check now!\n[[tip]]* You must check the account information within 7 days, otherwise the challenge opportunity will expire.[[/tip]]',
       FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
       EXISTS_DESCRIPTION:
         'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',

@@ -1736,7 +1736,8 @@ export const TEXTS = {
       FAILED: 'Gagal',
 
       // Teks penerangan dialog
-      SUCCESS_DESCRIPTION: 'Anda telah menerima Akaun Percuma! Semak sekarang!',
+      SUCCESS_DESCRIPTION:
+        'Anda telah menerima Akaun Percuma! Semak sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       ALREADY_EXIST_DESCRIPTION:
         'Anda sudah mempunyai satu Akaun Percuma, gunakan itu dahulu kemudian dapatkan yang baru',
       SOLD_OUT_DESCRIPTION:
@@ -1790,7 +1791,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Mendapat [[account-balance]]{balance}[[/account-balance]] Akaun Bermodal',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: 'Anda Menerima Akaun Percuma! Semak sekarang!',
+      SUCCESS_DESCRIPTION:
+        'Anda Menerima Akaun Percuma! Semak sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       FAIL_DESCRIPTION: 'Gagal menuntut akaun. Sila cuba lagi kemudian.',
       EXISTS_DESCRIPTION:
         'Anda sudah [[highlight]]mempunyai akaun cabaran $2,000[[/highlight]] dengan promosi "cabaran dahulu, bayar kemudian". Sila selesaikan cabaran sebelum menuntut yang lain.',

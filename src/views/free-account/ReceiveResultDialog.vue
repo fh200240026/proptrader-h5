@@ -38,12 +38,23 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'primary-action', 'secondary-action'])
 
+// 处理描述文本的方法
+const formatDescriptionText = text => {
+  return text
+    .replace(
+      /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
+      '<span class="dialog-highlight">$1</span>'
+    )
+    .replace(/\[\[tip\]\](.*?)\[\[\/tip\]\]/g, '<span class="dialog-tip">$1</span>')
+    .replace(/\n/g, '<br>')
+}
+
 // 使用Map对象集中管理所有弹窗配置
 const dialogConfigMap = computed(() => ({
   [USER_GIVE_RESULT.SUCCESS]: {
     resultClass: 'congratulations',
     title: t('FREE_ACCOUNT.RESULT_DIALOG.CONGRATULATIONS'),
-    description: t('FREE_ACCOUNT.RESULT_DIALOG.SUCCESS_DESCRIPTION'),
+    description: formatDescriptionText(t('FREE_ACCOUNT.RESULT_DIALOG.SUCCESS_DESCRIPTION')),
     primaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.CHECK_IT_NOW'),
     secondaryButtonText: t('FREE_ACCOUNT.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {

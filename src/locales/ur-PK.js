@@ -1713,7 +1713,8 @@ export const TEXTS = {
       FAILED: 'ناکام',
 
       // ڈائیلاگ تفصیل
-      SUCCESS_DESCRIPTION: 'آپ نے مفت اکاؤنٹ حاصل کر لیا ہے! ابھی چیک کریں!',
+      SUCCESS_DESCRIPTION:
+        'آپ نے مفت اکاؤنٹ حاصل کر لیا ہے! ابھی چیک کریں!\n[[tip]]* 7 دنوں میں اکاؤنٹ کی معلومات چیک کریں، یا تو چیلنج کا زمانہ بھیج گیا ہے۔[[/tip]]',
       ALREADY_EXIST_DESCRIPTION:
         'آپ کے پاس پہلے سے ایک مفت اکاؤنٹ موجود ہے، پہلے اس کو استعمال کریں پھر نیا حاصل کریں',
       SOLD_OUT_DESCRIPTION:
@@ -1767,7 +1768,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] کو [[account-balance]]{balance}[[/account-balance]] فنڈڈ اکاؤنٹ ملا',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: 'آپ کو مفت اکاؤنٹ مل گیا! ابھی چیک کریں!',
+      SUCCESS_DESCRIPTION:
+        'آپ کو مفت اکاؤنٹ مل گیا! ابھی چیک کریں!\n[[tip]]* 7 دنوں میں اکاؤنٹ کی معلومات چیک کریں، یا تو چیلنج کا زمانہ بھیج گیا ہے۔[[/tip]]',
       FAIL_DESCRIPTION: 'اکاؤنٹ کلیم کرنے میں ناکام۔ براہ کرم بعد میں دوبارہ کوشش کریں۔',
       EXISTS_DESCRIPTION:
         'آپ کے پاس پہلے ہی "پہلے چیلنج، بعد میں ادائیگی" پروموشن کے ساتھ [[highlight]]$2,000 چیلنج اکاؤنٹ[[/highlight]] موجود ہے۔ دوسرا کلیم کرنے سے پہلے چیلنج مکمل کریں۔',

@@ -1701,7 +1701,8 @@ export const TEXTS = {
       FAILED: '失败',
 
       // 弹窗描述文本
-      SUCCESS_DESCRIPTION: '您已领取免费账户！立即查看！',
+      SUCCESS_DESCRIPTION:
+        '您已领取免费账户！立即查看！\n[[tip]]* 您必须在 7 天内核对账户信息，否则挑战机会将过期。[[/tip]] ',
       ALREADY_EXIST_DESCRIPTION: '您已有一个免费账户，请先使用该账户，然后再获取新账户',
       SOLD_OUT_DESCRIPTION: '免费账户已售罄。您可以通过好友帮助立即获取账户！',
       FAIL_DESCRIPTION: '领取免费账户失败。请稍后再试。',
@@ -1750,7 +1751,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] 获得了 [[account-balance]]{balance}[[/account-balance]] 的账户',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: '您已领取先挑战后付费账户！立即查看！',
+      SUCCESS_DESCRIPTION:
+        '您已领取先挑战后付费账户！立即查看！\n[[tip]]* 您必须在 7 天内核对账户信息，否则挑战机会将过期。[[/tip]]',
       FAIL_DESCRIPTION: '领取账户失败。请稍后再试。',
       EXISTS_DESCRIPTION:
         '您已经 [[highlight]]拥有一个先挑战后付费账户[[/highlight]]。请在领取另一个账户之前完成挑战。',
@@ -1778,53 +1780,6 @@ export const TEXTS = {
       BUY_NOW: '立即购买'
     }
   }
-  // PAY_LATER: {
-  //   TITLE: '先挑战，后付费',
-  //   ACCOUNT: '账户',
-  //   TWO_STEP: '两步挑战',
-  //   VALID_DAYS: '30天有效期',
-  //   CLAIM_FOR_FREE: '免费领取',
-  //   COMPLETE_STEP: '完成第一阶段，然后付费继续',
-  //   TIMEZONE: '迪拜时间 (GMT+4)',
-  //   CLAIM_TIME: '领取时间',
-  //   CLAIM_NOW: '立即领取',
-  //   REMAINING: '剩余',
-  //   ONGOING: '进行中',
-  //   NOT_STARTED: '未开始',
-  //   CLOSED: '已关闭',
-  //   SOLD_OUT: '已领完',
-  //   COMING: '即将开始',
-  //   RECEIVED: '已领取',
-  //   LIMITED_ACCOUNTS: '账户数量有限，马上领取！',
-  //   HOURS: '时',
-  //   MINUTES: '分',
-  //   SECONDS: '秒',
-  //   DAYS: '天',
-  //   RESULT_DIALOG: {
-  //     SUCCESS_TITLE: '领取成功',
-  //     SUCCESS_MESSAGE: '恭喜！',
-  //     SUCCESS_DESCRIPTION: '你已成功领取$2,000先挑战后付费账户！',
-  //     FAIL_TITLE: '领取失败',
-  //     FAIL_MESSAGE: '抱歉！',
-  //     FAIL_DESCRIPTION: '领取账户失败，请稍后再试。',
-  //     EXISTS_TITLE: '已领取',
-  //     EXISTS_MESSAGE: '抱歉！',
-  //     EXISTS_DESCRIPTION: '你已经领取了先挑战后付费账户。',
-  //     SOLD_OUT_TITLE: '已领完',
-  //     SOLD_OUT_MESSAGE: '抱歉！',
-  //     SOLD_OUT_DESCRIPTION: '所有账户已被领取完毕，请稍后再来。',
-  //     GO_TO_ACCOUNT: '前往账户',
-  //     TRY_AGAIN: '重试',
-  //     CLOSE: '关闭'
-  //   },
-  //   PAY_LATER_CONTINUE_DIALOG: {
-  //     TITLE: '确定要放弃吗？',
-  //     DESCRIPTION:
-  //       '您已经完成了挑战的第一步。购买后，您只需完成一个步骤即可从您的[[highlight]]{amount}[[/highlight]]挑战账户中获得奖励并获得[[highlight]]100%退款[[/highlight]]。',
-  //     CONTINUE: '继续',
-  //     LEAVE: '离开'
-  //   }
-  // }
 }
 
 // 枚举文本映射

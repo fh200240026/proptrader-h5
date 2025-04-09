@@ -1724,7 +1724,8 @@ export const TEXTS = {
       FAILED: 'Thất bại',
 
       // Nội dung mô tả
-      SUCCESS_DESCRIPTION: 'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!',
+      SUCCESS_DESCRIPTION:
+        'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!\n[[tip]]* Bạn phải kiểm tra thông tin tài khoản trong 7 ngày, nếu không, cơ hội thử thách sẽ hết hạn.[[/tip]]',
       ALREADY_EXIST_DESCRIPTION:
         'Bạn đã có một tài khoản miễn phí, vui lòng sử dụng tài khoản đó trước khi nhận tài khoản mới',
       SOLD_OUT_DESCRIPTION:
@@ -1776,7 +1777,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Nhận được [[account-balance]]{balance}[[/account-balance]] Tài khoản được tài trợ',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: 'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!',
+      SUCCESS_DESCRIPTION:
+        'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!\n[[tip]]* Bạn phải kiểm tra thông tin tài khoản trong 7 ngày, nếu không, cơ hội thử thách sẽ hết hạn.[[/tip]]',
       FAIL_DESCRIPTION: 'Không thể nhận tài khoản. Vui lòng thử lại sau.',
       EXISTS_DESCRIPTION:
         'Bạn đã có [[highlight]]tài khoản thử thách $2,000[[/highlight]] với chương trình "thử thách trước, thanh toán sau". Vui lòng hoàn thành thử thách trước khi nhận tài khoản khác.',

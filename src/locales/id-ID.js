@@ -1738,7 +1738,8 @@ export const TEXTS = {
       FAILED: 'Gagal',
 
       // Teks deskripsi dialog
-      SUCCESS_DESCRIPTION: 'Anda telah menerima Akun Gratis! Periksa sekarang!',
+      SUCCESS_DESCRIPTION:
+        'Anda telah menerima Akun Gratis! Periksa sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       ALREADY_EXIST_DESCRIPTION:
         'Anda sudah memiliki satu Akun Gratis, gunakan itu terlebih dahulu kemudian dapatkan yang baru',
       SOLD_OUT_DESCRIPTION:
@@ -1791,7 +1792,8 @@ export const TEXTS = {
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Mendapatkan [[account-balance]]{balance}[[/account-balance]] Akun Bermodal',
     RESULT_DIALOG: {
-      SUCCESS_DESCRIPTION: 'Anda Menerima Akun Gratis! Periksa sekarang!',
+      SUCCESS_DESCRIPTION:
+        'Anda Menerima Akun Gratis! Periksa sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       FAIL_DESCRIPTION: 'Gagal mengklaim akun. Silakan coba lagi nanti.',
       EXISTS_DESCRIPTION:
         'Anda sudah [[highlight]]memiliki akun tantangan $2.000[[/highlight]] dengan promosi "tantang dulu, bayar kemudian". Harap selesaikan tantangan sebelum mengklaim yang lain.',

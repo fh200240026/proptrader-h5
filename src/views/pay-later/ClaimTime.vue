@@ -184,7 +184,13 @@ const getActivityTimeParts = () => {
 
 // 计算属性：显示的日期
 const displayDate = computed(() => {
-  return getActivityTimeParts().date
+  const dateStr = getActivityTimeParts().date
+  // 转换日期格式 YYYY-MM-DD 到 DD/MM/YYYY
+  if (dateStr && dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
+    const [year, month, day] = dateStr.split('-')
+    return `${day}-${month}-${year}`
+  }
+  return dateStr
 })
 
 // 计算属性：显示的时间

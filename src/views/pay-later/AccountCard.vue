@@ -88,7 +88,7 @@ const payLaterStore = usePayLaterStore()
 
 // 格式化账户余额，添加千位分隔符
 const formatAccountBalance = balance => {
-  return balance ? balance.toLocaleString() : '2,000'
+  return balance ? balance.toLocaleString() : ''
 }
 
 // 获取领取记录状态
@@ -100,12 +100,12 @@ let logRotationTimer = null
 const formatGiveLogText = log => {
   // 格式化日期，只显示年月日
   const date = new Date(log.createTime)
-  const formattedDate = `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`
+  const formattedDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`
 
   // 获取翻译文本
   const text = t('PAY_LATER.LOG_TEXT', {
     username: log.vebsonUserName,
-    balance: `$${log.accountBalance}`,
+    balance: `$${formatAccountBalance(log.accountBalance)}`,
     date: formattedDate
   })
 
