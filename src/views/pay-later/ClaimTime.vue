@@ -33,8 +33,9 @@
             <span class="time-value">{{ t('PAY_LATER.COMING_SOON') }}</span>
           </template>
           <template v-else>
-            <span class="time-value date-part">{{ displayDate }}</span>
-            <span class="time-value time-part">{{ displayTime }}</span>
+            <!-- <span class="time-value date-part">{{ displayDate }}</span>
+            <span class="time-value time-part">{{ displayTime }}</span> -->
+            <span class="time-value">{{ claimTimePoint }}</span>
           </template>
         </div>
       </div>
@@ -293,6 +294,12 @@ const formattedEventExistsText = computed(() => {
     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="highlight">$1</span>'
   )
+})
+
+// 在script部分添加计算属性
+// 计算属性：安全获取timePoint
+const claimTimePoint = computed(() => {
+  return payLaterStore?.payLaterData?.claimTimeList?.[0]?.timePoint || ''
 })
 </script>
 
