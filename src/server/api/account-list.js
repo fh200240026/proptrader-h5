@@ -32,13 +32,13 @@ const transformApiData = (data = {}) => {
           expiredDateStr: item.expiredDateStr || '',
           taskState: item.taskState,
           taskStateStr: item.taskStateStr || '',
-          type: item.type || '',
+          type: item.type,
           typeStr: item.typeStr || '',
           showState: item.showState || '',
           shareState: item.shareState || '',
-          step: item.step || 0,
+          step: item.step,
           isNeedPopup: item.isNeedPopup || 0,
-          challengeType: item.challengeType || 0
+          challengeType: item.challengeType
         }
       })
     }

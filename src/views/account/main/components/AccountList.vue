@@ -16,6 +16,7 @@
         :key="account.login"
         class="account-card"
         :class="{
+          normal: account.type === 0 || account.type === 1,
           failed: account.taskState === ACCOUNT_TASK_STATE.FAILED,
           ongoing: account.taskState === ACCOUNT_TASK_STATE.ONGOING,
           free: account.type === 2,
@@ -476,7 +477,7 @@ onMounted(async () => {
     }
 
     .account-card-content {
-      min-height: calc(100% - 50px);
+      min-height: calc(236px - 50px);
     }
 
     &.failed {
@@ -489,7 +490,8 @@ onMounted(async () => {
       // }
     }
 
-    &.ongoing {
+    &.ongoing,
+    &.normal {
       border: none;
 
       .value {
@@ -574,6 +576,11 @@ onMounted(async () => {
       margin-bottom: 8px;
 
       .info-item {
+        &:not(.challenge-stages) {
+          display: flex;
+          align-items: center;
+        }
+
         .label {
           color: #fff;
           font-size: 13px;
@@ -654,7 +661,8 @@ onMounted(async () => {
     }
 
     .payment-method {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 4px 10px;
       background: rgb(0 0 0 / 30%);
       color: #fff;
@@ -692,12 +700,29 @@ onMounted(async () => {
     }
 
     .pay-later-method-container {
+      position: relative;
+      display: flex;
+      align-items: center;
       padding: 0;
       background: rgb(#041d1f, 60%);
       box-sizing: border-box;
       border-radius: 4px;
-      border: 1px solid;
-      border-image: linear-gradient(180deg, #0fefb2 0%, #fdb839 100%) 1;
+      overflow: hidden;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(180deg, #0fefb2 0%, #fdb839 100%);
+        content: '';
+        border-radius: 4px;
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
     }
 
     .pay-later-method {
@@ -780,10 +805,13 @@ onMounted(async () => {
         span {
           color: #fff;
           font-size: 13px;
-          line-height: 18px;
           font-weight: 500;
+
+          // font-weight: bold;
+          line-height: 18px;
           white-space: nowrap;
-          text-shadow: -0.5px 0 0 #fff;
+
+          // text-shadow: -0.5px 0 0 #fff;
 
           &.success {
             color: #56ffbe;
