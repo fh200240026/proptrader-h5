@@ -76,7 +76,22 @@
                     :class="{ active: getStepStatus(account, 1) !== 'not-started' }"
                   >
                     <div class="status-icon" :class="getStepStatus(account, 1)">
-                      <van-icon v-if="getStepStatus(account, 1) === 'success'" name="success" />
+                      <img
+                        v-if="getStepStatus(account, 1) === 'success'"
+                        src="@/assets/images/step-success@2x.png"
+                        alt="success"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 1) === 'fail'"
+                        src="@/assets/images/step-fail@2x.png"
+                        alt="fail"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 1) === 'ongoing'"
+                        src="@/assets/images/step-on-going@2x.png"
+                        alt="ongoing"
+                      />
+                      <img v-else src="@/assets/images/step-not-started@2x.png" alt="not started" />
                     </div>
                     <span :class="getStepStatus(account, 1)"
                       >{{ t('ACCOUNT_LIST.STEPS.STEP_1') }}:
@@ -88,7 +103,22 @@
                     :class="{ active: getStepStatus(account, 2) !== 'not-started' }"
                   >
                     <div class="status-icon" :class="getStepStatus(account, 2)">
-                      <van-icon v-if="getStepStatus(account, 2) === 'success'" name="success" />
+                      <img
+                        v-if="getStepStatus(account, 2) === 'success'"
+                        src="@/assets/images/step-success@2x.png"
+                        alt="success"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 2) === 'fail'"
+                        src="@/assets/images/step-fail@2x.png"
+                        alt="fail"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 2) === 'ongoing'"
+                        src="@/assets/images/step-on-going@2x.png"
+                        alt="ongoing"
+                      />
+                      <img v-else src="@/assets/images/step-not-started@2x.png" alt="not started" />
                     </div>
                     <span :class="getStepStatus(account, 2)"
                       >{{ t('ACCOUNT_LIST.STEPS.STEP_2') }}:
@@ -103,7 +133,22 @@
                     v-if="account.challengeType !== 1"
                   >
                     <div class="status-icon" :class="getStepStatus(account, 3)">
-                      <van-icon v-if="getStepStatus(account, 3) === 'success'" name="success" />
+                      <img
+                        v-if="getStepStatus(account, 3) === 'success'"
+                        src="@/assets/images/step-success@2x.png"
+                        alt="success"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 3) === 'fail'"
+                        src="@/assets/images/step-fail@2x.png"
+                        alt="fail"
+                      />
+                      <img
+                        v-else-if="getStepStatus(account, 3) === 'ongoing'"
+                        src="@/assets/images/step-on-going@2x.png"
+                        alt="ongoing"
+                      />
+                      <img v-else src="@/assets/images/step-not-started@2x.png" alt="not started" />
                     </div>
                     <span :class="getStepStatus(account, 3)"
                       >{{ t('ACCOUNT_LIST.STEPS.STEP_3') }}:
@@ -771,28 +816,32 @@ onMounted(async () => {
           align-items: center;
           width: 18px;
           height: 18px;
-          background: #fff;
           border-radius: 50%;
           margin-right: 8px;
-          border: none;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
 
           &.success {
-            background: #f1253d;
+            background: transparent;
             border: none;
           }
 
           &.fail {
-            background: #fff;
+            background: transparent;
             border: none;
           }
 
           &.ongoing {
-            background: #fff;
+            background: transparent;
             border: none;
           }
 
           &.not-started {
-            background: #fff;
+            background: transparent;
             border: none;
           }
 
