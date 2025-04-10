@@ -14,6 +14,37 @@ export function updateRouteThemeColor(color, force = false) {
   // 如果欢迎页正在显示，且不是强制更新，则只存储颜色不更新
   if (isWelcomePageActive && !force) {
     pendingRouteThemeColor.value = color
+
+    // 监听欢迎页元素是否被移除
+    if (typeof window !== 'undefined') {
+      const checkWelcomePage = () => {
+        const welcomeEl = document.getElementById('welcome')
+        // 如果欢迎页不存在，设置主题色并停止检查
+        if (!welcomeEl) {
+          if (pendingRouteThemeColor.value) {
+            console.log('欢迎页已关闭，设置主题色为:', pendingRouteThemeColor.value)
+            setThemeColor(pendingRouteThemeColor.value)
+            pendingRouteThemeColor.value = null
+          }
+          return true // 检测到欢迎页已关闭
+        }
+        return false // 欢迎页仍在显示
+      }
+
+      // 立即检查一次
+      if (!checkWelcomePage()) {
+        // 如果欢迎页仍在显示，设置一个MutationObserver监听DOM变化
+        const observer = new MutationObserver(() => {
+          if (checkWelcomePage()) {
+            observer.disconnect() // 如果欢迎页关闭，断开观察器
+          }
+        })
+
+        // 开始观察body元素的子节点变化
+        observer.observe(document.body, { childList: true, subtree: true })
+      }
+    }
+
     return
   }
 

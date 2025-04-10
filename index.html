@@ -5,6 +5,9 @@
     <link rel="icon" href="/logo_color.png" sizes="48x48" />
     <link rel="preconnect" href="//fdn.fontcdn.ir" />
     <link rel="preconnect" href="//v1.fontapi.ir" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
@@ -21,19 +24,124 @@
         margin: 0;
         padding: 0;
       }
+
+      #welcome {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        box-sizing: border-box;
+        padding-top: calc(env(safe-area-inset-top));
+        padding-top: calc(constant(safe-area-inset-top));
+        padding-bottom: calc(env(safe-area-inset-bottom));
+        padding-bottom: calc(constant(safe-area-inset-bottom));
+        background-color: #0d103e;
+        overflow: hidden;
+        height: 100%;
+      }
+
+      .welcome-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .welcome-image {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 100%;
+        width: auto;
+        min-width: 100%;
+        /* object-fit: contain; */
+        object-position: center center;
+      }
+
+      .timer {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        z-index: 1;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
+      }
     </style>
-    <!-- 
+
     <script>
+      // 检查是否显示欢迎页
       window.checkIsShowWelcome = () => {
         const language_switching = sessionStorage.getItem('language_switching')
-        if (language_switching === 'true') {
-          return false
-        }
-        return true
+        return language_switching !== 'true'
       }
-    </script> -->
+
+      // 设置主题色
+      function setThemeColor(color) {
+        let meta = document.querySelector('meta[name="theme-color"]')
+        if (!meta) {
+          meta = document.createElement('meta')
+          meta.name = 'theme-color'
+          document.head.appendChild(meta)
+        }
+        meta.setAttribute('content', color)
+      }
+
+      // 在DOM加载完成后初始化欢迎页
+      document.addEventListener('DOMContentLoaded', () => {
+        const welcomeEl = document.getElementById('welcome')
+        const timerEl = document.getElementById('timer')
+        const WELCOME_THEME_COLOR = '#070d34'
+
+        // 立即设置欢迎页主题色
+        // setThemeColor(WELCOME_THEME_COLOR)
+
+        if (!window.checkIsShowWelcome()) {
+          welcomeEl.remove()
+          return
+        }
+
+        let time = 2
+        timerEl.textContent = time + 's'
+        let appReady = false
+
+        const timer = setInterval(() => {
+          // 确保主题色保持一致
+          // setThemeColor(WELCOME_THEME_COLOR)
+
+          // 检查app是否已准备好
+          const appEl = document.getElementById('app')
+          if (appEl && appEl.innerHTML && !appReady) {
+            appReady = true
+          }
+
+          if (time > 0) {
+            time--
+            timerEl.textContent = time + 's'
+          }
+
+          // 只有当倒计时结束时才移除欢迎页
+          if (time <= 0 && appReady) {
+            // 添加淡出动画
+            welcomeEl.style.opacity = '0'
+            welcomeEl.style.transition = 'opacity 0.3s'
+
+            setTimeout(() => {
+              welcomeEl.remove()
+            }, 300)
+
+            clearInterval(timer)
+          }
+        }, 1000)
+      })
+    </script>
   </head>
   <body>
+    <div id="welcome">
+      <div class="welcome-container">
+        <img src="/start/start-page-new.jpg" class="welcome-image" alt="" />
+        <div id="timer" class="timer">2s</div>
+      </div>
+    </div>
     <div id="app"></div>
     <script src="/uni.webview.1.5.1.js"></script>
     <script type="module" src="/src/main.js"></script>

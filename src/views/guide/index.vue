@@ -8,15 +8,15 @@
         :show-indicators="false"
         ref="swipeRef"
       >
-        <van-swipe-item>
+        <!-- <van-swipe-item>
           <Step01 />
-        </van-swipe-item>
+        </van-swipe-item> -->
         <van-swipe-item>
           <Step02 />
         </van-swipe-item>
       </van-swipe>
       <div>
-        <StepIndicator v-model="step" />
+        <!-- <StepIndicator v-model="step" /> -->
         <BtnGroup />
       </div>
     </div>
@@ -92,11 +92,13 @@ onMounted(() => {
       display: none;
     }
   }
+
   .guide-container {
-    height: 100%;
     display: flex;
     flex-direction: column;
+    height: 100%;
   }
+
   &.step-1 {
     .guide-container {
       background: url('@/assets/images/guide/step1.png') no-repeat;
@@ -104,6 +106,7 @@ onMounted(() => {
       background-position: center;
     }
   }
+
   &.step-2 {
     .guide-container {
       background: url('@/assets/images/guide/step2.png') no-repeat;
