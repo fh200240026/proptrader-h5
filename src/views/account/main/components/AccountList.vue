@@ -36,74 +36,79 @@
           </div>
         </div> -->
 
-        <div class="info-row">
-          <div class="info-item">
-            <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
-            <span class="payment-method pay-later-method-container" v-if="account.type === 3">
-              <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
-            </span>
-            <span class="payment-method free-method" v-else-if="account.type === 2">{{
-              t('ACCOUNT_LIST.METHOD_TYPES.FREE')
-            }}</span>
-            <span class="payment-method normal-method" v-else>{{
-              t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
-            }}</span>
+        <div class="account-card-content">
+          <div class="info-row">
+            <div class="info-item">
+              <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
+              <span class="payment-method pay-later-method-container" v-if="account.type === 3">
+                <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
+              </span>
+              <span class="payment-method free-method" v-else-if="account.type === 2">{{
+                t('ACCOUNT_LIST.METHOD_TYPES.FREE')
+              }}</span>
+              <span class="payment-method normal-method" v-else>{{
+                t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
+              }}</span>
+            </div>
           </div>
-        </div>
 
-        <div class="info-row">
-          <div class="info-item">
-            <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
-            <span class="value">${{ account.balance }}</span>
+          <div class="info-row">
+            <div class="info-item">
+              <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
+              <span class="value">${{ account.balance }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
+              <span class="value">{{
+                Number(account.challengeType) === 1 ? 'One-Phase' : 'Two-Phase'
+              }}</span>
+            </div>
           </div>
-          <div class="info-item">
-            <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
-            <span class="value">{{
-              Number(account.challengeType) === 1 ? 'One-Phase' : 'Two-Phase'
-            }}</span>
-          </div>
-        </div>
 
-        <div class="info-row">
-          <div class="info-item challenge-stages">
-            <span class="label">{{ t('ACCOUNT_LIST.LABELS.STAGE') }}</span>
-            <div class="stages-container">
-              <div class="stages-row">
-                <div
-                  class="stage-item"
-                  :class="{ active: getStepStatus(account, 1) !== 'not-started' }"
-                >
-                  <div class="status-icon" :class="getStepStatus(account, 1)">
-                    <van-icon v-if="getStepStatus(account, 1) === 'success'" name="success" />
-                  </div>
-                  <span :class="getStepStatus(account, 1)"
-                    >{{ t('ACCOUNT_LIST.STEPS.STEP_1') }}: {{ getStepStatusText(account, 1) }}</span
+          <div class="info-row">
+            <div class="info-item challenge-stages">
+              <span class="label">{{ t('ACCOUNT_LIST.LABELS.STAGE') }}</span>
+              <div class="stages-container">
+                <div class="stages-row">
+                  <div
+                    class="stage-item"
+                    :class="{ active: getStepStatus(account, 1) !== 'not-started' }"
                   >
+                    <div class="status-icon" :class="getStepStatus(account, 1)">
+                      <van-icon v-if="getStepStatus(account, 1) === 'success'" name="success" />
+                    </div>
+                    <span :class="getStepStatus(account, 1)"
+                      >{{ t('ACCOUNT_LIST.STEPS.STEP_1') }}:
+                      {{ getStepStatusText(account, 1) }}</span
+                    >
+                  </div>
+                  <div
+                    class="stage-item"
+                    :class="{ active: getStepStatus(account, 2) !== 'not-started' }"
+                  >
+                    <div class="status-icon" :class="getStepStatus(account, 2)">
+                      <van-icon v-if="getStepStatus(account, 2) === 'success'" name="success" />
+                    </div>
+                    <span :class="getStepStatus(account, 2)"
+                      >{{ t('ACCOUNT_LIST.STEPS.STEP_2') }}:
+                      {{ getStepStatusText(account, 2) }}</span
+                    >
+                  </div>
                 </div>
-                <div
-                  class="stage-item"
-                  :class="{ active: getStepStatus(account, 2) !== 'not-started' }"
-                >
-                  <div class="status-icon" :class="getStepStatus(account, 2)">
-                    <van-icon v-if="getStepStatus(account, 2) === 'success'" name="success" />
-                  </div>
-                  <span :class="getStepStatus(account, 2)"
-                    >{{ t('ACCOUNT_LIST.STEPS.STEP_2') }}: {{ getStepStatusText(account, 2) }}</span
+                <div class="stages-row">
+                  <div
+                    class="stage-item"
+                    :class="{ active: getStepStatus(account, 3) !== 'not-started' }"
+                    v-if="account.challengeType !== 1"
                   >
-                </div>
-              </div>
-              <div class="stages-row">
-                <div
-                  class="stage-item"
-                  :class="{ active: getStepStatus(account, 3) !== 'not-started' }"
-                  v-if="account.challengeType !== 1"
-                >
-                  <div class="status-icon" :class="getStepStatus(account, 3)">
-                    <van-icon v-if="getStepStatus(account, 3) === 'success'" name="success" />
+                    <div class="status-icon" :class="getStepStatus(account, 3)">
+                      <van-icon v-if="getStepStatus(account, 3) === 'success'" name="success" />
+                    </div>
+                    <span :class="getStepStatus(account, 3)"
+                      >{{ t('ACCOUNT_LIST.STEPS.STEP_3') }}:
+                      {{ getStepStatusText(account, 3) }}</span
+                    >
                   </div>
-                  <span :class="getStepStatus(account, 3)"
-                    >{{ t('ACCOUNT_LIST.STEPS.STEP_3') }}: {{ getStepStatusText(account, 3) }}</span
-                  >
                 </div>
               </div>
             </div>
@@ -470,6 +475,10 @@ onMounted(async () => {
       border-radius: 16px;
     }
 
+    .account-card-content {
+      min-height: calc(100% - 50px);
+    }
+
     &.failed {
       // &::before {
       //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
@@ -587,7 +596,9 @@ onMounted(async () => {
           margin-left: 8px;
           color: #fff;
           font-size: 13px;
-          font-weight: normal;
+
+          // font-weight: normal;
+          font-weight: bold;
           line-height: normal;
 
           &.failed {
