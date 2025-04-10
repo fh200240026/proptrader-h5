@@ -1,25 +1,23 @@
 import { nestedRoutes } from '../index'
+import { useThemeColor } from '@/composables/useThemeColor'
 
 // 默认主题色
 const DEFAULT_THEME_COLOR = '#transparent'
+const { setThemeColor, isWelcomePageActive, pendingRouteThemeColor } = useThemeColor()
 
 /**
  * 更新页面的theme-color
  * @param {string} color - 要设置的颜色值
+ * @param {boolean} force - 是否强制更新，忽略欢迎页状态
  */
-export function updateThemeColor(color) {
-  // 获取已有的meta标签
-  let meta = document.querySelector('meta[name="theme-color"]')
-
-  // 如果没有找到meta标签，就创建一个
-  if (!meta) {
-    meta = document.createElement('meta')
-    meta.name = 'theme-color'
-    document.head.appendChild(meta)
+export function updateRouteThemeColor(color, force = false) {
+  // 如果欢迎页正在显示，且不是强制更新，则只存储颜色不更新
+  if (isWelcomePageActive && !force) {
+    pendingRouteThemeColor.value = color
+    return
   }
 
-  // 更新颜色值
-  meta.setAttribute('content', color)
+  setThemeColor(color)
 }
 
 /**
@@ -91,13 +89,14 @@ export function setupThemeColorGuard(router) {
   // 路由进入前
   router.beforeEach((to, from, next) => {
     const newThemeColor = getThemeColor(to)
-    updateThemeColor(newThemeColor) // 始终更新，因为现在总是有颜色值
+    console.log('newThemeColor: ', newThemeColor)
+    updateRouteThemeColor(newThemeColor) // 会根据欢迎页状态决定是否立即更新
     next()
   })
 
   // 路由解析完成后
   router.afterEach(to => {
     const finalThemeColor = getThemeColor(to)
-    updateThemeColor(finalThemeColor) // 始终更新，因为现在总是有颜色值
+    updateRouteThemeColor(finalThemeColor) // 会根据欢迎页状态决定是否立即更新
   })
 }

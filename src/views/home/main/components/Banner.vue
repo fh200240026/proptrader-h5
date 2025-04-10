@@ -206,7 +206,7 @@ const handleBannerClick = banner => {
 
 // 在组件挂载时初始化第一张轮播图的主题色
 onMounted(() => {
-  updateBannerThemeColor('default')
+  // updateBannerThemeColor('default')
 })
 </script>
 

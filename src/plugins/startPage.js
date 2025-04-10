@@ -1,25 +1,4 @@
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
-import { getDeviceId } from '@/utils/device'
+// 注释：这个文件的埋点逻辑已移动到WelcomePage.vue组件中
+// 此文件保留以维持导入的兼容性，但内部逻辑已被移除
 
-async function init() {
-  // 添加通用参数
-  const commonParams = {
-    deviceId: await getDeviceId(),
-    proChannelCode: localStorage.getItem('uni-pro-channel-code') || 'prop',
-    deviceType: localStorage.getItem('is-uni') === 'true' ? 1 : 0, // 根据 isApp 判断设备类型: 1-安卓 0-h5
-    pointType: BURIAL_POINT_TYPE.PV_START_PAGE,
-    type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_START_PAGE]
-  }
-  fetch((import.meta.env.VITE_API_BASE_URL || '/api') + 'pro/saveProBurialPointLog', {
-    method: 'POST',
-    body: JSON.stringify(commonParams),
-    headers: {
-      'content-type': 'application/json'
-    }
-  })
-}
-
-// 如果需要显示启动页，则进行埋点
-if (window.checkIsShowWelcome?.()) {
-  init()
-}
+// window.checkIsShowWelcome 函数现在定义在index.html中

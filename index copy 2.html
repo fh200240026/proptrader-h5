@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/logo_color.png" sizes="48x48" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <meta name="theme-color" content="#183381" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Prop Trader</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+
+    <script>
+      const welDom = document.getElementById('welcome')
+      const language_switching = sessionStorage.getItem('language_switching')
+      window.checkIsShowWelcome = () => {
+        if (language_switching === 'true' && welDom) {
+          return false
+        }
+
+        return true
+      }
+    </script>
+  </head>
+  <body onload="initDom()">
+    <div id="app"></div>
+    <div
+      id="welcome"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        inset: 0;
+        z-index: 99999;
+        box-sizing: border-box;
+        padding-top: calc(env(safe-area-inset-top));
+        padding-top: calc(constant(safe-area-inset-top));
+        padding-bottom: calc(env(safe-area-inset-bottom));
+        padding-bottom: calc(constant(safe-area-inset-bottom));
+        background-color: #214090;
+      "
+    >
+      <div
+        style="
+          height: 100%;
+          /* background-image: url('/start/start-page.png'); */
+          background-image: url('/start/start-page_low.jpg');
+          background-size: cover;
+          background-position: center;
+        "
+      >
+        <div
+          id="timer"
+          style="
+            font-size: 20px;
+            line-height: 1;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            color: #fff;
+          "
+        >
+          2s
+        </div>
+        <div
+          style="
+            width: 70%;
+            font-size: 32px;
+            line-height: 1.25;
+            font-weight: bold;
+            color: #fff;
+            position: absolute;
+            left: 6.4vw;
+            top: 12vw;
+          "
+        >
+          I’m Hurrair,
+          <div>I am with Vebson Prop Trader</div>
+          <div style="padding-top: 10px">
+            <img style="height: 10.7vw" src="/start/start-page-tui.png" alt="" />
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            padding: 0 6.4vw;
+            position: absolute;
+            bottom: 5.23vh;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+          "
+        >
+          <div>
+            <img
+              style="width: 16px; height: 16px; object-fit: contain; margin-bottom: 5px"
+              src="/start/start-icon1.png"
+              alt=""
+            />
+            <div style="color: #15feff; font-weight: 600; font-size: 15px; line-height: 20px">
+              $4,105,712
+            </div>
+            <div style="font-size: 12px; color: #ffffff; opacity: 0.7">Cumulative Revenue</div>
+          </div>
+          <div>
+            <img
+              style="width: 16px; height: 16px; object-fit: contain; margin-bottom: 5px"
+              src="/start/start-icon2.png"
+              alt=""
+            />
+            <div style="color: #15feff; font-weight: 600; font-size: 15px; line-height: 20px">
+              $38,426
+            </div>
+            <div style="font-size: 12px; color: #ffffff; opacity: 0.7">Top-Earning Trader</div>
+          </div>
+          <div>
+            <img
+              style="width: 16px; height: 16px; object-fit: contain; margin-bottom: 5px"
+              src="/start/start-icon3.png"
+              alt=""
+            />
+            <div style="color: #15feff; font-weight: 600; font-size: 15px; line-height: 20px">
+              100,000+
+            </div>
+            <div style="font-size: 12px; color: #ffffff; opacity: 0.7">Vebson Users</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function initDom() {
+        const welDom = document.getElementById('welcome')
+        // if (!window.checkIsShowWelcome()) {
+        //   welDom.remove()
+        //   return
+        // }
+        // welDom.style.display = 'block'
+        var time = 2
+        var t = setInterval(function () {
+          var timeDom = document.getElementById('timer')
+          if (timeDom && time) {
+            time -= 1
+            timeDom.innerText = time + 's'
+          }
+          var dom = document.getElementById('app')
+          if (dom?.innerHTML && time <= 0) {
+            welDom.remove()
+            clearInterval(t)
+          }
+        }, 1000)
+      }
+    </script>
+    <script src="/uni.webview.1.5.1.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
