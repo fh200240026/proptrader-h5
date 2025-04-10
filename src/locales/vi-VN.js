@@ -317,7 +317,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'Đăng nhập:',
       BALANCE: 'Số dư:',
-      RESULT: 'Kết quả:'
+      RESULT: 'Kết quả:',
+      METHOD: 'Phương thức:',
+      CHALLENGE_TYPE: 'Loại thử thách:',
+      STAGE: 'Giai đoạn:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: 'Thành công',
+      FAIL: 'Thất bại',
+      ONGOING: 'Đang diễn ra',
+      NOT_STARTED: 'Chưa thử thách'
+    },
+    STEPS: {
+      STEP_1: 'Bước 1',
+      STEP_2: 'Bước 2',
+      STEP_3: 'Bước 3'
     },
     BUTTONS: {
       CREDENTIALS: 'Thông tin đăng nhập',

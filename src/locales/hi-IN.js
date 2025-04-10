@@ -330,7 +330,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'लॉगिन:',
       BALANCE: 'बैलेंस:',
-      RESULT: 'परिणाम:'
+      RESULT: 'परिणाम:',
+      METHOD: 'विधि:',
+      CHALLENGE_TYPE: 'चैलेंज प्रकार:',
+      STAGE: 'चरण:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: 'सफल',
+      FAIL: 'असफल',
+      ONGOING: 'जारी',
+      NOT_STARTED: 'अचैलेंज्ड'
+    },
+    STEPS: {
+      STEP_1: 'चरण 1',
+      STEP_2: 'चरण 2',
+      STEP_3: 'चरण 3'
     },
     BUTTONS: {
       CREDENTIALS: 'क्रेडेंशियल्स',

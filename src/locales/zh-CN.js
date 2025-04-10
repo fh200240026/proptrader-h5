@@ -316,7 +316,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: '登录:',
       BALANCE: '余额:',
-      RESULT: '结果:'
+      RESULT: '结果:',
+      METHOD: '方法:',
+      CHALLENGE_TYPE: '挑战类型:',
+      STAGE: '阶段:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: '成功',
+      FAIL: '失败',
+      ONGOING: '进行中',
+      NOT_STARTED: '未开始'
+    },
+    STEPS: {
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      STEP_3: '步骤 3'
     },
     BUTTONS: {
       CREDENTIALS: '凭证',

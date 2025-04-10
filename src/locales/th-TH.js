@@ -328,7 +328,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'เข้าสู่ระบบ:',
       BALANCE: 'ยอดเงิน:',
-      RESULT: 'ผลลัพธ์:'
+      RESULT: 'ผลลัพธ์:',
+      METHOD: 'วิธีการ:',
+      CHALLENGE_TYPE: 'ประเภทความท้าทาย:',
+      STAGE: 'ขั้นตอน:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: 'สำเร็จ',
+      FAIL: 'ล้มเหลว',
+      ONGOING: 'กำลังดำเนินการ',
+      NOT_STARTED: 'ยังไม่ได้ท้าทาย'
+    },
+    STEPS: {
+      STEP_1: 'ขั้นตอน 1',
+      STEP_2: 'ขั้นตอน 2',
+      STEP_3: 'ขั้นตอน 3'
     },
     BUTTONS: {
       CREDENTIALS: 'ข้อมูลประจำตัว',

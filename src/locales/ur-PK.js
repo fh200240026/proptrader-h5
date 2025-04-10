@@ -310,7 +310,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'لاگ ان:',
       BALANCE: 'بیلنس:',
-      RESULT: 'نتیجہ:'
+      RESULT: 'نتیجہ:',
+      METHOD: 'طریقہ:',
+      CHALLENGE_TYPE: 'چیلنج قسم:',
+      STAGE: 'مرحلہ:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: 'موفق',
+      FAIL: 'ناکام',
+      ONGOING: 'جاری',
+      NOT_STARTED: 'غیر چیلنجڈ'
+    },
+    STEPS: {
+      STEP_1: 'مرحلہ 1',
+      STEP_2: 'مرحلہ 2',
+      STEP_3: 'مرحلہ 3'
     },
     BUTTONS: {
       CREDENTIALS: 'تفصیلات',

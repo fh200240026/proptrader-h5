@@ -330,7 +330,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'Log Masuk:',
       BALANCE: 'Baki:',
-      RESULT: 'Hasil:'
+      RESULT: 'Hasil:',
+      METHOD: 'Metode:',
+      CHALLENGE_TYPE: 'Jenis Cabaran:',
+      STAGE: 'Fasa:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STATUS: {
+      SUCCESS: 'Berjaya',
+      FAIL: 'Gagal',
+      ONGOING: 'Berjalan',
+      NOT_STARTED: 'Belum Dilantik'
+    },
+    STEPS: {
+      STEP_1: 'Langkah 1',
+      STEP_2: 'Langkah 2',
+      STEP_3: 'Langkah 3'
     },
     BUTTONS: {
       CREDENTIALS: 'Kredensial',

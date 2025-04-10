@@ -339,7 +339,26 @@ export const TEXTS = {
     LABELS: {
       LOGIN: 'Login:',
       BALANCE: 'Balance:',
-      RESULT: 'Result:'
+      RESULT: 'Result:',
+      METHOD: 'Method:',
+      CHALLENGE_TYPE: 'Challenge Type:',
+      STAGE: 'Stage:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Normal',
+      FREE: 'Free',
+      PAY_LATER: 'Challenge first, Pay later'
+    },
+    STEPS: {
+      STEP_1: 'Step 1',
+      STEP_2: 'Step 2',
+      STEP_3: 'Step 3'
+    },
+    STATUS: {
+      SUCCESS: 'Success',
+      FAIL: 'Fail',
+      ONGOING: 'On Going',
+      NOT_STARTED: 'Not Started'
     },
     BUTTONS: {
       CREDENTIALS: 'Credentials',

@@ -37,7 +37,8 @@ const transformApiData = (data = {}) => {
           showState: item.showState || '',
           shareState: item.shareState || '',
           step: item.step || 0,
-          isNeedPopup: item.isNeedPopup || 0
+          isNeedPopup: item.isNeedPopup || 0,
+          challengeType: item.challengeType || 0
         }
       })
     }

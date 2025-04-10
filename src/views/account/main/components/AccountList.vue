@@ -18,11 +18,12 @@
         :class="{
           failed: account.taskState === ACCOUNT_TASK_STATE.FAILED,
           ongoing: account.taskState === ACCOUNT_TASK_STATE.ONGOING,
-          free: account.type === 2
+          free: account.type === 2,
+          payLater: account.type === 3
         }"
       >
         <!-- 账户信息 -->
-        <div class="info-row">
+        <!-- <div class="info-row">
           <div class="info-item">
             <span class="label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
             <span class="value">{{ account.login }}</span>
@@ -33,6 +34,21 @@
               account.typeStr || (account.type === 'trial' ? 'Free Trial' : '')
             }}</span>
           </div>
+        </div> -->
+
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
+            <span class="payment-method pay-later-method-container" v-if="account.type === 3">
+              <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
+            </span>
+            <span class="payment-method free-method" v-else-if="account.type === 2">{{
+              t('ACCOUNT_LIST.METHOD_TYPES.FREE')
+            }}</span>
+            <span class="payment-method normal-method" v-else>{{
+              t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
+            }}</span>
+          </div>
         </div>
 
         <div class="info-row">
@@ -41,10 +57,56 @@
             <span class="value">${{ account.balance }}</span>
           </div>
           <div class="info-item">
-            <span class="label">{{ t('ACCOUNT_LIST.LABELS.RESULT') }}</span>
-            <span class="value result" :class="account.taskStateStr.toLowerCase()">
-              {{ account.taskStateStr }}
-            </span>
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
+            <span class="value">{{
+              Number(account.challengeType) === 1 ? 'One-Phase' : 'Two-Phase'
+            }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-item challenge-stages">
+            <span class="label">{{ t('ACCOUNT_LIST.LABELS.STAGE') }}</span>
+            <div class="stages-container">
+              <div class="stages-row">
+                <div
+                  class="stage-item"
+                  :class="{ active: getStepStatus(account, 1) !== 'not-started' }"
+                >
+                  <div class="status-icon" :class="getStepStatus(account, 1)">
+                    <van-icon v-if="getStepStatus(account, 1) === 'success'" name="success" />
+                  </div>
+                  <span :class="getStepStatus(account, 1)"
+                    >{{ t('ACCOUNT_LIST.STEPS.STEP_1') }}: {{ getStepStatusText(account, 1) }}</span
+                  >
+                </div>
+                <div
+                  class="stage-item"
+                  :class="{ active: getStepStatus(account, 2) !== 'not-started' }"
+                >
+                  <div class="status-icon" :class="getStepStatus(account, 2)">
+                    <van-icon v-if="getStepStatus(account, 2) === 'success'" name="success" />
+                  </div>
+                  <span :class="getStepStatus(account, 2)"
+                    >{{ t('ACCOUNT_LIST.STEPS.STEP_2') }}: {{ getStepStatusText(account, 2) }}</span
+                  >
+                </div>
+              </div>
+              <div class="stages-row">
+                <div
+                  class="stage-item"
+                  :class="{ active: getStepStatus(account, 3) !== 'not-started' }"
+                  v-if="account.challengeType !== 1"
+                >
+                  <div class="status-icon" :class="getStepStatus(account, 3)">
+                    <van-icon v-if="getStepStatus(account, 3) === 'success'" name="success" />
+                  </div>
+                  <span :class="getStepStatus(account, 3)"
+                    >{{ t('ACCOUNT_LIST.STEPS.STEP_3') }}: {{ getStepStatusText(account, 3) }}</span
+                  >
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -210,6 +272,98 @@ const noAccountListData = computed(() => {
   )
 })
 
+// 获取步骤状态
+const getStepStatus = (account, stepNumber) => {
+  const { taskState, step, challengeType } = account
+  const isOnePhaseChallenge = Number(challengeType) === 1
+
+  // taskState=3 未开始状态，所有步骤都显示为未开始
+  if (Number(taskState) === ACCOUNT_TASK_STATE.UNCHALLENGED) {
+    return 'not-started'
+  }
+
+  // taskState=0或2 失败状态
+  if (
+    Number(taskState) === ACCOUNT_TASK_STATE.FAILED ||
+    Number(taskState) === ACCOUNT_TASK_STATE.CANCELED
+  ) {
+    // 一步挑战 challengeType=1
+    if (isOnePhaseChallenge) {
+      // step=1: 步骤1显示为Fail，步骤2为Not Started
+      if (Number(step) === 1) {
+        return stepNumber === 1 ? 'fail' : 'not-started'
+      }
+      // step=2: 步骤1显示为Success，步骤2为Fail
+      else if (Number(step) === 2) {
+        return stepNumber === 1 ? 'success' : 'fail'
+      }
+    }
+    // 两步/三步挑战 challengeType=0
+    else {
+      // step=1: 步骤1显示为Fail，步骤2和步骤3为Not Started
+      if (Number(step) === 1) {
+        return stepNumber === 1 ? 'fail' : 'not-started'
+      }
+      // step=2: 步骤1显示为Success，步骤2为Fail，步骤3为Not Started
+      else if (Number(step) === 2) {
+        return stepNumber === 1 ? 'success' : stepNumber === 2 ? 'fail' : 'not-started'
+      }
+      // step=3: 步骤1和步骤2显示为Success，步骤3为Fail
+      else if (Number(step) === 3) {
+        return stepNumber < 3 ? 'success' : 'fail'
+      }
+    }
+  }
+
+  // taskState=1 进行中状态
+  if (Number(taskState) === ACCOUNT_TASK_STATE.ONGOING) {
+    // 一步挑战 challengeType=1
+    if (isOnePhaseChallenge) {
+      // step=1: 步骤1显示为On Going，步骤2为Not Started
+      if (Number(step) === 1) {
+        return stepNumber === 1 ? 'ongoing' : 'not-started'
+      }
+      // step=2: 步骤1显示为Success，步骤2为On Going
+      else if (Number(step) === 2) {
+        return stepNumber === 1 ? 'success' : 'ongoing'
+      }
+    }
+    // 两步/三步挑战 challengeType=0
+    else {
+      // step=1: 步骤1显示为On Going，步骤2和步骤3为Not Started
+      if (Number(step) === 1) {
+        return stepNumber === 1 ? 'ongoing' : 'not-started'
+      }
+      // step=2: 步骤1显示为Success，步骤2为On Going，步骤3为Not Started
+      else if (Number(step) === 2) {
+        return stepNumber === 1 ? 'success' : stepNumber === 2 ? 'ongoing' : 'not-started'
+      }
+      // step=3: 步骤1和步骤2显示为Success，步骤3为On Going
+      else if (Number(step) === 3) {
+        return stepNumber < 3 ? 'success' : 'ongoing'
+      }
+    }
+  }
+
+  return 'not-started'
+}
+
+// 获取步骤状态文本
+const getStepStatusText = (account, stepNumber) => {
+  const status = getStepStatus(account, stepNumber)
+  switch (status) {
+    case 'success':
+      return t('ACCOUNT_LIST.STATUS.SUCCESS')
+    case 'fail':
+      return t('ACCOUNT_LIST.STATUS.FAIL')
+    case 'ongoing':
+      return t('ACCOUNT_LIST.STATUS.ONGOING')
+    case 'not-started':
+    default:
+      return t('ACCOUNT_LIST.STATUS.NOT_STARTED')
+  }
+}
+
 // 获取账户列表
 onMounted(async () => {
   try {
@@ -298,7 +452,9 @@ onMounted(async () => {
 
     // width: 335px;
     width: 100%;
-    height: 143px;
+
+    // height: 143px;
+    min-height: 236px;
     margin: 0 auto;
     padding: 15px 20px;
     background: rgb(255 252 252 / 8%);
@@ -380,12 +536,33 @@ onMounted(async () => {
       }
     }
 
+    &.pay-later {
+      border: none;
+
+      .value {
+        font-weight: bold !important;
+      }
+
+      &::before {
+        background: linear-gradient(122deg, #36d1dc 6%, #5b86e5 81%);
+      }
+
+      .account-type {
+        background: rgb(#1a4b8b, 60%) !important;
+      }
+
+      .action-btn {
+        background: $bg-white-0;
+      }
+    }
+
     .info-row {
       position: relative;
       z-index: 1;
       display: flex;
       justify-content: space-between;
-      margin-bottom: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
 
       .info-item {
         .label {
@@ -443,9 +620,13 @@ onMounted(async () => {
     }
 
     .button-group {
-      position: relative;
+      position: absolute;
+      bottom: 15px;
+      left: 0;
       z-index: 1;
       display: flex;
+      width: 100%;
+      padding: 0 20px;
       gap: 11px;
 
       .action-btn {
@@ -458,6 +639,163 @@ onMounted(async () => {
         border: none;
         border-radius: 18px;
         line-height: normal;
+      }
+    }
+
+    .payment-method {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgb(0 0 0 / 30%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 4px;
+      margin-left: 8px;
+      border: 0.5px solid rgb(255 255 255 / 30%);
+    }
+
+    .normal-method {
+      background: linear-gradient(90deg, #fff 0%, #56f9ff 100%);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      line-height: normal;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      font-variation-settings: 'opsz' auto;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .free-method {
+      background: linear-gradient(90deg, #fff 0%, #fffc2a 100%);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      line-height: normal;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      font-variation-settings: 'opsz' auto;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pay-later-method-container {
+      padding: 0;
+      background: rgb(#041d1f, 60%);
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid;
+      border-image: linear-gradient(180deg, #0fefb2 0%, #fdb839 100%) 1;
+    }
+
+    .pay-later-method {
+      display: inline-block;
+      padding: 4px 10px;
+      background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: 0;
+      font-variation-settings: 'opsz' auto;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .challenge-stages {
+      width: 100%;
+
+      .stages-container {
+        padding: 8px 0;
+
+        // background: rgb(0 0 0 / 20%);
+        // margin-top: 8px;
+        border-radius: 8px;
+      }
+
+      .stages-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 4px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      .stage-item {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        padding: 4px 0;
+
+        .status-icon {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 18px;
+          height: 18px;
+          background: #fff;
+          border-radius: 50%;
+          margin-right: 8px;
+          border: none;
+
+          &.success {
+            background: #f1253d;
+            border: none;
+          }
+
+          &.fail {
+            background: #fff;
+            border: none;
+          }
+
+          &.ongoing {
+            background: #fff;
+            border: none;
+          }
+
+          &.not-started {
+            background: #fff;
+            border: none;
+          }
+
+          .van-icon {
+            color: #fff;
+            font-size: 12px;
+          }
+        }
+
+        span {
+          color: #fff;
+          font-size: 13px;
+          line-height: 18px;
+          font-weight: 500;
+          white-space: nowrap;
+          text-shadow: -0.5px 0 0 #fff;
+
+          &.success {
+            color: #56ffbe;
+          }
+
+          &.fail {
+            color: #f1253d;
+          }
+
+          &.not-started {
+            color: #56f9ff;
+          }
+
+          &.ongoing {
+            color: #fffd56;
+          }
+        }
+
+        &.active {
+          span {
+            font-weight: 500;
+          }
+        }
       }
     }
   }
