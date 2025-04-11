@@ -61,7 +61,9 @@
             <div class="info-item">
               <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
               <span class="value">{{
-                Number(account.challengeType) === 1 ? 'One-Phase' : 'Two-Phase'
+                Number(account.challengeType) === 1
+                  ? t('HOME.ACCOUNTSIZE.ONE_PHASE')
+                  : t('HOME.ACCOUNTSIZE.TWO_PHASE')
               }}</span>
             </div>
           </div>
