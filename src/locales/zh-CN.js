@@ -1354,6 +1354,7 @@ export const TEXTS = {
       START: '开始',
       CHALLENGE_NOW: '立即挑战',
       STEP: '步骤',
+      FINAL: '最终阶段',
       TRADING_CONDITION: '交易条件',
       CHALLENGE: '挑战',
       TOAST: '功能仍在改进中',

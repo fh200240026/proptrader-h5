@@ -1387,6 +1387,7 @@ export const TEXTS = {
       START: 'Mulakan',
       CHALLENGE_NOW: 'Cabar Sekarang',
       STEP: 'Langkah',
+      FINAL: 'Langkah Akhir',
       TRADING_CONDITION: 'Syarat Perdagangan',
       CHALLENGE: 'Cabaran',
       TOAST: 'Fungsi masih dalam proses peningkatan',

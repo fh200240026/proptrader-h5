@@ -1364,6 +1364,7 @@ export const TEXTS = {
       START: 'شروع کریں',
       CHALLENGE_NOW: 'ابھی چیلنج کریں',
       STEP: 'مرحلہ',
+      FINAL: 'آخری مرحلہ',
       TRADING_CONDITION: 'ٹریڈنگ شرائط',
       CHALLENGE: 'چیلنج',
       TOAST: 'فنکشنلٹی ابھی بہتر کی جا رہی ہے',

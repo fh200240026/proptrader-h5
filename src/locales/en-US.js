@@ -1398,6 +1398,7 @@ export const TEXTS = {
       START: 'Start',
       CHALLENGE_NOW: 'Challenge Now',
       STEP: 'Step',
+      FINAL: 'Final',
       TRADING_CONDITION: 'Trading conditions',
       CHALLENGE: 'Challenge',
       TOAST: 'The functionality is still being improved',

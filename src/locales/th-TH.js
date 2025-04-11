@@ -1378,6 +1378,7 @@ export const TEXTS = {
       START: 'เริ่มต้น',
       CHALLENGE_NOW: 'ความท้าทายเลย',
       STEP: 'ขั้นตอน',
+      FINAL: 'ขั้นตอนสุดท้าย',
       TRADING_CONDITION: 'เงื่อนไขการเทรด',
       CHALLENGE: 'ความท้าทาย',
       TOAST: 'ฟังก์ชันนี้กำลังได้รับการปรับปรุง',

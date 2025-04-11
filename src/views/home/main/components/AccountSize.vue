@@ -104,7 +104,7 @@
               <div class="step-header step2">
                 <div class="title-container">
                   <div class="step-icon"></div>
-                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.FINAL') }}</div>
                 </div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</div>
                 <div class="arrow"></div>
@@ -195,7 +195,7 @@
               <div class="step-header step3">
                 <div class="title-container">
                   <div class="step-icon"></div>
-                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.STEP') }} 3</div>
+                  <div class="step-title">{{ t('HOME.ACCOUNTSIZE.FINAL') }}</div>
                 </div>
                 <div class="step-subtitle">{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</div>
               </div>

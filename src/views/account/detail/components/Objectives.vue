@@ -19,7 +19,11 @@
       <div class="table-content">
         <div v-if="props.step !== 3" class="table-row">
           <div class="col trading">
-            {{ formattedLabels.tradingDays }}
+            {{
+              t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL', {
+                days: props.objectives?.tradeDays || 0
+              })
+            }}
           </div>
           <div class="col results">{{ objectives?.tradeDaysResult || 0 }}</div>
           <div class="col summary">
@@ -34,7 +38,11 @@
 
         <div class="table-row">
           <div class="col trading">
-            {{ formattedLabels.maxDailyLoss }}
+            {{
+              t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.LABEL', {
+                amount: props.objectives?.maxDailyLossAmount || 0
+              })
+            }}
           </div>
           <div class="col results">${{ objectives?.maxDailyLossAmountResult || 0 }}</div>
           <div class="col summary">
@@ -52,7 +60,11 @@
 
         <div class="table-row">
           <div class="col trading">
-            {{ formattedLabels.maxLoss }}
+            {{
+              t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.LABEL', {
+                amount: props.objectives?.maxLossAmount || 0
+              })
+            }}
           </div>
           <div class="col results">${{ objectives?.maxLossAmountResult || 0 }}</div>
           <div class="col summary">
@@ -70,7 +82,11 @@
 
         <div v-if="props.step !== 3" class="table-row">
           <div class="col trading">
-            {{ formattedLabels.profitTarget }}
+            {{
+              t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.LABEL', {
+                amount: props.objectives?.profitTarget || 0
+              })
+            }}
           </div>
           <div class="col results">${{ objectives?.profitTargetResult || 0 }}</div>
           <div class="col summary">
@@ -181,22 +197,6 @@ const handleInfoClick = () => {
 // onMounted(async () => {
 //   showPayLaterBuyNowDialog.value = true
 // })
-
-// 格式化标签文本
-const formattedLabels = computed(() => ({
-  tradingDays: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.LABEL'), {
-    days: props.objectives?.tradeDays || 0
-  }),
-  maxDailyLoss: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_DAILY_LOSS.LABEL'), {
-    amount: props.objectives?.maxDailyLossAmount || 0
-  }),
-  maxLoss: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.MAX_LOSS.LABEL'), {
-    amount: props.objectives?.maxLossAmount || 0
-  }),
-  profitTarget: _formatText(t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.PROFIT_TARGET.LABEL'), {
-    amount: props.objectives?.profitTarget || 0
-  })
-}))
 
 // 是否显示进入下一阶段按钮
 const showNextLevelButton = computed(() => {

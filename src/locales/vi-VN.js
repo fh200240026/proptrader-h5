@@ -1375,6 +1375,7 @@ export const TEXTS = {
       START: 'Bắt đầu',
       CHALLENGE_NOW: 'Thử thách ngay',
       STEP: 'Bước',
+      FINAL: 'Giai đoạn cuối',
       TRADING_CONDITION: 'Điều kiện giao dịch',
       CHALLENGE: 'Thử thách',
       TOAST: 'Chức năng vẫn đang được cải thiện',
