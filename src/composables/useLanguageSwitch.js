@@ -26,8 +26,12 @@ export function useLanguageSwitch() {
   // 检查并移除遮罩层
   const checkAndRemoveLanguageMask = () => {
     if (sessionStorage.getItem('language_switching') === 'true') {
-      // 清除标记
-      sessionStorage.removeItem('language_switching')
+      // 不立即清除标记，而是延迟清除，确保欢迎页有机会检查标记
+      setTimeout(() => {
+        // 清除标记
+        sessionStorage.removeItem('language_switching')
+      }, 1000)
+
       // 显示语言切换成功的提示
       showToast(t('MESSAGES.SUCCESS.LANGUAGE_CHANGED'))
     }

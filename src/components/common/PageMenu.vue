@@ -236,6 +236,8 @@ const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
 
 // 切换语言
 const changeLanguage = code => {
+  // 直接设置语言切换标记，确保在调用handleLanguageSelect前就设置
+  sessionStorage.setItem('language_switching', 'true')
   handleLanguageSelect(code)
   showLanguageMenu.value = false
 }

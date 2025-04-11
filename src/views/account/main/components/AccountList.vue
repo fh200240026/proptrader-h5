@@ -505,7 +505,7 @@ onMounted(async () => {
     width: 100%;
 
     // height: 143px;
-    min-height: 236px;
+    // min-height: 236px;
     margin: 0 auto;
     padding: 15px 20px;
     background: rgb(255 252 252 / 8%);
@@ -522,7 +522,6 @@ onMounted(async () => {
     }
 
     .account-card-content {
-      min-height: calc(236px - 50px);
     }
 
     &.failed {
@@ -683,13 +682,10 @@ onMounted(async () => {
     }
 
     .button-group {
-      position: absolute;
-      bottom: 15px;
-      left: 0;
+      position: relative;
       z-index: 1;
       display: flex;
       width: 100%;
-      padding: 0 20px;
       gap: 11px;
 
       .action-btn {
@@ -796,6 +792,8 @@ onMounted(async () => {
 
       .stages-row {
         display: flex;
+        justify-content: space-between;
+        align-items: center;
         gap: 8px;
         margin-bottom: 4px;
 
@@ -807,7 +805,6 @@ onMounted(async () => {
       .stage-item {
         display: flex;
         align-items: center;
-        flex: 1;
         padding: 4px 0;
 
         .status-icon {

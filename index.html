@@ -69,12 +69,6 @@
     </style>
 
     <script>
-      // 检查是否显示欢迎页
-      window.checkIsShowWelcome = () => {
-        const language_switching = sessionStorage.getItem('language_switching')
-        return language_switching !== 'true'
-      }
-
       // 设置主题色
       function setThemeColor(color) {
         let meta = document.querySelector('meta[name="theme-color"]')
@@ -94,11 +88,6 @@
 
         // 立即设置欢迎页主题色
         // setThemeColor(WELCOME_THEME_COLOR)
-
-        if (!window.checkIsShowWelcome()) {
-          welcomeEl.remove()
-          return
-        }
 
         let time = 2
         timerEl.textContent = time + 's'
@@ -136,12 +125,28 @@
     </script>
   </head>
   <body>
-    <div id="welcome">
-      <div class="welcome-container">
-        <img src="/start/start-page-new.jpg" class="welcome-image" alt="" />
-        <div id="timer" class="timer">2s</div>
-      </div>
-    </div>
+    <script>
+      // 内联脚本判断是否显示welcome节点
+      ;(function () {
+        const language_switching = sessionStorage.getItem('language_switching')
+        // 如果正在切换语言，则不显示欢迎页
+        if (language_switching === 'true') {
+          console.log('切换语言中，不显示欢迎页')
+          // 不渲染welcome节点
+          document.write('<div id="welcome" style="display:none;"></div>')
+        } else {
+          // 渲染完整的welcome节点
+          document.write(`
+            <div id="welcome">
+              <div class="welcome-container">
+                <img src="/start/start-page-new.jpg" class="welcome-image" alt="" />
+                <div id="timer" class="timer">2s</div>
+              </div>
+            </div>
+          `)
+        }
+      })()
+    </script>
     <div id="app"></div>
     <script src="/uni.webview.1.5.1.js"></script>
     <script type="module" src="/src/main.js"></script>
