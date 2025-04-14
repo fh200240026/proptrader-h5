@@ -223,6 +223,32 @@ export const ACCOUNT_TYPE = {
   BANK_CARD: 1 // 银行卡
 }
 
+/**
+ * 交易账户类型枚举(数字类型)
+ * @enum {number}
+ */
+export const ACCOUNT_TYPE_METHOD = {
+  /** 免费试用 */
+  FREE_TRIAL: 0,
+  /** 付费账户 */
+  PROP_TRADER: 1,
+  /** 免费账户 */
+  FREE_ACCOUNT: 2,
+  /** 先用后付账户 */
+  PAY_LATER_ACCOUNT: 3
+}
+
+/**
+ * 交易账户类型数字到字符串映射
+ * @enum {string}
+ */
+export const ACCOUNT_TYPE_METHOD_TO_STR = {
+  [ACCOUNT_TYPE_METHOD.FREE_TRIAL]: 'FreeTrial',
+  [ACCOUNT_TYPE_METHOD.PROP_TRADER]: 'PropTrader',
+  [ACCOUNT_TYPE_METHOD.FREE_ACCOUNT]: 'FreeAccount',
+  [ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT]: 'PayLaterAccount'
+}
+
 // 懒加载方式获取文本
 export const getAccountTypeText = type => {
   const getText = () => ({

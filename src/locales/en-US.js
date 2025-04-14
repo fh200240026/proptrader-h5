@@ -407,6 +407,23 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: 'View Credentials',
       DETAIL: 'View Detail'
+    },
+    TABS: {
+      ALL: 'All',
+      STEP_1: 'Step 1',
+      STEP_2: 'Step 2',
+      FINAL: 'Final'
+    },
+    PROGRESS: {
+      STEP_1: 'Step 1',
+      STEP_2: 'Step 2',
+      FINAL: 'Final'
+    },
+    GOALS: {
+      PROFIT: 'Profit Target',
+      MAX_DAILY_LOSS: 'Max Daily Loss',
+      MAX_LOSS: 'Max Total Loss',
+      MIN_TRADING_DAYS: 'Min Trading Days'
     }
   },
   ACCOUNT_INTRO: {

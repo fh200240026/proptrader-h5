@@ -383,6 +383,23 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: '查看凭证',
       DETAIL: '查看详情'
+    },
+    TABS: {
+      ALL: '全部',
+      STEP_1: 'Step 1 挑战',
+      STEP_2: 'Step 2',
+      FINAL: 'Final'
+    },
+    PROGRESS: {
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      FINAL: '最终'
+    },
+    GOALS: {
+      PROFIT: '利润目标',
+      MAX_DAILY_LOSS: '最大日损失',
+      MAX_LOSS: '最大总损失',
+      MIN_TRADING_DAYS: '最小交易天数'
     }
   },
   ACCOUNT_INTRO: {
