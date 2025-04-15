@@ -52,7 +52,7 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ t('ACCOUNT_LIST.TABS.STEP_1') }}</span>
+            <span>{{ getStepTabText(account, 1) }}</span>
           </div>
           <!-- 只在两步挑战时显示Step 2标签 -->
           <div
@@ -86,7 +86,7 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ t('ACCOUNT_LIST.TABS.STEP_2') }}</span>
+            <span>{{ getStepTabText(account, 2) }}</span>
           </div>
           <div
             class="tab-item"
@@ -118,7 +118,7 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ t('ACCOUNT_LIST.TABS.FINAL') }}</span>
+            <span>{{ getStepTabText(account, 3) }}</span>
           </div>
         </div>
 
@@ -170,14 +170,24 @@
                 <div class="goal-box">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
-                    <van-icon name="info-o" size="14" />
+                    <img
+                      src="@/assets/images/home/home-info-tip@2x.png"
+                      class="info-icon"
+                      :class="{ disabled: showInfoLoading }"
+                      @click.stop="showInfoDialog('profitTarget')"
+                    />
                   </div>
                   <div class="goal-value profit">$ {{ getActiveStepTarget(account) }}</div>
                 </div>
                 <div class="goal-box">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
-                    <van-icon name="info-o" size="14" />
+                    <img
+                      src="@/assets/images/home/home-info-tip@2x.png"
+                      class="info-icon"
+                      :class="{ disabled: showInfoLoading }"
+                      @click.stop="showInfoDialog('maxDailyLoss')"
+                    />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
                 </div>
@@ -186,14 +196,24 @@
                 <div class="goal-box">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
-                    <van-icon name="info-o" size="14" />
+                    <img
+                      src="@/assets/images/home/home-info-tip@2x.png"
+                      class="info-icon"
+                      :class="{ disabled: showInfoLoading }"
+                      @click.stop="showInfoDialog('minTradingDays')"
+                    />
                   </div>
                   <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
                 </div>
                 <div class="goal-box">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
-                    <van-icon name="info-o" size="14" />
+                    <img
+                      src="@/assets/images/home/home-info-tip@2x.png"
+                      class="info-icon"
+                      :class="{ disabled: showInfoLoading }"
+                      @click.stop="showInfoDialog('maxTotalLoss')"
+                    />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
                 </div>
@@ -202,20 +222,45 @@
           </div>
         </div>
 
-        <!-- 操作按钮 -->
         <div class="button-group">
+          <!-- 操作按钮 -->
+          <div class="action-btn-group">
+            <van-button
+              class="action-btn"
+              :class="{ disabled: actionLoading }"
+              @click="handleAction('credentials', account)"
+              >{{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}</van-button
+            >
+
+            <van-button
+              class="action-btn"
+              :class="{ disabled: actionLoading }"
+              @click="handleAction('detail', account)"
+              >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
+            >
+          </div>
+
+          <!-- 证书按钮 -->
           <van-button
-            class="action-btn"
+            v-if="showCertificateButton(account, getActiveCardTab(account))"
+            class="action-btn certificate-btn"
             :class="{ disabled: actionLoading }"
-            @click="handleAction('credentials', account)"
-            >{{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}</van-button
+            @click="handleAction('certificate', account)"
           >
+            {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
+          </van-button>
+
+          <!-- 进入下一阶段按钮 -->
           <van-button
-            class="action-btn"
-            :class="{ disabled: actionLoading }"
-            @click="handleAction('detail', account)"
-            >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
+            v-if="showNextLevelButton(account)"
+            type="primary"
+            class="next-level-button"
+            :loading="getNextLevelLoading(account)"
+            :disabled="getNextLevelLoading(account)"
+            @click="handleNextLevel(account)"
           >
+            {{ getNextLevelButtonText(account) }}
+          </van-button>
         </div>
       </div>
     </div>
@@ -241,6 +286,23 @@
       :login="getLoginForCredentials(currentAccount)"
       @quiz-passed="handleQuizPassed"
     />
+
+    <!-- 信息弹窗 -->
+    <info-dialog-type2
+      v-model="dialogVisible"
+      :title="currentDialog?.title"
+      :message="currentDialog?.message"
+      :type="dialogConfig.type"
+    />
+
+    <!-- 支付弹窗 -->
+    <pay-later-buy-now-dialog
+      v-model="showPayLaterBuyNowDialog"
+      :challenge-amount="accountBalance"
+      :ftmo-challenge-order-id="ftmoChallengeOrderId"
+      @confirm="handlePayLaterBuyNowConfirm"
+      @cancel="handlePayLaterBuyNowCancel"
+    />
   </div>
 </template>
 
@@ -257,6 +319,11 @@ import { triggerPopup } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
 import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TASK_STATE, ACCOUNT_TYPE_METHOD } from '@/constants/enums'
+import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
+import PayLaterBuyNowDialog from '@/components/common/PayLaterBuyNowDialog.vue'
+import { nextLevelApi } from '@/server/api/next-level'
+import { getPayLaterDetailApi } from '@/server/api/pay-later'
+import { showToast } from 'vant'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -327,46 +394,59 @@ const showCredentialsDialog = ref(false)
 const showFreeAccountQuizDialog = ref(false)
 const currentAccount = ref(null)
 
-// 处理按钮点击
-const handleAction = async (type, account) => {
-  if (actionLoading.value || !account) return
-  try {
-    actionLoading.value = true
-    currentAccount.value = account
+// 弹窗相关数据
+const dialogVisible = ref(false)
+const currentDialog = ref(null)
+const showInfoLoading = ref(false)
 
-    switch (type) {
-      case 'credentials':
-        // 如果是免费账户类型，先显示问答弹窗
-        if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
-          showFreeAccountQuizDialog.value = true
-        } else {
-          // 其他账户类型直接显示凭证弹窗
-          showCredentialsDialog.value = true
-        }
-        break
-      case 'detail':
-        try {
-          // 根据当前选中的步骤获取对应的登录凭证
-          const activeTab = getActiveCardTab(account)
-          const loginToUse = getLoginForTab(account, activeTab)
-
-          if (loginToUse) {
-            await router.push({
-              name: ROUTES.ACCOUNT_DETAIL,
-              params: { id: loginToUse }
-            })
-          } else {
-            console.error('No valid login found for account detail')
-          }
-        } catch (error) {
-          console.error('Navigation failed:', error)
-        }
-        break
-    }
-  } finally {
-    actionLoading.value = false
+// 弹窗配置
+const DIALOG_CONFIG = {
+  profitTarget: {
+    type: 'long'
+  },
+  minTradingDays: {
+    type: 'long'
+  },
+  maxDailyLoss: {
+    type: 'long'
+  },
+  maxTotalLoss: {
+    type: 'long'
+  },
+  default: {
+    type: 'long'
   }
 }
+
+// 计算弹窗配置
+const dialogConfig = computed(() => {
+  if (!currentDialog.value?.type) return DIALOG_CONFIG.default
+  return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
+})
+
+// 显示信息弹窗
+const showInfoDialog = async type => {
+  if (showInfoLoading.value) return
+
+  try {
+    showInfoLoading.value = true
+    const dialogContent = {
+      title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+      message: t(`TRADING_CONDITIONS_INFO.${type}.message`)
+    }
+
+    currentDialog.value = {
+      ...dialogContent,
+      type
+    }
+    dialogVisible.value = true
+  } finally {
+    showInfoLoading.value = false
+  }
+}
+
+// 处理按钮点击
+const handleAction = async (type, account) => {}
 
 // 根据步骤获取登录凭证
 const getLoginForTab = (account, step) => {
@@ -663,6 +743,193 @@ onMounted(async () => {
     console.error('Failed to fetch account list:', error)
   }
 })
+
+// 修改nextLevelLoading为Map结构，为每个账户独立保存loading状态
+const nextLevelLoadingMap = reactive(new Map())
+const showPayLaterBuyNowDialog = ref(false)
+const accountBalance = ref(2000) // 默认值，将从API获取
+const ftmoChallengeOrderId = ref(null)
+
+// 根据账户获取loading状态
+const getNextLevelLoading = account => {
+  if (!account || !account.step1Login) return false
+  return nextLevelLoadingMap.get(account.step1Login) || false
+}
+
+// 设置加载状态
+const setNextLevelLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    nextLevelLoadingMap.set(account.step1Login, true)
+  } else {
+    nextLevelLoadingMap.delete(account.step1Login)
+  }
+}
+
+// 修改handleNextLevel方法，让loading状态针对特定账户
+const handleNextLevel = async account => {
+  if (getNextLevelLoading(account)) return
+
+  try {
+    setNextLevelLoading(account, true)
+    currentAccount.value = account
+    const login = getLoginForTab(account, getActiveCardTab(account))
+
+    if (!login) {
+      throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))
+    }
+
+    const response = await nextLevelApi({
+      login
+    })
+
+    // 成功响应后刷新账户列表
+    if (response?.data) {
+      await accountListV2Store.fetchAccountList()
+      showToast(t('ACCOUNT_LIST.MESSAGES.NEXT_LEVEL_SUCCESS'))
+    } else {
+      showToast(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
+    }
+  } catch (error) {
+    console.error('Failed to enter next level:', error)
+
+    // 检查错误码是否为2000，如果是则显示支付弹窗
+    if (error.code === '2000') {
+      try {
+        // 直接从API获取数据
+        const payLaterResponse = await getPayLaterDetailApi()
+        if (payLaterResponse?.data) {
+          // 更新账户余额数据
+          accountBalance.value = payLaterResponse.data.accountBalance || 2000
+          if (payLaterResponse.data.ftmoChallengeOrderId) {
+            ftmoChallengeOrderId.value = payLaterResponse.data.ftmoChallengeOrderId
+          }
+        }
+        // 显示支付弹窗
+        showPayLaterBuyNowDialog.value = true
+      } catch (payLaterError) {
+        console.error('Failed to fetch pay later data:', payLaterError)
+        showToast(t('ERRORS.NEXT_LEVEL.FAILED'))
+      }
+    } else {
+      showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
+    }
+  } finally {
+    setNextLevelLoading(account, false)
+  }
+}
+
+// 处理支付弹窗确认
+const handlePayLaterBuyNowConfirm = () => {
+  showPayLaterBuyNowDialog.value = false
+}
+
+// 处理支付弹窗取消
+const handlePayLaterBuyNowCancel = () => {
+  showPayLaterBuyNowDialog.value = false
+}
+
+// 是否显示进入下一阶段按钮 - 使用isPassStep字段
+const showNextLevelButton = account => {
+  if (!account) return false
+
+  // 如果是第三阶段，不显示按钮
+  if (account.step === 3) return false
+
+  // 使用服务端返回的isPassStep字段判断是否可进入下一阶段
+  return account.isPassStep === true
+}
+
+// 按钮文本
+const getNextLevelButtonText = account => {
+  if (!account) return ''
+
+  if (account.step === 1) {
+    if (account.challengeType === 1) {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
+    } else {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PHASE_EVALUATION')
+    }
+  } else if (account.step === 2) {
+    return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
+  }
+  return ''
+}
+
+// 获取步骤标签文本的通用方法
+const getStepTabText = (account, step) => {
+  if (!account) {
+    // 根据步骤返回默认文本
+    if (step === 1) return t('ACCOUNT_LIST.TABS.STEP_1')
+    if (step === 2) return t('ACCOUNT_LIST.TABS.STEP_2')
+    if (step === 3) return t('ACCOUNT_LIST.TABS.FINAL')
+    return ''
+  }
+
+  // 当前步骤判断
+  const isCurrentStep = step === account.step
+  const canNextLevel = showNextLevelButton(account)
+
+  // 如果不是当前步骤，直接返回基本文本
+  if (!isCurrentStep) {
+    if (step === 1) return t('ACCOUNT_LIST.TABS.STEP_1')
+    if (step === 2) return t('ACCOUNT_LIST.TABS.STEP_2')
+    if (step === 3) return t('ACCOUNT_LIST.TABS.FINAL')
+    return ''
+  }
+
+  // 当前是步骤1，双阶段挑战，且可以进入下一阶段，则拼接"Evaluation"
+  if (isCurrentStep && step === 1 && account.challengeType === 0 && canNextLevel) {
+    return t('ACCOUNT_LIST.TABS.STEP_1') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
+  }
+
+  // 当前步骤为Final时，固定拼接"Prop Trader"
+  if (isCurrentStep && (step === 3 || (account.challengeType === 1 && step === 2))) {
+    return (
+      (step === 3 ? t('ACCOUNT_LIST.TABS.FINAL') : t('ACCOUNT_LIST.TABS.STEP_2')) +
+      ' ' +
+      t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
+    )
+  }
+
+  // 默认情况下当前步骤拼接"Challenge"
+  if (isCurrentStep) {
+    if (step === 1)
+      return t('ACCOUNT_LIST.TABS.STEP_1') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+    if (step === 2)
+      return t('ACCOUNT_LIST.TABS.STEP_2') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+    if (step === 3)
+      return t('ACCOUNT_LIST.TABS.FINAL') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+  }
+
+  return ''
+}
+
+// 判断是否显示证书按钮
+const showCertificateButton = (account, stepNumber) => {
+  const isOnePhaseChallenge = account.challengeType === 1
+
+  // 两步挑战逻辑
+  if (!isOnePhaseChallenge) {
+    // 当前阶段为2或3时，阶段1会有这个按钮
+    if ((account.step === 2 || account.step === 3) && stepNumber === 1) {
+      return true
+    }
+    // 当前阶段为3时，阶段2会有这个按钮
+    if (account.step === 3 && stepNumber === 2) {
+      return true
+    }
+  }
+  // 一步挑战逻辑
+  else {
+    // 当前阶段为3时，阶段1会有这个按钮
+    if (account.step === 3 && stepNumber === 1) {
+      return true
+    }
+  }
+
+  return false
+}
 </script>
 
 <style lang="scss" scoped>
@@ -722,7 +989,7 @@ onMounted(async () => {
     position: relative;
     width: 100%;
     margin: 0 auto;
-    padding: 0 0 15px; /* 移除顶部padding，使TAB紧贴上边缘 */
+    padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
     background: rgb(255 252 252 / 8%);
     border-radius: 16px;
     box-sizing: border-box;
@@ -811,7 +1078,7 @@ onMounted(async () => {
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 0.5px solid #fff;
+        border-right: 1px solid #fff;
 
         &:first-child {
           border-top-left-radius: 16px;
@@ -876,7 +1143,7 @@ onMounted(async () => {
     }
 
     .account-card-content {
-      padding: 0 15px; /* 添加内容部分的左右padding */
+      padding: 0 20px; /* 添加内容部分的左右padding */
     }
 
     .info-row {
@@ -885,7 +1152,10 @@ onMounted(async () => {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+
+      &:not(:last-child) {
+        margin-bottom: 12px;
+      }
 
       .info-item {
         &:not(.challenge-stages) {
@@ -920,7 +1190,8 @@ onMounted(async () => {
       font-weight: 500;
       border-radius: 4px;
       margin-left: 8px;
-      border: 1px solid rgb(255 255 255 / 30%);
+
+      // border: 1px solid rgb(255 255 255 / 30%);
     }
 
     .normal-method {
@@ -1029,7 +1300,6 @@ onMounted(async () => {
     .trading-goals {
       position: relative;
       z-index: 1;
-      margin: 15px 0;
 
       .trading-goals-container {
         display: flex;
@@ -1050,7 +1320,10 @@ onMounted(async () => {
           display: flex;
           flex-direction: column;
           flex: 1;
-          margin-bottom: 16px;
+
+          &:nth-child(2) {
+            margin-top: 12px;
+          }
 
           .goal-header {
             display: flex;
@@ -1066,6 +1339,22 @@ onMounted(async () => {
               white-space: nowrap;
               overflow: hidden;
               text-overflow: ellipsis;
+            }
+
+            .info-icon {
+              width: 12px;
+              height: 15px;
+              margin: 2px 0 0 2px;
+              cursor: pointer;
+
+              &:hover {
+                opacity: 0.8;
+              }
+
+              &.disabled {
+                opacity: 0.5;
+                pointer-events: none;
+              }
             }
           }
 
@@ -1099,22 +1388,54 @@ onMounted(async () => {
       position: relative;
       z-index: 1;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       width: 100%;
       padding: 0 20px;
-      gap: 11px;
-      margin-top: 15px;
 
-      .action-btn {
-        flex: 1;
+      .action-btn-group {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        gap: 11px;
+        margin-top: 15px;
+
+        .action-btn {
+          flex: 1;
+          height: 36px;
+          color: #000;
+          font-family: $font-family-semibold;
+          font-size: 13px;
+          font-weight: bold;
+          border: none;
+          border-radius: 18px;
+          line-height: normal;
+          min-width: 80px;
+        }
+      }
+
+      .certificate-btn,
+      .next-level-button {
+        display: flex;
+        justify-content: center;
+        width: 100%;
         height: 36px;
-        color: #000;
-        font-family: $font-family-semibold;
-        font-size: 13px;
-        font-weight: bold;
+        margin: 0 auto;
+
+        // background: linear-gradient(90deg, #f36d42 0%, #fdb839 100%);
+        background: #f15b44;
+        color: #fff;
+        font-family: $font-family-bold;
+        font-size: 15px;
+        margin-top: 15px;
         border: none;
-        border-radius: 18px;
-        line-height: normal;
+        border-radius: 22px;
+
+        &:active {
+          opacity: 0.9;
+        }
       }
     }
   }

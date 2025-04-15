@@ -312,19 +312,24 @@ export const TEXTS = {
     }
   },
   ACCOUNT_LIST: {
-    TITLE: '已购买账户',
+    TITLE: '已购账户',
     LABELS: {
       LOGIN: '登录:',
       BALANCE: '余额:',
       RESULT: '结果:',
-      METHOD: '方法:',
+      METHOD: '方式:',
       CHALLENGE_TYPE: '挑战类型:',
       STAGE: '阶段:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: '普通',
+      FREE: '免费',
+      PAY_LATER: '先挑战，后付款'
+    },
+    STEPS: {
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      STEP_3: '步骤 3'
     },
     STATUS: {
       SUCCESS: '成功',
@@ -332,14 +337,10 @@ export const TEXTS = {
       ONGOING: '进行中',
       NOT_STARTED: '未开始'
     },
-    STEPS: {
-      STEP_1: '步骤 1',
-      STEP_2: '步骤 2',
-      STEP_3: '步骤 3'
-    },
     BUTTONS: {
-      CREDENTIALS: '凭证',
-      DETAIL: '详情'
+      CREDENTIALS: '登录凭证',
+      DETAIL: '详情',
+      CERTIFICATE: '证书'
     },
     FILTER: {
       ALL: '全部',
@@ -356,15 +357,15 @@ export const TEXTS = {
         SERVER: '服务器:'
       },
       BUTTONS: {
-        CHANGE: '更改',
-        ANDROID: 'Android',
+        CHANGE: '修改',
+        ANDROID: '安卓',
         IOS: 'IOS',
         WEB_TRADING: '网页交易'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
       CHANGE_PASSWORD_DIALOG: {
-        TITLE: '更改密码',
+        TITLE: '修改密码',
         NEW_PASSWORD: '新密码',
         CONFIRM_PASSWORD: '确认密码',
         PLACEHOLDERS: {
@@ -386,9 +387,9 @@ export const TEXTS = {
     },
     TABS: {
       ALL: '全部',
-      STEP_1: 'Step 1 挑战',
-      STEP_2: 'Step 2',
-      FINAL: 'Final'
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      FINAL: '最终'
     },
     PROGRESS: {
       STEP_1: '步骤 1',
@@ -396,10 +397,15 @@ export const TEXTS = {
       FINAL: '最终'
     },
     GOALS: {
-      PROFIT: '利润目标',
-      MAX_DAILY_LOSS: '最大日损失',
-      MAX_LOSS: '最大总损失',
-      MIN_TRADING_DAYS: '最小交易天数'
+      PROFIT: '盈利目标',
+      MAX_DAILY_LOSS: '最大日亏损',
+      MAX_LOSS: '最大总亏损',
+      MIN_TRADING_DAYS: '最少交易天数'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: '挑战',
+      EVALUATION: '评估',
+      PROP_TRADER: '交易员'
     }
   },
   ACCOUNT_INTRO: {

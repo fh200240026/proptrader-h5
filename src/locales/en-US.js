@@ -362,7 +362,8 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'Credentials',
-      DETAIL: 'Detail'
+      DETAIL: 'Detail',
+      CERTIFICATE: 'Certificate'
     },
     FILTER: {
       ALL: 'ALL',
@@ -424,6 +425,11 @@ export const TEXTS = {
       MAX_DAILY_LOSS: 'Max Daily Loss',
       MAX_LOSS: 'Max Total Loss',
       MIN_TRADING_DAYS: 'Min Trading Days'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Challenge',
+      EVALUATION: 'Evaluation',
+      PROP_TRADER: 'Prop Trader'
     }
   },
   ACCOUNT_INTRO: {
