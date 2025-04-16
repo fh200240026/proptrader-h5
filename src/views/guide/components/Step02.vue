@@ -40,12 +40,14 @@ const handleNext = async () => {
 
 <style lang="scss" scoped>
 .step-container {
-  height: 100%;
   display: flex;
   flex-direction: column;
+  height: 100%;
+
   .img-con {
     flex: 1;
-    background-image: url('@/assets/images/guide/step2-img.png');
+
+    // background-image: url('@/assets/images/guide/guide-page-2@2x.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
