@@ -1822,6 +1822,35 @@ export const TEXTS = {
         '恭喜您完成挑战的第一步！再完成一步即可从您的[[highlight]]{amount}挑战账户中获得奖励并获得100%退款[[/highlight]]。\n快点购买账户继续挑战吧！',
       BUY_NOW: '立即购买'
     }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: '保存图片',
+      PASSED: '通过',
+      VERIFICATION: '认证',
+      CEO: '首席执行官',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: '荣誉授予 :',
+          DESCRIPTION: '已成功完成并通过Vebson Prop交易挑战阶段',
+          RECOGNITION:
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入Vebson Prop交易评估阶段的机会。',
+          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+        },
+        STEP2: {
+          PRESENTED_TO: '荣誉授予 :',
+          DESCRIPTION: '已成功完成并通过Vebson Prop交易评估阶段',
+          RECOGNITION:
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
+          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: '授予账户规模',
+        DATE: '日期'
+      }
+    }
   }
 }
 

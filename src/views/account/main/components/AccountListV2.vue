@@ -242,10 +242,9 @@
 
           <!-- 证书按钮 -->
           <van-button
-            v-if="showCertificateButton(account, getActiveCardTab(account))"
             class="action-btn certificate-btn"
-            :class="{ disabled: actionLoading }"
-            @click="handleAction('certificate', account)"
+            :class="{ disabled: !isCertificateEnabled(account, getActiveCardTab(account)) }"
+            @click="handleAction('certificate', account, getActiveCardTab(account))"
           >
             {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
           </van-button>
@@ -303,6 +302,14 @@
       @confirm="handlePayLaterBuyNowConfirm"
       @cancel="handlePayLaterBuyNowCancel"
     />
+
+    <!-- 证书弹窗 -->
+    <CertificateDialog
+      v-model:visible="showCertificateDialog"
+      :account="currentCertificateAccount"
+      :stepNumber="currentCertificateStep"
+      @close="showCertificateDialog = false"
+    />
   </div>
 </template>
 
@@ -324,6 +331,7 @@ import PayLaterBuyNowDialog from '@/components/common/PayLaterBuyNowDialog.vue'
 import { nextLevelApi } from '@/server/api/next-level'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { showToast } from 'vant'
+import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -445,8 +453,56 @@ const showInfoDialog = async type => {
   }
 }
 
+// 添加证书弹窗相关的状态
+const showCertificateDialog = ref(false)
+const currentCertificateAccount = ref(null)
+const currentCertificateStep = ref(1)
+
 // 处理按钮点击
-const handleAction = async (type, account) => {}
+const handleAction = async (type, account, stepNumber) => {
+  if (actionLoading.value || !account) return
+  try {
+    actionLoading.value = true
+    currentAccount.value = account
+
+    switch (type) {
+      case 'credentials':
+        // 如果是免费账户类型，先显示问答弹窗
+        if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
+          showFreeAccountQuizDialog.value = true
+        } else {
+          // 其他账户类型直接显示凭证弹窗
+          showCredentialsDialog.value = true
+        }
+        break
+      case 'detail':
+        try {
+          await router.push({
+            name: ROUTES.ACCOUNT_DETAIL,
+            params: { id: getLoginForDetail(account) }
+          })
+        } catch (error) {
+          console.error('Navigation failed:', error)
+          showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+        }
+        break
+      case 'certificate':
+        // 判断是否可以获取证书
+        if (isCertificateEnabled(account, stepNumber)) {
+          // 打开证书弹窗
+          currentCertificateAccount.value = account
+          currentCertificateStep.value = stepNumber
+          showCertificateDialog.value = true
+        } else {
+          // 证书不可用，显示提示
+          showToast('You have not obtained this certificate yet')
+        }
+        break
+    }
+  } finally {
+    actionLoading.value = false
+  }
+}
 
 // 根据步骤获取登录凭证
 const getLoginForTab = (account, step) => {
@@ -905,8 +961,8 @@ const getStepTabText = (account, step) => {
   return ''
 }
 
-// 判断是否显示证书按钮
-const showCertificateButton = (account, stepNumber) => {
+// 将showCertificateButton改名为isCertificateEnabled
+const isCertificateEnabled = (account, stepNumber) => {
   const isOnePhaseChallenge = account.challengeType === 1
 
   // 两步挑战逻辑
@@ -1428,13 +1484,18 @@ const showCertificateButton = (account, stepNumber) => {
         background: #f15b44;
         color: #fff;
         font-family: $font-family-bold;
-        font-size: 15px;
+        font-size: 13px;
+        font-weight: bold;
         margin-top: 15px;
         border: none;
         border-radius: 22px;
 
         &:active {
           opacity: 0.9;
+        }
+
+        &.disabled {
+          background: #ccc;
         }
       }
     }
