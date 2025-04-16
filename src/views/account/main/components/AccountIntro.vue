@@ -32,7 +32,7 @@
     </div>
 
     <!-- Free Trial 卡片 -->
-    <div class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
+    <!-- <div class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
       <div class="header">
         <h3>{{ t('ACCOUNT_INTRO.FREE_TRIAL.TITLE') }}</h3>
         <p>{{ t('ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION') }}</p>
@@ -57,7 +57,7 @@
           {{ t('ACCOUNT_INTRO.FREE_TRIAL.BUTTON') }}
         </van-button>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
