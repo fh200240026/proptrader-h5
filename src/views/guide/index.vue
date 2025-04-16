@@ -99,13 +99,13 @@ onMounted(() => {
     height: 100%;
   }
 
-  // &.step-1 {
-  //   .guide-container {
-  //     background: url('@/assets/images/guide/guide-page-1@2x.png') no-repeat;
-  //     background-size: cover;
-  //     background-position: center;
-  //   }
-  // }
+  &.step-1 {
+    .guide-container {
+      background: url('@/assets/images/guide/guide-page-1@2x.png') no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+  }
 
   // &.step-2 {
   //   .guide-container {

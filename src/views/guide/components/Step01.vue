@@ -1,7 +1,7 @@
 <template>
   <div class="step-container">
     <div class="img-con"></div>
-    <img src="@/assets/images/guide/guide-page-1@2x.png" class="welcome-image" alt="" />
+    <!-- <img src="@/assets/images/guide/guide-page-1@2x.png" class="welcome-image" alt="" /> -->
   </div>
 </template>
 
