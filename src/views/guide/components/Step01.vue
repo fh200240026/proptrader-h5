@@ -1,7 +1,7 @@
 <template>
   <div class="step-container">
+    <div class="title">{{ t('GUIDE.STEP01_TITLE') }}</div>
     <div class="img-con"></div>
-    <!-- <img src="@/assets/images/guide/guide-page-1@2x.png" class="welcome-image" alt="" /> -->
   </div>
 </template>
 
@@ -41,21 +41,28 @@ const handleNext = async () => {
 
 <style lang="scss" scoped>
 .step-container {
-  position: absolute;
   display: flex;
   flex-direction: column;
   height: 100%;
 
-  .img-con {
-    position: absolute;
-    left: 50%;
-    width: auto;
-    height: 100%;
-    transform: translateX(-50%);
-    min-width: 100%;
+  .title {
+    color: $text-white-0;
+    font-size: 34px;
+    font-weight: bold;
+    text-align: center;
+    padding-top: 40px;
 
-    /* object-fit: contain; */
-    object-position: center center;
+    @media screen and (height <= 800px) {
+      padding-top: 10px;
+    }
+  }
+
+  .img-con {
+    flex: 1;
+    background-image: url('@/assets/images/guide/step1-img.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
   }
 }
 </style>

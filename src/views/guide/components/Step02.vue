@@ -46,8 +46,7 @@ const handleNext = async () => {
 
   .img-con {
     flex: 1;
-
-    // background-image: url('@/assets/images/guide/guide-page-2@2x.png');
+    background-image: url('@/assets/images/guide/guide-page-1@2x.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;

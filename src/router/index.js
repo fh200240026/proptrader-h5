@@ -449,7 +449,7 @@ export const nestedRoutes = [
         name: ROUTES.GUIDE,
         component: Guide,
         meta: {
-          themeColor: '#183381'
+          themeColor: '#040818'
         }
       },
       {

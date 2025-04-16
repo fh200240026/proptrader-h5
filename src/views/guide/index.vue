@@ -1,24 +1,22 @@
 <template>
   <div class="guide-view" :class="{ 'step-1': step == 0, 'step-2': step > 0 }">
-    <div class="guide-container">
-      <van-swipe
-        class="guide-swiper"
-        :loop="false"
-        @change="handleChange"
-        :show-indicators="false"
-        ref="swipeRef"
-      >
-        <van-swipe-item>
-          <Step01 />
-        </van-swipe-item>
-        <van-swipe-item>
-          <Step02 />
-        </van-swipe-item>
-      </van-swipe>
-      <div>
-        <StepIndicator v-model="step" />
-        <BtnGroup />
-      </div>
+    <van-swipe
+      :loop="false"
+      class="guide-swiper"
+      @change="handleChange"
+      :show-indicators="false"
+      ref="swipeRef"
+    >
+      <van-swipe-item>
+        <img src="@/assets/images/guide/guide-page-1@2x.png" class="guide-image" alt="" />
+      </van-swipe-item>
+      <van-swipe-item>
+        <img src="@/assets/images/guide/guide-page-2@2x.png" class="guide-image" alt="" />
+      </van-swipe-item>
+    </van-swipe>
+    <div class="footer-container">
+      <StepIndicator v-model="step" />
+      <BtnGroup />
     </div>
   </div>
 </template>
@@ -31,8 +29,6 @@ import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log
 import { useGuideStore } from '@/stores/guide'
 import StepIndicator from './components/StepIndicator.vue'
 import BtnGroup from './components/BtnGroup.vue'
-import Step01 from './components/Step01.vue'
-import Step02 from './components/Step02.vue'
 
 const guideStore = useGuideStore()
 const { step } = storeToRefs(guideStore)
@@ -70,49 +66,40 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .guide-view {
-  position: relative;
+  position: fixed;
   height: 100%;
   background-color: $bg-dark-1-1;
   inset: 0;
   scroll-behavior: auto;
   padding-top: calc(env(safe-area-inset-top));
   padding-top: calc(constant(safe-area-inset-top));
-  padding-bottom: calc(env(safe-area-inset-bottom));
-  padding-bottom: calc(constant(safe-area-inset-bottom));
 
   .guide-swiper {
-    // position: absolute;
-    z-index: 1;
-    flex: 1;
-    overflow: hidden auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  .guide-container {
-    display: flex;
-    flex-direction: column;
     height: 100%;
   }
 
-  &.step-1 {
-    .guide-container {
-      background: url('@/assets/images/guide/guide-page-1@2x.png') no-repeat;
-      background-size: cover;
-      background-position: center;
-    }
+  .footer-container {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-bottom: calc(env(safe-area-inset-bottom));
+    padding-bottom: calc(constant(safe-area-inset-bottom));
   }
 
-  // &.step-2 {
-  //   .guide-container {
-  //     background: url('@/assets/images/guide/guide-page-2@2x.png') no-repeat;
-  //     background-size: cover;
-  //     background-position: center;
-  //   }
-  // }
+  .guide-image {
+    position: absolute;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    transform: translateX(-50%);
+    min-width: 100%;
+    object-position: center center;
+  }
 }
 </style>

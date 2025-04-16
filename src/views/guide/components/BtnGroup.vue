@@ -27,15 +27,20 @@ const handleGoLogin = isRegister => {
 
 <style lang="scss" scoped>
 .btn-group {
-  width: 100%;
   display: flex;
   align-items: center;
+  width: 100%;
   padding: 0 30px 75px;
   gap: 15px;
-  @media screen and (max-height: 800px) {
+
+  @media screen and (height <= 800px) {
     padding-bottom: 30px;
   }
+
   .btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex: 1;
     height: 48px;
     color: $text-white-0;
@@ -44,9 +49,7 @@ const handleGoLogin = isRegister => {
     border-radius: 2px;
     border: 1px solid #979797;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
     &.register {
       background-color: $primary-color;
       border-color: transparent;
