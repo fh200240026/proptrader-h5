@@ -2,45 +2,43 @@
   <div class="certificate-container">
     <!-- 证书遮罩logo -->
 
-    <div class="certificate">
+    <!-- 证书背景 -->
+    <img class="certificate-bg" src="@/assets/images/certificate/certificate-background@2x.png" />
+
+    <!-- 证书效果元素 -->
+    <img class="certificate-effect" src="@/assets/images/certificate/certificate-effect@2x.png" />
+
+    <!-- LOGO区域 -->
+    <div class="logo-container">
+      <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
+    </div>
+
+    <!-- 证书内容 -->
+    <div class="certificate-content">
       <img
         class="mask-logo"
         src="@/assets/images/certificate/certificate-dialog-mask-logo@2x.png"
         alt="PROP TRADER"
       />
-      <!-- 证书背景 -->
-      <img class="certificate-bg" src="@/assets/images/certificate/certificate-background@2x.png" />
+      <h1 class="user-name">{{ certificateAccount?.userName || 'Full Name' }},</h1>
 
-      <!-- 证书效果元素 -->
-      <img class="certificate-effect" src="@/assets/images/certificate/certificate-effect@2x.png" />
+      <p class="description" v-html="formattedDescription"></p>
 
-      <!-- LOGO区域 -->
-      <div class="logo-container">
-        <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
-      </div>
+      <p class="recognition" v-html="formattedRecognition"></p>
 
-      <!-- 证书内容 -->
-      <div class="certificate-content">
-        <h1 class="user-name">{{ certificateAccount?.userName || 'Full Name' }},</h1>
-
-        <p class="description" v-html="formattedDescription"></p>
-
-        <p class="recognition" v-html="formattedRecognition"></p>
-
-        <div class="certificate-info">
-          <div class="info-item">
-            <span class="label">{{ t('CERTIFICATE.LABELS.ACCOUNT_AMOUNT') }}:</span>
-            <span class="value">${{ certificateAccount?.balance || 'Account Amount' }}</span>
-          </div>
-
-          <div class="info-item">
-            <span class="label">{{ t('CERTIFICATE.LABELS.DATE') }}:</span>
-            <span class="value">{{ formatDate }}</span>
-          </div>
+      <div class="certificate-info">
+        <div class="info-item">
+          <span class="label">{{ t('CERTIFICATE.LABELS.ACCOUNT_AMOUNT') }}:</span>
+          <span class="value">${{ certificateAccount?.balance || 'Account Amount' }}</span>
         </div>
 
-        <p class="welcome-text" v-html="formattedWelcome"></p>
+        <div class="info-item">
+          <span class="label">{{ t('CERTIFICATE.LABELS.DATE') }}:</span>
+          <span class="value">{{ formatDate }}</span>
+        </div>
       </div>
+
+      <p class="welcome-text" v-html="formattedWelcome"></p>
     </div>
   </div>
 </template>
@@ -158,17 +156,17 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.certificate-container {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #000;
-  height: 100%;
-}
+// .certificate-container {
+//   position: fixed;
+//   inset: 0;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   background-color: #fff;
+//   height: 100%;
+// }
 
-.certificate {
+.certificate-container {
   position: relative;
   width: 100%;
   max-width: 375px;
@@ -195,17 +193,21 @@ onMounted(() => {
 
 .mask-logo {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: -60px;
+  bottom: -30px;
   z-index: 2;
   width: 270px;
   height: 192px;
+  object-fit: contain;
 }
 
 .certificate-bg {
   position: absolute;
+  inset: 0;
   z-index: 1;
   width: 100%;
+  height: calc(812px - env(safe-area-inset-bottom));
+  object-fit: cover;
 }
 
 .certificate-effect {
@@ -213,7 +215,7 @@ onMounted(() => {
   top: -60px;
   left: -70px;
   z-index: 2;
-  width: 750px;
+  width: 800px;
   height: calc(812px - env(safe-area-inset-bottom));
   overflow: hidden;
   pointer-events: none;
@@ -221,7 +223,7 @@ onMounted(() => {
 
 .logo-container {
   position: absolute;
-  top: 20px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -239,20 +241,20 @@ onMounted(() => {
 
 .certificate-content {
   position: absolute;
-  top: 154px;
+  top: 0;
   left: 0;
+  margin-top: 154px;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  height: calc(100% - 154px);
-  padding: 0 28px 20px;
+  height: calc(812px - 154px - env(safe-area-inset-bottom));
+  padding: 0 28px;
   color: #fff;
   text-align: left;
-
-  //   overflow: hidden auto;
+  overflow: hidden;
 
   .user-name {
-    margin: 15px 0 10px;
+    margin: 15px 0 24px;
     color: #f0e872;
     font-size: 20px;
     line-height: 24px;
@@ -263,7 +265,7 @@ onMounted(() => {
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
-    margin-bottom: 15px;
+    margin-bottom: 24px;
 
     :deep(.highlight) {
       color: #f0e872;
@@ -275,7 +277,7 @@ onMounted(() => {
     font-size: 16px;
     line-height: 24px;
     font-weight: 500;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 
     :deep(.highlight) {
       color: #f0e872;
@@ -284,10 +286,8 @@ onMounted(() => {
   }
 
   .certificate-info {
-    margin-bottom: 15px;
-
     .info-item {
-      margin-bottom: 12px;
+      margin-bottom: 24px;
 
       .label {
         display: block;

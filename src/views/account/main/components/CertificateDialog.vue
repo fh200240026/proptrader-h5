@@ -40,11 +40,11 @@
               {{ getRecognitionText }}
             </div>
           </div>
-          {{ certificateUrl }}
+          <!-- {{ certificateUrl }} -->
           <div class="qrcode-container">
             <qrcode-vue
               :value="certificateUrl"
-              :size="92"
+              :size="95"
               level="H"
               render-as="svg"
               class="qrcode"
@@ -424,9 +424,9 @@ const saveImage = async () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      padding: 5px;
       background-color: #fff;
-      border-radius: 8px;
+      border-radius: 5px;
 
       .qrcode {
         display: block;
