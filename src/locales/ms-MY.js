@@ -398,6 +398,28 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: 'Lihat Kredensial',
       DETAIL: 'Lihat Detail'
+    },
+    TABS: {
+      ALL: 'SEMUA',
+      STEP_1: 'Langkah 1',
+      STEP_2: 'Langkah 2',
+      FINAL: 'Langkah 3'
+    },
+    PROGRESS: {
+      STEP_1: 'Langkah 1',
+      STEP_2: 'Langkah 2',
+      FINAL: 'Langkah 3'
+    },
+    GOALS: {
+      PROFIT: 'Sasaran Keuntungan',
+      MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
+      MAX_LOSS: 'Kerugian Total Maksimum',
+      MIN_TRADING_DAYS: 'Hari Perdagangan Minimum'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Cabaran',
+      EVALUATION: 'Penilaian',
+      PROP_TRADER: 'Nhà giao dịch Prop'
     }
   },
   ACCOUNT_INTRO: {
@@ -1838,6 +1860,63 @@ export const TEXTS = {
       DESCRIPTION:
         'Tahniah kerana menyelesaikan langkah pertama cabaran! Selesaikan satu langkah lagi untuk mendapatkan ganjaran daripada [[highlight]]akaun cabaran {amount} anda dan menerima bayaran balik 100%[[/highlight]].\nSegeralah membeli akaun untuk meneruskan cabaran!',
       BUY_NOW: 'Beli Sekarang'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: 'Simpan Gambar Ini',
+      PASSED: 'LULUS',
+      VERIFICATION: 'PENGESAHAN',
+      CEO: 'CEO',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: 'Dengan bangganya disampaikan kepada :',
+          DESCRIPTION: 'telah berjaya menyelesaikan dan lulus Fasa Cabaran Prop Trading Vebson',
+          RECOGNITION:
+            'Sebagai pengiktirafan prestasi luar biasa, disiplin, dan kemahiran perdagangan yang ditunjukkan semasa cabaran, {userName} telah memperoleh peluang untuk maju ke Fasa Penilaian Prop Trade Vebson.',
+          WELCOME:
+            'Kami mengalu-alukan anda ke Komuniti Prop Trader Vebson dan menantikan kejayaan berterusan anda.'
+        },
+        STEP2: {
+          PRESENTED_TO: 'Dengan bangganya disampaikan kepada :',
+          DESCRIPTION: 'telah berjaya menyelesaikan dan lulus Fasa Penilaian Prop Trading Vebson',
+          RECOGNITION:
+            'Sebagai pengiktirafan prestasi luar biasa, disiplin, dan kemahiran perdagangan yang ditunjukkan semasa cabaran, {userName} telah memperoleh peluang untuk berdagang dengan modal Vebson sebagai Prop Trader yang Disahkan.',
+          WELCOME:
+            'Kami mengalu-alukan anda ke Komuniti Prop Trader Vebson dan menantikan kejayaan berterusan anda.'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: 'Saiz Akaun yang Dianugerahkan',
+        DATE: 'Tarikh Tamat'
+      }
+    },
+    // 新增证书页面使用的文本
+    STEP1: {
+      DESCRIPTION:
+        'telah berjaya menyelesaikan dan lulus [[highlight]]Fasa Cabaran Prop Trading Vebson[[/highlight]]',
+      RECOGNITION:
+        'Sebagai pengiktirafan prestasi luar biasa, disiplin, dan kemahiran perdagangan yang ditunjukkan semasa cabaran, {userName} telah memperoleh peluang untuk maju ke Fasa Penilaian Prop Trade Vebson.',
+      WELCOME:
+        'Kami mengalu-alukan anda ke Komuniti Prop Trader Vebson dan menantikan kejayaan berterusan anda.'
+    },
+    STEP2: {
+      DESCRIPTION:
+        'telah berjaya menyelesaikan dan lulus [[highlight]]Fasa Penilaian Prop Trading Vebson[[/highlight]]',
+      RECOGNITION:
+        'Sebagai pengiktirafan prestasi luar biasa, disiplin, dan kemahiran perdagangan yang ditunjukkan semasa cabaran, {userName} telah memperoleh peluang untuk berdagang dengan modal Vebson sebagai Prop Trader yang Disahkan.',
+      WELCOME:
+        'Kami mengalu-alukan anda ke Komuniti Prop Trader Vebson dan menantikan kejayaan berterusan anda.'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: 'Saiz Akaun yang Dianugerahkan',
+      DATE: 'Tarikh Tamat'
+    },
+    ERRORS: {
+      NOT_AVAILABLE: 'Anda belum memperoleh sijil ini',
+      LOGIN_REQUIRED: 'Maklumat log masuk diperlukan',
+      FETCH_FAILED: 'Gagal mengambil data sijil'
     }
   }
 }

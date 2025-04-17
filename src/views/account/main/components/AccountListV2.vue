@@ -495,7 +495,7 @@ const handleAction = async (type, account, stepNumber) => {
           showCertificateDialog.value = true
         } else {
           // 证书不可用，显示提示
-          showToast('You have not obtained this certificate yet')
+          showToast(t('CERTIFICATE.ERRORS.NOT_AVAILABLE'))
         }
         break
     }
@@ -626,6 +626,10 @@ const isStepOngoing = (account, stepNumber) => {
 
   // 只有进行中状态才会有ongoing的步骤
   if (taskState !== ACCOUNT_TASK_STATE.ONGOING) {
+    // 未挑战状态，步骤1为ongoing
+    if (taskState === ACCOUNT_TASK_STATE.UNCHALLENGED && stepNumber === 1) {
+      return true
+    }
     return false
   }
 
@@ -912,53 +916,25 @@ const getNextLevelButtonText = account => {
   return ''
 }
 
-// 获取步骤标签文本的通用方法
 const getStepTabText = (account, step) => {
-  if (!account) {
-    // 根据步骤返回默认文本
-    if (step === 1) return t('ACCOUNT_LIST.TABS.STEP_1')
-    if (step === 2) return t('ACCOUNT_LIST.TABS.STEP_2')
-    if (step === 3) return t('ACCOUNT_LIST.TABS.FINAL')
-    return ''
+  // 检查当前step是否是激活的步骤
+  const isActive = getActiveCardTab(account) === step
+
+  // 基本步骤文本
+  let baseText = ''
+  if (step === 1) baseText = t('ACCOUNT_LIST.TABS.STEP_1')
+  else if (step === 2) baseText = t('ACCOUNT_LIST.TABS.STEP_2')
+  else if (step === 3) baseText = t('ACCOUNT_LIST.TABS.FINAL')
+
+  // 只有激活状态才添加后缀
+  if (isActive) {
+    if (step === 1) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+    if (step === 2) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
+    if (step === 3) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
   }
 
-  // 当前步骤判断
-  const isCurrentStep = step === account.step
-  const canNextLevel = showNextLevelButton(account)
-
-  // 如果不是当前步骤，直接返回基本文本
-  if (!isCurrentStep) {
-    if (step === 1) return t('ACCOUNT_LIST.TABS.STEP_1')
-    if (step === 2) return t('ACCOUNT_LIST.TABS.STEP_2')
-    if (step === 3) return t('ACCOUNT_LIST.TABS.FINAL')
-    return ''
-  }
-
-  // 当前是步骤1，双阶段挑战，且可以进入下一阶段，则拼接"Evaluation"
-  if (isCurrentStep && step === 1 && account.challengeType === 0 && canNextLevel) {
-    return t('ACCOUNT_LIST.TABS.STEP_1') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
-  }
-
-  // 当前步骤为Final时，固定拼接"Prop Trader"
-  if (isCurrentStep && (step === 3 || (account.challengeType === 1 && step === 2))) {
-    return (
-      (step === 3 ? t('ACCOUNT_LIST.TABS.FINAL') : t('ACCOUNT_LIST.TABS.STEP_2')) +
-      ' ' +
-      t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
-    )
-  }
-
-  // 默认情况下当前步骤拼接"Challenge"
-  if (isCurrentStep) {
-    if (step === 1)
-      return t('ACCOUNT_LIST.TABS.STEP_1') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
-    if (step === 2)
-      return t('ACCOUNT_LIST.TABS.STEP_2') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
-    if (step === 3)
-      return t('ACCOUNT_LIST.TABS.FINAL') + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
-  }
-
-  return ''
+  // 非激活状态只显示基本文本
+  return baseText
 }
 
 // 将showCertificateButton改名为isCertificateEnabled

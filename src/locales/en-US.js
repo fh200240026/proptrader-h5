@@ -1926,6 +1926,7 @@ export const TEXTS = {
       DATE: 'Date of Completion'
     },
     ERRORS: {
+      NOT_AVAILABLE: 'You have not obtained this certificate yet',
       LOGIN_REQUIRED: 'Login information is required',
       FETCH_FAILED: 'Failed to fetch certificate data'
     }

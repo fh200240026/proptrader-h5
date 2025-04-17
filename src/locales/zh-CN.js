@@ -1850,6 +1850,27 @@ export const TEXTS = {
         ACCOUNT_AMOUNT: '授予账户规模',
         DATE: '日期'
       }
+    },
+    STEP1: {
+      DESCRIPTION: '已成功完成并通过[[highlight]]Vebson Prop交易挑战阶段[[/highlight]]',
+      RECOGNITION:
+        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入Vebson Prop交易评估阶段的机会。',
+      WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+    },
+    STEP2: {
+      DESCRIPTION: '已成功完成并通过[[highlight]]Vebson Prop交易评估阶段[[/highlight]]',
+      RECOGNITION:
+        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
+      WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: '授予账户规模',
+      DATE: '日期'
+    },
+    ERRORS: {
+      NOT_AVAILABLE: '您尚未获得此证书',
+      LOGIN_REQUIRED: '登录信息是必需的',
+      FETCH_FAILED: '获取证书数据失败'
     }
   }
 }

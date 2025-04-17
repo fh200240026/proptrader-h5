@@ -66,7 +66,7 @@
             </div>
 
             <div class="ceo-section">
-              <div class="ceo-name"></div>
+              <div class="ceo-name">Jonny</div>
               <div class="divider"></div>
               <div class="ceo-label">{{ t('CERTIFICATE.DIALOG.CEO') }}</div>
             </div>
@@ -151,9 +151,8 @@ const { t } = useI18n()
 // 使用stepNumber直接获取正确的文本
 const getRecognitionText = computed(() => {
   const path = `CERTIFICATE.DIALOG.PHASE.STEP${props.stepNumber}.RECOGNITION`
-  const recognition = t(path)
-  if (!recognition) return ''
-  return recognition.replace(/{userName}/g, props.account?.userName || 'Xxx Xxxxxx')
+  const recognition = t(path, { userName: props.account?.userName || 'XXX' })
+  return recognition
 })
 
 // 格式化的日期 - 根据账户步骤获取对应的通过时间
@@ -211,13 +210,17 @@ const saveImage = async () => {
 
   try {
     saving.value = true
+
+    // 使用宏任务强制让loading转圈UI先更新
+    await new Promise(resolve => setTimeout(resolve, 1000))
+
     if (!contentRef.value) return
 
     // 使用html2canvas将DOM元素转为canvas
     const canvas = await html2canvas(contentRef.value, {
-      useCORS: true, // 确保可以加载跨域图片
-      scale: 3.3334, // 提高图片质量
-      backgroundColor: null // 保持透明背景
+      useCORS: true,
+      scale: 3.3334,
+      backgroundColor: null
     })
 
     // 将canvas转为dataURL
@@ -228,13 +231,13 @@ const saveImage = async () => {
       // 移动设备处理
       const a = document.createElement('a')
       a.href = imageUrl
-      a.download = 'certificate-certificate.png'
+      a.download = 'vebson-certification.png'
       a.click()
     } else {
       // 桌面设备处理
       const a = document.createElement('a')
       a.href = imageUrl
-      a.download = 'certificate-certificate.png'
+      a.download = 'vebson-certification.png'
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
@@ -279,7 +282,8 @@ const saveImage = async () => {
   position: relative;
   width: 324px;
   margin: 0 auto;
-  overflow: visible;
+
+  // overflow: visible;
   font-family: $font-family-sf-ui-display;
 
   /* 为关闭按钮提供空间 */
@@ -288,6 +292,9 @@ const saveImage = async () => {
   *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-ui-display;
   }
+
+  /* 防止触摸事件穿透 */
+  touch-action: none;
 
   .bg-wrapper {
     position: relative;
@@ -323,7 +330,6 @@ const saveImage = async () => {
     text-align: center;
     transform: scale(0.6); /* 缩放内容 */
     transform-origin: top left; /* 从左上角缩放 */
-    pointer-events: none;
 
     .passed-title {
       position: absolute;

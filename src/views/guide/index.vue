@@ -8,10 +8,10 @@
       ref="swipeRef"
     >
       <van-swipe-item>
-        <img src="@/assets/images/guide/guide-page-1@2x.png" class="guide-image" alt="" />
+        <img src="@/assets/images/guide/guide-page-1@2x.jpg" class="guide-image" alt="" />
       </van-swipe-item>
       <van-swipe-item>
-        <img src="@/assets/images/guide/guide-page-2@2x.png" class="guide-image" alt="" />
+        <img src="@/assets/images/guide/guide-page-2@2x.jpg" class="guide-image" alt="" />
       </van-swipe-item>
     </van-swipe>
     <div class="footer-container">

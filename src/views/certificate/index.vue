@@ -90,14 +90,11 @@ const formattedDescription = computed(() => {
 
 // 格式化的认可文本（处理高亮标签和用户名插值）
 const formattedRecognition = computed(() => {
-  const recognitionText = t(`CERTIFICATE.STEP${currentStepNumber.value}.RECOGNITION`)
-  // 先替换用户名
-  const withUserName = recognitionText.replace(
-    /{userName}/g,
-    certificateAccount.value?.userName || 'Full Name'
-  )
-  // 再处理高亮标签
-  return withUserName.replace(
+  const recognitionText = t(`CERTIFICATE.STEP${currentStepNumber.value}.RECOGNITION`, {
+    userName: certificateAccount.value?.userName || 'XXX'
+  })
+  // 处理高亮标签
+  return recognitionText.replace(
     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
     '<span class="highlight">$1</span>'
   )

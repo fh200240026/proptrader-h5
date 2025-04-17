@@ -385,6 +385,28 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: 'Xem thông tin đăng nhập',
       DETAIL: 'Xem chi tiết'
+    },
+    TABS: {
+      ALL: 'TẤT CẢ',
+      STEP_1: 'Bước 1',
+      STEP_2: 'Bước 2',
+      FINAL: 'Bước 3'
+    },
+    PROGRESS: {
+      STEP_1: 'Bước 1',
+      STEP_2: 'Bước 2',
+      FINAL: 'Bước 3'
+    },
+    GOALS: {
+      PROFIT: 'Mục tiêu lợi nhuận',
+      MAX_DAILY_LOSS: 'Mất mát hàng ngày tối đa',
+      MAX_LOSS: 'Mất mát tổng tối đa',
+      MIN_TRADING_DAYS: 'Ngày giao dịch tối thiểu'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Thử thách',
+      EVALUATION: 'Đánh giá',
+      PROP_TRADER: 'Nhà giao dịch Prop'
     }
   },
   ACCOUNT_INTRO: {
@@ -1824,6 +1846,65 @@ export const TEXTS = {
       DESCRIPTION:
         'Chúc mừng bạn đã hoàn thành bước đầu tiên của thử thách! Hoàn thành thêm một bước nữa để nhận phần thưởng từ [[highlight]]tài khoản thử thách {amount} và nhận hoàn tiền 100%[[/highlight]].\nNhanh chóng mua tài khoản để tiếp tục thử thách!',
       BUY_NOW: 'Mua ngay'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: 'Lưu hình ảnh này',
+      PASSED: 'ĐÃ ĐẠT',
+      VERIFICATION: 'XÁC MINH',
+      CEO: 'Giám đốc điều hành',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: 'Tự hào trao cho :',
+          DESCRIPTION:
+            'đã hoàn thành thành công và vượt qua Giai đoạn Thử thách Giao dịch của Vebson Prop',
+          RECOGNITION:
+            "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
+          WELCOME:
+            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+        },
+        STEP2: {
+          PRESENTED_TO: 'Tự hào trao cho :',
+          DESCRIPTION:
+            'đã hoàn thành thành công và vượt qua Giai đoạn Đánh giá Giao dịch của Vebson Prop',
+          RECOGNITION:
+            'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
+          WELCOME:
+            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: 'Quy mô tài khoản được trao',
+        DATE: 'Ngày hoàn thành'
+      }
+    },
+    // 新增证书页面使用的文本
+    STEP1: {
+      DESCRIPTION:
+        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Thử thách Giao dịch của Vebson Prop[[/highlight]]',
+      RECOGNITION:
+        "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
+      WELCOME:
+        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+    },
+    STEP2: {
+      DESCRIPTION:
+        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Đánh giá Giao dịch của Vebson Prop[[/highlight]]',
+      RECOGNITION:
+        'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
+      WELCOME:
+        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: 'Quy mô tài khoản được trao',
+      DATE: 'Ngày hoàn thành'
+    },
+    ERRORS: {
+      NOT_AVAILABLE: 'Bạn chưa nhận được chứng chỉ này',
+      LOGIN_REQUIRED: 'Yêu cầu thông tin đăng nhập',
+      FETCH_FAILED: 'Không thể lấy dữ liệu chứng chỉ'
     }
   }
 }
