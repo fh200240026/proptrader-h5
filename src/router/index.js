@@ -19,6 +19,7 @@ import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/Phas
 import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
 import FreeAccount from '@/views/free-account/index.vue'
 import PayLater from '@/views/pay-later/index.vue'
+import Certificate from '@/views/certificate/index.vue'
 
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
@@ -498,6 +499,15 @@ export const nestedRoutes = [
         component: PayLater,
         meta: {
           themeColor: '#2258df'
+        }
+      },
+      {
+        path: '/certificate/:login/:stepNumber',
+        name: ROUTES.CERTIFICATE,
+        component: Certificate,
+        meta: {
+          keepAlive: false,
+          themeColor: '#03242a'
         }
       }
     ]

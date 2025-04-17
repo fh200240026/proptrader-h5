@@ -99,6 +99,14 @@ $font-family-ad-2: roboto, arial, sans-serif;
   font-display: optional;
 }
 
+@font-face {
+  font-family: AlumniSans-Bold;
+  src: url("@/assets/fonts/AlumniSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: bold;
+  font-display: optional;
+}
+
 // 文本颜色
 $text-black-0: #000;
 $text-black-1: #03242a;

@@ -5,6 +5,13 @@
     <link rel="icon" href="/logo_color.png" sizes="48x48" />
     <link rel="preconnect" href="//fdn.fontcdn.ir" />
     <link rel="preconnect" href="//v1.fontapi.ir" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/AlumniSans-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -129,9 +136,33 @@
       // 内联脚本判断是否显示welcome节点
       ;(function () {
         const language_switching = sessionStorage.getItem('language_switching')
-        // 如果正在切换语言，则不显示欢迎页
-        if (language_switching === 'true') {
-          console.log('切换语言中，不显示欢迎页')
+
+        // 检查当前路径是否在白名单中
+        const checkIsInWhiteList = () => {
+          // 定义不需要启动页的路由白名单
+          const whiteList = [
+            '/ad',
+            '/ad/main',
+            '/ad/pwa',
+            '/h5app',
+            '/payout-result',
+            '/origin-iframe',
+            '/test-pay',
+            '/certificate'
+          ]
+
+          const pathname = window.location.hash.replace('#', '')
+
+          // 检查路径是否匹配白名单中的任何一个路径
+          return whiteList.some(path => {
+            // 完全匹配或者是以该路径开头的路径（处理带参数的情况）
+            return pathname === path || pathname.startsWith(path + '/')
+          })
+        }
+
+        // 如果正在切换语言或者当前路径在白名单中，则不显示欢迎页
+        if (language_switching === 'true' || checkIsInWhiteList()) {
+          console.log('不显示欢迎页：语言切换中或在白名单中')
           // 不渲染welcome节点
           document.write('<div id="welcome" style="display:none;"></div>')
         } else {

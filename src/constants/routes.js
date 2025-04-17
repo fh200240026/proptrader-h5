@@ -7,6 +7,7 @@ export const ROUTES = {
   ACCOUNT: 'Account',
   ACCOUNT_MAIN: 'AccountMain',
   ACCOUNT_DETAIL: 'AccountDetail',
+  CERTIFICATE: 'Certificate',
   FAQ: 'FAQ',
   FAQ_MAIN: 'FAQMain',
   FAQ_DETAIL: 'FAQDetail',

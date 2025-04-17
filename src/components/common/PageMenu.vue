@@ -302,12 +302,12 @@ const menuList = computed(() => [
   //   text: t('MENU.PROMOTIONS'),
   //   href: ROUTES.PROMOTIONS
   // },
-  {
-    icon: iconFreeTrial,
-    text: t('MENU.FREE_TRIAL'),
-    href: ROUTES.FREE_TRIAL,
-    type: MenuType.FREE_TRIAL
-  },
+  // {
+  //   icon: iconFreeTrial,
+  //   text: t('MENU.FREE_TRIAL'),
+  //   href: ROUTES.FREE_TRIAL,
+  //   type: MenuType.FREE_TRIAL
+  // },
   {
     icon: iconChat,
     text: t('MENU.CHAT'),

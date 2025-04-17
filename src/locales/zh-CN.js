@@ -312,19 +312,24 @@ export const TEXTS = {
     }
   },
   ACCOUNT_LIST: {
-    TITLE: '已购买账户',
+    TITLE: '已购账户',
     LABELS: {
       LOGIN: '登录:',
       BALANCE: '余额:',
       RESULT: '结果:',
-      METHOD: '方法:',
+      METHOD: '方式:',
       CHALLENGE_TYPE: '挑战类型:',
       STAGE: '阶段:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: '普通',
+      FREE: '免费',
+      PAY_LATER: '先挑战，后付款'
+    },
+    STEPS: {
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      STEP_3: '步骤 3'
     },
     STATUS: {
       SUCCESS: '成功',
@@ -332,14 +337,10 @@ export const TEXTS = {
       ONGOING: '进行中',
       NOT_STARTED: '未开始'
     },
-    STEPS: {
-      STEP_1: '步骤 1',
-      STEP_2: '步骤 2',
-      STEP_3: '步骤 3'
-    },
     BUTTONS: {
-      CREDENTIALS: '凭证',
-      DETAIL: '详情'
+      CREDENTIALS: '登录凭证',
+      DETAIL: '详情',
+      CERTIFICATE: '证书'
     },
     FILTER: {
       ALL: '全部',
@@ -356,15 +357,15 @@ export const TEXTS = {
         SERVER: '服务器:'
       },
       BUTTONS: {
-        CHANGE: '更改',
-        ANDROID: 'Android',
+        CHANGE: '修改',
+        ANDROID: '安卓',
         IOS: 'IOS',
         WEB_TRADING: '网页交易'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
       CHANGE_PASSWORD_DIALOG: {
-        TITLE: '更改密码',
+        TITLE: '修改密码',
         NEW_PASSWORD: '新密码',
         CONFIRM_PASSWORD: '确认密码',
         PLACEHOLDERS: {
@@ -383,6 +384,28 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: '查看凭证',
       DETAIL: '查看详情'
+    },
+    TABS: {
+      ALL: '全部',
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      FINAL: '最终'
+    },
+    PROGRESS: {
+      STEP_1: '步骤 1',
+      STEP_2: '步骤 2',
+      FINAL: '最终'
+    },
+    GOALS: {
+      PROFIT: '盈利目标',
+      MAX_DAILY_LOSS: '最大日亏损',
+      MAX_LOSS: '最大总亏损',
+      MIN_TRADING_DAYS: '最少交易天数'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: '挑战',
+      EVALUATION: '评估',
+      PROP_TRADER: '交易员'
     }
   },
   ACCOUNT_INTRO: {
@@ -1798,6 +1821,35 @@ export const TEXTS = {
       DESCRIPTION:
         '恭喜您完成挑战的第一步！再完成一步即可从您的[[highlight]]{amount}挑战账户中获得奖励并获得100%退款[[/highlight]]。\n快点购买账户继续挑战吧！',
       BUY_NOW: '立即购买'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: '保存图片',
+      PASSED: '通过',
+      VERIFICATION: '认证',
+      CEO: '首席执行官',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: '荣誉授予 :',
+          DESCRIPTION: '已成功完成并通过Vebson Prop交易挑战阶段',
+          RECOGNITION:
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入Vebson Prop交易评估阶段的机会。',
+          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+        },
+        STEP2: {
+          PRESENTED_TO: '荣誉授予 :',
+          DESCRIPTION: '已成功完成并通过Vebson Prop交易评估阶段',
+          RECOGNITION:
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
+          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: '授予账户规模',
+        DATE: '日期'
+      }
     }
   }
 }

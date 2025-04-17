@@ -362,7 +362,8 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'Credentials',
-      DETAIL: 'Detail'
+      DETAIL: 'Detail',
+      CERTIFICATE: 'Certificate'
     },
     FILTER: {
       ALL: 'ALL',
@@ -407,6 +408,28 @@ export const TEXTS = {
     ACTIONS: {
       CREDENTIALS: 'View Credentials',
       DETAIL: 'View Detail'
+    },
+    TABS: {
+      ALL: 'All',
+      STEP_1: 'Step 1',
+      STEP_2: 'Step 2',
+      FINAL: 'Final'
+    },
+    PROGRESS: {
+      STEP_1: 'Step 1',
+      STEP_2: 'Step 2',
+      FINAL: 'Final'
+    },
+    GOALS: {
+      PROFIT: 'Profit Target',
+      MAX_DAILY_LOSS: 'Max Daily Loss',
+      MAX_LOSS: 'Max Total Loss',
+      MIN_TRADING_DAYS: 'Min Trading Days'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Challenge',
+      EVALUATION: 'Evaluation',
+      PROP_TRADER: 'Prop Trader'
     }
   },
   ACCOUNT_INTRO: {
@@ -1847,6 +1870,64 @@ export const TEXTS = {
       DESCRIPTION:
         'Congratulations on completing the first step of the challenge! Complete one more step to earn the rewards from your [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].\nHurry and purchase the account to continue the challenge!',
       BUY_NOW: 'Buy Now'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: 'Save this Picture',
+      PASSED: 'PASSED',
+      VERIFICATION: 'VERIFICATION',
+      CEO: 'CEO',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: 'Proudly presented to :',
+          DESCRIPTION:
+            'has successfully completed and passed the Vebson Prop Trading Challenge Phase',
+          RECOGNITION:
+            "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
+          WELCOME:
+            'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+        },
+        STEP2: {
+          PRESENTED_TO: 'Proudly presented to :',
+          DESCRIPTION:
+            'has successfully completed and passed the Vebson Prop Trading Evaluation Phase',
+          RECOGNITION:
+            "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
+          WELCOME:
+            'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: 'Account Size Awarded',
+        DATE: 'Date of Completion'
+      }
+    },
+    // 新增证书页面使用的文本
+    STEP1: {
+      DESCRIPTION:
+        'has successfully completed and passed the [[highlight]]Vebson Prop Trading Challenge Phase[[/highlight]]',
+      RECOGNITION:
+        "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
+      WELCOME:
+        'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+    },
+    STEP2: {
+      DESCRIPTION:
+        'has successfully completed and passed the [[highlight]]Vebson Prop Trading Evaluation Phase[[/highlight]]',
+      RECOGNITION:
+        "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
+      WELCOME:
+        'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: 'Account Size Awarded',
+      DATE: 'Date of Completion'
+    },
+    ERRORS: {
+      LOGIN_REQUIRED: 'Login information is required',
+      FETCH_FAILED: 'Failed to fetch certificate data'
     }
   }
 }

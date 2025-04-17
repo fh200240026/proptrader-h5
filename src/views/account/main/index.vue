@@ -2,7 +2,8 @@
   <div class="account" ref="keepScrollWrapper">
     <!-- <page-header-bar /> -->
     <!-- 账户列表组件 -->
-    <account-list />
+    <!-- <account-list /> -->
+    <account-list-v2 />
 
     <!-- 账户介绍组件 -->
     <account-intro />
@@ -15,6 +16,7 @@ import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import AccountList from './components/AccountList.vue'
 import AccountIntro from './components/AccountIntro.vue'
+import AccountListV2 from './components/AccountListV2.vue'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 
 const { keepScrollWrapper } = useKeepScroll()
