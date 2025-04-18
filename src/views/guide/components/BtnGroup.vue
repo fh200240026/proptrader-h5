@@ -30,7 +30,9 @@ const handleGoLogin = isRegister => {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 0 30px 75px;
+
+  // padding: 0 30px 75px;
+  padding: 0 30px 35px;
   gap: 15px;
 
   @media screen and (height <= 800px) {

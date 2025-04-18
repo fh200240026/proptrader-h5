@@ -11,34 +11,54 @@ export const useGuideStore = defineStore('guide', () => {
 
   const router = useRouter()
   const isFirstEnter = !localStorage.getItem(PROP_IS_FIRST)
+
+  // 检查当前路径是否在白名单中
+  const checkIsInWhiteList = () => {
+    // 定义不需要引导页的路由白名单
+    const whiteList = [
+      '/ad',
+      '/ad/main',
+      '/ad/pwa',
+      '/h5app',
+      '/payout-result',
+      '/origin-iframe',
+      '/test',
+      '/test-pay',
+      '/certificate'
+    ]
+
+    // 检查当前路径
+    const pathname = window.location.pathname
+    const hash = window.location.hash.replace('#', '')
+
+    // 检查pathname或hash是否匹配白名单中的任何一个路径
+    return (
+      whiteList.some(path => {
+        return pathname.startsWith(path) || hash === path || hash.startsWith(path + '/')
+      }) ||
+      // 或者通过路由名称判断
+      router.currentRoute.value.name === ROUTES.PAYOUT_RESULT ||
+      router.currentRoute.value.name === ROUTES.ORIGIN_IFRAME
+    )
+  }
+
   const init = () => {
     const href = window.location.href
+    // 是否前往app页面，app页面特殊处理
+    const isAppPage = window.location.pathname.startsWith('/h5app')
     // 判断是否在广告页面
     const isAdPage = window.location.pathname.startsWith('/ad')
-    // 是否前往app页面，app页面不判断
-    const isAppPage = window.location.pathname.startsWith('/h5app')
     // 检查URL中是否包含inviteCode参数
     const inviteCode = _getUrlParamValue('inviteCode')
-
-    // 判断是否是支付成功页面(同时处理 /payout-result 和 #/payout-result 两种情况)
-    const isPayoutResultPage =
-      window.location.pathname.includes('payout-result') || // 处理 /payout-result
-      window.location.hash.includes('payout-result') || // 处理 #/payout-result
-      router.currentRoute.value.name === ROUTES.PAYOUT_RESULT
-    const isOriginIframePage =
-      window.location.pathname.includes('origin-iframe') || // 处理 /origin-iframe
-      window.location.hash.includes('origin-iframe') || // 处理 #/origin-iframe
-      router.currentRoute.value.name === ROUTES.ORIGIN_IFRAME
-    const isTestPayPage =
-      window.location.pathname.includes('test') || // 处理 /test
-      window.location.hash.includes('test') // 处理 #/test
 
     if (isAppPage) {
       const realUrl = _getUrlParamValue('url')
       router.replace({ name: ROUTES.APP_LINK, query: { url: realUrl } })
       return
     }
-    if (isOriginIframePage || isPayoutResultPage || isTestPayPage) {
+
+    // 如果当前路径在白名单中，不进行引导页跳转
+    if (checkIsInWhiteList()) {
       return
     }
 
