@@ -969,6 +969,17 @@ const isCertificateEnabled = (account, stepNumber) => {
   padding: 25px 20px;
   font-family: $font-family-sf-ui-display;
 
+  // 预加载但不重复声明字体
+  &::after {
+    position: absolute;
+    z-index: -1;
+    width: 0;
+    height: 0;
+    font-family: $font-family-alumnisans-bold;
+    overflow: hidden;
+    content: '';
+  }
+
   *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-ui-display;
   }

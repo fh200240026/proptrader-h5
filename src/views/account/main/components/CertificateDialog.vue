@@ -336,7 +336,7 @@ const saveImage = async () => {
       top: 48px;
       left: 64px;
       color: #fff;
-      font-family: AlumniSans-Bold;
+      font-family: $font-family-alumnisans-bold;
       font-size: 64px;
       font-weight: 700;
       line-height: 56px;
@@ -348,7 +348,7 @@ const saveImage = async () => {
       top: 118px;
       left: 64px;
       color: #fff;
-      font-family: AlumniSans-Bold;
+      font-family: $font-family-alumnisans-bold;
       font-size: 64px;
       font-weight: 700;
       text-align: center;
@@ -426,16 +426,36 @@ const saveImage = async () => {
     .qrcode-container {
       position: absolute;
       top: 150px;
-      right: 40px;
+      right: 45px;
       display: flex;
       justify-content: center;
       align-items: center;
+      width: 18.5%; // 相对于父容器宽度的百分比
+      height: auto;
       padding: 5px;
       background-color: #fff;
       border-radius: 5px;
 
+      &::before {
+        position: absolute;
+        top: -3px;
+        left: -3px;
+        width: calc(100% + 6px);
+        height: calc(100% + 6px);
+        border-radius: 5px;
+        background: rgb(255 255 255 / 20%);
+        content: '';
+      }
+
       .qrcode {
         display: block;
+        width: 100%;
+        height: auto;
+
+        svg {
+          width: 100%;
+          height: auto;
+        }
       }
 
       .qrcode-logo {

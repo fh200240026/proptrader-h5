@@ -1,5 +1,9 @@
 <template>
-  <div class="my-coupons-content-container" v-pseudo-class:before="'gradient-bg-header'">
+  <div
+    class="my-coupons-content-container"
+    v-pseudo-class:before="'gradient-bg-header'"
+    v-if="currentMainTab === 'coupons'"
+  >
     <!-- 优惠券类型切换 -->
     <div class="coupon-type-tabs">
       <div
@@ -105,6 +109,14 @@ import { useRoute } from 'vue-router'
 import noCouponsImage from '@/assets/images/no_coupons@2x.png'
 import { POPUP_CODE } from '@/constants/enums'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
+
+// 接收父组件传入的当前主标签
+const props = defineProps({
+  currentMainTab: {
+    type: String,
+    default: ''
+  }
+})
 
 const { t } = useI18n()
 const myCouponsStore = useMyCouponsStore()
@@ -230,6 +242,18 @@ const currentDescription = computed(() => {
   }
 })
 
+// 当主标签切换到优惠券时加载数据
+watch(
+  () => props.currentMainTab,
+  newValue => {
+    if (newValue === 'coupons') {
+      // 当切换到优惠券标签时重新获取数据
+      fetchCoupons()
+      fetchInviteLink()
+    }
+  }
+)
+
 // 监听路由参数
 watch(
   [() => route.query.type, () => route.query.popupCode, () => route.query.showTab],
@@ -268,8 +292,11 @@ watch(
 )
 
 onMounted(() => {
-  fetchCoupons()
-  fetchInviteLink()
+  // 仅在优惠券标签激活时初始化数据
+  if (props.currentMainTab === 'coupons') {
+    fetchCoupons()
+    fetchInviteLink()
+  }
 })
 </script>
 

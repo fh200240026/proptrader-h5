@@ -59,7 +59,7 @@
           />
         </div>
       </div>
-      <coupons-item v-show="currentTab === 'coupons'" />
+      <coupons-item v-show="currentTab === 'coupons'" :current-main-tab="currentTab" />
     </sub-page-layout>
   </div>
   <tab-bar />

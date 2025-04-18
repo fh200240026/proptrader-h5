@@ -24,6 +24,7 @@ $font-family-sf-ui-display: "SF UI Display", $font-family-sf, $font-family-base;
 $font-family-sf-pro-display: "SF Pro Display", $font-family-sf, $font-family-base;
 $font-family-ad: "Google Sans", roboto, arial, sans-serif;
 $font-family-ad-2: roboto, arial, sans-serif;
+$font-family-alumnisans-bold: alumnisans-bold, sans-serif;
 
 // 添加字体声明
 @font-face {
@@ -99,12 +100,13 @@ $font-family-ad-2: roboto, arial, sans-serif;
   font-display: optional;
 }
 
+// 修改variables.scss，集中定义字体
 @font-face {
   font-family: AlumniSans-Bold;
   src: url("@/assets/fonts/AlumniSans-Bold.ttf") format("truetype");
   font-weight: 700;
-  font-style: bold;
-  font-display: optional;
+  font-style: normal;
+  font-display: block; // 使用block确保字体只加载一次
 }
 
 // 文本颜色
