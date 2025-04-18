@@ -167,7 +167,7 @@
             <!-- 简化布局，直接展示目标数值，没有进度条 -->
             <div class="trading-goals-container">
               <div class="goals-column">
-                <div class="goal-box">
+                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
                     <img
@@ -177,7 +177,12 @@
                       @click.stop="showInfoDialog('profitTarget')"
                     />
                   </div>
-                  <div class="goal-value profit">$ {{ getActiveStepTarget(account) }}</div>
+                  <div class="goal-value profit">
+                    <template v-if="getActiveStepTarget(account) === 'N/A'">{{
+                      getActiveStepTarget(account)
+                    }}</template>
+                    <template v-else>$ {{ getActiveStepTarget(account) }}</template>
+                  </div>
                 </div>
                 <div class="goal-box">
                   <div class="goal-header">
@@ -193,7 +198,7 @@
                 </div>
               </div>
               <div class="goals-column">
-                <div class="goal-box">
+                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
                   <div class="goal-header">
                     <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
                     <img
@@ -569,6 +574,12 @@ const isStepCompleted = (account, stepNumber) => {
 
   // 未挑战状态下，没有完成的步骤
   if (taskState === ACCOUNT_TASK_STATE.UNCHALLENGED) {
+    if (step > 1 && stepNumber === 1) {
+      return true
+    }
+    if (step > 2 && stepNumber === 2) {
+      return true
+    }
     return false
   }
 
@@ -577,7 +588,7 @@ const isStepCompleted = (account, stepNumber) => {
     // 一步挑战
     if (isOnePhaseChallenge) {
       // step=2: 步骤1显示为Success，步骤2为Fail
-      if (step === 2) {
+      if (step === 3) {
         return stepNumber === 1
       }
     }
@@ -599,7 +610,7 @@ const isStepCompleted = (account, stepNumber) => {
     // 一步挑战
     if (isOnePhaseChallenge) {
       // step=2: 步骤1为Success，步骤2为Ongoing
-      if (step === 2) {
+      if (step === 3) {
         return stepNumber === 1
       }
     }
@@ -627,7 +638,7 @@ const isStepOngoing = (account, stepNumber) => {
   // 只有进行中状态才会有ongoing的步骤
   if (taskState !== ACCOUNT_TASK_STATE.ONGOING) {
     // 未挑战状态，步骤1为ongoing
-    if (taskState === ACCOUNT_TASK_STATE.UNCHALLENGED && stepNumber === 1) {
+    if (taskState === ACCOUNT_TASK_STATE.UNCHALLENGED && step === stepNumber) {
       return true
     }
     return false
@@ -639,9 +650,9 @@ const isStepOngoing = (account, stepNumber) => {
     if (step === 1) {
       return stepNumber === 1
     }
-    // step=2: 步骤1为Success，步骤2为Ongoing
-    else if (step === 2) {
-      return stepNumber === 2
+    // step=3: 步骤1为Success，步骤3为Ongoing
+    else if (step === 3) {
+      return stepNumber === 3
     }
   }
   // 两步/三步挑战
@@ -679,9 +690,9 @@ const isStepFailed = (account, stepNumber) => {
     if (step === 1) {
       return stepNumber === 1
     }
-    // step=2: 步骤1显示为Success，步骤2为Fail
-    else if (step === 2) {
-      return stepNumber === 2
+    // step=3: 步骤1显示为Success，步骤3为Fail
+    else if (step === 3) {
+      return stepNumber === 3
     }
   }
   // 两步/三步挑战
@@ -720,7 +731,7 @@ const getActiveStepTarget = account => {
   } else if (activeStep === 2) {
     return account.step2Target
   }
-  return 0 // 第三阶段没有目标利润
+  return 'N/A' // 第三阶段没有目标利润，返回N/A代替0
 }
 
 // 获取当前激活步骤的最大每日损失
@@ -757,7 +768,7 @@ const getActiveStepMinTradeDays = account => {
   } else if (activeStep === 2) {
     return account.step2MinTradeDays
   }
-  return 0 // 第三阶段没有最小交易天数
+  return 'N/A' // 第三阶段没有最小交易天数，返回N/A代替0
 }
 
 const noAccountListData = computed(() => {
@@ -845,8 +856,7 @@ const handleNextLevel = async account => {
 
     // 成功响应后刷新账户列表
     if (response?.data) {
-      await accountListV2Store.fetchAccountList()
-      showToast(t('ACCOUNT_LIST.MESSAGES.NEXT_LEVEL_SUCCESS'))
+      await accountListV2Store.fetchAccountListV2()
     } else {
       showToast(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
     }
