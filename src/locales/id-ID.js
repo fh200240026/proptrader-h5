@@ -332,14 +332,14 @@ export const TEXTS = {
       LOGIN: 'Login:',
       BALANCE: 'Saldo:',
       RESULT: 'Hasil:',
-      METHOD: 'Metode:',
+      METHOD: 'Tipe Akun:',
       CHALLENGE_TYPE: 'Tipe Challenge:',
       STAGE: 'Fase:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'Akun Normal',
+      FREE: 'Akun Percubaan',
+      PAY_LATER: 'Akun Percubaan, Bayar Kemudian'
     },
     STATUS: {
       SUCCESS: 'Berhasil',

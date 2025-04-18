@@ -318,14 +318,14 @@ export const TEXTS = {
       LOGIN: 'Đăng nhập:',
       BALANCE: 'Số dư:',
       RESULT: 'Kết quả:',
-      METHOD: 'Phương thức:',
+      METHOD: 'Loại tài khoản:',
       CHALLENGE_TYPE: 'Loại thử thách:',
       STAGE: 'Giai đoạn:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'Tài khoản thường',
+      FREE: 'Tài khoản dùng thử',
+      PAY_LATER: 'Tài khoản dùng thử, thanh toán sau'
     },
     STATUS: {
       SUCCESS: 'Thành công',

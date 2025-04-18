@@ -331,14 +331,14 @@ export const TEXTS = {
       LOGIN: 'लॉगिन:',
       BALANCE: 'बैलेंस:',
       RESULT: 'परिणाम:',
-      METHOD: 'विधि:',
+      METHOD: 'खाता प्रकार:',
       CHALLENGE_TYPE: 'चैलेंज प्रकार:',
       STAGE: 'चरण:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'विधि',
+      FREE: 'विधि',
+      PAY_LATER: 'विधि'
     },
     STATUS: {
       SUCCESS: 'सफल',

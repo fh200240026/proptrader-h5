@@ -340,14 +340,15 @@ export const TEXTS = {
       LOGIN: 'Login:',
       BALANCE: 'Balance:',
       RESULT: 'Result:',
-      METHOD: 'Method:',
+      METHOD: 'Account Plan:',
+      ACCOUNT_PLAN: '',
       CHALLENGE_TYPE: 'Challenge Type:',
       STAGE: 'Stage:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'Standard Account',
+      FREE: 'Withdrawable Trial Account',
+      PAY_LATER: 'Pay Later Account'
     },
     STEPS: {
       STEP_1: 'Step 1',

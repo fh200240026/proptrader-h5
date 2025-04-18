@@ -311,14 +311,14 @@ export const TEXTS = {
       LOGIN: 'لاگ ان:',
       BALANCE: 'بیلنس:',
       RESULT: 'نتیجہ:',
-      METHOD: 'طریقہ:',
+      METHOD: 'اکاؤنٹ کی قسم:',
       CHALLENGE_TYPE: 'چیلنج قسم:',
       STAGE: 'مرحلہ:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'طریقہ',
+      FREE: 'طریقہ',
+      PAY_LATER: 'طریقہ'
     },
     STATUS: {
       SUCCESS: 'موفق',

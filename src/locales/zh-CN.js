@@ -317,14 +317,14 @@ export const TEXTS = {
       LOGIN: '登录:',
       BALANCE: '余额:',
       RESULT: '结果:',
-      METHOD: '方式:',
+      METHOD: '产品类型:',
       CHALLENGE_TYPE: '挑战类型:',
       STAGE: '阶段:'
     },
     METHOD_TYPES: {
-      NORMAL: '普通',
-      FREE: '免费',
-      PAY_LATER: '先挑战，后付款'
+      NORMAL: '正常账户',
+      FREE: '免费账户',
+      PAY_LATER: '先用后付'
     },
     STEPS: {
       STEP_1: '步骤 1',

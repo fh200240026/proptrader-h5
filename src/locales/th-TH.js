@@ -329,14 +329,14 @@ export const TEXTS = {
       LOGIN: 'เข้าสู่ระบบ:',
       BALANCE: 'ยอดเงิน:',
       RESULT: 'ผลลัพธ์:',
-      METHOD: 'วิธีการ:',
+      METHOD: 'ประเภทบัญชี:',
       CHALLENGE_TYPE: 'ประเภทความท้าทาย:',
       STAGE: 'ขั้นตอน:'
     },
     METHOD_TYPES: {
-      NORMAL: 'Normal',
-      FREE: 'Free',
-      PAY_LATER: 'Challenge first, Pay later'
+      NORMAL: 'บัญชีปกติ',
+      FREE: 'บัญชีทดลอง',
+      PAY_LATER: 'บัญชีทดลอง, ชำระภายหลัง'
     },
     STATUS: {
       SUCCESS: 'สำเร็จ',
