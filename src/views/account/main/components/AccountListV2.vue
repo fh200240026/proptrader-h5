@@ -865,6 +865,7 @@ const handleNextLevel = async account => {
 
     // 检查错误码是否为2000，如果是则显示支付弹窗
     if (error.code === '2000') {
+      ftmoChallengeOrderId.value = account.ftmoChallengeOrderId
       try {
         // 直接从API获取数据
         const payLaterResponse = await getPayLaterDetailApi()

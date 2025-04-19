@@ -59,7 +59,8 @@ const transformApiData = (data = []) => {
       currentMaxLoss: item.currentMaxLoss,
       currentProfit: item.currentProfit,
       step1passTime: item.step1passTime,
-      step2passTime: item.step2passTime
+      step2passTime: item.step2passTime,
+      ftmoChallengeOrderId: item.ftmoChallengeOrderId
     }))
   } catch (error) {
     console.error('Error transforming account list v2 data:', error)
