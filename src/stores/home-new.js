@@ -10,7 +10,8 @@ export const useHomeNewStore = defineStore('homeNew', () => {
     couponCount: 0,
     combineCoupons: [],
     firstPrice: 0,
-    ftmoChallengeOrderId: ''
+    ftmoChallengeOrderId: '',
+    secondaryBanners: []
   })
   const loading = ref(false)
   const error = ref(null)

@@ -45,7 +45,8 @@ const transformApiData = (data = {}) => {
       combineCoupons = [],
       promotionsLogId,
       firstPrice = 0,
-      ftmoChallengeOrderId = ''
+      ftmoChallengeOrderId = '',
+      secondaryBanners = []
     } = data
 
     const result = {
@@ -60,7 +61,13 @@ const transformApiData = (data = {}) => {
       combineCoupons: combineCoupons || [],
       promotionsLogId: promotionsLogId,
       ftmoChallengeOrderId: ftmoChallengeOrderId,
-      firstPrice
+      firstPrice,
+      secondaryBanners: secondaryBanners.map(banner => ({
+        picUrl: banner.picUrl,
+        jumpType: banner.jumpType,
+        url: banner.url,
+        id: banner.id
+      }))
     }
     console.log('transformApiData output:', result)
     return result
@@ -71,7 +78,8 @@ const transformApiData = (data = {}) => {
       popUps: [],
       couponCount: 0,
       combineCoupons: [],
-      firstPrice: 0
+      firstPrice: 0,
+      secondaryBanners: []
     }
   }
 }

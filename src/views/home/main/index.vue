@@ -5,6 +5,7 @@
         <notification />
         <banner />
         <why-choose-us />
+        <secondary-banner />
         <account-size />
         <trader-testimonials />
         <global-earnings />
@@ -24,6 +25,7 @@ import TabBar from '@/components/common/TabBar.vue'
 import AccountSize from './components/AccountSize.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'
+import SecondaryBanner from './components/SecondaryBanner.vue'
 import WhyChooseUs from './components/WhyChooseUs.vue'
 import TraderTestimonials from './components/TraderTestimonials.vue'
 import GlobalEarnings from './components/GlobalEarnings.vue'

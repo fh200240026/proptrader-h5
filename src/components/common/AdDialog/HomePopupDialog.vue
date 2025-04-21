@@ -89,16 +89,16 @@ const POPUP_COMPONENTS = {
 
 // 弹窗类型对应的最小化位置配置
 const POPUP_POSITIONS = {
-  [POPUP_NAMES.FREE_1000]: { x: -35, y: 255 },
-  [POPUP_NAMES.FIRST_2000]: { x: -35, y: 255 },
-  [POPUP_NAMES.FREE_TRAIL]: { x: -35, y: 255 },
-  [POPUP_NAMES.BUY_ONE_GET_ONE]: { x: -35, y: 255 },
-  [POPUP_NAMES.FIRST_1000]: { x: -50, y: 255 },
-  [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 255 },
-  [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 255 },
-  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: { x: -35, y: 255 },
-  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 255 },
-  default: { x: -35, y: 255 } // 默认位置
+  [POPUP_NAMES.FREE_1000]: { x: -35, y: 300 },
+  [POPUP_NAMES.FIRST_2000]: { x: -35, y: 300 },
+  [POPUP_NAMES.FREE_TRAIL]: { x: -35, y: 300 },
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: { x: -35, y: 300 },
+  [POPUP_NAMES.FIRST_1000]: { x: -50, y: 300 },
+  [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 300 },
+  [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 300 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: { x: -35, y: 300 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 300 },
+  default: { x: -35, y: 300 } // 默认位置
 }
 
 // 弹窗类型映射配置
