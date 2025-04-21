@@ -13,7 +13,7 @@
         @click="handleBannerClick(banner)"
         v-loading="{
           show: imageLoadingMap[banner.id],
-          height: '100%'
+          height: '120px'
         }"
       >
         <img

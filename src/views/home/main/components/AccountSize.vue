@@ -817,8 +817,10 @@ const getCurrentOption = computed(() => {
   return option
 })
 
-// 组件挂载时获取数据
-onMounted(async () => {
+// 组件激活时获取数据
+onActivated(async () => {
+  console.log('account-size-container@@@@@@@@@@@@@')
+
   // 设置默认值
   selectedPhase.value = 'one-phase'
   selectedVbsType.value = 'basic'

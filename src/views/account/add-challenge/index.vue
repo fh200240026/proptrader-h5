@@ -966,12 +966,19 @@ const selectedCoupons = ref([])
 // 获取可用优惠券列表
 const fetchValidCoupons = async () => {
   try {
-    const result = await myCouponsStore.fetchMyCoupons({
+    const params = {
       page: 1,
       limit: 9999,
       state: COUPON_STATE.VALID,
       challengeType: formData.challengeType
-    })
+    }
+
+    // 如果路由参数中存在ftmoChallengeOrderId，将其添加到请求参数中
+    if (route.query.ftmoChallengeOrderId) {
+      params.ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
+    }
+
+    const result = await myCouponsStore.fetchMyCoupons(params)
     myCouponsStore.$patch({
       myCoupons: result
     })

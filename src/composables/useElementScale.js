@@ -78,7 +78,6 @@ export default function useElementScale(options = {}) {
     if (scrollDiff > scaleOptions.scrollVisibilityOptions.threshold && isVisible.value) {
       isScrolling.value = true
       isVisible.value = false
-      console.log('[useElementScale] 触发隐藏:', { scrollDiff, isVisible: isVisible.value })
     }
 
     // 清除之前的定时器
@@ -90,7 +89,6 @@ export default function useElementScale(options = {}) {
     scrollTimeout.value = setTimeout(() => {
       isScrolling.value = false
       isVisible.value = true
-      console.log('[useElementScale] 延时显示:', { isVisible: isVisible.value })
     }, scaleOptions.scrollVisibilityOptions.hideDelay)
   }
 
@@ -115,13 +113,6 @@ export default function useElementScale(options = {}) {
     const currentTouchY = event.touches[0].clientY
     const touchDiff = Math.abs(currentTouchY - lastTouchY.value)
 
-    console.log('[useElementScale] 触摸移动:', {
-      currentTouchY,
-      lastTouchY: lastTouchY.value,
-      touchDiff,
-      threshold: scaleOptions.scrollVisibilityOptions.threshold
-    })
-
     if (touchDiff > scaleOptions.scrollVisibilityOptions.threshold) {
       handleScrollHide(touchDiff)
     }
@@ -135,23 +126,12 @@ export default function useElementScale(options = {}) {
   const handleScroll = event => {
     // 如果未启用滚动隐藏功能或未处于缩小状态，直接返回
     if (!scaleOptions.scrollVisibilityOptions.enabled || !isMinimized.value) {
-      console.log('[useElementScale] 滚动处理被跳过:', {
-        enabled: scaleOptions.scrollVisibilityOptions.enabled,
-        isMinimized: isMinimized.value
-      })
       return
     }
 
     const container = event.target
     const currentScrollTop = container.scrollTop
     const scrollDiff = Math.abs(currentScrollTop - lastScrollTop.value)
-
-    console.log('[useElementScale] 滚动检测:', {
-      currentScrollTop,
-      lastScrollTop: lastScrollTop.value,
-      scrollDiff,
-      threshold: scaleOptions.scrollVisibilityOptions.threshold
-    })
 
     handleScrollHide(scrollDiff)
     lastScrollTop.value = currentScrollTop
@@ -161,14 +141,12 @@ export default function useElementScale(options = {}) {
   const initScrollListener = () => {
     // 如果未启用滚动隐藏功能，不初始化监听器
     if (!scaleOptions.scrollVisibilityOptions.enabled) {
-      console.log('[useElementScale] 滚动隐藏功能未启用，跳过初始化监听器')
       return
     }
 
     // 查找滚动容器
     const container = document.querySelector(scaleOptions.scrollVisibilityOptions.containerSelector)
     if (container) {
-      console.log('[useElementScale] 找到滚动容器，添加事件监听')
       scrollContainer.value = container
 
       // 添加滚动事件监听
@@ -209,7 +187,6 @@ export default function useElementScale(options = {}) {
 
   // 监听 isMinimized 的变化
   watch(isMinimized, newVal => {
-    console.log('[useElementScale] isMinimized 变化:', newVal)
     if (!newVal) {
       // 如果不是缩小状态，确保元素可见
       isVisible.value = true
@@ -236,7 +213,6 @@ export default function useElementScale(options = {}) {
 
       // 如果没有transform或者是'none'，返回默认值
       if (!transform || transform === 'none') {
-        console.log('[useElementScale] 元素没有transform样式，使用默认值')
         return result
       }
 
@@ -279,10 +255,8 @@ export default function useElementScale(options = {}) {
         }
       }
 
-      console.log('[useElementScale] 提取的transform值:', result)
       return result
     } catch (error) {
-      console.error('[useElementScale] 提取transform值失败:', error)
       return result
     }
   }
@@ -296,17 +270,11 @@ export default function useElementScale(options = {}) {
   const scaleOut = (element, customOptions = {}) => {
     try {
       if (!element || isScaling.value) {
-        console.log(
-          '[useElementScale] 缩放被跳过:',
-          !element ? '元素不存在' : '正在进行其他缩放操作'
-        )
         return false
       }
 
       // 合并自定义选项
       const options = { ...scaleOptions, ...customOptions }
-
-      console.log('[useElementScale] 开始缩放元素')
 
       // 设置状态
       isScaling.value = true
@@ -337,14 +305,12 @@ export default function useElementScale(options = {}) {
 
       // 优先使用上次位置
       if (lastPosition.value.x !== 0 || lastPosition.value.y !== 0) {
-        console.log('[useElementScale] 使用上次位置缩放:', lastPosition.value)
         targetX = lastPosition.value.x
         targetY = lastPosition.value.y
       } else {
         // 首次缩放使用默认位置
         targetX = options.defaultPosition.x
         targetY = options.defaultPosition.y
-        console.log('[useElementScale] 使用默认位置缩放:', { x: targetX, y: targetY })
       }
 
       // 创建GSAP时间线
@@ -388,12 +354,6 @@ export default function useElementScale(options = {}) {
           // 更新状态
           isMinimized.value = true
           isScaling.value = false
-          console.log('[useElementScale] 缩小完成:', {
-            x: targetX,
-            y: targetY,
-            scale: options.toScale
-          })
-
           // 调用结束回调
           if (typeof options.onScaleEnd === 'function') {
             options.onScaleEnd('out', { x: targetX, y: targetY, scale: options.toScale })
@@ -403,7 +363,6 @@ export default function useElementScale(options = {}) {
 
       return true
     } catch (error) {
-      console.error('[useElementScale] 缩放失败:', error)
       isScaling.value = false
       return false
     }
@@ -418,17 +377,11 @@ export default function useElementScale(options = {}) {
   const scaleIn = (element, customOptions = {}) => {
     try {
       if (!element || !isMinimized.value || isScaling.value) {
-        console.log(
-          '[useElementScale] 放大被跳过:',
-          !element ? '元素不存在' : !isMinimized.value ? '元素未被缩小' : '正在进行其他缩放操作'
-        )
         return false
       }
 
       // 合并自定义选项
       const options = { ...scaleOptions, ...customOptions }
-
-      console.log('[useElementScale] 开始放大元素')
 
       // 设置状态
       isScaling.value = true
@@ -446,14 +399,6 @@ export default function useElementScale(options = {}) {
       // 提取当前位置和缩放信息
       const { x: currentX, y: currentY, scale: currentScale } = extractTransformValues(element)
 
-      console.log('[useElementScale] 当前元素状态:', {
-        x: currentX,
-        y: currentY,
-        scale: currentScale,
-        transform: element.style.transform,
-        computedTransform: window.getComputedStyle(element).transform
-      })
-
       // 确保有位置信息 - 使用多种备用策略
       let finalX = currentX
       let finalY = currentY
@@ -467,18 +412,15 @@ export default function useElementScale(options = {}) {
       ) {
         finalX = lastPosition.value.x
         finalY = lastPosition.value.y
-        console.log('[useElementScale] 使用lastPosition作为备用:', { x: finalX, y: finalY })
       }
 
       // 如果缩放值为1或未定义，使用options的toScale
       if (finalScale === options.fromScale) {
         finalScale = options.toScale
-        console.log('[useElementScale] 使用配置的toScale作为备用:', finalScale)
       }
 
       // 保存当前位置，以便下次缩放使用
       lastPosition.value = { x: finalX, y: finalY }
-      console.log('[useElementScale] 保存位置用于下次缩放:', lastPosition.value)
 
       // 创建GSAP时间线
       const tl = gsap.timeline()
@@ -524,7 +466,6 @@ export default function useElementScale(options = {}) {
           // 更新状态
           isMinimized.value = false
           isScaling.value = false
-          console.log('[useElementScale] 放大完成，恢复到原始状态')
 
           // 调用结束回调
           if (typeof options.onScaleEnd === 'function') {
@@ -535,7 +476,6 @@ export default function useElementScale(options = {}) {
 
       return true
     } catch (error) {
-      console.error('[useElementScale] 放大失败:', error)
       isScaling.value = false
       return false
     }
@@ -548,7 +488,6 @@ export default function useElementScale(options = {}) {
   const setLastPosition = position => {
     if (position && typeof position.x === 'number' && typeof position.y === 'number') {
       lastPosition.value = { ...position }
-      console.log('[useElementScale] 更新最后缩放位置:', lastPosition.value)
     }
   }
 

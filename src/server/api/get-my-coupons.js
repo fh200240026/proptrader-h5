@@ -25,7 +25,7 @@ const transformApiData = (response = {}) => {
     return {
       pageCount,
       dataCount,
-      data: data.map(item => {
+      data: data?.map(item => {
         // 计算优惠券显示文本
         let displayText = ''
         if (item.discountRate === 1) {
