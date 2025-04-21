@@ -29,9 +29,7 @@
       <div class="account-title">{{ t('PAY_LATER.ACCOUNT') }}</div>
       <div class="account-amount">
         <span class="currency">$</span>
-        <span class="value">{{
-          formatAccountBalance(payLaterStore.payLaterData.accountBalance)
-        }}</span>
+        <span class="value">{{ formatAccountBalance(selectedAccountSize) }}</span>
       </div>
 
       <div class="account-features">
@@ -95,6 +93,11 @@ const formatAccountBalance = balance => {
 const displayLogList = ref([])
 const currentLogIndex = ref(0)
 let logRotationTimer = null
+
+// 计算属性：当前选中的账户规模
+const selectedAccountSize = computed(() => {
+  return payLaterStore.payLaterData.selectedAccountSize || payLaterStore.payLaterData.accountBalance
+})
 
 // 格式化领取记录文本
 const formatGiveLogText = log => {

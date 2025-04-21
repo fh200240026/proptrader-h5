@@ -1,5 +1,8 @@
 <template>
   <div class="claim-time">
+    <!-- 账户选择 -->
+    <AccountSelector />
+
     <div class="claim-time-header">
       <img
         src="@/assets/images/pay-later/pay-later-claim-time-title-line-left@2x.png"
@@ -33,8 +36,6 @@
             <span class="time-value">{{ t('PAY_LATER.COMING_SOON') }}</span>
           </template>
           <template v-else>
-            <!-- <span class="time-value date-part">{{ displayDate }}</span>
-            <span class="time-value time-part">{{ displayTime }}</span> -->
             <span class="time-value">{{ claimTimePoint }}</span>
           </template>
         </div>
@@ -44,7 +45,7 @@
       <div
         v-if="
           !isCountdownMode &&
-          !isDoneMode &&
+          !isAccountDone &&
           payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.ON_GOING
         "
         class="limited-accounts"
@@ -66,9 +67,8 @@
           alt=""
         />
 
-        <!-- 按钮显示 - 使用v-if/v-else-if/v-else确保只显示一个按钮 -->
-        <!-- 已完成状态 - 最优先判断 -->
-        <div v-if="isDoneMode" class="done-button">
+        <!-- 显示按钮或已完成状态 -->
+        <div v-if="isAccountDone" class="done-button">
           <div class="circle-image"></div>
           <span class="button-text">{{ t('PAY_LATER.RECEIVED') }}</span>
         </div>
@@ -99,9 +99,7 @@
 
         <!-- Claim Now按钮 -->
         <div
-          v-else-if="
-            payLaterStore.payLaterData.claimState === payLaterStore.PAY_LATER_CLAIM_STATE.ON_GOING
-          "
+          v-else-if="canClaimSelectedAccount"
           class="claim-now-button"
           @click="handleClaimNow"
           :class="{ loading: isHandleClaimNowLoading }"
@@ -131,7 +129,7 @@
       <!-- 底部提示文本 -->
       <div class="bottom-text">
         <!-- 已存在状态 -->
-        <template v-if="isDoneMode">
+        <template v-if="isAccountDone">
           <div class="event-not-started-text" v-html="formattedEventExistsText"></div>
         </template>
 
@@ -153,6 +151,7 @@ import { usePayLaterStore } from '@/stores/pay-later'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import Countdown from './Countdown.vue'
+import AccountSelector from './AccountSelector.vue'
 
 const { t } = useI18n()
 const payLaterStore = usePayLaterStore()
@@ -214,6 +213,32 @@ const isCountdownMode = computed(() => {
   return false
 })
 
+// 计算属性：当前选择的账户是否已完成（已领取）
+const isAccountDone = computed(() => {
+  const selectedSize = payLaterStore.payLaterData.selectedAccountSize
+
+  // 如果选中的账户规模等于当前用户的账户规模，并且用户已领取
+  if (selectedSize === payLaterStore.payLaterData.accountBalance) {
+    return payLaterStore.payLaterData.userClaimState === payLaterStore.USER_CLAIM_STATE.RECEIVED
+  }
+
+  // 如果选中的账户规模不在可领取列表中，说明已被领取
+  return !payLaterStore.payLaterData.accountSizeList.includes(selectedSize)
+})
+
+// 计算属性：是否可以领取当前选择的账户
+const canClaimSelectedAccount = computed(() => {
+  const selectedSize = payLaterStore.payLaterData.selectedAccountSize
+
+  // 活动必须在进行中
+  if (payLaterStore.payLaterData.claimState !== payLaterStore.PAY_LATER_CLAIM_STATE.ON_GOING) {
+    return false
+  }
+
+  // 账户规模必须在可领取列表中
+  return payLaterStore.payLaterData.accountSizeList.includes(selectedSize)
+})
+
 // 计算属性：是否是已完成模式
 const isDoneMode = computed(() => {
   return payLaterStore.payLaterData.userClaimState === payLaterStore.USER_CLAIM_STATE.RECEIVED
@@ -256,7 +281,7 @@ const handleClaimNow = async () => {
 
   isHandleClaimNowLoading.value = true
   try {
-    // 调用领取API
+    // 调用领取API，传入选择的账户规模
     const response = await payLaterStore.claimPayLaterAccount()
 
     // 领取结果
@@ -369,7 +394,7 @@ const claimTimePoint = computed(() => {
 
     .limited-accounts {
       position: absolute;
-      top: 70px;
+      top: 60px;
       z-index: 1000;
       display: flex;
       justify-content: center;
@@ -424,13 +449,13 @@ const claimTimePoint = computed(() => {
       align-items: center;
       width: 229.5px;
       height: 221px;
-      margin: -4px 0 0;
+      margin: -14px 0 0;
 
       .wrapper-image {
         position: absolute;
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
       }
 
       .claim-now-button {
@@ -576,7 +601,7 @@ const claimTimePoint = computed(() => {
       align-items: center;
       width: 318px;
       height: 40px;
-      margin: 10px 0 0;
+      margin: -20px 0 0;
       text-align: center;
 
       .event-not-started-text,

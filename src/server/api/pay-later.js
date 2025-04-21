@@ -17,11 +17,12 @@ export const getPayLaterDetailApi = () => {
 }
 
 // 领取后付费账户
-export const claimPayLaterAccountApi = () => {
+export const claimPayLaterAccountApi = accountSize => {
   return apiAdapter(
-    `/ftmo/givePayLaterAccount`,
+    `/ftmo/givePayLaterAccountV2`,
     {
-      method: 'POST'
+      method: 'POST',
+      data: { accountSize }
     },
     {
       path: 'pay-later-claim.js',
@@ -53,7 +54,7 @@ export const getPayLaterAccountGiveLogListApi = () => {
 // 数据转换方法
 const transformApiData = (data = {}) => {
   try {
-    const { giveTime = {}, userGiveState = 0, countDownSeconds = 0 } = data
+    const { giveTime = {}, userGiveState = 0, countDownSeconds = 0, accountSizeList = [] } = data
 
     // 将单个时间段转换为数组格式以兼容现有代码
     const mappedTimeList = [
@@ -71,19 +72,27 @@ const transformApiData = (data = {}) => {
     // 直接从giveTime中获取giveState作为claimState
     const claimState = giveTime.giveState
 
+    // 解析可选账户金额字符串
+    const accountBalanceStr = giveTime.accountBalanceStr || '2000'
+    const accountBalances = accountBalanceStr.split(',').map(Number)
+
     return {
       claimTimeList: mappedTimeList,
       userClaimState: userGiveState,
       accountBalance,
       countDownSeconds: Number(countDownSeconds),
-      claimState // 直接从giveTime中获取状态
+      claimState, // 直接从giveTime中获取状态
+      accountBalances, // 所有可选账户金额
+      accountSizeList // 用户可领取的账户金额列表
     }
   } catch (error) {
     console.error('Error transforming pay later detail data:', error)
     return {
       claimTimeList: [],
       userClaimState: 0,
-      accountBalance: 2000,
+      accountBalance: '',
+      accountBalances: [],
+      accountSizeList: [],
       countDownSeconds: 0,
       remainNum: 0,
       claimState: 0
