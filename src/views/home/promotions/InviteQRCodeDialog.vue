@@ -17,7 +17,7 @@
           />
           <div class="dialog-content">
             <div class="logo-container">
-              <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
+              <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" />
             </div>
 
             <div class="invite-text" v-html="formattedInviteText"></div>

@@ -24,7 +24,7 @@
               src="@/assets/images/certificate/certificate-dialog-mask-logo@2x.png"
               alt="PROP TRADER"
             />
-            <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
+            <!-- <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" /> -->
           </div>
 
           <div class="certificate-info">

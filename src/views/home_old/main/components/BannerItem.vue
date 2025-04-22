@@ -19,7 +19,7 @@
       <div class="info-card">
         <div class="card-header">
           <div class="company-info">
-            <img class="logo" src="@/assets/images/logo/logo_white.png" alt="" />
+            <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="" />
             <div class="rating">
               <div class="name">{{ t('HOME_BANNER.COMPANY_NAME') }}</div>
               <div class="stars">

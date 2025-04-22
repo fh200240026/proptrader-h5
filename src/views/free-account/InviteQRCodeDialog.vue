@@ -16,7 +16,7 @@
         />
         <div class="dialog-content">
           <div class="logo-container">
-            <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
+            <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" />
           </div>
 
           <div class="invite-text">
@@ -86,7 +86,7 @@ import QrcodeVue from 'qrcode.vue'
 import html2canvas from 'html2canvas'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useFreeAccountStore } from '@/stores/free-account'
-import logoColor from '@/assets/images/logo/logo_color.png'
+import logoColor from '@/assets/images/logo/logo_color_new.png'
 import { _getUrlParamValue } from '@/utils'
 
 // 对话框props
@@ -107,7 +107,7 @@ const show = ref(false)
 const homeDataStore = useHomeDataStore()
 const freeAccountStore = useFreeAccountStore()
 const imgSettings = ref({
-  // src: new URL('@/assets/images/logo/logo_color.png', import.meta.url).href,
+  // src: new URL('@/assets/images/logo/logo_color_new.png', import.meta.url).href,
   src: logoColor,
   width: 30,
   height: 30,

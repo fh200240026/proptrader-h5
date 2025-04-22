@@ -1,6 +1,6 @@
 <template>
   <div class="logo">
-    <img src="@/assets/images/logo/logo_white.png" alt="Prop Trader" />
+    <img src="@/assets/images/logo/logo_white_new.png" alt="Prop Trader" />
   </div>
 </template>
 

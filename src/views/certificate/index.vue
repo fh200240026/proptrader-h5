@@ -10,7 +10,7 @@
 
     <!-- LOGO区域 -->
     <div class="logo-container">
-      <img class="logo" src="@/assets/images/logo/logo_white.png" alt="PROP TRADER" />
+      <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" />
     </div>
 
     <!-- 证书内容 -->

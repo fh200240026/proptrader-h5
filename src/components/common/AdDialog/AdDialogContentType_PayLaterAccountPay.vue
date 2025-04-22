@@ -88,9 +88,7 @@ const formattedDescription = computed(() => {
 const handlePay = () => {
   // 获取挑战订单ID
   const ftmoChallengeOrderId =
-    homeNewStore.homeData.ftmoChallengeOrderId ||
-    homeNewStore.homeData?.payLaterAccountList?.[0]?.ftmoChallengeOrderId ||
-    ''
+    homeNewStore.homeData?.payLaterAccountList?.[0]?.ftmoChallengeOrderId || ''
 
   // 准备查询参数
   const query = {
