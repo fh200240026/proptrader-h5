@@ -25,7 +25,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
     accountBalance: 2000,
     accountBalances: [2000],
     accountSizeList: [],
-    selectedAccountSize: null
+    selectedAccountSize: 2000
   })
   const loading = ref(false)
   // 细分各个loading状态
@@ -53,7 +53,7 @@ export const usePayLaterStore = defineStore('pay-later', () => {
       if (payLaterData.value.accountSizeList && payLaterData.value.accountSizeList.length > 0) {
         payLaterData.value.selectedAccountSize = payLaterData.value.accountSizeList[0]
       } else {
-        payLaterData.value.selectedAccountSize = null
+        payLaterData.value.selectedAccountSize = payLaterData.value.accountBalances[0]
       }
 
       return response

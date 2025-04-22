@@ -285,14 +285,7 @@ export const TEXTS = {
     TERMS_AND_CONDITIONS: 'Terms and Conditions',
     BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.',
-    PAY_LATER_CONTINUE_DIALOG: {
-      TITLE: 'Are you sure you want to give up?',
-      DESCRIPTION:
-        'You have already completed the first step of the challenge. After purchasing, you only need to complete one more step to earn the rewards from your [[highlight]]$2,000 challenge account[[/highlight]] and receive a [[highlight]]100% refund[[/highlight]].',
-      CONTINUE: 'Continue',
-      LEAVE: 'Leave'
-    }
+      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'
   },
   PAY_ORDER: {
     TITLE: 'Pay for the order',
@@ -1827,7 +1820,7 @@ export const TEXTS = {
     CLAIM_FOR_FREE: 'Claim for free',
     COMPLETE_STEP: 'Complete the first step, then pay to proceed',
     COMPLETE_STEP_TIP:
-      'After purchasing, simply complete step 2 challenge to earn the rewards from your $2,000 challenge account.',
+      'After purchasing, simply complete step 2 challenge to earn the rewards from your {accountSize} challenge account.',
     TIMEZONE: 'Dubai Time (GMT+4)',
     CLAIM_TIME: 'Claim Time',
     CLAIM_NOW: 'Claim Now',
@@ -1840,7 +1833,7 @@ export const TEXTS = {
     EVENT_NOT_STARTED_YET:
       'The event has not started yet, and it is temporarily unavailable for claiming.',
     EVENT_EXISTS:
-      'You have already claimed the $2,000 challenge first, pay later account and cannot claim it again.',
+      'You have already claimed the {accountSize} challenge first, pay later account and cannot claim it again.',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Gets a [[account-balance]]{balance}[[/account-balance]] Funded Account',
     RESULT_DIALOG: {
@@ -1848,7 +1841,7 @@ export const TEXTS = {
         'You Received Free Account ! Check now!\n[[tip]]* You must check the account information within 7 days, otherwise the challenge opportunity will expire.[[/tip]]',
       FAIL_DESCRIPTION: 'Failed to claim the account. Please try again later.',
       EXISTS_DESCRIPTION:
-        'You already [[highlight]]have a $2,000 challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
+        'You already [[highlight]]have a {accountSize} challenge account[[/highlight]] with the "challenge first, pay later" promotion. Please complete the challenge before claiming another one.',
       SOLD_OUT_DESCRIPTION: 'All accounts have been claimed. Please check back later.',
       TRY_AGAIN: 'Try Again',
       CLOSE: 'Close',

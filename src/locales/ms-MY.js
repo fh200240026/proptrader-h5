@@ -1817,7 +1817,7 @@ export const TEXTS = {
     CLAIM_FOR_FREE: 'Tuntut secara percuma',
     COMPLETE_STEP: 'Selesaikan langkah pertama, kemudian bayar untuk meneruskan',
     COMPLETE_STEP_TIP:
-      'Selepas membeli, hanya perlu selesaikan cabaran langkah 2 untuk mendapatkan ganjaran daripada akaun cabaran $2,000 anda.',
+      'Selepas membeli, hanya perlu selesaikan cabaran langkah 2 untuk mendapatkan ganjaran daripada akaun cabaran {accountSize} anda.',
     TIMEZONE: 'Waktu Dubai (GMT+4)',
     CLAIM_TIME: 'Masa Tuntutan',
     CLAIM_NOW: 'Tuntut Sekarang',
@@ -1829,7 +1829,7 @@ export const TEXTS = {
     LIMITED_ACCOUNTS: 'Akaun terhad tinggal, tuntut sekarang!',
     EVENT_NOT_STARTED_YET: 'Acara belum bermula, dan ia sementara tidak tersedia untuk dituntut.',
     EVENT_EXISTS:
-      'Anda telah menuntut akaun cabaran $2,000 bayar kemudian dan tidak boleh menuntutnya lagi.',
+      'Anda telah menuntut akaun cabaran {accountSize} bayar kemudian dan tidak boleh menuntutnya lagi.',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Mendapat [[account-balance]]{balance}[[/account-balance]] Akaun Bermodal',
     RESULT_DIALOG: {
@@ -1837,7 +1837,7 @@ export const TEXTS = {
         'Anda Menerima Akaun Percuma! Semak sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       FAIL_DESCRIPTION: 'Gagal menuntut akaun. Sila cuba lagi kemudian.',
       EXISTS_DESCRIPTION:
-        'Anda sudah [[highlight]]mempunyai akaun cabaran $2,000[[/highlight]] dengan promosi "cabaran dahulu, bayar kemudian". Sila selesaikan cabaran sebelum menuntut yang lain.',
+        'Anda sudah [[highlight]]mempunyai akaun cabaran {accountSize}[[/highlight]] dengan promosi "cabaran dahulu, bayar kemudian". Sila selesaikan cabaran sebelum menuntut yang lain.',
       SOLD_OUT_DESCRIPTION: 'Semua akaun telah dituntut. Sila semak semula kemudian.',
       TRY_AGAIN: 'Cuba Lagi',
       CLOSE: 'Tutup',

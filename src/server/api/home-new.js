@@ -69,13 +69,7 @@ const transformApiData = (data = {}) => {
         url: banner.url,
         id: banner.id
       })),
-      // payLaterAccountList: payLaterAccountList || [],
-      payLaterAccountList: [
-        {
-          accountSize: 5000.0,
-          ftmoChallengeOrderId: '1913424416158703617'
-        }
-      ]
+      payLaterAccountList: payLaterAccountList || []
     }
     console.log('transformApiData output:', result)
     return result

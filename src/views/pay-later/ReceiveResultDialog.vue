@@ -33,6 +33,10 @@ const props = defineProps({
   resultType: {
     type: Number,
     default: 0
+  },
+  selectedAccountSize: {
+    type: Number,
+    default: 2000
   }
 })
 
@@ -64,7 +68,11 @@ const dialogConfigMap = computed(() => ({
   [payLaterStore.USER_CLAIM_RESULT.EXISTS]: {
     resultClass: 'sorry',
     title: t('PAY_LATER.RESULT_DIALOG.SORRY'),
-    description: formatDescriptionText(t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION')),
+    description: formatDescriptionText(
+      t('PAY_LATER.RESULT_DIALOG.EXISTS_DESCRIPTION', {
+        accountSize: `$${props?.selectedAccountSize?.toLocaleString()}`
+      })
+    ),
     primaryButtonText: t('PAY_LATER.RESULT_DIALOG.CHALLENGE_NOW'),
     secondaryButtonText: t('PAY_LATER.RESULT_DIALOG.LATER'),
     onPrimaryAction: () => {

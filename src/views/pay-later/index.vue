@@ -21,6 +21,7 @@
       <ReceiveResultDialog
         v-model="showResultDialog"
         :result-type="resultType"
+        :selected-account-size="payLaterStore.payLaterData.selectedAccountSize"
         @primary-action="handleResultPrimaryAction"
         @secondary-action="handleResultSecondaryAction"
       />

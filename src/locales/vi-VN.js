@@ -1804,7 +1804,7 @@ export const TEXTS = {
     CLAIM_FOR_FREE: 'Nhận miễn phí',
     COMPLETE_STEP: 'Hoàn thành bước đầu tiên, sau đó thanh toán để tiếp tục',
     COMPLETE_STEP_TIP:
-      'Sau khi mua, chỉ cần hoàn thành thử thách bước 2 để nhận phần thưởng từ tài khoản thử thách $2,000 của bạn.',
+      'Sau khi mua, chỉ cần hoàn thành thử thách bước 2 để nhận phần thưởng từ tài khoản thử thách {accountSize} của bạn.',
     TIMEZONE: 'Giờ Dubai (GMT+4)',
     CLAIM_TIME: 'Thời gian nhận',
     CLAIM_NOW: 'Nhận ngay',
@@ -1815,7 +1815,8 @@ export const TEXTS = {
     RECEIVED: 'Hoàn thành',
     LIMITED_ACCOUNTS: 'Số lượng tài khoản còn hạn chế, nhận ngay!',
     EVENT_NOT_STARTED_YET: 'Sự kiện chưa bắt đầu và tạm thời không khả dụng để nhận.',
-    EVENT_EXISTS: 'Bạn đã nhận tài khoản thử thách $2,000 thanh toán sau và không thể nhận lại.',
+    EVENT_EXISTS:
+      'Bạn đã nhận tài khoản thử thách {accountSize} thanh toán sau và không thể nhận lại.',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Nhận được [[account-balance]]{balance}[[/account-balance]] Tài khoản được tài trợ',
     RESULT_DIALOG: {
@@ -1823,7 +1824,7 @@ export const TEXTS = {
         'Bạn đã nhận được tài khoản miễn phí! Kiểm tra ngay!\n[[tip]]* Bạn phải kiểm tra thông tin tài khoản trong 7 ngày, nếu không, cơ hội thử thách sẽ hết hạn.[[/tip]]',
       FAIL_DESCRIPTION: 'Không thể nhận tài khoản. Vui lòng thử lại sau.',
       EXISTS_DESCRIPTION:
-        'Bạn đã có [[highlight]]tài khoản thử thách $2,000[[/highlight]] với chương trình "thử thách trước, thanh toán sau". Vui lòng hoàn thành thử thách trước khi nhận tài khoản khác.',
+        'Bạn đã có [[highlight]]tài khoản thử thách {accountSize}[[/highlight]] với chương trình "thử thách trước, thanh toán sau". Vui lòng hoàn thành thử thách trước khi nhận tài khoản khác.',
       SOLD_OUT_DESCRIPTION: 'Tất cả tài khoản đã được nhận hết. Vui lòng quay lại sau.',
       TRY_AGAIN: 'Thử lại',
       CLOSE: 'Đóng',

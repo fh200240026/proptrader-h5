@@ -1818,7 +1818,7 @@ export const TEXTS = {
     CLAIM_FOR_FREE: 'Klaim gratis',
     COMPLETE_STEP: 'Selesaikan langkah pertama, lalu bayar untuk melanjutkan',
     COMPLETE_STEP_TIP:
-      'Setelah membeli, cukup selesaikan tantangan langkah 2 untuk mendapatkan hadiah dari akun tantangan $2.000 Anda.',
+      'Setelah membeli, cukup selesaikan tantangan langkah 2 untuk mendapatkan hadiah dari akun tantangan {accountSize} Anda.',
     TIMEZONE: 'Waktu Dubai (GMT+4)',
     CLAIM_TIME: 'Waktu Klaim',
     CLAIM_NOW: 'Klaim Sekarang',
@@ -1830,7 +1830,7 @@ export const TEXTS = {
     LIMITED_ACCOUNTS: 'Akun terbatas tersisa, klaim sekarang!',
     EVENT_NOT_STARTED_YET: 'Acara belum dimulai, dan untuk sementara tidak tersedia untuk diklaim.',
     EVENT_EXISTS:
-      'Anda sudah mengklaim akun tantangan $2.000 bayar kemudian dan tidak dapat mengklaimnya lagi.',
+      'Anda sudah mengklaim akun tantangan {accountSize} bayar kemudian dan tidak dapat mengklaimnya lagi.',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] Mendapatkan [[account-balance]]{balance}[[/account-balance]] Akun Bermodal',
     RESULT_DIALOG: {
@@ -1838,7 +1838,7 @@ export const TEXTS = {
         'Anda Menerima Akun Gratis! Periksa sekarang!\n[[tip]]* Anda harus memverifikasi informasi akun dalam 7 hari, jika tidak, kesempatan tantangan akan berakhir.[[/tip]]',
       FAIL_DESCRIPTION: 'Gagal mengklaim akun. Silakan coba lagi nanti.',
       EXISTS_DESCRIPTION:
-        'Anda sudah [[highlight]]memiliki akun tantangan $2.000[[/highlight]] dengan promosi "tantang dulu, bayar kemudian". Harap selesaikan tantangan sebelum mengklaim yang lain.',
+        'Anda sudah [[highlight]]memiliki akun tantangan {accountSize}[[/highlight]] dengan promosi "tantang dulu, bayar kemudian". Harap selesaikan tantangan sebelum mengklaim yang lain.',
       SOLD_OUT_DESCRIPTION: 'Semua akun telah diklaim. Silakan periksa kembali nanti.',
       TRY_AGAIN: 'Coba Lagi',
       CLOSE: 'Tutup',

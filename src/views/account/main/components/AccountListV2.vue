@@ -302,7 +302,7 @@
     <!-- 支付弹窗 -->
     <pay-later-buy-now-dialog
       v-model="showPayLaterBuyNowDialog"
-      :challenge-amount="accountBalance"
+      :challenge-amount="challengeAmount"
       :ftmo-challenge-order-id="ftmoChallengeOrderId"
       @confirm="handlePayLaterBuyNowConfirm"
       @cancel="handlePayLaterBuyNowCancel"
@@ -818,7 +818,7 @@ onMounted(async () => {
 // 修改nextLevelLoading为Map结构，为每个账户独立保存loading状态
 const nextLevelLoadingMap = reactive(new Map())
 const showPayLaterBuyNowDialog = ref(false)
-const accountBalance = ref(2000) // 默认值，将从API获取
+const challengeAmount = ref(0) // 默认值，将从API获取
 const ftmoChallengeOrderId = ref(null)
 
 // 根据账户获取loading状态
@@ -866,22 +866,9 @@ const handleNextLevel = async account => {
     // 检查错误码是否为2000，如果是则显示支付弹窗
     if (error.code === '2000') {
       ftmoChallengeOrderId.value = account.ftmoChallengeOrderId
-      try {
-        // 直接从API获取数据
-        const payLaterResponse = await getPayLaterDetailApi()
-        if (payLaterResponse?.data) {
-          // 更新账户余额数据
-          accountBalance.value = payLaterResponse.data.accountBalance || 2000
-          if (payLaterResponse.data.ftmoChallengeOrderId) {
-            ftmoChallengeOrderId.value = payLaterResponse.data.ftmoChallengeOrderId
-          }
-        }
-        // 显示支付弹窗
-        showPayLaterBuyNowDialog.value = true
-      } catch (payLaterError) {
-        console.error('Failed to fetch pay later data:', payLaterError)
-        showToast(t('ERRORS.NEXT_LEVEL.FAILED'))
-      }
+      challengeAmount.value = account.balance
+      // 显示支付弹窗
+      showPayLaterBuyNowDialog.value = true
     } else {
       showToast(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
     }

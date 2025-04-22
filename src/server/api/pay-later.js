@@ -61,19 +61,19 @@ const transformApiData = (data = {}) => {
       {
         timeCode: giveTime.timeCode || '',
         timePoint: giveTime.timePoint || '',
-        accountBalance: giveTime.accountBalance || 2000,
+        accountBalance: giveTime.accountBalance,
         claimState: giveTime.giveState
       }
     ]
 
     // 从时间段获取accountBalance
-    const accountBalance = giveTime.accountBalance || 2000
+    const accountBalance = giveTime.accountBalance
 
     // 直接从giveTime中获取giveState作为claimState
     const claimState = giveTime.giveState
 
     // 解析可选账户金额字符串
-    const accountBalanceStr = giveTime.accountBalanceStr || '2000'
+    const accountBalanceStr = giveTime.accountBalanceStr || ''
     const accountBalances = accountBalanceStr.split(',').map(Number)
 
     return {

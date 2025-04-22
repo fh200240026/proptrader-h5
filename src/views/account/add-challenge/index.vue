@@ -222,7 +222,11 @@
                     >
                       <div class="tooltip-content">
                         <template v-if="isFromPayLaterPay">
-                          <span>{{ t('PAY_LATER.COMPLETE_STEP_TIP') }}</span>
+                          <span>{{
+                            t('PAY_LATER.COMPLETE_STEP_TIP', {
+                              accountSize: `$${balanceAmounts[index - (index % 3)]?.toLocaleString()}`
+                            })
+                          }}</span>
                         </template>
                         <template
                           v-else-if="
@@ -453,6 +457,7 @@
     <!-- 添加 PayLaterContinueDialog -->
     <pay-later-continue-dialog
       v-model="showPayLaterContinueDialog"
+      :challenge-amount="formData.balance"
       @confirm="handleContinueConfirm"
       @cancel="handleContinueCancel"
     />

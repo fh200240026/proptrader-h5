@@ -65,7 +65,7 @@ const title = computed(() => {
 // 描述文本，包含高亮部分
 const formattedDescription = computed(() => {
   const rawText = t('PAY_LATER.PAY_NOW_DIALOG.DESCRIPTION', {
-    amount: `$${props.challengeAmount}`
+    amount: `$${props.challengeAmount?.toLocaleString()}`
   })
   return formatHighlightText(rawText)
 })

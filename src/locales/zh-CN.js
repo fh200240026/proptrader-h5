@@ -1779,7 +1779,7 @@ export const TEXTS = {
     VALID_DAYS: '30天有效期',
     CLAIM_FOR_FREE: '免费领取',
     COMPLETE_STEP: '完成第一阶段，然后付费继续',
-    COMPLETE_STEP_TIP: '购买后，只需完成第二阶段挑战即可获得$2,000挑战账户的奖励。',
+    COMPLETE_STEP_TIP: '购买后，只需完成第二阶段挑战即可获得{accountSize}挑战账户的奖励。',
     TIMEZONE: '迪拜时间 (GMT+4)',
     CLAIM_TIME: '领取时间',
     CLAIM_NOW: '立即领取',
@@ -1790,7 +1790,7 @@ export const TEXTS = {
     RECEIVED: '已完成',
     LIMITED_ACCOUNTS: '账户数量有限，马上领取！',
     EVENT_NOT_STARTED_YET: '活动尚未开始，暂时无法领取。',
-    EVENT_EXISTS: '您已经领取了先挑战后付费账户，无法再次领取。',
+    EVENT_EXISTS: '您已经领取了{accountSize}先挑战后付费账户，无法再次领取。',
     LOG_TEXT:
       '[[user-name]]{username}[[/user-name]] 获得了 [[account-balance]]{balance}[[/account-balance]] 的账户',
     RESULT_DIALOG: {
@@ -1798,7 +1798,7 @@ export const TEXTS = {
         '您已领取先挑战后付费账户！立即查看！\n[[tip]]* 您必须在 7 天内核对账户信息，否则挑战机会将过期。[[/tip]]',
       FAIL_DESCRIPTION: '领取账户失败。请稍后再试。',
       EXISTS_DESCRIPTION:
-        '您已经 [[highlight]]拥有一个先挑战后付费账户[[/highlight]]。请在领取另一个账户之前完成挑战。',
+        '您已经 [[highlight]]拥有一个{accountSize}先挑战后付费账户[[/highlight]]。请在领取另一个账户之前完成挑战。',
       SOLD_OUT_DESCRIPTION: '所有账户已被领取完毕。请稍后再来。',
       TRY_AGAIN: '重试',
       CLOSE: '关闭',

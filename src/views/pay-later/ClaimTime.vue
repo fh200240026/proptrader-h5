@@ -313,7 +313,11 @@ onBeforeUnmount(() => {
 // 处理文本高亮的计算属性
 const formattedEventExistsText = computed(() => {
   // 获取原始文本
-  const rawText = t('PAY_LATER.EVENT_EXISTS')
+  const formattedAccountSize =
+    '$' + payLaterStore.payLaterData.selectedAccountSize?.toLocaleString()
+  const rawText = t('PAY_LATER.EVENT_EXISTS', {
+    accountSize: formattedAccountSize
+  })
   // 处理高亮标签
   return rawText.replace(
     /\[\[highlight\]\](.*?)\[\[\/highlight\]\]/g,
