@@ -1686,11 +1686,11 @@ export const TEXTS = {
     },
     PAY_LATER_ACCOUNT_GIVE: {
       TITLE: 'Anda telah dipilih!',
-      DESC: 'Tahniah! Anda telah memenangi peluang untuk mendapatkan [[highlight]]akaun cabaran $2000 percuma[[/highlight]]. Tawaran masa terhad! Bayar hanya selepas cabaran berjaya.',
+      DESC: 'Tahniah! Anda telah memenangi peluang untuk mendapatkan [[highlight]]akaun cabaran {accountSize} percuma[[/highlight]]. Tawaran masa terhad! Bayar hanya selepas cabaran berjaya.',
       BUTTON: 'Tuntut Sekarang'
     },
     PAY_LATER_ACCOUNT_PAY: {
-      DESC: 'Langkah pertama anda dalam akaun cabaran $2000 telah berjaya! [[highlight]]Hanya satu langkah lagi untuk mendapatkan ganjaran anda.[[/highlight]] Bayar sekarang untuk meneruskan cabaran!',
+      DESC: 'Langkah pertama anda dalam akaun cabaran {accountSize} telah berjaya! [[highlight]]Hanya satu langkah lagi untuk mendapatkan ganjaran anda.[[/highlight]] Bayar sekarang untuk meneruskan cabaran!',
       BUTTON: 'Bayar Sekarang'
     }
   },

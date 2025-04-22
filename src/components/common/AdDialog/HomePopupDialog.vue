@@ -97,7 +97,7 @@ const POPUP_POSITIONS = {
   [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 300 },
   [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 300 },
   [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: { x: -35, y: 300 },
-  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 300 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 480 },
   default: { x: -35, y: 300 } // 默认位置
 }
 

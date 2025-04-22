@@ -1699,11 +1699,11 @@ export const TEXTS = {
     },
     PAY_LATER_ACCOUNT_GIVE: {
       TITLE: 'You have been selected!',
-      DESC: "Congratulations! You've won a chance to get a [[highlight]]free $2000 challenge account[[/highlight]]. Limited-time offer! Pay only after a successful challenge.",
+      DESC: "Congratulations! You've won a chance to get a [[highlight]]free {accountSize} challenge account[[/highlight]]. Limited-time offer! Pay only after a successful challenge.",
       BUTTON: 'Claim Now'
     },
     PAY_LATER_ACCOUNT_PAY: {
-      DESC: 'Your first step in the $2000 challenge account was successful！[[highlight]]Just one more step to earn your rewards.[[/highlight]] Pay now to continue the challenge!',
+      DESC: 'Your first step in the {accountSize} challenge account was successful！[[highlight]]Just one more step to earn your rewards.[[/highlight]] Pay now to continue the challenge!',
       BUTTON: 'Pay Now'
     }
   },

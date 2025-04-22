@@ -52,6 +52,19 @@ const { t } = useI18n()
 const router = useRouter()
 const homeNewStore = useHomeNewStore() // 获取homeNewStore
 
+// 获取格式化的账户规模
+const formattedAccountSize = computed(() => {
+  if (!homeNewStore.homeData?.payLaterAccountList?.length) {
+    return '' // 默认值
+  }
+
+  // 获取第一个账户的规模（如有多个账户，可根据实际需求调整逻辑）
+  const accountSize = homeNewStore.homeData.payLaterAccountList[0].accountSize || 2000
+
+  // 格式化账户规模，添加美元符号和千位分隔符
+  return '$' + accountSize.toLocaleString()
+})
+
 // 处理文本高亮的方法
 const formatHighlightText = text => {
   return text.replace(
@@ -62,8 +75,11 @@ const formatHighlightText = text => {
 
 // 格式化描述文本
 const formattedDescription = computed(() => {
-  // 从翻译文件获取带高亮标记的文本
-  const rawText = t('AD_DIALOG.PAY_LATER_ACCOUNT_PAY.DESC')
+  // 从翻译文件获取带高亮标记的文本，并直接传入账户规模作为参数
+  const rawText = t('AD_DIALOG.PAY_LATER_ACCOUNT_PAY.DESC', {
+    accountSize: formattedAccountSize.value
+  })
+
   // 应用高亮格式化
   return formatHighlightText(rawText)
 })
@@ -71,7 +87,10 @@ const formattedDescription = computed(() => {
 // 处理支付按钮点击
 const handlePay = () => {
   // 获取挑战订单ID
-  const ftmoChallengeOrderId = homeNewStore.homeData.ftmoChallengeOrderId
+  const ftmoChallengeOrderId =
+    homeNewStore.homeData.ftmoChallengeOrderId ||
+    homeNewStore.homeData?.payLaterAccountList?.[0]?.ftmoChallengeOrderId ||
+    ''
 
   // 准备查询参数
   const query = {

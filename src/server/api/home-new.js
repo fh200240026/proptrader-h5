@@ -46,7 +46,8 @@ const transformApiData = (data = {}) => {
       promotionsLogId,
       firstPrice = 0,
       ftmoChallengeOrderId = '',
-      secondaryBanners = []
+      secondaryBanners = [],
+      payLaterAccountList = []
     } = data
 
     const result = {
@@ -67,7 +68,14 @@ const transformApiData = (data = {}) => {
         jumpType: banner.jumpType,
         url: banner.url,
         id: banner.id
-      }))
+      })),
+      // payLaterAccountList: payLaterAccountList || [],
+      payLaterAccountList: [
+        {
+          accountSize: 5000.0,
+          ftmoChallengeOrderId: '1913424416158703617'
+        }
+      ]
     }
     console.log('transformApiData output:', result)
     return result
@@ -79,7 +87,8 @@ const transformApiData = (data = {}) => {
       couponCount: 0,
       combineCoupons: [],
       firstPrice: 0,
-      secondaryBanners: []
+      secondaryBanners: [],
+      payLaterAccountList: []
     }
   }
 }

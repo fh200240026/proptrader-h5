@@ -49,11 +49,29 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_NAMES } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
 const imageLoaded = ref(false)
 const { t } = useI18n()
+const homeNewStore = useHomeNewStore()
+
+// 获取格式化的账户规模
+const formattedAccountSize = computed(() => {
+  // if (!homeNewStore.homeData?.payLaterAccountList?.length) {
+  //   return '' // 默认值
+  // }
+
+  // // 获取第一个账户的规模（如有多个账户，可根据实际需求调整逻辑）
+  // const accountSize = homeNewStore.homeData.payLaterAccountList[0].accountSize || 2000
+
+  // // 格式化账户规模，添加美元符号和千位分隔符
+  // return '$' + accountSize.toLocaleString()
+
+  // 暂时先写死
+  return '$2,000'
+})
 
 // 处理文本高亮的方法
 const formatHighlightText = text => {
@@ -65,8 +83,10 @@ const formatHighlightText = text => {
 
 // 计算格式化后的描述文本
 const formattedDescription = computed(() => {
-  // 从翻译文件获取带高亮标记的文本
-  const rawText = t('AD_DIALOG.PAY_LATER_ACCOUNT_GIVE.DESC')
+  // 从翻译文件获取带高亮标记的文本，并直接传入账户规模作为参数
+  const rawText = t('AD_DIALOG.PAY_LATER_ACCOUNT_GIVE.DESC', {
+    accountSize: formattedAccountSize.value
+  })
   // 应用高亮格式化
   return formatHighlightText(rawText)
 })

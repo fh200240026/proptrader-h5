@@ -1674,11 +1674,11 @@ export const TEXTS = {
     },
     PAY_LATER_ACCOUNT_GIVE: {
       TITLE: 'Bạn đã được chọn!',
-      DESC: 'Chúc mừng! Bạn đã nhận được cơ hội nhận [[highlight]]tài khoản thử thách $2000 miễn phí[[/highlight]]. Đề xuất thời gian hạn chế! Chỉ cần thanh toán sau khi thành công thử thách.',
+      DESC: 'Chúc mừng! Bạn đã nhận được cơ hội nhận [[highlight]]tài khoản thử thách {accountSize} miễn phí[[/highlight]]. Đề xuất thời gian hạn chế! Chỉ cần thanh toán sau khi thành công thử thách.',
       BUTTON: 'Nhận ngay'
     },
     PAY_LATER_ACCOUNT_PAY: {
-      DESC: 'Bước đầu tiên của tài khoản thử thách $2000 đã thành công! [[highlight]]Chỉ cần một bước nữa để kiếm lợi nhuận của bạn.[[/highlight]] Thanh toán ngay để tiếp tục thử thách!',
+      DESC: 'Bước đầu tiên của tài khoản thử thách {accountSize} đã thành công! [[highlight]]Chỉ cần một bước nữa để kiếm lợi nhuận của bạn.[[/highlight]] Thanh toán ngay để tiếp tục thử thách!',
       BUTTON: 'Thanh toán ngay'
     }
   },

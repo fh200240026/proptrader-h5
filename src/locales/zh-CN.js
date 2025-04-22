@@ -1655,11 +1655,11 @@ export const TEXTS = {
     },
     PAY_LATER_ACCOUNT_GIVE: {
       TITLE: '你被选中了！',
-      DESC: '恭喜！你赢得了获得[[highlight]]免费$2000挑战账户[[/highlight]]的机会。限时优惠！成功挑战后支付。',
+      DESC: '恭喜！你赢得了获得[[highlight]]免费{accountSize}挑战账户[[/highlight]]的机会。限时优惠！成功挑战后支付。',
       BUTTON: '立即领取'
     },
     PAY_LATER_ACCOUNT_PAY: {
-      DESC: '你的$2000挑战账户的第一步已经成功！[[highlight]]只需再一步即可获得奖励。[[/highlight]] 现在支付继续挑战！',
+      DESC: '你的{accountSize}挑战账户的第一步已经成功！[[highlight]]只需再一步即可获得奖励。[[/highlight]] 现在支付继续挑战！',
       BUTTON: '立即支付'
     }
   },
