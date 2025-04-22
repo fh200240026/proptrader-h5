@@ -12,7 +12,7 @@
         <community-reviews />
       </div>
     </div>
-    <home-popup-dialog v-if="showAdDialog" />
+    <home-popups-dialog v-if="showAdDialog" />
   </div>
   <tab-bar />
 </template>
@@ -20,7 +20,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import HomePopupDialog from '@/components/common/AdDialog/HomePopupDialog.vue'
+import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import AccountSize from './components/AccountSize.vue'
 import Notification from './components/Notification.vue'
