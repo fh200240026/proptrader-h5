@@ -1661,6 +1661,41 @@ export const TEXTS = {
     PAY_LATER_ACCOUNT_PAY: {
       DESC: '你的{accountSize}挑战账户的第一步已经成功！[[highlight]]只需再一步即可获得奖励。[[/highlight]] 现在支付继续挑战！',
       BUTTON: '立即支付'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: '令人兴奋的促销活动进行中',
+      PROMOTIONS_SUBTITLE:
+        '我们一直在等您！查看下方所有正在进行的独家促销活动 - 不要错过，立即加入！',
+      GET_IT: '立即获取!',
+      FIRST_1000: {
+        TITLE: '只需$6.99即可开始交易',
+        DESC: '限时优惠！立即获取您的资金挑战账户！'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19.8 = $ 2,000',
+        DESC: '2,000资金账户现在仅需$19.8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: '先通过，后付费！',
+        DESC_SIMPLE: '获取免费$2000挑战账户 - 仅在成功后付费！'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: '第一步完成！',
+        DESC_SIMPLE: '立即付款解锁第二步并继续您的${accountSize}挑战'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: '免费资金账户在这里！',
+        DESC: '每天3次，先到先得'
+      },
+      COMBINED_COUPON: {
+        TITLE: '最高50%折扣',
+        DESC: '新用户获得3张独家优惠券：50%、40%和30%折扣！'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: '当前的产品活动不满意？',
+      SUBTITLE: '没关系，去看看其他正在进行的活动吧！',
+      LEAVE: '离开'
     }
   },
   // TabBar相关文本

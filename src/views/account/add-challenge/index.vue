@@ -447,12 +447,8 @@
       </div>
     </bottom-action-sheet>
 
-    <!-- 添加 ContinueDialog -->
-    <continue-dialog
-      v-model="showContinueDialog"
-      @confirm="handleContinueConfirm"
-      @cancel="handleContinueCancel"
-    />
+    <!-- 添加 RetentionDialog -->
+    <retention-dialog v-model="showContinueDialog" @cancel="handleContinueCancel" />
 
     <!-- 添加 PayLaterContinueDialog -->
     <pay-later-continue-dialog
@@ -493,7 +489,7 @@ import {
 } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
 import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-account-and-confirm-pay'
-import ContinueDialog from '@/components/common/ContinueDialog.vue'
+import RetentionDialog from '@/components/common/RetentionDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
 import PayLaterContinueDialog from '@/components/common/PayLaterContinueDialog.vue'
 import { useConfirmPayStore } from '@/stores/confirm-pay'
@@ -963,6 +959,9 @@ watch(
     setChallengeType()
     setDefaultBalance()
     setAccountType() // 添加调用新函数
+    if (route.query.couponId) {
+      setSelectedCoupon(route.query.couponId)
+    }
   },
   { deep: true }
 )

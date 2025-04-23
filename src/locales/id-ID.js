@@ -1695,6 +1695,42 @@ export const TEXTS = {
     PAY_LATER_ACCOUNT_PAY: {
       DESC: 'Langkah pertama Anda dalam {accountSize} tantangan akun berhasil! [[highlight]]Hanya satu langkah lagi untuk memperoleh hadiah.[[/highlight]] Bayar sekarang untuk melanjutkan tantangan!',
       BUTTON: 'Bayar Sekarang'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Promosi Menarik Sedang Berlangsung',
+      PROMOTIONS_SUBTITLE:
+        'Kami telah menunggu Anda! Lihat semua promosi eksklusif yang sedang berlangsung di bawah ini - jangan lewatkan, bergabunglah sekarang!',
+      GET_IT: 'Dapatkan!',
+      FIRST_1000: {
+        TITLE: 'Mulai Trading Hanya dengan $6.99',
+        DESC: 'Penawaran terbatas! Dapatkan akun tantangan bermodal Anda hari ini!'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19.8 = $ 2,000',
+        DESC: 'Akun bermodal 2.000 sekarang tersedia hanya dengan $19.8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: 'Lulus Dulu, Bayar Nanti!',
+        DESC_SIMPLE: 'Dapatkan Akun Tantangan $2000 Gratis - Bayar Hanya Jika Anda Berhasil!'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Langkah 1 Selesai!',
+        DESC_SIMPLE:
+          'Bayar sekarang untuk membuka langkah 2 dan lanjutkan tantangan ${accountSize} Anda'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Akun Bermodal Gratis Di Sini!',
+        DESC: '3 Kali Per Hari, Siapa Cepat Dia Dapat'
+      },
+      COMBINED_COUPON: {
+        TITLE: 'Diskon Hingga 50%',
+        DESC: 'Pengguna baru mendapatkan 3 voucher eksklusif: diskon 50%, 40%, dan 30%!'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Tidak puas dengan promosi saat ini?',
+      SUBTITLE: 'Jangan khawatir, lihat aktivitas lain yang sedang berlangsung!',
+      LEAVE: 'Tinggalkan'
     }
   },
   TABBAR: {

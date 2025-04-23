@@ -390,13 +390,14 @@ defineExpose({
 }
 
 .popups-title {
-  width: 297px;
+  width: 280px;
   background: #ffbb32;
   color: #692700;
   font-size: 18px;
   font-weight: bold;
+  line-height: 20px;
   text-align: center;
-  margin-top: 110px;
+  margin-top: 120px;
   margin-bottom: 8px;
 
   // -webkit-text-stroke: 0.5px #ffbb32;
@@ -412,6 +413,7 @@ defineExpose({
   text-align: left;
   margin-bottom: 16px;
   line-height: 16px;
+  min-height: 28px;
 }
 
 .popup-cards {
@@ -504,13 +506,14 @@ defineExpose({
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-shrink: 0;
-  width: 52px;
   height: 24px;
+  padding: 0 4px;
   color: #fff;
   font-size: 12px;
   font-weight: 500;
   text-align: center;
+  flex-shrink: 0;
+  min-width: 52px;
   line-height: 14px;
   background-color: transparent;
   border-radius: 12px;

@@ -1692,6 +1692,42 @@ export const TEXTS = {
     PAY_LATER_ACCOUNT_PAY: {
       DESC: 'Langkah pertama anda dalam akaun cabaran {accountSize} telah berjaya! [[highlight]]Hanya satu langkah lagi untuk mendapatkan ganjaran anda.[[/highlight]] Bayar sekarang untuk meneruskan cabaran!',
       BUTTON: 'Bayar Sekarang'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Promosi Menarik Sedang Berlangsung',
+      PROMOTIONS_SUBTITLE:
+        'Kami telah menunggu anda! Semak semua promosi eksklusif yang sedang berlangsung di bawah - jangan terlepas, sertai sekarang!',
+      GET_IT: 'Dapatkannya!',
+      FIRST_1000: {
+        TITLE: 'Mula Berdagang Dengan Hanya $6.99',
+        DESC: 'Tawaran masa terhad! Dapatkan akaun cabaran bermodal anda hari ini!'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19.8 = $ 2,000',
+        DESC: 'Akaun bermodal 2,000 kini tersedia dengan hanya $19.8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: 'Lulus Dahulu, Bayar Kemudian!',
+        DESC_SIMPLE: 'Dapatkan Akaun Cabaran $2000 Percuma - Bayar Hanya Jika Anda Berjaya!'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Langkah 1 Selesai!',
+        DESC_SIMPLE:
+          'Bayar sekarang untuk membuka langkah 2 dan teruskan cabaran ${accountSize} anda'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Akaun Bermodal Percuma Di Sini!',
+        DESC: '3 Kali Sehari, Siapa Cepat Dia Dapat'
+      },
+      COMBINED_COUPON: {
+        TITLE: 'Diskaun Sehingga 50%',
+        DESC: 'Pengguna baru mendapat 3 baucar eksklusif: diskaun 50%, 40%, dan 30%!'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Tidak berpuas hati dengan promosi semasa?',
+      SUBTITLE: 'Jangan risau, semak aktiviti lain yang sedang berlangsung!',
+      LEAVE: 'Keluar'
     }
   },
   // TabBar相关文本

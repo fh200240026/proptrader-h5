@@ -1728,6 +1728,11 @@ export const TEXTS = {
         TITLE: 'Up to 50% Off',
         DESC: 'New users get 3 exclusive vouchers: 50%, 40%, and 30% off!'
       }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Not satisfied with the current promotions?',
+      SUBTITLE: 'No worries, check out other ongoing activities!',
+      LEAVE: 'Leave'
     }
   },
   // TabBar相关文本

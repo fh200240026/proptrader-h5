@@ -1680,6 +1680,42 @@ export const TEXTS = {
     PAY_LATER_ACCOUNT_PAY: {
       DESC: 'Bước đầu tiên của tài khoản thử thách {accountSize} đã thành công! [[highlight]]Chỉ cần một bước nữa để kiếm lợi nhuận của bạn.[[/highlight]] Thanh toán ngay để tiếp tục thử thách!',
       BUTTON: 'Thanh toán ngay'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Chương Trình Khuyến Mãi Hấp Dẫn Đang Diễn Ra',
+      PROMOTIONS_SUBTITLE:
+        'Chúng tôi đã chờ đợi bạn! Hãy xem tất cả các chương trình khuyến mãi độc quyền đang diễn ra dưới đây - đừng bỏ lỡ, tham gia ngay!',
+      GET_IT: 'Nhận Ngay!',
+      FIRST_1000: {
+        TITLE: 'Bắt Đầu Giao Dịch Chỉ Với $6.99',
+        DESC: 'Ưu đãi có thời hạn! Nhận tài khoản thử thách có vốn của bạn ngay hôm nay!'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19.8 = $ 2,000',
+        DESC: 'Tài khoản có vốn $2,000 hiện có sẵn chỉ với giá $19.8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: 'Vượt Qua Trước, Thanh Toán Sau!',
+        DESC_SIMPLE: 'Nhận Tài Khoản Thử Thách $2000 Miễn Phí - Chỉ Thanh Toán Khi Bạn Thành Công!'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Hoàn Thành Bước 1!',
+        DESC_SIMPLE:
+          'Thanh toán ngay để mở khóa bước 2 và tiếp tục thử thách ${accountSize} của bạn'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Tài Khoản Có Vốn Miễn Phí Tại Đây!',
+        DESC: '3 Lần Mỗi Ngày, Ai Đến Trước Được Phục Vụ Trước'
+      },
+      COMBINED_COUPON: {
+        TITLE: 'Giảm Giá Lên Đến 50%',
+        DESC: 'Người dùng mới nhận 3 phiếu giảm giá độc quyền: giảm 50%, 40% và 30%!'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Không hài lòng với các khuyến mãi hiện tại?',
+      SUBTITLE: 'Đừng lo lắng, hãy xem các hoạt động đang diễn ra khác!',
+      LEAVE: 'Thoát'
     }
   },
   // TabBar相关文本

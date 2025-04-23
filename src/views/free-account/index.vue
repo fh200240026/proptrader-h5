@@ -56,7 +56,8 @@ const resultType = ref(0)
 
 // 返回按钮点击事件
 const handleBack = () => {
-  router.push('/')
+  // router.push('/')
+  router.back()
 }
 
 // 获取按钮点击事件
