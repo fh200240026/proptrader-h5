@@ -61,7 +61,7 @@
         :key="banner.id"
         @click="handleBannerClick(banner)"
         v-loading="{
-          show: homeDataLoading || imageLoadingMap[banner.id],
+          show: homeDataLoading,
           height: '383px'
         }"
       >

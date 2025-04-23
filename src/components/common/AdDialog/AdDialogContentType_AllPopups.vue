@@ -381,7 +381,7 @@ defineExpose({
     width: 100%;
     height: 100%;
     content: '';
-    background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x.png');
+    background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x_high.png');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
