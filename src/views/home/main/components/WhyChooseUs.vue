@@ -1,6 +1,8 @@
 <template>
   <div class="why-choose-us">
-    <h2 class="section-title">{{ t('HOME.WHY_CHOOSE_US.TITLE') }}</h2>
+    <h2 class="section-title">
+      <!-- {{ t('HOME.WHY_CHOOSE_US.TITLE') }} -->
+    </h2>
     <div
       class="stats-container"
       v-optional-scroll="{
@@ -174,6 +176,7 @@ const getIconPath = type => {
     line-height: 18px;
     text-align: center;
     margin-bottom: 12px;
+    min-height: 18px;
   }
 
   .stats-container {
