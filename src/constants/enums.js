@@ -594,7 +594,8 @@ export const POPUP_NAMES = {
   PROMOTIONS_OFF: 'promotionsOff',
   COMBINED_COUPON: 'combinedCoupon',
   PAY_LATER_ACCOUNT_GIVE: 'payLaterAccountGive',
-  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay'
+  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay',
+  FREE_500: 'free500'
 }
 
 // 弹窗链接类型枚举
@@ -687,7 +688,9 @@ export const POPUP_CODE = {
   /** 先用后付账户领取弹窗 */
   PAY_LATER_ACCOUNT_GIVE: 'payLaterAccountGive',
   /** 先用后付账户支付弹窗 */
-  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay'
+  PAY_LATER_ACCOUNT_PAY: 'payLaterAccountPay',
+  /** 免费500弹窗 */
+  FREE_500: 'free500'
 }
 
 /**

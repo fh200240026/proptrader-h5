@@ -1698,6 +1698,36 @@ export const TEXTS = {
     PAY_LATER_ACCOUNT_PAY: {
       DESC: 'Your first step in the {accountSize} challenge account was successful！[[highlight]]Just one more step to earn your rewards.[[/highlight]] Pay now to continue the challenge!',
       BUTTON: 'Pay Now'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Exciting Promotions Ongoing',
+      PROMOTIONS_SUBTITLE:
+        "We've been waiting for you! Check out all the exclusive promotions currently happening below - don't miss out, join now!",
+      GET_IT: 'Get It!',
+      FIRST_1000: {
+        TITLE: 'Start Trading with Just $6.99',
+        DESC: 'Limited-time offer! Get your funded challenge account today!'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19.8 = $ 2,000',
+        DESC: 'The 2,000 funded account is now available for just $19.8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: 'Pass First, Pay Later!',
+        DESC_SIMPLE: 'Get A Free $2000 Challenge Account - Pay Only If You Succeed!'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Step 1 Complete!',
+        DESC_SIMPLE: 'Pay now to unlock step 2 and continue your ${accountSize} challenge'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Free Funded Account Here!',
+        DESC: '3 Times Per Day, First Come First Served'
+      },
+      COMBINED_COUPON: {
+        TITLE: 'Up to 50% Off',
+        DESC: 'New users get 3 exclusive vouchers: 50%, 40%, and 30% off!'
+      }
     }
   },
   // TabBar相关文本

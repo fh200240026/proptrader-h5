@@ -210,7 +210,7 @@ const {
         position.value = { ...pos }
       } else {
         // 恢复完成
-        position.value = { x: 0, y: 0 }
+        position.value = { x: 35, y: 800 }
       }
     }
   }

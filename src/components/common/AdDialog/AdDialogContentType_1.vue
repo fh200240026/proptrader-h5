@@ -62,7 +62,8 @@ const handleStart = () => {
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {
-      popupCode: POPUP_CODE.FIRST2000
+      popupCode: POPUP_CODE.FIRST2000,
+      balance: 2000
     }
   })
   emit('close')

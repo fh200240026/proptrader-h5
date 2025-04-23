@@ -2,521 +2,582 @@
   <van-dialog
     v-model:show="show"
     :show-confirm-button="false"
-    :close-on-click-overlay="true"
-    class-name="home-popups-dialog"
+    :close-on-click-overlay="canCloseOnOverlay"
+    :overlay="!isMinimized && !isOpacity"
+    class-name="ad-modal"
+    ref="adDialogRef"
+    :class="{
+      'minimized-dialog': isMinimized,
+      'is-opacity': isOpacity,
+      'is-hidden': isMinimized && !isVisible
+    }"
     @closed="handleDialogClosed"
   >
-    <div class="popups-content">
-      <div class="popups-title">
-        {{ t('AD_DIALOG.PROMOTIONS_TITLE', 'Exciting Promotions Ongoing') }}
-      </div>
-      <div class="popups-subtitle">
-        {{
-          t(
-            'AD_DIALOG.PROMOTIONS_SUBTITLE',
-            "We've been waiting for you! Check out all the exclusive promotions currently happening below - don't miss out, join now!"
-          )
-        }}
-      </div>
-
-      <div class="popup-cards">
-        <!-- 先用后付的待付款弹窗 -->
-        <template v-if="payLaterAccountList.length > 0">
-          <div
-            v-for="(account, index) in payLaterAccountList"
-            :key="`pay-later-${index}`"
-            class="popup-card-item"
-            @click="handlePayLaterAccountPay(account)"
-          >
-            <div class="card-content">
-              <div class="card-info">
-                <div class="card-title">
-                  {{ t('AD_DIALOG.PAY_LATER_ACCOUNT_PAY.TITLE', 'Pass First, Pay Later!') }}
-                </div>
-                <div class="card-desc">
-                  {{
-                    t(
-                      'AD_DIALOG.PAY_LATER_ACCOUNT_PAY.DESC_SIMPLE',
-                      `Get A Free $${account.accountSize} Challenge Account - Pay Only If You Succeed!`
-                    )
-                  }}
-                </div>
-              </div>
-              <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-            </div>
-          </div>
-        </template>
-
-        <!-- 1k账户首次$6.99弹窗 -->
-        <div
-          v-if="hasPopUp(POPUP_NAMES.FIRST_1000)"
-          class="popup-card-item"
-          @click="handleFirst1000"
-        >
-          <div class="card-content">
-            <div class="card-info">
-              <div class="card-title">
-                {{ t('AD_DIALOG.FIRST_1000.TITLE', 'Start Trading with Just $6.99') }}
-              </div>
-              <div class="card-desc">
-                {{
-                  t(
-                    'AD_DIALOG.FIRST_1000.DESC',
-                    'Limited-time offer! Get your funded challenge account today!'
-                  )
-                }}
-              </div>
-            </div>
-            <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-          </div>
-        </div>
-
-        <!-- 先用后付领取弹窗 -->
-        <div
-          v-if="hasPopUp(POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE)"
-          class="popup-card-item"
-          @click="handlePayLaterAccountGive"
-        >
-          <div class="card-content">
-            <div class="card-info">
-              <div class="card-title">
-                {{ t('AD_DIALOG.PAY_LATER_ACCOUNT_GIVE.TITLE', 'Pass First, Pay Later!') }}
-              </div>
-              <div class="card-desc">
-                {{
-                  t(
-                    'AD_DIALOG.PAY_LATER_ACCOUNT_GIVE.DESC_SIMPLE',
-                    'Get A Free $2000 Challenge Account - Pay Only If You Succeed!'
-                  )
-                }}
-              </div>
-            </div>
-            <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-          </div>
-        </div>
-
-        <!-- 免费500弹窗 -->
-        <div v-if="hasPopUp(POPUP_NAMES.FREE_1000)" class="popup-card-item" @click="handleFree500">
-          <div class="card-content">
-            <div class="card-info">
-              <div class="card-title">
-                {{ t('AD_DIALOG.FREE_FUNDED_ACCOUNT.TITLE', 'Free Funded Account Here!') }}
-              </div>
-              <div class="card-desc">
-                {{
-                  t(
-                    'AD_DIALOG.FREE_FUNDED_ACCOUNT.DESC',
-                    '3 Times Per Day, First Come First Served'
-                  )
-                }}
-              </div>
-            </div>
-            <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-          </div>
-        </div>
-
-        <!-- 注册组合券 -->
-        <div
-          v-if="hasPopUp(POPUP_NAMES.COMBINED_COUPON)"
-          class="popup-card-item"
-          @click="handleCombinedCoupon"
-        >
-          <div class="card-content">
-            <div class="card-info">
-              <div class="card-title">
-                {{ t('AD_DIALOG.COMBINED_COUPON.TITLE', 'Up to 50% Off') }}
-              </div>
-              <div class="card-desc">
-                {{
-                  t(
-                    'AD_DIALOG.COMBINED_COUPON.DESC',
-                    'New users get 3 exclusive vouchers: 50%, 40%, and 30% off!'
-                  )
-                }}
-              </div>
-            </div>
-            <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-          </div>
-        </div>
-
-        <!-- 2k账户首次购买 -->
-        <div
-          v-if="hasPopUp(POPUP_NAMES.FIRST_2000)"
-          class="popup-card-item"
-          @click="handleFirst2000"
-        >
-          <div class="card-content">
-            <div class="card-info">
-              <div class="card-title">
-                {{ t('AD_DIALOG.FIRST_2000.TITLE', '$ 19.8 = $ 2,000') }}
-              </div>
-              <div class="card-desc">
-                {{
-                  t(
-                    'AD_DIALOG.FIRST_2000.DESC',
-                    'The 2,000 funded account is now available for just $19.8'
-                  )
-                }}
-              </div>
-            </div>
-            <div class="get-btn">{{ t('AD_DIALOG.GET_IT', 'Get It!') }}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="dialog-close-btn" @click="handleClose">
-      <van-icon name="cross" size="16" />
+    <div
+      v-if="currentPopUp"
+      class="ad-content"
+      :class="{ 'ad-content-minimized': isMinimized }"
+      :key="currentIndex"
+      ref="contentRef"
+    >
+      <component
+        :is="getPopupComponent(currentPopUp.name)"
+        :popup-data="currentPopUp"
+        v-model:canClose="popupCanClose"
+        ref="popupContentRef"
+        @click="handleClick"
+        @close="handleClose"
+        :class="{ 'popup-minimized': isMinimized }"
+        :is-minimized="isMinimized"
+        v-drag="{
+          enabled: isMinimized,
+          snapEnabled: true,
+          scaleFactor: scaleFactor,
+          position: position,
+          onClick: handleClick,
+          onDragEnd: onDragEnd
+        }"
+      />
     </div>
   </van-dialog>
+  <div v-if="false" class="debug-info">
+    <div>isVisible: {{ isVisible }}</div>
+    <div>isMinimized: {{ isMinimized }}</div>
+    <div>isScaling: {{ isScaling }}</div>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onUnmounted, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 import { useHomeNewStore } from '@/stores/home-new'
-import { POPUP_NAMES, POPUP_CODE } from '@/constants/enums'
+import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { POPUP_NAMES, AD_DIALOG_STORAGE_KEYS } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
+import gsap from 'gsap'
+// 导入自定义缩放Composable
+import useElementScale from '@/composables/useElementScale'
 
-// 获取store、router和i18n
+// 导入弹窗内容组件
+import AdDialogContentType0 from './AdDialogContentType_0.vue'
+import AdDialogContentType1 from './AdDialogContentType_1.vue'
+import AdDialogContentType2 from './AdDialogContentType_2.vue'
+import AdDialogContentType3 from './AdDialogContentType_3.vue'
+import AdDialogContentTypeFirst1000 from './AdDialogContentType_First1000.vue'
+import AdDialogContentTypePromotionsOff from './AdDialogContentType_PromotionsOff.vue'
+import AdDialogContentTypeCombinedCoupon from './AdDialogContentType_CombinedCoupon.vue'
+import AdDialogContentTypePayLaterAccountGive from './AdDialogContentType_PayLaterAccountGive.vue'
+import AdDialogContentTypePayLaterAccountPay from './AdDialogContentType_PayLaterAccountPay.vue'
+import AdDialogContentTypeAllPopups from './AdDialogContentType_AllPopups.vue'
+
+// 获取store和router
+const { isApp, packageName } = useAppsFlyerStore()
 const homeNewStore = useHomeNewStore()
 const router = useRouter()
-const { t } = useI18n()
 
-// 弹窗显示状态
-const show = ref(false)
-
-// 获取后付费账户列表
-const payLaterAccountList = computed(() => {
-  return homeNewStore.homeData?.payLaterAccountList || []
-})
-
-// 获取弹窗列表
-const popUps = computed(() => {
-  return homeNewStore.homeData?.popUps || []
-})
-
-// 检查特定弹窗类型是否存在
-const hasPopUp = popupName => {
-  return popUps.value.includes(popupName)
+// 弹窗类型与组件的映射
+const POPUP_COMPONENTS = {
+  [POPUP_NAMES.FREE_1000]: AdDialogContentType0,
+  [POPUP_NAMES.FIRST_2000]: AdDialogContentType1,
+  [POPUP_NAMES.FREE_TRAIL]: AdDialogContentType2,
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: AdDialogContentType3,
+  [POPUP_NAMES.FIRST_1000]: AdDialogContentTypeFirst1000,
+  [POPUP_NAMES.PROMOTIONS_OFF]: AdDialogContentTypePromotionsOff,
+  [POPUP_NAMES.COMBINED_COUPON]: AdDialogContentTypeCombinedCoupon,
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: AdDialogContentTypePayLaterAccountGive,
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: AdDialogContentTypePayLaterAccountPay
 }
 
-// 处理弹窗关闭
-const handleClose = () => {
-  show.value = false
+// 弹窗类型对应的最小化位置配置
+const POPUP_POSITIONS = {
+  [POPUP_NAMES.FREE_1000]: { x: -35, y: 300 },
+  [POPUP_NAMES.FIRST_2000]: { x: -35, y: 300 },
+  [POPUP_NAMES.FREE_TRAIL]: { x: -35, y: 300 },
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: { x: -35, y: 300 },
+  [POPUP_NAMES.FIRST_1000]: { x: -50, y: 300 },
+  [POPUP_NAMES.PROMOTIONS_OFF]: { x: -35, y: 300 },
+  [POPUP_NAMES.COMBINED_COUPON]: { x: -35, y: 300 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: { x: -35, y: 300 },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: { x: -5, y: 480 },
+  default: { x: -35, y: 300 } // 默认位置
 }
 
-// 处理弹窗完全关闭后的行为
-const handleDialogClosed = () => {
-  // 弹窗完全关闭后的逻辑
-}
-
-// 处理先用后付的待付款弹窗点击
-const handlePayLaterAccountPay = account => {
-  const ftmoChallengeOrderId = account.ftmoChallengeOrderId || ''
-  // 准备查询参数
-  const query = {
-    popupCode: POPUP_CODE.PAY_LATER_ACCOUNT_PAY
-  }
-  // 如果存在挑战订单ID，添加到查询参数中
-  if (ftmoChallengeOrderId) {
-    query.ftmoChallengeOrderId = ftmoChallengeOrderId
-  }
-  // 跳转到购买挑战页面
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
-    query
-  })
-  show.value = false
-}
-
-// 处理1k账户首次$6.99弹窗点击
-const handleFirst1000 = () => {
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
+// 弹窗类型映射配置
+const POPUP_TYPE_MAP = {
+  [POPUP_NAMES.FREE_1000]: {
+    name: POPUP_NAMES.FREE_1000,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE
+  },
+  [POPUP_NAMES.FIRST_2000]: {
+    name: POPUP_NAMES.FIRST_2000,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE
+  },
+  [POPUP_NAMES.FREE_TRAIL]: {
+    name: POPUP_NAMES.FREE_TRAIL,
+    linkType: 0,
+    link: ROUTES.FREE_TRIAL
+  },
+  [POPUP_NAMES.BUY_ONE_GET_ONE]: {
+    name: POPUP_NAMES.BUY_ONE_GET_ONE,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
+    query: {
+      type: POPUP_NAMES.BUY_ONE_GET_ONE
+    }
+  },
+  [POPUP_NAMES.FIRST_1000]: {
+    name: POPUP_NAMES.FIRST_1000,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
     query: {
       type: POPUP_NAMES.FIRST_1000,
       balance: 1000
     }
-  })
-  show.value = false
-}
-
-// 处理先用后付领取弹窗点击
-const handlePayLaterAccountGive = () => {
-  router.push({
-    name: ROUTES.PAY_LATER,
+  },
+  [POPUP_NAMES.PROMOTIONS_OFF]: {
+    name: POPUP_NAMES.PROMOTIONS_OFF,
+    linkType: 0,
+    link: ROUTES.ADD_CHALLENGE,
     query: {
-      type: POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE
+      type: POPUP_NAMES.PROMOTIONS_OFF
     }
-  })
-  show.value = false
-}
-
-// 处理免费500弹窗点击
-const handleFree500 = () => {
-  router.push({
-    name: ROUTES.FREE_ACCOUNT,
-    query: {
-      type: POPUP_NAMES.FREE_1000
-    }
-  })
-  show.value = false
-}
-
-// 处理注册组合券点击
-const handleCombinedCoupon = () => {
-  router.push({
-    name: ROUTES.PROMOTIONS,
+  },
+  [POPUP_NAMES.COMBINED_COUPON]: {
+    name: POPUP_NAMES.COMBINED_COUPON,
+    linkType: 0,
+    link: ROUTES.PROMOTIONS,
     query: {
       type: POPUP_NAMES.COMBINED_COUPON
     }
-  })
-  show.value = false
-}
-
-// 处理2k账户首次购买点击
-const handleFirst2000 = () => {
-  router.push({
-    name: ROUTES.ADD_CHALLENGE,
+  },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE]: {
+    name: POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE,
+    linkType: 0,
+    link: ROUTES.PAY_LATER,
     query: {
-      type: POPUP_NAMES.FIRST_2000
+      type: POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE
     }
-  })
-  show.value = false
+  },
+  [POPUP_NAMES.PAY_LATER_ACCOUNT_PAY]: {
+    name: POPUP_NAMES.PAY_LATER_ACCOUNT_PAY,
+    linkType: 0,
+    link: ROUTES.PAY_LATER,
+    query: {
+      type: POPUP_NAMES.PAY_LATER_ACCOUNT_PAY
+    }
+  }
 }
 
-// 打开弹窗的方法
-const openDialog = () => {
-  show.value = true
+// 响应式状态
+const show = ref(false)
+const popUps = ref([])
+const currentIndex = ref(0)
+const popupCanClose = ref(false)
+const popupContentRef = ref(null)
+const contentRef = ref(null) // 内容元素引用
+const adDialogRef = ref(null)
+const scaleFactor = ref(0.2)
+const isOpacity = ref(false)
+// 拖动相关状态 - 简化为单一坐标
+const position = ref({ x: 0, y: 0 })
+
+// 初始化缩放Composable
+const {
+  isMinimized,
+  isScaling,
+  lastPosition,
+  isVisible,
+  scaleOut: elementScaleOut,
+  scaleIn: elementScaleIn,
+  setLastPosition
+} = useElementScale({
+  initialOptions: {
+    toScale: scaleFactor.value, // 目标缩放比例
+    fromScale: 1, // 初始缩放比例
+    // 不设置默认位置，每次缩放时动态传入
+    transformOrigin: '0% 0%', // 变换原点统一为左上角
+    duration: 0.5, // 动画持续时间
+    scrollVisibilityOptions: {
+      enabled: true,
+      containerSelector: '.scroll-wrapper',
+      threshold: 30,
+      hideDelay: 150
+    },
+    onScaleEnd: (direction, pos) => {
+      if (direction === 'out') {
+        // 缩小完成
+        position.value = { ...pos }
+      } else {
+        // 恢复完成
+        position.value = { x: 35, y: 800 }
+      }
+    }
+  }
+})
+
+// 会话存储相关方法
+const getLastViewedIndex = () => {
+  const lastIndex = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
+  return lastIndex ? parseInt(lastIndex) : 0
+}
+
+const saveCurrentIndex = index => {
+  sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX, index)
+}
+
+const markPopupsAsFinished = () => {
+  sessionStorage.setItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG, 'true')
+}
+
+// 计算属性
+const currentPopUp = computed(() => {
+  if (currentIndex.value === undefined) return false
+  return popUps.value[currentIndex.value]
+})
+
+const canCloseOnOverlay = computed(() => popupCanClose.value)
+
+// 根据弹窗name获取对应的组件
+// const getPopupComponent = name => POPUP_COMPONENTS[name] || null
+// 所有弹窗组件
+const getPopupComponent = name => AdDialogContentTypeAllPopups
+
+// 获取弹窗数据
+const fetchPopUps = async () => {
+  if (show.value) return
+
+  try {
+    const popUpsList = homeNewStore.homeData.popUps
+    if (popUpsList?.length) {
+      popUps.value = popUpsList.map(type => POPUP_TYPE_MAP[type] || null).filter(Boolean)
+      if (!popUps.value.length) {
+        return
+      }
+
+      const isFinished = sessionStorage.getItem(AD_DIALOG_STORAGE_KEYS.FINISH_FLAG) === 'true'
+      currentIndex.value = getLastViewedIndex()
+
+      if (currentIndex.value >= popUps.value.length) {
+        markPopupsAsFinished()
+        sessionStorage.removeItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
+        currentIndex.value = 0
+      }
+
+      show.value = true
+
+      // 如果已经查看过全部弹窗，直接以缩小状态显示
+      if (isFinished) {
+        isOpacity.value = true
+        // 使用 nextTick 确保弹窗元素已经渲染完成
+        nextTick(() => {
+          adDialogPopOut()
+        })
+      }
+    }
+  } catch (error) {
+    console.error('Failed to fetch pop-ups:', error)
+  }
 }
 
 // 监听 homeNewStore 中的 popUps 数据变化
 watch(
-  () => homeNewStore.homeData,
-  newData => {
-    if (
-      newData?.popUps?.length ||
-      (newData?.payLaterAccountList && newData.payLaterAccountList.length > 0)
-    ) {
-      show.value = true
+  () => homeNewStore.homeData.popUps,
+  newPopUps => {
+    const canShow = !isApp || (isApp && packageName === 'proptrader.version100')
+    if (newPopUps?.length && canShow) {
+      fetchPopUps()
     }
   },
   { immediate: true }
 )
 
-// 暴露方法给父组件
-defineExpose({
-  openDialog
+// vDrag指令的onDragEnd回调函数，记录最终拖拽位置
+const onDragEnd = pos => {
+  console.log('拖拽结束，最终位置:', pos)
+  // 使用Composable的方法更新位置
+  setLastPosition(pos)
+  // 更新位置状态
+  position.value = { ...pos }
+}
+
+// 弹窗缩放相关方法 - 使用Composable
+const adDialogPopOut = () => {
+  // 获取内容元素
+  const contentElement = popupContentRef.value?.$el
+
+  if (!contentElement) {
+    console.warn('缩小失败: 内容元素不存在')
+    return
+  }
+
+  // 根据当前弹窗类型获取对应的位置
+  const popupType = currentPopUp.value?.name
+  // const targetPosition = POPUP_POSITIONS[popupType] || POPUP_POSITIONS.default
+  const targetPosition = { x: -5, y: 480 }
+
+  console.log('当前弹窗类型及目标位置:', {
+    type: popupType,
+    position: targetPosition
+  })
+
+  console.log('开始缩小弹窗，元素状态:', {
+    transform: contentElement.style.transform,
+    computed: window.getComputedStyle(contentElement).transform,
+    position: position.value,
+    lastPosition: lastPosition.value
+  })
+
+  // 调用Composable方法执行缩小，传入当前弹窗类型对应的位置
+  const success = elementScaleOut(contentElement, {
+    defaultPosition: targetPosition,
+    transformOrigin: '0% 0%' // 统一变换原点为左上角
+  })
+
+  if (success) {
+    console.log('缩小操作已启动，目标位置:', targetPosition)
+  } else {
+    console.warn('缩小操作未能启动')
+  }
+}
+
+// 恢复到原来的位置 - 使用Composable
+const adDialogPopIn = () => {
+  // 获取内容元素
+  const contentElement = popupContentRef.value?.$el
+
+  if (!contentElement) {
+    console.warn('放大失败: 内容元素不存在')
+    return
+  }
+
+  console.log('开始放大弹窗，元素状态:', {
+    transform: contentElement.style.transform,
+    computed: window.getComputedStyle(contentElement).transform,
+    position: position.value
+  })
+
+  // 调用Composable方法执行放大
+  const success = elementScaleIn(contentElement)
+
+  if (success) {
+    console.log('放大操作已启动')
+  } else {
+    console.warn('放大操作未能启动')
+  }
+}
+
+// 事件处理方法
+const handleClose = () => {
+  adDialogPopOut()
+  markPopupsAsFinished()
+}
+
+const handleClick = () => {
+  // 仅当处于最小化状态时，触发子组件的点击处理方法
+  // if (isMinimized.value) {
+  //   popupContentRef.value?.handleMinimizedClick()
+  // }
+
+  if (isMinimized.value) {
+    adDialogPopIn()
+  }
+}
+
+const handleDialogClosed = () => {
+  // 如果是缩小状态，不执行下一轮弹窗逻辑
+  if (isMinimized.value) {
+    return
+  }
+
+  if (currentIndex.value < popUps.value.length - 1) {
+    saveCurrentIndex(currentIndex.value + 1)
+    currentIndex.value++
+    popupCanClose.value = false
+    show.value = true
+  } else {
+    adDialogPopOut()
+    markPopupsAsFinished()
+  }
+}
+
+watch(isMinimized, newVal => {
+  if (newVal) {
+    isOpacity.value = false
+  }
+})
+
+// 生命周期钩子
+onMounted(() => {})
+
+onUnmounted(() => {
+  // 清理由Composable管理的动画 - 已在Composable中处理
 })
 </script>
 
 <style lang="scss" scoped>
-.popups-content {
-  position: relative;
+.ad-content {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 375px;
-  height: 573px;
-  padding: 24px 16px;
-  border-radius: 12px;
-  max-height: 80vh;
-  overflow-y: auto;
-  background-color: transparent;
-  font-family: $font-family-sf-pro-display;
-
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-pro-display;
-  }
-
-  &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    content: '';
-    border-radius: 12px;
-  }
-
-  &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 12px;
-  }
-}
-
-.popups-title {
-  margin-top: 110px;
-  width: 297px;
-  color: #692700;
-  font-size: 18px;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.popups-subtitle {
-  width: 252px;
-  color: rgb(0 0 0 / 80%);
-  font-size: 13px;
-  font-weight: 500;
-  text-align: center;
-  margin-bottom: 16px;
-  line-height: 16px;
-}
-
-.popup-cards {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  height: 257px;
-}
-
-.popup-card-item {
-  position: relative;
-  z-index: 1;
-  width: 252px;
-  height: 79px;
-  padding: 16px 8px;
-  cursor: pointer;
-  transition: transform 0.2s;
-  background-color: transparent;
-  overflow: hidden;
-
-  &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-color: #ffaf59;
-    border-radius: 8px;
-  }
-
-  &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/popup-item_background@2x.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 8px;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-}
-
-.card-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   width: 100%;
   height: 100%;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
 }
 
-.card-info {
+.ad-content-minimized {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 8px 12px;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  pointer-events: auto;
+  touch-action: none; /* 防止触摸设备上的默认行为 */
 }
 
-.card-title {
-  color: #fff;
-  font-size: 16px;
-  font-weight: bold;
-  line-height: 16px;
-  margin-bottom: 10px;
+:deep(.popup-minimized) {
+  position: absolute; /* 使用绝对定位 */
+  top: 0; /* 确保靠上 */
+  left: 0; /* 确保靠左 */
+  z-index: 2001;
+  cursor: move; /* 改为move光标 */
+  overflow: visible;
+  transform-origin: 0% 0%; /* 统一变换原点为左上角 */
+  transform: translateZ(0);
+  pointer-events: auto;
+  user-select: none; /* 防止拖动时选中文本 */
+
+  .close-btn {
+    display: none;
+  }
+
+  .bg-element {
+    display: none;
+  }
 }
 
-.card-desc {
-  color: #fff;
-  margin-right: 8px;
-  font-size: 11px;
-  font-weight: normal;
-  line-height: 14px;
-}
-
-.get-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  width: 50px;
-  height: 24px;
-  color: #fff;
+.debug-info {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2002;
+  padding: 10px;
+  background: rgb(0 0 0 / 70%);
+  color: white;
+  border-radius: 4px;
   font-size: 12px;
-  font-weight: bold;
-  text-align: center;
-  background-color: #2d62ee;
-  border-radius: 12px;
-}
-
-.dialog-close-btn {
-  position: absolute;
-  bottom: -18px;
-  left: 50%;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 30px;
-  height: 30px;
-  background: transparent;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border: 1px solid #fff;
-  cursor: pointer;
-
-  :deep(.van-icon) {
-    color: #fff;
-  }
-
-  &:active {
-    opacity: 0.8;
-  }
+  line-height: 1.5;
 }
 </style>
 
 <style lang="scss">
-.home-popups-dialog {
+.ad-dialog-container {
+  position: relative;
+  z-index: 2001;
+  width: 100%;
+  height: 70vh;
+  background-color: red;
+}
+
+.ad-modal {
+  position: relative;
+  top: 50% !important;
+  z-index: 2001;
+  display: flex;
+  align-items: center;
+  width: 100% !important;
+  height: 100%;
+  margin: 0;
+
+  // max-width: calc(100% - 40px) !important;
+  max-width: 100% !important;
   background-color: transparent !important;
+  pointer-events: auto;
   overflow: visible !important;
-  max-width: 375px !important;
-  width: 375px !important;
+  transform: translateZ(0); // 强制使用GPU加速
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  &.minimized-dialog {
+    position: absolute; // 改用absolute定位
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; // 确保整个弹窗容器允许点击穿透
+    overflow: visible;
+
+    // 确保容器在最小化时不会干扰内容定位
+    .van-dialog__content {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      overflow: visible;
+      pointer-events: none; // 允许点击穿透到内容以外的区域
+      will-change: transform;
+      transform: none;
+
+      // 确保内部实际内容区域可接收点击
+      .ad-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; // 确保ad-content也允许点击穿透
+
+        // 只有实际的弹窗内容可以接收点击
+        > * {
+          pointer-events: auto; // 只有实际内容区域接收点击
+          position: relative; // 确保内容保持在正确的层级
+          z-index: 2001; // 保持内容在最上层
+        }
+      }
+    }
+
+    &:not(.is-hidden) {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+    }
+  }
 
   .van-dialog__content {
-    padding: 0;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    pointer-events: auto;
     overflow: visible;
   }
 
-  .van-overlay {
-    background-color: rgb(0 0 0 / 70%);
+  .van-dialog__footer {
+    display: none;
   }
+
+  .van-dialog__indicator {
+    width: 6px;
+    height: 6px;
+    background-color: rgb(255 255 255 / 40%);
+    border: 1px solid rgb(0 0 0 / 10%);
+    opacity: 1;
+    border-radius: 50%;
+    transition: all 0.3s;
+
+    &--active {
+      background-color: $primary-color;
+    }
+  }
+}
+
+.is-opacity {
+  opacity: 0;
 }
 </style>

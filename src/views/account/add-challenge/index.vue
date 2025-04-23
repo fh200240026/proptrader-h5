@@ -550,6 +550,7 @@ const setDefaultBalance = () => {
   let availableAmounts =
     accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
 
+  console.log('availableAmounts: ', availableAmounts)
   // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
   if (isBuyOneGetOne.value) {
     availableAmounts = availableAmounts.filter(amount => amount > 5000)
@@ -558,6 +559,8 @@ const setDefaultBalance = () => {
   const balanceFromQuery = Number(route.query.balance)
 
   // 如果 URL 中有余额参数且在可选范围内，则使用该余额
+  console.log('balanceFromQuery: ', balanceFromQuery)
+  console.log('availableAmounts: ', availableAmounts)
   if (balanceFromQuery && availableAmounts.includes(balanceFromQuery)) {
     formData.balance = balanceFromQuery
   } else {
@@ -1087,10 +1090,26 @@ const setSelectedCoupon = async couponId => {
     })
 
     // 如果优惠券有适用产品，自动选择第一个适用的余额
+    // if (matchedCoupon.applicableProduct) {
+    //   const firstApplicableBalance = Number(matchedCoupon.applicableProduct.split(',')[0])
+    //   if (firstApplicableBalance && balanceAmounts.value.includes(firstApplicableBalance)) {
+    //     formData.balance = firstApplicableBalance
+    //   }
+    // }
+
+    // 如果优惠券有适用产品，自动选择账户规格最大的那个价格
     if (matchedCoupon.applicableProduct) {
-      const firstApplicableBalance = Number(matchedCoupon.applicableProduct.split(',')[0])
-      if (firstApplicableBalance && balanceAmounts.value.includes(firstApplicableBalance)) {
-        formData.balance = firstApplicableBalance
+      // 从applicableProduct字段中解析出所有适用的账户规格并转为数字
+      const applicableBalances = matchedCoupon.applicableProduct
+        .split(',')
+        .map(size => Number(size))
+
+      // 找出其中最大的账户规格
+      const maxApplicableBalance = Math.max(...applicableBalances)
+
+      // 检查最大账户规格是否在可选的余额列表中
+      if (maxApplicableBalance && balanceAmounts.value.includes(maxApplicableBalance)) {
+        formData.balance = maxApplicableBalance
       }
     }
 
