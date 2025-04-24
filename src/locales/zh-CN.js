@@ -1907,6 +1907,46 @@ export const TEXTS = {
       LOGIN_REQUIRED: '登录信息是必需的',
       FETCH_FAILED: '获取证书数据失败'
     }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: '推广员',
+    UNVERIFIED: {
+      DESCRIPTION: '通过推荐朋友加入我们的交易平台赚取佣金。他们交易越多，您赚取的越多！',
+      COMMISSION_STRUCTURE: '佣金结构',
+      EARN_UP_TO: '每位推荐用户可获得高达20%的佣金！',
+      COMMISSION: '佣金',
+      FIRST_PURCHASE: '首次购买',
+      REQUIRED_REVENUE: '所需收入',
+      BECOME_AFFILIATE: '成为推广员',
+      VERIFY_FIRST: '请先完成验证才能成为推广员'
+    },
+    VERIFIED: {
+      WITHDRAWABLE_COMMISSION: '可提现佣金',
+      WITHDRAW_TO_WALLET: '提现到钱包',
+      COMMISSION_LEVEL: '佣金等级',
+      INVITE: '邀请',
+      REFERRAL_LINKS: '推荐链接',
+      QR_CODE: '二维码',
+      POSTER: '海报',
+      DATE: '日期',
+      ACCOUNT: '账户',
+      SEARCH: '搜索',
+      SALES_QUANTITY: '销售数量',
+      COMMISSION_DETAILS: '佣金详情',
+      DETAILS: '详情',
+      BILL_PRODUCT: '账单产品',
+      BILL_AMOUNT: '账单金额',
+      COMMISSION_RATE: '佣金比例',
+      COMMISSION: '佣金',
+      COMMISSION_WITHDRAWAL_HISTORY: '佣金提现历史',
+      WITHDRAW_AMOUNT: '提现金额',
+      STATUS: '状态',
+      SELECT_DATE: '选择日期',
+      SEARCHING: '搜索中...',
+      WITHDRAW_SUCCESS: '提现成功',
+      LINK_COPIED: '推荐链接已复制到剪贴板'
+    }
   }
 }
 

@@ -217,6 +217,7 @@ const handleUserInfo = () => {
       }
 
       .username {
+        width: 110px;
         color: $text-gray-2;
         font-family: $font-family-bold;
         font-size: 14px;

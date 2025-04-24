@@ -10,6 +10,12 @@ fi
 
 sudo chown -R rosygray:rosygray /home/rosygray/project/vebson-prop-trader
 
+# 获取当前分支名，如果无法获取，则默认为 main
+current_branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ -z "$current_branch" ]; then
+    current_branch="main"
+fi
+
 # 显示使用方法
 show_usage() {
     echo "使用方法: "
@@ -46,27 +52,27 @@ do_rebase() {
         # 保存当前rebase后的commit hash
         REBASE_HASH=$(git rev-parse HEAD)
         
-        # 切换回main分支
-        git checkout main
+        # 切换回当前分支
+        git checkout $current_branch
         
         # 创建备份分支（使用当前日期时间作为后缀）
-        BACKUP_BRANCH="main_backup_$(date +%Y%m%d_%H%M%S)"
+        BACKUP_BRANCH="${current_branch}_backup_$(date +%Y%m%d_%H%M%S)"
         echo "创建备份分支: $BACKUP_BRANCH"
         git branch $BACKUP_BRANCH
         
-        # 将main分支重置到rebase后的位置
+        # 将当前分支重置到rebase后的位置
         git reset --hard $REBASE_HASH
         
-        # 强制推送到远程main分支
-        echo "正在强制推送到远程main分支..."
-        git push -f origin main
+        # 强制推送到远程当前分支
+        echo "正在强制推送到远程${current_branch}分支..."
+        git push -f rosygray $current_branch
         
         # 推送备份分支到远程
         echo "推送备份分支到远程..."
-        git push origin $BACKUP_BRANCH
+        git push rosygray $BACKUP_BRANCH
         
         echo "完成！"
-        echo "主分支已更新，备份分支 $BACKUP_BRANCH 已创建并推送到远程"
+        echo "当前分支 $current_branch 已更新，备份分支 $BACKUP_BRANCH 已创建并推送到远程"
     else
         echo "Rebase过程中发生错误"
         echo "请解决冲突后继续，或使用 'git rebase --abort' 取消操作"

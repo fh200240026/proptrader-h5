@@ -56,5 +56,6 @@ export const ROUTES = {
   PAYOUT_RESULT: 'PayoutResult',
   FREE_ACCOUNT: 'FreeAccount',
   PAY_LATER: 'PayLater',
-  TEST_PAY: 'TestPay'
+  TEST_PAY: 'TestPay',
+  AFFILIATE: 'Affiliate'
 }
