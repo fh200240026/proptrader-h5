@@ -835,8 +835,6 @@ const showInfoDialog = info => {
   }
 }
 
-const pdfUrl = '/gtc.pdf'
-
 const pdfContainer = ref(null)
 let pdfh5Instance = null
 
@@ -876,7 +874,7 @@ onMounted(async () => {
   // 确保DOM已经渲染
   nextTick(() => {
     pdfh5Instance = new Pdfh5('#pdfContainer', {
-      pdfurl: '/gtc.pdf'
+      pdfurl: '/Vebson Prop Trading PTC (Updated 23042025).pdf'
     })
 
     pdfh5Instance.on('complete', function (status, msg, time) {
