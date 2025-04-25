@@ -18,6 +18,8 @@
     <meta name="apple-touch-fullscreen" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>Prop Trader</title>
+    <!-- 引入js-cookie库 -->
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
     <style>
       html,
       body {
@@ -123,12 +125,79 @@
         }, 1000)
       })
     </script>
+
+    <!-- 全局工具函数 -->
+    <script>
+      // 从URL获取参数值
+      function getUrlParam(paramName) {
+        const url = window.location.href
+        const paramNameWithEqual = paramName + '='
+        const startIndex = url.indexOf(paramNameWithEqual)
+
+        if (startIndex === -1) return null
+
+        const valueStartIndex = startIndex + paramNameWithEqual.length
+        let endIndex = url.indexOf('&', valueStartIndex)
+
+        if (endIndex === -1) {
+          endIndex = url.indexOf('#', valueStartIndex)
+        }
+
+        if (endIndex === -1) {
+          endIndex = url.length
+        }
+
+        return decodeURIComponent(url.substring(valueStartIndex, endIndex))
+      }
+
+      // 检测当前设备是否为PC端
+      function isPCDevice() {
+        const userAgent = navigator.userAgent.toLowerCase()
+        const mobile = /iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(userAgent)
+        return !mobile
+      }
+
+      // 检查URL中是否包含特定参数
+      function hasUrlParam(paramName, paramValue) {
+        const url = window.location.href
+        const regex = new RegExp(`[?&]${paramName}=${paramValue}`, 'i')
+        return regex.test(url)
+      }
+    </script>
   </head>
   <body>
+    <script>
+      // 处理URL中的token参数
+      ;(function () {
+        // 获取token参数
+        const token = getUrlParam('token')
+
+        // 如果存在token，设置cookie并跳转到首页
+        if (token) {
+          // 检查Cookies对象是否可用
+          if (typeof Cookies !== 'undefined') {
+            console.log('设置token到cookie: ', token)
+            // 设置token到cookie
+            Cookies.set('VEBSON_PROP_TRADER_TOKEN', token)
+
+            // 获取channelCode参数（如果有）
+            const channelCode = getUrlParam('channelCode') || 'prop'
+
+            // 直接跳转到首页，绕过登录页
+            window.location.href = `/#/home?channelCode=${channelCode}`
+          } else {
+            console.error('Cookies库未正确加载，无法设置token')
+          }
+        }
+      })()
+    </script>
     <script>
       // 内联脚本判断是否显示welcome节点
       ;(function () {
         const language_switching = sessionStorage.getItem('language_switching')
+        const isPC = isPCDevice()
+        const isFromClient = hasUrlParam('redirectFrom', 'client')
+        const hasToken = getUrlParam('token') !== null
 
         // 检查当前路径是否在白名单中
         const checkIsInWhiteList = () => {
@@ -153,9 +222,15 @@
           })
         }
 
-        // 如果正在切换语言或者当前路径在白名单中，则不显示欢迎页
-        if (language_switching === 'true' || checkIsInWhiteList()) {
-          console.log('不显示欢迎页：语言切换中或在白名单中')
+        // 如果正在切换语言、是PC设备、来自client跳转、有token参数或当前路径在白名单中，则不显示欢迎页
+        if (
+          language_switching === 'true' ||
+          isPC ||
+          isFromClient ||
+          hasToken ||
+          checkIsInWhiteList()
+        ) {
+          console.log('不显示欢迎页：语言切换中、PC设备、来自client跳转、带有token或在白名单中')
           // 不渲染welcome节点
           document.write('<div id="welcome" style="display:none;"></div>')
         } else {

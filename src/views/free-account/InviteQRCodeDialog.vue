@@ -335,13 +335,16 @@ const saveImage = async () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      width: 44.52%;
+      padding: 2.74%;
       margin-top: 15px;
       background-color: #fff;
       box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 
       .qrcode {
         display: block;
+        width: 100%;
+        height: auto;
       }
 
       .qrcode-logo {
