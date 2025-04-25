@@ -874,7 +874,7 @@ onMounted(async () => {
   // 确保DOM已经渲染
   nextTick(() => {
     pdfh5Instance = new Pdfh5('#pdfContainer', {
-      pdfurl: '/Vebson Prop Trading PTC (Updated 23042025).pdf'
+      pdfurl: '/Vebson-Prop-Trading-PTC.pdf'
     })
 
     pdfh5Instance.on('complete', function (status, msg, time) {

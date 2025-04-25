@@ -16,14 +16,14 @@
       >
         {{ t('ME.BUTTONS.CHECK') }}
       </van-button>
-      <van-button
+      <!-- <van-button
         size="small"
         class="logout-btn"
         :loading="logoutLoading"
         @click="showLogoutDialog"
       >
         {{ t('ME.BUTTONS.LOGOUT') }}
-      </van-button>
+      </van-button> -->
     </div>
 
     <!-- 钱包卡片 -->
@@ -217,6 +217,8 @@ const handleUserInfo = () => {
       }
 
       .username {
+        min-width: 110px;
+        max-width: 180px;
         color: $text-gray-2;
         font-family: $font-family-bold;
         font-size: 14px;
