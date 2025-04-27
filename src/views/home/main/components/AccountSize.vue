@@ -817,7 +817,7 @@ const getCurrentOption = computed(() => {
   return option
 })
 
-// 组件激活时获取数据
+// 组件挂载时获取数据
 onMounted(async () => {
   console.log('account-size-container@@@@@@@@@@@@@')
 
