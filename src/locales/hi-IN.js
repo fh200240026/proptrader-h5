@@ -1368,7 +1368,8 @@ export const TEXTS = {
     CHAT: 'चैट',
     LOGOUT: 'लॉगआउट',
     PROMOTIONS: 'प्रमोशन',
-    BILLING: 'बिलिंग'
+    BILLING: 'बिलिंग',
+    AFFILIATE: 'सहयोगी'
   },
   HOME: {
     BANNER: {
@@ -1956,6 +1957,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'आपने अभी तक यह प्रमाणपत्र प्राप्त नहीं किया है',
       LOGIN_REQUIRED: 'लॉगिन जानकारी आवश्यक है',
       FETCH_FAILED: 'प्रमाणपत्र डेटा प्राप्त करने में विफल'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'सहयोगी',
+    PROMOT: {
+      TITLE: 'प्रमोट',
+      FINISH_KYC_FIRST: 'कृपया पहले अपना KYC पूरा करें!',
+      GO_TO_KYC: 'KYC पर जाएं',
+      KYC_UNDER_REVIEW:
+        'आपका KYC समीक्षा के अधीन है। कृपया धैर्य रखें या ग्राहक सेवा से संपर्क करें।',
+      OK: 'ठीक है',
+      WITHDRAW_SUCCESSFULLY: 'सफलतापूर्वक स्थानांतरित किया गया!\nनिकासी के लिए अपने वॉलेट पर जाएं!',
+      GO_TO_MY_WALLET: 'मेरे वॉलेट पर जाएं'
+    },
+    UNAPPLIED: {
+      TITLE: 'Vebson Prop Trader सहयोगी',
+      DESCRIPTION:
+        'हमारे ट्रेडिंग प्लेटफॉर्म पर दोस्तों को रेफर करके कमीशन कमाएं। जितना अधिक वे ट्रेड करते हैं, उतना अधिक आप कमाते हैं!',
+      COMMISSION_STRUCTURE: 'कमीशन संरचना',
+      EARN_UP_TO: 'अपने प्रत्येक रेफरल प्रयासों के लिए भुगतान किए गए 20% तक कमीशन कमाएं!',
+      COMMISSION: 'कमीशन',
+      FIRST_PURCHASE: 'पहली खरीदारी',
+      SECOND_PURCHASE: 'दूसरी खरीदारी',
+      REQUIRED_REVENUE: 'आवश्यक राजस्व',
+      BECOME_AFFILIATE: 'सहयोगी बनें',
+      VERIFY_FIRST: 'सहयोगी बनने के लिए कृपया पहले सत्यापन पूरा करें',
+      APPLY_SUCCESS: 'सफलतापूर्वक आवेदन किया गया!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'निकासी योग्य कमीशन',
+      WITHDRAW_TO_WALLET: 'वॉलेट में निकालें',
+      COMMISSION_LEVEL: 'कमीशन स्तर',
+      INVITE: 'आमंत्रित करें',
+      REFERRAL_LINKS: 'रेफरल लिंक',
+      QR_CODE: 'QR कोड',
+      POSTER: 'पोस्टर',
+      DATE: 'तिथि',
+      START_DATE: 'आरंभ तिथि',
+      END_DATE: 'समाप्ति तिथि',
+      ACCOUNT: 'खाता',
+      SEARCH: 'खोजें',
+      SALES_QUANTITY: 'बिक्री मात्रा',
+      SALES_AMOUNT: 'बिक्री राशि',
+      COMMISSION_DETAILS: 'कमीशन विवरण',
+      DETAILS: 'विवरण',
+      BILL_PRODUCT: 'बिल उत्पाद',
+      BILL_AMOUNT: 'बिल राशि',
+      COMMISSION_RATE: 'कमीशन दर',
+      COMMISSION: 'कमीशन',
+      COMMISSION_WITHDRAWAL_HISTORY: 'कमीशन निकासी इतिहास',
+      WITHDRAW_AMOUNT: 'निकासी राशि',
+      STATUS: 'स्थिति',
+      SELECT_DATE: 'तिथि चुनें',
+      SEARCHING: 'खोज रहा है...',
+      LINK_COPIED: 'लिंक क्लिपबोर्ड पर कॉपी किया गया',
+      WITHDRAW_SUCCESS: 'निकासी सफल',
+      STATUS_FAIL: 'असफल',
+      STATUS_SUCCESS: 'सफल',
+      STATUS_PAYING: 'भुगतान हो रहा है',
+      STATUS_REVIEW: 'समीक्षा के अधीन'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Prop Trader चैलेंज में भाग लें और अधिक लाभ कमाएं!',
+      SCAN_QR_CODE: 'QR कोड स्कैन करें',
+      DOWNLOAD_NOW: 'अभी डाउनलोड करें!',
+      DOWNLOAD: 'डाउनलोड',
+      DOWNLOAD_SUCCESS: 'डाउनलोड सफल'
     }
   }
 }

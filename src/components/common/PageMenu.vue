@@ -125,6 +125,7 @@ import iconLogout from '@assets/images/icon_logout.png'
 import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
 import iconChat from '@/assets/images/icon_chat@2x.png'
 import iconWalletBalance from '@assets/images/wallet-balance@2x.png'
+import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -194,7 +195,8 @@ const RouteToMenuType = {
   [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
   [ROUTES.FAQ_MAIN]: MenuType.FAQ,
   [ROUTES.CHAT]: MenuType.CHAT,
-  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL
+  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL,
+  [ROUTES.AFFILIATE]: MenuType.AFFILIATE
 }
 
 const router = useRouter()
@@ -282,6 +284,12 @@ const menuList = computed(() => [
     bigIcon: true
   },
   {
+    icon: iconAffiliatee,
+    text: t('MENU.AFFILIATE'),
+    href: ROUTES.AFFILIATE,
+    type: MenuType.AFFILIATE
+  },
+  {
     icon: iconBills,
     text: t('MENU.BILLING'),
     href: ROUTES.MY_BILLING,
@@ -305,12 +313,6 @@ const menuList = computed(() => [
     text: t('MENU.CHAT'),
     href: ROUTES.CHAT,
     type: MenuType.CHAT
-  },
-  {
-    icon: iconAccount,
-    text: t('MENU.AFFILIATE'),
-    href: ROUTES.AFFILIATE,
-    type: MenuType.AFFILIATE
   },
   {
     icon: iconLogout,

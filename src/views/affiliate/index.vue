@@ -27,7 +27,7 @@ const userStore = useCurrentUserInfoStore()
 
 // 计算用户是否已申请成为IB
 const isUserApplied = computed(() => {
-  return userStore.userInfo?.type === 3
+  return userStore.userInfo?.type === 1 || userStore.userInfo?.type === 3
 })
 </script>
 
@@ -37,6 +37,15 @@ const isUserApplied = computed(() => {
   width: 100%;
   height: 100%;
   background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+  &:deep(.van-overlay) {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+
+    // background-color: #fff;
+  }
 
   .affiliate-content {
     position: absolute;

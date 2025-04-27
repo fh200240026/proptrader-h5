@@ -1361,7 +1361,8 @@ export const TEXTS = {
     CHAT: 'แชท',
     LOGOUT: 'ออกจากระบบ',
     PROMOTIONS: 'โปรโมชั่น',
-    BILLING: 'การเรียกเก็บเงิน'
+    BILLING: 'การเรียกเก็บเงิน',
+    AFFILIATE: 'คู่ค้า'
   },
   HOME: {
     BANNER: {
@@ -1940,6 +1941,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'คุณยังไม่ได้รับใบรับรองนี้',
       LOGIN_REQUIRED: 'ต้องการข้อมูลการเข้าสู่ระบบ',
       FETCH_FAILED: 'ไม่สามารถดึงข้อมูลใบรับรองได้'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'คู่ค้า',
+    PROMOT: {
+      TITLE: 'การแจ้งเตือน',
+      FINISH_KYC_FIRST: 'กรุณาทำการยืนยันตัวตน KYC ก่อน!',
+      GO_TO_KYC: 'ไปที่ KYC',
+      KYC_UNDER_REVIEW:
+        'การยืนยันตัวตน KYC ของคุณกำลังตรวจสอบ กรุณารออย่างน้อยหรือติดต่อฝ่ายบริการลูกค้า',
+      OK: 'ตกลง',
+      WITHDRAW_SUCCESSFULLY: 'ถอนเงินสำเร็จ!\nไปที่กระเป๋าเงินของคุณเพื่อถอน!',
+      GO_TO_MY_WALLET: 'ไปที่กระเป๋าเงินของฉัน'
+    },
+    UNAPPLIED: {
+      TITLE: 'คู่ค้า Vebson Prop Trader',
+      DESCRIPTION:
+        'รับค่าคอมมิชชั่นโดยแนะนำเพื่อนไปที่แพลตฟอร์มการเทรดของเรา ยิ่งเพื่อนทำการเทรดมากเท่าไร คุณก็จะได้รับค่าคอมมิชชั่นมากขึ้นเท่านั้น!',
+      COMMISSION_STRUCTURE: 'โครงสร้างค่าคอมมิชชั่น',
+      EARN_UP_TO: 'รับค่าคอมมิชชั่นสูงสุด 20% จากการแนะนำเพื่อน!',
+      COMMISSION: 'ค่าคอมมิชชั่น',
+      FIRST_PURCHASE: 'ครั้งแรกซื้อ',
+      SECOND_PURCHASE: 'ครั้งที่สองซื้อ',
+      REQUIRED_REVENUE: 'รายได้ที่ต้องการ',
+      BECOME_AFFILIATE: 'กลายเป็นคู่ค้า',
+      VERIFY_FIRST: 'กรุณาทำการยืนยันตัวตน KYC ก่อนเพื่อกลายเป็นคู่ค้า',
+      APPLY_SUCCESS: 'การสมัครสำเร็จ!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'ค่าคอมมิชชั่นที่สามารถถอนได้',
+      WITHDRAW_TO_WALLET: 'ถอนไปที่กระเป๋าเงิน',
+      COMMISSION_LEVEL: 'ระดับค่าคอมมิชชั่น',
+      INVITE: 'แนะนำ',
+      REFERRAL_LINKS: 'ลิงค์การแนะนำ',
+      QR_CODE: 'QR Code',
+      POSTER: 'Poster',
+      DATE: 'วันที่',
+      START_DATE: 'วันที่เริ่ม',
+      END_DATE: 'วันที่สิ้นสุด',
+      ACCOUNT: 'บัญชี',
+      SEARCH: 'ค้นหา',
+      SALES_QUANTITY: 'จำนวนการขาย',
+      SALES_AMOUNT: 'จำนวนการขาย',
+      COMMISSION_DETAILS: 'รายละเอียดค่าคอมมิชชั่น',
+      DETAILS: 'รายละเอียด',
+      BILL_PRODUCT: 'บิลสินค้า',
+      BILL_AMOUNT: 'จำนวนบิล',
+      COMMISSION_RATE: 'อัตราค่าคอมมิชชั่น',
+      COMMISSION: 'ค่าคอมมิชชั่น',
+      COMMISSION_WITHDRAWAL_HISTORY: 'ประวัติการถอนค่าคอมมิชชั่น',
+      WITHDRAW_AMOUNT: 'จำนวนการถอน',
+      STATUS: 'สถานะ',
+      SELECT_DATE: 'เลือกวันที่',
+      SEARCHING: 'กำลังค้นหา...',
+      LINK_COPIED: 'ลิงค์ถูกคัดลอกไปยังคลิปบอร์ด',
+      WITHDRAW_SUCCESS: 'ถอนเงินสำเร็จ',
+      STATUS_FAIL: 'ล้มเหลว',
+      STATUS_SUCCESS: 'สำเร็จ',
+      STATUS_PAYING: 'กำลังชำระ',
+      STATUS_REVIEW: 'กำลังตรวจสอบ'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'ร่วมร่วมเป็นคู่ค้า Vebson Prop Trader และรับผลกำไรมากขึ้น!',
+      SCAN_QR_CODE: 'สแกน QR Code',
+      DOWNLOAD_NOW: 'ดาวน์โหลดตอนนี้!',
+      DOWNLOAD: 'ดาวน์โหลด',
+      DOWNLOAD_SUCCESS: 'ดาวน์โหลดสำเร็จ'
     }
   }
 }

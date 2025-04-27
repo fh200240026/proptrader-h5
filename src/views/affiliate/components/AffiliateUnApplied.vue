@@ -2,11 +2,11 @@
   <div class="affiliate-un-applied">
     <!-- <div class="header" :style="{ backgroundImage: `url(${headerBackground})` }"> -->
     <div class="header">
-      <h1 class="title">Vebson Prop Trader Affiliate</h1>
-      <h2 class="subtitle">{{ t('AFFILIATE.UNVERIFIED.COMMISSION_STRUCTURE') }}</h2>
+      <h1 class="title">{{ t('AFFILIATE.UNAPPLIED.TITLE') }}</h1>
+      <h2 class="subtitle">{{ t('AFFILIATE.UNAPPLIED.COMMISSION_STRUCTURE') }}</h2>
       <div class="divider"></div>
       <p class="description">
-        {{ t('AFFILIATE.UNVERIFIED.EARN_UP_TO') }}
+        {{ t('AFFILIATE.UNAPPLIED.EARN_UP_TO') }}
       </p>
     </div>
 
@@ -34,129 +34,33 @@
           :initial-swipe="activeIndex"
           ref="swiper"
         >
-          <!-- Platinum 级别 -->
-          <van-swipe-item key="platinum">
-            <div class="commission-card platinum">
+          <!-- 使用对象配置方式渲染佣金卡片 -->
+          <van-swipe-item v-for="level in commissionLevels" :key="level.key">
+            <div class="commission-card" :class="level.key">
               <div class="card-header">
-                <div class="level-icon platinum"></div>
-                <span class="level-name">Platinum</span>
+                <img :src="level.icon" class="level-icon" :alt="level.name" />
+                <span class="level-name">{{ level.name }}</span>
               </div>
               <div class="commission-details">
                 <div class="commission-row">
                   <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
+                    >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                      t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
                     }})</span
                   >
-                  <span class="value">20%</span>
+                  <span class="value">{{ level.firstPurchaseRate }}</span>
                 </div>
                 <div class="commission-row">
                   <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
+                    >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                      t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
                     }})</span
                   >
-                  <span class="value">10%</span>
+                  <span class="value">{{ level.secondPurchaseRate }}</span>
                 </div>
                 <div class="commission-row">
-                  <span class="label">{{ t('AFFILIATE.UNVERIFIED.REQUIRED_REVENUE') }}</span>
-                  <span class="value">$20,000+</span>
-                </div>
-              </div>
-            </div>
-          </van-swipe-item>
-
-          <!-- Gold 级别 -->
-          <van-swipe-item key="gold">
-            <div class="commission-card gold">
-              <div class="card-header">
-                <div class="level-icon gold"></div>
-                <span class="level-name">Gold</span>
-              </div>
-              <div class="commission-details">
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">15%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">7.5%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label">{{ t('AFFILIATE.UNVERIFIED.REQUIRED_REVENUE') }}</span>
-                  <span class="value">$10,000 - $19,999</span>
-                </div>
-              </div>
-            </div>
-          </van-swipe-item>
-
-          <!-- Silver 级别 -->
-          <van-swipe-item key="silver">
-            <div class="commission-card silver">
-              <div class="card-header">
-                <div class="level-icon silver"></div>
-                <span class="level-name">Silver</span>
-              </div>
-              <div class="commission-details">
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">10%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">5%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label">{{ t('AFFILIATE.UNVERIFIED.REQUIRED_REVENUE') }}</span>
-                  <span class="value">$5,000 - $9,999</span>
-                </div>
-              </div>
-            </div>
-          </van-swipe-item>
-
-          <!-- Bronze 级别 -->
-          <van-swipe-item key="bronze">
-            <div class="commission-card bronze">
-              <div class="card-header">
-                <div class="level-icon bronze"></div>
-                <span class="level-name">Bronze</span>
-              </div>
-              <div class="commission-details">
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">8%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNVERIFIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNVERIFIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">4%</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label">{{ t('AFFILIATE.UNVERIFIED.REQUIRED_REVENUE') }}</span>
-                  <span class="value">$0 - $4,999</span>
+                  <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
+                  <span class="value">{{ level.requiredRevenue }}</span>
                 </div>
               </div>
             </div>
@@ -167,35 +71,75 @@
 
     <!-- 申请成为推广员按钮 -->
     <div class="action-buttons">
-      <van-button type="primary" block class="become-affiliate-btn" @click="handleBecomeAffiliate">
-        <span class="btn-text">{{ t('AFFILIATE.UNVERIFIED.BECOME_AFFILIATE') }}</span>
+      <van-button
+        type="primary"
+        block
+        class="become-affiliate-btn"
+        @click="handleBecomeAffiliate"
+        :loading="loading"
+      >
+        <span class="btn-text">{{ t('AFFILIATE.UNAPPLIED.BECOME_AFFILIATE') }}</span>
         <van-icon name="arrow" />
       </van-button>
     </div>
+
+    <!-- KYC验证弹窗 - 未完成KYC -->
+    <common-dialog
+      v-model="showKycDialog"
+      type="type1"
+      :title="t('AFFILIATE.PROMOT.TITLE')"
+      :description="t('AFFILIATE.PROMOT.FINISH_KYC_FIRST')"
+      :primary-button-text="t('AFFILIATE.PROMOT.GO_TO_KYC')"
+      @primary-action="goToKyc"
+      custom-class="kyc-dialog"
+    />
+
+    <!-- KYC验证弹窗 - KYC审核中 -->
+    <common-dialog
+      v-model="showKycReviewDialog"
+      type="type1"
+      :title="t('AFFILIATE.PROMOT.TITLE')"
+      :description="t('AFFILIATE.PROMOT.KYC_UNDER_REVIEW')"
+      :primary-button-text="t('AFFILIATE.PROMOT.OK')"
+      custom-class="kyc-dialog"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { showToast } from 'vant'
+import { showToast, showLoadingToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
+import { commissionLevels } from '@/constants/affiliate'
+import { upgradeIbApi } from '@/server/api/upgrade-ib'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
+import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
+import CommonDialog from '@/components/common/CommonDialog.vue'
 
 const { t } = useI18n()
 const router = useRouter()
 const swiper = ref(null)
+const userStore = useCurrentUserInfoStore()
+const loading = ref(false)
 
-// 佣金级别
-const commissionLevels = [
-  { key: 'platinum', name: 'Platinum' },
-  { key: 'gold', name: 'Gold' },
-  { key: 'silver', name: 'Silver' },
-  { key: 'bronze', name: 'Bronze' }
-]
+// 弹窗控制
+const showKycDialog = ref(false)
+const showKycReviewDialog = ref(false)
 
 // 当前选中的级别索引
 const activeIndex = ref(0)
+
+// 检查用户是否已验证
+const isUserVerified = computed(() => {
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.COMPLETED
+})
+
+// 计算用户KYC是否正在审核中
+const isKycUnderReview = computed(() => {
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.REVIEWING
+})
 
 // 设置当前选中的级别
 const setActiveLevel = index => {
@@ -212,17 +156,58 @@ const onSwipeChange = index => {
   activeIndex.value = index
 }
 
-// 处理申请成为推广员
-const handleBecomeAffiliate = () => {
-  // 如果用户未验证，引导他们去完成验证
-  showToast({
-    message: t('AFFILIATE.UNVERIFIED.VERIFY_FIRST'),
-    position: 'middle'
-  })
-
-  // 跳转到个人信息页面
+// 跳转到KYC页面
+const goToKyc = () => {
   router.push({ name: ROUTES.INFORMATION })
 }
+
+// 处理申请成为推广员
+const handleBecomeAffiliate = async () => {
+  if (!isUserVerified.value) {
+    // 如果KYC正在审核中，显示审核中弹窗
+    if (isKycUnderReview.value) {
+      showKycReviewDialog.value = true
+    } else {
+      // 如果未完成KYC，显示验证弹窗
+      showKycDialog.value = true
+    }
+    return
+  }
+
+  try {
+    // 显示按钮加载状态
+    loading.value = true
+
+    // 调用升级IB接口
+    await upgradeIbApi()
+
+    // 检查响应状态
+    showToast({
+      message: t('AFFILIATE.UNAPPLIED.APPLY_SUCCESS'),
+      position: 'middle'
+    })
+
+    // 成功后刷新用户数据
+    await userStore.getUserInfo()
+  } catch (error) {
+    showToast({
+      message: error.msg,
+      position: 'middle'
+    })
+  } finally {
+    // 无论成功或失败，都需要关闭按钮加载状态
+    loading.value = false
+  }
+}
+
+// 组件挂载时获取用户信息
+onMounted(async () => {
+  try {
+    await userStore.getUserInfo()
+  } catch (error) {
+    console.error('Failed to get user info:', error)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -239,20 +224,12 @@ const handleBecomeAffiliate = () => {
     width: 100%;
     height: 192px;
     padding: 26px 24px;
-    background-repeat: no-repeat;
     border-radius: 0 0 20px 20px;
     overflow: hidden;
     background-image: url('@/assets/images/affiliate/affiliate-un-applied-header-background@2x.png');
+    background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
-
-    &::after {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, rgb(11 30 58 / 0%) 0%, rgb(11 30 58 / 50%) 100%);
-      content: '';
-    }
 
     .title,
     .subtitle,
@@ -337,14 +314,19 @@ const handleBecomeAffiliate = () => {
   .level-tabs {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin: 30px 0 20px;
+    padding: 0 10px;
+    border-bottom: 0.5px solid rgba(#fff, 20%);
 
     .level-tab {
       position: relative;
       flex: 1;
       padding: 12px 0;
       color: #fff;
+      font-family: $font-family-sf-ui-display;
       font-size: 15px;
+      font-weight: normal;
+      line-height: normal;
       text-align: center;
       cursor: pointer;
 
@@ -352,11 +334,12 @@ const handleBecomeAffiliate = () => {
         color: #e25728;
         font-size: 16px;
         font-weight: 500;
+        line-height: normal;
 
         &::after {
           content: '';
           position: absolute;
-          bottom: 0;
+          bottom: -1.5px;
           left: 0;
           width: 100%;
           height: 2px;
@@ -410,26 +393,10 @@ const handleBecomeAffiliate = () => {
       border-bottom: 1px solid rgb(255 255 255 / 15%);
 
       .level-icon {
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        margin-right: 12px;
-
-        &.platinum {
-          background: #e5e4e2;
-        }
-
-        &.gold {
-          background: #ffd700;
-        }
-
-        &.silver {
-          background: #c0c0c0;
-        }
-
-        &.bronze {
-          background: #cd7f32;
-        }
+        width: 22px;
+        height: 22px;
+        margin-right: 8px;
+        object-fit: contain;
       }
 
       .level-name {
@@ -517,6 +484,52 @@ const handleBecomeAffiliate = () => {
         border-radius: 50%;
       }
     }
+  }
+}
+</style>
+
+<style lang="scss">
+/* 弹窗自定义样式 */
+.kyc-dialog {
+  width: 300px !important;
+  border-radius: 16px !important;
+
+  &::before {
+    border-radius: 16px !important;
+  }
+
+  &::after {
+    border-radius: 16px !important;
+    background: linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
+      linear-gradient(
+        205deg,
+        rgb(255 243 23 / 23.5%) -2%,
+        rgb(255 255 255 / 0%) 48%,
+        rgb(255 255 255 / 0%) 48%
+      ),
+      linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
+  }
+
+  /* 调整弹窗内容样式 */
+  .title {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    line-height: 24px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .description {
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 20px;
+    text-align: center !important;
+    margin-bottom: 60px !important;
+    white-space: pre-line;
+  }
+
+  .primary-button {
+    background: #f15c43 !important;
+    font-size: 16px !important;
   }
 }
 </style>

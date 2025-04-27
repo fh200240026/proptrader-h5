@@ -189,6 +189,15 @@ div[data-v-loading] {
     pointer-events: none;
     border-radius: 13px;
   }
+
+  // 纯文本模式样式 - 没有背景和边框
+  &[data-v-no-data-plain] {
+    background: transparent;
+
+    &::before {
+      display: none;
+    }
+  }
 }
 
 [data-v-no-data-image-container] {

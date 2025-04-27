@@ -1370,7 +1370,8 @@ export const TEXTS = {
     CHAT: 'Obrolan',
     LOGOUT: 'Log Keluar',
     PROMOTIONS: 'Promosi',
-    BILLING: 'Pengurusan Penghutang'
+    BILLING: 'Pengurusan Penghutang',
+    AFFILIATE: 'Rakan Kongsi'
   },
   HOME: {
     BANNER: {
@@ -1953,6 +1954,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'Anda belum memperoleh sijil ini',
       LOGIN_REQUIRED: 'Maklumat log masuk diperlukan',
       FETCH_FAILED: 'Gagal mengambil data sijil'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Rakan Kongsi',
+    PROMOT: {
+      TITLE: 'Promosi',
+      FINISH_KYC_FIRST: 'Sila selesaikan KYC anda terlebih dahulu!',
+      GO_TO_KYC: 'Pergi ke KYC',
+      KYC_UNDER_REVIEW:
+        'KYC anda sedang dalam semakan. Sila bersabar atau hubungi khidmat pelanggan.',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Pemindahan Berjaya!\nPergi ke dompet anda untuk pengeluaran!',
+      GO_TO_MY_WALLET: 'Pergi ke dompet saya'
+    },
+    UNAPPLIED: {
+      TITLE: 'Rakan Kongsi Vebson Prop Trader',
+      DESCRIPTION:
+        'Dapatkan komisen dengan merujuk rakan ke platform perdagangan kami. Semakin banyak mereka berdagang, semakin banyak anda memperoleh!',
+      COMMISSION_STRUCTURE: 'Struktur Komisen',
+      EARN_UP_TO: 'Dapatkan sehingga 20% komisen yang dibayar untuk setiap usaha rujukan anda!',
+      COMMISSION: 'Komisen',
+      FIRST_PURCHASE: 'Pembelian Pertama',
+      SECOND_PURCHASE: 'Pembelian Kedua',
+      REQUIRED_REVENUE: 'Pendapatan Diperlukan',
+      BECOME_AFFILIATE: 'Menjadi Rakan Kongsi',
+      VERIFY_FIRST: 'Sila lengkapkan pengesahan terlebih dahulu untuk menjadi rakan kongsi',
+      APPLY_SUCCESS: 'Permohonan berjaya!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Komisen Boleh Dikeluarkan',
+      WITHDRAW_TO_WALLET: 'Keluarkan ke Dompet',
+      COMMISSION_LEVEL: 'Tahap Komisen',
+      INVITE: 'Jemput',
+      REFERRAL_LINKS: 'Pautan Rujukan',
+      QR_CODE: 'Kod QR',
+      POSTER: 'Poster',
+      DATE: 'Tarikh',
+      START_DATE: 'Tarikh Mula',
+      END_DATE: 'Tarikh Tamat',
+      ACCOUNT: 'Akaun',
+      SEARCH: 'Carian',
+      SALES_QUANTITY: 'Kuantiti Jualan',
+      SALES_AMOUNT: 'Jumlah Jualan',
+      COMMISSION_DETAILS: 'Butiran Komisen',
+      DETAILS: 'Butiran',
+      BILL_PRODUCT: 'Produk Bil',
+      BILL_AMOUNT: 'Jumlah Bil',
+      COMMISSION_RATE: 'Kadar Komisen',
+      COMMISSION: 'Komisen',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Sejarah Pengeluaran Komisen',
+      WITHDRAW_AMOUNT: 'Jumlah Pengeluaran',
+      STATUS: 'Status',
+      SELECT_DATE: 'Pilih Tarikh',
+      SEARCHING: 'Mencari...',
+      LINK_COPIED: 'Pautan disalin ke papan klip',
+      WITHDRAW_SUCCESS: 'Pengeluaran berjaya',
+      STATUS_FAIL: 'Gagal',
+      STATUS_SUCCESS: 'Berjaya',
+      STATUS_PAYING: 'Membayar',
+      STATUS_REVIEW: 'Dalam Semakan'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Sertai Cabaran Prop Trader dan dapatkan lebih banyak keuntungan!',
+      SCAN_QR_CODE: 'Imbas kod QR',
+      DOWNLOAD_NOW: 'Muat Turun Sekarang!',
+      DOWNLOAD: 'Muat Turun',
+      DOWNLOAD_SUCCESS: 'Muat turun berjaya'
     }
   }
 }

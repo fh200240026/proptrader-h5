@@ -72,18 +72,24 @@ const onCancel = () => {
 <style lang="scss" scoped>
 .date-picker {
   :deep(.van-popup) {
-    background-color: $bg-dark-3;
+    // background-color: $bg-dark-3;
+    background-color: #fff;
 
     .van-picker {
-      background-color: $bg-dark-3;
-      color: #fff;
+      // background-color: $bg-dark-3;
+      // color: #fff;
+
+      background-color: #fff;
+      color: #000;
 
       .van-picker__toolbar {
-        background-color: $bg-dark-3;
+        // background-color: $bg-dark-3;
+        background-color: #fff;
         border-bottom: 1px solid rgb(255 255 255 / 10%);
 
         .van-picker__title {
-          color: #fff;
+          // color: #fff;
+          color: #000;
         }
 
         .van-picker__cancel,
@@ -95,7 +101,8 @@ const onCancel = () => {
 
       .van-picker__columns {
         .van-picker-column__item {
-          color: #fff;
+          // color: #fff;
+          color: #000;
 
           &--selected {
             color: $primary-color;

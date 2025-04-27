@@ -57,5 +57,7 @@ export const ROUTES = {
   FREE_ACCOUNT: 'FreeAccount',
   PAY_LATER: 'PayLater',
   TEST_PAY: 'TestPay',
-  AFFILIATE: 'Affiliate'
+  AFFILIATE: 'Affiliate',
+  COMMISSION_DETAILS: 'CommissionDetails',
+  COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory'
 }

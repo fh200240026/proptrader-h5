@@ -1358,7 +1358,8 @@ export const TEXTS = {
     CHAT: 'Trò chuyện',
     LOGOUT: 'Đăng xuất',
     PROMOTIONS: 'Khuyến mãi',
-    BILLING: 'Hóa đơn'
+    BILLING: 'Hóa đơn',
+    AFFILIATE: 'Đối tác'
   },
   HOME: {
     BANNER: {
@@ -1942,6 +1943,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'Bạn chưa nhận được chứng chỉ này',
       LOGIN_REQUIRED: 'Yêu cầu thông tin đăng nhập',
       FETCH_FAILED: 'Không thể lấy dữ liệu chứng chỉ'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Đối tác',
+    PROMOT: {
+      TITLE: 'Khuyến mãi',
+      FINISH_KYC_FIRST: 'Vui lòng hoàn thành KYC của bạn trước!',
+      GO_TO_KYC: 'Đi đến KYC',
+      KYC_UNDER_REVIEW:
+        'KYC của bạn đang được xem xét. Vui lòng chờ đợi từ từ hoặc liên hệ dịch vụ khách hàng.',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Chuyển tiền thành công!\nĐi đến ví của bạn để rút tiền!',
+      GO_TO_MY_WALLET: 'Đi đến ví của tôi'
+    },
+    UNAPPLIED: {
+      TITLE: 'Đối tác Vebson Prop Trader',
+      DESCRIPTION:
+        'Kiếm hoa hồng bằng cách giới thiệu bạn bè đến nền tảng giao dịch của chúng tôi. Họ giao dịch càng nhiều, bạn kiếm càng nhiều!',
+      COMMISSION_STRUCTURE: 'Cấu trúc hoa hồng',
+      EARN_UP_TO: 'Kiếm đến 20% trong hoa hồng được thanh toán cho mỗi nỗ lực giới thiệu của bạn!',
+      COMMISSION: 'Hoa hồng',
+      FIRST_PURCHASE: 'Mua lần đầu',
+      SECOND_PURCHASE: 'Mua lần thứ hai',
+      REQUIRED_REVENUE: 'Doanh thu yêu cầu',
+      BECOME_AFFILIATE: 'Trở thành đối tác',
+      VERIFY_FIRST: 'Vui lòng hoàn thành xác minh trước để trở thành đối tác',
+      APPLY_SUCCESS: 'Ứng dụng thành công!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Hoa hồng rút được',
+      WITHDRAW_TO_WALLET: 'Rút tiền đến ví',
+      COMMISSION_LEVEL: 'Cấp hoa hồng',
+      INVITE: 'Mời',
+      REFERRAL_LINKS: 'Liên kết giới thiệu',
+      QR_CODE: 'Mã QR',
+      POSTER: 'Bảng hiệu',
+      DATE: 'Ngày',
+      START_DATE: 'Ngày bắt đầu',
+      END_DATE: 'Ngày kết thúc',
+      ACCOUNT: 'Tài khoản',
+      SEARCH: 'Tìm kiếm',
+      SALES_QUANTITY: 'Số lượng bán',
+      SALES_AMOUNT: 'Số tiền bán',
+      COMMISSION_DETAILS: 'Chi tiết hoa hồng',
+      DETAILS: 'Chi tiết',
+      BILL_PRODUCT: 'Sản phẩm hóa đơn',
+      BILL_AMOUNT: 'Số tiền hóa đơn',
+      COMMISSION_RATE: 'Tỷ lệ hoa hồng',
+      COMMISSION: 'Hoa hồng',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Lịch sử rút hoa hồng',
+      WITHDRAW_AMOUNT: 'Số tiền rút',
+      STATUS: 'Trạng thái',
+      SELECT_DATE: 'Chọn ngày',
+      SEARCHING: 'Đang tìm kiếm...',
+      LINK_COPIED: 'Đã sao chép liên kết',
+      WITHDRAW_SUCCESS: 'Rút tiền thành công',
+      STATUS_FAIL: 'Thất bại',
+      STATUS_SUCCESS: 'Thành công',
+      STATUS_PAYING: 'Đang thanh toán',
+      STATUS_REVIEW: 'Đang xem xét'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Tham gia thách thức Prop Trader và kiếm lợi nhuận nhiều hơn!',
+      SCAN_QR_CODE: 'Quét mã QR',
+      DOWNLOAD_NOW: 'Tải xuống ngay',
+      DOWNLOAD: 'Tải xuống',
+      DOWNLOAD_SUCCESS: 'Tải xuống thành công'
     }
   }
 }

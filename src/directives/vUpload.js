@@ -2,7 +2,7 @@ import { uploadFileApi } from '@/server/api/upload-file'
 import { showToast } from 'vant'
 
 // 默认最大文件大小为5MB
-const DEFAULT_MAX_FILE_SIZE = 5 * 1024 * 1024 // 2.2MB in bytes
+const DEFAULT_MAX_FILE_SIZE = 5 * 1024 * 1024
 
 export const vUpload = {
   mounted(el, binding) {
