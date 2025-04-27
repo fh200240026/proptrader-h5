@@ -13,7 +13,11 @@
           <div class="layout-content">
             <div class="avatar-container">
               <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
-              <div class="verify-badge" :class="{ verified: isUserVerified }">
+              <div
+                class="verify-badge"
+                :class="{ verified: isUserVerified }"
+                @click="handleVerifyClick"
+              >
                 <span v-if="!isUserVerified" class="icon-circle">
                   <van-icon name="cross" size="8" color="#fff" />
                 </span>
@@ -350,6 +354,10 @@ const handleAvatarClick = () => {
   router.push({ name: ROUTES.ME_MAIN })
 }
 
+const handleVerifyClick = () => {
+  router.push({ name: ROUTES.PERSONAL_CENTER })
+}
+
 watch(route, () => {
   updateShow(false)
   showLanguageMenu.value = false
@@ -492,6 +500,9 @@ onUnmounted(() => {
           border: 1px solid #009303;
           background-color: rgba(#ccffda, 0.4);
           color: #009303;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
 

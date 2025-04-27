@@ -133,7 +133,7 @@
       </div>
 
       <div class="close-btn" @click="handleClose">
-        <van-icon name="cross" size="16" />
+        <van-icon name="cross" />
       </div>
     </div>
   </van-dialog>

@@ -746,8 +746,8 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开
-        if (formData.paymentMethod === 6) {
+        // 泰铢支付方式需要在新窗口打开 或者 FPX支付方式需要在新窗口打开
+        if (formData.paymentMethod === 6 || formData.paymentMethod === 4) {
           await asyncWindowOpen(result.payLink)
           return
         }
@@ -835,8 +835,6 @@ const showInfoDialog = info => {
   }
 }
 
-const pdfUrl = '/gtc.pdf'
-
 const pdfContainer = ref(null)
 let pdfh5Instance = null
 
@@ -876,7 +874,7 @@ onMounted(async () => {
   // 确保DOM已经渲染
   nextTick(() => {
     pdfh5Instance = new Pdfh5('#pdfContainer', {
-      pdfurl: '/gtc.pdf'
+      pdfurl: '/Vebson-Prop-Trading-PTC.pdf'
     })
 
     pdfh5Instance.on('complete', function (status, msg, time) {

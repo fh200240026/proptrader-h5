@@ -256,7 +256,8 @@ export default defineConfig(({ command, mode }) => {
           manualChunks: {
             'vue-vendor': ['vue', 'vue-router', 'pinia'],
             'vant-vendor': ['vant'],
-            'utils-vendor': ['lodash-es', 'js-cookie', 'axios']
+            'utils-vendor': ['lodash-es', 'js-cookie', 'axios'],
+            pdfh5: ['pdfh5']
           },
           assetFileNames: assetInfo => {
             const info = assetInfo.name.split('.')

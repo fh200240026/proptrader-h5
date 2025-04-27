@@ -5,12 +5,37 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@constants/routes'
 import { _getUrlParamValue } from '@/utils'
 
+/**
+ * 检测当前设备是否为PC端
+ * @returns {boolean} 是否为PC端设备
+ */
+function isPCDevice() {
+  // 通过用户代理检测设备类型
+  const userAgent = navigator.userAgent.toLowerCase()
+  const mobile = /iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(userAgent)
+  return !mobile
+}
+
+/**
+ * 检查URL中是否包含特定参数
+ * @param {string} paramName - 参数名
+ * @param {string} paramValue - 参数值
+ * @returns {boolean} 是否包含指定参数
+ */
+function hasUrlParam(paramName, paramValue) {
+  const url = window.location.href
+  const regex = new RegExp(`[?&]${paramName}=${paramValue}`, 'i')
+  return regex.test(url)
+}
+
 export const useGuideStore = defineStore('guide', () => {
   const currentRouteFullPath = ref()
   const step = ref(0)
 
   const router = useRouter()
   const isFirstEnter = !localStorage.getItem(PROP_IS_FIRST)
+  const isPC = isPCDevice()
+  const isFromClient = hasUrlParam('redirectFrom', 'client')
 
   // 检查当前路径是否在白名单中
   const checkIsInWhiteList = () => {
@@ -57,8 +82,12 @@ export const useGuideStore = defineStore('guide', () => {
       return
     }
 
-    // 如果当前路径在白名单中，不进行引导页跳转
-    if (checkIsInWhiteList()) {
+    // 如果当前路径在白名单中或是PC设备或来自client的跳转，不进行引导页跳转
+    if (checkIsInWhiteList() || isPC || isFromClient) {
+      // 如果是来自client的跳转，需要设置首次进入标记
+      if (isFromClient && isFirstEnter) {
+        localStorage.setItem(PROP_IS_FIRST, 'true')
+      }
       return
     }
 

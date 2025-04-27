@@ -16,14 +16,14 @@
       >
         {{ t('ME.BUTTONS.CHECK') }}
       </van-button>
-      <van-button
+      <!-- <van-button
         size="small"
         class="logout-btn"
         :loading="logoutLoading"
         @click="showLogoutDialog"
       >
         {{ t('ME.BUTTONS.LOGOUT') }}
-      </van-button>
+      </van-button> -->
     </div>
 
     <!-- 钱包卡片 -->
@@ -92,9 +92,11 @@ const transactions = ref([
 
 // 判断当前语言是否支持Check按钮功能
 const isSupportedCheckLanguage = computed(() => {
-  const currentLocale = SUPPORTED_LOCALES_MAP[locale.value] || locale.value
-  // 扩展支持的语言列表
-  return ['en-US', 'zh-CN' /* 其他支持的语言 */].includes(currentLocale)
+  // const currentLocale = SUPPORTED_LOCALES_MAP[locale.value] || locale.value
+  // // 扩展支持的语言列表
+  // return ['en-US', 'zh-CN' /* 其他支持的语言 */].includes(currentLocale)
+
+  return true
 })
 
 // 计算头像路径
@@ -217,7 +219,8 @@ const handleUserInfo = () => {
       }
 
       .username {
-        width: 110px;
+        min-width: 110px;
+        max-width: 180px;
         color: $text-gray-2;
         font-family: $font-family-bold;
         font-size: 14px;

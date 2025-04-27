@@ -817,14 +817,14 @@ const getCurrentOption = computed(() => {
   return option
 })
 
-// 组件激活时获取数据
-onActivated(async () => {
+// 组件挂载时获取数据
+onMounted(async () => {
   console.log('account-size-container@@@@@@@@@@@@@')
 
   // 设置默认值
   selectedPhase.value = 'one-phase'
   selectedVbsType.value = 'basic'
-  selectedBalance.value = '10K' // 先设置一个默认值，稍后会被API返回的值覆盖
+  selectedBalance.value = '10K'
 
   // 获取初始数据
   await fetchAccountPriceData()
