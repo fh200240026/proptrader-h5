@@ -127,7 +127,7 @@
     </div>
 
     <div class="close-btn" @click="handleClose">
-      <van-icon name="cross" size="16" />
+      <van-icon name="cross" />
     </div>
   </div>
 </template>
@@ -147,7 +147,7 @@ const router = useRouter()
 const { t } = useI18n()
 
 // 事件
-const emit = defineEmits(['update:canClose', 'close', 'click'])
+const emit = defineEmits(['update:canClose', 'close', 'click', 'update:show'])
 
 // 获取后付费账户列表
 const payLaterAccountList = computed(() => {
@@ -353,8 +353,9 @@ defineExpose({
   height: 584px;
   padding: 24px 16px;
   border-radius: 12px;
-  max-height: 80vh;
-  overflow-y: auto;
+
+  // max-height: 80vh;
+  // overflow-y: auto;
   background-color: transparent;
   font-family: $font-family-sf-pro-display;
 
@@ -382,7 +383,9 @@ defineExpose({
     height: 100%;
     content: '';
     background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x_high.png');
-    background-size: contain;
+
+    // background-size: contain;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 12px;

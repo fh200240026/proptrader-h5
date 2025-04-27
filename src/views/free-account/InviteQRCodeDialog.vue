@@ -73,7 +73,7 @@
       </van-button>
 
       <div class="close-btn" v-show="imageLoaded" @click.stop="handleCustomClose">
-        <van-icon name="cross" size="16" />
+        <van-icon name="cross" />
       </div>
     </div>
   </van-dialog>
