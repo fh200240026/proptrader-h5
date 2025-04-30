@@ -214,7 +214,7 @@ onMounted(async () => {
             flex: 2;
 
             &.status-position {
-              flex: 2.5;
+              flex: 3.5;
               align-self: flex-end;
             }
           }

@@ -199,7 +199,7 @@ const displayTime = computed(() => {
 })
 
 // 定义组件接收的props
-const emit = defineEmits(['claim-now', 'countdown-end'])
+const emit = defineEmits(['claim-now', 'countdown-end', 'claim-result'])
 
 // 计算属性：是否显示倒计时
 const isCountdownMode = computed(() => {
@@ -279,6 +279,12 @@ watch(
 const handleClaimNow = async () => {
   if (isHandleClaimNowLoading.value) return
 
+  // 先通过父组件进行KYC验证
+  const kycValid = await emit('claim-now')
+
+  // 如果KYC验证不通过，直接返回
+  if (!kycValid) return
+
   isHandleClaimNowLoading.value = true
   try {
     // 调用领取API，传入选择的账户规模
@@ -288,11 +294,11 @@ const handleClaimNow = async () => {
     const result = response.data?.userClaimResult
 
     // 发送结果到父组件
-    emit('claim-now', result)
+    emit('claim-result', result)
   } catch (error) {
     console.error('Failed to claim pay later account:', error)
-    // 发送失败结果到父组件
-    emit('claim-now', payLaterStore.USER_CLAIM_RESULT.FAIL)
+    // 发送失败结果
+    emit('claim-result', payLaterStore.USER_CLAIM_RESULT.FAIL)
   } finally {
     isHandleClaimNowLoading.value = false
   }

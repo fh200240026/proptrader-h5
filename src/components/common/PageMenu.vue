@@ -24,7 +24,9 @@
                 <span v-else class="icon-circle verified-icon">
                   <van-icon name="success" size="8" color="#fff" />
                 </span>
-                {{ isUserVerified ? t('COMMON.VERIFIED') : t('COMMON.VERIFY') }}
+                <span class="verify-text">{{
+                  isUserVerified ? t('COMMON.VERIFIED') : t('COMMON.VERIFY')
+                }}</span>
               </div>
               <!-- 钱包余额显示 -->
               <div class="wallet-balance-container">
@@ -446,6 +448,7 @@ onUnmounted(() => {
       .avatar-container {
         position: relative;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         margin-left: 30px;
         margin-bottom: 32px;
@@ -462,15 +465,14 @@ onUnmounted(() => {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 24px;
-        padding: 8px 12px;
+        min-height: 24px;
+        padding: 0 12px;
         background: #ffdcdd;
         color: #f90000;
         font-size: 13px;
         font-weight: 600;
         text-align: center;
         min-width: 74px;
-        max-width: 90px;
         background-color: #ffdcdd;
         border-radius: 4px;
         opacity: 1;
@@ -479,6 +481,11 @@ onUnmounted(() => {
         line-height: normal;
         letter-spacing: 0.35px;
         margin-left: 10px;
+
+        .verify-text {
+          height: 100%;
+          line-height: 24px;
+        }
 
         .icon-circle {
           display: flex;
@@ -512,6 +519,7 @@ onUnmounted(() => {
       .wallet-balance-container {
         width: 100px;
         margin-left: 10px;
+        margin-top: 10px;
       }
 
       .wallet-balance {

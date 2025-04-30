@@ -13,7 +13,8 @@
             :loading="withdrawLoading"
             :disabled="withdrawLoading"
           >
-            {{ t('AFFILIATE.APPLIED.WITHDRAW_TO_WALLET') }}
+            <span> {{ t('AFFILIATE.APPLIED.WITHDRAW_TO_WALLET') }}</span>
+            <van-icon class="withdraw-btn-icon" name="arrow" />
           </van-button>
         </div>
 
@@ -315,25 +316,19 @@
       @cancel="showEndPicker = false"
     />
 
-    <!-- KYC验证弹窗 - 未完成KYC -->
-    <common-dialog
-      v-model="showKycDialog"
-      type="type1"
-      :title="t('AFFILIATE.PROMOT.TITLE')"
-      :description="t('AFFILIATE.PROMOT.FINISH_KYC_FIRST')"
-      :primary-button-text="t('AFFILIATE.PROMOT.GO_TO_KYC')"
-      @primary-action="goToKyc"
-      custom-class="kyc-dialog"
-    />
-
-    <!-- KYC验证弹窗 - KYC审核中 -->
-    <common-dialog
-      v-model="showKycReviewDialog"
-      type="type1"
-      :title="t('AFFILIATE.PROMOT.TITLE')"
-      :description="t('AFFILIATE.PROMOT.KYC_UNDER_REVIEW')"
-      :primary-button-text="t('AFFILIATE.PROMOT.OK')"
-      custom-class="kyc-dialog"
+    <!-- KYC验证弹窗 -->
+    <kyc-verification-dialog
+      :visible="showKycDialog || showKycReviewDialog"
+      :kyc-status="isKycUnderReview ? 1 : 0"
+      @update:visible="
+        val => {
+          if (!val) {
+            showKycDialog = false
+            showKycReviewDialog = false
+          }
+        }
+      "
+      @go-to-kyc="goToKyc"
     />
 
     <!-- 提现成功弹窗 -->
@@ -393,6 +388,7 @@ import AffiliateQRCodeDialog from './AffiliateQRCodeDialog.vue'
 import AffiliatePosterDialog from './AffiliatePosterDialog.vue'
 import AffiliateLevelInfoSlideDialog from './AffiliateLevelInfoSlideDialog.vue'
 import DatePicker from '@/components/common/DatePicker.vue'
+import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 
 // 导入图标
 import BronzeIcon from '@/assets/images/affiliate/affiliate-icon-bronze@2x.png'
@@ -432,7 +428,7 @@ const showPosterDialog = ref(false)
 
 // 计算用户是否已认证
 const isUserVerified = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === 3
+  return userStore.userInfo?.infoCompleteProgress === 2
 })
 
 // 计算用户KYC是否正在审核中
@@ -847,12 +843,19 @@ const activeCommissionTab = ref('details')
           background: transparent;
           color: #fff;
           border-radius: 4px;
-          border: 0.5px solid rgb(255 255 255 / 60%);
+          border: 1px solid rgb(255 255 255 / 60%);
           font-size: 11px;
           font-weight: 500;
           line-height: 24px;
           overflow: hidden;
           white-space: nowrap;
+
+          .withdraw-btn-icon {
+            width: 12px;
+            height: 12px;
+            margin: 6px 0 0 2px;
+            color: #064854;
+          }
 
           &:active {
             background: rgb(255 255 255 / 25%);
@@ -1340,7 +1343,7 @@ const activeCommissionTab = ref('details')
           flex: 2;
 
           &.status-position {
-            flex: 2.5;
+            flex: 3.5;
             align-self: flex-end;
           }
         }

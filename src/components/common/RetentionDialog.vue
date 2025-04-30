@@ -422,7 +422,7 @@ onMounted(() => {
     height: 100%;
     content: '';
     background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x.png');
-    background-size: contain;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 12px;
@@ -444,6 +444,7 @@ onMounted(() => {
 }
 
 .popups-subtitle {
+  display: -webkit-box;
   width: 252px;
   color: #692700;
   font-size: 13px;
@@ -452,6 +453,10 @@ onMounted(() => {
   margin-bottom: 8px;
   line-height: 16px;
   min-height: 28px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
 }
 
 .popup-cards {
@@ -545,7 +550,7 @@ onMounted(() => {
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  min-width: 52px;
+  width: 52px;
   height: 24px;
   padding: 0 4px;
   color: #fff;
@@ -556,11 +561,14 @@ onMounted(() => {
   background-color: transparent;
   border-radius: 12px;
   border: 0.5px solid #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .leave-btn {
   position: absolute;
-  bottom: 60px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
