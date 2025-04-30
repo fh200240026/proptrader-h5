@@ -4,7 +4,6 @@
     @update:show="updateModelValue"
     round
     position="bottom"
-    :style="{ height: '350px' }"
     class="commission-levels-dialog"
   >
     <div class="dialog-container">
@@ -205,6 +204,8 @@ const onSwipeChange = index => {
   }
 
   .commission-levels {
+    margin-bottom: 30px;
+
     .level-swipe {
       position: relative;
       width: 100%;

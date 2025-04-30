@@ -367,7 +367,7 @@ const claimTimePoint = computed(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 340px;
+    height: 270px;
 
     .time-slot-display {
       display: flex;
