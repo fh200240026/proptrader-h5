@@ -1970,7 +1970,7 @@ export const TEXTS = {
       FINISH_KYC_FIRST: 'Please finish your KYC first!',
       GO_TO_KYC: 'Go to KYC',
       KYC_UNDER_REVIEW:
-        'Your KYC is under review. Please wait patiently or contact customer service.',
+        'Your KYC information is currently under review. Please wait patiently or contact customer service.',
       OK: 'OK',
       WITHDRAW_SUCCESSFULLY: 'Transfer Successfully!\nGo to your wallet to withdraw!',
       GO_TO_MY_WALLET: 'Go to my wallet'

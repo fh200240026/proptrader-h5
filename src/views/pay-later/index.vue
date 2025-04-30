@@ -55,7 +55,7 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
-
+import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 const { t } = useI18n()
 const router = useRouter()
 const payLaterStore = usePayLaterStore()
@@ -79,9 +79,12 @@ const handleClaimNow = async () => {
 
   // 检查KYC状态
   const completeProgress = userStore.userInfo?.infoCompleteProgress || 0
-  if (completeProgress < 3) {
+  if (completeProgress < INFO_COMPLETE_PROGRESS.COMPLETED) {
     // 未完成KYC或KYC审核中
-    kycStatus.value = completeProgress === 2 ? 1 : 0
+    kycStatus.value =
+      completeProgress === INFO_COMPLETE_PROGRESS.REVIEWING
+        ? INFO_COMPLETE_PROGRESS.PENDING_KYC
+        : INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO
     showKycDialog.value = true
     return false
   }

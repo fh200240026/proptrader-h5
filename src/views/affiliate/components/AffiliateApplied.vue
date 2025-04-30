@@ -389,7 +389,7 @@ import AffiliatePosterDialog from './AffiliatePosterDialog.vue'
 import AffiliateLevelInfoSlideDialog from './AffiliateLevelInfoSlideDialog.vue'
 import DatePicker from '@/components/common/DatePicker.vue'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
-
+import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 // 导入图标
 import BronzeIcon from '@/assets/images/affiliate/affiliate-icon-bronze@2x.png'
 import SilverIcon from '@/assets/images/affiliate/affiliate-icon-silver@2x.png'
@@ -428,12 +428,12 @@ const showPosterDialog = ref(false)
 
 // 计算用户是否已认证
 const isUserVerified = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === 2
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.COMPLETED
 })
 
 // 计算用户KYC是否正在审核中
 const isKycUnderReview = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === 2
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.REVIEWING
 })
 
 // 计算属性：佣金等级样式类

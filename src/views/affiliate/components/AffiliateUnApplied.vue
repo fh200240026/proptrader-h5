@@ -83,25 +83,19 @@
       </van-button>
     </div>
 
-    <!-- KYC验证弹窗 - 未完成KYC -->
-    <common-dialog
-      v-model="showKycDialog"
-      type="type1"
-      :title="t('AFFILIATE.PROMOT.TITLE')"
-      :description="t('AFFILIATE.PROMOT.FINISH_KYC_FIRST')"
-      :primary-button-text="t('AFFILIATE.PROMOT.GO_TO_KYC')"
-      @primary-action="goToKyc"
-      custom-class="kyc-dialog"
-    />
-
-    <!-- KYC验证弹窗 - KYC审核中 -->
-    <common-dialog
-      v-model="showKycReviewDialog"
-      type="type1"
-      :title="t('AFFILIATE.PROMOT.TITLE')"
-      :description="t('AFFILIATE.PROMOT.KYC_UNDER_REVIEW')"
-      :primary-button-text="t('AFFILIATE.PROMOT.OK')"
-      custom-class="kyc-dialog"
+    <!-- KYC验证弹窗 -->
+    <kyc-verification-dialog
+      :visible="showKycDialog || showKycReviewDialog"
+      :kyc-status="isKycUnderReview ? 1 : 0"
+      @update:visible="
+        val => {
+          if (!val) {
+            showKycDialog = false
+            showKycReviewDialog = false
+          }
+        }
+      "
+      @go-to-kyc="goToKyc"
     />
   </div>
 </template>
@@ -117,6 +111,7 @@ import { upgradeIbApi } from '@/server/api/upgrade-ib'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 import CommonDialog from '@/components/common/CommonDialog.vue'
+import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -133,7 +128,7 @@ const activeIndex = ref(0)
 
 // 检查用户是否已验证
 const isUserVerified = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.COMPLETED
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.REVIEWING
 })
 
 // 计算用户KYC是否正在审核中
