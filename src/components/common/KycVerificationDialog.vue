@@ -77,7 +77,7 @@ const handleGoToKyc = () => {
 /* 弹窗自定义样式 */
 .kyc-dialog {
   width: 300px !important;
-  height: 170px !important;
+  min-height: 210px !important;
   border-radius: 16px !important;
 
   &::before {
