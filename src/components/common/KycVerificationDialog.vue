@@ -77,6 +77,7 @@ const handleGoToKyc = () => {
 /* 弹窗自定义样式 */
 .kyc-dialog {
   width: 300px !important;
+  height: 170px !important;
   border-radius: 16px !important;
 
   &::before {
@@ -95,8 +96,18 @@ const handleGoToKyc = () => {
       linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
   }
 
+  /* 自定义dialog内容容器 */
+  .common-dialog-content {
+    display: flex !important;
+    flex-direction: column !important;
+    padding-top: 30px !important;
+    padding-bottom: 20px !important;
+    min-height: 220px !important;
+  }
+
   /* 调整弹窗内容样式 */
   .title {
+    flex: 0 0 auto !important;
     font-size: 22px !important;
     font-weight: 800 !important;
     line-height: 24px !important;
@@ -104,12 +115,24 @@ const handleGoToKyc = () => {
   }
 
   .description {
-    font-size: 15px;
-    font-weight: normal;
-    line-height: 20px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex: 1 !important;
+    padding: 10px 0 !important;
+    font-size: 15px !important;
+    font-weight: normal !important;
     text-align: center !important;
-    margin-bottom: 60px !important;
-    white-space: pre-line;
+    line-height: 20px !important;
+    white-space: pre-line !important;
+
+    // min-height: 80px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .buttons {
+    flex: 0 0 auto !important;
+    margin-top: 20px !important;
   }
 
   .primary-button {
