@@ -1338,7 +1338,8 @@ export const TEXTS = {
     CHAT: '聊天',
     PROMOTIONS: '促销活动',
     LOGOUT: '退出登录',
-    FREE_TRIAL: '免费试用'
+    FREE_TRIAL: '免费试用',
+    AFFILIATE: '合作伙伴'
   },
   HOME: {
     BANNER: {

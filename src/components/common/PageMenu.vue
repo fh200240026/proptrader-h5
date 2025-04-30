@@ -470,6 +470,7 @@ onUnmounted(() => {
         font-weight: 600;
         text-align: center;
         min-width: 74px;
+        max-width: 90px;
         background-color: #ffdcdd;
         border-radius: 4px;
         opacity: 1;

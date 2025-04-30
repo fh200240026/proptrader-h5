@@ -315,7 +315,7 @@ const adDialogPopOut = () => {
   // 根据当前弹窗类型获取对应的位置
   const popupType = currentPopUp.value?.name
   // const targetPosition = POPUP_POSITIONS[popupType] || POPUP_POSITIONS.default
-  const targetPosition = { x: -5, y: 480 }
+  const targetPosition = { x: -5, y: 400 }
 
   console.log('当前弹窗类型及目标位置:', {
     type: popupType,

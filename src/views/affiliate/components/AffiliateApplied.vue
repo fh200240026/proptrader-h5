@@ -74,191 +74,219 @@
       <div class="invite-link-text">{{ inviteLink }}</div>
     </div>
 
-    <!-- 合并查询筛选和佣金数据展示 -->
-    <div class="filter-data-container">
-      <!-- 查询筛选部分 -->
-      <div class="filter-section">
-        <div class="filter-inputs">
-          <div class="filter-row">
-            <div class="filter-label">{{ t('AFFILIATE.APPLIED.DATE') }}</div>
-            <div class="date-range">
-              <div class="custom-field" @click="showStartPicker = true">
-                <van-field
-                  class="filter-input date-input"
-                  v-model="startDate"
-                  readonly
-                  :placeholder="t('AFFILIATE.APPLIED.START_DATE')"
-                />
-                <div v-if="startDate" class="clear-icon" @click.stop="clearStartDate">
-                  <van-icon name="clear" />
+    <!-- 佣金详情区域 -->
+    <div class="commission-section">
+      <!-- 切换标签组件 -->
+      <div class="commission-tabs">
+        <div
+          class="tab-item"
+          :class="{ active: activeCommissionTab === 'details' }"
+          @click="activeCommissionTab = 'details'"
+        >
+          {{ t('AFFILIATE.APPLIED.COMMISSION_DETAILS') }}
+        </div>
+        <div
+          class="tab-item"
+          :class="{ active: activeCommissionTab === 'history' }"
+          @click="activeCommissionTab = 'history'"
+        >
+          {{ t('AFFILIATE.APPLIED.COMMISSION_WITHDRAWAL_HISTORY') }}
+        </div>
+      </div>
+
+      <!-- 佣金详情内容 -->
+      <div v-if="activeCommissionTab === 'details'">
+        <!-- 查询筛选部分 -->
+        <div class="filter-data-container">
+          <div class="filter-section">
+            <div class="filter-inputs">
+              <div class="filter-row">
+                <div class="filter-label">{{ t('AFFILIATE.APPLIED.DATE') }}</div>
+                <div class="date-range">
+                  <div class="custom-field" @click="showStartPicker = true">
+                    <van-field
+                      class="filter-input date-input"
+                      v-model="startDate"
+                      readonly
+                      :placeholder="t('AFFILIATE.APPLIED.START_DATE')"
+                    />
+                    <div v-if="startDate" class="clear-icon" @click.stop="clearStartDate">
+                      <van-icon name="clear" />
+                    </div>
+                  </div>
+                  <span class="separator">-</span>
+                  <div class="custom-field" @click="showEndPicker = true">
+                    <van-field
+                      class="filter-input date-input"
+                      v-model="endDate"
+                      readonly
+                      :placeholder="t('AFFILIATE.APPLIED.END_DATE')"
+                    />
+                    <div v-if="endDate" class="clear-icon" @click.stop="clearEndDate">
+                      <van-icon name="clear" />
+                    </div>
+                  </div>
                 </div>
               </div>
-              <span class="separator">-</span>
-              <div class="custom-field" @click="showEndPicker = true">
+
+              <div class="filter-row">
+                <div class="filter-label">{{ t('AFFILIATE.APPLIED.ACCOUNT') }}</div>
                 <van-field
-                  class="filter-input date-input"
-                  v-model="endDate"
-                  readonly
-                  :placeholder="t('AFFILIATE.APPLIED.END_DATE')"
+                  class="filter-input account-input"
+                  v-model="accountInput"
+                  placeholder=""
+                  clearable
                 />
-                <div v-if="endDate" class="clear-icon" @click.stop="clearEndDate">
-                  <van-icon name="clear" />
+              </div>
+            </div>
+
+            <van-button
+              class="search-btn"
+              type="primary"
+              @click="handleSearch"
+              :loading="searchLoading"
+              loading-text=""
+            >
+              {{ t('AFFILIATE.APPLIED.SEARCH') }}
+            </van-button>
+          </div>
+
+          <!-- 佣金数据展示部分 -->
+          <div class="data-display">
+            <div class="data-row">
+              <div class="data-col">
+                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}</div>
+                <div class="data-value sales-quantity">{{ commissionLogData.salesNum || 0 }}</div>
+              </div>
+              <div class="data-col">
+                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}</div>
+                <div class="data-value sales-amount">
+                  $ {{ commissionLogData.salesAmount || 0 }}
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="filter-row">
-            <div class="filter-label">{{ t('AFFILIATE.APPLIED.ACCOUNT') }}</div>
-            <van-field
-              class="filter-input account-input"
-              v-model="accountInput"
-              placeholder=""
-              clearable
-            />
+        <div class="section-header">
+          <div class="view-more" @click="goToCommissionDetails">
+            {{ t('AFFILIATE.APPLIED.DETAILS') }} >
           </div>
         </div>
 
-        <van-button
-          class="search-btn"
-          type="primary"
-          @click="handleSearch"
-          :loading="searchLoading"
-          loading-text=""
-        >
-          {{ t('AFFILIATE.APPLIED.SEARCH') }}
-        </van-button>
-      </div>
-
-      <!-- 佣金数据展示部分 -->
-      <div class="data-display">
-        <div class="data-row">
-          <div class="data-col">
-            <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}</div>
-            <div class="data-value sales-quantity">{{ commissionLogData.salesNum || 0 }}</div>
-          </div>
-          <div class="data-col">
-            <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}</div>
-            <div class="data-value sales-amount">$ {{ commissionLogData.salesAmount || 0 }}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 佣金详情 -->
-    <div class="commission-section">
-      <div class="section-header">
-        <div class="title">{{ t('AFFILIATE.APPLIED.COMMISSION_DETAILS') }}</div>
-        <div class="view-more" @click="goToCommissionDetails">
-          {{ t('AFFILIATE.APPLIED.DETAILS') }} >
-        </div>
-      </div>
-
-      <div
-        class="commission-details"
-        v-loading="{
-          show: pageLoading || commissionLogLoading,
-          height: '108px'
-        }"
-        v-no-data="{
-          show: noCommissionLogDetailsData,
-          plain: true
-        }"
-      >
         <div
-          class="details-content"
-          v-if="commissionLogData.records && commissionLogData.records.length > 0"
+          class="commission-details"
+          v-loading="{
+            show: pageLoading || commissionLogLoading,
+            height: '108px'
+          }"
+          v-no-data="{
+            show: noCommissionLogDetailsData,
+            plain: true
+          }"
         >
-          <!-- 日期行 -->
-          <div class="details-row">
-            <div class="details-label">{{ t('AFFILIATE.APPLIED.DATE') }}:</div>
-            <div class="details-value">{{ commissionLogData.records[0]?.createTime }}</div>
-          </div>
+          <div
+            class="commission-list"
+            v-if="commissionLogData.records && commissionLogData.records.length > 0"
+          >
+            <!-- 使用v-for渲染记录 -->
+            <div
+              v-for="(record, index) in commissionLogData.records.slice(0, maxDisplayRecords)"
+              :key="'commission-' + index"
+              class="commission-item"
+            >
+              <!-- 日期行 -->
+              <div class="details-row">
+                <div class="details-label">{{ t('AFFILIATE.APPLIED.DATE') }}:</div>
+                <div class="details-value">{{ record?.createTime }}</div>
+              </div>
 
-          <!-- 账号和产品行：两列显示 -->
-          <div class="details-row two-col">
-            <div class="details-col">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.ACCOUNT') }}:</div>
-              <div class="details-value">{{ commissionLogData.records[0]?.email }}</div>
-            </div>
-            <div class="details-col details-col-2">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.BILL_PRODUCT') }}:</div>
-              <div class="details-value">{{ commissionLogData.records[0]?.productBalance }}</div>
-            </div>
-          </div>
+              <!-- 账号和产品行：两列显示 -->
+              <div class="details-row two-col">
+                <div class="details-col">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.ACCOUNT') }}:</div>
+                  <div class="details-value">{{ record?.email }}</div>
+                </div>
+                <div class="details-col details-col-2">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.BILL_PRODUCT') }}:</div>
+                  <div class="details-value">{{ record?.productBalance }}</div>
+                </div>
+              </div>
 
-          <!-- 账单金额行 -->
-          <div class="details-row">
-            <div class="details-label">{{ t('AFFILIATE.APPLIED.BILL_AMOUNT') }}:</div>
-            <div class="details-value">{{ commissionLogData.records[0]?.billAmount }}</div>
-          </div>
+              <!-- 账单金额行 -->
+              <div class="details-row">
+                <div class="details-label">{{ t('AFFILIATE.APPLIED.BILL_AMOUNT') }}:</div>
+                <div class="details-value">{{ record?.billAmount }}</div>
+              </div>
 
-          <!-- 佣金率和佣金行：两列显示 -->
-          <div class="details-row two-col">
-            <div class="details-col">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_RATE') }}:</div>
-              <div class="details-value">{{ commissionLogData.records[0]?.commissionRate }}</div>
-            </div>
-            <div class="details-col details-col-2">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION') }}:</div>
-              <div class="details-value">
-                {{ commissionLogData.records[0]?.commission }}
+              <!-- 佣金率和佣金行：两列显示 -->
+              <div class="details-row two-col">
+                <div class="details-col">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_RATE') }}:</div>
+                  <div class="details-value">{{ record?.commissionRate }}</div>
+                </div>
+                <div class="details-col details-col-2">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION') }}:</div>
+                  <div class="details-value">{{ record?.commission }}</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 佣金提现历史 -->
-    <div class="commission-section">
-      <div class="section-header">
-        <div class="title">{{ t('AFFILIATE.APPLIED.COMMISSION_WITHDRAWAL_HISTORY') }}</div>
-        <div class="view-more" @click="goToWithdrawHistory">
-          {{ t('AFFILIATE.APPLIED.DETAILS') }} >
-        </div>
-      </div>
-
-      <div
-        class="commission-details"
-        v-loading="pageLoading || commissionWithdrawLogLoading"
-        v-no-data="{
-          show: !pageLoading && noCommissionWithdrawLogData,
-          plain: true
-        }"
-      >
-        <div
-          class="details-content"
-          v-if="commissionWithdrawLogData.records && commissionWithdrawLogData.records.length > 0"
-        >
-          <div class="details-row">
-            <div class="details-label">{{ t('AFFILIATE.APPLIED.DATE') }}:</div>
-            <div class="details-value">{{ commissionWithdrawLogData.records[0]?.createTime }}</div>
+      <!-- 佣金提现历史内容 -->
+      <div v-if="activeCommissionTab === 'history'">
+        <div class="section-header">
+          <div class="view-more" @click="goToWithdrawHistory">
+            {{ t('AFFILIATE.APPLIED.DETAILS') }} >
           </div>
-          <div class="details-row two-col">
-            <div class="details-col">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.WITHDRAW_AMOUNT') }}:</div>
-              <div class="details-value">{{ commissionWithdrawLogData.records[0]?.amount }}</div>
-            </div>
-            <div class="details-col details-col-2 status-position">
-              <div class="details-label">{{ t('AFFILIATE.APPLIED.STATUS') }}:</div>
-              <div
-                class="details-value status-value"
-                :class="{
-                  'status-success':
-                    commissionWithdrawLogData.records[0]?.state ===
-                    COMMISSION_WITHDRAW_STATE.SUCCESS,
-                  'status-fail':
-                    commissionWithdrawLogData.records[0]?.state === COMMISSION_WITHDRAW_STATE.FAIL,
-                  'status-paying':
-                    commissionWithdrawLogData.records[0]?.state ===
-                    COMMISSION_WITHDRAW_STATE.PAYING,
-                  'status-review':
-                    commissionWithdrawLogData.records[0]?.state ===
-                    COMMISSION_WITHDRAW_STATE.UNDER_REVIEW
-                }"
-              >
-                {{ getCommissionWithdrawStateText(commissionWithdrawLogData.records[0]?.state) }}
+        </div>
+
+        <div
+          class="commission-details"
+          v-loading="pageLoading || commissionWithdrawLogLoading"
+          v-no-data="{
+            show: !pageLoading && noCommissionWithdrawLogData,
+            plain: true
+          }"
+        >
+          <div
+            class="commission-list"
+            v-if="commissionWithdrawLogData.records && commissionWithdrawLogData.records.length > 0"
+          >
+            <!-- 使用v-for渲染记录 -->
+            <div
+              v-for="(record, index) in commissionWithdrawLogData.records.slice(
+                0,
+                maxDisplayRecords
+              )"
+              :key="'withdraw-' + index"
+              class="commission-item"
+            >
+              <div class="details-row">
+                <div class="details-label">{{ t('AFFILIATE.APPLIED.DATE') }}:</div>
+                <div class="details-value">{{ record?.createTime }}</div>
+              </div>
+              <div class="details-row two-col">
+                <div class="details-col">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.WITHDRAW_AMOUNT') }}:</div>
+                  <div class="details-value">{{ record?.amount }}</div>
+                </div>
+                <div class="details-col details-col-2 status-position">
+                  <div class="details-label">{{ t('AFFILIATE.APPLIED.STATUS') }}:</div>
+                  <div
+                    class="details-value status-value"
+                    :class="{
+                      'status-success': record?.state === COMMISSION_WITHDRAW_STATE.SUCCESS,
+                      'status-fail': record?.state === COMMISSION_WITHDRAW_STATE.FAIL,
+                      'status-paying': record?.state === COMMISSION_WITHDRAW_STATE.PAYING,
+                      'status-review': record?.state === COMMISSION_WITHDRAW_STATE.UNDER_REVIEW
+                    }"
+                  >
+                    {{ getCommissionWithdrawStateText(record?.state) }}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -334,7 +362,7 @@
     />
 
     <!-- 佣金等级说明弹窗 -->
-    <affiliate-level-info-dialog
+    <affiliate-level-info-slide-dialog
       v-model="showLevelInfoDialog"
       @close="showLevelInfoDialog = false"
     />
@@ -363,7 +391,7 @@ import { withdrawApi } from '@/server/api/withdraw'
 import CommonDialog from '@/components/common/CommonDialog.vue'
 import AffiliateQRCodeDialog from './AffiliateQRCodeDialog.vue'
 import AffiliatePosterDialog from './AffiliatePosterDialog.vue'
-import AffiliateLevelInfoDialog from './AffiliateLevelInfoDialog.vue'
+import AffiliateLevelInfoSlideDialog from './AffiliateLevelInfoSlideDialog.vue'
 import DatePicker from '@/components/common/DatePicker.vue'
 
 // 导入图标
@@ -492,6 +520,9 @@ const getLevelIcon = computed(() => {
 
 // 佣金等级说明弹窗控制
 const showLevelInfoDialog = ref(false)
+
+// 控制最多显示多少条记录
+const maxDisplayRecords = ref(2)
 
 // 从API加载所有数据
 const loadAllData = async () => {
@@ -733,6 +764,8 @@ onMounted(async () => {
     pageLoading.value = false
   }
 })
+
+const activeCommissionTab = ref('details')
 </script>
 
 <style lang="scss" scoped>
@@ -1180,9 +1213,50 @@ onMounted(async () => {
   .commission-section {
     margin-bottom: 20px;
 
+    .commission-tabs {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 16px;
+
+      .tab-item {
+        position: relative;
+        padding: 10px 0;
+        margin-right: 10px;
+
+        // color: rgb(255 255 255 / 60%);
+        color: #6f9191;
+        font-family: $font-family-sf-ui-display;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        line-height: normal;
+
+        &.active {
+          color: #f15b44;
+
+          &::after {
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            width: 18px;
+            height: 3px;
+            background: #f15c43;
+            content: '';
+            transform: translateX(-50%);
+            border-radius: 1px;
+          }
+        }
+
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+
     .section-header {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       margin-bottom: 8px;
       padding: 0 4px;
@@ -1208,109 +1282,118 @@ onMounted(async () => {
 
   .commission-details {
     position: relative;
-    padding: 16px;
-    background: rgb(255 252 252 / 8%);
+    background: transparent;
     border-radius: 10px;
 
     &::before {
-      position: absolute;
-      inset: 0;
-      content: '';
-
-      // border: 1px dashed rgb(255 255 255 / 20%);
-      border: 0.5px solid rgb(255 255 255 / 40%);
-      border-radius: 10px;
-      pointer-events: none;
+      display: none;
     }
 
-    .details-content {
-      padding: 0;
-      background: transparent;
-      border-radius: 0;
-
-      .details-row {
-        display: flex;
+    .commission-list {
+      .commission-item {
+        position: relative;
+        padding: 16px;
+        background: rgb(255 252 252 / 8%);
         margin-bottom: 16px;
-
-        &.two-col {
-          display: flex;
-          justify-content: space-between;
-          justify-content: center;
-          align-items: center;
-          gap: 12px;
-
-          .details-col {
-            display: flex;
-            align-items: center;
-            flex: 3.5;
-          }
-
-          .details-col-2 {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            flex: 2;
-
-            &.status-position {
-              flex: 2.5;
-              align-self: flex-end;
-            }
-          }
-
-          .status-value {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 2px 8px;
-            border: 1px solid #53b54e;
-            background: rgb(83 181 78 / 20%);
-            border-radius: 4px;
-            font-family: $font-family-sf-ui-display;
-            font-size: 11px;
-            font-weight: 500;
-            line-height: normal;
-
-            &.status-success {
-              color: #4caf50;
-            }
-
-            &.status-fail {
-              color: #f44336;
-            }
-
-            &.status-paying {
-              color: #ff9800;
-            }
-
-            &.status-review {
-              color: #2196f3;
-            }
-          }
-        }
+        border-radius: 10px;
 
         &:last-child {
           margin-bottom: 0;
         }
 
-        .details-label {
-          color: #fff;
-          font-family: $font-family-sf-ui-display;
-          font-size: 13px;
-          font-weight: 500;
-          font-weight: normal;
-          line-height: normal;
-          margin-right: 5px;
-          white-space: nowrap;
+        &::before {
+          position: absolute;
+          inset: 0;
+          content: '';
+          border: 0.5px solid rgb(255 255 255 / 40%);
+          border-radius: 10px;
+          pointer-events: none;
+        }
+      }
+    }
+
+    .details-row {
+      display: flex;
+      margin-bottom: 16px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &.two-col {
+        display: flex;
+        justify-content: space-between;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+
+        .details-col {
+          display: flex;
+          align-items: center;
+          flex: 3.5;
         }
 
-        .details-value {
-          color: #fff;
+        .details-col-2 {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          flex: 2;
+
+          &.status-position {
+            flex: 2.5;
+            align-self: flex-end;
+          }
+        }
+
+        .status-value {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 2px 8px;
+          border: 1px solid #53b54e;
+          background: rgb(83 181 78 / 20%);
+          border-radius: 4px;
           font-family: $font-family-sf-ui-display;
-          font-size: 13px;
+          font-size: 11px;
           font-weight: 500;
           line-height: normal;
-          word-break: break-all;
+
+          &.status-success {
+            color: #4caf50;
+          }
+
+          &.status-fail {
+            color: #f44336;
+          }
+
+          &.status-paying {
+            color: #ff9800;
+          }
+
+          &.status-review {
+            color: #2196f3;
+          }
         }
+      }
+
+      .details-label {
+        color: #fff;
+        font-family: $font-family-sf-ui-display;
+        font-size: 13px;
+        font-weight: 500;
+        font-weight: normal;
+        line-height: normal;
+        margin-right: 5px;
+        white-space: nowrap;
+      }
+
+      .details-value {
+        color: #fff;
+        font-family: $font-family-sf-ui-display;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: normal;
+        word-break: break-all;
       }
     }
   }
