@@ -51,7 +51,7 @@ const transformApiData = (data = {}) => {
     } = data
 
     const result = {
-      banners: banners.map(banner => ({
+      banners: banners?.map(banner => ({
         picUrl: banner.picUrl,
         jumpType: banner.jumpType,
         url: banner.url,
@@ -63,7 +63,7 @@ const transformApiData = (data = {}) => {
       promotionsLogId: promotionsLogId,
       ftmoChallengeOrderId: ftmoChallengeOrderId,
       firstPrice,
-      secondaryBanners: secondaryBanners.map(banner => ({
+      secondaryBanners: secondaryBanners?.map(banner => ({
         picUrl: banner.picUrl,
         jumpType: banner.jumpType,
         url: banner.url,
