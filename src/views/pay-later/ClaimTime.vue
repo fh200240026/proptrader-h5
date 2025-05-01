@@ -280,8 +280,11 @@ const handleClaimNow = async () => {
   if (isHandleClaimNowLoading.value) return
 
   // 先通过父组件进行KYC验证
-  const kycValid = await emit('claim-now')
-
+  let kycValid = false
+  await emit('claim-now', isValid => {
+    kycValid = isValid
+  })
+  console.log('ClaimTime: kycValid', kycValid)
   // 如果KYC验证不通过，直接返回
   if (!kycValid) return
 

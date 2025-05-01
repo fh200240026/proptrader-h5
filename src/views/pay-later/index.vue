@@ -71,7 +71,7 @@ const showKycDialog = ref(false)
 const kycStatus = ref(0)
 
 // 领取按钮点击事件
-const handleClaimNow = async () => {
+const handleClaimNow = async callback => {
   // 检查用户是否已获取用户信息，如果没有则先获取
   if (!userStore.userInfo) {
     await userStore.getUserInfo()
@@ -79,6 +79,7 @@ const handleClaimNow = async () => {
 
   // 检查KYC状态
   const completeProgress = userStore.userInfo?.infoCompleteProgress || 0
+  console.log('Parent: completeProgress', completeProgress)
   if (completeProgress < INFO_COMPLETE_PROGRESS.COMPLETED) {
     // 未完成KYC或KYC审核中
     kycStatus.value =
@@ -86,10 +87,11 @@ const handleClaimNow = async () => {
         ? INFO_COMPLETE_PROGRESS.PENDING_KYC
         : INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO
     showKycDialog.value = true
-    return false
+    callback(false)
+    return
   }
 
-  return true
+  callback(true)
 }
 
 // 跳转到KYC页面
