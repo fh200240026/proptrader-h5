@@ -365,6 +365,8 @@ import { ROUTES } from '@/constants/routes'
 import gsap from 'gsap'
 // 导入InfoDialog组件
 import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
 const router = useRouter()
@@ -903,6 +905,7 @@ watch(selectedVbsType, (newValue, oldValue) => {
 
 // 跳转到挑战页面
 const goToChallenge = () => {
+  if (!checkIsLogin()) return
   const params = {
     // 将 phase 映射为 challengeType：one-phase -> 1, two-phase -> 0
     challengeType: selectedPhase.value === 'one-phase' ? 1 : 0,

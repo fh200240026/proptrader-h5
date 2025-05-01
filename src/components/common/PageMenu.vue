@@ -348,7 +348,7 @@ const handleMenuClick = item => {
     })
   } else if (item.key === 'language') {
     showLanguageMenu.value = !showLanguageMenu.value
-  } else if ([MenuType.BILLING, MenuType.PERSONAL].includes(item.type)) {
+  } else if ([MenuType.BILLING, MenuType.PERSONAL, MenuType.AFFILIATE].includes(item.type)) {
     if (!checkIsLogin()) {
       updateShow(false)
       return

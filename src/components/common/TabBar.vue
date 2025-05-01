@@ -73,6 +73,8 @@ import faqIcon from '@/assets/images/tabbar/faq@2x.png'
 import faqActiveIcon from '@/assets/images/tabbar/faq_active@2x.png'
 import promotionsIcon from '@/assets/images/tabbar/promotions@2x.png'
 import promotionsActiveIcon from '@/assets/images/tabbar/promotions_active@2x.png'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 
 const route = useRoute()
 const router = useRouter()
@@ -131,6 +133,9 @@ const handleTabClick = path => {
       path,
       query: { showTab: 'coupons' }
     })
+  } else if (path === '/account') {
+    if (!checkIsLogin()) return
+    router.push(path)
   } else {
     router.push(path)
   }

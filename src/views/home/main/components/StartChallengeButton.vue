@@ -17,6 +17,8 @@ import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 
 const router = useRouter()
 const { t } = useI18n()
@@ -48,6 +50,7 @@ const props = defineProps({
 
 // 点击按钮导航
 const navigate = () => {
+  if (!checkIsLogin()) return
   // 记录埋点
   if (props.burialPointType) {
     Promise.resolve(
