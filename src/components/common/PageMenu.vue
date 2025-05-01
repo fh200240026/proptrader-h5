@@ -14,6 +14,7 @@
             <div class="avatar-container">
               <van-image class="avatar" :src="avatar" @click="handleAvatarClick" />
               <div
+                v-if="token"
                 class="verify-badge"
                 :class="{ verified: isUserVerified }"
                 @click="handleVerifyClick"
@@ -137,6 +138,9 @@ import { showToast } from 'vant'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import LoadingMask from '@/components/common/LoadingMask.vue'
+import Cookies from 'js-cookie'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 
 // 导入所有国旗图片
 import flagZhCN from '@/assets/images/flags/zh-CN@2x.png'
@@ -271,62 +275,70 @@ const changeLanguage = code => {
 // 获取当前语言的国旗图标
 const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
 
-const menuList = computed(() => [
-  {
-    icon: iconHome,
-    text: t('MENU.HOME'),
-    href: ROUTES.HOME,
-    type: MenuType.HOME
-  },
-  {
-    icon: currentLanguageFlag.value,
-    text: t('MENU.LANGUAGE'),
-    key: 'language',
-    type: MenuType.LANGUAGE,
-    bigIcon: true
-  },
-  {
-    icon: iconAffiliatee,
-    text: t('MENU.AFFILIATE'),
-    href: ROUTES.AFFILIATE,
-    type: MenuType.AFFILIATE
-  },
-  {
-    icon: iconBills,
-    text: t('MENU.BILLING'),
-    href: ROUTES.MY_BILLING,
-    type: MenuType.BILLING
-  },
-  {
-    icon: iconPersonal,
-    text: t('MENU.PERSONAL'),
-    href: ROUTES.ME_MAIN,
-    type: MenuType.PERSONAL,
-    bigIcon: true
-  },
-  {
-    icon: iconLeaderboard,
-    text: t('MENU.LEADERBOARD'),
-    href: ROUTES.LEADERBOARD,
-    type: MenuType.LEADERBOARD
-  },
-  {
-    icon: iconChat,
-    text: t('MENU.CHAT'),
-    href: ROUTES.CHAT,
-    type: MenuType.CHAT
-  },
-  {
-    icon: iconLogout,
-    text: t('MENU.LOGOUT'),
-    key: 'logout',
-    type: MenuType.LOGOUT
+const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const menuList = computed(() => {
+  const arr = [
+    {
+      icon: iconHome,
+      text: t('MENU.HOME'),
+      href: ROUTES.HOME,
+      type: MenuType.HOME
+    },
+    {
+      icon: currentLanguageFlag.value,
+      text: t('MENU.LANGUAGE'),
+      key: 'language',
+      type: MenuType.LANGUAGE,
+      bigIcon: true
+    },
+    {
+      icon: iconAffiliatee,
+      text: t('MENU.AFFILIATE'),
+      href: ROUTES.AFFILIATE,
+      type: MenuType.AFFILIATE
+    },
+    {
+      icon: iconBills,
+      text: t('MENU.BILLING'),
+      href: ROUTES.MY_BILLING,
+      type: MenuType.BILLING
+    },
+    {
+      icon: iconPersonal,
+      text: t('MENU.PERSONAL'),
+      href: ROUTES.ME_MAIN,
+      type: MenuType.PERSONAL,
+      bigIcon: true
+    },
+    {
+      icon: iconLeaderboard,
+      text: t('MENU.LEADERBOARD'),
+      href: ROUTES.LEADERBOARD,
+      type: MenuType.LEADERBOARD
+    },
+    {
+      icon: iconChat,
+      text: t('MENU.CHAT'),
+      href: ROUTES.CHAT,
+      type: MenuType.CHAT
+    }
+  ]
+
+  if (token) {
+    arr.push({
+      icon: iconLogout,
+      text: t('MENU.LOGOUT'),
+      key: 'logout',
+      type: MenuType.LOGOUT
+    })
   }
-])
+  return arr
+})
 
 const showLogout = ref(false)
 const logoutLoading = ref(false)
 const handleMenuClick = item => {
+  console.log(item.key)
   if (item.key === 'logout') {
     showLogout.value = true
   } else if (item.key === 'academy') {
@@ -336,6 +348,12 @@ const handleMenuClick = item => {
     })
   } else if (item.key === 'language') {
     showLanguageMenu.value = !showLanguageMenu.value
+  } else if ([MenuType.BILLING, MenuType.PERSONAL].includes(item.type)) {
+    if (!checkIsLogin()) {
+      updateShow(false)
+      return
+    }
+    router.push({ name: item.href })
   } else {
     router.push({ name: item.href })
   }
@@ -377,15 +395,17 @@ onMounted(async () => {
   document.addEventListener('open-page-menu', () => {
     updateShow(true)
   })
-  await userStore.getUserInfo()
+  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  token && (await userStore.getUserInfo())
 })
 
 // 监听菜单打开状态，当菜单打开时重新获取用户信息
 watch(
   () => props.modelValue,
   async (newValue, oldValue) => {
+    const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
     // 只有当菜单从关闭变为打开时才刷新用户信息
-    if (newValue && !oldValue) {
+    if (newValue && !oldValue && token) {
       await userStore.getUserInfo()
     }
   }

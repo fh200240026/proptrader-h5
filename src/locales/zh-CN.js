@@ -27,6 +27,7 @@ export const TEXTS = {
   BUTTONS: {
     LOGIN: '登录',
     REGISTER: '注册',
+    HOME: '首页',
     SUBMIT: '提交',
     OK: '确定',
     CANCEL: '取消',
@@ -1974,6 +1975,12 @@ export const TEXTS = {
       DOWNLOAD: '下载',
       DOWNLOAD_SUCCESS: '下载成功'
     }
+  },
+  // 是否登录弹窗
+  AUTH_LOGIN_DIALOG: {
+    TIP: '<b>🎉五月特惠 - 新用户享高达50%折扣!</b><br/>立即注册或登录以继续并解锁您的专属优惠。',
+    LOGIN_BTN: '登录',
+    SIGN_IN_BTN: '注册'
   }
 }
 

@@ -2,6 +2,9 @@ import { ROUTES } from '@/constants/routes'
 
 // 不需要登录验证的路由白名单
 export const AUTH_WHITE_LIST = [
+  ROUTES.HOME,
+  ROUTES.HOME_MAIN,
+  ROUTES.FAQ_MAIN,
   ROUTES.LOGIN,
   ROUTES.REGISTER,
   ROUTES.FORGOT_PASSWORD,

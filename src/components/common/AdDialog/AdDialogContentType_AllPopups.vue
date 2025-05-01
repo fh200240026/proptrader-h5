@@ -15,7 +15,7 @@
             v-for="(account, index) in payLaterAccountList"
             :key="`pay-later-${index}`"
             class="popup-card-item"
-            @click="handlePayLaterAccountPay(account)"
+            @click="handleClick('PAY_LATER_ACCOUNT_PAY', account)"
           >
             <div class="card-content">
               <div class="card-info">
@@ -39,7 +39,7 @@
         <div
           v-if="hasPopUp(POPUP_NAMES.FIRST_1000)"
           class="popup-card-item"
-          @click="handleFirst1000"
+          @click="handleClick('FIRST1000')"
         >
           <div class="card-content">
             <div class="card-info">
@@ -58,7 +58,7 @@
         <div
           v-if="hasPopUp(POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE)"
           class="popup-card-item"
-          @click="handlePayLaterAccountGive"
+          @click="handleClick('PAY_LATER_ACCOUNT_GIVE')"
         >
           <div class="card-content">
             <div class="card-info">
@@ -74,7 +74,11 @@
         </div>
 
         <!-- 免费500弹窗 -->
-        <div v-if="hasPopUp(POPUP_NAMES.FREE_500)" class="popup-card-item" @click="handleFree500">
+        <div
+          v-if="hasPopUp(POPUP_NAMES.FREE_500)"
+          class="popup-card-item"
+          @click="handleClick('FREE500')"
+        >
           <div class="card-content">
             <div class="card-info">
               <div class="card-title">
@@ -92,7 +96,7 @@
         <div
           v-if="hasPopUp(POPUP_NAMES.COMBINED_COUPON)"
           class="popup-card-item"
-          @click="handleCombinedCoupon"
+          @click="handleClick('COMBINED_COUPON')"
         >
           <div class="card-content">
             <div class="card-info">
@@ -111,7 +115,7 @@
         <div
           v-if="hasPopUp(POPUP_NAMES.FIRST_2000)"
           class="popup-card-item"
-          @click="handleFirst2000"
+          @click="handleClick('FIRST2000')"
         >
           <div class="card-content">
             <div class="card-info">
@@ -140,6 +144,7 @@ import { useHomeNewStore } from '@/stores/home-new'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_NAMES, POPUP_CODE, POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { useAuthStore } from '@/stores/auth-dialog'
 
 // 获取store、router和i18n
 const homeNewStore = useHomeNewStore()
@@ -307,6 +312,21 @@ const handleFirst2000 = () => {
     }
   })
   emit('close')
+}
+
+const eventType = {
+  PAY_LATER_ACCOUNT_PAY: handlePayLaterAccountPay,
+  FIRST1000: handleFirst1000,
+  PAY_LATER_ACCOUNT_GIVE: handlePayLaterAccountGive,
+  FREE500: handleFree500,
+  COMBINED_COUPON: handleCombinedCoupon,
+  FIRST2000: handleFirst2000
+}
+const { checkIsLogin } = useAuthStore()
+const handleClick = (type, params) => {
+  const isLogin = checkIsLogin()
+  if (!isLogin) return
+  eventType[type](params)
 }
 
 // 缩小状态下的点击处理方法 - 这是给HomePopupsDialog调用的

@@ -26,6 +26,7 @@ export const TEXTS = {
   BUTTONS: {
     LOGIN: 'Log Masuk',
     REGISTER: 'Daftar',
+    HOME: 'Utama',
     SUBMIT: 'Hantar',
     OK: 'OK',
     CANCEL: 'Batal',
@@ -2023,6 +2024,11 @@ export const TEXTS = {
       DOWNLOAD: 'Muat Turun',
       DOWNLOAD_SUCCESS: 'Muat turun berjaya'
     }
+  },
+  AUTH_LOGIN_DIALOG: {
+    TIP: '<b>🎉Tawaran Istimewa Mei - Diskaun sehingga 50% untuk Pengguna Baharu!</b><br/>Daftar atau log masuk untuk teruskan dan buka faedah eksklusif anda.',
+    LOGIN_BTN: 'Log masuk',
+    SIGN_IN_BTN: 'Daftar'
   }
 }
 

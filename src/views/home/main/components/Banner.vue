@@ -80,12 +80,14 @@ import { ref, watch, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from './StartChallengeButton.vue'
 import { useThemeColor } from '@/composables/useThemeColor'
+import { useAuthStore } from '@/stores/auth-dialog'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
 const homeDataStore = useHomeDataStore()
 const { homeData, loading: homeDataLoading } = storeToRefs(homeNewStore)
 const { homeData: detailHomeData, loading: detailHomeDataLoading } = storeToRefs(homeDataStore)
+const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
 
 const imageLoadingMap = ref({})
@@ -192,6 +194,8 @@ const handleImageLoad = async bannerId => {
 // }
 
 const handleBannerClick = banner => {
+  const isLogin = checkIsLogin()
+  if (!isLogin) return
   if (banner.jumpType === 0) {
     // 内部跳转
     router.push({

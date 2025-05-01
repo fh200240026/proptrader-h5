@@ -27,6 +27,7 @@ export const TEXTS = {
   BUTTONS: {
     LOGIN: 'Masuk',
     REGISTER: 'Daftar',
+    HOME: 'Beranda',
     SUBMIT: 'Kirim',
     OK: 'OK',
     CANCEL: 'Batal',
@@ -2025,6 +2026,11 @@ export const TEXTS = {
       DOWNLOAD: 'Unduh',
       DOWNLOAD_SUCCESS: 'Pengunduhan berhasil'
     }
+  },
+  AUTH_LOGIN_DIALOG: {
+    TIP: '<b>🎉Penawaran Spesial Mei - Diskon hingga 50% untuk Pengguna Baru!</b><br/>Daftar atau masuk untuk melanjutkan dan buka keuntungan eksklusif Anda.',
+    LOGIN_BTN: 'Masuk',
+    SIGN_IN_BTN: 'Daftar'
   }
 }
 

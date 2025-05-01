@@ -79,6 +79,8 @@ import { POPUP_CODE } from '@/constants/enums'
 import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import { _formatDateStr } from '@/utils'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
@@ -100,6 +102,7 @@ const couponCount = computed(() => homeStore.homeData.couponCount || 0)
 
 // 切换标签
 const switchTab = tab => {
+  if (tab === 'coupons' && !checkIsLogin()) return
   currentTab.value = tab
 }
 

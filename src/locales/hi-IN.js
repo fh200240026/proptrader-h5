@@ -26,6 +26,7 @@ export const TEXTS = {
   BUTTONS: {
     LOGIN: 'लॉगिन',
     REGISTER: 'पंजीकरण करें',
+    HOME: 'होम',
     SUBMIT: 'सबमिट करें',
     OK: 'ठीक है',
     CANCEL: 'रद्द करें',
@@ -2026,6 +2027,11 @@ export const TEXTS = {
       DOWNLOAD: 'डाउनलोड',
       DOWNLOAD_SUCCESS: 'डाउनलोड सफल'
     }
+  },
+  AUTH_LOGIN_DIALOG: {
+    TIP: '<b>🎉मई विशेष ऑफर - नए उपयोगकर्ताओं के लिए 50% तक की छूट!</b><br/>अपने विशेष लाभों को अनलॉक करने के लिए साइन अप या लॉग इन करें।',
+    LOGIN_BTN: 'लॉग इन',
+    SIGN_IN_BTN: 'साइन अप'
   }
 }
 

@@ -5,6 +5,7 @@
     </keep-alive>
   </router-view>
   <instant-popup-dialog />
+  <auth-dialog />
 </template>
 
 <script setup name="App">
@@ -16,6 +17,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useGuideStore } from '@/stores/guide'
 import { useVersionPolling } from '@/composables/useVersionPolling'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
+import AuthDialog from '@/components/common/AuthDialog.vue'
 
 // 使用移动端缩放预防
 usePreventZoom()

@@ -3,8 +3,8 @@
     <div class="btn login" @click="handleGoLogin()">
       {{ t('BUTTONS.LOGIN') }}
     </div>
-    <div class="btn register" @click="handleGoLogin(true)">
-      {{ t('BUTTONS.REGISTER') }}
+    <div class="btn register" @click="handleGoHome()">
+      {{ t('BUTTONS.HOME') }}
     </div>
   </div>
 </template>
@@ -21,6 +21,12 @@ const handleGoLogin = isRegister => {
     query: {
       isRegister
     }
+  })
+}
+
+const handleGoHome = () => {
+  router.push({
+    name: ROUTES.HOME
   })
 }
 </script>

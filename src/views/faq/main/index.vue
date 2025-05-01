@@ -94,6 +94,8 @@ import { useFaqListStore } from '@/stores/faq-list'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { useAuthStore } from '@/stores/auth-dialog'
+const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
 
@@ -210,6 +212,7 @@ const highlightText = text => {
 
 // 处理消息按钮点击
 const handleMessageClick = () => {
+  if (!checkIsLogin()) return
   router.push({
     name: ROUTES.MY_TICKETS
   })

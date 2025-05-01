@@ -102,11 +102,13 @@ export function setupRedirectGuard(router) {
       const channelCode =
         window.location.href.split('channelCode=')[1]?.split?.('&')[0]?.split?.('#/')[0] || 'prop'
       console.log('channelCode: ', channelCode)
-      next(
-        token
-          ? { name: ROUTES.HOME, query: { channelCode } }
-          : { name: ROUTES.LOGIN, query: { channelCode } }
-      )
+      // next(
+      //   token
+      //     ? { name: ROUTES.HOME, query: { channelCode } }
+      //     : { name: ROUTES.LOGIN, query: { channelCode } }
+      // )
+      // 是否登录都前往主页
+      next({ name: ROUTES.HOME, query: { channelCode } })
       return
     }
 
