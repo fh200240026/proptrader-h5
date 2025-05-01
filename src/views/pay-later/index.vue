@@ -15,7 +15,11 @@
       <AccountCard />
 
       <!-- 下半部分：领取时间 -->
-      <ClaimTime @claim-now="handleClaimNow" @countdown-end="handleCountdownEnd" />
+      <ClaimTime
+        @claim-now="handleClaimNow"
+        @claim-result="handleClaimResult"
+        @countdown-end="handleCountdownEnd"
+      />
 
       <!-- 结果弹窗 -->
       <ReceiveResultDialog
@@ -24,6 +28,14 @@
         :selected-account-size="payLaterStore.payLaterData.selectedAccountSize"
         @primary-action="handleResultPrimaryAction"
         @secondary-action="handleResultSecondaryAction"
+      />
+
+      <!-- KYC验证弹窗 -->
+      <kyc-verification-dialog
+        :visible="showKycDialog"
+        :kyc-status="kycStatus"
+        @update:visible="showKycDialog = $event"
+        @go-to-kyc="handleGoToKyc"
       />
     </div>
   </div>
@@ -37,23 +49,52 @@ import NavBar from '@/components/common/NavBar.vue'
 import AccountCard from './AccountCard.vue'
 import ClaimTime from './ClaimTime.vue'
 import ReceiveResultDialog from './ReceiveResultDialog.vue'
+import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 import { usePayLaterStore } from '@/stores/pay-later'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
-
+import { ROUTES } from '@/constants/routes'
+import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 const { t } = useI18n()
 const router = useRouter()
 const payLaterStore = usePayLaterStore()
+const userStore = useCurrentUserInfoStore()
 const loading = ref(false)
 
 // 添加结果弹窗状态
 const showResultDialog = ref(false)
 const resultType = ref(0)
 
+// KYC相关状态
+const showKycDialog = ref(false)
+const kycStatus = ref(0)
+
 // 领取按钮点击事件
-const handleClaimNow = result => {
-  resultType.value = result
-  showResultDialog.value = true
+const handleClaimNow = async () => {
+  // 检查用户是否已获取用户信息，如果没有则先获取
+  if (!userStore.userInfo) {
+    await userStore.getUserInfo()
+  }
+
+  // 检查KYC状态
+  const completeProgress = userStore.userInfo?.infoCompleteProgress || 0
+  if (completeProgress < INFO_COMPLETE_PROGRESS.COMPLETED) {
+    // 未完成KYC或KYC审核中
+    kycStatus.value =
+      completeProgress === INFO_COMPLETE_PROGRESS.REVIEWING
+        ? INFO_COMPLETE_PROGRESS.PENDING_KYC
+        : INFO_COMPLETE_PROGRESS.PENDING_BASIC_INFO
+    showKycDialog.value = true
+    return false
+  }
+
+  return true
+}
+
+// 跳转到KYC页面
+const handleGoToKyc = () => {
+  router.push({ name: ROUTES.INFORMATION })
 }
 
 // 倒计时结束回调
@@ -91,6 +132,12 @@ const fetchAllData = async () => {
   }
 }
 
+// 处理领取结果
+const handleClaimResult = result => {
+  resultType.value = result
+  showResultDialog.value = true
+}
+
 // 组件挂载时获取数据
 onMounted(async () => {
   // 记录页面浏览埋点
@@ -99,6 +146,12 @@ onMounted(async () => {
       pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_GIVE_PAGE_SHOW
     })
   )
+
+  // 获取用户信息
+  if (!userStore.userInfo) {
+    await userStore.getUserInfo()
+  }
+
   await fetchAllData()
   // 测试用
   // handleClaimNow(payLaterStore.USER_CLAIM_RESULT.SUCCESS)
@@ -149,6 +202,20 @@ onMounted(async () => {
       width: 100%;
       object-fit: contain;
     }
+
+    // &::after {
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   z-index: -1;
+    //   width: 100%;
+    //   height: 100%;
+    //   content: '';
+    //   background-image: url('@/assets/images/pay-later/pay-later-background@2x_high.jpg');
+    //   background-size: contain;
+    //   background-position: center center;
+    //   background-repeat: no-repeat;
+    // }
   }
 }
 </style>

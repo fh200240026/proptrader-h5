@@ -11,7 +11,7 @@ export const vNoData = {
     // 获取配置：如果binding.value是布尔值，则直接作为show使用
     const config =
       typeof binding.value === 'boolean' ? { show: binding.value } : binding.value || {}
-    const { show = true, text = t('COMMON.NO_DATA'), image } = config
+    const { show = true, text = t('COMMON.NO_DATA'), image, plain = false } = config
 
     // 如果有图片
     if (image) {
@@ -55,6 +55,13 @@ export const vNoData = {
       }
       span.textContent = text
       noDataDiv.style.display = show ? 'flex' : 'none'
+
+      // 如果是纯文本模式，添加plain类
+      if (plain) {
+        noDataDiv.setAttribute('data-v-no-data-plain', '')
+      } else {
+        noDataDiv.removeAttribute('data-v-no-data-plain')
+      }
     }
   }
 }
@@ -62,7 +69,7 @@ export const vNoData = {
 function createNoDataElement(el, binding) {
   // 获取配置：如果binding.value是布尔值，则直接作为show使用
   const config = typeof binding.value === 'boolean' ? { show: binding.value } : binding.value || {}
-  const { show = true, text = t('COMMON.NO_DATA'), image } = config
+  const { show = true, text = t('COMMON.NO_DATA'), image, plain = false } = config
 
   // 如果有图片，创建图片元素和容器
   if (image) {
@@ -82,6 +89,11 @@ function createNoDataElement(el, binding) {
   const noDataDiv = document.createElement('div')
   noDataDiv.setAttribute('data-v-no-data', '')
   noDataDiv.style.display = show ? 'flex' : 'none'
+
+  // 如果是纯文本模式，添加plain类
+  if (plain) {
+    noDataDiv.setAttribute('data-v-no-data-plain', '')
+  }
 
   const span = document.createElement('span')
   span.textContent = text

@@ -7,15 +7,15 @@
       :show-indicators="false"
       ref="swipeRef"
     >
-      <van-swipe-item>
+      <!-- <van-swipe-item>
         <img src="@/assets/images/guide/guide-page-1@2x.jpg" class="guide-image" alt="" />
-      </van-swipe-item>
+      </van-swipe-item> -->
       <van-swipe-item>
         <img src="@/assets/images/guide/guide-page-2@2x.jpg" class="guide-image" alt="" />
       </van-swipe-item>
     </van-swipe>
     <div class="footer-container">
-      <StepIndicator v-model="step" />
+      <!-- <StepIndicator v-model="step" /> -->
       <BtnGroup />
     </div>
   </div>

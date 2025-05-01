@@ -1338,7 +1338,8 @@ export const TEXTS = {
     CHAT: '聊天',
     PROMOTIONS: '促销活动',
     LOGOUT: '退出登录',
-    FREE_TRIAL: '免费试用'
+    FREE_TRIAL: '免费试用',
+    AFFILIATE: '合作伙伴'
   },
   HOME: {
     BANNER: {
@@ -1906,6 +1907,72 @@ export const TEXTS = {
       NOT_AVAILABLE: '您尚未获得此证书',
       LOGIN_REQUIRED: '登录信息是必需的',
       FETCH_FAILED: '获取证书数据失败'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: '合作伙伴',
+    PROMOT: {
+      TITLE: '推广',
+      FINISH_KYC_FIRST: '请先完成您的KYC认证！',
+      GO_TO_KYC: '前往KYC认证',
+      KYC_UNDER_REVIEW: '您的KYC正在审核中。\n请耐心等待或联系客服。',
+      OK: '确定',
+      WITHDRAW_SUCCESSFULLY: '转账成功！\n前往您的钱包提现！',
+      GO_TO_MY_WALLET: '前往我的钱包'
+    },
+    UNAPPLIED: {
+      TITLE: 'Vebson Prop Trader合作伙伴',
+      DESCRIPTION: '通过推荐朋友到我们的交易平台赚取佣金。他们交易越多，您赚取越多！',
+      COMMISSION_STRUCTURE: '佣金结构',
+      EARN_UP_TO: '为您的每次推荐努力赚取高达20%的佣金！',
+      COMMISSION: '佣金',
+      FIRST_PURCHASE: '首次购买',
+      SECOND_PURCHASE: '二次购买',
+      REQUIRED_REVENUE: '所需收入',
+      BECOME_AFFILIATE: '成为合作伙伴',
+      VERIFY_FIRST: '请先完成验证才能成为合作伙伴',
+      APPLY_SUCCESS: '申请成功！'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: '可提现佣金',
+      WITHDRAW_TO_WALLET: '提现到钱包',
+      COMMISSION_LEVEL: '佣金等级',
+      INVITE: '邀请',
+      REFERRAL_LINKS: '推荐链接',
+      QR_CODE: '二维码',
+      POSTER: '海报',
+      DATE: '日期',
+      START_DATE: '开始日期',
+      END_DATE: '结束日期',
+      ACCOUNT: '账户',
+      SEARCH: '搜索',
+      SALES_QUANTITY: '销售数量',
+      SALES_AMOUNT: '销售金额',
+      COMMISSION_DETAILS: '佣金详情',
+      DETAILS: '详情',
+      BILL_PRODUCT: '账单产品',
+      BILL_AMOUNT: '账单金额',
+      COMMISSION_RATE: '佣金比率',
+      COMMISSION: '佣金',
+      COMMISSION_WITHDRAWAL_HISTORY: '佣金提现历史',
+      WITHDRAW_AMOUNT: '提现金额',
+      STATUS: '状态',
+      SELECT_DATE: '选择日期',
+      SEARCHING: '搜索中...',
+      LINK_COPIED: '链接已复制到剪贴板',
+      WITHDRAW_SUCCESS: '提现成功',
+      STATUS_FAIL: '失败',
+      STATUS_SUCCESS: '成功',
+      STATUS_PAYING: '支付中',
+      STATUS_REVIEW: '审核中'
+    },
+    DIALOG: {
+      POSTER_TITLE: '参与Prop Trader挑战赛并赚取更多利润！',
+      SCAN_QR_CODE: '扫描二维码',
+      DOWNLOAD_NOW: '立即下载！',
+      DOWNLOAD: '下载',
+      DOWNLOAD_SUCCESS: '下载成功'
     }
   }
 }

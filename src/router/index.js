@@ -64,6 +64,9 @@ import APPLink from '@/views/app-link/index.vue'
 import OriginIframe from '@/views/origin-iframe/index.vue'
 import PayoutResult from '@/views/payout-result/index.vue'
 import TestPay from '@/views/test-pay/index.vue'
+import Affiliate from '@/views/affiliate/index.vue'
+import AffiliateCommissionDetails from '@/views/affiliate/AffiliateCommissionDetails.vue'
+import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -509,6 +512,33 @@ export const nestedRoutes = [
           keepAlive: false,
           themeColor: '#03242a'
         }
+      },
+      {
+        path: '/affiliate',
+        name: ROUTES.AFFILIATE,
+        component: Affiliate,
+        meta: {
+          keepAlive: false,
+          themeColor: '#1b266f'
+        },
+        children: [
+          {
+            path: '/affiliate/commission-details',
+            name: ROUTES.COMMISSION_DETAILS,
+            component: AffiliateCommissionDetails,
+            meta: {
+              keepAlive: false
+            }
+          },
+          {
+            path: '/affiliate/withdraw-history',
+            name: ROUTES.COMMISSION_WITHDRAW_HISTORY,
+            component: AffiliateWithdrawHistory,
+            meta: {
+              keepAlive: false
+            }
+          }
+        ]
       }
     ]
   }

@@ -462,7 +462,8 @@ export const TEXTS = {
     NO_CONTENT: 'No content to copy',
     NO_DATA: 'No data',
     VERIFY: 'Verify',
-    VERIFIED: 'Verified'
+    VERIFIED: 'Verified',
+    WALLET_BALANCE: 'Wallet Balance'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
@@ -1376,7 +1377,8 @@ export const TEXTS = {
     CHAT: 'Chat',
     PROMOTIONS: 'Promotions',
     LOGOUT: 'Logout',
-    FREE_TRIAL: 'Free Trial'
+    FREE_TRIAL: 'Free Trial',
+    AFFILIATE: 'Affiliate'
   },
   HOME: {
     BANNER: {
@@ -1958,6 +1960,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'You have not obtained this certificate yet',
       LOGIN_REQUIRED: 'Login information is required',
       FETCH_FAILED: 'Failed to fetch certificate data'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Affiliate',
+    PROMOT: {
+      TITLE: 'Promot',
+      FINISH_KYC_FIRST: 'Please finish your KYC first!',
+      GO_TO_KYC: 'Go to KYC',
+      KYC_UNDER_REVIEW:
+        'Your KYC information is currently under review. Please wait patiently or contact customer service.',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Transfer Successfully!\nGo to your wallet to withdraw!',
+      GO_TO_MY_WALLET: 'Go to my wallet'
+    },
+    UNAPPLIED: {
+      TITLE: 'Vebson Prop Trader Affiliate',
+      DESCRIPTION:
+        'Earn commissions by referring friends to our trading platform. The more they trade, the more you earn!',
+      COMMISSION_STRUCTURE: 'Commission Structure',
+      EARN_UP_TO: 'Earn up to 20% in commission paid out for each of your referral efforts！',
+      COMMISSION: 'Commission',
+      FIRST_PURCHASE: 'First Purchase',
+      SECOND_PURCHASE: 'Second Purchase',
+      REQUIRED_REVENUE: 'Required Revenue',
+      BECOME_AFFILIATE: 'Become Affiliate',
+      VERIFY_FIRST: 'Please complete verification first to become an affiliate',
+      APPLY_SUCCESS: 'Apply successfully!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Withdrawable Commission',
+      WITHDRAW_TO_WALLET: 'Withdraw to Wallet',
+      COMMISSION_LEVEL: 'Commission Level',
+      INVITE: 'Invite',
+      REFERRAL_LINKS: 'Referral Links',
+      QR_CODE: 'QR Code',
+      POSTER: 'Poster',
+      DATE: 'Date',
+      START_DATE: 'Start Date',
+      END_DATE: 'End Date',
+      ACCOUNT: 'Account',
+      SEARCH: 'Search',
+      SALES_QUANTITY: 'Sales Quantity',
+      SALES_AMOUNT: 'Sales Amount',
+      COMMISSION_DETAILS: 'Commission Details',
+      DETAILS: 'Details',
+      BILL_PRODUCT: 'Bill Product',
+      BILL_AMOUNT: 'Bill Amount',
+      COMMISSION_RATE: 'Commission Rate',
+      COMMISSION: 'Commission',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Commission Withdrawal History',
+      WITHDRAW_AMOUNT: 'Withdraw Amount',
+      STATUS: 'Status',
+      SELECT_DATE: 'Select Date',
+      SEARCHING: 'Searching...',
+      LINK_COPIED: 'Link copied to clipboard',
+      WITHDRAW_SUCCESS: 'Withdraw successful',
+      STATUS_FAIL: 'Failed',
+      STATUS_SUCCESS: 'Success',
+      STATUS_PAYING: 'Paying',
+      STATUS_REVIEW: 'Under Review'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Participate in Prop Trader Challenge and earn more profits!',
+      SCAN_QR_CODE: 'Scan QR code',
+      DOWNLOAD_NOW: 'Download Now!',
+      DOWNLOAD: 'Download',
+      DOWNLOAD_SUCCESS: 'Download successful'
     }
   }
 }

@@ -5,7 +5,7 @@
         <notification />
         <banner />
         <why-choose-us />
-        <secondary-banner />
+        <!-- <secondary-banner /> -->
         <account-size />
         <trader-testimonials />
         <global-earnings />

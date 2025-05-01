@@ -1347,7 +1347,8 @@ export const TEXTS = {
     CHAT: 'چیٹ',
     LOGOUT: 'لاگ آؤٹ',
     PROMOTIONS: 'پروموشنز',
-    BILLING: 'بلنگ'
+    BILLING: 'بلنگ',
+    AFFILIATE: 'سعدی'
   },
   HOME: {
     BANNER: {
@@ -1932,6 +1933,74 @@ export const TEXTS = {
       NOT_AVAILABLE: 'آپ نے ابھی تک یہ سرٹیفکیٹ حاصل نہیں کیا ہے',
       LOGIN_REQUIRED: 'لاگ ان کی معلومات درکار ہے',
       FETCH_FAILED: 'سرٹیفکیٹ ڈیٹا حاصل کرنے میں ناکام'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'سعدی',
+    PROMOT: {
+      TITLE: 'پروموشن',
+      FINISH_KYC_FIRST: 'براہ کرم اپنا KYC پہلے فارم کریں!',
+      GO_TO_KYC: 'KYC کے لئے چلیں',
+      KYC_UNDER_REVIEW:
+        'آپ کا KYC جائزہ لیا جا رہا ہے۔ براہ کرم صبر کریں اور یا کوئی سروس کے سرپرست کو رابطہ کریں۔',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'منتقل ہو چکا ہے!\nاپنے وہلے کو ادائیگی کریں!',
+      GO_TO_MY_WALLET: 'میرے وہلے کو چلیں'
+    },
+    UNAPPLIED: {
+      TITLE: 'Vebson Prop Trader Affiliate',
+      DESCRIPTION:
+        'فنڈڈ کے پلیٹ فارم کے لئے دوستوں کو مدعو کرنے سے کمیشنز حاصل کریں۔ جو ان کی تجارت کرتے ہیں، جو زیادہ تجارت کرتے ہیں، جو زیادہ حاصل کرتے ہیں!',
+      COMMISSION_STRUCTURE: 'کمیشن اقسام',
+      EARN_UP_TO: 'ہر اپنے دوست کے لئے 20% کمیشن حاصل کریں!',
+      COMMISSION: 'کمیشن',
+      FIRST_PURCHASE: 'پہلا خرید',
+      SECOND_PURCHASE: 'دوسرا خرید',
+      REQUIRED_REVENUE: 'ضروری رشد',
+      BECOME_AFFILIATE: 'سعدی بنیں',
+      VERIFY_FIRST: 'براہ کرم فیسٹ فارم کریں۔',
+      APPLY_SUCCESS: 'منتقل ہو چکا ہے!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'منتقل ہونے والی کمیشن',
+      WITHDRAW_TO_WALLET: 'وہلے کو ادائیگی کریں',
+      COMMISSION_LEVEL: 'کمیشن لیول',
+      INVITE: 'مدعو',
+      REFERRAL_LINKS: 'دوستوں کے لینکس',
+      QR_CODE: 'QR کوڈ',
+      POSTER: 'پوسٹر',
+      DATE: 'تاریخ',
+      START_DATE: 'شروع کی تاریخ',
+      END_DATE: 'آخری تاریخ',
+      ACCOUNT: 'اکاؤنٹ',
+      SEARCH: 'تلاش',
+      SALES_QUANTITY: 'فروخت کی قسم',
+      SALES_AMOUNT: 'فروخت کی رقم',
+      COMMISSION_DETAILS: 'کمیشن کی تفصیل',
+      DETAILS: 'تفصیل',
+      BILL_PRODUCT: 'فاکٹر پروڈکٹ',
+      BILL_AMOUNT: 'فاکٹر کی رقم',
+      COMMISSION_RATE: 'کمیشن کی ریٹ',
+      COMMISSION: 'کمیشن',
+      COMMISSION_WITHDRAWAL_HISTORY: 'کمیشن واپسی کی تاریخ',
+      WITHDRAW_AMOUNT: 'واپسی کی رقم',
+      STATUS: 'حالت',
+      SELECT_DATE: 'تاریخ منتخب کریں',
+      SEARCHING: 'تلاش کر رہا ہے...',
+      LINK_COPIED: 'لنک تلاش کر رہا ہے...',
+      WITHDRAW_SUCCESS: 'واپسی مکمل',
+      STATUS_FAIL: 'ناکام',
+      STATUS_SUCCESS: 'مکمل',
+      STATUS_PAYING: 'دفع کرنے والا',
+      STATUS_REVIEW: 'جائزہ لیا جا رہا ہے'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'پروپ ٹریڈر چیلنج میں سرگرم ہوں اور زیادہ سرمایہ کریں!',
+      SCAN_QR_CODE: 'QR کوڈ تلاش کریں',
+      DOWNLOAD_NOW: 'ابھی استعمال کریں!',
+      DOWNLOAD: 'ڈاؤن لوڈ',
+      DOWNLOAD_SUCCESS: 'ڈاؤن لوڈ مکمل'
     }
   }
 }

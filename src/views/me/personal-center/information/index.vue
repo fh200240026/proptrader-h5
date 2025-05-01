@@ -218,7 +218,8 @@
                   :class="{ error: reverseImageError }"
                   v-upload="{
                     disabled: !showSaveButton,
-                    callback: handleReverseImageUploaded
+                    callback: handleReverseImageUploaded,
+                    maxSize: 20 * 1024 * 1024
                   }"
                 >
                   <div class="content-wrapper">

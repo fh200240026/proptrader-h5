@@ -295,6 +295,35 @@ export const getWithdrawTypeText = type => {
   return getText()[type]
 }
 
+/**
+ * 佣金提现状态枚举
+ * @enum {number}
+ */
+export const COMMISSION_WITHDRAW_STATE = {
+  /** 失败 */
+  FAIL: 0,
+  /** 成功 */
+  SUCCESS: 1,
+  /** 支付中 */
+  PAYING: 2,
+  /** 审核中 */
+  UNDER_REVIEW: 3
+}
+
+/**
+ * 佣金提现状态文本映射
+ * @returns {Object} 状态到文本的映射
+ */
+export const getCommissionWithdrawStateText = state => {
+  const getText = () => ({
+    [COMMISSION_WITHDRAW_STATE.FAIL]: i18n.global.t('AFFILIATE.APPLIED.STATUS_FAIL'),
+    [COMMISSION_WITHDRAW_STATE.SUCCESS]: i18n.global.t('AFFILIATE.APPLIED.STATUS_SUCCESS'),
+    [COMMISSION_WITHDRAW_STATE.PAYING]: i18n.global.t('AFFILIATE.APPLIED.STATUS_PAYING'),
+    [COMMISSION_WITHDRAW_STATE.UNDER_REVIEW]: i18n.global.t('AFFILIATE.APPLIED.STATUS_REVIEW')
+  })
+  return getText()[state] || ''
+}
+
 // 优惠券状态枚举
 export const COUPON_STATE = {
   /** 无效 */

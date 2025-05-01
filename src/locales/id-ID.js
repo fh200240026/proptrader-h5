@@ -1373,7 +1373,8 @@ export const TEXTS = {
     CHAT: 'Obrolan',
     LOGOUT: 'Keluar',
     PROMOTIONS: 'Promosi',
-    BILLING: 'Tagihan'
+    BILLING: 'Tagihan',
+    AFFILIATE: 'Mitra'
   },
   HOME: {
     BANNER: {
@@ -1954,6 +1955,75 @@ export const TEXTS = {
       NOT_AVAILABLE: 'Anda belum mendapatkan sertifikat ini',
       LOGIN_REQUIRED: 'Informasi login diperlukan',
       FETCH_FAILED: 'Gagal mengambil data sertifikat'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Mitra',
+    PROMOT: {
+      TITLE: 'Promosi',
+      FINISH_KYC_FIRST: 'Harap selesaikan KYC Anda terlebih dahulu!',
+      GO_TO_KYC: 'Pergi ke KYC',
+      KYC_UNDER_REVIEW:
+        'KYC Anda sedang dalam peninjauan. Harap bersabar atau hubungi layanan pelanggan.',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Transfer Berhasil!\nPergi ke dompet Anda untuk menarik dana!',
+      GO_TO_MY_WALLET: 'Pergi ke dompet saya'
+    },
+    UNAPPLIED: {
+      TITLE: 'Mitra Vebson Prop Trader',
+      DESCRIPTION:
+        'Dapatkan komisi dengan mereferensikan teman ke platform trading kami. Semakin banyak mereka bertransaksi, semakin banyak Anda mendapatkan!',
+      COMMISSION_STRUCTURE: 'Struktur Komisi',
+      EARN_UP_TO: 'Dapatkan hingga 20% komisi yang dibayarkan untuk setiap upaya referensi Anda!',
+      COMMISSION: 'Komisi',
+      FIRST_PURCHASE: 'Pembelian Pertama',
+      SECOND_PURCHASE: 'Pembelian Kedua',
+      REQUIRED_REVENUE: 'Pendapatan yang Diperlukan',
+      BECOME_AFFILIATE: 'Menjadi Mitra',
+      VERIFY_FIRST: 'Harap selesaikan verifikasi terlebih dahulu untuk menjadi mitra',
+      APPLY_SUCCESS: 'Pendaftaran berhasil!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Komisi yang Dapat Ditarik',
+      WITHDRAW_TO_WALLET: 'Tarik ke Dompet',
+      COMMISSION_LEVEL: 'Level Komisi',
+      INVITE: 'Undang',
+      REFERRAL_LINKS: 'Tautan Referensi',
+      QR_CODE: 'Kode QR',
+      POSTER: 'Poster',
+      DATE: 'Tanggal',
+      START_DATE: 'Tanggal Mulai',
+      END_DATE: 'Tanggal Akhir',
+      ACCOUNT: 'Akun',
+      SEARCH: 'Cari',
+      SALES_QUANTITY: 'Jumlah Penjualan',
+      SALES_AMOUNT: 'Nilai Penjualan',
+      COMMISSION_DETAILS: 'Detail Komisi',
+      DETAILS: 'Detail',
+      BILL_PRODUCT: 'Produk Tagihan',
+      BILL_AMOUNT: 'Jumlah Tagihan',
+      COMMISSION_RATE: 'Tingkat Komisi',
+      COMMISSION: 'Komisi',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Riwayat Penarikan Komisi',
+      WITHDRAW_AMOUNT: 'Jumlah Penarikan',
+      STATUS: 'Status',
+      SELECT_DATE: 'Pilih Tanggal',
+      SEARCHING: 'Mencari...',
+      LINK_COPIED: 'Tautan disalin ke clipboard',
+      WITHDRAW_SUCCESS: 'Penarikan berhasil',
+      STATUS_FAIL: 'Gagal',
+      STATUS_SUCCESS: 'Berhasil',
+      STATUS_PAYING: 'Membayar',
+      STATUS_REVIEW: 'Dalam Peninjauan'
+    },
+    DIALOG: {
+      POSTER_TITLE:
+        'Berpartisipasi dalam Prop Trader Challenge dan dapatkan lebih banyak keuntungan!',
+      SCAN_QR_CODE: 'Pindai kode QR',
+      DOWNLOAD_NOW: 'Unduh Sekarang!',
+      DOWNLOAD: 'Unduh',
+      DOWNLOAD_SUCCESS: 'Pengunduhan berhasil'
     }
   }
 }

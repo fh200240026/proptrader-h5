@@ -24,9 +24,22 @@
                 <span v-else class="icon-circle verified-icon">
                   <van-icon name="success" size="8" color="#fff" />
                 </span>
-                {{ isUserVerified ? t('COMMON.VERIFIED') : t('COMMON.VERIFY') }}
+                <span class="verify-text">{{
+                  isUserVerified ? t('COMMON.VERIFIED') : t('COMMON.VERIFY')
+                }}</span>
+              </div>
+              <!-- 钱包余额显示 -->
+              <div class="wallet-balance-container">
+                <div class="wallet-balance">
+                  <div class="wallet-label">{{ t('COMMON.WALLET_BALANCE') }}</div>
+                  <div class="balance-amount">
+                    <img class="wallet-icon" :src="iconWalletBalance" alt="" />
+                    <span>$ {{ walletBalance }}</span>
+                  </div>
+                </div>
               </div>
             </div>
+
             <div
               v-for="item in menuList"
               :key="item.text"
@@ -113,6 +126,8 @@ import iconBills from '@assets/images/icon_bills.png'
 import iconLogout from '@assets/images/icon_logout.png'
 import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
 import iconChat from '@/assets/images/icon_chat@2x.png'
+import iconWalletBalance from '@assets/images/wallet-balance@2x.png'
+import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -169,7 +184,8 @@ const MenuType = {
   FAQ: 'faq',
   CHAT: 'chat',
   FREE_TRIAL: 'free_trial',
-  LOGOUT: 'logout'
+  LOGOUT: 'logout',
+  AFFILIATE: 'affiliate'
 }
 
 // 路由名称到MenuType的映射
@@ -181,7 +197,8 @@ const RouteToMenuType = {
   [ROUTES.LEADERBOARD]: MenuType.LEADERBOARD,
   [ROUTES.FAQ_MAIN]: MenuType.FAQ,
   [ROUTES.CHAT]: MenuType.CHAT,
-  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL
+  [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL,
+  [ROUTES.AFFILIATE]: MenuType.AFFILIATE
 }
 
 const router = useRouter()
@@ -230,6 +247,11 @@ const isUserVerified = computed(() => {
   return userStore.userInfo?.infoCompleteProgress === 3
 })
 
+// 计算钱包余额
+const walletBalance = computed(() => {
+  return userStore.userInfo?.walletBalance || 0
+})
+
 // 获取国旗图标
 const getFlagIcon = code => {
   const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
@@ -264,18 +286,17 @@ const menuList = computed(() => [
     bigIcon: true
   },
   {
+    icon: iconAffiliatee,
+    text: t('MENU.AFFILIATE'),
+    href: ROUTES.AFFILIATE,
+    type: MenuType.AFFILIATE
+  },
+  {
     icon: iconBills,
     text: t('MENU.BILLING'),
     href: ROUTES.MY_BILLING,
     type: MenuType.BILLING
   },
-
-  // {
-  //   icon: iconAccount,
-  //   text: t('MENU.ACCOUNT'),
-  //   href: ROUTES.ACCOUNT_MAIN,
-  //   bigIcon: true
-  // },
   {
     icon: iconPersonal,
     text: t('MENU.PERSONAL'),
@@ -283,35 +304,12 @@ const menuList = computed(() => [
     type: MenuType.PERSONAL,
     bigIcon: true
   },
-  // {
-  //   icon: iconAcademy,
-  //   text: t('MENU.ACADEMY'),
-  //   key: 'academy',
-  //   type: MenuType.ACADEMY
-  // },
   {
     icon: iconLeaderboard,
     text: t('MENU.LEADERBOARD'),
     href: ROUTES.LEADERBOARD,
     type: MenuType.LEADERBOARD
   },
-  // {
-  //   icon: iconFaq,
-  //   text: t('MENU.FAQ'),
-  //   href: ROUTES.FAQ_MAIN,
-  //   type: MenuType.FAQ
-  // },
-  // {
-  //   icon: iconPromotions,
-  //   text: t('MENU.PROMOTIONS'),
-  //   href: ROUTES.PROMOTIONS
-  // },
-  // {
-  //   icon: iconFreeTrial,
-  //   text: t('MENU.FREE_TRIAL'),
-  //   href: ROUTES.FREE_TRIAL,
-  //   type: MenuType.FREE_TRIAL
-  // },
   {
     icon: iconChat,
     text: t('MENU.CHAT'),
@@ -450,6 +448,7 @@ onUnmounted(() => {
       .avatar-container {
         position: relative;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         margin-left: 30px;
         margin-bottom: 32px;
@@ -466,8 +465,8 @@ onUnmounted(() => {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 24px;
-        padding: 8px 12px;
+        min-height: 24px;
+        padding: 0 12px;
         background: #ffdcdd;
         color: #f90000;
         font-size: 13px;
@@ -482,6 +481,11 @@ onUnmounted(() => {
         line-height: normal;
         letter-spacing: 0.35px;
         margin-left: 10px;
+
+        .verify-text {
+          height: 100%;
+          line-height: 24px;
+        }
 
         .icon-circle {
           display: flex;
@@ -510,6 +514,38 @@ onUnmounted(() => {
           overflow: hidden;
           text-overflow: ellipsis;
         }
+      }
+
+      .wallet-balance-container {
+        width: 100px;
+        margin-left: 10px;
+        margin-top: 10px;
+      }
+
+      .wallet-balance {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .wallet-label {
+        color: #3d3d3d;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .balance-amount {
+        display: flex;
+        align-items: center;
+        color: #e25728;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .wallet-icon {
+        width: 16px;
+        height: 15px;
+        margin-right: 8px;
       }
 
       .menu-item {
