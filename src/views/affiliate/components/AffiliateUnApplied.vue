@@ -128,7 +128,7 @@ const activeIndex = ref(0)
 
 // 检查用户是否已验证
 const isUserVerified = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.REVIEWING
+  return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.COMPLETED
 })
 
 // 计算用户KYC是否正在审核中
