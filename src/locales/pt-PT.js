@@ -1,256 +1,254 @@
 export const BACK_ORIGIN_IFRAME_KEYS = {
   PAY: 'pay',
-  PAY_TITLE: 'Pay'
+  PAY_TITLE: 'Pagar'
 }
 
 export const TEXTS = {
   // 标签页
   TABS: {
     EMAIL: 'Email',
-    PHONE: 'Phone',
-    SIGN_IN: 'Sign in',
-    REGISTER: 'Register'
+    PHONE: 'Telefone',
+    SIGN_IN: 'Entrar',
+    REGISTER: 'Registar'
   },
   // 输入框占位符
   PLACEHOLDERS: {
-    LOGIN: 'WhatsApp/Email/Phone',
+    LOGIN: 'WhatsApp/Email/Telefone',
     WHATSAPP: 'WhatsApp',
     EMAIL: 'Email',
-    PHONE: 'Phone Number',
-    PASSWORD: 'Password',
-    NEW_PASSWORD: 'New Password',
-    COUNTRY: 'Country',
-    VERIFICATION_CODE: 'Send Code',
-    REFERRER: 'Referrer (Optional)'
+    PHONE: 'Número de Telefone',
+    PASSWORD: 'Palavra-passe',
+    NEW_PASSWORD: 'Nova Palavra-passe',
+    COUNTRY: 'País',
+    VERIFICATION_CODE: 'Enviar Código',
+    REFERRER: 'Referência (Opcional)'
   },
   // 按钮文本
   BUTTONS: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    HOME: 'Home',
-    SUBMIT: 'Submit',
+    LOGIN: 'Entrar',
+    REGISTER: 'Registar',
+    HOME: 'Início',
+    SUBMIT: 'Submeter',
     OK: 'OK',
-    CANCEL: 'Cancel',
-    CONFIRM: 'Confirm',
-    BACK: 'Go back',
-    SEND_CODE: 'Send Code',
-    REGISTER_ACCOUNT: 'Register Account',
-    START_CHALLENGE: 'Start Challenge',
-    START_CHALLENGE_HEADER: 'Start Challenge',
-    INSTALL_APP: 'Install App',
-    DOWNLOAD_APP: 'Download App',
-    DOWNLOAD: 'Download',
-    CONTINUE_BROWSER: 'Continue using the browser',
-    SIGN_IN: 'Sign in',
-    REMEMBER_ME: 'Remember me',
-    INVITE_FRIENDS: 'Invite friends'
+    CANCEL: 'Cancelar',
+    CONFIRM: 'Confirmar',
+    BACK: 'Voltar',
+    SEND_CODE: 'Enviar Código',
+    REGISTER_ACCOUNT: 'Registar Conta',
+    START_CHALLENGE: 'Iniciar Desafio',
+    START_CHALLENGE_HEADER: 'Iniciar Desafio',
+    INSTALL_APP: 'Instalar Aplicação',
+    DOWNLOAD_APP: 'Descarregar Aplicação',
+    DOWNLOAD: 'Descarregar',
+    CONTINUE_BROWSER: 'Continuar a usar o navegador',
+    SIGN_IN: 'Entrar',
+    REMEMBER_ME: 'Lembrar-me',
+    INVITE_FRIENDS: 'Convidar amigos'
   },
   // 链接文本
   LINKS: {
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot password',
-    BACK: 'Back',
-    PRIVACY_POLICY: 'Privacy Policy'
+    REGISTER: 'Registar',
+    FORGOT_PASSWORD: 'Esqueceu a palavra-passe',
+    BACK: 'Voltar',
+    PRIVACY_POLICY: 'Política de Privacidade'
   },
   // 选择器标题
   PICKERS: {
-    AREA_CODE: 'Select Area',
-    COUNTRY: 'Select Country',
-    LANGUAGE: 'Select Language'
+    AREA_CODE: 'Selecionar Área',
+    COUNTRY: 'Selecionar País',
+    LANGUAGE: 'Selecionar Idioma'
   },
   // 页面标题
   TITLES: {
-    LOGIN: 'Login',
-    REGISTER: 'Register',
-    FORGOT_PASSWORD: 'Forgot Password'
+    LOGIN: 'Entrar',
+    REGISTER: 'Registar',
+    FORGOT_PASSWORD: 'Esqueceu a Palavra-passe'
   },
   // 表单标签
   LABELS: {
     EMAIL: 'Email',
-    PHONE: 'Phone',
-    PASSWORD: 'Password'
+    PHONE: 'Telefone',
+    PASSWORD: 'Palavra-passe'
   },
   // 同意条
   CONSENT: {
-    TEXT: 'I consent to Vebson using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
+    TEXT: 'Eu consinto que a Vebson utilize os dados para informações de produtos/serviços, ofertas, eventos e suporte de aplicações. Pode cancelar a subscrição a qualquer momento. Para mais detalhes, consulte a nossa'
   },
   // 提示文本
   TIPS: {
-    FORGOT_PASSWORD: 'Enter your account email address to reset your password.'
+    FORGOT_PASSWORD:
+      'Introduza o endereço de email da sua conta para redefinir a sua palavra-passe.'
   },
   // 优惠券相关文本
   COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'Os Meus Cupões',
     REFERRAL: {
-      TITLE: 'Referral Coupon',
-      FREE: 'Free',
-      ACCOUNT_SIZE: 'Account Size',
-      COPY_LINK: 'Click to copy the invitation link',
-      EMPTY_TEXT: 'There are no coupons available'
+      TITLE: 'Cupão de Referência',
+      FREE: 'Gratuito',
+      ACCOUNT_SIZE: 'Tamanho da Conta',
+      COPY_LINK: 'Clique para copiar o link de convite',
+      EMPTY_TEXT: 'Não existem cupões disponíveis'
     },
     LOYALTY: {
-      TITLE: 'Loyalty Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'Cupão de Fidelidade',
+      TO_BE_USED: 'A ser usado'
     },
     VIP: {
-      TITLE: 'VIP Coupon',
-      TO_BE_USED: 'To be used'
+      TITLE: 'Cupão VIP',
+      TO_BE_USED: 'A ser usado'
     }
   },
   ACCOUNT: {
-    TITLE: 'Prop Trader Challenge',
-    TRADING_CONDITIONS: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    SHOW_ALL: 'Show all',
-    SHOW_LESS: 'Show less',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+    TITLE: 'Desafio Prop Trader',
+    TRADING_CONDITIONS: 'Condições de Negociação',
+    ACCOUNT_BALANCE: 'Saldo da Conta（USD）',
+    FEES: 'Taxas',
+    PROFIT_TARGET: 'Meta de Lucro',
+    MAX_DAILY_LOSS: 'Perda Diária Máxima',
+    MAX_TOTAL_LOSS: 'Perda Total Máxima',
+    MIN_TRADING_DAYS: 'Dias Mínimos de Negociação',
+    TOTAL_TRADING_PERIOD: 'Período Total de Negociação',
+    SHOW_ALL: 'Mostrar tudo',
+    SHOW_LESS: 'Mostrar menos',
+    BUY_ONE_GET_ONE_FREE: 'Compre um e Ganhe outro Grátis'
   },
   // 排行榜相关文本
   LEADERBOARD: {
-    TITLE: 'Leaderboard',
-    ALL: 'All',
-    NAME: 'Name',
-    PROFIT: 'Profit',
-    EQUITY: 'Equity',
-    ACCOUNT_SIZE: 'Account Size',
-    GAIN: 'Gain %',
-    COUNTRY: 'Country'
+    TITLE: 'Classificação',
+    ALL: 'Todos',
+    NAME: 'Nome',
+    PROFIT: 'Lucro',
+    EQUITY: 'Capital',
+    ACCOUNT_SIZE: 'Tamanho da Conta',
+    GAIN: 'Ganho %',
+    COUNTRY: 'País'
   },
   // Challenge Rules 相关文本
   CHALLENGE_RULES: {
-    TITLE: 'How it works',
+    TITLE: 'Como funciona',
     HEADER: {
-      TITLE: 'How the Prop Trader Challenge Works',
+      TITLE: 'Como funciona o Desafio Prop Trader',
       DESCRIPTION:
-        'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
+        'Complete com sucesso a Fase de Desafio e a Fase de Avaliação para se tornar um Prop Trader.'
     },
     STEP_1: {
-      NUMBER: 'STEP 01',
-      TITLE: 'Challenge Phase',
+      NUMBER: 'ETAPA 01',
+      TITLE: 'Fase de Desafio',
       DESCRIPTION:
-        'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+        'O Desafio Vebson foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio Vebson, os traders avançam para a fase de avaliação.',
       RULES: {
-        PROFIT: 'Profit target 10%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'Meta de lucro 10%',
+        LOSS: 'Limites de perda 10%',
+        TIME: 'Sem limite de tempo'
       }
     },
     STEP_2: {
-      NUMBER: 'STEP 02',
-      TITLE: 'Evaluation Phase',
+      NUMBER: 'ETAPA 02',
+      TITLE: 'Fase de Avaliação',
       DESCRIPTION:
-        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
+        'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio Vebson. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
       RULES: {
-        PROFIT: 'Profit target 5%',
-        LOSS: 'Loss limits 10%',
-        TIME: 'No time limit'
+        PROFIT: 'Meta de lucro 5%',
+        LOSS: 'Limites de perda 10%',
+        TIME: 'Sem limite de tempo'
       }
     },
     STEP_3: {
-      NUMBER: 'STEP 03',
-      TITLE: 'Become An Prop Trader',
+      NUMBER: 'ETAPA 03',
+      TITLE: 'Torne-se um Prop Trader',
       DESCRIPTION:
-        'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
+        'Ao completar com sucesso ambas as fases, os traders demonstram o seu domínio na negociação. Como Prop Trader, têm acesso a uma conta de negociação financiada, permitindo-lhes negociar e obter lucros. Adicionalmente, os Prop Traders são elegíveis para um reembolso da taxa paga durante a fase de Desafio.',
       RULES: {
-        PROFIT: 'No profit target',
-        LOSS: 'Loss limits 10%',
-        REFUND: 'Get refund'
+        PROFIT: 'Sem meta de lucro',
+        LOSS: 'Limites de perda 10%',
+        REFUND: 'Obter reembolso'
       }
     }
   },
   TRADING_CONDITIONS_INFO: {
     fees: {
-      title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
+      title: 'Taxas',
+      message: `A taxa é-lhe reembolsada com a primeira recompensa quando se torna um Trader VEBSON.`
     },
     profitTarget: {
-      title: 'Profit Target',
-      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.`
+      title: 'Meta de Lucro',
+      message: `A Meta de Lucro num Desafio VEBSON é definida em 10% do saldo inicial e 5% na Verificação. Uma meta de lucro significa que um trader alcança um lucro na soma de posições fechadas na conta de negociação atribuída a qualquer momento dentro do Período de Negociação ilimitado. Também, note que para avançar para a próxima fase, todas as posições devem ser fechadas. Por exemplo: Se negociar no Desafio VEBSON com um saldo de conta de $100.000, a sua meta de lucro é $10.000 num Desafio VEBSON e depois $5.000 na Verificação.`
     },
     maxDailyLoss: {
-      title: 'Maximum Daily Loss',
-      message: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% 
-        from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central 
-        European (Summer) Time], the result of all closed positions in sum with the currently open floating 
-        P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      title: 'Perda Diária Máxima',
+      message: `Esta regra também pode ser chamada "stop-loss diário do trader". De acordo com as nossas regras, isto é definido como 5% 
+        do saldo inicial da conta. A regra diz que em qualquer momento do dia [CE(S)T = Hora Central Europeia (de Verão)], o resultado de todas as posições fechadas em soma com os lucros/perdas flutuantes (P/Ls) atualmente abertos não deve atingir o limite de perda diária determinado. A fórmula de contagem:
 
-        Current daily loss = results of closed positions of this day + result of open positions.
+        Perda diária atual = resultados de posições fechadas deste dia + resultado de posições abertas.
 
-        For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the 
-        Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account 
-        must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating 
-        losses. The limit is inclusive of commissions and swaps.
+        Por exemplo, no caso de um Desafio VEBSON com o saldo inicial da conta de $200.000, o 
+        limite de Perda Diária Máxima é $10.000. Se acontecer de perder $8.000 nas suas negociações fechadas, a sua conta 
+        não deve diminuir mais de $2.000 neste dia. Também não deve ir para -$2.000 nas suas perdas flutuantes abertas. O limite inclui comissões e swaps.
 
-        Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more 
-        than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. 
-        For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new 
-        trade that goes into a floating loss of some -$5,700 but ends up positive in the end, 
-        unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, 
-        which is more than the permitted loss of $10,000.
+        Vice-versa, se lucrar $5.000 num dia, então pode permitir-se perder $15.000, mas não mais 
+        que isso. Mais uma vez, lembre-se que a sua Perda Diária Máxima conta também com as suas negociações abertas. 
+        Por exemplo, se num dia, tem negociações fechadas com uma perda de $6.000 e depois abre uma nova 
+        negociação que vai para uma perda flutuante de cerca de -$5.700 mas acaba positiva no final, 
+        infelizmente, já é tarde demais. Num momento, a sua perda diária foi de -$11.700 no capital próprio, 
+        o que é mais do que a perda permitida de $10.000.
 
-        Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a 
-        profit of $4,000. On the same day, you have an open position with a currently floating loss of 
-        $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 
-        ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open 
-        loss of $13,000 after midnight, the daily loss limit will be violated. This is because your 
-        previous day profit doesn't count to a new day and the open loss of $13,000 exceeds the max daily 
-        permitted loss of $10,000.
+        Tenha cuidado pois a Perda Diária Máxima redefine-se à meia-noite CE(S)T! Digamos que um dia teve um 
+        lucro de $4.000. No mesmo dia, tem uma posição aberta com uma perda flutuante atual de 
+        $13.000. Neste dia, a perda diária máxima não é violada. A perda diária atual é $9.000 
+        ($4.000 de lucro fechado – $13.000 de posição aberta). No entanto, se mantiver esta posição com uma perda aberta 
+        de $13.000 após a meia-noite, o limite de perda diária será violado. Isto porque o seu 
+        lucro do dia anterior não conta para um novo dia e a perda aberta de $13.000 excede a perda diária máxima 
+        permitida de $10.000.
 
-        The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a 
-        clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as 
-        the account value will not drop below the limit. That's also why the Maximum Daily Loss limit 
-        includes your possible floating losses.
+        O tamanho da Perda Diária Máxima dá ao trader espaço suficiente para negociar e garante um 
+        risco diário claramente definido para o investidor. Tanto o trader como o investidor beneficiam desta regra pois 
+        o valor da conta não cairá abaixo do limite. É também por isso que o limite de Perda Diária Máxima 
+        inclui as suas possíveis perdas flutuantes.
 
-        You can get more insight into why this rule is in place in this article.`
+        Pode obter mais informações sobre o motivo desta regra neste artigo.`
     },
     maxTotalLoss: {
-      title: 'Maximum Total Loss',
-      message: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 90% of its value under any circumstance.`
+      title: 'Perda Total Máxima',
+      message: `Esta regra também pode ser chamada "stop-loss da conta". O capital próprio da conta de negociação não deve, em nenhum momento durante a duração da conta, diminuir abaixo de 90% do saldo inicial da conta. Para um Desafio VEBSON com um saldo de $100.000, significa que o capital próprio mais baixo possível da conta pode ser $90.000. Mais uma vez, isto é uma soma de posições fechadas e abertas (capital próprio da conta, não saldo). A lógica do cálculo é a mesma que a da Perda Diária Máxima; a única diferença é que não está limitada a um dia, mas a toda a duração do período de teste. O limite inclui comissões e swaps. 10% do saldo inicial da conta dá ao trader espaço suficiente para provar que a sua conta é adequada para o investimento. É um buffer que deve manter o trader no jogo mesmo que haja algumas perdas iniciais. O investidor tem a garantia de que a conta do trader não pode diminuir abaixo de 90% do seu valor em qualquer circunstância.`
     },
     minTradingDays: {
-      title: 'Minimum Trading Days',
-      message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
+      title: 'Dias Mínimos de Negociação',
+      message: `Para cumprir este objetivo, deve negociar durante pelo menos 4 dias durante o ciclo de duração atual. Pelo menos uma posição deve ser aberta em cada um destes dias. Um dia de negociação é definido como um dia em que pelo menos uma negociação é executada. Se uma negociação for mantida durante vários dias, apenas o dia em que a negociação foi executada é considerado como o dia de negociação.`
     },
     tradingPeriod: {
-      title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      title: 'Período Total de Negociação',
+      message: `A tranquilidade é absolutamente crucial para poder focar-se totalmente no seu desempenho de negociação. Não queremos colocar os nossos traders sob pressão desnecessária e, portanto, o Período de Negociação é completamente ilimitado. Com a VENSON, pode ter o tempo que precisar para atingir a sua Meta de Lucro.`
     }
   },
   ADD_CHALLENGE: {
-    TITLE: 'Add Challenge',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
+    TITLE: 'Adicionar Desafio',
+    TRADING_ACCOUNT_CURRENCY: 'Moeda da Conta de Negociação',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'Moeda da Conta de Negociação',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Prop Trader Challenge accounts are available."
+        'A moeda da conta não pode ser alterada mais tarde. As retiradas podem então ser convertidas para qualquer moeda em que as contas de Desafio Prop Trader estejam disponíveis.'
     },
     COUPON_TEXT: {
-      SELECTED_COUPONS: 'Selected Coupons ({count})',
-      AVAILABLE_COUPONS: '{count} available',
-      CHOOSE: 'Choose'
+      SELECTED_COUPONS: 'Cupões Selecionados ({count})',
+      AVAILABLE_COUPONS: '{count} cupões disponíveis',
+      CHOOSE: 'Escolher'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'Saldo da Conta',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
+      title: 'Saldo da Conta',
       message:
-        'Select your preferred account balance. Higher balances offer greater trading opportunities but also require larger initial investments.'
+        'Selecione o seu saldo de conta preferido. Saldos mais elevados oferecem maiores oportunidades de negociação, mas também requerem investimentos iniciais maiores.'
     },
     CHALLENGE_TYPE: {
-      TITLE: 'Challenge Type',
-      TWO_PHASE: '2 Phase Challenge',
-      ONE_PHASE: '1 Phase Challenge'
+      TITLE: 'Tipo de Desafio',
+      TWO_PHASE: 'Desafio de 2 Fases',
+      ONE_PHASE: 'Desafio de 1 Fase'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'Tipo de Conta',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'Tipo de Conta',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'Escolha entre VBS Basic (alavancagem 1:100) e VBS Pro (alavancagem 1:30). As contas Pro permitem negociação noturna e negociação de notícias com alavancagem mais conservadora.'
     },
     CURRENCY: {
       USD: 'USD',
@@ -260,295 +258,342 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(Alavancagem 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(Alavancagem 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
-    TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
-    CONFIRM_BUTTON: 'Confirm & Proceed to payment',
-    BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
-    PROMOTION_INFO: `The {balance} USD VBS Free Trial is available for \${price}. This promotion is available only to clients who do not already have an active {balance2} USD VBS Free Trial`,
+      'Com um tipo de conta VBS Pro, pode manter negociações durante a noite e ao longo do fim de semana. Também pode negociar durante os lançamentos de notícias. A alavancagem no tipo de conta Pro é 1:30.',
+    TERMS_TITLE: 'TERMOS E CONDIÇÕES DO PROP TRADER (PTC)',
+    CONFIRM_BUTTON: 'Confirmar e Prosseguir para o pagamento',
+    BUY_ONE_GET_ONE_FREE: 'Compre um e Receba um Grátis',
+    PROMOTION_INFO: `O Teste Gratuito VBS de {balance} USD está disponível por \${price}. Esta promoção está disponível apenas para clientes que ainda não tenham um Teste Gratuito VBS de {balance2} USD ativo`,
     BUTTON: {
-      CONFIRM: 'Confirm & Proceed to payment'
+      CONFIRM: 'Confirmar e Prosseguir para o pagamento'
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'Preço estimado'
     },
-    PAYMENT_METHOD: 'Payment Method',
-    COUPON: 'Coupon',
-    NO_COUPONS_AVAILABLE: 'No coupons available yet',
-    PLATFORM: 'Platform',
-    TERMS_AND_CONDITIONS: 'Terms and Conditions',
-    BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
+    PAYMENT_METHOD: 'Método de Pagamento',
+    COUPON: 'Cupão',
+    NO_COUPONS_AVAILABLE: 'Ainda não há cupões disponíveis',
+    PLATFORM: 'Plataforma',
+    TERMS_AND_CONDITIONS: 'Termos e Condições',
+    BUY_ONE_GET_ONE_TITLE: 'Compre 1 Receba 1 Grátis',
     BUY_ONE_GET_ONE_INFO:
-      'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'
+      'Os utilizadores que adquirirem com sucesso um challenge de ${amount} terão direito a um challenge de prop trader gratuito de ${giftAmount}.'
   },
   PAY_ORDER: {
-    TITLE: 'Pay for the order',
+    TITLE: 'Pagar pelo pedido',
     STATUS: {
-      TITLE: 'The order has been received',
+      TITLE: 'O pedido foi recebido',
       DESCRIPTION:
-        'We will start processing your Prop Trader Challenge as soon as we receive the payment. Your login credentials will be emailed to you within 24 hours of receiving the payment.'
+        'Começaremos a processar o seu Desafio Prop Trader assim que recebermos o pagamento. As suas credenciais de login serão enviadas por e-mail dentro de 24 horas após recebermos o pagamento.'
     },
     LABELS: {
-      ORDER_NUMBER: 'Order number',
-      ACCOUNT_SIZE: 'Account Size',
-      ACCOUNT_TYPE: 'Account Type',
-      COUPON: 'Coupon',
-      TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-      PLATFORM: 'Platform',
-      PAYMENT_METHOD: 'Payment Method'
+      ORDER_NUMBER: 'Número do pedido',
+      ACCOUNT_SIZE: 'Tamanho da Conta',
+      ACCOUNT_TYPE: 'Tipo de Conta',
+      COUPON: 'Cupão',
+      TRADING_ACCOUNT_CURRENCY: 'Moeda da Conta de Negociação',
+      PLATFORM: 'Plataforma',
+      PAYMENT_METHOD: 'Método de Pagamento'
     },
     VALUES: {
-      WALLET: 'Wallet',
-      CHOOSE: 'Choose',
+      WALLET: 'Carteira',
+      CHOOSE: 'Escolher',
       PLATFORM: 'MT5',
       ACCOUNT_TYPE: 'VBS Basic',
       CURRENCY: 'USD'
     },
     BUTTON: {
-      PAY: 'Pay for the order'
+      PAY: 'Pagar pelo pedido'
     },
     SHEETS: {
       WALLET: {
-        TITLE: 'Wallet',
+        TITLE: 'Carteira',
         OPTIONS: [
-          { label: 'Wallet', value: 'Wallet' },
+          { label: 'Carteira', value: 'Wallet' },
           { label: 'USDT', value: 'USDT' }
         ]
       },
       COUPON: {
-        TITLE: 'Select Available Coupon',
-        EMPTY_TEXT: 'No coupons available yet'
+        TITLE: 'Selecionar Cupão Disponível',
+        EMPTY_TEXT: 'Ainda não há cupões disponíveis'
       }
     }
   },
   ACCOUNT_LIST: {
-    TITLE: 'Account purchased',
+    TITLE: 'Conta adquirida',
     LABELS: {
       LOGIN: 'Login:',
-      BALANCE: 'Balance:',
-      RESULT: 'Result:'
+      BALANCE: 'Saldo:',
+      RESULT: 'Resultado:',
+      METHOD: 'Plano de Conta:',
+      ACCOUNT_PLAN: '',
+      CHALLENGE_TYPE: 'Tipo de Desafio:',
+      STAGE: 'Fase:'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Conta Standard',
+      FREE: 'Conta de Teste Levantável',
+      PAY_LATER: 'Conta Pagar Depois'
+    },
+    STEPS: {
+      STEP_1: 'Etapa 1',
+      STEP_2: 'Etapa 2',
+      STEP_3: 'Etapa 3'
+    },
+    STATUS: {
+      SUCCESS: 'Sucesso',
+      FAIL: 'Falha',
+      ONGOING: 'Em Curso',
+      NOT_STARTED: 'Não Iniciado'
     },
     BUTTONS: {
-      CREDENTIALS: 'Credentials',
-      DETAIL: 'Detail'
+      CREDENTIALS: 'Credenciais',
+      DETAIL: 'Detalhe',
+      CERTIFICATE: 'Certificado'
     },
     FILTER: {
-      ALL: 'ALL',
-      FAILED: 'Failed',
-      ONGOING: 'Ongoing',
-      UNCHALLENGED: 'Unchallenged'
+      ALL: 'TODOS',
+      FAILED: 'Falhados',
+      ONGOING: 'Em Curso',
+      UNCHALLENGED: 'Não Desafiado'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Login Credentials',
+      TITLE: 'Credenciais de Login',
       LABELS: {
         LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Master Password:',
-        READ_ONLY_PASSWORD: 'Read-only password:',
-        SERVER: 'Server:'
+        MASTER_PASSWORD: 'Palavra-passe Principal:',
+        READ_ONLY_PASSWORD: 'Palavra-passe só de leitura:',
+        SERVER: 'Servidor:'
       },
       BUTTONS: {
-        CHANGE: 'CHANGE',
+        CHANGE: 'ALTERAR',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Web trading'
+        WEB_TRADING: 'Negociação Web'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
       CHANGE_PASSWORD_DIALOG: {
-        TITLE: 'Change Password',
-        NEW_PASSWORD: 'New Password',
-        CONFIRM_PASSWORD: 'Confirm Password',
+        TITLE: 'Alterar Palavra-passe',
+        NEW_PASSWORD: 'Nova Palavra-passe',
+        CONFIRM_PASSWORD: 'Confirmar Palavra-passe',
         PLACEHOLDERS: {
-          PASSWORD: 'Please enter'
+          PASSWORD: 'Por favor introduza'
         },
         PASSWORD_RULES:
-          'Password must be at least 8 characters long and contain a combination of uppercase and lowercase letters, numbers, and special characters.',
-        CANCEL: 'Cancel',
+          'A palavra-passe deve ter pelo menos 8 caracteres e conter uma combinação de letras maiúsculas e minúsculas, números e caracteres especiais.',
+        CANCEL: 'Cancelar',
         CONFIRM: 'OK',
-        SUCCESS: 'Password changed successfully',
-        ERROR: 'Failed to change password',
-        EMPTY_PASSWORD: 'Please enter password',
-        PASSWORD_MISMATCH: 'Passwords do not match',
-        INVALID_PASSWORD: 'Password does not meet requirements'
+        SUCCESS: 'Palavra-passe alterada com sucesso',
+        ERROR: 'Falha ao alterar a palavra-passe',
+        EMPTY_PASSWORD: 'Por favor introduza a palavra-passe',
+        PASSWORD_MISMATCH: 'As palavras-passe não coincidem',
+        INVALID_PASSWORD: 'A palavra-passe não cumpre os requisitos'
       }
     },
     ACTIONS: {
-      CREDENTIALS: 'View Credentials',
-      DETAIL: 'View Detail'
+      CREDENTIALS: 'Ver Credenciais',
+      DETAIL: 'Ver Detalhe'
+    },
+    TABS: {
+      ALL: 'Todos',
+      STEP_1: 'Etapa 1',
+      STEP_2: 'Etapa 2',
+      FINAL: 'Final'
+    },
+    PROGRESS: {
+      STEP_1: 'Etapa 1',
+      STEP_2: 'Etapa 2',
+      FINAL: 'Final'
+    },
+    GOALS: {
+      PROFIT: 'Meta de Lucro',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima',
+      MAX_LOSS: 'Perda Total Máxima',
+      MIN_TRADING_DAYS: 'Dias Mínimos de Negociação'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Challenge',
+      EVALUATION: 'Evaluation',
+      PROP_TRADER: 'Prop Trader'
     }
   },
   ACCOUNT_INTRO: {
-    TITLE: 'Account introduction',
+    TITLE: 'Introdução da conta',
     CHALLENGE: {
-      TITLE: 'Prop Trader Challenge',
+      TITLE: 'Desafio Prop Trader',
       DESCRIPTION:
-        'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
-      AMOUNT: 'Trade up to $200,000 Prop Trader Account',
+        'Mostre-nos as suas habilidades de negociação. Passe o Curso de Avaliação e receba a Conta Prop Trader!',
+      AMOUNT: 'Negocie até $200.000 na Conta Prop Trader',
       FEATURES: {
-        FEATURE1: 'We provide you with up to $200,000 Prop Trader Account',
-        FEATURE2: 'Prove your trading skills',
-        FEATURE3: 'Full Account Analysis',
-        FEATURE4: 'Premium Apps'
+        FEATURE1: 'Fornecemos-lhe até $200.000 na Conta Prop Trader',
+        FEATURE2: 'Comprove as suas habilidades de negociação',
+        FEATURE3: 'Análise Completa da Conta',
+        FEATURE4: 'Aplicações Premium'
       },
-      BUTTON: 'START Prop Trader CHALLENGE'
+      BUTTON: 'INICIAR DESAFIO Prop Trader'
     },
     FREE_TRIAL: {
-      TITLE: 'Free Trial',
-      DESCRIPTION: 'Master your skills',
-      AMOUNT: 'Practice your trading without risking anything',
+      TITLE: 'Teste Gratuito',
+      DESCRIPTION: 'Aperfeiçoe as suas habilidades',
+      AMOUNT: 'Pratique a sua negociação sem arriscar nada',
       FEATURES: {
-        FEATURE1: 'No eligibility for an Prop Trader Account',
-        FEATURE2: '14 days',
-        FEATURE3: 'Basic Account Analysis',
-        FEATURE4: 'Limited Apps'
+        FEATURE1: 'Sem elegibilidade para uma Conta Prop Trader',
+        FEATURE2: '14 dias',
+        FEATURE3: 'Análise Básica da Conta',
+        FEATURE4: 'Aplicações Limitadas'
       },
-      BUTTON: 'TRY FOR FREE',
-      TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
+      BUTTON: 'EXPERIMENTAR GRATUITAMENTE',
+      TIPS: 'Aproveite esta oportunidade para sentir os nossos Objetivos de Negociação sem arriscar nada. Seja disciplinado e gerencie o seu risco cuidadosamente. O nosso Teste Gratuito de 14 dias é uma versão reduzida do Desafio Prop Trader para que pratique a negociação connosco. Monitorize o seu desempenho na Conta.'
     }
   },
+  // 公共文本
   COMMON: {
-    COPY_SUCCESS: 'Copied successfully',
-    COPY_FAILED: 'Copy failed',
-    NO_CONTENT: 'No content to copy',
-    NO_DATA: 'No data'
+    COPY_SUCCESS: 'Copiado com sucesso',
+    COPY_FAILED: 'Falha ao copiar',
+    NO_CONTENT: 'Sem conteúdo para copiar',
+    NO_DATA: 'Sem dados',
+    VERIFY: 'Verificar',
+    VERIFIED: 'Verificado',
+    WALLET_BALANCE: 'Saldo da Carteira'
   },
   ERRORS: {
-    FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
-    FETCH_DOWNLOAD_LINKS: 'Failed to fetch download links',
-    OPEN_DOWNLOAD_LINK: 'Failed to open download link',
-    DOWNLOAD_LINK_NOT_AVAILABLE: 'Download link not available',
+    FETCH_PASSWORDS_ERROR: 'Falha ao obter palavras-passe: {message}',
+    FETCH_DOWNLOAD_LINKS: 'Falha ao obter links de download',
+    OPEN_DOWNLOAD_LINK: 'Falha ao abrir link de download',
+    DOWNLOAD_LINK_NOT_AVAILABLE: 'Link de download não disponível',
     DOWNLOAD: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'Falha ao obter link de download',
+      LINK_NOT_AVAILABLE: 'Link de download não disponível',
+      HANDLE_FAILED: 'Falha ao processar download'
     },
     // 认证相关错误
     AUTH: {
-      FAILED: 'Authentication failed, please login again',
-      EXPIRED: 'Authentication expired, please login again',
-      UNAUTHORIZED: 'Unauthorized access, please login with appropriate credentials'
+      FAILED: 'Autenticação falhou, por favor entre novamente',
+      EXPIRED: 'Autenticação expirada, por favor entre novamente',
+      UNAUTHORIZED: 'Acesso não autorizado, por favor entre com credenciais apropriadas'
     },
     // 登录相关错误
     LOGIN: {
-      FAILED: 'Login failed, please try again',
-      INVALID_CREDENTIALS: 'Invalid whatsapp/email/phone or password',
-      COMMON: 'An error occurred during login'
+      FAILED: 'Login falhou, por favor tente novamente',
+      INVALID_CREDENTIALS: 'WhatsApp/email/telefone ou palavra-passe inválidos',
+      COMMON: 'Ocorreu um erro durante o login'
     },
     // 注册相关错误
     REGISTER: {
-      FAILED: 'Registration failed',
-      COMMON: 'An error occurred during registration'
+      FAILED: 'Registo falhou',
+      COMMON: 'Ocorreu um erro durante o registo'
     },
     // 验证码相关错误
     VERIFICATION: {
-      SEND_FAILED: 'Failed to send verification code',
-      VERIFY_FAILED: 'Failed to verify code'
+      SEND_FAILED: 'Falha ao enviar código de verificação',
+      VERIFY_FAILED: 'Falha ao verificar código'
     },
     // 密码相关错误
     PASSWORD: {
-      RESET_FAILED: 'Failed to reset password',
-      CHANGE_FAILED: 'Failed to change password'
+      RESET_FAILED: 'Falha ao redefinir a palavra-passe',
+      CHANGE_FAILED: 'Falha ao alterar a palavra-passe'
     },
     // 账户相关错误
     ACCOUNT: {
-      CREATE_FAILED: 'Failed to create account',
-      FETCH_FAILED: 'Failed to fetch account information'
+      CREATE_FAILED: 'Falha ao criar conta',
+      FETCH_FAILED: 'Falha ao obter informações da conta'
     },
     // 支付相关错误
     PAYMENT: {
-      FAILED: 'Payment failed',
-      PROCESS_FAILED: 'Failed to process payment'
+      FAILED: 'Pagamento falhou',
+      PROCESS_FAILED: 'Falha ao processar pagamento'
     },
     // 国家/地区相关错误
     COUNTRY: {
-      FETCH_FAILED: 'Failed to fetch country list'
+      FETCH_FAILED: 'Falha ao obter lista de países'
     },
     // 复制相关错误
     COPY: {
-      FAILED: 'Failed to copy',
-      LINK_FAILED: 'Failed to copy link'
+      FAILED: 'Falha ao copiar',
+      LINK_FAILED: 'Falha ao copiar link'
     },
     // 通用错误
     COMMON: {
-      NETWORK_ERROR: 'Network error occurred',
-      SERVER_ERROR: 'Server error occurred',
-      UNKNOWN_ERROR: 'An unknown error occurred'
+      NETWORK_ERROR: 'Ocorreu um erro de rede',
+      SERVER_ERROR: 'Ocorreu um erro no servidor',
+      UNKNOWN_ERROR: 'Ocorreu um erro desconhecido'
     },
     USER: {
-      GET_INFO_FAILED: 'Failed to get user information',
-      UPDATE_INFO_FAILED: 'Failed to update user information',
-      LOGOUT_FAILED: 'Failed to logout'
+      GET_INFO_FAILED: 'Falha ao obter informações do utilizador',
+      UPDATE_INFO_FAILED: 'Falha ao atualizar informações do utilizador',
+      LOGOUT_FAILED: 'Falha ao terminar sessão'
     },
     PERSONAL_INFO: {
-      GET_INFO_FAILED: 'Failed to get personal information',
-      UPDATE_INFO_FAILED: 'Failed to update personal information'
+      GET_INFO_FAILED: 'Falha ao obter informações pessoais',
+      UPDATE_INFO_FAILED: 'Falha ao atualizar informações pessoais'
     },
     BALANCE: {
-      GET_BALANCE_FAILED: 'Failed to get balance information'
+      GET_BALANCE_FAILED: 'Falha ao obter informações de saldo'
     },
     NEXT_LEVEL: {
-      FAILED: 'Failed to enter next level',
-      NO_LOGIN_ID: 'Failed to get next phase account information'
+      FAILED: 'Falha ao entrar no próximo nível',
+      NO_LOGIN_ID: 'Falha ao obter informações da conta da próxima fase'
     }
   },
   // 添加账户详情相关的文本
   ACCOUNT_DETAIL: {
-    TITLE: 'Account Detail',
+    TITLE: 'Detalhe da Conta',
     TRADER_CHALLENGE: {
       TITLE: 'Challenge',
       LABELS: {
-        CHALLENGE_TYPE: 'Challenge Type',
-        STATUS: 'Status',
-        START: 'Start',
-        ACCOUNT_SIZE: 'Account Size',
-        ACCOUNT_TYPE: 'Account Type',
-        CURRENT_PHASE: 'Current Phase',
-        PLATFORM: 'Platform (MT5)',
-        LAST_UPDATED: 'Last updated'
+        CHALLENGE_TYPE: 'Tipo de Challenge',
+        STATUS: 'Estado',
+        START: 'Início',
+        ACCOUNT_SIZE: 'Tamanho da Conta',
+        ACCOUNT_TYPE: 'Tipo de Conta',
+        CURRENT_PHASE: 'Fase Atual',
+        PLATFORM: 'Plataforma (MT5)',
+        LAST_UPDATED: 'Última atualização'
       },
       VALUES: {
         CHALLENGE_TYPE: {
-          TWO_PHASE: '2 Phase Challenge',
-          ONE_PHASE: '1 Phase Challenge'
+          TWO_PHASE: 'Challenge de 2 Fases',
+          ONE_PHASE: 'Challenge de 1 Fase'
         },
-        DOWNLOAD: 'Download',
-        CANCELED: 'Canceled',
+        DOWNLOAD: 'Descarregar',
+        CANCELED: 'Cancelado',
         VBS_BASIC: 'VBS Basic',
-        CHALLENGE_PHASE: 'Challenge Phase'
+        CHALLENGE_PHASE: 'Fase de Challenge'
       }
     },
     CURRENT_RESULTS: {
-      TITLE: 'Current Results',
+      TITLE: 'Resultados Atuais',
       LABELS: {
-        TODAY_PERMITTED_LOSS: "Today's permitted loss",
-        MAX_PERMITTED_LOSS: 'Max permitted loss',
-        TODAY_PROFIT: "Today's profit"
+        TODAY_PERMITTED_LOSS: 'Perda permitida hoje',
+        MAX_PERMITTED_LOSS: 'Perda máxima permitida',
+        TODAY_PROFIT: 'Lucro de hoje'
       },
       INFO_MESSAGES: {
         TODAY_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have on any given day, relative to the current equity of your account.',
+          'Este valor indica a quantidade de buffer de perda permitido que você tem em qualquer dia, em relação ao capital atual da sua conta.',
         MAX_PERMITTED_LOSS:
-          'This value indicates the amount of permitted loss buffer you have in total, relative to the current equity of your account.',
+          'Este valor indica a quantidade de buffer de perda permitido que você tem no total, em relação ao capital atual da sua conta.',
         TODAY_PROFIT:
-          'This value shows your closed and floating P/L as measured from the midnight CE(S)T.'
+          'Este valor mostra o seu P/L (lucros/perdas) fechado e flutuante medido a partir da meia-noite CE(S)T.'
       }
     },
     CURRENT_RESULTS_CHART: {
-      TITLE: 'Current Results',
-      INFO_MESSAGE: 'Trading results chart information',
+      TITLE: 'Resultados Atuais',
+      INFO_MESSAGE: 'Informações do gráfico de resultados de negociação',
       NO_DATA_MESSAGE:
-        'The chart and other MetriX values will be updated with the first closed trade'
+        'O gráfico e outros valores MetriX serão atualizados com a primeira negociação fechada'
     },
     CONSISTENCY_SCORE: {
-      TITLE: 'Consistency Score',
-      INFO_MESSAGE: 'Trading consistency score information',
+      TITLE: 'Pontuação de Consistência',
+      INFO_MESSAGE: 'Informações sobre a pontuação de consistência de negociação',
       SEGMENTS: {
         LOW: '0-30%',
         MEDIUM: '30%-80%',
@@ -556,132 +601,132 @@ export const TEXTS = {
       }
     },
     OBJECTIVES: {
-      TITLE: 'Objectives',
-      INFO_MESSAGE: 'Trading objectives information',
+      TITLE: 'Objetivos',
+      INFO_MESSAGE: 'Informações sobre objetivos de negociação',
       TABLE_HEADERS: {
-        TRADING: 'Trading\nObjectives',
-        RESULTS: 'Results',
-        SUMMARY: 'Summary'
+        TRADING: 'Objetivos de\nNegociação',
+        RESULTS: 'Resultados',
+        SUMMARY: 'Resumo'
       },
       ITEMS: {
         TRADING_DAYS: {
-          LABEL: 'Minimum {days}\nTrading Days',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Mínimo {days}\nDias de Negociação',
+          PASS: 'APROVADO',
+          NOT_PASS: 'NÃO APROVADO'
         },
         MAX_DAILY_LOSS: {
-          LABEL: 'Max Daily\nLoss ${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Perda Diária\nMáxima ${amount}',
+          PASS: 'APROVADO',
+          NOT_PASS: 'NÃO APROVADO'
         },
         MAX_LOSS: {
-          LABEL: 'Max Loss\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Perda\nMáxima ${amount}',
+          PASS: 'APROVADO',
+          NOT_PASS: 'NÃO APROVADO'
         },
         PROFIT_TARGET: {
-          LABEL: 'Profit Target\n${amount}',
-          PASS: 'PASS',
-          NOT_PASS: 'NOT PASS'
+          LABEL: 'Meta de\nLucro ${amount}',
+          PASS: 'APROVADO',
+          NOT_PASS: 'NÃO APROVADO'
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PHASE_EVALUATION: 'Iniciar Fase de Avaliação',
+        START_PROP_TRADER_ACCOUNT: 'Iniciar sua Conta Prop Trader'
       }
     },
     STATISTICS: {
-      TITLE: 'Statistics',
-      INFO_MESSAGE: 'Trading statistics information',
+      TITLE: 'Estatísticas',
+      INFO_MESSAGE: 'Informações de estatísticas de negociação',
       LABELS: {
-        EQUITY: 'Equity',
-        BALANCE: 'Balance',
-        TRADES: 'No.of trades',
-        LOTS: 'Lots',
-        WIN_RATE: 'Win rate',
-        AVG_PROFIT: 'Average profit',
-        AVG_LOSS: 'Average loss',
-        AVG_RRR: 'Average RRR',
-        EXPECTANCY: 'Expectancy',
-        PROFIT_FACTOR: 'Profit factor',
-        SHARPE_RATIO: 'Sharpe Ratio'
+        EQUITY: 'Capital',
+        BALANCE: 'Saldo',
+        TRADES: 'Nº de negociações',
+        LOTS: 'Lotes',
+        WIN_RATE: 'Taxa de ganhos',
+        AVG_PROFIT: 'Lucro médio',
+        AVG_LOSS: 'Perda média',
+        AVG_RRR: 'RRR médio',
+        EXPECTANCY: 'Expectativa',
+        PROFIT_FACTOR: 'Fator de lucro',
+        SHARPE_RATIO: 'Ratio de Sharpe'
       },
       INFO_MESSAGES: {
         AVG_RRR:
-          'RRR (Reward-Risk-Ratio) is the ratio between the average profit and average loss of your account positions. RRR alone does not necessarily signify a profitable trading system if not considered together with Win rate.',
+          'RRR (Ratio Recompensa-Risco) é a relação entre o lucro médio e a perda média das posições da sua conta. O RRR por si só não indica necessariamente um sistema de negociação lucrativo se não for considerado junto com a taxa de ganhos.',
         EXPECTANCY:
-          'Expectancy projects the hypothetical value of any future single trade, based on the ratio of your account win ratio, loss ratio and RRR.',
+          'A Expectativa projeta o valor hipotético de qualquer negociação futura individual, com base na proporção da taxa de ganhos da sua conta, taxa de perdas e RRR.',
         PROFIT_FACTOR:
-          'Profit factor is the ratio of gross profits divided by gross losses. If the Profit factor is above 1, the trading system indicates profitability. The higher the Profit factor, the better.',
-        SHARPE_RATIO: 'Risk-adjusted returns based on daily results.'
+          'O Fator de lucro é a relação entre os lucros brutos divididos pelas perdas brutas. Se o Fator de lucro estiver acima de 1, o sistema de negociação indica rentabilidade. Quanto maior o Fator de lucro, melhor.',
+        SHARPE_RATIO: 'Retornos ajustados ao risco baseados em resultados diários.'
       }
     },
     TRADING_JOURNAL: {
-      TITLE: 'Trading Journal',
-      INFO_MESSAGE: 'The trades are in the platform time which might differ from CE(S)T',
+      TITLE: 'Diário de Negociação',
+      INFO_MESSAGE: 'As negociações estão no horário da plataforma, que pode diferir do CE(S)T',
       SEARCH: {
-        PLACEHOLDER: 'Input Search'
+        PLACEHOLDER: 'Pesquisar'
       },
       SORT: {
-        PLACEHOLDER: 'Sort by Open Time',
-        TITLE: 'Sort',
+        PLACEHOLDER: 'Ordenar por Hora de Abertura',
+        TITLE: 'Ordenar',
         OPTIONS: {
-          OPEN_TIME: 'Sort by Open Time',
-          CLOSE_TIME: 'Sort by Close Time',
-          PROFIT: 'Sort by Profit'
+          OPEN_TIME: 'Ordenar por Hora de Abertura',
+          CLOSE_TIME: 'Ordenar por Hora de Fecho',
+          PROFIT: 'Ordenar por Lucro'
         }
       },
       LABELS: {
         TICKET: 'Ticket',
-        OPEN: 'Open',
-        CLOSE: 'Close'
+        OPEN: 'Abrir',
+        CLOSE: 'Fechar'
       },
       TABLE_HEADERS: {
         VOLUME: 'Volume',
-        SYMBOL: 'Symbol',
-        OPEN_PRICE: 'Open Price',
+        SYMBOL: 'Símbolo',
+        OPEN_PRICE: 'Preço de Abertura',
         TP: 'TP',
         SL: 'SL',
-        CLOSE_PRICE: 'Close Price',
-        PROFIT: 'Profit',
-        DURATION: 'Duration'
+        CLOSE_PRICE: 'Preço de Fecho',
+        PROFIT: 'Lucro',
+        DURATION: 'Duração'
       }
     },
     DAILY_SUMMARY: {
-      TITLE: 'Daily Summary',
-      INFO_MESSAGE: 'Summary of daily results is calculated in CE(S)T time',
+      TITLE: 'Resumo Diário',
+      INFO_MESSAGE: 'O resumo dos resultados diários é calculado no horário CE(S)T',
       TABLE_HEADERS: {
-        DATE: 'Date',
-        TRADES: 'Trades',
-        LOTS: 'Lots',
-        RESULTS: 'Results'
+        DATE: 'Data',
+        TRADES: 'Negociações',
+        LOTS: 'Lotes',
+        RESULTS: 'Resultados'
       }
     }
   },
   LOAD_MORE: {
-    LOADING: 'Loading...',
-    NO_MORE: 'No more data',
-    SWIPE_MORE: 'Swipe down to see more'
+    LOADING: 'A carregar...',
+    NO_MORE: 'Não há mais dados',
+    SWIPE_MORE: 'Deslize para baixo para ver mais'
   },
   FREE_TRIAL: {
-    TITLE: 'Free Trial',
-    TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
-    TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.',
+    TITLE: 'Teste Gratuito',
+    TRADING_ACCOUNT_CURRENCY: 'Moeda da Conta de Negociação',
+    TIPS: 'Aproveite esta oportunidade para sentir os nossos Objetivos de Negociação sem arriscar nada. Seja disciplinado e gerencie o seu risco cuidadosamente. O nosso Teste Gratuito de 14 dias é uma versão reduzida do Desafio Prop Trader para que pratique a negociação connosco. Monitorize o seu desempenho na Conta.',
     TRADING_ACCOUNT_CURRENCY_INFO: {
-      title: 'Trading Account Currency',
+      title: 'Moeda da Conta de Negociação',
       message:
-        "The account currency can't be changed later. The withdrawals can then be converted into any currency in which Free Trial accounts are available."
+        'A moeda da conta não pode ser alterada mais tarde. As retiradas podem então ser convertidas para qualquer moeda em que as contas de Teste Gratuito estejam disponíveis.'
     },
-    ACCOUNT_BALANCE: 'Account Balance',
+    ACCOUNT_BALANCE: 'Saldo da Conta',
     ACCOUNT_BALANCE_INFO: {
-      title: 'Account Balance',
-      message: 'Select your preferred account balance for your free trial account.'
+      title: 'Saldo da Conta',
+      message: 'Selecione o seu saldo de conta preferido para a sua conta de teste gratuito.'
     },
-    ACCOUNT_TYPE: 'Account Type',
+    ACCOUNT_TYPE: 'Tipo de Conta',
     ACCOUNT_TYPE_INFO: {
-      title: 'Account Type',
+      title: 'Tipo de Conta',
       message:
-        'Choose between VBS Basic (1:100 leverage) and VBS Pro (1:30 leverage). Pro accounts allow overnight trading and news trading with more conservative leverage.'
+        'Escolha entre VBS Basic (alavancagem 1:100) e VBS Pro (alavancagem 1:30). As contas Pro permitem negociação noturna e negociação de notícias com alavancagem mais conservadora.'
     },
     CURRENCY: {
       USD: 'USD',
@@ -691,957 +736,1359 @@ export const TEXTS = {
     ACCOUNT_TYPES: {
       BASIC: {
         NAME: 'VBS Basic',
-        DETAIL: '(Leverage 1:100)'
+        DETAIL: '(Alavancagem 1:100)'
       },
       PRO: {
         NAME: 'VBS Pro',
-        DETAIL: '(Leverage 1:30)'
+        DETAIL: '(Alavancagem 1:30)'
       }
     },
     PRO_INFO:
-      'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+      'Com um tipo de conta VBS Pro, pode manter negociações durante a noite e ao longo do fim de semana. Também pode negociar durante os lançamentos de notícias. A alavancagem no tipo de conta Pro é 1:30.',
     BUTTON: {
-      CONFIRM: 'Start Free Trial'
+      CONFIRM: 'Iniciar Teste Gratuito'
     },
     ESTIMATED_PRICE: {
-      LABEL: 'Estimated price'
+      LABEL: 'Preço estimado'
     },
-    BUY_ONE_GET_ONE_FREE: 'Free Trial',
-    PROMOTION_INFO: `The {balance} USD VBS Free Trial is available for \${price}. This promotion is available only to clients who do not already have an active {balance2} USD VBS Free Trial`
+    BUY_ONE_GET_ONE_FREE: 'Teste Gratuito',
+    PROMOTION_INFO: `O Teste Gratuito VBS de {balance} USD está disponível por \${price}. Esta promoção está disponível apenas para clientes que ainda não tenham um Teste Gratuito VBS de {balance2} USD ativo`
   },
   ME: {
     WALLET_CARD: {
-      TITLE: 'Wallet Balance',
+      TITLE: 'Saldo da Carteira',
       BUTTONS: {
-        WITHDRAW: 'Withdraw Funds',
-        DEPOSIT: 'Deposit Funds'
+        WITHDRAW: 'Levantar Fundos',
+        DEPOSIT: 'Depositar Fundos'
       }
     },
     QUICK_ACTIONS: {
       COUPONS: {
-        TITLE: 'My Coupons'
+        TITLE: 'Os Meus Cupões'
       },
       BILLING: {
-        TITLE: 'My Billing'
+        TITLE: 'A Minha Faturação'
       }
     },
     PAYOUT_SECTION: {
-      TITLE: 'Pay out',
-      SUBTITLE: 'Ready to request your payout?',
+      TITLE: 'Pagamento',
+      SUBTITLE: 'Pronto para solicitar o seu pagamento?',
       DESCRIPTION:
-        'Please click on the request payout button then proceed to fill the required information, our team will reach out to you for further advancements.',
-      BUTTON: 'Request Payout'
+        'Por favor, clique no botão de solicitação de pagamento e preencha as informações necessárias. A nossa equipa entrará em contacto consigo para mais desenvolvimentos.',
+      BUTTON: 'Solicitar Pagamento'
     },
     TRANSACTION_LIST: {
       LABELS: {
         LOGIN: 'Login:',
-        TYPE: 'Type',
-        AMOUNT: 'Amount',
-        STATE: 'State',
-        CREATE_TIME: 'Create Time:'
+        TYPE: 'Tipo',
+        AMOUNT: 'Montante',
+        STATE: 'Estado',
+        CREATE_TIME: 'Data de Criação:'
       },
-      NO_DATA: 'No Data'
+      NO_DATA: 'Sem Dados'
     },
     BUTTONS: {
-      CHECK: 'Check',
-      EDIT: 'Edit',
-      LOGOUT: 'Logout',
-      DETAILS: 'Details'
+      CHECK: 'Verificar',
+      EDIT: 'Editar',
+      LOGOUT: 'Terminar Sessão',
+      DETAILS: 'Detalhes'
     },
     LOGOUT_DIALOG: {
-      TITLE: 'Logout',
-      MESSAGE: 'Are you sure you want to log out?',
-      CANCEL: 'Cancel',
-      CONFIRM: 'Sure'
+      TITLE: 'Terminar Sessão',
+      MESSAGE: 'Tem certeza que deseja terminar a sessão?',
+      CANCEL: 'Cancelar',
+      CONFIRM: 'Sim'
     },
     PERSONAL_CENTER: {
-      TITLE: 'Personal center',
-      INFORMATION: 'Information',
-      SECURITY: 'Security Management',
-      BANK: 'Bank',
-      CONTACT: 'Contact us',
+      TITLE: 'Centro pessoal',
+      INFORMATION: 'Informações',
+      SECURITY: 'Gestão de Segurança',
+      BANK: 'Banco',
+      CONTACT: 'Contacte-nos',
       CONTACT_DESCRIPTION:
-        "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
-      IB_PROGRAM: 'IB Programe',
+        'A equipa multilingue global da Vebson está disponível para ajudar e atendê-lo para uma experiência de negociação sem igual',
+      IB_PROGRAM: 'Programa IB',
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
-        TITLE: 'IB Programe',
-        COMMISSION_TITLE: 'Prop Trader Partner',
-        COMMISSION_SUBTITLE: 'Commission Structure',
+        TITLE: 'Programa IB',
+        COMMISSION_TITLE: 'Parceiro Prop Trader',
+        COMMISSION_SUBTITLE: 'Estrutura de Comissões',
         COMMISSION_CONTENT:
-          'Earn up to 20% in commission paid out for each of your referral efforts!',
-        JOIN_TITLE: 'Join our Affiliate Programme',
-        JOIN_SUBTITLE: 'Fulfill your potential to the maximum!',
-        JOIN_DESCRIPTION: `Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we'll reach out to discuss the next steps.`,
-        NOVEMBER_TITLE: `VEBSON Affiliate November 2024 – raising the stakes!`,
-        NOVEMBER_DESCRIPTION: `To kick things off, we're boosting your commissions by 25% across all tiers for November only.\nDon't miss this limited-time chance to maximize your earnings!`,
+          'Ganhe até 20% em comissões pagas por cada um dos seus esforços de referência!',
+        JOIN_TITLE: 'Junte-se ao nosso Programa de Afiliados',
+        JOIN_SUBTITLE: 'Cumpra o seu potencial ao máximo!',
+        JOIN_DESCRIPTION: `Ajuda os traders que não têm capital ou enfrentam barreiras psicológicas a libertar o seu potencial de negociação através do nosso Programa de Afiliados! Divulgue o nosso projeto para ajudá-los a crescer, e seja devidamente recompensado por isso. O nosso programa de Afiliados contém diferentes níveis e benefícios que pode alcançar gradualmente. Basta preencher o formulário de inscrição para começar, e nós entraremos em contacto para discutir os próximos passos.`,
+        NOVEMBER_TITLE: `Afiliado VEBSON Novembro 2024 – aumentando as apostas!`,
+        NOVEMBER_DESCRIPTION: `Para começar, estamos a aumentar as suas comissões em 25% em todos os níveis apenas para Novembro.\nNão perca esta oportunidade de tempo limitado para maximizar os seus ganhos!`,
         COMMISSION_LEVELS: {
           BRONZE: 'Bronze: 8% → Bronze +: 10%',
-          SILVER: 'Silver: 10% → Silver +: 12.5%',
-          GOLD: 'Gold: 15% → Gold +: 18.75%',
-          PLATINUM: 'Platinum: 20% → Platinum +: 25%'
+          SILVER: 'Prata: 10% → Prata +: 12.5%',
+          GOLD: 'Ouro: 15% → Ouro +: 18.75%',
+          PLATINUM: 'Platina: 20% → Platina +: 25%'
         },
-        COMPETITION_TITLE: 'Performance Competition',
-        COMPETITION_SUBTITLE: 'Rewards for Top 3 Affiliates in Each Level:',
+        COMPETITION_TITLE: 'Competição de Desempenho',
+        COMPETITION_SUBTITLE: 'Recompensas para os 3 Melhores Afiliados em Cada Nível:',
         COMPETITION_REWARDS: {
-          FIRST: '1st Place: 1,080 FTMO Points',
-          SECOND: '2nd Place: 540 FTMO Points',
-          THIRD: '3rd Place: 345 FTMO Points'
+          FIRST: '1º Lugar: 1.080 Pontos FTMO',
+          SECOND: '2º Lugar: 540 Pontos FTMO',
+          THIRD: '3º Lugar: 345 Pontos FTMO'
         },
         COMMISSION_CARDS: {
           BRONZE: {
             TITLE: 'BRONZE+',
             COMMISSION: '8%',
-            MONTHLY: 'Required Monthly commission',
+            MONTHLY: 'Comissão mensal exigida',
             AMOUNT: '€0',
-            CHALLENGE: 'Free FTMO Challenge',
+            CHALLENGE: 'Challenge FTMO Gratuito',
             CHALLENGE_VALUE: '—'
           },
           SILVER: {
-            TITLE: 'SILVER+',
+            TITLE: 'PRATA+',
             COMMISSION: '10%',
-            MONTHLY: 'Required Monthly commission',
-            AMOUNT: '€1,000',
-            CHALLENGE: 'Free FTMO Challenge',
+            MONTHLY: 'Comissão mensal exigida',
+            AMOUNT: '€1.000',
+            CHALLENGE: 'Challenge FTMO Gratuito',
             CHALLENGE_VALUE: '—'
           },
           GOLD: {
-            TITLE: 'GOLD+',
+            TITLE: 'OURO+',
             COMMISSION: '15%',
-            MONTHLY: 'Required Monthly commission',
-            AMOUNT: '€2,000',
-            CHALLENGE: 'Free FTMO Challenge',
-            CHALLENGE_VALUE: '$50,000'
+            MONTHLY: 'Comissão mensal exigida',
+            AMOUNT: '€2.000',
+            CHALLENGE: 'Challenge FTMO Gratuito',
+            CHALLENGE_VALUE: '$50.000'
           },
           PLATINUM: {
-            TITLE: 'PLATINUM+',
+            TITLE: 'PLATINA+',
             COMMISSION: '20%',
-            MONTHLY: 'Required Monthly commission',
-            AMOUNT: '€5,000',
-            CHALLENGE: 'Free FTMO Challenge',
-            CHALLENGE_VALUE: '$100,000'
+            MONTHLY: 'Comissão mensal exigida',
+            AMOUNT: '€5.000',
+            CHALLENGE: 'Challenge FTMO Gratuito',
+            CHALLENGE_VALUE: '$100.000'
           }
         },
-        COMMISSIONS_LABEL: 'Commissions',
-        REWARD_TITLE: 'Reward for Every New Trader You Recommend',
+        COMMISSIONS_LABEL: 'Comissões',
+        REWARD_TITLE: 'Recompensa por Cada Novo Trader Que Recomendar',
         REWARD_DESCRIPTION:
-          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
-        LEVELS_TITLE: 'Different levels of partnership',
+          'Vamos recompensá-lo por cada novo trader orgânico que se juntar a nós através do seu link único.\n\nCada novo cliente orgânico que se juntar a nós a partir dos seus links de referência vai render-lhe uma comissão muito generosa de 8% até 20% do preço do seu primeiro Challenge VEBSON pago.',
+        LEVELS_TITLE: 'Diferentes níveis de parceria',
         LEVELS_DESCRIPTION:
-          'Our Affiliate programme now consists of 4 levels that can be achieved on a monthly basis by referring new traders. Each Reward level has its specific conditions. The more clients you refer on a monthly basis, the higher the level you can reach. Each level then brings a different commission percentage ranging from 8% up to 20%.',
-        GET_STARTED_TITLE: 'Ready to Get Started?',
+          'O nosso programa de Afiliados agora consiste em 4 níveis que podem ser alcançados mensalmente ao referir novos traders. Cada nível de Recompensa tem as suas condições específicas. Quanto mais clientes referir mensalmente, maior será o nível que pode alcançar. Cada nível traz uma percentagem de comissão diferente que varia entre 8% e 20%.',
+        GET_STARTED_TITLE: 'Pronto para começar?',
         GET_STARTED_DESCRIPTION:
-          "Once you're ready, fill register to find the registration form of our Affiliate Programme. Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner.",
-        REGISTER_BUTTON: 'REGISTER',
+          'Quando estiver pronto, preencha o registo para encontrar o formulário de inscrição do nosso Programa de Afiliados. Preencha o formulário e envie-nos. Entraremos em contacto rapidamente para discutir os passos específicos e as oportunidades que o aguardam como nosso valioso parceiro.',
+        REGISTER_BUTTON: 'REGISTAR',
         REGISTER_DIALOG: {
-          TITLE: 'Registration',
+          TITLE: 'Registo',
           FIRST_NAME: {
-            LABEL: 'First Name',
-            PLACEHOLDER: 'First Name'
+            LABEL: 'Primeiro Nome',
+            PLACEHOLDER: 'Primeiro Nome'
           },
           LAST_NAME: {
-            LABEL: 'Last Name',
-            PLACEHOLDER: 'Last Name'
+            LABEL: 'Último Nome',
+            PLACEHOLDER: 'Último Nome'
           },
           BUTTONS: {
             CONFIRM: 'OK',
-            CANCEL: 'Cancel'
+            CANCEL: 'Cancelar'
           },
           MESSAGES: {
-            REQUIRED_FIELDS: 'Please fill in all required fields',
-            SUBMIT_SUCCESS: 'Registration submitted successfully',
-            SUBMIT_FAILED: 'Registration failed'
+            REQUIRED_FIELDS: 'Por favor, preencha todos os campos obrigatórios',
+            SUBMIT_SUCCESS: 'Registo enviado com sucesso',
+            SUBMIT_FAILED: 'Falha no registo'
           }
         }
       },
       MY_TICKETS: {
-        TITLE: 'My Tickets',
-        REQUEST_NUMBER: 'Request Number',
-        DESCRIPTION: 'Description',
-        REPLY_CONTENT: 'Reply Content',
-        CREATE_TIME: 'Create Time',
-        ADD: 'Add',
-        ADD_TICKET: 'Add Ticket',
-        ADD_TICKET_DESCRIPTION: 'Please enter your description',
+        TITLE: 'Os Meus Tickets',
+        REQUEST_NUMBER: 'Número de Pedido',
+        DESCRIPTION: 'Descrição',
+        REPLY_CONTENT: 'Conteúdo da Resposta',
+        CREATE_TIME: 'Data de Criação',
+        ADD: 'Adicionar',
+        ADD_TICKET: 'Adicionar Ticket',
+        ADD_TICKET_DESCRIPTION: 'Por favor, introduza a sua descrição',
         ADD_TICKET_CONFIRM: 'OK',
         MESSAGES: {
           REQUIRED: {
-            DESCRIPTION: 'Please enter description'
+            DESCRIPTION: 'Por favor, introduza a descrição'
           },
           SUCCESS: {
-            CREATED: 'Ticket created successfully'
+            CREATED: 'Ticket criado com sucesso'
           }
         }
       }
     },
     SECURITY_MANAGEMENT: {
-      TITLE: 'Security Management',
-      OLD_PASSWORD: 'Old Password',
-      NEW_PASSWORD: 'New Password',
-      CONFIRM_PASSWORD: 'Confirm Password',
-      SAVE: 'Save',
+      TITLE: 'Gestão de Segurança',
+      OLD_PASSWORD: 'Palavra-passe Antiga',
+      NEW_PASSWORD: 'Nova Palavra-passe',
+      CONFIRM_PASSWORD: 'Confirmar Palavra-passe',
+      SAVE: 'Guardar',
       MESSAGES: {
         SUCCESS: {
-          PASSWORD_CHANGED: 'Password changed successfully'
+          PASSWORD_CHANGED: 'Palavra-passe alterada com sucesso'
         },
         ERROR: {
           REQUIRED: {
-            PASSWORD: 'Please enter password'
+            PASSWORD: 'Por favor, introduza a palavra-passe'
           },
           INVALID: {
-            PASSWORD: 'Password must be at least 8 characters'
+            PASSWORD: 'A palavra-passe deve ter pelo menos 8 caracteres'
           },
-          PASSWORD_MISMATCH: 'Passwords do not match',
-          CHANGE_FAILED: 'Failed to change password'
+          PASSWORD_MISMATCH: 'As palavras-passe não coincidem',
+          CHANGE_FAILED: 'Falha ao alterar a palavra-passe'
         }
       }
     },
     INFORMATION: {
-      TITLE: 'Information',
-      BASIC_INFORMATION: 'Basic information',
-      ID_INFORMATION: 'ID information',
-      FIRST_NAME: 'First Name',
-      LAST_NAME: 'Last Name',
-      GENDER: 'Gender',
-      BIRTH_DAY: 'Birth Day',
-      NATIONALITY: 'Nationality',
-      AREA_CODE: 'Area Code',
-      PHONE_NUMBER: 'Phone Number',
-      CARD_TYPE: 'Card Type',
-      ID_NUMBER: 'ID Number',
-      FRONT_IMAGE: 'Front Image',
-      REVERSE_IMAGE: 'Reverse Image',
-      SAVE: 'Save',
+      TITLE: 'Informações',
+      BASIC_INFORMATION: 'Informações básicas',
+      ID_INFORMATION: 'Informações de ID',
+      FIRST_NAME: 'Primeiro Nome',
+      LAST_NAME: 'Último Nome',
+      GENDER: 'Género',
+      BIRTH_DAY: 'Data de Nascimento',
+      NATIONALITY: 'Nacionalidade',
+      AREA_CODE: 'Código de Área',
+      PHONE_NUMBER: 'Número de Telefone',
+      CARD_TYPE: 'Tipo de Cartão',
+      ID_NUMBER: 'Número de ID',
+      FRONT_IMAGE: 'Imagem Frontal',
+      REVERSE_IMAGE: 'Imagem Traseira',
+      SAVE: 'Guardar',
       MESSAGES: {
         SUCCESS: {
-          INFO_SAVED: 'Information saved successfully'
+          INFO_SAVED: 'Informações guardadas com sucesso'
         },
         ERROR: {
           REQUIRED: {
-            FIRST_NAME: 'Please enter first name',
-            LAST_NAME: 'Please enter last name',
-            GENDER: 'Please select gender',
-            BIRTH_DAY: 'Please select birth day',
-            NATIONALITY: 'Please select nationality',
-            AREA_CODE: 'Please select area code',
-            PHONE_NUMBER: 'Please enter phone number',
-            CARD_TYPE: 'Please select card type',
-            ID_NUMBER: 'Please enter ID number',
-            FRONT_IMAGE: 'Please upload front image',
-            REVERSE_IMAGE: 'Please upload reverse image'
+            FIRST_NAME: 'Por favor, introduza o primeiro nome',
+            LAST_NAME: 'Por favor, introduza o último nome',
+            GENDER: 'Por favor, selecione o género',
+            BIRTH_DAY: 'Por favor, selecione a data de nascimento',
+            NATIONALITY: 'Por favor, selecione a nacionalidade',
+            AREA_CODE: 'Por favor, selecione o código de área',
+            PHONE_NUMBER: 'Por favor, introduza o número de telefone',
+            CARD_TYPE: 'Por favor, selecione o tipo de cartão',
+            ID_NUMBER: 'Por favor, introduza o número de ID',
+            FRONT_IMAGE: 'Por favor, carregue a imagem frontal',
+            REVERSE_IMAGE: 'Por favor, carregue a imagem traseira'
           },
-          SAVE_FAILED: 'Failed to save information'
+          SAVE_FAILED: 'Falha ao guardar informações'
         },
         NATIONALITY_RESTRICTION:
-          'We do not offer our services to residents of certain jurisdictions such as Canada, Malaysia, Romania, Singapore, the United States and to jurisdictions on the FATF and EU/UN sanctions lists.'
+          'Não oferecemos os nossos serviços a residentes de certas jurisdições como Canadá, Malásia, Roménia, Singapura, Estados Unidos e jurisdições nas listas de sanções da FATF e da UE/ONU.'
       }
     },
     BANK: {
-      TITLE: 'Bank',
-      ACCOUNT_TYPE: 'Account type',
-      BANK_NAME: 'Bank name',
-      ACCOUNT_NUMBER: 'Account number',
-      ACCOUNT_NAME: 'Account name',
-      DIGITAL_CURRENCY_ADDRESS: 'Digital currency address',
-      STATUS: 'Status',
-      ADD_BANK_BTN: 'Add bank',
+      TITLE: 'Banco',
+      ACCOUNT_TYPE: 'Tipo de conta',
+      BANK_NAME: 'Nome do banco',
+      ACCOUNT_NUMBER: 'Número da conta',
+      ACCOUNT_NAME: 'Nome da conta',
+      DIGITAL_CURRENCY_ADDRESS: 'Endereço de moeda digital',
+      STATUS: 'Estado',
+      ADD_BANK_BTN: 'Adicionar banco',
       MESSAGES: {
         SUCCESS: {
-          BANK_ADDED: 'Bank added successfully',
-          BANK_UPDATED: 'Bank updated successfully'
+          BANK_ADDED: 'Banco adicionado com sucesso',
+          BANK_UPDATED: 'Banco atualizado com sucesso'
         },
         ERROR: {
-          ADD_FAILED: 'Failed to add bank',
-          UPDATE_FAILED: 'Failed to update bank',
-          UPDATE_STATE_FAILED: 'Failed to update bank state'
+          ADD_FAILED: 'Falha ao adicionar banco',
+          UPDATE_FAILED: 'Falha ao atualizar banco',
+          UPDATE_STATE_FAILED: 'Falha ao atualizar o estado do banco',
+          REQUIRED_FIELD: 'Por favor, introduza {field}'
         }
       },
       STATUS_TEXT: {
-        ENABLED: 'Enable',
-        DISABLE: 'Disable'
+        ENABLED: 'Ativar',
+        DISABLE: 'Desativar'
       },
-      DISABLE_CONFIRM: 'Are you sure you want to disable this bank account?',
+      DISABLE_CONFIRM: 'Tem a certeza que pretende desativar esta conta bancária?',
       DIALOG: {
-        TITLE: 'illustrate',
-        CONFIRM: 'Sure',
-        CANCEL: 'Cancel'
+        TITLE: 'Ilustrar',
+        CONFIRM: 'Confirmar',
+        CANCEL: 'Cancelar'
       },
       ADD_BANK: {
-        TITLE: 'Add bank',
+        TITLE: 'Adicionar banco',
         ACCOUNT_TYPE: {
-          LABEL: 'Account type',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'Tipo de conta',
+          PLACEHOLDER: 'Por favor selecione'
         },
         CURRENCY: {
-          LABEL: 'Currency',
-          PLACEHOLDER: 'Please select'
+          LABEL: 'Moeda',
+          PLACEHOLDER: 'Por favor selecione'
         },
         BANK_NAME: {
-          LABEL: 'Bank name',
-          PLACEHOLDER: 'Please enter bank name'
+          LABEL: 'Nome do banco',
+          PLACEHOLDER: 'Por favor introduza o nome do banco'
         },
         BANK_CODE: {
-          LABEL: 'Bank code',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Código do banco',
+          PLACEHOLDER: 'Por favor introduza'
         },
         ACCOUNT_NUMBER: {
-          LABEL: 'Account number',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Número da conta',
+          PLACEHOLDER: 'Por favor introduza'
         },
         ACCOUNT_NAME: {
-          LABEL: 'Account name',
-          PLACEHOLDER: 'Please enter'
+          LABEL: 'Nome da conta',
+          PLACEHOLDER: 'Por favor introduza'
         },
         DIGITAL_CURRENCY_ADDRESS: {
-          LABEL: 'Digital currency address',
-          PLACEHOLDER: 'Please enter digital currency address'
+          LABEL: 'Endereço de moeda digital',
+          PLACEHOLDER: 'Por favor introduza o endereço de moeda digital'
         },
         IFSC: {
           LABEL: 'IFSC',
-          PLACEHOLDER: 'Please enter IFSC'
+          PLACEHOLDER: 'Por favor introduza o IFSC'
         },
-        SAVE: 'Save',
+        CITY: {
+          LABEL: 'Cidade',
+          PLACEHOLDER: 'Por favor introduza a cidade'
+        },
+        SAVE: 'Guardar',
         ACCOUNT_TYPES: {
-          DIGITAL_CURRENCY: 'Digital currency',
-          BANK_CARD: 'Bank card',
+          DIGITAL_CURRENCY: 'Moeda digital',
+          BANK_CARD: 'Cartão bancário',
           PERFECT_MONEY: 'PerfectMoney'
         }
       }
     },
     PAY_OUT: {
-      TITLE: 'Pay out',
+      TITLE: 'Pagamento',
       DESCRIPTION:
-        'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
-      NOTE_TITLE: 'Trading Account',
-      NOTE: 'Note',
-      NOTE_1: 'ALL TRADES MUST BE CLOSED INCLUDING PENDING ORDERS.',
+        'Utilize este formulário para solicitar um novo pagamento, iremos verificar e entrar em contacto consigo para mais desenvolvimentos',
+      NOTE_TITLE: 'Conta de Negociação',
+      NOTE: 'Nota',
+      NOTE_1: 'TODAS AS NEGOCIAÇÕES DEVEM SER FECHADAS, INCLUINDO ORDENS PENDENTES.',
       NOTE_2:
-        'Please wait for at least 15 mins after you close your latest trade to request a payout.',
-      NOTE_3: 'Minimum amount for an eligible payout is 50.',
+        'Por favor, aguarde pelo menos 15 minutos após fechar a sua última negociação para solicitar um pagamento.',
+      NOTE_3: 'O montante mínimo para um pagamento elegível é 50.',
       NOTE_4:
-        'Cannot trade during the withdrawal process. You can continue trading after the withdrawal is completed.',
-      TRADING_ACCOUNT: 'Trading Account',
-      PROP_TRADER_ACCOUNT: 'Prop Trader Account',
-      SELECT_ACCOUNT: 'Prop Trader Account',
-      AVAILABLE_CASH: 'Amount of cash available:',
-      SUBMIT: 'Submit',
+        'Não é possível negociar durante o processo de levantamento. Pode continuar a negociar após a conclusão do levantamento.',
+      TRADING_ACCOUNT: 'Conta de Negociação',
+      PROP_TRADER_ACCOUNT: 'Conta Prop Trader',
+      SELECT_ACCOUNT: 'Conta Prop Trader',
+      AVAILABLE_CASH: 'Montante de dinheiro disponível:',
+      SUBMIT: 'Submeter',
       MESSAGES: {
-        SELECT_ACCOUNT: 'Please select an account',
-        SUCCESS: 'Request submitted successfully',
-        ERROR: 'Failed to submit request'
+        SELECT_ACCOUNT: 'Por favor, selecione uma conta',
+        SUCCESS: 'Pedido submetido com sucesso',
+        ERROR: 'Falha ao submeter pedido'
       }
     }
   },
   PROMOTIONS: {
-    TITLE: 'Promotions',
+    TITLE: 'Promoções',
     PROMOTION: {
-      TIME_LABEL: 'Activity time:',
-      DETAIL_TITLE: 'Detail'
+      TIME_LABEL: 'Tempo de atividade:',
+      DETAIL_TITLE: 'Detalhe',
+      MONDAY: 'Segunda-feira',
+      TUESDAY: 'Terça-feira',
+      WEDNESDAY: 'Quarta-feira',
+      THURSDAY: 'Quinta-feira',
+      FRIDAY: 'Sexta-feira',
+      SATURDAY: 'Sábado',
+      SUNDAY: 'Domingo'
     },
     DETAIL: {
-      PARTICIPATE_BTN: 'Participate now'
+      PARTICIPATE_BTN: 'Participar agora',
+      RECEIVE_BTN: 'Receber',
+      RECEIVE_SUCCESS: 'Recebido com sucesso',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Recebido com sucesso, será redirecionado para a página de desafio em {seconds}s',
+      RECEIVE_FAILED:
+        'Falha ao receber, todos os cupões já foram recolhidos ou o tempo de recolha já passou'
     }
   },
   MY_BILLING: {
-    TITLE: 'My Billing',
+    TITLE: 'Minha Faturação',
     TABS: {
-      ALL: 'ALL',
-      WAITING: 'WAITING',
-      SUCCESS: 'SUCCESS',
-      FAIL: 'FAIL'
+      ALL: 'TODOS',
+      WAITING: 'EM ESPERA',
+      SUCCESS: 'SUCESSO',
+      FAIL: 'FALHA'
     },
     LABELS: {
-      PAY: 'Pay',
-      PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
-      ACCOUNT_SIZE: 'Account Size',
-      PROFORMA_NO: 'Proforma no:',
-      DATES: 'Dates:',
-      AMOUNT_TO_PAY: 'Amount To Pay',
-      ORDER: 'Order',
-      ACCOUNT: 'Account'
+      PAY: 'Pagar',
+      PROP_TRADER_CHALLENGE: 'Desafio Prop Trader',
+      ACCOUNT_SIZE: 'Tamanho da Conta',
+      PROFORMA_NO: 'Nº de proforma:',
+      DATES: 'Datas:',
+      AMOUNT_TO_PAY: 'Montante a Pagar',
+      ORDER: 'Pedido',
+      ACCOUNT: 'Conta'
     },
     BUTTONS: {
-      PAY: '$',
-      ADD_CHALLENGE: 'Add Challenge'
+      PAY: '€',
+      ADD_CHALLENGE: 'Adicionar Desafio'
     }
   },
   MY_COUPONS: {
-    TITLE: 'My Coupons',
+    TITLE: 'Meus Cupões',
     TABS: {
-      REFERRAL: 'Referral Coupon',
-      LOYALTY: 'Loyalty Coupon',
-      VIP: 'VIP Coupon'
+      REFERRAL: 'Cupão de Referência',
+      LOYALTY: 'Cupão de Fidelidade',
+      VIP: 'Cupão VIP'
     },
     STATUS: {
-      VALID: 'Valid',
-      USED: 'Used',
-      EXPIRED: 'Expired'
+      VALID: 'Válido',
+      USED: 'Usado',
+      EXPIRED: 'Expirado'
     },
     LABELS: {
-      INVITE_LINK: 'Invite Link:',
-      ACCOUNT_SIZE: 'Account Size:',
-      EXPIRE_TIME: 'Expire Time:',
-      COUPON: 'Coupon',
-      NO_DATA: 'No Data'
+      INVITE_LINK: 'Link de Convite:',
+      ACCOUNT_SIZE: 'Tamanho da Conta:',
+      EXPIRE_TIME: 'Tempo de Expiração:',
+      COUPON: 'Cupão',
+      NO_DATA: 'Sem Dados'
     },
     DESCRIPTION: {
       REFERRAL:
-        'Friend coupon, you can invite friends, and when your friend successfully purchases, both you and your friend will receive friend coupons.',
+        'Cupão de amigo, pode convidar amigos, e quando o seu amigo fizer uma compra com sucesso, tanto você como o seu amigo receberão cupões de amigo.',
       LOYALTY:
-        'Loyalty reward coupon. VEBSON will evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, giving VEBSON excellent reviews on social media or other platform promotions.',
-      VIP: 'VIP exclusive coupon. VEBSON provides strategic cooperation with extensive communities. Clients recommended by VEBSON strategic partners will receive VIP exclusive coupons.'
+        'Cupão de recompensa de fidelidade. A VEBSON avaliará a fidelidade do utilizador e fornecerá cupões aos utilizadores fiéis da plataforma. Pode receber cupões nos seguintes casos: falha no desafio, dar excelentes avaliações à VEBSON nas redes sociais ou outras promoções de plataforma.',
+      VIP: 'Cupão exclusivo VIP. A VEBSON proporciona cooperação estratégica com comunidades extensas. Clientes recomendados por parceiros estratégicos da VEBSON receberão cupões exclusivos VIP.'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT:
+        'Bhai, Junte-se à [[highlight]]Vebson[[/highlight]] e Compre Obtenha 2 Contas Gratuitas Cada',
+      SCAN_QR_CODE: '1. Leia o código QR',
+      REGISTER_AND_GET: '2. Registe-se e inicie o seu desafio',
+      SAVE_THIS_PICTURE: 'Guardar esta Imagem'
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'No push messages yet'
+    NO_MESSAGES: 'Ainda não há mensagens push'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {
-    TITLE: 'Deposit Record',
+    TITLE: 'Registo de Depósito',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Hora de Início',
+      DEADLINE: 'Prazo'
     },
     TABLE: {
-      DATE: 'Date',
-      CURRENCY: 'Currency',
-      AMOUNT: 'Amount',
-      STATUS: 'Status'
+      DATE: 'Data',
+      CURRENCY: 'Moeda',
+      AMOUNT: 'Montante',
+      STATUS: 'Estado'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Adicionar'
     }
   },
   ADD_DEPOSIT_FUNDS: {
-    TITLE: 'Add Deposit Funds',
+    TITLE: 'Adicionar Fundos de Depósito',
     OPTIONS: {
       USDT: 'USDT-TRC20',
-      LOCAL_TRANSFER: 'Local Transfer'
+      LOCAL_TRANSFER: 'Transferência Local'
     },
     BUTTONS: {
-      SHOW_ALL: 'Show all'
+      SHOW_ALL: 'Mostrar tudo'
     },
     LOCAL_TRANSFER: {
-      TITLE: 'Local Transfer',
+      TITLE: 'Transferência Local',
       NOTICE:
-        'Once you have completed the transfer, please complete the form below and attach a screenshot or photo of your transfer receipt. Please ensure that your full name, account number and transfer amount are clearly displayed on the transfer receipt so that we can process your transfer.',
-      BANK_NAME: 'Bank Name',
-      ACCOUNT_TITLE: 'Account Title',
-      ACCOUNT_NUMBER: 'Account Number',
-      TRANSFER_SCREENSHOT: 'Transfer Screenshot',
-      UPLOAD_MORE: 'Upload More',
-      AMOUNT: 'Please input amount',
-      AMOUNT_PLACEHOLDER: 'Please enter',
-      EXCHANGE_RATE: 'The current exchange rate is',
-      ACTUAL_AMOUNT: 'After the transfer is successful, you will receive',
-      MINIMUM_AMOUNT: 'The minimum transfer amount is',
-      SUBMIT: 'Submit',
-      SUCCESS: 'Submit successfully',
+        'Depois de concluir a transferência, preencha o formulário abaixo e anexe uma captura de ecrã ou foto do seu recibo de transferência. Certifique-se de que o seu nome completo, número de conta e valor da transferência são claramente exibidos no recibo de transferência para que possamos processar a sua transferência.',
+      BANK_NAME: 'Nome do Banco',
+      ACCOUNT_TITLE: 'Título da Conta',
+      ACCOUNT_NUMBER: 'Número da Conta',
+      TRANSFER_SCREENSHOT: 'Captura de Ecrã da Transferência',
+      UPLOAD_MORE: 'Carregar Mais',
+      AMOUNT: 'Por favor introduza o montante',
+      AMOUNT_PLACEHOLDER: 'Por favor introduza',
+      EXCHANGE_RATE: 'A taxa de câmbio atual é',
+      ACTUAL_AMOUNT: 'Após o sucesso da transferência, receberá',
+      MINIMUM_AMOUNT: 'O montante mínimo de transferência é',
+      SUBMIT: 'Submeter',
+      SUCCESS: 'Submetido com sucesso',
       CONFIRM:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\nAre you sure you want to give up on this opportunity?',
+        'Depois de completar com sucesso o desafio e ganhar lucros, pode receber 80% dos seus lucros de negociação mais um reembolso total da sua taxa de desafio.\nTem a certeza que quer desistir desta oportunidade?',
       ERRORS: {
-        SCREENSHOT_REQUIRED: 'Please upload transfer screenshot',
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: '{minAmount} is the minimum transfer amount',
-        MAX_SCREENSHOTS: 'You can upload a maximum of 3 screenshots',
-        SUBMIT_FAILED: 'Submit failed'
+        SCREENSHOT_REQUIRED: 'Por favor, carregue a captura de ecrã da transferência',
+        AMOUNT_REQUIRED: 'Por favor, introduza o montante',
+        MINIMUM_AMOUNT: '{minAmount} é o montante mínimo de transferência',
+        MAX_SCREENSHOTS: 'Pode carregar um máximo de 3 capturas de ecrã',
+        SUBMIT_FAILED: 'Falha ao submeter'
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Various Transfer',
-      HOW_TO_DEPOSIT: 'How to deposit',
+      TITLE: 'Transferência Variada',
+      HOW_TO_DEPOSIT: 'Como depositar',
       NOTICE_ITEMS: {
-        STEP_1: '1. Complete the form below and click "submit"',
-        STEP_2: '2. You will be redirected to a new window',
-        STEP_3: '3. Follow the instructions in the new window to complete the payment'
+        STEP_1: '1. Preencha o formulário abaixo e clique em "submeter"',
+        STEP_2: '2. Será redirecionado para uma nova janela',
+        STEP_3: '3. Siga as instruções na nova janela para completar o pagamento'
       },
       AMOUNT: {
-        LABEL: 'Please input amount',
-        PLACEHOLDER: 'The minimum deposit amount is {minAmount} USD'
+        LABEL: 'Por favor introduza o montante',
+        PLACEHOLDER: 'O montante mínimo de depósito é {minAmount} USD'
       },
-      EXCHANGE_RATE: 'Exchange Rate',
-      REAL_AMOUNT: 'Real Amount',
+      EXCHANGE_RATE: 'Taxa de Câmbio',
+      REAL_AMOUNT: 'Montante Real',
       REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-      SUBMIT: 'Submit',
+      SUBMIT: 'Submeter',
       ERRORS: {
-        AMOUNT_REQUIRED: 'Please input amount',
-        MINIMUM_AMOUNT: 'The minimum deposit amount is {minAmount} USD'
+        AMOUNT_REQUIRED: 'Por favor, introduza o montante',
+        MINIMUM_AMOUNT: 'O montante mínimo de depósito é {minAmount} USD'
       },
-      SUCCESS: 'Submit successfully',
-      FAILED: 'Submit failed'
+      SUCCESS: 'Submetido com sucesso',
+      FAILED: 'Falha ao submeter'
     }
   },
   // 出金记录相关文本
   WITHDRAW_RECORD: {
-    TITLE: 'Withdraw Record',
+    TITLE: 'Registo de Levantamento',
     DATE_RANGE: {
-      START_TIME: 'Start Time',
-      DEADLINE: 'Deadline'
+      START_TIME: 'Hora de Início',
+      DEADLINE: 'Prazo'
     },
     TABLE: {
-      DATE: 'Date',
-      ACCOUNT_NO: 'Account No',
-      AMOUNT: 'Amount',
-      STATUS: 'Status',
-      USDT_ADDRESS: 'USDT Address'
+      DATE: 'Data',
+      ACCOUNT_NO: 'Nº de Conta',
+      AMOUNT: 'Montante',
+      STATUS: 'Estado',
+      USDT_ADDRESS: 'Endereço USDT'
     },
     BUTTONS: {
-      ADD: 'Add'
+      ADD: 'Adicionar'
     }
   },
   ADD_WITHDRAW_FUNDS: {
-    TITLE: 'Add Withdraw Funds',
+    TITLE: 'Adicionar Fundos de Levantamento',
     ACCOUNT: {
-      LABEL: 'Account',
-      PLACEHOLDER: 'Please select account'
+      LABEL: 'Conta',
+      PLACEHOLDER: 'Por favor selecione a conta'
     },
     AMOUNT: {
-      LABEL: 'Please input amount',
-      PLACEHOLDER: 'Please enter withdraw amount'
+      LABEL: 'Por favor introduza o montante',
+      PLACEHOLDER: 'Por favor introduza o montante do levantamento'
     },
-    EXCHANGE_RATE: 'Exchange Rate',
-    REAL_AMOUNT: 'Real Amount',
+    EXCHANGE_RATE: 'Taxa de Câmbio',
+    REAL_AMOUNT: 'Montante Real',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
-    SUBMIT: 'Submit',
-    SUCCESS: 'Withdraw request submitted successfully',
-    FAILED: 'Withdraw request failed',
+    SUBMIT: 'Submeter',
+    SUCCESS: 'Pedido de levantamento submetido com sucesso',
+    FAILED: 'Falha no pedido de levantamento',
     ERRORS: {
-      AMOUNT_REQUIRED: 'Please input amount',
-      MINIMUM_AMOUNT: `The minimum withdraw amount is {minAmount} USD`,
-      PLEASE_SELECT_CURRENCY: 'Please select currency'
+      AMOUNT_REQUIRED: 'Por favor introduza o montante',
+      MINIMUM_AMOUNT: `O montante mínimo de levantamento é {minAmount} USD`,
+      PLEASE_SELECT_CURRENCY: 'Por favor selecione a moeda'
     }
   },
   FAQ: {
-    TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    TITLE: 'Perguntas Frequentes',
+    SEARCH_PLACEHOLDER: 'Por favor introduza a sua pergunta'
   },
   // 网络状态相关文本
   NETWORK: {
     MESSAGE: {
-      ONLINE: 'Network connection restored',
-      OFFLINE: 'Network connection lost, some features may be unavailable',
-      OFFLINE_LIMITED: 'You are currently offline, some features are limited',
-      REDIRECT_HOME: 'Network connection lost, redirecting to home page',
-      OPERATION_FAILED: 'Network connection lost, operation cannot be completed',
-      CHECK_SETTINGS: 'Network connection error, please check your network settings',
-      REQUEST_FAILED: 'Network connection error, request failed',
-      SLOW: 'Network is slow, please wait...',
-      TIMEOUT: 'Network timeout, please try again',
-      CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
-      RETRY: 'Retry'
+      ONLINE: 'Conexão de rede restaurada',
+      OFFLINE: 'Conexão de rede perdida, algumas funcionalidades podem estar indisponíveis',
+      OFFLINE_LIMITED: 'Está atualmente offline, algumas funcionalidades estão limitadas',
+      REDIRECT_HOME: 'Conexão de rede perdida, redirecionando para a página inicial',
+      OPERATION_FAILED: 'Conexão de rede perdida, a operação não pode ser concluída',
+      CHECK_SETTINGS: 'Erro de conexão de rede, verifique as suas definições de rede',
+      REQUEST_FAILED: 'Erro de conexão de rede, falha no pedido',
+      SLOW: 'A rede está lenta, por favor aguarde...',
+      TIMEOUT: 'Tempo limite da rede excedido, tente novamente',
+      CHUNK_LOAD_FAILED: 'Falha ao carregar recursos, verifique a sua rede',
+      RETRY: 'Tentar novamente'
     }
   },
   AD: {
     DOWNLOAD_APP_CONTENT:
-      'Get the best trading experience with our mobile app. Download now for enhanced features and seamless trading on the go.',
+      'Obtenha a melhor experiência de negociação com a nossa aplicação móvel. Descarregue agora para funcionalidades melhoradas e negociação sem complicações em qualquer lugar.',
     ERRORS: {
-      FETCH_FAILED: 'Failed to get download link',
-      LINK_NOT_AVAILABLE: 'Download link not available',
-      HANDLE_FAILED: 'Failed to handle download'
+      FETCH_FAILED: 'Falha ao obter o link de download',
+      LINK_NOT_AVAILABLE: 'Link de download não disponível',
+      HANDLE_FAILED: 'Falha ao processar o download'
     }
   },
   PRIVACY_POLICY: {
-    TITLE: 'Privacy Policy',
+    TITLE: 'Política de Privacidade',
     CONTENT: {
-      LOADING_ERROR: 'Failed to load privacy policy content'
+      LOADING_ERROR: 'Falha ao carregar o conteúdo da política de privacidade'
     }
   },
   GUIDE: {
     STEP01: {
       TITLE: 'Prop Trader',
-      DESC: 'Prop Trader is a forex trading evaluation platform with [[highlight]]the lowest participation funds in the world[[/highlight]], helping traders obtain funding accounts through evaluation challenges.',
-      NEXT_BTN: 'Next',
-      LI01: 'Reward up to 80% of simulated profits',
-      LI02: 'Refundable Fees',
-      LI03: 'Performance Coaching Sessions',
-      LI04: 'All - Trading Tools & Services'
+      DESC: 'Prop Trader é uma plataforma de avaliação de negociação forex com [[highlight]]os fundos de participação mais baixos do mundo[[/highlight]], ajudando os traders a obter contas financiadas através de desafios de avaliação.',
+      NEXT_BTN: 'Próximo',
+      LI01: 'Recompensa até 80% dos lucros simulados',
+      LI02: 'Taxas Reembolsáveis',
+      LI03: 'Sessões de Coaching de Desempenho',
+      LI04: 'Todas as Ferramentas e Serviços de Negociação'
     },
     STEP02: {
-      TITLE: 'Easy Participation',
-      DESC: 'Users only need to pay the minimum challenge fee of [[highlight]]$19.8, which has a lower threshold than other trading platforms and does not require any capital loss[[/highlight]]',
-      NEXT_BTN: 'Next',
+      TITLE: 'Participação Fácil',
+      DESC: 'Os utilizadores só precisam de pagar a taxa mínima de desafio de [[highlight]]$19.8, que tem um limite mais baixo do que outras plataformas de negociação e não requer qualquer perda de capital[[/highlight]]',
+      NEXT_BTN: 'Próximo',
       DESC1:
-        'These include – Profit Target，Maximum Daily Loss, Maximum Loss，Minimum trading days',
-      CARD_STEP_01: 'STEP 01',
-      CARD_STEP_01_TITLE: 'Challenge Phase',
-      CARD_STEP_LI_01: 'Profit target 10%',
-      CARD_STEP_LI_02: 'Maximum Loss 10%',
-      CARD_STEP_LI_03: 'Maximum Daily Loss 5%',
-      CARD_STEP_LI_04: 'Minimum trading days 4',
-      CARD_STEP_02: 'STEP 02',
-      CARD_STEP_02_TITLE: 'Evalution Phase',
-      CARD_STEP_02_LI_01: 'Profit target 5%'
+        'Estes incluem – Meta de Lucro, Perda Diária Máxima, Perda Máxima, Dias Mínimos de Negociação',
+      CARD_STEP_01: 'ETAPA 01',
+      CARD_STEP_01_TITLE: 'Fase de Desafio',
+      CARD_STEP_LI_01: 'Meta de lucro 10%',
+      CARD_STEP_LI_02: 'Perda Máxima 10%',
+      CARD_STEP_LI_03: 'Perda Diária Máxima 5%',
+      CARD_STEP_LI_04: 'Mínimo de 4 dias de negociação',
+      CARD_STEP_02: 'ETAPA 02',
+      CARD_STEP_02_TITLE: 'Fase de Avaliação',
+      CARD_STEP_02_LI_01: 'Meta de lucro 5%'
     },
     STEP03: {
-      TITLE: 'High Pass Rate',
-      DESC: '[[highlight]]80%[[/highlight]] of traders pass the second stage challenge to get [[highlight]]up to $200,000[[/highlight]] in funding.',
-      NEXT_BTN: 'Next',
-      BTN: 'Start',
-      CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
-      CARD_LI_01: 'No profit target',
-      CARD_LI_02: 'Maximum Loss 10%',
-      CARD_LI_03: 'Maximum Daily Loss 5%',
-      CARD_LI_04: 'Get refund'
+      TITLE: 'Alta Taxa de Aprovação',
+      DESC: '[[highlight]]80%[[/highlight]] dos traders passam o desafio da segunda fase para obter [[highlight]]até $200.000[[/highlight]] em financiamento.',
+      NEXT_BTN: 'Próximo',
+      BTN: 'Iniciar',
+      CARD_STEP_03: 'ETAPA 03',
+      CARD_TITLE: 'Torne-se um Prop Trader',
+      CARD_LI_01: 'Sem meta de lucro',
+      CARD_LI_02: 'Perda Máxima 10%',
+      CARD_LI_03: 'Perda Diária Máxima 5%',
+      CARD_LI_04: 'Obter reembolso'
     },
     STEP04: {
-      TITLE: 'Convenient Payment Options',
-      DESC: 'All payments can be requested through Rise, supporting up to 4 payment methods, [[highlight]]Easypaisa, JazzCash, USDT, local bank transfer[[/highlight]]',
-      NEXT_BTN: 'Next'
+      TITLE: 'Opções de Pagamento Convenientes',
+      DESC: 'Todos os pagamentos podem ser solicitados através da Rise, suportando até 4 métodos de pagamento, [[highlight]]Easypaisa, JazzCash, USDT, transferência bancária local[[/highlight]]',
+      NEXT_BTN: 'Próximo'
     },
     STEP05: {
-      TITLE: 'Highly Recognized by Users',
-      DESC: 'Join the choice of over [[highlight]]100,000 traders[[/highlight]] worldwide.',
-      APPLY_BTN: 'Apply Now'
+      TITLE: 'Altamente Reconhecido pelos Utilizadores',
+      DESC: 'Junte-se à escolha de mais de [[highlight]]100.000 traders[[/highlight]] em todo o mundo.',
+      APPLY_BTN: 'Candidatar-se Agora'
     }
   },
   MENU: {
-    HOME: 'Home page',
-    LANGUAGE: 'Language',
-    ACCOUNT: 'Accounts Overview',
-    PERSONAL: 'Personal Center',
-    ACADEMY: 'Academy',
-    LEADERBOARD: 'Leaderboard',
-    FAQ: 'FAQS',
-    LOGOUT: 'Logout',
-    PROMOTIONS: 'Promotions',
-    BILLING: 'Billing'
+    HOME: 'Início',
+    LANGUAGE: 'Idioma',
+    BILLING: 'Faturação',
+    ACCOUNT: 'Conta',
+    PERSONAL: 'Pessoal',
+    ACADEMY: 'Academia',
+    LEADERBOARD: 'Classificação',
+    FAQ: 'FAQ',
+    CHAT: 'Chat',
+    PROMOTIONS: 'Promoções',
+    LOGOUT: 'Terminar Sessão',
+    FREE_TRIAL: 'Teste Gratuito',
+    AFFILIATE: 'Afiliado'
   },
   HOME: {
     BANNER: {
-      TITLE: 'Your Skills.Big Profit',
-      DESC: 'Master your trading skills to get up to a $200,000 account and up to 80% of your simulated profits.No need for principal. Trade with our funds.',
+      TITLE: 'As Suas Competências. Grande Lucro',
+      DESC: 'Domine as suas competências de negociação para obter uma conta de até $200.000 e até 80% dos seus lucros simulados. Sem necessidade de capital próprio. Negocie com os nossos fundos.',
       TRADERS: 'Traders',
-      REVIEWS: 'Reviews',
-      ACHIEVABLE: 'Achievable',
-      PROFIT_TARGET: 'Profit Targets',
-      HIGH_SUCCESS: 'High success rate',
-      UP_TO: 'Up to',
-      SIMULATED_FUNDS: 'Simulated Funds',
-      START_FROM: 'Start from only',
-      START_FROM_ONLY: 'Start from only $19.8',
+      REVIEWS: 'Avaliações',
+      ACHIEVABLE: 'Alcançável',
+      PROFIT_TARGET: 'Metas de Lucro',
+      HIGH_SUCCESS: 'Alta taxa de sucesso',
+      UP_TO: 'Até',
+      SIMULATED_FUNDS: 'Fundos Simulados',
+      START_FROM: 'Comece a partir de',
+      START_FROM_ONLY: 'Comece a partir de apenas $19.8',
       VEBSON_LTD: 'Vebson Ltd',
-      REVIEWS70_GREAT: 'Reviews70 Great'
+      REVIEWS70_GREAT: 'Avaliações70 Excelente',
+      JOIN_TRADERS_COUNT: 'Junte-se a mais de 100.000 Traders',
+      NORMAL_TEXT: 'A Sua Competência',
+      BOLD_TEXT: ', Grande Lucro',
+      SUBTITLE:
+        'Financiamos traders como você para aproveitar as suas competências para obter grandes lucros'
     },
     ACCOUNTSIZE: {
-      TITLE: 'Choose Your Account Size',
-      CHALLENGE2: '2 Phase Challenge',
-      CHALLENGE2_TITLE: '2-step Evaluation Process',
-      CHALLENGE1: '1 Phase Challenge',
-      CHALLENGE1_TITLE: '1-step Evaluation Process',
-      FREE: 'Free Trial',
-      FREE_TITLE: 'An abridged version of an Challenge',
+      TITLE: 'Escolha o Tamanho da Sua Conta',
+      CHALLENGE2: 'Desafio de 2 Fases',
+      CHALLENGE2_TITLE: 'Processo de Avaliação em 2 etapas',
+      CHALLENGE1: 'Desafio de 1 Fase',
+      CHALLENGE1_TITLE: 'Processo de Avaliação em 1 etapa',
+      FREE: 'Teste Gratuito',
+      FREE_TITLE: 'Uma versão resumida de um Desafio',
       DESC2:
-        'We designed a 2-step Evaluation Process based on certain Trading Objectives.These include – Profit Target，Maximum Daily Loss,Maximum Loss，Minimum trading days',
+        'Desenvolvemos um Processo de Avaliação em 2 etapas baseado em certos Objetivos de Negociação. Estes incluem – Meta de Lucro, Perda Diária Máxima, Perda Máxima, Dias Mínimos de Negociação',
       DESC1:
-        'The 1 Phase Challenge is a straightforward model designed to help traders achieve funded account status with clear rules and minimal hurdles. This program emphasizes discipline and consistency, providing traders with tools to succeed.',
+        'O Desafio de 1 Fase é um modelo simples projetado para ajudar os traders a alcançarem o status de conta financiada com regras claras e obstáculos mínimos. Este programa enfatiza a disciplina e a consistência, fornecendo aos traders ferramentas para terem sucesso.',
       DESC_FREE:
-        'We offer a Free Trial account, which is an abridged version of an Challenge. The purpose of the Free Trial is to serve our new clients to see how it works and assess their trading skills to see if they have what it takes to pass an Challenge and Verification.',
-      START: 'Start',
-      CHALLENGE_NOW: 'Challenge Now',
-      STEP: 'Step',
-      TRADING_CONDITION: 'Trading conditions',
-      CHALLENGE: 'Challenge',
-      TOAST: 'The functionality is still being improved',
-      CHAT: 'Live Chat'
+        'Oferecemos uma conta de Teste Gratuito, que é uma versão resumida de um Desafio. O objetivo do Teste Gratuito é servir os nossos novos clientes para verem como funciona e avaliarem as suas competências de negociação para verem se têm o que é preciso para passar um Desafio e Verificação.',
+      START: 'Iniciar',
+      CHALLENGE_NOW: 'Desafiar Agora',
+      STEP: 'Etapa',
+      FINAL: 'Final',
+      TRADING_CONDITION: 'Condições de negociação',
+      CHALLENGE: 'Desafio',
+      TOAST: 'A funcionalidade ainda está a ser melhorada',
+      CHAT: 'Chat ao Vivo',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Escolha o Tamanho da Sua Conta',
+      ONE_PHASE: 'Uma Fase',
+      TWO_PHASE: 'Duas Fases',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Alavancagem 1:100',
+      LEVERAGE_1_30: 'Alavancagem 1:30',
+      OVERNIGHT_WEEKEND: 'Durante a noite e fim de semana',
+      DURING_NEWS_RELEASES: 'Durante divulgações de notícias',
+      CHALLENGE_PHASE: 'Fase de Desafio',
+      EVALUATION_PHASE: 'Fase de Avaliação',
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Taxas',
+      PROFIT_TARGET: 'Meta de Lucro',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima',
+      MAX_TOTAL_LOSS: 'Perda Total Máxima',
+      MIN_TRADING_DAYS: 'Dias Mínimos de Negociação',
+      TOTAL_PERIOD: 'Período Total',
+      START_CHALLENGE: 'Iniciar Desafio',
+      BUY_CHALLENGE: 'Comprar Desafio',
+      FOR_ACCOUNT: 'para conta de {balance}',
+      BUY_ONE_GET_ONE_FREE: 'Compre 1 e Ganhe 1 Grátis',
+      AVAILABLE_COUPON: 'Cupão disponível'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Ganhos de Traders Globalmente',
+      PAYOUT_CERTIFICATE: 'Certificado de Pagamento',
+      TRADER_INFO: 'Informações do Trader',
+      TRADER_NAME: 'Nome do Trader',
+      TRADER_COUNTRY: 'País do Trader'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Por que Escolher a Vebson?',
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: 'Receita Acumulada',
+      TOP_EARNING_TRADER: 'Trader de Maior Ganho',
+      VEBSON_USERS: 'Utilizadores Vebson',
+      COUNTRIES_WORLDWIDE: 'Países em Todo o Mundo',
+      HIGH_SUCCESS_RATE: 'Alta taxa de sucesso'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'O que os nossos Traders estão a dizer',
+      PAYOUT: 'Pagamento: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Ouça a nossa comunidade',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '{score}/5 {count} Avaliações'
     }
   },
   TRADING_CONDITION: {
-    VEBSON_PROP_CHALLENGE: 'Prop Trader Challenge',
-    TRADING_CONDITION: 'Trading Conditions',
-    ACCOUNT_BALANCE: 'Account Balance（USD）',
-    STEP_01: 'Step 01',
-    STEP_02: 'Step 02',
-    STEP_03: 'Step 03',
-    FEES: 'Fees',
-    PROFIT_TARGET: 'Profit Target',
-    MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-    MAX_TOTAL_LOSS: 'Maximum Total Loss {percent}',
-    MIN_TRADING_DAYS: 'Minimum Trading Days',
-    TOTAL_TRADING_PERIOD: 'Total Trading Period',
-    CHALLENGE: 'Challenge'
+    VEBSON_PROP_CHALLENGE: 'Desafio Prop Trader',
+    TRADING_CONDITION: 'Condições de Negociação',
+    ACCOUNT_BALANCE: 'Saldo da Conta（USD）',
+    STEP_01: 'Etapa 01',
+    STEP_02: 'Etapa 02',
+    STEP_03: 'Etapa 03',
+    FEES: 'Taxas',
+    PROFIT_TARGET: 'Meta de Lucro',
+    MAX_DAILY_LOSS: 'Perda Diária Máxima {percent}',
+    MAX_TOTAL_LOSS: 'Perda Total Máxima {percent}',
+    MIN_TRADING_DAYS: 'Dias Mínimos de Negociação',
+    TOTAL_TRADING_PERIOD: 'Período Total de Negociação',
+    CHALLENGE: 'Desafio'
   },
   STEP: {
-    TITLE: 'How the Prop Trader Challenge Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    DESC_PHASE_ONE: 'Successfully pass the Challenge Phase to become an Prop Trader.',
-    STEP: 'Step 0',
+    TITLE: 'Como Funciona o Desafio Prop Trader',
+    DESC: 'Passe com sucesso a Fase de Desafio e a Fase de Avaliação para se tornar um Prop Trader.',
+    DESC_PHASE_ONE: 'Passe com sucesso a Fase de Desafio para se tornar um Prop Trader.',
+    STEP: 'Etapa 0',
     STEP_01: {
-      PROFIT_TARGET: 'Profit target {percent}',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+      PROFIT_TARGET: 'Meta de lucro {percent}',
+      MAX_LOSS: 'Perda Máxima {percent}',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima {percent}',
+      MIN_TRADING_DAYS: 'Mínimo de dias de negociação {days}'
     },
     STEP_02: {
-      PROFIT_TARGET: 'Profit target {percent}',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Minimum trading days {days}'
+      PROFIT_TARGET: 'Meta de lucro {percent}',
+      MAX_LOSS: 'Perda Máxima {percent}',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima {percent}',
+      MIN_TRADING_DAYS: 'Mínimo de dias de negociação {days}'
     },
     STEP_03: {
-      PROFIT_TARGET: 'No profit target',
-      MAX_LOSS: 'Maximum Loss {percent}',
-      MAX_DAILY_LOSS: 'Maximum Daily Loss {percent}',
-      MIN_TRADING_DAYS: 'Get refund'
+      PROFIT_TARGET: 'Sem meta de lucro',
+      MAX_LOSS: 'Perda Máxima {percent}',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima {percent}',
+      MIN_TRADING_DAYS: 'Obter reembolso'
     },
-    CHALLENGE_PHASE: 'Challenge Phase',
+    CHALLENGE_PHASE: 'Fase de Desafio',
     CHALLENGE_PHASE_DESC:
-      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
-    EVALUATION_PHASE: 'Evaluation Phase',
+      'O Desafio Vebson foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio Vebson, os traders avançam para a fase de avaliação.',
+    EVALUATION_PHASE: 'Fase de Avaliação',
     EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
+      'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio Vebson. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
+    BECOME_PROP_TRADER: 'Torne-se um Prop Trader',
     BECOME_PROP_TRADER_DESC:
-      'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
-    CHALLENGE: 'Challenge'
+      'Ao completar com sucesso ambas as fases, os traders demonstram o seu domínio na negociação. Como Prop Trader, têm acesso a uma conta de negociação financiada, permitindo-lhes negociar e obter lucros. Adicionalmente, os Prop Traders são elegíveis para um reembolso da taxa paga durante a fase de Desafio.',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      'Ao completar com sucesso as fases do desafio, os traders demonstram o seu domínio na negociação. Como Prop Trader, têm acesso a uma conta de negociação financiada, permitindo-lhes negociar e obter lucros. Adicionalmente, os Prop Traders são elegíveis para um reembolso da taxa paga durante a fase de Desafio.',
+    CHALLENGE: 'Desafio'
   },
   // 正尝试唤起app，请稍等
-  LOADINGSTR: 'We are trying to activate the app. Please wait a moment.',
+  LOADINGSTR: 'Estamos tentando ativar o aplicativo. Por favor, aguarde um momento.',
   ORIGIN_IFRAME: {
-    PAY: 'pay',
-    DEPOSIT: 'deposit',
-    CANCEL: 'Cancel',
-    CONFIRM_BTN: 'Sure',
+    PAY: 'pagar',
+    DEPOSIT: 'depósito',
+    CANCEL: 'Cancelar',
+    CONFIRM_BTN: 'Confirmar',
     CONFIRM: {
       [BACK_ORIGIN_IFRAME_KEYS.PAY]:
-        'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.\n Are you sure you want to give up on this opportunity?'
+        'Depois de completar com sucesso o desafio e obter lucros, você pode receber 80% dos seus lucros de trading mais o reembolso total da sua taxa de desafio.\n Tem certeza que quer desistir desta oportunidade?'
     }
   },
   CONTINUE_DIALOG: {
-    TITLE: '80% of your trading profits',
+    TITLE: '80% dos seus lucros de trading',
     MESSAGE:
-      'Once you successfully complete the challenge and earn profits, you can receive 80% of your trading profits plus a full refund of your challenge fee.',
-    QUESTION: 'Are you sure you want to give up on this opportunity?',
-    CONTINUE: 'Continue',
-    LEAVE: 'Leave'
+      'Depois de completar com sucesso o desafio e obter lucros, você pode receber 80% dos seus lucros de trading mais o reembolso total da sua taxa de desafio.',
+    QUESTION: 'Tem certeza que quer desistir desta oportunidade?',
+    CONTINUE: 'Continuar',
+    LEAVE: 'Sair'
   },
   MESSAGES: {
     SUCCESS: {
-      LANGUAGE_CHANGED: 'Language changed successfully',
-      UPDATE_SUCCESSFUL: 'Update successful!'
+      LANGUAGE_CHANGED: 'Idioma alterado com sucesso',
+      UPDATE_SUCCESSFUL: 'Atualização bem-sucedida!'
     },
     LOADING: {
-      CHANGING_LANGUAGE: 'Changing language...',
-      UPDATING: 'Updating...'
+      CHANGING_LANGUAGE: 'Alterando idioma...',
+      UPDATING: 'Atualizando...'
     },
     UPDATE: {
-      TITLE: 'Update Available',
-      MESSAGE: 'A new version is available. Would you like to update now?',
-      UPDATE_NOW: 'Update Now',
-      LATER: 'Later',
-      LATER_HINT: 'You can restart the app to update at any time'
+      TITLE: 'Atualização Disponível',
+      MESSAGE: 'Uma nova versão está disponível. Deseja atualizar agora?',
+      UPDATE_NOW: 'Atualizar Agora',
+      LATER: 'Mais Tarde',
+      LATER_HINT: 'Você pode reiniciar o aplicativo para atualizar a qualquer momento'
     }
   },
   HOME_BANNER: {
     COMPANY_NAME: 'Prop Trader',
     RATING: '4.8',
     PLATFORM: 'Trustpilot',
-    TRADERS_COUNT: '100,000+ Traders',
+    TRADERS_COUNT: '100.000+ Traders',
     PROFIT_TARGETS: {
       VALUE: '5-10%',
-      LABEL: 'Profit Targets'
+      LABEL: 'Metas de Lucro'
     },
     SUCCESS_RATE: {
       VALUE: '80%',
-      LABEL: 'High success rate'
+      LABEL: 'Alta taxa de sucesso'
     },
     SIMULATED_FUNDS: {
-      PREFIX: 'up to',
-      VALUE: '$200,000',
-      LABEL: 'Simulated Funds'
+      PREFIX: 'até',
+      VALUE: '$200.000',
+      LABEL: 'Fundos Simulados'
     },
     EASY_ACCESS: {
-      VALUE_LINE1: 'Easy',
-      VALUE_LINE2: 'Access',
-      LABEL_LINE1: 'Start from',
-      LABEL_LINE2: '$19.80 only'
+      VALUE_LINE1: 'Fácil',
+      VALUE_LINE2: 'Acesso',
+      LABEL_LINE1: 'Comece por',
+      LABEL_LINE2: 'apenas $19,80'
     }
   },
   ACCOUNT_PRICE: {
     STEP: {
-      STEP_01: 'Step 01',
-      STEP_02: 'Step 02',
-      STEP_03: 'Step 03'
+      STEP_01: 'Etapa 01',
+      STEP_02: 'Etapa 02',
+      STEP_03: 'Etapa 03'
     },
     PHASES: {
-      CHALLENGE: 'Challenge Phase',
-      EVALUATION: 'Evaluation Phase',
-      BECOME_TRADER: 'Become An Prop Trader'
+      CHALLENGE: 'Fase de Desafio',
+      EVALUATION: 'Fase de Avaliação',
+      BECOME_TRADER: 'Torne-se um Prop Trader'
     },
     VALUES: {
-      FREE: 'Free',
-      REFUNDABLE: 'Refundable',
-      UNLIMITED: 'Unlimited',
+      FREE: 'Grátis',
+      REFUNDABLE: 'Reembolsável',
+      UNLIMITED: 'Ilimitado',
       NOT_APPLICABLE: '-'
     },
     TITLES: {
-      FEES: 'Fees',
-      PROFIT_TARGET: 'Profit Target',
-      MAX_DAILY_LOSS: 'Max Daily Loss',
-      MAX_TOTAL_LOSS: 'Max Total Loss',
-      MIN_TRADING_DAYS: 'Min Trading Days',
-      TRADING_PERIOD: 'Total Trading Period',
-      MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
-      MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
-      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+      FEES: 'Taxas',
+      PROFIT_TARGET: 'Meta de Lucro',
+      MAX_DAILY_LOSS: 'Perda Diária Máxima',
+      MAX_TOTAL_LOSS: 'Perda Total Máxima',
+      MIN_TRADING_DAYS: 'Dias Mínimos de Trading',
+      TRADING_PERIOD: 'Período Total de Trading',
+      MAXIMUM_DAILY_LOSS: 'Perda Diária Máxima',
+      MAXIMUM_TOTAL_LOSS: 'Perda Total Máxima',
+      MINIMUM_TRADING_DAYS: 'Dias Mínimos de Trading'
     },
     TAGS: {
-      BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'
+      BUY_ONE_GET_ONE_FREE: 'Compre um e Leve Outro Grátis'
     }
   },
   AD_DIALOG: {
     FIRST1000: {
-      TITLE: 'New users only!',
-      DESC: 'The $1,000 funded account is now available for just',
-      CURRENT_PRICE: '$ 2.99',
-      ORIGINAL_PRICE: '$28.00',
-      BUTTON: 'Challenge now',
-      NOTE: 'Only limited to one-time use'
+      TITLE: 'Apenas para novos usuários!',
+      LUCKY_TITLE: 'Sorte Sua!',
+      DESC: 'A conta financiada de $1.000 agora está disponível por apenas',
+      CURRENT_PRICE: '$ 2,99',
+      ORIGINAL_PRICE: '$28,00',
+      BUTTON: 'Desafio agora',
+      NOTE: 'Limitado a uso único',
+      FREE: 'Grátis'
     },
     FIRST2000: {
-      DESC: 'The $2,000 Challenge is now available for just $19.8',
-      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
-      BUTTON: 'Start now'
+      DESC: 'O Desafio de $2.000 agora está disponível por apenas $19,8',
+      NOTE: 'Apenas a primeira compra do Desafio de $2000 da Vebson é elegível',
+      BUTTON: 'Começar agora'
     },
     FREE_TRIAL: {
-      TITLE: 'Enjoy your free trial account',
-      SUBTITLE: 'get a coupon for',
-      DISCOUNT: '20% off discount',
-      COUPON_OFF: 'off',
-      BUTTON: 'Start now'
+      TITLE: 'Aproveite sua conta de teste gratuita',
+      SUBTITLE: 'obtenha um cupom de',
+      DISCOUNT: '20% de desconto',
+      COUPON_OFF: 'de desconto',
+      BUTTON: 'Começar agora'
     },
     BUY_ONE_GET_ONE: {
-      TITLE: 'Buy one get one',
-      SUBTITLE_1: 'Free Prop Challenge of',
-      SUBTITLE_UP_TO: 'up to',
-      SUBTITLE_2: 'to be given away',
-      AMOUNT: '$10,000',
-      BUTTON: 'Start now'
+      TITLE: 'Compre um e leve outro',
+      SUBTITLE_1: 'Desafio Prop Grátis de',
+      SUBTITLE_UP_TO: 'até',
+      SUBTITLE_2: 'para ser dado',
+      AMOUNT: '$10.000',
+      BUTTON: 'Começar agora'
     },
     FREE_1000: {
-      BUTTON: 'Challenge Now'
+      BUTTON: 'Desafio Agora'
     },
     RETRY_20_OFF: {
-      TITLE: 'Hey there!',
-      SUBTITLE_1: "Don't be discouraged!",
-      SUBTITLE_2: 'We are giving you a',
-      DISCOUNT: '20% off discount',
-      SUBTITLE_3: 'coupon',
-      SUBTITLE_4: 'to have another try',
+      TITLE: 'Olá!',
+      SUBTITLE_1: 'Não desanime!',
+      SUBTITLE_2: 'Estamos oferecendo um',
+      DISCOUNT: 'cupom de 20% de desconto',
+      SUBTITLE_3: 'cupom',
+      SUBTITLE_4: 'para tentar novamente',
       COUPON_NUMBER: '20',
       COUPON_PERCENT: '%',
-      COUPON_OFF: 'off',
-      COUPON_TIP: '*This validity period is 7 days. Only applicable to products $500 and above.',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'de desconto',
+      COUPON_TIP:
+        '*Este período de validade é de 7 dias. Aplicável apenas a produtos de $500 ou mais.',
+      BUTTON: 'Usar Agora'
     },
     WIN_20_OFF: {
-      TITLE: 'Congratulations!',
-      SUBTITLE: "You've won a 20% off discount coupon",
+      TITLE: 'Parabéns!',
+      SUBTITLE: 'Você ganhou um cupom de 20% de desconto',
       COUPON_NUMBER: '20%',
-      COUPON_OFF: 'off',
-      BUTTON: 'Use Now'
+      COUPON_OFF: 'de desconto',
+      BUTTON: 'Usar Agora'
     },
     FREE_CHALLENGE: {
-      TITLE: 'Congratulations!',
-      BUTTON: 'Start now'
+      TITLE: 'Parabéns!',
+      BUTTON: 'Começar agora'
+    },
+    PROMOTIONS_OFF: {
+      TITLE: 'MAIOR PROMOÇÃO',
+      PERCENT: '50%',
+      OFF: 'De Desconto',
+      UP_TO: 'ATÉ',
+      DESC: 'Apenas 100 vagas disponíveis',
+      BUTTON: 'Aproveite Agora',
+      NOTE: 'PROMOÇÃO em todos os desafios'
+    },
+    COMBINED_COUPON: {
+      TITLE: 'Até 50% de Desconto',
+      NEW_USER_TAG: 'Apenas para Novos Usuários',
+      OFF: 'DE DESCONTO',
+      ACCOUNT_SIZE: 'Tamanho da Conta',
+      USE_BTN: 'Usar',
+      RECEIVE_BTN: 'Receber Cupom'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'Você foi selecionado!',
+      DESC: 'Parabéns! Você ganhou a chance de obter uma [[highlight]]conta de desafio gratuita de {accountSize}[[/highlight]]. Oferta por tempo limitado! Pague apenas após um desafio bem-sucedido.',
+      BUTTON: 'Resgatar Agora'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: 'Seu primeiro passo na conta de desafio de {accountSize} foi bem-sucedido![[highlight]]Apenas mais um passo para ganhar suas recompensas.[[/highlight]] Pague agora para continuar o desafio!',
+      BUTTON: 'Pagar Agora'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Promoções Empolgantes em Andamento',
+      PROMOTIONS_SUBTITLE:
+        'Estávamos esperando por você! Confira todas as promoções exclusivas que estão acontecendo abaixo - não perca, participe agora!',
+      GET_IT: 'Aproveite!',
+      FIRST_1000: {
+        TITLE: 'Comece a Operar com Apenas $6,99',
+        DESC: 'Oferta por tempo limitado! Obtenha sua conta de desafio financiada hoje!'
+      },
+      FIRST_2000: {
+        TITLE: '$ 19,8 = $ 2.000',
+        DESC: 'A conta financiada de 2.000 agora está disponível por apenas $19,8'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: 'Passe Primeiro, Pague Depois!',
+        DESC_SIMPLE:
+          'Obtenha uma Conta de Desafio Gratuita de $2000 - Pague Apenas Se Tiver Sucesso!'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Etapa 1 Concluída!',
+        DESC_SIMPLE:
+          'Pague agora para desbloquear a etapa 2 e continuar seu desafio de ${accountSize}'
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Conta Financiada Grátis Aqui!',
+        DESC: '3 Vezes Por Dia, Por Ordem de Chegada'
+      },
+      COMBINED_COUPON: {
+        TITLE: 'Até 50% de Desconto',
+        DESC: 'Novos usuários recebem 3 cupons exclusivos: 50%, 40% e 30% de desconto!'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Não está satisfeito com as promoções atuais?',
+      SUBTITLE: 'Não se preocupe, confira outras atividades em andamento!',
+      LEAVE: 'Sair'
     }
   },
   // TabBar相关文本
   TABBAR: {
-    HOME: 'Home',
-    ACCOUNT: 'Account',
+    NAVIGATION: 'Navegação',
+    HOME: 'Início',
+    ACCOUNT: 'Conta',
     CHAT: 'Chat',
-    PROMOTIONS: 'Promotions'
+    FAQ: 'FAQ',
+    PROMOTIONS: 'Promoções'
   },
   PAYOUT_RESULT: {
     PROCESSING: {
-      STATUS: 'Processing',
+      STATUS: 'Processando',
       DESCRIPTION:
-        'The payment is being processed, the estimated waiting time is [[highlight]]{count}s[[/highlight]]',
-      TIP: 'You may also view the payment status at the order page.',
-      PROCEED_BTN: 'Proceed Now'
+        'O pagamento está sendo processado, o tempo estimado de espera é [[highlight]]{count}s[[/highlight]]',
+      TIP: 'Você também pode verificar o status do pagamento na página do pedido.',
+      PROCEED_BTN: 'Prosseguir Agora'
     },
     COMPLETED: {
-      STATUS: 'Payment Completed',
-      DESCRIPTION: `Congratulations! Payment is successful. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
-      PROCEED_BTN: 'Proceed Now'
+      STATUS: 'Pagamento Concluído',
+      DESCRIPTION: `Parabéns! O pagamento foi bem-sucedido. Você será redirecionado automaticamente em [[highlight]]{count}s[[/highlight]]`,
+      PROCEED_BTN: 'Prosseguir Agora'
     },
     FAILED: {
-      STATUS: 'Payment Failed',
-      DESCRIPTION: `Unfortunately, your payment failed. Please try again. You will automatically be redirected in [[highlight]]{count}s[[/highlight]]`,
-      PROCEED_BTN: 'Proceed Now'
+      STATUS: 'Pagamento Falhou',
+      DESCRIPTION: `Infelizmente, seu pagamento falhou. Por favor, tente novamente. Você será redirecionado automaticamente em [[highlight]]{count}s[[/highlight]]`,
+      PROCEED_BTN: 'Prosseguir Agora'
     }
   },
   PAYOUT_DETAIL: {
-    TITLE: 'Details',
+    TITLE: 'Detalhes',
     LOGIN: 'Login:',
-    TYPE: 'Type',
-    AMOUNT: 'Amount',
-    STATE: 'State',
-    CREATE_TIME: 'Create Time:'
+    TYPE: 'Tipo',
+    AMOUNT: 'Montante',
+    STATE: 'Estado',
+    CREATE_TIME: 'Data de Criação:'
   },
   REGISTER: {
-    INFO: 'Obtenha um grande desconto, até 50% de desconto!',
-    COUNTRY_ANOTHER: 'Selecione Outro País'
+    INFO: 'Obtenha o grande desconto, até 50% de desconto',
+    COUNTRY_ANOTHER: 'Selecionar Outro País'
   },
   GUIDE: {
     STEP01_TITLE: 'Nós Confiamos na Vebson'
   },
+  FREE_ACCOUNT: {
+    TITLE: 'CONTA GRÁTIS',
+    ACCOUNT: 'CONTA',
+    TWO_STEP: '2-Etapas',
+    VALID_DAYS: '30 Dias Válidos',
+    UP_TO: 'Máx $50 Levantável',
+    ONE_WITHDRAWAL: 'Uma vez de levantamento',
+    END_UP: 'Terminar',
+    COUNTDOWN: 'Contagem Regressiva',
+    GET_NOW: 'Obter Agora',
+    REMAINING: 'Restante',
+    RADEEM_NOW: 'Resgatar Agora',
+    ACCOUNT_LABEL: 'Conta',
+    NO_NEED_WAIT: 'Não precisa esperar',
+    NO_WAIT_NOTE: 'Não precisa esperar pelo impulso de um amigo',
+    INVITE_FRIENDS: 'Convidar Amigos',
+    FRIENDS_SUPPORT_LIST: 'Lista de Apoio de Amigos',
+    TIMEZONE: 'Horário de Dubai (GMT+4)',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Obtém uma [[account-balance]]${balance}[[/account-balance]] Conta Financiada [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'Concluído',
+    NOT_STARTED: 'Não iniciado',
+    CLOSED: 'Fechado',
+    SOLD_OUT: 'Esgotado',
+    ONGOING: 'Em Andamento',
+    COMING: 'Em Breve',
+    INVITE_TEXT: 'Estou obtendo uma Conta Financiada Grátis agora, venha e obtenha junto!',
+    SCAN_QR_CODE: '1. Escaneie o código QR',
+    DOWNLOAD_AND_GET: '2. Baixe e obtenha a Conta Financiada Grátis',
+    SAVE_THIS_PICTURE: 'Salvar esta Imagem',
+    FREE_ACCOUNT_RECEIVED: 'Conta grátis recebida',
+    RESULT_DIALOG: {
+      // 弹窗标题
+      CONGRATULATIONS: 'Parabéns',
+      PROMOT: 'Promoção',
+      SORRY: 'Desculpe',
+      FAILED: 'Falhou',
+
+      // 弹窗描述文本
+      SUCCESS_DESCRIPTION:
+        'Você Recebeu uma Conta Grátis! Verifique agora!\n[[tip]]* Você deve verificar as informações da conta dentro de 7 dias, caso contrário, a oportunidade de desafio expirará.[[/tip]]',
+      ALREADY_EXIST_DESCRIPTION:
+        'Você já tem uma Conta Grátis agora, Use-a primeiro e depois obtenha outra nova',
+      SOLD_OUT_DESCRIPTION:
+        'Conta Grátis está esgotada agora. Você pode obter uma conta instantaneamente com a ajuda de amigos!',
+      FAIL_DESCRIPTION: 'Falha ao obter Conta Grátis. Por favor, tente novamente mais tarde.',
+
+      // 按钮文本
+      CHECK_IT_NOW: 'Verificar agora',
+      CHALLENGE_NOW: 'Desafio agora',
+      INVITE_FRIEND: 'Convidar Amigo',
+      LATER: 'Mais tarde'
+    },
+    // 邀请用户状态枚举
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'Aguardando KYC',
+      SUPPORT_SUCCESSFULLY: 'Apoio Bem-sucedido'
+    },
+    // 问答测验相关文本
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. Qual é o período de validade da conta grátis?',
+      MAX_WITHDRAWALS: '2. Quantas vezes você pode levantar desta conta grátis?',
+      MAX_PAYOUT: '3. Qual é o lucro máximo que você pode levantar da conta grátis?',
+      DAYS: '{number} dias',
+      TIMES: '{number} vezes',
+      ERROR_MESSAGE: 'Resposta Incorreta',
+      VIEW_MT5_INFO: 'Verificar informações de login MT5'
+    }
+  },
+  PAY_LATER: {
+    TITLE: 'Desafio primeiro, pague depois',
+    ACCOUNT: 'Conta',
+    TWO_STEP: 'Desafio de 2-Etapas',
+    VALID_DAYS: '30 Dias Válidos',
+    CLAIM_FOR_FREE: 'Resgatar grátis',
+    COMPLETE_STEP: 'Complete a primeira etapa, depois pague para prosseguir',
+    COMPLETE_STEP_TIP:
+      'Após a compra, simplesmente complete o desafio da etapa 2 para ganhar as recompensas da sua conta de desafio de {accountSize}.',
+    TIMEZONE: 'Horário de Dubai (GMT+4)',
+    CLAIM_TIME: 'Horário de Resgate',
+    CLAIM_NOW: 'Resgatar Agora',
+    CLAIM: 'Resgatar',
+    NOT_STARTED: 'Não Iniciado',
+    CLOSED: 'Fechado',
+    COMING_SOON: 'Em breve',
+    RECEIVED: 'Concluído',
+    LIMITED_ACCOUNTS: 'Contas limitadas restantes, resgate agora!',
+    EVENT_NOT_STARTED_YET:
+      'O evento ainda não começou e está temporariamente indisponível para resgate.',
+    EVENT_EXISTS:
+      'Você já resgatou a conta de desafio de {accountSize} primeiro, pague depois e não pode resgatá-la novamente.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Obtém uma [[account-balance]]{balance}[[/account-balance]] Conta Financiada',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION:
+        'Você Recebeu uma Conta Grátis! Verifique agora!\n[[tip]]* Você deve verificar as informações da conta dentro de 7 dias, caso contrário, a oportunidade de desafio expirará.[[/tip]]',
+      FAIL_DESCRIPTION: 'Falha ao resgatar a conta. Por favor, tente novamente mais tarde.',
+      EXISTS_DESCRIPTION:
+        'Você já [[highlight]]tem uma conta de desafio de {accountSize}[[/highlight]] com a promoção "desafio primeiro, pague depois". Por favor, complete o desafio antes de resgatar outro.',
+      SOLD_OUT_DESCRIPTION:
+        'Todas as contas foram resgatadas. Por favor, verifique novamente mais tarde.',
+      TRY_AGAIN: 'Tentar Novamente',
+      CLOSE: 'Fechar',
+      CONGRATULATIONS: 'Parabéns',
+      SORRY: 'Desculpe',
+      FAILED: 'Falhou',
+      CHECK_IT_NOW: 'Verificar agora',
+      CHALLENGE_NOW: 'Desafio agora',
+      LATER: 'Mais tarde'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Tem certeza que quer desistir?',
+      DESCRIPTION:
+        'Você já completou a primeira etapa do desafio. Após a compra, você só precisa completar mais uma etapa para ganhar as recompensas da sua [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].',
+      CONTINUE: 'Continuar',
+      LEAVE: 'Sair'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Parabéns',
+      DESCRIPTION:
+        'Parabéns por completar a primeira etapa do desafio! Complete mais uma etapa para ganhar as recompensas da sua [[highlight]]{amount} challenge account and receive a 100% refund[[/highlight]].\nApresse-se e compre a conta para continuar o desafio!',
+      BUY_NOW: 'Comprar Agora'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: 'Salvar esta Imagem',
+      PASSED: 'APROVADO',
+      VERIFICATION: 'VERIFICAÇÃO',
+      CEO: 'CEO',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: 'Orgulhosamente apresentado a:',
+          DESCRIPTION:
+            'completou com sucesso e passou na Fase de Desafio de Trading Prop da Vebson',
+          RECOGNITION:
+            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da Vebson.',
+          WELCOME:
+            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+        },
+        STEP2: {
+          PRESENTED_TO: 'Orgulhosamente apresentado a:',
+          DESCRIPTION:
+            'completou com sucesso e passou na Fase de Avaliação de Trading Prop da Vebson',
+          RECOGNITION:
+            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da Vebson como um Prop Trader Verificado.',
+          WELCOME:
+            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: 'Tamanho da Conta Atribuído',
+        DATE: 'Data de Conclusão'
+      }
+    },
+    STEP1: {
+      DESCRIPTION:
+        'completou com sucesso e passou na [[highlight]]Fase de Desafio de Trading Prop da Vebson[[/highlight]]',
+      RECOGNITION:
+        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da Vebson.',
+      WELCOME:
+        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+    },
+    STEP2: {
+      DESCRIPTION:
+        'completou com sucesso e passou na [[highlight]]Fase de Avaliação de Trading Prop da Vebson[[/highlight]]',
+      RECOGNITION:
+        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da Vebson como um Prop Trader Verificado.',
+      WELCOME:
+        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: 'Tamanho da Conta Atribuído',
+      DATE: 'Data de Conclusão'
+    },
+    ERRORS: {
+      NOT_AVAILABLE: 'Ainda não obteve este certificado',
+      LOGIN_REQUIRED: 'Informações de login são necessárias',
+      FETCH_FAILED: 'Falha ao obter dados do certificado'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Afiliado',
+    PROMOT: {
+      TITLE: 'Promoção',
+      FINISH_KYC_FIRST: 'Por favor, complete seu KYC primeiro!',
+      GO_TO_KYC: 'Ir para KYC',
+      KYC_UNDER_REVIEW:
+        'Suas informações de KYC estão atualmente em análise. Por favor, aguarde pacientemente ou entre em contato com o atendimento ao cliente.',
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Transferência Bem-sucedida!\nVá para sua carteira para levantar!',
+      GO_TO_MY_WALLET: 'Ir para minha carteira'
+    },
+    UNAPPLIED: {
+      TITLE: 'Afiliado Prop Trader Vebson',
+      DESCRIPTION:
+        'Ganhe comissões indicando amigos para nossa plataforma de trading. Quanto mais eles negociarem, mais você ganha!',
+      COMMISSION_STRUCTURE: 'Estrutura de Comissões',
+      EARN_UP_TO: 'Ganhe até 20% em comissão paga por cada um dos seus esforços de indicação！',
+      COMMISSION: 'Comissão',
+      FIRST_PURCHASE: 'Primeira Compra',
+      SECOND_PURCHASE: 'Segunda Compra',
+      REQUIRED_REVENUE: 'Receita Necessária',
+      BECOME_AFFILIATE: 'Tornar-se Afiliado',
+      VERIFY_FIRST: 'Por favor, complete a verificação primeiro para se tornar um afiliado',
+      APPLY_SUCCESS: 'Candidatura bem-sucedida!'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Comissão Levantável',
+      WITHDRAW_TO_WALLET: 'Levantar para Carteira',
+      COMMISSION_LEVEL: 'Nível de Comissão',
+      INVITE: 'Convidar',
+      REFERRAL_LINKS: 'Links de Indicação',
+      QR_CODE: 'Código QR',
+      POSTER: 'Pôster',
+      DATE: 'Data',
+      START_DATE: 'Data de Início',
+      END_DATE: 'Data de Término',
+      ACCOUNT: 'Conta',
+      SEARCH: 'Pesquisar',
+      SALES_QUANTITY: 'Quantidade de Vendas',
+      SALES_AMOUNT: 'Valor das Vendas',
+      COMMISSION_DETAILS: 'Detalhes da Comissão',
+      DETAILS: 'Detalhes',
+      BILL_PRODUCT: 'Produto da Fatura',
+      BILL_AMOUNT: 'Valor da Fatura',
+      COMMISSION_RATE: 'Taxa de Comissão',
+      COMMISSION: 'Comissão',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Histórico de Levantamento de Comissões',
+      WITHDRAW_AMOUNT: 'Valor do Levantamento',
+      STATUS: 'Estado',
+      SELECT_DATE: 'Selecionar Data',
+      SEARCHING: 'Pesquisando...',
+      LINK_COPIED: 'Link copiado para a área de transferência',
+      WITHDRAW_SUCCESS: 'Levantamento bem-sucedido',
+      STATUS_FAIL: 'Falhou',
+      STATUS_SUCCESS: 'Sucesso',
+      STATUS_PAYING: 'Pagando',
+      STATUS_REVIEW: 'Em Análise'
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Participe no Desafio Prop Trader e ganhe mais lucros!',
+      SCAN_QR_CODE: 'Escanear código QR',
+      DOWNLOAD_NOW: 'Descarregar Agora!',
+      DOWNLOAD: 'Descarregar',
+      DOWNLOAD_SUCCESS: 'Descarregamento bem-sucedido'
+    }
+  },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉May Special Offer — Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
-    LOGIN_BTN: 'Log in',
-    SIGN_IN_BTN: 'Sign up'
+    TIP: '<b>🎉Oferta Especial de Maio — Até 50% de Desconto para Novos Utilizadores!</b><br/>Registe-se ou entre para continuar e desbloquear seus benefícios exclusivos.',
+    LOGIN_BTN: 'Entrar',
+    SIGN_IN_BTN: 'Registar'
   }
 }
 
 // 枚举文本映射
 export const ENUMS = {
   ACCOUNT_TYPE: {
-    DIGITAL_CURRENCY: 'Digital currency',
-    BANK_CARD: 'Bank card',
+    DIGITAL_CURRENCY: 'Moeda digital',
+    BANK_CARD: 'Cartão bancário',
     PERFECT_MONEY: 'PerfectMoney'
   },
   BANK_STATE: {
-    ENABLED: 'Enable',
-    DISABLED: 'Disable'
+    ENABLED: 'Ativar',
+    DISABLED: 'Desativar'
   },
   CARD_TYPE: {
-    ID_CARD: 'ID Card',
-    PASSPORT: 'Passport'
+    ID_CARD: 'Cartão de Identidade',
+    PASSPORT: 'Passaporte'
   },
   GENDER: {
-    MALE: 'Male',
-    FEMALE: 'Female'
+    MALE: 'Masculino',
+    FEMALE: 'Feminino'
   },
   INFO_COMPLETE_PROGRESS: {
-    PENDING_BASIC_INFO: 'Pending Basic Info',
-    PENDING_KYC: 'Pending KYC',
-    REVIEWING: 'Reviewing',
-    COMPLETED: 'Completed'
+    PENDING_BASIC_INFO: 'Informações Básicas Pendentes',
+    PENDING_KYC: 'KYC Pendente',
+    REVIEWING: 'Em Análise',
+    COMPLETED: 'Concluído'
   },
   ACCOUNT_TASK_STATE: {
-    ONGOING: 'Ongoing',
-    FAILED: 'Failed',
-    CANCELED: 'Canceled'
+    ONGOING: 'Em Andamento',
+    FAILED: 'Falhou',
+    CANCELED: 'Cancelado'
   },
   WITHDRAW_TYPE: {
-    REWARD: 'Reward',
-    COMMISSION: 'Commission'
+    REWARD: 'Recompensa',
+    COMMISSION: 'Comissão'
   },
   TRADING_JOURNAL_SORT: {
-    OPEN_TIME_ASC: 'Open Time ↑',
-    OPEN_TIME_DESC: 'Open Time ↓',
-    ORDER_TYPE_ASC: 'Order Type ↑',
-    ORDER_TYPE_DESC: 'Order Type ↓',
+    OPEN_TIME_ASC: 'Hora de Abertura ↑',
+    OPEN_TIME_DESC: 'Hora de Abertura ↓',
+    ORDER_TYPE_ASC: 'Tipo de Ordem ↑',
+    ORDER_TYPE_DESC: 'Tipo de Ordem ↓',
     VOLUME_ASC: 'Volume ↑',
     VOLUME_DESC: 'Volume ↓',
-    CLOSE_TIME_ASC: 'Close Time ↑',
-    CLOSE_TIME_DESC: 'Close Time ↓',
-    PROFIT_ASC: 'Profit ↑',
-    PROFIT_DESC: 'Profit ↓',
-    DURATION_ASC: 'Duration ↑',
-    DURATION_DESC: 'Duration ↓'
+    CLOSE_TIME_ASC: 'Hora de Fecho ↑',
+    CLOSE_TIME_DESC: 'Hora de Fecho ↓',
+    PROFIT_ASC: 'Lucro ↑',
+    PROFIT_DESC: 'Lucro ↓',
+    DURATION_ASC: 'Duração ↑',
+    DURATION_DESC: 'Duração ↓'
   }
 }
 

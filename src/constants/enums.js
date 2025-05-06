@@ -11,7 +11,9 @@ export const SUPPORTED_LOCALES = [
   'ms-MY',
   'th-TH',
   'vi-VN',
-  'zh-CN'
+  'zh-CN',
+  'ar-SA',
+  'fr-FR'
   // 'id-ID',
   // 'fil-PH',
   // 'es-ES',
@@ -29,8 +31,11 @@ export const SUPPORTED_LOCALES_MAP = {
   th: 'th-TH',
   ur: 'ur-PK',
   vi: 'vi-VN',
+  es: 'es-ES',
+  pt: 'pt-PT',
   id: 'id-ID',
-  fil: 'fil-PH',
+  ar: 'ar-SA',
+  fr: 'fr-FR',
   es: 'es-ES',
   pt: 'pt-PT',
   // 完整语言代码到自身的映射
@@ -41,8 +46,12 @@ export const SUPPORTED_LOCALES_MAP = {
   'th-TH': 'th-TH',
   'ur-PK': 'ur-PK',
   'vi-VN': 'vi-VN',
-  'id-ID': 'id-ID',
   'fil-PH': 'fil-PH',
+  'es-ES': 'es-ES',
+  'pt-PT': 'pt-PT',
+  'id-ID': 'id-ID',
+  'ar-SA': 'ar-SA',
+  'fr-FR': 'fr-FR',
   'es-ES': 'es-ES',
   'pt-PT': 'pt-PT'
 }
@@ -57,11 +66,12 @@ export const SUPPORTED_LOCALES_NAME = {
   'ms-MY': 'Bahasa Melayu',
   'th-TH': 'ภาษาไทย',
   'vi-VN': 'Tiếng Việt',
+  'id-ID': 'Bahasa Indonesia',
+  'ar-SA': 'العربية',
+  'fr-FR': 'Français',
+  'es-ES': 'Español',
+  'pt-PT': 'Português',
   'zh-CN': '中文'
-  // 'id-ID': 'Bahasa Indonesia',
-  // 'fil-PH': 'Filipino',
-  // 'es-ES': 'Español',
-  // 'pt-PT': 'Português'
 }
 
 export const VERIFICATION_CODE_TYPES = {

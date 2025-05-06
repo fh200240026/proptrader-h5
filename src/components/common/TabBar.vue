@@ -202,6 +202,10 @@ const getTabIcon = (type, isActive) => {
     font-size: 10px;
     transition: transform 0.15s ease;
 
+    &:last-child {
+      margin-top: -2px;
+    }
+
     &:active {
       transform: scale(0.95);
       background-color: rgb(255 255 255 / 2%);
@@ -260,9 +264,13 @@ const getTabIcon = (type, isActive) => {
   }
 
   .tab-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-family: $font-family-sf-ui-display;
     font-size: 12px;
     font-weight: 500;
+    text-align: center;
     transition: transform 0.15s ease;
   }
 

@@ -22,7 +22,7 @@
                 <span v-if="!isUserVerified" class="icon-circle">
                   <van-icon name="cross" size="8" color="#fff" />
                 </span>
-                <span v-else class="icon-circle verified-icon">
+                <span v-else class="icon-circle verified-ico n">
                   <van-icon name="success" size="8" color="#fff" />
                 </span>
                 <span class="verify-text">{{
@@ -150,6 +150,12 @@ import flagMsMY from '@/assets/images/flags/ms-MY@2x.png'
 import flagThTH from '@/assets/images/flags/th-TH@2x.png'
 import flagUrPK from '@/assets/images/flags/ur-PK@2x.png'
 import flagViVN from '@/assets/images/flags/vi-VN@2x.png'
+// import flagArSA from '@/assets/images/flags/ar-SA@2x.png'
+import flagIdID from '@/assets/images/flags/id-ID@2x.png'
+import flagArSA from '@/assets/images/flags/ar-SA@2x.png'
+import flagFrFR from '@/assets/images/flags/fr-FR@2x.png'
+import flagEsES from '@/assets/images/flags/es-ES@2x.png'
+import flagPtPT from '@/assets/images/flags/pt-PT@2x.png'
 
 // 国旗图片映射
 const FLAGS = {
@@ -160,21 +166,23 @@ const FLAGS = {
   ur: flagUrPK,
   vi: flagViVN,
   zh: flagZhCN,
-  // id: flagIdID,
-  // fil: flagFilPH,
-  // es: flagEsES,
-  // pt: flagPtPT,
+  id: flagIdID,
+  ar: flagArSA,
+  fr: flagFrFR,
+  es: flagEsES,
+  pt: flagPtPT,
   'en-US': flagEnUK,
   'hi-IN': flagHiIN,
   'ms-MY': flagMsMY,
   'th-TH': flagThTH,
   'ur-PK': flagUrPK,
   'vi-VN': flagViVN,
-  'zh-CN': flagZhCN
-  // 'id-ID': flagIdID,
-  // 'fil-PH': flagFilPH,
-  // 'es-ES': flagEsES,
-  // 'pt-PT': flagPtPT
+  'zh-CN': flagZhCN,
+  'id-ID': flagIdID,
+  'ar-SA': flagArSA,
+  'fr-FR': flagFrFR,
+  'es-ES': flagEsES,
+  'pt-PT': flagPtPT
 }
 
 // 菜单类型枚举

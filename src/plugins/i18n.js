@@ -11,6 +11,8 @@ import idID from '@/locales/id-ID'
 import filPH from '@/locales/fil-PH'
 import esES from '@/locales/es-ES'
 import ptPT from '@/locales/pt-PT'
+import arSA from '@/locales/ar-SA'
+import frFR from '@/locales/fr-FR'
 
 // 创建一个全局 i18n 实例
 let i18n
@@ -47,7 +49,8 @@ export function setupI18n(app) {
       ur: urPK,
       vi: viVN,
       id: idID,
-      fil: filPH,
+      ar: arSA,
+      fr: frFR,
       es: esES,
       pt: ptPT,
       'zh-CN': zhCN,
@@ -58,7 +61,8 @@ export function setupI18n(app) {
       'ur-PK': urPK,
       'vi-VN': viVN,
       'id-ID': idID,
-      'fil-PH': filPH,
+      'ar-SA': arSA,
+      'fr-FR': frFR,
       'es-ES': esES,
       'pt-PT': ptPT
     }

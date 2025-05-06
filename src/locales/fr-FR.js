@@ -1,0 +1,2095 @@
+export const BACK_ORIGIN_IFRAME_KEYS = {
+  PAY: 'pay',
+  PAY_TITLE: 'Payer'
+}
+
+export const TEXTS = {
+  // 标签页
+  TABS: {
+    EMAIL: 'Email',
+    PHONE: 'Téléphone',
+    SIGN_IN: 'Se connecter',
+    REGISTER: "S'inscrire"
+  },
+  // 输入框占位符
+  PLACEHOLDERS: {
+    LOGIN: 'WhatsApp/Email/Téléphone',
+    WHATSAPP: 'WhatsApp',
+    EMAIL: 'Email',
+    PHONE: 'Numéro de téléphone',
+    PASSWORD: 'Mot de passe',
+    NEW_PASSWORD: 'Nouveau mot de passe',
+    COUNTRY: 'Pays',
+    VERIFICATION_CODE: 'Envoyer le code',
+    REFERRER: 'Parrain (Optionnel)'
+  },
+  // 按钮文本
+  BUTTONS: {
+    LOGIN: 'Connexion',
+    REGISTER: "S'inscrire",
+    HOME: 'Accueil',
+    SUBMIT: 'Soumettre',
+    OK: 'OK',
+    CANCEL: 'Annuler',
+    CONFIRM: 'Confirmer',
+    BACK: 'Retour',
+    SEND_CODE: 'Envoyer le code',
+    REGISTER_ACCOUNT: 'Créer un compte',
+    START_CHALLENGE: 'Commencer le défi',
+    START_CHALLENGE_HEADER: 'Commencer le défi',
+    INSTALL_APP: "Installer l'application",
+    DOWNLOAD_APP: "Télécharger l'application",
+    DOWNLOAD: 'Télécharger',
+    CONTINUE_BROWSER: 'Continuer avec le navigateur',
+    SIGN_IN: 'Se connecter',
+    REMEMBER_ME: 'Se souvenir de moi',
+    INVITE_FRIENDS: 'Inviter des amis'
+  },
+  // 链接文本
+  LINKS: {
+    REGISTER: "S'inscrire",
+    FORGOT_PASSWORD: 'Mot de passe oublié',
+    BACK: 'Retour',
+    PRIVACY_POLICY: 'Politique de confidentialité'
+  },
+  // 选择器标题
+  PICKERS: {
+    AREA_CODE: 'Sélectionner la région',
+    COUNTRY: 'Sélectionner le pays',
+    LANGUAGE: 'Sélectionner la langue'
+  },
+  // 页面标题
+  TITLES: {
+    LOGIN: 'Connexion',
+    REGISTER: 'Inscription',
+    FORGOT_PASSWORD: 'Mot de passe oublié'
+  },
+  // 表单标签
+  LABELS: {
+    EMAIL: 'Email',
+    PHONE: 'Téléphone',
+    PASSWORD: 'Mot de passe'
+  },
+  // 同意条
+  CONSENT: {
+    TEXT: "Je consens à ce que Vebson utilise mes données pour des informations sur les produits/services, offres, événements et support d'application. Vous pouvez vous désabonner à tout moment. Pour plus de détails, veuillez consulter notre"
+  },
+  // 提示文本
+  TIPS: {
+    FORGOT_PASSWORD:
+      "Saisissez l'adresse email de votre compte pour réinitialiser votre mot de passe."
+  },
+  // 优惠券相关文本
+  COUPONS: {
+    TITLE: 'Mes coupons',
+    REFERRAL: {
+      TITLE: 'Coupon de parrainage',
+      FREE: 'Gratuit',
+      ACCOUNT_SIZE: 'Taille du compte',
+      COPY_LINK: "Cliquez pour copier le lien d'invitation",
+      EMPTY_TEXT: 'Aucun coupon disponible'
+    },
+    LOYALTY: {
+      TITLE: 'Coupon de fidélité',
+      TO_BE_USED: 'À utiliser'
+    },
+    VIP: {
+      TITLE: 'Coupon VIP',
+      TO_BE_USED: 'À utiliser'
+    }
+  },
+  ACCOUNT: {
+    TITLE: 'Défi Prop Trader',
+    TRADING_CONDITIONS: 'Conditions de trading',
+    ACCOUNT_BALANCE: 'Solde du compte (USD)',
+    FEES: 'Frais',
+    PROFIT_TARGET: 'Objectif de profit',
+    MAX_DAILY_LOSS: 'Perte quotidienne maximale',
+    MAX_TOTAL_LOSS: 'Perte totale maximale',
+    MIN_TRADING_DAYS: 'Jours de trading minimum',
+    TOTAL_TRADING_PERIOD: 'Période totale de trading',
+    SHOW_ALL: 'Afficher tout',
+    SHOW_LESS: 'Afficher moins',
+    BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert'
+  },
+  // 排行榜相关文本
+  LEADERBOARD: {
+    TITLE: 'Classement',
+    ALL: 'Tous',
+    NAME: 'Nom',
+    PROFIT: 'Profit',
+    EQUITY: 'Équité',
+    ACCOUNT_SIZE: 'Taille du compte',
+    GAIN: 'Gain %',
+    COUNTRY: 'Pays'
+  },
+  // Challenge Rules 相关文本
+  CHALLENGE_RULES: {
+    TITLE: 'Comment ça marche',
+    HEADER: {
+      TITLE: 'Comment fonctionne le défi Prop Trader',
+      DESCRIPTION:
+        "Réussissez la Phase de Défi et la Phase d'Évaluation pour devenir un Prop Trader."
+    },
+    STEP_1: {
+      NUMBER: 'ÉTAPE 01',
+      TITLE: 'Phase de Défi',
+      DESCRIPTION:
+        "Le Défi Vebson est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi Vebson, les traders passent à la phase d'évaluation.",
+      RULES: {
+        PROFIT: 'Objectif de profit 10%',
+        LOSS: 'Limites de perte 10%',
+        TIME: 'Pas de limite de temps'
+      }
+    },
+    STEP_2: {
+      NUMBER: 'ÉTAPE 02',
+      TITLE: "Phase d'Évaluation",
+      DESCRIPTION:
+        "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Défi Vebson. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après une réussite, les traders sont reconnus comme Prop Traders.",
+      RULES: {
+        PROFIT: 'Objectif de profit 5%',
+        LOSS: 'Limites de perte 10%',
+        TIME: 'Pas de limite de temps'
+      }
+    },
+    STEP_3: {
+      NUMBER: 'ÉTAPE 03',
+      TITLE: 'Devenir un Prop Trader',
+      DESCRIPTION:
+        'En réussissant les deux phases, les traders démontrent leur maîtrise du trading. En tant que Prop Trader, ils ont accès à un compte de trading financé, leur permettant de trader et de gagner des profits. De plus, les Prop Traders sont éligibles à un remboursement des frais payés pendant la phase de Défi.',
+      RULES: {
+        PROFIT: "Pas d'objectif de profit",
+        LOSS: 'Limites de perte 10%',
+        REFUND: 'Obtenir un remboursement'
+      }
+    }
+  },
+  TRADING_CONDITIONS_INFO: {
+    fees: {
+      title: 'Frais',
+      message: `Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader VEBSON.`
+    },
+    profitTarget: {
+      title: 'Objectif de profit',
+      message: `L'Objectif de Profit dans un Défi VEBSON est fixé à 10% du solde initial et 5% dans la Vérification. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions fermées sur le compte de trading attribué à tout moment pendant la Période de Trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être fermées. Par exemple : Si vous tradez un Défi VEBSON avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi VEBSON, puis de 5 000 $ dans la Vérification.`
+    },
+    maxDailyLoss: {
+      title: 'Perte quotidienne maximale',
+      message: `Cette règle peut également être appelée "stop-loss quotidien du trader". Selon nos règles, elle est fixée à 5% 
+        du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (d'été)], le résultat de toutes les positions fermées en somme avec les P/L flottants actuellement ouverts (profits/pertes) ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :
+
+        Perte quotidienne actuelle = résultats des positions fermées de ce jour + résultat des positions ouvertes.
+
+        Par exemple, dans le cas d'un Défi VEBSON avec un solde de compte initial de 200 000 $, la 
+        limite de Perte Quotidienne Maximale est de 10 000 $. Si vous perdez 8 000 $ dans vos transactions fermées, votre compte 
+        ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus aller à -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.
+
+        Inversement, si vous gagnez 5 000 $ en une journée, vous pouvez vous permettre de perdre 15 000 $, mais pas plus 
+        que cela. Encore une fois, rappelez-vous que votre Perte Quotidienne Maximale compte également vos transactions ouvertes. 
+        Par exemple, si en une journée, vous avez des transactions fermées avec une perte de 6 000 $ et que vous ouvrez ensuite une nouvelle 
+        transaction qui entre dans une perte flottante de -5 700 $ mais finit par être positive à la fin, 
+        malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -11 700 $ sur l'équité, 
+        ce qui est supérieur à la perte autorisée de 10 000 $.
+
+        Attention car la Perte Quotidienne Maximale se réinitialise à minuit CE(S)T ! Supposons qu'un jour vous ayez un 
+        profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 
+        13 000 $. Ce jour-là, la limite de perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 9 000 $ 
+        (4 000 $ de profit fermé - 13 000 $ de position ouverte). Cependant, si vous conservez cette position avec une perte ouverte de 13 000 $ 
+        après minuit, la limite de perte quotidienne sera violée. C'est parce que votre 
+        profit du jour précédent ne compte pas pour un nouveau jour et la perte ouverte de 13 000 $ dépasse la perte quotidienne maximale 
+        autorisée de 10 000 $.
+
+        La taille de la Perte Quotidienne Maximale donne au trader suffisamment d'espace pour trader et garantit un 
+        risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car 
+        la valeur du compte ne descendra pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale 
+        inclut vos pertes flottantes possibles.
+
+        Vous pouvez obtenir plus d'informations sur pourquoi cette règle est en place dans cet article.`
+    },
+    maxTotalLoss: {
+      title: 'Perte totale maximale',
+      message: `Cette règle peut également être appelée "stop-loss du compte". L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 90% du solde initial du compte. Pour un Défi VEBSON avec un solde de 100 000 $, cela signifie que l'équité la plus basse possible du compte peut être de 90 000 $. Encore une fois, il s'agit d'une somme des positions fermées et ouvertes (équité du compte, pas le solde). La logique du calcul est la même qu'avec la Perte Quotidienne Maximale; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 10% du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte convient à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y avait des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 90% de sa valeur en aucune circonstance.`
+    },
+    minTradingDays: {
+      title: 'Jours de trading minimum',
+      message: `Pour atteindre cet objectif, vous devez trader pendant au moins 4 jours pendant le cycle de durée actuel. Au moins une position doit être ouverte chacun de ces jours. Un jour de trading est défini comme un jour où au moins une transaction est exécutée. Si une transaction est maintenue sur plusieurs jours, seul le jour où la transaction a été exécutée est considéré comme le jour de trading.`
+    },
+    tradingPeriod: {
+      title: 'Période de trading totale',
+      message: `La tranquillité d'esprit est absolument cruciale pour pouvoir se concentrer pleinement sur sa performance de trading. Nous ne voulons pas mettre nos traders sous une pression inutile et par conséquent, la Période de Trading est complètement illimitée. Avec VENSON, vous pouvez prendre autant de temps que nécessaire pour atteindre votre Objectif de Profit.`
+    }
+  },
+  ADD_CHALLENGE: {
+    TITLE: 'Ajouter un défi',
+    TRADING_ACCOUNT_CURRENCY: 'Devise du compte de trading',
+    TRADING_ACCOUNT_CURRENCY_INFO: {
+      title: 'Devise du compte de trading',
+      message:
+        "La devise du compte ne peut pas être modifiée ultérieurement. Les retraits peuvent ensuite être convertis dans n'importe quelle devise dans laquelle les comptes de Défi Prop Trader sont disponibles."
+    },
+    COUPON_TEXT: {
+      SELECTED_COUPONS: 'Coupons sélectionnés ({count})',
+      AVAILABLE_COUPONS: '{count} coupons disponibles',
+      CHOOSE: 'Choisir'
+    },
+    ACCOUNT_BALANCE: 'Solde du compte',
+    ACCOUNT_BALANCE_INFO: {
+      title: 'Solde du compte',
+      message:
+        'Sélectionnez votre solde de compte préféré. Des soldes plus élevés offrent de plus grandes opportunités de trading mais nécessitent également des investissements initiaux plus importants.'
+    },
+    CHALLENGE_TYPE: {
+      TITLE: 'Type de défi',
+      TWO_PHASE: 'Défi en 2 phases',
+      ONE_PHASE: 'Défi en 1 phase'
+    },
+    ACCOUNT_TYPE: 'Type de compte',
+    ACCOUNT_TYPE_INFO: {
+      title: 'Type de compte',
+      message:
+        'Choisissez entre VBS Basic (effet de levier 1:100) et VBS Pro (effet de levier 1:30). Les comptes Pro permettent le trading de nuit et le trading pendant les annonces économiques avec un effet de levier plus conservateur.'
+    },
+    CURRENCY: {
+      USD: 'USD',
+      KR: 'KR',
+      GBP: 'GBP'
+    },
+    ACCOUNT_TYPES: {
+      BASIC: {
+        NAME: 'VBS Basic',
+        DETAIL: 'Effet de levier 1:100'
+      },
+      PRO: {
+        NAME: 'VBS Pro',
+        DETAIL: 'Effet de levier 1:30'
+      }
+    },
+    PRO_INFO:
+      "Avec un type de compte VBS Pro, vous pouvez conserver des trades pendant la nuit et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le type de compte Pro est de 1:30.",
+    TERMS_TITLE: 'CONDITIONS GÉNÉRALES DU PROP TRADER (CGP)',
+    CONFIRM_BUTTON: 'Confirmer et procéder au paiement',
+    BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert',
+    PROMOTION_INFO: `L'essai gratuit VBS {balance} USD est disponible pour \${price}. Cette promotion est disponible uniquement pour les clients qui n'ont pas déjà un essai gratuit VBS {balance2} USD actif`,
+    BUTTON: {
+      CONFIRM: 'Confirmer et procéder au paiement'
+    },
+    ESTIMATED_PRICE: {
+      LABEL: 'Prix estimé'
+    },
+    PAYMENT_METHOD: 'Méthode de paiement',
+    COUPON: 'Coupon',
+    NO_COUPONS_AVAILABLE: 'Aucun coupon disponible pour le moment',
+    PLATFORM: 'Plateforme',
+    TERMS_AND_CONDITIONS: 'Conditions générales',
+    BUY_ONE_GET_ONE_TITLE: 'Un acheté, un offert',
+    BUY_ONE_GET_ONE_INFO:
+      'Les utilisateurs qui ont acheté avec succès un défi de ${amount} auront droit à un défi prop trader ${giftAmount} gratuit.'
+  },
+  PAY_ORDER: {
+    TITLE: 'Payer la commande',
+    STATUS: {
+      TITLE: 'La commande a été reçue',
+      DESCRIPTION:
+        'Nous commencerons à traiter votre Défi Prop Trader dès réception du paiement. Vos identifiants de connexion vous seront envoyés par e-mail dans les 24 heures suivant la réception du paiement.'
+    },
+    LABELS: {
+      ORDER_NUMBER: 'Numéro de commande',
+      ACCOUNT_SIZE: 'Taille du compte',
+      ACCOUNT_TYPE: 'Type de compte',
+      COUPON: 'Coupon',
+      TRADING_ACCOUNT_CURRENCY: 'Devise du compte de trading',
+      PLATFORM: 'Plateforme',
+      PAYMENT_METHOD: 'Méthode de paiement'
+    },
+    VALUES: {
+      WALLET: 'Portefeuille',
+      CHOOSE: 'Choisir',
+      PLATFORM: 'MT5',
+      ACCOUNT_TYPE: 'VBS Basic',
+      CURRENCY: 'USD'
+    },
+    BUTTON: {
+      PAY: 'Payer la commande'
+    },
+    SHEETS: {
+      WALLET: {
+        TITLE: 'Portefeuille',
+        OPTIONS: [
+          { label: 'Portefeuille', value: 'Wallet' },
+          { label: 'USDT', value: 'USDT' }
+        ]
+      },
+      COUPON: {
+        TITLE: 'Sélectionner un coupon disponible',
+        EMPTY_TEXT: 'Aucun coupon disponible pour le moment'
+      }
+    }
+  },
+  ACCOUNT_LIST: {
+    TITLE: 'Compte acheté',
+    LABELS: {
+      LOGIN: 'Identifiant :',
+      BALANCE: 'Solde :',
+      RESULT: 'Résultat :',
+      METHOD: 'Plan de compte :',
+      ACCOUNT_PLAN: '',
+      CHALLENGE_TYPE: 'Type de défi :',
+      STAGE: 'Étape :'
+    },
+    METHOD_TYPES: {
+      NORMAL: 'Compte standard',
+      FREE: "Compte d'essai retirable",
+      PAY_LATER: 'Compte payer plus tard'
+    },
+    STEPS: {
+      STEP_1: 'Étape 1',
+      STEP_2: 'Étape 2',
+      STEP_3: 'Étape 3'
+    },
+    STATUS: {
+      SUCCESS: 'Réussite',
+      FAIL: 'Échec',
+      ONGOING: 'En cours',
+      NOT_STARTED: 'Non commencé'
+    },
+    BUTTONS: {
+      CREDENTIALS: 'Identifiants',
+      DETAIL: 'Détail',
+      CERTIFICATE: 'Certificat'
+    },
+    FILTER: {
+      ALL: 'TOUS',
+      FAILED: 'Échoué',
+      ONGOING: 'En cours',
+      UNCHALLENGED: 'Non défié'
+    },
+    CREDENTIALS_DIALOG: {
+      TITLE: 'Identifiants de connexion',
+      LABELS: {
+        LOGIN: 'Identifiant :',
+        MASTER_PASSWORD: 'Mot de passe principal :',
+        READ_ONLY_PASSWORD: 'Mot de passe en lecture seule :',
+        SERVER: 'Serveur :'
+      },
+      BUTTONS: {
+        CHANGE: 'MODIFIER',
+        ANDROID: 'Android',
+        IOS: 'IOS',
+        WEB_TRADING: 'Trading web'
+      },
+      SERVER_NAME: 'Vebson-Server',
+      PLATFORM: 'MT5',
+      CHANGE_PASSWORD_DIALOG: {
+        TITLE: 'Changer le mot de passe',
+        NEW_PASSWORD: 'Nouveau mot de passe',
+        CONFIRM_PASSWORD: 'Confirmer le mot de passe',
+        PLACEHOLDERS: {
+          PASSWORD: 'Veuillez saisir'
+        },
+        PASSWORD_RULES:
+          'Le mot de passe doit comporter au moins 8 caractères et contenir une combinaison de lettres majuscules et minuscules, de chiffres et de caractères spéciaux.',
+        CANCEL: 'Annuler',
+        CONFIRM: 'OK',
+        SUCCESS: 'Mot de passe modifié avec succès',
+        ERROR: 'Échec de modification du mot de passe',
+        EMPTY_PASSWORD: 'Veuillez saisir un mot de passe',
+        PASSWORD_MISMATCH: 'Les mots de passe ne correspondent pas',
+        INVALID_PASSWORD: 'Le mot de passe ne répond pas aux exigences'
+      }
+    },
+    ACTIONS: {
+      CREDENTIALS: 'Voir les identifiants',
+      DETAIL: 'Voir le détail'
+    },
+    TABS: {
+      ALL: 'Tous',
+      STEP_1: 'Étape 1',
+      STEP_2: 'Étape 2',
+      FINAL: 'Final'
+    },
+    PROGRESS: {
+      STEP_1: 'Étape 1',
+      STEP_2: 'Étape 2',
+      FINAL: 'Final'
+    },
+    GOALS: {
+      PROFIT: 'Objectif de profit',
+      MAX_DAILY_LOSS: 'Perte quotidienne max',
+      MAX_LOSS: 'Perte totale max',
+      MIN_TRADING_DAYS: 'Jours de trading min'
+    },
+    APPEND_TEXT: {
+      CHALLENGE: 'Défi',
+      EVALUATION: 'Évaluation',
+      PROP_TRADER: 'Prop Trader'
+    }
+  },
+  ACCOUNT_INTRO: {
+    TITLE: 'Introduction au compte',
+    CHALLENGE: {
+      TITLE: 'Défi Prop Trader',
+      DESCRIPTION:
+        "Montrez-nous vos compétences de trading. Réussissez le cours d'évaluation et recevez le compte Prop Trader !",
+      AMOUNT: "Tradez jusqu'à 200 000 $ sur un compte Prop Trader",
+      FEATURES: {
+        FEATURE1: "Nous vous fournissons un compte Prop Trader jusqu'à 200 000 $",
+        FEATURE2: 'Prouvez vos compétences de trading',
+        FEATURE3: 'Analyse complète du compte',
+        FEATURE4: 'Applications premium'
+      },
+      BUTTON: 'COMMENCER LE DÉFI PROP TRADER'
+    },
+    FREE_TRIAL: {
+      TITLE: 'Essai gratuit',
+      DESCRIPTION: 'Maîtrisez vos compétences',
+      AMOUNT: 'Pratiquez votre trading sans risquer quoi que ce soit',
+      FEATURES: {
+        FEATURE1: "Pas d'éligibilité pour un compte Prop Trader",
+        FEATURE2: '14 jours',
+        FEATURE3: 'Analyse de compte basique',
+        FEATURE4: 'Applications limitées'
+      },
+      BUTTON: 'ESSAYER GRATUITEMENT',
+      TIPS: 'Profitez de cette opportunité pour vous familiariser avec nos objectifs de trading sans risquer quoi que ce soit. Soyez discipliné et gérez votre risque avec soin. Notre essai gratuit de 14 jours est une version raccourcie du défi Prop Trader pour vous permettre de vous entraîner au trading avec nous. Surveillez vos performances dans le compte.'
+    }
+  },
+  // 公共文本
+  COMMON: {
+    COPY_SUCCESS: 'Copié avec succès',
+    COPY_FAILED: 'Échec de la copie',
+    NO_CONTENT: 'Aucun contenu à copier',
+    NO_DATA: 'Aucune donnée',
+    VERIFY: 'Vérifier',
+    VERIFIED: 'Vérifié',
+    WALLET_BALANCE: 'Solde du portefeuille'
+  },
+  ERRORS: {
+    FETCH_PASSWORDS_ERROR: 'Échec de la récupération des mots de passe : {message}',
+    FETCH_DOWNLOAD_LINKS: 'Échec de la récupération des liens de téléchargement',
+    OPEN_DOWNLOAD_LINK: "Échec de l'ouverture du lien de téléchargement",
+    DOWNLOAD_LINK_NOT_AVAILABLE: 'Lien de téléchargement non disponible',
+    DOWNLOAD: {
+      FETCH_FAILED: "Échec de l'obtention du lien de téléchargement",
+      LINK_NOT_AVAILABLE: 'Lien de téléchargement non disponible',
+      HANDLE_FAILED: 'Échec du traitement du téléchargement'
+    },
+    // 认证相关错误
+    AUTH: {
+      FAILED: "Échec d'authentification, veuillez vous reconnecter",
+      EXPIRED: 'Authentification expirée, veuillez vous reconnecter',
+      UNAUTHORIZED: 'Accès non autorisé, veuillez vous connecter avec les identifiants appropriés'
+    },
+    // 登录相关错误
+    LOGIN: {
+      FAILED: 'Échec de connexion, veuillez réessayer',
+      INVALID_CREDENTIALS: 'WhatsApp/email/téléphone ou mot de passe invalide',
+      COMMON: "Une erreur s'est produite lors de la connexion"
+    },
+    // 注册相关错误
+    REGISTER: {
+      FAILED: "Échec de l'inscription",
+      COMMON: "Une erreur s'est produite lors de l'inscription"
+    },
+    // 验证码相关错误
+    VERIFICATION: {
+      SEND_FAILED: "Échec de l'envoi du code de vérification",
+      VERIFY_FAILED: 'Échec de la vérification du code'
+    },
+    // 密码相关错误
+    PASSWORD: {
+      RESET_FAILED: 'Échec de la réinitialisation du mot de passe',
+      CHANGE_FAILED: 'Échec de la modification du mot de passe'
+    },
+    // 账户相关错误
+    ACCOUNT: {
+      CREATE_FAILED: 'Échec de la création du compte',
+      FETCH_FAILED: 'Échec de la récupération des informations du compte'
+    },
+    // 支付相关错误
+    PAYMENT: {
+      FAILED: 'Échec du paiement',
+      PROCESS_FAILED: 'Échec du traitement du paiement'
+    },
+    // 国家/地区相关错误
+    COUNTRY: {
+      FETCH_FAILED: 'Échec de la récupération de la liste des pays'
+    },
+    // 复制相关错误
+    COPY: {
+      FAILED: 'Échec de la copie',
+      LINK_FAILED: 'Échec de la copie du lien'
+    },
+    // 通用错误
+    COMMON: {
+      NETWORK_ERROR: 'Erreur réseau survenue',
+      SERVER_ERROR: 'Erreur serveur survenue',
+      UNKNOWN_ERROR: 'Une erreur inconnue est survenue'
+    },
+    USER: {
+      GET_INFO_FAILED: "Échec de l'obtention des informations utilisateur",
+      UPDATE_INFO_FAILED: 'Échec de la mise à jour des informations utilisateur',
+      LOGOUT_FAILED: 'Échec de la déconnexion'
+    },
+    PERSONAL_INFO: {
+      GET_INFO_FAILED: "Échec de l'obtention des informations personnelles",
+      UPDATE_INFO_FAILED: 'Échec de la mise à jour des informations personnelles'
+    },
+    BALANCE: {
+      GET_BALANCE_FAILED: "Échec de l'obtention des informations de solde"
+    },
+    NEXT_LEVEL: {
+      FAILED: "Échec de l'accès au niveau suivant",
+      NO_LOGIN_ID: "Échec de l'obtention des informations de compte pour la phase suivante"
+    }
+  },
+  // 添加账户详情相关的文本
+  ACCOUNT_DETAIL: {
+    TITLE: 'Détail du compte',
+    TRADER_CHALLENGE: {
+      TITLE: 'Défi',
+      LABELS: {
+        CHALLENGE_TYPE: 'Type de défi',
+        STATUS: 'Statut',
+        START: 'Début',
+        ACCOUNT_SIZE: 'Taille du compte',
+        ACCOUNT_TYPE: 'Type de compte',
+        CURRENT_PHASE: 'Phase actuelle',
+        PLATFORM: 'Plateforme (MT5)',
+        LAST_UPDATED: 'Dernière mise à jour'
+      },
+      VALUES: {
+        CHALLENGE_TYPE: {
+          TWO_PHASE: 'Défi en 2 phases',
+          ONE_PHASE: 'Défi en 1 phase'
+        },
+        DOWNLOAD: 'Télécharger',
+        CANCELED: 'Annulé',
+        VBS_BASIC: 'VBS Basic',
+        CHALLENGE_PHASE: 'Phase de défi'
+      }
+    },
+    CURRENT_RESULTS: {
+      TITLE: 'Résultats actuels',
+      LABELS: {
+        TODAY_PERMITTED_LOSS: "Perte autorisée aujourd'hui",
+        MAX_PERMITTED_LOSS: 'Perte maximale autorisée',
+        TODAY_PROFIT: "Profit aujourd'hui"
+      },
+      INFO_MESSAGES: {
+        TODAY_PERMITTED_LOSS:
+          "Cette valeur indique le montant de la marge de perte autorisée dont vous disposez un jour donné, par rapport à l'équité actuelle de votre compte.",
+        MAX_PERMITTED_LOSS:
+          "Cette valeur indique le montant total de la marge de perte autorisée dont vous disposez, par rapport à l'équité actuelle de votre compte.",
+        TODAY_PROFIT:
+          'Cette valeur montre vos P/L fermés et flottants tels que mesurés depuis minuit CE(S)T.'
+      }
+    },
+    CURRENT_RESULTS_CHART: {
+      TITLE: 'Résultats actuels',
+      INFO_MESSAGE: 'Informations sur le graphique des résultats de trading',
+      NO_DATA_MESSAGE:
+        'Le graphique et les autres valeurs MetriX seront mis à jour avec la première transaction fermée'
+    },
+    CONSISTENCY_SCORE: {
+      TITLE: 'Score de constance',
+      INFO_MESSAGE: 'Informations sur le score de constance de trading',
+      SEGMENTS: {
+        LOW: '0-30%',
+        MEDIUM: '30%-80%',
+        HIGH: '80%-100%'
+      }
+    },
+    OBJECTIVES: {
+      TITLE: 'Objectifs',
+      INFO_MESSAGE: 'Informations sur les objectifs de trading',
+      TABLE_HEADERS: {
+        TRADING: 'Objectifs\nde trading',
+        RESULTS: 'Résultats',
+        SUMMARY: 'Résumé'
+      },
+      ITEMS: {
+        TRADING_DAYS: {
+          LABEL: 'Minimum {days}\njours de trading',
+          PASS: 'RÉUSSI',
+          NOT_PASS: 'NON RÉUSSI'
+        },
+        MAX_DAILY_LOSS: {
+          LABEL: 'Perte quotidienne\nmax ${amount}',
+          PASS: 'RÉUSSI',
+          NOT_PASS: 'NON RÉUSSI'
+        },
+        MAX_LOSS: {
+          LABEL: 'Perte max\n${amount}',
+          PASS: 'RÉUSSI',
+          NOT_PASS: 'NON RÉUSSI'
+        },
+        PROFIT_TARGET: {
+          LABEL: 'Objectif de profit\n${amount}',
+          PASS: 'RÉUSSI',
+          NOT_PASS: 'NON RÉUSSI'
+        }
+      },
+      BUTTONS: {
+        START_PHASE_EVALUATION: "Commencer la phase d'évaluation",
+        START_PROP_TRADER_ACCOUNT: 'Commencer votre compte Prop Trader'
+      }
+    },
+    STATISTICS: {
+      TITLE: 'Statistiques',
+      INFO_MESSAGE: 'Informations sur les statistiques de trading',
+      LABELS: {
+        EQUITY: 'Équité',
+        BALANCE: 'Solde',
+        TRADES: 'Nb. de trades',
+        LOTS: 'Lots',
+        WIN_RATE: 'Taux de réussite',
+        AVG_PROFIT: 'Profit moyen',
+        AVG_LOSS: 'Perte moyenne',
+        AVG_RRR: 'RRR moyen',
+        EXPECTANCY: 'Espérance',
+        PROFIT_FACTOR: 'Facteur de profit',
+        SHARPE_RATIO: 'Ratio de Sharpe'
+      },
+      INFO_MESSAGES: {
+        AVG_RRR:
+          "RRR (Ratio Risque-Rendement) est le rapport entre le profit moyen et la perte moyenne de vos positions de compte. Le RRR seul ne signifie pas nécessairement un système de trading rentable s'il n'est pas considéré conjointement avec le taux de réussite.",
+        EXPECTANCY:
+          "L'espérance projette la valeur hypothétique de tout futur trade unique, basée sur le rapport entre votre ratio de gain, ratio de perte et RRR du compte.",
+        PROFIT_FACTOR:
+          "Le facteur de profit est le rapport entre les profits bruts divisés par les pertes brutes. Si le facteur de profit est supérieur à 1, le système de trading indique une rentabilité. Plus le facteur de profit est élevé, mieux c'est.",
+        SHARPE_RATIO: 'Rendements ajustés au risque basés sur les résultats quotidiens.'
+      }
+    },
+    TRADING_JOURNAL: {
+      TITLE: 'Journal de trading',
+      INFO_MESSAGE:
+        'Les trades sont dans le fuseau horaire de la plateforme qui peut différer du CE(S)T',
+      SEARCH: {
+        PLACEHOLDER: 'Rechercher'
+      },
+      SORT: {
+        PLACEHOLDER: "Trier par heure d'ouverture",
+        TITLE: 'Trier',
+        OPTIONS: {
+          OPEN_TIME: "Trier par heure d'ouverture",
+          CLOSE_TIME: 'Trier par heure de fermeture',
+          PROFIT: 'Trier par profit'
+        }
+      },
+      LABELS: {
+        TICKET: 'Ticket',
+        OPEN: 'Ouvert',
+        CLOSE: 'Fermé'
+      },
+      TABLE_HEADERS: {
+        VOLUME: 'Volume',
+        SYMBOL: 'Symbole',
+        OPEN_PRICE: "Prix d'ouverture",
+        TP: 'TP',
+        SL: 'SL',
+        CLOSE_PRICE: 'Prix de fermeture',
+        PROFIT: 'Profit',
+        DURATION: 'Durée'
+      }
+    },
+    DAILY_SUMMARY: {
+      TITLE: 'Résumé quotidien',
+      INFO_MESSAGE: 'Le résumé des résultats quotidiens est calculé en heure CE(S)T',
+      TABLE_HEADERS: {
+        DATE: 'Date',
+        TRADES: 'Trades',
+        LOTS: 'Lots',
+        RESULTS: 'Résultats'
+      }
+    }
+  },
+  LOAD_MORE: {
+    LOADING: 'Chargement...',
+    NO_MORE: 'Plus de données',
+    SWIPE_MORE: 'Balayez vers le bas pour voir plus'
+  },
+  FREE_TRIAL: {
+    TITLE: 'Essai gratuit',
+    TRADING_ACCOUNT_CURRENCY: 'Devise du compte de trading',
+    TIPS: 'Profitez de cette opportunité pour vous familiariser avec nos objectifs de trading sans risquer quoi que ce soit. Soyez discipliné et gérez votre risque avec soin. Notre essai gratuit de 14 jours est une version raccourcie du Défi Prop Trader pour vous permettre de vous entraîner au trading avec nous. Surveillez vos performances dans le compte.',
+    TRADING_ACCOUNT_CURRENCY_INFO: {
+      title: 'Devise du compte de trading',
+      message:
+        "La devise du compte ne peut pas être modifiée ultérieurement. Les retraits peuvent ensuite être convertis dans n'importe quelle devise dans laquelle les comptes d'essai gratuit sont disponibles."
+    },
+    ACCOUNT_BALANCE: 'Solde du compte',
+    ACCOUNT_BALANCE_INFO: {
+      title: 'Solde du compte',
+      message: "Sélectionnez votre solde de compte préféré pour votre compte d'essai gratuit."
+    },
+    ACCOUNT_TYPE: 'Type de compte',
+    ACCOUNT_TYPE_INFO: {
+      title: 'Type de compte',
+      message:
+        'Choisissez entre VBS Basic (effet de levier 1:100) et VBS Pro (effet de levier 1:30). Les comptes Pro permettent le trading de nuit et le trading pendant les annonces économiques avec un effet de levier plus conservateur.'
+    },
+    CURRENCY: {
+      USD: 'USD',
+      KR: 'KR',
+      GBP: 'GBP'
+    },
+    ACCOUNT_TYPES: {
+      BASIC: {
+        NAME: 'VBS Basic',
+        DETAIL: 'Effet de levier 1:100'
+      },
+      PRO: {
+        NAME: 'VBS Pro',
+        DETAIL: 'Effet de levier 1:30'
+      }
+    },
+    PRO_INFO:
+      "Avec un type de compte VBS Pro, vous pouvez maintenir des positions overnight et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le compte Pro est de 1:30.",
+    BUTTON: {
+      CONFIRM: "Commencer l'essai gratuit"
+    },
+    ESTIMATED_PRICE: {
+      LABEL: 'Prix estimé'
+    },
+    BUY_ONE_GET_ONE_FREE: 'Essai gratuit',
+    PROMOTION_INFO: `L'essai gratuit VBS {balance} USD est disponible pour \${price}. Cette promotion est disponible uniquement pour les clients qui n'ont pas déjà un essai gratuit VBS {balance2} USD actif`
+  },
+  ME: {
+    WALLET_CARD: {
+      TITLE: 'Solde du portefeuille',
+      BUTTONS: {
+        WITHDRAW: 'Retirer des fonds',
+        DEPOSIT: 'Déposer des fonds'
+      }
+    },
+    QUICK_ACTIONS: {
+      COUPONS: {
+        TITLE: 'Mes coupons'
+      },
+      BILLING: {
+        TITLE: 'Ma facturation'
+      }
+    },
+    PAYOUT_SECTION: {
+      TITLE: 'Paiement',
+      SUBTITLE: 'Prêt à demander votre paiement ?',
+      DESCRIPTION:
+        'Veuillez cliquer sur le bouton de demande de paiement puis procéder au remplissage des informations requises, notre équipe vous contactera pour les démarches suivantes.',
+      BUTTON: 'Demander un paiement'
+    },
+    TRANSACTION_LIST: {
+      LABELS: {
+        LOGIN: 'Identifiant :',
+        TYPE: 'Type',
+        AMOUNT: 'Montant',
+        STATE: 'État',
+        CREATE_TIME: 'Date de création :'
+      },
+      NO_DATA: 'Aucune donnée'
+    },
+    BUTTONS: {
+      CHECK: 'Vérifier',
+      EDIT: 'Modifier',
+      LOGOUT: 'Déconnexion',
+      DETAILS: 'Détails'
+    },
+    LOGOUT_DIALOG: {
+      TITLE: 'Déconnexion',
+      MESSAGE: 'Êtes-vous sûr de vouloir vous déconnecter ?',
+      CANCEL: 'Annuler',
+      CONFIRM: 'Confirmer'
+    },
+    PERSONAL_CENTER: {
+      TITLE: 'Centre personnel',
+      INFORMATION: 'Informations',
+      SECURITY: 'Gestion de la sécurité',
+      BANK: 'Banque',
+      CONTACT: 'Contactez-nous',
+      CONTACT_DESCRIPTION:
+        "L'équipe mondiale multilingue de Vebson est à votre disposition pour vous aider et vous servir pour une expérience de trading inégalée",
+      IB_PROGRAM: 'Programme IB',
+      SUPPORT_EMAIL: 'support@vebson.com',
+      IB_PROGRAME: {
+        TITLE: 'Programme IB',
+        COMMISSION_TITLE: 'Partenaire Prop Trader',
+        COMMISSION_SUBTITLE: 'Structure de commission',
+        COMMISSION_CONTENT:
+          "Gagnez jusqu'à 20% de commission pour chacun de vos efforts de parrainage !",
+        JOIN_TITLE: "Rejoignez notre Programme d'Affiliation",
+        JOIN_SUBTITLE: 'Réalisez votre potentiel au maximum !',
+        JOIN_DESCRIPTION: `Aidez les traders manquant de capital ou confrontés à des barrières psychologiques à libérer leur potentiel de trading grâce à notre Programme d'Affiliation ! Faites connaître notre projet pour les aider à se développer, et soyez justement récompensé pour cela. Notre programme d'Affiliation contient différents niveaux et avantages que vous pouvez atteindre progressivement. Remplissez simplement le formulaire d'inscription pour commencer, et nous vous contacterons pour discuter des prochaines étapes.`,
+        NOVEMBER_TITLE: `Affiliation VEBSON Novembre 2024 – nous augmentons les enjeux !`,
+        NOVEMBER_DESCRIPTION: `Pour commencer, nous augmentons vos commissions de 25% sur tous les niveaux pour novembre uniquement.\nNe manquez pas cette opportunité limitée dans le temps pour maximiser vos gains !`,
+        COMMISSION_LEVELS: {
+          BRONZE: 'Bronze : 8% → Bronze + : 10%',
+          SILVER: 'Argent : 10% → Argent + : 12,5%',
+          GOLD: 'Or : 15% → Or + : 18,75%',
+          PLATINUM: 'Platine : 20% → Platine + : 25%'
+        },
+        COMPETITION_TITLE: 'Compétition de performance',
+        COMPETITION_SUBTITLE: 'Récompenses pour les 3 meilleurs affiliés de chaque niveau :',
+        COMPETITION_REWARDS: {
+          FIRST: '1ère place : 1 080 points FTMO',
+          SECOND: '2ème place : 540 points FTMO',
+          THIRD: '3ème place : 345 points FTMO'
+        },
+        COMMISSION_CARDS: {
+          BRONZE: {
+            TITLE: 'BRONZE+',
+            COMMISSION: '8%',
+            MONTHLY: 'Commission mensuelle requise',
+            AMOUNT: '€0',
+            CHALLENGE: 'Défi FTMO gratuit',
+            CHALLENGE_VALUE: '—'
+          },
+          SILVER: {
+            TITLE: 'ARGENT+',
+            COMMISSION: '10%',
+            MONTHLY: 'Commission mensuelle requise',
+            AMOUNT: '€1 000',
+            CHALLENGE: 'Défi FTMO gratuit',
+            CHALLENGE_VALUE: '—'
+          },
+          GOLD: {
+            TITLE: 'OR+',
+            COMMISSION: '15%',
+            MONTHLY: 'Commission mensuelle requise',
+            AMOUNT: '€2 000',
+            CHALLENGE: 'Défi FTMO gratuit',
+            CHALLENGE_VALUE: '$50 000'
+          },
+          PLATINUM: {
+            TITLE: 'PLATINE+',
+            COMMISSION: '20%',
+            MONTHLY: 'Commission mensuelle requise',
+            AMOUNT: '€5 000',
+            CHALLENGE: 'Défi FTMO gratuit',
+            CHALLENGE_VALUE: '$100 000'
+          }
+        },
+        COMMISSIONS_LABEL: 'Commissions',
+        REWARD_TITLE: 'Récompense pour chaque nouveau trader que vous recommandez',
+        REWARD_DESCRIPTION:
+          "Nous vous récompenserons pour chaque nouveau trader organique qui nous rejoint via votre lien unique.\n\nChaque nouveau client organique qui nous rejoint grâce à vos liens de parrainage vous rapportera une commission très généreuse allant de 8% jusqu'à 20% du prix de son premier Défi VEBSON payé.",
+        LEVELS_TITLE: 'Différents niveaux de partenariat',
+        LEVELS_DESCRIPTION:
+          "Notre programme d'Affiliation comprend désormais 4 niveaux qui peuvent être atteints mensuellement en parrainant de nouveaux traders. Chaque niveau de récompense a ses conditions spécifiques. Plus vous parrainez de clients sur une base mensuelle, plus le niveau que vous pouvez atteindre est élevé. Chaque niveau apporte ensuite un pourcentage de commission différent allant de 8% jusqu'à 20%.",
+        GET_STARTED_TITLE: 'Prêt à commencer ?',
+        GET_STARTED_DESCRIPTION:
+          "Une fois que vous êtes prêt, remplissez le formulaire d'inscription pour notre Programme d'Affiliation. Remplissez le formulaire et envoyez-le nous. Nous vous contacterons rapidement pour discuter des étapes spécifiques et des opportunités qui vous attendent en tant que partenaire précieux.",
+        REGISTER_BUTTON: "S'INSCRIRE",
+        REGISTER_DIALOG: {
+          TITLE: 'Inscription',
+          FIRST_NAME: {
+            LABEL: 'Prénom',
+            PLACEHOLDER: 'Prénom'
+          },
+          LAST_NAME: {
+            LABEL: 'Nom',
+            PLACEHOLDER: 'Nom'
+          },
+          BUTTONS: {
+            CONFIRM: 'OK',
+            CANCEL: 'Annuler'
+          },
+          MESSAGES: {
+            REQUIRED_FIELDS: 'Veuillez remplir tous les champs obligatoires',
+            SUBMIT_SUCCESS: 'Inscription soumise avec succès',
+            SUBMIT_FAILED: "Échec de l'inscription"
+          }
+        }
+      },
+      MY_TICKETS: {
+        TITLE: 'Mes tickets',
+        REQUEST_NUMBER: 'Numéro de demande',
+        DESCRIPTION: 'Description',
+        REPLY_CONTENT: 'Contenu de la réponse',
+        CREATE_TIME: 'Date de création',
+        ADD: 'Ajouter',
+        ADD_TICKET: 'Ajouter un ticket',
+        ADD_TICKET_DESCRIPTION: 'Veuillez saisir votre description',
+        ADD_TICKET_CONFIRM: 'OK',
+        MESSAGES: {
+          REQUIRED: {
+            DESCRIPTION: 'Veuillez saisir une description'
+          },
+          SUCCESS: {
+            CREATED: 'Ticket créé avec succès'
+          }
+        }
+      }
+    },
+    SECURITY_MANAGEMENT: {
+      TITLE: 'Gestion de la sécurité',
+      OLD_PASSWORD: 'Ancien mot de passe',
+      NEW_PASSWORD: 'Nouveau mot de passe',
+      CONFIRM_PASSWORD: 'Confirmer le mot de passe',
+      SAVE: 'Enregistrer',
+      MESSAGES: {
+        SUCCESS: {
+          PASSWORD_CHANGED: 'Mot de passe modifié avec succès'
+        },
+        ERROR: {
+          REQUIRED: {
+            PASSWORD: 'Veuillez saisir un mot de passe'
+          },
+          INVALID: {
+            PASSWORD: 'Le mot de passe doit comporter au moins 8 caractères'
+          },
+          PASSWORD_MISMATCH: 'Les mots de passe ne correspondent pas',
+          CHANGE_FAILED: 'Échec de la modification du mot de passe'
+        }
+      }
+    },
+    INFORMATION: {
+      TITLE: 'Informations',
+      BASIC_INFORMATION: 'Informations de base',
+      ID_INFORMATION: "Informations d'identité",
+      FIRST_NAME: 'Prénom',
+      LAST_NAME: 'Nom',
+      GENDER: 'Genre',
+      BIRTH_DAY: 'Date de naissance',
+      NATIONALITY: 'Nationalité',
+      AREA_CODE: 'Indicatif régional',
+      PHONE_NUMBER: 'Numéro de téléphone',
+      CARD_TYPE: 'Type de carte',
+      ID_NUMBER: "Numéro d'identité",
+      FRONT_IMAGE: 'Image recto',
+      REVERSE_IMAGE: 'Image verso',
+      SAVE: 'Enregistrer',
+      MESSAGES: {
+        SUCCESS: {
+          INFO_SAVED: 'Informations enregistrées avec succès'
+        },
+        ERROR: {
+          REQUIRED: {
+            FIRST_NAME: 'Veuillez saisir votre prénom',
+            LAST_NAME: 'Veuillez saisir votre nom',
+            GENDER: 'Veuillez sélectionner votre genre',
+            BIRTH_DAY: 'Veuillez sélectionner votre date de naissance',
+            NATIONALITY: 'Veuillez sélectionner votre nationalité',
+            AREA_CODE: "Veuillez sélectionner l'indicatif régional",
+            PHONE_NUMBER: 'Veuillez saisir votre numéro de téléphone',
+            CARD_TYPE: 'Veuillez sélectionner le type de carte',
+            ID_NUMBER: "Veuillez saisir votre numéro d'identité",
+            FRONT_IMAGE: "Veuillez télécharger l'image recto",
+            REVERSE_IMAGE: "Veuillez télécharger l'image verso"
+          },
+          SAVE_FAILED: "Échec de l'enregistrement des informations"
+        },
+        NATIONALITY_RESTRICTION:
+          "Nous ne proposons pas nos services aux résidents de certaines juridictions telles que le Canada, la Malaisie, la Roumanie, Singapour, les États-Unis et aux juridictions figurant sur les listes de sanctions du GAFI et de l'UE/ONU."
+      }
+    },
+    BANK: {
+      TITLE: 'Banque',
+      ACCOUNT_TYPE: 'Type de compte',
+      BANK_NAME: 'Nom de la banque',
+      ACCOUNT_NUMBER: 'Numéro de compte',
+      ACCOUNT_NAME: 'Nom du compte',
+      DIGITAL_CURRENCY_ADDRESS: 'Adresse de monnaie numérique',
+      STATUS: 'Statut',
+      ADD_BANK_BTN: 'Ajouter une banque',
+      MESSAGES: {
+        SUCCESS: {
+          BANK_ADDED: 'Banque ajoutée avec succès',
+          BANK_UPDATED: 'Banque mise à jour avec succès'
+        },
+        ERROR: {
+          ADD_FAILED: "Échec de l'ajout de la banque",
+          UPDATE_FAILED: 'Échec de la mise à jour de la banque',
+          UPDATE_STATE_FAILED: 'Échec de la mise à jour du statut de la banque',
+          REQUIRED_FIELD: 'Veuillez saisir {field}'
+        }
+      },
+      STATUS_TEXT: {
+        ENABLED: 'Activer',
+        DISABLE: 'Désactiver'
+      },
+      DISABLE_CONFIRM: 'Êtes-vous sûr de vouloir désactiver ce compte bancaire ?',
+      DIALOG: {
+        TITLE: 'Explication',
+        CONFIRM: 'Confirmer',
+        CANCEL: 'Annuler'
+      },
+      ADD_BANK: {
+        TITLE: 'Ajouter une banque',
+        ACCOUNT_TYPE: {
+          LABEL: 'Type de compte',
+          PLACEHOLDER: 'Veuillez sélectionner'
+        },
+        CURRENCY: {
+          LABEL: 'Devise',
+          PLACEHOLDER: 'Veuillez sélectionner'
+        },
+        BANK_NAME: {
+          LABEL: 'Nom de la banque',
+          PLACEHOLDER: 'Veuillez saisir le nom de la banque'
+        },
+        BANK_CODE: {
+          LABEL: 'Code bancaire',
+          PLACEHOLDER: 'Veuillez saisir'
+        },
+        ACCOUNT_NUMBER: {
+          LABEL: 'Numéro de compte',
+          PLACEHOLDER: 'Veuillez saisir'
+        },
+        ACCOUNT_NAME: {
+          LABEL: 'Nom du compte',
+          PLACEHOLDER: 'Veuillez saisir'
+        },
+        DIGITAL_CURRENCY_ADDRESS: {
+          LABEL: 'Adresse de monnaie numérique',
+          PLACEHOLDER: "Veuillez saisir l'adresse de monnaie numérique"
+        },
+        IFSC: {
+          LABEL: 'IFSC',
+          PLACEHOLDER: 'Veuillez saisir le code IFSC'
+        },
+        CITY: {
+          LABEL: 'Ville',
+          PLACEHOLDER: 'Veuillez saisir la ville'
+        },
+        SAVE: 'Enregistrer',
+        ACCOUNT_TYPES: {
+          DIGITAL_CURRENCY: 'Monnaie numérique',
+          BANK_CARD: 'Carte bancaire',
+          PERFECT_MONEY: 'PerfectMoney'
+        }
+      }
+    },
+    PAY_OUT: {
+      TITLE: 'Paiement',
+      DESCRIPTION:
+        'Utilisez ce formulaire pour demander un nouveau paiement, nous vérifierons et vous contacterons pour les étapes suivantes',
+      NOTE_TITLE: 'Compte de Trading',
+      NOTE: 'Note',
+      NOTE_1: 'TOUTES LES TRANSACTIONS DOIVENT ÊTRE FERMÉES, Y COMPRIS LES ORDRES EN ATTENTE.',
+      NOTE_2:
+        'Veuillez attendre au moins 15 minutes après avoir fermé votre dernière transaction pour demander un paiement.',
+      NOTE_3: 'Le montant minimum pour un paiement éligible est de 50.',
+      NOTE_4:
+        'Impossible de trader pendant le processus de retrait. Vous pouvez continuer à trader une fois le retrait terminé.',
+      TRADING_ACCOUNT: 'Compte de Trading',
+      PROP_TRADER_ACCOUNT: 'Compte Prop Trader',
+      SELECT_ACCOUNT: 'Compte Prop Trader',
+      AVAILABLE_CASH: 'Montant de liquidités disponible :',
+      SUBMIT: 'Soumettre',
+      MESSAGES: {
+        SELECT_ACCOUNT: 'Veuillez sélectionner un compte',
+        SUCCESS: 'Demande soumise avec succès',
+        ERROR: 'Échec de la soumission de la demande'
+      }
+    }
+  },
+  PROMOTIONS: {
+    TITLE: 'Promotions',
+    PROMOTION: {
+      TIME_LABEL: "Période d'activité :",
+      DETAIL_TITLE: 'Détail',
+      MONDAY: 'Lundi',
+      TUESDAY: 'Mardi',
+      WEDNESDAY: 'Mercredi',
+      THURSDAY: 'Jeudi',
+      FRIDAY: 'Vendredi',
+      SATURDAY: 'Samedi',
+      SUNDAY: 'Dimanche'
+    },
+    DETAIL: {
+      PARTICIPATE_BTN: 'Participer maintenant',
+      RECEIVE_BTN: 'Recevoir',
+      RECEIVE_SUCCESS: 'Reçu avec succès',
+      RECEIVE_SUCCESS_WITH_COUNTDOWN:
+        'Reçu avec succès, redirection vers la page de défi dans {seconds}s',
+      RECEIVE_FAILED:
+        'Échec de réception, tous les coupons ont été collectés ou la période de collecte est passée'
+    }
+  },
+  MY_BILLING: {
+    TITLE: 'Ma Facturation',
+    TABS: {
+      ALL: 'TOUS',
+      WAITING: 'EN ATTENTE',
+      SUCCESS: 'RÉUSSI',
+      FAIL: 'ÉCHEC'
+    },
+    LABELS: {
+      PAY: 'Payer',
+      PROP_TRADER_CHALLENGE: 'Défi Prop Trader',
+      ACCOUNT_SIZE: 'Taille du compte',
+      PROFORMA_NO: 'N° de proforma :',
+      DATES: 'Dates :',
+      AMOUNT_TO_PAY: 'Montant à payer',
+      ORDER: 'Commande',
+      ACCOUNT: 'Compte'
+    },
+    BUTTONS: {
+      PAY: '$',
+      ADD_CHALLENGE: 'Ajouter un défi'
+    }
+  },
+  MY_COUPONS: {
+    TITLE: 'Mes Coupons',
+    TABS: {
+      REFERRAL: 'Coupon de parrainage',
+      LOYALTY: 'Coupon de fidélité',
+      VIP: 'Coupon VIP'
+    },
+    STATUS: {
+      VALID: 'Valide',
+      USED: 'Utilisé',
+      EXPIRED: 'Expiré'
+    },
+    LABELS: {
+      INVITE_LINK: "Lien d'invitation :",
+      ACCOUNT_SIZE: 'Taille du compte :',
+      EXPIRE_TIME: "Date d'expiration :",
+      COUPON: 'Coupon',
+      NO_DATA: 'Aucune donnée'
+    },
+    DESCRIPTION: {
+      REFERRAL:
+        "Coupon d'ami, vous pouvez inviter des amis, et lorsque votre ami effectue un achat avec succès, vous et votre ami recevrez des coupons d'ami.",
+      LOYALTY:
+        "Coupon de récompense de fidélité. VEBSON évalue la fidélité des utilisateurs et offre des coupons aux utilisateurs fidèles de la plateforme. Vous pourriez recevoir des coupons dans les cas suivants : échec d'un défi, avis excellent sur VEBSON sur les réseaux sociaux ou autres promotions de la plateforme.",
+      VIP: 'Coupon exclusif VIP. VEBSON établit des coopérations stratégiques avec de nombreuses communautés. Les clients recommandés par les partenaires stratégiques de VEBSON recevront des coupons exclusifs VIP.'
+    },
+    INVITE_QR_CODE: {
+      INVITE_TEXT:
+        "Rejoins [[highlight]]Vebson[[/highlight]] et obtiens 2 comptes gratuits à l'achat d'un",
+      SCAN_QR_CODE: '1. Scannez le QR code',
+      REGISTER_AND_GET: '2. Inscrivez-vous et commencez votre défi',
+      SAVE_THIS_PICTURE: 'Enregistrer cette image'
+    }
+  },
+  NOTICE_BAR: {
+    NO_MESSAGES: 'Pas encore de messages push'
+  },
+  // 入金记录相关文本
+  DEPOSIT_RECORD: {
+    TITLE: 'Historique des dépôts',
+    DATE_RANGE: {
+      START_TIME: 'Date de début',
+      DEADLINE: 'Date de fin'
+    },
+    TABLE: {
+      DATE: 'Date',
+      CURRENCY: 'Devise',
+      AMOUNT: 'Montant',
+      STATUS: 'Statut'
+    },
+    BUTTONS: {
+      ADD: 'Ajouter'
+    }
+  },
+  ADD_DEPOSIT_FUNDS: {
+    TITLE: 'Ajouter des fonds',
+    OPTIONS: {
+      USDT: 'USDT-TRC20',
+      LOCAL_TRANSFER: 'Transfert local'
+    },
+    BUTTONS: {
+      SHOW_ALL: 'Afficher tout'
+    },
+    LOCAL_TRANSFER: {
+      TITLE: 'Transfert local',
+      NOTICE:
+        "Une fois que vous avez effectué le transfert, veuillez compléter le formulaire ci-dessous et joindre une capture d'écran ou une photo de votre reçu de transfert. Veuillez vous assurer que votre nom complet, votre numéro de compte et le montant du transfert sont clairement visibles sur le reçu de transfert afin que nous puissions traiter votre transfert.",
+      BANK_NAME: 'Nom de la banque',
+      ACCOUNT_TITLE: 'Titre du compte',
+      ACCOUNT_NUMBER: 'Numéro de compte',
+      TRANSFER_SCREENSHOT: "Capture d'écran du transfert",
+      UPLOAD_MORE: 'Ajouter une autre',
+      AMOUNT: 'Veuillez saisir le montant',
+      AMOUNT_PLACEHOLDER: 'Veuillez saisir',
+      EXCHANGE_RATE: 'Le taux de change actuel est',
+      ACTUAL_AMOUNT: 'Après la réussite du transfert, vous recevrez',
+      MINIMUM_AMOUNT: 'Le montant minimum de transfert est',
+      SUBMIT: 'Soumettre',
+      SUCCESS: 'Soumis avec succès',
+      CONFIRM:
+        'Une fois que vous aurez réussi le défi et gagné des profits, vous pourrez recevoir 80% de vos profits de trading plus un remboursement complet des frais de défi.\nÊtes-vous sûr de vouloir renoncer à cette opportunité ?',
+      ERRORS: {
+        SCREENSHOT_REQUIRED: "Veuillez télécharger une capture d'écran du transfert",
+        AMOUNT_REQUIRED: 'Veuillez saisir un montant',
+        MINIMUM_AMOUNT: '{minAmount} est le montant minimum de transfert',
+        MAX_SCREENSHOTS: "Vous pouvez télécharger un maximum de 3 captures d'écran",
+        SUBMIT_FAILED: 'Échec de la soumission'
+      }
+    },
+    VARIOUS_TRANSFER: {
+      TITLE: 'Transfert divers',
+      HOW_TO_DEPOSIT: 'Comment déposer',
+      NOTICE_ITEMS: {
+        STEP_1: '1. Complétez le formulaire ci-dessous et cliquez sur "soumettre"',
+        STEP_2: '2. Vous serez redirigé vers une nouvelle fenêtre',
+        STEP_3: '3. Suivez les instructions dans la nouvelle fenêtre pour compléter le paiement'
+      },
+      AMOUNT: {
+        LABEL: 'Veuillez saisir le montant',
+        PLACEHOLDER: 'Le montant minimum de dépôt est de {minAmount} USD'
+      },
+      EXCHANGE_RATE: 'Taux de change',
+      REAL_AMOUNT: 'Montant réel',
+      REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+      SUBMIT: 'Soumettre',
+      ERRORS: {
+        AMOUNT_REQUIRED: 'Veuillez saisir un montant',
+        MINIMUM_AMOUNT: 'Le montant minimum de dépôt est de {minAmount} USD'
+      },
+      SUCCESS: 'Soumis avec succès',
+      FAILED: 'Échec de la soumission'
+    }
+  },
+  // 出金记录相关文本
+  WITHDRAW_RECORD: {
+    TITLE: 'Historique des retraits',
+    DATE_RANGE: {
+      START_TIME: 'Date de début',
+      DEADLINE: 'Date de fin'
+    },
+    TABLE: {
+      DATE: 'Date',
+      ACCOUNT_NO: 'N° de compte',
+      AMOUNT: 'Montant',
+      STATUS: 'Statut',
+      USDT_ADDRESS: 'Adresse USDT'
+    },
+    BUTTONS: {
+      ADD: 'Ajouter'
+    }
+  },
+  ADD_WITHDRAW_FUNDS: {
+    TITLE: 'Ajouter un retrait de fonds',
+    ACCOUNT: {
+      LABEL: 'Compte',
+      PLACEHOLDER: 'Veuillez sélectionner un compte'
+    },
+    AMOUNT: {
+      LABEL: 'Veuillez saisir le montant',
+      PLACEHOLDER: 'Veuillez saisir le montant du retrait'
+    },
+    EXCHANGE_RATE: 'Taux de change',
+    REAL_AMOUNT: 'Montant réel',
+    REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    SUBMIT: 'Soumettre',
+    SUCCESS: 'Demande de retrait soumise avec succès',
+    FAILED: 'Échec de la demande de retrait',
+    ERRORS: {
+      AMOUNT_REQUIRED: 'Veuillez saisir un montant',
+      MINIMUM_AMOUNT: 'Le montant minimum de retrait est de {minAmount} USD',
+      PLEASE_SELECT_CURRENCY: 'Veuillez sélectionner une devise'
+    }
+  },
+  FAQ: {
+    TITLE: 'Foire aux questions',
+    SEARCH_PLACEHOLDER: 'Veuillez saisir votre question'
+  },
+  // 网络状态相关文本
+  NETWORK: {
+    MESSAGE: {
+      ONLINE: 'Connexion réseau rétablie',
+      OFFLINE: 'Connexion réseau perdue, certaines fonctionnalités peuvent être indisponibles',
+      OFFLINE_LIMITED: 'Vous êtes actuellement hors ligne, certaines fonctionnalités sont limitées',
+      REDIRECT_HOME: "Connexion réseau perdue, redirection vers la page d'accueil",
+      OPERATION_FAILED: "Connexion réseau perdue, l'opération ne peut pas être effectuée",
+      CHECK_SETTINGS: 'Erreur de connexion réseau, veuillez vérifier vos paramètres réseau',
+      REQUEST_FAILED: 'Erreur de connexion réseau, échec de la requête',
+      SLOW: 'Le réseau est lent, veuillez patienter...',
+      TIMEOUT: "Délai d'attente réseau dépassé, veuillez réessayer",
+      CHUNK_LOAD_FAILED: 'Échec du chargement des ressources, veuillez vérifier votre réseau',
+      RETRY: 'Réessayer'
+    }
+  },
+  AD: {
+    DOWNLOAD_APP_CONTENT:
+      'Obtenez la meilleure expérience de trading avec notre application mobile. Téléchargez-la maintenant pour des fonctionnalités améliorées et un trading fluide en déplacement.',
+    ERRORS: {
+      FETCH_FAILED: "Échec de l'obtention du lien de téléchargement",
+      LINK_NOT_AVAILABLE: 'Lien de téléchargement non disponible',
+      HANDLE_FAILED: 'Échec du traitement du téléchargement'
+    }
+  },
+  PRIVACY_POLICY: {
+    TITLE: 'Politique de confidentialité',
+    CONTENT: {
+      LOADING_ERROR: 'Échec du chargement du contenu de la politique de confidentialité'
+    }
+  },
+  GUIDE: {
+    STEP01: {
+      TITLE: 'Prop Trader',
+      DESC: "Prop Trader est une plateforme d'évaluation de trading forex avec [[highlight]]les frais de participation les plus bas au monde[[/highlight]], aidant les traders à obtenir des comptes financés grâce à des défis d'évaluation.",
+      NEXT_BTN: 'Suivant',
+      LI01: "Récompense jusqu'à 80% des profits simulés",
+      LI02: 'Frais remboursables',
+      LI03: 'Sessions de coaching de performance',
+      LI04: 'Tous les outils et services de trading'
+    },
+    STEP02: {
+      TITLE: 'Participation facile',
+      DESC: "Les utilisateurs n'ont besoin de payer que des frais de défi minimaux de [[highlight]]$19.8, ce qui représente un seuil plus bas que les autres plateformes de trading et ne nécessite aucune perte de capital[[/highlight]]",
+      NEXT_BTN: 'Suivant',
+      DESC1:
+        'Ceux-ci incluent – Objectif de profit, Perte quotidienne maximale, Perte maximale, Jours de trading minimum',
+      CARD_STEP_01: 'ÉTAPE 01',
+      CARD_STEP_01_TITLE: 'Phase de défi',
+      CARD_STEP_LI_01: 'Objectif de profit 10%',
+      CARD_STEP_LI_02: 'Perte maximale 10%',
+      CARD_STEP_LI_03: 'Perte quotidienne maximale 5%',
+      CARD_STEP_LI_04: 'Jours de trading minimum 4',
+      CARD_STEP_02: 'ÉTAPE 02',
+      CARD_STEP_02_TITLE: "Phase d'évaluation",
+      CARD_STEP_02_LI_01: 'Objectif de profit 5%'
+    },
+    STEP03: {
+      TITLE: 'Taux de réussite élevé',
+      DESC: "[[highlight]]80%[[/highlight]] des traders passent le défi de la deuxième étape pour obtenir [[highlight]]jusqu'à 200 000 $[[/highlight]] de financement.",
+      NEXT_BTN: 'Suivant',
+      BTN: 'Commencer',
+      CARD_STEP_03: 'ÉTAPE 03',
+      CARD_TITLE: 'Devenir un Prop Trader',
+      CARD_LI_01: "Pas d'objectif de profit",
+      CARD_LI_02: 'Perte maximale 10%',
+      CARD_LI_03: 'Perte quotidienne maximale 5%',
+      CARD_LI_04: 'Obtenir un remboursement'
+    },
+    STEP04: {
+      TITLE: 'Options de paiement pratiques',
+      DESC: "Tous les paiements peuvent être demandés via Rise, prenant en charge jusqu'à 4 méthodes de paiement, [[highlight]]Easypaisa, JazzCash, USDT, transfert bancaire local[[/highlight]]",
+      NEXT_BTN: 'Suivant'
+    },
+    STEP05: {
+      TITLE: 'Hautement reconnu par les utilisateurs',
+      DESC: 'Rejoignez le choix de plus de [[highlight]]100 000 traders[[/highlight]] dans le monde entier.',
+      APPLY_BTN: 'Postuler maintenant'
+    }
+  },
+  MENU: {
+    HOME: 'Accueil',
+    LANGUAGE: 'Langue',
+    BILLING: 'Facturation',
+    ACCOUNT: 'Compte',
+    PERSONAL: 'Personnel',
+    ACADEMY: 'Académie',
+    LEADERBOARD: 'Classement',
+    FAQ: 'FAQ',
+    CHAT: 'Chat',
+    PROMOTIONS: 'Promotions',
+    LOGOUT: 'Déconnexion',
+    FREE_TRIAL: 'Essai gratuit',
+    AFFILIATE: 'Affiliation'
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Vos compétences. Grand profit',
+      DESC: "Maîtrisez vos compétences de trading pour obtenir un compte jusqu'à 200 000 $ et jusqu'à 80% de vos profits simulés. Pas besoin de capital. Tradez avec nos fonds.",
+      TRADERS: 'Traders',
+      REVIEWS: 'Avis',
+      ACHIEVABLE: 'Réalisable',
+      PROFIT_TARGET: 'Objectifs de profit',
+      HIGH_SUCCESS: 'Taux de réussite élevé',
+      UP_TO: "Jusqu'à",
+      SIMULATED_FUNDS: 'Fonds simulés',
+      START_FROM: 'À partir de seulement',
+      START_FROM_ONLY: 'À partir de seulement 19,8 $',
+      VEBSON_LTD: 'Vebson Ltd',
+      REVIEWS70_GREAT: 'Avis70 Excellent',
+      JOIN_TRADERS_COUNT: 'Rejoignez plus de 100 000 traders',
+      NORMAL_TEXT: 'Votre compétence',
+      BOLD_TEXT: ', Grand profit',
+      SUBTITLE:
+        'Nous finançons des traders comme vous pour tirer parti de vos compétences et réaliser de grands profits'
+    },
+    ACCOUNTSIZE: {
+      TITLE: 'Choisissez votre taille de compte',
+      CHALLENGE2: 'Défi en 2 phases',
+      CHALLENGE2_TITLE: "Processus d'évaluation en 2 étapes",
+      CHALLENGE1: 'Défi en 1 phase',
+      CHALLENGE1_TITLE: "Processus d'évaluation en 1 étape",
+      FREE: 'Essai gratuit',
+      FREE_TITLE: "Une version abrégée d'un défi",
+      DESC2:
+        "Nous avons conçu un processus d'évaluation en 2 étapes basé sur certains objectifs de trading. Ceux-ci incluent - Objectif de profit, Perte quotidienne maximale, Perte maximale, Jours de trading minimum",
+      DESC1:
+        "Le défi en 1 phase est un modèle simple conçu pour aider les traders à atteindre le statut de compte financé avec des règles claires et des obstacles minimaux. Ce programme met l'accent sur la discipline et la cohérence, fournissant aux traders les outils pour réussir.",
+      DESC_FREE:
+        "Nous proposons un compte d'essai gratuit, qui est une version abrégée d'un défi. L'objectif de l'essai gratuit est de servir nos nouveaux clients pour voir comment cela fonctionne et évaluer leurs compétences de trading pour voir s'ils ont ce qu'il faut pour réussir un défi et une vérification.",
+      START: 'Commencer',
+      CHALLENGE_NOW: 'Défier maintenant',
+      STEP: 'Étape',
+      FINAL: 'Final',
+      TRADING_CONDITION: 'Conditions de trading',
+      CHALLENGE: 'Défi',
+      TOAST: "La fonctionnalité est encore en cours d'amélioration",
+      CHAT: 'Chat en direct',
+      CHOOSE_YOUR_ACCOUNT_SIZE: 'Choisissez votre taille de compte',
+      ONE_PHASE: 'Une phase',
+      TWO_PHASE: 'Deux phases',
+      VBS_BASIC: 'VBS Basic',
+      VBS_PRO: 'VBS Pro',
+      LEVERAGE_1_100: 'Effet de levier 1:100',
+      LEVERAGE_1_30: 'Effet de levier 1:30',
+      OVERNIGHT_WEEKEND: 'Overnight et week-end',
+      DURING_NEWS_RELEASES: 'Pendant les publications économiques',
+      CHALLENGE_PHASE: 'Phase de défi',
+      CHALLENGE_PHASE_DESC:
+        "Le Défi Vebson est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi Vebson, les traders passent à la phase d'évaluation.",
+      EVALUATION_PHASE: "Phase d'évaluation",
+      PROP_TRADER: 'Prop Trader',
+      FEES: 'Frais',
+      PROFIT_TARGET: 'Objectif de profit',
+      MAX_DAILY_LOSS: 'Perte quotidienne max',
+      MAX_TOTAL_LOSS: 'Perte totale max',
+      MIN_TRADING_DAYS: 'Jours de trading min',
+      TOTAL_PERIOD: 'Période totale',
+      START_CHALLENGE: 'Commencer le défi',
+      BUY_CHALLENGE: 'Acheter le défi',
+      FOR_ACCOUNT: 'pour un compte de {balance}',
+      BUY_ONE_GET_ONE_FREE: 'Achetez-en 1, recevez-en 1 gratuit',
+      AVAILABLE_COUPON: 'Coupon disponible'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Gains générés par les traders dans le monde',
+      PAYOUT_CERTIFICATE: 'Certificat de paiement',
+      TRADER_INFO: 'Informations du trader',
+      TRADER_NAME: 'Nom du trader',
+      TRADER_COUNTRY: 'Pays du trader'
+    },
+    WHY_CHOOSE_US: {
+      TITLE: 'Pourquoi choisir Vebson?',
+      TRUSTPILOT: 'Trustpilot',
+      CUMULATIVE_REVENUE: 'Revenu cumulé',
+      TOP_EARNING_TRADER: 'Top-Earning Trader',
+      VEBSON_USERS: 'Utilisateurs Vebson',
+      COUNTRIES_WORLDWIDE: 'Pays dans le monde',
+      HIGH_SUCCESS_RATE: 'Taux de réussite élevé'
+    },
+    TRADER_TESTIMONIALS: {
+      TITLE: 'Ce que disent nos traders',
+      PAYOUT: 'Paiement: ${amount}'
+    },
+    COMMUNITY_REVIEWS: {
+      TITLE: 'Écoutez nos communautés',
+      TRUSTPILOT: 'Trustpilot',
+      RATING_SCORE: '{score}/5 {count} Avis'
+    }
+  },
+  TRADING_CONDITION: {
+    VEBSON_PROP_CHALLENGE: 'Défi Prop Trader',
+    TRADING_CONDITION: 'Conditions de trading',
+    ACCOUNT_BALANCE: 'Solde du compte (USD)',
+    STEP_01: 'Étape 01',
+    STEP_02: 'Étape 02',
+    STEP_03: 'Étape 03',
+    FEES: 'Frais',
+    PROFIT_TARGET: 'Objectif de profit',
+    MAX_DAILY_LOSS: 'Perte quotidienne maximale {percent}',
+    MAX_TOTAL_LOSS: 'Perte totale maximale {percent}',
+    MIN_TRADING_DAYS: 'Jours de trading minimum',
+    TOTAL_TRADING_PERIOD: 'Période totale de trading',
+    CHALLENGE: 'Défi'
+  },
+  STEP: {
+    TITLE: 'Comment fonctionne le défi Prop Trader',
+    DESC: "Réussissez la Phase de Défi et la Phase d'Évaluation pour devenir un Prop Trader.",
+    DESC_PHASE_ONE: 'Réussissez la Phase de Défi pour devenir un Prop Trader.',
+    STEP: 'Étape 0',
+    STEP_01: {
+      PROFIT_TARGET: 'Objectif de profit {percent}',
+      MAX_LOSS: 'Perte maximale {percent}',
+      MAX_DAILY_LOSS: 'Perte journalière maximale {percent}',
+      MIN_TRADING_DAYS: 'Jours de trading minimum {days}'
+    },
+    STEP_02: {
+      PROFIT_TARGET: 'Objectif de profit {percent}',
+      MAX_LOSS: 'Perte maximale {percent}',
+      MAX_DAILY_LOSS: 'Perte journalière maximale {percent}',
+      MIN_TRADING_DAYS: 'Jours de trading minimum {days}'
+    },
+    STEP_03: {
+      PROFIT_TARGET: "Pas d'objectif de profit",
+      MAX_LOSS: 'Perte maximale {percent}',
+      MAX_DAILY_LOSS: 'Perte journalière maximale {percent}',
+      MIN_TRADING_DAYS: 'Obtenir un remboursement'
+    },
+    CHALLENGE_PHASE: 'Phase de Challenge',
+    CHALLENGE_PHASE_DESC:
+      "Le Challenge Vebson est conçu pour éduquer les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Challenge Vebson, les traders passent à la phase d'évaluation.",
+    EVALUATION_PHASE: "Phase d'Évaluation",
+    EVALUATION_PHASE_DESC:
+      "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Challenge Vebson. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après avoir réussi, les traders sont reconnus comme Traders Prop.",
+    BECOME_PROP_TRADER: 'Devenez un Trader Prop',
+    BECOME_PROP_TRADER_DESC:
+      'En réussissant les deux phases, les traders démontrent leur maîtrise du trading. En tant que Trader Prop, ils ont accès à un compte de trading financé, leur permettant de trader et de gagner des profits. De plus, les Traders Prop sont éligibles à un remboursement des frais payés pendant la phase de Challenge.',
+    BECOME_PROP_TRADER_DESC_PHASE_ONE:
+      'En réussissant les phases de challenge, les traders démontrent leur maîtrise du trading. En tant que Trader Prop, ils ont accès à un compte de trading financé, leur permettant de trader et de gagner des profits. De plus, les Traders Prop sont éligibles à un remboursement des frais payés pendant la phase de Challenge.',
+    CHALLENGE: 'Challenge'
+  },
+  // Nous essayons d'activer l'application, veuillez patienter
+  LOADINGSTR: "Nous essayons d'activer l'application. Veuillez patienter un moment.",
+  ORIGIN_IFRAME: {
+    PAY: 'paiement',
+    DEPOSIT: 'dépôt',
+    CANCEL: 'Annuler',
+    CONFIRM_BTN: 'Confirmer',
+    CONFIRM: {
+      [BACK_ORIGIN_IFRAME_KEYS.PAY]:
+        'Une fois que vous aurez réussi le défi et gagné des profits, vous pourrez recevoir 80% de vos profits de trading plus un remboursement complet de vos frais de défi.\nÊtes-vous sûr de vouloir renoncer à cette opportunité ?'
+    }
+  },
+  CONTINUE_DIALOG: {
+    TITLE: '80% de vos profits de trading',
+    MESSAGE:
+      'Une fois que vous aurez réussi le défi et gagné des profits, vous pourrez recevoir 80% de vos profits de trading plus un remboursement complet de vos frais de défi.',
+    QUESTION: 'Êtes-vous sûr de vouloir renoncer à cette opportunité ?',
+    CONTINUE: 'Continuer',
+    LEAVE: 'Quitter'
+  },
+  MESSAGES: {
+    SUCCESS: {
+      LANGUAGE_CHANGED: 'Langue modifiée avec succès',
+      UPDATE_SUCCESSFUL: 'Mise à jour réussie !'
+    },
+    LOADING: {
+      CHANGING_LANGUAGE: 'Changement de langue...',
+      UPDATING: 'Mise à jour...'
+    },
+    UPDATE: {
+      TITLE: 'Mise à jour disponible',
+      MESSAGE: 'Une nouvelle version est disponible. Souhaitez-vous mettre à jour maintenant ?',
+      UPDATE_NOW: 'Mettre à jour maintenant',
+      LATER: 'Plus tard',
+      LATER_HINT: "Vous pouvez redémarrer l'application pour mettre à jour à tout moment"
+    }
+  },
+  HOME_BANNER: {
+    COMPANY_NAME: 'Prop Trader',
+    RATING: '4.8',
+    PLATFORM: 'Trustpilot',
+    TRADERS_COUNT: '100 000+ Traders',
+    PROFIT_TARGETS: {
+      VALUE: '5-10%',
+      LABEL: 'Objectifs de profit'
+    },
+    SUCCESS_RATE: {
+      VALUE: '80%',
+      LABEL: 'Taux de réussite élevé'
+    },
+    SIMULATED_FUNDS: {
+      PREFIX: "jusqu'à",
+      VALUE: '200 000 $',
+      LABEL: 'Fonds simulés'
+    },
+    EASY_ACCESS: {
+      VALUE_LINE1: 'Accès',
+      VALUE_LINE2: 'Facile',
+      LABEL_LINE1: 'À partir de',
+      LABEL_LINE2: '19,80 $ seulement'
+    }
+  },
+  ACCOUNT_PRICE: {
+    STEP: {
+      STEP_01: 'Étape 01',
+      STEP_02: 'Étape 02',
+      STEP_03: 'Étape 03'
+    },
+    PHASES: {
+      CHALLENGE: 'Phase de défi',
+      EVALUATION: "Phase d'évaluation",
+      BECOME_TRADER: 'Devenir un Prop Trader'
+    },
+    VALUES: {
+      FREE: 'Gratuit',
+      REFUNDABLE: 'Remboursable',
+      UNLIMITED: 'Illimité',
+      NOT_APPLICABLE: '-'
+    },
+    TITLES: {
+      FEES: 'Frais',
+      PROFIT_TARGET: 'Objectif de profit',
+      MAX_DAILY_LOSS: 'Perte quotidienne max',
+      MAX_TOTAL_LOSS: 'Perte totale max',
+      MIN_TRADING_DAYS: 'Jours de trading min',
+      TRADING_PERIOD: 'Période totale de trading',
+      MAXIMUM_DAILY_LOSS: 'Perte quotidienne maximale',
+      MAXIMUM_TOTAL_LOSS: 'Perte totale maximale',
+      MINIMUM_TRADING_DAYS: 'Jours de trading minimum'
+    },
+    TAGS: {
+      BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert'
+    }
+  },
+  AD_DIALOG: {
+    FIRST1000: {
+      TITLE: 'Nouveaux utilisateurs uniquement !',
+      LUCKY_TITLE: 'Quelle chance !',
+      DESC: 'Le compte financé de 1 000 $ est maintenant disponible pour seulement',
+      CURRENT_PRICE: '2,99 $',
+      ORIGINAL_PRICE: '28,00 $',
+      BUTTON: 'Défier maintenant',
+      NOTE: 'Limité à une seule utilisation',
+      FREE: 'Gratuit'
+    },
+    FIRST2000: {
+      DESC: 'Le Défi de 2 000 $ est maintenant disponible pour seulement 19,8 $',
+      NOTE: 'Seul le premier achat du Défi Vebson de 2 000 $ est éligible',
+      BUTTON: 'Commencer maintenant'
+    },
+    FREE_TRIAL: {
+      TITLE: "Profitez de votre compte d'essai gratuit",
+      SUBTITLE: 'recevez un coupon de',
+      DISCOUNT: '20% de réduction',
+      COUPON_OFF: 'de réduction',
+      BUTTON: 'Commencer maintenant'
+    },
+    BUY_ONE_GET_ONE: {
+      TITLE: 'Un acheté, un offert',
+      SUBTITLE_1: 'Défi Prop gratuit de',
+      SUBTITLE_UP_TO: "jusqu'à",
+      SUBTITLE_2: 'à gagner',
+      AMOUNT: '10 000 $',
+      BUTTON: 'Commencer maintenant'
+    },
+    FREE_1000: {
+      BUTTON: 'Défier maintenant'
+    },
+    RETRY_20_OFF: {
+      TITLE: 'Bonjour !',
+      SUBTITLE_1: 'Ne vous découragez pas !',
+      SUBTITLE_2: 'Nous vous offrons un',
+      DISCOUNT: 'coupon de réduction de 20%',
+      SUBTITLE_3: 'coupon',
+      SUBTITLE_4: 'pour réessayer',
+      COUPON_NUMBER: '20',
+      COUPON_PERCENT: '%',
+      COUPON_OFF: 'de réduction',
+      COUPON_TIP:
+        '*Cette période de validité est de 7 jours. Applicable uniquement aux produits de 500 $ et plus.',
+      BUTTON: 'Utiliser maintenant'
+    },
+    WIN_20_OFF: {
+      TITLE: 'Félicitations !',
+      SUBTITLE: 'Vous avez gagné un coupon de réduction de 20%',
+      COUPON_NUMBER: '20%',
+      COUPON_OFF: 'de réduction',
+      BUTTON: 'Utiliser maintenant'
+    },
+    FREE_CHALLENGE: {
+      TITLE: 'Félicitations !',
+      BUTTON: 'Commencer maintenant'
+    },
+    PROMOTIONS_OFF: {
+      TITLE: 'PLUS GRANDE VENTE',
+      PERCENT: '50%',
+      OFF: 'de réduction',
+      UP_TO: "JUSQU'À",
+      DESC: 'Seulement 100 places disponibles',
+      BUTTON: 'Obtenez-le maintenant',
+      NOTE: 'VENTE sur tous les défis'
+    },
+    COMBINED_COUPON: {
+      TITLE: "Jusqu\'à 50% de réduction",
+      NEW_USER_TAG: 'Nouveaux utilisateurs uniquement',
+      OFF: 'RÉDUCTION',
+      ACCOUNT_SIZE: 'Taille du compte',
+      USE_BTN: 'Utiliser',
+      RECEIVE_BTN: 'Recevoir le coupon'
+    },
+    PAY_LATER_ACCOUNT_GIVE: {
+      TITLE: 'Vous avez été sélectionné !',
+      DESC: "Félicitations ! Vous avez gagné une chance d'obtenir un [[highlight]]compte de défi {accountSize} gratuit[[/highlight]]. Offre à durée limitée ! Payez seulement après un défi réussi.",
+      BUTTON: 'Réclamer maintenant'
+    },
+    PAY_LATER_ACCOUNT_PAY: {
+      DESC: "Votre première étape dans le compte de défi {accountSize} a été un succès ! [[highlight]]Plus qu'une étape pour gagner vos récompenses.[[/highlight]] Payez maintenant pour continuer le défi !",
+      BUTTON: 'Payer maintenant'
+    },
+    HOME_POPUPS_DIALOG: {
+      PROMOTIONS_TITLE: 'Promotions passionnantes en cours',
+      PROMOTIONS_SUBTITLE:
+        'Nous vous attendions ! Découvrez toutes les promotions exclusives actuellement en cours ci-dessous - ne manquez pas cette occasion, rejoignez-nous maintenant !',
+      GET_IT: 'Obtenez-le !',
+      FIRST_1000: {
+        TITLE: 'Commencez à trader pour seulement 6,99 $',
+        DESC: "Offre à durée limitée ! Obtenez votre compte de défi financé dès aujourd'hui !"
+      },
+      FIRST_2000: {
+        TITLE: '19,8 $ = 2 000 $',
+        DESC: 'Le compte financé de 2 000 $ est maintenant disponible pour seulement 19,8 $'
+      },
+      PAY_LATER_ACCOUNT_GIVE: {
+        TITLE: "Réussissez d'abord, payez après !",
+        DESC_SIMPLE:
+          'Obtenez un compte de défi gratuit de 2 000 $ - Payez seulement si vous réussissez !'
+      },
+      PAY_LATER_ACCOUNT_PAY: {
+        TITLE: 'Étape 1 terminée !',
+        DESC_SIMPLE:
+          "Payez maintenant pour débloquer l'étape 2 et continuer votre défi de ${accountSize}"
+      },
+      FREE_FUNDED_ACCOUNT: {
+        TITLE: 'Compte financé gratuit ici !',
+        DESC: '3 fois par jour, premier arrivé, premier servi'
+      },
+      COMBINED_COUPON: {
+        TITLE: "Jusqu\'à 50% de réduction",
+        DESC: 'Les nouveaux utilisateurs obtiennent 3 bons exclusifs : 50%, 40% et 30% de réduction !'
+      }
+    },
+    RETENTION_DIALOG: {
+      TITLE: 'Pas satisfait des promotions actuelles ?',
+      SUBTITLE: "Pas de soucis, découvrez d'autres activités en cours !",
+      LEAVE: 'Quitter'
+    }
+  },
+  // TabBar相关文本
+  TABBAR: {
+    NAVIGATION: 'Navigation',
+    HOME: 'Accueil',
+    ACCOUNT: 'Compte',
+    CHAT: 'Chat',
+    FAQ: 'FAQ',
+    PROMOTIONS: 'Promotions'
+  },
+  PAYOUT_RESULT: {
+    PROCESSING: {
+      STATUS: 'En cours de traitement',
+      DESCRIPTION:
+        "Le paiement est en cours de traitement, le temps d'attente estimé est de [[highlight]]{count}s[[/highlight]]",
+      TIP: "Vous pouvez également consulter l'état du paiement sur la page de commande.",
+      PROCEED_BTN: 'Procéder maintenant'
+    },
+    COMPLETED: {
+      STATUS: 'Paiement terminé',
+      DESCRIPTION: `Félicitations ! Le paiement a réussi. Vous serez automatiquement redirigé dans [[highlight]]{count}s[[/highlight]]`,
+      PROCEED_BTN: 'Procéder maintenant'
+    },
+    FAILED: {
+      STATUS: 'Échec du paiement',
+      DESCRIPTION: `Malheureusement, votre paiement a échoué. Veuillez réessayer. Vous serez automatiquement redirigé dans [[highlight]]{count}s[[/highlight]]`,
+      PROCEED_BTN: 'Procéder maintenant'
+    }
+  },
+  PAYOUT_DETAIL: {
+    TITLE: 'Détails',
+    LOGIN: 'Identifiant :',
+    TYPE: 'Type',
+    AMOUNT: 'Montant',
+    STATE: 'État',
+    CREATE_TIME: 'Date de création :'
+  },
+  REGISTER: {
+    INFO: "Obtenez une grande réduction, jusqu'à 50%",
+    COUNTRY_ANOTHER: 'Sélectionner un autre pays'
+  },
+  GUIDE: {
+    STEP01_TITLE: 'Nous faisons confiance à Vebson'
+  },
+  FREE_ACCOUNT: {
+    TITLE: 'COMPTE GRATUIT',
+    ACCOUNT: 'COMPTE',
+    TWO_STEP: '2 étapes',
+    VALID_DAYS: '30 jours valides',
+    UP_TO: 'Max 50$ retirable',
+    ONE_WITHDRAWAL: 'Un seul retrait',
+    END_UP: 'Fin',
+    COUNTDOWN: 'Compte à rebours',
+    GET_NOW: 'Obtenir maintenant',
+    REMAINING: 'Restant',
+    RADEEM_NOW: 'Utiliser maintenant',
+    ACCOUNT_LABEL: 'Compte',
+    NO_NEED_WAIT: "Pas besoin d'attendre",
+    NO_WAIT_NOTE: "Pas besoin d'attendre le boost d'un ami",
+    INVITE_FRIENDS: 'Inviter des amis',
+    FRIENDS_SUPPORT_LIST: 'Liste de soutien des amis',
+    TIMEZONE: 'Heure de Dubaï (GMT+4)',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Obtient un [[account-balance]]${balance}[[/account-balance]] Compte financé [[create-time]]{date}[[/create-time]]',
+    RECEIVED: 'Terminé',
+    NOT_STARTED: 'Non commencé',
+    CLOSED: 'Fermé',
+    SOLD_OUT: 'Rupture de stock',
+    ONGOING: 'En cours',
+    COMING: 'À venir',
+    INVITE_TEXT: 'Je reçois un compte financé gratuit maintenant, venez le recevoir ensemble !',
+    SCAN_QR_CODE: '1. Scannez le code QR',
+    DOWNLOAD_AND_GET: '2. Téléchargez et obtenez le compte financé gratuit',
+    SAVE_THIS_PICTURE: 'Enregistrer cette image',
+    FREE_ACCOUNT_RECEIVED: 'Compte gratuit reçu',
+    RESULT_DIALOG: {
+      CONGRATULATIONS: 'Félicitations',
+      PROMOT: 'Promotion',
+      SORRY: 'Désolé',
+      FAILED: 'Échec',
+
+      SUCCESS_DESCRIPTION:
+        "Vous avez reçu un compte gratuit ! Vérifiez maintenant !\n[[tip]]* Vous devez vérifier les informations du compte dans les 7 jours, sinon l'opportunité de défi expirera.[[/tip]]",
+      ALREADY_EXIST_DESCRIPTION:
+        "Vous avez déjà un compte gratuit, utilisez-le d'abord puis obtenez-en un nouveau",
+      SOLD_OUT_DESCRIPTION:
+        "Le compte gratuit est en rupture de stock. Vous pouvez obtenir un compte instantanément avec l'aide d'amis !",
+      FAIL_DESCRIPTION: "Échec de l'obtention du compte gratuit. Veuillez réessayer plus tard.",
+
+      CHECK_IT_NOW: 'Vérifier maintenant',
+      CHALLENGE_NOW: 'Défier maintenant',
+      INVITE_FRIEND: 'Inviter un ami',
+      LATER: 'Plus tard'
+    },
+    INVITE_USER_STATE: {
+      WAITING_FOR_KYC: 'En attente de KYC',
+      SUPPORT_SUCCESSFULLY: 'Soutien réussi'
+    },
+    FREE_ACCOUNT_QUIZ: {
+      VALID_DURATION: '1. Quelle est la durée de validité du compte gratuit ?',
+      MAX_WITHDRAWALS: '2. Combien de fois pouvez-vous retirer de ce compte gratuit ?',
+      MAX_PAYOUT: '3. Quel est le profit maximum que vous pouvez retirer du compte gratuit ?',
+      DAYS: '{number} jours',
+      TIMES: '{number} fois',
+      ERROR_MESSAGE: 'Réponse incorrecte',
+      VIEW_MT5_INFO: 'Vérifier les informations de connexion MT5'
+    }
+  },
+  PAY_LATER: {
+    TITLE: "Défier d'abord, payer plus tard",
+    ACCOUNT: 'Compte',
+    TWO_STEP: 'Défi en 2 étapes',
+    VALID_DAYS: '30 jours valides',
+    CLAIM_FOR_FREE: 'Réclamer gratuitement',
+    COMPLETE_STEP: 'Complétez la première étape, puis payez pour continuer',
+    COMPLETE_STEP_TIP:
+      "Après l'achat, complétez simplement l'étape 2 du défi pour gagner les récompenses de votre compte de défi {accountSize}.",
+    TIMEZONE: 'Heure de Dubaï (GMT+4)',
+    CLAIM_TIME: 'Heure de réclamation',
+    CLAIM_NOW: 'Réclamer maintenant',
+    CLAIM: 'Réclamer',
+    NOT_STARTED: 'Non commencé',
+    CLOSED: 'Fermé',
+    COMING_SOON: 'Bientôt disponible',
+    RECEIVED: 'Terminé',
+    LIMITED_ACCOUNTS: 'Comptes limités restants, réclamez maintenant !',
+    EVENT_NOT_STARTED_YET:
+      "L'événement n'a pas encore commencé et n'est temporairement pas disponible pour la réclamation.",
+    EVENT_EXISTS:
+      'Vous avez déjà réclamé le compte de défi {accountSize} "défier d\'abord, payer plus tard" et ne pouvez pas le réclamer à nouveau.',
+    LOG_TEXT:
+      '[[user-name]]{username}[[/user-name]] Obtient un [[account-balance]]{balance}[[/account-balance]] Compte financé',
+    RESULT_DIALOG: {
+      SUCCESS_DESCRIPTION:
+        "Vous avez reçu un compte gratuit ! Vérifiez maintenant !\n[[tip]]* Vous devez vérifier les informations du compte dans les 7 jours, sinon l'opportunité de défi expirera.[[/tip]]",
+      FAIL_DESCRIPTION: 'Échec de la réclamation du compte. Veuillez réessayer plus tard.',
+      EXISTS_DESCRIPTION:
+        'Vous avez déjà [[highlight]]un compte de défi {accountSize}[[/highlight]] avec la promotion "défier d\'abord, payer plus tard". Veuillez compléter le défi avant d\'en réclamer un autre.',
+      SOLD_OUT_DESCRIPTION: 'Tous les comptes ont été réclamés. Veuillez vérifier plus tard.',
+      TRY_AGAIN: 'Réessayer',
+      CLOSE: 'Fermer',
+      CONGRATULATIONS: 'Félicitations',
+      SORRY: 'Désolé',
+      FAILED: 'Échec',
+      CHECK_IT_NOW: 'Vérifier maintenant',
+      CHALLENGE_NOW: 'Défier maintenant',
+      LATER: 'Plus tard'
+    },
+    PAY_LATER_CONTINUE_DIALOG: {
+      TITLE: 'Êtes-vous sûr de vouloir abandonner ?',
+      DESCRIPTION:
+        "Vous avez déjà complété la première étape du défi. Après l'achat, vous n'avez besoin que d'une étape supplémentaire pour gagner les récompenses de votre [[highlight]]compte de défi {amount} et recevoir un remboursement de 100%[[/highlight]].",
+      CONTINUE: 'Continuer',
+      LEAVE: 'Quitter'
+    },
+    PAY_NOW_DIALOG: {
+      TITLE: 'Félicitations',
+      DESCRIPTION:
+        "Félicitations pour avoir complété la première étape du défi ! Complétez une étape supplémentaire pour gagner les récompenses de votre [[highlight]]compte de défi {amount} et recevoir un remboursement de 100%[[/highlight]].\nDépêchez-vous d'acheter le compte pour continuer le défi !",
+      BUY_NOW: 'Acheter maintenant'
+    }
+  },
+  // 证书相关文本
+  CERTIFICATE: {
+    DIALOG: {
+      SAVE_THIS_PICTURE: 'Enregistrer cette image',
+      PASSED: 'RÉUSSI',
+      VERIFICATION: 'VÉRIFICATION',
+      CEO: 'PDG',
+      PHASE: {
+        STEP1: {
+          PRESENTED_TO: 'Fièrement présenté à :',
+          DESCRIPTION: 'a réussi et réussi le Défi de Trading Prop Vebson Phase',
+          RECOGNITION:
+            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de Vebson.",
+          WELCOME:
+            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+        },
+        STEP2: {
+          PRESENTED_TO: 'Fièrement présenté à :',
+          DESCRIPTION: "a réussi et réussi la Phase d'Évaluation de Trading Prop Vebson",
+          RECOGNITION:
+            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de Vebson en tant que Trader Prop Vérifié.",
+          WELCOME:
+            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+        }
+      },
+      LABELS: {
+        ACCOUNT_AMOUNT: 'Montant du compte attribué',
+        DATE: 'Date de réalisation'
+      }
+    },
+    // 新增证书页面使用的文本
+    STEP1: {
+      DESCRIPTION:
+        'a réussi et réussi la [[highlight]]Phase de Défi de Trading Prop Vebson[[/highlight]]',
+      RECOGNITION:
+        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de Vebson.",
+      WELCOME:
+        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+    },
+    STEP2: {
+      DESCRIPTION:
+        "a réussi et réussi la [[highlight]]Phase d'Évaluation de Trading Prop Vebson[[/highlight]]",
+      RECOGNITION:
+        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de Vebson en tant que Trader Prop Vérifié.",
+      WELCOME:
+        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+    },
+    LABELS: {
+      ACCOUNT_AMOUNT: 'Montant du compte attribué',
+      DATE: 'Date de réalisation'
+    },
+    ERRORS: {
+      NOT_AVAILABLE: "Vous n'avez pas encore obtenu ce certificat",
+      LOGIN_REQUIRED: 'Les informations de connexion sont requises',
+      FETCH_FAILED: 'Échec de la récupération des données du certificat'
+    }
+  },
+  // Affiliate翻译
+  AFFILIATE: {
+    TITLE: 'Affilié',
+    PROMOT: {
+      TITLE: 'Promotion',
+      FINISH_KYC_FIRST: "Veuillez d'abord terminer votre KYC !",
+      GO_TO_KYC: 'Aller au KYC',
+      KYC_UNDER_REVIEW:
+        "Vos informations KYC sont actuellement en cours d'examen. Veuillez patienter ou contacter le service client.",
+      OK: 'OK',
+      WITHDRAW_SUCCESSFULLY: 'Transfert réussi !\nAllez dans votre portefeuille pour retirer !',
+      GO_TO_MY_WALLET: 'Aller à mon portefeuille'
+    },
+    UNAPPLIED: {
+      TITLE: 'Affilié Vebson Prop Trader',
+      DESCRIPTION:
+        'Gagnez des commissions en recommandant des amis sur notre plateforme de trading. Plus ils tradent, plus vous gagnez !',
+      COMMISSION_STRUCTURE: 'Structure des commissions',
+      EARN_UP_TO: "Gagnez jusqu'à 20% de commission pour chaque effort de parrainage !",
+      COMMISSION: 'Commission',
+      FIRST_PURCHASE: 'Premier achat',
+      SECOND_PURCHASE: 'Deuxième achat',
+      REQUIRED_REVENUE: 'Revenu requis',
+      BECOME_AFFILIATE: 'Devenir affilié',
+      VERIFY_FIRST: "Veuillez d'abord compléter la vérification pour devenir affilié",
+      APPLY_SUCCESS: 'Demande réussie !'
+    },
+    APPLIED: {
+      WITHDRAWABLE_COMMISSION: 'Commission retirable',
+      WITHDRAW_TO_WALLET: 'Retirer vers le portefeuille',
+      COMMISSION_LEVEL: 'Niveau de commission',
+      INVITE: 'Inviter',
+      REFERRAL_LINKS: 'Liens de parrainage',
+      QR_CODE: 'Code QR',
+      POSTER: 'Affiche',
+      DATE: 'Date',
+      START_DATE: 'Date de début',
+      END_DATE: 'Date de fin',
+      ACCOUNT: 'Compte',
+      SEARCH: 'Rechercher',
+      SALES_QUANTITY: 'Quantité de ventes',
+      SALES_AMOUNT: 'Montant des ventes',
+      COMMISSION_DETAILS: 'Détails de la commission',
+      DETAILS: 'Détails',
+      BILL_PRODUCT: 'Produit de la facture',
+      BILL_AMOUNT: 'Montant de la facture',
+      COMMISSION_RATE: 'Taux de commission',
+      COMMISSION: 'Commission',
+      COMMISSION_WITHDRAWAL_HISTORY: 'Historique des retraits de commission',
+      WITHDRAW_AMOUNT: 'Montant du retrait',
+      STATUS: 'Statut',
+      SELECT_DATE: 'Sélectionner une date',
+      SEARCHING: 'Recherche en cours...',
+      LINK_COPIED: 'Lien copié dans le presse-papiers',
+      WITHDRAW_SUCCESS: 'Retrait réussi',
+      STATUS_FAIL: 'Échec',
+      STATUS_SUCCESS: 'Succès',
+      STATUS_PAYING: 'En cours de paiement',
+      STATUS_REVIEW: "En cours d'examen"
+    },
+    DIALOG: {
+      POSTER_TITLE: 'Participez au Défi Prop Trader et gagnez plus de profits !',
+      SCAN_QR_CODE: 'Scanner le code QR',
+      DOWNLOAD_NOW: 'Télécharger maintenant !',
+      DOWNLOAD: 'Télécharger',
+      DOWNLOAD_SUCCESS: 'Téléchargement réussi'
+    }
+  },
+  // 是否登录弹窗
+  AUTH_LOGIN_DIALOG: {
+    TIP: "<b>🎉Offre spéciale de mai — Jusqu'à 50% de réduction pour les nouveaux utilisateurs !</b><br/>Inscrivez-vous ou connectez-vous pour continuer et débloquer vos avantages exclusifs.",
+    LOGIN_BTN: 'Se connecter',
+    SIGN_IN_BTN: "S'inscrire"
+  }
+}
+
+// 枚举文本映射
+export const ENUMS = {
+  ACCOUNT_TYPE: {
+    DIGITAL_CURRENCY: 'Monnaie numérique',
+    BANK_CARD: 'Carte bancaire',
+    PERFECT_MONEY: 'PerfectMoney'
+  },
+  BANK_STATE: {
+    ENABLED: 'Activé',
+    DISABLED: 'Désactivé'
+  },
+  CARD_TYPE: {
+    ID_CARD: "Carte d'identité",
+    PASSPORT: 'Passeport'
+  },
+  GENDER: {
+    MALE: 'Homme',
+    FEMALE: 'Femme'
+  },
+  INFO_COMPLETE_PROGRESS: {
+    PENDING_BASIC_INFO: 'Informations de base en attente',
+    PENDING_KYC: 'KYC en attente',
+    REVIEWING: "En cours d'examen",
+    COMPLETED: 'Terminé'
+  },
+  ACCOUNT_TASK_STATE: {
+    ONGOING: 'En cours',
+    FAILED: 'Échoué',
+    CANCELED: 'Annulé'
+  },
+  WITHDRAW_TYPE: {
+    REWARD: 'Récompense',
+    COMMISSION: 'Commission'
+  },
+  TRADING_JOURNAL_SORT: {
+    OPEN_TIME_ASC: "Heure d'ouverture ↑",
+    OPEN_TIME_DESC: "Heure d'ouverture ↓",
+    ORDER_TYPE_ASC: "Type d'ordre ↑",
+    ORDER_TYPE_DESC: "Type d'ordre ↓",
+    VOLUME_ASC: 'Volume ↑',
+    VOLUME_DESC: 'Volume ↓',
+    CLOSE_TIME_ASC: 'Heure de fermeture ↑',
+    CLOSE_TIME_DESC: 'Heure de fermeture ↓',
+    PROFIT_ASC: 'Profit ↑',
+    PROFIT_DESC: 'Profit ↓',
+    DURATION_ASC: 'Durée ↑',
+    DURATION_DESC: 'Durée ↓'
+  }
+}
+
+export default {
+  ...TEXTS,
+  ENUMS,
+  BACK_ORIGIN_IFRAME_KEYS
+}

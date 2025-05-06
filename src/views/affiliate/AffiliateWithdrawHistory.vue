@@ -34,7 +34,6 @@
 
         <!-- 加载更多 -->
         <load-more
-          v-if="withdrawRecords.length > 0"
           :loading="loadingMore"
           :has-more="hasMore"
           :on-load="handleLoadMore"
