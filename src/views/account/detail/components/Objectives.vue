@@ -4,6 +4,13 @@
       <h3 class="title">
         {{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}
       </h3>
+      <van-icon
+        name="replay"
+        class="refresh-icon"
+        :class="{ loading: refreshing }"
+        alt="Refresh"
+        @click="handleRefresh"
+      />
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
 
@@ -136,6 +143,7 @@ import { useRouter, useRoute } from 'vue-router'
 import PayLaterBuyNowDialog from '@/components/common/PayLaterBuyNowDialog.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
+import { refreshFtmoAccountApi } from '@/server/api/refresh-ftmo'
 
 const { t } = useI18n()
 
@@ -145,6 +153,10 @@ const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
 const showPayLaterBuyNowDialog = ref(false)
 const accountBalance = ref(2000) // 默认值，将从API获取
+const refreshing = ref(false)
+
+// Define emits
+const emit = defineEmits(['data-refreshed'])
 
 // 从store获取交易详情数据
 const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
@@ -293,6 +305,25 @@ const handlePayLaterBuyNowConfirm = () => {
 const handlePayLaterBuyNowCancel = () => {
   showPayLaterBuyNowDialog.value = false
 }
+
+const handleRefresh = async () => {
+  const login = route.params.id
+  if (!login) {
+    showToast(t('ERRORS.ACCOUNT.REFRESH_MESSAGES.LOGIN_REQUIRED'))
+    return
+  }
+
+  refreshing.value = true
+  try {
+    await refreshFtmoAccountApi({ login })
+    showToast(t('ACCOUNT_DETAIL.OBJECTIVES.REFRESH_MESSAGES.REFRESH_SUCCESS'))
+    emit('data-refreshed')
+  } catch (error) {
+    showToast(response.msg || t('ACCOUNT_DETAIL.OBJECTIVES.REFRESH_MESSAGES.REFRESH_FAILED'))
+  } finally {
+    refreshing.value = false
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -313,6 +344,26 @@ const handlePayLaterBuyNowCancel = () => {
       color: $text-white-0;
       font-family: $font-family-bold;
       font-size: $font-size-large;
+    }
+
+    .refresh-icon {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      opacity: 0.8;
+      transform-origin: center;
+      transition:
+        opacity 0.2s ease-in-out,
+        transform 0.2s ease-in-out;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &.loading {
+        animation: spin 1s linear infinite;
+        pointer-events: none;
+      }
     }
 
     .info-icon {
@@ -430,6 +481,16 @@ const handlePayLaterBuyNowCancel = () => {
     height: 44px;
     border-radius: 22px;
     font-family: $font-family-bold;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }
 </style>

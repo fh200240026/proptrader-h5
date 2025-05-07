@@ -19,6 +19,7 @@
           :objectives="tradeDetail?.objectives"
           :step="tradeDetail?.step"
           :challenge-type="tradeDetail?.challengeType"
+          @data-refreshed="fetchTradeDetail"
         />
 
         <!-- Statistics 信息卡片 -->
