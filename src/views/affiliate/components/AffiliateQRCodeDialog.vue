@@ -18,7 +18,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo_color.png" alt="V" />
             </div>
           </div>
         </div>
@@ -255,8 +255,11 @@ const handleDownload = async () => {
         position: absolute;
         top: 50%;
         left: 50%;
+
+        // width: 60px;
+        // height: 55px;
         width: 60px;
-        height: 55px;
+        height: 60px;
         padding: 6px;
         transform: translate(-50%, -50%);
         background-color: #fff;

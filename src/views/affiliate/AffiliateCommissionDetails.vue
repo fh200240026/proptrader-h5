@@ -63,11 +63,11 @@
         <div class="data-display">
           <div class="data-row">
             <div class="data-col">
-              <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}</div>
+              <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}:</div>
               <div class="data-value sales-quantity">{{ commissionLogData.salesNum || 0 }}</div>
             </div>
             <div class="data-col">
-              <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}</div>
+              <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}:</div>
               <div class="data-value sales-amount">$ {{ commissionLogData.salesAmount || 0 }}</div>
             </div>
           </div>
@@ -463,11 +463,14 @@ onMounted(async () => {
     .data-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
 
       .data-col {
         display: flex;
         align-items: center;
-        gap: 12px;
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 8px;
 
         .data-label {
           color: #fff;
@@ -533,6 +536,7 @@ onMounted(async () => {
           .details-col {
             display: flex;
             flex: 3.5;
+            flex-wrap: wrap;
           }
 
           .details-col-2 {

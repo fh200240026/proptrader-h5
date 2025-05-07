@@ -66,7 +66,7 @@ export const SUPPORTED_LOCALES_NAME = {
   'ms-MY': 'Bahasa Melayu',
   'th-TH': 'ภาษาไทย',
   'vi-VN': 'Tiếng Việt',
-  'id-ID': 'Bahasa Indonesia',
+  'id-ID': 'Indonesia',
   'ar-SA': 'العربية',
   'fr-FR': 'Français',
   'es-ES': 'Español',

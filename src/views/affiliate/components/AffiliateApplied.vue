@@ -156,11 +156,11 @@
           <div class="data-display">
             <div class="data-row">
               <div class="data-col">
-                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}</div>
+                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_QUANTITY') }}:</div>
                 <div class="data-value sales-quantity">{{ commissionLogData.salesNum || 0 }}</div>
               </div>
               <div class="data-col">
-                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}</div>
+                <div class="data-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}:</div>
                 <div class="data-value sales-amount">
                   $ {{ commissionLogData.salesAmount || 0 }}
                 </div>
@@ -1155,11 +1155,14 @@ const activeCommissionTab = ref('details')
     .data-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
 
       .data-col {
         display: flex;
         align-items: center;
-        gap: 12px;
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 8px;
 
         .data-label {
           color: #fff;
@@ -1221,6 +1224,7 @@ const activeCommissionTab = ref('details')
       justify-content: space-around;
       align-items: center;
       margin-bottom: 16px;
+      text-align: center;
 
       .tab-item {
         position: relative;
@@ -1326,14 +1330,12 @@ const activeCommissionTab = ref('details')
       &.two-col {
         display: flex;
         justify-content: space-between;
-        justify-content: center;
-        align-items: center;
         gap: 12px;
 
         .details-col {
           display: flex;
-          align-items: center;
           flex: 3.5;
+          flex-wrap: wrap;
         }
 
         .details-col-2 {

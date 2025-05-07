@@ -2,7 +2,7 @@
   <div class="home-main" ref="homeMainRef">
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
-        <notification />
+        <!-- <notification /> -->
         <banner />
         <why-choose-us />
         <!-- <secondary-banner /> -->
