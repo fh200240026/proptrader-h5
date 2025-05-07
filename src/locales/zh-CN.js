@@ -1922,6 +1922,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: '转账成功！\n前往您的钱包提现！',
       GO_TO_MY_WALLET: '前往我的钱包'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: '白金',
+      GOLD: '黄金',
+      SILVER: '白银',
+      BRONZE: '青铜'
+    },
     UNAPPLIED: {
       TITLE: 'Vebson Prop Trader合作伙伴',
       DESCRIPTION: '通过推荐朋友到我们的交易平台赚取佣金。他们交易越多，您赚取越多！',

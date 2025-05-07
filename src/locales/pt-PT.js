@@ -1979,6 +1979,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'Transferência Bem-sucedida!\nVá para sua carteira para levantar!',
       GO_TO_MY_WALLET: 'Ir para minha carteira'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'Platina',
+      GOLD: 'Ouro',
+      SILVER: 'Prata',
+      BRONZE: 'Bronze'
+    },
     UNAPPLIED: {
       TITLE: 'Afiliado Prop Trader Vebson',
       DESCRIPTION:

@@ -1957,6 +1957,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'ถอนเงินสำเร็จ!\nไปที่กระเป๋าเงินของคุณเพื่อถอน!',
       GO_TO_MY_WALLET: 'ไปที่กระเป๋าเงินของฉัน'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'ทองคำ',
+      GOLD: 'ทอง',
+      SILVER: 'เงินสด',
+      BRONZE: 'ทองคำ'
+    },
     UNAPPLIED: {
       TITLE: 'คู่ค้า Vebson Prop Trader',
       DESCRIPTION:

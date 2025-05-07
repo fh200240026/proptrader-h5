@@ -1971,6 +1971,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'Transfer Berhasil!\nPergi ke dompet Anda untuk menarik dana!',
       GO_TO_MY_WALLET: 'Pergi ke dompet saya'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'Platina',
+      GOLD: 'Emas',
+      SILVER: 'Perak',
+      BRONZE: 'Perunggu'
+    },
     UNAPPLIED: {
       TITLE: 'Mitra Vebson Prop Trader',
       DESCRIPTION:

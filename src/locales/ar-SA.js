@@ -1956,6 +1956,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'تم التحويل بنجاح!\nاذهب إلى محفظتك للسحب!',
       GO_TO_MY_WALLET: 'الذهاب إلى محفظتي'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'بلاتينيوم',
+      GOLD: 'ذهب',
+      SILVER: 'فضة',
+      BRONZE: 'برونز'
+    },
     UNAPPLIED: {
       TITLE: 'شركاء Vebson Prop Trader',
       DESCRIPTION:

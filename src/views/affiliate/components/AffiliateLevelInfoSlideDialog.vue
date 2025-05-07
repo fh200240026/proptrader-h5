@@ -18,7 +18,7 @@
         <!-- 佣金级别标签 -->
         <div class="level-tabs">
           <div
-            v-for="(level, index) in commissionLevels"
+            v-for="(level, index) in getCommissionLevels()"
             :key="level.key"
             class="level-tab"
             :class="{ active: activeIndex === index }"
@@ -38,7 +38,7 @@
             ref="swiper"
           >
             <!-- 使用对象配置方式渲染佣金卡片 -->
-            <van-swipe-item v-for="level in commissionLevels" :key="level.key">
+            <van-swipe-item v-for="level in getCommissionLevels()" :key="level.key">
               <div class="commission-card" :class="level.key">
                 <div class="card-header">
                   <img :src="level.icon" class="level-icon" :alt="level.name" />
@@ -79,7 +79,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 // 导入佣金等级配置数据
-import { commissionLevels } from '@/constants/affiliate'
+import { getCommissionLevels } from '@/constants/affiliate'
 
 const { t } = useI18n()
 const swiper = ref(null)

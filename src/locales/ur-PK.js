@@ -1949,6 +1949,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'منتقل ہو چکا ہے!\nاپنے وہلے کو ادائیگی کریں!',
       GO_TO_MY_WALLET: 'میرے وہلے کو چلیں'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'پلاٹنم',
+      GOLD: 'گولڈ',
+      SILVER: 'سلیور',
+      BRONZE: 'برانز'
+    },
     UNAPPLIED: {
       TITLE: 'Vebson Prop Trader Affiliate',
       DESCRIPTION:

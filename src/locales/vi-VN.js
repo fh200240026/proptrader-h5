@@ -1959,6 +1959,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'Chuyển tiền thành công!\nĐi đến ví của bạn để rút tiền!',
       GO_TO_MY_WALLET: 'Đi đến ví của tôi'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'Bạc',
+      GOLD: 'Vàng',
+      SILVER: 'Bạc',
+      BRONZE: 'Đồng'
+    },
     UNAPPLIED: {
       TITLE: 'Đối tác Vebson Prop Trader',
       DESCRIPTION:

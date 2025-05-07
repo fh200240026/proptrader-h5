@@ -19,7 +19,7 @@
         <div class="commission-levels">
           <!-- 使用对象配置方式渲染佣金卡片 -->
           <div
-            v-for="level in commissionLevels"
+            v-for="level in getCommissionLevels()"
             :key="level.key"
             class="commission-card"
             :class="level.key"
@@ -61,7 +61,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 // 导入佣金等级配置数据
-import { commissionLevels } from '@/constants/affiliate'
+import { getCommissionLevels } from '@/constants/affiliate'
 
 const { t } = useI18n()
 

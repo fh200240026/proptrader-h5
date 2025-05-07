@@ -1973,6 +1973,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'सफलतापूर्वक स्थानांतरित किया गया!\nनिकासी के लिए अपने वॉलेट पर जाएं!',
       GO_TO_MY_WALLET: 'मेरे वॉलेट पर जाएं'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'प्लेटिनम',
+      GOLD: 'गोल्ड',
+      SILVER: 'सिल्वर',
+      BRONZE: 'ब्रांज'
+    },
     UNAPPLIED: {
       TITLE: 'Vebson Prop Trader सहयोगी',
       DESCRIPTION:

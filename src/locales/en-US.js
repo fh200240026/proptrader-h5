@@ -1976,6 +1976,12 @@ export const TEXTS = {
       WITHDRAW_SUCCESSFULLY: 'Transfer Successfully!\nGo to your wallet to withdraw!',
       GO_TO_MY_WALLET: 'Go to my wallet'
     },
+    COMMISSION_LEVEL: {
+      PLATINUM: 'Platinum',
+      GOLD: 'Gold',
+      SILVER: 'Silver',
+      BRONZE: 'Bronze'
+    },
     UNAPPLIED: {
       TITLE: 'Vebson Prop Trader Affiliate',
       DESCRIPTION:

@@ -2,15 +2,16 @@ import BronzeIcon from '@/assets/images/affiliate/affiliate-icon-bronze@2x.png'
 import SilverIcon from '@/assets/images/affiliate/affiliate-icon-silver@2x.png'
 import GoldIcon from '@/assets/images/affiliate/affiliate-icon-gold@2x.png'
 import PlatinumIcon from '@/assets/images/affiliate/affiliate-icon-platinum@2x.png'
+import { t } from '@/plugins/i18n'
 
 /**
  * 佣金等级配置数据
  * 用于展示不同等级的佣金比例和要求
  */
-export const commissionLevels = [
+export const getCommissionLevels = () => [
   {
     key: 'platinum',
-    name: 'Platinum',
+    name: t('AFFILIATE.COMMISSION_LEVEL.PLATINUM'),
     icon: PlatinumIcon,
     firstPurchaseRate: '20%',
     secondPurchaseRate: '10%',
@@ -18,7 +19,7 @@ export const commissionLevels = [
   },
   {
     key: 'gold',
-    name: 'Gold',
+    name: t('AFFILIATE.COMMISSION_LEVEL.GOLD'),
     icon: GoldIcon,
     firstPurchaseRate: '15%',
     secondPurchaseRate: '7.5%',
@@ -26,7 +27,7 @@ export const commissionLevels = [
   },
   {
     key: 'silver',
-    name: 'Silver',
+    name: t('AFFILIATE.COMMISSION_LEVEL.SILVER'),
     icon: SilverIcon,
     firstPurchaseRate: '10%',
     secondPurchaseRate: '5%',
@@ -34,7 +35,7 @@ export const commissionLevels = [
   },
   {
     key: 'bronze',
-    name: 'Bronze',
+    name: t('AFFILIATE.COMMISSION_LEVEL.BRONZE'),
     icon: BronzeIcon,
     firstPurchaseRate: '8%',
     secondPurchaseRate: '4%',
