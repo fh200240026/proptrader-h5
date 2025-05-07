@@ -4,13 +4,15 @@
       <h3 class="title">
         {{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}
       </h3>
-      <van-icon
-        name="replay"
-        class="refresh-icon"
-        :class="{ loading: refreshing }"
-        alt="Refresh"
+      <van-button
+        type="primary"
+        class="refresh-button"
+        :loading="refreshing"
+        :disabled="refreshing"
         @click="handleRefresh"
-      />
+      >
+        {{ t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.REFRESH') }}
+      </van-button>
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
 
@@ -346,24 +348,10 @@ const handleRefresh = async () => {
       font-size: $font-size-large;
     }
 
-    .refresh-icon {
-      width: 20px;
-      height: 20px;
-      cursor: pointer;
-      opacity: 0.8;
-      transform-origin: center;
-      transition:
-        opacity 0.2s ease-in-out,
-        transform 0.2s ease-in-out;
-
-      &:hover {
-        opacity: 1;
-      }
-
-      &.loading {
-        animation: spin 1s linear infinite;
-        pointer-events: none;
-      }
+    .refresh-button {
+      min-width: 80px;
+      height: 32px;
+      font-size: 14px;
     }
 
     .info-icon {
@@ -481,16 +469,6 @@ const handleRefresh = async () => {
     height: 44px;
     border-radius: 22px;
     font-family: $font-family-bold;
-  }
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
   }
 }
 </style>

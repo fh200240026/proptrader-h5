@@ -634,7 +634,8 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account',
+        REFRESH: 'Refresh'
       },
       REFRESH_MESSAGES: {
         LOGIN_REQUIRED: 'Account ID is required for refresh',
