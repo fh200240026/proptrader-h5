@@ -622,7 +622,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'เริ่มขั้นตอนการประเมิน',
-        START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชี Prop Trader ของคุณ'
+        START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชี Prop Trader ของคุณ',
+        REFRESH: 'รีเฟรช'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'คุณต้องเข้าสู่ระบบเพื่อรีเฟรช',
+        REFRESH_SUCCESS: 'รีเฟรชข้อมูลสำเร็จ',
+        REFRESH_FAILED: 'รีเฟรชข้อมูลล้มเหลว'
       }
     },
     STATISTICS: {

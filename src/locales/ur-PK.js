@@ -606,7 +606,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'تشخیصی مرحلہ شروع کریں',
-        START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں'
+        START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں',
+        REFRESH: 'دوبارہ پڑھیں'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'آپ کو لاگ ان کرنے کی ضرورت ہے تاکہ دوبارہ پڑھ سکیں',
+        REFRESH_SUCCESS: 'دوبارہ پڑھنے میں موفق',
+        REFRESH_FAILED: 'دوبارہ پڑھنے میں ناکام'
       }
     },
     STATISTICS: {

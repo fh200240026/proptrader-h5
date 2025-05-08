@@ -632,7 +632,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'Iniciar Fase de Avaliação',
-        START_PROP_TRADER_ACCOUNT: 'Iniciar sua Conta Prop Trader'
+        START_PROP_TRADER_ACCOUNT: 'Iniciar sua Conta Prop Trader',
+        REFRESH: 'Atualizar'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'Você precisa fazer login para atualizar',
+        REFRESH_SUCCESS: 'Dados atualizados com sucesso',
+        REFRESH_FAILED: 'Falha ao atualizar dados'
       }
     },
     STATISTICS: {

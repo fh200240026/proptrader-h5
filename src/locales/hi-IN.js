@@ -626,7 +626,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'फेज इवैल्यूएशन शुरू करें',
-        START_PROP_TRADER_ACCOUNT: 'अपना Prop Trader खाता शुरू करें'
+        START_PROP_TRADER_ACCOUNT: 'अपना Prop Trader खाता शुरू करें',
+        REFRESH: 'अपडेट'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'आपको लॉगिन करने की आवश्यकता है जिससे आप डेटा अपडेट कर सकें',
+        REFRESH_SUCCESS: 'डेटा सफलतापूर्वक अपडेट हो गई',
+        REFRESH_FAILED: 'डेटा अपडेट में विफलता हुई'
       }
     },
     STATISTICS: {
