@@ -1392,7 +1392,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader',
       NORMAL_TEXT: 'Kemahiran Anda',
       BOLD_TEXT: ',Keuntungan Besar',
-      SUBTITLE: 'Kami membantu Anda menjadi trader untuk memperoleh keuntungan besar'
+      SUBTITLE: 'Kami membantu Anda menjadi trader untuk memperoleh keuntungan besar',
+      AFFILIATE: {
+        TITLE: 'Bergabung dengan Plan Afiliasi',
+        SUBTITLE: 'Menghasilkan hingga 20%',
+        LEARN_MORE_BTN: 'Pelajari lebih lanjut'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Dapatkan akun tantangan gratis $2000',
+        TITLE_LINE2: 'akun tantangan',
+        SUBTITLE: 'Bayar hanya jika Anda berhasil',
+        CLAIM_NOW_BTN: 'Klaim Sekarang'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Saiz Akaun Anda',
@@ -1463,7 +1474,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Dengar dari komuniti kami',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Ulasan'
+      RATING_SCORE: '{score}/5 {count} Ulasan',
+      RATING: 'Ulasan { rating } / 5 berdasarkan'
     }
   },
   TRADING_CONDITION: {

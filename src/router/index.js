@@ -198,7 +198,7 @@ export const nestedRoutes = [
             component: HomeMain,
             meta: {
               keepAlive: true,
-              themeColor: '#0b2334'
+              themeColor: '#003640'
             }
           },
           {

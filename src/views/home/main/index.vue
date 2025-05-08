@@ -1,5 +1,6 @@
 <template>
   <div class="home-main" ref="homeMainRef">
+    <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" />
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
@@ -10,6 +11,7 @@
         <trader-testimonials />
         <global-earnings />
         <community-reviews />
+        <icon-links />
       </div>
     </div>
     <home-popups-dialog v-if="showAdDialog" />
@@ -30,6 +32,7 @@ import WhyChooseUs from './components/WhyChooseUs.vue'
 import TraderTestimonials from './components/TraderTestimonials.vue'
 import GlobalEarnings from './components/GlobalEarnings.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
+import IconLinks from './components/IconLinks.vue'
 
 import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
@@ -103,12 +106,20 @@ onActivated(() => {
   position: relative;
   width: 100vw;
   height: 100%;
-
-  // background-color: $bg-dark-1;
+  background: linear-gradient(180deg, #003640 37%, #074854 100%);
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
-  background: linear-gradient(180deg, #082535 2%, #0b2334 41%);
+
+  .fixed-logo {
+    position: absolute;
+    top: -32px;
+    left: -4px;
+    z-index: 100;
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+  }
 
   .scroll-wrapper {
     position: absolute;

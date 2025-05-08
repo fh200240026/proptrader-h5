@@ -1390,7 +1390,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: '100,000+ ट्रेडर्स शामिल हों',
       NORMAL_TEXT: 'आपके कौशल',
       BOLD_TEXT: ',बड़ा लाभ',
-      SUBTITLE: 'हम आपके कौशल के साथ आपको बड़ा लाभ देते हैं'
+      SUBTITLE: 'हम आपके कौशल के साथ आपको बड़ा लाभ देते हैं',
+      AFFILIATE: {
+        TITLE: 'अफ़िलिएट प्लान शामिल हों',
+        SUBTITLE: '20% तक कमाएं',
+        LEARN_MORE_BTN: 'अधिक जानें'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'एक निःशुल्क $2000',
+        TITLE_LINE2: 'चैलेंज खाता',
+        SUBTITLE: 'केवल यदि आप सफल हैं',
+        CLAIM_NOW_BTN: 'अभी अपना खाता बनाएं'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'अपना खाता आकार चुनें',
@@ -1461,7 +1472,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'हमारे समुदाय से सुनें',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} समीक्षाएँ'
+      RATING_SCORE: '{score}/5 {count} समीक्षाएँ',
+      RATING: 'ट्रस्टपिलोट रेटिंग { rating } / 5 पर आधारित'
     }
   },
   TRADING_CONDITION: {

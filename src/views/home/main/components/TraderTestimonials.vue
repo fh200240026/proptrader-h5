@@ -174,25 +174,25 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .trader-testimonials {
   position: relative;
-  margin-top: -15px;
-  padding: 52px 16px 0;
+  margin-top: 80px;
+  padding: 0 16px;
   overflow: hidden;
   margin-left: auto;
   margin-right: auto;
 
-  &::before {
-    position: absolute;
-    top: 0;
-    left: -44px;
-    z-index: -1;
-    width: 419px;
-    height: 289px;
-    content: '';
-    background-image: url('@/assets/images/home/home-background-traders@2x.png');
-    background-size: 100% 100%;
-    background-position: top center;
-    background-repeat: no-repeat;
-  }
+  // &::before {
+  //   position: absolute;
+  //   top: 0;
+  //   left: -44px;
+  //   z-index: -1;
+  //   width: 419px;
+  //   height: 289px;
+  //   content: '';
+  //   background-image: url('@/assets/images/home/home-background-traders@2x.png');
+  //   background-size: 100% 100%;
+  //   background-position: top center;
+  //   background-repeat: no-repeat;
+  // }
 
   .section-title {
     position: relative;
@@ -202,10 +202,11 @@ onBeforeUnmount(() => {
     padding: 10px 0;
     color: #fff;
     font-family: $font-family-sf-ui-display;
-    font-size: 22px;
+    font-size: 30px;
     font-weight: 800;
     text-align: center;
-    margin-bottom: 16px;
+    line-height: 32px;
+    margin-bottom: 35px;
   }
 
   .testimonials-slider {
@@ -333,7 +334,7 @@ onBeforeUnmount(() => {
     z-index: 1;
     display: flex;
     justify-content: center;
-    margin-top: 24px;
+    margin-top: 30px;
     padding: 0 16px;
   }
 }

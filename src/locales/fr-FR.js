@@ -1400,7 +1400,18 @@ export const TEXTS = {
       NORMAL_TEXT: 'Votre compétence',
       BOLD_TEXT: ', Grand profit',
       SUBTITLE:
-        'Nous finançons des traders comme vous pour tirer parti de vos compétences et réaliser de grands profits'
+        'Nous finançons des traders comme vous pour tirer parti de vos compétences et réaliser de grands profits',
+      AFFILIATE: {
+        TITLE: "Rejoignez le plan d'affiliation",
+        SUBTITLE: "Gagnez jusqu'à 20%",
+        LEARN_MORE_BTN: 'En savoir plus'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Obtenir un compte de défi gratuit de 2000 $',
+        TITLE_LINE2: 'compte de défi',
+        SUBTITLE: 'Payez uniquement si vous réussissez',
+        CLAIM_NOW_BTN: 'Réclamer maintenant'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Choisissez votre taille de compte',
@@ -1473,7 +1484,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Écoutez nos communautés',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Avis'
+      RATING_SCORE: '{score}/5 {count} Avis',
+      RATING: 'Avis { rating } / 5 basé sur'
     }
   },
   TRADING_CONDITION: {

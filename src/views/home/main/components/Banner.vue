@@ -57,15 +57,18 @@
 
       <!-- 活动banner -->
       <van-swipe-item
-        v-for="banner in homeData.banners"
+        v-for="banner in homeData.banners.slice(1, 2)"
         :key="banner.id"
-        @click="handleBannerClick(banner)"
         v-loading="{
           show: homeDataLoading,
-          height: '383px'
+          height: '535px'
         }"
       >
-        <img class="banner-img" :src="banner.picUrl" alt="" @load="handleImageLoad(banner.id)" />
+        <component
+          :is="resolveBannerComponent(banner.id)"
+          :banner-data="banner"
+          @handleBannerClick="handleBannerClick"
+        />
       </van-swipe-item>
     </van-swipe>
   </div>
@@ -76,7 +79,15 @@ import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
-import { ref, watch, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
+import {
+  ref,
+  watch,
+  onMounted,
+  onBeforeUnmount,
+  computed,
+  nextTick,
+  defineAsyncComponent
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from './StartChallengeButton.vue'
 import { useThemeColor } from '@/composables/useThemeColor'
@@ -114,20 +125,29 @@ const avatarList = computed(() => {
   return []
 })
 
+const BannerAffiliate = defineAsyncComponent(() => import('./banner/BannerAffiliate.vue'))
+const BannerFree2000 = defineAsyncComponent(() => import('./banner/BannerFree2000.vue'))
+
+const bannerIdToComponentMap = {
+  '1917420858330189825': BannerAffiliate,
+  '1909187405554044930': BannerFree2000
+}
+
+const resolveBannerComponent = bannerId => {
+  const component = bannerIdToComponentMap[bannerId]
+  if (!component) {
+    console.warn(
+      `Banner.vue: No component mapped for banner ID: ${bannerId}. Please check bannerIdToComponentMap.`
+    )
+  }
+  return component || null // Return null if no mapping or fallback, van-swipe-item will be empty
+}
+
 // 处理轮播切换事件
 const handleSwiperChange = async index => {
   currentBannerIndex.value = index
-
-  // 根据当前轮播图的索引设置对应的主题色
-  // if (index === 0) {
-  //   // 默认banner
-  //   updateBannerThemeColor('default')
-  // } else {
-  //   // 活动banner
-  //   const banner = homeData.value.banners[index - 1]
-  //   if (banner) {
-  //     updateBannerThemeColor(banner.id)
-  //   }
+  // if (homeData.value.banners && homeData.value.banners[index]) {
+  //   updateBannerThemeColor(homeData.value.banners[index].id);
   // }
 }
 
@@ -210,140 +230,156 @@ const handleBannerClick = banner => {
 
 // 在组件挂载时初始化第一张轮播图的主题色
 onMounted(() => {
-  // updateBannerThemeColor('default')
+  // if (homeData.value.banners && homeData.value.banners.length > 0) {
+  //   const firstBanner = homeData.value.banners[0]
+  //   updateBannerThemeColor(firstBanner.id)
+  // }
 })
+
+watch(
+  () => homeData.value.banners,
+  newBanners => {
+    if (newBanners && newBanners.length > 0) {
+      console.log('Banner data updated:', newBanners)
+    }
+  },
+  { immediate: true, deep: true }
+)
 </script>
 
 <style lang="scss" scoped>
 .banner-item {
   position: relative;
-  margin-top: -50px;
+  margin-top: -44px;
+}
 
-  .banner-swipe {
-    position: relative;
-    z-index: 1;
-    height: 383px;
+.banner-swipe {
+  position: relative;
+  z-index: 1;
 
-    .banner-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+  // height: 383px;
+
+  height: 535px;
+
+  .banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .banner-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    width: 100%;
+    height: 100%;
+    padding: 0 14px;
+
+    .banner-title {
+      display: flex;
+      margin: 100px 0 10px;
+      color: #fff;
+      font-size: 24px;
+      line-height: 30px;
+
+      .normal-text {
+        font-family: $font-family-sf-ui-display;
+        font-weight: 500;
+      }
+
+      .bold-text {
+        font-family: $font-family-sf-ui-display;
+        font-weight: 800;
+      }
     }
 
-    .banner-content {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 2;
+    .banner-subtitle {
+      margin: 0;
+      color: #fff;
+      opacity: 0.8;
+      font-family: $font-family-sf-ui-display;
+      font-size: 12px;
+      font-weight: normal;
+      line-height: 16px;
+      letter-spacing: 0;
+      max-width: 252px;
+    }
+
+    .challenge-btn-wrapper {
+      margin-top: 20px;
+    }
+
+    // 修改traders样式以适应新的位置
+    .traders {
       display: flex;
-      flex-direction: column;
-      justify-content: start;
-      align-items: start;
-      width: 100%;
-      height: 100%;
-      padding: 0 14px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
 
-      .banner-title {
+      .avatar-container {
+        position: relative;
+        width: 38px;
+        height: 24px;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+
+      .avatar-list {
+        position: relative;
         display: flex;
-        margin: 100px 0 10px;
-        color: #fff;
-        font-size: 24px;
-        line-height: 30px;
-
-        .normal-text {
-          font-family: $font-family-sf-ui-display;
-          font-weight: 500;
-        }
-
-        .bold-text {
-          font-family: $font-family-sf-ui-display;
-          font-weight: 800;
-        }
-      }
-
-      .banner-subtitle {
-        margin: 0;
-        color: #fff;
-        opacity: 0.8;
-        font-family: $font-family-sf-ui-display;
-        font-size: 12px;
-        font-weight: normal;
-        line-height: 16px;
-        letter-spacing: 0;
-        max-width: 252px;
-      }
-
-      .challenge-btn-wrapper {
-        margin-top: 20px;
-      }
-
-      // 修改traders样式以适应新的位置
-      .traders {
-        display: flex;
-        justify-content: flex-start;
         align-items: center;
-        gap: 7px;
-        margin-top: 10px;
+        height: 100%;
 
-        .avatar-container {
+        .avatar-slot {
           position: relative;
-          width: 38px;
-          height: 24px;
-          border-radius: 50%;
-          overflow: hidden;
-        }
+          width: 17px;
+          height: 17px;
+          margin-left: -4px;
+          flex-shrink: 0;
 
-        .avatar-list {
-          position: relative;
-          display: flex;
-          align-items: center;
-          height: 100%;
+          &:first-child {
+            margin-left: 0;
+          }
 
-          .avatar-slot {
-            position: relative;
-            width: 17px;
-            height: 17px;
-            margin-left: -4px;
-            flex-shrink: 0;
-
-            &:first-child {
-              margin-left: 0;
-            }
-
-            .avatar {
-              width: 100%;
-              height: 100%;
-              border-radius: 50%;
-              border: 1px solid #fff;
-              object-fit: cover;
-            }
+          .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid #fff;
+            object-fit: cover;
           }
         }
+      }
 
-        .traders-count {
-          color: #fff;
-          font-family: $font-family-sf-medium;
-          font-size: 9px;
-          font-weight: 600;
-          text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
-        }
+      .traders-count {
+        color: #fff;
+        font-family: $font-family-sf-medium;
+        font-size: 9px;
+        font-weight: 600;
+        text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
       }
     }
+  }
 
-    :deep(.van-swipe__indicators) {
-      bottom: 125px;
-      display: none;
+  :deep(.van-swipe__indicators) {
+    bottom: 125px;
+    display: none;
 
-      .van-swipe__indicator {
-        width: 5px;
-        height: 5px;
-        margin: 0 2px;
-        background: rgb(255 255 255 / 40%);
-        opacity: 1;
+    .van-swipe__indicator {
+      width: 5px;
+      height: 5px;
+      margin: 0 2px;
+      background: rgb(255 255 255 / 40%);
+      opacity: 1;
 
-        &--active {
-          background: #fff;
-        }
+      &--active {
+        background: #fff;
       }
     }
   }

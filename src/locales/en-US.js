@@ -1399,7 +1399,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: 'Join 100,000+ Traders',
       NORMAL_TEXT: 'Your Skill',
       BOLD_TEXT: ',Big Profit',
-      SUBTITLE: 'We fund traders like you to leverage your skills to make big profits'
+      SUBTITLE: 'We fund traders like you to leverage your skills to make big profits',
+      AFFILIATE: {
+        TITLE: 'Join Affiliate Plan',
+        SUBTITLE: 'Earn up to 20%',
+        LEARN_MORE_BTN: 'Learn More'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Get a free $2000',
+        TITLE_LINE2: 'challenge account',
+        SUBTITLE: 'Pay only if you succeed',
+        CLAIM_NOW_BTN: 'Claim Now'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Choose Your Account Size',
@@ -1470,7 +1481,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Hear it from our community',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Reviews'
+      RATING_SCORE: '{score}/5 {count} Reviews',
+      RATING: 'Rated { rating } / 5 based on'
     }
   },
   TRADING_CONDITION: {

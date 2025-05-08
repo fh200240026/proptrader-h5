@@ -1399,7 +1399,18 @@ export const TEXTS = {
       NORMAL_TEXT: 'A Sua Competência',
       BOLD_TEXT: ', Grande Lucro',
       SUBTITLE:
-        'Financiamos traders como você para aproveitar as suas competências para obter grandes lucros'
+        'Financiamos traders como você para aproveitar as suas competências para obter grandes lucros',
+      AFFILIATE: {
+        TITLE: 'Junte-se ao Plan Afiliado',
+        SUBTITLE: 'Ganhe até 20%',
+        LEARN_MORE_BTN: 'Saiba Mais'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Obtenha um $2000',
+        TITLE_LINE2: 'conta de desafio',
+        SUBTITLE: 'Pagar apenas se você conseguir',
+        CLAIM_NOW_BTN: 'Klaim Agora'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Escolha o Tamanho da Sua Conta',
@@ -1470,7 +1481,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Ouça a nossa comunidade',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Avaliações'
+      RATING_SCORE: '{score}/5 {count} Avaliações',
+      RATING: 'Avaliação { rating } / 5 baseada em'
     }
   },
   TRADING_CONDITION: {

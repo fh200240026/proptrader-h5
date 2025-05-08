@@ -1380,7 +1380,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: 'Tham gia 100,000+ nhà giao dịch',
       NORMAL_TEXT: 'Kỹ năng của bạn',
       BOLD_TEXT: ',Lợi nhuận lớn',
-      SUBTITLE: 'Chúng tôi hỗ trợ bạn như bạn để thành công'
+      SUBTITLE: 'Chúng tôi hỗ trợ bạn như bạn để thành công',
+      AFFILIATE: {
+        TITLE: 'Tham gia kế hoạch đối tác',
+        SUBTITLE: 'Kiếm được lên đến 20%',
+        LEARN_MORE_BTN: 'Tìm hiểu thêm'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Nhận $2000 miễn phí',
+        TITLE_LINE2: 'tài khoản thử thách',
+        SUBTITLE: 'Chỉ cần nếu bạn thành công',
+        CLAIM_NOW_BTN: 'Nhận ngay'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Chọn quy mô tài khoản của bạn',
@@ -1451,7 +1462,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Nghe từ cộng đồng của chúng tôi',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} đánh giá'
+      RATING_SCORE: '{score}/5 {count} đánh giá',
+      RATING: 'Đánh giá { rating } / 5 dựa trên'
     }
   },
   TRADING_CONDITION: {

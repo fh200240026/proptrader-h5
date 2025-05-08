@@ -1,13 +1,13 @@
 <template>
   <div class="start-challenge-btn" @click="navigate">
     <span class="btn-text">{{ t('BUTTONS.START_CHALLENGE') }}</span>
-    <img
+    <!-- <img
       v-if="type === 'image'"
       src="@/assets/images/home/home-start-challenge-btn-arrow@2x.png"
       alt="arrow"
       class="btn-arrow"
     />
-    <van-icon v-else class="btn-arrow-type2" name="arrow" color="#fff" size="12" />
+    <van-icon v-else class="btn-arrow-type2" name="arrow" color="#fff" size="12" /> -->
   </div>
 </template>
 
@@ -75,15 +75,17 @@ const navigate = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 160px;
-  height: 34px;
+
+  // width: 160px;
+  // height: 34px;
+  min-width: 134px;
+  height: 42px;
+  padding: 12px 15px;
+  border-radius: 10px;
   background: #e25728;
   color: #fff;
-  font-size: 14px;
-  font-weight: 600;
   text-align: center;
   vertical-align: middle;
-  border-radius: 4px;
   cursor: pointer;
   user-select: none;
   transition:
@@ -99,6 +101,8 @@ const navigate = () => {
   .btn-text {
     font-family: $font-family-sf-ui-display;
     margin-right: 3px;
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .btn-arrow {

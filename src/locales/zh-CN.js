@@ -1360,7 +1360,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: '加入100,000+交易者',
       NORMAL_TEXT: '您的技能',
       BOLD_TEXT: ',大利润',
-      SUBTITLE: '我们资助您这样的交易者，利用您的技能赚取大利润'
+      SUBTITLE: '我们资助您这样的交易者，利用您的技能赚取大利润',
+      AFFILIATE: {
+        TITLE: '加入合作伙伴计划',
+        SUBTITLE: '赚取高达20%',
+        LEARN_MORE_BTN: '了解更多'
+      },
+      FREE_2000: {
+        TITLE_LINE1: '获取一个免费的$2000',
+        TITLE_LINE2: '挑战账户',
+        SUBTITLE: '仅在您成功时支付',
+        CLAIM_NOW_BTN: '立即领取'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: '选择您的账户规模',
@@ -1432,7 +1443,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: '听听我们社区的声音',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count}条评论'
+      RATING_SCORE: '{score}/5 {count}条评论',
+      RATING: '评分 { rating } / 5 基于'
     }
   },
   TRADING_CONDITION: {

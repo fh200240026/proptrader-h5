@@ -1383,7 +1383,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: 'ร่วมกับ 100,000+ เทรดเดอร์',
       NORMAL_TEXT: 'ทักษะของคุณ',
       BOLD_TEXT: ',กำไรมหาศาล',
-      SUBTITLE: 'เราสนับสนุนคุณเป็นเทรดเดอร์เพื่อให้คุณสามารถทำให้กำไรมหาศาล'
+      SUBTITLE: 'เราสนับสนุนคุณเป็นเทรดเดอร์เพื่อให้คุณสามารถทำให้กำไรมหาศาล',
+      AFFILIATE: {
+        TITLE: 'เข้าร่วมแพ็คเกจคู่ค้า',
+        SUBTITLE: 'รับสูงสุด 20%',
+        LEARN_MORE_BTN: 'เรียนรู้เพิ่มเติม'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'รับ $2000',
+        TITLE_LINE2: 'ความท้าทายบัญชี',
+        SUBTITLE: 'จ่ายเฉพาะถ้าคุณสำเร็จ',
+        CLAIM_NOW_BTN: 'รับทรัพย์สิน'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'เลือกขนาดบัญชีของคุณ',
@@ -1454,7 +1465,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'ฟังจากชุมชนของเรา',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} รีวิว'
+      RATING_SCORE: '{score}/5 {count} รีวิว',
+      RATING: 'รีวิว { rating } / 5 ของ'
     }
   },
   TRADING_CONDITION: {

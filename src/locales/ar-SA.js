@@ -1392,7 +1392,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: 'انضم إلى أكثر من 100,000 متداول',
       NORMAL_TEXT: 'مهاراتك',
       BOLD_TEXT: '، أرباح كبيرة',
-      SUBTITLE: 'نحن نمول المتداولين مثلك لاستغلال مهاراتك لتحقيق أرباح كبيرة'
+      SUBTITLE: 'نحن نمول المتداولين مثلك لاستغلال مهاراتك لتحقيق أرباح كبيرة',
+      AFFILIATE: {
+        TITLE: 'انضم إلى برنامج الشركاء',
+        SUBTITLE: 'كسب حتى 20%',
+        LEARN_MORE_BTN: 'اكتشف المزيد'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'احصل على حساب تحدي مجاني بقيمة 2000 دولار',
+        TITLE_LINE2: 'قم بالتحدي فقط إذا حققت النجاح',
+        SUBTITLE: 'قم بالدفع فقط إذا حققت النجاح',
+        CLAIM_NOW_BTN: 'ادفع الآن'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'اختر حجم حسابك',
@@ -1463,7 +1474,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'استمع إلى مجتمعنا',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} تقييم'
+      RATING_SCORE: '{score}/5 {count} تقييم',
+      RATING: 'تقييم { rating } / 5 بناءً على'
     }
   },
   TRADING_CONDITION: {

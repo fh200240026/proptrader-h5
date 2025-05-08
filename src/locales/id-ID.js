@@ -1396,7 +1396,18 @@ export const TEXTS = {
       NORMAL_TEXT: 'Keahlian Anda',
       BOLD_TEXT: ',Keuntungan Besar',
       SUBTITLE:
-        'Kuasai keahlian trading Anda untuk mendapatkan akun hingga $200.000 dan hingga 80% dari keuntungan simulasi Anda. Tanpa perlu modal. Trading dengan dana kami.'
+        'Kuasai keahlian trading Anda untuk mendapatkan akun hingga $200.000 dan hingga 80% dari keuntungan simulasi Anda. Tanpa perlu modal. Trading dengan dana kami.',
+      AFFILIATE: {
+        TITLE: 'Bergabung dengan Plan Afiliasi',
+        SUBTITLE: 'Menghasilkan hingga 20%',
+        LEARN_MORE_BTN: 'Pelajari lebih lanjut'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Dapatkan akun tantangan gratis $2000',
+        TITLE_LINE2: 'akun tantangan',
+        SUBTITLE: 'Bayar hanya jika Anda berhasil',
+        CLAIM_NOW_BTN: 'Klaim Sekarang'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Pilih Ukuran Akun Anda',
@@ -1467,7 +1478,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Dengarkan dari komunitas kami',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Ulasan'
+      RATING_SCORE: '{score}/5 {count} Ulasan',
+      RATING: 'Ulasan { rating } / 5 berdasarkan'
     }
   },
   TRADING_CONDITION: {

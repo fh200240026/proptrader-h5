@@ -1398,7 +1398,18 @@ export const TEXTS = {
       NORMAL_TEXT: 'Tu Habilidad',
       BOLD_TEXT: ', Gran Beneficio',
       SUBTITLE:
-        'Financiamos a traders como tú para aprovechar tus habilidades y obtener grandes beneficios'
+        'Financiamos a traders como tú para aprovechar tus habilidades y obtener grandes beneficios',
+      AFFILIATE: {
+        TITLE: 'Únete al Plan de Afiliados',
+        SUBTITLE: 'Gana hasta el 20%',
+        LEARN_MORE_BTN: 'Aprende más'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'Obtén un desafío de cuenta de $2000',
+        TITLE_LINE2: 'gratuito',
+        SUBTITLE: 'Paga solo si tienes éxito',
+        CLAIM_NOW_BTN: 'Reclamar Ahora'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'Elige tu Tamaño de Cuenta',
@@ -1469,7 +1480,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'Escucha a nuestra comunidad',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} Reseñas'
+      RATING_SCORE: '{score}/5 {count} Reseñas',
+      RATING: 'Reseña { rating } / 5 basada en'
     }
   },
   TRADING_CONDITION: {

@@ -106,9 +106,9 @@ watch(
 <style lang="scss" scoped>
 .global-earnings {
   position: relative;
-  margin-top: 0;
+  margin-top: 50px;
   padding: 52px 0 20px;
-  overflow: hidden;
+  overflow: visible;
   margin-left: auto;
   margin-right: auto;
 
@@ -131,13 +131,13 @@ watch(
 
   &::after {
     position: absolute;
-    bottom: 45px;
+    bottom: 100px;
     left: 0;
     z-index: -1;
     width: 100%;
     height: 143px;
-    background: linear-gradient(180deg, #0b2334 22%, rgb(11 35 52 / 0%) 100%);
     content: '';
+    background: linear-gradient(180deg, #033d47 22%, rgb(11 35 52 / 0%) 100%);
     filter: blur(20px);
   }
 
@@ -146,13 +146,14 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 15px 0;
+    margin: 5px 0 30px;
     padding: 10px 0;
     color: #fff;
     font-family: $font-family-sf-ui-display;
-    font-size: 22px;
+    font-size: 30px;
     font-weight: 800;
     text-align: center;
+    line-height: 32px;
   }
 
   .earnings-wrapper {

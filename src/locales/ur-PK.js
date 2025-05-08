@@ -1369,7 +1369,18 @@ export const TEXTS = {
       JOIN_TRADERS_COUNT: '100,000+ ٹریڈرز سے شامل ہوں',
       NORMAL_TEXT: 'آپ کی مہارتیں',
       BOLD_TEXT: ',بڑا منافع',
-      SUBTITLE: 'ہم آپ کی مہارتوں کے ساتھ آپ کو منافع دیتے ہیں'
+      SUBTITLE: 'ہم آپ کی مہارتوں کے ساتھ آپ کو منافع دیتے ہیں',
+      AFFILIATE: {
+        TITLE: 'افلیٹ پلن میں شامل ہوں',
+        SUBTITLE: '20% تک سرمایہ کریں',
+        LEARN_MORE_BTN: 'مزید سیکھیں'
+      },
+      FREE_2000: {
+        TITLE_LINE1: 'مفت $2000',
+        TITLE_LINE2: 'چیلنج اکاؤنٹ',
+        SUBTITLE: 'صرف جب آپ کو منافع ہوں',
+        CLAIM_NOW_BTN: 'ابھی جمع کریں'
+      }
     },
     ACCOUNTSIZE: {
       TITLE: 'اپنا اکاؤنٹ سائز منتخب کریں',
@@ -1440,7 +1451,8 @@ export const TEXTS = {
     COMMUNITY_REVIEWS: {
       TITLE: 'ہماری کمیونٹی سے سنیں',
       TRUSTPILOT: 'Trustpilot',
-      RATING_SCORE: '{score}/5 {count} جائزے'
+      RATING_SCORE: '{score}/5 {count} جائزے',
+      RATING: 'جائزہ { rating } / 5 پر مبنی'
     }
   },
   TRADING_CONDITION: {
