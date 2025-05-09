@@ -12,9 +12,9 @@
       >
         <div class="video-preview">
           <img :src="trader.picUrl" class="trader-image" alt="trader" />
-          <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+          <!-- <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
             <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
-          </div>
+          </div> -->
         </div>
         <div class="trader-info">
           <div class="name-country">
@@ -44,7 +44,16 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
+import {
+  computed,
+  ref,
+  onMounted,
+  onBeforeUnmount,
+  nextTick,
+  watch,
+  onActivated,
+  onDeactivated
+} from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
@@ -61,6 +70,12 @@ const videoData = computed(() => homeDataStore.homeData?.videoData || [])
 const currentIndex = ref(1) // 默认中间卡片为活跃状态
 const sliderRef = ref(null)
 const cardRefs = ref([])
+
+// 自动滚动相关状态
+const animationFrameId = ref(null)
+const isSliderHovered = ref(false)
+const autoScrollRestartDelay = 4000
+const scrollSpeed = 0.5
 
 // 视频播放相关状态
 const videoPlayerVisible = ref(false)
@@ -92,8 +107,20 @@ const debounce = (fn, delay) => {
 
 // 设置活跃卡片并滚动到中间
 const setActiveCard = index => {
-  currentIndex.value = index
-  scrollToCard(index)
+  if (!videoData.value || videoData.value.length === 0) return
+  const validIndex = Math.max(0, Math.min(index, videoData.value.length - 1))
+
+  stopAutoSlide() // 停止连续滚动
+
+  currentIndex.value = validIndex
+  scrollToCard(validIndex) // 平滑滚动到选定卡片
+
+  // 延迟后重启自动滚动
+  setTimeout(() => {
+    if (!isSliderHovered.value && videoData.value.length > 1) {
+      startAutoSlide()
+    }
+  }, autoScrollRestartDelay)
 }
 
 // 滚动到指定卡片
@@ -114,9 +141,9 @@ const scrollToCard = index => {
   })
 }
 
-// 处理滚动事件
+// 处理滚动事件，当用户手动滚动时更新当前索引
 const handleScroll = () => {
-  if (!sliderRef.value || !cardRefs.value.length) return
+  if (!sliderRef.value || !cardRefs.value.length || isSliderHovered.value) return // 如果正在悬停，则不因自动滚动触发的scroll事件更新
 
   const sliderRect = sliderRef.value.getBoundingClientRect()
   const centerX = sliderRect.left + sliderRect.width / 2
@@ -142,17 +169,96 @@ const handleScroll = () => {
 }
 
 const setDefaultIndex = () => {
-  currentIndex.value = 1
-  nextTick(() => {
-    scrollToCard(currentIndex.value)
-  })
+  if (videoData.value && videoData.value.length > 0) {
+    const initialIndex = videoData.value.length > 1 ? 1 : 0
+    currentIndex.value = initialIndex
+    nextTick(() => {
+      // scrollToCard 会使卡片居中，对于连续滚动，初始位置设为0可能更合适
+      // 或者，首次加载时仍居中到 initialIndex，然后连续滚动开始
+      if (sliderRef.value && videoData.value.length <= 1) {
+        // 如果只有一个或没有，不需要特殊滚动处理
+        scrollToCard(currentIndex.value)
+      } else if (sliderRef.value) {
+        // 对于连续滚动，我们通常从头开始，但如果需要首次定位到某卡片，scrollToCard可以保留
+        // 若希望从头连续滚动，则可以设置 sliderRef.value.scrollLeft = 0;
+        // 这里保留首次居中，然后开始连续滚动
+        scrollToCard(currentIndex.value)
+      }
+    })
+  } else {
+    currentIndex.value = 0
+  }
+}
+
+// --- 自动滚动逻辑 (连续平滑) ---
+const startAutoSlide = () => {
+  stopAutoSlide() // 先停止任何已存在的动画
+  if (!sliderRef.value || !videoData.value || videoData.value.length <= 1) return
+  if (sliderRef.value.scrollWidth <= sliderRef.value.clientWidth) return // 内容不足以滚动
+
+  const animateScroll = () => {
+    if (!sliderRef.value) {
+      stopAutoSlide()
+      return
+    }
+    if (isSliderHovered.value) {
+      animationFrameId.value = requestAnimationFrame(animateScroll) // 保持监听，但不滚动
+      return
+    }
+
+    sliderRef.value.scrollLeft += scrollSpeed
+
+    if (
+      sliderRef.value.scrollLeft >=
+      sliderRef.value.scrollWidth - sliderRef.value.clientWidth - 1
+    ) {
+      // -1 to avoid potential floating point issues making it stick
+      // 无缝循环处理：可以考虑复制元素或直接跳回。为简单起见，先跳回。
+      // 为了更平滑的循环，通常需要复制列表项。这里简单重置。
+      // 或者滚动回一个稍微靠前的位置，然后让它自然结束再跳
+      sliderRef.value.scrollLeft = 0
+    }
+    animationFrameId.value = requestAnimationFrame(animateScroll)
+  }
+  animationFrameId.value = requestAnimationFrame(animateScroll)
+}
+
+const stopAutoSlide = () => {
+  if (animationFrameId.value) {
+    cancelAnimationFrame(animationFrameId.value)
+    animationFrameId.value = null
+  }
+}
+
+const handleMouseEnter = () => {
+  isSliderHovered.value = true
+}
+
+const handleMouseLeave = () => {
+  isSliderHovered.value = false
+}
+
+const handleTouchStart = () => {
+  isSliderHovered.value = true // 触摸时暂停滚动
+}
+
+const handleTouchEnd = () => {
+  isSliderHovered.value = false // 触摸释放时恢复滚动
 }
 
 watch(
-  () => videoData.value.length,
-  newLength => {
-    if (newLength > 0) {
+  videoData,
+  newData => {
+    if (newData && newData.length > 0) {
       setDefaultIndex()
+      nextTick(() => {
+        if (!isSliderHovered.value && newData.length > 1) {
+          startAutoSlide()
+        }
+      })
+    } else {
+      stopAutoSlide()
+      currentIndex.value = 0
     }
   },
   { immediate: true, deep: true }
@@ -160,14 +266,33 @@ watch(
 
 onActivated(() => {
   setDefaultIndex()
+  nextTick(() => {
+    if (!isSliderHovered.value && videoData.value && videoData.value.length > 1) {
+      startAutoSlide()
+    }
+  })
+})
+
+onDeactivated(() => {
+  stopAutoSlide()
 })
 
 onMounted(() => {
   sliderRef.value?.addEventListener('scroll', handleScroll)
+  sliderRef.value?.addEventListener('mouseenter', handleMouseEnter)
+  sliderRef.value?.addEventListener('mouseleave', handleMouseLeave)
+  sliderRef.value?.addEventListener('touchstart', handleTouchStart, { passive: true })
+  sliderRef.value?.addEventListener('touchend', handleTouchEnd)
+  // startAutoSlide is handled by watch and onActivated
 })
 
 onBeforeUnmount(() => {
   sliderRef.value?.removeEventListener('scroll', handleScroll)
+  sliderRef.value?.removeEventListener('mouseenter', handleMouseEnter)
+  sliderRef.value?.removeEventListener('mouseleave', handleMouseLeave)
+  sliderRef.value?.removeEventListener('touchstart', handleTouchStart)
+  sliderRef.value?.removeEventListener('touchend', handleTouchEnd)
+  stopAutoSlide()
 })
 </script>
 
@@ -213,7 +338,9 @@ onBeforeUnmount(() => {
     position: relative;
     display: flex;
     align-items: center;
-    height: 190px;
+
+    // height: 190px;
+    height: 200px;
     margin: 0 -16px;
     padding: 0 16px;
     overflow: auto hidden;
@@ -221,9 +348,12 @@ onBeforeUnmount(() => {
 
     .testimonial-card {
       position: relative;
-      flex: 0 0 140px;
-      width: 140px;
-      height: 170px;
+      flex: 0 0 200px;
+
+      // width: 140px;
+      // height: 170px;
+      width: 200px;
+      height: 200px;
       border-radius: 8px;
       overflow: hidden;
       scroll-snap-align: center;
@@ -232,7 +362,7 @@ onBeforeUnmount(() => {
       background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
 
       &.active {
-        height: 190px;
+        // height: 190px;
       }
 
       .video-preview {

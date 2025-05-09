@@ -15,7 +15,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import bannerBg from '@/assets/images/banner/banner-free-2000@2x.jpg'
+import bannerBg from '@/assets/images/banner/banner-free-2000@2x.png'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

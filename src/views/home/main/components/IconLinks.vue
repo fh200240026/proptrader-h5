@@ -1,39 +1,39 @@
 <template>
   <div class="icon-links-container">
     <div class="icon-row social-media-icons">
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-facebook@2x.png" alt="Facebook"
       /></a>
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-x@2x.png" alt="X"
       /></a>
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-instagram@2x.png" alt="Instagram"
       /></a>
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-youtube@2x.png" alt="YouTube"
       /></a>
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-discord@2x.png" alt="Discord"
       /></a>
-      <a href="#" class="icon-link"
+      <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-linkedin@2x.png" alt="LinkedIn"
       /></a>
     </div>
     <div class="icon-row payment-icons">
-      <a href="#" class="icon-link payment-icon"
+      <a href="javascript:void(0);" class="icon-link payment-icon"
         ><img src="@/assets/images/home/home-link-visa@2x.png" alt="Visa"
       /></a>
-      <a href="#" class="icon-link payment-icon"
+      <a href="javascript:void(0);" class="icon-link payment-icon"
         ><img src="@/assets/images/home/home-link-astropay@2x.png" alt="AstroPay"
       /></a>
-      <a href="#" class="icon-link payment-icon"
+      <a href="javascript:void(0);" class="icon-link payment-icon"
         ><img src="@/assets/images/home/home-link-applepay@2x.png" alt="ApplePay"
       /></a>
-      <a href="#" class="icon-link payment-icon"
+      <a href="javascript:void(0);" class="icon-link payment-icon"
         ><img src="@/assets/images/home/home-link-mastercard@2x.png" alt="Mastercard"
       /></a>
-      <a href="#" class="icon-link payment-icon"
+      <a href="javascript:void(0);" class="icon-link payment-icon"
         ><img src="@/assets/images/home/home-link-paysafecard@2x.png" alt="Paysafecard"
       /></a>
     </div>

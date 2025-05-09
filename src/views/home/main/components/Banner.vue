@@ -57,7 +57,7 @@
 
       <!-- 活动banner -->
       <van-swipe-item
-        v-for="banner in homeData.banners.slice(1, 2)"
+        v-for="banner in homeData.banners"
         :key="banner.id"
         v-loading="{
           show: homeDataLoading,
@@ -127,10 +127,12 @@ const avatarList = computed(() => {
 
 const BannerAffiliate = defineAsyncComponent(() => import('./banner/BannerAffiliate.vue'))
 const BannerFree2000 = defineAsyncComponent(() => import('./banner/BannerFree2000.vue'))
+const BannerBuy1Get1 = defineAsyncComponent(() => import('./banner/BannerBuy1Get1.vue'))
 
 const bannerIdToComponentMap = {
   '1917420858330189825': BannerAffiliate,
-  '1909187405554044930': BannerFree2000
+  '1909187405554044930': BannerFree2000,
+  '1920761522598105089': BannerBuy1Get1
 }
 
 const resolveBannerComponent = bannerId => {

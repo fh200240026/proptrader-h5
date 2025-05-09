@@ -1416,6 +1416,13 @@ export const TEXTS = {
         TITLE_LINE2: 'challenge account',
         SUBTITLE: 'Pay only if you succeed',
         CLAIM_NOW_BTN: 'Claim Now'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Buy 1',
+        TITLE_PART2: 'Get 1 Free',
+        SUBTITLE_LINE1: 'Available for $2K to $50K Challenges',
+        SUBTITLE_LINE2: '12 May – 11 June',
+        GET_IT_BTN: 'Get it'
       }
     },
     ACCOUNTSIZE: {

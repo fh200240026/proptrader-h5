@@ -216,9 +216,9 @@
       <div class="price-display">
         {{ currentPrice }} {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}
       </div>
-      <button class="buy-challenge-button" type="primary" @click="goToChallenge">
+      <van-button class="buy-challenge-button" type="primary" @click="goToChallenge">
         {{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}
-      </button>
+      </van-button>
     </div>
 
     <!-- 添加信息弹窗组件 -->
@@ -784,6 +784,7 @@ const goToChallenge = () => {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
+  margin-right: -15px;
   margin-bottom: 24px;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
@@ -800,8 +801,9 @@ const goToChallenge = () => {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 60px;
     height: 40px;
-    margin: 2px;
+    margin: 2px 3px 2px 2px;
     padding: 8px 16px;
 
     // background: #174155;
