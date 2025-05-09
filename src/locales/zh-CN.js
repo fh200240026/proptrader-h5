@@ -604,7 +604,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: '开始阶段评估',
-        START_PROP_TRADER_ACCOUNT: '开始您的 Prop Trader 账户'
+        START_PROP_TRADER_ACCOUNT: '开始您的 Prop Trader 账户',
+        REFRESH: '刷新'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: '您需要登录才能刷新',
+        REFRESH_SUCCESS: '刷新成功',
+        REFRESH_FAILED: '刷新失败'
       }
     },
     STATISTICS: {

@@ -4,6 +4,15 @@
       <h3 class="title">
         {{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}
       </h3>
+      <van-button
+        type="primary"
+        class="refresh-button"
+        :loading="refreshing"
+        :disabled="refreshing"
+        @click="handleRefresh"
+      >
+        {{ t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.REFRESH') }}
+      </van-button>
       <!-- <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" /> -->
     </div>
 
@@ -136,6 +145,7 @@ import { useRouter, useRoute } from 'vue-router'
 import PayLaterBuyNowDialog from '@/components/common/PayLaterBuyNowDialog.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
+import { refreshFtmoAccountApi } from '@/server/api/refresh-ftmo'
 
 const { t } = useI18n()
 
@@ -145,6 +155,10 @@ const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
 const showPayLaterBuyNowDialog = ref(false)
 const accountBalance = ref(2000) // 默认值，将从API获取
+const refreshing = ref(false)
+
+// Define emits
+const emit = defineEmits(['data-refreshed'])
 
 // 从store获取交易详情数据
 const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
@@ -293,6 +307,25 @@ const handlePayLaterBuyNowConfirm = () => {
 const handlePayLaterBuyNowCancel = () => {
   showPayLaterBuyNowDialog.value = false
 }
+
+const handleRefresh = async () => {
+  const login = route.params.id
+  if (!login) {
+    showToast(t('ERRORS.ACCOUNT.REFRESH_MESSAGES.LOGIN_REQUIRED'))
+    return
+  }
+
+  refreshing.value = true
+  try {
+    await refreshFtmoAccountApi({ login })
+    showToast(t('ACCOUNT_DETAIL.OBJECTIVES.REFRESH_MESSAGES.REFRESH_SUCCESS'))
+    emit('data-refreshed')
+  } catch (error) {
+    showToast(response.msg || t('ACCOUNT_DETAIL.OBJECTIVES.REFRESH_MESSAGES.REFRESH_FAILED'))
+  } finally {
+    refreshing.value = false
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -313,6 +346,12 @@ const handlePayLaterBuyNowCancel = () => {
       color: $text-white-0;
       font-family: $font-family-bold;
       font-size: $font-size-large;
+    }
+
+    .refresh-button {
+      min-width: 80px;
+      height: 32px;
+      font-size: 14px;
     }
 
     .info-icon {

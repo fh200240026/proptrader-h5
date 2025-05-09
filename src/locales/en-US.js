@@ -634,7 +634,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account',
+        REFRESH: 'Refresh'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'Account ID is required for refresh',
+        REFRESH_SUCCESS: 'Data refreshed successfully',
+        REFRESH_FAILED: 'Failed to refresh data'
       }
     },
     STATISTICS: {
@@ -2001,8 +2007,8 @@ export const TEXTS = {
       COMMISSION_STRUCTURE: 'Commission Structure',
       EARN_UP_TO: 'Earn up to 20% in commission paid out for each of your referral efforts！',
       COMMISSION: 'Commission',
-      FIRST_PURCHASE: 'First Purchase',
-      SECOND_PURCHASE: 'Second Purchase',
+      FIRST_PURCHASE: 'New Clients',
+      SECOND_PURCHASE: 'Existing Clients',
       REQUIRED_REVENUE: 'Required Revenue',
       BECOME_AFFILIATE: 'Become Affiliate',
       VERIFY_FIRST: 'Please complete verification first to become an affiliate',

@@ -630,7 +630,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'بدء مرحلة التقييم',
-        START_PROP_TRADER_ACCOUNT: 'بدء حساب Prop Trader الخاص بك'
+        START_PROP_TRADER_ACCOUNT: 'بدء حساب Prop Trader الخاص بك',
+        REFRESH: 'تحديث'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'يجب عليك تسجيل الدخول لتحديث البيانات',
+        REFRESH_SUCCESS: 'تم تحديث البيانات بنجاح',
+        REFRESH_FAILED: 'فشل تحديث البيانات'
       }
     },
     STATISTICS: {

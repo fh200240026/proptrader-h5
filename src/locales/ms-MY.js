@@ -628,7 +628,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'Mulakan Fasa Penilaian',
-        START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda'
+        START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda',
+        REFRESH: 'Muat Ulang'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'Anda perlu log masuk untuk memuat ulang',
+        REFRESH_SUCCESS: 'Data berjaya dimuat ulang',
+        REFRESH_FAILED: 'Gagal memuat ulang data'
       }
     },
     STATISTICS: {

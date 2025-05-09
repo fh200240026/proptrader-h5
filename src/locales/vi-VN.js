@@ -614,7 +614,13 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'Bắt đầu đánh giá giai đoạn',
-        START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Prop Trader của bạn'
+        START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Prop Trader của bạn',
+        REFRESH: 'Cập nhật'
+      },
+      REFRESH_MESSAGES: {
+        LOGIN_REQUIRED: 'Bạn cần đăng nhập để cập nhật',
+        REFRESH_SUCCESS: 'Cập nhật thành công',
+        REFRESH_FAILED: 'Cập nhật thất bại'
       }
     },
     STATISTICS: {
