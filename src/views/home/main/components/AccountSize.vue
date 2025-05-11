@@ -124,7 +124,7 @@
           </div>
 
           <!-- 利润目标 -->
-          <div class="step-row">
+          <div v-if="!getCurrentValueIsNull(profitTarget, index + 1)" class="step-row">
             <div class="row-label">
               {{ t('HOME.ACCOUNTSIZE.PROFIT_TARGET') }}
               <img
@@ -141,7 +141,7 @@
           </div>
 
           <!-- 最大日亏损 -->
-          <div class="step-row">
+          <div v-if="!getCurrentValueIsNull(maxDailyLoss, index + 1)" class="step-row">
             <div class="row-label">
               {{ t('HOME.ACCOUNTSIZE.MAX_DAILY_LOSS') }}
               <img
@@ -158,7 +158,7 @@
           </div>
 
           <!-- 最大总亏损 -->
-          <div class="step-row">
+          <div v-if="!getCurrentValueIsNull(maxTotalLoss, index + 1)" class="step-row">
             <div class="row-label">
               {{ t('HOME.ACCOUNTSIZE.MAX_TOTAL_LOSS') }}
               <img
@@ -175,7 +175,7 @@
           </div>
 
           <!-- 最小交易天数 -->
-          <div class="step-row">
+          <div v-if="!getCurrentValueIsNull(minTradingDays, index + 1)" class="step-row">
             <div class="row-label">
               {{ t('HOME.ACCOUNTSIZE.MIN_TRADING_DAYS') }}
               <img
@@ -192,7 +192,7 @@
           </div>
 
           <!-- 交易周期 -->
-          <div class="step-row">
+          <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="step-row">
             <div class="row-label">
               {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
               <img
@@ -302,9 +302,10 @@ const showInfoDialog = async row => {
   if (showInfoLoading.value) return
   try {
     showInfoLoading.value = true
+    const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
     const dialogContent = {
       title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
-      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message`)
+      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}`)
     }
     currentDialog.value = { ...dialogContent, type: row.type }
     dialogVisible.value = true
@@ -638,6 +639,11 @@ const goToChallenge = () => {
     balance: currentBalanceValue.value
   }
   router.push({ name: ROUTES.ADD_CHALLENGE, query: params })
+}
+
+// 获取是否当前的值是否是null
+const getCurrentValueIsNull = (item, index) => {
+  return !item[`step${index}`] || ['/', 'N/A'].includes(item[`step${index}`])
 }
 </script>
 

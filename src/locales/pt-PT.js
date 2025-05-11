@@ -168,56 +168,44 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Taxas',
-      message: `A taxa é-lhe reembolsada com a primeira recompensa quando se torna um Trader VEBSON.`
+      message: 'A taxa é reembolsada com a primeira recompensa quando se torna um Trader VEBSON.',
+      message_two:
+        'A taxa é reembolsada com a primeira recompensa quando se torna um Trader VEBSON.'
     },
     profitTarget: {
       title: 'Meta de Lucro',
-      message: `A Meta de Lucro num Desafio VEBSON é definida em 10% do saldo inicial e 5% na Verificação. Uma meta de lucro significa que um trader alcança um lucro na soma de posições fechadas na conta de negociação atribuída a qualquer momento dentro do Período de Negociação ilimitado. Também, note que para avançar para a próxima fase, todas as posições devem ser fechadas. Por exemplo: Se negociar no Desafio VEBSON com um saldo de conta de $100.000, a sua meta de lucro é $10.000 num Desafio VEBSON e depois $5.000 na Verificação.`
+      message:
+        'A meta de lucro no Desafio VEBSON é definida como 10% do saldo inicial. Isso significa que o trader precisa alcançar lucro com posições fechadas dentro do Período de Negociação ilimitado. Para passar para a próxima fase, todas as posições devem estar fechadas. Exemplo: se negociar com $100.000, o alvo é $10.000.',
+      message_two:
+        'A meta de lucro no Desafio VEBSON é de 10% do saldo inicial e 5% na Avaliação. Isso significa que o trader precisa alcançar lucro com posições fechadas dentro do Período de Negociação ilimitado. Para passar para a próxima fase, todas as posições devem estar fechadas. Exemplo: se negociar com $100.000, a meta é $10.000 no Desafio e depois $5.000 na Verificação.'
     },
     maxDailyLoss: {
       title: 'Perda Diária Máxima',
-      message: `Esta regra também pode ser chamada "stop-loss diário do trader". De acordo com as nossas regras, isto é definido como 5% 
-        do saldo inicial da conta. A regra diz que em qualquer momento do dia [CE(S)T = Hora Central Europeia (de Verão)], o resultado de todas as posições fechadas em soma com os lucros/perdas flutuantes (P/Ls) atualmente abertos não deve atingir o limite de perda diária determinado. A fórmula de contagem:
-
-        Perda diária atual = resultados de posições fechadas deste dia + resultado de posições abertas.
-
-        Por exemplo, no caso de um Desafio VEBSON com o saldo inicial da conta de $200.000, o 
-        limite de Perda Diária Máxima é $10.000. Se acontecer de perder $8.000 nas suas negociações fechadas, a sua conta 
-        não deve diminuir mais de $2.000 neste dia. Também não deve ir para -$2.000 nas suas perdas flutuantes abertas. O limite inclui comissões e swaps.
-
-        Vice-versa, se lucrar $5.000 num dia, então pode permitir-se perder $15.000, mas não mais 
-        que isso. Mais uma vez, lembre-se que a sua Perda Diária Máxima conta também com as suas negociações abertas. 
-        Por exemplo, se num dia, tem negociações fechadas com uma perda de $6.000 e depois abre uma nova 
-        negociação que vai para uma perda flutuante de cerca de -$5.700 mas acaba positiva no final, 
-        infelizmente, já é tarde demais. Num momento, a sua perda diária foi de -$11.700 no capital próprio, 
-        o que é mais do que a perda permitida de $10.000.
-
-        Tenha cuidado pois a Perda Diária Máxima redefine-se à meia-noite CE(S)T! Digamos que um dia teve um 
-        lucro de $4.000. No mesmo dia, tem uma posição aberta com uma perda flutuante atual de 
-        $13.000. Neste dia, a perda diária máxima não é violada. A perda diária atual é $9.000 
-        ($4.000 de lucro fechado – $13.000 de posição aberta). No entanto, se mantiver esta posição com uma perda aberta 
-        de $13.000 após a meia-noite, o limite de perda diária será violado. Isto porque o seu 
-        lucro do dia anterior não conta para um novo dia e a perda aberta de $13.000 excede a perda diária máxima 
-        permitida de $10.000.
-
-        O tamanho da Perda Diária Máxima dá ao trader espaço suficiente para negociar e garante um 
-        risco diário claramente definido para o investidor. Tanto o trader como o investidor beneficiam desta regra pois 
-        o valor da conta não cairá abaixo do limite. É também por isso que o limite de Perda Diária Máxima 
-        inclui as suas possíveis perdas flutuantes.
-
-        Pode obter mais informações sobre o motivo desta regra neste artigo.`
+      message:
+        "Esta regra também é conhecida como 'stop-loss diário do trader'. De acordo com as nossas regras, está definida como 4% do saldo inicial da conta. A regra estabelece que, a qualquer momento do dia [CE(S)T = Hora da Europa Central (Verão)], o resultado de todas as posições encerradas somado ao P/L flutuante atual (lucros/perdas) não deve atingir o limite de perda diária determinado. A fórmula de cálculo:\n\nPerda diária atual = resultados das posições encerradas do dia + resultado das posições abertas.\n\nPor exemplo, no caso de um Desafio VEBSON com um saldo inicial de conta de $200.000, o limite de Perda Diária Máxima é de $8.000. Se você perder $6.000 em negociações encerradas, sua conta não deve diminuir mais do que $2.000 nesse dia. Também não deve ter perdas flutuantes superiores a -$2.000. O limite inclui comissões e swaps.\n\nPor outro lado, se você lucrar $5.000 em um dia, então pode perder até $13.000, mas não mais do que isso. Mais uma vez, lembre-se de que sua Perda Diária Máxima inclui suas negociações abertas. Por exemplo, se em um dia, você tiver negociações encerradas com uma perda de $6.000 e, em seguida, abrir uma nova negociação que entre em uma perda flutuante de cerca de -$3.700, mas que acabe positiva no final, infelizmente, já é tarde demais. Em um momento, sua perda diária foi de -$9.700 no patrimônio, o que é mais do que a perda permitida de $8.000.\n\nTenha cuidado, pois a Perda Diária Máxima é redefinida à meia-noite CE(S)T! Digamos que em um dia você teve um lucro de $4.000. No mesmo dia, você tem uma posição aberta com uma perda flutuante atual de $11.000. Nesse dia, o limite de perda diária não é violado. A perda diária atual é de $7.000 ($4.000 de lucro encerrado – $11.000 de posição aberta). No entanto, se você mantiver essa posição com uma perda aberta de $11.000 após a meia-noite, o limite de perda diária será violado. Isso ocorre porque o lucro do dia anterior não conta para o novo dia, e a perda aberta de $11.000 excede a perda diária máxima permitida de $8.000.\n\nO tamanho da Perda Diária Máxima dá ao trader espaço suficiente para negociar e garante um risco diário claramente definido para o investidor. Tanto o trader quanto o investidor se beneficiam desta regra, pois o valor da conta não cairá abaixo do limite. É por isso que o limite de Perda Diária Máxima inclui suas possíveis perdas flutuantes.",
+      message_two:
+        "Esta regra também é conhecida como 'stop-loss diário do trader'. De acordo com as nossas regras, está definida como 5% do saldo inicial da conta. A regra estabelece que, a qualquer momento do dia [CE(S)T = Hora da Europa Central (Verão)], o resultado de todas as posições encerradas somado ao P/L flutuante atual (lucros/perdas) não deve atingir o limite de perda diária determinado. A fórmula de cálculo:\n\nPerda diária atual = resultados das posições encerradas do dia + resultado das posições abertas.\n\nPor exemplo, no caso de um Desafio VEBSON com um saldo inicial de conta de $200.000, o limite de Perda Diária Máxima é de $10.000. Se você perder $8.000 em negociações encerradas, sua conta não deve diminuir mais do que $2.000 nesse dia. Também não deve ter perdas flutuantes superiores a -$2.000. O limite inclui comissões e swaps.\n\nPor outro lado, se você lucrar $5.000 em um dia, então pode perder até $15.000, mas não mais do que isso. Mais uma vez, lembre-se de que sua Perda Diária Máxima inclui suas negociações abertas. Por exemplo, se em um dia, você tiver negociações encerradas com uma perda de $6.000 e, em seguida, abrir uma nova negociação que entre em uma perda flutuante de cerca de -$5.700, mas que acabe positiva no final, infelizmente, já é tarde demais. Em um momento, sua perda diária foi de -$11.700 no patrimônio, o que é mais do que a perda permitida de $10.000.\n\nTenha cuidado, pois a Perda Diária Máxima é redefinida à meia-noite CE(S)T! Digamos que em um dia você teve um lucro de $4.000. No mesmo dia, você tem uma posição aberta com uma perda flutuante atual de $13.000. Nesse dia, o limite de perda diária não é violado. A perda diária atual é de $9.000 ($4.000 de lucro encerrado – $13.000 de posição aberta). No entanto, se você mantiver essa posição com uma perda aberta de $13.000 após a meia-noite, o limite de perda diária será violado. Isso ocorre porque o lucro do dia anterior não conta para o novo dia, e a perda aberta de $13.000 excede a perda diária máxima permitida de $10.000.\n\nO tamanho da Perda Diária Máxima dá ao trader espaço suficiente para negociar e garante um risco diário claramente definido para o investidor. Tanto o trader quanto o investidor se beneficiam desta regra, pois o valor da conta não cairá abaixo do limite. É por isso que o limite de Perda Diária Máxima inclui suas possíveis perdas flutuantes."
     },
     maxTotalLoss: {
       title: 'Perda Total Máxima',
-      message: `Esta regra também pode ser chamada "stop-loss da conta". O capital próprio da conta de negociação não deve, em nenhum momento durante a duração da conta, diminuir abaixo de 90% do saldo inicial da conta. Para um Desafio VEBSON com um saldo de $100.000, significa que o capital próprio mais baixo possível da conta pode ser $90.000. Mais uma vez, isto é uma soma de posições fechadas e abertas (capital próprio da conta, não saldo). A lógica do cálculo é a mesma que a da Perda Diária Máxima; a única diferença é que não está limitada a um dia, mas a toda a duração do período de teste. O limite inclui comissões e swaps. 10% do saldo inicial da conta dá ao trader espaço suficiente para provar que a sua conta é adequada para o investimento. É um buffer que deve manter o trader no jogo mesmo que haja algumas perdas iniciais. O investidor tem a garantia de que a conta do trader não pode diminuir abaixo de 90% do seu valor em qualquer circunstância.`
+      message:
+        "Esta regra também pode ser chamada de 'stop-loss da conta'. O capital próprio da conta de trading não pode, em nenhum momento durante o período de duração da conta, cair abaixo de 90% do saldo inicial. Para um Desafio VEBSON com um saldo de $100.000, isso significa que o capital mínimo permitido é de $90.000. Novamente, este valor inclui tanto posições fechadas como abertas (capital da conta, não saldo). A lógica de cálculo é igual à da Perda Diária Máxima; a única diferença é que esta regra se aplica durante todo o período de teste. O limite inclui comissões e swaps. A margem de 10% do saldo inicial dá ao trader espaço suficiente para provar que a sua conta é adequada para investimento. É uma margem de segurança que permite ao trader continuar, mesmo que tenha perdas iniciais. O investidor também tem a garantia de que a conta do trader não poderá cair abaixo de 90% do seu valor em nenhuma circunstância.",
+      message_two:
+        "Esta regra também pode ser chamada de 'stop-loss da conta'. O capital próprio da conta de trading não pode, em nenhum momento durante o período de duração da conta, cair abaixo de 90% do saldo inicial. Para um Desafio VEBSON com um saldo de $100.000, isso significa que o capital mínimo permitido é de $90.000. Novamente, este valor inclui tanto posições fechadas como abertas (capital da conta, não saldo). A lógica de cálculo é igual à da Perda Diária Máxima; a única diferença é que esta regra se aplica durante todo o período de teste. O limite inclui comissões e swaps. A margem de 10% do saldo inicial dá ao trader espaço suficiente para provar que a sua conta é adequada para investimento. É uma margem de segurança que permite ao trader continuar, mesmo que tenha perdas iniciais. O investidor também tem a garantia de que a conta do trader não poderá cair abaixo de 90% do seu valor em nenhuma circunstância."
     },
     minTradingDays: {
       title: 'Dias Mínimos de Negociação',
-      message: `Para cumprir este objetivo, deve negociar durante pelo menos 4 dias durante o ciclo de duração atual. Pelo menos uma posição deve ser aberta em cada um destes dias. Um dia de negociação é definido como um dia em que pelo menos uma negociação é executada. Se uma negociação for mantida durante vários dias, apenas o dia em que a negociação foi executada é considerado como o dia de negociação.`
+      message:
+        'Para cumprir este objetivo, deve negociar durante pelo menos 4 dias dentro do ciclo de duração atual. Deve abrir pelo menos uma posição em cada um desses dias. Um dia de negociação é definido como um dia em que pelo menos uma transação é executada. Se uma posição for mantida por vários dias, apenas o dia em que foi executada é considerado como dia de negociação.',
+      message_two:
+        'Para cumprir este objetivo, deve negociar durante pelo menos 4 dias dentro do ciclo de duração atual. Deve abrir pelo menos uma posição em cada um desses dias. Um dia de negociação é definido como um dia em que pelo menos uma transação é executada. Se uma posição for mantida por vários dias, apenas o dia em que foi executada é considerado como dia de negociação.'
     },
     tradingPeriod: {
       title: 'Período Total de Negociação',
-      message: `A tranquilidade é absolutamente crucial para poder focar-se totalmente no seu desempenho de negociação. Não queremos colocar os nossos traders sob pressão desnecessária e, portanto, o Período de Negociação é completamente ilimitado. Com a VENSON, pode ter o tempo que precisar para atingir a sua Meta de Lucro.`
+      message:
+        'Tranquilidade é absolutamente essencial para que possa concentrar-se totalmente no seu desempenho de trading. Não queremos colocar os nossos traders sob pressão desnecessária e, por isso, o Período de Negociação é completamente ilimitado. Com a VEBSON, pode demorar o tempo que precisar para atingir o seu Objetivo de Lucro.',
+      message_two:
+        'Tranquilidade é absolutamente essencial para que possa concentrar-se totalmente no seu desempenho de trading. Não queremos colocar os nossos traders sob pressão desnecessária e, por isso, o Período de Negociação é completamente ilimitado. Com a VEBSON, pode demorar o tempo que precisar para atingir o seu Objetivo de Lucro.'
     }
   },
   ADD_CHALLENGE: {

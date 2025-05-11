@@ -168,56 +168,45 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Frais',
-      message: `Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader VEBSON.`
+      message:
+        'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader VEBSON.',
+      message_two:
+        'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader VEBSON.'
     },
     profitTarget: {
-      title: 'Objectif de profit',
-      message: `L'Objectif de Profit dans un Défi VEBSON est fixé à 10% du solde initial et 5% dans la Vérification. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions fermées sur le compte de trading attribué à tout moment pendant la Période de Trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être fermées. Par exemple : Si vous tradez un Défi VEBSON avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi VEBSON, puis de 5 000 $ dans la Vérification.`
+      title: 'Objectif de Profit',
+      message:
+        "L'objectif de profit dans un Défi VEBSON est fixé à 10 % du solde initial. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi VEBSON avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi VEBSON.",
+      message_two:
+        "L'objectif de profit dans un Défi VEBSON est fixé à 10 % du solde initial et à 5 % dans l'Évaluation. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi VEBSON avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi VEBSON, puis de 5 000 $ dans la Vérification."
     },
     maxDailyLoss: {
-      title: 'Perte quotidienne maximale',
-      message: `Cette règle peut également être appelée "stop-loss quotidien du trader". Selon nos règles, elle est fixée à 5% 
-        du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (d'été)], le résultat de toutes les positions fermées en somme avec les P/L flottants actuellement ouverts (profits/pertes) ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :
-
-        Perte quotidienne actuelle = résultats des positions fermées de ce jour + résultat des positions ouvertes.
-
-        Par exemple, dans le cas d'un Défi VEBSON avec un solde de compte initial de 200 000 $, la 
-        limite de Perte Quotidienne Maximale est de 10 000 $. Si vous perdez 8 000 $ dans vos transactions fermées, votre compte 
-        ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus aller à -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.
-
-        Inversement, si vous gagnez 5 000 $ en une journée, vous pouvez vous permettre de perdre 15 000 $, mais pas plus 
-        que cela. Encore une fois, rappelez-vous que votre Perte Quotidienne Maximale compte également vos transactions ouvertes. 
-        Par exemple, si en une journée, vous avez des transactions fermées avec une perte de 6 000 $ et que vous ouvrez ensuite une nouvelle 
-        transaction qui entre dans une perte flottante de -5 700 $ mais finit par être positive à la fin, 
-        malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -11 700 $ sur l'équité, 
-        ce qui est supérieur à la perte autorisée de 10 000 $.
-
-        Attention car la Perte Quotidienne Maximale se réinitialise à minuit CE(S)T ! Supposons qu'un jour vous ayez un 
-        profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 
-        13 000 $. Ce jour-là, la limite de perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 9 000 $ 
-        (4 000 $ de profit fermé - 13 000 $ de position ouverte). Cependant, si vous conservez cette position avec une perte ouverte de 13 000 $ 
-        après minuit, la limite de perte quotidienne sera violée. C'est parce que votre 
-        profit du jour précédent ne compte pas pour un nouveau jour et la perte ouverte de 13 000 $ dépasse la perte quotidienne maximale 
-        autorisée de 10 000 $.
-
-        La taille de la Perte Quotidienne Maximale donne au trader suffisamment d'espace pour trader et garantit un 
-        risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car 
-        la valeur du compte ne descendra pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale 
-        inclut vos pertes flottantes possibles.
-
-        Vous pouvez obtenir plus d'informations sur pourquoi cette règle est en place dans cet article.`
+      title: 'Perte Quotidienne Maximale',
+      message:
+        "Cette règle peut également être appelée « stop-loss quotidien du trader ». Selon nos règles, elle est fixée à 4 % du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe Centrale (d'été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants actuellement ouverts (profits/pertes) ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :\n\nPerte quotidienne actuelle = résultats des positions clôturées de ce jour + résultat des positions ouvertes.\n\nPar exemple, dans le cas d'un Défi VEBSON avec un solde initial de compte de 200 000 $, la limite de perte quotidienne maximale est de 8 000 $. Si vous perdez 6 000 $ dans vos trades clôturés, votre compte ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus aller à -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.\n\nInversement, si vous réalisez un profit de 5 000 $ en une journée, vous pouvez vous permettre de perdre 13 000 $, mais pas plus que cela. Encore une fois, soyez rappelé que votre Perte Quotidienne Maximale prend en compte vos trades ouverts également. Par exemple, si en une journée, vous avez des trades clôturés avec une perte de 6 000 $ et que vous ouvrez ensuite un nouveau trade qui entre dans une perte flottante de -3 700 $ mais finit par être positif à la fin, malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -9 700 $ sur l'équité, ce qui dépasse la perte autorisée de 8 000 $.\n\nSoyez prudent car la Perte Quotidienne Maximale se réinitialise à minuit CE(S)T ! Disons qu'un jour, vous avez réalisé un profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 11 000 $. Ce jour-là, la perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 7 000 $ (4 000 $ de profit clôturé – 11 000 $ de position ouverte). Cependant, si vous maintenez cette position avec une perte ouverte de 11 000 $ après minuit, la limite de perte quotidienne sera violée. Cela est dû au fait que votre profit du jour précédent ne compte pas pour un nouveau jour et que la perte ouverte de 11 000 $ dépasse la perte quotidienne maximale autorisée de 8 000 $.\n\nLa taille de la Perte Quotidienne Maximale donne au trader suffisamment d'espace pour trader et garantit un risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car la valeur du compte ne tombera pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale inclut vos pertes flottantes possibles.",
+      message_two:
+        "Cette règle peut également être appelée « stop-loss quotidien du trader ». Selon nos règles, elle est fixée à 5 % du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe Centrale (d'été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants actuellement ouverts (profits/pertes) ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :\n\nPerte quotidienne actuelle = résultats des positions clôturées de ce jour + résultat des positions ouvertes.\n\nPar exemple, dans le cas d'un Défi VEBSON avec un solde initial de compte de 200 000 $, la limite de perte quotidienne maximale est de 10 000 $. Si vous perdez 8 000 $ dans vos trades clôturés, votre compte ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus aller à -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.\n\nInversement, si vous réalisez un profit de 5 000 $ en une journée, vous pouvez vous permettre de perdre 15 000 $, mais pas plus que cela. Encore une fois, soyez rappelé que votre Perte Quotidienne Maximale prend en compte vos trades ouverts également. Par exemple, si en une journée, vous avez des trades clôturés avec une perte de 6 000 $ et que vous ouvrez ensuite un nouveau trade qui entre dans une perte flottante de -5 700 $ mais finit par être positif à la fin, malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -11 700 $ sur l'équité, ce qui dépasse la perte autorisée de 10 000 $.\n\nSoyez prudent car la Perte Quotidienne Maximale se réinitialise à minuit CE(S)T ! Disons qu'un jour, vous avez réalisé un profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 13 000 $. Ce jour-là, la perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 9 000 $ (4 000 $ de profit clôturé – 13 000 $ de position ouverte). Cependant, si vous maintenez cette position avec une perte ouverte de 13 000 $ après minuit, la limite de perte quotidienne sera violée. Cela est dû au fait que votre profit du jour précédent ne compte pas pour un nouveau jour et que la perte ouverte de 13 000 $ dépasse la perte quotidienne maximale autorisée de 10 000 $.\n\nLa taille de la Perte Quotidienne Maximale donne au trader suffisamment d'espace pour trader et garantit un risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car la valeur du compte ne tombera pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale inclut vos pertes flottantes possibles."
     },
     maxTotalLoss: {
-      title: 'Perte totale maximale',
-      message: `Cette règle peut également être appelée "stop-loss du compte". L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 90% du solde initial du compte. Pour un Défi VEBSON avec un solde de 100 000 $, cela signifie que l'équité la plus basse possible du compte peut être de 90 000 $. Encore une fois, il s'agit d'une somme des positions fermées et ouvertes (équité du compte, pas le solde). La logique du calcul est la même qu'avec la Perte Quotidienne Maximale; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 10% du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte convient à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y avait des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 90% de sa valeur en aucune circonstance.`
+      title: 'Perte Totale Maximale',
+      message:
+        "Cette règle peut également être appelée « stop-loss du compte ». L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 94 % du solde initial du compte. Pour un Défi VEBSON avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de 94 000 $. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 6 % du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 94 % de sa valeur en aucune circonstance.",
+      message_two:
+        "Cette règle peut également être appelée « stop-loss du compte ». L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 90 % du solde initial du compte. Pour un Défi VEBSON avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de 90 000 $. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 10 % du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 90 % de sa valeur en aucune circonstance."
     },
     minTradingDays: {
-      title: 'Jours de trading minimum',
-      message: `Pour atteindre cet objectif, vous devez trader pendant au moins 4 jours pendant le cycle de durée actuel. Au moins une position doit être ouverte chacun de ces jours. Un jour de trading est défini comme un jour où au moins une transaction est exécutée. Si une transaction est maintenue sur plusieurs jours, seul le jour où la transaction a été exécutée est considéré comme le jour de trading.`
+      title: 'Jours de Trading Minimaux',
+      message:
+        "Pour atteindre cet objectif, vous devez trader pendant au moins 5 jours de trading distincts. Cela signifie que vous devez ouvrir au moins une position chaque jour pendant au moins 5 jours différents. Ces jours n'ont pas besoin d'être consécutifs. Cela nous aide à évaluer la cohérence de votre stratégie de trading.",
+      message_two:
+        "Pour atteindre cet objectif, vous devez trader pendant au moins 5 jours de trading distincts. Cela signifie que vous devez ouvrir au moins une position chaque jour pendant au moins 5 jours différents. Ces jours n'ont pas besoin d'être consécutifs. Cela nous aide à évaluer la cohérence de votre stratégie de trading."
     },
     tradingPeriod: {
-      title: 'Période de trading totale',
-      message: `La tranquillité d'esprit est absolument cruciale pour pouvoir se concentrer pleinement sur sa performance de trading. Nous ne voulons pas mettre nos traders sous une pression inutile et par conséquent, la Période de Trading est complètement illimitée. Avec VENSON, vous pouvez prendre autant de temps que nécessaire pour atteindre votre Objectif de Profit.`
+      title: 'Période de Trading',
+      message:
+        'La durée de la période de trading est illimitée. Vous pouvez prendre tout le temps nécessaire pour atteindre les objectifs requis, tant que vous respectez les règles de perte maximale quotidienne et de perte totale maximale.',
+      message_two:
+        'La durée de la période de trading est illimitée. Vous pouvez prendre tout le temps nécessaire pour atteindre les objectifs requis, tant que vous respectez les règles de perte maximale quotidienne et de perte totale maximale.'
     }
   },
   ADD_CHALLENGE: {

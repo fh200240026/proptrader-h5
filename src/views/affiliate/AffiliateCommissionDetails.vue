@@ -100,7 +100,7 @@
           <div class="details-row two-col">
             <div class="details-col">
               <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_RATE') }}:</div>
-              <div class="details-value">{{ item.commissionRate }}</div>
+              <div class="details-value">{{ (item.commissionRate ?? 0) * 100 }}%</div>
             </div>
             <div class="details-col details-col-2">
               <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION') }}:</div>

@@ -110,6 +110,9 @@ onActivated(() => {
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
+  * {
+    font-family: sans-serif !important;
+  }
 
   .fixed-logo {
     position: absolute;

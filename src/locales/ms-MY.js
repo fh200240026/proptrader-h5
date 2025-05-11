@@ -165,59 +165,45 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Yuran',
-      message: `Yuran tersebut akan dibayar balik kepada anda dengan ganjaran pertama apabila anda menjadi Pedagang VEBSON.`
+      message:
+        'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang VEBSON.',
+      message_two:
+        'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang VEBSON.'
     },
     profitTarget: {
       title: 'Sasaran Keuntungan',
-      message: `Sasaran Keuntungan dalam Cabaran VEBSON ditetapkan pada 10% dari baki awal dan 5% dalam Pengesahan. Sasaran keuntungan bermaksud pedagang mencapai keuntungan dalam jumlah kedudukan tertutup pada akaun perdagangan yang ditugaskan pada bila-bila masa dalam Tempoh Perdagangan tanpa had. Juga, sila ambil perhatian bahawa untuk meneruskan ke fasa seterusnya, semua kedudukan mesti ditutup. Contohnya: Jika anda berdagang Cabaran VEBSON dengan baki akaun $100,000, sasaran keuntungan anda adalah $10,000 dalam Cabaran VEBSON dan kemudian $5,000 dalam Pengesahan.`
+      message:
+        'Sasaran keuntungan dalam Cabaran VEBSON ditetapkan pada 10% daripada baki permulaan. Sasaran ini bermaksud pedagang perlu mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran VEBSON dengan baki $100,000, maka sasaran keuntungan anda ialah $10,000.',
+      message_two:
+        'Sasaran keuntungan dalam Cabaran VEBSON ialah 10% daripada baki permulaan dan 5% dalam Penilaian. Sasaran ini bermaksud pedagang perlu mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran VEBSON dengan baki $100,000, maka sasaran keuntungan ialah $10,000 dalam Cabaran dan $5,000 dalam Pengesahan.'
     },
     maxDailyLoss: {
-      title: 'Kerugian Harian Maksimum',
-      message: `Peraturan ini juga boleh disebut "stop-loss harian pedagang". Menurut peraturan kami, ini ditetapkan sebagai 5% 
-        dari baki akaun awal. Peraturan itu menyatakan bahawa pada bila-bila masa sehari [CE(S)T = Masa Eropah Tengah (Musim Panas)], 
-        hasil semua kedudukan tertutup bersama dengan P/L terapung yang sedang dibuka (untung/rugi) tidak boleh mencapai had kerugian harian yang ditetapkan. 
-        Formula pengiraan:
-
-        Kerugian harian semasa = hasil kedudukan tertutup hari ini + hasil kedudukan terbuka.
-
-        Contohnya, dalam kes Cabaran VEBSON dengan baki akaun awal $200,000, had 
-        Kerugian Harian Maksimum adalah $10,000. Jika anda kebetulan kehilangan $8,000 dalam perdagangan tertutup anda, akaun anda 
-        tidak boleh menurun lebih dari $2,000 hari ini. Ia juga tidak boleh pergi -$2,000 dalam kerugian terapung terbuka anda. 
-        Had ini termasuk komisen dan swap.
-
-        Sebaliknya, jika anda mendapat keuntungan $5,000 dalam satu hari, maka anda mampu kehilangan $15,000, tetapi tidak lebih 
-        dari itu. Sekali lagi, diingatkan bahawa Kerugian Harian Maksimum anda juga mengira perdagangan terbuka anda. 
-        Contohnya, jika dalam satu hari, anda mempunyai perdagangan tertutup dengan kerugian $6,000 dan kemudian anda membuka perdagangan baharu 
-        yang memasuki kerugian terapung sebanyak -$5,700 tetapi akhirnya positif, 
-        malangnya, sudah terlambat. Pada satu saat, kerugian harian anda adalah -$11,700 pada ekuiti, 
-        yang lebih dari kerugian yang dibenarkan sebanyak $10,000.
-
-        Berhati-hati kerana Kerugian Harian Maksimum ditetapkan semula pada tengah malam CE(S)T! Katakan suatu hari anda mempunyai 
-        keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai kedudukan terbuka dengan kerugian terapung saat ini sebanyak 
-        $13,000. Pada hari ini, kerugian harian maksimum tidak dilanggar. Kerugian harian semasa adalah $9,000 
-        ($4,000 keuntungan tertutup – $13,000 kedudukan terbuka). Walau bagaimanapun, jika anda memegang kedudukan ini dengan terbuka 
-        kerugian sebanyak $13,000 selepas tengah malam, had kerugian harian akan dilanggar. Ini kerana 
-        keuntungan hari sebelumnya tidak dikira ke hari baharu dan kerugian terbuka sebanyak $13,000 melebihi kerugian harian maksimum 
-        yang dibenarkan sebanyak $10,000.
-
-        Saiz Kerugian Harian Maksimum memberi pedagang ruang yang cukup untuk berdagang dan ia menjamin 
-        risiko harian yang ditentukan dengan jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat dari peraturan ini kerana 
-        nilai akaun tidak akan jatuh di bawah had. Itulah juga mengapa had Kerugian Harian Maksimum 
-        termasuk kemungkinan kerugian terapung anda.
-
-        Anda boleh mendapatkan lebih banyak maklumat tentang mengapa peraturan ini digunakan dalam artikel ini.`
+      title: 'Kehilangan Harian Maksimum',
+      message:
+        "Peraturan ini juga dikenali sebagai 'stop-loss harian pedagang'. Mengikut peraturan kami, ia ditetapkan sebanyak 4% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa dalam sehari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah semua kedudukan yang telah ditutup ditambah dengan keuntungan/rugi terapung semasa (P/L) tidak boleh melebihi had kerugian harian yang telah ditentukan. Formula pengiraan:\n\nKehilangan harian semasa = hasil daripada kedudukan tertutup hari ini + hasil daripada kedudukan terbuka.\n\nSebagai contoh, dalam Cabaran VEBSON dengan baki awal akaun sebanyak $200,000, had Kehilangan Harian Maksimum adalah $8,000. Jika anda mengalami kerugian sebanyak $6,000 dalam dagangan yang telah ditutup, akaun anda tidak boleh merosot lebih daripada $2,000 pada hari tersebut. Ia juga tidak boleh mengalami kerugian terapung melebihi -$2,000. Had ini termasuk komisen dan swap.\n\nSebaliknya, jika anda mendapat keuntungan sebanyak $5,000 dalam satu hari, maka anda boleh menanggung kerugian sehingga $13,000, tetapi tidak melebihi jumlah itu. Ingat bahawa Kehilangan Harian Maksimum juga mengambil kira dagangan terbuka. Contohnya, jika dalam satu hari, anda mempunyai dagangan yang ditutup dengan kerugian sebanyak $6,000 dan kemudian anda membuka dagangan baru yang mengalami kerugian terapung sekitar -$3,700 tetapi akhirnya berakhir dengan keuntungan, malangnya, ia sudah terlambat. Pada satu ketika, kerugian harian anda adalah -$9,700 pada ekuiti, yang melebihi had kerugian yang dibenarkan sebanyak $8,000.\n\nBerhati-hatilah kerana Kehilangan Harian Maksimum akan ditetapkan semula pada tengah malam CE(S)T! Sebagai contoh, katakan pada suatu hari anda memperoleh keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai satu posisi terbuka dengan kerugian terapung sebanyak $11,000. Pada hari tersebut, had kerugian harian tidak dilanggar. Kehilangan harian semasa adalah $7,000 ($4,000 keuntungan tertutup – $11,000 kerugian terapung). Walau bagaimanapun, jika anda masih memegang kedudukan ini selepas tengah malam dengan kerugian terbuka sebanyak $11,000, maka had kerugian harian akan dilanggar. Ini kerana keuntungan hari sebelumnya tidak dikira untuk hari baru, dan kerugian terbuka sebanyak $11,000 melebihi had kerugian harian maksimum sebanyak $8,000.\n\nSaiz Kehilangan Harian Maksimum memberikan ruang yang mencukupi untuk pedagang berdagang dan menjamin risiko harian yang jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat daripada peraturan ini kerana nilai akaun tidak akan jatuh melebihi had tersebut. Itulah sebabnya had Kehilangan Harian Maksimum termasuk kerugian terapung anda.",
+      message_two:
+        "Peraturan ini juga dikenali sebagai 'stop-loss harian pedagang'. Mengikut peraturan kami, ia ditetapkan sebanyak 5% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa dalam sehari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah semua kedudukan yang telah ditutup ditambah dengan keuntungan/rugi terapung semasa (P/L) tidak boleh melebihi had kerugian harian yang telah ditentukan. Formula pengiraan:\n\nKehilangan harian semasa = hasil daripada kedudukan tertutup hari ini + hasil daripada kedudukan terbuka.\n\nSebagai contoh, dalam Cabaran VEBSON dengan baki awal akaun sebanyak $200,000, had Kehilangan Harian Maksimum adalah $10,000. Jika anda mengalami kerugian sebanyak $8,000 dalam dagangan yang telah ditutup, akaun anda tidak boleh merosot lebih daripada $2,000 pada hari tersebut. Ia juga tidak boleh mengalami kerugian terapung melebihi -$2,000. Had ini termasuk komisen dan swap.\n\nSebaliknya, jika anda mendapat keuntungan sebanyak $5,000 dalam satu hari, maka anda boleh menanggung kerugian sehingga $15,000, tetapi tidak melebihi jumlah itu. Ingat bahawa Kehilangan Harian Maksimum juga mengambil kira dagangan terbuka. Contohnya, jika dalam satu hari, anda mempunyai dagangan yang ditutup dengan kerugian sebanyak $6,000 dan kemudian anda membuka dagangan baru yang mengalami kerugian terapung sekitar -$5,700 tetapi akhirnya berakhir dengan keuntungan, malangnya, ia sudah terlambat. Pada satu ketika, kerugian harian anda adalah -$11,700 pada ekuiti, yang melebihi had kerugian yang dibenarkan sebanyak $10,000.\n\nBerhati-hatilah kerana Kehilangan Harian Maksimum akan ditetapkan semula pada tengah malam CE(S)T! Sebagai contoh, katakan pada suatu hari anda memperoleh keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai satu posisi terbuka dengan kerugian terapung sebanyak $13,000. Pada hari tersebut, had kerugian harian tidak dilanggar. Kehilangan harian semasa adalah $9,000 ($4,000 keuntungan tertutup – $13,000 kerugian terapung). Walau bagaimanapun, jika anda masih memegang kedudukan ini selepas tengah malam dengan kerugian terbuka sebanyak $13,000, maka had kerugian harian akan dilanggar. Ini kerana keuntungan hari sebelumnya tidak dikira untuk hari baru, dan kerugian terbuka sebanyak $13,000 melebihi had kerugian harian maksimum sebanyak $10,000.\n\nSaiz Kehilangan Harian Maksimum memberikan ruang yang mencukupi untuk pedagang berdagang dan menjamin risiko harian yang jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat daripada peraturan ini kerana nilai akaun tidak akan jatuh melebihi had tersebut. Itulah sebabnya had Kehilangan Harian Maksimum termasuk kerugian terapung anda."
     },
     maxTotalLoss: {
-      title: 'Kerugian Total Maksimum',
-      message: `Peraturan ini juga boleh disebut "stop-loss akaun". Ekuiti akaun perdagangan tidak boleh, pada bila-bila masa semasa tempoh akaun, menurun di bawah 90% daripada baki akaun awal. Untuk Cabaran VEBSON dengan baki $100,000, ini bermakna ekuiti terendah yang mungkin untuk akaun boleh menjadi $90,000. Sekali lagi, ini adalah jumlah kedua-dua kedudukan tertutup dan terbuka (ekuiti akaun, bukan baki). Logik pengiraan adalah sama seperti dengan Kerugian Harian Maksimum; satu-satunya perbezaan adalah ia tidak terhad kepada satu hari tetapi seluruh tempoh pengujian. Had ini termasuk komisen dan swap. 10% daripada baki akaun awal memberi pedagang ruang yang cukup untuk membuktikan bahawa akaun beliau sesuai untuk pelaburan. Ini adalah penampan yang sepatutnya mengekalkan pedagang dalam permainan walaupun terdapat beberapa kerugian awal. Pelabur mempunyai jaminan bahawa akaun pedagang tidak boleh menurun di bawah 90% daripada nilainya dalam apa jua keadaan.`
+      title: 'Kerugian Jumlah Maksimum',
+      message:
+        "Peraturan ini juga dikenali sebagai 'henti rugi akaun'. Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah 90% daripada baki awal akaun. Untuk Cabaran VEBSON dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah $90,000. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. Kehilangan 10% daripada baki awal memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah 90% dalam apa jua keadaan.",
+      message_two:
+        "Peraturan ini juga dikenali sebagai 'henti rugi akaun'. Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah 90% daripada baki awal akaun. Untuk Cabaran VEBSON dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah $90,000. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. Kehilangan 10% daripada baki awal memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah 90% dalam apa jua keadaan."
     },
     minTradingDays: {
-      title: 'Hari Perdagangan Minimum',
-      message: `Untuk mencapai objektif ini, anda mesti berdagang sekurang-kurangnya 4 hari semasa kitaran tempoh semasa. Sekurang-kurangnya satu kedudukan mesti dibuka pada setiap hari ini. Hari perdagangan ditakrifkan sebagai hari apabila sekurang-kurangnya satu perdagangan dilaksanakan. Jika perdagangan diadakan selama beberapa hari, hanya hari apabila perdagangan dilaksanakan dianggap sebagai hari perdagangan.`
+      title: 'Hari Dagangan Minimum',
+      message:
+        'Untuk memenuhi objektif ini, anda mesti berdagang sekurang-kurangnya selama 4 hari dalam kitaran tempoh semasa. Sekurang-kurangnya satu posisi mesti dibuka pada setiap hari tersebut. Hari dagangan ditakrifkan sebagai hari di mana sekurang-kurangnya satu dagangan dilaksanakan. Jika dagangan dipegang selama beberapa hari, hanya hari dagangan dilaksanakan akan dikira sebagai hari dagangan.',
+      message_two:
+        'Untuk memenuhi objektif ini, anda mesti berdagang sekurang-kurangnya selama 4 hari dalam kitaran tempoh semasa. Sekurang-kurangnya satu posisi mesti dibuka pada setiap hari tersebut. Hari dagangan ditakrifkan sebagai hari di mana sekurang-kurangnya satu dagangan dilaksanakan. Jika dagangan dipegang selama beberapa hari, hanya hari dagangan dilaksanakan akan dikira sebagai hari dagangan.'
     },
     tradingPeriod: {
-      title: 'Tempoh Perdagangan Total',
-      message: `Ketenangan fikiran adalah sangat penting untuk dapat fokus sepenuhnya pada prestasi perdagangan anda. Kami tidak mahu meletakkan pedagang kami di bawah tekanan yang tidak perlu dan oleh itu, Tempoh Perdagangan adalah benar-benar tanpa had. Dengan VENSON, anda boleh mengambil masa sebanyak yang anda perlukan untuk mencapai Sasaran Keuntungan anda.`
+      title: 'Tempoh Dagangan Keseluruhan',
+      message:
+        'Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan VEBSON, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.',
+      message_two:
+        'Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan VEBSON, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.'
     }
   },
   ADD_CHALLENGE: {

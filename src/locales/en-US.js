@@ -167,59 +167,54 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
+      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`,
+      message_two: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
     },
     profitTarget: {
       title: 'Profit Target',
-      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.`
+      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance . A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge.`,
+      message_two:
+        'The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Evaluation. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.'
     },
     maxDailyLoss: {
       title: 'Maximum Daily Loss',
-      message: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% 
-        from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central 
-        European (Summer) Time], the result of all closed positions in sum with the currently open floating 
-        P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      message: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
 
-        Current daily loss = results of closed positions of this day + result of open positions.
+Current daily loss = results of closed positions of this day + result of open positions.
 
-        For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the 
-        Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account 
-        must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating 
-        losses. The limit is inclusive of commissions and swaps.
+For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $8,000. If you happen to lose $6,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
 
-        Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more 
-        than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. 
-        For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new 
-        trade that goes into a floating loss of some -$5,700 but ends up positive in the end, 
-        unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, 
-        which is more than the permitted loss of $10,000.
+Vice versa, if you profit $5,000 in one day, then you can afford to lose $13,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$3,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$9,700 on the equity, which is more than the permitted loss of $8,000.
 
-        Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a 
-        profit of $4,000. On the same day, you have an open position with a currently floating loss of 
-        $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 
-        ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open 
-        loss of $13,000 after midnight, the daily loss limit will be violated. This is because your 
-        previous day profit doesn't count to a new day and the open loss of $13,000 exceeds the max daily 
-        permitted loss of $10,000.
+Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $11,000. On this day, the maximum daily loss is not violated. The current daily loss is $7,000 ($4,000 closed profit – $11,000 open position). However, if you hold this position with an open loss of $11,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $11,000 exceeds the max daily permitted loss of $8,000.
 
-        The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a 
-        clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as 
-        the account value will not drop below the limit. That's also why the Maximum Daily Loss limit 
-        includes your possible floating losses.
+The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`,
+      message_two: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
 
-        You can get more insight into why this rule is in place in this article.`
+Current daily loss = results of closed positions of this day + result of open positions.
+
+For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
+
+Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$5,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, which is more than the permitted loss of $10,000.
+
+Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open loss of $13,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $13,000 exceeds the max daily permitted loss of $10,000.
+
+The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`
     },
     maxTotalLoss: {
       title: 'Maximum Total Loss',
-      message: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 90% of its value under any circumstance.`
+      message: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 94% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $94,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 6% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 94% of its value under any circumstance.`,
+      message_two: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 90% of its value under any circumstance.`
     },
     minTradingDays: {
       title: 'Minimum Trading Days',
-      message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
+      message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`,
+      message_two: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
     },
     tradingPeriod: {
       title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`,
+      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
     }
   },
   ADD_CHALLENGE: {
