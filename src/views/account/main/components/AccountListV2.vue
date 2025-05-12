@@ -257,7 +257,6 @@
           <!-- 进入下一阶段按钮 -->
           <van-button
             v-if="showNextLevelButton(account)"
-            type="primary"
             class="next-level-button"
             :loading="getNextLevelLoading(account)"
             :disabled="getNextLevelLoading(account)"
@@ -1402,18 +1401,19 @@ const isCertificateEnabled = (account, stepNumber) => {
           .goal-value {
             font-size: 13px;
             font-weight: bold;
+            color: #fff;
 
-            &.profit {
-              color: #0ff0b3;
-            }
+            // &.profit {
+            //   color: #0ff0b3;
+            // }
 
-            &.loss {
-              color: #fdb839;
-            }
+            // &.loss {
+            //   color: #fdb839;
+            // }
 
-            &.days {
-              color: #0ff0b3;
-            }
+            // &.days {
+            //   color: #0ff0b3;
+            // }
           }
         }
       }

@@ -97,7 +97,7 @@
         // setThemeColor(WELCOME_THEME_COLOR)
 
         let time = 2
-        timerEl.textContent = time + 's'
+        timerEl && (timerEl.textContent = time + 's')
         let appReady = false
 
         const timer = setInterval(() => {
@@ -112,7 +112,7 @@
 
           if (time > 0) {
             time--
-            timerEl.textContent = time + 's'
+            timerEl && (timerEl.textContent = time + 's')
           }
 
           // 只有当倒计时结束时才移除欢迎页
@@ -196,7 +196,7 @@
         }
       })()
     </script>
-    <!-- <script>
+    <script>
       // 内联脚本判断是否显示welcome节点
       ;(function () {
         const language_switching = sessionStorage.getItem('language_switching')
@@ -227,6 +227,14 @@
           })
         }
 
+        console.log(
+          111111,
+          language_switching === 'true',
+          isPC,
+          isFromClient,
+          hasToken,
+          checkIsInWhiteList()
+        )
         // 如果正在切换语言、是PC设备、来自client跳转、有token参数或当前路径在白名单中，则不显示欢迎页
         if (
           language_switching === 'true' ||
@@ -243,14 +251,14 @@
           document.write(`
             <div id="welcome">
               <div class="welcome-container">
-                <img src="/start/start-page-new.jpg" class="welcome-image" alt="" />
+                <img src="/start/start-page-new1.jpg" class="welcome-image" alt="" />
                 <div id="timer" class="timer">2s</div>
               </div>
             </div>
           `)
         }
       })()
-    </script> -->
+    </script>
     <div id="app"></div>
     <script src="/uni.webview.1.5.1.js"></script>
     <script type="module" src="/src/main.js"></script>

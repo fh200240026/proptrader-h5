@@ -167,14 +167,14 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`,
-      message_two: `The fee is reimbursed to you with the first reward when you become an VEBSON Trader.`
+      message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
+      message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
     },
     profitTarget: {
       title: 'Profit Target',
-      message: `The Profit Target in an VEBSON Challenge is set to 10% of the initial balance . A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge.`,
+      message: `The Profit Target in an V Prop Trader Challenge is set to 10% of the initial balance . A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is $10,000 in an V Prop Trader Challenge.`,
       message_two:
-        'The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Evaluation. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade VEBSON Challenge with a $100,000 account balance, your profit target is $10,000 in an VEBSON Challenge and then $5,000 in the Verification.'
+        'The Profit Target in an V Prop Trader Challenge is set to 10% of the initial balance and 5% in the Evaluation. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is $10,000 in an V Prop Trader Challenge and then $5,000 in the Verification.'
     },
     maxDailyLoss: {
       title: 'Maximum Daily Loss',
@@ -182,7 +182,7 @@ export const TEXTS = {
 
 Current daily loss = results of closed positions of this day + result of open positions.
 
-For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $8,000. If you happen to lose $6,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
+For example, in the case of an V Prop Trader Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $8,000. If you happen to lose $6,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
 
 Vice versa, if you profit $5,000 in one day, then you can afford to lose $13,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$3,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$9,700 on the equity, which is more than the permitted loss of $8,000.
 
@@ -193,7 +193,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
 
 Current daily loss = results of closed positions of this day + result of open positions.
 
-For example, in the case of an VEBSON Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
+For example, in the case of an V Prop Trader Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
 
 Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$5,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, which is more than the permitted loss of $10,000.
 
@@ -203,8 +203,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     maxTotalLoss: {
       title: 'Maximum Total Loss',
-      message: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 94% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $94,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 6% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 94% of its value under any circumstance.`,
-      message_two: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 90% of its value under any circumstance.`
+      message: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 94% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $94,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 6% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 94% of its value under any circumstance.`,
+      message_two: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 90% of its value under any circumstance.`
     },
     minTradingDays: {
       title: 'Minimum Trading Days',
@@ -254,11 +254,11 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Leverage 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Leverage 1:30)'
       }
     },
@@ -562,7 +562,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         },
         DOWNLOAD: 'Download',
         CANCELED: 'Canceled',
-        VBS_BASIC: 'VBS Basic',
+        VBS_BASIC: 'V Basic',
         CHALLENGE_PHASE: 'Challenge Phase'
       }
     },
@@ -738,11 +738,11 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Leverage 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Leverage 1:30)'
       }
     },
@@ -1445,8 +1445,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Choose Your Account Size',
       ONE_PHASE: 'One-Phase',
       TWO_PHASE: 'Two-Phase',
-      VBS_BASIC: 'VBS Basic',
-      VBS_PRO: 'VBS Pro',
+      VBS_BASIC: 'V Basic',
+      VBS_PRO: 'V Pro',
       LEVERAGE_1_100: 'Leverage 1:100',
       LEVERAGE_1_30: 'Leverage 1:30',
       OVERNIGHT_WEEKEND: 'Overnight and Weekend',
@@ -1478,7 +1478,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Cumulative Revenue',
       TOP_EARNING_TRADER: 'Top-Earning Trader',
-      VEBSON_USERS: 'Vebson Users',
+      VEBSON_USERS: 'V Prop Trader Users',
       COUNTRIES_WORLDWIDE: 'Countries Worldwide',
       HIGH_SUCCESS_RATE: 'High success rate'
     },
