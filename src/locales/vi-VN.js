@@ -1140,8 +1140,8 @@ export const TEXTS = {
       REFERRAL:
         'Phiếu giảm giá bạn bè, bạn có thể mời bạn bè, và sau khi bạn bè của bạn mua thành công, cả bạn và bạn bè của bạn đều sẽ nhận được phiếu giảm giá bạn bè.',
       LOYALTY:
-        'Phiếu thưởng khách hàng thân thiết.V Prop Tradersẽ đánh giá độ trung thành của người dùng và cung cấp phiếu giảm giá cho những người dùng trung thành của nền tảng. Bạn có thể nhận được phiếu giảm giá trong các trường hợp sau: Thất bại trong Challenge, đánh giá tốt vềV Prop Tradertrên mạng xã hội hoặc các chương trình khuyến mãi khác của nền tảng để nhận phiếu giảm giá này.',
-      VIP: 'Phiếu độc quyền VIP.V Prop Traderhợp tác chiến lược với nhiều cộng đồng khác nhau. Khách hàng được giới thiệu bởi các đối tác chiến lược củaV Prop Tradersẽ nhận được phiếu giảm giá độc quyền VIP.'
+        'Phiếu thưởng khách hàng thân thiết.V Prop Trader sẽ đánh giá độ trung thành của người dùng và cung cấp phiếu giảm giá cho những người dùng trung thành của nền tảng. Bạn có thể nhận được phiếu giảm giá trong các trường hợp sau: Thất bại trong Challenge, đánh giá tốt về V Prop Trader trên mạng xã hội hoặc các chương trình khuyến mãi khác của nền tảng để nhận phiếu giảm giá này.',
+      VIP: 'Phiếu độc quyền VIP.V Prop Trader hợp tác chiến lược với nhiều cộng đồng khác nhau. Khách hàng được giới thiệu bởi các đối tác chiến lược của V Prop Trader sẽ nhận được phiếu giảm giá độc quyền VIP.'
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:

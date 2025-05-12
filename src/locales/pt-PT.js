@@ -1145,8 +1145,8 @@ export const TEXTS = {
       REFERRAL:
         'Cupão de amigo, pode convidar amigos, e quando o seu amigo fizer uma compra com sucesso, tanto você como o seu amigo receberão cupões de amigo.',
       LOYALTY:
-        'Cupão de recompensa de fidelidade. AV Prop Traderavaliará a fidelidade do utilizador e fornecerá cupões aos utilizadores fiéis da plataforma. Pode receber cupões nos seguintes casos: falha no desafio, dar excelentes avaliações àV Prop Tradernas redes sociais ou outras promoções de plataforma.',
-      VIP: 'Cupão exclusivo VIP. AV Prop Traderproporciona cooperação estratégica com comunidades extensas. Clientes recomendados por parceiros estratégicos daV Prop Traderreceberão cupões exclusivos VIP.'
+        'Cupão de recompensa de fidelidade. A V Prop Trader avaliará a fidelidade do utilizador e fornecerá cupões aos utilizadores fiéis da plataforma. Pode receber cupões nos seguintes casos: falha no desafio, dar excelentes avaliações à V Prop Trader nas redes sociais ou outras promoções de plataforma.',
+      VIP: 'Cupão exclusivo VIP. A V Prop Trader proporciona cooperação estratégica com comunidades extensas. Clientes recomendados por parceiros estratégicos da V Prop Trader receberão cupões exclusivos VIP.'
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
