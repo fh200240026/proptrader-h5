@@ -446,7 +446,9 @@ onUnmounted(() => {
   overflow: visible;
   transform-origin: 0% 0%; /* 统一变换原点为左上角 */
   transform: translateZ(0);
-  pointer-events: auto;
+
+  // pointer-events: auto;
+  pointer-events: none !important;
   user-select: none; /* 防止拖动时选中文本 */
 
   .close-btn {
