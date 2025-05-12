@@ -67,7 +67,7 @@
           </div>
 
           <!-- IB Program -->
-          <div class="contact-item" v-touch>
+          <!-- <div class="contact-item" v-touch>
             <van-cell center @click="handleIBProgram">
               <template #icon>
                 <div class="icon-box">
@@ -85,7 +85,7 @@
                 <img src="@images/icon_jiantoutiaozhuan@2x(1).png" alt="arrow" class="arrow-icon" />
               </template>
             </van-cell>
-          </div>
+          </div> -->
         </div>
       </div>
     </sub-page-layout>

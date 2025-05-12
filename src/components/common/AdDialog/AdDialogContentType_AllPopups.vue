@@ -1,6 +1,6 @@
 <template>
   <div class="all-popups-dialog">
-    <div class="popups-title" v-show="!isMinimized">
+    <div class="popups-title">
       {{ t('AD_DIALOG.HOME_POPUPS_DIALOG.PROMOTIONS_TITLE') }}
     </div>
     <div class="popups-content">
@@ -395,6 +395,13 @@ defineExpose({
   background: linear-gradient(180deg, #ffe29f 0%, #fff 100%);
   font-family: $font-family-sf-pro-display !important;
 
+  // 在minimized状态下恢复popups-content的点击事件，并添加边框和阴影以提高可见性
+  .popup-minimized & {
+    pointer-events: auto;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+    border: 1px solid rgb(255 226 159 / 50%);
+  }
+
   &::before {
     display: none;
   }
@@ -413,6 +420,11 @@ defineExpose({
   line-height: 20px;
   text-align: center;
   margin-bottom: 20px;
+
+  // 缩小状态下隐藏标题
+  .popup-minimized & {
+    display: none;
+  }
 }
 
 .popups-subtitle {
@@ -498,6 +510,7 @@ defineExpose({
 .card-desc {
   display: -webkit-box;
   width: 100%;
+  height: 28px;
   color: #333;
   font-size: 11px;
   font-weight: normal;
@@ -542,6 +555,11 @@ defineExpose({
   border-radius: 50%;
   border: 1px solid #fff;
   cursor: pointer;
+
+  // 缩小状态下隐藏关闭按钮
+  .popup-minimized & {
+    display: none;
+  }
 
   :deep(.van-icon) {
     color: #fff;
