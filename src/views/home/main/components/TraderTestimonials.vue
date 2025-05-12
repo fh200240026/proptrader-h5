@@ -84,8 +84,8 @@ const videoData = computed(() => {
   // 如果数据为空，直接返回
   if (original.length === 0) return []
 
-  // 拼接原始数据3次，确保足够长的内容
-  return [...original, ...original, ...original]
+  // 拼接原始数据2次，确保足够长的内容
+  return [...original, ...original]
 })
 
 // 视频播放相关状态
