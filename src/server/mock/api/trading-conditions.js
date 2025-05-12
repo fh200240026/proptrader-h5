@@ -99,12 +99,13 @@ const balanceOptions = [
 const dialogContents = {
   fees: {
     title: 'Fees',
-    message: 'The fee is reimbursed to you with the first reward when you become an VEBSON Trader.'
+    message:
+      'The fee is reimbursed to you with the first reward when you become anV Prop TraderTrader.'
   },
   profitTarget: {
     title: 'Profit Target',
     message:
-      'The Profit Target in an VEBSON Challenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed.'
+      'The Profit Target in anV Prop TraderChallenge is set to 10% of the initial balance and 5% in the Verification. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed.'
   },
   maxDailyLoss: {
     title: 'Maximum Daily Loss',
@@ -114,7 +115,7 @@ const dialogContents = {
   maxTotalLoss: {
     title: 'Maximum Total Loss',
     message:
-      'This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an VEBSON Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and floating P/Ls.'
+      'This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For anV Prop TraderChallenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and floating P/Ls.'
   },
   minTradingDays: {
     title: 'Minimum Trading Days',

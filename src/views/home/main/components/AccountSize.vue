@@ -230,7 +230,9 @@
       :message="currentDialog?.message"
       :type="dialogConfig.type"
       :height="dialogConfig.height"
-    />
+    >
+      <div v-html="currentDialog?.message"></div>
+    </info-dialog-type2>
   </div>
 </template>
 

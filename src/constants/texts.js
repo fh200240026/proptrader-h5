@@ -207,8 +207,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     tradingPeriod: {
       title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`,
-      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`,
+      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`
     }
   },
   ADD_CHALLENGE: {
@@ -733,7 +733,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       BANK: 'Bank',
       CONTACT: 'Contact us',
       CONTACT_DESCRIPTION:
-        "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
+        "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
       IB_PROGRAM: 'IB Programe',
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
@@ -796,7 +796,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         },
         REWARD_TITLE: 'Reward for Every New Trader You Recommend',
         REWARD_DESCRIPTION:
-          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
+          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paidV Prop TraderChallenge price.',
         LEVELS_TITLE: 'Different levels of partnership',
         LEVELS_DESCRIPTION:
           'Our Affiliate programme now consists of 4 levels that can be achieved on a monthly basis by referring new traders. Each Reward level has its specific conditions. The more clients you refer on a monthly basis, the higher the level you can reach. Each level then brings a different commission percentage ranging from 8% up to 20%.',
@@ -1058,8 +1058,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       REFERRAL:
         'Friend coupons, you can invite friends, and after your friends successfully purchase, you and your friends will both receive a friend coupon.',
       LOYALTY:
-        'Loyalty Reward Coupon. VEBSON will evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, giving VEBSON excellent reviews on social media or other platform promotions to get this coupon.',
-      VIP: "VIPExclusive Coupon. VEBSON provides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
+        'Loyalty Reward Coupon.V Prop Traderwill evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, givingV Prop Traderexcellent reviews on social media or other platform promotions to get this coupon.',
+      VIP: "VIPExclusive Coupon.V Prop Traderprovides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
     }
   },
   NOTICE_BAR: {

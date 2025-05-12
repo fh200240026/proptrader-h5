@@ -179,26 +179,26 @@ export const TEXTS = {
     maxDailyLoss: {
       title: 'Maximum Daily Loss',
       message: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-
+<br/><br/>
 Current daily loss = results of closed positions of this day + result of open positions.
-
+<br/><br/>
 For example, in the case of an V Prop Trader Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $8,000. If you happen to lose $6,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
-
+<br/><br/>
 Vice versa, if you profit $5,000 in one day, then you can afford to lose $13,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$3,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$9,700 on the equity, which is more than the permitted loss of $8,000.
-
+<br/><br/>
 Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $11,000. On this day, the maximum daily loss is not violated. The current daily loss is $7,000 ($4,000 closed profit – $11,000 open position). However, if you hold this position with an open loss of $11,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $11,000 exceeds the max daily permitted loss of $8,000.
-
+<br/><br/>
 The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`,
       message_two: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-
+<br/><br/>
 Current daily loss = results of closed positions of this day + result of open positions.
-
+<br/><br/>
 For example, in the case of an V Prop Trader Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $10,000. If you happen to lose $8,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
-
+<br/><br/>
 Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$5,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$11,700 on the equity, which is more than the permitted loss of $10,000.
-
+<br/><br/>
 Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open loss of $13,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $13,000 exceeds the max daily permitted loss of $10,000.
-
+<br/><br/>
 The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`
     },
     maxTotalLoss: {
@@ -213,8 +213,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     tradingPeriod: {
       title: 'Total Trading Period',
-      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`,
-      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With VENSON, you can take as much time as you need to reach your Profit Target.`
+      message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`,
+      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`
     }
   },
   ADD_CHALLENGE: {
@@ -809,7 +809,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       BANK: 'Bank',
       CONTACT: 'Contact us',
       CONTACT_DESCRIPTION:
-        "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
+        "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
       IB_PROGRAM: 'IB Programe',
       SUPPORT_EMAIL: 'support@vebson.com',
       IB_PROGRAME: {
@@ -873,7 +873,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         COMMISSIONS_LABEL: 'Commissions',
         REWARD_TITLE: 'Reward for Every New Trader You Recommend',
         REWARD_DESCRIPTION:
-          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paid VEBSON Challenge price.',
+          'We will reward you for every new and organic trader joining us through your unique link.\n\nEvery new and organic client who joins us from your referral links will earn you a very generous commission from 8% up to 20% of his/her first paidV Prop TraderChallenge price.',
         LEVELS_TITLE: 'Different levels of partnership',
         LEVELS_DESCRIPTION:
           'Our Affiliate programme now consists of 4 levels that can be achieved on a monthly basis by referring new traders. Each Reward level has its specific conditions. The more clients you refer on a monthly basis, the higher the level you can reach. Each level then brings a different commission percentage ranging from 8% up to 20%.',
@@ -1154,8 +1154,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       REFERRAL:
         'Friend coupon, you can invite friends, and when your friend successfully purchases, both you and your friend will receive friend coupons.',
       LOYALTY:
-        'Loyalty reward coupon. VEBSON will evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, giving VEBSON excellent reviews on social media or other platform promotions.',
-      VIP: 'VIP exclusive coupon. VEBSON provides strategic cooperation with extensive communities. Clients recommended by VEBSON strategic partners will receive VIP exclusive coupons.'
+        'Loyalty reward coupon.V Prop Traderwill evaluate user loyalty and provide coupons to platform loyal users. You may receive coupons in the following cases: challenge failure, givingV Prop Traderexcellent reviews on social media or other platform promotions.',
+      VIP: 'VIP exclusive coupon.V Prop Traderprovides strategic cooperation with extensive communities. Clients recommended byV Prop Traderstrategic partners will receive VIP exclusive coupons.'
     },
     INVITE_QR_CODE: {
       INVITE_TEXT: 'Bhai, Join [[highlight]]Vebson[[/highlight]] and Buy Get 2 Free Accounts Each',

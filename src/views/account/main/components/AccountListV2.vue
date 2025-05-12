@@ -1457,7 +1457,30 @@ const isCertificateEnabled = (account, stepNumber) => {
         }
       }
 
-      .certificate-btn,
+      .certificate-btn {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        height: 36px;
+        margin: 0 auto;
+
+        font-family: $font-family-bold;
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 15px;
+        border: none;
+        border-radius: 22px;
+
+        &:active {
+          opacity: 0.9;
+        }
+
+        &.disabled {
+          background: #ccc;
+          color: #fff;
+        }
+      }
+
       .next-level-button {
         display: flex;
         justify-content: center;
