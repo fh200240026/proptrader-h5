@@ -167,30 +167,30 @@ export const TEXTS = {
     fees: {
       title: 'Phí',
       message:
-        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch VEBSON.',
+        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
       message_two:
-        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch VEBSON.'
+        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.'
     },
     profitTarget: {
       title: 'Mục tiêu lợi nhuận',
       message:
-        'Mục tiêu lợi nhuận trong Thử thách VEBSON được đặt là 10% số dư ban đầu. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000.',
+        'Mục tiêu lợi nhuận trong Thử thách V Prop Trader được đặt là 10% số dư ban đầu. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000.',
       message_two:
-        'Mục tiêu lợi nhuận trong Thử thách VEBSON là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.'
+        'Mục tiêu lợi nhuận trong Thử thách V Prop Trader là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.'
     },
     maxDailyLoss: {
       title: 'Mức Lỗ Tối Đa Trong Ngày',
       message:
-        "Quy tắc này còn được gọi là 'dừng lỗ hàng ngày của nhà giao dịch'. Theo quy định của chúng tôi, mức lỗ này được đặt ở mức 4% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], tổng kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ đang treo hiện tại không được vượt quá giới hạn lỗ hàng ngày đã xác định. Công thức tính:\n\nLỗ hàng ngày hiện tại = kết quả các lệnh đã đóng trong ngày + kết quả các lệnh đang mở.\n\nVí dụ, trong thử thách VEBSON với số dư tài khoản ban đầu là 200.000 đô la, mức Lỗ Tối Đa Trong Ngày là 8.000 đô. Nếu bạn lỗ 6.000 đô từ các lệnh đã đóng, thì trong ngày hôm đó bạn không được để tài khoản giảm quá thêm 2.000 đô. Đồng thời, bạn cũng không được để lỗ đang treo vượt quá -2.000 đô. Giới hạn này đã bao gồm phí hoa hồng và phí qua đêm.\n\nNgược lại, nếu bạn lãi 5.000 đô trong một ngày, bạn có thể lỗ tới 13.000 đô, nhưng không được vượt quá con số đó. Hãy nhớ rằng, Lỗ Tối Đa Trong Ngày bao gồm cả các lệnh đang mở. Ví dụ, nếu trong một ngày bạn lỗ 6.000 đô từ các lệnh đã đóng và sau đó mở một giao dịch mới bị lỗ treo -3.700 đô nhưng sau đó chuyển sang có lãi, thì cũng đã quá muộn. Tại một thời điểm, tài khoản của bạn đã giảm -9.700 đô, vượt quá giới hạn cho phép là 8.000 đô.\n\nHãy cẩn thận vì Mức Lỗ Tối Đa Trong Ngày sẽ được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô và cùng ngày đó bạn đang giữ một vị thế đang lỗ treo 11.000 đô. Trong ngày đó, bạn không vi phạm quy tắc vì lỗ hiện tại là 7.000 đô (4.000 đô lãi – 11.000 đô lỗ treo). Tuy nhiên, nếu bạn giữ lệnh lỗ này sau nửa đêm, bạn sẽ vi phạm quy tắc vì lãi ngày hôm trước không còn được tính và lỗ treo 11.000 đô đã vượt quá mức cho phép là 8.000 đô.\n\nMức Lỗ Tối Đa Trong Ngày cung cấp cho nhà giao dịch không gian đủ để giao dịch và đảm bảo một mức rủi ro hàng ngày rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm xuống dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ đang treo.",
+        "Quy tắc này còn được gọi là 'dừng lỗ hàng ngày của nhà giao dịch'. Theo quy định của chúng tôi, mức lỗ này được đặt ở mức 4% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], tổng kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ đang treo hiện tại không được vượt quá giới hạn lỗ hàng ngày đã xác định. Công thức tính:\n\nLỗ hàng ngày hiện tại = kết quả các lệnh đã đóng trong ngày + kết quả các lệnh đang mở.\n\nVí dụ, trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, mức Lỗ Tối Đa Trong Ngày là 8.000 đô. Nếu bạn lỗ 6.000 đô từ các lệnh đã đóng, thì trong ngày hôm đó bạn không được để tài khoản giảm quá thêm 2.000 đô. Đồng thời, bạn cũng không được để lỗ đang treo vượt quá -2.000 đô. Giới hạn này đã bao gồm phí hoa hồng và phí qua đêm.\n\nNgược lại, nếu bạn lãi 5.000 đô trong một ngày, bạn có thể lỗ tới 13.000 đô, nhưng không được vượt quá con số đó. Hãy nhớ rằng, Lỗ Tối Đa Trong Ngày bao gồm cả các lệnh đang mở. Ví dụ, nếu trong một ngày bạn lỗ 6.000 đô từ các lệnh đã đóng và sau đó mở một giao dịch mới bị lỗ treo -3.700 đô nhưng sau đó chuyển sang có lãi, thì cũng đã quá muộn. Tại một thời điểm, tài khoản của bạn đã giảm -9.700 đô, vượt quá giới hạn cho phép là 8.000 đô.\n\nHãy cẩn thận vì Mức Lỗ Tối Đa Trong Ngày sẽ được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô và cùng ngày đó bạn đang giữ một vị thế đang lỗ treo 11.000 đô. Trong ngày đó, bạn không vi phạm quy tắc vì lỗ hiện tại là 7.000 đô (4.000 đô lãi – 11.000 đô lỗ treo). Tuy nhiên, nếu bạn giữ lệnh lỗ này sau nửa đêm, bạn sẽ vi phạm quy tắc vì lãi ngày hôm trước không còn được tính và lỗ treo 11.000 đô đã vượt quá mức cho phép là 8.000 đô.\n\nMức Lỗ Tối Đa Trong Ngày cung cấp cho nhà giao dịch không gian đủ để giao dịch và đảm bảo một mức rủi ro hàng ngày rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm xuống dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ đang treo.",
       message_two:
-        "Quy tắc này còn được gọi là 'dừng lỗ hàng ngày của nhà giao dịch'. Theo quy định của chúng tôi, mức lỗ này được đặt ở mức 5% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], tổng kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ đang treo hiện tại không được vượt quá giới hạn lỗ hàng ngày đã xác định. Công thức tính:\n\nLỗ hàng ngày hiện tại = kết quả các lệnh đã đóng trong ngày + kết quả các lệnh đang mở.\n\nVí dụ, trong thử thách VEBSON với số dư tài khoản ban đầu là 200.000 đô la, mức Lỗ Tối Đa Trong Ngày là 10.000 đô. Nếu bạn lỗ 8.000 đô từ các lệnh đã đóng, thì trong ngày hôm đó bạn không được để tài khoản giảm quá thêm 2.000 đô. Đồng thời, bạn cũng không được để lỗ đang treo vượt quá -2.000 đô. Giới hạn này đã bao gồm phí hoa hồng và phí qua đêm.\n\nNgược lại, nếu bạn lãi 5.000 đô trong một ngày, bạn có thể lỗ tới 15.000 đô, nhưng không được vượt quá con số đó. Hãy nhớ rằng, Lỗ Tối Đa Trong Ngày bao gồm cả các lệnh đang mở. Ví dụ, nếu trong một ngày bạn lỗ 6.000 đô từ các lệnh đã đóng và sau đó mở một giao dịch mới bị lỗ treo -5.700 đô nhưng sau đó chuyển sang có lãi, thì cũng đã quá muộn. Tại một thời điểm, tài khoản của bạn đã giảm -11.700 đô, vượt quá giới hạn cho phép là 10.000 đô.\n\nHãy cẩn thận vì Mức Lỗ Tối Đa Trong Ngày sẽ được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô và cùng ngày đó bạn đang giữ một vị thế đang lỗ treo 13.000 đô. Trong ngày đó, bạn không vi phạm quy tắc vì lỗ hiện tại là 9.000 đô (4.000 đô lãi – 13.000 đô lỗ treo). Tuy nhiên, nếu bạn giữ lệnh lỗ này sau nửa đêm, bạn sẽ vi phạm quy tắc vì lãi ngày hôm trước không còn được tính và lỗ treo 13.000 đô đã vượt quá mức cho phép là 10.000 đô.\n\nMức Lỗ Tối Đa Trong Ngày cung cấp cho nhà giao dịch không gian đủ để giao dịch và đảm bảo một mức rủi ro hàng ngày rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm xuống dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ đang treo."
+        "Quy tắc này còn được gọi là 'dừng lỗ hàng ngày của nhà giao dịch'. Theo quy định của chúng tôi, mức lỗ này được đặt ở mức 5% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], tổng kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ đang treo hiện tại không được vượt quá giới hạn lỗ hàng ngày đã xác định. Công thức tính:\n\nLỗ hàng ngày hiện tại = kết quả các lệnh đã đóng trong ngày + kết quả các lệnh đang mở.\n\nVí dụ, trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, mức Lỗ Tối Đa Trong Ngày là 10.000 đô. Nếu bạn lỗ 8.000 đô từ các lệnh đã đóng, thì trong ngày hôm đó bạn không được để tài khoản giảm quá thêm 2.000 đô. Đồng thời, bạn cũng không được để lỗ đang treo vượt quá -2.000 đô. Giới hạn này đã bao gồm phí hoa hồng và phí qua đêm.\n\nNgược lại, nếu bạn lãi 5.000 đô trong một ngày, bạn có thể lỗ tới 15.000 đô, nhưng không được vượt quá con số đó. Hãy nhớ rằng, Lỗ Tối Đa Trong Ngày bao gồm cả các lệnh đang mở. Ví dụ, nếu trong một ngày bạn lỗ 6.000 đô từ các lệnh đã đóng và sau đó mở một giao dịch mới bị lỗ treo -5.700 đô nhưng sau đó chuyển sang có lãi, thì cũng đã quá muộn. Tại một thời điểm, tài khoản của bạn đã giảm -11.700 đô, vượt quá giới hạn cho phép là 10.000 đô.\n\nHãy cẩn thận vì Mức Lỗ Tối Đa Trong Ngày sẽ được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô và cùng ngày đó bạn đang giữ một vị thế đang lỗ treo 13.000 đô. Trong ngày đó, bạn không vi phạm quy tắc vì lỗ hiện tại là 9.000 đô (4.000 đô lãi – 13.000 đô lỗ treo). Tuy nhiên, nếu bạn giữ lệnh lỗ này sau nửa đêm, bạn sẽ vi phạm quy tắc vì lãi ngày hôm trước không còn được tính và lỗ treo 13.000 đô đã vượt quá mức cho phép là 10.000 đô.\n\nMức Lỗ Tối Đa Trong Ngày cung cấp cho nhà giao dịch không gian đủ để giao dịch và đảm bảo một mức rủi ro hàng ngày rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm xuống dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ đang treo."
     },
     maxTotalLoss: {
       title: 'Mức Lỗ Tối Đa Toàn Thời Gian',
       message:
-        "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách VEBSON có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
+        "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
       message_two:
-        "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách VEBSON có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống."
+        "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống."
     },
     minTradingDays: {
       title: 'Số Ngày Giao Dịch Tối Thiểu',
@@ -202,9 +202,9 @@ export const TEXTS = {
     tradingPeriod: {
       title: 'Thời Gian Giao Dịch Toàn Phần',
       message:
-        'Sự yên tâm là điều rất quan trọng để bạn có thể tập trung tối đa vào hiệu suất giao dịch của mình. Chúng tôi không muốn gây áp lực không cần thiết cho các nhà giao dịch, vì vậy Thời gian Giao dịch tại VEBSON là hoàn toàn không giới hạn. Bạn có thể mất bao lâu tùy ý để đạt được Mục tiêu Lợi nhuận.',
+        'Sự yên tâm là điều rất quan trọng để bạn có thể tập trung tối đa vào hiệu suất giao dịch của mình. Chúng tôi không muốn gây áp lực không cần thiết cho các nhà giao dịch, vì vậy Thời gian Giao dịch tại V Prop Trader là hoàn toàn không giới hạn. Bạn có thể mất bao lâu tùy ý để đạt được Mục tiêu Lợi nhuận.',
       message_two:
-        'Sự yên tâm là điều rất quan trọng để bạn có thể tập trung tối đa vào hiệu suất giao dịch của mình. Chúng tôi không muốn gây áp lực không cần thiết cho các nhà giao dịch, vì vậy Thời gian Giao dịch tại VEBSON là hoàn toàn không giới hạn. Bạn có thể mất bao lâu tùy ý để đạt được Mục tiêu Lợi nhuận.'
+        'Sự yên tâm là điều rất quan trọng để bạn có thể tập trung tối đa vào hiệu suất giao dịch của mình. Chúng tôi không muốn gây áp lực không cần thiết cho các nhà giao dịch, vì vậy Thời gian Giao dịch tại V Prop Trader là hoàn toàn không giới hạn. Bạn có thể mất bao lâu tùy ý để đạt được Mục tiêu Lợi nhuận.'
     }
   },
   ADD_CHALLENGE: {
@@ -244,11 +244,11 @@ export const TEXTS = {
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Đòn bẩy 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Đòn bẩy 1:30)'
       }
     },
@@ -547,7 +547,7 @@ export const TEXTS = {
         },
         DOWNLOAD: 'Tải xuống',
         CANCELED: 'Đã hủy',
-        VBS_BASIC: 'VBS Basic',
+        VBS_BASIC: 'V Basic',
         CHALLENGE_PHASE: 'Giai đoạn thử thách'
       }
     },
@@ -723,11 +723,11 @@ export const TEXTS = {
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Đòn bẩy 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Đòn bẩy 1:30)'
       }
     },
@@ -1424,8 +1424,8 @@ export const TEXTS = {
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Chọn quy mô tài khoản của bạn',
       ONE_PHASE: 'Một giai đoạn',
       TWO_PHASE: 'Hai giai đoạn',
-      VBS_BASIC: 'VBS Basic',
-      VBS_PRO: 'VBS Pro',
+      VBS_BASIC: 'V Basic',
+      VBS_PRO: 'V Pro',
       LEVERAGE_1_100: 'Đòn bẩy 1:100',
       LEVERAGE_1_30: 'Đòn bẩy 1:30',
       OVERNIGHT_WEEKEND: 'Qua đêm và cuối tuần',
@@ -1457,7 +1457,7 @@ export const TEXTS = {
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Thu nhập tích lũy',
       TOP_EARNING_TRADER: 'Trader thu nhập cao nhất',
-      VEBSON_USERS: 'Người dùng Vebson',
+      VEBSON_USERS: 'Người dùng V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Quốc gia trên toàn thế giới',
       HIGH_SUCCESS_RATE: 'Tỷ lệ thành công cao'
     },

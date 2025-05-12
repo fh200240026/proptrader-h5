@@ -167,30 +167,30 @@ export const TEXTS = {
     fees: {
       title: 'Biaya',
       message:
-        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader VEBSON.',
+        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.',
       message_two:
-        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader VEBSON.'
+        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.'
     },
     profitTarget: {
       title: 'Target Profit',
       message:
-        'Target profit dalam Tantangan VEBSON ditetapkan sebesar 10% dari saldo awal. Target profit berarti trader harus mencapai keuntungan dari posisi yang sudah ditutup kapan saja selama Periode Perdagangan tanpa batas. Untuk melanjutkan ke tahap berikutnya, semua posisi harus ditutup. Contoh: jika Anda trading dalam Tantangan VEBSON dengan saldo akun $100.000, maka target profit Anda adalah $10.000.',
+        'Target profit dalam Tantangan V Prop Trader ditetapkan sebesar 10% dari saldo awal. Target profit berarti trader harus mencapai keuntungan dari posisi yang sudah ditutup kapan saja selama Periode Perdagangan tanpa batas. Untuk melanjutkan ke tahap berikutnya, semua posisi harus ditutup. Contoh: jika Anda trading dalam Tantangan V Prop Trader dengan saldo akun $100.000, maka target profit Anda adalah $10.000.',
       message_two:
-        'Target profit dalam Tantangan VEBSON adalah 10% dari saldo awal dan 5% dalam Evaluasi. Target profit berarti trader harus mencapai keuntungan dari posisi yang sudah ditutup kapan saja selama Periode Perdagangan tanpa batas. Untuk melanjutkan ke tahap berikutnya, semua posisi harus ditutup. Contoh: jika Anda trading dalam Tantangan VEBSON dengan saldo akun $100.000, maka target profit Anda adalah $10.000 untuk Tantangan dan kemudian $5.000 untuk Verifikasi.'
+        'Target profit dalam Tantangan V Prop Trader adalah 10% dari saldo awal dan 5% dalam Evaluasi. Target profit berarti trader harus mencapai keuntungan dari posisi yang sudah ditutup kapan saja selama Periode Perdagangan tanpa batas. Untuk melanjutkan ke tahap berikutnya, semua posisi harus ditutup. Contoh: jika Anda trading dalam Tantangan V Prop Trader dengan saldo akun $100.000, maka target profit Anda adalah $10.000 untuk Tantangan dan kemudian $5.000 untuk Verifikasi.'
     },
     maxDailyLoss: {
       title: 'Kerugian Harian Maksimum',
       message:
-        'Aturan ini juga disebut "stop-loss harian trader". Sesuai dengan aturan kami, ini ditetapkan sebesar 4% dari saldo awal akun. Aturannya menyatakan bahwa pada saat kapan pun dalam sehari [CE(S)T = Waktu Eropa Tengah (Musim Panas)], hasil dari semua posisi yang telah ditutup ditambah dengan P/L mengambang saat ini (keuntungan/kerugian) tidak boleh melebihi batas kerugian harian yang telah ditentukan. Rumus perhitungannya:\n\nKerugian harian saat ini = hasil dari posisi yang ditutup hari ini + hasil dari posisi terbuka.\n\nMisalnya, dalam tantangan VEBSON dengan saldo awal akun sebesar $200.000, batas Kerugian Harian Maksimum adalah $8.000. Jika Anda kehilangan $6.000 dalam perdagangan yang ditutup, akun Anda tidak boleh turun lebih dari $2.000 hari itu. Ini juga tidak boleh mengalami kerugian mengambang lebih dari -$2.000. Batas ini termasuk komisi dan swap.\n\nSebaliknya, jika Anda mendapatkan keuntungan $5.000 dalam satu hari, maka Anda dapat menanggung kerugian hingga $13.000, tetapi tidak lebih dari itu. Ingatlah bahwa Kerugian Harian Maksimum Anda juga menghitung perdagangan terbuka. Misalnya, jika dalam satu hari, Anda memiliki perdagangan yang ditutup dengan kerugian $6.000 dan kemudian membuka perdagangan baru yang mengalami kerugian mengambang sekitar -$3.700 tetapi akhirnya berakhir positif, sayangnya, itu sudah terlambat. Pada satu titik, kerugian harian Anda adalah -$9.700 pada ekuitas, yang melebihi batas kerugian yang diizinkan sebesar $8.000.\n\nBerhati-hatilah karena Kerugian Harian Maksimum direset pada tengah malam CE(S)T! Misalnya, suatu hari Anda mendapatkan keuntungan $4.000. Pada hari yang sama, Anda memiliki posisi terbuka dengan kerugian mengambang saat ini sebesar $11.000. Pada hari itu, batas kerugian harian tidak dilanggar. Kerugian harian saat ini adalah $7.000 ($4.000 keuntungan tertutup – $11.000 posisi terbuka). Namun, jika Anda mempertahankan posisi ini dengan kerugian terbuka sebesar $11.000 setelah tengah malam, batas kerugian harian akan dilanggar. Ini karena keuntungan hari sebelumnya tidak dihitung untuk hari baru dan kerugian terbuka sebesar $11.000 melebihi batas kerugian harian maksimum sebesar $8.000.\n\nUkuran Kerugian Harian Maksimum memberikan ruang yang cukup bagi trader untuk berdagang dan menjamin risiko harian yang jelas bagi investor. Baik trader maupun investor mendapat manfaat dari aturan ini karena nilai akun tidak akan turun di bawah batas tersebut. Itulah sebabnya batas Kerugian Harian Maksimum mencakup kemungkinan kerugian mengambang Anda.',
+        'Aturan ini juga disebut "stop-loss harian trader". Sesuai dengan aturan kami, ini ditetapkan sebesar 4% dari saldo awal akun. Aturannya menyatakan bahwa pada saat kapan pun dalam sehari [CE(S)T = Waktu Eropa Tengah (Musim Panas)], hasil dari semua posisi yang telah ditutup ditambah dengan P/L mengambang saat ini (keuntungan/kerugian) tidak boleh melebihi batas kerugian harian yang telah ditentukan. Rumus perhitungannya:\n\nKerugian harian saat ini = hasil dari posisi yang ditutup hari ini + hasil dari posisi terbuka.\n\nMisalnya, dalam tantangan V Prop Trader dengan saldo awal akun sebesar $200.000, batas Kerugian Harian Maksimum adalah $8.000. Jika Anda kehilangan $6.000 dalam perdagangan yang ditutup, akun Anda tidak boleh turun lebih dari $2.000 hari itu. Ini juga tidak boleh mengalami kerugian mengambang lebih dari -$2.000. Batas ini termasuk komisi dan swap.\n\nSebaliknya, jika Anda mendapatkan keuntungan $5.000 dalam satu hari, maka Anda dapat menanggung kerugian hingga $13.000, tetapi tidak lebih dari itu. Ingatlah bahwa Kerugian Harian Maksimum Anda juga menghitung perdagangan terbuka. Misalnya, jika dalam satu hari, Anda memiliki perdagangan yang ditutup dengan kerugian $6.000 dan kemudian membuka perdagangan baru yang mengalami kerugian mengambang sekitar -$3.700 tetapi akhirnya berakhir positif, sayangnya, itu sudah terlambat. Pada satu titik, kerugian harian Anda adalah -$9.700 pada ekuitas, yang melebihi batas kerugian yang diizinkan sebesar $8.000.\n\nBerhati-hatilah karena Kerugian Harian Maksimum direset pada tengah malam CE(S)T! Misalnya, suatu hari Anda mendapatkan keuntungan $4.000. Pada hari yang sama, Anda memiliki posisi terbuka dengan kerugian mengambang saat ini sebesar $11.000. Pada hari itu, batas kerugian harian tidak dilanggar. Kerugian harian saat ini adalah $7.000 ($4.000 keuntungan tertutup – $11.000 posisi terbuka). Namun, jika Anda mempertahankan posisi ini dengan kerugian terbuka sebesar $11.000 setelah tengah malam, batas kerugian harian akan dilanggar. Ini karena keuntungan hari sebelumnya tidak dihitung untuk hari baru dan kerugian terbuka sebesar $11.000 melebihi batas kerugian harian maksimum sebesar $8.000.\n\nUkuran Kerugian Harian Maksimum memberikan ruang yang cukup bagi trader untuk berdagang dan menjamin risiko harian yang jelas bagi investor. Baik trader maupun investor mendapat manfaat dari aturan ini karena nilai akun tidak akan turun di bawah batas tersebut. Itulah sebabnya batas Kerugian Harian Maksimum mencakup kemungkinan kerugian mengambang Anda.',
       message_two:
-        'Aturan ini juga disebut "stop-loss harian trader". Sesuai dengan aturan kami, ini ditetapkan sebesar 5% dari saldo awal akun. Aturannya menyatakan bahwa pada saat kapan pun dalam sehari [CE(S)T = Waktu Eropa Tengah (Musim Panas)], hasil dari semua posisi yang telah ditutup ditambah dengan P/L mengambang saat ini (keuntungan/kerugian) tidak boleh melebihi batas kerugian harian yang telah ditentukan. Rumus perhitungannya:\n\nKerugian harian saat ini = hasil dari posisi yang ditutup hari ini + hasil dari posisi terbuka.\n\nMisalnya, dalam tantangan VEBSON dengan saldo awal akun sebesar $200.000, batas Kerugian Harian Maksimum adalah $10.000. Jika Anda kehilangan $8.000 dalam perdagangan yang ditutup, akun Anda tidak boleh turun lebih dari $2.000 hari itu. Ini juga tidak boleh mengalami kerugian mengambang lebih dari -$2.000. Batas ini termasuk komisi dan swap.\n\nSebaliknya, jika Anda mendapatkan keuntungan $5.000 dalam satu hari, maka Anda dapat menanggung kerugian hingga $15.000, tetapi tidak lebih dari itu. Ingatlah bahwa Kerugian Harian Maksimum Anda juga menghitung perdagangan terbuka. Misalnya, jika dalam satu hari, Anda memiliki perdagangan yang ditutup dengan kerugian $6.000 dan kemudian membuka perdagangan baru yang mengalami kerugian mengambang sekitar -$5.700 tetapi akhirnya berakhir positif, sayangnya, itu sudah terlambat. Pada satu titik, kerugian harian Anda adalah -$11.700 pada ekuitas, yang melebihi batas kerugian yang diizinkan sebesar $10.000.\n\nBerhati-hatilah karena Kerugian Harian Maksimum direset pada tengah malam CE(S)T! Misalnya, suatu hari Anda mendapatkan keuntungan $4.000. Pada hari yang sama, Anda memiliki posisi terbuka dengan kerugian mengambang saat ini sebesar $13.000. Pada hari itu, batas kerugian harian tidak dilanggar. Kerugian harian saat ini adalah $9.000 ($4.000 keuntungan tertutup – $13.000 posisi terbuka). Namun, jika Anda mempertahankan posisi ini dengan kerugian terbuka sebesar $13.000 setelah tengah malam, batas kerugian harian akan dilanggar. Ini karena keuntungan hari sebelumnya tidak dihitung untuk hari baru dan kerugian terbuka sebesar $13.000 melebihi batas kerugian harian maksimum sebesar $10.000.\n\nUkuran Kerugian Harian Maksimum memberikan ruang yang cukup bagi trader untuk berdagang dan menjamin risiko harian yang jelas bagi investor. Baik trader maupun investor mendapat manfaat dari aturan ini karena nilai akun tidak akan turun di bawah batas tersebut. Itulah sebabnya batas Kerugian Harian Maksimum mencakup kemungkinan kerugian mengambang Anda.'
+        'Aturan ini juga disebut "stop-loss harian trader". Sesuai dengan aturan kami, ini ditetapkan sebesar 5% dari saldo awal akun. Aturannya menyatakan bahwa pada saat kapan pun dalam sehari [CE(S)T = Waktu Eropa Tengah (Musim Panas)], hasil dari semua posisi yang telah ditutup ditambah dengan P/L mengambang saat ini (keuntungan/kerugian) tidak boleh melebihi batas kerugian harian yang telah ditentukan. Rumus perhitungannya:\n\nKerugian harian saat ini = hasil dari posisi yang ditutup hari ini + hasil dari posisi terbuka.\n\nMisalnya, dalam tantangan V Prop Trader dengan saldo awal akun sebesar $200.000, batas Kerugian Harian Maksimum adalah $10.000. Jika Anda kehilangan $8.000 dalam perdagangan yang ditutup, akun Anda tidak boleh turun lebih dari $2.000 hari itu. Ini juga tidak boleh mengalami kerugian mengambang lebih dari -$2.000. Batas ini termasuk komisi dan swap.\n\nSebaliknya, jika Anda mendapatkan keuntungan $5.000 dalam satu hari, maka Anda dapat menanggung kerugian hingga $15.000, tetapi tidak lebih dari itu. Ingatlah bahwa Kerugian Harian Maksimum Anda juga menghitung perdagangan terbuka. Misalnya, jika dalam satu hari, Anda memiliki perdagangan yang ditutup dengan kerugian $6.000 dan kemudian membuka perdagangan baru yang mengalami kerugian mengambang sekitar -$5.700 tetapi akhirnya berakhir positif, sayangnya, itu sudah terlambat. Pada satu titik, kerugian harian Anda adalah -$11.700 pada ekuitas, yang melebihi batas kerugian yang diizinkan sebesar $10.000.\n\nBerhati-hatilah karena Kerugian Harian Maksimum direset pada tengah malam CE(S)T! Misalnya, suatu hari Anda mendapatkan keuntungan $4.000. Pada hari yang sama, Anda memiliki posisi terbuka dengan kerugian mengambang saat ini sebesar $13.000. Pada hari itu, batas kerugian harian tidak dilanggar. Kerugian harian saat ini adalah $9.000 ($4.000 keuntungan tertutup – $13.000 posisi terbuka). Namun, jika Anda mempertahankan posisi ini dengan kerugian terbuka sebesar $13.000 setelah tengah malam, batas kerugian harian akan dilanggar. Ini karena keuntungan hari sebelumnya tidak dihitung untuk hari baru dan kerugian terbuka sebesar $13.000 melebihi batas kerugian harian maksimum sebesar $10.000.\n\nUkuran Kerugian Harian Maksimum memberikan ruang yang cukup bagi trader untuk berdagang dan menjamin risiko harian yang jelas bagi investor. Baik trader maupun investor mendapat manfaat dari aturan ini karena nilai akun tidak akan turun di bawah batas tersebut. Itulah sebabnya batas Kerugian Harian Maksimum mencakup kemungkinan kerugian mengambang Anda.'
     },
     maxTotalLoss: {
       title: 'Kerugian Total Maksimum',
       message:
-        "Aturan ini juga bisa disebut 'stop-loss akun'. Ekuitas akun trading tidak boleh, kapan pun selama durasi akun, turun di bawah 90% dari saldo awal akun. Untuk Tantangan VEBSON dengan saldo $100.000, berarti ekuitas minimum akun adalah $90.000. Sekali lagi, ini adalah jumlah dari posisi tertutup dan posisi terbuka (ekuitas akun, bukan saldo). Logika perhitungannya sama seperti pada Kerugian Harian Maksimum; satu-satunya perbedaan adalah ini berlaku untuk seluruh durasi periode pengujian, bukan hanya satu hari. Batas ini sudah termasuk komisi dan swap. Penurunan sebesar 10% dari saldo awal memberikan ruang yang cukup bagi trader untuk membuktikan bahwa akunnya layak untuk investasi. Ini adalah buffer yang memungkinkan trader tetap dalam permainan meskipun mengalami kerugian awal. Investor memiliki jaminan bahwa nilai akun trader tidak akan turun di bawah 90% dalam kondisi apa pun.",
+        "Aturan ini juga bisa disebut 'stop-loss akun'. Ekuitas akun trading tidak boleh, kapan pun selama durasi akun, turun di bawah 90% dari saldo awal akun. Untuk Tantangan V Prop Trader dengan saldo $100.000, berarti ekuitas minimum akun adalah $90.000. Sekali lagi, ini adalah jumlah dari posisi tertutup dan posisi terbuka (ekuitas akun, bukan saldo). Logika perhitungannya sama seperti pada Kerugian Harian Maksimum; satu-satunya perbedaan adalah ini berlaku untuk seluruh durasi periode pengujian, bukan hanya satu hari. Batas ini sudah termasuk komisi dan swap. Penurunan sebesar 10% dari saldo awal memberikan ruang yang cukup bagi trader untuk membuktikan bahwa akunnya layak untuk investasi. Ini adalah buffer yang memungkinkan trader tetap dalam permainan meskipun mengalami kerugian awal. Investor memiliki jaminan bahwa nilai akun trader tidak akan turun di bawah 90% dalam kondisi apa pun.",
       message_two:
-        "Aturan ini juga bisa disebut 'stop-loss akun'. Ekuitas akun trading tidak boleh, kapan pun selama durasi akun, turun di bawah 90% dari saldo awal akun. Untuk Tantangan VEBSON dengan saldo $100.000, berarti ekuitas minimum akun adalah $90.000. Sekali lagi, ini adalah jumlah dari posisi tertutup dan posisi terbuka (ekuitas akun, bukan saldo). Logika perhitungannya sama seperti pada Kerugian Harian Maksimum; satu-satunya perbedaan adalah ini berlaku untuk seluruh durasi periode pengujian, bukan hanya satu hari. Batas ini sudah termasuk komisi dan swap. Penurunan sebesar 10% dari saldo awal memberikan ruang yang cukup bagi trader untuk membuktikan bahwa akunnya layak untuk investasi. Ini adalah buffer yang memungkinkan trader tetap dalam permainan meskipun mengalami kerugian awal. Investor memiliki jaminan bahwa nilai akun trader tidak akan turun di bawah 90% dalam kondisi apa pun."
+        "Aturan ini juga bisa disebut 'stop-loss akun'. Ekuitas akun trading tidak boleh, kapan pun selama durasi akun, turun di bawah 90% dari saldo awal akun. Untuk Tantangan V Prop Trader dengan saldo $100.000, berarti ekuitas minimum akun adalah $90.000. Sekali lagi, ini adalah jumlah dari posisi tertutup dan posisi terbuka (ekuitas akun, bukan saldo). Logika perhitungannya sama seperti pada Kerugian Harian Maksimum; satu-satunya perbedaan adalah ini berlaku untuk seluruh durasi periode pengujian, bukan hanya satu hari. Batas ini sudah termasuk komisi dan swap. Penurunan sebesar 10% dari saldo awal memberikan ruang yang cukup bagi trader untuk membuktikan bahwa akunnya layak untuk investasi. Ini adalah buffer yang memungkinkan trader tetap dalam permainan meskipun mengalami kerugian awal. Investor memiliki jaminan bahwa nilai akun trader tidak akan turun di bawah 90% dalam kondisi apa pun."
     },
     minTradingDays: {
       title: 'Hari Perdagangan Minimum',
@@ -202,9 +202,9 @@ export const TEXTS = {
     tradingPeriod: {
       title: 'Periode Perdagangan Total',
       message:
-        'Ketenangan pikiran sangat penting agar Anda bisa sepenuhnya fokus pada performa perdagangan Anda. Kami tidak ingin memberi tekanan yang tidak perlu kepada para trader kami, oleh karena itu, Periode Perdagangan sepenuhnya tidak terbatas. Dengan VEBSON, Anda dapat mengambil waktu sebanyak yang Anda butuhkan untuk mencapai Target Keuntungan Anda.',
+        'Ketenangan pikiran sangat penting agar Anda bisa sepenuhnya fokus pada performa perdagangan Anda. Kami tidak ingin memberi tekanan yang tidak perlu kepada para trader kami, oleh karena itu, Periode Perdagangan sepenuhnya tidak terbatas. Dengan V Prop Trader, Anda dapat mengambil waktu sebanyak yang Anda butuhkan untuk mencapai Target Keuntungan Anda.',
       message_two:
-        'Ketenangan pikiran sangat penting agar Anda bisa sepenuhnya fokus pada performa perdagangan Anda. Kami tidak ingin memberi tekanan yang tidak perlu kepada para trader kami, oleh karena itu, Periode Perdagangan sepenuhnya tidak terbatas. Dengan VEBSON, Anda dapat mengambil waktu sebanyak yang Anda butuhkan untuk mencapai Target Keuntungan Anda.'
+        'Ketenangan pikiran sangat penting agar Anda bisa sepenuhnya fokus pada performa perdagangan Anda. Kami tidak ingin memberi tekanan yang tidak perlu kepada para trader kami, oleh karena itu, Periode Perdagangan sepenuhnya tidak terbatas. Dengan V Prop Trader, Anda dapat mengambil waktu sebanyak yang Anda butuhkan untuk mencapai Target Keuntungan Anda.'
     }
   },
   ADD_CHALLENGE: {
@@ -244,11 +244,11 @@ export const TEXTS = {
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Leverage 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Leverage 1:30)'
       }
     },
@@ -548,7 +548,7 @@ export const TEXTS = {
         },
         DOWNLOAD: 'Unduh',
         CANCELED: 'Dibatalkan',
-        VBS_BASIC: 'VBS Basic',
+        VBS_BASIC: 'V Basic',
         CHALLENGE_PHASE: 'Fase Challenge'
       }
     },
@@ -724,11 +724,11 @@ export const TEXTS = {
     },
     ACCOUNT_TYPES: {
       BASIC: {
-        NAME: 'VBS Basic',
+        NAME: 'V Basic',
         DETAIL: '(Leverage 1:100)'
       },
       PRO: {
-        NAME: 'VBS Pro',
+        NAME: 'V Pro',
         DETAIL: '(Leverage 1:30)'
       }
     },
@@ -1426,8 +1426,8 @@ export const TEXTS = {
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Pilih Ukuran Akun Anda',
       ONE_PHASE: 'Satu-Fase',
       TWO_PHASE: 'Dua-Fase',
-      VBS_BASIC: 'VBS Basic',
-      VBS_PRO: 'VBS Pro',
+      VBS_BASIC: 'V Basic',
+      VBS_PRO: 'V Pro',
       LEVERAGE_1_100: 'Leverage 1:100',
       LEVERAGE_1_30: 'Leverage 1:30',
       OVERNIGHT_WEEKEND: 'Overnight dan Weekend',
@@ -1459,7 +1459,7 @@ export const TEXTS = {
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Pendapatan Kumulatif',
       TOP_EARNING_TRADER: 'Pedagang Pendapatan Tertinggi',
-      VEBSON_USERS: 'Pengguna Vebson',
+      VEBSON_USERS: 'Pengguna V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Negara di Seluruh Dunia',
       HIGH_SUCCESS_RATE: 'Kadar Kejayaan Tinggi'
     },

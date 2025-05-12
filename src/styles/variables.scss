@@ -9,8 +9,9 @@ $success-color: #b6f144;
 $warning-color: #faad14;
 
 // 添加全局字体变量
-$font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
-  "Open Sans", "Helvetica Neue", sans-serif;
+// $font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
+//   "Open Sans", "Helvetica Neue", sans-serif;
+$font-family-base: ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
 $font-family-normal: arialmt, $font-family-base;
 $font-family-semibold: applesdgothicneo-semibold, $font-family-base;
 $font-family-bold: arial-boldmt;
