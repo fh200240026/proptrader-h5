@@ -389,109 +389,82 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 375px;
-  height: 584px;
-  padding: 24px 16px;
-  border-radius: 12px;
-  max-height: 80vh;
-  overflow-y: auto;
-  background-color: transparent;
+  width: 282px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffe29f 0%, #fff 100%);
   font-family: $font-family-sf-pro-display;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-pro-display;
+    font-family: $font-family-sf-pro-display !important;
   }
 
   &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    content: '';
-    border-radius: 12px;
+    display: none;
   }
 
   &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 12px;
+    display: none;
   }
 }
 
 .popups-title {
-  width: 280px;
-  background: #ffbb32;
-  color: #692700;
+  display: block;
+  width: 100%;
+  color: #333;
   font-size: 18px;
   font-weight: bold;
   line-height: 20px;
   text-align: center;
-  margin-top: 120px;
-  margin-bottom: 8px;
-  -webkit-text-stroke: 1px transparent;
-  background-clip: text;
+  margin-bottom: 10px;
 }
 
 .popups-subtitle {
   display: -webkit-box;
-  width: 252px;
-  color: #692700;
+  width: 100%;
+  color: #333;
   font-size: 13px;
   font-weight: 500;
-  text-align: center;
-  margin-bottom: 8px;
-  line-height: 16px;
+  line-height: 18px;
+  text-align: left;
+  margin-bottom: 10px;
   min-height: 28px;
-  overflow: hidden;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .popup-cards {
-  height: 257px;
+  width: 100%;
+  max-height: 348px;
   overflow: hidden auto;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(0 0 0 / 10%);
+    border-radius: 2px;
+  }
 }
 
 .popup-card-item {
   position: relative;
   z-index: 1;
-  width: 252px;
-  height: 79px;
-  padding: 16px 8px;
+  height: 105px;
+  background-image: url('@/assets/images/ad-dialog/home-popups-dialog_card_item_background@2x.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 0 16px;
   cursor: pointer;
   transition: transform 0.2s;
-  background-color: transparent;
-  overflow: hidden;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
 
   &:not(:last-child) {
-    margin-bottom: 10px;
-  }
-
-  &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/popup-item_background@2x.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 8px;
+    margin-bottom: 12px;
   }
 
   &:active {
@@ -503,86 +476,76 @@ onMounted(() => {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .card-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 8px 12px;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 6px;
 }
 
 .card-title {
-  color: #fff;
+  margin: 10px 0;
+  color: #333;
   font-size: 16px;
   font-weight: bold;
-  line-height: 16px;
-  margin-bottom: 10px;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 230px;
 }
 
 .card-desc {
   display: -webkit-box;
-  width: 168px;
-  color: #fff;
+  width: 100%;
+  color: #333;
   font-size: 11px;
   font-weight: normal;
-  margin-right: 8px;
   line-height: 14px;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .get-btn {
-  position: absolute;
-  right: 3px;
-  bottom: -3px;
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-shrink: 0;
-  width: 52px;
-  height: 24px;
-  padding: 0 4px;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(180deg, #ffbd34 0%, #e25728 100%);
   color: #fff;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   text-align: center;
-  line-height: 14px;
-  background-color: transparent;
-  border-radius: 12px;
-  border: 0.5px solid #fff;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1;
+  border-radius: 20px;
+  border: none;
+
+  &:active {
+    opacity: 0.8;
+  }
 }
 
 .leave-btn {
-  position: absolute;
-  bottom: 50px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
   width: 150px;
   height: 36px;
   color: #999;
   font-size: 14px;
   font-weight: 500;
   text-align: center;
-
-  // background-color: rgb(255 255 255 / 20%);
-  // border-radius: 18px;
   cursor: pointer;
 
   &:active {
@@ -597,14 +560,14 @@ onMounted(() => {
   align-items: center;
   width: 30px;
   height: 30px;
-  margin: -20px 0 0;
+  margin: 30px 0 0;
   background: transparent;
   border-radius: 50%;
-  border: 1px solid #fff;
+  border: 1px solid #999;
   cursor: pointer;
 
   :deep(.van-icon) {
-    color: #fff;
+    color: #999;
   }
 
   &:active {
@@ -620,15 +583,18 @@ onMounted(() => {
   z-index: 2001;
   display: flex;
   align-items: center;
-  width: 100% !important;
+
+  // width: 100% !important;
   height: 100%;
   margin: 0;
-
-  // max-width: calc(100% - 40px) !important;
   max-width: 100% !important;
   background-color: transparent !important;
   pointer-events: auto;
   overflow: visible !important;
-  transform: translateZ(0); // 强制使用GPU加速
+  transform: translateZ(0);
+
+  .van-dialog__content {
+    width: 100%;
+  }
 }
 </style>

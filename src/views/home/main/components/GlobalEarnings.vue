@@ -258,6 +258,9 @@ watch(
         font-size: 8px;
         line-height: 7px;
         font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
 

@@ -66,6 +66,8 @@
     <!-- 账户金额选择 -->
     <div
       class="balance-selector"
+      :class="{ 'needs-scroll': needsScroll }"
+      ref="balanceSelectorRef"
       v-option-group="{
         value: selectedBalance,
         onChange: val => (selectedBalance = val)
@@ -233,7 +235,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
@@ -359,6 +361,17 @@ const fetchAllPhaseData = async () => {
   }
 }
 
+// 添加滑动检测相关的引用
+const balanceSelectorRef = ref(null)
+const needsScroll = ref(false)
+
+// 检查是否需要滑动
+const checkNeedsScroll = () => {
+  if (!balanceSelectorRef.value) return
+  const container = balanceSelectorRef.value
+  needsScroll.value = container.scrollWidth > container.clientWidth
+}
+
 onMounted(async () => {
   console.log('AccountSize component mounted')
   selectedPhase.value = 'one-phase' // Initial default
@@ -398,6 +411,11 @@ onMounted(async () => {
     selectedBalance.value = '5K' // Fallback if initial data not loaded or no options
   }
   console.log('Initial selectedBalance:', selectedBalance.value)
+
+  // 在组件挂载后检查是否需要滑动
+  nextTick(() => {
+    checkNeedsScroll()
+  })
 })
 
 // Current condition data derived from locally stored phase data
@@ -630,6 +648,13 @@ watch(selectedBalance, (newValue, oldValue) => {
   }
 })
 
+// 监听屏幕大小变化和选项变化
+watch([balanceOptions, selectedPhase], () => {
+  nextTick(() => {
+    checkNeedsScroll()
+  })
+})
+
 // Go to challenge (remains the same)
 const goToChallenge = () => {
   if (!checkIsLogin()) return
@@ -790,16 +815,20 @@ const getCurrentValueIsNull = (item, index) => {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  margin-right: -15px;
   margin-bottom: 24px;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
   // background-color: #0a2234;
   background: #194a53;
-  border-radius: 12px 0 0 12px;
+  border-radius: 12px;
 
   &::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Opera */
+  }
+
+  &.needs-scroll {
+    margin-right: -15px;
+    border-radius: 12px 0 0 12px;
   }
 
   .balance-option {
@@ -996,6 +1025,7 @@ const getCurrentValueIsNull = (item, index) => {
     font-size: 28px;
     font-weight: bold;
     line-height: 24px;
+    text-align: center;
   }
 
   .buy-challenge-button {

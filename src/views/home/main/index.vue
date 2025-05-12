@@ -110,7 +110,8 @@ onActivated(() => {
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
-  * {
+
+  *:not(.van-icon, .van-icon *) {
     font-family: sans-serif !important;
   }
 

@@ -10,23 +10,23 @@
         hover: true,
         manualScroll: true,
         infinite: true,
-        inertia: { enabled: true, force: 0.1, threshold: 0.5 }
+        inertia: { enabled: true, force: 0.1, threshold: 0.5 },
+        reset: {
+          enabled: false,
+          resetStartPauseTime: 1000,
+          resetEndPauseTime: 1000
+        }
       }"
     >
       <div class="testimonials-slider-content">
         <div
           v-for="(trader, index) in videoData"
-          :key="index"
+          :key="trader.name + index"
           class="testimonial-card"
           @click="playVideo(trader.videoUrl)"
         >
           <div class="video-preview">
             <img :src="trader.picUrl" class="trader-image" alt="trader" />
-            <!-- Original play button inside preview, if still desired, otherwise click on card is main interaction
-            <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
-              <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
-            </div>
-            -->
           </div>
           <div class="trader-info">
             <div class="name-country">
@@ -41,6 +41,9 @@
                 amount: trader.payout?.toLocaleString() || '0'
               })
             }}</span>
+            <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+              <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+            </div>
           </div>
         </div>
       </div>
@@ -71,7 +74,19 @@ defineOptions({
 
 const homeDataStore = useHomeDataStore()
 const { t } = useI18n()
-const videoData = computed(() => homeDataStore.homeData?.videoData || [])
+
+// 将原始videoData数据拼接多次以实现更平滑的无限滚动
+const originalVideoData = computed(() => homeDataStore.homeData?.videoData || [])
+const videoData = computed(() => {
+  // 原始数据
+  const original = originalVideoData.value
+
+  // 如果数据为空，直接返回
+  if (original.length === 0) return []
+
+  // 拼接原始数据3次，确保足够长的内容
+  return [...original, ...original, ...original]
+})
 
 // 视频播放相关状态
 const videoPlayerVisible = ref(false)
@@ -123,7 +138,7 @@ const closeVideoPlayer = () => {
     position: relative;
     display: flex; // The directive might override this, ensure compatibility
     align-items: center;
-    height: 200px; // Or original height: 190px;
+    height: 190px; // Or original height: 190px;
     margin: 0 -16px; // Keep if this is for edge bleed layout
     padding: 0 16px; // Keep if this is for edge bleed layout
     // overflow: auto hidden; // Directive will set overflow: hidden
@@ -138,16 +153,18 @@ const closeVideoPlayer = () => {
 
   .testimonial-card {
     position: relative;
-    flex: 0 0 200px; // Maintain fixed width for cards
-    width: 200px;
-    height: 200px; // Or original height: 170px / 190px
-    border-radius: 8px;
+    flex: 0 0 140px; // Maintain fixed width for cards
+    width: 140px;
+    height: 190px; // Or original height: 170px / 190px
+    border-radius: 0 0 8px 8px;
     overflow: hidden;
 
     // scroll-snap-align: center; // No longer needed with directive scroll
     transition: transform 0.3s ease; // Keep if there are other transforms (e.g., hover effects not related to 'active')
     transform-origin: center;
-    background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+
+    // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
     cursor: pointer; // Indicate clickable for video play
 
     // Remove .active state styling as currentIndex is gone
@@ -161,7 +178,7 @@ const closeVideoPlayer = () => {
       justify-content: center;
       align-items: center;
       height: 100%;
-      background-size: cover;
+      background-size: contain;
       background-position: center;
       transition: height 0.3s ease; // Keep if relevant for other interactions
 
@@ -171,33 +188,7 @@ const closeVideoPlayer = () => {
         left: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
-      }
-
-      .play-button {
-        // This inner play button can be kept or removed if card click is preferred
-        position: relative;
-        z-index: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background-color: rgb(0 0 0 / 40%);
-
-        // cursor: pointer; // Already on card
-        transition: transform 0.2s;
-
-        &:hover {
-          transform: scale(1.1);
-        }
-
-        .play-icon {
-          position: relative;
-          width: 38px;
-          height: 38px;
-        }
+        object-fit: contain;
       }
     }
 
@@ -239,13 +230,38 @@ const closeVideoPlayer = () => {
       .name {
         font-family: $font-family-sf-ui-display;
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 500;
       }
 
       .payout {
         color: #fff;
         font-family: $font-family-sf-ui-display;
         font-size: 10px;
+        font-weight: normal;
+      }
+
+      .play-button {
+        position: absolute;
+        right: 10px;
+        bottom: 15px;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: rgb(0 0 0 / 40%);
+        transition: transform 0.2s;
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        .play-icon {
+          width: 28px;
+          height: 28px;
+        }
       }
     }
   }

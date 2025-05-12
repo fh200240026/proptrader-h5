@@ -1,9 +1,9 @@
 <template>
   <div class="all-popups-dialog">
+    <div class="popups-title" v-show="!isMinimized">
+      {{ t('AD_DIALOG.HOME_POPUPS_DIALOG.PROMOTIONS_TITLE') }}
+    </div>
     <div class="popups-content">
-      <div class="popups-title">
-        {{ t('AD_DIALOG.HOME_POPUPS_DIALOG.PROMOTIONS_TITLE') }}
-      </div>
       <div class="popups-subtitle">
         {{ t('AD_DIALOG.HOME_POPUPS_DIALOG.PROMOTIONS_SUBTITLE') }}
       </div>
@@ -150,6 +150,22 @@ import { useAuthStore } from '@/stores/auth-dialog'
 const homeNewStore = useHomeNewStore()
 const router = useRouter()
 const { t } = useI18n()
+
+// 接收HomePopupDialog传递的props
+const props = defineProps({
+  popupData: {
+    type: Object,
+    default: () => ({})
+  },
+  canClose: {
+    type: Boolean,
+    default: true
+  },
+  isMinimized: {
+    type: Boolean,
+    default: false
+  }
+})
 
 // 事件
 const emit = defineEmits(['update:canClose', 'close', 'click', 'update:show'])
@@ -362,6 +378,10 @@ defineExpose({
   width: 100%;
   height: 100%;
   transform-origin: 0% 0%;
+
+  .popups-content *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-pro-display !important;
+  }
 }
 
 .popups-content {
@@ -369,114 +389,74 @@ defineExpose({
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 375px;
-  height: 584px;
-  padding: 24px 16px;
-  border-radius: 12px;
-
-  // max-height: 80vh;
-  // overflow-y: auto;
-  background-color: transparent;
-  font-family: $font-family-sf-pro-display;
-
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-pro-display;
-  }
+  width: 282px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffe29f 0%, #fff 100%);
+  font-family: $font-family-sf-pro-display !important;
 
   &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    content: '';
-    border-radius: 12px;
+    display: none;
   }
 
   &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/home-popups-dialog_background@2x_high.png');
-
-    // background-size: contain;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 12px;
+    display: none;
   }
 }
 
 .popups-title {
-  width: 280px;
-  background: #ffbb32;
-  color: #692700;
+  display: block;
+  width: 100%;
+  color: #fff;
   font-size: 18px;
   font-weight: bold;
   line-height: 20px;
   text-align: center;
-  margin-top: 120px;
-  margin-bottom: 8px;
-
-  // -webkit-text-stroke: 0.5px #ffbb32;
-  -webkit-text-stroke: 1px transparent;
-  background-clip: text;
+  margin-bottom: 20px;
 }
 
 .popups-subtitle {
   display: -webkit-box;
-  width: 252px;
-  color: #692700;
+  width: 100%;
+  color: #333;
   font-size: 13px;
+  font-weight: normal;
   font-weight: 500;
+  line-height: 18px;
   text-align: left;
-  margin-bottom: 16px;
-  line-height: 16px;
-  min-height: 28px;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  text-overflow: ellipsis;
+  margin-bottom: 10px;
 }
 
 .popup-cards {
-  height: 257px;
+  width: 100%;
+  max-height: 348px;
   overflow: hidden auto;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(0 0 0 / 10%);
+    border-radius: 2px;
+  }
 }
 
 .popup-card-item {
   position: relative;
   z-index: 1;
-  width: 252px;
-  height: 79px;
-  padding: 16px 8px;
+  height: 105px;
+  background-image: url('@/assets/images/ad-dialog/home-popups-dialog_card_item_background@2x.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 0 16px;
   cursor: pointer;
   transition: transform 0.2s;
-  background-color: transparent;
-  overflow: hidden;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
 
   &:not(:last-child) {
-    margin-bottom: 10px;
-  }
-
-  &::after {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    content: '';
-    background-image: url('@/assets/images/ad-dialog/popup-item_background@2x.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 8px;
+    margin-bottom: 12px;
   }
 
   &:active {
@@ -488,66 +468,66 @@ defineExpose({
   position: relative;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .card-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 8px 12px;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 6px;
 }
 
 .card-title {
-  color: #fff;
+  margin: 10px 0;
+  color: #333;
   font-size: 16px;
   font-weight: bold;
-  line-height: 16px;
-  margin-bottom: 10px;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 230px;
 }
 
 .card-desc {
   display: -webkit-box;
-  width: 168px;
-  color: #fff;
+  width: 100%;
+  color: #333;
   font-size: 11px;
   font-weight: normal;
-  margin-right: 8px;
   line-height: 14px;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .get-btn {
-  position: absolute;
-  right: 3px;
-  bottom: -3px;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 52px;
-  padding: 0 2px;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(180deg, #ffbd34 0%, #e25728 100%);
   color: #fff;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: bold;
   font-weight: 500;
-  min-height: 24px;
-  flex-shrink: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
   line-height: 14px;
-  background-color: transparent;
-  border-radius: 12px;
-  border: 0.5px solid #fff;
+  border-radius: 20px;
+  border: none;
+
+  &:active {
+    opacity: 0.8;
+  }
 }
 
 .close-btn {
@@ -557,7 +537,7 @@ defineExpose({
   align-items: center;
   width: 30px;
   height: 30px;
-  margin: -20px 0 0;
+  margin: 30px 0 0;
   background: transparent;
   border-radius: 50%;
   border: 1px solid #fff;
