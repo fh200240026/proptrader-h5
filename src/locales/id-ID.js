@@ -1143,8 +1143,8 @@ export const TEXTS = {
       REFERRAL:
         'Kupon teman, Anda dapat mengundang teman, dan ketika teman Anda berhasil melakukan pembelian, Anda dan teman Anda akan menerima kupon teman.',
       LOYALTY:
-        'Kupon hadiah loyalitas.V Prop Traderakan mengevaluasi loyalitas pengguna dan memberikan kupon kepada pengguna setia platform. Anda mungkin menerima kupon dalam kasus berikut: kegagalan challenge, memberikan ulasan yang baik tentangV Prop Traderdi media sosial atau promosi platform lainnya.',
-      VIP: 'Kupon eksklusif VIP.V Prop Tradermenyediakan kerja sama strategis dengan komunitas yang luas. Klien yang direkomendasikan oleh mitra strategisV Prop Traderakan menerima kupon eksklusif VIP.'
+        'Kupon hadiah loyalitas.V Prop Trader akan mengevaluasi loyalitas pengguna dan memberikan kupon kepada pengguna setia platform. Anda mungkin menerima kupon dalam kasus berikut: kegagalan challenge, memberikan ulasan yang baik tentang V Prop Trader di media sosial atau promosi platform lainnya.',
+      VIP: 'Kupon eksklusif VIP.V Prop Trade rmenyediakan kerja sama strategis dengan komunitas yang luas. Klien yang direkomendasikan oleh mitra strategis V Prop Trader akan menerima kupon eksklusif VIP.'
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:

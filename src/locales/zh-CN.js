@@ -1125,8 +1125,8 @@ export const TEXTS = {
       REFERRAL:
         '朋友优惠券，您可以邀请朋友，并且当您的朋友成功购买时，您和您的朋友将获得朋友优惠券。',
       LOYALTY:
-        '忠诚度奖励优惠券。VEBSON 将评估用户忠诚度并提供优惠券给平台忠诚用户。您可能会在以下情况下获得优惠券：挑战失败、在社交媒体或其他平台促销中给V Prop Trader好评。',
-      VIP: 'VIP 独家优惠券。VEBSON 与广泛社区的战略合作。VEBSON 战略合作伙伴推荐的客户将获得 VIP 独家优惠券。'
+        'V Prop Trader 将评估用户忠诚度并提供优惠券给平台忠诚用户。您可能会在以下情况下获得优惠券：挑战失败、在社交媒体或其他平台促销中给V Prop Trader好评。',
+      VIP: 'VIP V Prop Trader V Prop Trader 战略合作伙伴推荐的客户将获得 VIP 独家优惠券。'
     },
     INVITE_QR_CODE: {
       INVITE_TEXT: '朋友，加入[[highlight]]Vebson[[/highlight]]并购买即可获得2个免费账户',

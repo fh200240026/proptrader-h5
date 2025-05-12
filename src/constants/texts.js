@@ -1058,8 +1058,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       REFERRAL:
         'Friend coupons, you can invite friends, and after your friends successfully purchase, you and your friends will both receive a friend coupon.',
       LOYALTY:
-        'Loyalty Reward Coupon.V Prop Traderwill evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, givingV Prop Traderexcellent reviews on social media or other platform promotions to get this coupon.',
-      VIP: "VIPExclusive Coupon.V Prop Traderprovides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
+        'Loyalty Reward Coupon. ll evaluate user loyalty and provide coupons to loyal users of the platform. You may get coupons in the following situations: Challenge failure, giving V Prop Trader excellent reviews on social media or other platform promotions to get this coupon.',
+      VIP: "VIPExclusive Coupon.V Prop Trader provides strategic cooperation with a wide range of communities. Customers recommended by VEBSON's strategic partners will receive VIP exclusive coupons."
     }
   },
   NOTICE_BAR: {
