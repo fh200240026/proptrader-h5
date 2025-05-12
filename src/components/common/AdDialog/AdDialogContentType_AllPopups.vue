@@ -498,6 +498,7 @@ defineExpose({
 .card-desc {
   display: -webkit-box;
   width: 100%;
+  height: 28px;
   color: #333;
   font-size: 11px;
   font-weight: normal;

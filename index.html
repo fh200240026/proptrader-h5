@@ -5,10 +5,6 @@
     <link rel="icon" href="/logo_color_new.png" sizes="48x48" />
     <link rel="preconnect" href="//fdn.fontcdn.ir" />
     <link rel="preconnect" href="//v1.fontapi.ir" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/sans-serif@1.0.0/src/sans-serif.min.css"
-    />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -17,7 +13,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="format-detection" content="telephone=no,email=no,address=no" />
-    <meta name="theme-color" content="#070d34" />
+    <meta name="theme-color" content="#074854" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-touch-fullscreen" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -40,7 +36,7 @@
         padding-top: calc(constant(safe-area-inset-top));
         padding-bottom: calc(env(safe-area-inset-bottom));
         padding-bottom: calc(constant(safe-area-inset-bottom));
-        background-color: #0d103e;
+        background-color: #074854;
         overflow: hidden;
         height: 100%;
       }
@@ -227,14 +223,6 @@
           })
         }
 
-        console.log(
-          111111,
-          language_switching === 'true',
-          isPC,
-          isFromClient,
-          hasToken,
-          checkIsInWhiteList()
-        )
         // 如果正在切换语言、是PC设备、来自client跳转、有token参数或当前路径在白名单中，则不显示欢迎页
         if (
           language_switching === 'true' ||
