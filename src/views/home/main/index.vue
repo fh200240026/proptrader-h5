@@ -1,6 +1,7 @@
 <template>
   <div class="home-main" ref="homeMainRef">
-    <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" />
+    <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
+    <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
@@ -104,20 +105,31 @@ onActivated(() => {
 <style lang="scss" scoped>
 .home-main {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100%;
   background: linear-gradient(180deg, #003640 37%, #074854 100%);
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
 
-  .fixed-logo {
+  // .fixed-logo {
+  //   position: absolute;
+  //   top: -32px;
+  //   left: -4px;
+  //   z-index: 100;
+  //   width: 100px;
+  //   height: auto;
+  //   object-fit: contain;
+  // }
+
+  .home-fixed-logo {
     position: absolute;
-    top: -32px;
-    left: -4px;
+    top: env(safe-area-inset-top);
+    top: constant(safe-area-inset-top);
+    left: 0;
     z-index: 100;
-    width: 100px;
-    height: auto;
+    width: auto;
+    height: 40px;
     object-fit: contain;
   }
 

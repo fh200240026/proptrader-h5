@@ -11,61 +11,52 @@
     </div>
 
     <div class="commission-structure">
-      <!-- 佣金级别标签 -->
-      <div class="level-tabs">
-        <div
-          v-for="(level, index) in getCommissionLevels()"
-          :key="level.key"
-          class="level-tab"
-          :class="{ active: activeIndex === index }"
-          @click="setActiveLevel(index)"
-        >
-          {{ level.name }}
-        </div>
-      </div>
-
-      <!-- 佣金级别详情 - 添加滑动功能 -->
+      <!-- 垂直排列的佣金卡片 -->
       <div class="commission-levels">
-        <van-swipe
-          class="level-swipe"
-          :loop="false"
-          :show-indicators="false"
-          @change="onSwipeChange"
-          :initial-swipe="activeIndex"
-          ref="swiper"
+        <div
+          v-for="level in getCommissionLevels()"
+          :key="level.key"
+          class="commission-card"
+          :class="level.key"
         >
-          <!-- 使用对象配置方式渲染佣金卡片 -->
-          <van-swipe-item v-for="level in getCommissionLevels()" :key="level.key">
-            <div class="commission-card" :class="level.key">
-              <div class="card-header">
-                <img :src="level.icon" class="level-icon" :alt="level.name" />
-                <span class="level-name">{{ level.name }}</span>
-              </div>
-              <div class="commission-details">
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">{{ level.firstPurchaseRate }}</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label"
-                    >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
-                      t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
-                    }})</span
-                  >
-                  <span class="value">{{ level.secondPurchaseRate }}</span>
-                </div>
-                <div class="commission-row">
-                  <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
-                  <span class="value">{{ level.requiredRevenue }}</span>
-                </div>
-              </div>
+          <div class="card-header">
+            <img :src="level.icon" class="level-icon" :alt="level.name" />
+            <span class="level-name">{{ level.name }}</span>
+          </div>
+          <div class="commission-details">
+            <div class="commission-row">
+              <span class="label"
+                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                  t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
+                }})</span
+              >
+              <span class="value">{{ level.firstPurchaseRate }}</span>
             </div>
-          </van-swipe-item>
-        </van-swipe>
+            <div class="commission-row">
+              <span class="label"
+                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                  t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
+                }})</span
+              >
+              <span class="value">{{ level.secondPurchaseRate }}</span>
+            </div>
+            <div class="commission-row">
+              <span class="label"
+                >{{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
+                <van-icon
+                  name="question-o"
+                  class="help-icon"
+                  @click.stop="showTeamBonusInfo = true"
+                />
+              </span>
+              <span class="value">{{ level.teamBonusRate }}</span>
+            </div>
+            <div class="commission-row">
+              <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
+              <span class="value">{{ level.requiredRevenue }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -97,6 +88,11 @@
       "
       @go-to-kyc="goToKyc"
     />
+
+    <!-- 团队奖金说明弹窗 -->
+    <info-dialog-type2 v-model="showTeamBonusInfo" :title="t('AFFILIATE.TEAM_BONUS_INFO.TITLE')">
+      <div v-html="t('AFFILIATE.TEAM_BONUS_INFO.DESCRIPTION')"></div>
+    </info-dialog-type2>
   </div>
 </template>
 
@@ -104,27 +100,24 @@
 import { ref, onMounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { showToast, showLoadingToast } from 'vant'
+import { showToast } from 'vant'
 import { ROUTES } from '@/constants/routes'
 import { getCommissionLevels } from '@/constants/affiliate'
 import { upgradeIbApi } from '@/server/api/upgrade-ib'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
-import CommonDialog from '@/components/common/CommonDialog.vue'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
+import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 
 const { t } = useI18n()
 const router = useRouter()
-const swiper = ref(null)
 const userStore = useCurrentUserInfoStore()
 const loading = ref(false)
 
 // 弹窗控制
 const showKycDialog = ref(false)
 const showKycReviewDialog = ref(false)
-
-// 当前选中的级别索引
-const activeIndex = ref(0)
+const showTeamBonusInfo = ref(false)
 
 // 检查用户是否已验证
 const isUserVerified = computed(() => {
@@ -135,21 +128,6 @@ const isUserVerified = computed(() => {
 const isKycUnderReview = computed(() => {
   return userStore.userInfo?.infoCompleteProgress === INFO_COMPLETE_PROGRESS.REVIEWING
 })
-
-// 设置当前选中的级别
-const setActiveLevel = index => {
-  activeIndex.value = index
-
-  // 使用swipeTo方法，确保使用正确的参数
-  if (swiper.value) {
-    swiper.value.swipeTo(index)
-  }
-}
-
-// 处理滑动变化
-const onSwipeChange = index => {
-  activeIndex.value = index
-}
 
 // 跳转到KYC页面
 const goToKyc = () => {
@@ -208,8 +186,14 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .affiliate-un-applied {
+  position: absolute;
   width: 100%;
+  height: calc(100% - 120px);
+  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
   font-family: $font-family-sf-pro-display;
+  overflow: hidden auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
 
   *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-pro-display;
@@ -270,100 +254,24 @@ onMounted(async () => {
   }
 
   .commission-structure {
-    padding: 0;
+    padding: 24px 16px 0;
     background: transparent;
     border-radius: 0;
-    margin-bottom: 24px;
   }
 
   .commission-levels {
-    position: relative;
-
-    .level-swipe {
-      position: relative;
-      width: 100%;
-      height: auto;
-      min-height: 200px;
-
-      :deep(.van-swipe__track) {
-        will-change: transform;
-        height: auto !important;
-        transition-duration: 500ms !important;
-      }
-    }
-
-    :deep(.van-swipe) {
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-
-    :deep(.van-swipe-item) {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      overflow: visible;
-      transition: transform 0.3s ease;
-    }
-  }
-
-  .level-tabs {
     display: flex;
-    justify-content: space-between;
-    margin: 30px 0 20px;
-    padding: 0 10px;
-    border-bottom: 0.5px solid rgba(#fff, 20%);
-
-    .level-tab {
-      position: relative;
-      flex: 1;
-      padding: 12px 0;
-      color: #fff;
-      font-family: $font-family-sf-ui-display;
-      font-size: 15px;
-      font-weight: normal;
-      line-height: normal;
-      text-align: center;
-      cursor: pointer;
-
-      &.active {
-        color: #e25728;
-        font-size: 16px;
-        font-weight: 500;
-        line-height: normal;
-
-        &::after {
-          content: '';
-          position: absolute;
-          bottom: -1.5px;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background: #e25728;
-        }
-      }
-    }
+    flex-direction: column;
+    gap: 16px;
   }
 
   .commission-card {
-    width: 343px;
+    width: 100%;
     min-height: 166px;
     margin: 0 auto;
     border-radius: 8px;
     overflow: hidden;
     border: 0.5px solid #435976;
-    transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
-    will-change: transform, opacity;
-
-    .van-swipe-item--active & {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    .van-swipe-item:not(.van-swipe-item--active) & {
-      transform: scale(0.95);
-      opacity: 0.8;
-    }
 
     &.platinum {
       background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
@@ -418,6 +326,18 @@ onMounted(async () => {
         .label {
           color: rgb(255 255 255 / 80%);
           font-size: 14px;
+
+          .help-icon {
+            margin-left: 4px;
+            color: rgb(255 255 255 / 60%);
+            font-size: 14px;
+            cursor: pointer;
+            vertical-align: middle;
+
+            &:active {
+              opacity: 0.7;
+            }
+          }
         }
 
         .value {
@@ -430,9 +350,11 @@ onMounted(async () => {
   }
 
   .action-buttons {
-    position: absolute;
+    position: fixed;
     right: 0;
-    bottom: 48px;
+
+    // bottom: 48px;
+    bottom: 40px;
     left: 0;
 
     .become-affiliate-btn {
@@ -480,6 +402,11 @@ onMounted(async () => {
         border-radius: 50%;
       }
     }
+  }
+
+  .team-bonus-info {
+    white-space: pre-line;
+    line-height: 1.5;
   }
 }
 </style>

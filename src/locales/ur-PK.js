@@ -1418,6 +1418,13 @@ export const TEXTS = {
         TITLE_LINE2: 'چیلنج اکاؤنٹ',
         SUBTITLE: 'صرف جب آپ کو منافع ہوں',
         CLAIM_NOW_BTN: 'ابھی جمع کریں'
+      },
+      BUY1GET1: {
+        TITLE_PART1: '1 خریدیں',
+        TITLE_PART2: '1 مفت پائیں',
+        SUBTITLE_LINE1: '$2K سے $50K تک چیلنجز کے لیے دستیاب',
+        SUBTITLE_LINE2: '12 مئی - 11 جون',
+        GET_IT_BTN: 'حاصل کریں'
       }
     },
     ACCOUNTSIZE: {
@@ -1490,7 +1497,9 @@ export const TEXTS = {
       TITLE: 'ہماری کمیونٹی سے سنیں',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} جائزے',
-      RATING: 'جائزہ { rating } / 5 پر مبنی'
+      RATING: 'جائزہ { rating } / 5 پر مبنی',
+      READ_MORE: 'جاری رکھیں',
+      READ_LESS: 'چھوڑ دیں'
     }
   },
   TRADING_CONDITION: {
@@ -2014,6 +2023,7 @@ export const TEXTS = {
       COMMISSION: 'کمیشن',
       FIRST_PURCHASE: 'پہلا خرید',
       SECOND_PURCHASE: 'دوسرا خرید',
+      TEAM_BONUS: 'تیم بونس',
       REQUIRED_REVENUE: 'ضروری رشد',
       BECOME_AFFILIATE: 'سعدی بنیں',
       VERIFY_FIRST: 'براہ کرم فیسٹ فارم کریں۔',
@@ -2050,7 +2060,28 @@ export const TEXTS = {
       STATUS_FAIL: 'ناکام',
       STATUS_SUCCESS: 'مکمل',
       STATUS_PAYING: 'دفع کرنے والا',
-      STATUS_REVIEW: 'جائزہ لیا جا رہا ہے'
+      STATUS_REVIEW: 'جائزہ لیا جا رہا ہے',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'آپ نے اس مہینے اس آمدنی کی سطح تک پہنچ گئے ہیں اور اگلے مہینے {level} میں اپ گریڈ کر دیے جائیں گے',
+      LEVEL_DETAIL: 'تفصیل',
+      COMMISSION_TYPE: 'کمیشن کی قسم',
+      COMMISSION_TYPE_DIRECT: 'براہ راست کلائنٹ کمیشن',
+      COMMISSION_TYPE_TEAM_BONUS: 'ٹیم بونس'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'ٹیم بونس',
+      DESCRIPTION: `<b>آپ کی سطح کے مطابق، آپ کو ٹیم مینجمنٹ بونس کا مختلف فیصد ملے گا۔</b>
+      <br/>
+      <br/>
+      ٹیم مینجمنٹ بونس کا حساب کرنے کا طریقہ درج ذیل ہے:
+      </br>
+      <b>آپ کے براہ راست ذیلی ایجنٹ کا ماہانہ کمیشن × آپ کا ٹیم مینجمنٹ بونس فیصد۔</b>
+      <br/>
+      <br/>
+      مثال کے طور پر، اگر آپ کی موجودہ سطح <b>پلاٹینم</b> ہے، تو آپ کا ٹیم مینجمنٹ بونس فیصد 50% ہے۔ اگر آپ کا ذیلی ایجنٹ اس مہینے <b>$1,000</b> سیلز کمیشن کماتا ہے، تو آپ کو <b>$1,000 × 50% = $500</b> ملیں گے۔
+      <br/>
+      <br/>
+      یہ ٹیم مینجمنٹ بونس <b>ریئل ٹائم میں طے کیا جاتا ہے</b>، جس کا مطلب ہے کہ جب بھی آپ کا ذیلی ایجنٹ سیلز کمیشن حاصل کرتا ہے، آپ کو <b>خود بخود</b> متعلقہ ٹیم مینجمنٹ بونس ملے گا۔`
     },
     DIALOG: {
       POSTER_TITLE: 'پروپ ٹریڈر چیلنج میں سرگرم ہوں اور زیادہ سرمایہ کریں!',

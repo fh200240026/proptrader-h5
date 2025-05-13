@@ -31,7 +31,7 @@
               class="star-img"
             />
           </div>
-          <div class="review-date">1 day ago</div>
+          <div class="review-date">{{ formatReviewDate(review.dataContent) }}</div>
         </div>
 
         <p class="review-text" :class="{ expanded: expandedReviews[index] }">

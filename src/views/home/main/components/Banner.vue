@@ -252,7 +252,8 @@ watch(
 <style lang="scss" scoped>
 .banner-item {
   position: relative;
-  margin-top: -44px;
+
+  // margin-top: -44px;
 }
 
 .banner-swipe {

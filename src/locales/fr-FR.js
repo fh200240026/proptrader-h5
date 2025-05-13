@@ -1415,6 +1415,13 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         TITLE_LINE2: 'compte de défi',
         SUBTITLE: 'Payez uniquement si vous réussissez',
         CLAIM_NOW_BTN: 'Réclamer maintenant'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Acheter 1',
+        TITLE_PART2: 'Recevoir 1 Gratuit',
+        SUBTITLE_LINE1: 'Disponible pour les défis de 2 000 $ à 50 000 $',
+        SUBTITLE_LINE2: '12 mai – 11 juin',
+        GET_IT_BTN: 'Obtenir'
       }
     },
     ACCOUNTSIZE: {
@@ -1489,7 +1496,9 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       TITLE: 'Écoutez nos communautés',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Avis',
-      RATING: 'Avis { rating } / 5 basé sur'
+      RATING: 'Avis { rating } / 5 basé sur',
+      READ_MORE: 'Lire plus',
+      READ_LESS: 'Lire moins'
     }
   },
   TRADING_CONDITION: {
@@ -2006,6 +2015,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       COMMISSION: 'Commission',
       FIRST_PURCHASE: 'Premier achat',
       SECOND_PURCHASE: 'Deuxième achat',
+      TEAM_BONUS: "Bonus de l'équipe",
       REQUIRED_REVENUE: 'Revenu requis',
       BECOME_AFFILIATE: 'Devenir affilié',
       VERIFY_FIRST: "Veuillez d'abord compléter la vérification pour devenir affilié",
@@ -2042,7 +2052,28 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       STATUS_FAIL: 'Échec',
       STATUS_SUCCESS: 'Succès',
       STATUS_PAYING: 'En cours de paiement',
-      STATUS_REVIEW: "En cours d'examen"
+      STATUS_REVIEW: "En cours d'examen",
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Vous avez atteint ce niveau de revenu ce mois-ci et serez promu au niveau {level} le mois prochain',
+      LEVEL_DETAIL: 'Détail',
+      COMMISSION_TYPE: 'Type de commission',
+      COMMISSION_TYPE_DIRECT: 'Commission client direct',
+      COMMISSION_TYPE_TEAM_BONUS: "Bonus d'équipe"
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: "Bonus d'équipe",
+      DESCRIPTION: `<b>Selon votre niveau, vous recevrez un pourcentage différent de bonus de gestion d'équipe.</b>
+      <br/>
+      <br/>
+      La méthode de calcul du bonus de gestion d'équipe est la suivante :
+      </br>
+      <b>Commission mensuelle de votre sous-agent direct × Votre pourcentage de bonus de gestion d'équipe.</b>
+      <br/>
+      <br/>
+      Par exemple, si votre niveau actuel est <b>Platine</b>, votre pourcentage de bonus de gestion d'équipe est de 50%. Si votre sous-agent gagne <b>1 000 $</b> en commissions de vente ce mois-ci, vous recevrez <b>1 000 $ × 50% = 500 $</b>.
+      <br/>
+      <br/>
+      Ce bonus de gestion d'équipe est <b>réglé en temps réel</b>, ce qui signifie que chaque fois que votre sous-agent reçoit une commission de vente, vous recevrez <b>automatiquement</b> le bonus de gestion d'équipe correspondant.`
     },
     DIALOG: {
       POSTER_TITLE: 'Participez au Défi Prop Trader et gagnez plus de profits !',

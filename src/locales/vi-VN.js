@@ -1404,6 +1404,13 @@ export const TEXTS = {
         TITLE_LINE2: 'tài khoản thử thách',
         SUBTITLE: 'Chỉ cần nếu bạn thành công',
         CLAIM_NOW_BTN: 'Nhận ngay'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Mua 1',
+        TITLE_PART2: 'Nhận 1 miễn phí',
+        SUBTITLE_LINE1: 'Áp dụng cho thử thách từ $2K đến $50K',
+        SUBTITLE_LINE2: '12/05 - 11/06',
+        GET_IT_BTN: 'Nhận ngay'
       }
     },
     ACCOUNTSIZE: {
@@ -1476,7 +1483,9 @@ export const TEXTS = {
       TITLE: 'Nghe từ cộng đồng của chúng tôi',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} đánh giá',
-      RATING: 'Đánh giá { rating } / 5 dựa trên'
+      RATING: 'Đánh giá { rating } / 5 dựa trên',
+      READ_MORE: 'Đọc thêm',
+      READ_LESS: 'Đọc ít hơn'
     }
   },
   TRADING_CONDITION: {
@@ -1999,6 +2008,7 @@ export const TEXTS = {
       COMMISSION: 'Hoa hồng',
       FIRST_PURCHASE: 'Mua lần đầu',
       SECOND_PURCHASE: 'Mua lần thứ hai',
+      TEAM_BONUS: 'Hoa hồng đội',
       REQUIRED_REVENUE: 'Doanh thu yêu cầu',
       BECOME_AFFILIATE: 'Trở thành đối tác',
       VERIFY_FIRST: 'Vui lòng hoàn thành xác minh trước để trở thành đối tác',
@@ -2035,7 +2045,28 @@ export const TEXTS = {
       STATUS_FAIL: 'Thất bại',
       STATUS_SUCCESS: 'Thành công',
       STATUS_PAYING: 'Đang thanh toán',
-      STATUS_REVIEW: 'Đang xem xét'
+      STATUS_REVIEW: 'Đang xem xét',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Bạn đã đạt đến mức thu nhập này trong tháng này và sẽ được nâng cấp lên {level} vào tháng sau',
+      LEVEL_DETAIL: 'Chi tiết',
+      COMMISSION_TYPE: 'Loại hoa hồng',
+      COMMISSION_TYPE_DIRECT: 'Hoa hồng khách hàng trực tiếp',
+      COMMISSION_TYPE_TEAM_BONUS: 'Thưởng đội'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Thưởng đội',
+      DESCRIPTION: `<b>Theo cấp độ của bạn, bạn sẽ nhận được tỷ lệ phần trăm thưởng quản lý đội khác nhau.</b>
+      <br/>
+      <br/>
+      Phương pháp tính thưởng quản lý đội như sau:
+      </br>
+      <b>Hoa hồng hàng tháng của đại lý cấp dưới trực tiếp của bạn × Tỷ lệ phần trăm thưởng quản lý đội của bạn.</b>
+      <br/>
+      <br/>
+      Ví dụ, nếu cấp độ hiện tại của bạn là <b>Bạch Kim</b>, tỷ lệ phần trăm thưởng quản lý đội của bạn là 50%. Nếu đại lý cấp dưới của bạn kiếm được <b>$1.000</b> hoa hồng bán hàng trong tháng này, bạn sẽ nhận được <b>$1.000 × 50% = $500</b>.
+      <br/>
+      <br/>
+      Thưởng quản lý đội này được <b>thanh toán theo thời gian thực</b>, có nghĩa là bất cứ khi nào đại lý cấp dưới của bạn nhận được hoa hồng bán hàng, bạn sẽ <b>tự động</b> nhận được thưởng quản lý đội tương ứng.`
     },
     DIALOG: {
       POSTER_TITLE: 'Tham gia thách thức Prop Trader và kiếm lợi nhuận nhiều hơn!',

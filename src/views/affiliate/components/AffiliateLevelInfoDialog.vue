@@ -46,6 +46,17 @@
                 <span class="value">{{ level.secondPurchaseRate }}</span>
               </div>
               <div class="commission-row">
+                <span class="label"
+                  >{{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
+                  <van-icon
+                    name="question-o"
+                    class="help-icon"
+                    @click.stop="showTeamBonusInfo = true"
+                  />
+                </span>
+                <span class="value">{{ level.teamBonusRate }}</span>
+              </div>
+              <div class="commission-row">
                 <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
                 <span class="value">{{ level.requiredRevenue }}</span>
               </div>
@@ -54,16 +65,25 @@
         </div>
       </div>
     </div>
+
+    <!-- 团队奖金说明弹窗 -->
+    <info-dialog-type2 v-model="showTeamBonusInfo" :title="t('AFFILIATE.TEAM_BONUS_INFO.TITLE')">
+      <div class="team-bonus-info">
+        {{ t('AFFILIATE.TEAM_BONUS_INFO.DESCRIPTION') }}
+      </div>
+    </info-dialog-type2>
   </van-popup>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 // 导入佣金等级配置数据
 import { getCommissionLevels } from '@/constants/affiliate'
+import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 
 const { t } = useI18n()
+const showTeamBonusInfo = ref(false)
 
 const props = defineProps({
   modelValue: {
@@ -197,6 +217,18 @@ const handleClose = () => {
         .label {
           color: rgb(255 255 255 / 80%);
           font-size: 14px;
+
+          .help-icon {
+            margin-left: 4px;
+            color: rgb(255 255 255 / 60%);
+            font-size: 14px;
+            cursor: pointer;
+            vertical-align: middle;
+
+            &:active {
+              opacity: 0.8;
+            }
+          }
         }
 
         .value {
@@ -207,5 +239,10 @@ const handleClose = () => {
       }
     }
   }
+}
+
+.team-bonus-info {
+  white-space: pre-line;
+  line-height: 1.5;
 }
 </style>

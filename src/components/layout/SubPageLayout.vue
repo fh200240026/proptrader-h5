@@ -67,6 +67,8 @@ onMounted(() => {
   .sub-page-content {
     height: calc(100% - var(--van-nav-bar-height));
     margin: var(--van-nav-bar-height) 0 0;
+    padding-top: env(safe-area-inset-top);
+    padding-top: constant(safe-area-inset-top);
     overflow: hidden auto;
     padding-bottom: env(safe-area-inset-bottom);
     padding-bottom: constant(safe-area-inset-bottom);

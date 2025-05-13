@@ -1,10 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { getCommissionLevelApi } from '@/server/api/get-commission-level'
+import { getCommissionLevelV2Api } from '@/server/api/get-commission-level-v2'
 
 export const useCommissionLevelStore = defineStore('commissionLevel', () => {
   // 状态
   const commissionLevel = ref('')
+  const nextMonthLevel = ref('')
   const loading = ref(false)
   const error = ref(null)
 
@@ -13,9 +14,13 @@ export const useCommissionLevelStore = defineStore('commissionLevel', () => {
     try {
       loading.value = true
       error.value = null
-      const { data } = await getCommissionLevelApi()
-      commissionLevel.value = data
-      return commissionLevel.value
+      const { data } = await getCommissionLevelV2Api()
+      commissionLevel.value = data.thisMonthLevel
+      nextMonthLevel.value = data.nextMonthLevel
+      return {
+        commissionLevel: commissionLevel.value,
+        nextMonthLevel: nextMonthLevel.value
+      }
     } catch (err) {
       console.error('Error fetching commission level:', err)
       error.value = err
@@ -27,6 +32,7 @@ export const useCommissionLevelStore = defineStore('commissionLevel', () => {
 
   return {
     commissionLevel,
+    nextMonthLevel,
     loading,
     error,
     fetchCommissionLevel

@@ -1417,6 +1417,13 @@ export const TEXTS = {
         TITLE_LINE2: 'conta de desafio',
         SUBTITLE: 'Pagar apenas se você conseguir',
         CLAIM_NOW_BTN: 'Klaim Agora'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Compre 1',
+        TITLE_PART2: 'Receba 1 Grátis',
+        SUBTITLE_LINE1: 'Disponível para Desafios de $2K a $50K',
+        SUBTITLE_LINE2: '12 de Maio – 11 de Junho',
+        GET_IT_BTN: 'Obter'
       }
     },
     ACCOUNTSIZE: {
@@ -1489,7 +1496,9 @@ export const TEXTS = {
       TITLE: 'Ouça a nossa comunidade',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Avaliações',
-      RATING: 'Avaliação { rating } / 5 baseada em'
+      RATING: 'Avaliação { rating } / 5 baseada em',
+      READ_MORE: 'Ler Mais',
+      READ_LESS: 'Ler Menos'
     }
   },
   TRADING_CONDITION: {
@@ -2013,6 +2022,7 @@ export const TEXTS = {
       COMMISSION: 'Comissão',
       FIRST_PURCHASE: 'Primeira Compra',
       SECOND_PURCHASE: 'Segunda Compra',
+      TEAM_BONUS: 'Bônus de Gerenciamento de Equipe',
       REQUIRED_REVENUE: 'Receita Necessária',
       BECOME_AFFILIATE: 'Tornar-se Afiliado',
       VERIFY_FIRST: 'Por favor, complete a verificação primeiro para se tornar um afiliado',
@@ -2049,7 +2059,28 @@ export const TEXTS = {
       STATUS_FAIL: 'Falhou',
       STATUS_SUCCESS: 'Sucesso',
       STATUS_PAYING: 'Pagando',
-      STATUS_REVIEW: 'Em Análise'
+      STATUS_REVIEW: 'Em Análise',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Você atingiu este nível de rendimento este mês e será promovido para {level} no próximo mês',
+      LEVEL_DETAIL: 'Detalhe',
+      COMMISSION_TYPE: 'Tipo de Comissão',
+      COMMISSION_TYPE_DIRECT: 'Comissão de cliente direto',
+      COMMISSION_TYPE_TEAM_BONUS: 'Bônus de Equipe'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Bônus de Equipe',
+      DESCRIPTION: `<b>De acordo com o seu nível, você receberá uma percentagem diferente de bônus de gestão de equipe.</b>
+      <br/>
+      <br/>
+      O método de cálculo para o bônus de gestão de equipe é o seguinte:
+      </br>
+      <b>Comissão mensal do seu sub-agente direto × Sua percentagem de bônus de gestão de equipe.</b>
+      <br/>
+      <br/>
+      Por exemplo, se o seu nível atual é <b>Platina</b>, a sua percentagem de bônus de gestão de equipe é de 50%. Se o seu sub-agente ganhar <b>$1.000</b> em comissões de vendas este mês, você receberá <b>$1.000 × 50% = $500</b>.
+      <br/>
+      <br/>
+      Este bônus de gestão de equipe é <b>liquidado em tempo real</b>, o que significa que sempre que o seu sub-agente recebe uma comissão de vendas, você <b>automaticamente</b> receberá o bônus de gestão de equipe correspondente.`
     },
     DIALOG: {
       POSTER_TITLE: 'Participe no Desafio Prop Trader e ganhe mais lucros!',

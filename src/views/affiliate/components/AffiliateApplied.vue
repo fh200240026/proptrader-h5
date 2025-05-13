@@ -13,7 +13,7 @@
             :loading="withdrawLoading"
             :disabled="withdrawLoading"
           >
-            <span> {{ t('AFFILIATE.APPLIED.WITHDRAW_TO_WALLET') }}</span>
+            <span class="withdraw-btn-text"> {{ t('AFFILIATE.APPLIED.WITHDRAW_TO_WALLET') }}</span>
             <van-icon class="withdraw-btn-icon" name="arrow" />
           </van-button>
         </div>
@@ -21,17 +21,26 @@
         <div class="commission-level">
           <div class="label">
             {{ t('AFFILIATE.APPLIED.COMMISSION_LEVEL') }}
-            <van-icon
+            <!-- <van-icon
               name="question-o"
               class="help-icon"
               @click.stop="showLevelInfoDialog = true"
-            />
+            /> -->
           </div>
           <div class="level" :class="levelClass">
             <img :src="getLevelIcon" class="level-icon" :alt="commissionLevel" />
             <span class="level-name">{{ commissionLevel }}</span>
           </div>
+          <van-button class="level-detail-btn" @click.stop="showLevelInfoDialog = true">
+            <span class="level-detail-btn-text"> {{ t('AFFILIATE.APPLIED.LEVEL_DETAIL') }}</span>
+            <van-icon class="level-detail-btn-icon" name="arrow" />
+          </van-button>
         </div>
+
+        <!-- 下个月佣金等级提示 -->
+        <!-- <div v-if="nextMonthLevel" class="next-level-hint">
+          {{ t('AFFILIATE.APPLIED.YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH', { level: nextMonthLevel }) }}
+        </div> -->
       </div>
     </div>
 
@@ -220,6 +229,12 @@
                 <div class="details-value">{{ record?.billAmount }}</div>
               </div>
 
+              <!-- 佣金类型行 -->
+              <div class="details-row">
+                <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_TYPE') }}:</div>
+                <div class="details-value">{{ getCommissionTypeText(record?.type) }}</div>
+              </div>
+
               <!-- 佣金率和佣金行：两列显示 -->
               <div class="details-row two-col">
                 <div class="details-col">
@@ -374,7 +389,8 @@ import { ROUTES } from '@/constants/routes'
 import {
   WITHDRAW_TYPE,
   COMMISSION_WITHDRAW_STATE,
-  getCommissionWithdrawStateText
+  getCommissionWithdrawStateText,
+  getCommissionTypeText
 } from '@/constants/enums'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useCommissionLevelStore } from '@/stores/get-commission-level'
@@ -412,6 +428,7 @@ const ibBaseInfoStore = useIBBaseInfoStore()
 
 // 从Store中获取响应式状态
 const { commissionLevel, loading: commissionLevelLoading } = storeToRefs(commissionLevelStore)
+const { nextMonthLevel } = storeToRefs(commissionLevelStore)
 const { cashableCommission, loading: cashableCommissionLoading } =
   storeToRefs(cashableCommissionStore)
 const { commissionLogData, loading: commissionLogLoading } = storeToRefs(commissionLogStore)
@@ -816,7 +833,23 @@ const activeCommissionTab = ref('details')
       display: flex;
 
       .withdrawable-commission {
+        position: relative;
+
+        // display: flex;
+        // flex-direction: column;
+        // justify-content: space-between;
         flex: 3;
+
+        &::after {
+          position: absolute;
+          top: 0;
+          right: 16px;
+          content: '';
+          display: block;
+          width: 1px;
+          height: 50px;
+          border-left: 1px dashed rgb(255 255 255 / 40%);
+        }
 
         .label {
           width: 163px;
@@ -832,7 +865,7 @@ const activeCommissionTab = ref('details')
           font-family: $font-family-sf-ui-display;
           font-size: 18px;
           font-weight: bold;
-          margin-bottom: 14px;
+          margin-bottom: 16px;
           line-height: 11px;
         }
 
@@ -844,17 +877,19 @@ const activeCommissionTab = ref('details')
           color: #fff;
           border-radius: 4px;
           border: 1px solid rgb(255 255 255 / 60%);
-          font-size: 11px;
-          font-weight: 500;
-          line-height: 24px;
           overflow: hidden;
           white-space: nowrap;
 
+          .withdraw-btn-text {
+            margin: 0 4px;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 24px;
+          }
+
           .withdraw-btn-icon {
-            width: 12px;
-            height: 12px;
-            margin: 6px 0 0 2px;
-            color: #064854;
+            color: #fff;
+            font-size: 9px;
           }
 
           &:active {
@@ -864,16 +899,45 @@ const activeCommissionTab = ref('details')
       }
 
       .commission-level {
-        display: flex;
-        flex-direction: column;
+        flex: 1.8;
+
+        .level-detail-btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-width: 68px;
+          height: 24px;
+          background: transparent;
+          color: #fff;
+          border-radius: 4px;
+          border: 1px solid rgb(255 255 255 / 60%);
+          overflow: hidden;
+          white-space: nowrap;
+
+          .level-detail-btn-text {
+            margin: 0 4px;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 24px;
+          }
+
+          .level-detail-btn-icon {
+            color: #fff;
+            font-size: 9px;
+          }
+
+          &:active {
+            background: rgb(255 255 255 / 25%);
+          }
+        }
 
         .label {
           display: flex;
           align-items: center;
+          margin-bottom: 10px;
           color: #fff;
           font-size: 14px;
           font-weight: 500;
-          margin-bottom: 10px;
           line-height: normal;
           gap: 4px;
 
@@ -891,6 +955,7 @@ const activeCommissionTab = ref('details')
         .level {
           display: flex;
           align-items: center;
+          margin-bottom: 14px;
 
           &.bronze {
             .level-name {
@@ -1425,6 +1490,17 @@ const activeCommissionTab = ref('details')
     text-align: center;
     border: 1px solid rgb(255 79 79 / 30%);
     border-radius: 8px;
+  }
+
+  .next-level-hint {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgb(255 255 255 / 10%);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
   }
 }
 </style>

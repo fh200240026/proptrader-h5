@@ -15,6 +15,7 @@ export const getCommissionLevels = () => [
     icon: PlatinumIcon,
     firstPurchaseRate: '20%',
     secondPurchaseRate: '10%',
+    teamBonusRate: '50%',
     requiredRevenue: '$20,000+'
   },
   {
@@ -23,6 +24,7 @@ export const getCommissionLevels = () => [
     icon: GoldIcon,
     firstPurchaseRate: '15%',
     secondPurchaseRate: '7.5%',
+    teamBonusRate: '30%',
     requiredRevenue: '$10,000 - $19,999'
   },
   {
@@ -31,6 +33,7 @@ export const getCommissionLevels = () => [
     icon: SilverIcon,
     firstPurchaseRate: '10%',
     secondPurchaseRate: '5%',
+    teamBonusRate: '20%',
     requiredRevenue: '$5,000 - $9,999'
   },
   {
@@ -39,6 +42,7 @@ export const getCommissionLevels = () => [
     icon: BronzeIcon,
     firstPurchaseRate: '8%',
     secondPurchaseRate: '4%',
+    teamBonusRate: '10%',
     requiredRevenue: '$0 - $4,999'
   }
 ]

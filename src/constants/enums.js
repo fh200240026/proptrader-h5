@@ -842,3 +842,27 @@ export const PAY_LATER_CLAIM_WAY = {
   TIME_POINT: 0, // 时间点领取
   INVITE_FRIENDS: 1 // 邀请好友领取
 }
+
+/**
+ * 佣金类型枚举
+ * @enum {number}
+ */
+export const COMMISSION_TYPE = {
+  /** 直属佣金 */
+  DIRECT: 0,
+  /** Team Bonus */
+  TEAM_BONUS: 1
+}
+
+/**
+ * 获取佣金类型文本
+ * @param {number} type - 佣金类型
+ * @returns {string} 佣金类型文本
+ */
+export const getCommissionTypeText = type => {
+  const getText = () => ({
+    [COMMISSION_TYPE.DIRECT]: i18n.global.t('AFFILIATE.APPLIED.COMMISSION_TYPE_DIRECT'),
+    [COMMISSION_TYPE.TEAM_BONUS]: i18n.global.t('AFFILIATE.APPLIED.COMMISSION_TYPE_TEAM_BONUS')
+  })
+  return getText()[type] || ''
+}

@@ -1404,6 +1404,13 @@ export const TEXTS = {
         TITLE_LINE2: 'قم بالتحدي فقط إذا حققت النجاح',
         SUBTITLE: 'قم بالدفع فقط إذا حققت النجاح',
         CLAIM_NOW_BTN: 'ادفع الآن'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'اشترِ 1',
+        TITLE_PART2: 'واحصل على 1 مجاناً',
+        SUBTITLE_LINE1: 'متاح لتحديات $2K إلى $50K',
+        SUBTITLE_LINE2: '12 مايو – 11 يونيو',
+        GET_IT_BTN: 'احصل عليه'
       }
     },
     ACCOUNTSIZE: {
@@ -1476,7 +1483,9 @@ export const TEXTS = {
       TITLE: 'استمع إلى مجتمعنا',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} تقييم',
-      RATING: 'تقييم { rating } / 5 بناءً على'
+      RATING: 'تقييم { rating } / 5 بناءً على',
+      READ_MORE: 'اقرأ المزيد',
+      READ_LESS: 'اقرأ أقل'
     }
   },
   TRADING_CONDITION: {
@@ -1984,6 +1993,7 @@ export const TEXTS = {
       COMMISSION: 'العمولة',
       FIRST_PURCHASE: 'الشراء الأول',
       SECOND_PURCHASE: 'الشراء الثاني',
+      TEAM_BONUS: 'عمولة الفريق',
       REQUIRED_REVENUE: 'الإيرادات المطلوبة',
       BECOME_AFFILIATE: 'كن شريكاً',
       VERIFY_FIRST: 'يرجى إكمال التحقق أولاً لتصبح شريكاً',
@@ -2020,7 +2030,28 @@ export const TEXTS = {
       STATUS_FAIL: 'فشل',
       STATUS_SUCCESS: 'نجاح',
       STATUS_PAYING: 'قيد الدفع',
-      STATUS_REVIEW: 'قيد المراجعة'
+      STATUS_REVIEW: 'قيد المراجعة',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'لقد وصلت إلى هذا المستوى من الدخل هذا الشهر وسيتم ترقيتك إلى {level} الشهر المقبل',
+      LEVEL_DETAIL: 'التفاصيل',
+      COMMISSION_TYPE: 'نوع العمولة',
+      COMMISSION_TYPE_DIRECT: 'عمولة العميل المباشر',
+      COMMISSION_TYPE_TEAM_BONUS: 'مكافأة الفريق'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'مكافأة الفريق',
+      DESCRIPTION: `<b>وفقًا لمستواك، ستحصل على نسبة مختلفة من مكافأة إدارة الفريق.</b>
+      <br/>
+      <br/>
+      طريقة حساب مكافأة إدارة الفريق هي كما يلي:
+      </br>
+      <b>العمولة الشهرية للوكيل الفرعي المباشر الخاص بك × نسبة مكافأة إدارة الفريق الخاصة بك.</b>
+      <br/>
+      <br/>
+      على سبيل المثال، إذا كان مستواك الحالي هو <b>بلاتينيوم</b>، فإن نسبة مكافأة إدارة الفريق الخاصة بك هي 50%. إذا حقق الوكيل الفرعي الخاص بك <b>1,000 دولار</b> في عمولات المبيعات هذا الشهر، فستحصل على <b>1,000 دولار × 50% = 500 دولار</b>.
+      <br/>
+      <br/>
+      تتم تسوية مكافأة إدارة الفريق هذه <b>في الوقت الفعلي</b>، مما يعني أنه عندما يتلقى الوكيل الفرعي الخاص بك عمولة مبيعات، ستتلقى <b>تلقائيًا</b> مكافأة إدارة الفريق المقابلة.`
     },
     DIALOG: {
       POSTER_TITLE: 'شارك في تحدي Prop Trader واكسب المزيد من الأرباح!',

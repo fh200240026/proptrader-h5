@@ -21,5 +21,14 @@ git add .
 # 提交更改并使用符合规范的提交信息
 git commit -m "chore: temporary save changes"
 
+# 检查是否提供了远程分支名参数
+if [ $# -ge 1 ]; then
+    # 使用提供的分支名
+    remote_branch="$1"
+else
+    # 使用当前分支名
+    remote_branch="$current_branch"
+fi
+
 # 推送到远程对应分支
-git push rosygray "$current_branch"
+git push rosygray "$current_branch:$remote_branch"

@@ -1499,7 +1499,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TITLE: 'Hear it from our community',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Reviews',
-      RATING: 'Rated { rating } / 5 based on'
+      RATING: 'Rated { rating } / 5 based on',
+      READ_MORE: 'Read More',
+      READ_LESS: 'Read Less'
     }
   },
   TRADING_CONDITION: {
@@ -2020,6 +2022,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       COMMISSION: 'Commission',
       FIRST_PURCHASE: 'New Clients',
       SECOND_PURCHASE: 'Existing Clients',
+      TEAM_BONUS: 'Team Bonus',
       REQUIRED_REVENUE: 'Required Revenue',
       BECOME_AFFILIATE: 'Become Affiliate',
       VERIFY_FIRST: 'Please complete verification first to become an affiliate',
@@ -2056,7 +2059,28 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       STATUS_FAIL: 'Failed',
       STATUS_SUCCESS: 'Success',
       STATUS_PAYING: 'Paying',
-      STATUS_REVIEW: 'Under Review'
+      STATUS_REVIEW: 'Under Review',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'You have reached this income level this month and will be upgraded to {level} next month',
+      LEVEL_DETAIL: 'Detail',
+      COMMISSION_TYPE: 'Commission Type',
+      COMMISSION_TYPE_DIRECT: 'Direct client commission',
+      COMMISSION_TYPE_TEAM_BONUS: 'Team Bonus'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Team Bonus',
+      DESCRIPTION: `<b>According to your level, you will receive a different percentage of team management bonus.</b>
+        <br/>
+        <br/>
+        The calculation method for the team management bonus is as follows:
+        </br>
+        <b>Your direct sub-agent's monthly commission × Your team management bonus percentage.</b>
+        <br/>
+        <br/>
+        For example, if your current level is <b>Platinum</b>, your team management bonus percentage is 50%. If your sub-agent earns <b>$1,000</b> in sales commissions this month, you will receive <b>$1,000 × 50% = $500</b>.
+        <br/>
+        <br/>
+        This team management bonus is <b>settled in real time</b>, which means that whenever your sub-agent receives a sales commission, you will <b>automatically</b> receive the corresponding team management bonus.`
     },
     DIALOG: {
       POSTER_TITLE: 'Participate in Prop Trader Challenge and earn more profits!',

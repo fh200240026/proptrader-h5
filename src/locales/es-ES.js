@@ -1416,6 +1416,13 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
         TITLE_LINE2: 'gratuito',
         SUBTITLE: 'Paga solo si tienes éxito',
         CLAIM_NOW_BTN: 'Reclamar Ahora'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Compra 1',
+        TITLE_PART2: 'Recibe 1 Gratis',
+        SUBTITLE_LINE1: 'Disponible para desafíos de $2K a $50K',
+        SUBTITLE_LINE2: '12 de mayo – 11 de junio',
+        GET_IT_BTN: 'Obtener'
       }
     },
     ACCOUNTSIZE: {
@@ -1488,7 +1495,9 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
       TITLE: 'Escucha a nuestra comunidad',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Reseñas',
-      RATING: 'Reseña { rating } / 5 basada en'
+      RATING: 'Reseña { rating } / 5 basada en',
+      READ_MORE: 'Leer más',
+      READ_LESS: 'Leer menos'
     }
   },
   TRADING_CONDITION: {
@@ -2014,6 +2023,7 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
       COMMISSION: 'Comisión',
       FIRST_PURCHASE: 'Primera Compra',
       SECOND_PURCHASE: 'Segunda Compra',
+      TEAM_BONUS: 'Bonus de Equipo',
       REQUIRED_REVENUE: 'Ingresos Requeridos',
       BECOME_AFFILIATE: 'Convertirse en Afiliado',
       VERIFY_FIRST: 'Por favor, complete la verificación primero para convertirse en afiliado',
@@ -2050,7 +2060,28 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
       STATUS_FAIL: 'Fallido',
       STATUS_SUCCESS: 'Exitoso',
       STATUS_PAYING: 'Pagando',
-      STATUS_REVIEW: 'En Revisión'
+      STATUS_REVIEW: 'En Revisión',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Ha alcanzado este nivel de ingresos este mes y será ascendido a {level} el próximo mes',
+      LEVEL_DETAIL: 'Detalle',
+      COMMISSION_TYPE: 'Tipo de Comisión',
+      COMMISSION_TYPE_DIRECT: 'Comisión de cliente directo',
+      COMMISSION_TYPE_TEAM_BONUS: 'Bonus de Equipo'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Bonus de Equipo',
+      DESCRIPTION: `<b>Según su nivel, recibirá un porcentaje diferente de bonus por gestión de equipo.</b>
+      <br/>
+      <br/>
+      El método de cálculo para el bonus por gestión de equipo es el siguiente:
+      </br>
+      <b>Comisión mensual de su sub-agente directo × Su porcentaje de bonus por gestión de equipo.</b>
+      <br/>
+      <br/>
+      Por ejemplo, si su nivel actual es <b>Platino</b>, su porcentaje de bonus por gestión de equipo es del 50%. Si su sub-agente gana <b>$1,000</b> en comisiones de ventas este mes, usted recibirá <b>$1,000 × 50% = $500</b>.
+      <br/>
+      <br/>
+      Este bonus por gestión de equipo se <b>liquida en tiempo real</b>, lo que significa que cada vez que su sub-agente recibe una comisión de ventas, usted recibirá <b>automáticamente</b> el bonus por gestión de equipo correspondiente.`
     },
     DIALOG: {
       POSTER_TITLE: '¡Participe en el Desafío de Trader Prop y gane más beneficios!',

@@ -1408,6 +1408,13 @@ export const TEXTS = {
         TITLE_LINE2: 'akun tantangan',
         SUBTITLE: 'Bayar hanya jika Anda berhasil',
         CLAIM_NOW_BTN: 'Klaim Sekarang'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Beli 1',
+        TITLE_PART2: 'Dapatkan 1 Gratis',
+        SUBTITLE_LINE1: 'Tersedia untuk Tantangan $2K hingga $50K',
+        SUBTITLE_LINE2: '12 Mei – 11 Juni',
+        GET_IT_BTN: 'Dapatkan'
       }
     },
     ACCOUNTSIZE: {
@@ -1480,7 +1487,9 @@ export const TEXTS = {
       TITLE: 'Dengarkan dari komunitas kami',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Ulasan',
-      RATING: 'Ulasan { rating } / 5 berdasarkan'
+      RATING: 'Ulasan { rating } / 5 berdasarkan',
+      READ_MORE: 'Baca lebih lanjut',
+      READ_LESS: 'Baca kurang'
     }
   },
   TRADING_CONDITION: {
@@ -1999,6 +2008,7 @@ export const TEXTS = {
       COMMISSION: 'Komisi',
       FIRST_PURCHASE: 'Pembelian Pertama',
       SECOND_PURCHASE: 'Pembelian Kedua',
+      TEAM_BONUS: 'Bonus Pasukan',
       REQUIRED_REVENUE: 'Pendapatan yang Diperlukan',
       BECOME_AFFILIATE: 'Menjadi Mitra',
       VERIFY_FIRST: 'Harap selesaikan verifikasi terlebih dahulu untuk menjadi mitra',
@@ -2035,7 +2045,28 @@ export const TEXTS = {
       STATUS_FAIL: 'Gagal',
       STATUS_SUCCESS: 'Berhasil',
       STATUS_PAYING: 'Membayar',
-      STATUS_REVIEW: 'Dalam Peninjauan'
+      STATUS_REVIEW: 'Dalam Peninjauan',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Anda telah mencapai level pendapatan ini bulan ini dan akan ditingkatkan ke {level} bulan depan',
+      LEVEL_DETAIL: 'Detail',
+      COMMISSION_TYPE: 'Jenis Komisi',
+      COMMISSION_TYPE_DIRECT: 'Komisi klien langsung',
+      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Tim'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Bonus Tim',
+      DESCRIPTION: `<b>Sesuai dengan level Anda, Anda akan menerima persentase bonus manajemen tim yang berbeda.</b>
+      <br/>
+      <br/>
+      Metode perhitungan untuk bonus manajemen tim adalah sebagai berikut:
+      </br>
+      <b>Komisi bulanan sub-agen langsung Anda × Persentase bonus manajemen tim Anda.</b>
+      <br/>
+      <br/>
+      Misalnya, jika level Anda saat ini adalah <b>Platinum</b>, persentase bonus manajemen tim Anda adalah 50%. Jika sub-agen Anda mendapatkan <b>$1.000</b> dalam komisi penjualan bulan ini, Anda akan menerima <b>$1.000 × 50% = $500</b>.
+      <br/>
+      <br/>
+      Bonus manajemen tim ini <b>diselesaikan secara real time</b>, yang berarti bahwa setiap kali sub-agen Anda menerima komisi penjualan, Anda akan <b>secara otomatis</b> menerima bonus manajemen tim yang sesuai.`
     },
     DIALOG: {
       POSTER_TITLE:

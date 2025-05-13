@@ -1390,6 +1390,13 @@ export const TEXTS = {
         TITLE_LINE2: '挑战账户',
         SUBTITLE: '仅在您成功时支付',
         CLAIM_NOW_BTN: '立即领取'
+      },
+      BUY1GET1: {
+        TITLE_PART1: '买1',
+        TITLE_PART2: '送1',
+        SUBTITLE_LINE1: '适用于$2K至$50K的挑战',
+        SUBTITLE_LINE2: '5月12日 - 6月11日',
+        GET_IT_BTN: '立即获取'
       }
     },
     ACCOUNTSIZE: {
@@ -1463,7 +1470,9 @@ export const TEXTS = {
       TITLE: '听听我们社区的声音',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count}条评论',
-      RATING: '评分 { rating } / 5 基于'
+      RATING: '评分 { rating } / 5 基于',
+      READ_MORE: '阅读更多',
+      READ_LESS: '阅读更少'
     }
   },
   TRADING_CONDITION: {
@@ -1967,6 +1976,7 @@ export const TEXTS = {
       COMMISSION: '佣金',
       FIRST_PURCHASE: '首次购买',
       SECOND_PURCHASE: '二次购买',
+      TEAM_BONUS: '团队奖金',
       REQUIRED_REVENUE: '所需收入',
       BECOME_AFFILIATE: '成为合作伙伴',
       VERIFY_FIRST: '请先完成验证才能成为合作伙伴',
@@ -2003,7 +2013,28 @@ export const TEXTS = {
       STATUS_FAIL: '失败',
       STATUS_SUCCESS: '成功',
       STATUS_PAYING: '支付中',
-      STATUS_REVIEW: '审核中'
+      STATUS_REVIEW: '审核中',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        '您本月已达到此收入等级，下个月将升级到{level}',
+      LEVEL_DETAIL: '详情',
+      COMMISSION_TYPE: '佣金类型',
+      COMMISSION_TYPE_DIRECT: '直属佣金',
+      COMMISSION_TYPE_TEAM_BONUS: '团队奖金'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: '团队奖金说明',
+      DESCRIPTION: `<b>根据您的级别不同，您将享有不同比例的团队管理奖金。</b>
+      <br/>
+      <br/>
+      团队管理奖金的计算方法如下：
+      </br>
+      <b>您的下面一级代理本月获得的佣金 × 您的团队管理奖金比例。</b>
+      <br/>
+      <br/>
+      例如，您本月的级别为<b>铂金级别</b>，那么您的团队管理奖金比例为50%， 同时您的下一级代理本月的销售佣金为<b>$1000美金</b>，那么您将获得<b>$1000 × 50% = $500</b>。
+      <br/>
+      <br/>
+      本团队管理奖金<b>实时结算</b>，也就意味着您的下级代理每次获得销售佣金，您都将<b>自动</b>获得团队管理奖金。`
     },
     DIALOG: {
       POSTER_TITLE: '参与Prop Trader挑战赛并赚取更多利润！',

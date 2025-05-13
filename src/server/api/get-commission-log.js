@@ -43,7 +43,8 @@ const transformApiData = (response = {}) => {
         billAmount: item.billAmount || 0,
         commission: item.commission || 0,
         commissionRate: item.commissionRate || 0,
-        createTime: item.createTime || ''
+        createTime: item.createTime || '',
+        type: item.type || 0
       }))
     }
   } catch (error) {

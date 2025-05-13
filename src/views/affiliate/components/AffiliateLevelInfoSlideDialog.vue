@@ -62,9 +62,29 @@
                     <span class="value">{{ level.secondPurchaseRate }}</span>
                   </div>
                   <div class="commission-row">
+                    <span class="label"
+                      >{{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
+                      <van-icon
+                        name="question-o"
+                        class="help-icon"
+                        @click.stop="showTeamBonusInfo = true"
+                      />
+                    </span>
+                    <span class="value">{{ level.teamBonusRate }}</span>
+                  </div>
+                  <div class="commission-row">
                     <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
                     <span class="value">{{ level.requiredRevenue }}</span>
                   </div>
+                </div>
+
+                <!-- 下个月佣金等级提示 -->
+                <div v-if="nextMonthLevel" class="next-month-level-hint">
+                  {{
+                    t('AFFILIATE.APPLIED.YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH', {
+                      level: nextMonthLevel
+                    })
+                  }}
                 </div>
               </div>
             </van-swipe-item>
@@ -73,17 +93,26 @@
       </div>
     </div>
   </van-popup>
+
+  <!-- 团队奖金说明弹窗 -->
+  <info-dialog-type2 v-model="showTeamBonusInfo" :title="t('AFFILIATE.TEAM_BONUS_INFO.TITLE')">
+    <div v-html="t('AFFILIATE.TEAM_BONUS_INFO.DESCRIPTION')"></div>
+  </info-dialog-type2>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 // 导入佣金等级配置数据
 import { getCommissionLevels } from '@/constants/affiliate'
+import { useCommissionLevelStore } from '@/stores/get-commission-level'
+import { storeToRefs } from 'pinia'
+import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 
 const { t } = useI18n()
 const swiper = ref(null)
 const activeIndex = ref(0)
+const showTeamBonusInfo = ref(false)
 
 const props = defineProps({
   modelValue: {
@@ -120,6 +149,19 @@ const setActiveLevel = index => {
 const onSwipeChange = index => {
   activeIndex.value = index
 }
+
+// 引入佣金等级Store以获取下个月等级
+const commissionLevelStore = useCommissionLevelStore()
+const { nextMonthLevel } = storeToRefs(commissionLevelStore)
+
+// // 组件挂载时获取佣金等级数据
+// onMounted(async () => {
+//   try {
+//     await commissionLevelStore.fetchCommissionLevel()
+//   } catch (error) {
+//     console.error('Failed to fetch commission level:', error)
+//   }
+// })
 </script>
 
 <style lang="scss" scoped>
@@ -205,6 +247,21 @@ const onSwipeChange = index => {
 
   .commission-levels {
     margin-bottom: 30px;
+
+    .next-month-level-hint {
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 8px;
+      background: rgb(255 255 255 / 8%);
+      color: #ededed;
+      font-size: 12px;
+      font-weight: normal;
+      text-align: left;
+      margin-top: 16px;
+      border-radius: 4px;
+      line-height: 14px;
+    }
 
     .level-swipe {
       position: relative;
@@ -307,6 +364,18 @@ const onSwipeChange = index => {
         .label {
           color: rgb(255 255 255 / 80%);
           font-size: 14px;
+
+          .help-icon {
+            margin-left: 4px;
+            color: rgb(255 255 255 / 60%);
+            font-size: 14px;
+            cursor: pointer;
+            vertical-align: middle;
+
+            &:active {
+              opacity: 0.8;
+            }
+          }
         }
 
         .value {
@@ -317,5 +386,10 @@ const onSwipeChange = index => {
       }
     }
   }
+}
+
+.team-bonus-info {
+  white-space: pre-line;
+  line-height: 1.5;
 }
 </style>

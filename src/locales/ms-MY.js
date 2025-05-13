@@ -1404,6 +1404,13 @@ export const TEXTS = {
         TITLE_LINE2: 'akun tantangan',
         SUBTITLE: 'Bayar hanya jika Anda berhasil',
         CLAIM_NOW_BTN: 'Klaim Sekarang'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'Beli 1',
+        TITLE_PART2: 'Dapatkan 1 Percuma',
+        SUBTITLE_LINE1: 'Tersedia untuk Cabaran $2K hingga $50K',
+        SUBTITLE_LINE2: '12 Mei – 11 Jun',
+        GET_IT_BTN: 'Dapatkannya'
       }
     },
     ACCOUNTSIZE: {
@@ -1476,7 +1483,9 @@ export const TEXTS = {
       TITLE: 'Dengar dari komuniti kami',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} Ulasan',
-      RATING: 'Ulasan { rating } / 5 berdasarkan'
+      RATING: 'Ulasan { rating } / 5 berdasarkan',
+      READ_MORE: 'Baca lebih lanjut',
+      READ_LESS: 'Baca kurang'
     }
   },
   TRADING_CONDITION: {
@@ -1998,6 +2007,7 @@ export const TEXTS = {
       COMMISSION: 'Komisen',
       FIRST_PURCHASE: 'Pembelian Pertama',
       SECOND_PURCHASE: 'Pembelian Kedua',
+      TEAM_BONUS: 'Bonus Pasukan',
       REQUIRED_REVENUE: 'Pendapatan Diperlukan',
       BECOME_AFFILIATE: 'Menjadi Rakan Kongsi',
       VERIFY_FIRST: 'Sila lengkapkan pengesahan terlebih dahulu untuk menjadi rakan kongsi',
@@ -2034,7 +2044,28 @@ export const TEXTS = {
       STATUS_FAIL: 'Gagal',
       STATUS_SUCCESS: 'Berjaya',
       STATUS_PAYING: 'Membayar',
-      STATUS_REVIEW: 'Dalam Semakan'
+      STATUS_REVIEW: 'Dalam Semakan',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'Anda telah mencapai tahap pendapatan ini bulan ini dan akan dinaik taraf ke {level} bulan depan',
+      LEVEL_DETAIL: 'Butiran',
+      COMMISSION_TYPE: 'Jenis Komisen',
+      COMMISSION_TYPE_DIRECT: 'Komisen pelanggan langsung',
+      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Pasukan'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'Bonus Pasukan',
+      DESCRIPTION: `<b>Mengikut tahap anda, anda akan menerima peratusan bonus pengurusan pasukan yang berbeza.</b>
+      <br/>
+      <br/>
+      Kaedah pengiraan untuk bonus pengurusan pasukan adalah seperti berikut:
+      </br>
+      <b>Komisen bulanan sub-ejen langsung anda × Peratusan bonus pengurusan pasukan anda.</b>
+      <br/>
+      <br/>
+      Sebagai contoh, jika tahap semasa anda ialah <b>Platinum</b>, peratusan bonus pengurusan pasukan anda ialah 50%. Jika sub-ejen anda memperoleh <b>$1,000</b> dalam komisen jualan bulan ini, anda akan menerima <b>$1,000 × 50% = $500</b>.
+      <br/>
+      <br/>
+      Bonus pengurusan pasukan ini <b>diselesaikan dalam masa nyata</b>, yang bermaksud bahawa setiap kali sub-ejen anda menerima komisen jualan, anda akan <b>secara automatik</b> menerima bonus pengurusan pasukan yang sepadan.`
     },
     DIALOG: {
       POSTER_TITLE: 'Sertai Cabaran Prop Trader dan dapatkan lebih banyak keuntungan!',

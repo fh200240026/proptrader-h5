@@ -1402,6 +1402,13 @@ export const TEXTS = {
         TITLE_LINE2: 'चैलेंज खाता',
         SUBTITLE: 'केवल यदि आप सफल हैं',
         CLAIM_NOW_BTN: 'अभी अपना खाता बनाएं'
+      },
+      BUY1GET1: {
+        TITLE_PART1: 'एक खरीदें',
+        TITLE_PART2: 'एक मुफ्त',
+        SUBTITLE_LINE1: 'उपलब्ध है $2K से $50K चैलेंज के लिए',
+        SUBTITLE_LINE2: '12 मई – 11 जून',
+        GET_IT_BTN: 'अभी प्राप्त करें'
       }
     },
     ACCOUNTSIZE: {
@@ -1474,7 +1481,9 @@ export const TEXTS = {
       TITLE: 'हमारे समुदाय से सुनें',
       TRUSTPILOT: 'Trustpilot',
       RATING_SCORE: '{score}/5 {count} समीक्षाएँ',
-      RATING: 'ट्रस्टपिलोट रेटिंग { rating } / 5 पर आधारित'
+      RATING: 'ट्रस्टपिलोट रेटिंग { rating } / 5 पर आधारित',
+      READ_MORE: 'अधिक पढ़ें',
+      READ_LESS: 'कम पढ़ें'
     }
   },
   TRADING_CONDITION: {
@@ -2001,6 +2010,7 @@ export const TEXTS = {
       COMMISSION: 'कमीशन',
       FIRST_PURCHASE: 'पहली खरीदारी',
       SECOND_PURCHASE: 'दूसरी खरीदारी',
+      TEAM_BONUS: 'टीम बोनस',
       REQUIRED_REVENUE: 'आवश्यक राजस्व',
       BECOME_AFFILIATE: 'सहयोगी बनें',
       VERIFY_FIRST: 'सहयोगी बनने के लिए कृपया पहले सत्यापन पूरा करें',
@@ -2037,7 +2047,28 @@ export const TEXTS = {
       STATUS_FAIL: 'असफल',
       STATUS_SUCCESS: 'सफल',
       STATUS_PAYING: 'भुगतान हो रहा है',
-      STATUS_REVIEW: 'समीक्षा के अधीन'
+      STATUS_REVIEW: 'समीक्षा के अधीन',
+      YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH:
+        'आपने इस महीने इस आय स्तर तक पहुंच गए हैं और अगले महीने {level} में अपग्रेड किए जाएंगे',
+      LEVEL_DETAIL: 'विवरण',
+      COMMISSION_TYPE: 'कमीशन प्रकार',
+      COMMISSION_TYPE_DIRECT: 'प्रत्यक्ष ग्राहक कमीशन',
+      COMMISSION_TYPE_TEAM_BONUS: 'टीम बोनस'
+    },
+    TEAM_BONUS_INFO: {
+      TITLE: 'टीम बोनस',
+      DESCRIPTION: `<b>आपके स्तर के अनुसार, आपको टीम प्रबंधन बोनस का अलग-अलग प्रतिशत प्राप्त होगा।</b>
+      <br/>
+      <br/>
+      टीम प्रबंधन बोनस की गणना विधि निम्नानुसार है:
+      </br>
+      <b>आपके प्रत्यक्ष उप-एजेंट का मासिक कमीशन × आपका टीम प्रबंधन बोनस प्रतिशत।</b>
+      <br/>
+      <br/>
+      उदाहरण के लिए, यदि आपका वर्तमान स्तर <b>प्लैटिनम</b> है, तो आपका टीम प्रबंधन बोनस प्रतिशत 50% है। यदि आपका उप-एजेंट इस महीने <b>$1,000</b> बिक्री कमीशन कमाता है, तो आपको <b>$1,000 × 50% = $500</b> प्राप्त होंगे।
+      <br/>
+      <br/>
+      यह टीम प्रबंधन बोनस <b>रियल टाइम में निपटाया जाता है</b>, जिसका अर्थ है कि जब भी आपका उप-एजेंट बिक्री कमीशन प्राप्त करता है, आपको <b>स्वचालित रूप से</b> संबंधित टीम प्रबंधन बोनस प्राप्त होगा।`
     },
     DIALOG: {
       POSTER_TITLE: 'Prop Trader चैलेंज में भाग लें और अधिक लाभ कमाएं!',

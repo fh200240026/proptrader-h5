@@ -97,6 +97,12 @@
             <div class="details-value">{{ item.billAmount }}</div>
           </div>
 
+          <!-- 佣金类型行 -->
+          <div class="details-row">
+            <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_TYPE') }}:</div>
+            <div class="details-value">{{ getCommissionTypeText(item.type) }}</div>
+          </div>
+
           <div class="details-row two-col">
             <div class="details-col">
               <div class="details-label">{{ t('AFFILIATE.APPLIED.COMMISSION_RATE') }}:</div>
@@ -150,6 +156,7 @@ import DatePicker from '@/components/common/DatePicker.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useCommissionLogStore } from '@/stores/get-commission-log'
 import { storeToRefs } from 'pinia'
+import { getCommissionTypeText } from '@/constants/enums'
 
 const { t } = useI18n()
 const router = useRouter()
