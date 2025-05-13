@@ -175,6 +175,7 @@ const handleBecomeAffiliate = async () => {
 
     // 调用升级IB接口
     await upgradeIbApi()
+    window.fbq && window.fbq('track', 'CompleteRegistration')
 
     // 检查响应状态
     showToast({
