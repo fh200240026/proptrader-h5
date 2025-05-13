@@ -174,7 +174,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('profitTarget')"
+                      @click.stop="showInfoDialog('profitTarget', account)"
                     />
                   </div>
                   <div class="goal-value profit">
@@ -191,7 +191,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxDailyLoss')"
+                      @click.stop="showInfoDialog('maxDailyLoss', account)"
                     />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
@@ -205,7 +205,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('minTradingDays')"
+                      @click.stop="showInfoDialog('minTradingDays', account)"
                     />
                   </div>
                   <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
@@ -217,7 +217,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxTotalLoss')"
+                      @click.stop="showInfoDialog('maxTotalLoss', account)"
                     />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
@@ -296,7 +296,9 @@
       :title="currentDialog?.title"
       :message="currentDialog?.message"
       :type="dialogConfig.type"
-    />
+    >
+      <div v-html="currentDialog?.message"></div>
+    </info-dialog-type2>
 
     <!-- 支付弹窗 -->
     <pay-later-buy-now-dialog
@@ -437,14 +439,111 @@ const dialogConfig = computed(() => {
 })
 
 // 显示信息弹窗
-const showInfoDialog = async type => {
+const showInfoDialog = async (type, account) => {
   if (showInfoLoading.value) return
 
   try {
     showInfoLoading.value = true
-    const dialogContent = {
+
+    // 设置当前账户
+    currentAccount.value = account
+
+    // 获取激活的步骤
+    const activeStep = account ? getActiveCardTab(account) : null
+
+    // 基本的弹窗内容
+    let dialogContent = {
       title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
       message: t(`TRADING_CONDITIONS_INFO.${type}.message`)
+    }
+
+    // 如果是盈利目标的弹窗，且有当前账户信息
+    if (type === 'profitTarget' && account) {
+      // 获取目标利率和当前余额
+      let targetRate = 0
+      if (activeStep === 1) {
+        targetRate = account.step1TargetRate || 0.1 // 默认10%
+      } else if (activeStep === 2) {
+        targetRate = account.step2TargetRate || 0.1 // 默认10%
+      }
+
+      // 用于计算目标金额的基准值
+      const defaultTargetBalance = 100000 // 默认10万
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          targetRate: targetRate * 100,
+          targetAmount: targetRate * defaultTargetBalance
+        })
+      }
+    }
+    // 如果是最小交易天数的弹窗，且有当前账户信息
+    else if (type === 'minTradingDays' && account) {
+      // 获取最小交易天数
+      let minTradingDays = 4 // 默认值
+      if (activeStep === 1) {
+        minTradingDays = account.step1MinTradeDays || 4 // 默认4天
+      } else if (activeStep === 2) {
+        minTradingDays = account.step2MinTradeDays || 4 // 默认4天
+      }
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          minTradingDays: minTradingDays
+        })
+      }
+    }
+    // 如果是最大每日损失的弹窗，且有当前账户信息
+    else if (type === 'maxDailyLoss' && account) {
+      // 获取最大每日损失率
+      let maxDailyLossRate = 4 // 默认值
+      if (activeStep === 1) {
+        maxDailyLossRate = account.step1MaxDailyLossRate * 100
+      } else if (activeStep === 2) {
+        maxDailyLossRate = account.step2MaxDailyLossRate * 100
+      } else if (activeStep === 3) {
+        maxDailyLossRate = account.step3MaxDailyLossRate * 100
+      }
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          maxDailyLossRate: maxDailyLossRate
+        })
+      }
+    }
+    // 如果是最大总损失的弹窗，且有当前账户信息
+    else if (type === 'maxTotalLoss' && account) {
+      // 获取最大总损失率
+      let maxTotalLossRate = 0.06 // 默认值
+      if (activeStep === 1) {
+        maxTotalLossRate = account.step1MaxLossRate || 0.06 // 默认6%
+      } else if (activeStep === 2) {
+        maxTotalLossRate = account.step2MaxLossRate || 0.06 // 默认6%
+      } else if (activeStep === 3) {
+        maxTotalLossRate = account.step3MaxLossRate || 0.06 // 默认6%
+      }
+
+      // 计算剩余百分比 (1-maxTotalLossRate)*100
+      const remainPercent = ((1 - maxTotalLossRate) * 100).toFixed(0)
+
+      // 计算示例金额 (1-maxTotalLossRate)*100000
+      const remainAmount = ((1 - maxTotalLossRate) * 100000).toFixed(0)
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          maxLossRate: (maxTotalLossRate * 100).toFixed(0),
+          remainPercent: remainPercent,
+          remainAmount: remainAmount
+        })
+      }
     }
 
     currentDialog.value = {
@@ -1399,9 +1498,9 @@ const isCertificateEnabled = (account, stepNumber) => {
           }
 
           .goal-value {
+            color: #fff;
             font-size: 13px;
             font-weight: bold;
-            color: #fff;
 
             // &.profit {
             //   color: #0ff0b3;
@@ -1463,7 +1562,6 @@ const isCertificateEnabled = (account, stepNumber) => {
         width: 100%;
         height: 36px;
         margin: 0 auto;
-
         font-family: $font-family-bold;
         font-size: 13px;
         font-weight: bold;
