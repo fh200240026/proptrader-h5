@@ -339,7 +339,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'Berhasil',
-      FAIL: 'Gagal',
+      FAILED: 'Gagal',
       ONGOING: 'Sedang Berlangsung',
       NOT_STARTED: 'Belum Ditantang'
     },

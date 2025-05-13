@@ -355,7 +355,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'موفق',
-      FAIL: 'ناکام',
+      FAILED: 'ناکام',
       ONGOING: 'جاری',
       NOT_STARTED: 'غیر چیلنجڈ'
     },

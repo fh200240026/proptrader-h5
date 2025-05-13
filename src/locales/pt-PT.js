@@ -350,7 +350,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'Sucesso',
-      FAIL: 'Falha',
+      FAILED: 'Falha',
       ONGOING: 'Em Curso',
       NOT_STARTED: 'Não Iniciado'
     },

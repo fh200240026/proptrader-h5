@@ -337,7 +337,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'Thành công',
-      FAIL: 'Thất bại',
+      FAILED: 'Thất bại',
       ONGOING: 'Đang diễn ra',
       NOT_STARTED: 'Chưa thử thách'
     },

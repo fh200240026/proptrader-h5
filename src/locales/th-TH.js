@@ -336,7 +336,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'สำเร็จ',
-      FAIL: 'ล้มเหลว',
+      FAILED: 'ล้มเหลว',
       ONGOING: 'กำลังดำเนินการ',
       NOT_STARTED: 'ยังไม่ได้ท้าทาย'
     },

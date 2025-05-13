@@ -355,7 +355,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     STATUS: {
       SUCCESS: 'Success',
-      FAIL: 'Fail',
+      FAILED: 'Failed',
       ONGOING: 'On Going',
       NOT_STARTED: 'Not Started'
     },

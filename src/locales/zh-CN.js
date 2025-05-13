@@ -347,7 +347,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: '成功',
-      FAIL: '失败',
+      FAILED: '失败',
       ONGOING: '进行中',
       NOT_STARTED: '未开始'
     },

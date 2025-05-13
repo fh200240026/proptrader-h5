@@ -34,7 +34,20 @@
             }"
             @click="handleCardTabChange(account, 1)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 1">
+              <span v-if="isStepCompleted(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 1)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -52,7 +65,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 1) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
+              {{ getStepTabText(account, 1) }}
+            </div>
           </div>
           <!-- 只在两步挑战时显示Step 2标签 -->
           <div
@@ -68,7 +83,20 @@
             }"
             @click="canNavigateToStep(account, 2) && handleCardTabChange(account, 2)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 2">
+              <span v-if="isStepCompleted(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 2)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -86,7 +114,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 2) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
+              {{ getStepTabText(account, 2) }}
+            </div>
           </div>
           <div
             class="tab-item"
@@ -100,7 +130,20 @@
             }"
             @click="canNavigateToStep(account, 3) && handleCardTabChange(account, 3)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 3">
+              <span v-if="isStepCompleted(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 3)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -118,7 +161,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 3) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
+              {{ getStepTabText(account, 3) }}
+            </div>
           </div>
         </div>
 
@@ -1197,27 +1242,26 @@ const isCertificateEnabled = (account, stepNumber) => {
       display: flex;
       align-items: center;
       width: 100%; /* 确保宽度100% */
-      background: transparent;
       border-radius: 0; /* 移除圆角，使其紧贴card边缘 */
       margin-bottom: 15px;
       overflow: hidden;
       border-top-left-radius: 16px; /* 只保留顶部圆角 */
       border-top-right-radius: 16px;
+      background: #fff;
 
       .tab-item {
         position: relative;
         display: flex;
+        flex-direction: column;
         justify-content: center;
-        align-items: center;
         flex: 1; /* 默认等分空间 */
         height: 46px;
-        padding: 0 5px;
-        background: rgb(255 255 255 / 15%);
+        padding: 8px 14px;
         color: #fff;
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 1px solid #fff;
+        border-right: 0.5px solid #fff;
 
         &:first-child {
           border-top-left-radius: 16px;
@@ -1250,12 +1294,19 @@ const isCertificateEnabled = (account, stepNumber) => {
         &.active {
           z-index: 2; /* 提高激活TAB的层级 */
           flex: 1.5; /* 激活状态的TAB更长 */
-          font-weight: bold;
         }
 
         &.disabled {
           // opacity: 0.5;
           cursor: not-allowed;
+        }
+
+        .status-text {
+          display: flex;
+          align-items: center;
+          font-size: 13px;
+          font-weight: bold;
+          line-height: 15px;
         }
 
         .status-icon {
@@ -1273,10 +1324,27 @@ const isCertificateEnabled = (account, stepNumber) => {
           }
         }
 
-        span {
+        .step-text {
+          font-size: 13px;
+          font-weight: bold;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+
+          &.active-step {
+            line-height: 15px;
+          }
+        }
+
+        /* 非激活状态下，步骤文本垂直居中 */
+        &:not(.active) {
+          flex-direction: row;
+          align-items: center;
+
+          .step-text {
+            margin: 0;
+            padding: 0 5px;
+          }
         }
       }
     }

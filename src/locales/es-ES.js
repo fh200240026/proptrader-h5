@@ -348,7 +348,7 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
     },
     STATUS: {
       SUCCESS: 'Éxito',
-      FAIL: 'Fracaso',
+      FAILED: 'Fracaso',
       ONGOING: 'En Curso',
       NOT_STARTED: 'No Iniciado'
     },

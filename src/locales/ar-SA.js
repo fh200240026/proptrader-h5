@@ -344,7 +344,7 @@ export const TEXTS = {
     },
     STATUS: {
       SUCCESS: 'نجاح',
-      FAIL: 'فشل',
+      FAILED: 'فشل',
       ONGOING: 'قيد التنفيذ',
       NOT_STARTED: 'لم يبدأ'
     },

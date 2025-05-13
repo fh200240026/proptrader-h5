@@ -347,7 +347,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     },
     STATUS: {
       SUCCESS: 'Réussite',
-      FAIL: 'Échec',
+      FAILED: 'Échec',
       ONGOING: 'En cours',
       NOT_STARTED: 'Non commencé'
     },
