@@ -11,7 +11,7 @@ $warning-color: #faad14;
 // 添加全局字体变量
 // $font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
 //   "Open Sans", "Helvetica Neue", sans-serif;
-$font-family-base: ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
+$font-family-base: "Sans-Serif", system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
 $font-family-normal: arialmt, $font-family-base;
 $font-family-semibold: applesdgothicneo-semibold, $font-family-base;
 $font-family-bold: arial-boldmt;
@@ -28,6 +28,13 @@ $font-family-ad-2: roboto, arial, sans-serif;
 $font-family-alumnisans-bold: alumnisans-bold, sans-serif;
 
 // 添加字体声明
+@font-face {
+  font-family: "Sans-Serif";
+  src: url("@/assets/fonts/Sans-Serif.ttf") format("truetype");
+  font-style: normal;
+  font-display: block;
+}
+
 @font-face {
   font-family: Arial-BoldMT;
   src: url("@/assets/fonts/Arial-BoldMT.otf") format("truetype");
