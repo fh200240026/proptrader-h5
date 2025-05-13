@@ -34,7 +34,20 @@
             }"
             @click="handleCardTabChange(account, 1)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 1">
+              <span v-if="isStepCompleted(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 1)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 1)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -52,7 +65,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 1) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
+              {{ getStepTabText(account, 1) }}
+            </div>
           </div>
           <!-- 只在两步挑战时显示Step 2标签 -->
           <div
@@ -68,7 +83,20 @@
             }"
             @click="canNavigateToStep(account, 2) && handleCardTabChange(account, 2)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 2">
+              <span v-if="isStepCompleted(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 2)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 2)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -86,7 +114,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 2) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
+              {{ getStepTabText(account, 2) }}
+            </div>
           </div>
           <div
             class="tab-item"
@@ -100,7 +130,20 @@
             }"
             @click="canNavigateToStep(account, 3) && handleCardTabChange(account, 3)"
           >
-            <div class="status-icon">
+            <!-- 当前激活的步骤显示文字状态 -->
+            <div class="status-text" v-if="getActiveCardTab(account) === 3">
+              <span v-if="isStepCompleted(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+              >
+              <span v-else-if="isStepFailed(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+              >
+              <span v-else-if="isStepOngoing(account, 3)"
+                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
+              >
+            </div>
+            <!-- 未激活的步骤显示图标 -->
+            <div class="status-icon" v-else>
               <img
                 v-if="isStepCompleted(account, 3)"
                 src="@/assets/images/step-success_white@2x.png"
@@ -118,7 +161,9 @@
               />
               <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
             </div>
-            <span>{{ getStepTabText(account, 3) }}</span>
+            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
+              {{ getStepTabText(account, 3) }}
+            </div>
           </div>
         </div>
 
@@ -174,7 +219,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('profitTarget')"
+                      @click.stop="showInfoDialog('profitTarget', account)"
                     />
                   </div>
                   <div class="goal-value profit">
@@ -191,7 +236,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxDailyLoss')"
+                      @click.stop="showInfoDialog('maxDailyLoss', account)"
                     />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
@@ -205,7 +250,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('minTradingDays')"
+                      @click.stop="showInfoDialog('minTradingDays', account)"
                     />
                   </div>
                   <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
@@ -217,7 +262,7 @@
                       src="@/assets/images/home/home-info-tip@2x.png"
                       class="info-icon"
                       :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxTotalLoss')"
+                      @click.stop="showInfoDialog('maxTotalLoss', account)"
                     />
                   </div>
                   <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
@@ -296,7 +341,9 @@
       :title="currentDialog?.title"
       :message="currentDialog?.message"
       :type="dialogConfig.type"
-    />
+    >
+      <div v-html="currentDialog?.message"></div>
+    </info-dialog-type2>
 
     <!-- 支付弹窗 -->
     <pay-later-buy-now-dialog
@@ -437,14 +484,111 @@ const dialogConfig = computed(() => {
 })
 
 // 显示信息弹窗
-const showInfoDialog = async type => {
+const showInfoDialog = async (type, account) => {
   if (showInfoLoading.value) return
 
   try {
     showInfoLoading.value = true
-    const dialogContent = {
+
+    // 设置当前账户
+    currentAccount.value = account
+
+    // 获取激活的步骤
+    const activeStep = account ? getActiveCardTab(account) : null
+
+    // 基本的弹窗内容
+    let dialogContent = {
       title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
       message: t(`TRADING_CONDITIONS_INFO.${type}.message`)
+    }
+
+    // 如果是盈利目标的弹窗，且有当前账户信息
+    if (type === 'profitTarget' && account) {
+      // 获取目标利率和当前余额
+      let targetRate = 0
+      if (activeStep === 1) {
+        targetRate = account.step1TargetRate || 0.1 // 默认10%
+      } else if (activeStep === 2) {
+        targetRate = account.step2TargetRate || 0.1 // 默认10%
+      }
+
+      // 用于计算目标金额的基准值
+      const defaultTargetBalance = 100000 // 默认10万
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          targetRate: targetRate * 100,
+          targetAmount: targetRate * defaultTargetBalance
+        })
+      }
+    }
+    // 如果是最小交易天数的弹窗，且有当前账户信息
+    else if (type === 'minTradingDays' && account) {
+      // 获取最小交易天数
+      let minTradingDays = 4 // 默认值
+      if (activeStep === 1) {
+        minTradingDays = account.step1MinTradeDays || 4 // 默认4天
+      } else if (activeStep === 2) {
+        minTradingDays = account.step2MinTradeDays || 4 // 默认4天
+      }
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          minTradingDays: minTradingDays
+        })
+      }
+    }
+    // 如果是最大每日损失的弹窗，且有当前账户信息
+    else if (type === 'maxDailyLoss' && account) {
+      // 获取最大每日损失率
+      let maxDailyLossRate = 4 // 默认值
+      if (activeStep === 1) {
+        maxDailyLossRate = account.step1MaxDailyLossRate * 100
+      } else if (activeStep === 2) {
+        maxDailyLossRate = account.step2MaxDailyLossRate * 100
+      } else if (activeStep === 3) {
+        maxDailyLossRate = account.step3MaxDailyLossRate * 100
+      }
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          maxDailyLossRate: maxDailyLossRate
+        })
+      }
+    }
+    // 如果是最大总损失的弹窗，且有当前账户信息
+    else if (type === 'maxTotalLoss' && account) {
+      // 获取最大总损失率
+      let maxTotalLossRate = 0.06 // 默认值
+      if (activeStep === 1) {
+        maxTotalLossRate = account.step1MaxLossRate || 0.06 // 默认6%
+      } else if (activeStep === 2) {
+        maxTotalLossRate = account.step2MaxLossRate || 0.06 // 默认6%
+      } else if (activeStep === 3) {
+        maxTotalLossRate = account.step3MaxLossRate || 0.06 // 默认6%
+      }
+
+      // 计算剩余百分比 (1-maxTotalLossRate)*100
+      const remainPercent = ((1 - maxTotalLossRate) * 100).toFixed(0)
+
+      // 计算示例金额 (1-maxTotalLossRate)*100000
+      const remainAmount = ((1 - maxTotalLossRate) * 100000).toFixed(0)
+
+      // 使用i18n的message_dynamic用于动态设置内容
+      dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${type}.message_dynamic`, {
+          maxLossRate: (maxTotalLossRate * 100).toFixed(0),
+          remainPercent: remainPercent,
+          remainAmount: remainAmount
+        })
+      }
     }
 
     currentDialog.value = {
@@ -1098,27 +1242,26 @@ const isCertificateEnabled = (account, stepNumber) => {
       display: flex;
       align-items: center;
       width: 100%; /* 确保宽度100% */
-      background: transparent;
       border-radius: 0; /* 移除圆角，使其紧贴card边缘 */
       margin-bottom: 15px;
       overflow: hidden;
       border-top-left-radius: 16px; /* 只保留顶部圆角 */
       border-top-right-radius: 16px;
+      background: #fff;
 
       .tab-item {
         position: relative;
         display: flex;
+        flex-direction: column;
         justify-content: center;
-        align-items: center;
         flex: 1; /* 默认等分空间 */
         height: 46px;
-        padding: 0 5px;
-        background: rgb(255 255 255 / 15%);
+        padding: 8px 14px;
         color: #fff;
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 1px solid #fff;
+        border-right: 0.5px solid #fff;
 
         &:first-child {
           border-top-left-radius: 16px;
@@ -1151,12 +1294,19 @@ const isCertificateEnabled = (account, stepNumber) => {
         &.active {
           z-index: 2; /* 提高激活TAB的层级 */
           flex: 1.5; /* 激活状态的TAB更长 */
-          font-weight: bold;
         }
 
         &.disabled {
           // opacity: 0.5;
           cursor: not-allowed;
+        }
+
+        .status-text {
+          display: flex;
+          align-items: center;
+          font-size: 13px;
+          font-weight: bold;
+          line-height: 15px;
         }
 
         .status-icon {
@@ -1174,10 +1324,27 @@ const isCertificateEnabled = (account, stepNumber) => {
           }
         }
 
-        span {
+        .step-text {
+          font-size: 13px;
+          font-weight: bold;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+
+          &.active-step {
+            line-height: 15px;
+          }
+        }
+
+        /* 非激活状态下，步骤文本垂直居中 */
+        &:not(.active) {
+          flex-direction: row;
+          align-items: center;
+
+          .step-text {
+            margin: 0;
+            padding: 0 5px;
+          }
         }
       }
     }
@@ -1399,9 +1566,9 @@ const isCertificateEnabled = (account, stepNumber) => {
           }
 
           .goal-value {
+            color: #fff;
             font-size: 13px;
             font-weight: bold;
-            color: #fff;
 
             // &.profit {
             //   color: #0ff0b3;
@@ -1463,7 +1630,6 @@ const isCertificateEnabled = (account, stepNumber) => {
         width: 100%;
         height: 36px;
         margin: 0 auto;
-
         font-family: $font-family-bold;
         font-size: 13px;
         font-weight: bold;

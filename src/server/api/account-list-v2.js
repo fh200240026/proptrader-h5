@@ -31,36 +31,7 @@ const transformApiData = (data = []) => {
     }
 
     return data.map(item => ({
-      userName: item.userName,
-      challengeType: item.challengeType,
-      type: item.type,
-      typeStr: item.typeStr,
-      balance: item.balance,
-      taskState: item.taskState,
-      taskStateStr: item.taskStateStr,
-      step: item.step,
-      isNeedPopup: item.isNeedPopup,
-      step1Login: item.step1Login,
-      step1Target: item.step1Target,
-      step1MinTradeDays: item.step1MinTradeDays,
-      step1MaxDailyLoss: item.step1MaxDailyLoss,
-      step1MaxLoss: item.step1MaxLoss,
-      step2Login: item.step2Login,
-      step2Target: item.step2Target,
-      step2MinTradeDays: item.step2MinTradeDays,
-      step2MaxDailyLoss: item.step2MaxDailyLoss,
-      step2MaxLoss: item.step2MaxLoss,
-      step3Login: item.step3Login,
-      step3MaxDailyLoss: item.step3MaxDailyLoss,
-      step3MaxLoss: item.step3MaxLoss,
-      isPassStep: item.isPassStep || false,
-      currentTradeDays: item.currentTradeDays,
-      currentMaxDailyLoss: item.currentMaxDailyLoss,
-      currentMaxLoss: item.currentMaxLoss,
-      currentProfit: item.currentProfit,
-      step1passTime: item.step1passTime,
-      step2passTime: item.step2passTime,
-      ftmoChallengeOrderId: item.ftmoChallengeOrderId
+      ...item
     }))
   } catch (error) {
     console.error('Error transforming account list v2 data:', error)
