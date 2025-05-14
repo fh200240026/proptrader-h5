@@ -493,6 +493,8 @@ import RetentionDialog from '@/components/common/RetentionDialog.vue'
 import { useActualAmountStore } from '@/stores/actual-amount'
 import PayLaterContinueDialog from '@/components/common/PayLaterContinueDialog.vue'
 import { useConfirmPayStore } from '@/stores/confirm-pay'
+import { useHomeNewStore } from '@/stores/home-new'
+import { useHomeDataStore } from '@/stores/home-data'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -646,6 +648,8 @@ const balanceAmounts = computed(() => {
 })
 
 const router = useRouter()
+const homeNewStore = useHomeNewStore()
+const homeDataStore = useHomeDataStore()
 
 const addChallengeLoading = ref(false)
 
@@ -870,6 +874,9 @@ const discountedPrice = computed(() => {
 
 onMounted(async () => {
   await initializeData()
+
+  // 预加载挽留弹窗所需的数据
+  preloadHomeData()
 
   // 确保DOM已经渲染
   nextTick(() => {
@@ -1277,16 +1284,47 @@ const isFromPayLaterPay = computed(() => {
 })
 
 // 添加处理函数
-const handleBack = next => {
+const handleBack = async next => {
   // 保存 next 函数以便后续调用
   backCallback.value = next
 
   // 根据来源路由判断显示哪种确认对话框
   if (isFromPayLaterPay.value) {
     showPayLaterContinueDialog.value = true
-  } else {
-    showContinueDialog.value = true
+    return
   }
+
+  // 如果数据尚未加载，则先加载数据
+  if (!homeDataLoaded.value && !homeDataLoading.value) {
+    await preloadHomeData()
+  }
+
+  // 判断是否有内容可显示
+  const payLaterAccountList = homeNewStore.homeData?.payLaterAccountList || []
+  const popUps = homeNewStore.homeData?.popUps || []
+
+  const hasContentToShow =
+    payLaterAccountList.length > 0 ||
+    popUps.some(popup =>
+      [
+        POPUP_NAMES.FIRST_1000,
+        POPUP_NAMES.PAY_LATER_ACCOUNT_GIVE,
+        POPUP_NAMES.FREE_500,
+        POPUP_NAMES.COMBINED_COUPON,
+        POPUP_NAMES.FIRST_2000
+      ].includes(popup)
+    )
+
+  // 如果没有内容可显示，直接执行返回操作
+  if (!hasContentToShow) {
+    if (backCallback.value) {
+      backCallback.value()
+    }
+    return
+  }
+
+  // 有内容可显示，才展示挽留弹窗
+  showContinueDialog.value = true
 }
 
 const handleContinueConfirm = () => {
@@ -1413,6 +1451,26 @@ const shouldApplyNoTagsMargin = index => {
   }
   // 如果所有卡片都没有标签，返回true
   return true
+}
+
+// 添加状态跟踪数据加载情况
+const homeDataLoaded = ref(false)
+const homeDataLoading = ref(false)
+
+// 添加预加载数据的函数
+const preloadHomeData = async () => {
+  if (homeDataLoaded.value || homeDataLoading.value) return
+
+  try {
+    homeDataLoading.value = true
+    // 同时获取homeNewStore和homeDataStore的数据
+    await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
+    homeDataLoaded.value = true
+  } catch (error) {
+    console.error('Failed to preload home data:', error)
+  } finally {
+    homeDataLoading.value = false
+  }
 }
 </script>
 

@@ -10,22 +10,13 @@ import { t } from '@/plugins/i18n'
  */
 export const getCommissionLevels = () => [
   {
-    key: 'platinum',
-    name: t('AFFILIATE.COMMISSION_LEVEL.PLATINUM'),
-    icon: PlatinumIcon,
-    firstPurchaseRate: '20%',
-    secondPurchaseRate: '10%',
-    teamBonusRate: '50%',
-    requiredRevenue: '$20,000+'
-  },
-  {
-    key: 'gold',
-    name: t('AFFILIATE.COMMISSION_LEVEL.GOLD'),
-    icon: GoldIcon,
-    firstPurchaseRate: '15%',
-    secondPurchaseRate: '7.5%',
-    teamBonusRate: '30%',
-    requiredRevenue: '$10,000 - $19,999'
+    key: 'bronze',
+    name: t('AFFILIATE.COMMISSION_LEVEL.BRONZE'),
+    icon: BronzeIcon,
+    firstPurchaseRate: '8%',
+    secondPurchaseRate: '4%',
+    teamBonusRate: '10%',
+    requiredRevenue: '$0'
   },
   {
     key: 'silver',
@@ -34,15 +25,24 @@ export const getCommissionLevels = () => [
     firstPurchaseRate: '10%',
     secondPurchaseRate: '5%',
     teamBonusRate: '20%',
-    requiredRevenue: '$5,000 - $9,999'
+    requiredRevenue: '$5,000'
   },
   {
-    key: 'bronze',
-    name: t('AFFILIATE.COMMISSION_LEVEL.BRONZE'),
-    icon: BronzeIcon,
-    firstPurchaseRate: '8%',
-    secondPurchaseRate: '4%',
-    teamBonusRate: '10%',
-    requiredRevenue: '$0 - $4,999'
+    key: 'gold',
+    name: t('AFFILIATE.COMMISSION_LEVEL.GOLD'),
+    icon: GoldIcon,
+    firstPurchaseRate: '15%',
+    secondPurchaseRate: '7.5%',
+    teamBonusRate: '30%',
+    requiredRevenue: '$10,000'
+  },
+  {
+    key: 'platinum',
+    name: t('AFFILIATE.COMMISSION_LEVEL.PLATINUM'),
+    icon: PlatinumIcon,
+    firstPurchaseRate: '20%',
+    secondPurchaseRate: '10%',
+    teamBonusRate: '50%',
+    requiredRevenue: '$20,000'
   }
 ]

@@ -49,7 +49,11 @@
         </div>
 
         <div class="read-more" @click="toggleReview(index)">
-          {{ expandedReviews[index] ? 'Read less' : 'Read more' }}
+          {{
+            expandedReviews[index]
+              ? t('HOME.COMMUNITY_REVIEWS.READ_LESS')
+              : t('HOME.COMMUNITY_REVIEWS.READ_MORE')
+          }}
         </div>
       </div>
     </div>

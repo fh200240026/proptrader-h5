@@ -97,8 +97,11 @@
           </div>
           <div class="step-subtitle">
             <template v-if="index === 0">{{ t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE') }}</template>
-            <template v-else-if="index === 1">{{
+            <template v-else-if="index === 1 && selectedPhase === 'two-phase'">{{
               t('HOME.ACCOUNTSIZE.EVALUATION_PHASE')
+            }}</template>
+            <template v-else-if="index === 1 && selectedPhase === 'one-phase'">{{
+              t('HOME.ACCOUNTSIZE.PROP_TRADER')
             }}</template>
             <template v-else>{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</template>
           </div>
