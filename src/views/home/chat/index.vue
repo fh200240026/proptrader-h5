@@ -2,7 +2,11 @@
   <div class="chat-container">
     <sub-page-layout :title="t('HOME.ACCOUNTSIZE.CHAT')">
       <div class="content">
-        <iframe style="width: 100%; height: 100%" :src="CHAT_LINK" frameborder="0"></iframe>
+        <iframe
+          style="width: 100%; height: 100%"
+          :src="`${CHAT_LINK}?locale=${locale}`"
+          frameborder="0"
+        ></iframe>
       </div>
     </sub-page-layout>
   </div>
@@ -16,6 +20,7 @@ import { CHAT_LINK } from '@config'
 // import TabBar from '@/components/common/TabBar.vue'
 
 const { t } = useI18n() // 添加i18n的t函数
+const locale = getStoredLocale()
 </script>
 
 <style lang="scss" scoped>
