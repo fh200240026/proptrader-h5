@@ -187,8 +187,7 @@
         <div
           class="commission-details"
           v-loading="{
-            // show: pageLoading || commissionLogLoading,
-            show: true,
+            show: pageLoading || commissionLogLoading,
             height: '108px'
           }"
           v-no-data="{
