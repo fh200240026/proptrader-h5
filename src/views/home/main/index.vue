@@ -107,6 +107,8 @@ onActivated(() => {
   position: relative;
   width: 100%;
   height: 100%;
+  margin-top: calc(env(safe-area-inset-top));
+  margin-top: calc(constant(safe-area-inset-top));
   background: linear-gradient(180deg, #003640 37%, #074854 100%);
   overflow: hidden;
   touch-action: none;
@@ -124,8 +126,7 @@ onActivated(() => {
 
   .home-fixed-logo {
     position: absolute;
-    top: env(safe-area-inset-top);
-    top: constant(safe-area-inset-top);
+    top: 0;
     left: 0;
     z-index: 100;
     width: auto;

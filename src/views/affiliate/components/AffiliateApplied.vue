@@ -29,7 +29,7 @@
           </div>
           <div class="level" :class="levelClass">
             <img :src="getLevelIcon" class="level-icon" :alt="commissionLevel" />
-            <span class="level-name">{{ commissionLevel }}</span>
+            <span class="level-name">{{ formatCommissionLevelDisplay }}</span>
           </div>
           <van-button class="level-detail-btn" @click.stop="showLevelInfoDialog = true">
             <span class="level-detail-btn-text"> {{ t('AFFILIATE.APPLIED.LEVEL_DETAIL') }}</span>
@@ -529,6 +529,13 @@ const getLevelIcon = computed(() => {
     default:
       return BronzeIcon
   }
+})
+
+// 格式化佣金等级名称为国际化显示
+const formatCommissionLevelDisplay = computed(() => {
+  if (!commissionLevel.value) return ''
+  const level = commissionLevel.value.toUpperCase()
+  return t(`AFFILIATE.COMMISSION_LEVEL.${level}`)
 })
 
 // 佣金等级说明弹窗控制

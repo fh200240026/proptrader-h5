@@ -1,59 +1,61 @@
 <template>
-  <div class="affiliate-un-applied">
+  <div class="affiliate-unapplied">
     <!-- <div class="header" :style="{ backgroundImage: `url(${headerBackground})` }"> -->
-    <div class="header">
-      <h1 class="title">{{ t('AFFILIATE.UNAPPLIED.TITLE') }}</h1>
-      <h2 class="subtitle">{{ t('AFFILIATE.UNAPPLIED.COMMISSION_STRUCTURE') }}</h2>
-      <div class="divider"></div>
-      <p class="description">
-        {{ t('AFFILIATE.UNAPPLIED.EARN_UP_TO') }}
-      </p>
-    </div>
+    <div class="affiliate-unapplied-content">
+      <div class="header">
+        <h1 class="title">{{ t('AFFILIATE.UNAPPLIED.TITLE') }}</h1>
+        <h2 class="subtitle">{{ t('AFFILIATE.UNAPPLIED.COMMISSION_STRUCTURE') }}</h2>
+        <div class="divider"></div>
+        <p class="description">
+          {{ t('AFFILIATE.UNAPPLIED.EARN_UP_TO') }}
+        </p>
+      </div>
 
-    <div class="commission-structure">
-      <!-- 垂直排列的佣金卡片 -->
-      <div class="commission-levels">
-        <div
-          v-for="level in getCommissionLevels()"
-          :key="level.key"
-          class="commission-card"
-          :class="level.key"
-        >
-          <div class="card-header">
-            <img :src="level.icon" class="level-icon" :alt="level.name" />
-            <span class="level-name">{{ level.name }}</span>
-          </div>
-          <div class="commission-details">
-            <div class="commission-row">
-              <span class="label"
-                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
-                  t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
-                }})</span
-              >
-              <span class="value">{{ level.firstPurchaseRate }}</span>
+      <div class="commission-structure">
+        <!-- 垂直排列的佣金卡片 -->
+        <div class="commission-levels">
+          <div
+            v-for="level in getCommissionLevels()"
+            :key="level.key"
+            class="commission-card"
+            :class="level.key"
+          >
+            <div class="card-header">
+              <img :src="level.icon" class="level-icon" :alt="level.name" />
+              <span class="level-name">{{ level.name }}</span>
             </div>
-            <div class="commission-row">
-              <span class="label"
-                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
-                  t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
-                }})</span
-              >
-              <span class="value">{{ level.secondPurchaseRate }}</span>
-            </div>
-            <div class="commission-row">
-              <span class="label"
-                >{{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
-                <van-icon
-                  name="question-o"
-                  class="help-icon"
-                  @click.stop="showTeamBonusInfo = true"
-                />
-              </span>
-              <span class="value">{{ level.teamBonusRate }}</span>
-            </div>
-            <div class="commission-row">
-              <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
-              <span class="value">{{ level.requiredRevenue }}</span>
+            <div class="commission-details">
+              <div class="commission-row">
+                <span class="label"
+                  >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                    t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
+                  }})</span
+                >
+                <span class="value">{{ level.firstPurchaseRate }}</span>
+              </div>
+              <div class="commission-row">
+                <span class="label"
+                  >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                    t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
+                  }})</span
+                >
+                <span class="value">{{ level.secondPurchaseRate }}</span>
+              </div>
+              <div class="commission-row">
+                <span class="label"
+                  >{{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
+                  <van-icon
+                    name="question-o"
+                    class="help-icon"
+                    @click.stop="showTeamBonusInfo = true"
+                  />
+                </span>
+                <span class="value">{{ level.teamBonusRate }}</span>
+              </div>
+              <div class="commission-row">
+                <span class="label">{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
+                <span class="value">{{ level.requiredRevenue }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -64,7 +66,6 @@
     <div class="action-buttons">
       <van-button
         type="primary"
-        block
         class="become-affiliate-btn"
         @click="handleBecomeAffiliate"
         :loading="loading"
@@ -185,18 +186,26 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
-.affiliate-un-applied {
-  position: absolute;
+.affiliate-unapplied {
+  position: relative;
   width: 100%;
-  height: calc(100% - 120px);
-  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
-  font-family: $font-family-sf-pro-display;
-  overflow: hidden auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: none;
+  height: 100%;
 
   *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-pro-display;
+  }
+
+  .affiliate-unapplied-content {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    height: calc(100% - 120px);
+    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    font-family: $font-family-sf-pro-display;
+    overflow: hidden auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
   }
 
   .header {
@@ -350,12 +359,11 @@ onMounted(async () => {
   }
 
   .action-buttons {
-    position: fixed;
+    position: absolute;
     right: 0;
-
-    // bottom: 48px;
     bottom: 40px;
     left: 0;
+    z-index: 100;
 
     .become-affiliate-btn {
       display: flex;

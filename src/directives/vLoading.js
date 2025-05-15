@@ -1,6 +1,7 @@
 import { createApp, h, defineComponent, ref } from 'vue'
 import { Loading } from 'vant'
 import 'vant/es/loading/style'
+import { styleUtils } from '@/utils'
 
 // 创建异步加载组件
 const AsyncLoading = defineComponent({
@@ -33,7 +34,7 @@ const AsyncLoading = defineComponent({
           'data-v-loading': '',
           'data-loading-state': props.show ? 'active' : 'inactive',
           style: {
-            minHeight: typeof props.height === 'number' ? `${props.height}px` : props.height
+            minHeight: styleUtils.convertToVw(props.height)
           }
         },
         [
@@ -41,7 +42,7 @@ const AsyncLoading = defineComponent({
             class: 'v-loading',
             type: props.type,
             color: props.color,
-            size: props.size
+            size: styleUtils.convertToVw(props.size) || props.size
           }),
           props.loadingText &&
             h(
