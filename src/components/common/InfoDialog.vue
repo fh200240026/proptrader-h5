@@ -90,6 +90,7 @@ export default {
 <script setup>
 import { computed } from 'vue'
 import BaseDialog from './BaseDialog.vue'
+import { styleUtils } from '@/utils'
 
 defineEmits(['update:modelValue', 'confirm', 'cancel'])
 
@@ -101,15 +102,7 @@ const dialogClass = computed(() => ({
 
 const dialogStyle = computed(() => {
   if (props.height) {
-    if (typeof props.height === 'number') {
-      const vwValue = (props.height / 375) * 100
-      return { height: `${vwValue}vw` }
-    } else if (props.height.includes('px')) {
-      const numValue = parseFloat(props.height)
-      const vwValue = (numValue / 375) * 100
-      return { height: `${vwValue}vw` }
-    }
-    return { height: props.height }
+    return { height: styleUtils.convertToVw(props.height) }
   }
   return {}
 })

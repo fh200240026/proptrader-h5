@@ -80,12 +80,12 @@
 
                 <!-- 下个月佣金等级提示 -->
                 <div
-                  v-if="nextMonthLevel && nextMonthLevel === level.name"
+                  v-if="nextMonthLevel && nextMonthLevel.toLowerCase() === level.key"
                   class="next-month-level-hint"
                 >
                   {{
                     t('AFFILIATE.APPLIED.YOU_HAVE_REACHED_THIS_INCOME_LEVEL_THIS_MONTH', {
-                      level: nextMonthLevel
+                      level: level.name
                     })
                   }}
                 </div>

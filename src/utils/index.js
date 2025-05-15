@@ -1,3 +1,5 @@
+import * as styleUtils from './style-utils'
+
 // 模拟网络延迟
 const _delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -34,7 +36,7 @@ const _formatText = (template, params = {}) => {
   })
 }
 
-export { _delay, _formatMoney, _formatPercent, _formatText }
+export { _delay, _formatMoney, _formatPercent, _formatText, styleUtils }
 
 /**
  * 检查值是否为空（空字符串、null 或 undefined）
