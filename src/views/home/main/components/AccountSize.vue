@@ -253,16 +253,13 @@ const { t } = useI18n()
 const router = useRouter()
 const accountPriceStore = useAccountPriceStore()
 
-// Local reactive storage for phase-specific data
-const onePhaseAllData = ref(null) // Stores entire accountPriceData object for one-phase
-const twoPhaseAllData = ref(null) // Stores entire accountPriceData object for two-phase
+const onePhaseAllData = ref(null)
+const twoPhaseAllData = ref(null)
 
-// Options status
 const selectedPhase = ref('one-phase')
 const selectedVbsType = ref('basic')
 const selectedBalance = ref('')
 
-// Balance options derived from the correct phase data
 const balanceOptions = computed(() => {
   let currentPhaseFullData = null
   if (selectedPhase.value === 'one-phase' && onePhaseAllData.value) {
@@ -277,7 +274,6 @@ const balanceOptions = computed(() => {
   return []
 })
 
-// Table configuration (remains the same)
 const tableRows = [
   { key: 'FEES', type: 'fees' },
   { key: 'PROFIT_TARGET', type: 'profitTarget' },
@@ -287,7 +283,6 @@ const tableRows = [
   { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
 ]
 
-// Dialog status (remains the same)
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
@@ -321,25 +316,20 @@ const showInfoDialog = async row => {
   }
 }
 
-// Simplified animation/logging functions
-const animateFireworks = () =>
-  console.log('Animate fireworks (if balance changed or phase switched)')
-const flipTable = newValue => console.log('Visual flip/transition for phase:', newValue)
-
-// Helper functions for balance formatting (remain the same)
 const formatDisplayToBalance = display => {
+  console.log('display: ', display)
+  const hasK = String(display).includes('K')
   const num = parseInt(String(display).replace('K', ''))
-  return num * 1000
+  console.log('num: ', num)
+  return hasK ? num * 1000 : num
 }
 const formatBalanceToDisplay = balance => {
   const num = parseInt(String(balance).toString().replace(/\D/g, ''))
   return num >= 1000 ? `${num / 1000}K` : num.toString()
 }
 
-// Current balance value (remains the same)
 const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
 
-// Fetch all data on mount
 const fetchAllPhaseData = async () => {
   try {
     console.log('Fetching data for one-phase...')
@@ -352,7 +342,6 @@ const fetchAllPhaseData = async () => {
     twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
     console.log('Two-phase data fetched:', twoPhaseAllData.value)
 
-    // Restore store to reflect the initial selectedPhase for consistency and getDefaultBalance
     const initialChallengeType = selectedPhase.value === 'one-phase' ? 1 : 0
     console.log(
       `Restoring store to initial phase: ${selectedPhase.value} (type: ${initialChallengeType})`
@@ -360,8 +349,6 @@ const fetchAllPhaseData = async () => {
     await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
     console.error('Error fetching all account price data:', error)
-    // Fallback or error display logic can be added here
-    onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} } // Ensure not null
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
   }
 }
@@ -379,19 +366,15 @@ const checkNeedsScroll = () => {
 
 onMounted(async () => {
   console.log('AccountSize component mounted')
-  selectedPhase.value = 'one-phase' // Initial default
-  selectedVbsType.value = 'basic' // Initial default
+  selectedPhase.value = 'one-phase'
+  selectedVbsType.value = 'basic'
 
   await fetchAllPhaseData()
 
-  // Set default balance based on the initially selected phase's data
   const initialPhaseFullData =
     selectedPhase.value === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
-    // Attempt to use a similar logic to how accountPriceStore.getDefaultBalance might work
-    // This is a placeholder: actual logic for getDefaultBalance from store might be different
-    // e.g., finding first option >= 5K or just the first available option.
     let defaultOptionValue = null
     const suitableOption =
       initialPhaseFullData.options.find(opt => parseInt(opt.value) >= 5000) ||
@@ -410,10 +393,10 @@ onMounted(async () => {
     } else if (balanceOptions.value.length > 0) {
       selectedBalance.value = balanceOptions.value[0]
     } else {
-      selectedBalance.value = '5K' // Ultimate fallback
+      selectedBalance.value = '5K'
     }
   } else {
-    selectedBalance.value = '5K' // Fallback if initial data not loaded or no options
+    selectedBalance.value = '5K'
   }
   console.log('Initial selectedBalance:', selectedBalance.value)
 
@@ -423,9 +406,10 @@ onMounted(async () => {
   })
 })
 
-// Current condition data derived from locally stored phase data
 const currentConditionData = computed(() => {
+  console.log('currentBalanceValue.value: ', currentBalanceValue.value)
   const balanceKey = currentBalanceValue.value.toString()
+  console.log('balanceKey: ', balanceKey)
   let dataToUse = null
   if (selectedPhase.value === 'one-phase') {
     dataToUse = onePhaseAllData.value?.homeData
@@ -435,8 +419,6 @@ const currentConditionData = computed(() => {
   return dataToUse ? dataToUse[balanceKey] || [] : []
 })
 
-// Computed properties for table data (fees, profitTarget, etc.)
-// These will now correctly use currentConditionData which sources from local phase data
 const fees = computed(() => {
   const data = currentConditionData.value
   try {
@@ -583,7 +565,6 @@ const tradingPeriod = computed(() => {
   }
 })
 
-// Computed properties for promotion tags, sourcing from correct phase data
 const currentPhaseOptionsList = computed(() => {
   if (selectedPhase.value === 'one-phase' && onePhaseAllData.value) {
     return onePhaseAllData.value.options || []
@@ -600,13 +581,10 @@ const getCurrentOption = computed(() => {
   )
 })
 
-// Watch for selectedPhase changes
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
     console.log(`Phase changed from ${oldValue} to ${newValue}`)
-    flipTable(newValue) // Visual animation
 
-    // Adjust selectedBalance if current one isn't valid for the new phase
     const newPhaseFullData =
       newValue === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
     if (newPhaseFullData && newPhaseFullData.options) {
@@ -628,39 +606,11 @@ watch(selectedPhase, (newValue, oldValue) => {
         } else if (newPhaseFullData.options.length > 0) {
           selectedBalance.value = formatBalanceToDisplay(newPhaseFullData.options[0].value)
         }
-        // If no options, selectedBalance might remain, or clear; current logic sets to first or a default.
-        console.log(`SelectedBalance adjusted for new phase to: ${selectedBalance.value}`)
       }
     }
-
-    if (document.visibilityState !== 'hidden') {
-      animateFireworks()
-    }
   }
 })
 
-// Watch for selectedVbsType changes (only for animation)
-watch(selectedVbsType, (newValue, oldValue) => {
-  if (newValue && oldValue && newValue !== oldValue) {
-    animateFireworks()
-  }
-})
-
-// Watch for selectedBalance changes (only for animation)
-watch(selectedBalance, (newValue, oldValue) => {
-  if (newValue && oldValue && newValue !== oldValue) {
-    animateFireworks()
-  }
-})
-
-// 监听屏幕大小变化和选项变化
-watch([balanceOptions, selectedPhase], () => {
-  nextTick(() => {
-    checkNeedsScroll()
-  })
-})
-
-// Go to challenge (remains the same)
 const goToChallenge = () => {
   if (!checkIsLogin()) return
   const params = {
