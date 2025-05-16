@@ -1400,6 +1400,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: '适用于$2K至$50K的挑战',
         SUBTITLE_LINE2: '5月12日 - 6月11日',
         GET_IT_BTN: '立即获取'
+      },
+      SERVICE: {
+        TITLE: '联系您的专属客户服务领取免费账户',
+        GET_IT_NOW_BTN: '立即领取'
       }
     },
     ACCOUNTSIZE: {

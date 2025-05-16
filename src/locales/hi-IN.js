@@ -1413,6 +1413,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'उपलब्ध है $2K से $50K चैलेंज के लिए',
         SUBTITLE_LINE2: '12 मई – 11 जून',
         GET_IT_BTN: 'अभी प्राप्त करें'
+      },
+      SERVICE: {
+        TITLE: 'आपके विशेष ग्राहक सेवा से मुफ्त खाता प्राप्त करें',
+        GET_IT_NOW_BTN: 'अभी प्राप्त करें'
       }
     },
     ACCOUNTSIZE: {

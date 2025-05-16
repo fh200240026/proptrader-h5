@@ -1427,6 +1427,11 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'Disponível para Desafios de $2K a $50K',
         SUBTITLE_LINE2: '12 de Maio – 11 de Junho',
         GET_IT_BTN: 'Obter'
+      },
+      SERVICE: {
+        TITLE:
+          'Contacte o seu serviço de apoio ao cliente dedicado para receber uma conta gratuita.',
+        GET_IT_NOW_BTN: 'Obter agora'
       }
     },
     ACCOUNTSIZE: {

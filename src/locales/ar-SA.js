@@ -1414,6 +1414,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'متاح لتحديات $2K إلى $50K',
         SUBTITLE_LINE2: '12 مايو – 11 يونيو',
         GET_IT_BTN: 'احصل عليه'
+      },
+      SERVICE: {
+        TITLE: 'اتصل بخدمة العملاء المخصصة للحصول على حساب مجاني',
+        GET_IT_NOW_BTN: 'احصل عليه'
       }
     },
     ACCOUNTSIZE: {

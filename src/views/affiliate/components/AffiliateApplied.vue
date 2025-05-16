@@ -191,7 +191,7 @@
             height: '108px'
           }"
           v-no-data="{
-            show: noCommissionLogDetailsData,
+            show: !pageLoading && noCommissionLogDetailsData,
             plain: true
           }"
         >

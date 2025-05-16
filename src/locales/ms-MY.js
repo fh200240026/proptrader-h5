@@ -1415,6 +1415,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'Tersedia untuk Cabaran $2K hingga $50K',
         SUBTITLE_LINE2: '12 Mei – 11 Jun',
         GET_IT_BTN: 'Dapatkannya'
+      },
+      SERVICE: {
+        TITLE: 'Hubungi pelanggan pelayanan pelanggan anda untuk menerima akaun percuma',
+        GET_IT_NOW_BTN: 'Dapatkan sekarang'
       }
     },
     ACCOUNTSIZE: {

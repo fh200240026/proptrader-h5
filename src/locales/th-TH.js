@@ -1406,6 +1406,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'มีให้สำหรับความท้าทาย $2K ถึง $50K',
         SUBTITLE_LINE2: '12 พฤษภาคม - 11 มิถุนายน',
         GET_IT_BTN: 'รับเลย'
+      },
+      SERVICE: {
+        TITLE: 'ติดต่อทีมงานลูกค้าของคุณเพื่อรับบัญชีฟรี',
+        GET_IT_NOW_BTN: 'รับเลย'
       }
     },
     ACCOUNTSIZE: {

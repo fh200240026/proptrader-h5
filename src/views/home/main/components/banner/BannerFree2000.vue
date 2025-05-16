@@ -59,6 +59,9 @@ const handleButtonClick = () => {
 }
 
 .banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: -44px;
 
   .title {
@@ -93,17 +96,19 @@ const handleButtonClick = () => {
   }
 
   .claim-now-btn {
-    min-width: 134px;
     height: 42px;
     padding: 8px;
     color: white;
     font-size: 16px;
     font-weight: bold;
+    font-weight: 500;
+    min-width: 134px;
     background-color: #e25728;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    line-height: 18px;
 
     &:hover {
       transform: scale(0.98);

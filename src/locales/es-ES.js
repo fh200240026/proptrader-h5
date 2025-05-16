@@ -1426,6 +1426,11 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
         SUBTITLE_LINE1: 'Disponible para desafíos de $2K a $50K',
         SUBTITLE_LINE2: '12 de mayo – 11 de junio',
         GET_IT_BTN: 'Obtener'
+      },
+      SERVICE: {
+        TITLE:
+          'Contacta con tu servicio de atención al cliente dedicado para recibir una cuenta gratuita',
+        GET_IT_NOW_BTN: 'Obtener ahora'
       }
     },
     ACCOUNTSIZE: {

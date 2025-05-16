@@ -1429,6 +1429,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: '$2K سے $50K تک چیلنجز کے لیے دستیاب',
         SUBTITLE_LINE2: '12 مئی - 11 جون',
         GET_IT_BTN: 'حاصل کریں'
+      },
+      SERVICE: {
+        TITLE: 'مفت اکاؤنٹ حاصل کرنے کے لیے اپنی مخصوص کسٹمر سروس سے رابطہ کریں۔',
+        GET_IT_NOW_BTN: 'ابھی حاصل کریں'
       }
     },
     ACCOUNTSIZE: {

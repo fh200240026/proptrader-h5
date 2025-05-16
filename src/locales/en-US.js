@@ -1430,6 +1430,10 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         SUBTITLE_LINE1: 'Available for $2K to $50K Challenges',
         SUBTITLE_LINE2: '12 May – 11 June',
         GET_IT_BTN: 'Get it'
+      },
+      SERVICE: {
+        TITLE: 'Contact your dedicated customer service to receive a free account.',
+        GET_IT_NOW_BTN: 'Get it now'
       }
     },
     ACCOUNTSIZE: {

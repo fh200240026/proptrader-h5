@@ -128,11 +128,13 @@ const avatarList = computed(() => {
 const BannerAffiliate = defineAsyncComponent(() => import('./banner/BannerAffiliate.vue'))
 const BannerFree2000 = defineAsyncComponent(() => import('./banner/BannerFree2000.vue'))
 const BannerBuy1Get1 = defineAsyncComponent(() => import('./banner/BannerBuy1Get1.vue'))
+const BannerService = defineAsyncComponent(() => import('./banner/BannerService.vue'))
 
 const bannerIdToComponentMap = {
   '1917420858330189825': BannerAffiliate,
   '1909187405554044930': BannerFree2000,
-  '1920761522598105089': BannerBuy1Get1
+  '1920761522598105089': BannerBuy1Get1,
+  '1923254591629246465': BannerService
 }
 
 const resolveBannerComponent = bannerId => {
@@ -154,23 +156,23 @@ const handleSwiperChange = async index => {
 }
 
 // 根据banner id更新主题色
-const updateBannerThemeColor = bannerId => {
-  // 这里根据banner id设置不同的颜色，可由用户在此处提供实际的颜色值
-  const themeColors = {
-    default: '#082536', // 默认banner的颜色，用户可以修改此值
-    '1889994941626826753': '#282224',
-    '1889995309895106561': '#003942',
-    '1897639122125926401': '#191919',
-    '1897842354458652674': '#111717',
-    '1906562605190934529': '#f1295e'
-    // 其他banner的颜色可以通过id进行映射
-    // 例如: 'banner-id-1': '#2c5282'
-  }
+// const updateBannerThemeColor = bannerId => {
+//   // 这里根据banner id设置不同的颜色，可由用户在此处提供实际的颜色值
+//   const themeColors = {
+//     default: '#082536', // 默认banner的颜色，用户可以修改此值
+//     '1889994941626826753': '#282224',
+//     '1889995309895106561': '#003942',
+//     '1897639122125926401': '#191919',
+//     '1897842354458652674': '#111717',
+//     '1906562605190934529': '#f1295e'
+//     // 其他banner的颜色可以通过id进行映射
+//     // 例如: 'banner-id-1': '#2c5282'
+//   }
 
-  // 根据bannerId获取颜色
-  const color = themeColors[bannerId] || themeColors.default
-  setThemeColor(color)
-}
+//   // 根据bannerId获取颜色
+//   const color = themeColors[bannerId] || themeColors.default
+//   setThemeColor(color)
+// }
 
 // 初始化所有banner的loading状态，只在第一次加载时设置
 watch(

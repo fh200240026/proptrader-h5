@@ -1415,6 +1415,10 @@ export const TEXTS = {
         SUBTITLE_LINE1: 'Áp dụng cho thử thách từ $2K đến $50K',
         SUBTITLE_LINE2: '12/05 - 11/06',
         GET_IT_BTN: 'Nhận ngay'
+      },
+      SERVICE: {
+        TITLE: 'Liên hệ dịch vụ khách hàng để nhận tài khoản miễn phí',
+        GET_IT_NOW_BTN: 'Nhận ngay'
       }
     },
     ACCOUNTSIZE: {

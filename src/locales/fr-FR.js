@@ -1425,6 +1425,10 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         SUBTITLE_LINE1: 'Disponible pour les défis de 2 000 $ à 50 000 $',
         SUBTITLE_LINE2: '12 mai – 11 juin',
         GET_IT_BTN: 'Obtenir'
+      },
+      SERVICE: {
+        TITLE: 'Contactez votre service client dédié pour recevoir un compte gratuit',
+        GET_IT_NOW_BTN: 'Obtenir maintenant'
       }
     },
     ACCOUNTSIZE: {
