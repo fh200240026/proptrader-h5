@@ -421,8 +421,7 @@ watch(
         // 有 token，获取用户信息
         await userStore.getUserInfo()
       } else {
-        // 没有 token，重置所有store
-        resetAllStores()
+        userStore.$reset()
       }
     }
   }
