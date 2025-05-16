@@ -218,8 +218,11 @@ const handleImageLoad = async bannerId => {
 // }
 
 const handleBannerClick = banner => {
-  const isLogin = checkIsLogin()
-  if (!isLogin) return
+  const whiteList = ['1923254591629246465']
+  if (!whiteList.includes(banner.id)) {
+    const isLogin = checkIsLogin()
+    if (!isLogin) return
+  }
   if (banner.jumpType === 0) {
     // 内部跳转
     router.push({
