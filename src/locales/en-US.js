@@ -1432,8 +1432,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         GET_IT_BTN: 'Get it'
       },
       SERVICE: {
-        TITLE: 'Contact your dedicated customer service to receive a free account.',
-        GET_IT_NOW_BTN: 'Get it now'
+        TITLE: 'Contact Your Account Manager to get $500 Free Account',
+        BUTTON: 'Contact Account Manager'
       }
     },
     ACCOUNTSIZE: {

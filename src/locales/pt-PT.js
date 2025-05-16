@@ -1429,9 +1429,8 @@ export const TEXTS = {
         GET_IT_BTN: 'Obter'
       },
       SERVICE: {
-        TITLE:
-          'Contacte o seu serviço de apoio ao cliente dedicado para receber uma conta gratuita.',
-        GET_IT_NOW_BTN: 'Obter agora'
+        TITLE: 'Contacte o Seu Gestor de Conta para obter uma Conta Gratuita de $500',
+        BUTTON: 'Contactar Gestor de Conta'
       }
     },
     ACCOUNTSIZE: {

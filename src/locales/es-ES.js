@@ -1428,9 +1428,8 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
         GET_IT_BTN: 'Obtener'
       },
       SERVICE: {
-        TITLE:
-          'Contacta con tu servicio de atención al cliente dedicado para recibir una cuenta gratuita',
-        GET_IT_NOW_BTN: 'Obtener ahora'
+        TITLE: 'Contacta con tu Gestor de Cuenta para obtener una Cuenta Gratuita de $500',
+        BUTTON: 'Contactar al Gestor de Cuenta'
       }
     },
     ACCOUNTSIZE: {

@@ -1402,8 +1402,8 @@ export const TEXTS = {
         GET_IT_BTN: '立即获取'
       },
       SERVICE: {
-        TITLE: '联系您的专属客户服务领取免费账户',
-        GET_IT_NOW_BTN: '立即领取'
+        TITLE: '联系您的客户经理获取$500免费账户',
+        BUTTON: '联系客户经理'
       }
     },
     ACCOUNTSIZE: {

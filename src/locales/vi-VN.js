@@ -1417,8 +1417,8 @@ export const TEXTS = {
         GET_IT_BTN: 'Nhận ngay'
       },
       SERVICE: {
-        TITLE: 'Liên hệ dịch vụ khách hàng để nhận tài khoản miễn phí',
-        GET_IT_NOW_BTN: 'Nhận ngay'
+        TITLE: 'Liên hệ với Người quản lý tài khoản của bạn để nhận tài khoản miễn phí $500',
+        BUTTON: 'Liên hệ Người quản lý tài khoản'
       }
     },
     ACCOUNTSIZE: {

@@ -1421,8 +1421,8 @@ export const TEXTS = {
         GET_IT_BTN: 'Dapatkan'
       },
       SERVICE: {
-        TITLE: 'Hubungi pelanggan pelayanan pelanggan anda untuk menerima akaun percuma',
-        GET_IT_NOW_BTN: 'Dapatkan sekarang'
+        TITLE: 'Hubungi Manajer Akun Anda untuk mendapatkan Akun Gratis $500',
+        BUTTON: 'Hubungi Manajer Akun'
       }
     },
     ACCOUNTSIZE: {

@@ -1427,8 +1427,8 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         GET_IT_BTN: 'Obtenir'
       },
       SERVICE: {
-        TITLE: 'Contactez votre service client dédié pour recevoir un compte gratuit',
-        GET_IT_NOW_BTN: 'Obtenir maintenant'
+        TITLE: 'Contactez votre gestionnaire de compte pour obtenir un compte gratuit de 500 $',
+        BUTTON: 'Contacter le gestionnaire de compte'
       }
     },
     ACCOUNTSIZE: {

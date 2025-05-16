@@ -3,7 +3,7 @@
     <div class="banner-content">
       <h1 class="title">{{ t('HOME.BANNER.SERVICE.TITLE') }}</h1>
       <button class="get-it-now-btn" @click="handleButtonClick">
-        {{ t('HOME.BANNER.SERVICE.GET_IT_NOW_BTN') }}
+        {{ t('HOME.BANNER.SERVICE.BUTTON') }}
       </button>
     </div>
   </div>
