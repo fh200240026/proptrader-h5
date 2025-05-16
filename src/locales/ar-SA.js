@@ -786,7 +786,14 @@ export const TEXTS = {
         TYPE: 'النوع',
         AMOUNT: 'المبلغ',
         STATE: 'الحالة',
-        CREATE_TIME: 'وقت الإنشاء:'
+        CREATE_TIME: 'وقت الإنشاء:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'لا توجد بيانات'
     },

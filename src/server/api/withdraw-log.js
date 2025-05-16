@@ -35,8 +35,9 @@ const transformApiData = (response = {}) => {
       pageCount,
       dataCount,
       data: data.map(item => ({
+        id: item.id || '',
         login: item.login || '',
-        type: item.type || '',
+        type: item.type ?? '',
         typeStr: item.typeStr || '',
         amount: item.amount || 0,
         state: item.state,
@@ -55,4 +56,21 @@ const transformApiData = (response = {}) => {
       data: []
     }
   }
+}
+
+export const getPayoutCertificate = params => {
+  return apiAdapter(
+    `/ftmo/getPayoutCertificate`,
+    {
+      method: 'GET',
+      params
+    },
+    {
+      path: 'withdraw-log.js',
+      params,
+      delay: 300
+    }
+  ).then(response => ({
+    data: response
+  }))
 }

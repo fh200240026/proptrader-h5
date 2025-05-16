@@ -785,7 +785,14 @@ export const TEXTS = {
         TYPE: 'Tipe',
         AMOUNT: 'Jumlah',
         STATE: 'Status',
-        CREATE_TIME: 'Waktu Dibuat:'
+        CREATE_TIME: 'Waktu Dibuat:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'Tidak Ada Data'
     },

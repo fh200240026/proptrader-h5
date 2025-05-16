@@ -799,7 +799,14 @@ export const TEXTS = {
         TYPE: 'قسم',
         AMOUNT: 'رقم',
         STATE: 'حالت',
-        CREATE_TIME: 'تخلیق کا وقت:'
+        CREATE_TIME: 'تخلیق کا وقت:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'کوئی ڈیٹا نہیں'
     },

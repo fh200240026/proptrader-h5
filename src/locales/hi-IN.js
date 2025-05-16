@@ -782,7 +782,14 @@ export const TEXTS = {
         TYPE: 'प्रकार',
         AMOUNT: 'राशि',
         STATE: 'स्थिति',
-        CREATE_TIME: 'निर्माण समय:'
+        CREATE_TIME: 'निर्माण समय:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'कोई डेटा नहीं'
     },

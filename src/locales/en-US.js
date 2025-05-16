@@ -798,7 +798,14 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         TYPE: 'Type',
         AMOUNT: 'Amount',
         STATE: 'State',
-        CREATE_TIME: 'Create Time:'
+        CREATE_TIME: 'Create Time:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'No Data'
     },

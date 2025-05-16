@@ -2,40 +2,45 @@
   <div class="transaction-list">
     <div class="list-content" v-loading="withdrawLogLoading && isFirstMount">
       <div class="detail-list" v-no-data="noListData">
-        <div
-          v-for="(detail, index) in transactions"
-          :key="index"
-          class="detail-card"
-          v-pseudo-class:before="'gradient-border-1'"
-        >
-          <!-- 登录账号 -->
-          <div class="login-info">
-            <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.LOGIN') }}</span>
-            <span class="value">{{ detail.login }}</span>
-          </div>
-
-          <!-- 类型、金额、状态表格 -->
-          <div class="detail-table">
-            <div class="table-header">
-              <div class="col type">{{ t('ME.TRANSACTION_LIST.LABELS.TYPE') }}</div>
-              <div class="col amount">{{ t('ME.TRANSACTION_LIST.LABELS.AMOUNT') }}</div>
-              <div class="col state">{{ t('ME.TRANSACTION_LIST.LABELS.STATE') }}</div>
+        <template v-for="(detail, index) in transactions" :key="index">
+          <div class="detail-card" v-pseudo-class:before="'gradient-border-1'">
+            <!-- 登录账号 -->
+            <div class="login-info">
+              <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.LOGIN') }}</span>
+              <span class="value">{{ detail.login }}</span>
             </div>
-            <div class="table-row">
-              <div class="col type">{{ detail.typeStr }}</div>
-              <div class="col amount">{{ detail.amount }}</div>
-              <div class="col state">{{ detail.stateStr }}</div>
-            </div>
-          </div>
 
-          <!-- 创建时间 -->
-          <div class="create-time">
-            <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.CREATE_TIME') }}</span>
-            <span class="value">{{ detail.createTime }}</span>
+            <!-- 类型、金额、状态表格 -->
+            <div class="detail-table">
+              <div class="table-header">
+                <div class="col type">{{ t('ME.TRANSACTION_LIST.LABELS.TYPE') }}</div>
+                <div class="col amount">{{ t('ME.TRANSACTION_LIST.LABELS.AMOUNT') }}</div>
+                <div class="col state">{{ t('ME.TRANSACTION_LIST.LABELS.STATE') }}</div>
+              </div>
+              <div class="table-row">
+                <div class="col type">{{ detail.typeStr }}</div>
+                <div class="col amount">{{ detail.amount }}</div>
+                <div class="col state">{{ detail.stateStr }}</div>
+              </div>
+            </div>
+
+            <!-- 创建时间 -->
+            <div class="create-time">
+              <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.CREATE_TIME') }}</span>
+              <span class="value">{{ detail.createTime }}</span>
+            </div>
+            <van-button
+              v-if="detail.type === 0 && detail.state === 1"
+              class="details-btn"
+              @click="handleShowDetail(detail)"
+            >
+              {{ t('ME.TRANSACTION_LIST.LABELS.BUTTONS') }}
+            </van-button>
           </div>
-        </div>
+        </template>
       </div>
     </div>
+    <DetailDialog v-model:open="open" :data="erweiDetail" />
   </div>
 </template>
 
@@ -44,6 +49,7 @@ import { ref, computed, onMounted, onActivated } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
+import DetailDialog from './DetailDialog.vue'
 
 const withdrawLogStore = useWithdrawLogStore()
 const { loading: withdrawLogLoading } = storeToRefs(withdrawLogStore)
@@ -82,6 +88,14 @@ const initializeComponent = async () => {
     await fetchDetails()
     isFirstMount = false
   }
+}
+
+// 展示详情
+const open = ref(false)
+const erweiDetail = ref({})
+const handleShowDetail = item => {
+  open.value = true
+  erweiDetail.value = item
 }
 
 onMounted(() => {
@@ -202,6 +216,18 @@ onActivated(() => {
             font-family: $font-family-bold;
           }
         }
+      }
+
+      .details-btn {
+        display: block;
+        width: 200px;
+        height: 44px;
+        margin: 15px auto 0;
+        background: $primary-color;
+        color: $text-white-0;
+        font-size: $font-size-medium;
+        border: none;
+        border-radius: 22px;
       }
     }
   }

@@ -775,7 +775,14 @@ export const TEXTS = {
         TYPE: '类型',
         AMOUNT: '金额',
         STATE: '状态',
-        CREATE_TIME: '创建时间:'
+        CREATE_TIME: '创建时间:',
+        BUTTONS: '证书',
+        CERTIFICATE: {
+          REWARD: '奖励',
+          PRESENTED_TO: '授予给:',
+          YOUR_REWARD: '您的奖励',
+          DATE: '日期'
+        }
       },
       NO_DATA: '无数据'
     },

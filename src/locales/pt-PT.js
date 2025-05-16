@@ -793,7 +793,14 @@ export const TEXTS = {
         TYPE: 'Tipo',
         AMOUNT: 'Montante',
         STATE: 'Estado',
-        CREATE_TIME: 'Data de Criação:'
+        CREATE_TIME: 'Data de Criação:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'Sem Dados'
     },

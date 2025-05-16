@@ -782,7 +782,14 @@ export const TEXTS = {
         TYPE: 'Loại',
         AMOUNT: 'Số tiền',
         STATE: 'Trạng thái',
-        CREATE_TIME: 'Thời gian tạo:'
+        CREATE_TIME: 'Thời gian tạo:',
+        BUTTONS: 'Certificate',
+        CERTIFICATE: {
+          REWARD: 'REWARD',
+          PRESENTED_TO: 'Proudly presented to',
+          YOUR_REWARD: 'Your reward',
+          DATE: 'Date'
+        }
       },
       NO_DATA: 'Không có dữ liệu'
     },
