@@ -72,7 +72,7 @@
           :loading="saving"
           @click="handleDownload"
         >
-          {{ t('AFFILIATE.DIALOG.DOWNLOAD') }}
+          {{ t('COMMON.SAVE_THIS_PICTURE') }}
         </van-button>
 
         <div class="close-btn" v-show="imageLoaded" @click.stop="handleCustomClose">
@@ -186,14 +186,14 @@ const handleDownload = async () => {
     document.body.removeChild(a)
 
     // 成功提示
-    // showToast({
-    //   message: t('AFFILIATE.DIALOG.DOWNLOAD_SUCCESS'),
-    //   position: 'middle'
-    // })
+    showToast({
+      message: t('COMMON.SAVE_SUCCESS'),
+      position: 'middle'
+    })
   } catch (error) {
     console.error('Failed to download poster:', error)
     showToast({
-      message: t('MESSAGES.ERROR.OPERATION_FAILED'),
+      message: t('COMMON.SAVE_FAILED'),
       position: 'middle'
     })
   } finally {

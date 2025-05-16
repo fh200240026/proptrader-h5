@@ -461,7 +461,10 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
     NO_DATA: 'No hay datos',
     VERIFY: 'Verificar',
     VERIFIED: 'Verificado',
-    WALLET_BALANCE: 'Saldo de billetera'
+    WALLET_BALANCE: 'Saldo de billetera',
+    SAVE_THIS_PICTURE: 'Guardar esta imagen',
+    SAVE_SUCCESS: 'Guardado con éxito',
+    SAVE_FAILED: 'Error al guardar'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Error al obtener contraseñas: {message}',

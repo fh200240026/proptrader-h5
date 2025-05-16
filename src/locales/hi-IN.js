@@ -453,7 +453,11 @@ export const TEXTS = {
     NO_CONTENT: 'कॉपी करने के लिए कोई सामग्री नहीं',
     NO_DATA: 'कोई डेटा नहीं',
     VERIFY: 'सत्यापित करें',
-    VERIFIED: 'सत्यापित है'
+    VERIFIED: 'सत्यापित है',
+    WALLET_BALANCE: 'वॉलेट बैलेंस',
+    SAVE_THIS_PICTURE: 'इस छवि को सहेजें',
+    SAVE_SUCCESS: 'सहेजने में सफल',
+    SAVE_FAILED: 'सहेजने में विफल'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'पासवर्ड प्राप्त करने में विफल: {message}',

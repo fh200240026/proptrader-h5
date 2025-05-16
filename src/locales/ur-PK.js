@@ -470,7 +470,11 @@ export const TEXTS = {
     NO_CONTENT: 'کاپی کرنے کے لیے کوئی مواد نہیں',
     NO_DATA: 'کوئی ڈیٹا نہیں',
     VERIFY: 'تصدیق کریں',
-    VERIFIED: 'تصدیق شدہ'
+    VERIFIED: 'تصدیق شدہ',
+    WALLET_BALANCE: 'والیٹ بیلنس',
+    SAVE_THIS_PICTURE: 'اس عکس کو محفوظ کریں',
+    SAVE_SUCCESS: 'محفوظ کرنے میں موفق',
+    SAVE_FAILED: 'محفوظ کرنے میں ناکام'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'پاس ورڈز حاصل کرنے میں ناکام: {message}',

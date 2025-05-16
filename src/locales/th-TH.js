@@ -450,7 +450,11 @@ export const TEXTS = {
     NO_CONTENT: 'ไม่มีเนื้อหาให้คัดลอก',
     NO_DATA: 'ไม่มีข้อมูล',
     VERIFY: 'ยืนยัน',
-    VERIFIED: 'ยืนยันแล้ว'
+    VERIFIED: 'ยืนยันแล้ว',
+    WALLET_BALANCE: 'ยอดเงินกระเป๋าเงิน',
+    SAVE_THIS_PICTURE: 'บันทึกภาพนี้',
+    SAVE_SUCCESS: 'บันทึกสำเร็จ',
+    SAVE_FAILED: 'บันทึกล้มเหลว'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'ไม่สามารถดึงรหัสผ่าน: {message}',

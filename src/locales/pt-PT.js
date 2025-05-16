@@ -463,7 +463,10 @@ export const TEXTS = {
     NO_DATA: 'Sem dados',
     VERIFY: 'Verificar',
     VERIFIED: 'Verificado',
-    WALLET_BALANCE: 'Saldo da Carteira'
+    WALLET_BALANCE: 'Saldo da Carteira',
+    SAVE_THIS_PICTURE: 'Salvar esta imagem',
+    SAVE_SUCCESS: 'Salvado com sucesso',
+    SAVE_FAILED: 'Falha ao salvar'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Falha ao obter palavras-passe: {message}',

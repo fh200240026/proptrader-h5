@@ -460,7 +460,10 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     NO_DATA: 'Aucune donnée',
     VERIFY: 'Vérifier',
     VERIFIED: 'Vérifié',
-    WALLET_BALANCE: 'Solde du portefeuille'
+    WALLET_BALANCE: 'Solde du portefeuille',
+    SAVE_THIS_PICTURE: 'Enregistrer cette image',
+    SAVE_SUCCESS: 'Enregistré avec succès',
+    SAVE_FAILED: "Échec de l'enregistrement"
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Échec de la récupération des mots de passe : {message}',

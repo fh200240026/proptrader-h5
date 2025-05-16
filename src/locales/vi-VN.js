@@ -452,7 +452,11 @@ export const TEXTS = {
     NO_CONTENT: 'Không có nội dung để sao chép',
     NO_DATA: 'Không có dữ liệu',
     VERIFY: 'Xác thực',
-    VERIFIED: 'Đã xác thực'
+    VERIFIED: 'Đã xác thực',
+    WALLET_BALANCE: 'Số dư ví',
+    SAVE_THIS_PICTURE: 'Lưu hình ảnh này',
+    SAVE_SUCCESS: 'Lưu thành công',
+    SAVE_FAILED: 'Lưu thất bại'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Không thể lấy mật khẩu: {message}',

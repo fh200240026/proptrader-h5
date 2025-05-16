@@ -22,7 +22,7 @@
                 <span v-if="!isUserVerified" class="icon-circle">
                   <van-icon name="cross" size="8" color="#fff" />
                 </span>
-                <span v-else class="icon-circle verified-ico n">
+                <span v-else class="icon-circle verified-icon">
                   <van-icon name="success" size="8" color="#fff" />
                 </span>
                 <span class="verify-text">{{
@@ -140,6 +140,7 @@ import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import LoadingMask from '@/components/common/LoadingMask.vue'
 import Cookies from 'js-cookie'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 const { checkIsLogin } = useAuthStore()
 
 // 导入所有国旗图片
@@ -371,6 +372,8 @@ const handleLogout = async () => {
   logoutLoading.value = true
   try {
     await userStore.logout()
+    // 重置所有 store
+    resetAllStores()
     router.push({ name: ROUTES.LOGIN })
   } finally {
     logoutLoading.value = false
@@ -412,9 +415,15 @@ watch(
   () => props.modelValue,
   async (newValue, oldValue) => {
     const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
-    // 只有当菜单从关闭变为打开时才刷新用户信息
-    if (newValue && !oldValue && token) {
-      await userStore.getUserInfo()
+    // 只有当菜单从关闭变为打开时
+    if (newValue && !oldValue) {
+      if (token) {
+        // 有 token，获取用户信息
+        await userStore.getUserInfo()
+      } else {
+        // 没有 token，重置所有store
+        resetAllStores()
+      }
     }
   }
 )

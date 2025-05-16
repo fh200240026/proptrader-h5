@@ -468,7 +468,10 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     NO_DATA: 'No data',
     VERIFY: 'Verify',
     VERIFIED: 'Verified',
-    WALLET_BALANCE: 'Wallet Balance'
+    WALLET_BALANCE: 'Wallet Balance',
+    SAVE_THIS_PICTURE: 'Save this Picture',
+    SAVE_SUCCESS: 'Save successfully',
+    SAVE_FAILED: 'Save failed'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',

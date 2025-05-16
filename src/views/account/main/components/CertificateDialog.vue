@@ -244,9 +244,15 @@ const saveImage = async () => {
     }
 
     // 成功提示
-    console.log('Certificate image saved successfully')
+    showToast({
+      message: t('COMMON.SAVE_SUCCESS'),
+      position: 'middle'
+    })
   } catch (error) {
-    console.error('Failed to save certificate image:', error)
+    showToast({
+      message: t('COMMON.SAVE_FAILED'),
+      position: 'middle'
+    })
   } finally {
     saving.value = false
   }

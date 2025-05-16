@@ -453,7 +453,11 @@ export const TEXTS = {
     NO_CONTENT: 'Tidak ada kandungan untuk disalin',
     NO_DATA: 'Tidak ada data',
     VERIFY: 'Memverifikasi',
-    VERIFIED: 'Terverifikasi'
+    VERIFIED: 'Terverifikasi',
+    WALLET_BALANCE: 'Baki Dompet',
+    SAVE_THIS_PICTURE: 'Simpan gambar ini',
+    SAVE_SUCCESS: 'Berjaya disimpan',
+    SAVE_FAILED: 'Gagal menyimpan'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata laluan: {message}',

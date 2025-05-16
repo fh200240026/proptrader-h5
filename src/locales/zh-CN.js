@@ -456,7 +456,10 @@ export const TEXTS = {
     NO_CONTENT: '没有内容可复制',
     NO_DATA: '无数据',
     VERIFY: '认证',
-    VERIFIED: '已认证'
+    VERIFIED: '已认证',
+    SAVE_THIS_PICTURE: '保存图片',
+    SAVE_SUCCESS: '保存成功',
+    SAVE_FAILED: '保存失败'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: '获取密码失败: {message}',

@@ -200,9 +200,15 @@ const saveImage = async () => {
     }
 
     // 成功提示
-    console.log('Image saved successfully')
+    showToast({
+      message: t('COMMON.SAVE_SUCCESS'),
+      position: 'middle'
+    })
   } catch (error) {
-    console.error('Failed to save image:', error)
+    showToast({
+      message: t('COMMON.SAVE_FAILED'),
+      position: 'middle'
+    })
   } finally {
     saving.value = false
   }

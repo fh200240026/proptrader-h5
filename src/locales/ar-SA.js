@@ -456,7 +456,10 @@ export const TEXTS = {
     NO_DATA: 'لا توجد بيانات',
     VERIFY: 'تحقق',
     VERIFIED: 'تم التحقق',
-    WALLET_BALANCE: 'رصيد المحفظة'
+    WALLET_BALANCE: 'رصيد المحفظة',
+    SAVE_THIS_PICTURE: 'حفظ هذه الصورة',
+    SAVE_SUCCESS: 'تم الحفظ بنجاح',
+    SAVE_FAILED: 'فشل الحفظ'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'فشل في جلب كلمات المرور: {message}',
