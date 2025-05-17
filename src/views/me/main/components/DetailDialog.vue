@@ -1,35 +1,41 @@
 <template>
   <teleport to="body">
     <van-dialog v-model:show="open" class-name="detail-modal" :close-on-click-overlay="true">
-      <div class="header">
-        <img class="img" src="/logo_white_height_auto.png" alt="" />
-        <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
-      </div>
-      <div class="line-con">
-        <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
-        <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
-      </div>
-      <div class="info-con">
-        <div class="info-text">
-          <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:</div>
-          <div class="name">{{ data.userName }}</div>
-          <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.YOUR_REWARD') }}</div>
-          <div class="price">${{ data.amount }}</div>
+      <div class="detail-content" ref="contentRef">
+        <div class="header">
+          <img class="img" src="/logo_white_height_auto.png" alt="" />
+          <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
-        <div class="info-erwei">
-          <img class="erwei-img" src="@/assets/images/certificate_erwei.png" alt="" />
+        <div class="line-con">
+          <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
+          <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
+        </div>
+        <div class="info-con">
+          <div class="info-text">
+            <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:</div>
+            <div class="name">{{ data.userName }}</div>
+            <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.YOUR_REWARD') }}</div>
+            <div class="price">${{ data.amount }}</div>
+          </div>
+          <div class="info-erwei">
+            <img class="erwei-img" src="@/assets/images/certificate_erwei.png" alt="" />
+          </div>
+        </div>
+        <div class="info-footer">
+          <div class="footer-item">
+            <div class="footer-text">{{ formatDate }}</div>
+            <div class="footer-title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.DATE') }}</div>
+          </div>
+          <div class="footer-item">
+            <div class="footer-text ceo">{{ data.ceoName }}</div>
+            <div class="footer-title">CEO</div>
+          </div>
         </div>
       </div>
-      <div class="info-footer">
-        <div class="footer-item">
-          <div class="footer-text">{{ data.payoutDate }}</div>
-          <div class="footer-title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.DATE') }}</div>
-        </div>
-        <div class="footer-item">
-          <div class="footer-text">{{ data.ceoName }}</div>
-          <div class="footer-title">CEO</div>
-        </div>
-      </div>
+
+      <van-button class="save-button" type="primary" :loading="saving" @click="saveImage">
+        {{ t('CERTIFICATE.DIALOG.SAVE_THIS_PICTURE') }}
+      </van-button>
     </van-dialog>
   </teleport>
 </template>
@@ -38,6 +44,7 @@
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getPayoutCertificate } from '@/server/api/withdraw-log'
+import html2canvas from 'html2canvas'
 
 const props = defineProps({
   open: {
@@ -81,28 +88,117 @@ watch(
     }
   }
 )
+
+// 格式化的日期 - 根据账户步骤获取对应的通过时间
+const formatDate = computed(() => {
+  // 根据步骤获取对应的通过时间
+  let passTimeStr = data.value.payoutDate
+
+  // 如果有通过时间，则解析并格式化
+  if (passTimeStr) {
+    try {
+      const passDate = new Date(passTimeStr)
+      if (!isNaN(passDate.getTime())) {
+        const day = String(passDate.getDate()).padStart(2, '0')
+        const month = passDate.toLocaleString('en-US', { month: 'short' })
+        const year = passDate.getFullYear()
+        return `${day} ${month} ${year}`
+      }
+    } catch (error) {
+      console.error('Error parsing date:', error)
+    }
+  }
+
+  // 如果没有通过时间或解析失败，使用当前日期
+  const now = new Date()
+  const day = String(now.getDate()).padStart(2, '0')
+  const month = now.toLocaleString('en-US', { month: 'short' })
+  const year = now.getFullYear()
+  return `${day} ${month} ${year}`
+})
+
+const saving = ref(false)
+const contentRef = ref(null)
+
+// 保存图片到相册
+const saveImage = async () => {
+  if (saving.value) return
+
+  try {
+    saving.value = true
+
+    // 使用宏任务强制让loading转圈UI先更新
+    await new Promise(resolve => setTimeout(resolve, 1000))
+
+    if (!contentRef.value) return
+
+    // 使用html2canvas将DOM元素转为canvas
+    const canvas = await html2canvas(contentRef.value, {
+      useCORS: true,
+      scale: 3.3334,
+      backgroundColor: null
+    })
+
+    // 将canvas转为dataURL
+    const imageUrl = canvas.toDataURL('image/png')
+
+    // 创建a标签并触发下载
+    if (navigator.userAgent.match(/mobile/i)) {
+      // 移动设备处理
+      const a = document.createElement('a')
+      a.href = imageUrl
+      a.download = 'vebson-certification.png'
+      a.click()
+    } else {
+      // 桌面设备处理
+      const a = document.createElement('a')
+      a.href = imageUrl
+      a.download = 'vebson-certification.png'
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
+
+    // 成功提示
+    showToast({
+      message: t('COMMON.SAVE_SUCCESS'),
+      position: 'middle'
+    })
+  } catch (error) {
+    showToast({
+      message: t('COMMON.SAVE_FAILED'),
+      position: 'middle'
+    })
+  } finally {
+    saving.value = false
+  }
+}
 </script>
 
 <style lang="scss">
 .detail-modal {
   border-radius: 0 !important;
-  background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
-  color: #fff !important;
-
+  background-color: transparent !important;
+  .detail-content {
+    border-radius: 0 !important;
+    background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
+    color: #fff !important;
+  }
   .header {
-    padding: 28px 36px 24px;
+    padding: 36px 38px 30px;
     .img {
-      height: 32px;
+      height: 36px;
     }
     .reward {
-      font-size: 28px;
-      line-height: 28px;
+      font-size: 48px;
+      line-height: 42px;
       font-weight: bold;
+      font-family: $font-family-alumnisans-bold;
     }
   }
   .line-con {
     position: relative;
-    height: 20px;
+    height: 28px;
     .line-img {
       position: absolute;
       top: 0;
@@ -122,38 +218,42 @@ watch(
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 0 25px 14px 36px;
+    padding: 0 26px 18px 38px;
     .info-text {
       .title {
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.2;
         margin-bottom: 5px;
+        font-family: $font-family-sf-ui-display;
       }
       .name {
         color: #e25728;
-        font-size: 14px;
+        font-size: 18px;
         line-height: 1.2;
         font-weight: bold;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
+        font-family: $font-family-sf-ui-display;
       }
       .price {
         color: #e25728;
-        font-size: 26px;
+        font-size: 34px;
         line-height: 1.2;
         font-weight: bold;
+        font-family: $font-family-sf-ui-display;
+        letter-spacing: 0.06em;
       }
     }
     .info-erwei {
-      width: 70px;
-      height: 70px;
+      width: 75px;
+      height: 75px;
       background-color: #fff;
       border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       .erwei-img {
-        width: 65px;
-        height: 65px;
+        width: 70px;
+        height: 70px;
       }
     }
   }
@@ -169,9 +269,15 @@ watch(
         line-height: 1.2;
         padding-bottom: 8px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        line-height: 32px;
+        &.ceo {
+          font-family: $font-family-whisper-regular;
+          font-weight: bold;
+          font-size: 26px;
+        }
       }
       .footer-title {
-        font-size: 12px;
+        font-size: 10px;
         line-height: 1.2;
         margin-top: 8px;
       }
@@ -179,6 +285,34 @@ watch(
   }
   .van-dialog__footer {
     display: none;
+  }
+
+  .save-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px !important;
+    height: 44px !important;
+    margin: 30px auto 0 !important;
+    padding: 12px 0 !important;
+    background: #ff5e37 !important;
+    border-color: #ff5e37 !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    border-radius: 22px !important;
+    box-shadow: 0 4px 8px rgb(255 94 55 / 30%) !important;
+
+    &:active {
+      opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.8;
+      background: #ff5e37 !important;
+      border-color: #ff5e37 !important;
+    }
   }
 }
 </style>

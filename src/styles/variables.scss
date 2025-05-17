@@ -26,6 +26,7 @@ $font-family-sf-pro-display: "SF Pro Display", $font-family-sf, $font-family-bas
 $font-family-ad: "Google Sans", roboto, arial, sans-serif;
 $font-family-ad-2: roboto, arial, sans-serif;
 $font-family-alumnisans-bold: alumnisans-bold, sans-serif;
+$font-family-whisper-regular: "Whisper-Regular";
 
 // 添加字体声明
 @font-face {
@@ -116,6 +117,15 @@ $font-family-alumnisans-bold: alumnisans-bold, sans-serif;
   font-style: normal;
   font-display: block; // 使用block确保字体只加载一次
 }
+@font-face {
+  font-family: "Whisper-Regular";
+  src: url("@/assets/fonts/Whisper-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block; // 使用block确保字体只加载一次
+}
+
+
 
 // 文本颜色
 $text-black-0: #000;
