@@ -787,12 +787,12 @@ export const TEXTS = {
         AMOUNT: 'المبلغ',
         STATE: 'الحالة',
         CREATE_TIME: 'وقت الإنشاء:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'شهادة',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'مكافأة',
+          PRESENTED_TO: 'مقدمة بفخر إلى',
+          YOUR_REWARD: 'مكافأتك',
+          DATE: 'تاريخ'
         }
       },
       NO_DATA: 'لا توجد بيانات'

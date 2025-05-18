@@ -779,12 +779,12 @@ export const TEXTS = {
         AMOUNT: 'จำนวนเงิน',
         STATE: 'สถานะ',
         CREATE_TIME: 'เวลาที่สร้าง:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'ใบรับรอง',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'รางวัล',
+          PRESENTED_TO: 'มอบให้กับ',
+          YOUR_REWARD: 'รางวัลของคุณ',
+          DATE: 'วันที่'
         }
       },
       NO_DATA: 'ไม่มีข้อมูล'

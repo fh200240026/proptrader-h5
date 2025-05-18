@@ -36,6 +36,9 @@
       <van-button class="save-button" type="primary" :loading="saving" @click="saveImage">
         {{ t('CERTIFICATE.DIALOG.SAVE_THIS_PICTURE') }}
       </van-button>
+      <div class="close-btn" @click.stop="handleCustomClose">
+        <van-icon name="cross" />
+      </div>
     </van-dialog>
   </teleport>
 </template>
@@ -173,19 +176,25 @@ const saveImage = async () => {
     saving.value = false
   }
 }
+
+const handleCustomClose = () => {
+  open.value = false
+}
 </script>
 
 <style lang="scss">
 .detail-modal {
+  padding-top: 40px;
   border-radius: 0 !important;
   background-color: transparent !important;
+  position: relative;
   .detail-content {
     border-radius: 0 !important;
     background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
     color: #fff !important;
   }
   .header {
-    padding: 36px 38px 30px;
+    padding: 20px 38px 15px;
     .img {
       height: 36px;
     }
@@ -198,7 +207,7 @@ const saveImage = async () => {
   }
   .line-con {
     position: relative;
-    height: 28px;
+    height: 20px;
     .line-img {
       position: absolute;
       top: 0;
@@ -218,7 +227,7 @@ const saveImage = async () => {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 0 26px 18px 38px;
+    padding: 0 26px 10px 38px;
     .info-text {
       .title {
         font-size: 14px;
@@ -259,7 +268,7 @@ const saveImage = async () => {
   }
   .info-footer {
     display: flex;
-    padding: 0 20px 40px;
+    padding: 0 20px 20px;
     justify-content: space-around;
     .footer-item {
       text-align: center;
@@ -312,6 +321,31 @@ const saveImage = async () => {
       opacity: 0.8;
       background: #ff5e37 !important;
       border-color: #ff5e37 !important;
+    }
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    cursor: pointer;
+
+    .van-icon {
+      color: #fff;
+      padding-left: 1px;
+    }
+
+    &:active {
+      opacity: 0.8;
     }
   }
 }

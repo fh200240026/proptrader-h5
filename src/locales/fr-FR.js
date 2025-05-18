@@ -792,11 +792,11 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         AMOUNT: 'Montant',
         STATE: 'État',
         CREATE_TIME: 'Date de création :',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'Certificat',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
+          REWARD: 'RÉCOMPENSE',
+          PRESENTED_TO: 'Fièrement présenté à',
+          YOUR_REWARD: 'Votre récompense',
           DATE: 'Date'
         }
       },

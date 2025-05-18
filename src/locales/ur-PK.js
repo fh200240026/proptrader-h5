@@ -800,12 +800,12 @@ export const TEXTS = {
         AMOUNT: 'رقم',
         STATE: 'حالت',
         CREATE_TIME: 'تخلیق کا وقت:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'سرٹیفکیٹ',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'انعام',
+          PRESENTED_TO: 'فخر سے پیش کیا گیا',
+          YOUR_REWARD: 'آپ کا انعام',
+          DATE: 'تاریخ'
         }
       },
       NO_DATA: 'کوئی ڈیٹا نہیں'

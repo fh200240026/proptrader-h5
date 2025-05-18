@@ -785,12 +785,12 @@ export const TEXTS = {
         AMOUNT: 'Jumlah',
         STATE: 'Status',
         CREATE_TIME: 'Dibuat Pada:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'Sijil',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'HADIAH',
+          PRESENTED_TO: 'Dengan bangga dipersembahkan kepada',
+          YOUR_REWARD: 'Hadiah Anda',
+          DATE: 'Tarikh'
         }
       },
       NO_DATA: 'Tidak Ada Data'

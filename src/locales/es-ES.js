@@ -793,12 +793,12 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
         AMOUNT: 'Cantidad',
         STATE: 'Estado',
         CREATE_TIME: 'Fecha de creación:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'Certificado',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'RECOMPENSA',
+          PRESENTED_TO: 'Orgullosamente presentado a',
+          YOUR_REWARD: 'Tu recompensa',
+          DATE: 'Fecha'
         }
       },
       NO_DATA: 'No hay datos'

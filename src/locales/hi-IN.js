@@ -783,12 +783,12 @@ export const TEXTS = {
         AMOUNT: 'राशि',
         STATE: 'स्थिति',
         CREATE_TIME: 'निर्माण समय:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'प्रमाणपत्र',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'पुरस्कार',
+          PRESENTED_TO: 'गर्व से प्रदान किया गया',
+          YOUR_REWARD: 'आपका पुरस्कार',
+          DATE: 'तारीख'
         }
       },
       NO_DATA: 'कोई डेटा नहीं'

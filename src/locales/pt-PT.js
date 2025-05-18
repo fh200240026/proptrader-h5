@@ -794,12 +794,12 @@ export const TEXTS = {
         AMOUNT: 'Montante',
         STATE: 'Estado',
         CREATE_TIME: 'Data de Criação:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'Certificado',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'RECOMPENSA',
+          PRESENTED_TO: 'Orgulhosamente apresentado a',
+          YOUR_REWARD: 'A sua recompensa',
+          DATE: 'Data'
         }
       },
       NO_DATA: 'Sem Dados'

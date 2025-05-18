@@ -783,12 +783,12 @@ export const TEXTS = {
         AMOUNT: 'Số tiền',
         STATE: 'Trạng thái',
         CREATE_TIME: 'Thời gian tạo:',
-        BUTTONS: 'Certificate',
+        BUTTONS: 'Chứng chỉ',
         CERTIFICATE: {
-          REWARD: 'REWARD',
-          PRESENTED_TO: 'Proudly presented to',
-          YOUR_REWARD: 'Your reward',
-          DATE: 'Date'
+          REWARD: 'PHẦN THƯỞNG',
+          PRESENTED_TO: 'Trân trọng trao tặng đến',
+          YOUR_REWARD: 'Phần thưởng của bạn',
+          DATE: 'Ngày'
         }
       },
       NO_DATA: 'Không có dữ liệu'

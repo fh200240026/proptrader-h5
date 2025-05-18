@@ -9,7 +9,7 @@
         {{ t('HOME.COMMUNITY_REVIEWS.RATING', { rating: actualRating }) }}
       </span>
       <span class="trustpilot-badge">
-        <img src="@/assets/images/home/home-star@2x.png" alt="star" class="trustpilot-star" />
+        <img src="@/assets/images/home/home-star-new.png" alt="star" class="trustpilot-star" />
         {{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}
       </span>
     </div>
