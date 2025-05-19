@@ -779,7 +779,7 @@ export const TEXTS = {
         BUTTONS: '证书',
         CERTIFICATE: {
           REWARD: '奖励',
-          PRESENTED_TO: '授予给:',
+          PRESENTED_TO: '授予给',
           YOUR_REWARD: '您的奖励',
           DATE: '日期'
         }
