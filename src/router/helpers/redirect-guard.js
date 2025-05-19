@@ -83,10 +83,10 @@ function handlePCRedirect(to, next) {
 export function setupRedirectGuard(router) {
   router.beforeEach((to, from, next) => {
     // 检查是否为PC设备，如果是则执行PC专用重定向逻辑
-    if (isPCDevice()) {
-      const isRedirected = handlePCRedirect(to, next)
-      if (isRedirected) return
-    }
+    // if (isPCDevice()) {
+    //   const isRedirected = handlePCRedirect(to, next)
+    //   if (isRedirected) return
+    // }
 
     // 处理根路由的重定向
     if (to.path === '/') {

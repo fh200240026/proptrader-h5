@@ -1,7 +1,9 @@
 <template>
   <div class="home-main" ref="homeMainRef">
     <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
-    <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
+    <div class="home-fixed-logo-container">
+      <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
+    </div>
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
@@ -124,13 +126,25 @@ onActivated(() => {
   //   object-fit: contain;
   // }
 
-  .home-fixed-logo {
+  .home-fixed-logo-container {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 100;
-    width: auto;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 44px;
+
+    // backdrop-filter: blur(8px) brightness(0.9) contrast(0.9) grayscale(0) hue-rotate(0deg) invert(0)
+    //   opacity(0.9) saturate(0.9) sepia(0);
+
+    backdrop-filter: blur(8px);
+  }
+
+  .home-fixed-logo {
     height: 40px;
+    margin-top: -2px;
     object-fit: contain;
   }
 
