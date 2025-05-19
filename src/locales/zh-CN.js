@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: '我同意 Vebson 使用数据用于产品/服务信息、优惠、活动和应用支持。您可以随时取消订阅。详情请参阅我们的'
+    TEXT: '我同意 V Prop Trader 使用数据用于产品/服务信息、优惠、活动和应用支持。您可以随时取消订阅。详情请参阅我们的'
   },
   // 提示文本
   TIPS: {
@@ -807,7 +807,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'Vebson 的全球多语言团队随时为您提供帮助和服务，以获得无与伦比的交易体验',
       IB_PROGRAM: 'IB 程序',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB 程序',
         COMMISSION_TITLE: 'Prop Trader 合作伙伴',
@@ -1148,7 +1148,7 @@ export const TEXTS = {
       VIP: 'VIP V Prop Trader V Prop Trader 战略合作伙伴推荐的客户将获得 VIP 独家优惠券。'
     },
     INVITE_QR_CODE: {
-      INVITE_TEXT: '朋友，加入[[highlight]]Vebson[[/highlight]]并购买即可获得2个免费账户',
+      INVITE_TEXT: '朋友，加入[[highlight]]V Prop Trader[[/highlight]]并购买即可获得2个免费账户',
       SCAN_QR_CODE: '1. 扫描二维码',
       REGISTER_AND_GET: '2. 注册并开始您的挑战',
       SAVE_THIS_PICTURE: '保存图片'
@@ -1983,7 +1983,7 @@ export const TEXTS = {
       BRONZE: '青铜'
     },
     UNAPPLIED: {
-      TITLE: 'Vebson Prop Trader合作伙伴',
+      TITLE: 'V Prop Trader合作伙伴',
       DESCRIPTION: '通过推荐朋友到我们的交易平台赚取佣金。他们交易越多，您赚取越多！',
       COMMISSION_STRUCTURE: '佣金结构',
       EARN_UP_TO: '为您的每次推荐努力赚取高达20%的佣金！',

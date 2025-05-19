@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'أوافق على استخدام Vebson للبيانات من أجل معلومات المنتج/الخدمة والعروض والأحداث ودعم التطبيق. يمكنك إلغاء الاشتراك في أي وقت. للحصول على التفاصيل، يرجى الرجوع إلى'
+    TEXT: 'أوافق على استخدام V Prop Trader للبيانات من أجل معلومات المنتج/الخدمة والعروض والأحداث ودعم التطبيق. يمكنك إلغاء الاشتراك في أي وقت. للحصول على التفاصيل، يرجى الرجوع إلى'
   },
   // 提示文本
   TIPS: {
@@ -817,7 +817,7 @@ export const TEXTS = {
       CONTACT: 'اتصل بنا',
       CONTACT_DESCRIPTION: 'فريق Vebson متعدد اللغات متاح لمساعدتك وخدمتك لتجربة تداول لا مثيل لها',
       IB_PROGRAM: 'برنامج IB',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'برنامج IB',
         COMMISSION_TITLE: 'شريك Prop Trader',
@@ -1162,7 +1162,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'انضم إلى [[highlight]]Vebson[[/highlight]] واحصل على حسابين مجانيين مع كل عملية شراء',
+        'انضم إلى [[highlight]]V Prop Trader[[/highlight]] واحصل على حسابين مجانيين مع كل عملية شراء',
       SCAN_QR_CODE: '1. امسح رمز QR',
       REGISTER_AND_GET: '2. سجل وابدأ تحديك',
       SAVE_THIS_PICTURE: 'احفظ هذه الصورة'
@@ -1999,7 +1999,7 @@ export const TEXTS = {
       BRONZE: 'برونز'
     },
     UNAPPLIED: {
-      TITLE: 'شركاء Vebson Prop Trader',
+      TITLE: 'شركاء V Prop Trader',
       DESCRIPTION:
         'اكسب عمولات من خلال إحالة الأصدقاء إلى منصة التداول الخاصة بنا. كلما تداولوا أكثر، كلما ربحت أكثر!',
       COMMISSION_STRUCTURE: 'هيكل العمولات',

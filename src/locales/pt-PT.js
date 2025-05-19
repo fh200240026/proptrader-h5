@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'Eu consinto que a Vebson utilize os dados para informações de produtos/serviços, ofertas, eventos e suporte de aplicações. Pode cancelar a subscrição a qualquer momento. Para mais detalhes, consulte a nossa'
+    TEXT: 'Eu consinto que a V Prop Trader utilize os dados para informações de produtos/serviços, ofertas, eventos e suporte de aplicações. Pode cancelar a subscrição a qualquer momento. Para mais detalhes, consulte a nossa'
   },
   // 提示文本
   TIPS: {
@@ -825,7 +825,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'A equipa multilingue global da Vebson está disponível para ajudar e atendê-lo para uma experiência de negociação sem igual',
       IB_PROGRAM: 'Programa IB',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'Programa IB',
         COMMISSION_TITLE: 'Parceiro Prop Trader',
@@ -1173,7 +1173,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'Bhai, Junte-se à [[highlight]]Vebson[[/highlight]] e Compre Obtenha 2 Contas Gratuitas Cada',
+        'Bhai, Junte-se à [[highlight]]V Prop Trader[[/highlight]] e Compre Obtenha 2 Contas Gratuitas Cada',
       SCAN_QR_CODE: '1. Leia o código QR',
       REGISTER_AND_GET: '2. Registe-se e inicie o seu desafio',
       SAVE_THIS_PICTURE: 'Guardar esta Imagem'

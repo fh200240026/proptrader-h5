@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: "Je consens à ce que Vebson utilise mes données pour des informations sur les produits/services, offres, événements et support d'application. Vous pouvez vous désabonner à tout moment. Pour plus de détails, veuillez consulter notre"
+    TEXT: "Je consens à ce que V Prop Trader utilise mes données pour des informations sur les produits/services, offres, événements et support d'application. Vous pouvez vous désabonner à tout moment. Pour plus de détails, veuillez consulter notre"
   },
   // 提示文本
   TIPS: {
@@ -823,7 +823,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       CONTACT_DESCRIPTION:
         "L'équipe mondiale multilingue de Vebson est à votre disposition pour vous aider et vous servir pour une expérience de trading inégalée",
       IB_PROGRAM: 'Programme IB',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'Programme IB',
         COMMISSION_TITLE: 'Partenaire Prop Trader',
@@ -1171,7 +1171,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        "Rejoins [[highlight]]Vebson[[/highlight]] et obtiens 2 comptes gratuits à l'achat d'un",
+        "Rejoins [[highlight]]V Prop Trader[[/highlight]] et obtiens 2 comptes gratuits à l'achat d'un",
       SCAN_QR_CODE: '1. Scannez le QR code',
       REGISTER_AND_GET: '2. Inscrivez-vous et commencez votre défi',
       SAVE_THIS_PICTURE: 'Enregistrer cette image'
@@ -2021,7 +2021,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       BRONZE: 'Bronze'
     },
     UNAPPLIED: {
-      TITLE: 'Affilié Vebson Prop Trader',
+      TITLE: 'Affilié V Prop Trader',
       DESCRIPTION:
         'Gagnez des commissions en recommandant des amis sur notre plateforme de trading. Plus ils tradent, plus vous gagnez !',
       COMMISSION_STRUCTURE: 'Structure des commissions',

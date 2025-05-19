@@ -71,7 +71,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'میں Vebson کو پروڈکٹ/سروس کی معلومات، آفرز، تقریبات اور ایپلیکیشن سپورٹ کے لیے ڈیٹا استعمال کرنے کی اجازت دیتا/دیتی ہوں۔ آپ کسی بھی وقت ان سبسکرائب کر سکتے ہیں۔ تفصیلات کے لیے، براہ کرم ہماری'
+    TEXT: 'میں V Prop Trader کو پروڈکٹ/سروس کی معلومات، آفرز، تقریبات اور ایپلیکیشن سپورٹ کے لیے ڈیٹا استعمال کرنے کی اجازت دیتا/دیتی ہوں۔ آپ کسی بھی وقت ان سبسکرائب کر سکتے ہیں۔ تفصیلات کے لیے، براہ کرم ہماری'
   },
   // 提示文本
   TIPS: {
@@ -831,7 +831,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'Vebson کی عالمی کثیر لسانی ٹیم بے مثال ٹریڈنگ تجربے کے لیے آپ کی مدد اور خدمت کے لیے موجود ہے',
       IB_PROGRAM: 'IB پروگرام',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB پروگرام',
         COMMISSION_TITLE: 'Prop Trader پارٹنر',
@@ -1177,7 +1177,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'بھائی, [[highlight]]Vebson[[/highlight]] کو پہنچیں اور 2 فری ٹریڈنگ اکاؤنٹس حاصل کریں',
+        'بھائی, [[highlight]]V Prop Trader[[/highlight]] کو پہنچیں اور 2 فری ٹریڈنگ اکاؤنٹس حاصل کریں',
       SCAN_QR_CODE: '1. QR کوڈ اسکین کریں',
       REGISTER_AND_GET: '2. لاگ ان کریں اور چیلنج شروع کریں',
       SAVE_THIS_PICTURE: 'اس تصویر کو محفوظ کریں'
@@ -1961,8 +1961,7 @@ export const TEXTS = {
       PHASE: {
         STEP1: {
           PRESENTED_TO: 'فخر کے ساتھ پیش کیا گیا :',
-          DESCRIPTION:
-            'Vebson Prop Trading چیلنج مرحلہ کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
+          DESCRIPTION: 'V Prop Trading چیلنج مرحلہ کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
           RECOGNITION:
             "چیلنج کے دوران استثنائی کارکردگی، نظم و ضبط، اور تجارتی مہارت کی تسلیم میں، {userName} نے Vebson's Prop Trade کے تشخیصی مرحلے میں آگے بڑھنے کا موقع حاصل کیا ہے۔",
           WELCOME:
@@ -1970,8 +1969,7 @@ export const TEXTS = {
         },
         STEP2: {
           PRESENTED_TO: 'فخر کے ساتھ پیش کیا گیا :',
-          DESCRIPTION:
-            'Vebson Prop Trading تشخیصی مرحلہ کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
+          DESCRIPTION: 'V Prop Trading تشخیصی مرحلہ کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
           RECOGNITION:
             'چیلنج کے دوران استثنائی کارکردگی، نظم و ضبط، اور تجارتی مہارت کی تسلیم میں، {userName} نے تصدیق شدہ Prop ٹریڈر کے طور پر Vebson کے فنڈڈ کیپیٹل کے ساتھ تجارت کرنے کا موقع حاصل کیا ہے۔',
           WELCOME:
@@ -1986,7 +1984,7 @@ export const TEXTS = {
     // 新增证书页面使用的文本
     STEP1: {
       DESCRIPTION:
-        '[[highlight]]Vebson Prop Trading چیلنج مرحلہ[[/highlight]] کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
+        '[[highlight]]V Prop Trading چیلنج مرحلہ[[/highlight]] کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
       RECOGNITION:
         "چیلنج کے دوران استثنائی کارکردگی، نظم و ضبط، اور تجارتی مہارت کی تسلیم میں، {userName} نے Vebson's Prop Trade کے تشخیصی مرحلے میں آگے بڑھنے کا موقع حاصل کیا ہے۔",
       WELCOME:
@@ -1994,7 +1992,7 @@ export const TEXTS = {
     },
     STEP2: {
       DESCRIPTION:
-        '[[highlight]]Vebson Prop Trading تشخیصی مرحلہ[[/highlight]] کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
+        '[[highlight]]V Prop Trading تشخیصی مرحلہ[[/highlight]] کو کامیابی سے مکمل کر لیا ہے اور پاس کر لیا ہے',
       RECOGNITION:
         'چیلنج کے دوران استثنائی کارکردگی، نظم و ضبط، اور تجارتی مہارت کی تسلیم میں، {userName} نے تصدیق شدہ Prop ٹریڈر کے طور پر Vebson کے فنڈڈ کیپیٹل کے ساتھ تجارت کرنے کا موقع حاصل کیا ہے۔',
       WELCOME:
@@ -2030,7 +2028,7 @@ export const TEXTS = {
       BRONZE: 'برانز'
     },
     UNAPPLIED: {
-      TITLE: 'Vebson Prop Trader Affiliate',
+      TITLE: 'V Prop Trader Affiliate',
       DESCRIPTION:
         'فنڈڈ کے پلیٹ فارم کے لئے دوستوں کو مدعو کرنے سے کمیشنز حاصل کریں۔ جو ان کی تجارت کرتے ہیں، جو زیادہ تجارت کرتے ہیں، جو زیادہ حاصل کرتے ہیں!',
       COMMISSION_STRUCTURE: 'کمیشن اقسام',

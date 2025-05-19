@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'I consent to Vebson using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
+    TEXT: 'I consent to V Prop Trader using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
   },
   // 提示文本
   TIPS: {
@@ -830,7 +830,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       CONTACT_DESCRIPTION:
         "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
       IB_PROGRAM: 'IB Programe',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB Programe',
         COMMISSION_TITLE: 'Prop Trader Partner',
@@ -1177,7 +1177,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       VIP: 'VIP exclusive coupon. V Prop Trader provides strategic cooperation with extensive communities. Clients recommended by V Prop Trader strategic partners will receive VIP exclusive coupons.'
     },
     INVITE_QR_CODE: {
-      INVITE_TEXT: 'Bhai, Join [[highlight]]Vebson[[/highlight]] and Buy Get 2 Free Accounts Each',
+      INVITE_TEXT:
+        'Bhai, Join [[highlight]]V Prop Trader[[/highlight]] and Buy Get 2 Free Accounts Each',
       SCAN_QR_CODE: '1. Scan the QR code',
       REGISTER_AND_GET: '2. Register and start your challenge',
       SAVE_THIS_PICTURE: 'Save this Picture'
@@ -1959,21 +1960,19 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       PHASE: {
         STEP1: {
           PRESENTED_TO: 'Proudly presented to :',
-          DESCRIPTION:
-            'has successfully completed and passed the Vebson Prop Trading Challenge Phase',
+          DESCRIPTION: 'has successfully completed and passed the V Prop Trading Challenge Phase',
           RECOGNITION:
             "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
           WELCOME:
-            'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+            'We welcome you to the V Prop Trader Community and look forward to your continued success.'
         },
         STEP2: {
           PRESENTED_TO: 'Proudly presented to :',
-          DESCRIPTION:
-            'has successfully completed and passed the Vebson Prop Trading Evaluation Phase',
+          DESCRIPTION: 'has successfully completed and passed the V Prop Trading Evaluation Phase',
           RECOGNITION:
             "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
           WELCOME:
-            'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+            'We welcome you to the V Prop Trader Community and look forward to your continued success.'
         }
       },
       LABELS: {
@@ -1984,19 +1983,19 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     // 新增证书页面使用的文本
     STEP1: {
       DESCRIPTION:
-        'has successfully completed and passed the [[highlight]]Vebson Prop Trading Challenge Phase[[/highlight]]',
+        'has successfully completed and passed the [[highlight]]V Prop Trading Challenge Phase[[/highlight]]',
       RECOGNITION:
         "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
       WELCOME:
-        'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+        'We welcome you to the V Prop Trader Community and look forward to your continued success.'
     },
     STEP2: {
       DESCRIPTION:
-        'has successfully completed and passed the [[highlight]]Vebson Prop Trading Evaluation Phase[[/highlight]]',
+        'has successfully completed and passed the [[highlight]]V Prop Trading Evaluation Phase[[/highlight]]',
       RECOGNITION:
         "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
       WELCOME:
-        'We welcome you to the Vebson Prop Trader Community and look forward to your continued success.'
+        'We welcome you to the V Prop Trader Community and look forward to your continued success.'
     },
     LABELS: {
       ACCOUNT_AMOUNT: 'Account Size Awarded',
@@ -2028,7 +2027,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       BRONZE: 'Bronze'
     },
     UNAPPLIED: {
-      TITLE: 'Vebson Prop Trader Affiliate',
+      TITLE: 'V Prop Trader Affiliate',
       DESCRIPTION:
         'Earn commissions by referring friends to our trading platform. The more they trade, the more you earn!',
       COMMISSION_STRUCTURE: 'Commission Structure',

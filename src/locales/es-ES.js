@@ -72,7 +72,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'Doy mi consentimiento para que Vebson utilice los datos para información de productos/servicios, ofertas, eventos y soporte de aplicaciones. Puede darse de baja en cualquier momento. Para más detalles, consulte nuestra'
+    TEXT: 'Doy mi consentimiento para que V Prop Trader utilice los datos para información de productos/servicios, ofertas, eventos y soporte de aplicaciones. Puede darse de baja en cualquier momento. Para más detalles, consulte nuestra'
   },
   // 提示文本
   TIPS: {
@@ -824,7 +824,7 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
       CONTACT_DESCRIPTION:
         'El equipo global multilingüe de V Prop Trader está disponible para ayudarte y ofrecerte una experiencia de trading sin igual',
       IB_PROGRAM: 'Programa IB',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'Programa IB',
         COMMISSION_TITLE: 'Socio de Trader Prop',
@@ -1172,7 +1172,7 @@ El tamaño de la Pérdida Diaria Máxima le da al trader suficiente espacio para
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'Bhai, Únete a [[highlight]]Vebson[[/highlight]] y Compra Obtén 2 Cuentas Gratis Cada Una',
+        'Bhai, Únete a [[highlight]]V Prop Trader[[/highlight]] y Compra Obtén 2 Cuentas Gratis Cada Una',
       SCAN_QR_CODE: '1. Escanea el código QR',
       REGISTER_AND_GET: '2. Regístrate y comienza tu desafío',
       SAVE_THIS_PICTURE: 'Guardar esta Imagen'

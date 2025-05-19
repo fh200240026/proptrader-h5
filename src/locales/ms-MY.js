@@ -71,7 +71,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'Saya bersetuju Vebson menggunakan data untuk maklumat produk/perkhidmatan, tawaran, acara dan sokongan aplikasi. Anda boleh berhenti melanggan pada bila-bila masa. Untuk maklumat lanjut, sila rujuk'
+    TEXT: 'Saya bersetuju V Prop Trader menggunakan data untuk maklumat produk/perkhidmatan, tawaran, acara dan sokongan aplikasi. Anda boleh berhenti melanggan pada bila-bila masa. Untuk maklumat lanjut, sila rujuk'
   },
   // 提示文本
   TIPS: {
@@ -816,7 +816,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'Tim pelayanan berbahasa global kami di hadapan untuk membantu dan melayani anda untuk pengalaman perdagangan yang tidak tertumpu',
       IB_PROGRAM: 'IB Programe',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB Programe',
         COMMISSION_TITLE: 'Prop Trader Partner',
@@ -1163,7 +1163,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'Kawan, Sertai [[highlight]]Vebson[[/highlight]] dan Beli Dapatkan 2 Akaun Percuma Setiap Satu',
+        'Kawan, Sertai [[highlight]]V Prop Trader[[/highlight]] dan Beli Dapatkan 2 Akaun Percuma Setiap Satu',
       SCAN_QR_CODE: '1. Imbas kod QR',
       REGISTER_AND_GET: '2. Daftar dan mulakan cabaran anda',
       SAVE_THIS_PICTURE: 'Simpan Gambar Ini'
@@ -2014,7 +2014,7 @@ export const TEXTS = {
       BRONZE: 'Perunggu'
     },
     UNAPPLIED: {
-      TITLE: 'Rakan Kongsi Vebson Prop Trader',
+      TITLE: 'Rakan Kongsi V Prop Trader',
       DESCRIPTION:
         'Dapatkan komisen dengan merujuk rakan ke platform perdagangan kami. Semakin banyak mereka berdagang, semakin banyak anda memperoleh!',
       COMMISSION_STRUCTURE: 'Struktur Komisen',
