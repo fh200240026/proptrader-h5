@@ -140,6 +140,7 @@ onActivated(() => {
     //   opacity(0.9) saturate(0.9) sepia(0);
 
     backdrop-filter: blur(8px);
+    mask-image: linear-gradient(90deg, #000, #000 150px, transparent 300px);
   }
 
   .home-fixed-logo {
