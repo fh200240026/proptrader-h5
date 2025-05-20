@@ -71,7 +71,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'Tôi đồng ý để Vebson sử dụng dữ liệu cho thông tin sản phẩm/dịch vụ, ưu đãi, sự kiện và hỗ trợ ứng dụng. Bạn có thể hủy đăng ký bất cứ lúc nào. Để biết chi tiết, vui lòng tham khảo'
+    TEXT: 'Tôi đồng ý để V Prop Trader sử dụng dữ liệu cho thông tin sản phẩm/dịch vụ, ưu đãi, sự kiện và hỗ trợ ứng dụng. Bạn có thể hủy đăng ký bất cứ lúc nào. Để biết chi tiết, vui lòng tham khảo'
   },
   // 提示文本
   TIPS: {
@@ -814,7 +814,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'Đội ngũ đa ngôn ngữ toàn cầu của Vebson luôn sẵn sàng hỗ trợ và phục vụ bạn để có trải nghiệm giao dịch tuyệt vời',
       IB_PROGRAM: 'Chương trình IB',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'Chương trình IB',
         COMMISSION_TITLE: 'Đối tác Prop Trader',
@@ -1163,7 +1163,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'Bạn bè, tham gia [[highlight]]Vebson[[/highlight]] và mua được 2 tài khoản miễn phí',
+        'Bạn bè, tham gia [[highlight]]V Prop Trader[[/highlight]] và mua được 2 tài khoản miễn phí',
       SCAN_QR_CODE: '1. Quét mã QR',
       REGISTER_AND_GET: '2. Đăng ký và bắt đầu thử thách',
       SAVE_THIS_PICTURE: 'Lưu hình ảnh này'
@@ -2015,7 +2015,7 @@ export const TEXTS = {
       BRONZE: 'Đồng'
     },
     UNAPPLIED: {
-      TITLE: 'Đối tác Vebson Prop Trader',
+      TITLE: 'Đối tác V Prop Trader',
       DESCRIPTION:
         'Kiếm hoa hồng bằng cách giới thiệu bạn bè đến nền tảng giao dịch của chúng tôi. Họ giao dịch càng nhiều, bạn kiếm càng nhiều!',
       COMMISSION_STRUCTURE: 'Cấu trúc hoa hồng',

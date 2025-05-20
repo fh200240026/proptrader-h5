@@ -71,7 +71,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'मैं Vebson को उत्पाद/सेवा जानकारी, प्रस्तावों, इवेंट और एप्लिकेशन सपोर्ट के लिए डेटा का उपयोग करने की सहमति देता हूं। आप किसी भी समय सदस्यता समाप्त कर सकते हैं। विवरण के लिए, कृपया हमारी देखें'
+    TEXT: 'मैं V Prop Trader को उत्पाद/सेवा जानकारी, प्रस्तावों, इवेंट और एप्लिकेशन सपोर्ट के लिए डेटा का उपयोग करने की सहमति देता हूं। आप किसी भी समय सदस्यता समाप्त कर सकते हैं। विवरण के लिए, कृपया हमारी देखें'
   },
   // 提示文本
   TIPS: {
@@ -814,7 +814,7 @@ export const TEXTS = {
       CONTACT_DESCRIPTION:
         'Vebson की वैश्विक बहुभाषी टीम एक अद्वितीय ट्रेडिंग अनुभव के लिए आपकी मदद और सेवा के लिए तैयार है',
       IB_PROGRAM: 'IB प्रोग्राम',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB प्रोग्राम',
         COMMISSION_TITLE: 'Prop Trader पार्टनर',
@@ -1162,7 +1162,7 @@ export const TEXTS = {
     },
     INVITE_QR_CODE: {
       INVITE_TEXT:
-        'मित्र, [[highlight]]Vebson[[/highlight]] जोड़ें और खरीदें और 2 मुफ्त खाते प्राप्त करें',
+        'मित्र, [[highlight]]V Prop Trader[[/highlight]] जोड़ें और खरीदें और 2 मुफ्त खाते प्राप्त करें',
       SCAN_QR_CODE: '1. क्वारी कोड स्कैन करें',
       REGISTER_AND_GET: '2. रजिस्टर करें और चैलेंज शुरू करें',
       SAVE_THIS_PICTURE: 'इस छवि सहेजें'
@@ -2017,7 +2017,7 @@ export const TEXTS = {
       BRONZE: 'ब्रांज'
     },
     UNAPPLIED: {
-      TITLE: 'Vebson Prop Trader सहयोगी',
+      TITLE: 'V Prop Trader सहयोगी',
       DESCRIPTION:
         'हमारे ट्रेडिंग प्लेटफॉर्म पर दोस्तों को रेफर करके कमीशन कमाएं। जितना अधिक वे ट्रेड करते हैं, उतना अधिक आप कमाते हैं!',
       COMMISSION_STRUCTURE: 'कमीशन संरचना',

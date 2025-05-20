@@ -196,11 +196,11 @@ const handleCustomClose = () => {
   .header {
     padding: 20px 38px 15px;
     .img {
-      height: 36px;
+      height: 28px;
     }
     .reward {
-      font-size: 48px;
-      line-height: 42px;
+      font-size: 40px;
+      line-height: 32px;
       font-weight: bold;
       font-family: $font-family-alumnisans-bold;
     }
@@ -237,7 +237,7 @@ const handleCustomClose = () => {
       }
       .name {
         color: #e25728;
-        font-size: 18px;
+        font-size: 16px;
         line-height: 1.2;
         font-weight: bold;
         margin-bottom: 12px;
@@ -245,7 +245,7 @@ const handleCustomClose = () => {
       }
       .price {
         color: #e25728;
-        font-size: 34px;
+        font-size: 28px;
         line-height: 1.2;
         font-weight: bold;
         font-family: $font-family-sf-ui-display;

@@ -48,7 +48,7 @@
         "
       >
         I'm Hurrair,
-        <div>I am with Vebson Prop Trader</div>
+        <div>I am with V Prop Trader</div>
         <div style="padding-top: 10px">
           <img style="height: 10.7vw" src="/start/start-page-tui.png" alt="" />
         </div>

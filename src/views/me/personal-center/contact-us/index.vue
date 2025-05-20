@@ -113,7 +113,7 @@ const handleMyTickets = () => {
 // 处理邮件支持点击
 const handleEmailSupport = async () => {
   try {
-    await asyncWindowOpen('mailto:support@vebson.com')
+    await asyncWindowOpen('mailto:support@vproptrader.com')
   } catch (error) {
     Toast('Failed to open email client')
   }

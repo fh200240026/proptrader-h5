@@ -67,7 +67,7 @@ export const TEXTS = {
   },
   // 同意条
   CONSENT: {
-    TEXT: 'I consent to Vebson using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
+    TEXT: 'I consent to V Prop Trader using data for product/service information, offers, events and application support. You can unsubscribe at any time. For details, please refer to our'
   },
   // 提示文本
   TIPS: {
@@ -736,7 +736,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       CONTACT_DESCRIPTION:
         "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
       IB_PROGRAM: 'IB Programe',
-      SUPPORT_EMAIL: 'support@vebson.com',
+      SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
         TITLE: 'IB Programe',
         COMMISSION_TITLE: 'Prop Trader Partner',
