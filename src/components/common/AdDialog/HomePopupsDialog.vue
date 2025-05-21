@@ -397,15 +397,18 @@ const handleDialogClosed = () => {
     return
   }
 
-  if (currentIndex.value < popUps.value.length - 1) {
-    saveCurrentIndex(currentIndex.value + 1)
-    currentIndex.value++
-    popupCanClose.value = false
-    show.value = true
-  } else {
-    adDialogPopOut()
-    markPopupsAsFinished()
-  }
+  // if (currentIndex.value < popUps.value.length - 1) {
+  //   saveCurrentIndex(currentIndex.value + 1)
+  //   currentIndex.value++
+  //   popupCanClose.value = false
+  //   show.value = true
+  // } else {
+  //   adDialogPopOut()
+  //   markPopupsAsFinished()
+  // }
+  // 无论还有没有更多弹窗，都标记为已完成并不再显示下一个弹窗
+  markPopupsAsFinished()
+  sessionStorage.removeItem(AD_DIALOG_STORAGE_KEYS.LAST_INDEX)
 }
 
 watch(isMinimized, newVal => {
