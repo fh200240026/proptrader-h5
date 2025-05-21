@@ -382,7 +382,8 @@ const handleSendCode = async () => {
       email: formData.email,
       phone: formData.phone,
       countryId: formData.countryId,
-      type: 0
+      type: 0,
+      platformType: 1
     })
 
     showToast(MESSAGES.SUCCESS.SEND_CODE)
