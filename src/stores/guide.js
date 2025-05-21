@@ -114,7 +114,7 @@ export const useGuideStore = defineStore('guide', () => {
         // 将要跳转的路由存储，start进行跳转
         currentRouteFullPath.value = href
         localStorage.setItem(PROP_IS_FIRST, 'true')
-        router.replace({ name: ROUTES.GUIDE })
+        // router.replace({ name: ROUTES.GUIDE })
       }
     } else if (!isFirstEnter && isAdPage) {
       // 如果进入过系统，去往广告页面则跳转到首页
