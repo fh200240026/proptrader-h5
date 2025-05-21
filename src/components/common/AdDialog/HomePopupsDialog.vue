@@ -265,16 +265,21 @@ const fetchPopUps = async () => {
         currentIndex.value = 0
       }
 
-      show.value = true
+      // show.value = true
+      // // 如果已经查看过全部弹窗，直接以缩小状态显示
+      // if (isFinished) {
+      //   isOpacity.value = true
+      //   // 使用 nextTick 确保弹窗元素已经渲染完成
+      //   nextTick(() => {
+      //     adDialogPopOut()
+      //   })
+      // }
 
-      // 如果已经查看过全部弹窗，直接以缩小状态显示
+      // 如果已经查看过全部弹窗，不显示弹窗
       if (isFinished) {
-        isOpacity.value = true
-        // 使用 nextTick 确保弹窗元素已经渲染完成
-        nextTick(() => {
-          adDialogPopOut()
-        })
+        return
       }
+      show.value = true
     }
   } catch (error) {
     console.error('Failed to fetch pop-ups:', error)
