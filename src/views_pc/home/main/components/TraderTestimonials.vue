@@ -1,0 +1,278 @@
+<template>
+  <div class="trader-testimonials">
+    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}</h2>
+    <div
+      class="testimonials-slider"
+      v-optional-scroll="{
+        enabled: true,
+        speed: 30,
+        direction: 'left',
+        hover: true,
+        manualScroll: true,
+        infinite: true,
+        inertia: { enabled: true, force: 0.1, threshold: 0.5 },
+        reset: {
+          enabled: false,
+          resetStartPauseTime: 1000,
+          resetEndPauseTime: 1000
+        }
+      }"
+    >
+      <div class="testimonials-slider-content">
+        <div
+          v-for="(trader, index) in videoData"
+          :key="trader.name + index"
+          class="testimonial-card"
+          @click="playVideo(trader.videoUrl)"
+        >
+          <div class="video-preview">
+            <img :src="trader.picUrl" class="trader-image" alt="trader" />
+          </div>
+          <div class="trader-info">
+            <div class="name-country">
+              <span
+                v-if="trader.countryCode"
+                :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
+              ></span>
+              <span class="name">{{ trader.name }}</span>
+            </div>
+            <span class="payout">{{
+              t('HOME.TRADER_TESTIMONIALS.PAYOUT', {
+                amount: trader.payout?.toLocaleString() || '0'
+              })
+            }}</span>
+            <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+              <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="button-container">
+      <StartChallengeButton />
+    </div>
+
+    <!-- 视频播放器组件 -->
+    <VideoPlayer
+      v-model:visible="videoPlayerVisible"
+      :video-url="currentVideoUrl"
+      @close="closeVideoPlayer"
+    />
+  </div>
+</template>
+
+<script setup>
+import { computed, ref } from 'vue'
+import { useHomeDataStore } from '@/stores/home-data'
+import { useI18n } from 'vue-i18n'
+import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import VideoPlayer from '@/components/common/VideoPlayer.vue'
+
+defineOptions({
+  name: 'TraderTestimonials'
+})
+
+const homeDataStore = useHomeDataStore()
+const { t } = useI18n()
+
+// 将原始videoData数据拼接多次以实现更平滑的无限滚动
+const originalVideoData = computed(() => homeDataStore.homeData?.videoData || [])
+const videoData = computed(() => {
+  // 原始数据
+  const original = originalVideoData.value
+
+  // 如果数据为空，直接返回
+  if (original.length === 0) return []
+
+  // 拼接原始数据2次，确保足够长的内容
+  return [...original, ...original]
+})
+
+// 视频播放相关状态
+const videoPlayerVisible = ref(false)
+const currentVideoUrl = ref('')
+
+// 播放视频
+const playVideo = videoUrl => {
+  if (!videoUrl) return
+  currentVideoUrl.value = videoUrl
+  videoPlayerVisible.value = true
+}
+
+// 关闭视频播放器
+const closeVideoPlayer = () => {
+  videoPlayerVisible.value = false
+  currentVideoUrl.value = ''
+}
+
+// Note: All previous custom scrolling logic (refs, state, functions, watchers, lifecycle hooks for scroll)
+// has been removed as v-optional-scroll will handle it.
+</script>
+
+<style lang="scss" scoped>
+.trader-testimonials {
+  position: relative;
+  margin-top: 80px;
+  padding: 0 16px;
+  overflow: hidden; // Keep this on the main container if it helps layout, or remove if not needed
+  margin-left: auto;
+  margin-right: auto;
+
+  .section-title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    color: #fff;
+    font-family: $font-family-sf-ui-display;
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 32px;
+    margin-bottom: 35px;
+  }
+
+  .testimonials-slider {
+    // Element v-optional-scroll is attached to
+    position: relative;
+    display: flex; // The directive might override this, ensure compatibility
+    align-items: center;
+    height: 190px; // Or original height: 190px;
+    margin: 0 -16px; // Keep if this is for edge bleed layout
+    padding: 0 16px; // Keep if this is for edge bleed layout
+    // overflow: auto hidden; // Directive will set overflow: hidden
+  }
+
+  .testimonials-slider-content {
+    // New wrapper, el.children[0] for the directive
+    display: flex; // Directive will also set this
+    flex-wrap: nowrap; // Directive will also set this
+    gap: 12px; // Moved from .testimonials-slider for spacing between cards
+  }
+
+  .testimonial-card {
+    position: relative;
+    flex: 0 0 140px; // Maintain fixed width for cards
+    width: 140px;
+    height: 190px; // Or original height: 170px / 190px
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+
+    // scroll-snap-align: center; // No longer needed with directive scroll
+    transition: transform 0.3s ease; // Keep if there are other transforms (e.g., hover effects not related to 'active')
+    transform-origin: center;
+
+    // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
+    cursor: pointer; // Indicate clickable for video play
+
+    // Remove .active state styling as currentIndex is gone
+    // &.active {
+    //   height: 190px;
+    // }
+
+    .video-preview {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      background-size: contain;
+      background-position: center;
+      transition: height 0.3s ease; // Keep if relevant for other interactions
+
+      .trader-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    .trader-info {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: start;
+      height: 100%;
+      padding: 10px;
+      background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+
+      .name-country {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: #fff;
+
+        .flag-icon {
+          display: inline-block;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          overflow: hidden;
+          background-origin: content-box;
+          padding: 1px;
+          background-color: #fff;
+          box-sizing: border-box;
+        }
+      }
+
+      .name {
+        font-family: $font-family-sf-ui-display;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .payout {
+        color: #fff;
+        font-family: $font-family-sf-ui-display;
+        font-size: 10px;
+        font-weight: normal;
+      }
+
+      .play-button {
+        position: absolute;
+        right: 10px;
+        bottom: 15px;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: rgb(0 0 0 / 40%);
+        transition: transform 0.2s;
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        .play-icon {
+          width: 28px;
+          height: 28px;
+        }
+      }
+    }
+  }
+
+  .button-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding: 0 16px;
+  }
+}
+</style>

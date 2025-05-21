@@ -1,26 +1,41 @@
 <template>
-  <router-view v-slot="{ Component }">
-    <keep-alive :include="keepAliveComponents">
-      <component :is="Component" />
-    </keep-alive>
-  </router-view>
-  <instant-popup-dialog />
-  <auth-dialog />
+  <div id="app-container" :class="{ 'pc-device': isPCDevice }">
+    <router-view v-slot="{ Component }">
+      <keep-alive :include="keepAliveComponents">
+        <component :is="Component" />
+      </keep-alive>
+    </router-view>
+    <instant-popup-dialog />
+    <auth-dialog />
+  </div>
 </template>
 
 <script setup name="App">
 import { usePreventZoom } from '@composables/usePreventZoom'
-import { computed } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { keepAliveViewsManager } from '@/composables/useKeepAliveViews'
 import { initNetworkStatusMonitor } from '@/composables/useNetworkStatus'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useGuideStore } from '@/stores/guide'
 import { useVersionPolling } from '@/composables/useVersionPolling'
+import { detectDeviceType } from '@/composables/useDeviceType'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 import AuthDialog from '@/components/common/AuthDialog.vue'
 
-// 使用移动端缩放预防
-usePreventZoom()
+// 检测设备类型
+const isPCDevice = ref(detectDeviceType())
+
+onMounted(() => {
+  // 添加设备类型标记到body元素，方便全局样式定制
+  if (isPCDevice.value) {
+    document.body.classList.add('pc-device')
+    // PC设备不需要使用缩放预防
+  } else {
+    document.body.classList.add('mobile-device')
+    // 移动端才使用缩放预防
+    usePreventZoom()
+  }
+})
 
 // 初始化网络状态监听器
 initNetworkStatusMonitor()
@@ -44,9 +59,15 @@ initializeVersionPolling()
 </script>
 
 <style lang="scss">
-#app {
+#app-container {
   width: 100%;
   height: 100%;
-  background-color: #fff;
+  background-color: #ccc;
+
+  &.pc-device {
+    position: relative;
+    margin: 0 auto;
+    max-width: 1920px;
+  }
 }
 </style>
