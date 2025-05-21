@@ -370,7 +370,8 @@ const adDialogPopIn = () => {
 
 // 事件处理方法
 const handleClose = () => {
-  adDialogPopOut()
+  // adDialogPopOut()
+  show.value = false
   markPopupsAsFinished()
 }
 
