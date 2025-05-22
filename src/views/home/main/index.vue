@@ -15,6 +15,9 @@
         <global-earnings />
         <community-reviews />
         <icon-links />
+
+        <!-- 联系方式和地址信息 -->
+        <contact-info />
       </div>
     </div>
     <home-popups-dialog v-if="showAdDialog" />
@@ -36,6 +39,7 @@ import TraderTestimonials from './components/TraderTestimonials.vue'
 import GlobalEarnings from './components/GlobalEarnings.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
 import IconLinks from './components/IconLinks.vue'
+import ContactInfo from './components/ContactInfo.vue'
 
 import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'

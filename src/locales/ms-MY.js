@@ -168,6 +168,8 @@ export const TEXTS = {
       message:
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
       message_two:
+        'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
+      message_instant:
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.'
     },
     profitTarget: {
@@ -176,6 +178,8 @@ export const TEXTS = {
         'Sasaran keuntungan dalam Cabaran V Prop Trader ditetapkan pada 10% daripada baki permulaan. Sasaran ini bermaksud pedagang perlu mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran V Prop Trader dengan baki $100,000, maka sasaran keuntungan anda ialah $10,000.',
       message_two:
         'Sasaran keuntungan dalam Cabaran V Prop Trader ialah 10% daripada baki permulaan dan 5% dalam Penilaian. Sasaran ini bermaksud pedagang perlu mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran V Prop Trader dengan baki $100,000, maka sasaran keuntungan ialah $10,000 dalam Cabaran dan $5,000 dalam Pengesahan.',
+      message_instant:
+        'Sasaran keuntungan dalam Cabaran V Prop Trader ditetapkan pada 10% daripada baki permulaan. Sasaran ini bermaksud pedagang perlu mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran V Prop Trader dengan baki $100,000, maka sasaran keuntungan anda ialah $10,000.',
       message_dynamic:
         'Sasaran keuntungan dalam Cabaran V Prop Trader ditetapkan pada {targetRate}% daripada baki permulaan. Sasaran ini bermaksud pedagang mencapai keuntungan daripada jumlah posisi yang ditutup sepanjang Tempoh Dagangan tanpa had masa. Semua posisi mesti ditutup untuk melangkah ke fasa seterusnya. Contoh: jika anda berdagang dalam Cabaran V Prop Trader dengan baki $100,000, maka sasaran keuntungan ialah ${targetAmount} dalam Cabaran V Prop Trader.'
     },
@@ -185,6 +189,17 @@ export const TEXTS = {
         'Peraturan ini juga dikenali sebagai “henti rugi harian pedagang”. Mengikut peraturan kami, ia ditetapkan sebanyak 4% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa sepanjang hari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah hasil semua posisi tertutup bersama keuntungan/rugi terapung semasa tidak boleh melebihi had kerugian harian yang ditentukan. Formula pengiraan:<br/><br/>Kerugian harian semasa = hasil posisi tertutup hari ini + hasil posisi terbuka.<br/><br/>Sebagai contoh, dalam cabaran V Prop Trader dengan baki awal akaun sebanyak $200,000, had Kerugian Harian Maksimum ialah $8,000. Jika anda mengalami kerugian $6,000 dalam dagangan tertutup, akaun anda tidak boleh merosot lebih daripada $2,000 pada hari itu. Ia juga tidak boleh mengalami kerugian terapung melebihi -$2,000. Had ini termasuk komisen dan swap.<br/><br/>Sebaliknya, jika anda mendapat keuntungan $5,000 dalam satu hari, maka anda boleh mengalami kerugian sehingga $13,000, tetapi tidak lebih daripada itu. Sekali lagi, perlu diingat bahawa Kerugian Harian Maksimum juga mengambil kira dagangan terbuka anda. Sebagai contoh, jika dalam satu hari anda mempunyai dagangan tertutup dengan kerugian $6,000 dan kemudian membuka dagangan baru yang mengalami kerugian terapung sebanyak -$3,700 tetapi akhirnya berakhir dengan keuntungan, malangnya ia sudah terlambat. Pada satu ketika, kerugian harian anda ialah -$9,700 pada ekuiti, yang melebihi had kerugian yang dibenarkan sebanyak $8,000.<br/><br/>Berhati-hatilah kerana Kerugian Harian Maksimum akan diset semula pada tengah malam CE(S)T! Katakan pada suatu hari anda memperoleh keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai satu posisi terbuka dengan kerugian terapung semasa sebanyak $11,000. Pada hari itu, had kerugian harian maksimum tidak dilanggar. Kerugian harian semasa ialah $7,000 ($4,000 keuntungan tertutup – $11,000 posisi terbuka). Walau bagaimanapun, jika anda masih mengekalkan posisi ini dengan kerugian terbuka $11,000 selepas tengah malam, had kerugian harian akan dilanggar. Ini kerana keuntungan hari sebelumnya tidak diambil kira pada hari baharu dan kerugian terbuka $11,000 melebihi had kerugian harian maksimum sebanyak $8,000.<br/><br/>Saiz Kerugian Harian Maksimum memberikan ruang yang cukup kepada pedagang untuk berdagang dan menjamin risiko harian yang jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat daripada peraturan ini kerana nilai akaun tidak akan jatuh melebihi had tersebut. Inilah sebabnya had Kerugian Harian Maksimum turut merangkumi kerugian terapung anda.',
       message_two:
         'Peraturan ini juga dikenali sebagai “henti rugi harian pedagang”. Mengikut peraturan kami, ia ditetapkan sebanyak 5% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa sepanjang hari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah hasil semua posisi tertutup bersama keuntungan/rugi terapung semasa tidak boleh melebihi had kerugian harian yang ditentukan. Formula pengiraan:<br/><br/>Kerugian harian semasa = hasil posisi tertutup hari ini + hasil posisi terbuka.<br/><br/>Sebagai contoh, dalam cabaran V Prop Trader dengan baki awal akaun sebanyak $200,000, had Kerugian Harian Maksimum ialah $10,000. Jika anda mengalami kerugian $8,000 dalam dagangan tertutup, akaun anda tidak boleh merosot lebih daripada $2,000 pada hari itu. Ia juga tidak boleh mengalami kerugian terapung melebihi -$2,000. Had ini termasuk komisen dan swap.<br/><br/>Sebaliknya, jika anda mendapat keuntungan $5,000 dalam satu hari, maka anda boleh mengalami kerugian sehingga $15,000, tetapi tidak lebih daripada itu. Sekali lagi, perlu diingat bahawa Kerugian Harian Maksimum juga mengambil kira dagangan terbuka anda. Sebagai contoh, jika dalam satu hari anda mempunyai dagangan tertutup dengan kerugian $6,000 dan kemudian membuka dagangan baru yang mengalami kerugian terapung sebanyak -$5,700 tetapi akhirnya berakhir dengan keuntungan, malangnya ia sudah terlambat. Pada satu ketika, kerugian harian anda ialah -$11,700 pada ekuiti, yang melebihi had kerugian yang dibenarkan sebanyak $10,000.<br/><br/>Berhati-hatilah kerana Kerugian Harian Maksimum akan diset semula pada tengah malam CE(S)T! Katakan pada suatu hari anda memperoleh keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai satu posisi terbuka dengan kerugian terapung semasa sebanyak $13,000. Pada hari itu, had kerugian harian maksimum tidak dilanggar. Kerugian harian semasa ialah $9,000 ($4,000 keuntungan tertutup – $13,000 posisi terbuka). Walau bagaimanapun, jika anda masih mengekalkan posisi ini dengan kerugian terbuka $13,000 selepas tengah malam, had kerugian harian akan dilanggar. Ini kerana keuntungan hari sebelumnya tidak diambil kira pada hari baharu dan kerugian terbuka $13,000 melebihi had kerugian harian maksimum sebanyak $10,000.<br/><br/>Saiz Kerugian Harian Maksimum memberikan ruang yang cukup kepada pedagang untuk berdagang dan menjamin risiko harian yang jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat daripada peraturan ini kerana nilai akaun tidak akan jatuh melebihi had tersebut. Inilah sebabnya had Kerugian Harian Maksimum turut merangkumi kerugian terapung anda.',
+      message_instant: `Peraturan ini juga dikenali sebagai "henti rugi harian pedagang". Mengikut peraturan kami, ia ditetapkan sebanyak 3% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa sepanjang hari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah hasil semua posisi tertutup bersama keuntungan/rugi terapung semasa tidak boleh melebihi had kerugian harian yang ditentukan. Formula pengiraan:
+        <br/><br/>
+        Kerugian harian semasa = hasil posisi tertutup hari ini + hasil posisi terbuka.
+        <br/><br/>
+        Sebagai contoh, dalam cabaran V Prop Trader dengan baki awal akaun sebanyak $200,000, had Kerugian Harian Maksimum ialah $6,000. Jika anda mengalami kerugian $4,000 dalam dagangan tertutup, akaun anda tidak boleh merosot lebih daripada $2,000 pada hari itu. Ia juga tidak boleh mengalami kerugian terapung melebihi -$2,000. Had ini termasuk komisen dan swap.
+        <br/><br/>
+        Sebaliknya, jika anda mendapat keuntungan $5,000 dalam satu hari, maka anda boleh mengalami kerugian sehingga $11,000, tetapi tidak lebih daripada itu. Sekali lagi, perlu diingat bahawa Kerugian Harian Maksimum juga mengambil kira dagangan terbuka anda. Sebagai contoh, jika dalam satu hari anda mempunyai dagangan tertutup dengan kerugian $4,000 dan kemudian membuka dagangan baru yang mengalami kerugian terapung sebanyak -$3,700 tetapi akhirnya berakhir dengan keuntungan, malangnya ia sudah terlambat. Pada satu ketika, kerugian harian anda ialah -$7,700 pada ekuiti, yang melebihi had kerugian yang dibenarkan sebanyak $6,000.
+        <br/><br/>
+        Berhati-hatilah kerana Kerugian Harian Maksimum akan diset semula pada tengah malam CE(S)T! Katakan pada suatu hari anda memperoleh keuntungan sebanyak $4,000. Pada hari yang sama, anda mempunyai satu posisi terbuka dengan kerugian terapung semasa sebanyak $7,000. Pada hari itu, had kerugian harian maksimum tidak dilanggar. Kerugian harian semasa ialah $3,000 ($4,000 keuntungan tertutup – $7,000 posisi terbuka). Walau bagaimanapun, jika anda masih mengekalkan posisi ini dengan kerugian terbuka $7,000 selepas tengah malam, had kerugian harian akan dilanggar. Ini kerana keuntungan hari sebelumnya tidak diambil kira pada hari baharu dan kerugian terbuka $7,000 melebihi had kerugian harian maksimum sebanyak $6,000.
+        <br/><br/>
+        Saiz Kerugian Harian Maksimum memberikan ruang yang cukup kepada pedagang untuk berdagang dan menjamin risiko harian yang jelas kepada pelabur. Kedua-dua pedagang dan pelabur mendapat manfaat daripada peraturan ini kerana nilai akaun tidak akan jatuh melebihi had tersebut. Inilah sebabnya had Kerugian Harian Maksimum turut merangkumi kerugian terapung anda.`,
       message_dynamic: `Peraturan ini juga dikenali sebagai "henti rugi harian pedagang". Mengikut peraturan kami, ia ditetapkan sebanyak {maxDailyLossRate}% daripada baki awal akaun. Peraturan ini menyatakan bahawa pada bila-bila masa sepanjang hari [CE(S)T = Waktu Eropah Tengah (Musim Panas)], jumlah hasil semua posisi tertutup bersama keuntungan/rugi terapung semasa tidak boleh melebihi had kerugian harian yang ditentukan. Formula pengiraan:
         <br/><br/>
         Kerugian harian semasa = hasil posisi tertutup hari ini + hasil posisi terbuka.
@@ -197,6 +212,7 @@ export const TEXTS = {
         "Peraturan ini juga dikenali sebagai 'henti rugi akaun'. Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah 90% daripada baki awal akaun. Untuk Cabaran V Prop Trader dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah $90,000. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. Kehilangan 10% daripada baki awal memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah 90% dalam apa jua keadaan.",
       message_two:
         "Peraturan ini juga dikenali sebagai 'henti rugi akaun'. Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah 90% daripada baki awal akaun. Untuk Cabaran V Prop Trader dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah $90,000. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. Kehilangan 10% daripada baki awal memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah 90% dalam apa jua keadaan.",
+      message_instant: `Peraturan ini juga dikenali sebagai "henti rugi akaun". Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah 95% daripada baki awal akaun. Untuk Cabaran V Prop Trader dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah $95,000. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. 5% daripada baki awal akaun memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah 95% dalam apa jua keadaan.`,
       message_dynamic: `Peraturan ini juga dikenali sebagai "henti rugi akaun". Ekuiti akaun dagangan tidak boleh, pada bila-bila masa sepanjang tempoh akaun, menurun di bawah {remainPercent}% daripada baki awal akaun. Untuk Cabaran V Prop Trader dengan baki $100,000, ini bermaksud ekuiti minimum akaun ialah \${remainAmount}. Sekali lagi, ini adalah jumlah daripada posisi tertutup dan posisi terbuka (ekuiti akaun, bukan baki). Logik pengiraannya adalah sama seperti Kerugian Harian Maksimum; perbezaannya adalah ia tidak terhad kepada satu hari tetapi sepanjang tempoh ujian. Had ini termasuk komisen dan swap. {maxLossRate}% daripada baki awal memberi ruang yang mencukupi kepada pedagang untuk membuktikan bahawa akaunnya sesuai untuk pelaburan. Ini merupakan penampan yang membolehkan pedagang terus berdagang walaupun mengalami kerugian awal. Pelabur pula mendapat jaminan bahawa nilai akaun pedagang tidak akan jatuh di bawah {remainPercent}% dalam apa jua keadaan.`
     },
     minTradingDays: {
@@ -205,6 +221,7 @@ export const TEXTS = {
         'Untuk memenuhi objektif ini, anda mesti berdagang sekurang-kurangnya selama 4 hari dalam kitaran tempoh semasa. Sekurang-kurangnya satu posisi mesti dibuka pada setiap hari tersebut. Hari dagangan ditakrifkan sebagai hari di mana sekurang-kurangnya satu dagangan dilaksanakan. Jika dagangan dipegang selama beberapa hari, hanya hari dagangan dilaksanakan akan dikira sebagai hari dagangan.',
       message_two:
         'Untuk memenuhi objektif ini, anda mesti berdagang sekurang-kurangnya selama 4 hari dalam kitaran tempoh semasa. Sekurang-kurangnya satu posisi mesti dibuka pada setiap hari tersebut. Hari dagangan ditakrifkan sebagai hari di mana sekurang-kurangnya satu dagangan dilaksanakan. Jika dagangan dipegang selama beberapa hari, hanya hari dagangan dilaksanakan akan dikira sebagai hari dagangan.',
+      message_instant: `Anda mesti mencapai sekurang-kurangnya 7 hari keuntungan minimum menjelang akhir setiap tempoh 30 hari. Tempoh 30 hari pertama bermula pada hari dagangan pertama anda. Hari keuntungan minimum hanya dikira jika keuntungan hari tersebut adalah sekurang-kurangnya 0.25% daripada baki akaun. Tempoh 30 hari akan diset semula sama ada pada akhir setiap kitaran atau semasa pemprosesan ganjaran. Kegagalan untuk memenuhi keperluan ini menjelang akhir mana-mana tempoh 30 hari akan mengakibatkan pelanggaran peraturan.`,
       message_dynamic: `Untuk memenuhi objektif ini, anda mesti berdagang sekurang-kurangnya selama {minTradingDays} hari dalam kitaran tempoh semasa. Sekurang-kurangnya satu posisi mesti dibuka pada setiap hari tersebut. Hari dagangan ditakrifkan sebagai hari di mana sekurang-kurangnya satu dagangan dilaksanakan. Jika dagangan dipegang selama beberapa hari, hanya hari dagangan dilaksanakan akan dikira sebagai hari dagangan.`
     },
     tradingPeriod: {
@@ -212,7 +229,24 @@ export const TEXTS = {
       message:
         'Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan V Prop Trader, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.',
       message_two:
-        'Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan V Prop Trader, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.'
+        'Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan V Prop Trader, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.',
+      message_instant: `Ketenteraman fikiran amat penting supaya anda boleh memberi tumpuan sepenuhnya kepada prestasi dagangan anda. Kami tidak mahu memberikan tekanan yang tidak perlu kepada pedagang kami, oleh itu Tempoh Dagangan adalah tanpa had. Dengan V Prop Trader, anda boleh mengambil masa sebanyak yang diperlukan untuk mencapai Sasaran Keuntungan anda.`
+    },
+    consistencyRewards: {
+      title: 'Skor Konsistensi',
+      message_instant: `V Prop Trader telah melancarkan metrik yang dipanggil "Skor Konsistensi" untuk membolehkan pedagang menjejak konsistensi mereka. Penunjuk ini mengukur konsistensi dagangan setiap pedagang, dengan nilai yang lebih tinggi menunjukkan konsistensi dagangan yang lebih tinggi, yang boleh membantu pedagang kami mencapai hasil yang lebih baik, yang sepatutnya menjadi matlamat bagi sesiapa yang ingin kekal dalam perniagaan dagangan untuk tempoh yang lebih lama.
+<br/><br/>
+Formula untuk pengiraan Skor Konsistensi adalah mudah: (1 – (nilai mutlak hari paling menguntungkan atau rugi / hasil mutlak semua hari dagangan)) x 100%.
+<br/><br/>
+Contoh:<br/>
+Hasil pedagang:<br/>
+Hari 1: +100<br/>
+Hari 2: -500<br/>
+Hari 3: +800
+<br/><br/>
+Keuntungan harian terbesar ialah 800.
+Jumlah mutlak semua hari dagangan ialah 100 + 500 + 800 = 1400.
+Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     }
   },
   ADD_CHALLENGE: {
@@ -237,7 +271,10 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: 'Jenis Cabaran',
       TWO_PHASE: 'Cabaran 2 Fasa',
-      ONE_PHASE: 'Cabaran 1 Fasa'
+      ONE_PHASE: 'Cabaran 1 Fasa',
+      INSTANT: 'Segera',
+      ONE_STEP: '1 Langkah',
+      TWO_STEP: '2 Langkah'
     },
     ACCOUNT_TYPE: 'Jenis Akaun',
     ACCOUNT_TYPE_INFO: {
@@ -1451,6 +1488,9 @@ export const TEXTS = {
       TOAST: 'Fungsi masih dalam proses peningkatan',
       CHAT: 'Chat Langsung',
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Pilih Saiz Akaun Anda',
+      INSTANT: 'Segera',
+      ONE_STEP: '1 Langkah',
+      TWO_STEP: '2 Langkah',
       ONE_PHASE: 'Satu-Fasa',
       TWO_PHASE: 'Dua-Fasa',
       VBS_BASIC: 'V Asas',
@@ -1467,6 +1507,8 @@ export const TEXTS = {
       MAX_DAILY_LOSS: 'Kerugian Harian Maksimum',
       MAX_TOTAL_LOSS: 'Kerugian Total Maksimum',
       MIN_TRADING_DAYS: 'Hari Perdagangan Minimum',
+      CONSISTENCY_REWARDS: 'Reward Konsistensi',
+      REWARD_CYCLES: 'Siklus Reward',
       TOTAL_PERIOD: 'Tempoh Total',
       START_CHALLENGE: 'Mulakan Cabaran',
       BUY_CHALLENGE: 'Beli Cabaran',
@@ -1501,6 +1543,10 @@ export const TEXTS = {
       RATING: 'Ulasan { rating } / 5 berdasarkan',
       READ_MORE: 'Baca lebih lanjut',
       READ_LESS: 'Baca kurang'
+    },
+    CONTACT: {
+      TITLE: 'Hubungi Kami',
+      REGISTERED_ADDRESS: 'Alamat Pendaftaran'
     }
   },
   TRADING_CONDITION: {
@@ -1631,7 +1677,8 @@ export const TEXTS = {
       FREE: 'Percuma',
       REFUNDABLE: 'Refundable',
       UNLIMITED: 'Tidak Terhad',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: 'Setiap dua minggu {percent}'
     },
     TITLES: {
       FEES: 'Yuran',
@@ -1642,7 +1689,9 @@ export const TEXTS = {
       TRADING_PERIOD: 'Tempoh Perdagangan Total',
       MAXIMUM_DAILY_LOSS: 'Kerugian Harian Maksimum',
       MAXIMUM_TOTAL_LOSS: 'Kerugian Total Maksimum',
-      MINIMUM_TRADING_DAYS: 'Hari Perdagangan Minimum'
+      MINIMUM_TRADING_DAYS: 'Hari Perdagangan Minimum',
+      CONSISTENCY_REWARDS: 'Reward Konsistensi',
+      REWARD_CYCLES: 'Siklus Reward'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma'

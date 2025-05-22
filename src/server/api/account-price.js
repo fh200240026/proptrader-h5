@@ -217,7 +217,49 @@ const transformHomeApiData = (data = [], params = {}) => {
 
     const conditionsMap = data.reduce((acc, item) => {
       // 根据challengeType返回不同的数据结构
-      if (params.challengeType === 1) {
+      if (params.challengeType === 3) {
+        // instant挑战只需要一个步骤
+        acc[item.balance] = [
+          {
+            key: 1,
+            title: t('ACCOUNT_PRICE.STEP.STEP_01'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: `$${item.price}`,
+                originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
+                tag: item.isBuyOneGetOneCoupon
+                  ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                  : undefined
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepThreeMaxDailyLoss || item.stepOneMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepThreeMaxLoss || item.stepOneMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: '7'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.CONSISTENCY_REWARDS'),
+                value: '15%'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES'),
+                value: t('ACCOUNT_PRICE.VALUES.BI_WEEKLY', { percent: '95%' })
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          }
+        ]
+      } else if (params.challengeType === 1) {
         // 一阶段挑战只需要两个步骤
         acc[item.balance] = [
           {

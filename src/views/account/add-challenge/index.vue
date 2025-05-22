@@ -46,12 +46,22 @@
                 <div
                   class="challenge-type"
                   :class="{
+                    active: formData.challengeType === 3,
+                    disabled: isFromPayLaterPay
+                  }"
+                  :data-option="3"
+                >
+                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.INSTANT') }}
+                </div>
+                <div
+                  class="challenge-type"
+                  :class="{
                     active: formData.challengeType === 1,
                     disabled: isFromPayLaterPay
                   }"
                   :data-option="1"
                 >
-                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE') }}
+                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_STEP') }}
                 </div>
                 <div
                   class="challenge-type"
@@ -61,7 +71,7 @@
                   }"
                   :data-option="0"
                 >
-                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE') }}
+                  {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_STEP') }}
                 </div>
               </div>
             </div>
@@ -82,6 +92,7 @@
                 }"
               >
                 <div
+                  v-if="formData.challengeType !== 3"
                   class="account-type"
                   :class="{
                     active: formData.accountType === 'basic',
@@ -525,6 +536,10 @@ const setChallengeType = () => {
   if (route.query.bannerId === '1897639122125926401') {
     return 1
   }
+  // 检查路由参数是否特别指定了instant类型
+  if (route.query.challengeType === '3') {
+    return 3
+  }
   // 优先使用路由参数中的 challengeType
   return Number(route.query.challengeType) || 0
 }
@@ -534,6 +549,12 @@ const setAccountType = () => {
   // 当来自PayLaterPay时，固定为基础账户类型
   if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
     formData.accountType = 'basic'
+    return
+  }
+
+  // 如果是instant挑战，固定为pro账户类型
+  if (formData.challengeType === 3) {
+    formData.accountType = 'pro'
     return
   }
 
@@ -935,6 +956,11 @@ const handleAccountTypeChange = value => {
 
 const handleChallengeTypeChange = value => {
   formData.challengeType = Number(value)
+
+  // 如果切换到instant类型，强制使用pro账户类型
+  if (formData.challengeType === 3) {
+    formData.accountType = 'pro'
+  }
 }
 
 const handlePaymentMethodChange = async value => {
@@ -1092,14 +1118,6 @@ const setSelectedCoupon = async couponId => {
       challengeType: formData.challengeType,
       ftmoChallengeOrderId: ftmoChallengeOrderId
     })
-
-    // 如果优惠券有适用产品，自动选择第一个适用的余额
-    // if (matchedCoupon.applicableProduct) {
-    //   const firstApplicableBalance = Number(matchedCoupon.applicableProduct.split(',')[0])
-    //   if (firstApplicableBalance && balanceAmounts.value.includes(firstApplicableBalance)) {
-    //     formData.balance = firstApplicableBalance
-    //   }
-    // }
 
     // 如果优惠券有适用产品，自动选择账户规格最大的那个价格
     if (matchedCoupon.applicableProduct) {
@@ -2349,7 +2367,7 @@ const preloadHomeData = async () => {
 
     .challenge-types {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
 
       .challenge-type {
@@ -2357,7 +2375,7 @@ const preloadHomeData = async () => {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 162px;
+        width: 106px;
         height: 40px;
         background: $bg-dark-4-1;
         font-size: 14px;

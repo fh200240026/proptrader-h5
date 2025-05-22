@@ -1,5 +1,11 @@
 <template>
-  <div class="account-size-container">
+  <div
+    v-loading="{
+      show: accountSizeLoading,
+      height: '100px'
+    }"
+    class="account-size-container"
+  >
     <div class="account-size-title">
       {{ t('HOME.ACCOUNTSIZE.CHOOSE_YOUR_ACCOUNT_SIZE') }}
     </div>
@@ -13,31 +19,47 @@
     >
       <div
         class="phase-option"
+        :class="{ active: selectedPhase === 'instant' }"
+        data-option="instant"
+      >
+        {{ t('HOME.ACCOUNTSIZE.INSTANT') }}
+      </div>
+      <div
+        class="phase-option"
         :class="{ active: selectedPhase === 'one-phase' }"
         data-option="one-phase"
       >
         <div class="popular-tag">
           <img src="@/assets/images/home/home-popular@2x.png" alt="popular" class="popular-icon" />
         </div>
-        {{ t('HOME.ACCOUNTSIZE.ONE_PHASE') }}
+        {{ t('HOME.ACCOUNTSIZE.ONE_STEP') }}
       </div>
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'two-phase' }"
         data-option="two-phase"
       >
-        {{ t('HOME.ACCOUNTSIZE.TWO_PHASE') }}
+        {{ t('HOME.ACCOUNTSIZE.TWO_STEP') }}
       </div>
     </div>
 
     <div
       class="vbs-selector"
+      :class="{ 'single-option': selectedPhase === 'instant' }"
       v-option-group="{
         value: selectedVbsType,
         onChange: val => (selectedVbsType = val)
       }"
     >
-      <div class="vbs-option" :class="{ active: selectedVbsType === 'basic' }" data-option="basic">
+      <div
+        v-if="selectedPhase !== 'instant'"
+        class="vbs-option"
+        :class="{
+          active: selectedVbsType === 'basic',
+          disabled: selectedPhase === 'instant'
+        }"
+        :data-option="selectedPhase === 'instant' ? null : 'basic'"
+      >
         {{ t('HOME.ACCOUNTSIZE.VBS_BASIC') }}
       </div>
       <div class="vbs-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
@@ -88,131 +110,173 @@
     <div class="steps-comparison">
       <!-- 动态生成步骤卡片 -->
       <div class="step-section" v-for="(data, index) in currentConditionData" :key="index">
-        <div class="step-header">
-          <div class="header-top">
-            <div class="step-icon" :class="`step${index + 1}-icon`"></div>
-            <div class="step-title" :class="`step${index + 1}-title`">
-              {{ t('HOME.ACCOUNTSIZE.STEP') }} {{ index + 1 }}
+        <!-- 当selectedPhase为instant时，只显示第一个步骤 -->
+        <template v-if="!(selectedPhase === 'instant' && index > 0)">
+          <div class="step-header">
+            <div class="header-top">
+              <div class="step-icon" :class="`step${index + 1}-icon`"></div>
+              <div class="step-title" :class="`step${index + 1}-title`">
+                {{ t('HOME.ACCOUNTSIZE.STEP') }} {{ index + 1 }}
+              </div>
             </div>
-          </div>
-          <div class="step-subtitle">
-            <template v-if="index === 0">{{ t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE') }}</template>
-            <template v-else-if="index === 1 && selectedPhase === 'two-phase'">{{
-              t('HOME.ACCOUNTSIZE.EVALUATION_PHASE')
-            }}</template>
-            <template v-else-if="index === 1 && selectedPhase === 'one-phase'">{{
-              t('HOME.ACCOUNTSIZE.PROP_TRADER')
-            }}</template>
-            <template v-else>{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</template>
-          </div>
-        </div>
-
-        <div class="steps-content">
-          <!-- 费用 -->
-          <div class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.FEES') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[0])"
-              />
-            </div>
-            <div class="step-values">
-              <template v-if="index === 0">
-                <span class="price-text">{{ fees.step1 }}</span>
-                <span class="original-price" v-if="originalPrice">{{ originalPrice }}</span>
-              </template>
-              <template v-else-if="index === 1">{{ fees.step2 }}</template>
-              <template v-else>{{ fees.step3 }}</template>
+            <div class="step-subtitle">
+              {{ getStepSubtitle(index) }}
             </div>
           </div>
 
-          <!-- 利润目标 -->
-          <div v-if="!getCurrentValueIsNull(profitTarget, index + 1)" class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.PROFIT_TARGET') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[1])"
-              />
+          <div class="steps-content">
+            <!-- 费用 -->
+            <div class="step-row">
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.FEES') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[0])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">
+                  <span class="price-text">{{ fees.step1 }}</span>
+                  <span class="original-price" v-if="originalPrice">{{ originalPrice }}</span>
+                </template>
+                <template v-else-if="index === 1">{{ fees.step2 }}</template>
+                <template v-else>{{ fees.step3 }}</template>
+              </div>
             </div>
-            <div class="step-values">
-              <template v-if="index === 0">{{ profitTarget.step1 }}</template>
-              <template v-else-if="index === 1">{{ profitTarget.step2 }}</template>
-              <template v-else>{{ profitTarget.step3 }}</template>
-            </div>
-          </div>
 
-          <!-- 最大日亏损 -->
-          <div v-if="!getCurrentValueIsNull(maxDailyLoss, index + 1)" class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.MAX_DAILY_LOSS') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[2])"
-              />
+            <!-- 利润目标 -->
+            <div
+              v-if="
+                !getCurrentValueIsNull(profitTarget, index + 1) &&
+                !(selectedPhase === 'instant' && index === 0)
+              "
+              class="step-row"
+            >
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.PROFIT_TARGET') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[1])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">{{ profitTarget.step1 }}</template>
+                <template v-else-if="index === 1">{{ profitTarget.step2 }}</template>
+                <template v-else>{{ profitTarget.step3 }}</template>
+              </div>
             </div>
-            <div class="step-values">
-              <template v-if="index === 0">{{ maxDailyLoss.step1 }}</template>
-              <template v-else-if="index === 1">{{ maxDailyLoss.step2 }}</template>
-              <template v-else>{{ maxDailyLoss.step3 }}</template>
-            </div>
-          </div>
 
-          <!-- 最大总亏损 -->
-          <div v-if="!getCurrentValueIsNull(maxTotalLoss, index + 1)" class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.MAX_TOTAL_LOSS') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[3])"
-              />
+            <!-- 最大日亏损 -->
+            <div v-if="!getCurrentValueIsNull(maxDailyLoss, index + 1)" class="step-row">
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.MAX_DAILY_LOSS') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[2])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">{{ maxDailyLoss.step1 }}</template>
+                <template v-else-if="index === 1">{{ maxDailyLoss.step2 }}</template>
+                <template v-else>{{ maxDailyLoss.step3 }}</template>
+              </div>
             </div>
-            <div class="step-values">
-              <template v-if="index === 0">{{ maxTotalLoss.step1 }}</template>
-              <template v-else-if="index === 1">{{ maxTotalLoss.step2 }}</template>
-              <template v-else>{{ maxTotalLoss.step3 }}</template>
-            </div>
-          </div>
 
-          <!-- 最小交易天数 -->
-          <div v-if="!getCurrentValueIsNull(minTradingDays, index + 1)" class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.MIN_TRADING_DAYS') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[4])"
-              />
+            <!-- 最大总亏损 -->
+            <div v-if="!getCurrentValueIsNull(maxTotalLoss, index + 1)" class="step-row">
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.MAX_TOTAL_LOSS') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[3])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">{{ maxTotalLoss.step1 }}</template>
+                <template v-else-if="index === 1">{{ maxTotalLoss.step2 }}</template>
+                <template v-else>{{ maxTotalLoss.step3 }}</template>
+              </div>
             </div>
-            <div class="step-values">
-              <template v-if="index === 0">{{ minTradingDays.step1 }}</template>
-              <template v-else-if="index === 1">{{ minTradingDays.step2 }}</template>
-              <template v-else>{{ minTradingDays.step3 }}</template>
-            </div>
-          </div>
 
-          <!-- 交易周期 -->
-          <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="step-row">
-            <div class="row-label">
-              {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
-              <img
-                src="@/assets/images/home/home-info-tip@2x.png"
-                class="info-icon"
-                @click="showInfoDialog(tableRows[5])"
-              />
+            <!-- 最小交易天数 -->
+            <div v-if="!getCurrentValueIsNull(minTradingDays, index + 1)" class="step-row">
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.MIN_TRADING_DAYS') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[4])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">{{ minTradingDays.step1 }}</template>
+                <template v-else-if="index === 1">{{ minTradingDays.step2 }}</template>
+                <template v-else>{{ minTradingDays.step3 }}</template>
+              </div>
             </div>
-            <div class="step-values">
-              <template v-if="index === 0">{{ tradingPeriod.step1 }}</template>
-              <template v-else-if="index === 1">{{ tradingPeriod.step2 }}</template>
-              <template v-else>{{ tradingPeriod.step3 }}</template>
+
+            <!-- 交易周期 -->
+            <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="step-row">
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[5])"
+                />
+              </div>
+              <div class="step-values">
+                <template v-if="index === 0">{{ tradingPeriod.step1 }}</template>
+                <template v-else-if="index === 1">{{ tradingPeriod.step2 }}</template>
+                <template v-else>{{ tradingPeriod.step3 }}</template>
+              </div>
+            </div>
+
+            <!-- Instant选项的特殊参数 -->
+            <!-- 一致性奖励 -->
+            <div
+              v-if="
+                selectedPhase === 'instant' &&
+                index === 0 &&
+                !getCurrentValueIsNull(consistencyRewards, index + 1)
+              "
+              class="step-row"
+            >
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.CONSISTENCY_REWARDS') }}
+                <img
+                  src="@/assets/images/home/home-info-tip@2x.png"
+                  class="info-icon"
+                  @click="showInfoDialog(tableRows[6])"
+                />
+              </div>
+              <div class="step-values">
+                {{ consistencyRewards.step1 }}
+              </div>
+            </div>
+
+            <!-- 奖励周期 -->
+            <div
+              v-if="
+                selectedPhase === 'instant' &&
+                index === 0 &&
+                !getCurrentValueIsNull(rewardCycles, index + 1)
+              "
+              class="step-row"
+            >
+              <div class="row-label">
+                {{ t('HOME.ACCOUNTSIZE.REWARD_CYCLES') }}
+              </div>
+              <div class="step-values">
+                {{ rewardCycles.step1 }}
+              </div>
             </div>
           </div>
-        </div>
+        </template>
       </div>
     </div>
 
@@ -252,9 +316,10 @@ const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
 const router = useRouter()
 const accountPriceStore = useAccountPriceStore()
-
+const accountSizeLoading = ref(false)
 const onePhaseAllData = ref(null)
 const twoPhaseAllData = ref(null)
+const instantAllData = ref(null)
 
 const selectedPhase = ref('one-phase')
 const selectedVbsType = ref('basic')
@@ -266,6 +331,8 @@ const balanceOptions = computed(() => {
     currentPhaseFullData = onePhaseAllData.value
   } else if (selectedPhase.value === 'two-phase' && twoPhaseAllData.value) {
     currentPhaseFullData = twoPhaseAllData.value
+  } else if (selectedPhase.value === 'instant' && instantAllData.value) {
+    currentPhaseFullData = instantAllData.value
   }
 
   if (currentPhaseFullData && currentPhaseFullData.options) {
@@ -280,7 +347,8 @@ const tableRows = [
   { key: 'MAX_DAILY_LOSS', type: 'maxDailyLoss' },
   { key: 'MAX_TOTAL_LOSS', type: 'maxTotalLoss' },
   { key: 'MIN_TRADING_DAYS', type: 'minTradingDays' },
-  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
+  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' },
+  { key: 'CONSISTENCY_REWARDS', type: 'consistencyRewards' }
 ]
 
 const dialogVisible = ref(false)
@@ -305,9 +373,10 @@ const showInfoDialog = async row => {
   try {
     showInfoLoading.value = true
     const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
+    const isInstant = selectedPhase.value === 'instant' ? '_instant' : ''
     const dialogContent = {
       title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
-      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}`)
+      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}`)
     }
     currentDialog.value = { ...dialogContent, type: row.type }
     dialogVisible.value = true
@@ -331,6 +400,7 @@ const formatBalanceToDisplay = balance => {
 const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
 
 const fetchAllPhaseData = async () => {
+  accountSizeLoading.value = true
   try {
     console.log('Fetching data for one-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 1 })
@@ -342,7 +412,13 @@ const fetchAllPhaseData = async () => {
     twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
     console.log('Two-phase data fetched:', twoPhaseAllData.value)
 
-    const initialChallengeType = selectedPhase.value === 'one-phase' ? 1 : 0
+    console.log('Fetching data for instant...')
+    await accountPriceStore.refreshAccountPriceData({ challengeType: 3 })
+    instantAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
+    console.log('Instant data fetched:', instantAllData.value)
+
+    const initialChallengeType =
+      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
     console.log(
       `Restoring store to initial phase: ${selectedPhase.value} (type: ${initialChallengeType})`
     )
@@ -350,6 +426,10 @@ const fetchAllPhaseData = async () => {
   } catch (error) {
     console.error('Error fetching all account price data:', error)
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
+    onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} }
+    instantAllData.value = instantAllData.value || { options: [], homeData: {} }
+  } finally {
+    accountSizeLoading.value = false
   }
 }
 
@@ -372,7 +452,11 @@ onMounted(async () => {
   await fetchAllPhaseData()
 
   const initialPhaseFullData =
-    selectedPhase.value === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
+    selectedPhase.value === 'one-phase'
+      ? onePhaseAllData.value
+      : selectedPhase.value === 'two-phase'
+        ? twoPhaseAllData.value
+        : instantAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
     let defaultOptionValue = null
@@ -413,8 +497,10 @@ const currentConditionData = computed(() => {
   let dataToUse = null
   if (selectedPhase.value === 'one-phase') {
     dataToUse = onePhaseAllData.value?.homeData
-  } else {
+  } else if (selectedPhase.value === 'two-phase') {
     dataToUse = twoPhaseAllData.value?.homeData
+  } else if (selectedPhase.value === 'instant') {
+    dataToUse = instantAllData.value?.homeData
   }
   return dataToUse ? dataToUse[balanceKey] || [] : []
 })
@@ -570,6 +656,8 @@ const currentPhaseOptionsList = computed(() => {
     return onePhaseAllData.value.options || []
   } else if (selectedPhase.value === 'two-phase' && twoPhaseAllData.value) {
     return twoPhaseAllData.value.options || []
+  } else if (selectedPhase.value === 'instant' && instantAllData.value) {
+    return instantAllData.value.options || []
   }
   return []
 })
@@ -585,8 +673,18 @@ watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
     console.log(`Phase changed from ${oldValue} to ${newValue}`)
 
+    // 当切换到instant时，自动设置为pro类型
+    if (newValue === 'instant') {
+      selectedVbsType.value = 'pro'
+    }
+
     const newPhaseFullData =
-      newValue === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
+      newValue === 'one-phase'
+        ? onePhaseAllData.value
+        : newValue === 'two-phase'
+          ? twoPhaseAllData.value
+          : instantAllData.value
+
     if (newPhaseFullData && newPhaseFullData.options) {
       const currentBalanceIsValidForNewPhase = newPhaseFullData.options.some(
         opt => formatBalanceToDisplay(opt.value) === selectedBalance.value
@@ -614,7 +712,8 @@ watch(selectedPhase, (newValue, oldValue) => {
 const goToChallenge = () => {
   if (!checkIsLogin()) return
   const params = {
-    challengeType: selectedPhase.value === 'one-phase' ? 1 : 0,
+    challengeType:
+      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3,
     accountType: selectedVbsType.value,
     balance: currentBalanceValue.value
   }
@@ -625,6 +724,58 @@ const goToChallenge = () => {
 const getCurrentValueIsNull = (item, index) => {
   return !item[`step${index}`] || ['/', 'N/A'].includes(item[`step${index}`])
 }
+
+const stepSubtitleMap = computed(() => {
+  return {
+    instant: {
+      0: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      1: '',
+      2: ''
+    },
+    'one-phase': {
+      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
+      1: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+    },
+    'two-phase': {
+      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
+      1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
+      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+    }
+  }
+})
+
+const getStepSubtitle = index => {
+  return stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
+}
+
+const consistencyRewards = computed(() => {
+  const data = currentConditionData.value
+  try {
+    const step1 = data[0]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.CONSISTENCY_REWARDS')
+    )
+    return {
+      step1: step1?.value || '/'
+    }
+  } catch (e) {
+    return { step1: 'N/A' }
+  }
+})
+
+const rewardCycles = computed(() => {
+  const data = currentConditionData.value
+  try {
+    const step1 = data[0]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
+    return {
+      step1: step1?.value || '/'
+    }
+  } catch (e) {
+    return { step1: 'N/A' }
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -652,7 +803,7 @@ const getCurrentValueIsNull = (item, index) => {
   position: relative;
   display: flex;
   justify-content: center;
-  width: 240px;
+  width: 300px;
   height: 44px;
   margin: 0 auto 16px;
   padding: 2px;
@@ -707,6 +858,10 @@ const getCurrentValueIsNull = (item, index) => {
   background: rgba(#fff, 10%);
   border-radius: 12px;
 
+  &.single-option {
+    width: 120px;
+  }
+
   .vbs-option {
     position: relative;
     display: flex;
@@ -725,6 +880,11 @@ const getCurrentValueIsNull = (item, index) => {
 
     &.active {
       background: #e25728;
+    }
+
+    &.disabled {
+      opacity: 0.5;
+      pointer-events: none;
     }
   }
 }

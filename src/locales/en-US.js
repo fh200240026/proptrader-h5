@@ -168,13 +168,16 @@ export const TEXTS = {
     fees: {
       title: 'Fees',
       message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
-      message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
+      message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
+      message_instant: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
     },
     profitTarget: {
       title: 'Profit Target',
       message: `The Profit Target in an V Prop Trader Challenge is set to 10% of the initial balance . A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is $10,000 in an V Prop Trader Challenge.`,
       message_two:
         'The Profit Target in an V Prop Trader Challenge is set to 10% of the initial balance and 5% in the Evaluation. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is $10,000 in an V Prop Trader Challenge and then $5,000 in the Verification.',
+      message_instant:
+        'The Profit Target in an V Prop Trader Challenge is set to 10% of the initial balance. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is $10,000 in an V Prop Trader Challenge.',
       message_dynamic:
         'The Profit Target in an V Prop Trader Challenge is set to {targetRate}% of the initial balance. A profit target means that a trader reaches a profit in the sum of closed positions on the assigned trading account anytime within the unlimited Trading Period. Also, please note that in order to proceed to the next phase, all positions must be closed. For example: If you trade V Prop Trader Challenge with a $100,000 account balance, your profit target is ${targetAmount} in an V Prop Trader Challenge.'
     },
@@ -202,6 +205,17 @@ Vice versa, if you profit $5,000 in one day, then you can afford to lose $15,000
 Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $13,000. On this day, the maximum daily loss is not violated. The current daily loss is $9,000 ($4,000 closed profit – $13,000 open position). However, if you hold this position with an open loss of $13,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $13,000 exceeds the max daily permitted loss of $10,000.
 <br/><br/>
 The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`,
+      message_instant: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+<br/><br/>
+Current daily loss = results of closed positions of this day + result of open positions.
+<br/><br/>
+For example, in the case of an V Prop Trader Challenge with the initial account balance of $200,000, the Max Daily Loss limit is $6,000. If you happen to lose $4,000 in your closed trades, your account must not decline more than $2,000 this day. It must also not go -$2,000 in your open floating losses. The limit is inclusive of commissions and swaps.
+<br/><br/>
+Vice versa, if you profit $5,000 in one day, then you can afford to lose $11,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $4,000 and then you open a new trade that goes into a floating loss of some -$3,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$7,700 on the equity, which is more than the permitted loss of $6,000.
+<br/><br/>
+Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $7,000. On this day, the maximum daily loss is not violated. The current daily loss is $3,000 ($4,000 closed profit – $7,000 open position). However, if you hold this position with an open loss of $7,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn't count to a new day and the open loss of $7,000 exceeds the max daily permitted loss of $6,000.
+<br/><br/>
+The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That's also why the Maximum Daily Loss limit includes your possible floating losses.`,
       message_dynamic: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as {maxDailyLossRate}% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
 <br/><br/>
 Current daily loss = results of closed positions of this day + result of open positions.
@@ -212,18 +226,37 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       title: 'Maximum Total Loss',
       message: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 94% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $94,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 6% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 94% of its value under any circumstance.`,
       message_two: `This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 90% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $90,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 10% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 90% of its value under any circumstance.`,
+      message_instant: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below 95% of its value under any circumstance.`,
       message_dynamic: `This rule can also be called "account stop-loss". The equity of the trading account must not, at any moment during the account duration, decline below {remainPercent}% of the initial account balance. For an V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be \${remainAmount}. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it's not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. {maxLossRate}% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader's account cannot decline below {remainPercent}% of its value under any circumstance.`
     },
     minTradingDays: {
       title: 'Minimum Trading Days',
       message: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`,
       message_two: `To meet this objective, you must trade for at least 4 days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`,
+      message_instant: `You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day's profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.`,
       message_dynamic: `To meet this objective, you must trade for at least {minTradingDays} days during the current duration cycle. At least one position must be opened on each of these days. A trading day is defined as a day when at least one trade is executed. If a trade is held over multiple days, only the day when the trade was executed is considered to be the trading day.`
     },
     tradingPeriod: {
       title: 'Total Trading Period',
       message: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`,
-      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`
+      message_two: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`,
+      message_instant: `Peace of mind is absolutely crucial in order to be able to fully focus on your trading performance. We don't want to put our traders under unnecessary pressure and therefore, the Trading Period is completely unlimited. With V Prop Trader, you can take as much time as you need to reach your Profit Target.`
+    },
+    consistencyRewards: {
+      title: 'Consistency Score',
+      message_instant: `V Prop Trader has launched a metric called the “Consistency Score”, to enable  traders to track their consistency. This indicator measures the trading consistency of each trader, with a higher value indicating a higher consistency of trades, which could help our traders to achieve better results, which should be the goal for anyone who wants to stay in the trading business for a longer period of time.
+<br/><br/>
+The formula for calculation of the Consistency Score is simple: (1 – (absolute value of the most profitable or losing day / absolute result of all trading days)) x 100%.
+<br/><br/>
+Example:<br/>
+Trader's results:<br/>
+Day 1: +100<br/>
+Day 2: -500<br/>
+Day 3: +800
+<br/><br/>
+The biggest daily profit was 800.
+The absolute sum of all trading days is 100 + 500 + 800 = 1400.
+Consistency Score =(1-(800/1400))x100 = 43%.）`
     }
   },
   ADD_CHALLENGE: {
@@ -248,7 +281,10 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     CHALLENGE_TYPE: {
       TITLE: 'Challenge Type',
       TWO_PHASE: '2 Phase Challenge',
-      ONE_PHASE: '1 Phase Challenge'
+      ONE_PHASE: '1 Phase Challenge',
+      INSTANT: 'Instant',
+      ONE_STEP: '1 Step',
+      TWO_STEP: '2 Step'
     },
     ACCOUNT_TYPE: 'Account Type',
     ACCOUNT_TYPE_INFO: {
@@ -1467,6 +1503,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TOAST: 'The functionality is still being improved',
       CHAT: 'Live Chat',
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Choose Your Account Size',
+      INSTANT: 'Instant',
+      ONE_STEP: '1 Step',
+      TWO_STEP: '2 Step',
       ONE_PHASE: 'One-Phase',
       TWO_PHASE: 'Two-Phase',
       VBS_BASIC: 'V Basic',
@@ -1482,7 +1521,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       PROFIT_TARGET: 'Profit Target',
       MAX_DAILY_LOSS: 'Max Daily Loss',
       MAX_TOTAL_LOSS: 'Max Total Loss',
-      MIN_TRADING_DAYS: 'Min Trading Days',
+      MIN_TRADING_DAYS: 'Minimum Trading Days',
+      CONSISTENCY_REWARDS: 'Consistency Rewards',
+      REWARD_CYCLES: 'Reward Cycles',
       TOTAL_PERIOD: 'Total Period',
       START_CHALLENGE: 'Start Challenge',
       BUY_CHALLENGE: 'Buy Challenge',
@@ -1517,6 +1558,10 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       RATING: 'Rated { rating } / 5 based on',
       READ_MORE: 'Read More',
       READ_LESS: 'Read Less'
+    },
+    CONTACT: {
+      TITLE: 'Contact Us',
+      REGISTERED_ADDRESS: 'Registered Address'
     }
   },
   TRADING_CONDITION: {
@@ -1647,7 +1692,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       FREE: 'Free',
       REFUNDABLE: 'Refundable',
       UNLIMITED: 'Unlimited',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: 'Bi-weekly {percent}'
     },
     TITLES: {
       FEES: 'Fees',
@@ -1658,7 +1704,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TRADING_PERIOD: 'Total Trading Period',
       MAXIMUM_DAILY_LOSS: 'Maximum Daily Loss',
       MAXIMUM_TOTAL_LOSS: 'Maximum Total Loss',
-      MINIMUM_TRADING_DAYS: 'Minimum Trading Days'
+      MINIMUM_TRADING_DAYS: 'Minimum Trading Days',
+      CONSISTENCY_REWARDS: 'Consistency Rewards',
+      REWARD_CYCLES: 'Reward Cycles'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free'

@@ -169,7 +169,8 @@ export const TEXTS = {
       message:
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
       message_two:
-        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.'
+        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
+      message_instant: `Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.`
     },
     profitTarget: {
       title: 'Mục tiêu lợi nhuận',
@@ -177,6 +178,7 @@ export const TEXTS = {
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader được đặt là 10% số dư ban đầu. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000.',
       message_two:
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.',
+      message_instant: `Mục tiêu lợi nhuận trong Thử thách V Prop Trader là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.`,
       message_dynamic:
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader được đặt là {targetRate}% của số dư ban đầu. Mục tiêu lợi nhuận có nghĩa là nhà giao dịch đạt được lợi nhuận từ tổng các vị thế đã đóng trên tài khoản giao dịch được chỉ định trong bất kỳ thời điểm nào của Thời gian Giao dịch không giới hạn. Ngoài ra, xin lưu ý rằng để tiến đến giai đoạn tiếp theo, tất cả các vị thế phải được đóng. Ví dụ: Nếu bạn giao dịch Thử thách V Prop Trader với số dư tài khoản $100.000, mục tiêu lợi nhuận của bạn là ${targetAmount} trong Thử thách V Prop Trader.'
     },
@@ -186,6 +188,17 @@ export const TEXTS = {
         'Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 4% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính: <br/><br/>Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở. <br/><br/>Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 8.000 đô la. Nếu bạn lỗ 6.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. <br/><br/>Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 13.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối ĐA cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 6.000 đô la và sau đó mở một giao dịch mới đang lỗ khoảng -3.700 đô la nhưng cuối cùng lại có lãi, thì cũng đã quá muộn. Tại một thời điểm, mức lỗ trong ngày của bạn là -9.700 đô la, nhiều hơn mức lỗ tối đa được phép là 8.000 đô la. <br/><br/>Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối ĐA sẽ được đặt lại vào nửa đêm theo giờ CE(S)T! Giả sử một ngày bạn có lời 4.000 đô la. Trong cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi là 11.000 đô la. Vào ngày này, bạn chưa vi phạm mức lỗ hàng ngày tối đa. Mức lỗ hiện tại là 7.000 đô la (4.000 đô la lời đã đóng – 11.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này sau nửa đêm với lỗ 11.000 đô la, bạn sẽ vi phạm mức lỗ hàng ngày. Vì lợi nhuận ngày hôm trước không được tính cho ngày mới và lỗ mở 11.000 đô la đã vượt quá giới hạn 8.000 đô la. <br/><br/>Mức Lỗ Hàng Ngày Tối ĐA cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.',
       message_two:
         'Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 5% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính: <br/><br/>Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở. <br/><br/>Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 10.000 đô la. Nếu bạn lỗ 8.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. <br/><br/>Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 15.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối ĐA cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 6.000 đô la và sau đó mở một giao dịch mới đang lỗ khoảng -5.700 đô la nhưng cuối cùng lại có lãi, thì cũng đã quá muộn. Tại một thời điểm, mức lỗ trong ngày của bạn là -11.700 đô la, nhiều hơn mức lỗ tối đa được phép là 10.000 đô la. <br/><br/>Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối ĐA sẽ được đặt lại vào nửa đêm theo giờ CE(S)T! Giả sử một ngày bạn có lời 4.000 đô la. Trong cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi là 13.000 đô la. Vào ngày này, bạn chưa vi phạm mức lỗ hàng ngày tối đa. Mức lỗ hiện tại là 9.000 đô la (4.000 đô la lời đã đóng – 13.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này sau nửa đêm với lỗ 13.000 đô la, bạn sẽ vi phạm mức lỗ hàng ngày. Vì lợi nhuận ngày hôm trước không được tính cho ngày mới và lỗ mở 13.000 đô la đã vượt quá giới hạn 10.000 đô la. <br/><br/>Mức Lỗ Hàng Ngày Tối ĐA cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.',
+      message_instant: `Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 3% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính:
+        <br/><br/>
+        Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở.
+        <br/><br/>
+        Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 6.000 đô la. Nếu bạn lỗ 4.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm.
+        <br/><br/>
+        Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 11.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối Đa cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 4.000 đô la và sau đó mở một giao dịch mới đang lỗ -3.700 đô la nhưng cuối cùng lại có lãi, thì đã quá muộn. Tại một thời điểm, lỗ hàng ngày của bạn là -7.700 đô la trên vốn chủ sở hữu, vượt quá mức lỗ cho phép là 6.000 đô la.
+        <br/><br/>
+        Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối Đa được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô la. Cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi hiện tại là 7.000 đô la. Trong ngày này, mức lỗ hàng ngày tối đa không bị vi phạm. Lỗ hàng ngày hiện tại là 3.000 đô la (4.000 đô la lãi đã đóng - 7.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này với lỗ 7.000 đô la sau nửa đêm, giới hạn lỗ hàng ngày sẽ bị vi phạm. Điều này là do lãi của ngày trước không được tính cho ngày mới và lỗ 7.000 đô la vượt quá mức lỗ hàng ngày tối đa cho phép là 6.000 đô la.
+        <br/><br/>
+        Mức Lỗ Hàng Ngày Tối Đa cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.`,
       message_dynamic: `Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là {maxDailyLossRate}% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính:
         <br/><br/>
         Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở.
@@ -198,6 +211,7 @@ export const TEXTS = {
         "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
       message_two:
         "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối ĐA Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
+      message_instant: `Quy tắc này còn được gọi là "dừng lỗ tài khoản". Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 95% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100.000, điều này có nghĩa là mức thấp nhất có thể của equity tài khoản là $95.000. Một lần nữa, đây là tổng của cả vị thế đã đóng và đang mở (equity tài khoản, không phải số dư). Logic của phép tính giống như với Mức Lỗ Tối Đa Trong Ngày; điểm khác biệt duy nhất là nó không giới hạn trong một ngày mà áp dụng cho toàn bộ thời gian thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). 5% số dư ban đầu cho phép nhà giao dịch có đủ không gian để chứng minh rằng tài khoản của họ phù hợp với khoản đầu tư. Đây là một đệm đệm giúp giữ nhà giao dịch trong cuộc chơi ngay cả khi có một số tổn thất ban đầu. Nhà đầu tư có sự đảm bảo rằng tài khoản của nhà giao dịch không thể giảm xuống dưới 95% giá trị của nó trong bất kỳ hoàn cảnh nào.`,
       message_dynamic: `Quy tắc này còn được gọi là "dừng lỗ tài khoản". Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới {remainPercent}% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100.000, điều này có nghĩa là mức thấp nhất có thể của equity tài khoản là \${remainAmount}. Một lần nữa, đây là tổng của cả vị thế đã đóng và đang mở (equity tài khoản, không phải số dư). Logic của phép tính giống như với Mức Lỗ Tối ĐA Trong Ngày; điểm khác biệt duy nhất là nó không giới hạn trong một ngày mà là toàn bộ thời gian của giai đoạn kiểm tra. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. {maxLossRate}% số dư tài khoản ban đầu cung cấp cho nhà giao dịch đủ không gian để chứng minh rằng tài khoản của họ phù hợp cho đầu tư. Đây là bộ đệm giúp nhà giao dịch tiếp tục tham gia ngay cả khi có một số tổn thất ban đầu. Nhà đầu tư có sự đảm bảo rằng tài khoản của nhà giao dịch không thể giảm xuống dưới {remainPercent}% giá trị của nó trong bất kỳ trường hợp nào.`
     },
     minTradingDays: {
@@ -206,12 +220,30 @@ export const TEXTS = {
         'Để đáp ứng yêu cầu này, bạn phải thực hiện giao dịch ít nhất trong 4 ngày khác nhau trong chu kỳ hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Một ngày giao dịch được tính khi có ít nhất một giao dịch được thực hiện. Nếu một vị thế được giữ qua nhiều ngày, chỉ ngày đầu tiên mở lệnh được tính là ngày giao dịch.',
       message_two:
         'Để đáp ứng yêu cầu này, bạn phải thực hiện giao dịch ít nhất trong 4 ngày khác nhau trong chu kỳ hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Một ngày giao dịch được tính khi có ít nhất một giao dịch được thực hiện. Nếu một vị thế được giữ qua nhiều ngày, chỉ ngày đầu tiên mở lệnh được tính là ngày giao dịch.',
+      message_instant: `Bạn phải đạt được ít nhất 7 ngày có lãi tối thiểu vào cuối mỗi chu kỳ 30 ngày. Chu kỳ 30 ngày đầu tiên bắt đầu từ ngày giao dịch đầu tiên của bạn. Một ngày có lãi tối thiểu chỉ được tính nếu lợi nhuận trong ngày đó đạt ít nhất 0,25% số dư tài khoản. Chu kỳ 30 ngày sẽ được đặt lại vào cuối mỗi chu kỳ hoặc khi xử lý phần thưởng. Nếu không đáp ứng yêu cầu này vào cuối bất kỳ chu kỳ 30 ngày nào sẽ dẫn đến vi phạm quy tắc.`,
       message_dynamic: `Để đáp ứng mục tiêu này, bạn phải giao dịch ít nhất {minTradingDays} ngày trong chu kỳ thời gian hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Ngày giao dịch được định nghĩa là ngày có ít nhất một giao dịch được thực hiện. Nếu một giao dịch được giữ qua nhiều ngày, chỉ ngày giao dịch được thực hiện mới được coi là ngày giao dịch.`
     },
     tradingPeriod: {
       title: 'Tổng thời gian giao dịch',
       message: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`,
-      message_two: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`
+      message_two: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`,
+      message_instant: `Sự yên tâm là vô cùng quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt các nhà giao dịch dưới áp lực không cần thiết và do đó, Thời gian Giao dịch hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian tùy thích để đạt được Mục tiêu Lợi nhuận của mình.`
+    },
+    consistencyRewards: {
+      title: 'Điểm Nhất Quán',
+      message_instant: `V Prop Trader đã phát triển một chỉ số gọi là "Điểm Nhất Quán", để giúp các nhà giao dịch theo dõi tính nhất quán của họ. Chỉ số này đo lường mức độ nhất quán trong giao dịch của mỗi nhà giao dịch, với giá trị cao hơn cho thấy tính nhất quán trong giao dịch cao hơn, điều này có thể giúp các nhà giao dịch của chúng tôi đạt được kết quả tốt hơn, đây nên là mục tiêu cho bất kỳ ai muốn duy trì lâu dài trong lĩnh vực giao dịch.
+<br/><br/>
+Công thức tính Điểm Nhất Quán rất đơn giản: (1 – (giá trị tuyệt đối của ngày có lãi hoặc lỗ lớn nhất / tổng kết quả tuyệt đối của tất cả các ngày giao dịch)) x 100%.
+<br/><br/>
+Ví dụ:<br/>
+Kết quả của nhà giao dịch:<br/>
+Ngày 1: +100<br/>
+Ngày 2: -500<br/>
+Ngày 3: +800
+<br/><br/>
+Lãi lớn nhất trong ngày là 800.
+Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 800 = 1400.
+Điểm Nhất Quán = (1-(800/1400))x100 = 43%.）`
     }
   },
   ADD_CHALLENGE: {
@@ -236,7 +268,10 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: 'Loại thử thách',
       TWO_PHASE: 'Thử thách 2 giai đoạn',
-      ONE_PHASE: 'Thử thách 1 giai đoạn'
+      ONE_PHASE: 'Thử thách 1 giai đoạn',
+      INSTANT: 'Tức thì',
+      ONE_STEP: '1 Bước',
+      TWO_STEP: '2 Bước'
     },
     ACCOUNT_TYPE: 'Loại tài khoản',
     ACCOUNT_TYPE_INFO: {
@@ -1451,6 +1486,9 @@ export const TEXTS = {
       TOAST: 'Chức năng vẫn đang được cải thiện',
       CHAT: 'Trò chuyện trực tiếp',
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Chọn quy mô tài khoản của bạn',
+      INSTANT: 'Tức thì',
+      ONE_STEP: '1 Bước',
+      TWO_STEP: '2 Bước',
       ONE_PHASE: 'Một giai đoạn',
       TWO_PHASE: 'Hai giai đoạn',
       VBS_BASIC: 'V Basic',
@@ -1467,6 +1505,8 @@ export const TEXTS = {
       MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
       MAX_TOTAL_LOSS: 'Thua lỗ tối đa tổng cộng',
       MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      CONSISTENCY_REWARDS: 'Phần thưởng đồng đều',
+      REWARD_CYCLES: 'Vòng thưởng',
       TOTAL_PERIOD: 'Tổng thời gian',
       START_CHALLENGE: 'Bắt đầu thử thách',
       BUY_CHALLENGE: 'Mua thử thách',
@@ -1501,6 +1541,10 @@ export const TEXTS = {
       RATING: 'Đánh giá { rating } / 5 dựa trên',
       READ_MORE: 'Đọc thêm',
       READ_LESS: 'Đọc ít hơn'
+    },
+    CONTACT: {
+      TITLE: 'Liên hệ chúng tôi',
+      REGISTERED_ADDRESS: 'Địa chỉ đăng ký'
     }
   },
   TRADING_CONDITION: {
@@ -1631,7 +1675,8 @@ export const TEXTS = {
       FREE: 'Miễn phí',
       REFUNDABLE: 'Có thể hoàn lại',
       UNLIMITED: 'Không giới hạn',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: 'Mỗi hai tuần {percent}'
     },
     TITLES: {
       FEES: 'Phí',
@@ -1642,7 +1687,9 @@ export const TEXTS = {
       TRADING_PERIOD: 'Tổng thời gian giao dịch',
       MAXIMUM_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
       MAXIMUM_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
-      MINIMUM_TRADING_DAYS: 'Số ngày giao dịch tối thiểu'
+      MINIMUM_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      CONSISTENCY_REWARDS: 'Phần thưởng đồng đều',
+      REWARD_CYCLES: 'Vòng thưởng'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: 'Mua một tặng một'
