@@ -175,10 +175,10 @@ const isActive = name => {
       font-size: 13px;
       font-weight: 500;
       border: 1px solid #fff;
-      border-radius: 4px;
+      border-radius: 10px;
 
       &:hover {
-        background: rgb(255 255 255 / 10%);
+        opacity: 0.8;
       }
     }
 
@@ -190,10 +190,10 @@ const isActive = name => {
       font-size: 13px;
       font-weight: 500;
       border: none;
-      border-radius: 4px;
+      border-radius: 10px;
 
       &:hover {
-        background: #ff7e4f;
+        opacity: 0.8;
       }
     }
   }
