@@ -1,9 +1,9 @@
 import { ROUTES } from '@/constants/routes'
 
 // 导入PC端和共用组件
-import Home from '@/views/home/index.vue'
-import HomeMainPC from '@/views_pc/home/main/index.vue'
-import PromotionsPC from '@/views_pc/promotions/index.vue'
+import HomePC from '@/pc/views/home/index.vue'
+import HomeMainPC from '@/pc/views/home/main/index.vue'
+import PromotionsPC from '@/pc/views/promotions/index.vue'
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -14,7 +14,7 @@ export const pcNestedRoutes = [
       {
         path: '/home',
         name: ROUTES.HOME,
-        component: Home,
+        component: HomePC,
         redirect: '/home/main',
         meta: {
           keepAlive: true,

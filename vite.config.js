@@ -223,7 +223,8 @@ export default defineConfig(({ command, mode }) => {
         '@utils': resolve(__dirname, 'src/utils'),
         '@assets': resolve(__dirname, 'src/assets'),
         '@images': resolve(__dirname, 'src/assets/images'),
-        '@stores': resolve(__dirname, 'src/stores')
+        '@stores': resolve(__dirname, 'src/stores'),
+        '@pc': resolve(__dirname, 'src/pc')
       }
     },
 
