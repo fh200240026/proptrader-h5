@@ -2,48 +2,89 @@
   <el-header class="header">
     <div class="header-inner">
       <!-- LOGO -->
-      <div class="logo-container">
-        <!-- 建议用SVG或高清PNG，下面是SVG占位，可替换为您的LOGO -->
-        <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="logo" />
+      <div class="logo-container" @click="navigateTo(ROUTES.HOME)">
+        <img src="@/assets/images/logo/header-logo@2x.png" alt="Logo" class="logo" />
       </div>
       <!-- 主导航 -->
       <div class="nav-menu">
-        <a href="/" class="nav-item">Home</a>
-        <a href="/faq" class="nav-item">FAQ</a>
-        <a href="/trading" class="nav-item">Trading</a>
-        <a href="/about" class="nav-item">About us</a>
-        <a href="/affiliate" class="nav-item">Affiliate</a>
+        <span
+          v-for="item in navItems"
+          :key="item.name"
+          class="nav-item"
+          :class="{ active: isActive(item.name) }"
+          @click="navigateTo(item.name)"
+        >
+          {{ item.title }}
+        </span>
       </div>
       <!-- 右侧按钮 -->
       <div class="header-actions">
-        <el-button class="signup-btn" plain>Sign up</el-button>
-        <el-button class="login-btn" type="primary">Log in</el-button>
+        <el-button class="header-btn signup-btn" plain @click="navigateTo(ROUTES.REGISTER)"
+          >Sign up</el-button
+        >
+        <el-button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.LOGIN)"
+          >Log in</el-button
+        >
       </div>
     </div>
   </el-header>
 </template>
 
 <script setup>
+import { useRouter, useRoute } from 'vue-router'
+import { ref } from 'vue'
+import { ROUTES } from '@/constants/routes'
+
 defineOptions({ name: 'Header' })
+
+const router = useRouter()
+const route = useRoute()
+
+// 导航菜单数据
+const navItems = ref([
+  { title: 'Home', name: ROUTES.HOME },
+  { title: 'FAQ', name: ROUTES.FAQ },
+  { title: 'Trading', name: ROUTES.ACCOUNT }, // 假设Trading对应账户页面
+  { title: 'About us', name: ROUTES.CONTACT_US }, // 假设About us对应联系我们页面
+  { title: 'Affiliate', name: ROUTES.AFFILIATE }
+])
+
+// 导航函数
+const navigateTo = name => {
+  router.push({ name })
+}
+
+// 判断当前路由是否激活
+const isActive = name => {
+  return route.name === name
+}
 </script>
 
 <style lang="scss" scoped>
 .header {
   position: absolute;
   top: 0;
-  z-index: 50;
+  z-index: 10;
   width: 100%;
-  height: 60px;
+  height: 100px;
   padding: 0;
+  background: rgb(255 255 255 / 5%);
+  font-family: $font-family-sf-ui-display;
+
+  * {
+    font-family: $font-family-sf-ui-display;
+  }
+
+  // filter: blur(10px);
 
   &::after {
-    content: '';
     position: absolute;
     top: 0;
     left: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
-    background: rgb(255 255 255 / 5%);
+    content: '';
     filter: blur(10px);
   }
 
@@ -52,18 +93,20 @@ defineOptions({ name: 'Header' })
     justify-content: space-between;
     align-items: center;
     height: 100%;
+    min-width: 1080px;
+    max-width: 1360px;
     margin: 0 auto;
-    padding: 0 20px;
-    max-width: 1280px;
   }
 
   .logo-container {
     display: flex;
     align-items: center;
+    height: 100%;
+    cursor: pointer;
 
     .logo {
-      width: auto;
-      height: 28px;
+      height: 100%;
+      padding: 20px 0;
       object-fit: contain;
     }
   }
@@ -73,31 +116,38 @@ defineOptions({ name: 'Header' })
     justify-content: center;
     align-items: center;
     flex: 1;
+    gap: 8%;
 
     .nav-item {
       position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       height: 60px;
       padding: 0 15px;
       color: #fff;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 60px;
+      font-size: 20px;
+      font-weight: 500;
       text-decoration: none;
       transition: all 0.2s;
+      line-height: 18px;
+      cursor: pointer !important;
+      user-select: none;
 
       &:hover,
       &.active {
-        color: #fff;
+        color: #e25728;
+        transform: scale(1.1);
 
-        &::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background-color: #fff;
-        }
+        // &::after {
+        //   content: '';
+        //   position: absolute;
+        //   bottom: 0;
+        //   left: 0;
+        //   width: 100%;
+        //   height: 2px;
+        //   background-color: #fff;
+        // }
       }
     }
   }
@@ -106,6 +156,17 @@ defineOptions({ name: 'Header' })
     display: flex;
     gap: 10px;
 
+    .header-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 118px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
     .signup-btn {
       height: 34px;
       padding: 0 16px;
@@ -113,7 +174,7 @@ defineOptions({ name: 'Header' })
       color: #fff;
       font-size: 13px;
       font-weight: 500;
-      border: 1px solid rgb(255 255 255 / 80%);
+      border: 1px solid #fff;
       border-radius: 4px;
 
       &:hover {
@@ -124,7 +185,7 @@ defineOptions({ name: 'Header' })
     .login-btn {
       height: 34px;
       padding: 0 16px;
-      background: #ff6934;
+      background: #e25728;
       color: #fff;
       font-size: 13px;
       font-weight: 500;
