@@ -68,76 +68,77 @@
 <style lang="scss" scoped>
 .pc-page-footer-bar {
   font-family: $font-family-sf-ui-display;
+  font-size: 0.052vw;
   .footer-header {
     background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
-    padding: 19.2px 0;
+    padding: 120em 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     .logo {
-      height: 12.8px;
-      margin-bottom: 6.4px;
+      height: 80em;
+      margin-bottom: 40em;
     }
     .text {
-      font-size: 10.24px;
+      font-size: 64em;
       line-height: 1.2;
       font-weight: bold;
-      width: 180px;
+      width: 17.58em;
       text-align: center;
       color: #fff;
-      margin-bottom: 7.68px;
+      margin-bottom: 0.75em;
     }
     .btn-group {
       display: flex;
       justify-content: center;
-      gap: 3.2px;
+      gap: 20em;
       .btn-item {
-        padding: 3.2px 5.12px;
-        font-size: 2.88px;
+        padding: 1.11em 1.6em;
+        font-size: 18em;
         line-height: 1;
         font-weight: 500;
         color: #fff;
         background: #e25728;
-        border-radius: 1.6px;
+        border-radius: 0.56em;
       }
     }
   }
   .footer-bar {
     background: #01272e;
-    padding: 10.24px 28.8px 25.6px;
+    padding: 64em 0 160em;
     display: flex;
     justify-content: center;
     color: #fff;
     .logo-info {
-      margin-right: 25.28px;
+      margin-right: 158em;
       .logo {
-        height: 9.6px;
-        margin-bottom: 6.4px;
+        height: 60em;
+        margin-bottom: 40em;
       }
       .info-text {
-        font-size: 2.56px;
+        font-size: 16em;
         font-weight: 500;
         opacity: 0.8;
-        width: 49px;
+        width: 19.125em;
       }
     }
     .footer-content {
       .title {
-        font-size: 2.88px;
+        font-size: 18em;
         line-height: 1.2;
         font-weight: bold;
-        margin-bottom: 3.84px;
+        margin-bottom: 1.33em;
       }
       .company-con {
-        margin-bottom: 7.68px;
+        margin-bottom: 48em;
         .list-flex-box {
           display: flex;
-          gap: 26.4px;
-          font-size: 2.88px;
+          gap: 18.33em;
+          font-size: 18em;
           line-height: 1.2;
           .list-con {
             .li {
-              margin-bottom: 2.56px;
+              margin-bottom: 0.88em;
               opacity: 0.8;
               &:last-child {
                 margin-bottom: 0;
@@ -148,22 +149,22 @@
       }
       .img-group {
         display: flex;
-        gap: 16px;
+        gap: 100em;
         .img-list {
-          margin-top: 5.12px;
+          margin-top: 32em;
           display: flex;
           align-items: center;
-          gap: 3.84px;
+          gap: 24em;
           .img {
-            height: 5.12px;
+            height: 32em;
           }
           .mini {
-            height: 3.84px;
+            height: 24em;
           }
           &.large {
             margin-top: unset;
             .img {
-              height: 7.68px;
+              height: 48em;
             }
           }
         }

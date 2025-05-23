@@ -1,11 +1,11 @@
 import { ROUTES } from '@/constants/routes'
 
 // 导入PC端和共用组件
-import FAQ from '@/views_pc/faq/index.vue'
-import FAQPC from '@/views_pc/faq/main/index.vue'
 import HomePC from '@/pc/views/home/index.vue'
 import HomeMainPC from '@/pc/views/home/main/index.vue'
 import PromotionsPC from '@/pc/views/promotions/index.vue'
+import FAQ from '@/pc/faq/index.vue'
+import FAQPC from '@/pc/faq/main/index.vue'
 
 // PC端的路由配置
 export const pcNestedRoutes = [

@@ -1,6 +1,6 @@
 <template>
   <div>11111</div>
-  <PCPageFooterBar />
+  <FooterItem />
 </template>
 
 <script setup name="FAQMain">
@@ -12,7 +12,7 @@ import { useKeepScroll } from '@/composables/useKeepScroll'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
-import PCPageFooterBar from '@/components/common/PCPageFooterBar.vue'
+import FooterItem from '@/pc/components/common/Footer.vue'
 const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
