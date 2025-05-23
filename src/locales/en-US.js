@@ -2161,8 +2161,27 @@ export const ENUMS = {
   }
 }
 
+export const PC_TEXT = {
+  FOOTER: {
+    HEADER: 'Discover your potential and become a V Prop Trader',
+    HEADER_BTN1: 'Start Challenge',
+    HEADER_BTN2: 'Free Tral',
+    BAR: {
+      INFO: "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
+      COMPANY: 'Company',
+      ABOUT_US: 'About Us',
+      HOW: 'How V Prop Trader works',
+      AFFILIATE: 'Affiliate Programme',
+      HREF: 'V Prop Trader.COM',
+      PAYMENT: 'Payment',
+      SOCIAL: 'Socials'
+    }
+  }
+}
+
 export default {
   ...TEXTS,
+  PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
 }
