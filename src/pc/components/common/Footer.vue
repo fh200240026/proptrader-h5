@@ -100,6 +100,11 @@
         color: #fff;
         background: #e25728;
         border-radius: 0.56em;
+        cursor: pointer;
+        transform: all 0.3s;
+        &:hover {
+          opacity: 0.9;
+        }
       }
     }
   }
@@ -133,7 +138,7 @@
         margin-bottom: 48em;
         .list-flex-box {
           display: flex;
-          gap: 18.33em;
+          gap: 9.16em;
           font-size: 18em;
           line-height: 1.2;
           .list-con {
