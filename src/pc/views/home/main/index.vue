@@ -1,9 +1,10 @@
 <template>
   <div class="home-main" ref="homeMainRef">
+    <Header />
     <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
-    <div class="home-fixed-logo-container">
+    <!-- <div class="home-fixed-logo-container">
       <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
-    </div>
+    </div> -->
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
@@ -19,11 +20,12 @@
     </div>
     <home-popups-dialog v-if="showAdDialog" />
   </div>
-  <tab-bar />
+  <!-- <tab-bar /> -->
 </template>
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+import Header from '@/pc/components/common/Header.vue'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
@@ -109,8 +111,7 @@ onActivated(() => {
   position: relative;
   width: 100%;
   height: 100%;
-  margin-top: calc(env(safe-area-inset-top));
-  margin-top: calc(constant(safe-area-inset-top));
+  margin-top: 0;
   background: linear-gradient(180deg, #003640 37%, #074854 100%);
   overflow: hidden;
   touch-action: none;

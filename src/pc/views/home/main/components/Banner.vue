@@ -1,0 +1,156 @@
+<template>
+  <div class="banner-container">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1>Where Traders Become <span class="highlight">Professionals</span></h1>
+      </div>
+      <el-button class="join-btn" type="primary" @click="handleJoinClick">JOIN US NOW</el-button>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth-dialog'
+
+defineOptions({
+  name: 'BannerPC'
+})
+
+const router = useRouter()
+const { checkIsLogin } = useAuthStore()
+
+// 处理"加入我们"按钮点击
+const handleJoinClick = () => {
+  if (checkIsLogin()) {
+    router.push('/challenge')
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.banner-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 1080px;
+  background: url('@/pc/assets/images/home/pc-home-banner@2x.jpg') no-repeat center center;
+  background-size: cover;
+  overflow: visible;
+  font-family: $font-family-sf-ui-display;
+
+  * {
+    font-family: $font-family-sf-ui-display;
+  }
+
+  &::after {
+    position: absolute;
+    bottom: -35px;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 70px;
+    content: '';
+    background: linear-gradient(180deg, #001936 0%, #00353f 100%);
+  }
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 100px 40px 20px;
+  max-width: 1920px;
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  h1 {
+    color: #fff;
+    font-size: 80px;
+    font-weight: 800;
+    margin-bottom: 60px;
+    max-width: 80%;
+
+    .highlight {
+      // color: #00c8ff;
+    }
+  }
+}
+
+.join-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 234px;
+  height: 64px;
+  padding: 0 35px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  background-color: #e25728;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  line-height: 18px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (width >= 1920px) {
+  .banner-container {
+  }
+
+  .banner-text {
+    h1 {
+      font-size: 120px;
+    }
+  }
+}
+
+// 响应式样式适配
+@media (width <= 1600px) {
+  .banner-container {
+  }
+
+  .banner-text {
+    h1 {
+      font-size: 80px;
+    }
+  }
+}
+
+@media (width <= 1200px) {
+  .banner-container {
+  }
+
+  .banner-text {
+    h1 {
+      font-size: 64px;
+    }
+  }
+}
+
+@media (width <= 960px) {
+  .banner-container {
+  }
+
+  .banner-text {
+    h1 {
+      font-size: 52px;
+    }
+  }
+}
+</style>
