@@ -13,7 +13,7 @@
       <a href="javascript:void(0);" class="icon-link"
         ><img src="@/assets/images/home/home-link-youtube@2x.png" alt="YouTube"
       /></a>
-      <a href="https://discord.gg/b9PNJgeP" target="_blank" class="icon-link"
+      <a href="https://discord.gg/NpWvYeHCDG" target="_blank" class="icon-link"
         ><img src="@/assets/images/home/home-link-discord@2x.png" alt="Discord"
       /></a>
       <a href="javascript:void(0);" class="icon-link"

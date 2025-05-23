@@ -29,9 +29,9 @@
         :class="{ active: selectedPhase === 'one-phase' }"
         data-option="one-phase"
       >
-        <div class="popular-tag">
+        <!-- <div class="popular-tag">
           <img src="@/assets/images/home/home-popular@2x.png" alt="popular" class="popular-icon" />
-        </div>
+        </div> -->
         {{ t('HOME.ACCOUNTSIZE.ONE_STEP') }}
       </div>
       <div
@@ -72,11 +72,11 @@
       <van-icon name="success" class="success-icon" /> {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
     </div>
     <div v-else class="account-features pro-features">
-      <div class="feature-item">
+      <div v-if="selectedPhase !== 'instant'" class="feature-item">
         <van-icon name="success" class="success-icon" />
         {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
       </div>
-      <div class="feature-item">
+      <div v-if="selectedPhase !== 'instant'" class="feature-item">
         <van-icon name="success" class="success-icon" />
         {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
       </div>

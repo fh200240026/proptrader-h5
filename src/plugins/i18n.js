@@ -17,12 +17,16 @@ import frFR from '@/locales/fr-FR'
 let i18n
 
 // 提供一个安全的获取翻译的函数
-export function t(key) {
+export function t(key, params = {}) {
   if (!i18n || !i18n.global) {
     console.warn('i18n 尚未初始化，返回原始 key:', key)
     return key
   }
-  return i18n.global.t(key)
+  try {
+    return i18n.global.t(key, params)
+  } catch (error) {
+    return key
+  }
 }
 
 // 支持的语言列表名称 - 从enums.js导入
