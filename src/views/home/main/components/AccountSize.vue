@@ -290,6 +290,23 @@
       </van-button>
     </div>
 
+    <!-- TERMS_OF_USE -->
+    <div class="terms-of-use" @click="termsDialogVisible = true">
+      {{ t('HOME.TERMS.PLEASE_CHECK') }}
+      <span class="a-btn">{{ t('HOME.TERMS.TERMS_OF_USE') }}</span>
+      {{ $t('HOME.TERMS.FOR_DETAILED_INFO') }}
+    </div>
+
+    <!-- TermsOfUseDialog -->
+    <info-dialog-type2
+      v-model="termsDialogVisible"
+      :title="t('HOME.TERMS.TITLE')"
+      :type="dialogConfig.type"
+      :height="dialogConfig.height"
+    >
+      <div v-html="t('HOME.TERMS.MESSAGES')"></div>
+    </info-dialog-type2>
+
     <!-- 添加信息弹窗组件 -->
     <info-dialog-type2
       v-model="dialogVisible"
@@ -351,6 +368,7 @@ const tableRows = [
   { key: 'CONSISTENCY_REWARDS', type: 'consistencyRewards' }
 ]
 
+const termsDialogVisible = ref(false)
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
@@ -1166,6 +1184,20 @@ const rewardCycles = computed(() => {
       transform: scale(0.98);
       opacity: 0.9;
     }
+  }
+}
+
+.terms-of-use {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 30px;
+  cursor: pointer;
+  .a-btn {
+    text-decoration: underline;
+  }
+  &:active {
+    opacity: 1;
   }
 }
 </style>
