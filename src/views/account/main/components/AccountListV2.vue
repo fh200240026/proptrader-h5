@@ -295,7 +295,7 @@
 
           <!-- 证书按钮 -->
           <van-button
-            v-if="account.challengeType !== 3"
+            v-if="account.challengeType !== 3 && getActiveCardTab(account) !== 3"
             class="action-btn certificate-btn"
             :class="{ disabled: !isCertificateEnabled(account, getActiveCardTab(account)) }"
             @click="handleAction('certificate', account, getActiveCardTab(account))"
