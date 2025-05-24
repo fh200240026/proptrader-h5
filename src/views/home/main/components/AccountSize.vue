@@ -291,21 +291,11 @@
     </div>
 
     <!-- TERMS_OF_USE -->
-    <div class="terms-of-use" @click="termsDialogVisible = true">
+    <div class="terms-of-use" @click="handleGoTerms">
       {{ t('HOME.TERMS.PLEASE_CHECK') }}
       <span class="a-btn">{{ t('HOME.TERMS.TERMS_OF_USE') }}</span>
       {{ $t('HOME.TERMS.FOR_DETAILED_INFO') }}
     </div>
-
-    <!-- TermsOfUseDialog -->
-    <info-dialog-type2
-      v-model="termsDialogVisible"
-      :title="t('HOME.TERMS.TITLE')"
-      :type="dialogConfig.type"
-      :height="dialogConfig.height"
-    >
-      <div v-html="t('HOME.TERMS.MESSAGES')"></div>
-    </info-dialog-type2>
 
     <!-- 添加信息弹窗组件 -->
     <info-dialog-type2
@@ -736,6 +726,10 @@ const goToChallenge = () => {
     balance: currentBalanceValue.value
   }
   router.push({ name: ROUTES.ADD_CHALLENGE, query: params })
+}
+
+const handleGoTerms = () => {
+  router.push({ name: ROUTES.TERMS })
 }
 
 // 获取是否当前的值是否是null

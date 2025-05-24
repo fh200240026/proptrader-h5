@@ -67,6 +67,7 @@ import TestPay from '@/views/test-pay/index.vue'
 import Affiliate from '@/views/affiliate/index.vue'
 import AffiliateCommissionDetails from '@/views/affiliate/AffiliateCommissionDetails.vue'
 import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory.vue'
+import TermsOfUse from '@/views/home/terms/index.vue'
 // 原始的多层级路由配置
 export const nestedRoutes = [
   {
@@ -205,6 +206,11 @@ export const nestedRoutes = [
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
             component: Promotions
+          },
+          {
+            path: 'terms',
+            name: ROUTES.TERMS,
+            component: TermsOfUse
           }
         ]
       },
