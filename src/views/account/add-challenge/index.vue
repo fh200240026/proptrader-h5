@@ -136,11 +136,11 @@
               {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
             </div>
             <div v-else class="account-features pro-features">
-              <div class="feature-item">
+              <div v-if="formData.challengeType !== 3" class="feature-item">
                 <van-icon name="success" class="success-icon" />
                 {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
               </div>
-              <div class="feature-item">
+              <div v-if="formData.challengeType !== 3" class="feature-item">
                 <van-icon name="success" class="success-icon" />
                 {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
               </div>
