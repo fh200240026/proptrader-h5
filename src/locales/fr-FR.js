@@ -300,6 +300,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       "Avec un type de compte VBS Pro, vous pouvez conserver des trades pendant la nuit et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le type de compte Pro est de 1:30.",
+    INSTANT_PRO_INFO:
+      "Avec un type de compte VBS Pro.L'effet de levier sur le type de compte Pro est de 1:30.",
     TERMS_TITLE: 'CONDITIONS GÉNÉRALES DU PROP TRADER (CGP)',
     CONFIRM_BUTTON: 'Confirmer et procéder au paiement',
     BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert',
@@ -788,6 +790,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       "Avec un type de compte VBS Pro, vous pouvez maintenir des positions overnight et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le compte Pro est de 1:30.",
+    INSTANT_PRO_INFO:
+      "Avec un type de compte VBS Pro.L'effet de levier sur le type de compte Pro est de 1:30.",
     BUTTON: {
       CONFIRM: "Commencer l'essai gratuit"
     },

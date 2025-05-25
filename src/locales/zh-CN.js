@@ -295,6 +295,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       '使用 VBS Pro 账户类型，您可以隔夜和周末持有交易。您还可以在新闻发布期间进行交易。Pro账户类型的杠杆为1:30。',
+    INSTANT_PRO_INFO: '使用 VBS Pro 账户类型。Pro账户类型的杠杆为1:30。',
     TERMS_TITLE: 'PROP TRADER 条款和条件 (PTC)',
     CONFIRM_BUTTON: '确认并继续支付',
     BUY_ONE_GET_ONE_FREE: '买一赠一',
@@ -774,6 +775,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       '使用 VBS Pro 账户类型，您可以隔夜和周末持有交易。您还可以在新闻发布期间进行交易。Pro 账户类型的杠杆为 1:30。',
+    INSTANT_PRO_INFO: '使用 VBS Pro 账户类型。Pro 账户类型的杠杆为 1:30。',
     BUTTON: {
       CONFIRM: '开始免费试用'
     },

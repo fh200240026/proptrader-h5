@@ -296,6 +296,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     PRO_INFO:
       'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian có tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
+    INSTANT_PRO_INFO: 'Với loại tài khoản VBS Pro. Đòn bẩy trên loại tài khoản Pro là 1:30.',
     TERMS_TITLE: 'ĐIỀU KHOẢN VÀ ĐIỀU KIỆN PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Xác nhận & Tiến hành thanh toán',
     BUY_ONE_GET_ONE_FREE: 'Mua một tặng một',
@@ -779,6 +780,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     PRO_INFO:
       'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian công bố tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
+    INSTANT_PRO_INFO: 'Với loại tài khoản VBS Pro. Đòn bẩy trên loại tài khoản Pro là 1:30.',
     BUTTON: {
       CONFIRM: 'Bắt đầu dùng thử miễn phí'
     },

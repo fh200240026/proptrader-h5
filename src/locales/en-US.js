@@ -309,6 +309,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+    INSTANT_PRO_INFO: 'With an VBS Pro account type. The leverage on the Pro account type is 1:30.',
     TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
     CONFIRM_BUTTON: 'Confirm & Proceed to payment',
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
@@ -796,6 +797,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+    INSTANT_PRO_INFO: 'With an VBS Pro account type. The leverage on the Pro account type is 1:30.',
     BUTTON: {
       CONFIRM: 'Start Free Trial'
     },

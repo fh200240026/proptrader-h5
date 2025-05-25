@@ -303,6 +303,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Com um tipo de conta VBS Pro, pode manter negociações durante a noite e ao longo do fim de semana. Também pode negociar durante os lançamentos de notícias. A alavancagem no tipo de conta Pro é 1:30.',
+    INSTANT_PRO_INFO: 'Com um tipo de conta VBS Pro. A alavancagem no tipo de conta Pro é 1:30.',
     TERMS_TITLE: 'TERMOS E CONDIÇÕES DO PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Confirmar e Prosseguir para o pagamento',
     BUY_ONE_GET_ONE_FREE: 'Compre um e Receba um Grátis',
@@ -790,6 +791,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Com um tipo de conta VBS Pro, pode manter negociações durante a noite e ao longo do fim de semana. Também pode negociar durante os lançamentos de notícias. A alavancagem no tipo de conta Pro é 1:30.',
+    INSTANT_PRO_INFO: 'Com um tipo de conta VBS Pro. A alavancagem no tipo de conta Pro é 1:30.',
     BUTTON: {
       CONFIRM: 'Iniciar Teste Gratuito'
     },

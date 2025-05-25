@@ -1282,7 +1282,10 @@ const showProAccountInfo = () => {
   dialogVisible.value = true
   currentDialogInfo.value = {
     title: t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME'),
-    message: t('ADD_CHALLENGE.PRO_INFO'),
+    message:
+      formData.challengeType === 3
+        ? t('ADD_CHALLENGE.INSTANT_PRO_INFO')
+        : t('ADD_CHALLENGE.PRO_INFO'),
     type: 'default'
   }
 }

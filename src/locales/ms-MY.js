@@ -299,6 +299,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Dengan jenis akaun VBS Pro, anda boleh memegang perdagangan semalaman dan sepanjang hujung minggu. Anda juga boleh berdagang semasa siaran berita. Leverage pada jenis akaun Pro adalah 1:30.',
+    INSTANT_PRO_INFO: 'Dengan jenis akaun VBS Pro.  Leverage pada jenis akaun Pro adalah 1:30.',
     TERMS_TITLE: 'TERMA DAN SYARAT PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Sahkan & Teruskan ke pembayaran',
     BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma',
@@ -783,6 +784,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Dengan jenis akaun VBS Pro, anda boleh memegang perdagangan semalaman dan sepanjang hujung minggu. Anda juga boleh berdagang semasa siaran berita. Leverage pada jenis akaun Pro adalah 1:30.',
+    INSTANT_PRO_INFO: 'Dengan jenis akaun VBS Pro.  Leverage pada jenis akaun Pro adalah 1:30.',
     BUTTON: {
       CONFIRM: 'Mulakan Percubaan Percuma'
     },

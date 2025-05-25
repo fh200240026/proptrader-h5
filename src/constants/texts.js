@@ -252,6 +252,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+    INSTANT_PRO_INFO: 'With an VBS Pro account type. The leverage on the Pro account type is 1:30.',
     TERMS_TITLE: 'PROP TRADER TERMS AND CONDITIONS (PTC)',
     CONFIRM_BUTTON: 'Confirm & Proceed to payment',
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
@@ -671,6 +672,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     },
     PRO_INFO:
       'With an VBS Pro account type, you can hold trades overnight and over the weekend. You can also trade during the news releases. The leverage on the Pro account type is 1:30.',
+    INSTANT_PRO_INFO: 'With an VBS Pro account type. The leverage on the Pro account type is 1:30.',
     BUTTON: {
       CONFIRM: 'Start Free Trial'
     },

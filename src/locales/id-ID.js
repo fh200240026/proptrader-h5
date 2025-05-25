@@ -300,6 +300,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Dengan tipe akun VBS Pro, Anda dapat memegang trading overnight dan selama akhir pekan. Anda juga dapat trading selama rilis berita. Leverage pada tipe akun Pro adalah 1:30.',
+    INSTANT_PRO_INFO: 'Dengan tipe akun VBS Pro. Leverage pada tipe akun Pro adalah 1:30.',
     TERMS_TITLE: 'SYARAT DAN KETENTUAN PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Konfirmasi & Lanjutkan ke pembayaran',
     BUY_ONE_GET_ONE_FREE: 'Beli satu Gratis satu',
@@ -784,6 +785,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     PRO_INFO:
       'Dengan tipe akun VBS Pro, Anda dapat memegang trading overnight dan selama akhir pekan. Anda juga dapat trading selama rilis berita. Leverage pada tipe akun Pro adalah 1:30.',
+    INSTANT_PRO_INFO: 'Dengan tipe akun VBS Pro. Leverage pada tipe akun Pro adalah 1:30.',
     BUTTON: {
       CONFIRM: 'Mulai Uji Coba Gratis'
     },
