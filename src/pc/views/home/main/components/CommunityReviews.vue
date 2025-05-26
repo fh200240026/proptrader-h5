@@ -67,7 +67,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
-import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import StartChallengeButton from './StartChallengeButton.vue'
 import { useI18n } from 'vue-i18n'
 
 defineOptions({
@@ -158,15 +158,20 @@ watch(
 <style lang="scss" scoped>
 .community-reviews {
   position: relative;
-  padding: 40px 16px 0;
+  padding: 116px 16px 0;
+  background: #043f4a;
   color: #fff;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   .section-title {
-    font-family: $font-family-sf-ui-display;
-    font-size: 30px;
+    font-size: 64px;
     font-weight: bold;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 40px;
     line-height: 32px;
   }
 
@@ -174,12 +179,11 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: $font-family-sf-ui-display;
-    margin-bottom: 24px;
+    margin-bottom: 50px;
 
     .rating-text {
       color: #fff;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 500;
       font-weight: normal;
       line-height: 10.49px;
@@ -206,14 +210,15 @@ watch(
   .reviews-container {
     position: relative;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 24px;
+    max-width: 1500px;
+    margin: 0 auto 24px;
   }
 
   .review-card {
     position: relative;
-    width: 100%;
+    width: 350px;
     padding: 12px 16px;
     background: #225e69;
     border-radius: 4px;

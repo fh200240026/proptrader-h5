@@ -155,12 +155,15 @@ function onCardClick(trader) {
   &::before {
     position: absolute;
     top: 127px;
-    left: 180px;
+    left: 220px;
     z-index: 2;
     width: 80px;
     height: 400px;
-    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    backdrop-filter: blur(8px);
+
+    // background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    // backdrop-filter: blur(8px);
+    opacity: 1;
+    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
     content: '';
     pointer-events: none;
   }
@@ -168,12 +171,16 @@ function onCardClick(trader) {
   &::after {
     position: absolute;
     top: 127px;
-    right: 180px;
+    right: 220px;
     z-index: 2;
     width: 80px;
     height: 400px;
-    background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    backdrop-filter: blur(8px);
+
+    // background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    // backdrop-filter: blur(8px);
+    transform: rotate(180deg);
+    opacity: 1;
+    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
     content: '';
     pointer-events: none;
   }

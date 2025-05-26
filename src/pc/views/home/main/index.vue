@@ -15,7 +15,8 @@
         <trader-testimonials />
         <global-earnings />
         <community-reviews />
-        <icon-links />
+        <!-- <icon-links /> -->
+        <FooterItem />
       </div>
     </div>
     <home-popups-dialog v-if="showAdDialog" />
@@ -26,6 +27,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import Header from '@/pc/components/common/Header.vue'
+import FooterItem from '@/pc/components/common/Footer.vue'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
@@ -158,7 +160,6 @@ onActivated(() => {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
-    padding-bottom: calc(env(safe-area-inset-bottom) + 45px);
 
     &::-webkit-scrollbar {
       display: none;
@@ -167,7 +168,6 @@ onActivated(() => {
 
   .scroll-content {
     min-height: 100%;
-    padding-bottom: 25px;
     overscroll-behavior: none;
     position: relative;
     z-index: 1;
