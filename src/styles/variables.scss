@@ -11,7 +11,14 @@ $warning-color: #faad14;
 // 添加全局字体变量
 // $font-family-base: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
 //   "Open Sans", "Helvetica Neue", sans-serif;
-$font-family-base: "Sans-Serif", system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
+$font-family-base:
+  "Sans-Serif",
+  system-ui,
+  sans-serif,
+  apple color emoji,
+  segoe ui emoji,
+  segoe ui symbol,
+  noto color emoji;
 $font-family-normal: arialmt, $font-family-base;
 $font-family-semibold: applesdgothicneo-semibold, $font-family-base;
 $font-family-bold: arial-boldmt;
@@ -30,7 +37,7 @@ $font-family-whisper-regular: "Whisper-Regular";
 
 // 添加字体声明
 @font-face {
-  font-family: "Sans-Serif";
+  font-family: sans-serif;
   src: url("@/assets/fonts/Sans-Serif.ttf") format("truetype");
   font-style: normal;
   font-display: block;
@@ -117,15 +124,14 @@ $font-family-whisper-regular: "Whisper-Regular";
   font-style: normal;
   font-display: block; // 使用block确保字体只加载一次
 }
+
 @font-face {
-  font-family: "Whisper-Regular";
+  font-family: Whisper-Regular;
   src: url("@/assets/fonts/Whisper-Regular.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: block; // 使用block确保字体只加载一次
 }
-
-
 
 // 文本颜色
 $text-black-0: #000;

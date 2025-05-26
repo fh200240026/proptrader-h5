@@ -79,9 +79,12 @@ const props = defineProps({
 
 // 添加计算属性来获取挑战类型文本
 const getChallengeTypeText = computed(() => {
-  return props.account?.challengeType === 0
-    ? t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CHALLENGE_TYPE.TWO_PHASE')
-    : t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.CHALLENGE_TYPE.ONE_PHASE')
+  const mapper = new Map([
+    [0, t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE')],
+    [1, t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE')],
+    [3, t('ADD_CHALLENGE.CHALLENGE_TYPE.INSTANT')]
+  ])
+  return mapper.get(props.account?.challengeType)
 })
 
 const showCredentialsDialog = ref(false)

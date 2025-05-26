@@ -24,6 +24,7 @@
         <!-- 步骤TAB栏 - 现在移到每个账户卡片内部 -->
         <div class="step-tabs">
           <div
+            v-if="account.challengeType !== 3"
             class="tab-item"
             :class="{
               active: getActiveCardTab(account) === 1,
@@ -71,7 +72,7 @@
           </div>
           <!-- 只在两步挑战时显示Step 2标签 -->
           <div
-            v-if="account.challengeType !== 1"
+            v-if="account.challengeType !== 1 && account.challengeType !== 3"
             class="tab-item"
             :class="{
               active: getActiveCardTab(account) === 2,
@@ -198,8 +199,10 @@
               <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
               <span class="value">{{
                 Number(account.challengeType) === 1
-                  ? t('HOME.ACCOUNTSIZE.ONE_PHASE')
-                  : t('HOME.ACCOUNTSIZE.TWO_PHASE')
+                  ? t('HOME.ACCOUNTSIZE.ONE_STEP')
+                  : Number(account.challengeType) === 3
+                    ? t('HOME.ACCOUNTSIZE.INSTANT')
+                    : t('HOME.ACCOUNTSIZE.TWO_STEP')
               }}</span>
             </div>
           </div>
@@ -292,6 +295,7 @@
 
           <!-- 证书按钮 -->
           <van-button
+            v-if="account.challengeType !== 3 && getActiveCardTab(account) !== 3"
             class="action-btn certificate-btn"
             :class="{ disabled: !isCertificateEnabled(account, getActiveCardTab(account)) }"
             @click="handleAction('certificate', account, getActiveCardTab(account))"
@@ -414,8 +418,12 @@ const getActiveCardTab = account => {
   const accountKey = `${account.step1Login}_${account.step2Login}_${account.step3Login}`
   // 如果没有设置，默认显示账户当前所处步骤
   if (!activeCardTabs[accountKey]) {
+    // Instant挑战时，直接显示第3步
+    if (account.challengeType === 3) {
+      activeCardTabs[accountKey] = 3
+    }
     // 一步挑战的情况，如果当前步骤是2，显示为3(Final)
-    if (account.challengeType === 1 && account.step === 2) {
+    else if (account.challengeType === 1 && account.step === 2) {
       activeCardTabs[accountKey] = 3
     } else {
       activeCardTabs[accountKey] = account.step || 1
@@ -926,7 +934,12 @@ onMounted(async () => {
     // 初始化每个账户的默认激活Tab
     data.forEach(account => {
       const accountKey = `${account.step1Login}_${account.step2Login}_${account.step3Login}`
-      activeCardTabs[accountKey] = account.step || 1
+      // Instant挑战时，直接显示第3步
+      if (account.challengeType === 3) {
+        activeCardTabs[accountKey] = 3
+      } else {
+        activeCardTabs[accountKey] = account.step || 1
+      }
     })
 
     // 检查是否有需要弹窗的账户
@@ -1081,6 +1094,12 @@ const getStepTabText = (account, step) => {
 // 将showCertificateButton改名为isCertificateEnabled
 const isCertificateEnabled = (account, stepNumber) => {
   const isOnePhaseChallenge = account.challengeType === 1
+  const isInstantChallenge = account.challengeType === 3
+
+  // Instant挑战不显示证书按钮
+  if (isInstantChallenge) {
+    return false
+  }
 
   // 两步挑战逻辑
   if (!isOnePhaseChallenge) {

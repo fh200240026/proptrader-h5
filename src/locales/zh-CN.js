@@ -167,7 +167,8 @@ export const TEXTS = {
     fees: {
       title: '费用',
       message: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
-      message_two: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。'
+      message_two: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
+      message_instant: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。'
     },
     profitTarget: {
       title: '盈利目标',
@@ -175,6 +176,8 @@ export const TEXTS = {
         'V Prop Trader 挑战中的盈利目标设定为初始余额的 10%。这意味着交易员需要在无限的交易周期内通过已平仓的交易实现该利润。所有仓位必须平仓才能进入下一阶段。例如：若您参与 $100,000 的挑战账户，盈利目标为 $10,000。',
       message_two:
         'V Prop Trader 挑战的盈利目标为初始余额的 10%，评估阶段为 5%。这意味着交易员需要在无限的交易周期内通过已平仓的交易实现该利润。所有仓位必须平仓才能进入下一阶段。例如：若您参与 $100,000 的挑战账户，挑战阶段盈利目标为 $10,000，验证阶段为 $5,000。',
+      message_instant:
+        'V Prop Trader 挑战的盈利目标为初始余额的 10%。这意味着交易员需要在无限的交易周期内通过已平仓的交易实现该利润。所有仓位必须平仓才能进入下一阶段。例如：若您参与 $100,000 的挑战账户，盈利目标为 $10,000。',
       message_dynamic:
         'V Prop Trader 挑战的盈利目标为初始余额的 {targetRate}%，评估阶段为 {targetRate}。这意味着交易员需要在无限的交易周期内通过已平仓的交易实现该利润。所有仓位必须平仓才能进入下一阶段。例如：若您参与 $100,000 的挑战账户，挑战阶段盈利目标为 ${targetAmount}，验证阶段为 ${targetAmount}。'
     },
@@ -184,6 +187,17 @@ export const TEXTS = {
         '该规则也被称为“交易者的每日止损”。根据我们的规则，该止损被设定为初始账户余额的4%。规则指出，在一天中的任何时刻 [CE(S)T = 中欧（夏令）时间]，所有已平仓交易的结果加上当前浮动盈亏（利润/亏损）之和，不得触及设定的每日亏损限额。计算公式如下：<br/><br/>当前每日亏损 = 当天已平仓交易的结果 + 当前持仓的盈亏。<br/><br/>例如，在一次 V Prop Trader 挑战中，初始账户余额为$200,000，每日最大亏损限额为$8,000。如果你在已平仓交易中亏损了$6,000，那么当日账户最多只能再亏损$2,000。同时，浮动亏损也不得超过-$2,000。该限额包含佣金和掉期费用。<br/><br/>反之，如果你当天盈利$5,000，那么你最多可亏损$13,000，但不能超过此限额。再次提醒，每日最大亏损也包含你的持仓。例如，如果你某天已平仓亏损$6,000，之后开了一个新仓位，该仓位一度浮亏$3,700，最终转盈，但此时已为时已晚。因为在某一时刻，你的股权每日亏损达到了-$9,700，超过了$8,000的限额。<br/><br/>请注意，每日最大亏损会在中欧时间午夜重置！假设你某天盈利$4,000，并且当日有一个持仓浮亏$11,000。当天你并未违反最大亏损限额。当前亏损为$7,000（$4,000已平仓利润 - $11,000浮动亏损）。但若你在午夜后仍持有该仓位，浮亏$11,000，那么就会违反每日亏损限制。因为前一天的盈利不计入新的一天，而该$11,000的亏损已超出$8,000限额。<br/><br/>每日最大亏损的设定为交易者提供了充足的交易空间，同时也为投资者明确了每日的风险。该规则对交易者与投资者均有利，因为账户不会跌破该限制。这也是为何最大亏损限额包括潜在的浮动亏损。',
       message_two:
         '该规则也被称为“交易者的每日止损”。根据我们的规则，该止损被设定为初始账户余额的5%。规则指出，在一天中的任何时刻 [CE(S)T = 中欧（夏令）时间]，所有已平仓交易的结果加上当前浮动盈亏（利润/亏损）之和，不得触及设定的每日亏损限额。计算公式如下：<br/><br/>当前每日亏损 = 当天已平仓交易的结果 + 当前持仓的盈亏。<br/><br/>例如，在一次 V Prop Trader 挑战中，初始账户余额为$200,000，每日最大亏损限额为$10,000。如果你在已平仓交易中亏损了$8,000，那么当日账户最多只能再亏损$2,000。同时，浮动亏损也不得超过-$2,000。该限额包含佣金和掉期费用。<br/><br/>反之，如果你当天盈利$5,000，那么你最多可亏损$15,000，但不能超过此限额。再次提醒，每日最大亏损也包含你的持仓。例如，如果你某天已平仓亏损$6,000，之后开了一个新仓位，该仓位一度浮亏$5,700，最终转盈，但此时已为时已晚。因为在某一时刻，你的股权每日亏损达到了-$11,700，超过了$10,000的限额。<br/><br/>请注意，每日最大亏损会在中欧时间午夜重置！假设你某天盈利$4,000，并且当日有一个持仓浮亏$13,000。当天你并未违反最大亏损限额。当前亏损为$9,000（$4,000已平仓利润 - $13,000浮动亏损）。但若你在午夜后仍持有该仓位，浮亏$13,000，那么就会违反每日亏损限制。因为前一天的盈利不计入新的一天，而该$13,000的亏损已超出$10,000限额。<br/><br/>每日最大亏损的设定为交易者提供了充足的交易空间，同时也为投资者明确了每日的风险。该规则对交易者与投资者均有利，因为账户不会跌破该限制。这也是为何最大亏损限额包括潜在的浮动亏损。',
+      message_instant: `该规则也被称为"交易者的每日止损"。根据我们的规则，该止损被设定为初始账户余额的3%。规则指出，在一天中的任何时刻 [CE(S)T = 中欧（夏令）时间]，所有已平仓交易的结果加上当前浮动盈亏（利润/亏损）之和，不得触及设定的每日亏损限额。计算公式如下：
+        <br/><br/>
+        当前每日亏损 = 当天已平仓交易的结果 + 当前持仓的盈亏。
+        <br/><br/>
+        例如，在一次 V Prop Trader 挑战中，初始账户余额为$200,000，每日最大亏损限额为$6,000。如果你在已平仓交易中亏损了$4,000，那么当日账户最多只能再亏损$2,000。同时，浮动亏损也不得超过-$2,000。该限额包含佣金和掉期费用。
+        <br/><br/>
+        反之，如果你当天盈利$5,000，那么你最多可亏损$11,000，但不能超过此限额。再次提醒，每日最大亏损也包含你的持仓。例如，如果你某天已平仓亏损$4,000，之后开了一个新仓位，该仓位一度浮亏$3,700，最终转盈，但此时已为时已晚。因为在某一时刻，你的股权每日亏损达到了-$7,700，超过了$6,000的限额。
+        <br/><br/>
+        请注意，每日最大亏损会在中欧时间午夜重置！假设你某天盈利$4,000，并且当日有一个持仓浮亏$7,000。当天你并未违反最大亏损限额。当前亏损为$3,000（$4,000已平仓利润 - $7,000浮动亏损）。但若你在午夜后仍持有该仓位，浮亏$7,000，那么就会违反每日亏损限制。因为前一天的盈利不计入新的一天，而该$7,000的亏损已超出$6,000限额。
+        <br/><br/>
+        每日最大亏损的设定为交易者提供了充足的交易空间，同时也为投资者明确了每日的风险。该规则对交易者与投资者均有利，因为账户不会跌破该限制。这也是为何最大亏损限额包括潜在的浮动亏损。`,
       message_dynamic: `该规则也被称为“交易者的每日止损”。根据我们的规则，该止损被设定为初始账户余额的{maxDailyLossRate}%。规则指出，在一天中的任何时刻 [CE(S)T = 中欧（夏令）时间]，所有已平仓交易的结果加上当前浮动盈亏（利润/亏损）之和，不得触及设定的每日亏损限额。计算公式如下：
       <br/><br/>
       当前每日亏损 = 当天已平仓交易的结果 + 当前持仓的盈亏。
@@ -196,6 +210,7 @@ export const TEXTS = {
         '此规则也被称为“账户止损”。在整个账户期间内，交易账户的净值在任何时候都不得低于初始账户余额的90%。例如，在一个初始余额为 $100,000 的 V Prop Trader 挑战中，最低允许净值为 $90,000。这是所有已平仓和未平仓头寸的总和（即账户净值，而非余额）。其计算逻辑与最大日亏损相同，唯一的区别在于它适用于整个测试期间，而不是一天。该限制包含佣金和掉期费。初始账户余额的10%作为亏损缓冲区，给予交易者足够的空间来证明其账户适合投资。这也是给投资者的一种保障，确保账户价值在任何情况下都不会低于90%。',
       message_two:
         '此规则也被称为“账户止损”。在整个账户期间内，交易账户的净值在任何时候都不得低于初始账户余额的90%。例如，在一个初始余额为 $100,000 的 V Prop Trader 挑战中，最低允许净值为 $90,000。这是所有已平仓和未平仓头寸的总和（即账户净值，而非余额）。其计算逻辑与最大日亏损相同，唯一的区别在于它适用于整个测试期间，而不是一天。该限制包含佣金和掉期费。初始账户余额的10%作为亏损缓冲区，给予交易者足够的空间来证明其账户适合投资。这也是给投资者的一种保障，确保账户价值在任何情况下都不会低于90%。',
+      message_instant: `此规则也被称为"账户止损"。在整个账户期间内，交易账户的净值在任何时候都不得低于初始账户余额的95%。例如，在一个初始余额为 $100,000 的 V Prop Trader 挑战中，最低允许净值为 $95,000。这是所有已平仓和未平仓头寸的总和（即账户净值，而非余额）。其计算逻辑与最大日亏损相同，唯一的区别在于它适用于整个测试期间，而不是一天。该限制包含佣金和掉期费。初始账户余额的5%作为亏损缓冲区，给予交易者足够的空间来证明其账户适合投资。这也是给投资者的一种保障，确保账户价值在任何情况下都不会低于95%。`,
       message_dynamic: `此规则也被称为“账户止损”。在整个账户期间内，交易账户的净值在任何时候都不得低于初始账户余额的{remainPercent}%。例如，在一个初始余额为 $100,000 的 V Prop Trader 挑战中，最低允许净值为 $90,000。这是所有已平仓和未平仓头寸的总和（即账户净值，而非余额）。其计算逻辑与最大日亏损相同，唯一的区别在于它适用于整个测试期间，而不是一天。该限制包含佣金和掉期费。初始账户余额的{maxLossRate}%作为亏损缓冲区，给予交易者足够的空间来证明其账户适合投资。这也是给投资者的一种保障，确保账户价值在任何情况下都不会低于{remainPercent}%。`
     },
     minTradingDays: {
@@ -204,6 +219,7 @@ export const TEXTS = {
         '为满足此要求，您必须在当前周期内至少进行4个不同交易日的交易。每个交易日必须至少开设一个头寸。交易日被定义为至少执行一笔交易的那一天。如果一个头寸持仓跨越多日，则只有下单当天才算作交易日。',
       message_two:
         '为满足此要求，您必须在当前周期内至少进行4个不同交易日的交易。每个交易日必须至少开设一个头寸。交易日被定义为至少执行一笔交易的那一天。如果一个头寸持仓跨越多日，则只有下单当天才算作交易日。',
+      message_instant: `您必须在每个30天周期结束时至少实现7个最小盈利日。第一个30天周期从您进行第一笔交易的那天开始。只有当日的利润至少达到账户余额的0.25%时，该日才会被计为最小盈利日。30天周期会在每个周期结束时或处理奖励时重置。如果在任何30天周期结束时未能满足此要求，将导致违反规则。`,
       message_dynamic: `为满足此要求，您必须在当前周期内至少进行{minTradingDays}个不同交易日的交易。每个交易日必须至少开设一个头寸。交易日被定义为至少执行一笔交易的那一天。如果一个头寸持仓跨越多日，则只有下单当天才算作交易日。`
     },
     tradingPeriod: {
@@ -211,7 +227,24 @@ export const TEXTS = {
       message:
         '内心的平静对专注于交易表现至关重要。我们不希望对交易者施加不必要的压力，因此在 V Prop Trader，交易周期是完全不限时的。您可以根据需要花费任意时间来达成利润目标。',
       message_two:
-        '内心的平静对专注于交易表现至关重要。我们不希望对交易者施加不必要的压力，因此在 V Prop Trader，交易周期是完全不限时的。您可以根据需要花费任意时间来达成利润目标。'
+        '内心的平静对专注于交易表现至关重要。我们不希望对交易者施加不必要的压力，因此在 V Prop Trader，交易周期是完全不限时的。您可以根据需要花费任意时间来达成利润目标。',
+      message_instant: `内心的平静对专注于交易表现至关重要。我们不希望对交易者施加不必要的压力，因此在 V Prop Trader，交易周期是完全不限时的。您可以根据需要花费任意时间来达成利润目标。`
+    },
+    consistencyRewards: {
+      title: '一致性评分',
+      message_instant: `V Prop Trader 推出了一个名为"一致性评分"的指标，以帮助交易者追踪其交易一致性。该指标衡量每个交易者的交易一致性，数值越高表示交易一致性越高，这可以帮助我们的交易者取得更好的结果，这也是任何想要在交易行业长期发展的人应该追求的目标。
+<br/><br/>
+一致性评分的计算公式很简单：(1 - (最大盈利或亏损日的绝对值 / 所有交易日结果的绝对值)) x 100%。
+<br/><br/>
+示例：<br/>
+交易者结果：<br/>
+第1天：+100<br/>
+第2天：-500<br/>
+第3天：+800
+<br/><br/>
+最大日盈利为800。
+所有交易日的绝对值总和为100 + 500 + 800 = 1400。
+一致性评分 = (1-(800/1400))x100 = 43%。`
     }
   },
   ADD_CHALLENGE: {
@@ -234,7 +267,10 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: '挑战类型',
       TWO_PHASE: '2阶段挑战',
-      ONE_PHASE: '1阶段挑战'
+      ONE_PHASE: '1阶段挑战',
+      INSTANT: '即时',
+      ONE_STEP: '1步',
+      TWO_STEP: '2步'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -259,6 +295,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       '使用 VBS Pro 账户类型，您可以隔夜和周末持有交易。您还可以在新闻发布期间进行交易。Pro账户类型的杠杆为1:30。',
+    INSTANT_PRO_INFO: '使用 VBS Pro 账户类型。Pro账户类型的杠杆为1:30。',
     TERMS_TITLE: 'PROP TRADER 条款和条件 (PTC)',
     CONFIRM_BUTTON: '确认并继续支付',
     BUY_ONE_GET_ONE_FREE: '买一赠一',
@@ -738,6 +775,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       '使用 VBS Pro 账户类型，您可以隔夜和周末持有交易。您还可以在新闻发布期间进行交易。Pro 账户类型的杠杆为 1:30。',
+    INSTANT_PRO_INFO: '使用 VBS Pro 账户类型。Pro 账户类型的杠杆为 1:30。',
     BUTTON: {
       CONFIRM: '开始免费试用'
     },
@@ -1437,6 +1475,9 @@ export const TEXTS = {
       CHAT: '实时聊天',
       // 新增的翻译
       CHOOSE_YOUR_ACCOUNT_SIZE: '选择您的账户规模',
+      INSTANT: '即时',
+      ONE_STEP: '1 步',
+      TWO_STEP: '2 步',
       ONE_PHASE: '1阶段挑战',
       TWO_PHASE: '2阶段挑战',
       VBS_BASIC: 'V 基础版',
@@ -1453,6 +1494,8 @@ export const TEXTS = {
       MAX_DAILY_LOSS: '最大每日损失',
       MAX_TOTAL_LOSS: '最大总损失',
       MIN_TRADING_DAYS: '最小交易天数',
+      CONSISTENCY_REWARDS: '一致性奖励',
+      REWARD_CYCLES: '奖励周期',
       TOTAL_PERIOD: '总交易周期',
       START_CHALLENGE: '开始挑战',
       BUY_CHALLENGE: '购买挑战',
@@ -1487,6 +1530,162 @@ export const TEXTS = {
       RATING: '评分 { rating } / 5 基于',
       READ_MORE: '阅读更多',
       READ_LESS: '阅读更少'
+    },
+    CONTACT: {
+      TITLE: '联系我们',
+      REGISTERED_ADDRESS: '注册地址'
+    },
+    TERMS: {
+      PLEASE_CHECK: '请查看',
+      TERMS_OF_USE: '使用条款',
+      FOR_DETAILED_INFO: '获取详细信息',
+      TITLE: '完全模拟环境中的使用条款',
+      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      instantMessageTitle2: '2. Trading Behaviour and Rules',
+      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
+       2.1. 3% Maximum Daily Loss Limit<br/>
+    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+    <br/>
+    Current daily loss = results of closed positions of this day + result of open positions.
+    <br/><br/>
+    2.2. 5% Maximum Trailing Loss Limit<br/>
+    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
+    <br/><br/>
+    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
+    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
+    <br/><br/>
+    2.4. Trading Strategy<br/>
+    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
+    <br/><br/>
+    2.5. 15% Consistency Score<br/>
+    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
+    <br/><br/>
+    2.6. Maximum 1% Risk Limit<br/>
+    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
+    <br/><br/>
+    2.7. 7 Minimum Profitable Days<br/>
+    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
+    <br/><br/>
+    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      instantMessageTitle3: '3. Account Credentials',
+      instantMessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
+
+      instantMessageTitle4: '4. Rewards',
+      instantMessageContent4:
+        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
+
+      instantMessageTitle5: '5. Refunds',
+      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
+
+      instantMessageTitle6: '6. IP Address',
+      instantMessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step1MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step1MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step1MessageTitle2: '2. Trading Behaviour and Rules',
+      step1MessageContent2: `We offer a 1-Step Evaluation course which is based on Challenge Phase, which you need to pass to become a Prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation course.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+        2.1. The Challenge Phase (Phase I)<br/>
+        The Challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+        <br/><br/>
+        2.2. 4% Maximum Daily Loss Limit<br/>
+        This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+        <br/>
+        Current daily loss = results of closed positions of this day + result of open positions.<br/>
+        <br/><br/>
+        2.3. 6% Maximum Loss Limit<br/>
+        The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 6% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 6%, the equity or balance can't go below $94.000 at any moment.
+        <br/><br/>
+        2.4. The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+        <br/>
+        In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+        <br/><br/>
+        2.4.1. During the Evaluation<br/>
+        You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+        <br/><br/>
+        2.4.2. During the Funded<br/>
+        The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+        The Basic Account does not support these features
+        <br/><br/>
+        2.5. Trading Strategy<br/>
+        Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+        <br/><br/>
+        Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      step1MessageTitle3: '3. Account Credentials',
+      step1MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step1MessageTitle4: '4. Rewards',
+      step1MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step1MessageTitle5: '5. Refunds',
+      step1MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step1MessageTitle6: '6. IP Address',
+      step1MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step2MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step2MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step2MessageTitle2: '2. Trading Behaviour and Rules',
+      step2MessageContent2: `We offer a 2-Step Evaluation course which is based on two phases, Challenge and Evaluation, which you need to pass to become a prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation phase.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+              2.1. The Challenge Phase (Phase I)<br/>
+      The challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.2. The Evaluation Phase (Phase II)<br/>
+      The practitioner phase is just to confirm the results and outcomes of the student phase. During the practitioner phase, you must achieve a profit target of 5% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.3. 5% Maximum Daily Loss Limit<br/>
+      This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      <br/> 
+      Current daily loss = results of closed positions of this day + result of open positions.
+      <br/><br/>
+      2.4. 10% Maximum Loss Limit<br/>
+      The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 10% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 10%, the equity or balance can't go below $90.000 at any moment.
+      <br/><br/>
+      2.5.The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+            <br/>
+      In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+      <br/><br/>
+      2.5.1. During the Challenge and Evaluation Phase<br/>
+      You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+      <br/><br/>
+      2.5.2. During the Funded<br/>
+      The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+      The Basic Account does not support these features.<br/>
+      We do not support purposely trading news and it will lead to a termination.
+      <br/><br/>
+      2.6. Trading Strategy<br/>
+      Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+      <br/><br/>
+      Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.
+        `,
+
+      step2MessageTitle3: '3. Account Credentials',
+      step2MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step2MessageTitle4: '4. Rewards',
+      step2MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step2MessageTitle5: '5. Refunds',
+      step2MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step2MessageTitle6: '6. IP Address',
+      step2MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
     }
   },
   TRADING_CONDITION: {
@@ -1617,7 +1816,8 @@ export const TEXTS = {
       FREE: '免费',
       REFUNDABLE: '可退款',
       UNLIMITED: '无限',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: '每两周 {percent}'
     },
     TITLES: {
       FEES: '费用',
@@ -1628,7 +1828,9 @@ export const TEXTS = {
       TRADING_PERIOD: '总交易周期',
       MAXIMUM_DAILY_LOSS: '最大每日损失',
       MAXIMUM_TOTAL_LOSS: '最大总损失',
-      MINIMUM_TRADING_DAYS: '最小交易天数'
+      MINIMUM_TRADING_DAYS: '最小交易天数',
+      CONSISTENCY_REWARDS: '一致性奖励',
+      REWARD_CYCLES: '奖励周期'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: '买一赠一'
