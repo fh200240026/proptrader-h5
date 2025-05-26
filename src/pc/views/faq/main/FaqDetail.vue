@@ -13,7 +13,7 @@
     <div class="faq-detail">
       <!-- 目录 -->
       <div class="faq-directory">
-        <span>FAQ</span>
+        <span class="faq-bac" @click="emits('changeFaq')">FAQ</span>
         <img class="img" src="@/assets/images/pc/san.png" alt="" />
         <span>{{ props.modelValue?.faqType }}</span>
         <img class="img" src="@/assets/images/pc/san.png" alt="" />
@@ -40,7 +40,7 @@ const props = defineProps({
   }
 })
 
-const emits = defineEmits(['update:modelValue'])
+const emits = defineEmits(['update:modelValue', 'changeFaq'])
 const handleChange = data => {
   emits('update:modelValue', data)
 }
@@ -74,6 +74,12 @@ const handleChange = data => {
       display: flex;
       align-items: center;
       gap: 12px;
+      .faq-bac {
+        cursor: pointer;
+        &:hover {
+          color: $primary-color;
+        }
+      }
       .img {
         height: 8px;
       }

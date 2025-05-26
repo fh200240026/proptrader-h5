@@ -8,7 +8,7 @@
           <SearchInput v-model="searchQuery" :list="searchList" class="input-con" />
         </div>
         <FaqList v-if="!detailFaq.question" v-model="detailFaq" :list="searchResults" />
-        <FaqDetail v-else v-model="detailFaq" :list="searchResults" />
+        <FaqDetail v-else v-model="detailFaq" :list="searchResults" @changeFaq="detailFaq = {}" />
         <FooterItem style="margin-top: 82px" />
       </div>
     </div>
