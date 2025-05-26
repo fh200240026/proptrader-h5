@@ -94,7 +94,7 @@ const isActive = name => {
     align-items: center;
     height: 100%;
     min-width: 1080px;
-    max-width: 1360px;
+    max-width: 1450px;
     margin: 0 auto;
   }
 
