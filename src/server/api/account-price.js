@@ -321,6 +321,10 @@ const transformHomeApiData = (data = [], params = {}) => {
                 value: '/'
               },
               {
+                title: t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES'),
+                value: t('ACCOUNT_PRICE.VALUES.BI_WEEKLY', { percent: '80%' })
+              },
+              {
                 title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
                 value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
               }
@@ -417,6 +421,10 @@ const transformHomeApiData = (data = [], params = {}) => {
               {
                 title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
                 value: '/'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES'),
+                value: t('ACCOUNT_PRICE.VALUES.BI_WEEKLY', { percent: '80%' })
               },
               {
                 title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),

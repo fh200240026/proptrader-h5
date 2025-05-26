@@ -262,17 +262,25 @@
             <!-- 奖励周期 -->
             <div
               v-if="
-                selectedPhase === 'instant' &&
-                index === 0 &&
-                !getCurrentValueIsNull(rewardCycles, index + 1)
+                (selectedPhase === 'instant' &&
+                  index === 0 &&
+                  !getCurrentValueIsNull(rewardCycles, index + 1)) ||
+                ((selectedPhase === 'one-phase' || selectedPhase === 'two-phase') &&
+                  isLastStep(index) &&
+                  !getCurrentValueIsNull(rewardCycles, index + 1))
               "
               class="step-row"
+              :class="{
+                'reward-cycles-highlight': selectedPhase === 'instant' && index === 0
+              }"
             >
               <div class="row-label">
                 {{ t('HOME.ACCOUNTSIZE.REWARD_CYCLES') }}
               </div>
               <div class="step-values">
-                {{ rewardCycles.step1 }}
+                <template v-if="index === 0">{{ rewardCycles.step1 }}</template>
+                <template v-else-if="index === 1">{{ rewardCycles.step2 }}</template>
+                <template v-else>{{ rewardCycles.step3 }}</template>
               </div>
             </div>
           </div>
@@ -781,13 +789,26 @@ const rewardCycles = computed(() => {
     const step1 = data[0]?.items.find(
       item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
     )
+    const step2 = data[1]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
+    const step3 = data[2]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
     return {
-      step1: step1?.value || '/'
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
     }
   } catch (e) {
-    return { step1: 'N/A' }
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
   }
 })
+
+const isLastStep = index => {
+  const data = currentConditionData.value
+  return index === data.length - 1
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1103,6 +1124,25 @@ const rewardCycles = computed(() => {
       border-bottom: none;
     }
 
+    // 奖励周期高亮样式 - 背景色方案
+    &.reward-cycles-highlight {
+      margin: 0 -16px;
+      padding: 10px 16px;
+      background: #e25728;
+      border-radius: 8px;
+    }
+
+    // 奖励周期高亮样式 - 字体颜色方案（备选）
+    // &.reward-cycles-highlight {
+    //   .row-label {
+    //     color: #e25728;
+    //   }
+    //   .step-values {
+    //     color: #e25728;
+    //     font-weight: 600;
+    //   }
+    // }
+
     .row-label {
       display: flex;
       align-items: center;
@@ -1182,14 +1222,16 @@ const rewardCycles = computed(() => {
 }
 
 .terms-of-use {
-  text-align: center;
   font-size: 12px;
+  text-align: center;
   opacity: 0.8;
   margin-top: 30px;
   cursor: pointer;
+
   .a-btn {
     text-decoration: underline;
   }
+
   &:active {
     opacity: 1;
   }
