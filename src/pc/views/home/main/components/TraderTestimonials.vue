@@ -18,12 +18,15 @@
         }
       }"
     >
+      <!-- <div class="slider-blur slider-blur-left"></div>
+      <div class="slider-blur slider-blur-right"></div> -->
       <div class="testimonials-slider-content">
         <div
           v-for="(trader, index) in videoData"
           :key="trader.name + index"
           class="testimonial-card"
-          @click="playVideo(trader.videoUrl)"
+          @mousedown="onCardMouseDown"
+          @click="onCardClick(trader)"
         >
           <div class="video-preview">
             <img :src="trader.picUrl" class="trader-image" alt="trader" />
@@ -49,7 +52,7 @@
       </div>
     </div>
     <div class="button-container">
-      <StartChallengeButton />
+      <!-- <StartChallengeButton /> -->
     </div>
 
     <!-- 视频播放器组件 -->
@@ -65,7 +68,7 @@
 import { computed, ref } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
-import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import StartChallengeButton from './StartChallengeButton.vue'
 import VideoPlayer from '@/components/common/VideoPlayer.vue'
 
 defineOptions({
@@ -107,16 +110,73 @@ const closeVideoPlayer = () => {
 
 // Note: All previous custom scrolling logic (refs, state, functions, watchers, lifecycle hooks for scroll)
 // has been removed as v-optional-scroll will handle it.
+
+const isDragging = ref(false)
+let dragStartX = 0
+let dragStartY = 0
+
+function onCardMouseDown(e) {
+  isDragging.value = false
+  dragStartX = e.clientX
+  dragStartY = e.clientY
+  window.addEventListener('mousemove', onCardMouseMove)
+  window.addEventListener('mouseup', onCardMouseUp)
+}
+
+function onCardMouseMove(e) {
+  if (Math.abs(e.clientX - dragStartX) > 5 || Math.abs(e.clientY - dragStartY) > 5) {
+    isDragging.value = true
+  }
+}
+
+function onCardMouseUp() {
+  window.removeEventListener('mousemove', onCardMouseMove)
+  window.removeEventListener('mouseup', onCardMouseUp)
+}
+
+function onCardClick(trader) {
+  if (isDragging.value) return // 拖动时不触发
+  playVideo(trader.videoUrl)
+}
 </script>
 
 <style lang="scss" scoped>
 .trader-testimonials {
   position: relative;
-  margin-top: 80px;
+  margin: 80px auto 0;
   padding: 0 16px;
   overflow: hidden; // Keep this on the main container if it helps layout, or remove if not needed
-  margin-left: auto;
-  margin-right: auto;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
+
+  &::before {
+    position: absolute;
+    top: 127px;
+    left: 180px;
+    z-index: 2;
+    width: 80px;
+    height: 400px;
+    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    backdrop-filter: blur(8px);
+    content: '';
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    top: 127px;
+    right: 180px;
+    z-index: 2;
+    width: 80px;
+    height: 400px;
+    background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    backdrop-filter: blur(8px);
+    content: '';
+    pointer-events: none;
+  }
 
   .section-title {
     position: relative;
@@ -125,11 +185,11 @@ const closeVideoPlayer = () => {
     align-items: center;
     padding: 10px 0;
     color: #fff;
-    font-family: $font-family-sf-ui-display;
-    font-size: 30px;
+    font-size: 64px;
     font-weight: 800;
+    font-weight: bold;
     text-align: center;
-    line-height: 32px;
+    line-height: 72px;
     margin-bottom: 35px;
   }
 
@@ -138,10 +198,10 @@ const closeVideoPlayer = () => {
     position: relative;
     display: flex; // The directive might override this, ensure compatibility
     align-items: center;
-    height: 190px; // Or original height: 190px;
-    margin: 0 -16px; // Keep if this is for edge bleed layout
+    height: 400px; // Or original height: 190px;
+    margin: 0 auto;
     padding: 0 16px; // Keep if this is for edge bleed layout
-    // overflow: auto hidden; // Directive will set overflow: hidden
+    max-width: 1460px;
   }
 
   .testimonials-slider-content {
@@ -153,9 +213,9 @@ const closeVideoPlayer = () => {
 
   .testimonial-card {
     position: relative;
-    flex: 0 0 140px; // Maintain fixed width for cards
-    width: 140px;
-    height: 190px; // Or original height: 170px / 190px
+    flex: 0 0 342px; // Maintain fixed width for cards
+    width: 342px;
+    height: 400px; // Or original height: 170px / 190px
     border-radius: 0 0 8px 8px;
     overflow: hidden;
 
@@ -187,7 +247,6 @@ const closeVideoPlayer = () => {
         top: 0;
         left: 0;
         width: 100%;
-        height: 100%;
         object-fit: contain;
       }
     }
@@ -213,8 +272,8 @@ const closeVideoPlayer = () => {
 
         .flag-icon {
           display: inline-block;
-          width: 12px;
-          height: 12px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
           background-size: cover;
           background-position: center;
@@ -228,28 +287,30 @@ const closeVideoPlayer = () => {
       }
 
       .name {
-        font-family: $font-family-sf-ui-display;
-        font-size: 13px;
+        margin-left: 8px;
+        font-size: 24px;
         font-weight: 500;
+        line-height: 24px;
       }
 
       .payout {
+        margin-top: 8px;
         color: #fff;
-        font-family: $font-family-sf-ui-display;
-        font-size: 10px;
+        font-size: 16px;
         font-weight: normal;
+        line-height: 24px;
       }
 
       .play-button {
         position: absolute;
-        right: 10px;
-        bottom: 15px;
+        right: 24px;
+        bottom: 24px;
         z-index: 2;
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 20px;
-        height: 20px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         background-color: rgb(0 0 0 / 40%);
         transition: transform 0.2s;
@@ -259,8 +320,8 @@ const closeVideoPlayer = () => {
         }
 
         .play-icon {
-          width: 28px;
-          height: 28px;
+          width: 42px;
+          height: 42px;
         }
       }
     }
@@ -274,5 +335,26 @@ const closeVideoPlayer = () => {
     margin-top: 30px;
     padding: 0 16px;
   }
+}
+
+.slider-blur {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 56px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.slider-blur-left {
+  left: 0;
+  background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
+  backdrop-filter: blur(12px);
+}
+
+.slider-blur-right {
+  right: 0;
+  background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
+  backdrop-filter: blur(12px);
 }
 </style>

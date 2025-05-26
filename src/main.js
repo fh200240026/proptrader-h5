@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import AppWrapper from './AppWrapper.vue'
+import App from './App.vue'
 import './plugins/app'
 import './plugins/faq'
 import { setupPinia } from './plugins/pinia'
@@ -17,7 +18,8 @@ import './styles/index.scss'
 
 // 设置路由守卫（在使用路由之前）
 
-const app = createApp(AppWrapper)
+// const app = createApp(AppWrapper)
+const app = createApp(App)
 
 // 注册i18n
 setupI18n(app)

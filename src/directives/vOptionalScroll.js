@@ -125,6 +125,10 @@ export const vOptionalScroll = {
       let pauseTimeout = null
       let resetTimeout = null // 重置位置的计时器
 
+      let isMouseDown = false
+      let mouseStartX = 0
+      let mouseStartScrollLeft = 0
+
       // 获取滚动内容的总宽度
       const getContentWidth = () => scrollContent.scrollWidth
 
@@ -559,6 +563,25 @@ export const vOptionalScroll = {
         }
       }
 
+      const mouseDownHandler = e => {
+        isMouseDown = true
+        isUsing = true
+        mouseStartX = e.clientX
+        mouseStartScrollLeft = el.scrollLeft
+        // 阻止默认行为，避免选中文字
+        e.preventDefault()
+      }
+      const mouseMoveHandler = e => {
+        if (!isMouseDown) return
+        const diff = mouseStartX - e.clientX
+        el.scrollLeft = mouseStartScrollLeft + diff
+      }
+      const mouseUpHandler = e => {
+        isMouseDown = false
+        isUsing = false
+        scrollLeft = el.scrollLeft // 保证动画起点和你松手时一致
+      }
+
       // 保存事件处理函数引用
       el._mouseenterHandler = mouseEnterHandler
       el._mouseleaveHandler = mouseLeaveHandler
@@ -583,6 +606,11 @@ export const vOptionalScroll = {
         el.addEventListener('touchstart', el._preventDefaultHandler, { passive: false })
         el.addEventListener('touchmove', el._preventDefaultHandler, { passive: false })
       }
+
+      // 注册鼠标事件
+      el.addEventListener('mousedown', mouseDownHandler)
+      window.addEventListener('mousemove', mouseMoveHandler)
+      window.addEventListener('mouseup', mouseUpHandler)
 
       // 自动滚动动画函数
       const animate = () => {
@@ -652,6 +680,17 @@ export const vOptionalScroll = {
       if (el._preventDefaultHandler) {
         el.removeEventListener('touchstart', el._preventDefaultHandler)
         el.removeEventListener('touchmove', el._preventDefaultHandler)
+      }
+
+      // 清理鼠标事件监听
+      if (el._mousedownHandler) {
+        el.removeEventListener('mousedown', el._mousedownHandler)
+      }
+      if (el._mousemoveHandler) {
+        window.removeEventListener('mousemove', el._mousemoveHandler)
+      }
+      if (el._mouseupHandler) {
+        window.removeEventListener('mouseup', el._mouseupHandler)
       }
     } catch (error) {
       console.error('Error cleaning up vScroll directive:', error)

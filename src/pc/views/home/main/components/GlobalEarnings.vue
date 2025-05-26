@@ -1,6 +1,6 @@
 <template>
   <div class="global-earnings">
-    <h2 class="section-title">{{ t('HOME.GLOBAL_EARNINGS.TITLE') }}</h2>
+    <h2 class="section-title">{{ t('PC.HOME.GLOBAL_EARNINGS.TITLE') }}</h2>
     <div class="earnings-wrapper">
       <div
         class="earnings-container"
@@ -56,7 +56,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useHomeDataStore } from '@/stores/home-data'
 import { ROUTES } from '@/constants/routes'
-import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import StartChallengeButton from './StartChallengeButton.vue'
 
 defineOptions({
   name: 'GlobalEarnings'
@@ -111,8 +111,11 @@ watch(
   overflow: visible;
   margin-left: auto;
   margin-right: auto;
+  font-family: $font-family-sf-ui-display;
 
-  // background-color: red;
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   &::before {
     position: absolute;
@@ -120,8 +123,11 @@ watch(
     left: 50%;
     transform: translateX(-50%);
     z-index: -10;
-    width: 354px;
-    height: 320px;
+
+    // width: 354px;
+    // height: 320px;
+    width: 808px;
+    height: 730px;
     content: '';
     background-image: url('@/assets/images/home/home-background-global@2x.png');
     background-size: 100% 100%;
@@ -146,14 +152,14 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 5px 0 30px;
+    max-width: 1214px;
+    margin: 5px auto 30px;
     padding: 10px 0;
     color: #fff;
-    font-family: $font-family-sf-ui-display;
-    font-size: 30px;
-    font-weight: 800;
+    font-size: 64px;
+    font-weight: bold;
     text-align: center;
-    line-height: 32px;
+    line-height: 72px;
   }
 
   .earnings-wrapper {

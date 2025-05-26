@@ -41,7 +41,7 @@ const handleJoinClick = () => {
   overflow: visible;
   font-family: $font-family-sf-ui-display;
 
-  * {
+  *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-ui-display;
   }
 
@@ -104,7 +104,9 @@ const handleJoinClick = () => {
   line-height: 18px;
   cursor: pointer;
 
-  &:hover {
+  &:hover,
+  &:active {
+    transform: scale(0.98);
     opacity: 0.8;
   }
 }

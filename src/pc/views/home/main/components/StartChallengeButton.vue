@@ -75,12 +75,8 @@ const navigate = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  // width: 160px;
-  // height: 34px;
-  min-width: 134px;
-  height: 42px;
-  padding: 12px 15px;
+  width: 188px;
+  height: 58px;
   border-radius: 10px;
   background: #e25728;
   color: #fff;
@@ -88,20 +84,22 @@ const navigate = () => {
   vertical-align: middle;
   cursor: pointer;
   user-select: none;
-  transition:
-    transform 0.2s,
-    opacity 0.2s;
-  -webkit-tap-highlight-color: transparent;
+  transition: all 0.3s ease;
 
+  &:hover,
   &:active {
     transform: scale(0.98);
-    opacity: 0.9;
+    opacity: 0.8;
   }
 
   .btn-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    margin: 0 3px;
     font-family: $font-family-sf-ui-display;
-    margin-right: 3px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 500;
   }
 

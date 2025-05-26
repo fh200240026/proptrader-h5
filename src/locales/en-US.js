@@ -2364,6 +2364,16 @@ export const ENUMS = {
 }
 
 export const PC_TEXT = {
+  HOME: {
+    ACCOUNT_SIZE: {
+      TITLE: 'Select your preferred account size to begin the challenge！',
+      DESCRIPTION:
+        "Once you meet the trading objectives, you'll unlock a funded account and start earning your share of the profits."
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Join a global community of traders earning with V prop traders'
+    }
+  },
   FOOTER: {
     HEADER: 'Discover your potential and become a V Prop Trader',
     HEADER_BTN1: 'Start Challenge',

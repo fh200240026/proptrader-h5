@@ -71,7 +71,7 @@ const isActive = name => {
   background: rgb(255 255 255 / 5%);
   font-family: $font-family-sf-ui-display;
 
-  * {
+  *:not(.van-icon, .van-icon *) {
     font-family: $font-family-sf-ui-display;
   }
 
@@ -94,7 +94,7 @@ const isActive = name => {
     align-items: center;
     height: 100%;
     min-width: 1080px;
-    max-width: 1450px;
+    max-width: 1460px;
     margin: 0 auto;
   }
 
@@ -137,7 +137,7 @@ const isActive = name => {
       &:hover,
       &.active {
         color: #e25728;
-        transform: scale(1.1);
+        transform: scale(1.05);
 
         // &::after {
         //   content: '';
@@ -177,7 +177,9 @@ const isActive = name => {
       border: 1px solid #fff;
       border-radius: 10px;
 
-      &:hover {
+      &:hover,
+      &:active {
+        transform: scale(0.98);
         opacity: 0.8;
       }
     }
@@ -192,7 +194,9 @@ const isActive = name => {
       border: none;
       border-radius: 10px;
 
-      &:hover {
+      &:hover,
+      &:active {
+        transform: scale(0.98);
         opacity: 0.8;
       }
     }

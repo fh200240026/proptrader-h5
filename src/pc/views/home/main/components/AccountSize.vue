@@ -1,12 +1,18 @@
 <template>
   <div class="pc-account-size-container">
-    <div class="pc-content-wrapper">
+    <div
+      v-loading="{
+        show: accountSizeLoading,
+        height: '100px'
+      }"
+      class="pc-content-wrapper"
+    >
       <div class="pc-title-section">
         <h1 class="pc-main-title">
-          {{ t('HOME.ACCOUNTSIZE.CHOOSE_YOUR_ACCOUNT_SIZE') }}
+          {{ t('PC.HOME.ACCOUNT_SIZE.TITLE') }}
         </h1>
         <p class="pc-subtitle">
-          {{ t('HOME.ACCOUNTSIZE.SUBTITLE_TEXT') }}
+          {{ t('PC.HOME.ACCOUNT_SIZE.DESCRIPTION') }}
         </p>
       </div>
 
@@ -21,33 +27,44 @@
         >
           <div
             class="pc-phase-option"
+            :class="{ active: selectedPhase === 'instant' }"
+            data-option="instant"
+          >
+            {{ t('HOME.ACCOUNTSIZE.INSTANT') }}
+          </div>
+          <div
+            class="pc-phase-option"
             :class="{ active: selectedPhase === 'one-phase' }"
             data-option="one-phase"
           >
-            <div class="pc-popular-tag">Most Popular</div>
-            {{ t('HOME.ACCOUNTSIZE.ONE_PHASE') }}
+            {{ t('HOME.ACCOUNTSIZE.ONE_STEP') }}
           </div>
           <div
             class="pc-phase-option"
             :class="{ active: selectedPhase === 'two-phase' }"
             data-option="two-phase"
           >
-            {{ t('HOME.ACCOUNTSIZE.TWO_PHASE') }}
+            {{ t('HOME.ACCOUNTSIZE.TWO_STEP') }}
           </div>
         </div>
 
         <!-- VBS类型选择器 -->
         <div
           class="pc-vbs-selector"
+          :class="{ 'single-option': selectedPhase === 'instant' }"
           v-option-group="{
             value: selectedVbsType,
             onChange: val => (selectedVbsType = val)
           }"
         >
           <div
+            v-if="selectedPhase !== 'instant'"
             class="pc-vbs-option"
-            :class="{ active: selectedVbsType === 'basic' }"
-            data-option="basic"
+            :class="{
+              active: selectedVbsType === 'basic',
+              disabled: selectedPhase === 'instant'
+            }"
+            :data-option="selectedPhase === 'instant' ? null : 'basic'"
           >
             {{ t('HOME.ACCOUNTSIZE.VBS_BASIC') }}
           </div>
@@ -68,11 +85,11 @@
           {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
         </div>
         <div v-else class="pc-pro-features">
-          <div class="pc-feature-item">
+          <div v-if="selectedPhase !== 'instant'" class="pc-feature-item">
             <van-icon name="success" class="success-icon" />
             {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
           </div>
-          <div class="pc-feature-item">
+          <div v-if="selectedPhase !== 'instant'" class="pc-feature-item">
             <van-icon name="success" class="success-icon" />
             {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
           </div>
@@ -103,135 +120,187 @@
       </div>
 
       <!-- 步骤卡片 -->
-      <div class="pc-steps-container">
+      <div class="pc-steps-container" :class="{ 'three-cards': currentConditionData.length === 3 }">
         <div class="pc-step-card" v-for="(data, index) in currentConditionData" :key="index">
-          <div class="pc-step-header">
-            <div class="pc-step-icon-wrapper">
-              <div class="pc-step-icon" :class="`pc-step${index + 1}-icon`"></div>
-              <div class="pc-step-title-wrapper">
-                <div class="pc-step-label">{{ t('HOME.ACCOUNTSIZE.STEP') }} {{ index + 1 }}</div>
-                <div class="pc-step-title">
-                  <template v-if="index === 0">{{
-                    t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE')
-                  }}</template>
-                  <template v-else-if="index === 1 && selectedPhase === 'two-phase'">{{
-                    t('HOME.ACCOUNTSIZE.EVALUATION_PHASE')
-                  }}</template>
-                  <template v-else-if="index === 1 && selectedPhase === 'one-phase'">{{
-                    t('HOME.ACCOUNTSIZE.PROP_TRADER')
-                  }}</template>
-                  <template v-else>{{ t('HOME.ACCOUNTSIZE.PROP_TRADER') }}</template>
+          <!-- 当selectedPhase为instant时，只显示第一个步骤 -->
+          <template v-if="!(selectedPhase === 'instant' && index > 0)">
+            <div class="pc-step-header">
+              <div class="pc-step-icon-wrapper">
+                <div class="pc-step-title-wrapper">
+                  <div class="pc-step-label-row">
+                    <span class="pc-step-icon-img" :class="`step${index + 1}-icon-img`"></span>
+                    <span class="pc-step-label" :class="`step${index + 1}-label`"
+                      >{{ t('HOME.ACCOUNTSIZE.STEP') }} {{ index + 1 }}</span
+                    >
+                  </div>
+                  <div class="pc-step-title">
+                    {{ getStepSubtitle(index) }}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="pc-step-content">
-            <!-- 费用 -->
-            <div class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.FEES') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[0])"
-                />
+            <div class="pc-step-content">
+              <!-- 费用 -->
+              <div class="pc-step-row">
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.FEES') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[0])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">
+                    <span class="pc-price-text">{{ fees.step1 }}</span>
+                    <span class="pc-original-price" v-if="originalPrice">{{ originalPrice }}</span>
+                  </template>
+                  <template v-else-if="index === 1">{{ fees.step2 }}</template>
+                  <template v-else>{{ fees.step3 }}</template>
+                </div>
               </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">
-                  <span class="pc-price-text">{{ fees.step1 }}</span>
-                  <span class="pc-original-price" v-if="originalPrice">{{ originalPrice }}</span>
-                </template>
-                <template v-else-if="index === 1">{{ fees.step2 }}</template>
-                <template v-else>{{ fees.step3 }}</template>
+
+              <!-- 利润目标 -->
+              <div
+                v-if="
+                  !getCurrentValueIsNull(profitTarget, index + 1) &&
+                  !(selectedPhase === 'instant' && index === 0)
+                "
+                class="pc-step-row"
+              >
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.PROFIT_TARGET') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[1])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ profitTarget.step1 }}</template>
+                  <template v-else-if="index === 1">{{ profitTarget.step2 }}</template>
+                  <template v-else>{{ profitTarget.step3 }}</template>
+                </div>
+              </div>
+
+              <!-- 最大日亏损 -->
+              <div v-if="!getCurrentValueIsNull(maxDailyLoss, index + 1)" class="pc-step-row">
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.MAX_DAILY_LOSS') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[2])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ maxDailyLoss.step1 }}</template>
+                  <template v-else-if="index === 1">{{ maxDailyLoss.step2 }}</template>
+                  <template v-else>{{ maxDailyLoss.step3 }}</template>
+                </div>
+              </div>
+
+              <!-- 最大总亏损 -->
+              <div v-if="!getCurrentValueIsNull(maxTotalLoss, index + 1)" class="pc-step-row">
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.MAX_TOTAL_LOSS') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[3])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ maxTotalLoss.step1 }}</template>
+                  <template v-else-if="index === 1">{{ maxTotalLoss.step2 }}</template>
+                  <template v-else>{{ maxTotalLoss.step3 }}</template>
+                </div>
+              </div>
+
+              <!-- 最小交易天数 -->
+              <div v-if="!getCurrentValueIsNull(minTradingDays, index + 1)" class="pc-step-row">
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.MIN_TRADING_DAYS') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[4])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ minTradingDays.step1 }}</template>
+                  <template v-else-if="index === 1">{{ minTradingDays.step2 }}</template>
+                  <template v-else>{{ minTradingDays.step3 }}</template>
+                </div>
+              </div>
+
+              <!-- 交易周期 -->
+              <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="pc-step-row">
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[5])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ tradingPeriod.step1 }}</template>
+                  <template v-else-if="index === 1">{{ tradingPeriod.step2 }}</template>
+                  <template v-else>{{ tradingPeriod.step3 }}</template>
+                </div>
+              </div>
+
+              <!-- Instant选项的特殊参数 -->
+              <!-- 一致性奖励 -->
+              <div
+                v-if="
+                  selectedPhase === 'instant' &&
+                  index === 0 &&
+                  !getCurrentValueIsNull(consistencyRewards, index + 1)
+                "
+                class="pc-step-row"
+              >
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.CONSISTENCY_REWARDS') }}
+                  <img
+                    src="@/assets/images/home/home-info-tip@2x.png"
+                    class="pc-info-icon"
+                    @click="showInfoDialog(tableRows[6])"
+                  />
+                </div>
+                <div class="pc-step-value">
+                  {{ consistencyRewards.step1 }}
+                </div>
+              </div>
+
+              <!-- 奖励周期 -->
+              <div
+                v-if="
+                  (selectedPhase === 'instant' &&
+                    index === 0 &&
+                    !getCurrentValueIsNull(rewardCycles, index + 1)) ||
+                  ((selectedPhase === 'one-phase' || selectedPhase === 'two-phase') &&
+                    isLastStep(index) &&
+                    !getCurrentValueIsNull(rewardCycles, index + 1))
+                "
+                class="pc-step-row"
+                :class="{
+                  'pc-reward-cycles-highlight': selectedPhase === 'instant' && index === 0
+                }"
+              >
+                <div class="pc-row-label">
+                  {{ t('HOME.ACCOUNTSIZE.REWARD_CYCLES') }}
+                </div>
+                <div class="pc-step-value">
+                  <template v-if="index === 0">{{ rewardCycles.step1 }}</template>
+                  <template v-else-if="index === 1">{{ rewardCycles.step2 }}</template>
+                  <template v-else>{{ rewardCycles.step3 }}</template>
+                </div>
               </div>
             </div>
-
-            <!-- 利润目标 -->
-            <div v-if="!getCurrentValueIsNull(profitTarget, index + 1)" class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.PROFIT_TARGET') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[1])"
-                />
-              </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">{{ profitTarget.step1 }}</template>
-                <template v-else-if="index === 1">{{ profitTarget.step2 }}</template>
-                <template v-else>{{ profitTarget.step3 }}</template>
-              </div>
-            </div>
-
-            <!-- 最大日亏损 -->
-            <div v-if="!getCurrentValueIsNull(maxDailyLoss, index + 1)" class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.MAX_DAILY_LOSS') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[2])"
-                />
-              </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">{{ maxDailyLoss.step1 }}</template>
-                <template v-else-if="index === 1">{{ maxDailyLoss.step2 }}</template>
-                <template v-else>{{ maxDailyLoss.step3 }}</template>
-              </div>
-            </div>
-
-            <!-- 最大总亏损 -->
-            <div v-if="!getCurrentValueIsNull(maxTotalLoss, index + 1)" class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.MAX_TOTAL_LOSS') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[3])"
-                />
-              </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">{{ maxTotalLoss.step1 }}</template>
-                <template v-else-if="index === 1">{{ maxTotalLoss.step2 }}</template>
-                <template v-else>{{ maxTotalLoss.step3 }}</template>
-              </div>
-            </div>
-
-            <!-- 最小交易天数 -->
-            <div v-if="!getCurrentValueIsNull(minTradingDays, index + 1)" class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.MIN_TRADING_DAYS') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[4])"
-                />
-              </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">{{ minTradingDays.step1 }}</template>
-                <template v-else-if="index === 1">{{ minTradingDays.step2 }}</template>
-                <template v-else>{{ minTradingDays.step3 }}</template>
-              </div>
-            </div>
-
-            <!-- 交易周期 -->
-            <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="pc-step-row">
-              <div class="pc-row-label">
-                {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
-                <img
-                  src="@/assets/images/home/home-info-tip@2x.png"
-                  class="pc-info-icon"
-                  @click="showInfoDialog(tableRows[5])"
-                />
-              </div>
-              <div class="pc-step-value">
-                <template v-if="index === 0">{{ tradingPeriod.step1 }}</template>
-                <template v-else-if="index === 1">{{ tradingPeriod.step2 }}</template>
-                <template v-else>{{ tradingPeriod.step3 }}</template>
-              </div>
-            </div>
-          </div>
+          </template>
         </div>
       </div>
 
@@ -243,6 +312,13 @@
         <button class="pc-buy-button" @click="goToChallenge">
           {{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}
         </button>
+      </div>
+
+      <!-- TERMS_OF_USE -->
+      <div class="pc-terms-of-use" @click="handleGoTerms">
+        {{ t('HOME.TERMS.PLEASE_CHECK') }}
+        <span class="pc-a-btn">{{ t('HOME.TERMS.TERMS_OF_USE') }}</span>
+        {{ $t('HOME.TERMS.FOR_DETAILED_INFO') }}
       </div>
     </div>
 
@@ -273,8 +349,10 @@ const { t } = useI18n()
 const router = useRouter()
 const accountPriceStore = useAccountPriceStore()
 
+const accountSizeLoading = ref(false)
 const onePhaseAllData = ref(null)
 const twoPhaseAllData = ref(null)
+const instantAllData = ref(null)
 
 const selectedPhase = ref('one-phase')
 const selectedVbsType = ref('basic')
@@ -286,6 +364,8 @@ const balanceOptions = computed(() => {
     currentPhaseFullData = onePhaseAllData.value
   } else if (selectedPhase.value === 'two-phase' && twoPhaseAllData.value) {
     currentPhaseFullData = twoPhaseAllData.value
+  } else if (selectedPhase.value === 'instant' && instantAllData.value) {
+    currentPhaseFullData = instantAllData.value
   }
 
   if (currentPhaseFullData && currentPhaseFullData.options) {
@@ -300,7 +380,8 @@ const tableRows = [
   { key: 'MAX_DAILY_LOSS', type: 'maxDailyLoss' },
   { key: 'MAX_TOTAL_LOSS', type: 'maxTotalLoss' },
   { key: 'MIN_TRADING_DAYS', type: 'minTradingDays' },
-  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
+  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' },
+  { key: 'CONSISTENCY_REWARDS', type: 'consistencyRewards' }
 ]
 
 const dialogVisible = ref(false)
@@ -325,9 +406,10 @@ const showInfoDialog = async row => {
   try {
     showInfoLoading.value = true
     const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
+    const isInstant = selectedPhase.value === 'instant' ? '_instant' : ''
     const dialogContent = {
       title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
-      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}`)
+      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}`)
     }
     currentDialog.value = { ...dialogContent, type: row.type }
     dialogVisible.value = true
@@ -351,6 +433,7 @@ const formatBalanceToDisplay = balance => {
 const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
 
 const fetchAllPhaseData = async () => {
+  accountSizeLoading.value = true
   try {
     console.log('Fetching data for one-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 1 })
@@ -362,7 +445,13 @@ const fetchAllPhaseData = async () => {
     twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
     console.log('Two-phase data fetched:', twoPhaseAllData.value)
 
-    const initialChallengeType = selectedPhase.value === 'one-phase' ? 1 : 0
+    console.log('Fetching data for instant...')
+    await accountPriceStore.refreshAccountPriceData({ challengeType: 3 })
+    instantAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
+    console.log('Instant data fetched:', instantAllData.value)
+
+    const initialChallengeType =
+      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
     console.log(
       `Restoring store to initial phase: ${selectedPhase.value} (type: ${initialChallengeType})`
     )
@@ -370,6 +459,10 @@ const fetchAllPhaseData = async () => {
   } catch (error) {
     console.error('Error fetching all account price data:', error)
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
+    onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} }
+    instantAllData.value = instantAllData.value || { options: [], homeData: {} }
+  } finally {
+    accountSizeLoading.value = false
   }
 }
 
@@ -381,7 +474,11 @@ onMounted(async () => {
   await fetchAllPhaseData()
 
   const initialPhaseFullData =
-    selectedPhase.value === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
+    selectedPhase.value === 'one-phase'
+      ? onePhaseAllData.value
+      : selectedPhase.value === 'two-phase'
+        ? twoPhaseAllData.value
+        : instantAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
     let defaultOptionValue = null
@@ -417,8 +514,10 @@ const currentConditionData = computed(() => {
   let dataToUse = null
   if (selectedPhase.value === 'one-phase') {
     dataToUse = onePhaseAllData.value?.homeData
-  } else {
+  } else if (selectedPhase.value === 'two-phase') {
     dataToUse = twoPhaseAllData.value?.homeData
+  } else if (selectedPhase.value === 'instant') {
+    dataToUse = instantAllData.value?.homeData
   }
   return dataToUse ? dataToUse[balanceKey] || [] : []
 })
@@ -574,6 +673,8 @@ const currentPhaseOptionsList = computed(() => {
     return onePhaseAllData.value.options || []
   } else if (selectedPhase.value === 'two-phase' && twoPhaseAllData.value) {
     return twoPhaseAllData.value.options || []
+  } else if (selectedPhase.value === 'instant' && instantAllData.value) {
+    return instantAllData.value.options || []
   }
   return []
 })
@@ -589,8 +690,18 @@ watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
     console.log(`Phase changed from ${oldValue} to ${newValue}`)
 
+    // 当切换到instant时，自动设置为pro类型
+    if (newValue === 'instant') {
+      selectedVbsType.value = 'pro'
+    }
+
     const newPhaseFullData =
-      newValue === 'one-phase' ? onePhaseAllData.value : twoPhaseAllData.value
+      newValue === 'one-phase'
+        ? onePhaseAllData.value
+        : newValue === 'two-phase'
+          ? twoPhaseAllData.value
+          : instantAllData.value
+
     if (newPhaseFullData && newPhaseFullData.options) {
       const currentBalanceIsValidForNewPhase = newPhaseFullData.options.some(
         opt => formatBalanceToDisplay(opt.value) === selectedBalance.value
@@ -618,15 +729,85 @@ watch(selectedPhase, (newValue, oldValue) => {
 const goToChallenge = () => {
   if (!checkIsLogin()) return
   const params = {
-    challengeType: selectedPhase.value === 'one-phase' ? 1 : 0,
+    challengeType:
+      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3,
     accountType: selectedVbsType.value,
     balance: currentBalanceValue.value
   }
   router.push({ name: ROUTES.ADD_CHALLENGE, query: params })
 }
 
+const handleGoTerms = () => {
+  router.push({ name: ROUTES.TERMS })
+}
+
 const getCurrentValueIsNull = (item, index) => {
   return !item[`step${index}`] || ['/', 'N/A'].includes(item[`step${index}`])
+}
+
+const stepSubtitleMap = computed(() => {
+  return {
+    instant: {
+      0: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      1: '',
+      2: ''
+    },
+    'one-phase': {
+      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
+      1: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+    },
+    'two-phase': {
+      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
+      1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
+      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+    }
+  }
+})
+
+const getStepSubtitle = index => {
+  return stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
+}
+
+const consistencyRewards = computed(() => {
+  const data = currentConditionData.value
+  try {
+    const step1 = data[0]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.CONSISTENCY_REWARDS')
+    )
+    return {
+      step1: step1?.value || '/'
+    }
+  } catch (e) {
+    return { step1: 'N/A' }
+  }
+})
+
+const rewardCycles = computed(() => {
+  const data = currentConditionData.value
+  try {
+    const step1 = data[0]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
+    const step2 = data[1]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
+    const step3 = data[2]?.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES')
+    )
+    return {
+      step1: step1?.value || '/',
+      step2: step2?.value || '/',
+      step3: step3?.value || '/'
+    }
+  } catch (e) {
+    return { step1: 'N/A', step2: 'N/A', step3: 'N/A' }
+  }
+})
+
+const isLastStep = index => {
+  const data = currentConditionData.value
+  return index === data.length - 1
 }
 </script>
 
@@ -637,12 +818,17 @@ const getCurrentValueIsNull = (item, index) => {
   padding: 60px 0;
   background: transparent;
   color: #fff;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 }
 
 .pc-content-wrapper {
-  max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
+  text-align: center;
 }
 
 .pc-title-section {
@@ -650,20 +836,27 @@ const getCurrentValueIsNull = (item, index) => {
   margin-bottom: 40px;
 
   .pc-main-title {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1025px;
     color: #fff;
-    font-size: 48px;
+    font-size: 64px;
     font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 16px;
+    font-weight: bold;
+    line-height: 72px;
+    text-align: center;
+    margin-bottom: 20px;
   }
 
   .pc-subtitle {
     margin: 0 auto;
     color: rgb(255 255 255 / 80%);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 400;
-    line-height: 1.4;
-    max-width: 600px;
+    font-weight: normal;
+    line-height: 36px;
+    text-align: center;
   }
 }
 
@@ -678,7 +871,7 @@ const getCurrentValueIsNull = (item, index) => {
 .pc-phase-selector {
   position: relative;
   display: flex;
-  width: 280px;
+  width: 360px;
   padding: 4px;
   background: rgb(255 255 255 / 10%);
   border-radius: 12px;
@@ -690,16 +883,18 @@ const getCurrentValueIsNull = (item, index) => {
     justify-content: center;
     align-items: center;
     flex: 1;
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: 500;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: normal;
     border-radius: 8px;
+    line-height: normal;
     cursor: pointer;
     transition: all 0.3s ease;
 
     &.active {
       background: #e25728;
       color: #fff;
+      font-weight: 600;
     }
 
     .pc-popular-tag {
@@ -725,6 +920,10 @@ const getCurrentValueIsNull = (item, index) => {
   border-radius: 12px;
   backdrop-filter: blur(10px);
 
+  &.single-option {
+    width: 140px;
+  }
+
   .pc-vbs-option {
     display: flex;
     justify-content: center;
@@ -732,7 +931,8 @@ const getCurrentValueIsNull = (item, index) => {
     flex: 1;
     padding: 12px 24px;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: normal;
+    line-height: normal;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -740,6 +940,12 @@ const getCurrentValueIsNull = (item, index) => {
     &.active {
       background: #e25728;
       color: #fff;
+      font-weight: 600;
+    }
+
+    &.disabled {
+      opacity: 0.5;
+      pointer-events: none;
     }
   }
 }
@@ -754,11 +960,13 @@ const getCurrentValueIsNull = (item, index) => {
     align-items: center;
     margin: 0 12px;
     color: #07b67a;
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 18px;
 
     .success-icon {
       margin-right: 6px;
-      font-size: 14px;
+      font-size: 18px;
     }
   }
 
@@ -769,25 +977,23 @@ const getCurrentValueIsNull = (item, index) => {
 }
 
 .pc-balance-selector {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 48px;
+  margin: 0 auto 48px;
   padding: 8px;
   background: rgb(25 74 83 / 80%);
   border-radius: 12px;
   backdrop-filter: blur(10px);
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
 
   .pc-balance-option {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 12px 20px;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: normal;
+    line-height: normal;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -796,6 +1002,7 @@ const getCurrentValueIsNull = (item, index) => {
     &.active {
       background: #e25728;
       color: #fff;
+      font-weight: 600;
     }
 
     &:hover:not(.active) {
@@ -805,21 +1012,36 @@ const getCurrentValueIsNull = (item, index) => {
 }
 
 .pc-steps-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
   margin-bottom: 48px;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding: 0 20px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pc-steps-container.three-cards .pc-step-card {
+  width: 540px;
+  min-width: 540px;
+  max-width: 540px;
 }
 
 .pc-step-card {
+  width: 720px;
   padding: 24px;
   background: rgb(255 255 255 / 8%);
   border-radius: 16px;
   backdrop-filter: blur(20px);
   border: 1px solid rgb(255 255 255 / 10%);
+  flex-shrink: 0;
 }
 
 .pc-step-header {
@@ -830,41 +1052,62 @@ const getCurrentValueIsNull = (item, index) => {
     align-items: center;
     gap: 12px;
 
-    .pc-step-icon {
-      width: 32px;
-      height: 32px;
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
     .pc-step-title-wrapper {
-      .pc-step-label {
-        color: rgb(255 255 255 / 70%);
-        font-size: 14px;
-        font-weight: 500;
+      .pc-step-label-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin-bottom: 4px;
+      }
+
+      .pc-step-icon-img {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .step1-icon-img {
+        background-image: url('@/assets/images/home/home-step1-icon@2x.png');
+      }
+
+      .step2-icon-img {
+        background-image: url('@/assets/images/home/home-step2-icon@2x.png');
+      }
+
+      .step3-icon-img {
+        background-image: url('@/assets/images/home/home-step3-icon@2x.png');
       }
 
       .pc-step-title {
         color: #fff;
-        font-size: 20px;
-        font-weight: 600;
+        font-size: 30px;
+        font-weight: 500;
+        line-height: normal;
+      }
+
+      .pc-step-label {
+        color: rgb(255 255 255 / 70%);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: normal;
+      }
+
+      .step1-label {
+        color: #d3d4ea;
+      }
+
+      .step2-label {
+        color: #fdec52;
+      }
+
+      .step3-label {
+        color: #f7cdb5;
       }
     }
   }
-}
-
-.pc-step1-icon {
-  background-image: url('@/assets/images/home/home-step1-icon@2x.png');
-}
-
-.pc-step2-icon {
-  background-image: url('@/assets/images/home/home-step2-icon@2x.png');
-}
-
-.pc-step3-icon {
-  background-image: url('@/assets/images/home/home-step3-icon@2x.png');
 }
 
 .pc-step-content {
@@ -873,10 +1116,19 @@ const getCurrentValueIsNull = (item, index) => {
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid rgb(255 255 255 / 5%);
+
+    // border-bottom: 1px solid rgb(255 255 255 / 5%);
 
     &:last-child {
       border-bottom: none;
+    }
+
+    // 奖励周期高亮样式
+    &.pc-reward-cycles-highlight {
+      margin: 0 -24px;
+      padding: 12px 24px;
+      background: #e25728;
+      border-radius: 8px;
     }
 
     .pc-row-label {
@@ -923,87 +1175,130 @@ const getCurrentValueIsNull = (item, index) => {
   text-align: center;
 
   .pc-price-display {
+    margin: 76px 0 48px;
     color: #fff;
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 24px;
+    font-size: 72px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 24px;
   }
 
   .pc-buy-button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    width: 180px;
+    height: 58px;
     padding: 16px 32px;
     background: #e25728;
     color: #fff;
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 18px;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
 
-    &:hover {
-      background: #c64620;
-      transform: translateY(-2px);
-    }
-
+    &:hover,
     &:active {
-      transform: translateY(0);
+      transform: scale(0.98);
+      opacity: 0.8;
     }
+  }
+}
+
+.pc-terms-of-use {
+  font-size: 16px;
+  font-weight: normal;
+  text-align: center;
+  opacity: 0.8;
+  margin-top: 30px;
+  cursor: pointer;
+
+  .pc-a-btn {
+    text-decoration: underline;
+  }
+
+  &:active {
+    opacity: 1;
   }
 }
 
 // 响应式设计
-@media (width <= 1200px) {
-  .pc-content-wrapper {
-    padding: 0 20px;
-  }
+// @media (width <= 1200px) {
+//   .pc-content-wrapper {
+//     padding: 0 20px;
+//   }
 
-  .pc-main-title {
-    font-size: 36px;
-  }
-}
+//   .pc-main-title {
+//     font-size: 36px;
+//   }
 
-@media (width <= 900px) {
-  .pc-steps-container {
-    grid-template-columns: 1fr;
-    max-width: 500px;
-  }
-}
+//   .pc-steps-container {
+//     padding: 0 10px;
+//   }
 
-@media (width <= 768px) {
-  .pc-selectors {
-    gap: 16px;
-  }
+//   .pc-step-card {
+//     min-width: 280px;
+//     max-width: 320px;
+//   }
+// }
 
-  .pc-phase-selector,
-  .pc-vbs-selector {
-    width: 100%;
-    max-width: 320px;
-  }
+// @media (width <= 900px) {
+//   .pc-steps-container {
+//     justify-content: flex-start;
+//     padding: 0 20px;
+//   }
 
-  .pc-balance-selector {
-    flex-wrap: wrap;
-    gap: 6px;
+//   .pc-step-card {
+//     min-width: 260px;
+//     max-width: 300px;
+//   }
+// }
 
-    .pc-balance-option {
-      min-width: 60px;
-      padding: 10px 16px;
-      font-size: 14px;
-    }
-  }
+// @media (width <= 768px) {
+//   .pc-selectors {
+//     gap: 16px;
+//   }
 
-  .pc-purchase-section .pc-price-display {
-    font-size: 28px;
-  }
+//   .pc-phase-selector,
+//   .pc-vbs-selector {
+//     width: 100%;
+//     max-width: 360px;
+//   }
 
-  .pc-main-title {
-    font-size: 32px;
-  }
+//   .pc-balance-selector {
+//     flex-wrap: wrap;
+//     gap: 6px;
 
-  .pc-subtitle {
-    font-size: 16px;
-  }
-}
+//     .pc-balance-option {
+//       min-width: 60px;
+//       padding: 10px 16px;
+//       font-size: 14px;
+//     }
+//   }
+
+//   .pc-purchase-section .pc-price-display {
+//     font-size: 28px;
+//   }
+
+//   .pc-main-title {
+//     font-size: 32px;
+//   }
+
+//   .pc-subtitle {
+//     font-size: 16px;
+//   }
+
+//   .pc-steps-container {
+//     padding: 0 16px;
+//   }
+
+//   .pc-step-card {
+//     min-width: 240px;
+//     max-width: 280px;
+//     padding: 20px;
+//   }
+// }
 </style>
