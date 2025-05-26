@@ -1563,7 +1563,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Contact Us',
-      REGISTERED_ADDRESS: 'Registered Address'
+      REGISTERED_ADDRESS: 'Registered Address',
+      COMPANY_NAME: 'Company Name'
     },
     TERMS: {
       PLEASE_CHECK: 'Please check',

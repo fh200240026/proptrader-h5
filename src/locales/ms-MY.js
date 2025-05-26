@@ -1548,7 +1548,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Hubungi Kami',
-      REGISTERED_ADDRESS: 'Alamat Pendaftaran'
+      REGISTERED_ADDRESS: 'Alamat Pendaftaran',
+      COMPANY_NAME: 'Nama Syarikat'
     },
     TERMS: {
       PLEASE_CHECK: 'Sila semak',

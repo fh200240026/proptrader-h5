@@ -1546,7 +1546,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     CONTACT: {
       TITLE: 'Liên hệ chúng tôi',
-      REGISTERED_ADDRESS: 'Địa chỉ đăng ký'
+      REGISTERED_ADDRESS: 'Địa chỉ đăng ký',
+      COMPANY_NAME: 'Tên công ty'
     },
     TERMS: {
       PLEASE_CHECK: 'Vui lòng kiểm tra',

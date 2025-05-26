@@ -1560,7 +1560,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Contactez-nous',
-      REGISTERED_ADDRESS: 'Adresse enregistrée'
+      REGISTERED_ADDRESS: 'Adresse enregistrée',
+      COMPANY_NAME: 'Nom de la société'
     },
     TERMS: {
       PLEASE_CHECK: 'Veuillez vérifier',

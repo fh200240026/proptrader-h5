@@ -1533,7 +1533,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: '联系我们',
-      REGISTERED_ADDRESS: '注册地址'
+      REGISTERED_ADDRESS: '注册地址',
+      COMPANY_NAME: '公司名称'
     },
     TERMS: {
       PLEASE_CHECK: '请查看',

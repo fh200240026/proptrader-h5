@@ -1546,7 +1546,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: 'हमारे साथ संपर्क करें',
-      REGISTERED_ADDRESS: 'रजिस्टर्ड एड्रेस'
+      REGISTERED_ADDRESS: 'रजिस्टर्ड एड्रेस',
+      COMPANY_NAME: 'कंपनी का नाम'
     },
     TERMS: {
       PLEASE_CHECK: 'कृपया जाँच करें',

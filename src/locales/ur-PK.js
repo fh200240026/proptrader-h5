@@ -1562,7 +1562,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: 'ہمیں سنیں',
-      REGISTERED_ADDRESS: 'جمع کردہ اداہ'
+      REGISTERED_ADDRESS: 'جمع کردہ اداہ',
+      COMPANY_NAME: 'کمپنی کا نام'
     },
     TERMS: {
       PLEASE_CHECK: 'براہ کرم چیک کریں',

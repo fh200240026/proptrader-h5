@@ -1558,7 +1558,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Contate-nos',
-      REGISTERED_ADDRESS: 'Endereço Registrado'
+      REGISTERED_ADDRESS: 'Endereço Registrado',
+      COMPANY_NAME: 'Nome da Empresa'
     },
     TERMS: {
       PLEASE_CHECK: 'Por favor verifique',

@@ -1546,7 +1546,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: 'تواصل معنا',
-      REGISTERED_ADDRESS: 'العنوان المسجل'
+      REGISTERED_ADDRESS: 'العنوان المسجل',
+      COMPANY_NAME: 'اسم الشركة'
     },
     TERMS: {
       PLEASE_CHECK: 'يرجى التحقق',
