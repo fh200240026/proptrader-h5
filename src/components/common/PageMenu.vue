@@ -553,9 +553,8 @@ onUnmounted(() => {
       }
 
       .wallet-balance-container {
-        width: 100px;
-        margin-left: 10px;
-        margin-top: 10px;
+        width: 250px;
+        margin-top: 15px;
       }
 
       .wallet-balance {
