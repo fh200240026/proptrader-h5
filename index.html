@@ -69,6 +69,18 @@
         font-size: 20px;
         line-height: 1;
       }
+
+      /* iframe模式下的样式 */
+      body.iframe-mode {
+        width: 375px !important;
+        height: 812px !important;
+        overflow-x: hidden !important;
+      }
+
+      body.iframe-mode #app {
+        width: 375px !important;
+        height: 812px !important;
+      }
     </style>
 
     <script>
@@ -164,9 +176,37 @@
         const regex = new RegExp(`[?&]${paramName}=${paramValue}`, 'i')
         return regex.test(url)
       }
+
+      // 检查是否是iframe模式
+      function isIframeMode() {
+        return getUrlParam('iframe-mode') === 'true' || getUrlParam('mobile-view') === 'true'
+      }
     </script>
   </head>
   <body>
+    <script>
+      // 处理iframe模式
+      ;(function () {
+        const iframeMode = isIframeMode()
+
+        if (iframeMode) {
+          // 添加iframe模式的body类
+          document.body.classList.add('iframe-mode')
+
+          // 设置viewport为固定的375px宽度
+          const viewportMeta = document.querySelector('meta[name="viewport"]')
+          if (viewportMeta) {
+            viewportMeta.setAttribute(
+              'content',
+              'width=375, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover'
+            )
+          }
+
+          console.log('iframe模式已激活')
+        }
+      })()
+    </script>
+
     <script>
       // 处理URL中的token参数
       ;(function () {
@@ -199,6 +239,7 @@
         const isPC = isPCDevice()
         const isFromClient = hasUrlParam('redirectFrom', 'client')
         const hasToken = getUrlParam('token') !== null
+        const iframeMode = isIframeMode()
 
         // 检查当前路径是否在白名单中
         const checkIsInWhiteList = () => {
@@ -223,15 +264,18 @@
           })
         }
 
-        // 如果正在切换语言、是PC设备、来自client跳转、有token参数或当前路径在白名单中，则不显示欢迎页
+        // 如果正在切换语言、是PC设备、来自client跳转、有token参数、iframe模式或当前路径在白名单中，则不显示欢迎页
         if (
           language_switching === 'true' ||
           isPC ||
           isFromClient ||
           hasToken ||
+          iframeMode ||
           checkIsInWhiteList()
         ) {
-          console.log('不显示欢迎页：语言切换中、PC设备、来自client跳转、带有token或在白名单中')
+          console.log(
+            '不显示欢迎页：语言切换中、PC设备、来自client跳转、带有token、iframe模式或在白名单中'
+          )
           // 不渲染welcome节点
           document.write('<div id="welcome" style="display:none;"></div>')
         } else {

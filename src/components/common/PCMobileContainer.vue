@@ -1,0 +1,323 @@
+<template>
+  <div class="pc-mobile-wrapper">
+    <!-- PC端背景 -->
+    <div v-if="isPCDevice" class="pc-background"></div>
+
+    <!-- PC端容器 -->
+    <div v-if="isPCDevice" class="pc-mobile-container" ref="containerRef">
+      <div class="mobile-screen">
+        <!-- 使用iframe显示移动端内容 -->
+        <iframe
+          ref="mobileIframe"
+          :src="iframeSrc"
+          class="mobile-iframe"
+          frameborder="0"
+          scrolling="auto"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- 移动端直接显示 -->
+    <div v-else class="mobile-direct">
+      <slot />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted, computed } from 'vue'
+
+// 设备检测
+const isPCDevice = ref(false)
+const containerRef = ref(null)
+const mobileIframe = ref(null)
+
+// 计算iframe的src地址
+const iframeSrc = computed(() => {
+  if (!isPCDevice.value) return ''
+
+  // 获取当前页面的URL，并添加移动端标识参数
+  const currentUrl = new URL(window.location.href)
+  currentUrl.searchParams.set('mobile-view', 'true')
+  currentUrl.searchParams.set('iframe-mode', 'true')
+
+  return currentUrl.toString()
+})
+
+// 检测设备是否为PC端
+const detectDevice = () => {
+  const userAgent = navigator.userAgent.toLowerCase()
+
+  // 检查是否是iframe模式
+  const urlParams = new URLSearchParams(window.location.search)
+  const isMobileView = urlParams.get('mobile-view') === 'true'
+  const isIframeMode = urlParams.get('iframe-mode') === 'true'
+
+  // 如果是iframe模式，强制显示为移动端
+  if (isMobileView || isIframeMode) {
+    isPCDevice.value = false
+    return
+  }
+
+  // 移动设备标识
+  const mobileDevices = [
+    'iphone',
+    'ipad',
+    'ipod',
+    'android',
+    'blackberry',
+    'mini',
+    'windows ce',
+    'palm',
+    'mobile',
+    'webos'
+  ]
+
+  // 检查是否包含移动设备标识
+  const isMobile = mobileDevices.some(device => userAgent.includes(device))
+
+  // 综合判断：不是移动设备
+  isPCDevice.value = !isMobile
+
+  // 为body添加类名
+  if (isPCDevice.value) {
+    document.body.classList.add('is-pc-container')
+    // 重写window对象
+    overrideWindowMethods()
+  } else {
+    document.body.classList.remove('is-pc-container')
+    // 恢复window对象
+    restoreWindowMethods()
+  }
+}
+
+// 原始window对象备份
+let originalWindow = null
+
+// 重写window对象方法（仅用于PC端主页面）
+const overrideWindowMethods = () => {
+  if (originalWindow) return
+
+  // 备份原始方法
+  originalWindow = {
+    innerWidth: window.innerWidth,
+    innerHeight: window.innerHeight,
+    outerWidth: window.outerWidth,
+    outerHeight: window.outerHeight,
+    screen: { ...window.screen }
+  }
+
+  // 重写属性 - 让主页面认为窗口是375x812
+  Object.defineProperty(window, 'innerWidth', {
+    get: () => 375,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'innerHeight', {
+    get: () => 812,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'outerWidth', {
+    get: () => 375,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'outerHeight', {
+    get: () => 812,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'screen', {
+    get: () => ({
+      width: 375,
+      height: 812,
+      availWidth: 375,
+      availHeight: 812,
+      colorDepth: originalWindow.screen.colorDepth,
+      pixelDepth: originalWindow.screen.pixelDepth
+    }),
+    configurable: true
+  })
+}
+
+// 恢复window对象方法
+const restoreWindowMethods = () => {
+  if (!originalWindow) return
+
+  Object.defineProperty(window, 'innerWidth', {
+    get: () => originalWindow.innerWidth,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'innerHeight', {
+    get: () => originalWindow.innerHeight,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'outerWidth', {
+    get: () => originalWindow.outerWidth,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'outerHeight', {
+    get: () => originalWindow.outerHeight,
+    configurable: true
+  })
+
+  Object.defineProperty(window, 'screen', {
+    get: () => originalWindow.screen,
+    configurable: true
+  })
+
+  originalWindow = null
+}
+
+// 设置iframe样式
+const setupIframe = () => {
+  if (!mobileIframe.value) return
+
+  const iframe = mobileIframe.value
+
+  // 监听iframe加载完成
+  iframe.onload = () => {
+    try {
+      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document
+
+      // 设置iframe内容的viewport
+      let viewportMeta = iframeDoc.querySelector('meta[name="viewport"]')
+      if (viewportMeta) {
+        viewportMeta.setAttribute(
+          'content',
+          'width=375, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover'
+        )
+      }
+
+      // 设置iframe内容的样式
+      const style = iframeDoc.createElement('style')
+      style.textContent = `
+        html, body {
+          width: 375px !important;
+          height: 812px !important;
+          overflow-x: hidden !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        
+        #app {
+          width: 375px !important;
+          height: 812px !important;
+        }
+      `
+      iframeDoc.head.appendChild(style)
+    } catch (e) {
+      console.warn('无法访问iframe内容:', e)
+    }
+  }
+}
+
+// 窗口大小变化处理
+const handleResize = () => {
+  detectDevice()
+}
+
+onMounted(() => {
+  detectDevice()
+
+  if (isPCDevice.value) {
+    // 延迟设置iframe，确保DOM渲染完成
+    setTimeout(() => {
+      setupIframe()
+    }, 100)
+  }
+
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+  document.body.classList.remove('is-pc-container')
+  restoreWindowMethods()
+})
+</script>
+
+<style lang="scss" scoped>
+.pc-mobile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+// PC端背景
+.pc-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// PC端容器
+.pc-mobile-container {
+  z-index: 1;
+  width: calc(100vh * 375 / 812);
+  height: 100vh;
+  background-color: #fff;
+  overflow: hidden;
+
+  // 当屏幕高度不够时，按比例缩放
+  //   @media (height <= 900px) {
+  //     width: calc(85vh * 375 / 812);
+  //     height: 85vh;
+  //   }
+}
+
+// 移动端屏幕区域
+.mobile-screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+// iframe样式
+.mobile-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #fff;
+}
+
+// 移动端直接显示
+.mobile-direct {
+  width: 100%;
+  height: 100%;
+}
+</style>
+
+<style lang="scss">
+// 全局样式：PC端时的body样式
+body.is-pc-container {
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+// iframe模式下的样式
+body.iframe-mode {
+  width: 375px !important;
+  height: 812px !important;
+  overflow-x: hidden !important;
+
+  #app {
+    width: 375px !important;
+    height: 812px !important;
+  }
+}
+</style>
