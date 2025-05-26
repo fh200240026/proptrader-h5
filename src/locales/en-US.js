@@ -2108,6 +2108,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
     TIP: '<b>🎉May Special Offer — Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
     LOGIN_BTN: 'Log in',
     SIGN_IN_BTN: 'Sign up'
+  },
+  PC_SEARCH: {
+    WRITE_HRER: 'Write here'
   }
 }
 

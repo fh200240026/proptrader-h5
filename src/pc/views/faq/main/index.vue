@@ -4,6 +4,11 @@
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <div class="title">{{ t('FAQ.TITLE') }}</div>
+        <div class="search-item">
+          <SearchInput v-model="searchQuery" :list="searchList" class="input-con" />
+        </div>
+        <FaqList v-if="!detailFaq.question" v-model="detailFaq" :list="searchResults" />
+        <FaqDetail v-else v-model="detailFaq" :list="searchResults" />
         <FooterItem style="margin-top: 82px" />
       </div>
     </div>
@@ -13,7 +18,6 @@
 <script setup name="FAQMain">
 import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { storeToRefs } from 'pinia'
 import { useFaqListStore } from '@/stores/faq-list'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 import { useRouter } from 'vue-router'
@@ -21,6 +25,9 @@ import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
 import HeaderItem from '@/pc/components/common/Header.vue'
 import FooterItem from '@/pc/components/common/Footer.vue'
+import SearchInput from '@/pc/components/common/SearchInput.vue'
+import FaqList from './FaqList.vue'
+import FaqDetail from './FaqDetail.vue'
 const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
@@ -29,12 +36,58 @@ defineOptions({
   name: 'FAQMain'
 })
 
+const detailFaq = ref({})
+const searchQuery = ref('')
 const faqListStore = useFaqListStore()
-const { loading: faqLoading } = storeToRefs(faqListStore)
+
+const searchList = computed(() => {
+  return faqListStore.faqListData.data.map(item => item.list.map(item => item.question)).flat()
+})
+
+// 计算搜索结果
+const searchResults = computed(() => {
+  if (!searchQuery.value) return [...faqListStore.faqListData.data]
+
+  const results = []
+  faqListStore.faqListData.data?.forEach((section, sectionIndex) => {
+    let list = []
+    section.list.forEach((item, itemIndex) => {
+      if (item.question.toLowerCase().includes(searchQuery.value.toLowerCase())) {
+        list.push({
+          ...item,
+          sectionIndex,
+          itemIndex
+        })
+      }
+    })
+    if (list.length > 0) {
+      results.push({
+        ...section,
+        sectionIndex,
+        list
+      })
+    }
+  })
+  return results
+})
+
+// 获取 FAQ 列表
+const fetchFaqList = async () => {
+  try {
+    await faqListStore.fetchFaqList({
+      question: searchQuery.value
+    })
+  } catch (error) {
+    console.error('Error fetching FAQ list:', error)
+  }
+}
+
+onMounted(() => {
+  fetchFaqList()
+})
+
 const { keepScrollWrapper } = useKeepScroll()
 const router = useRouter()
-
-const searchQuery = ref('')
 const activeNames = ref({})
 
 // 监听搜索输入框变动
@@ -65,36 +118,6 @@ const faqSections = computed(() => {
   })
   return sections
 })
-
-// 计算搜索结果
-const searchResults = computed(() => {
-  if (!searchQuery.value) return []
-
-  const results = []
-  faqListStore.faqListData.data?.forEach((section, sectionIndex) => {
-    section.list.forEach((item, itemIndex) => {
-      if (item.question.toLowerCase().includes(searchQuery.value.toLowerCase())) {
-        results.push({
-          ...item,
-          sectionIndex,
-          itemIndex
-        })
-      }
-    })
-  })
-  return results
-})
-
-// 获取 FAQ 列表
-const fetchFaqList = async () => {
-  try {
-    await faqListStore.fetchFaqList({
-      question: searchQuery.value
-    })
-  } catch (error) {
-    console.error('Error fetching FAQ list:', error)
-  }
-}
 
 // 修改点击处理方法
 const handleQuestionClick = (sectionIndex, itemIndex, question) => {
@@ -144,10 +167,6 @@ const handleMessageClick = () => {
   })
 }
 
-onMounted(() => {
-  fetchFaqList()
-})
-
 onActivated(() => {})
 </script>
 
@@ -185,6 +204,14 @@ onActivated(() => {})
       font-size: 40px;
       line-height: 1.8;
       font-weight: bold;
+      margin-bottom: 32px;
+    }
+    .search-item {
+      width: 1232px;
+      margin: 0 auto 104px;
+      .input-con {
+        height: 64px;
+      }
     }
   }
 }
