@@ -9,7 +9,8 @@ import {
   vPseudoClass,
   vOptionalScroll,
   vOptionSelected,
-  vDrag
+  vDrag,
+  vOutside
 } from '@/directives'
 
 export function setupDirectives(app) {
@@ -24,4 +25,5 @@ export function setupDirectives(app) {
   app.directive('optional-scroll', vOptionalScroll)
   app.directive('option-selected', vOptionSelected)
   app.directive('drag', vDrag)
+  app.directive('outside', vOutside)
 }

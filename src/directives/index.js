@@ -9,6 +9,7 @@ import { vPseudoClass } from './vPseudoClass'
 import { vOptionalScroll } from './vOptionalScroll'
 import { vOptionSelected } from './vOptionSelected'
 import { vDrag } from './vDrag'
+import { vOutside } from './vOutside'
 
 export {
   vTouch,
@@ -21,5 +22,6 @@ export {
   vPseudoClass,
   vOptionalScroll,
   vOptionSelected,
-  vDrag
+  vDrag,
+  vOutside
 }
