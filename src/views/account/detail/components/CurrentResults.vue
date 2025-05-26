@@ -91,6 +91,7 @@ const handleInfoClick = () => {
       margin: 0;
       color: $text-white-0;
       font-family: $font-family-bold;
+      font-size: $font-size-large;
     }
 
     .info-icon {

@@ -59,5 +59,6 @@ export const ROUTES = {
   TEST_PAY: 'TestPay',
   AFFILIATE: 'Affiliate',
   COMMISSION_DETAILS: 'CommissionDetails',
-  COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory'
+  COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory',
+  TERMS: 'Terms'
 }

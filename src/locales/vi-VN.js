@@ -169,7 +169,8 @@ export const TEXTS = {
       message:
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
       message_two:
-        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.'
+        'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
+      message_instant: `Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.`
     },
     profitTarget: {
       title: 'Mục tiêu lợi nhuận',
@@ -177,6 +178,7 @@ export const TEXTS = {
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader được đặt là 10% số dư ban đầu. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000.',
       message_two:
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.',
+      message_instant: `Mục tiêu lợi nhuận trong Thử thách V Prop Trader là 10% số dư ban đầu và 5% trong Giai đoạn Đánh giá. Điều này có nghĩa là nhà giao dịch cần đạt được lợi nhuận từ các vị thế đã đóng trong thời gian giao dịch không giới hạn. Tất cả các vị thế phải được đóng để chuyển sang giai đoạn tiếp theo. Ví dụ: nếu bạn giao dịch với số dư $100.000 thì mục tiêu là $10.000 trong Thử thách và $5.000 trong Giai đoạn Xác minh.`,
       message_dynamic:
         'Mục tiêu lợi nhuận trong Thử thách V Prop Trader được đặt là {targetRate}% của số dư ban đầu. Mục tiêu lợi nhuận có nghĩa là nhà giao dịch đạt được lợi nhuận từ tổng các vị thế đã đóng trên tài khoản giao dịch được chỉ định trong bất kỳ thời điểm nào của Thời gian Giao dịch không giới hạn. Ngoài ra, xin lưu ý rằng để tiến đến giai đoạn tiếp theo, tất cả các vị thế phải được đóng. Ví dụ: Nếu bạn giao dịch Thử thách V Prop Trader với số dư tài khoản $100.000, mục tiêu lợi nhuận của bạn là ${targetAmount} trong Thử thách V Prop Trader.'
     },
@@ -186,6 +188,17 @@ export const TEXTS = {
         'Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 4% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính: <br/><br/>Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở. <br/><br/>Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 8.000 đô la. Nếu bạn lỗ 6.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. <br/><br/>Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 13.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối ĐA cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 6.000 đô la và sau đó mở một giao dịch mới đang lỗ khoảng -3.700 đô la nhưng cuối cùng lại có lãi, thì cũng đã quá muộn. Tại một thời điểm, mức lỗ trong ngày của bạn là -9.700 đô la, nhiều hơn mức lỗ tối đa được phép là 8.000 đô la. <br/><br/>Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối ĐA sẽ được đặt lại vào nửa đêm theo giờ CE(S)T! Giả sử một ngày bạn có lời 4.000 đô la. Trong cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi là 11.000 đô la. Vào ngày này, bạn chưa vi phạm mức lỗ hàng ngày tối đa. Mức lỗ hiện tại là 7.000 đô la (4.000 đô la lời đã đóng – 11.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này sau nửa đêm với lỗ 11.000 đô la, bạn sẽ vi phạm mức lỗ hàng ngày. Vì lợi nhuận ngày hôm trước không được tính cho ngày mới và lỗ mở 11.000 đô la đã vượt quá giới hạn 8.000 đô la. <br/><br/>Mức Lỗ Hàng Ngày Tối ĐA cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.',
       message_two:
         'Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 5% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính: <br/><br/>Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở. <br/><br/>Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 10.000 đô la. Nếu bạn lỗ 8.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. <br/><br/>Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 15.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối ĐA cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 6.000 đô la và sau đó mở một giao dịch mới đang lỗ khoảng -5.700 đô la nhưng cuối cùng lại có lãi, thì cũng đã quá muộn. Tại một thời điểm, mức lỗ trong ngày của bạn là -11.700 đô la, nhiều hơn mức lỗ tối đa được phép là 10.000 đô la. <br/><br/>Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối ĐA sẽ được đặt lại vào nửa đêm theo giờ CE(S)T! Giả sử một ngày bạn có lời 4.000 đô la. Trong cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi là 13.000 đô la. Vào ngày này, bạn chưa vi phạm mức lỗ hàng ngày tối đa. Mức lỗ hiện tại là 9.000 đô la (4.000 đô la lời đã đóng – 13.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này sau nửa đêm với lỗ 13.000 đô la, bạn sẽ vi phạm mức lỗ hàng ngày. Vì lợi nhuận ngày hôm trước không được tính cho ngày mới và lỗ mở 13.000 đô la đã vượt quá giới hạn 10.000 đô la. <br/><br/>Mức Lỗ Hàng Ngày Tối ĐA cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.',
+      message_instant: `Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là 3% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính:
+        <br/><br/>
+        Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở.
+        <br/><br/>
+        Ví dụ: trong thử thách V Prop Trader với số dư tài khoản ban đầu là 200.000 đô la, giới hạn lỗ hàng ngày tối đa là 6.000 đô la. Nếu bạn lỗ 4.000 đô la trong các giao dịch đã đóng, thì trong ngày hôm đó tài khoản của bạn không được giảm quá thêm 2.000 đô la. Lỗ thả nổi cũng không được vượt quá -2.000 đô la. Giới hạn này bao gồm cả hoa hồng và phí qua đêm.
+        <br/><br/>
+        Ngược lại, nếu bạn lời 5.000 đô la trong một ngày, bạn có thể chịu lỗ lên đến 11.000 đô la, nhưng không được vượt quá mức đó. Một lần nữa, hãy nhớ rằng Mức Lỗ Hàng Ngày Tối Đa cũng bao gồm các lệnh đang mở. Ví dụ, nếu trong một ngày bạn có các giao dịch đã đóng với lỗ 4.000 đô la và sau đó mở một giao dịch mới đang lỗ -3.700 đô la nhưng cuối cùng lại có lãi, thì đã quá muộn. Tại một thời điểm, lỗ hàng ngày của bạn là -7.700 đô la trên vốn chủ sở hữu, vượt quá mức lỗ cho phép là 6.000 đô la.
+        <br/><br/>
+        Hãy cẩn thận vì Mức Lỗ Hàng Ngày Tối Đa được đặt lại vào lúc nửa đêm CE(S)T! Giả sử một ngày bạn có lãi 4.000 đô la. Cùng ngày đó, bạn có một vị thế đang mở với lỗ thả nổi hiện tại là 7.000 đô la. Trong ngày này, mức lỗ hàng ngày tối đa không bị vi phạm. Lỗ hàng ngày hiện tại là 3.000 đô la (4.000 đô la lãi đã đóng - 7.000 đô la vị thế đang mở). Tuy nhiên, nếu bạn giữ vị thế này với lỗ 7.000 đô la sau nửa đêm, giới hạn lỗ hàng ngày sẽ bị vi phạm. Điều này là do lãi của ngày trước không được tính cho ngày mới và lỗ 7.000 đô la vượt quá mức lỗ hàng ngày tối đa cho phép là 6.000 đô la.
+        <br/><br/>
+        Mức Lỗ Hàng Ngày Tối Đa cung cấp đủ không gian giao dịch cho nhà giao dịch và đảm bảo rủi ro hàng ngày được xác định rõ ràng cho nhà đầu tư. Cả nhà giao dịch và nhà đầu tư đều được hưởng lợi từ quy tắc này vì giá trị tài khoản sẽ không bị giảm dưới giới hạn. Đó cũng là lý do tại sao giới hạn này bao gồm cả các khoản lỗ thả nổi có thể xảy ra.`,
       message_dynamic: `Quy tắc này còn được gọi là "dừng lỗ hàng ngày của nhà giao dịch". Theo quy định của chúng tôi, mức này được đặt là {maxDailyLossRate}% so với số dư tài khoản ban đầu. Quy tắc quy định rằng vào bất kỳ thời điểm nào trong ngày [CE(S)T = Giờ Trung Âu (Mùa hè)], kết quả của tất cả các vị thế đã đóng cộng với lãi/lỗ thả nổi hiện tại không được vượt quá giới hạn lỗ hàng ngày đã định. Công thức tính:
         <br/><br/>
         Lỗ hàng ngày hiện tại = kết quả của các vị thế đã đóng trong ngày + kết quả của các vị thế đang mở.
@@ -198,6 +211,7 @@ export const TEXTS = {
         "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối Đa Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
       message_two:
         "Quy tắc này còn được gọi là 'dừng lỗ tài khoản'. Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 90% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100,000, mức thấp nhất của equity là $90,000. Điều này bao gồm cả lệnh đã đóng và đang mở (tức là equity, không phải balance). Cách tính tương tự như quy tắc Lỗ Tối ĐA Trong Ngày, nhưng áp dụng cho toàn bộ giai đoạn thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). Việc giới hạn 10% tổn thất này cho phép nhà giao dịch có đủ không gian để chứng minh khả năng, đồng thời đảm bảo rằng tài khoản không bao giờ giảm xuống dưới 90% giá trị ban đầu trong mọi tình huống.",
+      message_instant: `Quy tắc này còn được gọi là "dừng lỗ tài khoản". Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới 95% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100.000, điều này có nghĩa là mức thấp nhất có thể của equity tài khoản là $95.000. Một lần nữa, đây là tổng của cả vị thế đã đóng và đang mở (equity tài khoản, không phải số dư). Logic của phép tính giống như với Mức Lỗ Tối Đa Trong Ngày; điểm khác biệt duy nhất là nó không giới hạn trong một ngày mà áp dụng cho toàn bộ thời gian thử thách. Giới hạn này bao gồm cả hoa hồng và phí qua đêm (swap). 5% số dư ban đầu cho phép nhà giao dịch có đủ không gian để chứng minh rằng tài khoản của họ phù hợp với khoản đầu tư. Đây là một đệm đệm giúp giữ nhà giao dịch trong cuộc chơi ngay cả khi có một số tổn thất ban đầu. Nhà đầu tư có sự đảm bảo rằng tài khoản của nhà giao dịch không thể giảm xuống dưới 95% giá trị của nó trong bất kỳ hoàn cảnh nào.`,
       message_dynamic: `Quy tắc này còn được gọi là "dừng lỗ tài khoản". Vốn chủ sở hữu (equity) của tài khoản giao dịch không được phép giảm xuống dưới {remainPercent}% số dư ban đầu tại bất kỳ thời điểm nào trong suốt thời gian giao dịch. Với Tài khoản Thử thách V Prop Trader có số dư $100.000, điều này có nghĩa là mức thấp nhất có thể của equity tài khoản là \${remainAmount}. Một lần nữa, đây là tổng của cả vị thế đã đóng và đang mở (equity tài khoản, không phải số dư). Logic của phép tính giống như với Mức Lỗ Tối ĐA Trong Ngày; điểm khác biệt duy nhất là nó không giới hạn trong một ngày mà là toàn bộ thời gian của giai đoạn kiểm tra. Giới hạn này bao gồm cả hoa hồng và phí qua đêm. {maxLossRate}% số dư tài khoản ban đầu cung cấp cho nhà giao dịch đủ không gian để chứng minh rằng tài khoản của họ phù hợp cho đầu tư. Đây là bộ đệm giúp nhà giao dịch tiếp tục tham gia ngay cả khi có một số tổn thất ban đầu. Nhà đầu tư có sự đảm bảo rằng tài khoản của nhà giao dịch không thể giảm xuống dưới {remainPercent}% giá trị của nó trong bất kỳ trường hợp nào.`
     },
     minTradingDays: {
@@ -206,12 +220,30 @@ export const TEXTS = {
         'Để đáp ứng yêu cầu này, bạn phải thực hiện giao dịch ít nhất trong 4 ngày khác nhau trong chu kỳ hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Một ngày giao dịch được tính khi có ít nhất một giao dịch được thực hiện. Nếu một vị thế được giữ qua nhiều ngày, chỉ ngày đầu tiên mở lệnh được tính là ngày giao dịch.',
       message_two:
         'Để đáp ứng yêu cầu này, bạn phải thực hiện giao dịch ít nhất trong 4 ngày khác nhau trong chu kỳ hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Một ngày giao dịch được tính khi có ít nhất một giao dịch được thực hiện. Nếu một vị thế được giữ qua nhiều ngày, chỉ ngày đầu tiên mở lệnh được tính là ngày giao dịch.',
+      message_instant: `Bạn phải đạt được ít nhất 7 ngày có lãi tối thiểu vào cuối mỗi chu kỳ 30 ngày. Chu kỳ 30 ngày đầu tiên bắt đầu từ ngày giao dịch đầu tiên của bạn. Một ngày có lãi tối thiểu chỉ được tính nếu lợi nhuận trong ngày đó đạt ít nhất 0,25% số dư tài khoản. Chu kỳ 30 ngày sẽ được đặt lại vào cuối mỗi chu kỳ hoặc khi xử lý phần thưởng. Nếu không đáp ứng yêu cầu này vào cuối bất kỳ chu kỳ 30 ngày nào sẽ dẫn đến vi phạm quy tắc.`,
       message_dynamic: `Để đáp ứng mục tiêu này, bạn phải giao dịch ít nhất {minTradingDays} ngày trong chu kỳ thời gian hiện tại. Mỗi ngày phải mở ít nhất một vị thế. Ngày giao dịch được định nghĩa là ngày có ít nhất một giao dịch được thực hiện. Nếu một giao dịch được giữ qua nhiều ngày, chỉ ngày giao dịch được thực hiện mới được coi là ngày giao dịch.`
     },
     tradingPeriod: {
       title: 'Tổng thời gian giao dịch',
       message: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`,
-      message_two: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`
+      message_two: `Sự yên tâm tuyệt đối là điều cực kỳ quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt áp lực lên nhà giao dịch và do đó, thời gian giao dịch là hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian cần thiết để đạt được mục tiêu lợi nhuận.`,
+      message_instant: `Sự yên tâm là vô cùng quan trọng để có thể tập trung hoàn toàn vào hiệu suất giao dịch của bạn. Chúng tôi không muốn đặt các nhà giao dịch dưới áp lực không cần thiết và do đó, Thời gian Giao dịch hoàn toàn không giới hạn. Với V Prop Trader, bạn có thể dành bao nhiêu thời gian tùy thích để đạt được Mục tiêu Lợi nhuận của mình.`
+    },
+    consistencyRewards: {
+      title: 'Điểm Nhất Quán',
+      message_instant: `V Prop Trader đã phát triển một chỉ số gọi là "Điểm Nhất Quán", để giúp các nhà giao dịch theo dõi tính nhất quán của họ. Chỉ số này đo lường mức độ nhất quán trong giao dịch của mỗi nhà giao dịch, với giá trị cao hơn cho thấy tính nhất quán trong giao dịch cao hơn, điều này có thể giúp các nhà giao dịch của chúng tôi đạt được kết quả tốt hơn, đây nên là mục tiêu cho bất kỳ ai muốn duy trì lâu dài trong lĩnh vực giao dịch.
+<br/><br/>
+Công thức tính Điểm Nhất Quán rất đơn giản: (1 – (giá trị tuyệt đối của ngày có lãi hoặc lỗ lớn nhất / tổng kết quả tuyệt đối của tất cả các ngày giao dịch)) x 100%.
+<br/><br/>
+Ví dụ:<br/>
+Kết quả của nhà giao dịch:<br/>
+Ngày 1: +100<br/>
+Ngày 2: -500<br/>
+Ngày 3: +800
+<br/><br/>
+Lãi lớn nhất trong ngày là 800.
+Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 800 = 1400.
+Điểm Nhất Quán = (1-(800/1400))x100 = 43%.）`
     }
   },
   ADD_CHALLENGE: {
@@ -236,7 +268,10 @@ export const TEXTS = {
     CHALLENGE_TYPE: {
       TITLE: 'Loại thử thách',
       TWO_PHASE: 'Thử thách 2 giai đoạn',
-      ONE_PHASE: 'Thử thách 1 giai đoạn'
+      ONE_PHASE: 'Thử thách 1 giai đoạn',
+      INSTANT: 'Tức thì',
+      ONE_STEP: '1 Bước',
+      TWO_STEP: '2 Bước'
     },
     ACCOUNT_TYPE: 'Loại tài khoản',
     ACCOUNT_TYPE_INFO: {
@@ -261,6 +296,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian có tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
+    INSTANT_PRO_INFO: 'Với loại tài khoản VBS Pro. Đòn bẩy trên loại tài khoản Pro là 1:30.',
     TERMS_TITLE: 'ĐIỀU KHOẢN VÀ ĐIỀU KIỆN PROP TRADER (PTC)',
     CONFIRM_BUTTON: 'Xác nhận & Tiến hành thanh toán',
     BUY_ONE_GET_ONE_FREE: 'Mua một tặng một',
@@ -744,6 +780,7 @@ export const TEXTS = {
     },
     PRO_INFO:
       'Với loại tài khoản VBS Pro, bạn có thể giữ giao dịch qua đêm và cuối tuần. Bạn cũng có thể giao dịch trong thời gian công bố tin tức. Đòn bẩy trên loại tài khoản Pro là 1:30.',
+    INSTANT_PRO_INFO: 'Với loại tài khoản VBS Pro. Đòn bẩy trên loại tài khoản Pro là 1:30.',
     BUTTON: {
       CONFIRM: 'Bắt đầu dùng thử miễn phí'
     },
@@ -1451,6 +1488,9 @@ export const TEXTS = {
       TOAST: 'Chức năng vẫn đang được cải thiện',
       CHAT: 'Trò chuyện trực tiếp',
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Chọn quy mô tài khoản của bạn',
+      INSTANT: 'Tức thì',
+      ONE_STEP: '1 Bước',
+      TWO_STEP: '2 Bước',
       ONE_PHASE: 'Một giai đoạn',
       TWO_PHASE: 'Hai giai đoạn',
       VBS_BASIC: 'V Basic',
@@ -1467,6 +1507,8 @@ export const TEXTS = {
       MAX_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
       MAX_TOTAL_LOSS: 'Thua lỗ tối đa tổng cộng',
       MIN_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      CONSISTENCY_REWARDS: 'Phần thưởng đồng đều',
+      REWARD_CYCLES: 'Vòng thưởng',
       TOTAL_PERIOD: 'Tổng thời gian',
       START_CHALLENGE: 'Bắt đầu thử thách',
       BUY_CHALLENGE: 'Mua thử thách',
@@ -1501,6 +1543,162 @@ export const TEXTS = {
       RATING: 'Đánh giá { rating } / 5 dựa trên',
       READ_MORE: 'Đọc thêm',
       READ_LESS: 'Đọc ít hơn'
+    },
+    CONTACT: {
+      TITLE: 'Liên hệ chúng tôi',
+      REGISTERED_ADDRESS: 'Địa chỉ đăng ký'
+    },
+    TERMS: {
+      PLEASE_CHECK: 'Vui lòng kiểm tra',
+      TERMS_OF_USE: 'Điều Khoản Sử Dụng',
+      FOR_DETAILED_INFO: 'để biết thông tin chi tiết',
+      TITLE: 'Điều Khoản Sử Dụng Trong Môi Trường Mô Phỏng Hoàn Toàn',
+      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      instantMessageTitle2: '2. Trading Behaviour and Rules',
+      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
+       2.1. 3% Maximum Daily Loss Limit<br/>
+    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+    <br/>
+    Current daily loss = results of closed positions of this day + result of open positions.
+    <br/><br/>
+    2.2. 5% Maximum Trailing Loss Limit<br/>
+    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
+    <br/><br/>
+    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
+    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
+    <br/><br/>
+    2.4. Trading Strategy<br/>
+    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
+    <br/><br/>
+    2.5. 15% Consistency Score<br/>
+    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
+    <br/><br/>
+    2.6. Maximum 1% Risk Limit<br/>
+    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
+    <br/><br/>
+    2.7. 7 Minimum Profitable Days<br/>
+    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
+    <br/><br/>
+    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      instantMessageTitle3: '3. Account Credentials',
+      instantMessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
+
+      instantMessageTitle4: '4. Rewards',
+      instantMessageContent4:
+        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
+
+      instantMessageTitle5: '5. Refunds',
+      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
+
+      instantMessageTitle6: '6. IP Address',
+      instantMessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step1MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step1MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step1MessageTitle2: '2. Trading Behaviour and Rules',
+      step1MessageContent2: `We offer a 1-Step Evaluation course which is based on Challenge Phase, which you need to pass to become a Prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation course.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+        2.1. The Challenge Phase (Phase I)<br/>
+        The Challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+        <br/><br/>
+        2.2. 4% Maximum Daily Loss Limit<br/>
+        This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+        <br/>
+        Current daily loss = results of closed positions of this day + result of open positions.<br/>
+        <br/><br/>
+        2.3. 6% Maximum Loss Limit<br/>
+        The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 6% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 6%, the equity or balance can't go below $94.000 at any moment.
+        <br/><br/>
+        2.4. The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+        <br/>
+        In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+        <br/><br/>
+        2.4.1. During the Evaluation<br/>
+        You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+        <br/><br/>
+        2.4.2. During the Funded<br/>
+        The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+        The Basic Account does not support these features
+        <br/><br/>
+        2.5. Trading Strategy<br/>
+        Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+        <br/><br/>
+        Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      step1MessageTitle3: '3. Account Credentials',
+      step1MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step1MessageTitle4: '4. Rewards',
+      step1MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step1MessageTitle5: '5. Refunds',
+      step1MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step1MessageTitle6: '6. IP Address',
+      step1MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step2MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step2MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step2MessageTitle2: '2. Trading Behaviour and Rules',
+      step2MessageContent2: `We offer a 2-Step Evaluation course which is based on two phases, Challenge and Evaluation, which you need to pass to become a prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation phase.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+              2.1. The Challenge Phase (Phase I)<br/>
+      The challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.2. The Evaluation Phase (Phase II)<br/>
+      The practitioner phase is just to confirm the results and outcomes of the student phase. During the practitioner phase, you must achieve a profit target of 5% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.3. 5% Maximum Daily Loss Limit<br/>
+      This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      <br/> 
+      Current daily loss = results of closed positions of this day + result of open positions.
+      <br/><br/>
+      2.4. 10% Maximum Loss Limit<br/>
+      The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 10% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 10%, the equity or balance can't go below $90.000 at any moment.
+      <br/><br/>
+      2.5.The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+            <br/>
+      In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+      <br/><br/>
+      2.5.1. During the Challenge and Evaluation Phase<br/>
+      You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+      <br/><br/>
+      2.5.2. During the Funded<br/>
+      The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+      The Basic Account does not support these features.<br/>
+      We do not support purposely trading news and it will lead to a termination.
+      <br/><br/>
+      2.6. Trading Strategy<br/>
+      Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+      <br/><br/>
+      Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.
+        `,
+
+      step2MessageTitle3: '3. Account Credentials',
+      step2MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step2MessageTitle4: '4. Rewards',
+      step2MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step2MessageTitle5: '5. Refunds',
+      step2MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step2MessageTitle6: '6. IP Address',
+      step2MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
     }
   },
   TRADING_CONDITION: {
@@ -1631,7 +1829,8 @@ export const TEXTS = {
       FREE: 'Miễn phí',
       REFUNDABLE: 'Có thể hoàn lại',
       UNLIMITED: 'Không giới hạn',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: 'Mỗi hai tuần {percent}'
     },
     TITLES: {
       FEES: 'Phí',
@@ -1642,7 +1841,9 @@ export const TEXTS = {
       TRADING_PERIOD: 'Tổng thời gian giao dịch',
       MAXIMUM_DAILY_LOSS: 'Thua lỗ tối đa hàng ngày',
       MAXIMUM_TOTAL_LOSS: 'Tổng thua lỗ tối đa',
-      MINIMUM_TRADING_DAYS: 'Số ngày giao dịch tối thiểu'
+      MINIMUM_TRADING_DAYS: 'Số ngày giao dịch tối thiểu',
+      CONSISTENCY_REWARDS: 'Phần thưởng đồng đều',
+      REWARD_CYCLES: 'Vòng thưởng'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: 'Mua một tặng một'

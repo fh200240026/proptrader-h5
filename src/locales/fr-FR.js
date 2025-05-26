@@ -171,7 +171,8 @@ export const TEXTS = {
       message:
         'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
       message_two:
-        'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.'
+        'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
+      message_instant: `Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.`
     },
     profitTarget: {
       title: 'Objectif de Profit',
@@ -179,6 +180,7 @@ export const TEXTS = {
         "L'objectif de profit dans un Défi V Prop Trader est fixé à 10 % du solde initial. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi V Prop Trader avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi V Prop Trader.",
       message_two:
         "L'objectif de profit dans un Défi V Prop Trader est fixé à 10 % du solde initial et à 5 % dans l'Évaluation. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi V Prop Trader avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi V Prop Trader, puis de 5 000 $ dans la Vérification.",
+      message_instant: `L'objectif de profit dans un Défi V Prop Trader est fixé à 10 % du solde initial et à 5 % dans l'Évaluation. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi V Prop Trader avec un solde de compte de 100 000 $, votre objectif de profit est de 10 000 $ dans un Défi V Prop Trader, puis de 5 000 $ dans la Vérification.`,
       message_dynamic:
         "L'objectif de profit dans un Défi V Prop Trader est fixé à {targetRate}% du solde initial. Un objectif de profit signifie qu'un trader atteint un profit dans la somme des positions clôturées sur le compte de trading assigné à tout moment pendant la période de trading illimitée. Veuillez également noter que pour passer à la phase suivante, toutes les positions doivent être clôturées. Par exemple : si vous tradez un Défi V Prop Trader avec un solde de compte de 100 000 $, votre objectif de profit est de ${targetAmount} dans un Défi V Prop Trader."
     },
@@ -188,6 +190,17 @@ export const TEXTS = {
         "Cette règle peut également être appelée \"stop-loss quotidien du trader\". Selon nos règles, cela est fixé à 4% du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants (profits/pertes) actuellement ouverts ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :<br/>Perte quotidienne actuelle = résultats des positions clôturées ce jour + résultat des positions ouvertes.<br/>Par exemple, dans le cas d'un V Prop Trader Challenge avec un solde initial de compte de 200 000 $, la limite de Perte Quotidienne Maximale est de 8 000 $. Si vous perdez 6 000 $ dans vos trades clôturés, votre compte ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus atteindre -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.<br/>Inversement, si vous gagnez 5 000 $ en une journée, vous pouvez alors vous permettre de perdre 13 000 $, mais pas plus. Encore une fois, rappelez-vous que votre Perte Quotidienne Maximale prend en compte vos trades ouverts. Par exemple, si en une journée, vous avez des trades clôturés avec une perte de 6 000 $ et que vous ouvrez ensuite un nouveau trade qui passe à une perte flottante de -3 700 $ mais qui finit par être positif, malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -9 700 $ sur l'equity, ce qui est plus que la perte autorisée de 8 000 $.<br/>Soyez prudent car la Perte Quotidienne Maximale est réinitialisée à minuit CE(S)T ! Supposons qu'un jour vous ayez un profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 11 000 $. Ce jour-là, la perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 7 000 $ (4 000 $ de profit clôturé - 11 000 $ de position ouverte). Cependant, si vous maintenez cette position avec une perte ouverte de 11 000 $ après minuit, la limite de perte quotidienne sera violée. En effet, votre profit de la veille ne compte pas pour un nouveau jour et la perte ouverte de 11 000 $ dépasse la perte quotidienne maximale autorisée de 8 000 $.<br/>La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour trader et elle garantit un risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car la valeur du compte ne descendra pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale inclut vos pertes flottantes potentielles.",
       message_two:
         "Cette règle peut également être appelée \"stop-loss quotidien du trader\". Selon nos règles, cela est fixé à 5% du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants (profits/pertes) actuellement ouverts ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :<br/>Perte quotidienne actuelle = résultats des positions clôturées ce jour + résultat des positions ouvertes.<br/>Par exemple, dans le cas d'un V Prop Trader Challenge avec un solde initial de compte de 200 000 $, la limite de Perte Quotidienne Maximale est de 10 000 $. Si vous perdez 8 000 $ dans vos trades clôturés, votre compte ne doit pas diminuer de plus de 2 000 $ ce jour-là. Il ne doit pas non plus atteindre -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.<br/>Inversement, si vous gagnez 5 000 $ en une journée, vous pouvez alors vous permettre de perdre 15 000 $, mais pas plus. Encore une fois, rappelez-vous que votre Perte Quotidienne Maximale prend en compte vos trades ouverts. Par exemple, si en une journée, vous avez des trades clôturés avec une perte de 6 000 $ et que vous ouvrez ensuite un nouveau trade qui passe à une perte flottante de -5 700 $ mais qui finit par être positif, malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -11 700 $ sur l'equity, ce qui est plus que la perte autorisée de 10 000 $.<br/>Soyez prudent car la Perte Quotidienne Maximale est réinitialisée à minuit CE(S)T ! Supposons qu'un jour vous ayez un profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 13 000 $. Ce jour-là, la perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 9 000 $ (4 000 $ de profit clôturé - 13 000 $ de position ouverte). Cependant, si vous maintenez cette position avec une perte ouverte de 13 000 $ après minuit, la limite de perte quotidienne sera violée. En effet, votre profit de la veille ne compte pas pour un nouveau jour et la perte ouverte de 13 000 $ dépasse la perte quotidienne maximale autorisée de 10 000 $.<br/>La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour trader et elle garantit un risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car la valeur du compte ne descendra pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale inclut vos pertes flottantes potentielles.",
+      message_instant: `Cette règle peut également être appelée "stop-loss quotidien du trader". Selon nos règles, cela est fixé à 3% du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants (profits/pertes) actuellement ouverts ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :
+        <br/><br/>
+        Perte quotidienne actuelle = résultats des positions clôturées ce jour + résultat des positions ouvertes.
+        <br/><br/>
+        Par exemple, dans le cas d'un V Prop Trader Challenge avec un solde initial de compte de 200 000 $, la limite de Perte Quotidienne Maximale est de 6 000 $. Si vous perdez 4 000 $ dans vos trades clôturés, votre compte ne doit pas diminuer plus de 2 000 $ ce jour-là. Il ne doit pas non plus atteindre -2 000 $ dans vos pertes flottantes ouvertes. La limite inclut les commissions et les swaps.
+        <br/><br/>
+        Inversement, si vous gagnez 5 000 $ en une journée, vous pouvez alors vous permettre de perdre 11 000 $, mais pas plus. Encore une fois, rappelez-vous que votre Perte Quotidienne Maximale prend en compte vos trades ouverts. Par exemple, si en une journée, vous avez des trades clôturés avec une perte de 4 000 $ et que vous ouvrez ensuite un nouveau trade qui passe à une perte flottante de -3 700 $ mais qui finit par être positif, malheureusement, il est déjà trop tard. À un moment donné, votre perte quotidienne était de -7 700 $ sur l'equity, ce qui est plus que la perte autorisée de 6 000 $.
+        <br/><br/>
+        Soyez prudent car la Perte Quotidienne Maximale est réinitialisée à minuit CE(S)T ! Supposons qu'un jour vous ayez un profit de 4 000 $. Le même jour, vous avez une position ouverte avec une perte flottante actuelle de 7 000 $. Ce jour-là, la perte quotidienne maximale n'est pas violée. La perte quotidienne actuelle est de 3 000 $ (4 000 $ de profit clôturé - 7 000 $ de position ouverte). Cependant, si vous maintenez cette position avec une perte ouverte de 7 000 $ après minuit, la limite de perte quotidienne sera violée. En effet, votre profit de la veille ne compte pas pour un nouveau jour et la perte ouverte de 7 000 $ dépasse la perte quotidienne maximale autorisée de 6 000 $.
+        <br/><br/>
+        La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour trader et elle garantit un risque quotidien clairement défini pour l'investisseur. Le trader et l'investisseur bénéficient tous deux de cette règle car la valeur du compte ne descendra pas en dessous de la limite. C'est aussi pourquoi la limite de Perte Quotidienne Maximale inclut vos pertes flottantes potentielles.`,
       message_dynamic: `Cette règle peut également être appelée "stop-loss quotidien du trader". Selon nos règles, cela est fixé à {maxDailyLossRate}% du solde initial du compte. La règle stipule qu'à tout moment de la journée [CE(S)T = Heure d'Europe centrale (été)], le résultat de toutes les positions clôturées en somme avec les P/L flottants (profits/pertes) actuellement ouverts ne doit pas atteindre la limite de perte quotidienne déterminée. La formule de calcul :
 <br/><br/>
 Perte quotidienne actuelle = résultats des positions clôturées ce jour + résultat des positions ouvertes.
@@ -200,6 +213,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         "Cette règle peut également être appelée « stop-loss du compte ». L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 94 % du solde initial du compte. Pour un Défi V Prop Trader avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de 94 000 $. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 6 % du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 94 % de sa valeur en aucune circonstance.",
       message_two:
         "Cette règle peut également être appelée « stop-loss du compte ». L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 90 % du solde initial du compte. Pour un Défi V Prop Trader avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de 90 000 $. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 10 % du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 90 % de sa valeur en aucune circonstance.",
+      message_instant: `Cette règle peut également être appelée "stop-loss du compte". L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de 95% du solde initial du compte. Pour un Défi V Prop Trader avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de 95 000 $. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. 5% du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de 95% de sa valeur en aucune circonstance.`,
       message_dynamic: `Cette règle peut également être appelée "stop-loss du compte". L'équité du compte de trading ne doit pas, à aucun moment pendant la durée du compte, descendre en dessous de {remainPercent}% du solde initial du compte. Pour un Défi V Prop Trader avec un solde de 100 000 $, cela signifie que l'équité minimale possible du compte peut être de \${remainAmount}. Encore une fois, il s'agit d'une somme de positions clôturées et ouvertes (équité du compte, pas solde). La logique du calcul est la même que pour la Perte Quotidienne Maximale ; la seule différence est qu'elle n'est pas limitée à un jour mais à toute la durée de la période de test. La limite inclut les commissions et les swaps. {maxLossRate}% du solde initial du compte donne au trader suffisamment d'espace pour prouver que son compte est adapté à l'investissement. C'est un tampon qui devrait maintenir le trader dans le jeu même s'il y a eu des pertes initiales. L'investisseur a l'assurance que le compte du trader ne peut pas descendre en dessous de {remainPercent}% de sa valeur en aucune circonstance.`
     },
     minTradingDays: {
@@ -208,6 +222,7 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
         "Pour atteindre cet objectif, vous devez trader pendant au moins 5 jours de trading distincts. Cela signifie que vous devez ouvrir au moins une position chaque jour pendant au moins 5 jours différents. Ces jours n'ont pas besoin d'être consécutifs. Cela nous aide à évaluer la cohérence de votre stratégie de trading.",
       message_two:
         "Pour atteindre cet objectif, vous devez trader pendant au moins 5 jours de trading distincts. Cela signifie que vous devez ouvrir au moins une position chaque jour pendant au moins 5 jours différents. Ces jours n'ont pas besoin d'être consécutifs. Cela nous aide à évaluer la cohérence de votre stratégie de trading.",
+      message_instant: `Vous devez réaliser au moins 7 jours de profit minimum à la fin de chaque période de 30 jours. La première période de 30 jours commence le jour de votre premier trade. Un jour de profit minimum n'est comptabilisé que si le profit journalier est d'au moins 0,25% du solde du compte. La période de 30 jours se réinitialise soit à la fin de chaque cycle, soit lors du traitement d'une récompense. Le non-respect de cette exigence à la fin de toute période de 30 jours entraînera une violation des règles.`,
       message_dynamic: `Pour atteindre cet objectif, vous devez trader pendant au moins {minTradingDays} jours pendant le cycle de durée actuel. Au moins une position doit être ouverte chacun de ces jours. Un jour de trading est défini comme un jour où au moins une transaction est exécutée. Si une transaction est maintenue sur plusieurs jours, seul le jour où la transaction a été exécutée est considéré comme un jour de trading.`
     },
     tradingPeriod: {
@@ -215,7 +230,24 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       message:
         'La durée de la période de trading est illimitée. Vous pouvez prendre tout le temps nécessaire pour atteindre les objectifs requis, tant que vous respectez les règles de perte maximale quotidienne et de perte totale maximale.',
       message_two:
-        'La durée de la période de trading est illimitée. Vous pouvez prendre tout le temps nécessaire pour atteindre les objectifs requis, tant que vous respectez les règles de perte maximale quotidienne et de perte totale maximale.'
+        'La durée de la période de trading est illimitée. Vous pouvez prendre tout le temps nécessaire pour atteindre les objectifs requis, tant que vous respectez les règles de perte maximale quotidienne et de perte totale maximale.',
+      message_instant: `La tranquillité d'esprit est absolument cruciale pour pouvoir se concentrer pleinement sur vos performances de trading. Nous ne voulons pas mettre nos traders sous une pression inutile et par conséquent, la Période de Trading est complètement illimitée. Avec V Prop Trader, vous pouvez prendre tout le temps dont vous avez besoin pour atteindre votre Objectif de Profit.`
+    },
+    consistencyRewards: {
+      title: 'Score de Cohérence',
+      message_instant: `V Prop Trader a lancé une métrique appelée "Score de Cohérence" pour permettre aux traders de suivre leur cohérence. Cet indicateur mesure la cohérence des trades de chaque trader, une valeur plus élevée indiquant une plus grande cohérence des trades, ce qui pourrait aider nos traders à obtenir de meilleurs résultats, ce qui devrait être l'objectif de toute personne souhaitant rester dans le business du trading sur une plus longue période.
+<br/><br/>
+La formule de calcul du Score de Cohérence est simple : (1 – (valeur absolue du jour le plus profitable ou perdant / résultat absolu de tous les jours de trading)) x 100%.
+<br/><br/>
+Exemple :<br/>
+Résultats du trader :<br/>
+Jour 1 : +100<br/>
+Jour 2 : -500<br/>
+Jour 3 : +800
+<br/><br/>
+Le plus grand profit journalier était de 800.
+La somme absolue de tous les jours de trading est 100 + 500 + 800 = 1400.
+Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     }
   },
   ADD_CHALLENGE: {
@@ -240,7 +272,10 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     CHALLENGE_TYPE: {
       TITLE: 'Type de défi',
       TWO_PHASE: 'Défi en 2 phases',
-      ONE_PHASE: 'Défi en 1 phase'
+      ONE_PHASE: 'Défi en 1 phase',
+      INSTANT: 'Instantané',
+      ONE_STEP: '1 étape',
+      TWO_STEP: '2 étapes'
     },
     ACCOUNT_TYPE: 'Type de compte',
     ACCOUNT_TYPE_INFO: {
@@ -265,6 +300,8 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     },
     PRO_INFO:
       "Avec un type de compte VBS Pro, vous pouvez conserver des trades pendant la nuit et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le type de compte Pro est de 1:30.",
+    INSTANT_PRO_INFO:
+      "Avec un type de compte VBS Pro.L'effet de levier sur le type de compte Pro est de 1:30.",
     TERMS_TITLE: 'CONDITIONS GÉNÉRALES DU PROP TRADER (CGP)',
     CONFIRM_BUTTON: 'Confirmer et procéder au paiement',
     BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert',
@@ -753,6 +790,8 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
     },
     PRO_INFO:
       "Avec un type de compte VBS Pro, vous pouvez maintenir des positions overnight et le week-end. Vous pouvez également trader pendant les annonces économiques. L'effet de levier sur le compte Pro est de 1:30.",
+    INSTANT_PRO_INFO:
+      "Avec un type de compte VBS Pro.L'effet de levier sur le type de compte Pro est de 1:30.",
     BUTTON: {
       CONFIRM: "Commencer l'essai gratuit"
     },
@@ -1461,6 +1500,9 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       TOAST: "La fonctionnalité est encore en cours d'amélioration",
       CHAT: 'Chat en direct',
       CHOOSE_YOUR_ACCOUNT_SIZE: 'Choisissez votre taille de compte',
+      INSTANT: 'Instant',
+      ONE_STEP: '1 étape',
+      TWO_STEP: '2 étapes',
       ONE_PHASE: 'Une phase',
       TWO_PHASE: 'Deux phases',
       VBS_BASIC: 'V Basic',
@@ -1479,6 +1521,8 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       MAX_DAILY_LOSS: 'Perte quotidienne max',
       MAX_TOTAL_LOSS: 'Perte totale max',
       MIN_TRADING_DAYS: 'Jours de trading min',
+      CONSISTENCY_REWARDS: 'Récompenses de cohérence',
+      REWARD_CYCLES: 'Cycles de récompense',
       TOTAL_PERIOD: 'Période totale',
       START_CHALLENGE: 'Commencer le défi',
       BUY_CHALLENGE: 'Acheter le défi',
@@ -1513,6 +1557,162 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       RATING: 'Avis { rating } / 5 basé sur',
       READ_MORE: 'Lire plus',
       READ_LESS: 'Lire moins'
+    },
+    CONTACT: {
+      TITLE: 'Contactez-nous',
+      REGISTERED_ADDRESS: 'Adresse enregistrée'
+    },
+    TERMS: {
+      PLEASE_CHECK: 'Veuillez vérifier',
+      TERMS_OF_USE: "Conditions d'Utilisation",
+      FOR_DETAILED_INFO: 'pour des informations détaillées',
+      TITLE: "Conditions d'Utilisation dans un Environnement Entièrement Simulé",
+      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      instantMessageTitle2: '2. Trading Behaviour and Rules',
+      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
+       2.1. 3% Maximum Daily Loss Limit<br/>
+    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+    <br/>
+    Current daily loss = results of closed positions of this day + result of open positions.
+    <br/><br/>
+    2.2. 5% Maximum Trailing Loss Limit<br/>
+    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
+    <br/><br/>
+    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
+    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
+    <br/><br/>
+    2.4. Trading Strategy<br/>
+    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
+    <br/><br/>
+    2.5. 15% Consistency Score<br/>
+    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
+    <br/><br/>
+    2.6. Maximum 1% Risk Limit<br/>
+    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
+    <br/><br/>
+    2.7. 7 Minimum Profitable Days<br/>
+    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
+    <br/><br/>
+    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      instantMessageTitle3: '3. Account Credentials',
+      instantMessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
+
+      instantMessageTitle4: '4. Rewards',
+      instantMessageContent4:
+        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
+
+      instantMessageTitle5: '5. Refunds',
+      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
+
+      instantMessageTitle6: '6. IP Address',
+      instantMessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step1MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step1MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step1MessageTitle2: '2. Trading Behaviour and Rules',
+      step1MessageContent2: `We offer a 1-Step Evaluation course which is based on Challenge Phase, which you need to pass to become a Prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation course.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+        2.1. The Challenge Phase (Phase I)<br/>
+        The Challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+        <br/><br/>
+        2.2. 4% Maximum Daily Loss Limit<br/>
+        This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+        <br/>
+        Current daily loss = results of closed positions of this day + result of open positions.<br/>
+        <br/><br/>
+        2.3. 6% Maximum Loss Limit<br/>
+        The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 6% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 6%, the equity or balance can't go below $94.000 at any moment.
+        <br/><br/>
+        2.4. The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+        <br/>
+        In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+        <br/><br/>
+        2.4.1. During the Evaluation<br/>
+        You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+        <br/><br/>
+        2.4.2. During the Funded<br/>
+        The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+        The Basic Account does not support these features
+        <br/><br/>
+        2.5. Trading Strategy<br/>
+        Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+        <br/><br/>
+        Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+
+      step1MessageTitle3: '3. Account Credentials',
+      step1MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step1MessageTitle4: '4. Rewards',
+      step1MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step1MessageTitle5: '5. Refunds',
+      step1MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step1MessageTitle6: '6. IP Address',
+      step1MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+      step2MessageTitle1: "1. It's All About Discipline And Consistency.",
+      step2MessageContent1:
+        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+
+      step2MessageTitle2: '2. Trading Behaviour and Rules',
+      step2MessageContent2: `We offer a 2-Step Evaluation course which is based on two phases, Challenge and Evaluation, which you need to pass to become a prop trader aka funded trader. It's crucial that you have a dynamic trading system & risk management profile to pass the evaluation phase.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>
+              2.1. The Challenge Phase (Phase I)<br/>
+      The challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.2. The Evaluation Phase (Phase II)<br/>
+      The practitioner phase is just to confirm the results and outcomes of the student phase. During the practitioner phase, you must achieve a profit target of 5% without breaching any other rule and have 4 minimum trading days.
+      <br/><br/>
+      2.3. 5% Maximum Daily Loss Limit<br/>
+      This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      <br/> 
+      Current daily loss = results of closed positions of this day + result of open positions.
+      <br/><br/>
+      2.4. 10% Maximum Loss Limit<br/>
+      The Maximum Loss Limit is the amount the equity or balance can't go below. This rule is set to 10% of the initial account size. For example, if the trader has a $100.000 account and the Maximum Loss Limit is 10%, the equity or balance can't go below $90.000 at any moment.
+      <br/><br/>
+      2.5.The Pro Account allows trading during high-impact news events and supports overnight and weekend holding — perfect for experienced traders who need greater flexibility.
+            <br/>
+      In contrast, the Basic Account restricts news-time trading and does not permit overnight or weekend positions, offering a more conservative risk framework for beginners.
+      <br/><br/>
+      2.5.1. During the Challenge and Evaluation Phase<br/>
+      You are allowed to hold trades over the weekend and trade during the news in the evaluation stage.
+      <br/><br/>
+      2.5.2. During the Funded<br/>
+      The Pro Account allows news-time trading, overnight, and weekend holding.<br/>
+      The Basic Account does not support these features.<br/>
+      We do not support purposely trading news and it will lead to a termination.
+      <br/><br/>
+      2.6. Trading Strategy<br/>
+      Trade the way you want. Use an "EA", hold during news, hold trades over the weekend and trade lot sizes as big as the leverage allows for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with V Prop Trader will result in account termination. This will lead to a denial of the evaluation or reward and closure of the account.
+      <br/><br/>
+      Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.
+        `,
+
+      step2MessageTitle3: '3. Account Credentials',
+      step2MessageContent3:
+        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/>',
+
+      step2MessageTitle4: '4. Rewards',
+      step2MessageContent4:
+        '4.1. Bi-Weekly Reward + 80% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Prop Trader Account, with a 80% reward split<br/>',
+
+      step2MessageTitle5: '5. Refunds',
+      step2MessageContent5:
+        'your fee will be reimbursed to you when you successfully pass the Prop Trader Challenge with the first Reward withdrawal on your Prop Trader Account.<br/>',
+
+      step2MessageTitle6: '6. IP Address',
+      step2MessageContent6:
+        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
     }
   },
   TRADING_CONDITION: {
@@ -1643,7 +1843,8 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       FREE: 'Gratuit',
       REFUNDABLE: 'Remboursable',
       UNLIMITED: 'Illimité',
-      NOT_APPLICABLE: '-'
+      NOT_APPLICABLE: '-',
+      BI_WEEKLY: 'Tous les deux semaines {percent}'
     },
     TITLES: {
       FEES: 'Frais',
@@ -1654,7 +1855,9 @@ La taille de la Perte Quotidienne Maximale donne au trader assez d'espace pour t
       TRADING_PERIOD: 'Période totale de trading',
       MAXIMUM_DAILY_LOSS: 'Perte quotidienne maximale',
       MAXIMUM_TOTAL_LOSS: 'Perte totale maximale',
-      MINIMUM_TRADING_DAYS: 'Jours de trading minimum'
+      MINIMUM_TRADING_DAYS: 'Jours de trading minimum',
+      CONSISTENCY_REWARDS: 'Récompenses de cohérence',
+      REWARD_CYCLES: 'Cycles de récompense'
     },
     TAGS: {
       BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert'

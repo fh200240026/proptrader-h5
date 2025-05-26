@@ -1,34 +1,69 @@
 <template>
-  <div class="pc-why-choose-us">
-    <div class="pc-stats-container">
-      <div class="pc-stats-row">
-        <div class="pc-stat-item" v-for="(item, index) in statItems" :key="index">
+  <div class="why-choose-us">
+    <h2 class="section-title">
+      <!-- {{ t('HOME.WHY_CHOOSE_US.TITLE') }} -->
+    </h2>
+    <div
+      class="stats-container"
+      v-optional-scroll="{
+        enabled: true,
+        speed: 8,
+        direction: 'left',
+        hover: false,
+        inertia: {
+          enabled: true,
+          force: 0.1,
+          threshold: 0.5
+        },
+        infinite: false,
+        manualScroll: true,
+        // alternate: {
+        //   enabled: false,
+        //   pauseTime: 2000
+        // },
+        reset: {
+          enabled: true,
+          resetStartPauseTime: 1000,
+          resetEndPauseTime: 1000
+        }
+      }"
+    >
+      <div class="stats-row">
+        <div class="stat-item" v-for="(item, index) in statItems" :key="index">
           <template v-if="item.type === 'rating'">
-            <div class="pc-rating">
-              <div class="pc-logo-container">
+            <div class="rating">
+              <div class="logo-container">
                 <img
                   src="@/assets/images/logo/logo_white_new.png"
                   :alt="item.description"
-                  class="pc-logo-icon"
+                  class="logo-icon"
                 />
               </div>
-              <div class="pc-rating-container">
-                <div class="pc-rating-stars">
-                  <span class="pc-star" v-for="i in 5" :key="i"></span>
-                </div>
-                <span class="pc-score">{{ item.score }}</span>
+              <div class="rating-container">
+                <img
+                  src="@/assets/images/home/home-group-star@2x.png"
+                  alt="rating"
+                  class="group-star"
+                />
+                <span class="score">{{ item.score }}</span>
               </div>
-              <div class="pc-trustpilot-container">
-                <span class="pc-trustpilot-text">{{ t('HOME.WHY_CHOOSE_US.TRUSTPILOT') }}</span>
+
+              <div class="trustpilot-container">
+                <img
+                  src="@/assets/images/home/home-star@2x.png"
+                  alt="trustpilot"
+                  class="trustpilot-icon"
+                />
+                <span class="trustpilot-text">{{ t('HOME.WHY_CHOOSE_US.TRUSTPILOT') }}</span>
               </div>
             </div>
           </template>
           <template v-else>
-            <div class="pc-icon-container">
-              <img :src="getIconPath(item.type)" :alt="item.description" class="pc-stat-icon" />
+            <div class="icon-container">
+              <img :src="getIconPath(item.type)" :alt="item.description" class="stat-icon" />
             </div>
-            <div class="pc-highlight">{{ item.highlight }}</div>
-            <div class="pc-description">{{ item.description }}</div>
+            <div class="highlight">{{ item.highlight }}</div>
+            <span class="description">{{ item.description }}</span>
           </template>
         </div>
       </div>
@@ -42,7 +77,7 @@ import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
 
 defineOptions({
-  name: 'WhyChooseUsPC'
+  name: 'WhyChooseUs'
 })
 
 const homeDataStore = useHomeDataStore()
@@ -126,154 +161,161 @@ const getIconPath = type => {
 </script>
 
 <style lang="scss" scoped>
-.pc-why-choose-us {
+.why-choose-us {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  margin-top: -60px;
-  padding: 0 8%;
-}
+  z-index: 1000;
+  margin-top: -185px;
 
-.pc-stats-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  background: rgb(0 0 0 / 20%);
-  backdrop-filter: blur(20px);
-  border-radius: 10px;
-  border: 1px solid rgb(87 112 143 / 30%);
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 20%);
-}
+  // padding: 0 0 0 16px;
 
-.pc-stats-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  padding: 0;
-}
-
-.pc-stat-item {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 180px;
-  padding: 30px 20px;
-  text-align: center;
-  box-sizing: border-box;
-
-  &:not(:last-child) {
-    border-right: 1px solid rgb(87 112 143 / 20%);
+  .section-title {
+    color: #fff;
+    font-family: $font-family-sf-ui-display;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+    min-height: 18px;
   }
 
-  .pc-icon-container {
-    margin-bottom: 15px;
-
-    .pc-stat-icon {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-    }
+  .stats-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
   }
 
-  .pc-rating {
+  .stats-row {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .stat-item {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    gap: 15px;
+    align-items: start;
+    min-width: 227px;
+    height: 188px;
+    padding: 10px;
+    margin-right: 12px;
+    background: linear-gradient(148deg, #233c4c 14%, #121f2e 91%);
+    text-align: center;
+    box-sizing: border-box;
+    border: 0.5px solid #57708f;
+    border-radius: 2px;
+    opacity: 1;
+    flex-shrink: 0;
+    user-select: none;
 
-    .pc-logo-container {
-      .pc-logo-icon {
+    .icon-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 44px;
+
+      .stat-icon {
+        width: 36px;
         height: 36px;
         object-fit: contain;
       }
     }
 
-    .pc-rating-container {
+    .rating {
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      margin-top: 8px;
+      justify-content: center;
+      align-items: start;
+      gap: 8px;
 
-      .pc-rating-stars {
+      .group-star {
+        width: 58px;
+        height: 10px;
+        object-fit: contain;
+      }
+
+      .logo-container {
+        position: absolute;
+        top: -20px;
+        left: -5px;
         display: flex;
-        gap: 3px;
-        margin-bottom: 5px;
+        align-items: center;
+        gap: 4px;
 
-        .pc-star {
-          width: 16px;
-          height: 16px;
-          background-image: url('@/assets/images/home/star-filled.png');
-          background-size: cover;
+        .logo-icon {
+          width: 50px;
+          height: 50px;
+          object-fit: contain;
         }
       }
 
-      .pc-score {
+      .rating-container {
+        margin-top: 25px;
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .trustpilot-container {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-top: -2px;
+
+        .trustpilot-icon {
+          width: 9px;
+          height: 9px;
+        }
+
+        .trustpilot-text {
+          color: #fff;
+          font-family: $font-family-sf-ui-display;
+          font-size: 10px;
+          line-height: 1;
+          opacity: 0.8;
+        }
+      }
+
+      .score {
         color: #fff;
-        font-size: 18px;
-        font-weight: 700;
+        font-family: $font-family-sf-ui-display;
+        font-size: 10px;
+        line-height: 1;
+      }
+
+      .stars {
+        display: flex;
+        gap: 2px;
+        margin-top: 4px;
+
+        .star-icon {
+          width: 12px;
+          height: 12px;
+        }
       }
     }
 
-    .pc-trustpilot-container {
-      margin-top: 5px;
+    .highlight {
+      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 108%);
+      font-family: $font-family-sf-ui-display;
+      font-size: 22px;
+      font-weight: 500;
+      -webkit-text-fill-color: transparent;
+      line-height: 20px;
+      background-clip: text;
+      margin-bottom: 20px;
 
-      .pc-trustpilot-text {
-        color: rgb(255 255 255 / 80%);
-        font-size: 14px;
-      }
-    }
-  }
-
-  .pc-highlight {
-    background: linear-gradient(181deg, #fbff6f 14%, #73d00f 108%);
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .pc-description {
-    color: rgb(255 255 255 / 70%);
-    font-size: 14px;
-    line-height: 1.4;
-  }
-}
-
-// 响应式样式
-@media (width <= 1400px) {
-  .pc-stats-row {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .pc-stat-item {
-    &:nth-child(3n) {
-      border-right: none;
+      // text-fill-color: transparent;
     }
 
-    &:nth-child(n + 4) {
-      border-top: 1px solid rgb(87 112 143 / 20%);
-    }
-  }
-}
-
-@media (width <= 900px) {
-  .pc-stats-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .pc-stat-item {
-    &:nth-child(3n) {
-      border-right: 1px solid rgb(87 112 143 / 20%);
-    }
-
-    &:nth-child(2n) {
-      border-right: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: 1px solid rgb(87 112 143 / 20%);
+    .description {
+      color: rgb(255 255 255 / 70%);
+      font-family: $font-family-sf-ui-display;
+      font-size: 20px;
+      font-weight: normal;
+      line-height: 10px;
     }
   }
 }

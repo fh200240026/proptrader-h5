@@ -4,7 +4,7 @@
       <div class="banner-text">
         <h1>Where Traders Become <span class="highlight">Professionals</span></h1>
       </div>
-      <el-button class="join-btn" type="primary" @click="handleJoinClick">JOIN US NOW</el-button>
+      <el-button class="join-btn" type="primary" @click="handleJoinClick">Join us now</el-button>
     </div>
   </div>
 </template>
@@ -64,7 +64,6 @@ const handleJoinClick = () => {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 100px 40px 20px;
   max-width: 1920px;
 }
 
@@ -73,13 +72,14 @@ const handleJoinClick = () => {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  margin-top: -50px;
 
   h1 {
     color: #fff;
-    font-size: 80px;
+    font-size: 120px;
     font-weight: 800;
-    margin-bottom: 60px;
-    max-width: 80%;
+    line-height: 132px;
+    max-width: 1396px;
 
     .highlight {
       // color: #00c8ff;
@@ -109,48 +109,48 @@ const handleJoinClick = () => {
   }
 }
 
-@media (width >= 1920px) {
-  .banner-container {
-  }
+// @media (width >= 1920px) {
+//   .banner-container {
+//   }
 
-  .banner-text {
-    h1 {
-      font-size: 120px;
-    }
-  }
-}
+//   .banner-text {
+//     h1 {
+//       font-size: 120px;
+//     }
+//   }
+// }
 
-// 响应式样式适配
-@media (width <= 1600px) {
-  .banner-container {
-  }
+// // 响应式样式适配
+// @media (width <= 1600px) {
+//   .banner-container {
+//   }
 
-  .banner-text {
-    h1 {
-      font-size: 80px;
-    }
-  }
-}
+//   .banner-text {
+//     h1 {
+//       font-size: 80px;
+//     }
+//   }
+// }
 
-@media (width <= 1200px) {
-  .banner-container {
-  }
+// @media (width <= 1200px) {
+//   .banner-container {
+//   }
 
-  .banner-text {
-    h1 {
-      font-size: 64px;
-    }
-  }
-}
+//   .banner-text {
+//     h1 {
+//       font-size: 64px;
+//     }
+//   }
+// }
 
-@media (width <= 960px) {
-  .banner-container {
-  }
+// @media (width <= 960px) {
+//   .banner-container {
+//   }
 
-  .banner-text {
-    h1 {
-      font-size: 52px;
-    }
-  }
-}
+//   .banner-text {
+//     h1 {
+//       font-size: 52px;
+//     }
+//   }
+// }
 </style>
