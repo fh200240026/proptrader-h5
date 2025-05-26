@@ -25,6 +25,22 @@ export default {
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
+    },
+    'postcss-px-to-viewport': {
+      unitToConvert: 'px',
+      viewportWidth: 1920,
+      unitPrecision: 5,
+      propList: ['*'],
+      viewportUnit: 'vw',
+      fontViewportUnit: 'vw',
+      selectorBlackList: ['ignore'],
+      minPixelValue: 1,
+      mediaQuery: false,
+      replace: true,
+      include: [/\/pc\//],
+      landscape: false,
+      landscapeUnit: 'vw',
+      landscapeWidth: 568
     }
   }
 }

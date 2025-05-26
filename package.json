@@ -69,6 +69,7 @@
     "husky": "^8.0.3",
     "lint-staged": "^15.2.2",
     "postcss-html": "^1.7.0",
+    "postcss-px-to-viewport": "^1.1.1",
     "postcss-px-to-viewport-8-plugin": "^1.2.5",
     "postcss-scss": "^4.0.9",
     "prettier": "^3.4.2",
