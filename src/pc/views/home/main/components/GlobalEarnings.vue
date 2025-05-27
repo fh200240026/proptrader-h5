@@ -153,7 +153,7 @@ watch(
     justify-content: center;
     align-items: center;
     max-width: 1214px;
-    margin: 5px auto 88px;
+    margin: 5px auto 80px;
     padding: 10px 0;
     color: #fff;
     font-size: 64px;
@@ -257,15 +257,16 @@ watch(
       align-items: flex-start;
       width: 100%;
       height: 100%;
-      padding: 10px 8px;
+      padding: 20px;
     }
 
     .payout-label {
       background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
       font-family: $font-family-sf-ui-display;
-      font-size: 9px;
+      font-size: 14px;
       font-weight: 300;
-      margin-bottom: 8px;
+      line-height: 20px;
+      margin-bottom: 20px;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
@@ -273,15 +274,16 @@ watch(
     .amount {
       color: #fff;
       font-family: $font-family-sf-ui-display;
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-size: 30px;
+      font-weight: bold;
+      line-height: 10px;
+      margin-bottom: 40px;
     }
 
     .trader-info {
       position: absolute;
-      bottom: 5px;
-      left: 8px;
+      bottom: 20px;
+      left: 20px;
       display: flex;
       align-items: center;
       gap: 2px;
@@ -289,8 +291,8 @@ watch(
 
       .flag-icon {
         display: inline-block;
-        width: 12px;
-        height: 12px;
+        width: 16px;
+        height: 16px;
         border-radius: 50%;
         background-size: cover;
         overflow: hidden;
@@ -298,13 +300,13 @@ watch(
       }
 
       .name {
-        max-width: 80px;
-        margin: 2px 0 0 2px;
+        margin: 2px 0 0 8px;
         color: rgb(255 255 255 / 70%);
         font-family: $font-family-sf-ui-display;
-        font-size: 8px;
-        line-height: 7px;
-        font-weight: 500;
+        font-size: 16px;
+        font-weight: normal;
+        max-width: 200px;
+        line-height: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;

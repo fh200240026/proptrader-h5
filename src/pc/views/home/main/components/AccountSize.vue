@@ -1135,37 +1135,37 @@ const isLastStep = index => {
       display: flex;
       align-items: center;
       color: rgb(255 255 255 / 80%);
-      font-size: 14px;
+      font-size: 18px;
+      font-weight: normal;
+      line-height: normal;
 
       .pc-info-icon {
-        width: 14px;
-        height: 14px;
-        margin-left: 8px;
+        width: 20px;
+        height: 24px;
+        margin: 4px 0 0 8px;
         cursor: pointer;
-        opacity: 0.6;
-        transition: opacity 0.3s ease;
-
-        &:hover {
-          opacity: 1;
-        }
+        opacity: 1;
       }
     }
 
     .pc-step-value {
       color: #fff;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 500;
       text-align: right;
+      line-height: normal;
 
       .pc-price-text {
-        color: #e25728;
+        color: #f15b44;
+        font-weight: 600;
+        line-height: normal;
       }
 
       .pc-original-price {
         color: rgb(255 255 255 / 50%);
         text-decoration: line-through;
         margin-left: 8px;
-        font-size: 14px;
+        font-size: 18px;
       }
     }
   }

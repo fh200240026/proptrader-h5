@@ -34,7 +34,7 @@
             <div class="rating">
               <div class="logo-container">
                 <img
-                  src="@/assets/images/logo/logo_white_new.png"
+                  src="@/assets/images/logo/header-logo@2x.png"
                   :alt="item.description"
                   class="logo-icon"
                 />
@@ -165,12 +165,16 @@ const getIconPath = type => {
   position: relative;
   z-index: 1000;
   margin-top: -185px;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   // padding: 0 0 0 16px;
 
   .section-title {
     color: #fff;
-    font-family: $font-family-sf-ui-display;
     font-size: 14px;
     font-weight: 600;
     line-height: 18px;
@@ -190,6 +194,7 @@ const getIconPath = type => {
   .stats-row {
     display: flex;
     flex-wrap: nowrap;
+    gap: 20px;
   }
 
   .stat-item {
@@ -199,8 +204,7 @@ const getIconPath = type => {
     align-items: start;
     min-width: 227px;
     height: 188px;
-    padding: 10px;
-    margin-right: 12px;
+    padding: 24px;
     background: linear-gradient(148deg, #233c4c 14%, #121f2e 91%);
     text-align: center;
     box-sizing: border-box;
@@ -231,58 +235,54 @@ const getIconPath = type => {
       gap: 8px;
 
       .group-star {
-        width: 58px;
-        height: 10px;
+        width: 116px;
+        height: 20px;
         object-fit: contain;
       }
 
       .logo-container {
-        position: absolute;
-        top: -20px;
-        left: -5px;
         display: flex;
         align-items: center;
         gap: 4px;
 
         .logo-icon {
-          width: 50px;
-          height: 50px;
+          width: 90px;
+          height: 36px;
           object-fit: contain;
         }
       }
 
       .rating-container {
-        margin-top: 25px;
         display: flex;
         align-items: flex-start;
-        gap: 4px;
+        margin: 30px 0 15px;
+        gap: 10px;
       }
 
       .trustpilot-container {
         display: flex;
         align-items: center;
         gap: 2px;
-        margin-top: -2px;
 
         .trustpilot-icon {
-          width: 9px;
-          height: 9px;
+          width: 20px;
+          height: 20px;
         }
 
         .trustpilot-text {
           color: #fff;
-          font-family: $font-family-sf-ui-display;
-          font-size: 10px;
-          line-height: 1;
           opacity: 0.8;
+          font-size: 20px;
+          font-weight: normal;
+          line-height: 14px;
         }
       }
 
       .score {
         color: #fff;
-        font-family: $font-family-sf-ui-display;
-        font-size: 10px;
-        line-height: 1;
+        font-size: 22px;
+        font-weight: normal;
+        line-height: 20px;
       }
 
       .stars {
@@ -291,8 +291,8 @@ const getIconPath = type => {
         margin-top: 4px;
 
         .star-icon {
-          width: 12px;
-          height: 12px;
+          width: 20px;
+          height: 20px;
         }
       }
     }
@@ -312,7 +312,6 @@ const getIconPath = type => {
 
     .description {
       color: rgb(255 255 255 / 70%);
-      font-family: $font-family-sf-ui-display;
       font-size: 20px;
       font-weight: normal;
       line-height: 10px;
