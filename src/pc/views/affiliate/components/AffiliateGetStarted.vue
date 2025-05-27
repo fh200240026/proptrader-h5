@@ -40,7 +40,6 @@ const handleRegister = () => {
   padding: 80px 20px;
   color: #fff;
   text-align: center;
-  background-color: #01272e;
 
   h2 {
     font-size: 42px;

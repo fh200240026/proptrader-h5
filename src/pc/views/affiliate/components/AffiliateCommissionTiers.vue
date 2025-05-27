@@ -1,47 +1,51 @@
 <template>
   <div class="affiliate-commission-tiers-pc">
-    <h2 class="section-title">
-      {{ t('AFFILIATE.COMMISSION_TIERS.TITLE', 'V Prop Trader Affiliate') }}
-    </h2>
-    <p class="section-subtitle">
-      {{ t('AFFILIATE.COMMISSION_TIERS.SUBTITLE', 'Commission Structure') }}
-    </p>
-    <p class="section-description">
-      {{
-        t(
-          'AFFILIATE.COMMISSION_TIERS.DESCRIPTION',
-          'Earn up to 20% in commission paid out for each of your referral efforts!'
-        )
-      }}
-    </p>
-    <div class="tiers-container">
-      <div v-for="tier in commissionLevels" :key="tier.key" :class="['tier-card', tier.key]">
-        <div class="tier-header">
-          <img :src="tier.icon" :alt="tier.name" class="tier-icon" />
-          <span class="tier-name">{{ tier.name }}</span>
-        </div>
-        <div class="tier-details">
-          <div class="detail-item">
-            <span>{{
-              t(
-                'AFFILIATE.COMMISSION_TIERS.COMMISSION_FIRST_PURCHASE',
-                'Commission (First Purchase)'
-              )
-            }}</span>
-            <span class="value">{{ tier.firstPurchaseRate }}</span>
+    <div class="content-wrapper">
+      <h2 class="section-title">
+        {{ t('AFFILIATE.COMMISSION_TIERS.TITLE', 'V Prop Trader Affiliate') }}
+      </h2>
+      <p class="section-subtitle">
+        {{ t('AFFILIATE.COMMISSION_TIERS.SUBTITLE', 'Commission Structure') }}
+      </p>
+      <p class="section-description">
+        {{
+          t(
+            'AFFILIATE.COMMISSION_TIERS.DESCRIPTION',
+            'Earn up to 20% in commission paid out for each of your referral efforts!'
+          )
+        }}
+      </p>
+      <div class="tiers-container">
+        <div v-for="tier in commissionLevels" :key="tier.key" :class="['tier-card', tier.key]">
+          <div class="tier-header">
+            <img :src="tier.icon" :alt="tier.name" class="tier-icon" />
+            <span class="tier-name">{{ tier.name }}</span>
           </div>
-          <div class="detail-item">
-            <span>{{
-              t(
-                'AFFILIATE.COMMISSION_TIERS.COMMISSION_SECOND_PURCHASE',
-                'Commission (Second Purchase)'
-              )
-            }}</span>
-            <span class="value">{{ tier.secondPurchaseRate }}</span>
-          </div>
-          <div class="detail-item">
-            <span>{{ t('AFFILIATE.COMMISSION_TIERS.REQUIRED_REVENUE', 'Required Revenue') }}</span>
-            <span class="value">{{ formatRequiredRevenue(tier) }}</span>
+          <div class="tier-details">
+            <div class="detail-item">
+              <span>{{
+                t(
+                  'AFFILIATE.COMMISSION_TIERS.COMMISSION_FIRST_PURCHASE',
+                  'Commission (First Purchase)'
+                )
+              }}</span>
+              <span class="value">{{ tier.firstPurchaseRate }}</span>
+            </div>
+            <div class="detail-item">
+              <span>{{
+                t(
+                  'AFFILIATE.COMMISSION_TIERS.COMMISSION_SECOND_PURCHASE',
+                  'Commission (Second Purchase)'
+                )
+              }}</span>
+              <span class="value">{{ tier.secondPurchaseRate }}</span>
+            </div>
+            <div class="detail-item">
+              <span>{{
+                t('AFFILIATE.COMMISSION_TIERS.REQUIRED_REVENUE', 'Required Revenue')
+              }}</span>
+              <span class="value">{{ formatRequiredRevenue(tier) }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -75,76 +79,86 @@ const formatRequiredRevenue = tier => {
 
 <style lang="scss" scoped>
 .affiliate-commission-tiers-pc {
-  padding: 80px 20px;
+  padding: 80px 0;
   color: #fff;
   text-align: center;
 
+  .content-wrapper {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
   .section-title {
-    font-size: 42px;
+    font-size: 40px;
     font-weight: bold;
-    margin-bottom: 10px;
+    line-height: 48px;
+    margin-bottom: 12px;
   }
 
   .section-subtitle {
-    color: #ffb800;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 5px;
+    color: rgb(255 255 255 / 60%);
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 8px;
   }
 
   .section-description {
-    color: #b0c8d0;
-    font-size: 16px;
-    margin-bottom: 60px;
+    color: rgb(255 255 255 / 80%);
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 40px;
   }
 
   .tiers-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+    grid-template-columns: repeat(2, 721px);
+    gap: 18px;
+    justify-content: center;
   }
 
   .tier-card {
-    background-color: #0a3a45;
-    border-radius: 8px;
-    padding: 30px 25px;
+    height: 244px;
+    padding: 32px;
     text-align: left;
-    border: 1px solid #1e4c58;
+    border-radius: 8px;
+    box-sizing: border-box;
 
     &.bronze {
-      background: linear-gradient(140deg, #783a1c 0%, #2a2a2a 100%);
+      background: linear-gradient(130deg, #924116 27%, #0b2237 86%);
+      border: 0.5px solid #2d3049;
     }
 
     &.silver {
-      background: linear-gradient(140deg, #5a607c 0%, #2a2a2a 100%);
+      background: linear-gradient(130deg, #40466c 27%, #0b2237 86%);
+      border: 0.5px solid #2d3049;
     }
 
     &.gold {
-      background: linear-gradient(140deg, #8c771e 0%, #2a2a2a 100%);
+      background: linear-gradient(130deg, #55531d 27%, #0b2237 86%);
+      border: 0.5px solid #435976;
     }
 
     &.platinum {
-      background: linear-gradient(140deg, #4a5e8b 0%, #2a2a2a 100%);
+      background: linear-gradient(130deg, #6d7087 27%, #0b2237 86%);
+      border: 0.5px solid #435976;
     }
 
     .tier-header {
       display: flex;
       align-items: center;
-      margin-bottom: 25px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid rgb(255 255 255 / 20%);
+      margin-bottom: 24px;
 
       .tier-icon {
-        width: 30px;
-        height: 30px;
-        margin-right: 15px;
+        width: 24px;
+        height: 24px;
+        margin-right: 12px;
       }
 
       .tier-name {
-        font-size: 22px;
+        font-size: 20px;
         font-weight: bold;
+        line-height: 28px;
       }
     }
 
@@ -152,17 +166,22 @@ const formatRequiredRevenue = tier => {
       .detail-item {
         display: flex;
         justify-content: space-between;
-        color: #d0e0e8;
-        font-size: 16px;
-        margin-bottom: 15px;
+        align-items: center;
+        margin-bottom: 16px;
 
         &:last-child {
           margin-bottom: 0;
         }
 
+        span {
+          color: rgb(255 255 255 / 80%);
+          font-size: 16px;
+          line-height: 24px;
+        }
+
         .value {
           color: #fff;
-          font-weight: bold;
+          font-weight: 500;
         }
       }
     }
