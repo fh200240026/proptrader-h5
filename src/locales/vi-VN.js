@@ -55,7 +55,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'Chọn khu vực',
     COUNTRY: 'Chọn quốc gia',
-    LANGUAGE: 'Chọn ngôn ngữ'
+    LANGUAGE: 'Chọn ngôn ngữ',
+    REGISTER_TYPE: 'Chọn phương thức đăng ký'
   },
   // 页面标题
   TITLES: {

@@ -206,7 +206,8 @@ const handleRegister = async formData => {
       deviceType: isApp ? 1 : 0,
       appVersion: versionId,
       deviceId,
-      packageName
+      packageName,
+      registerType: formData.registerType
     }
 
     const proChannelCode = route.query.channelCode || localStorage.getItem('uni-pro-channel-code')

@@ -56,7 +56,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'اختر المنطقة',
     COUNTRY: 'اختر البلد',
-    LANGUAGE: 'اختر اللغة'
+    LANGUAGE: 'اختر اللغة',
+    REGISTER_TYPE: 'اختر نوع التسجيل'
   },
   // 页面标题
   TITLES: {

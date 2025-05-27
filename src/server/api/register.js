@@ -21,7 +21,8 @@ export async function registerApi(params) {
   // 添加通用参数
   const commonParams = {
     proDeviceId: await getDeviceId(),
-    deviceType
+    deviceType,
+    version: 'V0525'
   }
 
   const response = await apiAdapter(

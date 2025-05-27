@@ -71,18 +71,21 @@ const onCancel = () => {
 <style lang="scss" scoped>
 .single-picker {
   :deep(.van-popup) {
-    background-color: $bg-dark-3;
+    // background-color: $bg-dark-3;
 
     .van-picker {
-      background-color: $bg-dark-3;
-      color: #fff;
+      // background-color: $bg-dark-3;
+
+      // color: #fff;
+      color: #333;
 
       .van-picker__toolbar {
-        background-color: $bg-dark-3;
+        // background-color: $bg-dark-3;
         border-bottom: 1px solid rgb(255 255 255 / 10%);
 
         .van-picker__title {
-          color: #fff;
+          // color: #fff;
+          color: #333;
         }
 
         .van-picker__cancel,
@@ -94,11 +97,13 @@ const onCancel = () => {
 
       .van-picker__columns {
         .van-picker-column__item {
-          color: #fff;
+          // color: #fff;
+          color: #666;
 
           &--selected {
             color: $primary-color;
             font-family: AppleSDGothicNeo-SemiBold;
+            background-color: #f5f5f5;
           }
         }
       }

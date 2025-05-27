@@ -31,24 +31,23 @@
 
     <div class="input-wrapper password-input-wrapper">
       <van-field
-        v-if="registerType === 0"
-        v-model="formData.email"
-        :placeholder="t('PLACEHOLDERS.EMAIL')"
-        clearable
-        @blur="handleContactInfoBlur"
-      />
-      <van-field
-        v-else
-        v-model="formData.phone"
-        type="number"
-        :placeholder="registerType === 1 ? t('PLACEHOLDERS.PHONE') : t('PLACEHOLDERS.WHATSAPP')"
+        v-model="formData.contact"
+        :type="registerType === 0 ? 'email' : 'tel'"
+        :placeholder="
+          registerType === 2
+            ? t('PLACEHOLDERS.WHATSAPP')
+            : registerType === 0
+              ? t('PLACEHOLDERS.EMAIL')
+              : t('PLACEHOLDERS.PHONE')
+        "
         clearable
         @blur="handleContactInfoBlur"
       >
         <template #left-icon>
-          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
-            phoneNumberCode
-          }}</span>
+          <div class="register-type-selector" @click="showRegisterTypePicker = true">
+            <span>{{ registerTypeText }}</span>
+            <van-icon name="arrow-down" color="#fff" size="14" />
+          </div>
         </template>
       </van-field>
     </div>
@@ -148,6 +147,14 @@
       :columns="countries"
       @confirm="onConfirmCountry"
     />
+
+    <!-- 使用 SinglePicker 组件 -->
+    <SinglePicker
+      v-model="showRegisterTypePicker"
+      :columns="registerTypeOptions"
+      :title="t('PICKERS.REGISTER_TYPE')"
+      @confirm="handleRegisterTypeConfirm"
+    />
   </div>
 </template>
 
@@ -165,6 +172,7 @@ import { REGEX, VALIDATION } from '@constants/validation'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import CountryPicker from '@/components/common/CountryPicker.vue'
+import SinglePicker from '@/components/common/SinglePicker.vue'
 import { _getUrlParamValue } from '@/utils'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 
@@ -187,8 +195,7 @@ const router = useRouter()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
-const whatsappRegister = ref(0)
-const registerType = ref(0)
+const registerType = ref(2) // 默认为 WhatsApp
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')
@@ -202,27 +209,23 @@ const initialReferrer = props.inviteCode || referrer || ''
 const formData = reactive({
   country: '',
   countryId: '',
-  email: '',
+  contact: '', // 统一的联系方式输入
   verificationCode: '',
   password: '',
   referrer: initialReferrer,
-  phone: '',
   consent: true
 })
 
-const accountFinished = computed(
-  () => !!([1, 2].includes(registerType.value) ? formData.phone : formData.email)
-)
+const accountFinished = computed(() => !!formData.contact)
 
 // 计算属性：是否可以注册
 const canRegister = computed(() => {
   return (
     formData.countryId &&
-    accountFinished.value &&
+    formData.contact &&
     formData.verificationCode &&
     formData.password &&
-    formData.consent &&
-    formData.email
+    formData.consent
   )
 })
 
@@ -245,8 +248,6 @@ const onConfirmCountry = value => {
   if (selectedCountry) {
     formData.country = selectedCountry.text
     formData.countryId = selectedCountry.value
-    whatsappRegister.value = selectedCountry.whatsappRegister
-    registerType.value = selectedCountry.registerType
     phoneNumberCode.value = selectedCountry.dialCode
     countryCode.value = selectedCountry.countryCode
     phoneNumberLength.value = selectedCountry.phoneNumberLength
@@ -267,9 +268,9 @@ const startCooldown = () => {
 // 检查联系方式是否完整填写
 const isContactInfoComplete = computed(() => {
   if (registerType.value === 0) {
-    return REGEX.EMAIL.test(formData.email)
+    return REGEX.EMAIL.test(formData.contact)
   } else {
-    return REGEX.PHONE.test(formData.phone)
+    return REGEX.PHONE.test(formData.contact)
   }
 })
 
@@ -342,18 +343,18 @@ watch(
 
 // 发送验证码
 const handleSendCode = async () => {
-  if (!accountFinished) {
+  if (!formData.contact) {
     showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
     return
   }
 
   // 添加邮箱格式验证
-  if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+  if (registerType.value === 0 && !REGEX.EMAIL.test(formData.contact)) {
     showToast(MESSAGES.ERROR.INVALID.EMAIL)
     return
   }
   // 只在用户填写了手机号时才验证格式
-  if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
+  if (registerType.value !== 0 && !REGEX.PHONE.test(formData.contact)) {
     showToast(MESSAGES.ERROR.INVALID.PHONE)
     return
   }
@@ -379,11 +380,13 @@ const handleSendCode = async () => {
 
     // 发送验证码
     await sendVerificationCodeApiV2({
-      email: formData.email,
-      phone: formData.phone,
+      email: registerType.value === 0 ? formData.contact : '',
+      phone: registerType.value !== 0 ? formData.contact : '',
       countryId: formData.countryId,
       type: 0,
-      platformType: 1
+      platformType: 1,
+      registerType: registerType.value,
+      version: 'V0525'
     })
 
     showToast(MESSAGES.SUCCESS.SEND_CODE)
@@ -462,7 +465,10 @@ const handleLogin = async () => {
     )
 
     const result = await emit('register', {
-      ...formData
+      ...formData,
+      registerType: registerType.value,
+      email: registerType.value === 0 ? formData.contact : '',
+      phone: registerType.value === 2 ? formData.contact : ''
     })
 
     // 第六步：注册成功埋点
@@ -482,6 +488,17 @@ const handlePrivacyPolicyClick = () => {
     name: ROUTES.PRIVACY_POLICY,
     query: { showBack: 'true' }
   })
+}
+
+const showRegisterTypePicker = ref(false)
+const registerTypeOptions = ['WhatsApp', 'Email']
+const registerTypeText = computed(() => {
+  return registerType.value === 2 ? 'WhatsApp' : 'Email'
+})
+
+const handleRegisterTypeConfirm = value => {
+  registerType.value = value === 'WhatsApp' ? 2 : 0
+  formData.contact = ''
 }
 
 onMounted(() => {
@@ -739,6 +756,20 @@ defineExpose({
   .privacy-link {
     color: $primary-color;
     text-decoration: none;
+  }
+}
+
+.register-type-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  cursor: pointer;
+
+  span {
+    color: #fff;
+    font-size: 14px;
+    white-space: nowrap;
   }
 }
 </style>
