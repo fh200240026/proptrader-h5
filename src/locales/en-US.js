@@ -2313,6 +2313,55 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
   },
   PC_SEARCH: {
     WRITE_HRER: 'Write here'
+  },
+  TRADING: {
+    BANNER: {
+      TITLE: 'Trading Platforms',
+      DESC: 'Choose a professional trading platform tailored to your preferences'
+    },
+    MT5: {
+      TITLE: 'MetaTrader 5（MT5）Trading Platform',
+      INFO: `What is MetaTrader 5 (MT5)? MetaTrader 5, commonly referred to as MT5, is the pinnacle of trading technology from MetaQuotes, following the widespread success of its predecessor, MetaTrader 4 (MT4) – that was designed for CFDs, forex and futures trading.<br/><br/><br/> Designed as a multi-asset platform, the strength of Metatrader 5 (MT5) lies in its advanced features. By trading on MT5 with Vantage, you can take advantage of the latest version of MT5 which has activated all Expert Advisors (EA), signals trading and most importantly, includes the capability to hedge positions.<br/><br/><br/> Start tapping on the advanced tools and trading orders available, as well as the ability to hedge positions on the MT5 trading platform when you open a live account with Vantage today.`,
+      DOWNLOAD: 'DOWNLOAD',
+      GET_IT_ON: 'GET IT ON',
+      CARD_1: 'Cut your costs with low spreads',
+      CARD_2: 'Seamlessly use Expert Advisors MT5',
+      CARD_3: 'Access help guides for the MQL5 language',
+      CARD_4: 'Rely on full data back up and security'
+    },
+    EMPOWER: {
+      TITLE: 'Empower Your Trading with MetaTrader 5 (MT5)',
+      CARD1: {
+        TITLE: 'Next-Gen Trading Platform: MetaTrader 5 (MT5)',
+        DESC: `MetaTrader 5 (MT5) combines the power of a modern multi-asset trading platform with the intuitive interface traders know from MT4. It supports a full suite of trading order types, enabling flexible CFD trading across a wide range of asset classes.
+<br/><br/>
+With Vebson’s integration of the MT5 platform, traders gain instant access to market depth, offering valuable insight into where large orders sit on the price ladder. Paired with MT5’s dual position accounting system, this setup gives traders precise control over risk management and enhanced execution efficiency.`
+      },
+      CARD2: {
+        TITLE: 'Rading Robots & FX Signals on MT5',
+        DESC: `With MT5’s built-in signal service, Vebson traders can automatically copy the trades of pre-screened professionals — directly from the MetaTrader Market. Each signal provider is evaluated for performance and reliability, making it easier to find strategies that align with your trading goals.
+<br/><br/>
+In addition, the MetaTrader Market offers access to over 2,000 trading robots and technical indicators, allowing you to enhance your trading experience with automated systems tailored to your strategy.
+<br/><br/>
+Explore, test, and implement powerful tools — all within the MT5 platform.`
+      },
+      CARD3: {
+        TITLE: 'A Superior Trading Experience with MetaTrader 5 (MT5)',
+        DESC: `Trading on MT5 with your Vebson account gives you a competitive edge in today’s markets. Benefit from faster execution speeds, tighter spreads, and advanced charting capabilities that go beyond what MT4 offers.
+<br/><br/>
+MT5 delivers greater flexibility, allowing traders to monitor multiple charts across 21 different timeframes — a major upgrade over MT4’s limited range.
+<br/><br/>
+With its integrated alert system, MT5 also keeps you informed of key market events in real time, so there’s no need for external economic calendars. It’s a platform built for serious traders who demand speed, precision, and control.`
+      },
+      CARD4: {
+        TITLE: 'Trade Anytime, Anywhere with MT5',
+        DESC: `Getting started with MT5 on Vebson is fast and seamless. New traders can open an account in minutes, while existing MT4 users can upgrade easily through the client portal.
+<br/><br/>
+Whether you're using the MT5 mobile app for 24/7 access or trading directly from your browser via MT5 WebTrader, you’ll enjoy the freedom to trade from anywhere — with no downloads needed.
+<br/><br/>
+ All you need is a stable internet connection to stay connected to the markets anytime, anywhere.`
+      }
+    }
   }
 }
 

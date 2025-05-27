@@ -44,7 +44,7 @@ const route = useRoute()
 const navItems = ref([
   { title: 'Home', name: ROUTES.HOME },
   { title: 'FAQ', name: ROUTES.FAQ },
-  { title: 'Trading', name: ROUTES.ACCOUNT }, // 假设Trading对应账户页面
+  { title: 'Trading', name: ROUTES.TRADING }, // 假设Trading对应账户页面
   { title: 'About us', name: ROUTES.CONTACT_US }, // 假设About us对应联系我们页面
   { title: 'Affiliate', name: ROUTES.AFFILIATE }
 ])
