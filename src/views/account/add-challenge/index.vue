@@ -468,6 +468,12 @@
       @confirm="handleContinueConfirm"
       @cancel="handleContinueCancel"
     />
+
+    <kyc-verification-dialog
+      v-model:visible="showKycDialog"
+      :kyc-status="kycStatus"
+      @go-to-kyc="handleKycConfirm"
+    />
   </div>
 </template>
 
@@ -506,6 +512,7 @@ import PayLaterContinueDialog from '@/components/common/PayLaterContinueDialog.v
 import { useConfirmPayStore } from '@/stores/confirm-pay'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
+import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -742,7 +749,16 @@ const onConfirm = async () => {
       }
 
       // 调用统一接口
-      result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
+      try {
+        result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
+      } catch (error) {
+        // 处理错误码 1008，显示 KYC 验证弹窗
+        if (error.code === '1008') {
+          kycStatus.value = 0 // 设置为未完成 KYC 状态
+          showKycDialog.value = true
+          return
+        }
+      }
     }
 
     // 根据支付方式和返回结果处理不同的跳转逻辑
@@ -1492,6 +1508,19 @@ const preloadHomeData = async () => {
   } finally {
     homeDataLoading.value = false
   }
+}
+
+const showKycDialog = ref(false)
+const kycStatus = ref(0)
+
+const handleKycConfirm = () => {
+  showKycDialog.value = false
+  kycStatus.value = 1 // 设置为完成 KYC 状态
+}
+
+const handleKycCancel = () => {
+  showKycDialog.value = false
+  kycStatus.value = 0 // 设置为未完成 KYC 状态
 }
 </script>
 

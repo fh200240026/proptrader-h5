@@ -55,7 +55,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'Chọn khu vực',
     COUNTRY: 'Chọn quốc gia',
-    LANGUAGE: 'Chọn ngôn ngữ'
+    LANGUAGE: 'Chọn ngôn ngữ',
+    REGISTER_TYPE: 'Chọn phương thức đăng ký'
   },
   // 页面标题
   TITLES: {
@@ -1546,7 +1547,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     CONTACT: {
       TITLE: 'Liên hệ chúng tôi',
-      REGISTERED_ADDRESS: 'Địa chỉ đăng ký'
+      REGISTERED_ADDRESS: 'Địa chỉ đăng ký',
+      COMPANY_NAME: 'Tên công ty'
     },
     TERMS: {
       PLEASE_CHECK: 'Vui lòng kiểm tra',

@@ -56,7 +56,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'Seleccionar área',
     COUNTRY: 'Seleccionar país',
-    LANGUAGE: 'Seleccionar idioma'
+    LANGUAGE: 'Seleccionar idioma',
+    REGISTER_TYPE: 'Seleccionar tipo de registro'
   },
   // 页面标题
   TITLES: {
@@ -1559,7 +1560,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Contáctenos',
-      REGISTERED_ADDRESS: 'Dirección Registrada'
+      REGISTERED_ADDRESS: 'Dirección Registrada',
+      COMPANY_NAME: 'Nombre de la Compañía'
     },
     TERMS: {
       PLEASE_CHECK: 'Por favor verifique',

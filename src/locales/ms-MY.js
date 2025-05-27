@@ -55,7 +55,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'Pilih Kawasan',
     COUNTRY: 'Pilih Negara',
-    LANGUAGE: 'Pilih Bahasa'
+    LANGUAGE: 'Pilih Bahasa',
+    REGISTER_TYPE: 'Pilih Jenis Daftar'
   },
   // 页面标题
   TITLES: {
@@ -1548,7 +1549,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     CONTACT: {
       TITLE: 'Hubungi Kami',
-      REGISTERED_ADDRESS: 'Alamat Pendaftaran'
+      REGISTERED_ADDRESS: 'Alamat Pendaftaran',
+      COMPANY_NAME: 'Nama Syarikat'
     },
     TERMS: {
       PLEASE_CHECK: 'Sila semak',

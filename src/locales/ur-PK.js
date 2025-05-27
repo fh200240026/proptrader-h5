@@ -55,7 +55,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'علاقہ منتخب کریں',
     COUNTRY: 'ملک منتخب کریں',
-    LANGUAGE: 'زبان منتخب کریں'
+    LANGUAGE: 'زبان منتخب کریں',
+    REGISTER_TYPE: 'رجسٹر کرنے کا طریقہ منتخب کریں'
   },
   // 页面标题
   TITLES: {
@@ -1562,7 +1563,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: 'ہمیں سنیں',
-      REGISTERED_ADDRESS: 'جمع کردہ اداہ'
+      REGISTERED_ADDRESS: 'جمع کردہ اداہ',
+      COMPANY_NAME: 'کمپنی کا نام'
     },
     TERMS: {
       PLEASE_CHECK: 'براہ کرم چیک کریں',

@@ -68,8 +68,9 @@ const isShowUnderReview = computed({
 
 // 跳转到KYC页面
 const handleGoToKyc = () => {
-  router.push({ name: ROUTES.INFORMATION })
+  emit('update:visible', false)
   emit('go-to-kyc')
+  router.push({ name: ROUTES.INFORMATION })
 }
 </script>
 

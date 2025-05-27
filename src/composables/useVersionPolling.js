@@ -68,6 +68,20 @@ export function useVersionPolling() {
     return mask
   }
 
+  // 检查是否在iframe中
+  const isInIframe = () => {
+    try {
+      return window.self !== window.top
+    } catch (e) {
+      // 如果跨域访问被阻止，说明在iframe中
+      return true
+    }
+  }
+  // 检查是否有iframe元素存在
+  const hasIframe = () => {
+    return document.querySelector('iframe') !== null
+  }
+
   // 检查并显示更新成功提示
   const checkAndShowUpdateMessage = () => {
     const updateFlag = localStorage.getItem('version_update_success')
@@ -84,12 +98,16 @@ export function useVersionPolling() {
 
   // 初始化版本检测
   function initializeVersionPolling() {
+    // 如果在iframe中，外层不启动版本检测，避免双层弹窗
+    if (!(isInIframe() || (!isInIframe() && !hasIframe()))) {
+      return
+    }
+
     const createPolling = () => {
       if (versionPolling) {
         versionPolling = null
       }
 
-      console.log('Creating new polling instance')
       versionPolling = createVersionPolling({
         vcType: 'chunkHash',
         chunkName: 'main',
@@ -101,8 +119,6 @@ export function useVersionPolling() {
           cache: false
         },
         onUpdate: self => {
-          console.log('self:onUpdate@@@@ ', self)
-          console.log('Update detected')
           showConfirmDialog({
             title: t('MESSAGES.UPDATE.TITLE'),
             message: t('MESSAGES.UPDATE.MESSAGE'),
@@ -112,7 +128,6 @@ export function useVersionPolling() {
             closeOnClickOverlay: false
           })
             .then(() => {
-              console.log('User clicked Update Now')
               createLoadingMask() // 使用原始方法创建遮罩
               localStorage.setItem('version_update_success', 'true')
               if ('caches' in window) {
@@ -123,15 +138,11 @@ export function useVersionPolling() {
               self.onRefresh()
             })
             .catch(() => {
-              console.log('versionPolling:catch ', versionPolling)
-              console.log('User clicked Later')
               showToast({
                 message: t('MESSAGES.UPDATE.LATER_HINT'),
                 duration: 3000
               })
-              console.log('Calling onCancel')
               self.onCancel()
-              console.log('self:catch ', self)
 
               // 设置延迟后重新开始检测
               setTimeout(
@@ -141,7 +152,6 @@ export function useVersionPolling() {
                 10 * 60 * 1000
               )
             })
-          console.log('versionPolling ', versionPolling)
         },
         onError: error => {
           console.error('Version check failed:', error)
@@ -149,15 +159,15 @@ export function useVersionPolling() {
       })
     }
 
-    onMounted(() => {
-      console.log('Component mounted, initializing polling')
-      checkAndShowUpdateMessage()
-      createPolling()
-    })
+    // onMounted(() => {
+    //   checkAndShowUpdateMessage()
+    //   createPolling()
+    // })
+    checkAndShowUpdateMessage()
+    createPolling()
 
     // 组件卸载时清理
     onUnmounted(() => {
-      console.log('Component unmounting, cleaning up')
       versionPolling = null
     })
   }

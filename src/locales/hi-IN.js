@@ -55,7 +55,8 @@ export const TEXTS = {
   PICKERS: {
     AREA_CODE: 'क्षेत्र चुनें',
     COUNTRY: 'देश चुनें',
-    LANGUAGE: 'भाषा चुनें'
+    LANGUAGE: 'भाषा चुनें',
+    REGISTER_TYPE: 'पंजीकरण प्रकार चुनें'
   },
   // 页面标题
   TITLES: {
@@ -1546,7 +1547,8 @@ export const TEXTS = {
     },
     CONTACT: {
       TITLE: 'हमारे साथ संपर्क करें',
-      REGISTERED_ADDRESS: 'रजिस्टर्ड एड्रेस'
+      REGISTERED_ADDRESS: 'रजिस्टर्ड एड्रेस',
+      COMPANY_NAME: 'कंपनी का नाम'
     },
     TERMS: {
       PLEASE_CHECK: 'कृपया जाँच करें',
