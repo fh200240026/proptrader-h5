@@ -14,6 +14,7 @@
           frameborder="0"
           scrolling="auto"
           allowfullscreen
+          @load="handleIframeLoad"
         ></iframe>
       </div>
     </div>
@@ -292,6 +293,50 @@ const setupIframe = () => {
     } catch (e) {
       console.warn('无法访问iframe内容:', e)
     }
+  }
+}
+
+// 处理 iframe 加载完成事件
+const handleIframeLoad = () => {
+  if (!mobileIframe.value) return
+
+  try {
+    const iframe = mobileIframe.value
+    const iframeWindow = iframe.contentWindow
+
+    // 监听 iframe 内部的 popstate 事件
+    iframeWindow.addEventListener('popstate', () => {
+      syncIframeUrl()
+    })
+
+    // 监听 iframe 内部的点击事件，用于捕获导航变化
+    iframeWindow.document.addEventListener('click', () => {
+      // 使用 setTimeout 确保在导航完成后同步 URL
+      setTimeout(() => {
+        syncIframeUrl()
+      }, 100)
+    })
+
+    setupIframe()
+  } catch (e) {
+    console.warn('无法访问iframe内容:', e)
+  }
+}
+
+// 同步 iframe URL 到外层浏览器
+const syncIframeUrl = () => {
+  if (!mobileIframe.value) return
+
+  try {
+    const iframeHash = mobileIframe.value.contentWindow.location.hash
+    const currentHash = window.location.hash
+
+    // 如果 hash 有变化，则更新外层浏览器的 URL
+    if (iframeHash !== currentHash) {
+      window.history.replaceState(null, '', iframeHash)
+    }
+  } catch (e) {
+    console.warn('同步 URL 失败:', e)
   }
 }
 
