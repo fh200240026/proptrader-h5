@@ -64,7 +64,7 @@ const isActive = name => {
 .header {
   position: absolute;
   top: 0;
-  z-index: 10;
+  z-index: 1000;
   width: 100%;
   height: 100px;
   padding: 0;
@@ -81,7 +81,7 @@ const isActive = name => {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: -1;
+    z-index: 1;
     width: 100%;
     height: 100%;
     content: '';
@@ -89,13 +89,15 @@ const isActive = name => {
   }
 
   .header-inner {
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 100%;
+    margin: 0 auto;
     min-width: 1080px;
     max-width: 1460px;
-    margin: 0 auto;
   }
 
   .logo-container {
@@ -135,19 +137,8 @@ const isActive = name => {
       user-select: none;
 
       &:hover,
-      &.active {
-        color: #e25728;
-        transform: scale(1.05);
-
-        // &::after {
-        //   content: '';
-        //   position: absolute;
-        //   bottom: 0;
-        //   left: 0;
-        //   width: 100%;
-        //   height: 2px;
-        //   background-color: #fff;
-        // }
+      &:active {
+        color: $primary-color;
       }
     }
   }

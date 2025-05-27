@@ -1,13 +1,14 @@
 import { ROUTES } from '@/constants/routes'
 
 // 导入PC端和共用组件
-import HomePC from '@/pc/views/home/index.vue'
-import HomeMainPC from '@/pc/views/home/main/index.vue'
-import PromotionsPC from '@/pc/views/promotions/index.vue'
+import Home from '@/pc/views/home/index.vue'
+import HomeMain from '@/pc/views/home/main/index.vue'
+import Promotions from '@/pc/views/promotions/index.vue'
 import FAQ from '@/pc/views/faq/index.vue'
 import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
+import Affiliate from '@/pc/views/affiliate/index.vue'
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -18,7 +19,7 @@ export const pcNestedRoutes = [
       {
         path: '/home',
         name: ROUTES.HOME,
-        component: HomePC,
+        component: Home,
         redirect: '/home/main',
         meta: {
           keepAlive: true,
@@ -28,7 +29,7 @@ export const pcNestedRoutes = [
           {
             path: 'main',
             name: ROUTES.HOME_MAIN,
-            component: HomeMainPC,
+            component: HomeMain,
             meta: {
               keepAlive: true,
               themeColor: '#003640'
@@ -37,7 +38,7 @@ export const pcNestedRoutes = [
           {
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
-            component: PromotionsPC
+            component: Promotions
           }
         ]
       },
@@ -80,6 +81,15 @@ export const pcNestedRoutes = [
             }
           }
         ]
+      },
+      {
+        path: '/affiliate',
+        name: ROUTES.AFFILIATE,
+        component: Affiliate,
+        meta: {
+          keepAlive: true,
+          themeColor: '#01272e'
+        }
       }
     ]
   }

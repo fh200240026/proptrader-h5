@@ -16,7 +16,7 @@
         <global-earnings />
         <community-reviews />
         <!-- <icon-links /> -->
-        <FooterItem />
+        <Footer />
       </div>
     </div>
     <home-popups-dialog v-if="showAdDialog" />
@@ -27,7 +27,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import Header from '@/pc/components/common/Header.vue'
-import FooterItem from '@/pc/components/common/Footer.vue'
+import Footer from '@/pc/components/common/Footer.vue'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'

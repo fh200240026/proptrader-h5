@@ -16,7 +16,7 @@
 
     <div class="reviews-container">
       <div
-        v-for="(review, index) in reviewsList.slice(0, 5)"
+        v-for="(review, index) in reviewsList.slice(0, 8)"
         :key="index"
         class="review-card"
         :class="{ highlighted: index === 0 }"
@@ -211,7 +211,7 @@ watch(
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 20px;
     max-width: 1500px;
     margin: 0 auto 24px;
   }
@@ -219,9 +219,10 @@ watch(
   .review-card {
     position: relative;
     width: 350px;
+    min-height: 153px;
     padding: 12px 16px;
-    background: #225e69;
-    border-radius: 4px;
+    background: #fff;
+    border-radius: 8px;
 
     &.highlighted {
       // border: 1px solid rgba(224, 79, 26, 0.5);
@@ -240,31 +241,29 @@ watch(
       margin-right: 8px;
 
       .star-img {
-        width: 11px;
-        height: 11px;
+        width: 20px;
+        height: 20px;
       }
     }
 
     .review-date {
-      color: rgb(255 255 255 / 70%);
-      font-family: $font-family-sf-ui-display;
-      font-size: 7px;
+      color: #666;
+      font-size: 13px;
       font-weight: normal;
       line-height: 7px;
     }
 
     .review-text {
       display: -webkit-box;
-      color: #e0e0e0;
-      font-family: $font-family-sf-ui-display;
-      font-size: 9px;
-      font-weight: normal;
-      line-height: 12px;
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 20px;
       margin-bottom: 8px;
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
-      -webkit-line-clamp: 1;
+      -webkit-line-clamp: 2;
 
       &.expanded {
         -webkit-line-clamp: unset;
@@ -276,15 +275,15 @@ watch(
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 30px;
 
       .avatar,
       .avatar-placeholder {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 10px;
-        height: 10px;
+        width: 14px;
+        height: 14px;
         border-radius: 50%;
         overflow: hidden;
         background-color: #1a5c70;
@@ -297,36 +296,39 @@ watch(
       }
 
       .avatar-placeholder {
-        color: #fff;
+        color: #333;
         font-size: 10px;
         font-weight: 600;
       }
 
       .reviewer-name {
-        color: #fff;
+        color: #333;
         font-family: $font-family-sf-ui-display;
-        font-size: 8px;
+        font-size: 13px;
         font-weight: normal;
         line-height: 7px;
       }
     }
 
     .read-more {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
       color: #07b67a;
       font-family: $font-family-sf-ui-display;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 500;
       text-align: center;
       line-height: 7px;
       cursor: pointer;
-      margin-top: auto;
     }
   }
 
   .button-wrapper {
     display: flex;
     justify-content: center;
-    margin-top: 32px;
+    margin-top: 50px;
   }
 }
 </style>
