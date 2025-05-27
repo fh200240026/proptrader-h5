@@ -40,7 +40,10 @@ init()
 
 // 初始化版本更新检测
 const { initializeVersionPolling } = useVersionPolling()
-initializeVersionPolling()
+// 等待iframe加载完成后再初始化版本更新检测
+setTimeout(() => {
+  initializeVersionPolling()
+}, 2000)
 </script>
 
 <style lang="scss">

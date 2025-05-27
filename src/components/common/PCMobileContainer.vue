@@ -94,12 +94,42 @@ const detectDevice = () => {
 
 // 原始window对象备份
 let originalWindow = null
+let originalDescriptors = null
 
 // 重写window对象方法（仅用于PC端主页面）
 const overrideWindowMethods = () => {
   if (originalWindow) return
 
-  // 备份原始方法
+  // 备份原始属性描述符
+  originalDescriptors = {
+    innerWidth: Object.getOwnPropertyDescriptor(window, 'innerWidth') || {
+      value: window.innerWidth,
+      writable: true,
+      configurable: true
+    },
+    innerHeight: Object.getOwnPropertyDescriptor(window, 'innerHeight') || {
+      value: window.innerHeight,
+      writable: true,
+      configurable: true
+    },
+    outerWidth: Object.getOwnPropertyDescriptor(window, 'outerWidth') || {
+      value: window.outerWidth,
+      writable: true,
+      configurable: true
+    },
+    outerHeight: Object.getOwnPropertyDescriptor(window, 'outerHeight') || {
+      value: window.outerHeight,
+      writable: true,
+      configurable: true
+    },
+    screen: Object.getOwnPropertyDescriptor(window, 'screen') || {
+      value: window.screen,
+      writable: true,
+      configurable: true
+    }
+  }
+
+  // 备份原始值
   originalWindow = {
     innerWidth: window.innerWidth,
     innerHeight: window.innerHeight,
@@ -135,8 +165,8 @@ const overrideWindowMethods = () => {
       height: 812,
       availWidth: 375,
       availHeight: 812,
-      colorDepth: originalWindow.screen.colorDepth,
-      pixelDepth: originalWindow.screen.pixelDepth
+      colorDepth: originalWindow?.screen?.colorDepth || 24,
+      pixelDepth: originalWindow?.screen?.pixelDepth || 24
     }),
     configurable: true
   })
@@ -144,34 +174,82 @@ const overrideWindowMethods = () => {
 
 // 恢复window对象方法
 const restoreWindowMethods = () => {
-  if (!originalWindow) return
+  if (!originalWindow || !originalDescriptors) return
 
-  Object.defineProperty(window, 'innerWidth', {
-    get: () => originalWindow.innerWidth,
-    configurable: true
-  })
+  // 保存原始值的副本，避免在清空变量后getter函数报错
+  const savedOriginal = {
+    innerWidth: originalWindow.innerWidth,
+    innerHeight: originalWindow.innerHeight,
+    outerWidth: originalWindow.outerWidth,
+    outerHeight: originalWindow.outerHeight,
+    screen: originalWindow.screen
+  }
 
-  Object.defineProperty(window, 'innerHeight', {
-    get: () => originalWindow.innerHeight,
-    configurable: true
-  })
+  try {
+    // 尝试恢复原始属性描述符
+    if (originalDescriptors.innerWidth.value !== undefined) {
+      // 如果原始是值属性，直接设置值
+      Object.defineProperty(window, 'innerWidth', originalDescriptors.innerWidth)
+    } else {
+      // 如果原始是getter，使用保存的值创建新的getter
+      Object.defineProperty(window, 'innerWidth', {
+        get: () => savedOriginal.innerWidth,
+        configurable: true
+      })
+    }
 
-  Object.defineProperty(window, 'outerWidth', {
-    get: () => originalWindow.outerWidth,
-    configurable: true
-  })
+    if (originalDescriptors.innerHeight.value !== undefined) {
+      Object.defineProperty(window, 'innerHeight', originalDescriptors.innerHeight)
+    } else {
+      Object.defineProperty(window, 'innerHeight', {
+        get: () => savedOriginal.innerHeight,
+        configurable: true
+      })
+    }
 
-  Object.defineProperty(window, 'outerHeight', {
-    get: () => originalWindow.outerHeight,
-    configurable: true
-  })
+    if (originalDescriptors.outerWidth.value !== undefined) {
+      Object.defineProperty(window, 'outerWidth', originalDescriptors.outerWidth)
+    } else {
+      Object.defineProperty(window, 'outerWidth', {
+        get: () => savedOriginal.outerWidth,
+        configurable: true
+      })
+    }
 
-  Object.defineProperty(window, 'screen', {
-    get: () => originalWindow.screen,
-    configurable: true
-  })
+    if (originalDescriptors.outerHeight.value !== undefined) {
+      Object.defineProperty(window, 'outerHeight', originalDescriptors.outerHeight)
+    } else {
+      Object.defineProperty(window, 'outerHeight', {
+        get: () => savedOriginal.outerHeight,
+        configurable: true
+      })
+    }
+
+    if (originalDescriptors.screen.value !== undefined) {
+      Object.defineProperty(window, 'screen', originalDescriptors.screen)
+    } else {
+      Object.defineProperty(window, 'screen', {
+        get: () => savedOriginal.screen,
+        configurable: true
+      })
+    }
+  } catch (e) {
+    console.warn('恢复window属性时出错:', e)
+
+    // 如果恢复描述符失败，尝试删除属性让浏览器使用默认行为
+    try {
+      delete window.innerWidth
+      delete window.innerHeight
+      delete window.outerWidth
+      delete window.outerHeight
+      delete window.screen
+    } catch (deleteError) {
+      console.warn('删除window属性时出错:', deleteError)
+    }
+  }
 
   originalWindow = null
+  originalDescriptors = null
 }
 
 // 设置iframe样式
