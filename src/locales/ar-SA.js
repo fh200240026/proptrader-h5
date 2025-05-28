@@ -1571,7 +1571,7 @@ export const TEXTS = {
       instantMessageContent5: '5.1 جميع رسوم التقييم غير قابلة للاسترداد.<br/>',
       instantMessageTitle6: '6. مراقبة عنوان IP',
       instantMessageContent6:
-        '6.1 يُسمح لك بالتداول من أي مكان في العالم. ومع ذلك، نحن نراقب نشاط IP لضمان أنماط استخدام طبيعية وواقعية.<br/>6.2 إذا اكتشفنا تغييرات مشبوهة في IP، فقد نطلب التحقق من الموقع، والذي قد يشمل:<br/><br/>بطاقة صعود أو تذكرة طائرة<br/>ختم جواز سفر<br/>تحقق بالفيديو المباشر في موقعك الحالي<br/>يتم ذلك لحماية سلامة الحساب.<br/><br/>تحتاج مساعدة؟<br/>للحصول على الدعم أو الأسئلة، يرجى الاتصال بـ: support@vproptrader.com',
+        '6.1 يُسمح لك بالتداول من أي مكان في العالم. ومع ذلك، نحن نراقب نشاط IP لضمان أنماط استخدام طبيعية وواقعية.<br/>6.2 إذا اكتشفنا تغييرات مشبوهة في IP، فقد نطلب التحقق من الموقع، والذي قد يشمل:<br/><br/>بطاقة صعود أو تذكرة طائرة<br/>ختم جواز سفر<br/>تحقق بالفيديو المباشر في موقعك الحالي<br/>يتم ذلك لحماية سلامة الحساب.<br/><br/>تحتاج مساعدة؟<br/>للحصول على الدعم أو الأسئلة، يرجى الاتصال بـ: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

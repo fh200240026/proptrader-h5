@@ -1,6 +1,6 @@
 <template>
   <div class="terms-container">
-    <sub-page-layout :title="t('HOME.TERMS.TERMS_OF_USE')">
+    <sub-page-layout :title="t('HOME.TERMS.TERMS_OF_USE')" :showBack="false">
       <div class="content">
         <div class="title">{{ t('HOME.FREE1K.FREE1K') }}</div>
         <div class="info-directory">
@@ -11,10 +11,10 @@
             :class="{ active: item === selectedDirectory }"
             @click="selectedDirectory = item"
           >
-            {{ item }}
+            {{ t(`HOME.FREE1K.${item}`) }}
           </div>
         </div>
-        <div class="info-title" v-html="selectedDirectory"></div>
+        <div class="info-title">{{ t(`HOME.FREE1K.${selectedDirectory}`) }}</div>
         <div class="info-content" v-html="currentContent"></div>
       </div>
     </sub-page-layout>
@@ -29,27 +29,26 @@ import { ref } from 'vue'
 const { t } = useI18n() // 添加i18n的t函数
 
 const directoryList = [
-  t('HOME.FREE1K.free1kMessageTitle1'),
-  t('HOME.FREE1K.free1kMessageTitle2'),
-  t('HOME.FREE1K.free1kMessageTitle3'),
-  t('HOME.FREE1K.free1kMessageTitle4'),
-  t('HOME.FREE1K.free1kMessageTitle5'),
-  t('HOME.FREE1K.free1kMessageTitle6')
+  'free1kMessageTitle1',
+  'free1kMessageTitle2',
+  'free1kMessageTitle3',
+  'free1kMessageTitle4',
+  'free1kMessageTitle5',
+  'free1kMessageTitle6'
 ]
 
 const contentList = {
-  [t('HOME.FREE1K.free1kMessageTitle1')]: t('HOME.FREE1K.free1kMessageContent1'),
-  [t('HOME.FREE1K.free1kMessageTitle2')]: t('HOME.FREE1K.free1kMessageContent2'),
-  [t('HOME.FREE1K.free1kMessageTitle3')]: t('HOME.FREE1K.free1kMessageContent3'),
-  [t('HOME.FREE1K.free1kMessageTitle4')]: t('HOME.FREE1K.free1kMessageContent4'),
-  [t('HOME.FREE1K.free1kMessageTitle5')]: t('HOME.FREE1K.free1kMessageContent5'),
-  [t('HOME.FREE1K.free1kMessageTitle6')]: t('HOME.FREE1K.free1kMessageContent6')
+  free1kMessageTitle1: t('HOME.FREE1K.free1kMessageContent1'),
+  free1kMessageTitle2: t('HOME.FREE1K.free1kMessageContent2'),
+  free1kMessageTitle3: t('HOME.FREE1K.free1kMessageContent3'),
+  free1kMessageTitle4: t('HOME.FREE1K.free1kMessageContent4'),
+  free1kMessageTitle5: t('HOME.FREE1K.free1kMessageContent5'),
+  free1kMessageTitle6: t('HOME.FREE1K.free1kMessageContent6')
 }
 
 const selectedDirectory = ref(directoryList[0])
 
 const currentContent = computed(() => {
-  console.log(1111, contentList[selectedDirectory.value])
   return contentList[selectedDirectory.value]
 })
 </script>

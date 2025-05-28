@@ -1585,7 +1585,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       instantMessageContent5: "5.1 Tous les frais d'évaluation sont non remboursables.<br/>",
       instantMessageTitle6: "6. Surveillance de l'Adresse IP",
       instantMessageContent6:
-        "6.1 Vous êtes autorisé à trader depuis n'importe où dans le monde. Cependant, nous surveillons l'activité IP pour garantir des schémas d'utilisation normaux et réalistes.<br/>6.2 Si nous détectons des changements IP suspects, nous pouvons demander une vérification de localisation, qui peut inclure :<br/><br/>Carte d'embarquement ou billet d'avion<br/>Cachet de passeport<br/>Vérification vidéo en direct à votre emplacement actuel<br/>Ceci est fait pour protéger l'intégrité du compte.<br/><br/>Besoin d'aide ?<br/>Pour le support ou des questions, veuillez contacter : support@vproptrader.com",
+        "6.1 Vous êtes autorisé à trader depuis n'importe où dans le monde. Cependant, nous surveillons l'activité IP pour garantir des schémas d'utilisation normaux et réalistes.<br/>6.2 Si nous détectons des changements IP suspects, nous pouvons demander une vérification de localisation, qui peut inclure :<br/><br/>Carte d'embarquement ou billet d'avion<br/>Cachet de passeport<br/>Vérification vidéo en direct à votre emplacement actuel<br/>Ceci est fait pour protéger l'intégrité du compte.<br/><br/>Besoin d'aide ?<br/>Pour le support ou des questions, veuillez contacter : ",
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

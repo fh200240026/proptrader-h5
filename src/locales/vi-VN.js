@@ -1571,7 +1571,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       instantMessageContent5: '5.1 Tất cả phí đánh giá không hoàn lại<br/>',
       instantMessageTitle6: '6. Giám sát Địa chỉ IP',
       instantMessageContent6:
-        '6.1 Được phép giao dịch từ mọi nơi. Chúng tôi giám sát IP để đảm bảo hoạt động bình thường<br/>6.2 Nếu phát hiện thay đổi IP khả nghi, có thể yêu cầu xác minh vị trí bao gồm:<br/><br/>Thẻ lên máy bay/vé máy bay<br/>Dấu hộ chiếu<br/>Xác minh video trực tiếp tại vị trí hiện tại<br/>Nhằm bảo vệ tài khoản<br/><br/>Cần hỗ trợ?<br/>Liên hệ: support@vproptrader.com',
+        '6.1 Được phép giao dịch từ mọi nơi. Chúng tôi giám sát IP để đảm bảo hoạt động bình thường<br/>6.2 Nếu phát hiện thay đổi IP khả nghi, có thể yêu cầu xác minh vị trí bao gồm:<br/><br/>Thẻ lên máy bay/vé máy bay<br/>Dấu hộ chiếu<br/>Xác minh video trực tiếp tại vị trí hiện tại<br/>Nhằm bảo vệ tài khoản<br/><br/>Cần hỗ trợ?<br/>Liên hệ: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

@@ -1583,7 +1583,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       instantMessageContent5: '5.1 Todas as taxas de avaliação não são reembolsáveis.<br/>',
       instantMessageTitle6: '6. Monitoramento de Endereço IP',
       instantMessageContent6:
-        '6.1 Você tem permissão para negociar de qualquer lugar do mundo. No entanto, monitoramos a atividade de IP para garantir padrões de uso normais e realistas.<br/>6.2 Se detectarmos alterações suspeitas de IP, podemos solicitar verificação de localização, que pode incluir:<br/><br/>Cartão de embarque ou passagem aérea<br/>Carimbo de passaporte<br/>Verificação por vídeo ao vivo em sua localização atual<br/>Isso é feito para proteger a integridade da conta.<br/><br/>Precisa de Ajuda?<br/>Para suporte ou dúvidas, entre em contato: support@vproptrader.com',
+        '6.1 Você tem permissão para negociar de qualquer lugar do mundo. No entanto, monitoramos a atividade de IP para garantir padrões de uso normais e realistas.<br/>6.2 Se detectarmos alterações suspeitas de IP, podemos solicitar verificação de localização, que pode incluir:<br/><br/>Cartão de embarque ou passagem aérea<br/>Carimbo de passaporte<br/>Verificação por vídeo ao vivo em sua localização atual<br/>Isso é feito para proteger a integridade da conta.<br/><br/>Precisa de Ajuda?<br/>Para suporte ou dúvidas, entre em contato: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

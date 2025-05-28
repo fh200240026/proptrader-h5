@@ -1558,7 +1558,7 @@ export const TEXTS = {
       instantMessageContent5: '5.1 所有评估费用不予退还<br/>',
       instantMessageTitle6: '6. IP地址监控',
       instantMessageContent6:
-        '6.1 您可以在全球任何地方交易。但我们会监控IP活动以确保使用模式正常合理<br/>6.2 若检测到可疑IP变更，我们可能要求位置验证，包括：<br/><br/>登机牌/机票<br/>护照盖章<br/>当前位置实时视频验证<br/>此举为保护账户安全<br/><br/>需要帮助？<br/>请联系：support@vproptrader.com',
+        '6.1 您可以在全球任何地方交易。但我们会监控IP活动以确保使用模式正常合理<br/>6.2 若检测到可疑IP变更，我们可能要求位置验证，包括：<br/><br/>登机牌/机票<br/>护照盖章<br/>当前位置实时视频验证<br/>此举为保护账户安全<br/><br/>需要帮助？<br/>请联系：',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

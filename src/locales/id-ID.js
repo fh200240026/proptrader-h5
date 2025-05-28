@@ -1577,7 +1577,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       instantMessageContent5: '5.1 Semua biaya evaluasi tidak dapat dikembalikan.<br/>',
       instantMessageTitle6: '6. Pemantauan Alamat IP',
       instantMessageContent6:
-        '6.1 Anda diizinkan trading dari mana saja di dunia. Namun, kami memantau aktivitas IP untuk memastikan pola penggunaan yang normal dan realistis.<br/>6.2 Jika kami mendeteksi perubahan IP yang mencurigakan, kami dapat meminta verifikasi lokasi, yang mungkin termasuk:<br/><br/>Boarding pass atau tiket pesawat<br/>Cap paspor<br/>Verifikasi video langsung di lokasi Anda saat ini<br/>Ini dilakukan untuk melindungi integritas akun.<br/><br/>Butuh Bantuan?<br/>Untuk dukungan atau pertanyaan, silakan hubungi: support@vproptrader.com',
+        '6.1 Anda diizinkan trading dari mana saja di dunia. Namun, kami memantau aktivitas IP untuk memastikan pola penggunaan yang normal dan realistis.<br/>6.2 Jika kami mendeteksi perubahan IP yang mencurigakan, kami dapat meminta verifikasi lokasi, yang mungkin termasuk:<br/><br/>Boarding pass atau tiket pesawat<br/>Cap paspor<br/>Verifikasi video langsung di lokasi Anda saat ini<br/>Ini dilakukan untuk melindungi integritas akun.<br/><br/>Butuh Bantuan?<br/>Untuk dukungan atau pertanyaan, silakan hubungi: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
