@@ -1555,51 +1555,23 @@ export const TEXTS = {
       TERMS_OF_USE: 'شروط الاستخدام',
       FOR_DETAILED_INFO: 'للحصول على معلومات مفصلة',
       TITLE: 'شروط الاستخدام في بيئة محاكاة كاملة',
-      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageTitle1: '1. الانضباط والاتساق',
       instantMessageContent1:
-        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
-       2.1. 3% Maximum Daily Loss Limit<br/>
-    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-    <br/>
-    Current daily loss = results of closed positions of this day + result of open positions.
-    <br/><br/>
-    2.2. 5% Maximum Trailing Loss Limit<br/>
-    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
-    <br/><br/>
-    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
-    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
-    <br/><br/>
-    2.4. Trading Strategy<br/>
-    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
-    <br/><br/>
-    2.5. 15% Consistency Score<br/>
-    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
-    <br/><br/>
-    2.6. Maximum 1% Risk Limit<br/>
-    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
-    <br/><br/>
-    2.7. 7 Minimum Profitable Days<br/>
-    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
-    <br/><br/>
-    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
-
-      instantMessageTitle3: '3. Account Credentials',
+        '1.1 كل شيء يتعلق بالانضباط والاتساق.<br/>لا داعي للعجلة - فأنت لا تبني حياة في يوم واحد. هناك متسع من الوقت للتداول والنمو <br/>بثبات. التداول الديناميكي والمستمر هو مفتاح النجاح على المدى الطويل.<br/>',
+      instantMessageTitle2: '2. سلوك التداول والقواعد',
+      instantMessageContent2:
+        '2.1 نقدم حسابًا فوريًا يمنحك وصولاً مباشرًا لتصبح متداول محترف. في حالة انتهاك أي من القواعد المذكورة في هذا القسم، سيتم إغلاق جميع المراكز المفتوحة، وسيتم إنهاء الحساب، وسيتم فقدان جميع الحقوق في أي مكافآت<br/><br/>2.2 حد الخسارة اليومية الأقصى (3٪)<br/>يجب ألا تتجاوز خسارتك اليومية 3٪ من الرصيد الأولي. وهذا يشمل كل من الصفقات المغلقة والخسائر العائمة الحالية. الحساب هو:<br/>الخسارة اليومية الحالية = نتيجة الصفقات المغلقة لهذا اليوم + نتيجة الصفقات المفتوحة<br/><br/>2.3 حد الخسارة المتداولة الأقصى (5٪)<br/>يجب ألا ينخفض حقوق ملكية حسابك أبدًا عن 95٪ من الرصيد الأولي. ينطبق هذا الحد في جميع الأوقات، بما في ذلك العمولات والمقايضات. الانخفاض دون هذا المستوى يؤدي إلى الاستبعاد التلقائي.<br/><br/>2.4 قيود الاحتفاظ بالصفقات خلال عطلة نهاية الأسبوع والتداول أثناء الأخبار<br/>في حسابات Zero Master، لا يُسمح لك بالاحتفاظ بالصفقات خلال عطلة نهاية الأسبوع أو أثناء الأخبار ذات التأثير الكبير. يجب عدم فتح الصفقات أو الاحتفاظ بها قبل 10 دقائق وبعد الأخبار المهمة المجدولة (إجمالي نافذة 20 دقيقة) للعملات المتأثرة. المصدر: تقويم أخبار FXStreet.<br/><br/>2.5 قيود استراتيجية التداول<br/>تداول كما تحب ضمن المعقول. ومع ذلك، فإن ما يلي ممنوع منعًا باتًا:<br/><br/>تداول الفجوات<br/>التداول عالي التردد<br/>إغراق الخادم<br/>مراجحة الكمون<br/>استراتيجيات التحوط والمراجحة<br/>تسكيل القراد<br/>نسخ التداول<br/>إدارة التداول من قبل خدمات الطرف الثالث<br/><br/>يُسمح باستخدام EAs الطرف الثالث فقط لإدارة التداول أو المخاطر. أي استخدام آخر سيؤدي إلى رفض المكافآت وإنهاء الحساب.',
+      instantMessageTitle3: '3. بيانات اعتماد الحساب',
       instantMessageContent3:
-        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 سوف تتلقى بيانات تسجيل الدخول فورًا بعد شراء التقييم. لا تقم بتغيير هذه البيانات. القيام بذلك سيؤدي إلى تعليق الحساب.<br/><br/>3.2 يجب على المتداولين التداول بشكل مستقل. يُحظر استخدام مزودي الإشارات أو ناسخي التداول أو خدمات الإدارة. نحن نراقب جميع الحسابات عن كثب ونحتفظ بالحق في تعليق أي حساب بسبب الانتهاكات.',
+      instantMessageTitle4: '4. المكافآت',
       instantMessageContent4:
-        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
-
-      instantMessageTitle5: '5. Refunds',
-      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address',
+        '4.1 دفعات نصف شهرية مع تقسيم الأرباح 95٪<br/>يمكنك طلب صرف المكافأة بعد 14 يومًا من وضع أول صفقة لك، بشرط استيفاء جميع الشروط التالية:<br/><br/>4.1.1 لقد حققت درجة اتساق 15٪ (انظر القاعدة 2.6)<br/>4.1.2 يبقى أول 3٪ ربح في الحساب كوسادة أمان<br/>4.1.3 لا تتجاوز أكبر خسارة لك أكبر ربح لك. إذا حدث ذلك، يجب عليك الاستمرار في التداول حتى يتم تصحيح هذا.<br/><br/>',
+      instantMessageTitle5: '5. سياسة الاسترداد',
+      instantMessageContent5: '5.1 جميع رسوم التقييم غير قابلة للاسترداد.<br/>',
+      instantMessageTitle6: '6. مراقبة عنوان IP',
       instantMessageContent6:
-        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+        '6.1 يُسمح لك بالتداول من أي مكان في العالم. ومع ذلك، نحن نراقب نشاط IP لضمان أنماط استخدام طبيعية وواقعية.<br/>6.2 إذا اكتشفنا تغييرات مشبوهة في IP، فقد نطلب التحقق من الموقع، والذي قد يشمل:<br/><br/>بطاقة صعود أو تذكرة طائرة<br/>ختم جواز سفر<br/>تحقق بالفيديو المباشر في موقعك الحالي<br/>يتم ذلك لحماية سلامة الحساب.<br/><br/>تحتاج مساعدة؟<br/>للحصول على الدعم أو الأسئلة، يرجى الاتصال بـ: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

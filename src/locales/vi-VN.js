@@ -1555,51 +1555,23 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       TERMS_OF_USE: 'Điều Khoản Sử Dụng',
       FOR_DETAILED_INFO: 'để biết thông tin chi tiết',
       TITLE: 'Điều Khoản Sử Dụng Trong Môi Trường Mô Phỏng Hoàn Toàn',
-      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageTitle1: '1. Kỷ luật và Nhất quán',
       instantMessageContent1:
-        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
-       2.1. 3% Maximum Daily Loss Limit<br/>
-    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-    <br/>
-    Current daily loss = results of closed positions of this day + result of open positions.
-    <br/><br/>
-    2.2. 5% Maximum Trailing Loss Limit<br/>
-    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
-    <br/><br/>
-    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
-    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
-    <br/><br/>
-    2.4. Trading Strategy<br/>
-    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
-    <br/><br/>
-    2.5. 15% Consistency Score<br/>
-    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
-    <br/><br/>
-    2.6. Maximum 1% Risk Limit<br/>
-    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
-    <br/><br/>
-    2.7. 7 Minimum Profitable Days<br/>
-    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
-    <br/><br/>
-    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
-
-      instantMessageTitle3: '3. Account Credentials',
+        '1.1 Tất cả là về kỷ luật và sự nhất quán<br/>Không cần phải vội vàng - bạn không xây dựng cuộc sống trong một ngày. Có nhiều thời gian để giao dịch và phát triển <br/>ổn định. Giao dịch năng động và nhất quán là chìa khóa thành công lâu dài<br/>',
+      instantMessageTitle2: '2. Hành vi và Quy tắc Giao dịch',
+      instantMessageContent2:
+        '2.1 Chúng tôi cung cấp Tài khoản Tức thì giúp bạn truy cập trực tiếp để trở thành Prop Trader. Trong trường hợp vi phạm bất kỳ quy tắc nào trong phần này, tất cả các vị thế mở sẽ bị đóng, tài khoản sẽ bị chấm dứt và mọi quyền lợi thưởng sẽ bị hủy bỏ<br/><br/>2.2 Giới hạn Thua lỗ Hàng ngày Tối đa (3%)<br/>Thua lỗ hàng ngày của bạn không được vượt quá 3% số dư ban đầu. Bao gồm cả các giao dịch đã đóng và thua lỗ hiện tại. Công thức tính:<br/>Thua lỗ Hiện tại = Kết quả vị thế đóng trong ngày + Kết quả vị thế mở<br/><br/>2.3 Giới hạn Thua lỗ Trailing Tối đa (5%)<br/>Vốn chủ sở hữu tài khoản không bao giờ được giảm xuống dưới 95% số dư ban đầu. Giới hạn này áp dụng mọi lúc, bao gồm cả hoa hồng và phí qua đêm. Vi phạm sẽ dẫn đến tự động loại<br/><br/>2.4 Hạn chế Giữ lệnh Cuối tuần và Giao dịch Tin tức<br/>Trên tài khoản Zero Master, bạn không được phép giữ lệnh qua cuối tuần hoặc trong thời gian tin quan trọng. Không được mở/giữ lệnh 10 phút trước và sau tin quan trọng (tổng 20 phút) cho các cặp tiền bị ảnh hưởng. Nguồn: Lịch tin FXStreet<br/><br/>2.5 Hạn chế Chiến lược Giao dịch<br/>Giao dịch tùy ý trong giới hạn hợp lý. Tuy nhiên, nghiêm cấm các hành vi sau:<br/><br/>Giao dịch khoảng trống<br/>Giao dịch tần suất cao<br/>Spam máy chủ<br/>Arbitrage độ trễ<br/>Chiến lược phòng ngừa rủi ro và arbitrage<br/>Scalping tick<br/>Sao chép giao dịch<br/>Quản lý giao dịch bởi bên thứ ba<br/><br/>Chỉ được sử dụng EA bên thứ ba cho mục đích quản lý giao dịch/rủi ro. Mọi sử dụng khác sẽ dẫn đến từ chối thưởng và chấm dứt tài khoản',
+      instantMessageTitle3: '3. Thông tin Tài khoản',
       instantMessageContent3:
-        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 Bạn sẽ nhận được thông tin đăng nhập ngay sau khi mua đánh giá. Không thay đổi thông tin này. Vi phạm sẽ dẫn đến đình chỉ tài khoản<br/><br/>3.2 Trader phải giao dịch độc lập. Cấm sử dụng tín hiệu, sao chép giao dịch hoặc dịch vụ quản lý. Chúng tôi giám sát chặt chẽ và bảo lưu quyền đình chỉ tài khoản vi phạm',
+      instantMessageTitle4: '4. Thưởng',
       instantMessageContent4:
-        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
-
-      instantMessageTitle5: '5. Refunds',
-      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address',
+        '4.1 Thanh toán 2 tuần với chia lợi nhuận 95%<br/>Có thể yêu cầu thưởng sau 14 ngày kể từ giao dịch đầu tiên, nếu đáp ứng:<br/><br/>4.1.1 Đạt điểm nhất quán 15% (xem luật 2.6)<br/>4.1.2 Giữ lại 3% lợi nhuận đầu tiên làm đệm an toàn<br/>4.1.3 Thua lỗ lớn nhất không vượt quá lãi lớn nhất. Nếu có, phải tiếp tục giao dịch đến khi điều chỉnh<br/><br/>',
+      instantMessageTitle5: '5. Chính sách Hoàn tiền',
+      instantMessageContent5: '5.1 Tất cả phí đánh giá không hoàn lại<br/>',
+      instantMessageTitle6: '6. Giám sát Địa chỉ IP',
       instantMessageContent6:
-        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+        '6.1 Được phép giao dịch từ mọi nơi. Chúng tôi giám sát IP để đảm bảo hoạt động bình thường<br/>6.2 Nếu phát hiện thay đổi IP khả nghi, có thể yêu cầu xác minh vị trí bao gồm:<br/><br/>Thẻ lên máy bay/vé máy bay<br/>Dấu hộ chiếu<br/>Xác minh video trực tiếp tại vị trí hiện tại<br/>Nhằm bảo vệ tài khoản<br/><br/>Cần hỗ trợ?<br/>Liên hệ: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
