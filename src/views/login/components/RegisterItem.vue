@@ -212,6 +212,8 @@ const formData = reactive({
   contact: '', // 统一的联系方式输入
   verificationCode: '',
   password: '',
+  phone: '', // 手机号字段
+  email: '', // 邮箱字段
   referrer: initialReferrer,
   consent: true
 })
@@ -220,13 +222,23 @@ const accountFinished = computed(() => !!formData.contact)
 
 // 计算属性：是否可以注册
 const canRegister = computed(() => {
-  return (
+  const hasBasicFields =
     formData.countryId &&
     formData.contact &&
     formData.verificationCode &&
     formData.password &&
     formData.consent
-  )
+
+  if (!hasBasicFields) return false
+
+  // 检查额外必需的字段
+  if (registerType.value === 0) {
+    // 邮箱注册需要手机号
+    return !!formData.phone
+  } else {
+    // WhatsApp/手机注册需要邮箱
+    return !!formData.email
+  }
 })
 
 // 获取国家列表
@@ -277,9 +289,11 @@ const isContactInfoComplete = computed(() => {
 // 检查账户信息是否完整填写
 const isAccountInfoComplete = computed(() => {
   if (registerType.value === 0) {
-    return REGEX.PHONE.test(formData.phone)
+    // 邮箱注册，需要检查手机号
+    return formData.phone ? REGEX.PHONE.test(formData.phone) : false
   } else {
-    return REGEX.EMAIL.test(formData.email)
+    // WhatsApp/手机注册，需要检查邮箱
+    return formData.email ? REGEX.EMAIL.test(formData.email) : false
   }
 })
 
@@ -407,29 +421,53 @@ const validateForm = () => {
     return false
   }
 
-  // 添加表单验证
-  if (!formData.email) {
-    showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
-    return false
-  }
-  if (!formData.phone) {
+  // 验证主要联系方式（contact）
+  if (!formData.contact) {
     showToast(
-      registerType.value !== 2 ? MESSAGES.ERROR.REQUIRED.PHONE : MESSAGES.ERROR.REQUIRED.WHATSAPP
+      registerType.value === 0
+        ? MESSAGES.ERROR.REQUIRED.EMAIL
+        : registerType.value === 2
+          ? MESSAGES.ERROR.REQUIRED.WHATSAPP
+          : MESSAGES.ERROR.REQUIRED.PHONE
     )
     return false
   }
-  if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+
+  // 验证主要联系方式格式
+  if (registerType.value === 0 && !REGEX.EMAIL.test(formData.contact)) {
     showToast(MESSAGES.ERROR.INVALID.EMAIL)
     return false
   }
-  if (!formData.verificationCode) {
-    showToast(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
+  if (registerType.value !== 0 && !REGEX.PHONE.test(formData.contact)) {
+    showToast(MESSAGES.ERROR.INVALID.PHONE)
     return false
   }
 
-  // 只在用户填写了手机号时才验证格式
-  if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
-    showToast(MESSAGES.ERROR.INVALID.PHONE)
+  // 验证次要联系方式
+  if (registerType.value === 0) {
+    // 邮箱注册，需要填写手机号
+    if (!formData.phone) {
+      showToast(MESSAGES.ERROR.REQUIRED.PHONE)
+      return false
+    }
+    if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
+      showToast(MESSAGES.ERROR.INVALID.PHONE)
+      return false
+    }
+  } else {
+    // WhatsApp/手机注册，需要填写邮箱
+    if (!formData.email) {
+      showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
+      return false
+    }
+    if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+      showToast(MESSAGES.ERROR.INVALID.EMAIL)
+      return false
+    }
+  }
+
+  if (!formData.verificationCode) {
+    showToast(MESSAGES.ERROR.REQUIRED.VERIFICATION_CODE)
     return false
   }
 
@@ -464,12 +502,23 @@ const handleLogin = async () => {
       })
     )
 
-    const result = await emit('register', {
+    const registerData = {
       ...formData,
-      registerType: registerType.value,
-      email: registerType.value === 0 ? formData.contact : '',
-      phone: registerType.value === 2 ? formData.contact : ''
-    })
+      registerType: registerType.value
+    }
+
+    // 根据注册类型设置邮箱和手机号
+    if (registerType.value === 0) {
+      // 邮箱注册：contact 是邮箱，需要额外的手机号
+      registerData.email = formData.contact
+      registerData.phone = formData.phone
+    } else {
+      // WhatsApp/手机注册：contact 是手机号，需要额外的邮箱
+      registerData.phone = formData.contact
+      registerData.email = formData.email
+    }
+
+    const result = await emit('register', registerData)
 
     // 第六步：注册成功埋点
     Promise.resolve(
@@ -498,7 +547,10 @@ const registerTypeText = computed(() => {
 
 const handleRegisterTypeConfirm = value => {
   registerType.value = value === 'WhatsApp' ? 2 : 0
+  // 清空所有联系方式相关字段，让用户重新填写
   formData.contact = ''
+  formData.phone = ''
+  formData.email = ''
 }
 
 onMounted(() => {
