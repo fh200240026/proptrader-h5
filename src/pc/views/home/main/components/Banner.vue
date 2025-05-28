@@ -4,7 +4,7 @@
       <div class="banner-text">
         <h1>Where Traders Become <span class="highlight">Professionals</span></h1>
       </div>
-      <el-button class="join-btn" type="primary" @click="handleJoinClick">Join us now</el-button>
+      <button class="join-btn" type="primary" @click="handleJoinClick">Join us now</button>
     </div>
   </div>
 </template>

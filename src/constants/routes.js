@@ -61,6 +61,18 @@ export const ROUTES = {
   COMMISSION_DETAILS: 'CommissionDetails',
   COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory',
   TERMS: 'Terms',
-  TRADING: 'Trading',
-  TRADING_MAIN: 'TradingMain'
+
+  // 避免和移动端权限跳转判断(如白名单white-list.js)冲突，区分PC端和移动端路由name
+  PC: {
+    HOME: 'Home_PC',
+    FAQ: 'FAQ_PC',
+    FAQ_MAIN: 'FAQMain_PC',
+    TRADING: 'Trading_PC',
+    TRADING_MAIN: 'TradingMain_PC',
+    TRADING_SYMBOLS: 'TradingSymbols_PC',
+    TRADING_LEADERBOARD: 'TradingLeaderboard_PC',
+    TRADING_ECONOMIC_CALENDAR: 'TradingEconomicCalendar_PC',
+    ABOUT_US: 'AboutUs_PC',
+    AFFILIATE: 'Affiliate_PC'
+  }
 }

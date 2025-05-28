@@ -3,22 +3,25 @@ import { ROUTES } from '@/constants/routes'
 // 导入PC端和共用组件
 import Home from '@/pc/views/home/index.vue'
 import HomeMain from '@/pc/views/home/main/index.vue'
-import Promotions from '@/pc/views/promotions/index.vue'
 import FAQ from '@/pc/views/faq/index.vue'
 import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
+import AboutUs from '@/pc/views/about-us/index.vue'
+
+const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
   {
     path: '/',
     name: ROUTES.ROOT,
+    redirect: '/home/main',
     children: [
       {
         path: '/home',
-        name: ROUTES.HOME,
+        name: ROUTES.PC.HOME,
         component: Home,
         redirect: '/home/main',
         meta: {
@@ -28,23 +31,18 @@ export const pcNestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.HOME_MAIN,
+            name: ROUTES.PC.HOME_MAIN,
             component: HomeMain,
             meta: {
               keepAlive: true,
               themeColor: '#003640'
             }
-          },
-          {
-            path: 'promotions',
-            name: ROUTES.PROMOTIONS,
-            component: Promotions
           }
         ]
       },
       {
         path: '/faq',
-        name: ROUTES.FAQ,
+        name: ROUTES.PC.FAQ,
         component: FAQ,
         redirect: '/faq/main',
         meta: {
@@ -54,7 +52,7 @@ export const pcNestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.FAQ_MAIN,
+            name: ROUTES.PC.FAQ_MAIN,
             component: FAQPC,
             meta: {
               keepAlive: true
@@ -64,7 +62,7 @@ export const pcNestedRoutes = [
       },
       {
         path: '/trading',
-        name: ROUTES.TRADING,
+        name: ROUTES.PC.TRADING,
         component: Trading,
         redirect: '/trading/main',
         meta: {
@@ -74,8 +72,32 @@ export const pcNestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.TRADING_MAIN,
+            name: ROUTES.PC.TRADING_MAIN,
             component: TradingMain,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'symbols',
+            name: ROUTES.PC.TRADING_SYMBOLS,
+            component: TradingMain,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'leaderboard',
+            name: ROUTES.PC.TRADING_LEADERBOARD,
+            component: TradingLeaderboard,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'economic-calendar',
+            name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
+            component: TradingLeaderboard,
             meta: {
               keepAlive: true
             }
@@ -83,8 +105,17 @@ export const pcNestedRoutes = [
         ]
       },
       {
+        path: '/about-us',
+        name: ROUTES.PC.ABOUT_US,
+        component: AboutUs,
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        }
+      },
+      {
         path: '/affiliate',
-        name: ROUTES.AFFILIATE,
+        name: ROUTES.PC.AFFILIATE,
         component: Affiliate,
         meta: {
           keepAlive: true,

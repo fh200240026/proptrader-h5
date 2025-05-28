@@ -37,22 +37,24 @@ const handleRegister = () => {
 
 <style lang="scss" scoped>
 .affiliate-get-started-pc {
-  padding: 80px 20px;
+  padding: 144px 0;
   color: #fff;
   text-align: center;
 
   h2 {
-    font-size: 42px;
+    font-size: 64px;
     font-weight: bold;
+    line-height: 72px;
     margin-bottom: 25px;
   }
 
   p {
-    margin: 0 auto 30px;
-    color: #b0c8d0;
-    font-size: 18px;
-    line-height: 1.7;
-    max-width: 700px;
+    margin: 0 auto 48px;
+    color: rgb(255 255 255 / 80%);
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 36px;
+    max-width: 1248px;
   }
 
   .register-button {

@@ -90,22 +90,24 @@ const formatRequiredRevenue = tier => {
   }
 
   .section-title {
-    font-size: 40px;
+    font-size: 64px;
     font-weight: bold;
-    line-height: 48px;
-    margin-bottom: 12px;
+    line-height: 72px;
+    margin-bottom: 24px;
   }
 
   .section-subtitle {
-    color: rgb(255 255 255 / 60%);
+    color: #fff;
     font-size: 16px;
+    font-weight: 700;
     line-height: 24px;
     margin-bottom: 8px;
   }
 
   .section-description {
     color: rgb(255 255 255 / 80%);
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 400;
     line-height: 20px;
     margin-bottom: 40px;
   }
@@ -127,38 +129,57 @@ const formatRequiredRevenue = tier => {
     &.bronze {
       background: linear-gradient(130deg, #924116 27%, #0b2237 86%);
       border: 0.5px solid #2d3049;
+
+      .tier-name {
+        color: #f7cdb5;
+      }
     }
 
     &.silver {
       background: linear-gradient(130deg, #40466c 27%, #0b2237 86%);
       border: 0.5px solid #2d3049;
+
+      .tier-name {
+        color: #f0fafd;
+      }
     }
 
     &.gold {
       background: linear-gradient(130deg, #55531d 27%, #0b2237 86%);
       border: 0.5px solid #435976;
+
+      .tier-name {
+        color: #fdef57;
+      }
     }
 
     &.platinum {
       background: linear-gradient(130deg, #6d7087 27%, #0b2237 86%);
       border: 0.5px solid #435976;
+
+      .tier-name {
+        color: #fffffe;
+      }
     }
 
     .tier-header {
       display: flex;
       align-items: center;
+      padding-bottom: 20px;
       margin-bottom: 24px;
+      border-bottom: 1px solid rgb(255 255 255 / 15%);
 
       .tier-icon {
         width: 24px;
-        height: 24px;
+        height: 28px;
         margin-right: 12px;
       }
 
       .tier-name {
-        font-size: 20px;
+        font-family: Arial;
+        font-size: 18px;
         font-weight: bold;
-        line-height: 28px;
+        line-height: 11px;
       }
     }
 
@@ -167,16 +188,17 @@ const formatRequiredRevenue = tier => {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
 
         &:last-child {
           margin-bottom: 0;
         }
 
         span {
-          color: rgb(255 255 255 / 80%);
+          color: #fff;
           font-size: 16px;
-          line-height: 24px;
+          font-weight: normal;
+          line-height: normal;
         }
 
         .value {
