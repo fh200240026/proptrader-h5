@@ -1662,45 +1662,45 @@ export const TEXTS = {
         'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
     },
     FREE1K: {
-      FREE1K: 'Free 1K',
+      FREE1K: 'Terms & Conditions – $1000 Prop Trader Challenge',
       free1kMessageTitle1: '1. Promotion Overview',
-      free1kMessageContent1: `Vebson Ltd. is launching a special Prop Trader Challenge where eligible participants will 
-receive a $1,000 challenge account. This is a 2-step challenge, and the promotion is limited 
+      free1kMessageContent1: `VProp Trader is launching a special Prop Trader Challenge where eligible participants will 
+receive a <b>$1,000 challenge account</b>. This is a <b>2-step challenge</b>, and the promotion is limited 
 in availability. All participants must comply with the terms and conditions outlined below`,
       free1kMessageTitle2: '2. Eligibility',
-      free1kMessageContent2: `• This promotion is available to new customers who have completed KYC verification.<br/>
-• Each person is allowed to participate only once.<br/>
-• KYC must be completed before account activation.<br/>
-• Any attempt to bypass this using multiple accounts or devices will result in disqualification.`,
+      free1kMessageContent2: `• This promotion is available to new customers who have completed <b>KYC verification</b>.<br/>
+• <b>Each person is allowed to participate only once</b>.<br/>
+• KYC must be completed <b>before</b> account activation.<br/>
+• Any attempt to bypass this using multiple accounts or devices will result in <b>disqualification</b>.`,
       free1kMessageTitle3: '3. Device and IP Policy',
       free1kMessageContent3: `To ensure fairness and platform integrity:<br/><br/>
-• Each device can register only one account.<br/>
+• <b>Each device can register only one account</b>.<br/>
 • The same device must not be linked to any other user.<br/>
 • Login IP and MT5 server IP must be unique and not associated with other 
 participants.<br/>
-• If a device or IP is detected to be shared, the account will be disqualified and 
-withdrawals will be denied.`,
+• If a device or IP is detected to be shared, <b>the account will be disqualified</b> and 
+<b>withdrawals will be denied</b>.`,
       free1kMessageTitle4: '4. Challenge Period',
-      free1kMessageContent4: `• The account is valid for 30 calendar days starting from the time it is issued.<br/>
-• Within these 30 days, the user must complete the challenge and initiate a 
-withdrawal.<br/>
-• If no withdrawal is initiated within 30 days, the challenge automatically fails.<br/>`,
+      free1kMessageContent4: `• The account is valid for <b>30 calendar days</b> starting from the time it is issued.<br/>
+• Within these 30 days, the user must <b>complete the challenge and initiate a 
+withdrawal</b>.<br/>
+• If no withdrawal is initiated within 30 days, the challenge <b>automatically fails</b>.<br/>`,
       free1kMessageTitle5: '5. Withdrawal Rules',
-      free1kMessageContent5: `• Withdrawals can only be made once.<br/>
-• The maximum withdrawal amount is $20.<br/>
-• Withdrawal can be initiated only when profits exceed $50.<br/>
-• Withdrawal method: Bank transfer only.<br/>
-• Withdrawals via USDT or any other cryptocurrency are not supported.<br/>
-• After a withdrawal is made, the challenge is considered complete and closed.<br/>
-• Any withdrawal attempts that violate the terms will be denied.<br/>`,
+      free1kMessageContent5: `• <b>Withdrawals can only be made once</b>.<br/>
+• The <b>maximum withdrawal amount is $20</b>.<br/>
+• Withdrawal can be initiated only when profits exceed <b>$50</b>.<br/>
+• Withdrawal method: <b>Bank transfer only</b>.<br/>
+• Withdrawals via USDT or any other cryptocurrency are <b>not supported</b>.<br/>
+• After a withdrawal is made, the challenge is considered <b>complete and closed</b>.<br/>
+• Any withdrawal attempts that violate the terms will be <b>denied</b>.<br/>`,
       free1kMessageTitle6: '6. General Terms & Conditions',
       free1kMessageContent6: `• KYC is mandatory before receiving the challenge account.<br/>
-• Account size for this promotion is $1,000.<br/>
-• This is a 2-Step Evaluation Challenge.<br/>
-• Vebson Ltd. reserves the right to modify, suspend, or cancel the promotion at any 
+• Account size for this promotion is <b>$1,000</b>.<br/>
+• This is a <b>2-Step Evaluation Challenge</b>.<br/>
+• VProp Trader reserves the right to <b>modify, suspend, or cancel</b> the promotion at any 
 time.<br/>
-• Any fraudulent behavior or policy violation will result in disqualification.<br/>
-• All decisions made by Vebson Ltd. are final and binding.`
+• Any <b>fraudulent behavior or policy violation</b> will result in disqualification.<br/>
+• All decisions made by VProp Trader are <b>final and binding</b>.`
     }
   },
   TRADING_CONDITION: {

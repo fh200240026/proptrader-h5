@@ -1,6 +1,6 @@
 <template>
   <div class="terms-container">
-    <sub-page-layout :title="t('HOME.FREE1K.FREE1K')">
+    <sub-page-layout :title="t('HOME.TERMS.TERMS_OF_USE')">
       <div class="content">
         <div class="title">{{ t('HOME.FREE1K.FREE1K') }}</div>
         <div class="info-directory">
@@ -14,7 +14,7 @@
             {{ item }}
           </div>
         </div>
-        <div class="info-title">{{ selectedDirectory }}</div>
+        <div class="info-title" v-html="selectedDirectory"></div>
         <div class="info-content" v-html="currentContent"></div>
       </div>
     </sub-page-layout>
@@ -49,6 +49,7 @@ const contentList = {
 const selectedDirectory = ref(directoryList[0])
 
 const currentContent = computed(() => {
+  console.log(1111, contentList[selectedDirectory.value])
   return contentList[selectedDirectory.value]
 })
 </script>
