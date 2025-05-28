@@ -60,5 +60,6 @@ export const ROUTES = {
   AFFILIATE: 'Affiliate',
   COMMISSION_DETAILS: 'CommissionDetails',
   COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory',
-  TERMS: 'Terms'
+  TERMS: 'Terms',
+  FREE1K: 'Free1K'
 }
