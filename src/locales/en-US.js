@@ -1574,7 +1574,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       TITLE: 'Terms of Use In A Fully Simulated Environment',
       instantMessageTitle1: '1. Discipline and Consistency.',
       instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
+No need to rush—you don't build a life in a day. There is plenty of time to trade and grow 
 steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
 
       instantMessageTitle2: '2. Trading Behaviour and Rules',
@@ -1594,16 +1594,26 @@ On Zero Master accounts, you are not allowed to hold trades over weekends or dur
 calendar.<br/><br/>
 2.5 Trading Strategy Limitations<br/>
 Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
+• Gap trading<br/>
+• High-frequency trading<br/>
+• Server spamming<br/>
+• Latency arbitrage<br/>
+• Hedging and arbitrage strategies<br/>
+• Tick scalping<br/>
+• Copy trading<br/>
+• Trade management by third-party services<br/><br/>
 Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
+result in denial of rewards and account termination.<br/><br/>
+2.6 Consistency Score Requirement (15%)<br/>
+Your most profitable day must not exceed 15% of your total profit. If you exceed this limit, 
+you may continue trading until your consistency score is met.<br/><br/>
+2.7 Maximum Risk Limit Per Trade (1%)<br/>
+At no point should your floating loss exceed 1% of your account size. Breaching this rule will 
+result in account termination.<br/><br/>
+2.8 Minimum 7 Profitable Days Per 30-Day Cycle<br/>
+Each 30-day period (starting from your first trade) must contain at least 7 profitable days, 
+with each of those days achieving a minimum of 0.25% profit. If this condition is not met, 
+your account will be considered in violation.
 `,
 
       instantMessageTitle3: '3. Account Credentials',
@@ -1612,14 +1622,14 @@ result in denial of rewards and account termination.
 
       instantMessageTitle4: '4. Rewards',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
+        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>• 4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>• 4.1.2 The first 3% profit remains in the account as a safety cushion<br/>• 4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
 
       instantMessageTitle5: '5. Refunds Policy',
       instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
 
       instantMessageTitle6: '6. IP Address Monitoring',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: ',
+        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>• Boarding pass or plane ticket<br/>• Passport stamp<br/>• Live video verification at your current location<br/><br/>This is done to protect account integrity.<br/>Need Help?<br/>For support or questions, please contact: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

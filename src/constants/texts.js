@@ -1323,7 +1323,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TITLE: 'Terms of Use In A Fully Simulated Environment',
       instantMessageTitle1: '1. Discipline and Consistency.',
       instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
+No need to rush—you don't build a life in a day. There is plenty of time to trade and grow 
 steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
 
       instantMessageTitle2: '2. Trading Behaviour and Rules',
@@ -1353,6 +1353,7 @@ Copy trading<br/>
 Trade management by third-party services<br/><br/>
 Use of third-party EAs is allowed only for trade or risk management. Any other use will 
 result in denial of rewards and account termination.
+
 `,
 
       instantMessageTitle3: '3. Account Credentials',
@@ -1361,7 +1362,7 @@ result in denial of rewards and account termination.
 
       instantMessageTitle4: '4. Rewards',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
+        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>• 4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>• 4.1.2 The first 3% profit remains in the account as a safety cushion<br/>• 4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
 
       instantMessageTitle5: '5. Refunds Policy',
       instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
