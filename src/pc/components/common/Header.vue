@@ -36,6 +36,7 @@
       ref="subMenuRef"
       class="sub-menu-container"
       @mouseenter="keepSubMenuOpen"
+      @mouseleave="closeSubMenuImmediately"
     >
       <div class="sub-menu-overlay" @click="closeSubMenuImmediately"></div>
       <div class="sub-menu-content">
