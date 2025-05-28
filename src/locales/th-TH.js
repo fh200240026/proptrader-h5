@@ -1548,54 +1548,23 @@ export const TEXTS = {
       TERMS_OF_USE: 'ข้อกำหนดการใช้งาน',
       FOR_DETAILED_INFO: 'สำหรับรายละเอียดข้อมูล',
       TITLE: 'ข้อกำหนดการใช้งานในสภาพแวดล้อมจำลองเต็มรูปแบบ',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. วินัยและความสม่ำเสมอ',
+      instantMessageContent1:
+        '1.1 ทั้งหมดนี้เกี่ยวกับวินัยและความสม่ำเสมอ<br/>ไม่จำเป็นต้องรีบร้อน - คุณไม่สามารถสร้างชีวิตในหนึ่งวันได้ มีเวลามากมายในการเทรดและเติบโต <br/>อย่างมั่นคง การเทรดแบบไดนามิกและสม่ำเสมอเป็นกุญแจสู่ความสำเร็จในระยะยาว<br/>',
+      instantMessageTitle2: '2. พฤติกรรมการเทรดและกฎระเบียบ',
+      instantMessageContent2:
+        '2.1 เรามีบัญชีทันทีที่ให้คุณเข้าถึงโดยตรงเพื่อเป็น Prop Trader หากมีการละเมิดกฎใดๆ ที่ระบุไว้ในส่วนนี้ ตำแหน่งที่เปิดทั้งหมดจะถูกปิด บัญชีจะถูกยกเลิก และสิทธิ์ในการได้รับรางวัลใดๆ จะถูกยกเลิก<br/><br/>2.2 จำกัดการขาดทุนรายวันสูงสุด (3%)<br/>การขาดทุนรายวันของคุณต้องไม่เกิน 3% ของยอดเริ่มต้น ซึ่งรวมถึงการเทรดที่ปิดแล้วและการขาดทุนลอยตัวปัจจุบัน การคำนวณคือ:<br/>การขาดทุนรายวันปัจจุบัน = ผลลัพธ์ของตำแหน่งที่ปิดในวันนั้น + ผลลัพธ์ของตำแหน่งที่เปิด<br/><br/>2.3 จำกัดการขาดทุนสะสมสูงสุด (5%)<br/>ความยุติธรรมของบัญชีของคุณต้องไม่ต่ำกว่า 95% ของยอดเริ่มต้น ข้อจำกัดนี้ใช้ตลอดเวลา รวมถึงค่าคอมมิชชั่นและสวอป การต่ำกว่าระดับนี้จะส่งผลให้ถูกตัดสิทธิ์โดยอัตโนมัติ<br/><br/>2.4 ข้อจำกัดในการถือครองช่วงสุดสัปดาห์และการเทรดข่าว<br/>ในบัญชี Zero Master คุณไม่ได้รับอนุญาตให้ถือครองการเทรดในช่วงสุดสัปดาห์หรือระหว่างข่าวที่มีผลกระทบสูง ห้ามเปิดหรือถือครองการเทรด 10 นาทีก่อนและหลังข่าวสำคัญที่กำหนดเวลา (รวมหน้าต่างเวลา 20 นาที) สำหรับสกุลเงินที่ได้รับผลกระทบ แหล่งที่มา: ปฏิทินข่าว FXStreet<br/><br/>2.5 ข้อจำกัดกลยุทธ์การเทรด<br/>เทรดอย่างไรก็ได้ตามสมควร อย่างไรก็ตาม ห้ามทำสิ่งต่อไปนี้อย่างเคร่งครัด:<br/><br/>การเทรดช่องว่าง<br/>การเทรดความถี่สูง<br/>การสแปมเซิร์ฟเวอร์<br/>การเก็งกำไรความล่าช้า<br/>กลยุทธ์การป้องกันความเสี่ยงและการเก็งกำไร<br/>การสเกลปิป<br/>การคัดลอกการเทรด<br/>การจัดการการเทรดโดยบริการของบุคคลที่สาม<br/><br/>อนุญาตให้ใช้ EA ของบุคคลที่สามสำหรับการจัดการการเทรดหรือความเสี่ยงเท่านั้น การใช้รูปแบบอื่นจะส่งผลให้ปฏิเสธรางวัลและยกเลิกบัญชี',
+      instantMessageTitle3: '3. ข้อมูลเข้าสู่ระบบบัญชี',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 คุณจะได้รับข้อมูลเข้าสู่ระบบทันทีหลังจากซื้อการประเมิน อย่าเปลี่ยนข้อมูลเหล่านี้ การทำเช่นนั้นจะส่งผลให้บัญชีถูกระงับ<br/><br/>3.2 ผู้เทรดต้องเทรดอย่างอิสระ ห้ามใช้ผู้ให้สัญญาณ คัดลอกการเทรด หรือบริการจัดการ เราติดตามบัญชีทั้งหมดอย่างใกล้ชิดและขอสงวนสิทธิ์ในการระงับบัญชีใดๆ ที่ละเมิดกฎ',
+      instantMessageTitle4: '4. รางวัล',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 การจ่ายเงินทุกสองสัปดาห์พร้อมแบ่งกำไร 95%<br/>คุณสามารถขอรับรางวัลได้ 14 วันหลังจากทำการเทรดครั้งแรก โดยต้องเป็นไปตามเงื่อนไขทั้งหมดต่อไปนี้:<br/><br/>4.1.1 คุณได้คะแนนความสม่ำเสมอ 15% (ดูกฎ 2.6)<br/>4.1.2 กำไร 3% แรกยังคงอยู่ในบัญชีเป็นเบาะปลอดภัย<br/>4.1.3 การขาดทุนที่ใหญ่ที่สุดของคุณไม่เกินกำไรที่ใหญ่ที่สุด หากเกิน คุณต้องเทรดต่อไปจนกว่าจะแก้ไข<br/><br/>',
+      instantMessageTitle5: '5. นโยบายการคืนเงิน',
+      instantMessageContent5: '5.1 ค่าธรรมเนียมการประเมินทั้งหมดไม่สามารถคืนเงินได้<br/>',
+      instantMessageTitle6: '6. การตรวจสอบที่อยู่ IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 คุณสามารถเทรดจากที่ใดก็ได้ในโลก อย่างไรก็ตาม เราตรวจสอบกิจกรรม IP เพื่อให้แน่ใจว่ามีรูปแบบการใช้งานปกติและสมจริง<br/>6.2 หากเราตรวจพบการเปลี่ยนแปลง IP ที่น่าสงสัย เราอาจขอการยืนยันตำแหน่งที่ตั้ง ซึ่งอาจรวมถึง:<br/><br/>บัตรโดยสารหรือตั๋วเครื่องบิน<br/>ตราประทับหนังสือเดินทาง<br/>การยืนยันตัวตนด้วยวิดีโอสดที่ตำแหน่งปัจจุบัน<br/>ทำเพื่อปกป้องความสมบูรณ์ของบัญชี<br/><br/>ต้องการความช่วยเหลือ?<br/>สำหรับการสนับสนุนหรือคำถาม โปรดติดต่อ: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

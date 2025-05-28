@@ -1568,54 +1568,23 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       TERMS_OF_USE: 'Términos de Uso',
       FOR_DETAILED_INFO: 'para información detallada',
       TITLE: 'Términos de Uso en un Entorno Totalmente Simulado',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. Disciplina y Consistencia',
+      instantMessageContent1:
+        '1.1 Todo se trata de disciplina y consistencia.<br/>No hay necesidad de apresurarse - no construyes una vida en un día. Hay mucho tiempo para operar y crecer <br/>constantemente. El trading dinámico y consistente es la clave del éxito a largo plazo.<br/>',
+      instantMessageTitle2: '2. Comportamiento y Reglas de Trading',
+      instantMessageContent2:
+        '2.1 Ofrecemos una Cuenta Instantánea que te da acceso directo para convertirte en Prop Trader. En caso de violación de cualquiera de las reglas enumeradas en esta sección, todas las posiciones abiertas se cerrarán, la cuenta será terminada, y todos los derechos a cualquier recompensa se perderán.<br/><br/>2.2 Límite Máximo de Pérdida Diaria (3%)<br/>Tu pérdida diaria no debe exceder el 3% del saldo inicial. Esto incluye tanto operaciones cerradas como pérdidas flotantes actuales. El cálculo es:<br/>Pérdida Diaria Actual = Resultado de posiciones cerradas del día + Resultado de posiciones abiertas.<br/><br/>2.3 Límite Máximo de Pérdida Acumulada (5%)<br/>El capital de tu cuenta nunca debe caer por debajo del 95% del saldo inicial. Este límite aplica en todo momento, incluyendo comisiones y swaps. Caer por debajo de este nivel resulta en descalificación automática.<br/><br/>2.4 Restricciones de Mantenimiento en Fin de Semana y Trading de Noticias<br/>En cuentas Zero Master, no está permitido mantener operaciones durante fines de semana o durante noticias de alto impacto. Las operaciones no deben abrirse o mantenerse 10 minutos antes y después de noticias programadas de alto impacto (ventana total de 20 minutos) para las divisas afectadas. Fuente: Calendario de noticias FXStreet.<br/><br/>2.5 Limitaciones de Estrategia de Trading<br/>Opera como prefieras dentro de lo razonable. Sin embargo, lo siguiente está estrictamente prohibido:<br/><br/>Trading de gaps<br/>Trading de alta frecuencia<br/>Spamming al servidor<br/>Arbitraje de latencia<br/>Estrategias de cobertura y arbitraje<br/>Scalping de ticks<br/>Copia de trading<br/>Gestión de trading por servicios de terceros.<br/><br/>El uso de EAs de terceros solo está permitido para gestión de trading o riesgo. Cualquier otro uso resultará en denegación de recompensas y terminación de cuenta.',
+      instantMessageTitle3: '3. Credenciales de Cuenta',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 Recibirás las credenciales de acceso inmediatamente después de comprar la evaluación. No cambies estas credenciales. Hacerlo resultará en suspensión de la cuenta.<br/><br/>3.2 Los traders deben operar de forma independiente. El uso de proveedores de señales, copiadores de trading o servicios de gestión está prohibido. Monitoreamos todas las cuentas de cerca y nos reservamos el derecho de suspender cualquier cuenta por violaciones.',
+      instantMessageTitle4: '4. Recompensas',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 Pagos Quincenales con 95% de Reparto de Beneficios<br/>Puedes solicitar un pago de recompensa 14 días después de realizar tu primera operación, siempre que se cumplan todas las condiciones siguientes:<br/><br/>4.1.1 Has alcanzado el puntaje de consistencia del 15% (ver regla 2.6)<br/>4.1.2 El primer 3% de beneficio permanece en la cuenta como colchón de seguridad<br/>4.1.3 Tu mayor pérdida no excede tu mayor ganancia. Si lo hace, debes continuar operando hasta que esto se corrija.<br/><br/>',
+      instantMessageTitle5: '5. Política de Reembolsos',
+      instantMessageContent5: '5.1 Todas las tarifas de evaluación no son reembolsables.<br/>',
+      instantMessageTitle6: '6. Monitoreo de Dirección IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 Se te permite operar desde cualquier lugar del mundo. Sin embargo, monitoreamos la actividad IP para garantizar patrones de uso normales y realistas.<br/>6.2 Si detectamos cambios sospechosos en IP, podemos pedir verificación de ubicación, que puede incluir:<br/><br/>Pase de abordar o boleto de avión<br/>Sello de pasaporte<br/>Verificación por video en vivo en tu ubicación actual<br/>Esto se hace para proteger la integridad de la cuenta.<br/><br/>¿Necesitas ayuda?<br/>Para soporte o preguntas, por favor contacta: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

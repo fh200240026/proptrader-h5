@@ -1555,54 +1555,23 @@ export const TEXTS = {
       TERMS_OF_USE: 'شروط الاستخدام',
       FOR_DETAILED_INFO: 'للحصول على معلومات مفصلة',
       TITLE: 'شروط الاستخدام في بيئة محاكاة كاملة',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. الانضباط والاتساق',
+      instantMessageContent1:
+        '1.1 كل شيء يتعلق بالانضباط والاتساق.<br/>لا داعي للعجلة - فأنت لا تبني حياة في يوم واحد. هناك متسع من الوقت للتداول والنمو <br/>بثبات. التداول الديناميكي والمستمر هو مفتاح النجاح على المدى الطويل.<br/>',
+      instantMessageTitle2: '2. سلوك التداول والقواعد',
+      instantMessageContent2:
+        '2.1 نقدم حسابًا فوريًا يمنحك وصولاً مباشرًا لتصبح متداول محترف. في حالة انتهاك أي من القواعد المذكورة في هذا القسم، سيتم إغلاق جميع المراكز المفتوحة، وسيتم إنهاء الحساب، وسيتم فقدان جميع الحقوق في أي مكافآت<br/><br/>2.2 حد الخسارة اليومية الأقصى (3٪)<br/>يجب ألا تتجاوز خسارتك اليومية 3٪ من الرصيد الأولي. وهذا يشمل كل من الصفقات المغلقة والخسائر العائمة الحالية. الحساب هو:<br/>الخسارة اليومية الحالية = نتيجة الصفقات المغلقة لهذا اليوم + نتيجة الصفقات المفتوحة<br/><br/>2.3 حد الخسارة المتداولة الأقصى (5٪)<br/>يجب ألا ينخفض حقوق ملكية حسابك أبدًا عن 95٪ من الرصيد الأولي. ينطبق هذا الحد في جميع الأوقات، بما في ذلك العمولات والمقايضات. الانخفاض دون هذا المستوى يؤدي إلى الاستبعاد التلقائي.<br/><br/>2.4 قيود الاحتفاظ بالصفقات خلال عطلة نهاية الأسبوع والتداول أثناء الأخبار<br/>في حسابات Zero Master، لا يُسمح لك بالاحتفاظ بالصفقات خلال عطلة نهاية الأسبوع أو أثناء الأخبار ذات التأثير الكبير. يجب عدم فتح الصفقات أو الاحتفاظ بها قبل 10 دقائق وبعد الأخبار المهمة المجدولة (إجمالي نافذة 20 دقيقة) للعملات المتأثرة. المصدر: تقويم أخبار FXStreet.<br/><br/>2.5 قيود استراتيجية التداول<br/>تداول كما تحب ضمن المعقول. ومع ذلك، فإن ما يلي ممنوع منعًا باتًا:<br/><br/>تداول الفجوات<br/>التداول عالي التردد<br/>إغراق الخادم<br/>مراجحة الكمون<br/>استراتيجيات التحوط والمراجحة<br/>تسكيل القراد<br/>نسخ التداول<br/>إدارة التداول من قبل خدمات الطرف الثالث<br/><br/>يُسمح باستخدام EAs الطرف الثالث فقط لإدارة التداول أو المخاطر. أي استخدام آخر سيؤدي إلى رفض المكافآت وإنهاء الحساب.',
+      instantMessageTitle3: '3. بيانات اعتماد الحساب',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 سوف تتلقى بيانات تسجيل الدخول فورًا بعد شراء التقييم. لا تقم بتغيير هذه البيانات. القيام بذلك سيؤدي إلى تعليق الحساب.<br/><br/>3.2 يجب على المتداولين التداول بشكل مستقل. يُحظر استخدام مزودي الإشارات أو ناسخي التداول أو خدمات الإدارة. نحن نراقب جميع الحسابات عن كثب ونحتفظ بالحق في تعليق أي حساب بسبب الانتهاكات.',
+      instantMessageTitle4: '4. المكافآت',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 دفعات نصف شهرية مع تقسيم الأرباح 95٪<br/>يمكنك طلب صرف المكافأة بعد 14 يومًا من وضع أول صفقة لك، بشرط استيفاء جميع الشروط التالية:<br/><br/>4.1.1 لقد حققت درجة اتساق 15٪ (انظر القاعدة 2.6)<br/>4.1.2 يبقى أول 3٪ ربح في الحساب كوسادة أمان<br/>4.1.3 لا تتجاوز أكبر خسارة لك أكبر ربح لك. إذا حدث ذلك، يجب عليك الاستمرار في التداول حتى يتم تصحيح هذا.<br/><br/>',
+      instantMessageTitle5: '5. سياسة الاسترداد',
+      instantMessageContent5: '5.1 جميع رسوم التقييم غير قابلة للاسترداد.<br/>',
+      instantMessageTitle6: '6. مراقبة عنوان IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 يُسمح لك بالتداول من أي مكان في العالم. ومع ذلك، نحن نراقب نشاط IP لضمان أنماط استخدام طبيعية وواقعية.<br/>6.2 إذا اكتشفنا تغييرات مشبوهة في IP، فقد نطلب التحقق من الموقع، والذي قد يشمل:<br/><br/>بطاقة صعود أو تذكرة طائرة<br/>ختم جواز سفر<br/>تحقق بالفيديو المباشر في موقعك الحالي<br/>يتم ذلك لحماية سلامة الحساب.<br/><br/>تحتاج مساعدة؟<br/>للحصول على الدعم أو الأسئلة، يرجى الاتصال بـ: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

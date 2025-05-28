@@ -1555,54 +1555,23 @@ export const TEXTS = {
       TERMS_OF_USE: 'उपयोग की शर्तें',
       FOR_DETAILED_INFO: 'विस्तृत जानकारी के लिए',
       TITLE: 'पूरी तरह से सिम्युलेटेड वातावरण में उपयोग की शर्तें',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. अनुशासन और निरंतरता',
+      instantMessageContent1:
+        '1.1 यह सब अनुशासन और निरंतरता के बारे में है।<br/>जल्दबाजी की जरूरत नहीं - आप एक दिन में जीवन नहीं बना सकते। ट्रेडिंग और विकास के लिए <br/>पर्याप्त समय है। गतिशील और निरंतर ट्रेडिंग दीर्घकालिक सफलता की कुंजी है।<br/>',
+      instantMessageTitle2: '2. ट्रेडिंग व्यवहार और नियम',
+      instantMessageContent2:
+        '2.1 हम एक इंस्टेंट अकाउंट प्रदान करते हैं जो आपको प्रोप ट्रेडर बनने के लिए सीधी पहुंच देता है। इस खंड में सूचीबद्ध किसी भी नियम के उल्लंघन की स्थिति में, सभी खुले पोजीशन बंद कर दिए जाएंगे, अकाउंट समाप्त कर दिया जाएगा, और किसी भी इनाम के सभी अधिकार समाप्त हो जाएंगे।<br/><br/>2.2 अधिकतम दैनिक हानि सीमा (3%)<br/>आपकी दैनिक हानि प्रारंभिक बैलेंस के 3% से अधिक नहीं होनी चाहिए। इसमें बंद ट्रेड्स और वर्तमान फ्लोटिंग हानियां दोनों शामिल हैं। गणना इस प्रकार है:<br/>वर्तमान दैनिक हानि = दिन के बंद पोजीशन का परिणाम + खुले पोजीशन का परिणाम<br/><br/>2.3 अधिकतम ट्रेलिंग हानि सीमा (5%)<br/>आपके अकाउंट की इक्विटी कभी भी प्रारंभिक बैलेंस के 95% से नीचे नहीं गिरनी चाहिए। यह सीमा हर समय लागू होती है, जिसमें कमीशन और स्वैप शामिल हैं। इस स्तर से नीचे गिरने पर स्वचालित अयोग्यता होगी।<br/><br/>2.4 सप्ताहांत होल्डिंग और समाचार ट्रेडिंग प्रतिबंध<br/>जीरो मास्टर अकाउंट्स पर, आपको सप्ताहांत या उच्च प्रभाव वाले समाचारों के दौरान ट्रेड्स रखने की अनुमति नहीं है। प्रभावित मुद्राओं के लिए निर्धारित उच्च प्रभाव वाले समाचारों से 10 मिनट पहले और बाद में (कुल 20 मिनट की विंडो) ट्रेड्स नहीं खोले या रखे जा सकते। स्रोत: FXStreet समाचार कैलेंडर।<br/><br/>2.5 ट्रेडिंग रणनीति सीमाएं<br/>आप जिस तरह से चाहें ट्रेड कर सकते हैं, जब तक यह उचित है। हालांकि, निम्नलिखित सख्त वर्जित हैं:<br/><br/>गैप ट्रेडिंग<br/>उच्च आवृत्ति ट्रेडिंग<br/>सर्वर स्पैमिंग<br/>लेटेंसी आर्बिट्रेज<br/>हेजिंग और आर्बिट्रेज रणनीतियां<br/>टिक स्काल्पिंग<br/>कॉपी ट्रेडिंग<br/>तीसरे पक्ष की सेवाओं द्वारा ट्रेड प्रबंधन<br/><br/>तीसरे पक्ष के EA का उपयोग केवल ट्रेड या जोखिम प्रबंधन के लिए अनुमति है। किसी अन्य उपयोग के परिणामस्वरूप इनाम से इनकार और अकाउंट समाप्ति होगी।',
+      instantMessageTitle3: '3. अकाउंट क्रेडेंशियल्स',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 मूल्यांकन खरीदने के तुरंत बाद आपको लॉगिन क्रेडेंशियल्स प्राप्त होंगे। इन क्रेडेंशियल्स को बदलें नहीं। ऐसा करने से अकाउंट निलंबित हो जाएगा。<br/><br/>3.2 ट्रेडर्स को स्वतंत्र रूप से ट्रेड करना चाहिए। सिग्नल प्रदाताओं, ट्रेड कॉपियर या प्रबंधन सेवाओं का उपयोग प्रतिबंधित है। हम सभी खातों की बारीकी से निगरानी करते हैं और उल्लंघन के मामले में किसी भी खाते को निलंबित करने का अधिकार सुरक्षित रखते हैं।',
+      instantMessageTitle4: '4. पुरस्कार',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 द्वि-साप्ताहिक भुगतान 95% लाभ विभाजन के साथ<br/>आप अपना पहला ट्रेड लगाने के 14 दिन बाद पुरस्कार भुगतान का अनुरोध कर सकते हैं, बशर्ते नीचे दी गई सभी शर्तें पूरी हों:<br/><br/>4.1.1 आपने 15% स्थिरता स्कोर प्राप्त कर लिया है (नियम 2.6 देखें)<br/>4.1.2 पहले 3% लाभ सुरक्षा कुशन के रूप में खाते में रहते हैं<br/>4.1.3 आपका सबसे बड़ा नुकसान आपकी सबसे बड़ी जीत से अधिक नहीं है। यदि ऐसा होता है, तो आपको इसे ठीक होने तक ट्रेडिंग जारी रखनी होगी।<br/><br/>',
+      instantMessageTitle5: '5. धनवापसी नीति',
+      instantMessageContent5: '5.1 सभी मूल्यांकन शुल्क गैर-वापसीयोग्य हैं।<br/>',
+      instantMessageTitle6: '6. आईपी पता निगरानी',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 आपको वैश्विक स्तर पर कहीं से भी ट्रेड करने की अनुमति है। हालांकि, हम सामान्य और यथार्थवादी उपयोग पैटर्न सुनिश्चित करने के लिए आईपी गतिविधि की निगरानी करते हैं।<br/>6.2 यदि हमें संदिग्ध आईपी परिवर्तनों का पता चलता है, तो हम स्थान सत्यापन के लिए कह सकते हैं, जिसमें शामिल हो सकते हैं:<br/><br/>बोर्डिंग पास या विमान टिकट<br/>पासपोर्ट स्टाम्प<br/>आपके वर्तमान स्थान पर लाइव वीडियो सत्यापन<br/>यह खाता अखंडता की सुरक्षा के लिए किया जाता है।<br/><br/>मदद चाहिए?<br/>समर्थन या प्रश्नों के लिए, कृपया संपर्क करें: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

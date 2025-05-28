@@ -1557,54 +1557,23 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TERMS_OF_USE: 'Terma Penggunaan',
       FOR_DETAILED_INFO: 'untuk maklumat terperinci',
       TITLE: 'Terma Penggunaan Dalam Persekitaran Simulasi Sepenuhnya',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. Disiplin dan Konsistensi',
+      instantMessageContent1:
+        '1.1 Semuanya tentang disiplin dan konsistensi.<br/>Tidak perlu tergesa-gesa - anda tidak membina kehidupan dalam sehari. Ada banyak masa untuk berdagang dan berkembang <br/>secara stabil. Perdagangan dinamik dan konsisten adalah kunci kejayaan jangka panjang.<br/>',
+      instantMessageTitle2: '2. Tingkah Laku dan Peraturan Perdagangan',
+      instantMessageContent2:
+        '2.1 Kami menawarkan Akaun Segera yang memberi anda akses langsung untuk menjadi Prop Trader. Sekiranya terdapat sebarang pelanggaran peraturan yang disenaraikan dalam bahagian ini, semua posisi terbuka akan ditutup, akaun akan ditamatkan, dan semua hak untuk sebarang ganjaran akan hilang.<br/><br/>2.2 Had Kerugian Harian Maksimum (3%)<br/>Kerugian harian anda tidak boleh melebihi 3% daripada baki permulaan. Ini termasuk kedua-dua perdagangan tertutup dan kerugian terapung semasa. Pengiraannya adalah:<br/>Kerugian Harian Semasa = Keputusan posisi tertutup hari ini + Keputusan posisi terbuka.<br/><br/>2.3 Had Kerugian Trailing Maksimum (5%)<br/>Ekuiti akaun anda tidak boleh jatuh di bawah 95% daripada baki permulaan. Had ini terpakai pada setiap masa, termasuk komisen dan swap. Jatuh di bawah tahap ini mengakibatkan kelayakan automatik.<br/><br/>2.4 Sekatan Memegang Hujung Minggu dan Perdagangan Berita<br/>Pada akaun Zero Master, anda tidak dibenarkan memegang perdagangan semasa hujung minggu atau semasa berita berimpak tinggi. Perdagangan tidak boleh dibuka atau dipegang 10 minit sebelum dan selepas berita berimpak tinggi yang dijadualkan (jumlah tetingkap 20 minit) untuk mata wang yang terjejas. Sumber: Kalendar berita FXStreet.<br/><br/>2.5 Sekatan Strategi Perdagangan<br/>Berdagang mengikut cara anda yang munasabah. Walau bagaimanapun, perkara berikut adalah dilarang sama sekali:<br/><br/>Perdagangan jurang<br/>Perdagangan frekuensi tinggi<br/>Spam pelayan<br/>Arbitraj kependaman<br/>Strategi lindung nilai dan arbitraj<br/>Skala pip<br/>Salinan perdagangan<br/>Pengurusan perdagangan oleh perkhidmatan pihak ketiga.<br/><br/>Penggunaan EA pihak ketiga hanya dibenarkan untuk pengurusan perdagangan atau risiko. Sebarang penggunaan lain akan mengakibatkan penolakan ganjaran dan penamatan akaun.',
+      instantMessageTitle3: '3. Kelayakan Akaun',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 Anda akan menerima kelayakan log masuk sejurus selepas membeli penilaian. Jangan ubah kelayakan ini. Melakukannya akan mengakibatkan penggantungan akaun.<br/><br/>3.2 Pedagang mesti berdagang secara bebas. Penggunaan pembekal isyarat, penyalin perdagangan, atau perkhidmatan pengurusan adalah dilarang. Kami memantau semua akaun dengan teliti dan berhak menggantung mana-mana akaun kerana pelanggaran.',
+      instantMessageTitle4: '4. Ganjaran',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 Pembayaran Dua Mingguan dengan Pembahagian Keuntungan 95%<br/>Anda boleh meminta pembayaran ganjaran 14 hari selepas membuat perdagangan pertama anda, dengan syarat semua syarat berikut dipenuhi:<br/><br/>4.1.1 Anda telah mencapai skor konsistensi 15% (lihat peraturan 2.6)<br/>4.1.2 3% keuntungan pertama kekal dalam akaun sebagai bantal keselamatan<br/>4.1.3 Kerugian terbesar anda tidak melebihi kemenangan terbesar anda. Jika ya, anda mesti terus berdagang sehingga ini diperbetulkan.<br/><br/>',
+      instantMessageTitle5: '5. Polisi Bayaran Balik',
+      instantMessageContent5: '5.1 Semua yuran penilaian tidak boleh dikembalikan.<br/>',
+      instantMessageTitle6: '6. Pemantauan Alamat IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 Anda dibenarkan berdagang dari mana-mana di seluruh dunia. Walau bagaimanapun, kami memantau aktiviti IP untuk memastikan corak penggunaan yang normal dan realistik.<br/>6.2 Jika kami mengesan perubahan IP yang mencurigakan, kami boleh meminta pengesahan lokasi, yang mungkin termasuk:<br/><br/>Pas naik kapal atau tiket kapal terbang<br/>Cop pasport<br/>Pengesahan video langsung di lokasi semasa anda<br/>Ini dilakukan untuk melindungi integriti akaun.<br/><br/>Perlukan Bantuan?<br/>Untuk sokongan atau pertanyaan, sila hubungi: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

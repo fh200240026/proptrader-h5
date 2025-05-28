@@ -1561,54 +1561,23 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TERMS_OF_USE: 'Syarat Penggunaan',
       FOR_DETAILED_INFO: 'untuk info detail',
       TITLE: 'Syarat Penggunaan Dalam Lingkungan Simulasi Penuh',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. Disiplin dan Konsistensi',
+      instantMessageContent1:
+        '1.1 Ini semua tentang disiplin dan konsistensi.<br/>Tidak perlu terburu-buru - Anda tidak membangun kehidupan dalam sehari. Ada banyak waktu untuk trading dan tumbuh <br/>secara stabil. Trading yang dinamis dan konsisten adalah kunci kesuksesan jangka panjang.<br/>',
+      instantMessageTitle2: '2. Perilaku dan Aturan Trading',
+      instantMessageContent2:
+        '2.1 Kami menawarkan Akun Instan yang memberi Anda akses langsung untuk menjadi Prop Trader. Jika terjadi pelanggaran aturan yang tercantum di bagian ini, semua posisi terbuka akan ditutup, akun akan dihentikan, dan semua hak atas hadiah akan hilang.<br/><br/>2.2 Batas Kerugian Harian Maksimum (3%)<br/>Kerugian harian Anda tidak boleh melebihi 3% dari saldo awal. Ini termasuk perdagangan yang ditutup dan kerugian mengambang saat ini. Perhitungannya adalah:<br/>Kerugian Harian Saat Ini = Hasil posisi tertutup hari ini + Hasil posisi terbuka.<br/><br/>2.3 Batas Kerugian Trailing Maksimum (5%)<br/>Ekuitas akun Anda tidak boleh jatuh di bawah 95% dari saldo awal. Batas ini berlaku setiap saat, termasuk komisi dan swap. Jatuh di bawah level ini mengakibatkan diskualifikasi otomatis.<br/><br/>2.4 Pembatasan Holding Akhir Pekan dan Trading Berita<br/>Di akun Zero Master, Anda tidak diperbolehkan memegang posisi selama akhir pekan atau saat berita berdampak tinggi. Posisi tidak boleh dibuka atau ditahan 10 menit sebelum dan setelah berita berdampak tinggi terjadwal (total jendela 20 menit) untuk mata uang yang terpengaruh. Sumber: Kalender berita FXStreet.<br/><br/>2.5 Pembatasan Strategi Trading<br/>Trading dengan cara apa pun yang masuk akal. Namun, berikut ini sangat dilarang:<br/><br/>Trading gap<br/>Trading frekuensi tinggi<br/>Spamming server<br/>Arbitrase latensi<br/>Strategi lindung nilai dan arbitrase<br/>Tick scalping<br/>Copy trading<br/>Manajemen trading oleh layanan pihak ketiga.<br/><br/>Penggunaan EA pihak ketiga hanya diperbolehkan untuk manajemen trading atau risiko. Penggunaan lain akan mengakibatkan penolakan hadiah dan penghentian akun.',
+      instantMessageTitle3: '3. Kredensial Akun',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 Anda akan menerima kredensial login segera setelah membeli evaluasi. Jangan ubah kredensial ini. Melakukannya akan mengakibatkan penangguhan akun.<br/><br/>3.2 Trader harus trading secara mandiri. Penggunaan penyedia sinyal, penyalin trading, atau layanan manajemen dilarang. Kami memantau semua akun dengan cermat dan berhak menangguhkan akun apa pun karena pelanggaran.',
+      instantMessageTitle4: '4. Hadiah',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 Pembayaran Dua Mingguan dengan Pembagian Keuntungan 95%<br/>Anda dapat meminta pembayaran hadiah 14 hari setelah menempatkan perdagangan pertama Anda, asalkan semua kondisi berikut terpenuhi:<br/><br/>4.1.1 Anda telah memenuhi skor konsistensi 15% (lihat aturan 2.6)<br/>4.1.2 3% keuntungan pertama tetap ada di akun sebagai bantalan pengaman<br/>4.1.3 Kerugian terbesar Anda tidak melebihi kemenangan terbesar Anda. Jika ya, Anda harus terus trading sampai ini diperbaiki.<br/><br/>',
+      instantMessageTitle5: '5. Kebijakan Pengembalian Dana',
+      instantMessageContent5: '5.1 Semua biaya evaluasi tidak dapat dikembalikan.<br/>',
+      instantMessageTitle6: '6. Pemantauan Alamat IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 Anda diizinkan trading dari mana saja di dunia. Namun, kami memantau aktivitas IP untuk memastikan pola penggunaan yang normal dan realistis.<br/>6.2 Jika kami mendeteksi perubahan IP yang mencurigakan, kami dapat meminta verifikasi lokasi, yang mungkin termasuk:<br/><br/>Boarding pass atau tiket pesawat<br/>Cap paspor<br/>Verifikasi video langsung di lokasi Anda saat ini<br/>Ini dilakukan untuk melindungi integritas akun.<br/><br/>Butuh Bantuan?<br/>Untuk dukungan atau pertanyaan, silakan hubungi: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",

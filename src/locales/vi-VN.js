@@ -1555,54 +1555,23 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       TERMS_OF_USE: 'Điều Khoản Sử Dụng',
       FOR_DETAILED_INFO: 'để biết thông tin chi tiết',
       TITLE: 'Điều Khoản Sử Dụng Trong Môi Trường Mô Phỏng Hoàn Toàn',
-      instantMessageTitle1: '1. Discipline and Consistency.',
-      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
-No need to rush—you don't build a life in a day. There is plenty of time to trade and grow <br/>
-steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
-      event of any rule violation listed in this section, all open positions will be closed, the account 
-      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
-       2.2 Maximum Daily Loss Limit (3%)<br/>
-Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
-and current floating losses. The calculation is:<br/>
-Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
-2.3 Maximum Trailing Loss Limit (5%)<br/>
-Your account equity must never fall below 95% of the initial balance. This limit applies at all 
-times, including commissions and swaps. Falling below this level results in automatic 
-disqualification.<br/><br/>
-2.4 Weekend Holding and News Trading Restrictions<br/>
-On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
-calendar.<br/><br/>
-2.5 Trading Strategy Limitations<br/>
-Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
-Gap trading<br/>
-High-frequency trading<br/>
-Server spamming<br/>
-Latency arbitrage<br/>
-Hedging and arbitrage strategies<br/>
-Tick scalping<br/>
-Copy trading<br/>
-Trade management by third-party services<br/><br/>
-Use of third-party EAs is allowed only for trade or risk management. Any other use will 
-result in denial of rewards and account termination.
-`,
-
-      instantMessageTitle3: '3. Account Credentials',
+      instantMessageTitle1: '1. Kỷ luật và Nhất quán',
+      instantMessageContent1:
+        '1.1 Tất cả là về kỷ luật và sự nhất quán<br/>Không cần phải vội vàng - bạn không xây dựng cuộc sống trong một ngày. Có nhiều thời gian để giao dịch và phát triển <br/>ổn định. Giao dịch năng động và nhất quán là chìa khóa thành công lâu dài<br/>',
+      instantMessageTitle2: '2. Hành vi và Quy tắc Giao dịch',
+      instantMessageContent2:
+        '2.1 Chúng tôi cung cấp Tài khoản Tức thì giúp bạn truy cập trực tiếp để trở thành Prop Trader. Trong trường hợp vi phạm bất kỳ quy tắc nào trong phần này, tất cả các vị thế mở sẽ bị đóng, tài khoản sẽ bị chấm dứt và mọi quyền lợi thưởng sẽ bị hủy bỏ<br/><br/>2.2 Giới hạn Thua lỗ Hàng ngày Tối đa (3%)<br/>Thua lỗ hàng ngày của bạn không được vượt quá 3% số dư ban đầu. Bao gồm cả các giao dịch đã đóng và thua lỗ hiện tại. Công thức tính:<br/>Thua lỗ Hiện tại = Kết quả vị thế đóng trong ngày + Kết quả vị thế mở<br/><br/>2.3 Giới hạn Thua lỗ Trailing Tối đa (5%)<br/>Vốn chủ sở hữu tài khoản không bao giờ được giảm xuống dưới 95% số dư ban đầu. Giới hạn này áp dụng mọi lúc, bao gồm cả hoa hồng và phí qua đêm. Vi phạm sẽ dẫn đến tự động loại<br/><br/>2.4 Hạn chế Giữ lệnh Cuối tuần và Giao dịch Tin tức<br/>Trên tài khoản Zero Master, bạn không được phép giữ lệnh qua cuối tuần hoặc trong thời gian tin quan trọng. Không được mở/giữ lệnh 10 phút trước và sau tin quan trọng (tổng 20 phút) cho các cặp tiền bị ảnh hưởng. Nguồn: Lịch tin FXStreet<br/><br/>2.5 Hạn chế Chiến lược Giao dịch<br/>Giao dịch tùy ý trong giới hạn hợp lý. Tuy nhiên, nghiêm cấm các hành vi sau:<br/><br/>Giao dịch khoảng trống<br/>Giao dịch tần suất cao<br/>Spam máy chủ<br/>Arbitrage độ trễ<br/>Chiến lược phòng ngừa rủi ro và arbitrage<br/>Scalping tick<br/>Sao chép giao dịch<br/>Quản lý giao dịch bởi bên thứ ba<br/><br/>Chỉ được sử dụng EA bên thứ ba cho mục đích quản lý giao dịch/rủi ro. Mọi sử dụng khác sẽ dẫn đến từ chối thưởng và chấm dứt tài khoản',
+      instantMessageTitle3: '3. Thông tin Tài khoản',
       instantMessageContent3:
-        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 Bạn sẽ nhận được thông tin đăng nhập ngay sau khi mua đánh giá. Không thay đổi thông tin này. Vi phạm sẽ dẫn đến đình chỉ tài khoản<br/><br/>3.2 Trader phải giao dịch độc lập. Cấm sử dụng tín hiệu, sao chép giao dịch hoặc dịch vụ quản lý. Chúng tôi giám sát chặt chẽ và bảo lưu quyền đình chỉ tài khoản vi phạm',
+      instantMessageTitle4: '4. Thưởng',
       instantMessageContent4:
-        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>4.1.2 The first 3% profit remains in the account as a safety cushion<br/>4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
-
-      instantMessageTitle5: '5. Refunds Policy',
-      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address Monitoring',
+        '4.1 Thanh toán 2 tuần với chia lợi nhuận 95%<br/>Có thể yêu cầu thưởng sau 14 ngày kể từ giao dịch đầu tiên, nếu đáp ứng:<br/><br/>4.1.1 Đạt điểm nhất quán 15% (xem luật 2.6)<br/>4.1.2 Giữ lại 3% lợi nhuận đầu tiên làm đệm an toàn<br/>4.1.3 Thua lỗ lớn nhất không vượt quá lãi lớn nhất. Nếu có, phải tiếp tục giao dịch đến khi điều chỉnh<br/><br/>',
+      instantMessageTitle5: '5. Chính sách Hoàn tiền',
+      instantMessageContent5: '5.1 Tất cả phí đánh giá không hoàn lại<br/>',
+      instantMessageTitle6: '6. Giám sát Địa chỉ IP',
       instantMessageContent6:
-        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: support@vproptrader.com',
+        '6.1 Được phép giao dịch từ mọi nơi. Chúng tôi giám sát IP để đảm bảo hoạt động bình thường<br/>6.2 Nếu phát hiện thay đổi IP khả nghi, có thể yêu cầu xác minh vị trí bao gồm:<br/><br/>Thẻ lên máy bay/vé máy bay<br/>Dấu hộ chiếu<br/>Xác minh video trực tiếp tại vị trí hiện tại<br/>Nhằm bảo vệ tài khoản<br/><br/>Cần hỗ trợ?<br/>Liên hệ: support@vproptrader.com',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
