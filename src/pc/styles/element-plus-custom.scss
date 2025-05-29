@@ -1,0 +1,53 @@
+@use "@/styles/variables" as *;
+@use "sass:color";
+
+// Element Plus 组件样式覆盖
+:root {
+  // 主色调
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{color.adjust($primary-color, $lightness: 10%)};
+  --el-color-primary-light-5: #{color.adjust($primary-color, $lightness: 20%)};
+  --el-color-primary-light-7: #{color.adjust($primary-color, $lightness: 30%)};
+  --el-color-primary-light-8: #{color.adjust($primary-color, $lightness: 40%)};
+  --el-color-primary-light-9: #{color.adjust($primary-color, $lightness: 50%)};
+  --el-color-primary-dark-2: #{color.adjust($primary-color, $lightness: -10%)};
+
+  // Loading 样式变量
+  --el-mask-color: rgb(255 255 255 / 90%);
+}
+
+// Loading 样式自定义
+.el-loading-spinner {
+  .circular {
+    width: 36px;
+    height: 36px;
+  }
+
+  .path {
+    stroke: $primary-color;
+    stroke-width: 3;
+  }
+
+  .el-loading-text {
+    color: $primary-color;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}
+
+// 按钮样式
+.el-button {
+  &--primary {
+    --el-button-hover-bg-color: #{color.adjust($primary-color, $lightness: 10%)};
+    --el-button-hover-border-color: #{color.adjust($primary-color, $lightness: 10%)};
+    --el-button-active-bg-color: #{color.adjust($primary-color, $lightness: -10%)};
+    --el-button-active-border-color: #{color.adjust($primary-color, $lightness: -10%)};
+  }
+}
+
+// 表格样式
+.el-table {
+  --el-table-header-bg-color: #f8f9fa;
+  --el-table-row-hover-bg-color: #f8f9fa;
+  --el-table-border-color: #f1f3f4;
+}
