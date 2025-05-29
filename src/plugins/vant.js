@@ -34,9 +34,7 @@ import {
   ImagePreview
 } from 'vant'
 import TouchButton from '@/components/common/TouchButton.vue'
-
-// 导入 Vant 样式
-import 'vant/lib/index.css'
+import { _isPCDevice } from '@/utils'
 
 const vantPlugins = [
   Button,

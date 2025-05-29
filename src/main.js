@@ -5,39 +5,46 @@ import './plugins/app'
 import './plugins/faq'
 import { setupPinia } from './plugins/pinia'
 import { setupVant } from './plugins/vant'
+import { setupElementPlus } from './plugins/element-plus'
+import { setupStyles } from './plugins/styles'
 import { setupDirectives } from './plugins/directives'
 import { setupPWA } from './plugins/pwa'
 import { setupI18n } from './plugins/i18n'
 import { setupRouter } from './router'
 import './plugins/startPage'
 
-// 引入 normalize.css
-import 'normalize.css'
+// 异步初始化应用
+async function initApp() {
+  // const app = createApp(AppWrapper)
+  const app = createApp(App)
 
-import './styles/index.scss'
+  // 注册i18n
+  setupI18n(app)
 
-// 设置路由守卫（在使用路由之前）
+  // 注册路由
+  setupRouter(app)
 
-// const app = createApp(AppWrapper)
-const app = createApp(App)
+  // 注册 Pinia
+  setupPinia(app)
 
-// 注册i18n
-setupI18n(app)
+  // 注册 Vant (先加载Vant样式)
+  setupVant(app)
 
-// 注册路由
-setupRouter(app)
+  // 注册 Element Plus
+  setupElementPlus(app)
 
-// 注册 Pinia
-setupPinia(app)
+  // 设置应用样式 (根据设备类型自动选择)
+  await setupStyles()
 
-// 注册 Vant
-setupVant(app)
+  // 注册全局指令
+  setupDirectives(app)
 
-// 注册全局指令
-setupDirectives(app)
+  // 注册 PWA
+  setupPWA()
 
-// 注册 PWA
-setupPWA()
+  // 挂载应用
+  app.mount('#app')
+}
 
-// 挂载应用
-app.mount('#app')
+// 启动应用
+initApp()

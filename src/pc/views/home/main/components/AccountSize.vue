@@ -3,6 +3,7 @@
     <div
       v-loading="{
         show: accountSizeLoading,
+        size: '10px',
         height: '100px'
       }"
       class="pc-content-wrapper"
@@ -812,6 +813,14 @@ const isLastStep = index => {
 </script>
 
 <style lang="scss" scoped>
+// .pc-button {
+//   width: 100px;
+//   height: 40px;
+//   background: #e25728;
+//   color: #fff;
+//   font-size: 16px;
+// }
+
 .pc-account-size-container {
   position: relative;
   width: 100%;

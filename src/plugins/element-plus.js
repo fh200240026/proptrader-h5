@@ -1,0 +1,94 @@
+import {
+  // 基础组件
+  ElButton,
+  ElInput,
+  ElIcon,
+  ElRow,
+  ElCol,
+
+  // 表单组件
+  ElForm,
+  ElFormItem,
+  ElSelect,
+  ElOption,
+  ElCheckbox,
+  ElCheckboxGroup,
+  ElRadio,
+  ElRadioGroup,
+  ElSwitch,
+  ElDatePicker,
+
+  // 数据展示
+  ElTable,
+  ElTableColumn,
+  ElPagination,
+  ElTag,
+  ElProgress,
+  ElCard,
+
+  // 反馈组件
+  ElAlert,
+  ElDialog,
+  ElMessage,
+  ElMessageBox,
+  ElNotification,
+  ElLoading
+} from 'element-plus'
+
+// Element Plus 常用组件列表
+const elementPlusPlugins = [
+  // 基础组件
+  ElButton,
+  ElInput,
+  ElIcon,
+  ElRow,
+  ElCol,
+
+  // 表单组件
+  ElForm,
+  ElFormItem,
+  ElSelect,
+  ElOption,
+  ElCheckbox,
+  ElCheckboxGroup,
+  ElRadio,
+  ElRadioGroup,
+  ElSwitch,
+  ElDatePicker,
+
+  // 数据展示
+  ElTable,
+  ElTableColumn,
+  ElPagination,
+  ElTag,
+  ElProgress,
+  ElCard,
+
+  // 反馈组件
+  ElAlert,
+  ElDialog
+]
+
+/**
+ * 设置 Element Plus
+ * 注册常用的 Element Plus 组件和全局服务
+ * @param {App} app - Vue应用实例
+ */
+export function setupElementPlus(app) {
+  // 注册 Element Plus 组件
+  elementPlusPlugins.forEach(plugin => {
+    app.use(plugin)
+  })
+
+  // 注册全局服务到实例属性 (Options API)
+  app.config.globalProperties.$loading = ElLoading.service
+  app.config.globalProperties.$message = ElMessage
+  app.config.globalProperties.$messageBox = ElMessageBox
+  app.config.globalProperties.$notify = ElNotification
+
+  // 为组合式API提供全局服务 (Composition API)
+  app.provide('$loading', ElLoading.service)
+  app.provide('$message', ElMessage)
+  app.provide('$messageBox', ElMessageBox)
+  app.provide('$notify', ElNotification)
+}
