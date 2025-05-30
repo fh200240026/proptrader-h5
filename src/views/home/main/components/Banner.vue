@@ -129,12 +129,16 @@ const BannerAffiliate = defineAsyncComponent(() => import('./banner/BannerAffili
 const BannerFree2000 = defineAsyncComponent(() => import('./banner/BannerFree2000.vue'))
 const BannerBuy1Get1 = defineAsyncComponent(() => import('./banner/BannerBuy1Get1.vue'))
 const BannerService = defineAsyncComponent(() => import('./banner/BannerService.vue'))
+const BannerFree1000 = defineAsyncComponent(() => import('./banner/BannerFree1000.vue'))
+const BannerFunded2000 = defineAsyncComponent(() => import('./banner/BannerFunded.vue'))
 
 const bannerIdToComponentMap = {
   '1917420858330189825': BannerAffiliate,
   '1909187405554044930': BannerFree2000,
   '1920761522598105089': BannerBuy1Get1,
-  '1923254591629246465': BannerService
+  '1923254591629246465': BannerService,
+  '1928326217374760961': BannerFree1000,
+  '1928324181300215810': BannerFunded2000
 }
 
 const resolveBannerComponent = bannerId => {

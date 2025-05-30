@@ -1481,6 +1481,19 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       SERVICE: {
         TITLE: 'Contact Your Account Manager to get $500 Free Account',
         BUTTON: 'Contact Account Manager'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Free $1000',
+        TITLE_LINE2: 'Funded Account',
+        SUBTITLE: 'New customer only',
+        CHALLENGE_NOW: 'Challenge now'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Get Funded with',
+        TITLE_LINE2: '$2,000 for Just',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'Only limited to one-time use',
+        CHALLENGE_NOW: 'Challenge now'
       }
     },
     ACCOUNTSIZE: {
