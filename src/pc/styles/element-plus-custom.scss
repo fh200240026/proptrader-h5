@@ -19,8 +19,8 @@
 // Loading 样式自定义
 .el-loading-spinner {
   .circular {
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
   }
 
   .path {
@@ -30,8 +30,8 @@
 
   .el-loading-text {
     color: $primary-color;
-    font-size: 14px;
-    margin-top: 8px;
+    font-size: 18px;
+    margin-top: 12px;
   }
 }
 

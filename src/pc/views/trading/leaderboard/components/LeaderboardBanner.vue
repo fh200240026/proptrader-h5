@@ -28,21 +28,22 @@ const bannerImage2 = new URL(
 <style lang="scss" scoped>
 .leaderboard-banner-pc {
   position: relative;
-  padding: 100px 0 60px;
+  display: flex;
+  width: 100%;
+  height: 550px;
   color: #fff;
-  background-image: url('@/pc/assets/images/leaderboard/pc-leaderboard-banner-image1.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 
-  // 可选：添加一个半透明遮罩确保文字可读性
-  &::before {
+  &::after {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     z-index: 1;
-
-    // background: rgb(0 54 64 / 30%);
+    width: 100%;
+    height: 100%;
     content: '';
+    background-image: url('@/pc/assets/images/leaderboard/pc-leaderboard-banner-image1.png');
+    background-size: cover;
+    background-position: 100% 100%;
   }
 
   .banner-container {
@@ -51,9 +52,9 @@ const bannerImage2 = new URL(
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 1460px;
     margin: 0 auto;
     padding: 0 20px;
-    max-width: 1460px;
   }
 
   .banner-left {
@@ -72,12 +73,13 @@ const bannerImage2 = new URL(
       font-size: 24px;
       font-weight: 400;
       line-height: 1.5;
-      max-width: 600px;
+      max-width: 730px;
     }
   }
 
   .banner-right {
     flex: 0 0 auto;
+    margin: 50px -30px 0 0;
 
     .ranking-image {
       width: 696px;

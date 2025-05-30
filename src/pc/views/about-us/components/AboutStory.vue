@@ -33,7 +33,7 @@ const { t } = useI18n()
 
 <style lang="scss" scoped>
 .about-story-pc {
-  padding: 120px 0 80px;
+  padding: 120px 0 40px;
 
   .story-container {
     display: flex;

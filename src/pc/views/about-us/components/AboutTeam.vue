@@ -33,7 +33,7 @@ const { t } = useI18n()
 
 <style lang="scss" scoped>
 .about-team-pc {
-  padding: 80px 0 0;
+  padding: 40px 0 0;
 
   .team-container {
     display: flex;
