@@ -2364,6 +2364,20 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
  All you need is a stable internet connection to stay connected to the markets anytime, anywhere.`
       }
     }
+  },
+  SYMBOL: {
+    BANNER: {
+      TITLE: 'Symbols',
+      DESC: 'You can compare live spreads and explore the details of each symbol'
+    },
+    SYMBOLS: {
+      TITLE: 'Symbols',
+      FOREX: 'Forex',
+      INDICES: 'Indices',
+      CRYPTO: 'Crypto',
+      COMMODITIES: 'Commodities',
+      CUSTOM: 'Custom'
+    }
   }
 }
 

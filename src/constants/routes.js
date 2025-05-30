@@ -73,6 +73,7 @@ export const ROUTES = {
     TRADING_LEADERBOARD: 'TradingLeaderboard_PC',
     TRADING_ECONOMIC_CALENDAR: 'TradingEconomicCalendar_PC',
     ABOUT_US: 'AboutUs_PC',
-    AFFILIATE: 'Affiliate_PC'
+    AFFILIATE: 'Affiliate_PC',
+    SYMBOL: 'Symbol_PC'
   }
 }

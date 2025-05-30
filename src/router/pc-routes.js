@@ -9,6 +9,7 @@ import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
+import Symbol from '@/pc/views/symbol/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 
@@ -103,6 +104,15 @@ export const pcNestedRoutes = [
             }
           }
         ]
+      },
+      {
+        path: '/symbol',
+        name: ROUTES.PC.SYMBOL,
+        component: Symbol,
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        }
       },
       {
         path: '/about-us',
