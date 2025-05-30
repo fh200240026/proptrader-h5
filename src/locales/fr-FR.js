@@ -1476,6 +1476,19 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       SERVICE: {
         TITLE: 'Contactez votre gestionnaire de compte pour obtenir un compte gratuit de 500 $',
         BUTTON: 'Contacter le gestionnaire de compte'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Compte financé',
+        TITLE_LINE2: '1000$ gratuitement',
+        SUBTITLE: 'Nouveaux clients uniquement',
+        CHALLENGE_NOW: 'Lancer le défi'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Obtenez un financement de',
+        TITLE_LINE2: '2000$ pour seulement',
+        TITLE_LINE3: '9.99$!',
+        SUBTITLE: 'Usage unique seulement',
+        CHALLENGE_NOW: 'Lancer le défi'
       }
     },
     ACCOUNTSIZE: {

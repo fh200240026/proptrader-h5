@@ -1457,6 +1457,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: 'ติดต่อผู้จัดการบัญชีของคุณเพื่อรับบัญชีฟรี $500',
         BUTTON: 'ติดต่อผู้จัดการบัญชี'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'บัญชีเงินทุนฟรี',
+        TITLE_LINE2: 'มูลค่า $1000',
+        SUBTITLE: 'สำหรับลูกค้าใหม่เท่านั้น',
+        CHALLENGE_NOW: 'เริ่มการท้าทาย'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'รับบัญชีเงินทุน',
+        TITLE_LINE2: '$2000 ในราคาเพียง',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'จำกัดการใช้เพียงครั้งเดียว',
+        CHALLENGE_NOW: 'เริ่มการท้าทาย'
       }
     },
     ACCOUNTSIZE: {

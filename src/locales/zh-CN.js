@@ -1450,6 +1450,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: '联系您的客户经理获取$500免费账户',
         BUTTON: '联系客户经理'
+      },
+      FREE_1000: {
+        TITLE_LINE1: '免费$1000',
+        TITLE_LINE2: '资金账户',
+        SUBTITLE: '仅限新客户',
+        CHALLENGE_NOW: '立即挑战'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: '仅需$9.99',
+        TITLE_LINE2: '获取$2000',
+        TITLE_LINE3: '资金账户!',
+        SUBTITLE: '仅限一次性使用',
+        CHALLENGE_NOW: '立即挑战'
       }
     },
     ACCOUNTSIZE: {

@@ -1464,6 +1464,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: 'تواصل مع مدير حسابك للحصول على حساب مجاني بقيمة 500 دولار',
         BUTTON: 'تواصل مع مدير الحساب'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'حساب ممول بقيمة',
+        TITLE_LINE2: '1000 دولار مجاناً',
+        SUBTITLE: 'للعملاء الجدد فقط',
+        CHALLENGE_NOW: 'ابدأ التحدي الآن'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'احصل على تمويل بقيمة',
+        TITLE_LINE2: '2000 دولار فقط',
+        TITLE_LINE3: 'مقابل 9.99$!',
+        SUBTITLE: 'محدود لاستخدام لمرة واحدة',
+        CHALLENGE_NOW: 'ابدأ التحدي الآن'
       }
     },
     ACCOUNTSIZE: {

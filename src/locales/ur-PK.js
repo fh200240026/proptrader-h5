@@ -1480,6 +1480,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: 'اپنے اکاؤنٹ مینیجر سے رابطہ کریں $500 مفت اکاؤنٹ حاصل کرنے کے لیے',
         BUTTON: 'اکاؤنٹ مینیجر سے رابطہ کریں'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'مفت $1000',
+        TITLE_LINE2: 'فنڈڈ اکاؤنٹ',
+        SUBTITLE: 'صرف نئے صارفین کے لیے',
+        CHALLENGE_NOW: 'چیلنج کریں'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'صرف $9.99 میں',
+        TITLE_LINE2: '$2000 کا فنڈڈ',
+        TITLE_LINE3: 'اکاؤنٹ حاصل کریں!',
+        SUBTITLE: 'صرف ایک بار استعمال کی حد',
+        CHALLENGE_NOW: 'چیلنج کریں'
       }
     },
     ACCOUNTSIZE: {

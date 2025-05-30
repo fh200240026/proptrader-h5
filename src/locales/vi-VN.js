@@ -1464,6 +1464,19 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       SERVICE: {
         TITLE: 'Liên hệ với Người quản lý tài khoản của bạn để nhận tài khoản miễn phí $500',
         BUTTON: 'Liên hệ Người quản lý tài khoản'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Tài khoản $1000',
+        TITLE_LINE2: 'Miễn phí',
+        SUBTITLE: 'Chỉ dành cho khách mới',
+        CHALLENGE_NOW: 'Bắt đầu thử thách'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Nhận tài khoản',
+        TITLE_LINE2: '$2000 chỉ với',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'Giới hạn sử dụng 1 lần',
+        CHALLENGE_NOW: 'Bắt đầu thử thách'
       }
     },
     ACCOUNTSIZE: {

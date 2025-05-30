@@ -1477,6 +1477,19 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       SERVICE: {
         TITLE: 'Contacta con tu Gestor de Cuenta para obtener una Cuenta Gratuita de $500',
         BUTTON: 'Contactar al Gestor de Cuenta'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Cuenta financiada de',
+        TITLE_LINE2: '$1000 gratis',
+        SUBTITLE: 'Solo para nuevos clientes',
+        CHALLENGE_NOW: 'Comienza el desafío'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Obtén financiación de',
+        TITLE_LINE2: '$2000 por solo',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'Limitado a un solo uso',
+        CHALLENGE_NOW: 'Comienza el desafío'
       }
     },
     ACCOUNTSIZE: {

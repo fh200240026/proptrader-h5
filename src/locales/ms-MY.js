@@ -1466,6 +1466,19 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       SERVICE: {
         TITLE: 'Hubungi Pengurus Akaun Anda untuk mendapatkan Akaun Percuma $500',
         BUTTON: 'Hubungi Pengurus Akaun'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Akaun Dibendung',
+        TITLE_LINE2: '$1000 Percuma',
+        SUBTITLE: 'Hanya untuk pelanggan baru',
+        CHALLENGE_NOW: 'Mulai Cabaran'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Dapatkan Pembiayaan',
+        TITLE_LINE2: '$2000 Hanya dengan',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'Terhad untuk satu kali penggunaan',
+        CHALLENGE_NOW: 'Mulai Cabaran'
       }
     },
     ACCOUNTSIZE: {

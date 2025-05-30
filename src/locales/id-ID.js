@@ -1470,6 +1470,19 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       SERVICE: {
         TITLE: 'Hubungi Manajer Akun Anda untuk mendapatkan Akun Gratis $500',
         BUTTON: 'Hubungi Manajer Akun'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Akun Dibiayai',
+        TITLE_LINE2: '$1000 Gratis',
+        SUBTITLE: 'Hanya untuk pelanggan baru',
+        CHALLENGE_NOW: 'Mulai Tantangan'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'Dapatkan Pendanaan',
+        TITLE_LINE2: '$2000 Hanya dengan',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'Hanya untuk satu kali penggunaan',
+        CHALLENGE_NOW: 'Mulai Tantangan'
       }
     },
     ACCOUNTSIZE: {

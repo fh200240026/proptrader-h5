@@ -1464,6 +1464,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: '$500 मुफ्त खाता प्राप्त करने के लिए अपने खाता प्रबंधक से संपर्क करें',
         BUTTON: 'खाता प्रबंधक से संपर्क करें'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'निःशुल्क $1000',
+        TITLE_LINE2: 'फंडेड खाता',
+        SUBTITLE: 'केवल नए ग्राहकों के लिए',
+        CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'पाएं $2000 का',
+        TITLE_LINE2: 'फंडेड खाता',
+        TITLE_LINE3: 'मात्र $9.99 में!',
+        SUBTITLE: 'केवल एक बार उपयोग के लिए',
+        CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
       }
     },
     ACCOUNTSIZE: {
