@@ -2,7 +2,7 @@
   <div v-outside="handleBlur" class="search-con" :class="{ isFocus }" @click="handleFocus">
     <img class="search-icon" :src="isFocus ? activedIcon : searchIcon" alt="" />
     <input v-model="value" class="seach-input" :placeholder="t('PC_SEARCH.WRITE_HRER')" />
-    <div @click.stop.prevent class="search-wrappper">
+    <div v-if="list.length > 0" @click.stop.prevent class="search-wrappper">
       <div class="search-list">
         <div
           class="search-item"

@@ -9,62 +9,57 @@
           :class="{ 'tab-item': true, 'is-actived': actived === item.key }"
           @click="actived = item.key"
         >
-          <img class="img" src="@/assets/images/pc/symbol/forex.png" alt="" />
-          <span>{{ $t('SYMBOL.SYMBOLS.FOREX') }}</span>
+          <img class="img" :src="item.img" alt="" />
+          <span>{{ item.label }}</span>
         </div>
       </div>
       <el-table class="table-con" :data="tableData" style="width: 100%">
-        <el-table-column prop="forex" align="center">
-          <template #header>
-            <div class="table-th">
-              <img class="img" src="@/assets/images/pc/symbol/forex.png" alt="" />
-              <span>{{ $t('SYMBOL.SYMBOLS.FOREX') }}</span>
-            </div>
-          </template>
+        <el-table-column
+          prop="forex"
+          minWidth="20%"
+          align="center"
+          :label="$t('SYMBOL.SYMBOLS.SYMBOL')"
+        >
           <template #default="scope">
             {{ scope.row.date }}
           </template>
         </el-table-column>
-        <el-table-column prop="indices" align="center">
-          <template #header>
-            <div class="table-th">
-              <img class="img" src="@/assets/images/pc/symbol/indices.png" alt="" />
-              <span>{{ $t('SYMBOL.SYMBOLS.INDICES') }}</span>
-            </div>
-          </template>
+        <el-table-column
+          prop="indices"
+          minWidth="20%"
+          align="center"
+          :label="$t('SYMBOL.SYMBOLS.bidPrice')"
+        >
           <template #default="scope">
             {{ scope.row.date }}
           </template>
         </el-table-column>
-        <el-table-column prop="crypto" align="center">
-          <template #header>
-            <div class="table-th">
-              <img class="img" src="@/assets/images/pc/symbol/crypto.png" alt="" />
-              <span>{{ $t('SYMBOL.SYMBOLS.CRYPTO') }}</span>
-            </div>
-          </template>
+        <el-table-column
+          prop="crypto"
+          minWidth="20%"
+          align="center"
+          :label="$t('SYMBOL.SYMBOLS.askPrice')"
+        >
           <template #default="scope">
             {{ scope.row.date }}
           </template>
         </el-table-column>
-        <el-table-column prop="commodities" align="center">
-          <template #header>
-            <div class="table-th">
-              <img class="img" src="@/assets/images/pc/symbol/commodities.png" alt="" />
-              <span>{{ $t('SYMBOL.SYMBOLS.COMMODITIES') }}</span>
-            </div>
-          </template>
+        <el-table-column
+          prop="commodities"
+          minWidth="20%"
+          align="center"
+          :label="$t('SYMBOL.SYMBOLS.spread')"
+        >
           <template #default="scope">
             {{ scope.row.date }}
           </template>
         </el-table-column>
-        <el-table-column prop="custom" align="center">
-          <template #header>
-            <div class="table-th">
-              <img class="img" src="@/assets/images/pc/symbol/custom.png" alt="" />
-              <span>{{ $t('SYMBOL.SYMBOLS.CUSTOM') }}</span>
-            </div>
-          </template>
+        <el-table-column
+          prop="custom"
+          minWidth="20%"
+          align="center"
+          :label="$t('SYMBOL.SYMBOLS.commission')"
+        >
           <template #default="scope">
             {{ scope.row.date }}
           </template>
@@ -155,7 +150,7 @@ const tableData = ref([
     border-top-right-radius: 16px;
     overflow: hidden;
     .tab-item {
-      flex: 1;
+      width: 20%;
       height: 80px;
       background: #064854;
       color: #fff;

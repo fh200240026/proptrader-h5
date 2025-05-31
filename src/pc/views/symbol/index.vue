@@ -9,6 +9,7 @@
         </div>
         <div class="symbol-content">
           <Symbols />
+          <TradingItem />
         </div>
         <FooterItem />
       </div>
@@ -21,6 +22,7 @@ import { useI18n } from 'vue-i18n'
 import HeaderItem from '@/pc/components/common/Header.vue'
 import FooterItem from '@/pc/components/common/Footer.vue'
 import Symbols from './symbols/index.vue'
+import TradingItem from './trading/index.vue'
 
 const { t } = useI18n()
 

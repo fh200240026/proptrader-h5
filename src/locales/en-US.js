@@ -2376,7 +2376,35 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
       INDICES: 'Indices',
       CRYPTO: 'Crypto',
       COMMODITIES: 'Commodities',
-      CUSTOM: 'Custom'
+      CUSTOM: 'Custom',
+      SYMBOL: 'Symbol',
+      bidPrice: 'Bid Price',
+      askPrice: 'Ask Price',
+      spread: 'Spread',
+      commission: 'Commission'
+    },
+    TRADING: {
+      TITLE: 'SYMBOL SPECIFICATIONS & TRADING HOURS',
+      DESC: `<b>Note</b>: Weekend trading hours on <b>Cryptocurrencies</b> may vary on each platform due to weekly scheduled maintenance times. Please check the trading hours of the symbol in the platform you are using and refer to our <b>Trading Updates</b> site for the latest platform maintenance times, scheduled outages and other trading-related updates. Note the standard market closure countdown in the table below doesn’t take into consideration any amended market hours, platform maintenance times or other changes as displayed on the <b>Trading Updates</b> site.`,
+      SEARCH_PLACEHOLDER: 'Type Symbol to search (EUR/USD e.g.)',
+      OPEN: 'Open',
+      CLOSE: 'Close',
+      Information: 'Information',
+      Trading_Hours: 'Trading Hours(GMT+2)',
+      CONTRACT_SIZE: 'CONTRACT SIZE',
+      MARGIN_PERCENT: 'MARGIN PERCENT',
+      LEVERAGE_NORMAL: 'LEVERAGE NORMAL',
+      LEVERAGE_SWING: 'LEVERAGE SWING',
+      COMMISSION: 'COMMISSION',
+      COMMISSION_TYPE: 'COMMISSION TYPE',
+      LIST_DESC: '* or equivalent in your trading currency',
+      MONDAY: 'MONDAY',
+      TUESDAY: 'TUESDAY',
+      WEDNESDAY: 'WEDNESDAY',
+      THURSDAY: 'THURSDAY',
+      FRIDAY: 'FRIDAY',
+      SATURDAY: 'SATURDAY',
+      SUNDAY: 'SUNDAY'
     }
   }
 }
