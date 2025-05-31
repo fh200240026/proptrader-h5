@@ -3,31 +3,7 @@
     <h2 class="section-title">
       <!-- {{ t('HOME.WHY_CHOOSE_US.TITLE') }} -->
     </h2>
-    <div
-      class="stats-container"
-      v-optional-scroll="{
-        enabled: true,
-        speed: 8,
-        direction: 'left',
-        hover: false,
-        inertia: {
-          enabled: true,
-          force: 0.1,
-          threshold: 0.5
-        },
-        infinite: false,
-        manualScroll: true,
-        // alternate: {
-        //   enabled: false,
-        //   pauseTime: 2000
-        // },
-        reset: {
-          enabled: true,
-          resetStartPauseTime: 1000,
-          resetEndPauseTime: 1000
-        }
-      }"
-    >
+    <div class="stats-container">
       <div class="stats-row">
         <div class="stat-item" v-for="(item, index) in statItems" :key="index">
           <template v-if="item.type === 'rating'">
