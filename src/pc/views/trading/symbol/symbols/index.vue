@@ -7,7 +7,7 @@
           v-for="item in tabCon"
           :key="item"
           :class="{ 'tab-item': true, 'is-actived': actived === item.key }"
-          @click="actived = item.key"
+          @click="handleSwitch(item)"
         >
           <img class="img" :src="item.img" alt="" />
           <span>{{ item.label }}</span>
@@ -21,7 +21,7 @@
           :label="$t('SYMBOL.SYMBOLS.SYMBOL')"
         >
           <template #default="scope">
-            {{ scope.row.date }}
+            {{ scope.row.symbol }}
           </template>
         </el-table-column>
         <el-table-column
@@ -31,7 +31,7 @@
           :label="$t('SYMBOL.SYMBOLS.bidPrice')"
         >
           <template #default="scope">
-            {{ scope.row.date }}
+            {{ scope.row.bid || '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -41,7 +41,7 @@
           :label="$t('SYMBOL.SYMBOLS.askPrice')"
         >
           <template #default="scope">
-            {{ scope.row.date }}
+            {{ scope.row.ask || '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -51,7 +51,7 @@
           :label="$t('SYMBOL.SYMBOLS.spread')"
         >
           <template #default="scope">
-            {{ scope.row.date }}
+            {{ scope.row.spread || '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -61,7 +61,7 @@
           :label="$t('SYMBOL.SYMBOLS.commission')"
         >
           <template #default="scope">
-            {{ scope.row.date }}
+            {{ scope.row.commission }}
           </template>
         </el-table-column>
       </el-table>
@@ -76,6 +76,8 @@ import indicesImg from '@/assets/images/pc/symbol/indices.png'
 import cryptoImg from '@/assets/images/pc/symbol/crypto.png'
 import commoditiesImg from '@/assets/images/pc/symbol/commodities.png'
 import customImg from '@/assets/images/pc/symbol/custom.png'
+import useWs from '@/utils/useWs'
+import SymbolsData from '../symbols.json'
 
 const { t } = useI18n()
 const actived = ref('forex')
@@ -83,51 +85,147 @@ const tabCon = ref([
   {
     key: 'forex',
     img: forexImg,
-    label: t('SYMBOL.SYMBOLS.FOREX')
+    label: t('SYMBOL.SYMBOLS.FOREX'),
+    symbols: [
+      'EURUSD',
+      'GBPUSD',
+      'EURGBP',
+      'USDJPY',
+      'USDCAD',
+      'USDCHF',
+      'AUDUSD',
+      'GBPJPY',
+      'AUDJPY',
+      'NZDUSD'
+    ]
   },
   {
     key: 'indices',
     img: indicesImg,
-    label: t('SYMBOL.SYMBOLS.INDICES')
+    label: t('SYMBOL.SYMBOLS.INDICES'),
+    symbols: [
+      'US30.cash',
+      'US100.cash',
+      'US500.cash',
+      'US2000.cash',
+      'GER40.cash',
+      'UK100.cash',
+      'EU50.cash',
+      'JP225.cash',
+      'HK50.cash',
+      'AUS200.cash'
+    ]
   },
   {
     key: 'crypto',
     img: cryptoImg,
-    label: t('SYMBOL.SYMBOLS.CRYPTO')
+    label: t('SYMBOL.SYMBOLS.CRYPTO'),
+    symbols: [
+      'BTCUSD',
+      'ETHUSD',
+      'LTCUSD',
+      'XRPUSD',
+      'DASHUSD',
+      'XMRUSD',
+      'ADAUSD',
+      'DOGEUSD',
+      'DOTUSD',
+      'NEOUSD'
+    ]
   },
   {
     key: 'commodities',
     img: commoditiesImg,
-    label: t('SYMBOL.SYMBOLS.COMMODITIES')
+    label: t('SYMBOL.SYMBOLS.COMMODITIES'),
+    symbols: [
+      'XAUUSD',
+      'XAGUSD',
+      'XPDUSD',
+      'XPTUSD',
+      'USOIL.cash',
+      'UKOIL.cash',
+      'COCOA.c',
+      'COFFEE.c',
+      'SOYBEAN.c',
+      'WHEAT.c'
+    ]
   },
   {
     key: 'custom',
     img: customImg,
-    label: t('SYMBOL.SYMBOLS.CUSTOM')
+    label: t('SYMBOL.SYMBOLS.CUSTOM'),
+    symbols: []
   }
 ])
-const tableData = ref([
-  {
-    date: '2016-05-02',
-    name: '王小虎',
-    address: '上海市普陀区金沙江路 1518 弄'
-  },
-  {
-    date: '2016-05-04',
-    name: '王小虎',
-    address: '上海市普陀区金沙江路 1517 弄'
-  },
-  {
-    date: '2016-05-01',
-    name: '王小虎',
-    address: '上海市普陀区金沙江路 1519 弄'
-  },
-  {
-    date: '2016-05-03',
-    name: '王小虎',
-    address: '上海市普陀区金沙江路 1516 弄'
+const oldSymbolData = ref({})
+const symbolData = ref({})
+const tableData = computed(() => {
+  const symbols = tabCon.value.find(item => item.key === actived.value).symbols
+  return symbols.map(item => ({
+    symbol: item,
+    bid: symbolData.value[item]?.bid,
+    ask: symbolData.value[item]?.ask,
+    spread: symbolData.value[item]?.spread,
+    commission: SymbolsData.symbols.find(symbol => symbol.symbol === item)?.commission || 0
+  }))
+})
+
+const { ws, initWs } = useWs({
+  useHeartSend: false,
+  onMessage: async event => {
+    try {
+      const data = JSON.parse(event.data)
+      switch (data.eventType) {
+        case 'symbolTick':
+          if (symbolData.value[data.payload.symbol]) {
+            oldSymbolData.value[data.payload.symbol] = symbolData.value[data.payload.symbol]
+          }
+          symbolData.value[data.payload.symbol] = data.payload
+          symbolData.value[data.payload.symbol].spread = Number(
+            ((data.payload.ask || 0) - (data.payload.bid || 0)).toFixed(5)
+          )
+          break
+        case 'wsAck':
+          handleSwitch({
+            key: actived.value
+          })
+          break
+      }
+    } catch (error) {
+      console.log(error)
+    }
   }
-])
+})
+initWs('wss://gw2.ftmo.com/market/v1/ticks/ws/')
+
+const handleSwitch = ({ key }) => {
+  const oldSymbols = tabCon.value.find(item => item.key === actived.value).symbols || []
+  ws?.value?.send(
+    JSON.stringify({
+      eventType: 'wsTickStreamRemoveSymbols',
+      payload: {
+        symbols: oldSymbols.map(item => ({
+          symbol: item,
+          source: 'ctrader'
+        }))
+      }
+    })
+  )
+  actived.value = key
+  const newSymbols = tabCon.value.find(item => item.key === actived.value).symbols || []
+  if (newSymbols.length === 0) return
+  ws?.value?.send(
+    JSON.stringify({
+      eventType: 'wsTickStreamAddSymbols',
+      payload: {
+        symbols: newSymbols.map(item => ({
+          symbol: item,
+          source: 'ctrader'
+        }))
+      }
+    })
+  )
+}
 </script>
 
 <style lang="scss" scoped>
@@ -203,3 +301,4 @@ const tableData = ref([
   }
 }
 </style>
+@/pc/views/trading/symbol/symbols/useWs

@@ -2406,6 +2406,15 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
       SATURDAY: 'SATURDAY',
       SUNDAY: 'SUNDAY'
     }
+  },
+  ECONOMIC_CALENDAR: {
+    economicCalendar: 'Economic Calendar',
+    DESC: 'Grasp real-time financial information to ensure your transaction security',
+    DAY: 'Day',
+    IMPACT: 'Impact',
+    RESTRICTIONS: 'Restrictions',
+    TIME_ZONE: 'Time Zone',
+    SOURCE: 'Source: forexfactory.com'
   }
 }
 

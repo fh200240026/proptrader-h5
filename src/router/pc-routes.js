@@ -9,7 +9,8 @@ import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
-import Symbol from '@/pc/views/symbol/index.vue'
+import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
+import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 
@@ -82,7 +83,7 @@ export const pcNestedRoutes = [
           {
             path: 'symbols',
             name: ROUTES.PC.TRADING_SYMBOLS,
-            component: TradingMain,
+            component: TradingSymbol,
             meta: {
               keepAlive: true
             }
@@ -98,21 +99,12 @@ export const pcNestedRoutes = [
           {
             path: 'economic-calendar',
             name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
-            component: TradingLeaderboard,
+            component: EconomicCalendar,
             meta: {
               keepAlive: true
             }
           }
         ]
-      },
-      {
-        path: '/symbol',
-        name: ROUTES.PC.SYMBOL,
-        component: Symbol,
-        meta: {
-          keepAlive: true,
-          themeColor: '#03242a'
-        }
       },
       {
         path: '/about-us',
