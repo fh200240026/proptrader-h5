@@ -2390,7 +2390,7 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
       OPEN: 'Open',
       CLOSE: 'Close',
       Information: 'Information',
-      Trading_Hours: 'Trading Hours(GMT+2)',
+      Trading_Hours: 'Trading Hours',
       CONTRACT_SIZE: 'CONTRACT SIZE',
       MARGIN_PERCENT: 'MARGIN PERCENT',
       LEVERAGE_NORMAL: 'LEVERAGE NORMAL',

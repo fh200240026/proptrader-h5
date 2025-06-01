@@ -32,6 +32,7 @@ declare global {
   const getCurrentInstance: typeof import('vue')['getCurrentInstance']
   const getCurrentScope: typeof import('vue')['getCurrentScope']
   const getDeviceId: typeof import('./src/utils/device.js')['getDeviceId']
+  const getLocalTime: typeof import('./src/utils/index.js')['getLocalTime']
   const getStoredLocale: typeof import('./src/utils/locale.js')['getStoredLocale']
   const h: typeof import('vue')['h']
   const inject: typeof import('vue')['inject']

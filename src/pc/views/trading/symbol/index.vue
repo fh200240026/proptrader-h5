@@ -24,8 +24,6 @@ import FooterItem from '@/pc/components/common/Footer.vue'
 import Symbols from './symbols/index.vue'
 import TradingItem from './trading/index.vue'
 
-const { t } = useI18n()
-
 defineOptions({
   name: 'SymbolMain'
 })

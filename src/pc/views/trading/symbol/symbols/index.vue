@@ -31,7 +31,20 @@
           :label="$t('SYMBOL.SYMBOLS.bidPrice')"
         >
           <template #default="scope">
-            {{ scope.row.bid || '--' }}
+            <span
+              :class="{
+                red: getValueState(scope.row, 'bid') === 'down',
+                green: getValueState(scope.row, 'bid') === 'up'
+              }"
+            >
+              {{ scope.row.bid ?? '--' }}
+              <img
+                v-if="getValueState(scope.row, 'bid')"
+                :src="getValueState(scope.row, 'bid') === 'up' ? upImg : downImg"
+                class="upordown"
+                alt=""
+              />
+            </span>
           </template>
         </el-table-column>
         <el-table-column
@@ -41,7 +54,7 @@
           :label="$t('SYMBOL.SYMBOLS.askPrice')"
         >
           <template #default="scope">
-            {{ scope.row.ask || '--' }}
+            {{ scope.row.ask ?? '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -51,7 +64,7 @@
           :label="$t('SYMBOL.SYMBOLS.spread')"
         >
           <template #default="scope">
-            {{ scope.row.spread || '--' }}
+            {{ scope.row.spread ?? '--' }}
           </template>
         </el-table-column>
         <el-table-column
@@ -76,11 +89,13 @@ import indicesImg from '@/assets/images/pc/symbol/indices.png'
 import cryptoImg from '@/assets/images/pc/symbol/crypto.png'
 import commoditiesImg from '@/assets/images/pc/symbol/commodities.png'
 import customImg from '@/assets/images/pc/symbol/custom.png'
+import upImg from '@/assets/images/pc/symbol/up.png'
+import downImg from '@/assets/images/pc/symbol/down.png'
 import useWs from '@/utils/useWs'
 import SymbolsData from '../symbols.json'
 
 const { t } = useI18n()
-const actived = ref('forex')
+const actived = ref('crypto')
 const tabCon = ref([
   {
     key: 'forex',
@@ -204,10 +219,13 @@ const handleSwitch = ({ key }) => {
     JSON.stringify({
       eventType: 'wsTickStreamRemoveSymbols',
       payload: {
-        symbols: oldSymbols.map(item => ({
-          symbol: item,
-          source: 'ctrader'
-        }))
+        symbols:
+          key === actived.value
+            ? []
+            : oldSymbols.map(item => ({
+                symbol: item,
+                source: 'ctrader'
+              }))
       }
     })
   )
@@ -225,6 +243,11 @@ const handleSwitch = ({ key }) => {
       }
     })
   )
+}
+
+const getValueState = (row, key) => {
+  if (!oldSymbolData.value[row.symbol]) return null
+  return oldSymbolData.value[row.symbol][key] > row[key] ? 'down' : 'up'
 }
 </script>
 
@@ -296,6 +319,16 @@ const handleSwitch = ({ key }) => {
         font-size: 16px;
         font-weight: bold;
         line-height: 72px;
+        .red {
+          color: #ff0000;
+        }
+        .green {
+          color: #00c7b4;
+        }
+        .upordown {
+          height: 12px;
+          margin-left: 8px;
+        }
       }
     }
   }
