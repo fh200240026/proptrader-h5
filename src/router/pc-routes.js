@@ -80,14 +80,14 @@ export const pcNestedRoutes = [
               keepAlive: true
             }
           },
-          {
-            path: 'symbols',
-            name: ROUTES.PC.TRADING_SYMBOLS,
-            component: TradingSymbol,
-            meta: {
-              keepAlive: true
-            }
-          },
+          // {
+          //   path: 'symbols',
+          //   name: ROUTES.PC.TRADING_SYMBOLS,
+          //   component: TradingSymbol,
+          //   meta: {
+          //     keepAlive: true
+          //   }
+          // },
           {
             path: 'leaderboard',
             name: ROUTES.PC.TRADING_LEADERBOARD,
@@ -95,15 +95,15 @@ export const pcNestedRoutes = [
             meta: {
               keepAlive: true
             }
-          },
-          {
-            path: 'economic-calendar',
-            name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
-            component: EconomicCalendar,
-            meta: {
-              keepAlive: true
-            }
           }
+          // {
+          //   path: 'economic-calendar',
+          //   name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
+          //   component: EconomicCalendar,
+          //   meta: {
+          //     keepAlive: true
+          //   }
+          // }
         ]
       },
       {
