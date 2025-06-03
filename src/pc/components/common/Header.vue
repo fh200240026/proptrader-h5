@@ -20,10 +20,10 @@
       </div>
       <!-- 右侧按钮 -->
       <div class="header-actions">
-        <button class="header-btn signup-btn" plain @click="navigateTo(ROUTES.PC.REGISTER)">
+        <button class="header-btn signup-btn" plain @click="navigateTo(ROUTES.LOGIN)">
           Sign up
         </button>
-        <button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.PC.LOGIN)">
+        <button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.LOGIN)">
           Log in
         </button>
       </div>

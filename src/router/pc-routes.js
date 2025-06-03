@@ -1,4 +1,5 @@
 import { ROUTES } from '@/constants/routes'
+import commonRoutes from './common-router'
 
 // 导入PC端和共用组件
 import Home from '@/pc/views/home/index.vue'
@@ -9,8 +10,8 @@ import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
-import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
-import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
+// import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
+// import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 
@@ -21,6 +22,7 @@ export const pcNestedRoutes = [
     name: ROUTES.ROOT,
     redirect: '/home/main',
     children: [
+      ...commonRoutes,
       {
         path: '/home',
         name: ROUTES.PC.HOME,

@@ -1,10 +1,7 @@
 import { ROUTES } from '@/constants/routes'
+import commonRoutes from './common-router'
 
 // 导入移动端组件
-import Register from '@/views/register/index.vue'
-import Login from '@/views/login/index.vue'
-import ForgotPassword from '@/views/forgot-password/index.vue'
-import PrivacyPolicy from '@/views/privacy-policy/index.vue'
 import HomeOld from '@/views/home_old/index.vue'
 import HomeOldMain from '@/views/home_old/main/index.vue'
 import ChallengeRules from '@/views/home_old/challenge-rules/index.vue'
@@ -66,31 +63,7 @@ export const mobileNestedRoutes = [
     path: '/',
     name: ROUTES.ROOT,
     children: [
-      {
-        path: '/login',
-        name: ROUTES.LOGIN,
-        component: Login,
-        meta: {
-          themeColor: '#0d1b36'
-        }
-      },
-      {
-        path: '/forgot-password',
-        name: ROUTES.FORGOT_PASSWORD,
-        component: ForgotPassword,
-        meta: {
-          themeColor: '#0d1b36'
-        }
-      },
-      {
-        path: '/privacy-policy',
-        name: ROUTES.PRIVACY_POLICY,
-        component: PrivacyPolicy,
-        meta: {
-          keepAlive: false,
-          themeColor: '#03242a'
-        }
-      },
+      ...commonRoutes,
       {
         path: '/home-old',
         name: ROUTES.HOME_OLD,
