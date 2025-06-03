@@ -7,9 +7,9 @@
           Overview of currently most profitable active V Prop Trader Accounts.
         </p>
       </div>
-      <div class="banner-right">
+      <!-- <div class="banner-right">
         <img :src="bannerImage2" alt="Leaderboard Ranking" class="ranking-image" />
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
@@ -19,10 +19,10 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const bannerImage2 = new URL(
-  '@/pc/assets/images/leaderboard/pc-leaderboard-banner-image2.png',
-  import.meta.url
-).href
+// const bannerImage2 = new URL(
+//   '@/pc/assets/images/leaderboard/pc-leaderboard-banner-image2.png',
+//   import.meta.url
+// ).href
 </script>
 
 <style lang="scss" scoped>
@@ -41,7 +41,7 @@ const bannerImage2 = new URL(
     width: 100%;
     height: 100%;
     content: '';
-    background-image: url('@/pc/assets/images/leaderboard/pc-leaderboard-banner-image1.png');
+    background-image: url('@/pc/assets/images/leaderboard/pc-leaderboard-banner.png');
     background-size: cover;
     background-position: 100% 100%;
   }
