@@ -149,7 +149,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[0])"
+                    @click="showInfoDialog(tableRows[0], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -175,7 +175,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[1])"
+                    @click="showInfoDialog(tableRows[1], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -192,7 +192,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[2])"
+                    @click="showInfoDialog(tableRows[2], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -209,7 +209,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[3])"
+                    @click="showInfoDialog(tableRows[3], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -226,7 +226,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[4])"
+                    @click="showInfoDialog(tableRows[4], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -243,7 +243,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[5])"
+                    @click="showInfoDialog(tableRows[5], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -268,7 +268,7 @@
                   <img
                     src="@/assets/images/home/home-info-tip@2x.png"
                     class="pc-info-icon"
-                    @click="showInfoDialog(tableRows[6])"
+                    @click="showInfoDialog(tableRows[6], $event)"
                   />
                 </div>
                 <div class="pc-step-value">
@@ -324,15 +324,14 @@
     </div>
 
     <!-- 信息弹窗 -->
-    <info-dialog-type2
-      v-model="dialogVisible"
+    <info-popover
+      v-model:visible="dialogVisible"
       :title="currentDialog?.title"
-      :message="currentDialog?.message"
+      :content="currentDialog?.message"
       :type="dialogConfig.type"
-      :height="dialogConfig.height"
-    >
-      <div v-html="currentDialog?.message"></div>
-    </info-dialog-type2>
+      :trigger-el="currentTriggerEl"
+      :teleported="false"
+    />
   </div>
 </template>
 
@@ -342,8 +341,8 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { ROUTES } from '@/constants/routes'
-import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
+import InfoPopover from './InfoPopover.vue'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -388,6 +387,8 @@ const tableRows = [
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
+const currentTriggerEl = ref(null)
+
 const DIALOG_CONFIG = {
   fees: { type: 'short' },
   profitTarget: { type: 'long' },
@@ -397,12 +398,13 @@ const DIALOG_CONFIG = {
   tradingPeriod: { type: 'long' },
   default: { type: 'long' }
 }
+
 const dialogConfig = computed(() => {
   if (!currentDialog.value?.type) return DIALOG_CONFIG.default
   return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
 })
 
-const showInfoDialog = async row => {
+const showInfoDialog = async (row, event) => {
   if (showInfoLoading.value) return
   try {
     showInfoLoading.value = true
@@ -413,7 +415,25 @@ const showInfoDialog = async row => {
       message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}`)
     }
     currentDialog.value = { ...dialogContent, type: row.type }
-    dialogVisible.value = true
+
+    // 设置触发元素为当前点击的元素
+    if (event && event.target) {
+      currentTriggerEl.value = event.target
+    }
+
+    // 如果当前已经有弹窗显示，先关闭再打开，以确保位置正确计算
+    if (dialogVisible.value) {
+      dialogVisible.value = false
+      // 使用setTimeout确保DOM已更新后再显示新弹窗
+      setTimeout(() => {
+        dialogVisible.value = true
+      }, 50)
+    } else {
+      // 直接显示弹窗
+      nextTick(() => {
+        dialogVisible.value = true
+      })
+    }
   } finally {
     showInfoLoading.value = false
   }

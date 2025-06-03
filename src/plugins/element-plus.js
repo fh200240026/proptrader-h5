@@ -26,6 +26,7 @@ import {
   ElProgress,
   ElCard,
   ElCollapse,
+  ElPopover,
 
   // 反馈组件
   ElAlert,
@@ -65,6 +66,7 @@ const elementPlusPlugins = [
   ElProgress,
   ElCard,
   ElCollapse,
+  ElPopover,
 
   // 反馈组件
   ElAlert,
