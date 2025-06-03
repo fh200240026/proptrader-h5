@@ -114,24 +114,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, inject } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLeaderboardStore } from '@/stores/leaderboard'
 import { _formatMoney, _formatPercent } from '@/utils'
+import { getTimezonesApi } from '@/server/api/calendar'
 import CheckboxGroup from './CheckboxGroup.vue'
 
 const { t, locale } = useI18n()
-const $loading = inject('$loading')
-
-// 导入排名图标素材
-const rank1Icon = new URL('@/pc/assets/images/leaderboard/pc-leadboard-rank1.png', import.meta.url)
-  .href
-const rank2Icon = new URL('@/pc/assets/images/leaderboard/pc-leadboard-rank2.png', import.meta.url)
-  .href
-const rank3Icon = new URL('@/pc/assets/images/leaderboard/pc-leadboard-rank3.png', import.meta.url)
-  .href
-
-const leaderboardStore = useLeaderboardStore()
 
 const activedDay = ref('monday')
 // 获取金额选项，包含ALL选项
@@ -195,53 +184,10 @@ const restrictionList = [
   }
 ]
 
-// 获取当前日期
-const currentDate = computed(() => {
-  const date = new Date()
-  return date.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  })
-})
-
-const handleFilterChange = async value => {
-  const loadingInstance = $loading({
-    target: '.table-wrapper',
-    text: 'Loading...',
-    background: 'rgba(255, 255, 255, 0.9)'
-  })
-  try {
-    await leaderboardStore.setActiveAmount(value)
-  } catch (error) {
-    console.error('Failed to change filter:', error)
-  } finally {
-    loadingInstance.close()
-  }
-}
-
-const getRankIcon = ranking => {
-  const icons = {
-    1: rank1Icon,
-    2: rank2Icon,
-    3: rank3Icon
-  }
-  return icons[ranking]
-}
-
 // 页面加载时获取数据
 onMounted(async () => {
-  const loadingInstance = $loading({
-    target: '.table-wrapper',
-    text: 'Loading...',
-    background: 'rgba(255, 255, 255, 0.9)'
-  })
-  try {
-    await accountPriceStore.refreshAccountPriceData()
-    await leaderboardStore.fetchLeaderboardData()
-  } finally {
-    loadingInstance.close()
-  }
+  const res = await getTimezonesApi()
+  console.log(111111, res)
 })
 </script>
 
