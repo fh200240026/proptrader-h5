@@ -2333,6 +2333,19 @@ time.<br/>
     TIP: "<b>🎉Offre spéciale de mai — Jusqu'à 50% de réduction pour les nouveaux utilisateurs !</b>Inscrivez-vous ou connectez-vous pour continuer et débloquer vos avantages exclusifs.",
     LOGIN_BTN: 'Se connecter',
     SIGN_IN_BTN: "S'inscrire"
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Réinitialiser',
+    RESET_DIALOG: {
+      TITLE: 'Réinitialiser le compte',
+      MESSAGE: {
+        STEP_1:
+          'Payez seulement {rate} du prix original pour réinitialiser votre défi et continuer.',
+        STEP_2:
+          "Payez seulement {rate} du prix original pour réinitialiser votre compte et continuer directement à partir de l'étape 2."
+      },
+      PAY_TEXT: 'Payer {resetAmount}'
+    }
   }
 }
 

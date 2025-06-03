@@ -2325,6 +2325,19 @@ time.<br/>
     TIP: '<b>🎉Tawaran Istimewa Mei - Diskaun sehingga 50% untuk Pengguna Baharu!</b><br/>Daftar atau log masuk untuk teruskan dan buka faedah eksklusif anda.',
     LOGIN_BTN: 'Log masuk',
     SIGN_IN_BTN: 'Daftar'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Set Semula',
+    RESET_DIALOG: {
+      TITLE: 'Set Semula Akaun',
+      MESSAGE: {
+        STEP_1:
+          'Hanya bayar {rate} daripada harga asal untuk set semula cabaran anda dan teruskan.',
+        STEP_2:
+          'Hanya bayar {rate} daripada harga asal untuk set semula akaun anda dan teruskan terus dari langkah 2.'
+      },
+      PAY_TEXT: 'Bayar {resetAmount}'
+    }
   }
 }
 

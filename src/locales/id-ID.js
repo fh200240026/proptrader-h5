@@ -2327,6 +2327,18 @@ time.<br/>
     TIP: '<b>🎉Penawaran Spesial Mei - Diskon hingga 50% untuk Pengguna Baru!</b><br/>Daftar atau masuk untuk melanjutkan dan buka keuntungan eksklusif Anda.',
     LOGIN_BTN: 'Masuk',
     SIGN_IN_BTN: 'Daftar'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Reset',
+    RESET_DIALOG: {
+      TITLE: 'Reset Akun',
+      MESSAGE: {
+        STEP_1: 'Hanya bayar {rate} dari harga asli untuk mereset tantangan Anda dan lanjutkan.',
+        STEP_2:
+          'Hanya bayar {rate} dari harga asli untuk mereset akun Anda dan lanjutkan langsung dari langkah 2.'
+      },
+      PAY_TEXT: 'Bayar {resetAmount}'
+    }
   }
 }
 

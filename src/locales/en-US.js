@@ -2379,6 +2379,18 @@ time.<br/>
     TIP: '<b>🎉May Special Offer — Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
     LOGIN_BTN: 'Log in',
     SIGN_IN_BTN: 'Sign up'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Reset',
+    RESET_DIALOG: {
+      TITLE: 'Reset my account',
+      MESSAGE: {
+        STEP_1: 'Pay only {rate} of the original price to resurrect your challenge and continue.',
+        STEP_2:
+          'Pay only {rate} of the original price to resurrect your challenge and continue directly from Step 2.'
+      },
+      PAY_TEXT: 'Pay {resetAmount}'
+    }
   }
 }
 

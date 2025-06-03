@@ -2293,6 +2293,17 @@ time.<br/>
     TIP: '<b>🎉五月特惠 - 新用户享高达50%折扣!</b><br/>立即注册或登录以继续并解锁您的专属优惠。',
     LOGIN_BTN: '登录',
     SIGN_IN_BTN: '注册'
+  },
+  RESET_ACCOUNT: {
+    RESET: '复活',
+    RESET_DIALOG: {
+      TITLE: '复活账户',
+      MESSAGE: {
+        STEP_1: '只需支付原价的{rate}，即可复活您的挑战并继续。',
+        STEP_2: '只需支付原价的{rate}，即可复活您的账户并直接从第二步继续。'
+      },
+      PAY_TEXT: '支付 {resetAmount}'
+    }
   }
 }
 

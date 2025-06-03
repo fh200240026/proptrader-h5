@@ -2341,6 +2341,18 @@ time.<br/>
     TIP: '<b>🎉Oferta especial de mayo — ¡Hasta 50% de descuento para nuevos usuarios!</b><br/>Regístrate o inicia sesión para continuar y desbloquear tus beneficios exclusivos.',
     LOGIN_BTN: 'Iniciar sesión',
     SIGN_IN_BTN: 'Registrarse'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Reiniciar',
+    RESET_DIALOG: {
+      TITLE: 'Reiniciar cuenta',
+      MESSAGE: {
+        STEP_1: 'Solo pague {rate} del precio original para reiniciar su desafío y continuar.',
+        STEP_2:
+          'Solo pague {rate} del precio original para reiniciar su cuenta y continuar directamente desde el paso 2.'
+      },
+      PAY_TEXT: 'Pagar {resetAmount}'
+    }
   }
 }
 

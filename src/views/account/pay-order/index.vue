@@ -42,7 +42,7 @@
                 <img src="@/assets/images/icon_jiantoutiaozhuan_white@2x.png" class="arrow-icon" />
               </div>
             </div>
-            <div class="info-item">
+            <div class="info-item" v-if="!isFromReset">
               <span class="label">{{ t('PAY_ORDER.LABELS.COUPON') }}</span>
               <div class="value with-arrow" @click="showCouponSheet = true">
                 <span :class="{ highlight: selectedCoupons.length > 0 }">
@@ -82,6 +82,7 @@
 
     <!-- 优惠券选择弹窗 -->
     <bottom-action-sheet
+      v-if="!isFromReset"
       v-model="showCouponSheet"
       :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
       multiple
@@ -210,6 +211,9 @@ const formData = reactive({
 // 判断支付来源
 const isFromMyBilling = computed(() => route.query.from === 'billing')
 
+// 判断是否为复活订单
+const isFromReset = computed(() => route.query.from === 'reset')
+
 // 获取可用优惠券列表
 const fetchValidCoupons = async () => {
   try {
@@ -278,6 +282,11 @@ const initializeData = async () => {
       router.replace({ name: ROUTES.MY_BILLING })
       return
     }
+  } else if (isFromReset.value) {
+    if (!payOrderStore.orderData) {
+      router.replace({ name: ROUTES.ACCOUNT })
+      return
+    }
   } else {
     const store = isFreeTrialMode.value ? createFreeTrialAccountStore : createAccountStore
     if (!store.accountData) {
@@ -285,8 +294,10 @@ const initializeData = async () => {
     }
   }
 
-  // 获取可用优惠券列表
-  await fetchValidCoupons()
+  // 获取可用优惠券列表 - 复活订单不获取优惠券
+  if (!isFromReset.value) {
+    await fetchValidCoupons()
+  }
 }
 
 onMounted(async () => {
@@ -318,7 +329,7 @@ onBeforeUnmount(() => {
 
 // 根据来源获取账户数据
 const accountData = computed(() => {
-  if (isFromMyBilling.value) {
+  if (isFromMyBilling.value || isFromReset.value) {
     return payOrderStore.orderData || {}
   }
   const store = isFreeTrialMode.value ? createFreeTrialAccountStore : createAccountStore

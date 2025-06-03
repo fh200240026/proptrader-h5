@@ -187,6 +187,15 @@
               <span class="payment-method normal-method" v-else>{{
                 t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
               }}</span>
+
+              <!-- 复活按钮 -->
+              <div
+                v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
+                class="reset-button-inline"
+                @click="handleResetAccount(account)"
+              >
+                {{ t('RESET_ACCOUNT.RESET') }}
+              </div>
             </div>
           </div>
 
@@ -365,6 +374,15 @@
       :stepNumber="currentCertificateStep"
       @close="showCertificateDialog = false"
     />
+
+    <!-- 复活确认弹窗 -->
+    <ResetAccountDialog
+      v-model="showResetDialog"
+      :account="currentResetAccount"
+      :loading="resetLoading"
+      @confirm="confirmResetAccount"
+      @cancel="cancelResetAccount"
+    />
   </div>
 </template>
 
@@ -387,12 +405,16 @@ import { nextLevelApi } from '@/server/api/next-level'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { showToast } from 'vant'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
+import { resetAccountApi } from '@/server/api/reset-account'
+import { usePayOrderStore } from '@/stores/pay-order'
+import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
+const payOrderStore = usePayOrderStore()
 
 // 筛选相关
 const filterOptions = [
@@ -415,6 +437,8 @@ const activeCardTabs = reactive({})
 
 // 获取账户卡片的当前激活Tab
 const getActiveCardTab = account => {
+  if (!account) return 1 // 如果account为null，返回默认值1
+
   const accountKey = `${account.step1Login}_${account.step2Login}_${account.step3Login}`
   // 如果没有设置，默认显示账户当前所处步骤
   if (!activeCardTabs[accountKey]) {
@@ -613,6 +637,11 @@ const showInfoDialog = async (type, account) => {
 const showCertificateDialog = ref(false)
 const currentCertificateAccount = ref(null)
 const currentCertificateStep = ref(1)
+
+// 复活相关的状态
+const showResetDialog = ref(false)
+const resetLoading = ref(false)
+const currentResetAccount = ref(null)
 
 // 处理按钮点击
 const handleAction = async (type, account, stepNumber) => {
@@ -1122,6 +1151,48 @@ const isCertificateEnabled = (account, stepNumber) => {
 
   return false
 }
+
+// 复活相关的方法
+const handleResetAccount = account => {
+  currentResetAccount.value = account
+  showResetDialog.value = true
+}
+
+const confirmResetAccount = async () => {
+  if (resetLoading.value || !currentResetAccount.value) return
+
+  try {
+    resetLoading.value = true
+
+    const response = await resetAccountApi({
+      ftmoChallengeOrderId: currentResetAccount.value.ftmoChallengeOrderId
+    })
+
+    // 成功后关闭弹窗
+    showResetDialog.value = false
+
+    // 设置订单数据到payOrder store
+    payOrderStore.setOrderData(response.data)
+
+    // 跳转到支付页面，标记为复活订单
+    router.push({
+      name: ROUTES.PAY_ORDER,
+      query: {
+        from: 'reset',
+        isReset: '1'
+      }
+    })
+  } catch (error) {
+    showToast(error.message)
+  } finally {
+    resetLoading.value = false
+  }
+}
+
+const cancelResetAccount = () => {
+  showResetDialog.value = false
+  currentResetAccount.value = null
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1383,11 +1454,13 @@ const isCertificateEnabled = (account, stepNumber) => {
         margin-bottom: 12px;
       }
 
+      &:first-child .info-item:first-child {
+        width: 100%;
+      }
+
       .info-item {
-        &:not(.challenge-stages) {
-          display: flex;
-          align-items: center;
-        }
+        display: flex;
+        align-items: center;
 
         .label {
           color: #fff;
@@ -1402,6 +1475,27 @@ const isCertificateEnabled = (account, stepNumber) => {
           font-size: 13px;
           font-weight: bold;
           line-height: normal;
+        }
+
+        .reset-button-inline {
+          margin-left: auto;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 40px;
+          height: 40px;
+          background: #62a000;
+          color: #fff;
+          font-size: 12px;
+          font-weight: bold;
+          border-radius: 50%;
+          cursor: pointer;
+
+          &:hover,
+          &:active {
+            transform: scale(0.95);
+            opacity: 0.9;
+          }
         }
       }
     }
@@ -1693,5 +1787,31 @@ const isCertificateEnabled = (account, stepNumber) => {
       }
     }
   }
+}
+
+.reset-dialog-content {
+  .reset-info {
+    text-align: center;
+
+    p {
+      margin: 10px 0;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .reset-price {
+      color: #f15b44;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+// 全局样式：设置toast的z-index，防止被复活弹窗遮挡
+.van-toast {
+  z-index: 5000 !important;
 }
 </style>

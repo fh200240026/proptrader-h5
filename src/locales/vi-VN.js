@@ -2324,6 +2324,19 @@ time.<br/>
     TIP: '<b>🎉Ưu đãi đặc biệt tháng 5 - Giảm giá lên đến 50% cho người dùng mới!</b><br/>Đăng ký hoặc đăng nhập để tiếp tục và mở khóa các ưu đãi đặc biệt của bạn.',
     LOGIN_BTN: 'Đăng nhập',
     SIGN_IN_BTN: 'Đăng ký'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'Khởi động lại',
+    RESET_DIALOG: {
+      TITLE: 'Khởi động lại tài khoản',
+      MESSAGE: {
+        STEP_1:
+          'Chỉ cần thanh toán {rate} của giá gốc để khởi động lại thử thách của bạn và tiếp tục.',
+        STEP_2:
+          'Chỉ cần thanh toán {rate} của giá gốc để khởi động lại tài khoản của bạn và tiếp tục trực tiếp từ Bước 2.'
+      },
+      PAY_TEXT: 'Thanh toán {resetAmount}'
+    }
   }
 }
 
