@@ -1172,7 +1172,16 @@ const confirmResetAccount = async () => {
     showResetDialog.value = false
 
     // 设置订单数据到payOrder store
-    payOrderStore.setOrderData(response.data)
+    const orderData = {
+      id: response.data.ftmoChallengeOrderId,
+      proformaNo: response.data.proformaNo,
+      balance: response.data.balance,
+      price: response.data.price,
+      accountType: response.data.accountType,
+      platform: 'MT5',
+      tradingAccountCurrency: 'USD'
+    }
+    payOrderStore.setOrderData(orderData)
 
     // 跳转到支付页面，标记为复活订单
     router.push({

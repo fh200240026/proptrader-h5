@@ -71,8 +71,8 @@ const dialogMessage = computed(() => {
 
 // 复活金额
 const resetAmount = computed(() => {
-  if (!props.account) return '$ 0.00'
-  return `$ ${props.account.resetPrice}`
+  if (!props.account) return '$0.00'
+  return `$${props.account.resetPrice}`
 })
 
 const handleCancel = () => {
