@@ -1,0 +1,814 @@
+<template>
+  <div class="pc-account-list-v2">
+    <!-- 账户列表内容 -->
+    <div v-loading="accountListLoading" element-loading-text="加载中...">
+      <template v-if="!accountListLoading && filteredAccounts.length === 0">
+        <el-empty description="暂无账户数据" />
+      </template>
+
+      <template v-else>
+        <div class="account-list-container">
+          <el-card
+            v-for="(account, index) in filteredAccounts"
+            :key="account.step + account.step1Login + index"
+            class="account-card"
+            shadow="hover"
+            :class="{
+              normal: account.type === ACCOUNT_TYPE_METHOD.PROP_TRADER,
+              free: account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT,
+              'pay-later': account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT
+            }"
+          >
+            <!-- 登录信息行 -->
+            <div class="login-row">
+              <span class="login-label">Login:</span> {{ getLoginForCredentials(account) }}
+              <span
+                class="payment-method"
+                v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
+              >
+                <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
+              </span>
+              <span
+                class="payment-method free-method"
+                v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
+                >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
+              >
+              <span class="payment-method normal-method" v-else>{{
+                t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
+              }}</span>
+            </div>
+
+            <!-- 信息行 -->
+            <div class="info-row">
+              <div class="info-item">
+                <span class="info-label">Balance:</span>
+                <span class="info-value">${{ account.balance }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Result:</span>
+                <span
+                  class="info-value"
+                  :class="{ 'text-highlight': account.taskState === ACCOUNT_TASK_STATE.ONGOING }"
+                >
+                  {{ getTaskStateText(account) }}
+                </span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Challenge Type:</span>
+                <span class="info-value">
+                  {{
+                    Number(account.challengeType) === 1
+                      ? t('HOME.ACCOUNTSIZE.ONE_STEP')
+                      : Number(account.challengeType) === 3
+                        ? t('HOME.ACCOUNTSIZE.INSTANT')
+                        : t('HOME.ACCOUNTSIZE.TWO_STEP')
+                  }}
+                </span>
+              </div>
+            </div>
+
+            <!-- 交易目标信息 -->
+            <div class="divider"></div>
+
+            <div class="info-row goals-row">
+              <div class="info-item goal-item" v-if="account.step !== 3">
+                <div class="goal-header">
+                  <span class="info-label">Profit Target</span>
+                  <el-tooltip content="目标利润" placement="top">
+                    <el-icon class="info-icon"><InfoFilled /></el-icon>
+                  </el-tooltip>
+                </div>
+                <span
+                  class="info-value goal-value"
+                  :class="{ 'na-value': getActiveStepTarget(account) === 'N/A' }"
+                >
+                  <template v-if="getActiveStepTarget(account) === 'N/A'">
+                    {{ getActiveStepTarget(account) }}
+                  </template>
+                  <template v-else>$ {{ getActiveStepTarget(account) }}</template>
+                </span>
+              </div>
+
+              <div class="info-item goal-item" v-if="account.step !== 3">
+                <div class="goal-header">
+                  <span class="info-label">Min Trading Days</span>
+                  <el-tooltip content="最少交易天数" placement="top">
+                    <el-icon class="info-icon"><InfoFilled /></el-icon>
+                  </el-tooltip>
+                </div>
+                <span
+                  class="info-value goal-value"
+                  :class="{ 'na-value': getActiveStepMinTradeDays(account) === 'N/A' }"
+                >
+                  {{ getActiveStepMinTradeDays(account) }}
+                </span>
+              </div>
+
+              <div class="info-item goal-item">
+                <div class="goal-header">
+                  <span class="info-label">Max Daily Loss</span>
+                  <el-tooltip content="最大日亏损" placement="top">
+                    <el-icon class="info-icon"><InfoFilled /></el-icon>
+                  </el-tooltip>
+                </div>
+                <span class="info-value goal-value"
+                  >$ {{ getActiveStepMaxDailyLoss(account) }}</span
+                >
+              </div>
+
+              <div class="info-item goal-item">
+                <div class="goal-header">
+                  <span class="info-label">Max Total Loss</span>
+                  <el-tooltip content="最大总亏损" placement="top">
+                    <el-icon class="info-icon"><InfoFilled /></el-icon>
+                  </el-tooltip>
+                </div>
+                <span class="info-value goal-value">$ {{ getActiveStepMaxLoss(account) }}</span>
+              </div>
+            </div>
+
+            <!-- 按钮行 -->
+            <div class="footer-row">
+              <div class="action-buttons">
+                <el-button size="small" @click="handleAction('credentials', account)">
+                  <el-icon><Key /></el-icon>
+                  Credentials
+                </el-button>
+
+                <el-button size="small" @click="handleAction('detail', account)">
+                  <el-icon><TrendCharts /></el-icon>
+                  Detail
+                </el-button>
+
+                <el-button
+                  v-if="isCertificateEnabled(account, account.step)"
+                  type="success"
+                  plain
+                  size="small"
+                  @click="handleAction('certificate', account, account.step)"
+                >
+                  <el-icon><Medal /></el-icon>
+                  {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
+                </el-button>
+
+                <el-button
+                  v-if="showNextLevelButton(account)"
+                  type="danger"
+                  size="small"
+                  :loading="getNextLevelLoading(account)"
+                  @click="handleNextLevel(account)"
+                >
+                  {{ getNextLevelButtonText(account) }}
+                </el-button>
+              </div>
+            </div>
+          </el-card>
+        </div>
+      </template>
+    </div>
+
+    <!-- 登录凭证对话框 -->
+    <el-dialog
+      v-model="showCredentialsDialog"
+      :title="t('ACCOUNT_LIST.DIALOGS.CREDENTIALS_TITLE')"
+      width="500px"
+      center
+    >
+      <template v-if="currentAccount">
+        <div class="credentials-content">
+          <div class="credential-item">
+            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.LOGIN') }}</div>
+            <div class="value">{{ getLoginForCredentials(currentAccount) }}</div>
+          </div>
+          <div class="credential-item">
+            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.PASSWORD') }}</div>
+            <div class="value">{{ currentAccount.password || '********' }}</div>
+          </div>
+          <div class="credential-item">
+            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.SERVER') }}</div>
+            <div class="value">{{ currentAccount.server || 'Demo Server' }}</div>
+          </div>
+        </div>
+      </template>
+    </el-dialog>
+
+    <!-- 证书对话框 -->
+    <CertificateDialog
+      v-if="showCertificateDialog"
+      :visible="showCertificateDialog"
+      :account="currentCertificateAccount"
+      :stepNumber="currentCertificateStep"
+      @update:visible="showCertificateDialog = $event"
+      @close="showCertificateDialog = false"
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, reactive } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { useAccountListV2Store } from '@/stores/account-list-v2'
+import { storeToRefs } from 'pinia'
+import { ROUTES } from '@/constants/routes'
+import { triggerPopup } from '@/utils/popup-event'
+import { updatePopupApi } from '@/server/api/update-popup'
+import { useI18n } from 'vue-i18n'
+import { ACCOUNT_TASK_STATE, ACCOUNT_TYPE_METHOD } from '@/constants/enums'
+import { nextLevelApi } from '@/server/api/next-level'
+import { getPayLaterDetailApi } from '@/server/api/pay-later'
+import { ElMessage } from 'element-plus'
+import { Key, TrendCharts, Medal, InfoFilled } from '@element-plus/icons-vue'
+import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
+
+const accountListV2Store = useAccountListV2Store()
+const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
+const router = useRouter()
+const route = useRoute()
+const { t } = useI18n()
+
+// 按钮、弹窗相关
+const actionLoading = ref(false)
+const showCredentialsDialog = ref(false)
+const currentAccount = ref(null)
+
+// 添加证书弹窗相关的状态
+const showCertificateDialog = ref(false)
+const currentCertificateAccount = ref(null)
+const currentCertificateStep = ref(1)
+
+// 获取任务状态文本
+const getTaskStateText = account => {
+  const { taskState } = account
+  if (taskState === ACCOUNT_TASK_STATE.ONGOING) {
+    return t('ACCOUNT_LIST.STATUS.ONGOING')
+  } else if (taskState === ACCOUNT_TASK_STATE.FAILED) {
+    return t('ACCOUNT_LIST.STATUS.FAILED')
+  } else if (taskState === ACCOUNT_TASK_STATE.CANCELED) {
+    return t('ACCOUNT_LIST.STATUS.CANCELED')
+  } else if (taskState === ACCOUNT_TASK_STATE.UNCHALLENGED) {
+    return t('ACCOUNT_LIST.STATUS.NOT_STARTED')
+  }
+  return ''
+}
+
+// 获取当前步骤的目标利润
+const getActiveStepTarget = account => {
+  const activeStep = account.step || 1
+
+  // 第三阶段没有目标利润
+  if (activeStep === 3) {
+    return 'N/A'
+  }
+
+  if (activeStep === 1) {
+    return account.step1Target || 'N/A'
+  } else if (activeStep === 2) {
+    return account.step2Target || 'N/A'
+  }
+
+  return 'N/A'
+}
+
+// 获取当前步骤的最大每日损失
+const getActiveStepMaxDailyLoss = account => {
+  const activeStep = account.step || 1
+  if (activeStep === 1) {
+    return account.step1MaxDailyLoss || 0
+  } else if (activeStep === 2) {
+    return account.step2MaxDailyLoss || 0
+  } else if (activeStep === 3) {
+    return account.step3MaxDailyLoss || 0
+  }
+  return 0
+}
+
+// 获取当前步骤的最大总损失
+const getActiveStepMaxLoss = account => {
+  const activeStep = account.step || 1
+  if (activeStep === 1) {
+    return account.step1MaxLoss || 0
+  } else if (activeStep === 2) {
+    return account.step2MaxLoss || 0
+  } else if (activeStep === 3) {
+    return account.step3MaxLoss || 0
+  }
+  return 0
+}
+
+// 获取当前步骤的最小交易天数
+const getActiveStepMinTradeDays = account => {
+  const activeStep = account.step || 1
+
+  // 第三阶段没有最小交易天数
+  if (activeStep === 3) {
+    return 'N/A'
+  }
+
+  if (activeStep === 1) {
+    return account.step1MinTradeDays || 'N/A'
+  } else if (activeStep === 2) {
+    return account.step2MinTradeDays || 'N/A'
+  }
+
+  return 'N/A'
+}
+
+// 处理按钮点击
+const handleAction = async (type, account, stepNumber) => {
+  if (actionLoading.value || !account) return
+  try {
+    actionLoading.value = true
+    currentAccount.value = account
+
+    switch (type) {
+      case 'credentials':
+        // 显示凭证对话框
+        showCredentialsDialog.value = true
+        break
+      case 'detail':
+        try {
+          await router.push({
+            name: ROUTES.ACCOUNT_DETAIL,
+            params: { id: getLoginForDetail(account) }
+          })
+        } catch (error) {
+          console.error('Navigation failed:', error)
+          ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+        }
+        break
+      case 'certificate':
+        // 判断是否可以获取证书
+        if (isCertificateEnabled(account, stepNumber)) {
+          // 打开证书弹窗
+          currentCertificateAccount.value = account
+          currentCertificateStep.value = stepNumber
+          showCertificateDialog.value = true
+        } else {
+          // 证书不可用，显示提示
+          ElMessage.warning(t('CERTIFICATE.ERRORS.NOT_AVAILABLE'))
+        }
+        break
+    }
+  } finally {
+    actionLoading.value = false
+  }
+}
+
+// 根据步骤获取登录凭证
+const getLoginForTab = (account, step) => {
+  if (!account) return ''
+
+  if (step === 1) {
+    return account.step1Login
+  } else if (step === 2) {
+    return account.step2Login
+  } else if (step === 3) {
+    return account.step3Login
+  }
+
+  return account.step1Login // 默认返回第一步登录
+}
+
+// 获取当前步骤的登录凭证
+const getLoginForCredentials = account => {
+  if (!account) return ''
+
+  // 默认使用当前步骤的登录信息
+  return getLoginForTab(account, account.step || 1)
+}
+
+// 获取用于详情页的登录凭证
+const getLoginForDetail = account => {
+  if (!account) return ''
+
+  // 默认使用当前步骤的登录信息
+  return getLoginForTab(account, account.step || 1)
+}
+
+// 判断证书按钮是否可用
+const isCertificateEnabled = (account, stepNumber) => {
+  const isOnePhaseChallenge = account.challengeType === 1
+  const isInstantChallenge = account.challengeType === 3
+
+  // Instant挑战不显示证书按钮
+  if (isInstantChallenge) {
+    return false
+  }
+
+  // 两步挑战逻辑
+  if (!isOnePhaseChallenge) {
+    // 当前阶段为2或3时，阶段1会有这个按钮
+    if ((account.step === 2 || account.step === 3) && stepNumber === 1) {
+      return true
+    }
+    // 当前阶段为3时，阶段2会有这个按钮
+    if (account.step === 3 && stepNumber === 2) {
+      return true
+    }
+  }
+  // 一步挑战逻辑
+  else {
+    // 当前阶段为3时，阶段1会有这个按钮
+    if (account.step === 3 && stepNumber === 1) {
+      return true
+    }
+  }
+
+  return false
+}
+
+// 修改nextLevelLoading为Map结构，为每个账户独立保存loading状态
+const nextLevelLoadingMap = reactive(new Map())
+
+// 根据账户获取loading状态
+const getNextLevelLoading = account => {
+  if (!account || !account.step1Login) return false
+  return nextLevelLoadingMap.get(account.step1Login) || false
+}
+
+// 设置加载状态
+const setNextLevelLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    nextLevelLoadingMap.set(account.step1Login, true)
+  } else {
+    nextLevelLoadingMap.delete(account.step1Login)
+  }
+}
+
+// 修改handleNextLevel方法，让loading状态针对特定账户
+const handleNextLevel = async account => {
+  if (getNextLevelLoading(account)) return
+
+  try {
+    setNextLevelLoading(account, true)
+    currentAccount.value = account
+    const login = getLoginForTab(account, account.step || 1)
+
+    if (!login) {
+      throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))
+    }
+
+    const response = await nextLevelApi({
+      login
+    })
+
+    // 成功响应后刷新账户列表
+    if (response?.data) {
+      await accountListV2Store.fetchAccountListV2()
+    } else {
+      ElMessage.error(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
+    }
+  } catch (error) {
+    console.error('Failed to enter next level:', error)
+
+    // 检查错误码是否为2000，如果是则显示支付弹窗
+    if (error.code === '2000') {
+      ElMessage.warning(t('ERRORS.NEXT_LEVEL.PAYMENT_REQUIRED'))
+    } else {
+      ElMessage.error(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
+    }
+  } finally {
+    setNextLevelLoading(account, false)
+  }
+}
+
+// 是否显示进入下一阶段按钮 - 使用isPassStep字段
+const showNextLevelButton = account => {
+  if (!account) return false
+
+  // 如果是第三阶段，不显示按钮
+  if (account.step === 3) return false
+
+  // 使用服务端返回的isPassStep字段判断是否可进入下一阶段
+  return account.isPassStep === true
+}
+
+// 按钮文本
+const getNextLevelButtonText = account => {
+  if (!account) return ''
+
+  if (account.step === 1) {
+    if (account.challengeType === 1) {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
+    } else {
+      return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PHASE_EVALUATION')
+    }
+  } else if (account.step === 2) {
+    return t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.START_PROP_TRADER_ACCOUNT')
+  }
+  return ''
+}
+
+// 获取账户列表
+onMounted(async () => {
+  try {
+    const data = await accountListV2Store.fetchAccountListV2()
+
+    // 检查是否有需要弹窗的账户
+    const popupAccounts = data.filter(account => account.isNeedPopup > 0)
+    if (popupAccounts.length > 0) {
+      // 按顺序触发弹窗并更新状态
+      for (const account of popupAccounts) {
+        try {
+          // 先触发对应的弹窗
+          if (account.isNeedPopup === 1) {
+            triggerPopup('ACCOUNT_DISCOUNT')
+          } else if (account.isNeedPopup === 2) {
+            triggerPopup('ACCOUNT_BUY_ONE_GET_ONE')
+          }
+
+          // 获取当前账户的登录信息
+          const loginToUpdate = getLoginForCredentials(account)
+          if (loginToUpdate) {
+            // 更新弹窗状态
+            await updatePopupApi({ login: loginToUpdate })
+          }
+        } catch (error) {
+          console.error('Failed to update popup status:', error)
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Failed to fetch account list:', error)
+    ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.pc-account-list-v2 {
+  font-family: $font-family-sf-ui-display;
+
+  .account-card {
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    }
+
+    &.normal {
+      .payment-method {
+        // 删除旧的样式
+      }
+    }
+
+    &.free {
+      .payment-method {
+        // 删除旧的样式
+      }
+    }
+
+    &.pay-later {
+      .payment-method {
+        // 删除旧的样式
+      }
+    }
+
+    :deep(.el-card__body) {
+      padding: 16px;
+    }
+
+    .login-row {
+      display: flex;
+      align-items: center;
+      color: #333;
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-weight: 500;
+
+      .login-label {
+        font-weight: bold;
+      }
+
+      .payment-method {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        background: #fff;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 4px;
+        margin-left: 8px;
+      }
+
+      .normal-method {
+        position: relative;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-variation-settings: 'opsz' auto;
+        background: linear-gradient(90deg, #fdb739 0%, #f36e41 100%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+        line-height: normal;
+        text-transform: capitalize;
+        letter-spacing: 0;
+        overflow: hidden;
+
+        &::before {
+          position: absolute;
+          inset: 0;
+          padding: 1px;
+          background: linear-gradient(180deg, #fdb839 0%, #f36d42 100%);
+          content: '';
+          border-radius: 4px;
+          mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+          mask-composite: xor;
+          mask-composite: exclude;
+          pointer-events: none;
+        }
+      }
+
+      .free-method {
+        position: relative;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-variation-settings: 'opsz' auto;
+        background: linear-gradient(90deg, #0eeeb3 0%, #02a7ef 100%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+        line-height: normal;
+        text-transform: capitalize;
+        letter-spacing: 0;
+        overflow: hidden;
+
+        &::before {
+          position: absolute;
+          inset: 0;
+          padding: 1px;
+          background: linear-gradient(180deg, #0ff0b3 0%, #02a7f0 100%);
+          content: '';
+          border-radius: 4px;
+          mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+          mask-composite: xor;
+          mask-composite: exclude;
+          pointer-events: none;
+        }
+      }
+
+      .pay-later-method {
+        display: inline-block;
+        padding: 4px 10px;
+        border: 1px solid #0ff0b3;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: 0;
+        font-variation-settings: 'opsz' auto;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      color: #333;
+      gap: 16px;
+
+      .info-item {
+        display: flex;
+        align-items: center;
+      }
+
+      .info-label {
+        color: #a2acbd;
+        margin-right: 6px;
+        font-size: 14px;
+      }
+
+      .info-value {
+        color: #333;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .text-highlight {
+        color: #e35728;
+        font-weight: bold;
+      }
+
+      &.goals-row {
+        .goal-item {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+
+          .goal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+
+            .info-icon {
+              color: #a2acbd;
+              font-size: 14px;
+              margin-left: 4px;
+              cursor: pointer;
+            }
+          }
+
+          .goal-value {
+            color: #057487;
+            font-weight: bold;
+
+            &.na-value {
+              color: #e35728;
+            }
+          }
+        }
+      }
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background-color: #eaeaea;
+      margin: 10px 0;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+
+      .action-buttons {
+        display: flex;
+        gap: 10px;
+
+        .el-button {
+          display: flex;
+          align-items: center;
+          margin-right: 0;
+          margin-left: 0;
+          border-radius: 4px;
+
+          .el-icon {
+            margin-right: 5px;
+          }
+        }
+      }
+    }
+  }
+
+  .credentials-content {
+    .credential-item {
+      display: flex;
+      margin-bottom: 15px;
+
+      .label {
+        width: 100px;
+        font-weight: bold;
+      }
+
+      .value {
+        flex: 1;
+      }
+    }
+  }
+}
+
+// 布局
+.account-list-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// 全局样式覆盖
+:deep(.el-loading-mask) {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+:deep(.el-select-dropdown__item) {
+  color: #333;
+}
+
+:deep(.el-button) {
+  --el-button-hover-bg-color: #f5f7fa;
+  --el-button-hover-text-color: #057487;
+  --el-button-hover-border-color: #057487;
+}
+</style>

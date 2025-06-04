@@ -14,6 +14,8 @@ import AboutUs from '@/pc/views/about-us/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
+const PropTraderAccountsOverview = () =>
+  import('@/pc/views/prop-trader/accounts-overview/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -106,6 +108,26 @@ export const pcNestedRoutes = [
           //     keepAlive: true
           //   }
           // }
+        ]
+      },
+      {
+        path: '/prop-trader',
+        name: ROUTES.PC.PROP_TRADER,
+        component: Trading, // 使用相同的布局组件
+        redirect: '/prop-trader/accounts-overview',
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'accounts-overview',
+            name: ROUTES.PC.ACCOUNTS_OVERVIEW,
+            component: PropTraderAccountsOverview,
+            meta: {
+              keepAlive: true
+            }
+          }
         ]
       },
       {

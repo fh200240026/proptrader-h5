@@ -38,6 +38,7 @@ export default {
       mediaQuery: false,
       replace: true,
       include: [/\/pc\//],
+      exclude: [/\/pc\/styles\//, /\/pc\/prop-trader\//],
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
