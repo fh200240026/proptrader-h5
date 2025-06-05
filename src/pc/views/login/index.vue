@@ -181,7 +181,7 @@ const handleLogin = async formData => {
     )
 
     showToast(MESSAGES.SUCCESS.LOGIN)
-    router.push({ name: ROUTES.HOME })
+    router.push({ name: ROUTES.PC.HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
   } finally {
@@ -245,7 +245,7 @@ const handleRegister = async formData => {
     )
 
     // 直接跳转到首页
-    router.push({ name: ROUTES.HOME })
+    router.push({ name: ROUTES.PC.HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))
     if (error.code === '1007') {
@@ -291,7 +291,7 @@ onMounted(() => {
 .login-page {
   position: relative;
   width: 100%;
-  max-width: 800px;
+  max-width: 600px;
   padding: 0 22px 40px;
   background: #0d1b36;
   color: $text-white-0;

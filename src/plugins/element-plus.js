@@ -39,7 +39,10 @@ import {
   ElMessage,
   ElMessageBox,
   ElNotification,
-  ElLoading
+  ElLoading,
+
+  // 导航
+  ElDropdown
 } from 'element-plus'
 
 // 导入图标组件
@@ -83,7 +86,10 @@ const elementPlusPlugins = [
 
   // 反馈组件
   ElAlert,
-  ElDialog
+  ElDialog,
+
+  // 导航组件
+  ElDropdown
 ]
 
 // Element Plus 图标组件列表

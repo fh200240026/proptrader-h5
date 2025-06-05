@@ -1,75 +1,75 @@
 <template>
-  <div class="forgot-password-page">
-    <BackButton />
+  <div class="forgot-container">
+    <div class="forgot-password-page">
+      <div class="form-container">
+        <Logo />
+        <p class="form-tip">{{ t('TIPS.FORGOT_PASSWORD') }}</p>
 
-    <div class="form-container">
-      <Logo />
-      <p class="form-tip">{{ t('TIPS.FORGOT_PASSWORD') }}</p>
-
-      <div class="input-wrapper">
-        <van-field
-          v-model="formData.email"
-          :placeholder="t('PLACEHOLDERS.EMAIL')"
-          clearable
-          :error="!!emailError"
-          :error-message="emailError"
-          @focus="emailError = ''"
-        />
-      </div>
-
-      <div class="input-wrapper verification-wrapper">
-        <div class="verification-container">
+        <div class="input-wrapper">
           <van-field
-            v-model="formData.verificationCode"
-            :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
-            class="code-input"
+            v-model="formData.email"
+            :placeholder="t('PLACEHOLDERS.EMAIL')"
             clearable
-            :disabled="!formData.email || isVerifying"
-            :error="!!codeError"
-            :error-message="codeError"
-            @focus="codeError = ''"
+            :error="!!emailError"
+            :error-message="emailError"
+            @focus="emailError = ''"
           />
-          <van-button
-            size="small"
-            type="primary"
-            class="send-code-btn"
-            :loading="sendCodeLoading"
-            :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
-            @click="handleSendCode"
-          >
-            {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
-          </van-button>
         </div>
-      </div>
 
-      <div class="input-wrapper">
-        <van-field
-          v-model="formData.password"
-          :type="showPassword ? 'text' : 'password'"
-          :placeholder="t('PLACEHOLDERS.NEW_PASSWORD')"
-          class="password-field"
-          clearable
-          :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
-          :error="!!passwordError"
-          :error-message="passwordError"
-          @click-right-icon="showPassword = !showPassword"
-          @focus="passwordError = ''"
-          autocomplete="new-password"
-        />
-      </div>
+        <div class="input-wrapper verification-wrapper">
+          <div class="verification-container">
+            <van-field
+              v-model="formData.verificationCode"
+              :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
+              class="code-input"
+              clearable
+              :disabled="!formData.email || isVerifying"
+              :error="!!codeError"
+              :error-message="codeError"
+              @focus="codeError = ''"
+            />
+            <van-button
+              size="small"
+              type="primary"
+              class="send-code-btn"
+              :loading="sendCodeLoading"
+              :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
+              @click="handleSendCode"
+            >
+              {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
+            </van-button>
+          </div>
+        </div>
 
-      <van-button
-        block
-        type="primary"
-        class="submit-button"
-        :loading="resetPasswordLoading"
-        :disabled="!canSubmit || resetPasswordLoading"
-        @click="handleSubmit"
-      >
-        {{ t('BUTTONS.SUBMIT') }}
-      </van-button>
+        <div class="input-wrapper">
+          <van-field
+            v-model="formData.password"
+            :type="showPassword ? 'text' : 'password'"
+            :placeholder="t('PLACEHOLDERS.NEW_PASSWORD')"
+            class="password-field"
+            clearable
+            :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
+            :error="!!passwordError"
+            :error-message="passwordError"
+            @click-right-icon="showPassword = !showPassword"
+            @focus="passwordError = ''"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <van-button
+          block
+          type="primary"
+          class="submit-button"
+          :loading="resetPasswordLoading"
+          :disabled="!canSubmit || resetPasswordLoading"
+          @click="handleSubmit"
+        >
+          {{ t('BUTTONS.SUBMIT') }}
+        </van-button>
+      </div>
+      <div class="bottom-container"></div>
     </div>
-    <div class="bottom-container"></div>
   </div>
 </template>
 
@@ -83,8 +83,7 @@ import { forgetPasswordApi } from '@server/api/forget-password'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
-import Logo from '@components/common/Logo.vue'
-import BackButton from '@components/common/BackButton.vue'
+import Logo from './Logo.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -201,8 +200,17 @@ const handleSubmit = async () => {
 </script>
 
 <style lang="scss" scoped>
-.forgot-password-page {
+.forgot-container {
+  width: 100%;
   height: 100%;
+  background: #0d1b36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.forgot-password-page {
+  width: 100%;
+  max-width: 600px;
   padding: 44px 24px 0;
   background: #0d1b36;
   color: $text-white-0;

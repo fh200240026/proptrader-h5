@@ -3,6 +3,8 @@ import { ROUTES } from '@/constants/routes'
 import { t } from '@/plugins/i18n'
 import { showToast } from 'vant'
 import { AUTH_WHITE_LIST } from '@/config/white-list'
+import { detectDeviceType } from '@/composables/useDeviceType'
+const isPC = detectDeviceType()
 
 // 处理身份验证
 export function setupAuthGuard(router) {
@@ -13,7 +15,7 @@ export function setupAuthGuard(router) {
     if (AUTH_WHITE_LIST.includes(to.name)) {
       // 如果已登录且要访问登录页，重定向到首页
       if (token && to.name === ROUTES.LOGIN) {
-        next({ name: ROUTES.HOME })
+        next({ name: isPC ? ROUTES.PC.HOME : ROUTES.HOME })
         return
       }
       next()
