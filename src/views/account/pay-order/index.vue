@@ -42,7 +42,7 @@
                 <img src="@/assets/images/icon_jiantoutiaozhuan_white@2x.png" class="arrow-icon" />
               </div>
             </div>
-            <div class="info-item" v-if="!isFromReset">
+            <div class="info-item" v-if="!isFromReset && !isResetOrder">
               <span class="label">{{ t('PAY_ORDER.LABELS.COUPON') }}</span>
               <div class="value with-arrow" @click="showCouponSheet = true">
                 <span :class="{ highlight: selectedCoupons.length > 0 }">
@@ -82,7 +82,7 @@
 
     <!-- 优惠券选择弹窗 -->
     <bottom-action-sheet
-      v-if="!isFromReset"
+      v-if="!isFromReset && !isResetOrder"
       v-model="showCouponSheet"
       :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
       multiple
@@ -213,6 +213,7 @@ const isFromMyBilling = computed(() => route.query.from === 'billing')
 
 // 判断是否为复活订单
 const isFromReset = computed(() => route.query.from === 'reset')
+const isResetOrder = computed(() => accountData.value.isResetOrder === 1)
 
 // 获取可用优惠券列表
 const fetchValidCoupons = async () => {

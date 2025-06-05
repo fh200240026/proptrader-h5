@@ -1173,11 +1173,11 @@ const confirmResetAccount = async () => {
 
     // 设置订单数据到payOrder store
     const orderData = {
-      id: response.data.ftmoChallengeOrderId,
-      proformaNo: response.data.proformaNo,
-      balance: response.data.balance,
-      price: response.data.price,
-      accountType: response.data.accountType,
+      id: response.data?.ftmoChallengeOrderId,
+      proformaNo: response.data?.proformaNo,
+      balance: response.data?.balance,
+      price: response.data?.price,
+      accountType: response.data?.accountTypeStr,
       platform: 'MT5',
       tradingAccountCurrency: 'USD'
     }

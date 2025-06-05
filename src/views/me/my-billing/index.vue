@@ -208,6 +208,7 @@ const handlePay = bill => {
     balance: bill.balance,
     price: bill.price,
     accountType: bill.accountTypeStr,
+    isResetOrder: bill.isResetOrder,
     platform: 'MT5',
     tradingAccountCurrency: 'USD'
   }
