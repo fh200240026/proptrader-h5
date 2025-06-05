@@ -92,6 +92,7 @@ import { useI18n } from 'vue-i18n'
 import StartChallengeButton from './StartChallengeButton.vue'
 import { useThemeColor } from '@/composables/useThemeColor'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { asyncWindowOpen } from '@/utils/window-utils'
 
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
@@ -235,7 +236,8 @@ const handleBannerClick = banner => {
     })
   } else if (banner.jumpType === 1) {
     // 外部跳转
-    window.open(banner.url, '_blank')
+    // window.open(banner.url, '_blank')
+    asyncWindowOpen(banner.url)
   }
 }
 
