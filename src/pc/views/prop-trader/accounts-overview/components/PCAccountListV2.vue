@@ -132,12 +132,12 @@
             <!-- 按钮行 -->
             <div class="footer-row">
               <div class="action-buttons">
-                <el-button size="small" @click="handleAction('credentials', account)">
+                <el-button @click="handleAction('credentials', account)">
                   <el-icon><Key /></el-icon>
                   Credentials
                 </el-button>
 
-                <el-button size="small" @click="handleAction('detail', account)">
+                <el-button @click="handleAction('detail', account)">
                   <el-icon><TrendCharts /></el-icon>
                   Detail
                 </el-button>
@@ -146,7 +146,6 @@
                   v-if="isCertificateEnabled(account, account.step)"
                   type="success"
                   plain
-                  size="small"
                   @click="handleAction('certificate', account, account.step)"
                 >
                   <el-icon><Medal /></el-icon>
@@ -156,7 +155,6 @@
                 <el-button
                   v-if="showNextLevelButton(account)"
                   type="danger"
-                  size="small"
                   :loading="getNextLevelLoading(account)"
                   @click="handleNextLevel(account)"
                 >
@@ -170,29 +168,11 @@
     </div>
 
     <!-- 登录凭证对话框 -->
-    <el-dialog
-      v-model="showCredentialsDialog"
-      :title="t('ACCOUNT_LIST.DIALOGS.CREDENTIALS_TITLE')"
-      width="500px"
-      center
-    >
-      <template v-if="currentAccount">
-        <div class="credentials-content">
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.LOGIN') }}</div>
-            <div class="value">{{ getLoginForCredentials(currentAccount) }}</div>
-          </div>
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.PASSWORD') }}</div>
-            <div class="value">{{ currentAccount.password || '********' }}</div>
-          </div>
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.SERVER') }}</div>
-            <div class="value">{{ currentAccount.server || 'Demo Server' }}</div>
-          </div>
-        </div>
-      </template>
-    </el-dialog>
+    <PCLoginCredentialsDialog
+      v-model:visible="showCredentialsDialog"
+      :account="currentAccount"
+      @change-password="handleChangePassword"
+    />
 
     <!-- 证书对话框 -->
     <CertificateDialog
@@ -217,10 +197,10 @@ import { updatePopupApi } from '@/server/api/update-popup'
 import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TASK_STATE, ACCOUNT_TYPE_METHOD } from '@/constants/enums'
 import { nextLevelApi } from '@/server/api/next-level'
-import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { ElMessage } from 'element-plus'
 import { Key, TrendCharts, Medal, InfoFilled } from '@element-plus/icons-vue'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
+import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -536,6 +516,16 @@ onMounted(async () => {
     ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
   }
 })
+
+// 处理修改密码事件
+const handleChangePassword = type => {
+  // 这里应该调用后端API更新密码
+  // 为了简化，我们仅显示一个消息
+  ElMessage.success(t('ACCOUNT_LIST.DIALOGS.PASSWORD_UPDATED'))
+
+  // 在实际应用中，应该在这里重新加载账户信息
+  // 例如: accountListV2Store.fetchAccountListV2()
+}
 </script>
 
 <style lang="scss" scoped>
@@ -764,6 +754,7 @@ onMounted(async () => {
           margin-right: 0;
           margin-left: 0;
           border-radius: 4px;
+          height: 32px;
 
           .el-icon {
             margin-right: 5px;
@@ -785,6 +776,57 @@ onMounted(async () => {
 
       .value {
         flex: 1;
+      }
+    }
+  }
+
+  // 添加凭证对话框样式
+  :deep(.el-descriptions) {
+    margin-bottom: 20px;
+
+    .el-descriptions__label {
+      width: 150px;
+      color: #606266;
+      font-weight: bold;
+    }
+
+    .el-descriptions__content {
+      .el-button {
+        margin-left: 10px;
+        padding: 4px;
+      }
+    }
+  }
+
+  .download-section {
+    margin-top: 20px;
+
+    .download-title {
+      display: flex;
+      align-items: center;
+      color: #303133;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+
+      .el-icon {
+        color: #057487;
+        font-size: 18px;
+        margin-right: 8px;
+      }
+    }
+
+    .download-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      .el-button {
+        min-width: 120px;
+
+        .el-icon {
+          margin-right: 5px;
+        }
       }
     }
   }

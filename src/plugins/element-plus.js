@@ -43,7 +43,23 @@ import {
 } from 'element-plus'
 
 // 导入图标组件
-import { Key, TrendCharts, Medal, Flag, Check, InfoFilled } from '@element-plus/icons-vue'
+import {
+  Key,
+  TrendCharts,
+  Medal,
+  Flag,
+  Check,
+  InfoFilled,
+  View,
+  Hide,
+  Download,
+  Monitor,
+  Apple,
+  Cellphone,
+  Connection,
+  Iphone,
+  DocumentCopy
+} from '@element-plus/icons-vue'
 
 // Element Plus 常用组件列表
 const elementPlusPlugins = [
@@ -87,7 +103,23 @@ const elementPlusPlugins = [
 ]
 
 // Element Plus 图标组件列表
-const elementPlusIcons = [Key, TrendCharts, Medal, Flag, Check, InfoFilled]
+const elementPlusIcons = [
+  Key,
+  TrendCharts,
+  Medal,
+  Flag,
+  Check,
+  InfoFilled,
+  View,
+  Hide,
+  Download,
+  Monitor,
+  Apple,
+  Cellphone,
+  Connection,
+  Iphone,
+  DocumentCopy
+]
 
 /**
  * 设置 Element Plus
