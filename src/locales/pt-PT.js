@@ -669,6 +669,11 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Meta de\nLucro ${amount}',
           PASS: 'APROVADO',
           NOT_PASS: 'NÃO APROVADO'
+        },
+        FLOATING_PNL: {
+          LABEL: 'P/L\nFlutuante ${amount}',
+          PASS: 'APROVADO',
+          NOT_PASS: 'NÃO APROVADO'
         }
       },
       BUTTONS: {
@@ -680,6 +685,40 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Você precisa fazer login para atualizar',
         REFRESH_SUCCESS: 'Dados atualizados com sucesso',
         REFRESH_FAILED: 'Falha ao atualizar dados'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Características',
+      TABLE_HEADERS: {
+        FEATURE: 'Característica',
+        ALLOWED: 'Permitido',
+        RESULT: 'Resultado'
+      },
+      NEWS_TRADING: 'Negociação em Horário de Notícias',
+      WEEKEND_HOLDING: 'Manutenção no Fim de Semana',
+      OVERNIGHT_HOLDING: 'Manutenção Durante a Noite'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Condições de Pagamento',
+      TABLE_HEADERS: {
+        CONDITION: 'Condição de Pagamento',
+        RESULTS: 'Resultados',
+        SUMMARY: 'Resumo'
+      },
+      PASS: 'APROVADO',
+      NOT_PASS: 'NÃO APROVADO',
+      CONSISTENCY_SCORE: 'Pontuação de Consistência {percent}%',
+      SAFETY_CUSHION: 'Amortecedor de Segurança {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'A perda máxima não pode exceder o lucro máximo',
+      YES: 'Sim',
+      NO: 'Não',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'Você precisa atingir uma pontuação de consistência de {percent}% na conta instantânea para solicitar o pagamento. Se você não atingir a pontuação de consistência de {percent}%, você pode continuar negociando até atingir a pontuação de consistência. Isso significa que o dia de maior lucro não pode exceder {percent}% do lucro.',
+        SAFETY_CUSHION:
+          'Os primeiros {percent}% de lucro gerados na conta instantânea não podem ser usados como solicitação de pagamento, mas sim como um amortecedor de segurança, que protege sua conta de atingir o limite de perda diária de {percent}%.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'A perda máxima na conta não pode exceder o lucro máximo. Se esta condição não for atendida, você deve continuar negociando até que a perda máxima não exceda mais o lucro máximo.'
       }
     },
     STATISTICS: {

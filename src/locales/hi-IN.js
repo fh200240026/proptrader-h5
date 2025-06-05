@@ -660,6 +660,11 @@ export const TEXTS = {
           LABEL: 'लाभ लक्ष्य\n${amount}',
           PASS: 'पास',
           NOT_PASS: 'पास नहीं'
+        },
+        FLOATING_PNL: {
+          LABEL: 'फ्लोटिंग P/L\n${amount}',
+          PASS: 'पास',
+          NOT_PASS: 'पास नहीं'
         }
       },
       BUTTONS: {
@@ -671,6 +676,40 @@ export const TEXTS = {
         LOGIN_REQUIRED: 'आपको लॉगिन करने की आवश्यकता है जिससे आप डेटा अपडेट कर सकें',
         REFRESH_SUCCESS: 'डेटा सफलतापूर्वक अपडेट हो गई',
         REFRESH_FAILED: 'डेटा अपडेट में विफलता हुई'
+      }
+    },
+    FEATURES: {
+      TITLE: 'विशेषताएं',
+      TABLE_HEADERS: {
+        FEATURE: 'विशेषता',
+        ALLOWED: 'अनुमति है',
+        RESULT: 'परिणाम'
+      },
+      NEWS_TRADING: 'समाचार समय ट्रेडिंग',
+      WEEKEND_HOLDING: 'सप्ताहांत होल्डिंग',
+      OVERNIGHT_HOLDING: 'रात्रि होल्डिंग'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'भुगतान शर्तें',
+      TABLE_HEADERS: {
+        CONDITION: 'भुगतान शर्त',
+        RESULTS: 'परिणाम',
+        SUMMARY: 'सारांश'
+      },
+      PASS: 'पास',
+      NOT_PASS: 'पास नहीं',
+      CONSISTENCY_SCORE: '{percent}% स्थिरता स्कोर',
+      SAFETY_CUSHION: '{percent}% सुरक्षा कुशन',
+      MAX_LOSS_OVER_MAX_PROFIT: 'अधिकतम हानि अधिकतम लाभ से अधिक नहीं हो सकती',
+      YES: 'हाँ',
+      NO: 'नहीं',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'आपको इनाम का अनुरोध करने के लिए तत्काल खाते पर {percent}% स्थिरता स्कोर पूरा करना होगा। यदि आप {percent}% स्थिरता स्कोर पूरा नहीं करते हैं, तो आप स्थिरता स्कोर पूरा होने तक ट्रेडिंग जारी रख सकते हैं। इसका मतलब है कि अधिकतम लाभ दिन लाभ के {percent}% से अधिक नहीं हो सकता।',
+        SAFETY_CUSHION:
+          'तत्काल खाते पर उत्पन्न पहले {percent}% लाभ को इनाम के रूप में अनुरोध नहीं किया जा सकता, बल्कि सुरक्षा कुशन के रूप में, इनाम का अनुरोध करके आपके खाते को {percent}% दैनिक हानि सीमा तक पहुंचने से बचाने के लिए।',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'खाते पर अधिकतम हानि अधिकतम लाभ से अधिक नहीं हो सकती। यदि यह शर्त पूरी नहीं होती है, तो आपको तब तक ट्रेडिंग जारी रखनी होगी जब तक कि अधिकतम हानि अधिकतम लाभ से अधिक न हो।'
       }
     },
     STATISTICS: {

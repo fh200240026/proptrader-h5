@@ -654,6 +654,11 @@ export const TEXTS = {
           LABEL: '盈利目标\n${amount}',
           PASS: 'PASS',
           NOT_PASS: 'NOT PASS'
+        },
+        FLOATING_PNL: {
+          LABEL: '浮动 P/L\n${amount}',
+          PASS: 'PASS',
+          NOT_PASS: 'NOT PASS'
         }
       },
       BUTTONS: {
@@ -665,6 +670,40 @@ export const TEXTS = {
         LOGIN_REQUIRED: '您需要登录才能刷新',
         REFRESH_SUCCESS: '刷新成功',
         REFRESH_FAILED: '刷新失败'
+      }
+    },
+    FEATURES: {
+      TITLE: '特性',
+      TABLE_HEADERS: {
+        FEATURE: '特性',
+        ALLOWED: '是否允许',
+        RESULT: '结果'
+      },
+      NEWS_TRADING: '新闻时间交易',
+      WEEKEND_HOLDING: '周末持仓',
+      OVERNIGHT_HOLDING: '隔夜持仓'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: '支付条件',
+      TABLE_HEADERS: {
+        CONDITION: '支付条件',
+        RESULTS: '结果',
+        SUMMARY: '摘要'
+      },
+      PASS: 'PASS',
+      NOT_PASS: 'NOT PASS',
+      CONSISTENCY_SCORE: '{percent}% 一致性评分',
+      SAFETY_CUSHION: '{percent}% 安全缓冲',
+      MAX_LOSS_OVER_MAX_PROFIT: '最大亏损不能超过最大盈利',
+      YES: '是',
+      NO: '否',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          '您需要满足即时账户上的{percent}%一致性评分才能请求奖励。如果您不满足{percent}%一致性评分，您可以继续交易直到满足一致性评分。这意味着最大获利日不能超过利润的{percent}%。',
+        SAFETY_CUSHION:
+          '即时账户上产生的前{percent}%利润不能作为奖励请求，而是作为安全缓冲，通过请求奖励来保护您的账户，避免触及{percent}%每日损失限制。',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          '账户上的最大亏损不得超过最大盈利。如果不满足此条件，您必须继续交易，直到最大亏损不再超过最大盈利。'
       }
     },
     STATISTICS: {
@@ -1582,7 +1621,7 @@ export const TEXTS = {
         The Challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
         <br/><br/>
         2.2. 4% Maximum Daily Loss Limit<br/>
-        This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+        This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
         <br/>
         Current daily loss = results of closed positions of this day + result of open positions.<br/>
         <br/><br/>
@@ -1633,7 +1672,7 @@ export const TEXTS = {
       The practitioner phase is just to confirm the results and outcomes of the student phase. During the practitioner phase, you must achieve a profit target of 5% without breaching any other rule and have 4 minimum trading days.
       <br/><br/>
       2.3. 5% Maximum Daily Loss Limit<br/>
-      This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
       <br/> 
       Current daily loss = results of closed positions of this day + result of open positions.
       <br/><br/>

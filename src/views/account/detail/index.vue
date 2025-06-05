@@ -6,13 +6,13 @@
         <current-results-chart :results="tradeDetail" />
 
         <!-- Trader Challenge 信息卡片 -->
-        <trader-challenge :account="tradeDetail" />
+        <trader-challenge v-if="!isStepDone" :account="tradeDetail" />
 
         <!-- Current Results 信息卡片 -->
-        <current-results :results="tradeDetail" />
+        <current-results v-if="!isStepDone" :results="tradeDetail" />
 
         <!-- Consistency Score 信息卡片 -->
-        <consistency-score :score="tradeDetail?.consistencyScore" />
+        <consistency-score v-if="!isStepDone" :score="tradeDetail?.consistencyScore" />
 
         <!-- Objectives 信息卡片 -->
         <objectives
@@ -22,8 +22,18 @@
           @data-refreshed="fetchTradeDetail"
         />
 
+        <!-- Account Features 信息卡片 -->
+        <account-features :account-features="tradeDetail?.accountFeatures" />
+
+        <!-- Payout Conditions 信息卡片 - 即时挑战时显示 -->
+        <payout-conditions
+          v-if="tradeDetail?.challengeType === 3"
+          :payout-conditions="tradeDetail?.payoutConditions"
+          @data-refreshed="fetchTradeDetail"
+        />
+
         <!-- Statistics 信息卡片 -->
-        <statistics :statistics="tradeDetail?.statistics" />
+        <statistics v-if="!isStepDone" :statistics="tradeDetail?.statistics" />
 
         <!-- Daily Summary 信息卡片 -->
         <daily-summary :summary="tradeDetail?.dailySummary" />
@@ -65,6 +75,8 @@ import Statistics from './components/Statistics.vue'
 import DailySummary from './components/DailySummary.vue'
 import TradingJournal from './components/TradingJournal.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
+import PayoutConditions from './components/PayoutConditions.vue'
+import AccountFeatures from './components/AccountFeatures.vue'
 
 const { t } = useI18n()
 
@@ -86,6 +98,11 @@ const currentPage = ref(1)
 const pageSize = 3
 const sortBy = ref('')
 const containerRef = ref(null)
+
+// 计算是否显示步骤相关组件
+const isStepDone = computed(() => {
+  return route.query.isStepDone === 'true'
+})
 
 // 获取交易详情数据
 const fetchTradeDetail = async () => {

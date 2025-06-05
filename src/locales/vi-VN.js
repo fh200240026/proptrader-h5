@@ -658,6 +658,11 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
           LABEL: 'Mục tiêu lợi nhuận\n${amount}',
           PASS: 'ĐẠT',
           NOT_PASS: 'KHÔNG ĐẠT'
+        },
+        FLOATING_PNL: {
+          LABEL: 'Lợi nhuận thả nổi\n${amount}',
+          PASS: 'ĐẠT',
+          NOT_PASS: 'KHÔNG ĐẠT'
         }
       },
       BUTTONS: {
@@ -669,6 +674,40 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         LOGIN_REQUIRED: 'Bạn cần đăng nhập để cập nhật',
         REFRESH_SUCCESS: 'Cập nhật thành công',
         REFRESH_FAILED: 'Cập nhật thất bại'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Tính năng',
+      TABLE_HEADERS: {
+        FEATURE: 'Tính năng',
+        ALLOWED: 'Cho phép',
+        RESULT: 'Kết quả'
+      },
+      NEWS_TRADING: 'Giao dịch tin tức',
+      WEEKEND_HOLDING: 'Giữ vị thế cuối tuần',
+      OVERNIGHT_HOLDING: 'Giữ vị thế qua đêm'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Điều kiện thanh toán',
+      TABLE_HEADERS: {
+        CONDITION: 'Điều kiện thanh toán',
+        RESULTS: 'Kết quả',
+        SUMMARY: 'Tóm tắt'
+      },
+      PASS: 'ĐẠT',
+      NOT_PASS: 'KHÔNG ĐẠT',
+      CONSISTENCY_SCORE: '{percent}% Điểm nhất quán',
+      SAFETY_CUSHION: '{percent}% Đệm an toàn',
+      MAX_LOSS_OVER_MAX_PROFIT: 'Thua lỗ tối đa không được vượt quá lợi nhuận tối đa',
+      YES: 'Có',
+      NO: 'Không',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'Bạn cần đạt {percent}% điểm nhất quán trên tài khoản tức thì để yêu cầu phần thưởng. Nếu bạn không đạt {percent}% điểm nhất quán, bạn có thể tiếp tục giao dịch cho đến khi đạt được điểm nhất quán. Điều này có nghĩa là ngày lợi nhuận tối đa không được vượt quá {percent}% lợi nhuận.',
+        SAFETY_CUSHION:
+          '{percent}% lợi nhuận đầu tiên được tạo ra trên tài khoản tức thì không thể được yêu cầu làm phần thưởng, mà được sử dụng làm đệm an toàn để bảo vệ tài khoản của bạn khỏi việc chạm đến giới hạn thua lỗ hàng ngày {percent}% khi yêu cầu phần thưởng.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'Thua lỗ tối đa trên tài khoản không được vượt quá lợi nhuận tối đa. Nếu không đáp ứng điều kiện này, bạn phải tiếp tục giao dịch cho đến khi thua lỗ tối đa không còn vượt quá lợi nhuận tối đa.'
       }
     },
     STATISTICS: {

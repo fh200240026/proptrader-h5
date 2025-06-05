@@ -667,6 +667,11 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Objectif de profit\n${amount}',
           PASS: 'RÉUSSI',
           NOT_PASS: 'NON RÉUSSI'
+        },
+        FLOATING_PNL: {
+          LABEL: 'P/L flottant\n${amount}',
+          PASS: 'RÉUSSI',
+          NOT_PASS: 'NON RÉUSSI'
         }
       },
       BUTTONS: {
@@ -678,6 +683,40 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Vous devez vous connecter pour actualiser',
         REFRESH_SUCCESS: 'Données actualisées avec succès',
         REFRESH_FAILED: "Échec de l'actualisation des données"
+      }
+    },
+    FEATURES: {
+      TITLE: 'Fonctionnalités',
+      TABLE_HEADERS: {
+        FEATURE: 'Fonctionnalité',
+        ALLOWED: 'Autorisé',
+        RESULT: 'Résultat'
+      },
+      NEWS_TRADING: 'Trading pendant les actualités',
+      WEEKEND_HOLDING: 'Détention en weekend',
+      OVERNIGHT_HOLDING: 'Détention overnight'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Conditions de paiement',
+      TABLE_HEADERS: {
+        CONDITION: 'Condition de paiement',
+        RESULTS: 'Résultats',
+        SUMMARY: 'Résumé'
+      },
+      PASS: 'RÉUSSI',
+      NOT_PASS: 'NON RÉUSSI',
+      CONSISTENCY_SCORE: 'Score de cohérence {percent}%',
+      SAFETY_CUSHION: 'Marge de sécurité {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'La perte maximale ne peut pas dépasser le profit maximal',
+      YES: 'Oui',
+      NO: 'Non',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          "Vous devez atteindre un score de cohérence de {percent}% sur votre compte instantané pour demander une récompense. Si vous n'atteignez pas le score de cohérence de {percent}%, vous pouvez continuer à trader jusqu'à ce que vous atteigniez le score de cohérence. Cela signifie que le jour de profit maximum ne peut pas dépasser {percent}% du profit.",
+        SAFETY_CUSHION:
+          'Les premiers {percent}% de profit générés sur le compte instantané ne peuvent pas être demandés comme récompense, mais servent de marge de sécurité pour protéger votre compte contre le déclenchement de la limite de perte quotidienne de {percent}% lors de la demande de récompense.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          "La perte maximale sur le compte ne peut pas dépasser le profit maximal. Si cette condition n'est pas remplie, vous devez continuer à trader jusqu'à ce que la perte maximale ne dépasse plus le profit maximal."
       }
     },
     STATISTICS: {

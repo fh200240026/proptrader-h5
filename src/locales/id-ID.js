@@ -663,6 +663,11 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Target Profit\n${amount}',
           PASS: 'LULUS',
           NOT_PASS: 'TIDAK LULUS'
+        },
+        FLOATING_PNL: {
+          LABEL: 'P/L\nMengambang ${amount}',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
         }
       },
       BUTTONS: {
@@ -674,6 +679,40 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Anda perlu login untuk memperbarui',
         REFRESH_SUCCESS: 'Data berhasil diperbarui',
         REFRESH_FAILED: 'Gagal memperbarui data'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Fitur',
+      TABLE_HEADERS: {
+        FEATURE: 'Fitur',
+        ALLOWED: 'Diizinkan',
+        RESULT: 'Hasil'
+      },
+      NEWS_TRADING: 'Trading Waktu Berita',
+      WEEKEND_HOLDING: 'Pegangan Akhir Pekan',
+      OVERNIGHT_HOLDING: 'Pegangan Semalam'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Syarat Pembayaran',
+      TABLE_HEADERS: {
+        CONDITION: 'Syarat Pembayaran',
+        RESULTS: 'Hasil',
+        SUMMARY: 'Ringkasan'
+      },
+      PASS: 'LULUS',
+      NOT_PASS: 'TIDAK LULUS',
+      CONSISTENCY_SCORE: 'Skor Konsistensi {percent}%',
+      SAFETY_CUSHION: 'Bantalan Keamanan {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'Kerugian maksimum tidak boleh melebihi keuntungan maksimum',
+      YES: 'Ya',
+      NO: 'Tidak',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'Anda perlu memenuhi skor konsistensi {percent}% pada akun instan untuk meminta hadiah. Jika Anda tidak memenuhi skor konsistensi {percent}%, Anda dapat terus trading sampai memenuhi skor konsistensi. Ini berarti hari keuntungan maksimum tidak boleh melebihi {percent}% dari keuntungan.',
+        SAFETY_CUSHION:
+          '{percent}% pertama keuntungan yang dihasilkan pada akun instan tidak dapat diminta sebagai hadiah, tetapi sebagai bantalan keamanan, untuk melindungi akun Anda dari mencapai batas kerugian harian {percent}% dengan meminta hadiah.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'Kerugian maksimum pada akun tidak boleh melebihi keuntungan maksimum. Jika syarat ini tidak terpenuhi, Anda harus terus trading sampai kerugian maksimum tidak lagi melebihi keuntungan maksimum.'
       }
     },
     STATISTICS: {

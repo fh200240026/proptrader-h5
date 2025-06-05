@@ -668,6 +668,11 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Objetivo de\nBeneficio ${amount}',
           PASS: 'APROBADO',
           NOT_PASS: 'NO APROBADO'
+        },
+        FLOATING_PNL: {
+          LABEL: 'P/L Flotante\n${amount}',
+          PASS: 'APROBADO',
+          NOT_PASS: 'NO APROBADO'
         }
       },
       BUTTONS: {
@@ -679,6 +684,40 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Se requiere iniciar sesión para actualizar',
         REFRESH_SUCCESS: 'Datos actualizados con éxito',
         REFRESH_FAILED: 'Error al actualizar datos'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Características',
+      TABLE_HEADERS: {
+        FEATURE: 'Característica',
+        ALLOWED: 'Permitido',
+        RESULT: 'Resultado'
+      },
+      NEWS_TRADING: 'Trading en noticias',
+      WEEKEND_HOLDING: 'Mantenimiento en fin de semana',
+      OVERNIGHT_HOLDING: 'Mantenimiento nocturno'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Condiciones de pago',
+      TABLE_HEADERS: {
+        CONDITION: 'Condición de pago',
+        RESULTS: 'Resultados',
+        SUMMARY: 'Resumen'
+      },
+      PASS: 'APROBADO',
+      NOT_PASS: 'NO APROBADO',
+      CONSISTENCY_SCORE: '{percent}% Puntuación de consistencia',
+      SAFETY_CUSHION: '{percent}% Colchón de seguridad',
+      MAX_LOSS_OVER_MAX_PROFIT: 'La pérdida máxima no puede exceder la ganancia máxima',
+      YES: 'Sí',
+      NO: 'No',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'Necesitas cumplir con una puntuación de consistencia del {percent}% en tu cuenta instantánea para solicitar el pago. Si no cumples con el {percent}% de puntuación de consistencia, puedes seguir operando hasta alcanzar la puntuación de consistencia. Esto significa que el día de mayor beneficio no puede exceder el {percent}% de las ganancias.',
+        SAFETY_CUSHION:
+          'El primer {percent}% de las ganancias generadas en tu cuenta instantánea no puede ser solicitado como pago, sino que sirve como colchón de seguridad para proteger tu cuenta de alcanzar el límite de pérdida diaria del {percent}% al solicitar el pago.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'La pérdida máxima en la cuenta no puede exceder la ganancia máxima. Si no cumples con esta condición, debes seguir operando hasta que la pérdida máxima ya no exceda la ganancia máxima.'
       }
     },
     STATISTICS: {

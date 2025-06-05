@@ -662,10 +662,24 @@ const handleAction = async (type, account, stepNumber) => {
         break
       case 'detail':
         try {
-          await router.push({
+          // 获取当前选中的步骤
+          const activeStep = getActiveCardTab(account)
+
+          // 检查当前步骤是否已完成
+          const isStepDone = isStepCompleted(account, activeStep)
+
+          // 构建路由参数
+          const routeParams = {
             name: ROUTES.ACCOUNT_DETAIL,
             params: { id: getLoginForDetail(account) }
-          })
+          }
+
+          // 如果步骤已完成，添加hideTraderChallenge参数
+          if (isStepDone) {
+            routeParams.query = { isStepDone: 'true' }
+          }
+
+          await router.push(routeParams)
         } catch (error) {
           console.error('Navigation failed:', error)
           showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))

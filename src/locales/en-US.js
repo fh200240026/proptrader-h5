@@ -184,7 +184,7 @@ export const TEXTS = {
     },
     maxDailyLoss: {
       title: 'Maximum Daily Loss',
-      message: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      message: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
 <br/><br/>
 Current daily loss = results of closed positions of this day + result of open positions.
 <br/><br/>
@@ -192,10 +192,10 @@ For example, in the case of an V Prop Trader Challenge with the initial account 
 <br/><br/>
 Vice versa, if you profit $5,000 in one day, then you can afford to lose $13,000, but not more than that. Once again, be reminded that your Maximum Daily Loss counts your open trades as well. For example, if in one day, you have closed trades with a loss of $6,000 and then you open a new trade that goes into a floating loss of some -$3,700 but ends up positive in the end, unfortunately, it is already too late. In one moment, your daily loss was -$9,700 on the equity, which is more than the permitted loss of $8,000.
 <br/><br/>
-Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let’s say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $11,000. On this day, the maximum daily loss is not violated. The current daily loss is $7,000 ($4,000 closed profit – $11,000 open position). However, if you hold this position with an open loss of $11,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn’t count to a new day and the open loss of $11,000 exceeds the max daily permitted loss of $8,000.
+Be careful as the Maximum Daily Loss resets at midnight CE(S)T! Let's say that one day you had a profit of $4,000. On the same day, you have an open position with a currently floating loss of $11,000. On this day, the maximum daily loss is not violated. The current daily loss is $7,000 ($4,000 closed profit – $11,000 open position). However, if you hold this position with an open loss of $11,000 after midnight, the daily loss limit will be violated. This is because your previous day profit doesn't count to a new day and the open loss of $11,000 exceeds the max daily permitted loss of $8,000.
 <br/><br/>
-The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That’s also why the Maximum Daily Loss limit includes your possible floating losses.`,
-      message_two: `This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+The size of the Maximum Daily Loss gives trader enough space for trading and it guarantees a clearly defined daily risk to the investor. Both the trader and investor benefit from this rule as the account value will not drop below the limit. That's also why the Maximum Daily Loss limit includes your possible floating losses.`,
+      message_two: `This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
 <br/><br/>
 Current daily loss = results of closed positions of this day + result of open positions.
 <br/><br/>
@@ -675,6 +675,11 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
           LABEL: 'Profit Target\n${amount}',
           PASS: 'PASS',
           NOT_PASS: 'NOT PASS'
+        },
+        FLOATING_PNL: {
+          LABEL: 'Floating P/L\n${amount}',
+          PASS: 'PASS',
+          NOT_PASS: 'NOT PASS'
         }
       },
       BUTTONS: {
@@ -686,6 +691,40 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Account ID is required for refresh',
         REFRESH_SUCCESS: 'Data refreshed successfully',
         REFRESH_FAILED: 'Failed to refresh data'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Features',
+      TABLE_HEADERS: {
+        FEATURE: 'Feature',
+        ALLOWED: 'Allowed',
+        RESULT: 'Result'
+      },
+      NEWS_TRADING: 'News Trading',
+      WEEKEND_HOLDING: 'Weekend Holding',
+      OVERNIGHT_HOLDING: 'Overnight Holding'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Payout Conditions',
+      TABLE_HEADERS: {
+        CONDITION: 'Payout Conditions',
+        RESULTS: 'Results',
+        SUMMARY: 'Summary'
+      },
+      PASS: 'PASS',
+      NOT_PASS: 'NOT PASS',
+      CONSISTENCY_SCORE: '{percent}% Consistency Score',
+      SAFETY_CUSHION: '{percent}% Safety Cushion',
+      MAX_LOSS_OVER_MAX_PROFIT: 'Biggest Loss Cannot Exceed Biggest Win',
+      YES: 'Yes',
+      NO: 'No',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'You need to meet the {percent}% consistency score on the Instant account to request a reward. If you do not meet the {percent}% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed {percent}% of the profits.',
+        SAFETY_CUSHION:
+          'The first {percent}% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the {percent}% daily loss limit by requesting a reward.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.'
       }
     },
     STATISTICS: {

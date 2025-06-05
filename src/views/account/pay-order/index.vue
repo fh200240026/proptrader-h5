@@ -296,7 +296,7 @@ const initializeData = async () => {
   }
 
   // 获取可用优惠券列表 - 复活订单不获取优惠券
-  if (!isFromReset.value) {
+  if (!isFromReset.value && !isResetOrder.value) {
     await fetchValidCoupons()
   }
 }

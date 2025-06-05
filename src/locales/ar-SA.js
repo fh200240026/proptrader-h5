@@ -662,6 +662,11 @@ export const TEXTS = {
           LABEL: 'هدف الربح\n${amount}',
           PASS: 'نجاح',
           NOT_PASS: 'عدم النجاح'
+        },
+        FLOATING_PNL: {
+          LABEL: 'الربح/الخسارة العائم\n${amount}',
+          PASS: 'نجاح',
+          NOT_PASS: 'عدم النجاح'
         }
       },
       BUTTONS: {
@@ -673,6 +678,40 @@ export const TEXTS = {
         LOGIN_REQUIRED: 'يجب عليك تسجيل الدخول لتحديث البيانات',
         REFRESH_SUCCESS: 'تم تحديث البيانات بنجاح',
         REFRESH_FAILED: 'فشل تحديث البيانات'
+      }
+    },
+    FEATURES: {
+      TITLE: 'الميزات',
+      TABLE_HEADERS: {
+        FEATURE: 'الميزة',
+        ALLOWED: 'مسموح به',
+        RESULT: 'النتيجة'
+      },
+      NEWS_TRADING: 'التداول في وقت الأخبار',
+      WEEKEND_HOLDING: 'الاحتفاظ بالمراكز في نهاية الأسبوع',
+      OVERNIGHT_HOLDING: 'الاحتفاظ بالمراكز بين عشية وضحاها'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'شروط الدفع',
+      TABLE_HEADERS: {
+        CONDITION: 'شرط الدفع',
+        RESULTS: 'النتائج',
+        SUMMARY: 'الملخص'
+      },
+      PASS: 'نجاح',
+      NOT_PASS: 'عدم النجاح',
+      CONSISTENCY_SCORE: 'نسبة الاتساق {percent}%',
+      SAFETY_CUSHION: 'الوسادة الأمان {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'يجب ألا تتجاوز الخسارة القصوى الحد الأقصى للربح',
+      YES: 'نعم',
+      NO: 'لا',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'يجب أن تحقق نسبة اتساق {percent}% على الحساب الفوري لطلب المكافأة. إذا لم تحقق نسبة الاتساق {percent}%، يمكنك الاستمرار في التداول حتى تحقق نسبة الاتساق. هذا يعني أن الحد الأقصى لليوم المربح لا يمكن أن يتجاوز {percent}% من الأرباح.',
+        SAFETY_CUSHION:
+          'لا يمكن طلب أول {percent}% من الأرباح المحققة على الحساب الفوري كمكافأة، بل يتم الاحتفاظ بها كوسادة أمان لحماية حسابك من الوصول إلى حد الخسارة اليومية {percent}% عند طلب المكافأة.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'يجب ألا تتجاوز الخسارة القصوى على الحساب الحد الأقصى للربح. إذا لم يتم استيفاء هذا الشرط، يجب عليك الاستمرار في التداول حتى لا تتجاوز الخسارة القصوى الحد الأقصى للربح.'
       }
     },
     STATISTICS: {

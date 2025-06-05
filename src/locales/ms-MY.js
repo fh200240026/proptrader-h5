@@ -638,7 +638,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Objektif',
       INFO_MESSAGE: 'Informasi Objektif Perdagangan',
       TABLE_HEADERS: {
-        TRADING: 'Objektif Perdagangan\n',
+        TRADING: 'Objektif\nPerdagangan',
         RESULTS: 'Hasil',
         SUMMARY: 'Ringkasan'
       },
@@ -654,18 +654,23 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
           NOT_PASS: 'TIDAK LULUS'
         },
         MAX_LOSS: {
-          LABEL: 'Kerugian\n${amount}',
+          LABEL: 'Kerugian\nMaksimum ${amount}',
           PASS: 'LULUS',
           NOT_PASS: 'TIDAK LULUS'
         },
         PROFIT_TARGET: {
-          LABEL: 'Sasaran Keuntungan\n${amount}',
+          LABEL: 'Sasaran\nKeuntungan ${amount}',
+          PASS: 'LULUS',
+          NOT_PASS: 'TIDAK LULUS'
+        },
+        FLOATING_PNL: {
+          LABEL: 'P/L Terapung\n${amount}',
           PASS: 'LULUS',
           NOT_PASS: 'TIDAK LULUS'
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Mulakan Fasa Penilaian',
+        START_PHASE_EVALUATION: 'Mulakan Penilaian Fasa',
         START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda',
         REFRESH: 'Muat Ulang'
       },
@@ -673,6 +678,40 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         LOGIN_REQUIRED: 'Anda perlu log masuk untuk memuat ulang',
         REFRESH_SUCCESS: 'Data berjaya dimuat ulang',
         REFRESH_FAILED: 'Gagal memuat ulang data'
+      }
+    },
+    FEATURES: {
+      TITLE: 'Ciri-ciri',
+      TABLE_HEADERS: {
+        FEATURE: 'Ciri-ciri',
+        ALLOWED: 'Dibenarkan',
+        RESULT: 'Hasil'
+      },
+      NEWS_TRADING: 'Perdagangan Masa Berita',
+      WEEKEND_HOLDING: 'Pegangan Hujung Minggu',
+      OVERNIGHT_HOLDING: 'Pegangan Semalaman'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'Syarat Pembayaran',
+      TABLE_HEADERS: {
+        CONDITION: 'Syarat Pembayaran',
+        RESULTS: 'Hasil',
+        SUMMARY: 'Ringkasan'
+      },
+      PASS: 'LULUS',
+      NOT_PASS: 'TIDAK LULUS',
+      CONSISTENCY_SCORE: 'Skor Konsistensi {percent}%',
+      SAFETY_CUSHION: 'Penampan Keselamatan {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'Kerugian maksimum tidak boleh melebihi keuntungan maksimum',
+      YES: 'Ya',
+      NO: 'Tidak',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'Anda perlu memenuhi skor konsistensi {percent}% pada akaun segera untuk meminta ganjaran. Jika anda tidak memenuhi skor konsistensi {percent}%, anda boleh terus berdagang sehingga memenuhi skor konsistensi. Ini bermakna hari keuntungan maksimum tidak boleh melebihi {percent}% daripada keuntungan.',
+        SAFETY_CUSHION:
+          '{percent}% pertama keuntungan yang dijana pada akaun segera tidak boleh diminta sebagai ganjaran, tetapi sebagai penampan keselamatan, untuk melindungi akaun anda daripada mencapai had kerugian harian {percent}% dengan meminta ganjaran.',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'Kerugian maksimum pada akaun tidak boleh melebihi keuntungan maksimum. Jika syarat ini tidak dipenuhi, anda mesti terus berdagang sehingga kerugian maksimum tidak lagi melebihi keuntungan maksimum.'
       }
     },
     STATISTICS: {
