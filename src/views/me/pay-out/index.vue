@@ -52,13 +52,36 @@
             <div class="label">{{ t('ME.PAY_OUT.AVAILABLE_CASH') }}</div>
             <div class="amount">{{ selectedAccount.amount || '-' }}</div>
           </div>
+
+          <!-- 账户不可提款时显示提款条件 -->
+          <div class="account-status" v-if="selectedAccount.login">
+            <div class="status-message" v-if="!isAccountAvailableForPayout">
+              <div class="error-message">
+                <span class="error-icon">●</span>
+                {{ t('ME.PAY_OUT.ACCOUNT_NOT_AVAILABLE') }}
+              </div>
+              <div class="reason-title">
+                {{ t('ME.PAY_OUT.REASON') }}
+              </div>
+              <payout-conditions
+                :payout-conditions="selectedAccount.payoutRequirementVO"
+                :hide-title="true"
+              />
+            </div>
+            <div class="status-message success" v-else>
+              <div class="success-message">
+                <span class="success-icon">✓</span>
+                {{ t('ME.PAY_OUT.ACCOUNT_AVAILABLE') }}
+              </div>
+            </div>
+          </div>
         </div>
         <!-- 提交按钮 -->
         <van-button
           class="submit-btn"
           block
           :loading="submitLoading"
-          :disabled="!selectedAccount.login"
+          :disabled="!selectedAccount.login || !isAccountAvailableForPayout"
           @click="handleSubmit"
         >
           {{ t('ME.PAY_OUT.SUBMIT') }}
@@ -84,6 +107,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import PayoutConditions from '@/views/account/detail/components/PayoutConditions.vue'
 import { WITHDRAW_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import { withdrawablePropAccountApi } from '@/server/api/withdrawable-prop-account'
@@ -104,6 +128,26 @@ const accountOptions = computed(() => {
     value: account.login,
     raw: account
   }))
+})
+
+// 判断当前账户是否可以提款
+const isAccountAvailableForPayout = computed(() => {
+  const account = selectedAccount.value
+  if (!account || !account.login) return false
+
+  // 如果payoutRequirementVO为空，账户可提款
+  if (!account.payoutRequirementVO) return true
+
+  const {
+    safetyCushionSummary = false,
+    maxLossOverMaxProfit = true,
+    consistencySummary = false
+  } = account.payoutRequirementVO || {}
+
+  // 当所有条件都满足时，账户可提款
+  return (
+    safetyCushionSummary === true && maxLossOverMaxProfit === false && consistencySummary === true
+  )
 })
 
 // 获取可提现账户列表
@@ -128,6 +172,11 @@ const onAccountSelect = option => {
 const handleSubmit = async () => {
   if (!selectedAccount.value.login) {
     showToast(t('ME.PAY_OUT.MESSAGES.SELECT_ACCOUNT'))
+    return
+  }
+
+  if (!isAccountAvailableForPayout.value) {
+    showToast(t('ME.PAY_OUT.MESSAGES.ACCOUNT_NOT_AVAILABLE'))
     return
   }
 
@@ -286,6 +335,53 @@ onMounted(() => {
       }
     }
 
+    .account-status {
+      margin-top: 10px;
+
+      .status-message {
+        padding: 16px;
+        border-radius: 10px;
+        background: rgb(255 255 255 / 6%);
+
+        .error-message {
+          display: flex;
+          align-items: center;
+          margin-bottom: 10px;
+          color: $error-color;
+          font-size: 14px;
+
+          .error-icon {
+            color: $error-color;
+            font-size: 12px;
+            margin-right: 8px;
+          }
+        }
+
+        .reason-title {
+          margin-bottom: 10px;
+          color: $text-white-0;
+          font-size: 14px;
+        }
+
+        &.success {
+          padding: 20px;
+
+          .success-message {
+            display: flex;
+            align-items: center;
+            color: #4cd964;
+            font-size: 14px;
+
+            .success-icon {
+              color: #4cd964;
+              font-size: 16px;
+              margin-right: 8px;
+            }
+          }
+        }
+      }
+    }
+
     .submit-btn {
       height: 44px;
       background: $primary-color;
@@ -293,6 +389,10 @@ onMounted(() => {
       font-size: 16px;
       border: none;
       border-radius: 22px;
+
+      &:disabled {
+        opacity: 0.5;
+      }
     }
   }
 }

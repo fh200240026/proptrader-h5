@@ -1,6 +1,6 @@
 <template>
   <div class="payout-conditions" v-pseudo-class:before="'gradient-bg-header'">
-    <div class="payout-conditions-header">
+    <div class="payout-conditions-header" v-if="!hideTitle">
       <h3 class="title">
         {{ t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TITLE') }}
       </h3>
@@ -154,6 +154,10 @@ const props = defineProps({
       safetyCushionSummary: false,
       maxLossOverMaxProfit: true
     })
+  },
+  hideTitle: {
+    type: Boolean,
+    default: false
   }
 })
 

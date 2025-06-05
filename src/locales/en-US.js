@@ -1179,7 +1179,10 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         SELECT_ACCOUNT: 'Please select an account',
         SUCCESS: 'Request submitted successfully',
         ERROR: 'Failed to submit request'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'Account not available',
+      REASON: 'Reason',
+      ACCOUNT_AVAILABLE: 'Account available'
     }
   },
   PROMOTIONS: {
