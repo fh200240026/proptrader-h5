@@ -34,6 +34,7 @@ const transformApiData = (response = {}) => {
         price: item.price || 0,
         orderAmount: item.orderAmount || 0,
         accountTypeStr: item.accountTypeStr || '',
+        isResetOrder: item.isResetOrder || 0,
         remainingSeconds: item.remainingSeconds || 0,
         payState: item.payState ?? PAY_STATE.WAITING,
         // payStateStr: PAY_STATE_TEXT[item.payState] || PAY_STATE_TEXT[PAY_STATE.WAITING]

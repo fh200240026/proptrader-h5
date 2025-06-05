@@ -212,7 +212,6 @@ const handlePay = bill => {
     platform: 'MT5',
     tradingAccountCurrency: 'USD'
   }
-
   // 保存到store
   payOrderStore.setOrderData(orderData)
 
