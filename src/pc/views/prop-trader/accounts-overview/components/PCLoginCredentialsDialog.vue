@@ -103,10 +103,11 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { getPasswordApi } from '@/server/api/get-password'
+import { getDownloadLinkApi } from '@/server/api/get-download-link'
 import {
   View,
   Hide,
@@ -138,6 +139,14 @@ const emit = defineEmits(['update:visible', 'change-password', 'close'])
 
 const dialogVisible = ref(false)
 const passwords = ref({ passMain: '', passInvestor: '' })
+const downloadLinks = ref({
+  windows: '',
+  mac: '',
+  ios: '',
+  android: '',
+  web: 'https://webtrading.vebson.com' // web链接固定
+})
+const isLoadingLinks = ref(false)
 
 const resetPasswords = () => {
   passwords.value.passMain = ''
@@ -199,6 +208,35 @@ const fetchPasswords = async () => {
     resetPasswords()
   }
 }
+
+// 获取下载链接
+const fetchDownloadLinks = async () => {
+  if (isLoadingLinks.value) return
+
+  try {
+    isLoadingLinks.value = true
+    const response = await getDownloadLinkApi()
+    if (response?.data) {
+      downloadLinks.value = {
+        ...downloadLinks.value,
+        windows: response.data.windows || '',
+        mac: response.data.mac || '',
+        ios: response.data.ios || '',
+        android: response.data.android || ''
+      }
+    }
+  } catch (error) {
+    console.error('Failed to fetch download links:', error)
+    ElMessage.error(t('ERRORS.FETCH_DOWNLOAD_LINKS') || 'Failed to fetch download links')
+  } finally {
+    isLoadingLinks.value = false
+  }
+}
+
+// 在组件挂载时获取下载链接
+onMounted(() => {
+  fetchDownloadLinks()
+})
 
 const getVisibilityState = type => {
   if (type === 'master-password') return masterPasswordVisible.value
@@ -285,16 +323,8 @@ const handlePasswordUpdated = async () => {
   emit('change-password', changePasswordType.value)
 }
 
-const MT5_DOWNLOAD_LINKS = {
-  windows: 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe',
-  mac: 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/MetaTrader5.dmg',
-  ios: 'https://apps.apple.com/us/app/metatrader-5-forex-stocks/id413251709',
-  android: 'https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5',
-  web: 'https://webtrading.vebson.com'
-}
-
 const handleDownload = platform => {
-  const url = MT5_DOWNLOAD_LINKS[platform]
+  const url = downloadLinks.value[platform]
   if (url) {
     window.open(url, '_blank')
   } else {
@@ -313,7 +343,7 @@ const handleDownload = platform => {
   }
 
   .login-credentials-content {
-    padding: 0 25px;
+    padding: 0 25px 12px;
   }
 
   .dialog-inner-title {
@@ -326,7 +356,7 @@ const handleDownload = platform => {
   }
 
   .credentials-container {
-    border: 1px solid #ffb58a;
+    border: 1px solid $primary-color;
     border-radius: 12px;
     padding: 5px;
     background-color: #fff;
@@ -361,6 +391,7 @@ const handleDownload = platform => {
       justify-content: space-between;
       align-items: center;
       flex-grow: 1;
+      margin-left: 10px;
 
       .value-with-icon {
         display: flex;
@@ -381,7 +412,7 @@ const handleDownload = platform => {
           margin-right: 6px;
 
           &:hover {
-            color: #409eff;
+            color: $primary-color;
           }
         }
 
@@ -392,7 +423,7 @@ const handleDownload = platform => {
           margin-left: 5px;
 
           &:hover {
-            color: #409eff;
+            color: $primary-color;
           }
         }
       }
@@ -415,23 +446,14 @@ const handleDownload = platform => {
             margin-right: 5px;
           }
 
-          &:hover {
-            border-color: #c0c4cc;
-            background-color: #f5f7fa;
-            color: #409eff;
-
-            .el-icon {
-              color: #409eff;
-            }
-          }
-
+          &:hover,
           &:active {
-            border-color: #3a8ee6;
-            background-color: #ecf5ff;
-            color: #3a8ee6;
+            border-color: $primary-color;
+            background-color: #f5f7fa;
+            color: $primary-color;
 
             .el-icon {
-              color: #3a8ee6;
+              color: $primary-color;
             }
           }
         }

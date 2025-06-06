@@ -42,6 +42,9 @@
           </div>
           <!-- {{ certificateUrl }} -->
           <div class="qrcode-container">
+            <div class="qrcode-logo-small">
+              <img class="qrcode-logo-img" src="/logo_white_height_auto.png" alt="" />
+            </div>
             <qrcode-vue
               :value="certificateUrl"
               :size="95"
@@ -404,11 +407,16 @@ const saveImage = async () => {
 
       .user-name {
         color: #e25728;
-        font-size: 24px;
-        font-weight: 500;
+        font-size: 25px;
+        font-weight: 800;
         line-height: normal;
         text-align: left;
         margin-bottom: 15px;
+        background: linear-gradient(180deg, #ffffff 14%, #fff56a 82%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
       }
 
       .description {
@@ -461,6 +469,16 @@ const saveImage = async () => {
         svg {
           width: 100%;
           height: auto;
+        }
+      }
+
+      .qrcode-logo-small {
+        position: absolute;
+        left: 50%;
+        top: -30px;
+        transform: translate(-50%, -100%);
+        .qrcode-logo-img {
+          width: 140px;
         }
       }
 

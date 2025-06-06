@@ -43,10 +43,10 @@
             :class="{ active: item === selectedDirectory }"
             @click="selectedDirectory = item"
           >
-            {{ item }}
+            {{ t(`HOME.TERMS.${item}`) }}
           </div>
         </div>
-        <div class="info-title">{{ selectedDirectory }}</div>
+        <div class="info-title">{{ t(`HOME.TERMS.${selectedDirectory}`) }}</div>
         <div class="info-content" v-html="currentContent"></div>
       </div>
     </sub-page-layout>
@@ -62,60 +62,60 @@ import { watch } from 'vue'
 const { t } = useI18n() // 添加i18n的t函数
 
 const selectedPhase = ref('instant')
-const selectedDirectory = ref(t('HOME.TERMS.instantMessageTitle1'))
+const selectedDirectory = ref('instantMessageTitle1')
 
 const instantList = [
-  t('HOME.TERMS.instantMessageTitle1'),
-  t('HOME.TERMS.instantMessageTitle2'),
-  t('HOME.TERMS.instantMessageTitle3'),
-  t('HOME.TERMS.instantMessageTitle4'),
-  t('HOME.TERMS.instantMessageTitle5'),
-  t('HOME.TERMS.instantMessageTitle6')
+  'instantMessageTitle1',
+  'instantMessageTitle2',
+  'instantMessageTitle3',
+  'instantMessageTitle4',
+  'instantMessageTitle5',
+  'instantMessageTitle6'
 ]
 
 const instantContentList = {
-  [t('HOME.TERMS.instantMessageTitle1')]: t('HOME.TERMS.instantMessageContent1'),
-  [t('HOME.TERMS.instantMessageTitle2')]: t('HOME.TERMS.instantMessageContent2'),
-  [t('HOME.TERMS.instantMessageTitle3')]: t('HOME.TERMS.instantMessageContent3'),
-  [t('HOME.TERMS.instantMessageTitle4')]: t('HOME.TERMS.instantMessageContent4'),
-  [t('HOME.TERMS.instantMessageTitle5')]: t('HOME.TERMS.instantMessageContent5'),
-  [t('HOME.TERMS.instantMessageTitle6')]: t('HOME.TERMS.instantMessageContent6')
+  instantMessageTitle1: t('HOME.TERMS.instantMessageContent1'),
+  instantMessageTitle2: t('HOME.TERMS.instantMessageContent2'),
+  instantMessageTitle3: t('HOME.TERMS.instantMessageContent3'),
+  instantMessageTitle4: t('HOME.TERMS.instantMessageContent4'),
+  instantMessageTitle5: t('HOME.TERMS.instantMessageContent5'),
+  instantMessageTitle6: t('HOME.TERMS.instantMessageContent6') + `support@vproptrader.com`
 }
 
 const step1List = [
-  t('HOME.TERMS.step1MessageTitle1'),
-  t('HOME.TERMS.step1MessageTitle2'),
-  t('HOME.TERMS.step1MessageTitle3'),
-  t('HOME.TERMS.step1MessageTitle4'),
-  t('HOME.TERMS.step1MessageTitle5'),
-  t('HOME.TERMS.step1MessageTitle6')
+  'step1MessageTitle1',
+  'step1MessageTitle2',
+  'step1MessageTitle3',
+  'step1MessageTitle4',
+  'step1MessageTitle5',
+  'step1MessageTitle6'
 ]
 
 const step1ContentList = {
-  [t('HOME.TERMS.step1MessageTitle1')]: t('HOME.TERMS.step1MessageContent1'),
-  [t('HOME.TERMS.step1MessageTitle2')]: t('HOME.TERMS.step1MessageContent2'),
-  [t('HOME.TERMS.step1MessageTitle3')]: t('HOME.TERMS.step1MessageContent3'),
-  [t('HOME.TERMS.step1MessageTitle4')]: t('HOME.TERMS.step1MessageContent4'),
-  [t('HOME.TERMS.step1MessageTitle5')]: t('HOME.TERMS.step1MessageContent5'),
-  [t('HOME.TERMS.step1MessageTitle6')]: t('HOME.TERMS.step1MessageContent6')
+  step1MessageTitle1: t('HOME.TERMS.step1MessageContent1'),
+  step1MessageTitle2: t('HOME.TERMS.step1MessageContent2'),
+  step1MessageTitle3: t('HOME.TERMS.step1MessageContent3'),
+  step1MessageTitle4: t('HOME.TERMS.step1MessageContent4'),
+  step1MessageTitle5: t('HOME.TERMS.step1MessageContent5'),
+  step1MessageTitle6: t('HOME.TERMS.step1MessageContent6')
 }
 
 const step2List = [
-  t('HOME.TERMS.step2MessageTitle1'),
-  t('HOME.TERMS.step2MessageTitle2'),
-  t('HOME.TERMS.step2MessageTitle3'),
-  t('HOME.TERMS.step2MessageTitle4'),
-  t('HOME.TERMS.step2MessageTitle5'),
-  t('HOME.TERMS.step2MessageTitle6')
+  'step2MessageTitle1',
+  'step2MessageTitle2',
+  'step2MessageTitle3',
+  'step2MessageTitle4',
+  'step2MessageTitle5',
+  'step2MessageTitle6'
 ]
 
 const step2ContentList = {
-  [t('HOME.TERMS.step2MessageTitle1')]: t('HOME.TERMS.step2MessageContent1'),
-  [t('HOME.TERMS.step2MessageTitle2')]: t('HOME.TERMS.step2MessageContent2'),
-  [t('HOME.TERMS.step2MessageTitle3')]: t('HOME.TERMS.step2MessageContent3'),
-  [t('HOME.TERMS.step2MessageTitle4')]: t('HOME.TERMS.step2MessageContent4'),
-  [t('HOME.TERMS.step2MessageTitle5')]: t('HOME.TERMS.step2MessageContent5'),
-  [t('HOME.TERMS.step2MessageTitle6')]: t('HOME.TERMS.step2MessageContent6')
+  step2MessageTitle1: t('HOME.TERMS.step2MessageContent1'),
+  step2MessageTitle2: t('HOME.TERMS.step2MessageContent2'),
+  step2MessageTitle3: t('HOME.TERMS.step2MessageContent3'),
+  step2MessageTitle4: t('HOME.TERMS.step2MessageContent4'),
+  step2MessageTitle5: t('HOME.TERMS.step2MessageContent5'),
+  step2MessageTitle6: t('HOME.TERMS.step2MessageContent6')
 }
 
 const directoryList = computed(() => {

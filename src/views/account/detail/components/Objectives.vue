@@ -5,6 +5,7 @@
         {{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}
       </h3>
       <van-button
+        v-if="!isStepDone"
         type="primary"
         class="refresh-button"
         :loading="refreshing"
@@ -110,6 +111,29 @@
             }}</span>
           </div>
         </div>
+
+        <!-- Floating P/L 行，仅在challengeType为3时显示 -->
+        <div v-if="props.challengeType === 3" class="table-row">
+          <div class="col trading">
+            {{
+              t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.FLOATING_PNL.LABEL', {
+                amount: props.objectives?.floatingPnL || 0
+              })
+            }}
+          </div>
+          <div class="col results">${{ objectives?.floatingPnLResult || 0 }}</div>
+          <div class="col summary">
+            <img
+              :src="objectives?.floatingPnLSummary ? passIcon : notPassIcon"
+              class="status-icon"
+            />
+            <span>{{
+              objectives?.floatingPnLSummary
+                ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.FLOATING_PNL.PASS')
+                : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.FLOATING_PNL.NOT_PASS')
+            }}</span>
+          </div>
+        </div>
       </div>
     </div>
     <!-- 进入下一阶段按钮 -->
@@ -162,7 +186,7 @@ const emit = defineEmits(['data-refreshed'])
 
 // 从store获取交易详情数据
 const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
-
+const isStepDone = computed(() => route.query.isStepDone === 'true')
 // 获取挑战订单ID和账户规模
 const ftmoChallengeOrderId = computed(() => {
   const id = tradeDetail.value?.ftmoChallengeOrderId

@@ -51,3 +51,25 @@
   --el-table-row-hover-bg-color: #f8f9fa;
   --el-table-border-color: #f1f3f4;
 }
+
+// Loading组件样式自定义
+.el-loading-mask {
+  // 优化Loading蒙层样式
+  &.is-fullscreen {
+    position: fixed;
+  }
+
+  .el-loading-spinner {
+    // 自定义主色调
+    .path {
+      stroke: $primary-color; // 使用主题颜色
+    }
+
+    .el-loading-text {
+      // 调整字体样式
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+  }
+}

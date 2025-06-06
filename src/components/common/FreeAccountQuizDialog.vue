@@ -83,17 +83,17 @@
             <div
               class="option"
               :class="{
-                selected: selectedOptions[2] === 50,
-                correct: showResults && selectedOptions[2] === 50
+                selected: selectedOptions[2] === 20,
+                correct: showResults && selectedOptions[2] === 20
               }"
-              @click="selectOption(2, 50)"
+              @click="selectOption(2, 20)"
             >
               <van-icon
-                v-if="showResults && selectedOptions[2] === 50"
+                v-if="showResults && selectedOptions[2] === 20"
                 name="success"
                 class="icon-success"
               />
-              $50
+              $20
             </div>
             <div
               class="option"
@@ -160,7 +160,7 @@ const allCorrect = computed(() => {
   return (
     selectedOptions.value[0] === 30 &&
     selectedOptions.value[1] === 1 &&
-    selectedOptions.value[2] === 50
+    selectedOptions.value[2] === 20
   )
 })
 
