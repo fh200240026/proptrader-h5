@@ -10,9 +10,9 @@ import {
   vOptionalScroll,
   vOptionSelected,
   vDrag,
-  vOutside
+  vOutside,
+  vElLoading
 } from '@/directives'
-import { elLoading } from '@/pc/directives'
 
 export function setupDirectives(app) {
   app.directive('touch', vTouch)
@@ -28,5 +28,5 @@ export function setupDirectives(app) {
   app.directive('drag', vDrag)
   app.directive('outside', vOutside)
 
-  app.directive('el-loading', elLoading)
+  app.directive('el-loading', vElLoading)
 }

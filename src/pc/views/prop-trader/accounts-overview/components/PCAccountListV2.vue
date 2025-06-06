@@ -441,7 +441,7 @@ const handleAction = async (type, account, stepNumber) => {
       case 'detail':
         try {
           await router.push({
-            name: ROUTES.ACCOUNT_DETAIL,
+            name: ROUTES.PC.ACCOUNT_DETAIL,
             params: { id: getLoginForDetail(account) }
           })
         } catch (error) {
@@ -996,12 +996,6 @@ const handleChangePassword = type => {
 
 :deep(.el-select-dropdown__item) {
   color: #333;
-}
-
-:deep(.el-button) {
-  --el-button-hover-bg-color: #f5f7fa;
-  --el-button-hover-text-color: #057487;
-  --el-button-hover-border-color: #057487;
 }
 
 // tooltip样式

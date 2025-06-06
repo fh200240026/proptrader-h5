@@ -77,6 +77,7 @@ export const ROUTES = {
     AFFILIATE: 'Affiliate_PC',
     SYMBOL: 'Symbol_PC',
     PROP_TRADER: 'PropTrader_PC',
-    ACCOUNTS_OVERVIEW: 'AccountsOverview_PC'
+    ACCOUNTS_OVERVIEW: 'AccountsOverview_PC',
+    ACCOUNT_DETAIL: 'AccountDetail_PC'
   }
 }

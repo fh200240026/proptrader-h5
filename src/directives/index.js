@@ -10,6 +10,7 @@ import { vOptionalScroll } from './vOptionalScroll'
 import { vOptionSelected } from './vOptionSelected'
 import { vDrag } from './vDrag'
 import { vOutside } from './vOutside'
+import { vElLoading } from './vElLoading'
 
 export {
   vTouch,
@@ -23,5 +24,6 @@ export {
   vOptionalScroll,
   vOptionSelected,
   vDrag,
-  vOutside
+  vOutside,
+  vElLoading
 }

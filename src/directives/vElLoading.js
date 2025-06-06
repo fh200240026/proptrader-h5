@@ -1,6 +1,5 @@
 import { createApp, h, defineComponent, ref } from 'vue'
 import { ElLoading } from 'element-plus'
-import 'element-plus/es/components/loading/style/css'
 import { styleUtils } from '@/utils'
 
 // 创建异步加载组件
@@ -54,14 +53,14 @@ const AsyncLoading = defineComponent({
         'data-el-loading': '',
         'data-loading-state': props.show ? 'active' : 'inactive',
         style: {
-          minHeight: styleUtils.convertToVw(props.height) || props.height
+          minHeight: styleUtils.convertToVw(props.height, 1920) || props.height
         }
       })
     }
   }
 })
 
-export const elLoading = {
+export const vElLoading = {
   mounted(el, binding) {
     // 设置data-el-loading属性，确保CSS选择器能正确匹配
     el.setAttribute('data-el-loading', '')
