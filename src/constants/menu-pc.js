@@ -9,21 +9,21 @@ export const MENU_CONFIG = {
       {
         name: 'Trading',
         children: [
-          {
-            name: 'Symbols',
-            pathName: ROUTES.PC.TRADING_SYMBOLS,
-            disabled: false
-          },
+          // {
+          //   name: 'Symbols',
+          //   pathName: ROUTES.PC.TRADING_SYMBOLS,
+          //   disabled: false
+          // },
           {
             name: 'Leaderboard',
             pathName: ROUTES.PC.TRADING_LEADERBOARD,
             disabled: false
-          },
-          {
-            name: 'Economic Calendar',
-            pathName: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
-            disabled: false
           }
+          // {
+          //   name: 'Economic Calendar',
+          //   pathName: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
+          //   disabled: false
+          // }
         ]
       }
       // {

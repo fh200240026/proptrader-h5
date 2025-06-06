@@ -4,6 +4,8 @@ import { ROUTES } from '@/constants/routes'
 import { t } from '@/plugins/i18n'
 import { showRouteLoading, hideRouteLoading } from '@/composables/useRouteLoadingState'
 import { OFFLINE_WHITELIST } from './network-listener'
+import { detectDeviceType } from '@/composables/useDeviceType'
+const isPC = detectDeviceType()
 
 // 处理离线状态的路由导航
 export function handleOfflineNavigation(to, from, next) {
@@ -19,7 +21,7 @@ export function handleOfflineNavigation(to, from, next) {
   // 如果不在白名单中，且当前页面也不在白名单中，跳转到首页
   if (!OFFLINE_WHITELIST.includes(from.name)) {
     showToast(t('NETWORK.MESSAGE.REDIRECT_HOME'))
-    next({ name: ROUTES.HOME })
+    next({ name: isPC ? ROUTES.PC.HOME : ROUTES.HOME })
     return true
   }
 
@@ -38,7 +40,7 @@ export function handleAuthentication(to, next) {
   if (whiteList.includes(to.name)) {
     // 如果已登录且要访问登录页，重定向到首页
     if (token && to.name === ROUTES.LOGIN) {
-      next({ name: ROUTES.HOME })
+      next({ name: isPC ? ROUTES.PC.HOME : ROUTES.HOME })
     } else {
       next()
     }

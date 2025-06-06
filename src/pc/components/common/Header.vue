@@ -19,13 +19,52 @@
         </span>
       </div>
       <!-- 右侧按钮 -->
-      <div class="header-actions">
+      <div v-if="!token" class="header-actions">
         <button class="header-btn signup-btn" plain @click="navigateTo(ROUTES.LOGIN)">
           Sign up
         </button>
         <button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.LOGIN)">
           Log in
         </button>
+      </div>
+      <div v-else v-loading="logoutLoading" class="header-users">
+        <div class="info">
+          <div
+            class="verify-badge"
+            :class="{ verified: isUserVerified }"
+            @click="handleVerifyClick"
+          >
+            <span v-if="!isUserVerified" class="icon-circle">
+              <van-icon name="cross" size="8" color="#fff" />
+            </span>
+            <span v-else class="icon-circle verified-icon">
+              <van-icon name="success" size="8" color="#fff" />
+            </span>
+            <span class="verify-text">{{
+              isUserVerified ? $t('COMMON.VERIFIED') : $t('COMMON.VERIFY')
+            }}</span>
+          </div>
+        </div>
+
+        <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
+          <div class="avatar-dropdown">
+            <div class="avatar-con">
+              <img class="avatar" :src="avatar" alt="" />
+            </div>
+            <el-icon class="avatar-icon">
+              <arrow-down />
+            </el-icon>
+          </div>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="logout" class="dropdown-item">
+                <img class="logout-img" :src="iconLogout" alt="" />{{
+                  $t('MENU.LOGOUT')
+                }}</el-dropdown-item
+              >
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </div>
     </div>
 
@@ -83,16 +122,34 @@
 </template>
 
 <script setup>
+import Cookies from 'js-cookie'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
+import defaultAvatar from '@images/avatar.png'
 import { useRouter, useRoute } from 'vue-router'
-import { ref, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
 import { ROUTES } from '@/constants/routes'
 import { MENU_CONFIG } from '@/constants/menu-pc'
+import { ArrowDown } from '@element-plus/icons-vue'
+import iconLogout from '@assets/images/icon_logout.png'
+import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 
 defineOptions({ name: 'Header' })
 
 const router = useRouter()
 const route = useRoute()
+const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+
+const userStore = useCurrentUserInfoStore()
+// 计算头像路径
+const avatar = computed(() => {
+  return userStore.userInfo?.avatar || defaultAvatar
+})
+
+// 计算用户是否已认证
+const isUserVerified = computed(() => {
+  return userStore.userInfo?.infoCompleteProgress === 3
+})
 
 // 子菜单相关
 const activeSubMenu = ref(null)
@@ -285,6 +342,28 @@ const animateSubMenuOut = callback => {
     )
 }
 
+const logoutLoading = ref(false)
+const handleLogout = async () => {
+  logoutLoading.value = true
+  try {
+    await userStore.logout()
+    // 重置所有 store
+    resetAllStores()
+    Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
+    router.push({ name: ROUTES.LOGIN })
+  } finally {
+    logoutLoading.value = false
+  }
+}
+
+const handleCommand = command => {
+  switch (command) {
+    case 'logout':
+      handleLogout()
+      break
+  }
+}
+
 // 清理动画和定时器
 onUnmounted(() => {
   if (subMenuTimeline) {
@@ -380,6 +459,7 @@ onUnmounted(() => {
   .header-actions {
     display: flex;
     gap: 10px;
+    color: #fff;
 
     .header-btn {
       display: flex;
@@ -423,6 +503,84 @@ onUnmounted(() => {
       &:active {
         transform: scale(0.98);
         opacity: 0.8;
+      }
+    }
+  }
+
+  .header-users {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .avatar-dropdown {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      .avatar-con {
+        display: flex;
+        align-items: center;
+        .avatar {
+          height: 60px;
+        }
+      }
+      .avatar-icon {
+        font-size: 18px;
+        color: #fff;
+      }
+    }
+    .verify-badge {
+      /* 自动布局 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 30px;
+      padding: 0 12px;
+      background: #ffdcdd;
+      color: #f90000;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 74px;
+      background-color: #ffdcdd;
+      border-radius: 4px;
+      opacity: 1;
+      box-sizing: border-box;
+      border: 1px solid rgb(255 0 0 / 37%);
+      line-height: normal;
+      letter-spacing: 0.35px;
+
+      .verify-text {
+        height: 100%;
+        line-height: 24px;
+      }
+
+      .icon-circle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 12px;
+        height: 12px;
+        background-color: #f90000;
+        border-radius: 50%;
+        margin-right: 4px;
+
+        .van-icon {
+          margin-left: 1px;
+        }
+
+        &.verified-icon {
+          background-color: #009303;
+        }
+      }
+
+      &.verified {
+        border: 1px solid #009303;
+        background-color: rgba(#ccffda, 0.4);
+        color: #009303;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
   }
@@ -562,6 +720,17 @@ onUnmounted(() => {
           }
         }
       }
+    }
+  }
+}
+
+.avatar-dropdown-popper {
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    .logout-img {
+      height: 16px;
+      margin-right: 12px;
     }
   }
 }
