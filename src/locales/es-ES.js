@@ -1174,7 +1174,10 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         SELECT_ACCOUNT: 'Por favor seleccione una cuenta',
         SUCCESS: 'Solicitud enviada con éxito',
         ERROR: 'Error al enviar la solicitud'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'Esta cuenta no está disponible para el pago',
+      REASON: 'Razón',
+      ACCOUNT_AVAILABLE: 'Esta cuenta puede ser utilizada para el pago'
     }
   },
   PROMOTIONS: {

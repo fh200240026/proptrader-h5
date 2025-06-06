@@ -1163,7 +1163,10 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         SELECT_ACCOUNT: 'Vui lòng chọn một tài khoản',
         SUCCESS: 'Gửi yêu cầu thành công',
         ERROR: 'Gửi yêu cầu thất bại'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'Tài khoản này không khả dụng để thanh toán',
+      REASON: 'Lý do',
+      ACCOUNT_AVAILABLE: 'Tài khoản này có thể được sử dụng để thanh toán'
     }
   },
   PROMOTIONS: {

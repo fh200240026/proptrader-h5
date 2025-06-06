@@ -1164,7 +1164,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: 'يرجى اختيار حساب',
         SUCCESS: 'تم تقديم الطلب بنجاح',
         ERROR: 'فشل تقديم الطلب'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'هذا الحساب غير متاح للدفع',
+      REASON: 'السبب',
+      ACCOUNT_AVAILABLE: 'هذا الحساب متاح للدفع'
     }
   },
   PROMOTIONS: {

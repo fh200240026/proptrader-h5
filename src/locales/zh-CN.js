@@ -1152,7 +1152,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: '请选择账户',
         SUCCESS: '请求提交成功',
         ERROR: '请求提交失败'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: '此账户暂时不可用于支付',
+      REASON: '原因',
+      ACCOUNT_AVAILABLE: '此账户可用于支付'
     }
   },
   PROMOTIONS: {

@@ -1164,7 +1164,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: 'कृपया एक खाता चुनें',
         SUCCESS: 'अनुरोध सफलतापूर्वक सबमिट किया गया',
         ERROR: 'अनुरोध सबमिट करने में विफल'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'यह खाता भुगतान के लिए उपलब्ध नहीं है',
+      REASON: 'कारण',
+      ACCOUNT_AVAILABLE: 'यह खाता भुगतान के लिए उपलब्ध है'
     }
   },
   PROMOTIONS: {

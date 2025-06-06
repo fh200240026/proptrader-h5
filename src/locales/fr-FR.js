@@ -1173,7 +1173,10 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         SELECT_ACCOUNT: 'Veuillez sélectionner un compte',
         SUCCESS: 'Demande soumise avec succès',
         ERROR: 'Échec de la soumission de la demande'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: "Ce compte n'est pas disponible pour le paiement",
+      REASON: 'Raison',
+      ACCOUNT_AVAILABLE: 'Ce compte peut être utilisé pour le paiement'
     }
   },
   PROMOTIONS: {

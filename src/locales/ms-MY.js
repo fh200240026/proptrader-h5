@@ -1166,7 +1166,10 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         SELECT_ACCOUNT: 'Sila pilih akaun',
         SUCCESS: 'Permintaan berjaya dikirim',
         ERROR: 'Gagal mengirim permintaan'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'Akaun ini tidak boleh digunakan untuk pembayaran',
+      REASON: 'Sebab',
+      ACCOUNT_AVAILABLE: 'Akaun ini boleh digunakan untuk pembayaran'
     }
   },
   PROMOTIONS: {

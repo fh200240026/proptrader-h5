@@ -57,20 +57,22 @@
           <div class="account-status" v-if="selectedAccount.login">
             <div class="status-message" v-if="!isAccountAvailableForPayout">
               <div class="error-message">
-                <span class="error-icon">●</span>
+                <img :src="notPassIcon" alt="not-pass" class="error-icon" />
                 {{ t('ME.PAY_OUT.ACCOUNT_NOT_AVAILABLE') }}
               </div>
               <div class="reason-title">
                 {{ t('ME.PAY_OUT.REASON') }}
               </div>
-              <payout-conditions
-                :payout-conditions="selectedAccount.payoutRequirementVO"
-                :hide-title="true"
-              />
+              <div class="payout-conditions-container">
+                <payout-conditions
+                  :payout-conditions="selectedAccount.payoutRequirementVO"
+                  :hide-title="true"
+                />
+              </div>
             </div>
             <div class="status-message success" v-else>
               <div class="success-message">
-                <span class="success-icon">✓</span>
+                <img :src="passIcon" alt="pass" class="success-icon" />
                 {{ t('ME.PAY_OUT.ACCOUNT_AVAILABLE') }}
               </div>
             </div>
@@ -120,6 +122,10 @@ const selectedAccount = ref({})
 const showAccountPicker = ref(false)
 const submitLoading = ref(false)
 const accountList = ref([])
+
+// 图标资源
+const passIcon = new URL('@/assets/images/icon_pass@2x.png', import.meta.url).href
+const notPassIcon = new URL('@/assets/images/icon_no@2x.png', import.meta.url).href
 
 // 转换账户列表为选择器选项格式
 const accountOptions = computed(() => {
@@ -336,45 +342,57 @@ onMounted(() => {
     }
 
     .account-status {
-      margin-top: 10px;
+      .payout-conditions-container {
+        margin-left: -25px;
+
+        :deep(.payout-conditions) {
+          padding: 0 15px !important;
+          background: transparent !important;
+
+          &::before {
+            content: '';
+            display: none !important;
+            background: transparent !important;
+          }
+        }
+      }
 
       .status-message {
-        padding: 16px;
+        padding: 0 12px;
         border-radius: 10px;
-        background: rgb(255 255 255 / 6%);
 
         .error-message {
           display: flex;
           align-items: center;
           margin-bottom: 10px;
           color: $error-color;
-          font-size: 14px;
+          font-size: 13px;
 
           .error-icon {
+            width: 18px;
+            height: 18px;
             color: $error-color;
-            font-size: 12px;
             margin-right: 8px;
           }
         }
 
         .reason-title {
           margin-bottom: 10px;
-          color: $text-white-0;
-          font-size: 14px;
+          color: $error-color;
+          font-size: 12px;
         }
 
         &.success {
-          padding: 20px;
-
           .success-message {
             display: flex;
             align-items: center;
             color: #4cd964;
-            font-size: 14px;
+            font-size: 13px;
 
             .success-icon {
+              width: 18px;
+              height: 18px;
               color: #4cd964;
-              font-size: 16px;
               margin-right: 8px;
             }
           }

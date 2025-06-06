@@ -1157,7 +1157,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: 'กรุณาเลือกบัญชี',
         SUCCESS: 'ส่งคำขอสำเร็จ',
         ERROR: 'ไม่สามารถส่งคำขอได้'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'บัญชีนี้ไม่สามารถใช้งานได้ชั่วคราว',
+      REASON: 'เหตุผล',
+      ACCOUNT_AVAILABLE: 'บัญชีนี้สามารถใช้งานได้'
     }
   },
   PROMOTIONS: {

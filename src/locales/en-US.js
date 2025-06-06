@@ -1180,9 +1180,9 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         SUCCESS: 'Request submitted successfully',
         ERROR: 'Failed to submit request'
       },
-      ACCOUNT_NOT_AVAILABLE: 'Account not available',
+      ACCOUNT_NOT_AVAILABLE: 'This account is temporarily not available for payment out',
       REASON: 'Reason',
-      ACCOUNT_AVAILABLE: 'Account available'
+      ACCOUNT_AVAILABLE: 'This account can be used for payment out'
     }
   },
   PROMOTIONS: {

@@ -1180,7 +1180,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: 'براہ کرم اکاؤنٹ منتخب کریں',
         SUCCESS: 'درخواست کامیابی سے جمع کر دی گئی',
         ERROR: 'درخواست جمع کرنے میں ناکام'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'اس اکاؤنٹ کو ادائیگی کے لیے موقت طور تک موجود نہیں ہے',
+      REASON: 'سبب',
+      ACCOUNT_AVAILABLE: 'اس اکاؤنٹ کو ادائیگی کے لیے موجود ہے'
     }
   },
   PROMOTIONS: {
