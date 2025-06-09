@@ -43,7 +43,8 @@ export const TEXTS = {
     CONTINUE_BROWSER: 'Continue using the browser',
     SIGN_IN: 'Sign in',
     REMEMBER_ME: 'Remember me',
-    INVITE_FRIENDS: 'Invite friends'
+    INVITE_FRIENDS: 'Invite friends',
+    RESET: 'Reset'
   },
   // 链接文本
   LINKS: {

@@ -4,51 +4,53 @@
       <h3 class="title">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE') }}</h3>
       <el-tooltip
         :content="t('ACCOUNT_DETAIL.DAILY_SUMMARY.INFO_MESSAGE')"
-        placement="top"
-        effect="dark"
+        placement="left"
+        effect="light"
       >
         <el-icon class="info-icon"><InfoFilled /></el-icon>
       </el-tooltip>
     </div>
 
-    <div class="daily-table">
-      <el-table :data="formattedSummary" style="width: 100%" :stripe="true" border>
-        <template #empty>
-          <el-empty :description="t('COMMON.NO_DATA')" />
-        </template>
-        <el-table-column
-          prop="date"
-          :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.DATE')"
-          min-width="120"
-        ></el-table-column>
-        <el-table-column
-          prop="trades"
-          :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.TRADES')"
-          min-width="100"
-          align="center"
-        ></el-table-column>
-        <el-table-column
-          prop="lots"
-          :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.LOTS')"
-          min-width="100"
-          align="center"
-        >
-          <template #default="{ row }">
-            {{ Number(row.lots).toFixed(2) }}
+    <div class="card-content">
+      <div class="daily-table">
+        <el-table :data="formattedSummary" style="width: 100%" :stripe="true" border height="100%">
+          <template #empty>
+            <el-empty :description="t('COMMON.NO_DATA')" />
           </template>
-        </el-table-column>
-        <el-table-column
-          :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.RESULTS')"
-          min-width="120"
-          align="center"
-        >
-          <template #default="scope">
-            <span :class="{ negative: Number(scope.row.result) < 0 }">
-              ${{ Number(scope.row.result).toFixed(2) }}
-            </span>
-          </template>
-        </el-table-column>
-      </el-table>
+          <el-table-column
+            prop="date"
+            :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.DATE')"
+            min-width="120"
+          ></el-table-column>
+          <el-table-column
+            prop="trades"
+            :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.TRADES')"
+            min-width="100"
+            align="center"
+          ></el-table-column>
+          <el-table-column
+            prop="lots"
+            :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.LOTS')"
+            min-width="100"
+            align="center"
+          >
+            <template #default="{ row }">
+              {{ Number(row.lots).toFixed(2) }}
+            </template>
+          </el-table-column>
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.RESULTS')"
+            min-width="120"
+            align="center"
+          >
+            <template #default="scope">
+              <span :class="{ negative: Number(scope.row.result) < 0 }">
+                ${{ Number(scope.row.result).toFixed(2) }}
+              </span>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
   </div>
 </template>
@@ -110,17 +112,16 @@ const formattedSummary = computed(() => {
 
 <style lang="scss" scoped>
 .pc-daily-summary {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  height: 100%;
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 
     .title {
       margin: 0;
@@ -136,39 +137,25 @@ const formattedSummary = computed(() => {
       transition: color 0.3s ease;
 
       &:hover {
-        color: #409eff;
+        color: $primary-color;
       }
     }
   }
 
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  }
+
   .daily-table {
-    :deep(.el-table) {
-      --el-table-header-bg-color: #f5f7fa;
-      --el-table-border-color: #ebeef5;
-      --el-table-bg-color: #fff;
-      --el-table-tr-bg-color: #fff;
-      --el-table-row-hover-bg-color: #f5f7fa;
-      --el-table-stripe-row-bg-color: #fafafa;
-
-      &::before {
-        display: none;
-      }
-
-      .el-table__header th {
-        color: #909399;
-        font-weight: 600;
-        background-color: #f5f7fa;
-      }
-
-      .el-table__body td {
-        color: #606266;
-        border-color: #ebeef5;
-      }
-
-      .negative {
-        color: #f56c6c;
-      }
-    }
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 }
 </style>

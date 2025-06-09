@@ -71,10 +71,10 @@ const getTooltipContent = key => {
 <style lang="scss" scoped>
 .pc-current-results {
   width: 100%;
+  padding: 20px;
   background: $bg-dark-3;
   border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
   .card-header {
     display: flex;
@@ -107,20 +107,20 @@ const getTooltipContent = key => {
     gap: 12px;
 
     .info-row {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 8px;
       position: relative;
+      background: rgb(255 255 255 / 5%);
+      border-radius: 8px;
       overflow: hidden;
 
       &::before {
-        content: '';
         position: absolute;
         top: 0;
         left: 0;
+        z-index: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(90deg, rgba(36, 123, 132, 0.3) 0%, rgba(3, 36, 42, 0) 100%);
-        z-index: 0;
+        background: linear-gradient(90deg, rgb(36 123 132 / 30%) 0%, rgb(3 36 42 / 0%) 100%);
+        content: '';
       }
 
       .info-content {

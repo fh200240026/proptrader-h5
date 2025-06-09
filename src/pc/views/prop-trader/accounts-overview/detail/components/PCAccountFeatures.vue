@@ -5,36 +5,37 @@
         {{ t('ACCOUNT_DETAIL.FEATURES.TITLE') }}
       </h3>
     </div>
-
-    <div class="features-table">
-      <el-table :data="featuresData" style="width: 100%" :stripe="true" border>
-        <el-table-column
-          prop="feature"
-          :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.FEATURE')"
-          min-width="200"
-        ></el-table-column>
-        <el-table-column
-          :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.ALLOWED')"
-          width="120"
-          align="center"
-        >
-          <template #default="scope">
-            <img :src="scope.row.allowed ? passIcon : notPassIcon" class="status-icon" />
-          </template>
-        </el-table-column>
-        <el-table-column
-          :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.RESULT')"
-          min-width="120"
-          align="center"
-        >
-          <template #default="scope">
-            <div class="status-cell">
-              <img :src="scope.row.result ? passIcon : notPassIcon" class="status-icon" />
-              <span>{{ scope.row.resultText }}</span>
-            </div>
-          </template>
-        </el-table-column>
-      </el-table>
+    <div class="card-content">
+      <div class="features-table">
+        <el-table :data="featuresData" style="width: 100%" border>
+          <el-table-column
+            prop="feature"
+            :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.FEATURE')"
+            min-width="200"
+          ></el-table-column>
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.ALLOWED')"
+            min-width="120"
+            align="center"
+          >
+            <template #default="scope">
+              <img :src="scope.row.allowed ? passIcon : notPassIcon" class="status-icon" />
+            </template>
+          </el-table-column>
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.RESULT')"
+            min-width="120"
+            align="center"
+          >
+            <template #default="scope">
+              <div class="status-cell">
+                <img :src="scope.row.result ? passIcon : notPassIcon" class="status-icon" />
+                <span>{{ scope.row.resultText }}</span>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
   </div>
 </template>
@@ -96,16 +97,12 @@ const featuresData = computed(() => [
 <style lang="scss" scoped>
 .pc-account-features {
   width: 100%;
-  padding: 20px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 
     .title {
       margin: 0;
@@ -115,31 +112,14 @@ const featuresData = computed(() => [
     }
   }
 
+  .card-content {
+    padding: 20px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  }
+
   .features-table {
-    :deep(.el-table) {
-      --el-table-header-bg-color: #f5f7fa;
-      --el-table-border-color: #ebeef5;
-      --el-table-bg-color: #fff;
-      --el-table-tr-bg-color: #fff;
-      --el-table-row-hover-bg-color: #f5f7fa;
-      --el-table-stripe-row-bg-color: #fafafa;
-
-      &::before {
-        display: none;
-      }
-
-      .el-table__header th {
-        color: #909399;
-        font-weight: 600;
-        background-color: #f5f7fa;
-      }
-
-      .el-table__body td {
-        color: #606266;
-        border-color: #ebeef5;
-      }
-    }
-
     .status-icon {
       width: 16px;
       height: 16px;

@@ -1,9 +1,5 @@
 <template>
   <div class="pc-trader-challenge">
-    <div class="card-header">
-      <h3 class="title">{{ account?.typeStr }} {{ account?.currentLogin }}</h3>
-    </div>
-
     <el-table class="challenge-table" :data="challengeData" :show-header="false" border>
       <el-table-column prop="label" />
       <el-table-column>
@@ -114,26 +110,17 @@ const handleDownload = () => {
 
 <style lang="scss" scoped>
 .pc-trader-challenge {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
-
-  .card-header {
-    margin-bottom: 20px;
-
-    .title {
-      margin: 0;
-      color: #303133;
-      font-size: 18px;
-      font-weight: 600;
-    }
-  }
 
   .challenge-table {
-    border-radius: 8px;
+    border-radius: 0;
     overflow: hidden;
+    flex: 1;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
     :deep(.el-table__cell) {
       padding: 12px 16px;

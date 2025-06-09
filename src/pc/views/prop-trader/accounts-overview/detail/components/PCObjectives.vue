@@ -3,42 +3,43 @@
     <div class="card-header">
       <h3 class="title">{{ t('ACCOUNT_DETAIL.OBJECTIVES.TITLE') }}</h3>
     </div>
+    <div class="card-content">
+      <div class="objectives-table">
+        <!-- 表格内容 -->
+        <el-table :data="objectivesData" style="width: 100%" border>
+          <el-table-column
+            prop="objective"
+            :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING')"
+            min-width="200"
+          ></el-table-column>
+          <el-table-column
+            prop="result"
+            :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.RESULTS')"
+            min-width="120"
+            align="center"
+          ></el-table-column>
+          <el-table-column
+            prop="summary"
+            :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.SUMMARY')"
+            min-width="120"
+            align="center"
+          >
+            <template #default="scope">
+              <div class="status-cell">
+                <img :src="scope.row.isPass ? passIcon : notPassIcon" class="status-icon" />
+                <span>{{ scope.row.status }}</span>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 
-    <div class="objectives-table">
-      <!-- 表格内容 -->
-      <el-table :data="objectivesData" style="width: 100%" :stripe="true" border>
-        <el-table-column
-          prop="objective"
-          :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING')"
-          min-width="200"
-        ></el-table-column>
-        <el-table-column
-          prop="result"
-          :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.RESULTS')"
-          min-width="120"
-          align="center"
-        ></el-table-column>
-        <el-table-column
-          prop="summary"
-          :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.SUMMARY')"
-          min-width="120"
-          align="center"
-        >
-          <template #default="scope">
-            <div class="status-cell">
-              <img :src="scope.row.isPass ? passIcon : notPassIcon" class="status-icon" />
-              <span>{{ scope.row.status }}</span>
-            </div>
-          </template>
-        </el-table-column>
-      </el-table>
-    </div>
-
-    <!-- 进入下一阶段按钮 -->
-    <div class="action-row" v-if="showNextLevelButton">
-      <el-button type="primary" size="large" :loading="nextLevelLoading" @click="handleNextLevel">
-        {{ nextLevelButtonText }}
-      </el-button>
+      <!-- 进入下一阶段按钮 -->
+      <div class="action-row" v-if="showNextLevelButton">
+        <el-button type="primary" size="large" :loading="nextLevelLoading" @click="handleNextLevel">
+          {{ nextLevelButtonText }}
+        </el-button>
+      </div>
     </div>
 
     <!-- 支付弹窗 -->
@@ -312,16 +313,12 @@ const handleRefresh = async () => {
 <style lang="scss" scoped>
 .pc-objectives {
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 
     .title {
       margin: 0;
@@ -331,32 +328,15 @@ const handleRefresh = async () => {
     }
   }
 
+  .card-content {
+    padding: 20px;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  }
+
   .objectives-table {
     margin-bottom: 20px;
-
-    :deep(.el-table) {
-      --el-table-header-bg-color: #f5f7fa;
-      --el-table-border-color: #ebeef5;
-      --el-table-bg-color: #fff;
-      --el-table-tr-bg-color: #fff;
-      --el-table-row-hover-bg-color: #f5f7fa;
-      --el-table-stripe-row-bg-color: #fafafa;
-
-      &::before {
-        display: none;
-      }
-
-      .el-table__header th {
-        color: #909399;
-        font-weight: 600;
-        background-color: #f5f7fa;
-      }
-
-      .el-table__body td {
-        color: #606266;
-        border-color: #ebeef5;
-      }
-    }
 
     .status-cell {
       display: flex;

@@ -1,8 +1,5 @@
 <template>
   <div class="pc-current-results-chart">
-    <div class="card-header">
-      <h3 class="title">{{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}</h3>
-    </div>
     <div class="chart-wrapper">
       <div class="chart-container-wrapper">
         <div v-show="hasData" class="chart-container" ref="chartRef"></div>
@@ -22,7 +19,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ElMessage } from 'element-plus'
 import { WarningFilled } from '@element-plus/icons-vue'
 import { use } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
@@ -64,7 +60,8 @@ const hasData = computed(() => {
 })
 
 // 控制是否使用测试数据的常量，在生产环境下强制为false
-const USE_TEST_DATA = import.meta.env.PROD ? false : true
+// const USE_TEST_DATA = import.meta.env.PROD ? false : true
+const USE_TEST_DATA = false
 
 // 添加临时数据转换函数
 const getTestBalance = value => {
@@ -124,22 +121,11 @@ const updateChart = () => {
 
     const option = {
       grid: {
-        top: 30,
+        top: 20,
         right: 40,
         bottom: 40,
         left: 60,
         containLabel: false
-      },
-      legend: {
-        data: ['Profit Target', 'Balance', 'Max Loss'],
-        textStyle: {
-          color: '#606266',
-          fontSize: 12
-        },
-        icon: 'roundRect',
-        itemWidth: 14,
-        itemHeight: 8,
-        top: 0
       },
       tooltip: {
         trigger: 'axis',
@@ -226,7 +212,7 @@ const updateChart = () => {
           name: 'Profit Target',
           type: 'line',
           data: chartData.map(() => props.results?.profitTarget) || [],
-          smooth: false,
+          smooth: true,
           symbol: 'none',
           lineStyle: {
             color: '#67C23A',
@@ -241,7 +227,7 @@ const updateChart = () => {
           data:
             chartData.map(item => (USE_TEST_DATA ? getTestBalance(item.balance) : item.balance)) ||
             [],
-          smooth: false,
+          smooth: true,
           symbol: 'circle',
           showSymbol: false,
           symbolSize: 6,
@@ -260,7 +246,7 @@ const updateChart = () => {
           name: 'Max Loss',
           type: 'line',
           data: chartData.map(() => props.results?.maxLoss) || [],
-          smooth: false,
+          smooth: true,
           symbol: 'none',
           lineStyle: {
             color: '#F56C6C',
@@ -383,40 +369,26 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .pc-current-results-chart {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-
-    .title {
-      margin: 0;
-      color: #303133;
-      font-size: 18px;
-      font-weight: 600;
-    }
-  }
 
   .chart-wrapper {
     position: relative;
+    flex: 1;
     width: 100%;
-    height: 400px;
+    min-height: 400px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
     overflow: hidden;
-    border-radius: 8px;
   }
 
   .chart-container-wrapper {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 20px;
   }
 
   .chart-container {
@@ -437,7 +409,7 @@ onUnmounted(() => {
     height: 100%;
     background: #fafafa;
     border: 1px solid #ebeef5;
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .no-data-tip {

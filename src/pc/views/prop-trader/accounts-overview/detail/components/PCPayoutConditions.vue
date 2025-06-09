@@ -3,42 +3,48 @@
     <div class="card-header">
       <h3 class="title">{{ t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TITLE') }}</h3>
     </div>
-
-    <div class="payout-table">
-      <!-- 表格内容 -->
-      <el-table :data="payoutData" style="width: 100%" :stripe="true" border>
-        <el-table-column
-          :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.CONDITION')"
-          min-width="200"
-        >
-          <template #default="scope">
-            <div class="condition-cell">
-              <span>{{ scope.row.condition }}</span>
-              <el-tooltip :content="scope.row.tooltip" placement="top" effect="dark">
-                <el-icon class="info-icon"><InfoFilled /></el-icon>
-              </el-tooltip>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="result"
-          :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.RESULTS')"
-          min-width="120"
-          align="center"
-        ></el-table-column>
-        <el-table-column
-          :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.SUMMARY')"
-          min-width="120"
-          align="center"
-        >
-          <template #default="scope">
-            <div class="status-cell">
-              <img :src="scope.row.isPass ? passIcon : notPassIcon" class="status-icon" />
-              <span>{{ scope.row.status }}</span>
-            </div>
-          </template>
-        </el-table-column>
-      </el-table>
+    <div class="card-content">
+      <div class="payout-table">
+        <!-- 表格内容 -->
+        <el-table :data="payoutData" style="width: 100%" border>
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.CONDITION')"
+            min-width="200"
+          >
+            <template #default="scope">
+              <div class="condition-cell">
+                <span>{{ scope.row.condition }}</span>
+                <el-tooltip
+                  :content="scope.row.tooltip"
+                  placement="right"
+                  effect="light"
+                  popper-class="payout-tooltip"
+                >
+                  <el-icon class="info-icon"><InfoFilled /></el-icon>
+                </el-tooltip>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column
+            prop="result"
+            :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.RESULTS')"
+            min-width="120"
+            align="center"
+          ></el-table-column>
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.SUMMARY')"
+            min-width="120"
+            align="center"
+          >
+            <template #default="scope">
+              <div class="status-cell">
+                <img :src="scope.row.isPass ? passIcon : notPassIcon" class="status-icon" />
+                <span>{{ scope.row.status }}</span>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
   </div>
 </template>
@@ -127,16 +133,12 @@ const payoutData = computed(() => [
 <style lang="scss" scoped>
 .pc-payout-conditions {
   width: 100%;
-  padding: 20px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 
     .title {
       margin: 0;
@@ -146,31 +148,14 @@ const payoutData = computed(() => [
     }
   }
 
+  .card-content {
+    padding: 20px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  }
+
   .payout-table {
-    :deep(.el-table) {
-      --el-table-header-bg-color: #f5f7fa;
-      --el-table-border-color: #ebeef5;
-      --el-table-bg-color: #fff;
-      --el-table-tr-bg-color: #fff;
-      --el-table-row-hover-bg-color: #f5f7fa;
-      --el-table-stripe-row-bg-color: #fafafa;
-
-      &::before {
-        display: none;
-      }
-
-      .el-table__header th {
-        color: #909399;
-        font-weight: 600;
-        background-color: #f5f7fa;
-      }
-
-      .el-table__body td {
-        color: #606266;
-        border-color: #ebeef5;
-      }
-    }
-
     .condition-cell {
       display: flex;
       align-items: center;
@@ -200,5 +185,11 @@ const payoutData = computed(() => [
       }
     }
   }
+}
+</style>
+
+<style lang="scss">
+.payout-tooltip {
+  max-width: 300px;
 }
 </style>

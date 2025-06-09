@@ -3,45 +3,54 @@
     <div class="card-header">
       <h3 class="title">{{ t('ACCOUNT_DETAIL.STATISTICS.TITLE') }}</h3>
     </div>
-
-    <el-table class="statistics-table" :data="statisticRows" :show-header="false" border>
-      <el-table-column>
-        <template #default="{ row }">
-          <div class="stat-item">
-            <div class="label-container">
-              <span class="label">{{ row.left.label }}</span>
-              <el-tooltip
-                v-if="row.left.tooltip"
-                :content="row.left.tooltip"
-                placement="top"
-                effect="dark"
-              >
-                <el-icon class="info-icon"><InfoFilled /></el-icon>
-              </el-tooltip>
+    <div class="card-content">
+      <el-table
+        class="statistics-table"
+        :data="statisticRows"
+        :show-header="false"
+        border
+        height="100%"
+      >
+        <el-table-column>
+          <template #default="{ row }">
+            <div class="stat-item">
+              <div class="label-container">
+                <span class="label">{{ row.left.label }}</span>
+                <el-tooltip
+                  v-if="row.left.tooltip"
+                  :content="row.left.tooltip"
+                  placement="right"
+                  effect="light"
+                  popper-class="statistics-tooltip"
+                >
+                  <el-icon class="info-icon"><InfoFilled /></el-icon>
+                </el-tooltip>
+              </div>
+              <span class="value" :class="row.left.class || ''">{{ row.left.value }}</span>
             </div>
-            <span class="value" :class="row.left.class || ''">{{ row.left.value }}</span>
-          </div>
-        </template>
-      </el-table-column>
-      <el-table-column>
-        <template #default="{ row }">
-          <div v-if="row.right" class="stat-item">
-            <div class="label-container">
-              <span class="label">{{ row.right.label }}</span>
-              <el-tooltip
-                v-if="row.right.tooltip"
-                :content="row.right.tooltip"
-                placement="top"
-                effect="dark"
-              >
-                <el-icon class="info-icon"><InfoFilled /></el-icon>
-              </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column>
+          <template #default="{ row }">
+            <div v-if="row.right" class="stat-item">
+              <div class="label-container">
+                <span class="label">{{ row.right.label }}</span>
+                <el-tooltip
+                  v-if="row.right.tooltip"
+                  :content="row.right.tooltip"
+                  placement="right"
+                  effect="light"
+                  popper-class="statistics-tooltip"
+                >
+                  <el-icon class="info-icon"><InfoFilled /></el-icon>
+                </el-tooltip>
+              </div>
+              <span class="value" :class="row.right.class || ''">{{ row.right.value }}</span>
             </div>
-            <span class="value" :class="row.right.class || ''">{{ row.right.value }}</span>
-          </div>
-        </template>
-      </el-table-column>
-    </el-table>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
   </div>
 </template>
 
@@ -137,17 +146,16 @@ const statisticRows = computed(() => [
 
 <style lang="scss" scoped>
 .pc-statistics {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  height: 100%;
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 
     .title {
       margin: 0;
@@ -157,8 +165,18 @@ const statisticRows = computed(() => [
     }
   }
 
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+  }
+
   .statistics-table {
-    border-radius: 8px;
+    border-radius: 0;
     overflow: hidden;
 
     :deep(.el-table__cell) {
@@ -190,7 +208,7 @@ const statisticRows = computed(() => [
       transition: color 0.3s ease;
 
       &:hover {
-        color: #409eff;
+        color: $primary-color;
       }
     }
   }
@@ -208,5 +226,11 @@ const statisticRows = computed(() => [
       color: #f56c6c;
     }
   }
+}
+</style>
+
+<style lang="scss">
+.statistics-tooltip {
+  max-width: 300px;
 }
 </style>

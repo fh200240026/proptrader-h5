@@ -14,10 +14,12 @@
     <div class="detail-content" v-el-loading="{ show: detailLoading }">
       <div class="content-scroll-wrapper">
         <div class="layout-row cols-2">
-          <div class="layout-col">
+          <div class="layout-col" style="flex: 2">
+            <div class="card-title">{{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}</div>
             <PCCurrentResultsChart :results="tradeDetail" />
           </div>
-          <div class="layout-col">
+          <div class="layout-col" style="flex: 1">
+            <div class="card-title">{{ tradeDetail?.typeStr }} {{ tradeDetail?.currentLogin }}</div>
             <PCTraderChallenge v-if="!isStepDone" :account="tradeDetail" />
           </div>
         </div>
@@ -274,7 +276,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background-color: #fbfbfb;
+  background-color: #f5f5f5;
   padding: 20px;
 
   .detail-content {
@@ -298,7 +300,7 @@ onMounted(async () => {
 
       &::-webkit-scrollbar-thumb {
         background-color: rgb(255 255 255 / 20%);
-        border-radius: 3px;
+        border-radius: 0;
       }
 
       &::-webkit-scrollbar-track {
@@ -312,10 +314,20 @@ onMounted(async () => {
       &.cols-2 {
         display: flex;
         gap: 24px;
+        align-items: stretch;
 
         .layout-col {
+          display: flex;
+          flex-direction: column;
           flex: 1;
           min-width: 0;
+
+          .card-title {
+            margin-bottom: 8px;
+            color: #303133;
+            font-size: 18px;
+            font-weight: 600;
+          }
         }
       }
     }
@@ -342,6 +354,30 @@ onMounted(async () => {
     .detail-content .layout-row.cols-2 {
       flex-direction: column;
     }
+  }
+}
+
+:deep(.el-table) {
+  --el-table-header-bg-color: #fafafa;
+  --el-table-border-color: #ebeef5;
+  --el-table-bg-color: #fff;
+  --el-table-tr-bg-color: #fff;
+  --el-table-row-hover-bg-color: #fafafa;
+  --el-table-stripe-row-bg-color: #fafafa;
+
+  &::before {
+    display: none;
+  }
+
+  .el-table__header th {
+    color: #333;
+    font-weight: 600;
+    background-color: #fafafa;
+  }
+
+  .el-table__body td {
+    color: #606266;
+    border-color: #ebeef5;
   }
 }
 </style>
