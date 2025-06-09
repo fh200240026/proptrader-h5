@@ -654,6 +654,11 @@ export const TEXTS = {
           LABEL: '盈利目标\n${amount}',
           PASS: 'PASS',
           NOT_PASS: 'NOT PASS'
+        },
+        FLOATING_PNL: {
+          LABEL: '浮动 P/L\n${amount}',
+          PASS: 'PASS',
+          NOT_PASS: 'NOT PASS'
         }
       },
       BUTTONS: {
@@ -665,6 +670,40 @@ export const TEXTS = {
         LOGIN_REQUIRED: '您需要登录才能刷新',
         REFRESH_SUCCESS: '刷新成功',
         REFRESH_FAILED: '刷新失败'
+      }
+    },
+    FEATURES: {
+      TITLE: '特性',
+      TABLE_HEADERS: {
+        FEATURE: '特性',
+        ALLOWED: '是否允许',
+        RESULT: '结果'
+      },
+      NEWS_TRADING: '新闻时间交易',
+      WEEKEND_HOLDING: '周末持仓',
+      OVERNIGHT_HOLDING: '隔夜持仓'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: '支付条件',
+      TABLE_HEADERS: {
+        CONDITION: '支付条件',
+        RESULTS: '结果',
+        SUMMARY: '摘要'
+      },
+      PASS: 'PASS',
+      NOT_PASS: 'NOT PASS',
+      CONSISTENCY_SCORE: '{percent}% 一致性评分',
+      SAFETY_CUSHION: '{percent}% 安全缓冲',
+      MAX_LOSS_OVER_MAX_PROFIT: '最大亏损不能超过最大盈利',
+      YES: '是',
+      NO: '否',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          '您需要满足即时账户上的{percent}%一致性评分才能请求奖励。如果您不满足{percent}%一致性评分，您可以继续交易直到满足一致性评分。这意味着最大获利日不能超过利润的{percent}%。',
+        SAFETY_CUSHION:
+          '即时账户上产生的前{percent}%利润不能作为奖励请求，而是作为安全缓冲，通过请求奖励来保护您的账户，避免触及{percent}%每日损失限制。',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          '账户上的最大亏损不得超过最大盈利。如果不满足此条件，您必须继续交易，直到最大亏损不再超过最大盈利。'
       }
     },
     STATISTICS: {
@@ -1113,7 +1152,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: '请选择账户',
         SUCCESS: '请求提交成功',
         ERROR: '请求提交失败'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: '此账户暂时不可用于支付',
+      REASON: '原因',
+      ACCOUNT_AVAILABLE: '此账户可用于支付'
     }
   },
   PROMOTIONS: {
@@ -1450,6 +1492,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: '联系您的客户经理获取$500免费账户',
         BUTTON: '联系客户经理'
+      },
+      FREE_1000: {
+        TITLE_LINE1: '免费$1000',
+        TITLE_LINE2: '资金账户',
+        SUBTITLE: '仅限新客户',
+        CHALLENGE_NOW: '立即挑战'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: '仅需$9.99',
+        TITLE_LINE2: '获取$2000',
+        TITLE_LINE3: '资金账户!',
+        SUBTITLE: '仅限一次性使用',
+        CHALLENGE_NOW: '立即挑战'
       }
     },
     ACCOUNTSIZE: {
@@ -1542,51 +1597,23 @@ export const TEXTS = {
       TERMS_OF_USE: '使用条款',
       FOR_DETAILED_INFO: '获取详细信息',
       TITLE: '完全模拟环境中的使用条款',
-      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageTitle1: '1. 纪律与一致性',
       instantMessageContent1:
-        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
-       2.1. 3% Maximum Daily Loss Limit<br/>
-    This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-    <br/>
-    Current daily loss = results of closed positions of this day + result of open positions.
-    <br/><br/>
-    2.2. 5% Maximum Trailing Loss Limit<br/>
-    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
-    <br/><br/>
-    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
-    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
-    <br/><br/>
-    2.4. Trading Strategy<br/>
-    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
-    <br/><br/>
-    2.5. 15% Consistency Score<br/>
-    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
-    <br/><br/>
-    2.6. Maximum 1% Risk Limit<br/>
-    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
-    <br/><br/>
-    2.7. 7 Minimum Profitable Days<br/>
-    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
-    <br/><br/>
-    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
-
-      instantMessageTitle3: '3. Account Credentials',
+        '1.1 一切都与纪律和一致性有关<br/>无需匆忙 - 罗马不是一天建成的。您有充足的时间稳步交易和成长。动态且一致的交易是长期成功的关键<br/>',
+      instantMessageTitle2: '2. 交易行为与规则',
+      instantMessageContent2:
+        '2.1 我们提供即时账户，让您直接成为专业交易员。若违反本节任何规则，所有未平仓头寸将被关闭，账户终止，且丧失所有奖励权利<br/><br/>2.2 最大单日亏损限制(3%)<br/>您的单日亏损不得超过起始资金的3%。包括已平仓交易和当前浮动亏损。计算公式为：<br/>当日亏损 = 当日已平仓头寸结果 + 未平仓头寸结果<br/><br/>2.3 最大累计亏损限制(5%)<br/>账户净值任何时候都不得低于初始资金的95%。此限制包含佣金和隔夜利息。触及将自动取消资格<br/><br/>2.4 周末持仓与新闻交易限制<br/>在Zero Master账户上，您不得在周末或重大新闻期间持有头寸。受影响货币对在预定高影响新闻前后10分钟(共20分钟窗口期)内不得开仓或持仓。新闻来源：FXStreet日历<br/><br/>2.5 交易策略限制<br/>您可以在合理范围内自由交易。但以下行为严格禁止：<br/><br/>• 缺口交易<br/>• 高频交易<br/>• 服务器轰炸<br/>• 延迟套利<br/>• 对冲与套利策略<br/>• 点差剥头皮<br/>• 跟单交易<br/>• 第三方管理服务<br/><br/>仅允许使用第三方EA进行交易或风险管理。其他用途将导致奖励取消和账户终止<br/><br/>2.6 一致性分数要求(15%)<br/>单日最高盈利不得超过总利润的15%。若超过此限制，<br/>您可继续交易直至达到一致性要求。<br/><br/>2.7 单笔交易最大风险限制(1%)<br/>浮动亏损任何时候都不得超过账户规模的1%。违反此规则<br/>将导致账户终止。<br/><br/>2.8 每30天周期至少7个盈利日<br/>每个30天周期(从首笔交易算起)须包含至少7个盈利日，<br/>且每个盈利日至少实现0.25%收益。若未达标，<br/>您的账户将被视为违规。',
+      instantMessageTitle3: '3. 账户凭证',
       instantMessageContent3:
-        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 购买评估后您将立即收到登录凭证。请勿修改凭证，否则将导致账户暂停<br/><br/>3.2 交易者必须独立交易。禁止使用信号提供者、跟单系统或管理服务。我们密切监控所有账户并保留对违规账户的暂停权利',
+      instantMessageTitle4: '4. 奖励',
       instantMessageContent4:
-        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
-
-      instantMessageTitle5: '5. Refunds',
-      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address',
+        '4.1 双周支付95%利润分成<br/>在满足以下所有条件后，您可在首笔交易14天后申请奖励：<br/><br/>• 4.1.1 达到15%一致性分数(见规则2.6)<br/>• 4.1.2 前3%利润留作安全垫<br/>• 4.1.3 最大亏损不超过最大盈利。若超过需继续交易直至调整达标<br/><br/>',
+      instantMessageTitle5: '5. 退款政策',
+      instantMessageContent5: '5.1 所有评估费用不予退还<br/>',
+      instantMessageTitle6: '6. IP地址监控',
       instantMessageContent6:
-        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+        '6.1 您可以在全球任何地方交易。但我们会监控IP活动以确保使用模式正常合理<br/>6.2 若检测到可疑IP变更，我们可能要求位置验证，包括：<br/><br/>• 登机牌/机票<br/>• 护照盖章<br/>• 当前位置实时视频验证<br/><br/>此举为保护账户安全<br/>需要帮助？<br/>请联系：',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
@@ -1597,7 +1624,7 @@ export const TEXTS = {
         The Challenge phase is to test your trading skills while defining yourself as a trader. During the student phase, you must achieve a profit target of 10% without breaching any other rule and have 4 minimum trading days.
         <br/><br/>
         2.2. 4% Maximum Daily Loss Limit<br/>
-        This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+        This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 4% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
         <br/>
         Current daily loss = results of closed positions of this day + result of open positions.<br/>
         <br/><br/>
@@ -1648,7 +1675,7 @@ export const TEXTS = {
       The practitioner phase is just to confirm the results and outcomes of the student phase. During the practitioner phase, you must achieve a profit target of 5% without breaching any other rule and have 4 minimum trading days.
       <br/><br/>
       2.3. 5% Maximum Daily Loss Limit<br/>
-      This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
+      This rule can also be called "trader's daily stop-loss". According to our rules, this is set as 5% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
       <br/> 
       Current daily loss = results of closed positions of this day + result of open positions.
       <br/><br/>
@@ -1688,6 +1715,47 @@ export const TEXTS = {
       step2MessageTitle6: '6. IP Address',
       step2MessageContent6:
         'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
+    },
+    FREE1K: {
+      FREE1K: 'Terms & Conditions – $1000 Prop Trader Challenge',
+      free1kMessageTitle1: '1. Promotion Overview',
+      free1kMessageContent1: `VProp Trader is launching a special Prop Trader Challenge where eligible participants will 
+receive a <b>$1,000 challenge account</b>. This is a <b>2-step challenge</b>, and the promotion is limited 
+in availability. All participants must comply with the terms and conditions outlined below`,
+      free1kMessageTitle2: '2. Eligibility',
+      free1kMessageContent2: `• This promotion is available to new customers who have completed <b>KYC verification</b>.<br/>
+• <b>Each person is allowed to participate only once</b>.<br/>
+• KYC must be completed <b>before</b> account activation.<br/>
+• Any attempt to bypass this using multiple accounts or devices will result in <b>disqualification</b>.`,
+      free1kMessageTitle3: '3. Device and IP Policy',
+      free1kMessageContent3: `To ensure fairness and platform integrity:<br/><br/>
+• <b>Each device can register only one account</b>.<br/>
+• The same device must not be linked to any other user.<br/>
+• Login IP and MT5 server IP must be unique and not associated with other 
+participants.<br/>
+• If a device or IP is detected to be shared, <b>the account will be disqualified</b> and 
+<b>withdrawals will be denied</b>.`,
+      free1kMessageTitle4: '4. Challenge Period',
+      free1kMessageContent4: `• The account is valid for <b>30 calendar days</b> starting from the time it is issued.<br/>
+• Within these 30 days, the user must <b>complete the challenge and initiate a 
+withdrawal</b>.<br/>
+• If no withdrawal is initiated within 30 days, the challenge <b>automatically fails</b>.<br/>`,
+      free1kMessageTitle5: '5. Withdrawal Rules',
+      free1kMessageContent5: `• <b>Withdrawals can only be made once</b>.<br/>
+• The <b>maximum withdrawal amount is $20</b>.<br/>
+• Withdrawal can be initiated only when profits exceed <b>$50</b>.<br/>
+• Withdrawal method: <b>Bank transfer only</b>.<br/>
+• Withdrawals via USDT or any other cryptocurrency are <b>not supported</b>.<br/>
+• After a withdrawal is made, the challenge is considered <b>complete and closed</b>.<br/>
+• Any withdrawal attempts that violate the terms will be <b>denied</b>.<br/>`,
+      free1kMessageTitle6: '6. General Terms & Conditions',
+      free1kMessageContent6: `• KYC is mandatory before receiving the challenge account.<br/>
+• Account size for this promotion is <b>$1,000</b>.<br/>
+• This is a <b>2-Step Evaluation Challenge</b>.<br/>
+• VProp Trader reserves the right to <b>modify, suspend, or cancel</b> the promotion at any 
+time.<br/>
+• Any <b>fraudulent behavior or policy violation</b> will result in disqualification.<br/>
+• All decisions made by VProp Trader are <b>final and binding</b>.`
     }
   },
   TRADING_CONDITION: {
@@ -2267,6 +2335,17 @@ export const TEXTS = {
     TIP: '<b>🎉五月特惠 - 新用户享高达50%折扣!</b><br/>立即注册或登录以继续并解锁您的专属优惠。',
     LOGIN_BTN: '登录',
     SIGN_IN_BTN: '注册'
+  },
+  RESET_ACCOUNT: {
+    RESET: '复活',
+    RESET_DIALOG: {
+      TITLE: '复活账户',
+      MESSAGE: {
+        STEP_1: '只需支付原价的{rate}，即可复活您的挑战并继续。',
+        STEP_2: '只需支付原价的{rate}，即可复活您的账户并直接从第二步继续。'
+      },
+      PAY_TEXT: '支付 {resetAmount}'
+    }
   }
 }
 

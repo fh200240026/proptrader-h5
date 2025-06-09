@@ -1321,51 +1321,55 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       TERMS_OF_USE: 'Terms of Use',
       FOR_DETAILED_INFO: 'for detailed info',
       TITLE: 'Terms of Use In A Fully Simulated Environment',
-      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
-      instantMessageContent1:
-        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
+      instantMessageTitle1: '1. Discipline and Consistency.',
+      instantMessageContent1: `1.1 It's All About Discipline and Consistency.<br/>
+No need to rush—you don't build a life in a day. There is plenty of time to trade and grow 
+steadily. Dynamic and consistent trading is the key to long-term success.<br/>`,
 
       instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
-       2.1. 3% Maximum Daily Loss Limit<br/>
-    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-    <br/>
-    Current daily loss = results of closed positions of this day + result of open positions.
-    <br/><br/>
-    2.2. 5% Maximum Trailing Loss Limit<br/>
-    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
-    <br/><br/>
-    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
-    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
-    <br/><br/>
-    2.4. Trading Strategy<br/>
-    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
-    <br/><br/>
-    2.5. 15% Consistency Score<br/>
-    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
-    <br/><br/>
-    2.6. Maximum 1% Risk Limit<br/>
-    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
-    <br/><br/>
-    2.7. 7 Minimum Profitable Days<br/>
-    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
-    <br/><br/>
-    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
+      instantMessageContent2: `2.1 We offer an Instant Account that gives you direct access to become a Prop Trader. In the 
+      event of any rule violation listed in this section, all open positions will be closed, the account 
+      will be terminated, and all rights to any rewards will be forfeited<br/><br/>   
+       2.2 Maximum Daily Loss Limit (3%)<br/>
+Your daily loss must not exceed 3% of the starting balance. This includes both closed trades 
+and current floating losses. The calculation is:<br/>
+Current Daily Loss = Result of closed positions for the day + Result of open positions<br/><br/>
+2.3 Maximum Trailing Loss Limit (5%)<br/>
+Your account equity must never fall below 95% of the initial balance. This limit applies at all 
+times, including commissions and swaps. Falling below this level results in automatic 
+disqualification.<br/><br/>
+2.4 Weekend Holding and News Trading Restrictions<br/>
+On Zero Master accounts, you are not allowed to hold trades over weekends or during high-impact news. Trades must not be opened or held 10 minutes before and after scheduled high-impact news (total 20-minute window) for affected currencies. Source: FXStreet news 
+calendar.<br/><br/>
+2.5 Trading Strategy Limitations<br/>
+Trade however you like within reason. However, the following are strictly prohibited:<br/><br/>
+Gap trading<br/>
+High-frequency trading<br/>
+Server spamming<br/>
+Latency arbitrage<br/>
+Hedging and arbitrage strategies<br/>
+Tick scalping<br/>
+Copy trading<br/>
+Trade management by third-party services<br/><br/>
+Use of third-party EAs is allowed only for trade or risk management. Any other use will 
+result in denial of rewards and account termination.
+
+`,
 
       instantMessageTitle3: '3. Account Credentials',
       instantMessageContent3:
-        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
+        '3.1 You will receive login credentials immediately after purchasing the evaluation. Do not change these credentials. Doing so will result in account suspension.<br/><br/>3.2 Traders must trade independently. Use of signal providers, trade copiers, or management services is prohibited. We monitor all accounts closely and reserve the right to suspend any account for violations.',
 
       instantMessageTitle4: '4. Rewards',
       instantMessageContent4:
-        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
+        '4.1 Bi-Weekly Payouts with 95% Profit Split<br/>You can request a reward payout 14 days after placing your first trade, provided all conditions below are met:<br/><br/>• 4.1.1 You have met the 15% consistency score (see rule 2.6)<br/>• 4.1.2 The first 3% profit remains in the account as a safety cushion<br/>• 4.1.3 Your biggest loss does not exceed your biggest win. If it does, you must continue trading until this is corrected.<br/><br/>',
 
-      instantMessageTitle5: '5. Refunds',
-      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
+      instantMessageTitle5: '5. Refunds Policy',
+      instantMessageContent5: '5.1 All evaluation fees are non-refundable.<br/>',
 
-      instantMessageTitle6: '6. IP Address',
+      instantMessageTitle6: '6. IP Address Monitoring',
       instantMessageContent6:
-        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+        '6.1 You are allowed to trade from anywhere globally. However, we monitor IP activity to ensure normal and realistic usage patterns.<br/>6.2 If we detect suspicious IP changes, we may ask for location verification, which may include:<br/><br/>Boarding pass or plane ticket<br/>Passport stamp<br/>Live video verification at your current location<br/>This is done to protect account integrity.<br/><br/>Need Help?<br/>For support or questions, please contact: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
@@ -1467,6 +1471,47 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       step2MessageTitle6: '6. IP Address',
       step2MessageContent6:
         'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
+    },
+    FREE1K: {
+      FREE1K: 'Terms & Conditions – $1000 Prop Trader Challenge',
+      free1kMessageTitle1: '1. Promotion Overview',
+      free1kMessageContent1: `VProp Trader is launching a special Prop Trader Challenge where eligible participants will 
+receive a <b>$1,000 challenge account</b>. This is a <b>2-step challenge</b>, and the promotion is limited 
+in availability. All participants must comply with the terms and conditions outlined below`,
+      free1kMessageTitle2: '2. Eligibility',
+      free1kMessageContent2: `• This promotion is available to new customers who have completed <b>KYC verification</b>.<br/>
+• <b>Each person is allowed to participate only once</b>.<br/>
+• KYC must be completed <b>before</b> account activation.<br/>
+• Any attempt to bypass this using multiple accounts or devices will result in <b>disqualification</b>.`,
+      free1kMessageTitle3: '3. Device and IP Policy',
+      free1kMessageContent3: `To ensure fairness and platform integrity:<br/><br/>
+• <b>Each device can register only one account</b>.<br/>
+• The same device must not be linked to any other user.<br/>
+• Login IP and MT5 server IP must be unique and not associated with other 
+participants.<br/>
+• If a device or IP is detected to be shared, <b>the account will be disqualified</b> and 
+<b>withdrawals will be denied</b>.`,
+      free1kMessageTitle4: '4. Challenge Period',
+      free1kMessageContent4: `• The account is valid for <b>30 calendar days</b> starting from the time it is issued.<br/>
+• Within these 30 days, the user must <b>complete the challenge and initiate a 
+withdrawal</b>.<br/>
+• If no withdrawal is initiated within 30 days, the challenge <b>automatically fails</b>.<br/>`,
+      free1kMessageTitle5: '5. Withdrawal Rules',
+      free1kMessageContent5: `• <b>Withdrawals can only be made once</b>.<br/>
+• The <b>maximum withdrawal amount is $20</b>.<br/>
+• Withdrawal can be initiated only when profits exceed <b>$50</b>.<br/>
+• Withdrawal method: <b>Bank transfer only</b>.<br/>
+• Withdrawals via USDT or any other cryptocurrency are <b>not supported</b>.<br/>
+• After a withdrawal is made, the challenge is considered <b>complete and closed</b>.<br/>
+• Any withdrawal attempts that violate the terms will be <b>denied</b>.<br/>`,
+      free1kMessageTitle6: '6. General Terms & Conditions',
+      free1kMessageContent6: `• KYC is mandatory before receiving the challenge account.<br/>
+• Account size for this promotion is <b>$1,000</b>.<br/>
+• This is a <b>2-Step Evaluation Challenge</b>.<br/>
+• VProp Trader reserves the right to <b>modify, suspend, or cancel</b> the promotion at any 
+time.<br/>
+• Any <b>fraudulent behavior or policy violation</b> will result in disqualification.<br/>
+• All decisions made by VProp Trader are <b>final and binding</b>.`
     }
   },
   TRADING_CONDITION: {

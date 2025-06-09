@@ -24,6 +24,14 @@ const handleOpenLiu = url => {
   window.flutter_inappwebview?.callHandler('openUrl', url)
 }
 
+export function openUrl(url, target = '_blank') {
+  if (/Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent)) {
+    window.location.href = url
+  } else {
+    window.open(url, target)
+  }
+}
+
 export const asyncWindowOpen = async (url, isNewWindow = true) => {
   if (!url || typeof url !== 'string') {
     throw new Error('url 必须是一个有效的跳转链接地址')
@@ -43,7 +51,7 @@ export const asyncWindowOpen = async (url, isNewWindow = true) => {
 
   // 根据 isNewWindow 参数决定打开方式
   const target = isNewWindow ? '_blank' : '_self'
-  const newWindow = window.open(url, target)
+  const newWindow = openUrl(url, target)
 
   return new Promise(resolve => {
     const step = () => {

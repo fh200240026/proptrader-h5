@@ -656,6 +656,11 @@ export const TEXTS = {
           LABEL: 'เป้าหมายกำไร\n${amount}',
           PASS: 'ผ่าน',
           NOT_PASS: 'ไม่ผ่าน'
+        },
+        FLOATING_PNL: {
+          LABEL: 'กำไร/ขาดทุนลอยตัว\n${amount}',
+          PASS: 'ผ่าน',
+          NOT_PASS: 'ไม่ผ่าน'
         }
       },
       BUTTONS: {
@@ -667,6 +672,40 @@ export const TEXTS = {
         LOGIN_REQUIRED: 'คุณต้องเข้าสู่ระบบเพื่อรีเฟรช',
         REFRESH_SUCCESS: 'รีเฟรชข้อมูลสำเร็จ',
         REFRESH_FAILED: 'รีเฟรชข้อมูลล้มเหลว'
+      }
+    },
+    FEATURES: {
+      TITLE: 'คุณสมบัติ',
+      TABLE_HEADERS: {
+        FEATURE: 'คุณสมบัติ',
+        ALLOWED: 'อนุญาตหรือไม่',
+        RESULT: 'ผลลัพธ์'
+      },
+      NEWS_TRADING: 'การซื้อขายช่วงข่าว',
+      WEEKEND_HOLDING: 'การถือครองช่วงสุดสัปดาห์',
+      OVERNIGHT_HOLDING: 'การถือครองข้ามคืน'
+    },
+    PAYOUT_CONDITIONS: {
+      TITLE: 'เงื่อนไขการจ่ายเงิน',
+      TABLE_HEADERS: {
+        CONDITION: 'เงื่อนไขการจ่ายเงิน',
+        RESULTS: 'ผลลัพธ์',
+        SUMMARY: 'สรุป'
+      },
+      PASS: 'ผ่าน',
+      NOT_PASS: 'ไม่ผ่าน',
+      CONSISTENCY_SCORE: 'คะแนนความสม่ำเสมอ {percent}%',
+      SAFETY_CUSHION: 'เบาะความปลอดภัย {percent}%',
+      MAX_LOSS_OVER_MAX_PROFIT: 'การขาดทุนสูงสุดต้องไม่เกินกำไรสูงสุด',
+      YES: 'ใช่',
+      NO: 'ไม่',
+      INFO_MESSAGES: {
+        CONSISTENCY_SCORE:
+          'คุณต้องมีคะแนนความสม่ำเสมอ {percent}% บนบัญชีทันทีเพื่อขอรับรางวัล หากคุณไม่สามารถทำคะแนนความสม่ำเสมอ {percent}% ได้ คุณสามารถซื้อขายต่อไปจนกว่าจะได้คะแนนความสม่ำเสมอ ซึ่งหมายความว่าวันที่มีกำไรมากที่สุดต้องไม่เกิน {percent}% ของกำไร',
+        SAFETY_CUSHION:
+          '{percent}% แรกของกำไรที่สร้างขึ้นบนบัญชีทันทีไม่สามารถใช้เป็นรางวัลได้ แต่จะใช้เป็นเบาะความปลอดภัยเพื่อปกป้องบัญชีของคุณจากการแตะขีดจำกัดการขาดทุนรายวัน {percent}% เมื่อขอรับรางวัล',
+        MAX_LOSS_OVER_MAX_PROFIT:
+          'การขาดทุนสูงสุดในบัญชีต้องไม่เกินกำไรสูงสุด หากไม่เป็นไปตามเงื่อนไขนี้ คุณต้องซื้อขายต่อไปจนกว่าการขาดทุนสูงสุดจะไม่เกินกำไรสูงสุดอีกต่อไป'
       }
     },
     STATISTICS: {
@@ -1118,7 +1157,10 @@ export const TEXTS = {
         SELECT_ACCOUNT: 'กรุณาเลือกบัญชี',
         SUCCESS: 'ส่งคำขอสำเร็จ',
         ERROR: 'ไม่สามารถส่งคำขอได้'
-      }
+      },
+      ACCOUNT_NOT_AVAILABLE: 'บัญชีนี้ไม่สามารถใช้งานได้ชั่วคราว',
+      REASON: 'เหตุผล',
+      ACCOUNT_AVAILABLE: 'บัญชีนี้สามารถใช้งานได้'
     }
   },
   PROMOTIONS: {
@@ -1457,6 +1499,19 @@ export const TEXTS = {
       SERVICE: {
         TITLE: 'ติดต่อผู้จัดการบัญชีของคุณเพื่อรับบัญชีฟรี $500',
         BUTTON: 'ติดต่อผู้จัดการบัญชี'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'บัญชีเงินทุนฟรี',
+        TITLE_LINE2: 'มูลค่า $1000',
+        SUBTITLE: 'สำหรับลูกค้าใหม่เท่านั้น',
+        CHALLENGE_NOW: 'เริ่มการท้าทาย'
+      },
+      FUNDED2000: {
+        TITLE_LINE1: 'รับบัญชีเงินทุน',
+        TITLE_LINE2: '$2000 ในราคาเพียง',
+        TITLE_LINE3: '$9.99!',
+        SUBTITLE: 'จำกัดการใช้เพียงครั้งเดียว',
+        CHALLENGE_NOW: 'เริ่มการท้าทาย'
       }
     },
     ACCOUNTSIZE: {
@@ -1548,51 +1603,23 @@ export const TEXTS = {
       TERMS_OF_USE: 'ข้อกำหนดการใช้งาน',
       FOR_DETAILED_INFO: 'สำหรับรายละเอียดข้อมูล',
       TITLE: 'ข้อกำหนดการใช้งานในสภาพแวดล้อมจำลองเต็มรูปแบบ',
-      instantMessageTitle1: "1. It's All About Discipline And Consistency.",
+      instantMessageTitle1: '1. วินัยและความสม่ำเสมอ',
       instantMessageContent1:
-        "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
-
-      instantMessageTitle2: '2. Trading Behaviour and Rules',
-      instantMessageContent2: `We offer an Instant Account that gives you direct access to become a Prop Trader.<br/><br/>In the event of a breach of any of the rules referred to in this section, all positions on the platform shall be closed immediately, the Customer's Account will be closed and the right to any reward will be revoked.<br/><br/>   
-       2.1. 3% Maximum Daily Loss Limit<br/>
-    This rule can also be called “trader’s daily stop-loss”. According to our rules, this is set as 3% from the initial account balance. The rule says that at any moment of the day [CE(S)T = Central European (Summer) Time], the result of all closed positions in sum with the currently open floating P/Ls (profits/losses) must not hit the determined daily loss limit. The counting formula:
-    <br/>
-    Current daily loss = results of closed positions of this day + result of open positions.
-    <br/><br/>
-    2.2. 5% Maximum Trailing Loss Limit<br/>
-    This rule can also be called “account stop-loss”. The equity of the trading account must not, at any moment during the account duration, decline below 95% of the initial account balance. For a V Prop Trader Challenge with a balance of $100,000, it means that the account lowest possible equity can be $95,000. Again, this is a sum of both closed and open positions (account equity, not balance). The logic of the calculation is the same as with the Maximum Daily Loss; the only difference is that it’s not limited to one day but the entire duration of the testing period. The limit is inclusive of commissions and swaps. 5% of the initial account balance gives trader enough space to prove that his/her account is suitable for the investment. It is a buffer that should keep the trader in the game even if there were some initial losses. The investor has an assurance that the trader’s account cannot decline below 95% of its value under any circumstance.
-    <br/><br/>
-    2.3. Weekend Holding and News Trading on the Zero Master account<br/>
-    You are not allowed to hold trades during news and over the weekend on the Zero Master account. A position cannot be held or opened 10 minutes before and after a high-impact news event (20 minutes total) on the affected currency. An open trade in this window on the affected currency or holding a position over the weekend will result in a violation of the account. We use FXStreet as our news calendar source.
-    <br/><br/>
-    2.4. Trading Strategy<br/>
-    Trade the way you want. Use an "EA", trade lot sizes as big as the leverage and rules allow for as long as it is not: Gap trading, high frequency trading, server spamming, latency arbitrage, toxic trading flow, hedging, long short arbitrage, reverse arbitrage, tick scalping, server execution, opposite account trading, which are all prohibited. Also, copy trading or account management by a third-party vendor is prohibited. Such activities with Funding Pips will result in account termination. Keep in mind that using a third-party Expert Advisor is allowed as long as it is a trade or risk manager. Using any other third-party Expert Advisor is not allowed. This will lead to a denial of the evaluation or reward and closure of the account.
-    <br/><br/>
-    2.5. 15% Consistency Score<br/>
-    You need to meet the 15% consistency score on the Master account to request a reward. If you do not meet the 15% consistency score, you can continue trading until you meet the consistency score. This means that the biggest winning day can not exceed 15% of the profits.
-    <br/><br/>
-    2.6. Maximum 1% Risk Limit<br/>
-    The 1% maximum risk limit rule means that your floating profit and loss (PnL) must not exceed -1% of the account size. If your floating PnL drops below -1%, the account will be closed.
-    <br/><br/>
-    2.7. 7 Minimum Profitable Days<br/>
-    You must achieve at least 7 minimum profitable days by the end of each 30-day period. The first 30-day period begins on the day of your first trade. A minimum profitable day is only counted if the day’s profit is at least 0.25% of the account balance. The 30-day period resets either at the end of each cycle or upon the processing of a reward. Failure to meet this requirement by the end of any 30-day period will result in a rule violation.
-    <br/><br/>
-    Remember! YOUR IDEAS, OUR RISK. YOU CANNOT CHEAT YOUR WAY IN.`,
-
-      instantMessageTitle3: '3. Account Credentials',
+        '1.1 ทั้งหมดนี้เกี่ยวกับวินัยและความสม่ำเสมอ<br/>ไม่จำเป็นต้องรีบร้อน - คุณไม่สามารถสร้างชีวิตในหนึ่งวันได้ มีเวลามากมายในการเทรดและเติบโต อย่างมั่นคง การเทรดแบบไดนามิกและสม่ำเสมอเป็นกุญแจสู่ความสำเร็จในระยะยาว<br/>',
+      instantMessageTitle2: '2. พฤติกรรมการเทรดและกฎระเบียบ',
+      instantMessageContent2:
+        '2.1 เรามีบัญชีทันทีที่ให้คุณเข้าถึงโดยตรงเพื่อเป็น Prop Trader หากมีการละเมิดกฎใดๆ ที่ระบุไว้ในส่วนนี้ ตำแหน่งที่เปิดทั้งหมดจะถูกปิด บัญชีจะถูกยกเลิก และสิทธิ์ในการได้รับรางวัลใดๆ จะถูกยกเลิก<br/><br/>2.2 จำกัดการขาดทุนรายวันสูงสุด (3%)<br/>การขาดทุนรายวันของคุณต้องไม่เกิน 3% ของยอดเริ่มต้น ซึ่งรวมถึงการเทรดที่ปิดแล้วและการขาดทุนลอยตัวปัจจุบัน การคำนวณคือ:<br/>การขาดทุนรายวันปัจจุบัน = ผลลัพธ์ของตำแหน่งที่ปิดในวันนั้น + ผลลัพธ์ของตำแหน่งที่เปิด<br/><br/>2.3 จำกัดการขาดทุนสะสมสูงสุด (5%)<br/>ความยุติธรรมของบัญชีของคุณต้องไม่ต่ำกว่า 95% ของยอดเริ่มต้น ข้อจำกัดนี้ใช้ตลอดเวลา รวมถึงค่าคอมมิชชั่นและสวอป การต่ำกว่าระดับนี้จะส่งผลให้ถูกตัดสิทธิ์โดยอัตโนมัติ<br/><br/>2.4 ข้อจำกัดในการถือครองช่วงสุดสัปดาห์และการเทรดข่าว<br/>ในบัญชี Zero Master คุณไม่ได้รับอนุญาตให้ถือครองการเทรดในช่วงสุดสัปดาห์หรือระหว่างข่าวที่มีผลกระทบสูง ห้ามเปิดหรือถือครองการเทรด 10 นาทีก่อนและหลังข่าวสำคัญที่กำหนดเวลา (รวมหน้าต่างเวลา 20 นาที) สำหรับสกุลเงินที่ได้รับผลกระทบ แหล่งที่มา: ปฏิทินข่าว FXStreet<br/><br/>2.5 ข้อจำกัดกลยุทธ์การเทรด<br/>เทรดอย่างไรก็ได้ตามสมควร อย่างไรก็ตาม ห้ามทำสิ่งต่อไปนี้อย่างเคร่งครัด:<br/><br/>การเทรดช่องว่าง<br/>การเทรดความถี่สูง<br/>การสแปมเซิร์ฟเวอร์<br/>การเก็งกำไรความล่าช้า<br/>กลยุทธ์การป้องกันความเสี่ยงและการเก็งกำไร<br/>การสเกลปิป<br/>การคัดลอกการเทรด<br/>การจัดการการเทรดโดยบริการของบุคคลที่สาม<br/><br/>อนุญาตให้ใช้ EA ของบุคคลที่สามสำหรับการจัดการการเทรดหรือความเสี่ยงเท่านั้น การใช้รูปแบบอื่นจะส่งผลให้ปฏิเสธรางวัลและยกเลิกบัญชี<br/><br/>2.6 ข้อกำหนดคะแนนความสม่ำเสมอ (15%)<br/>วันที่ทำกำไรสูงสุดของคุณต้องไม่เกิน 15% ของกำไรทั้งหมด หากเกินขีดจำกัดนี้<br/>คุณสามารถเทรดต่อจนกว่าจะได้คะแนนความสม่ำเสมอตามที่กำหนด<br/><br/>2.7 จำกัดความเสี่ยงสูงสุดต่อการเทรด (1%)<br/>ขาดทุนลอยตัวของคุณต้องไม่เกิน 1% ของขนาดบัญชี การฝ่าฝืนกฎนี้<br/>จะส่งผลให้บัญชีถูกยกเลิก<br/><br/>2.8 จำนวนวันทำกำไรขั้นต่ำ 7 วันต่อรอบ 30 วัน<br/>แต่ละรอบ 30 วัน (นับจากวันเทรดครั้งแรก) ต้องมีวันทำกำไรอย่างน้อย 7 วัน<br/>โดยแต่ละวันต้องทำกำไรขั้นต่ำ 0.25% หากไม่เป็นไปตามเงื่อนไขนี้<br/>บัญชีของคุณจะถือว่าละเมิดกฎ',
+      instantMessageTitle3: '3. ข้อมูลเข้าสู่ระบบบัญชี',
       instantMessageContent3:
-        'Once the evaluation program is purchased the trader will receive the login credentials immediately, changing the account credentials is prohibited under any circumstances, if a trader changes the credentials the account will be suspended. V Prop Trader is constantly looking for skillful traders to grow with over the long run, it is crucial to be the trader, YOUR IDEAS OUR RISK. A trader cannot use signal bots, trade management services, or trade copiers. V Prop Trader is constantly monitoring the activities of traders, and a breach of any rule will result in account suspension.<br/><br/>',
-
-      instantMessageTitle4: '4. Rewards',
+        '3.1 คุณจะได้รับข้อมูลเข้าสู่ระบบทันทีหลังจากซื้อการประเมิน อย่าเปลี่ยนข้อมูลเหล่านี้ การทำเช่นนั้นจะส่งผลให้บัญชีถูกระงับ<br/><br/>3.2 ผู้เทรดต้องเทรดอย่างอิสระ ห้ามใช้ผู้ให้สัญญาณ คัดลอกการเทรด หรือบริการจัดการ เราติดตามบัญชีทั้งหมดอย่างใกล้ชิดและขอสงวนสิทธิ์ในการระงับบัญชีใดๆ ที่ละเมิดกฎ',
+      instantMessageTitle4: '4. รางวัล',
       instantMessageContent4:
-        '4.1. Bi-Weekly Reward + 95% Reward Split<br/><br/>A trader is eligible to request a reward after 14 days from the first executed trade on the Funded account, with a 95% reward split, provided the following criteria are met:<br/><br/>4.1.1. 15% Consistency score<br/>A 15% consistency score is achieved, as outlined in rule 2.5.<br/><br/>4.1.2. 3% Safety Cushion<br/>The first 3% profit generated on the Instant account can not be requested as a reward and acts as a safety cushion to protect your account from hitting the 3% daily loss limit by requesting a reward.<br/><br/>4.1.3. Biggest Loss Cannot Exceed Biggest Win<br/>The biggest loss on the account must not exceed the biggest win. If this condition is not met, you must continue trading until the biggest loss no longer exceeds the biggest win.<br/>',
-
-      instantMessageTitle5: '5. Refunds',
-      instantMessageContent5: 'The evaluation fee is non-refundable.<br/>',
-
-      instantMessageTitle6: '6. IP Address',
+        '4.1 การจ่ายเงินทุกสองสัปดาห์พร้อมแบ่งกำไร 95%<br/>คุณสามารถขอรับรางวัลได้ 14 วันหลังจากทำการเทรดครั้งแรก โดยต้องเป็นไปตามเงื่อนไขทั้งหมดต่อไปนี้:<br/><br/>• 4.1.1 คุณได้คะแนนความสม่ำเสมอ 15% (ดูกฎ 2.6)<br/>• 4.1.2 กำไร 3% แรกยังคงอยู่ในบัญชีเป็นเบาะปลอดภัย<br/>• 4.1.3 การขาดทุนที่ใหญ่ที่สุดของคุณไม่เกินกำไรที่ใหญ่ที่สุด หากเกิน คุณต้องเทรดต่อไปจนกว่าจะแก้ไข<br/><br/>',
+      instantMessageTitle5: '5. นโยบายการคืนเงิน',
+      instantMessageContent5: '5.1 ค่าธรรมเนียมการประเมินทั้งหมดไม่สามารถคืนเงินได้<br/>',
+      instantMessageTitle6: '6. การตรวจสอบที่อยู่ IP',
       instantMessageContent6:
-        'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.',
+        '6.1 คุณสามารถเทรดจากที่ใดก็ได้ในโลก อย่างไรก็ตาม เราตรวจสอบกิจกรรม IP เพื่อให้แน่ใจว่ามีรูปแบบการใช้งานปกติและสมจริง<br/>6.2 หากเราตรวจพบการเปลี่ยนแปลง IP ที่น่าสงสัย เราอาจขอการยืนยันตำแหน่งที่ตั้ง ซึ่งอาจรวมถึง:<br/><br/>บัตรโดยสารหรือตั๋วเครื่องบิน<br/>ตราประทับหนังสือเดินทาง<br/>การยืนยันตัวตนด้วยวิดีโอสดที่ตำแหน่งปัจจุบัน<br/>ทำเพื่อปกป้องความสมบูรณ์ของบัญชี<br/><br/>ต้องการความช่วยเหลือ?<br/>สำหรับการสนับสนุนหรือคำถาม โปรดติดต่อ: ',
       step1MessageTitle1: "1. It's All About Discipline And Consistency.",
       step1MessageContent1:
         "No need to rush, you don't build a life in a day. There is plenty of time to pass the evaluation successfully, being dynamic is crucial.<br/>",
@@ -1694,6 +1721,47 @@ export const TEXTS = {
       step2MessageTitle6: '6. IP Address',
       step2MessageContent6:
         'You are free to travel and access your Prop Trader account from anywhere. Using the same IP address is not a necessity. However, for the integrity of our platform, we do monitor IP activity to ensure that any changes follow a consistent and realistic pattern.<br/><br/>If our Team detects an unrealistic change in your IP activity, they may reach out to you for verification purposes. In such cases, you may be asked to provide supporting documentation to confirm your location. Acceptable forms of proof may include<br/><br/>A plane ticket or boarding pass indicating your travel details.<br/>A passport stamp showing entry into the new region.<br/>A live video demonstrating your presence at the new location.<br/>This verification process is designed to safeguard your account and ensure that only authorized individuals have access.'
+    },
+    FREE1K: {
+      FREE1K: 'Terms & Conditions – $1000 Prop Trader Challenge',
+      free1kMessageTitle1: '1. Promotion Overview',
+      free1kMessageContent1: `VProp Trader is launching a special Prop Trader Challenge where eligible participants will 
+receive a <b>$1,000 challenge account</b>. This is a <b>2-step challenge</b>, and the promotion is limited 
+in availability. All participants must comply with the terms and conditions outlined below`,
+      free1kMessageTitle2: '2. Eligibility',
+      free1kMessageContent2: `• This promotion is available to new customers who have completed <b>KYC verification</b>.<br/>
+• <b>Each person is allowed to participate only once</b>.<br/>
+• KYC must be completed <b>before</b> account activation.<br/>
+• Any attempt to bypass this using multiple accounts or devices will result in <b>disqualification</b>.`,
+      free1kMessageTitle3: '3. Device and IP Policy',
+      free1kMessageContent3: `To ensure fairness and platform integrity:<br/><br/>
+• <b>Each device can register only one account</b>.<br/>
+• The same device must not be linked to any other user.<br/>
+• Login IP and MT5 server IP must be unique and not associated with other 
+participants.<br/>
+• If a device or IP is detected to be shared, <b>the account will be disqualified</b> and 
+<b>withdrawals will be denied</b>.`,
+      free1kMessageTitle4: '4. Challenge Period',
+      free1kMessageContent4: `• The account is valid for <b>30 calendar days</b> starting from the time it is issued.<br/>
+• Within these 30 days, the user must <b>complete the challenge and initiate a 
+withdrawal</b>.<br/>
+• If no withdrawal is initiated within 30 days, the challenge <b>automatically fails</b>.<br/>`,
+      free1kMessageTitle5: '5. Withdrawal Rules',
+      free1kMessageContent5: `• <b>Withdrawals can only be made once</b>.<br/>
+• The <b>maximum withdrawal amount is $20</b>.<br/>
+• Withdrawal can be initiated only when profits exceed <b>$50</b>.<br/>
+• Withdrawal method: <b>Bank transfer only</b>.<br/>
+• Withdrawals via USDT or any other cryptocurrency are <b>not supported</b>.<br/>
+• After a withdrawal is made, the challenge is considered <b>complete and closed</b>.<br/>
+• Any withdrawal attempts that violate the terms will be <b>denied</b>.<br/>`,
+      free1kMessageTitle6: '6. General Terms & Conditions',
+      free1kMessageContent6: `• KYC is mandatory before receiving the challenge account.<br/>
+• Account size for this promotion is <b>$1,000</b>.<br/>
+• This is a <b>2-Step Evaluation Challenge</b>.<br/>
+• VProp Trader reserves the right to <b>modify, suspend, or cancel</b> the promotion at any 
+time.<br/>
+• Any <b>fraudulent behavior or policy violation</b> will result in disqualification.<br/>
+• All decisions made by VProp Trader are <b>final and binding</b>.`
     }
   },
   TRADING_CONDITION: {
@@ -2286,6 +2354,17 @@ export const TEXTS = {
     TIP: '<b>🎉ข้อเสนอพิเศษเดือนพฤษภาคม - ส่วนสูงสุด 50% สำหรับผู้ใช้ใหม่!</b><br/>สมัครสมาชิกหรือเข้าสู่ระบบเพื่อดำเนินการต่อและปลดล็อกสิทธิประโยชน์พิเศษของคุณ',
     LOGIN_BTN: 'เข้าสู่ระบบ',
     SIGN_IN_BTN: 'สมัครสมาชิก'
+  },
+  RESET_ACCOUNT: {
+    RESET: 'รีเซ็ต',
+    RESET_DIALOG: {
+      TITLE: 'รีเซ็ตบัญชี',
+      MESSAGE: {
+        STEP_1: 'เพียงจ่าย {rate} ของราคาเดิมเพื่อรีเซ็ตความท้าทายของคุณและดำเนินการต่อ',
+        STEP_2: 'เพียงจ่าย {rate} ของราคาเดิมเพื่อรีเซ็ตบัญชีของคุณและดำเนินการต่อจากขั้นตอนที่ 2'
+      },
+      PAY_TEXT: 'ชำระเงิน {resetAmount}'
+    }
   }
 }
 

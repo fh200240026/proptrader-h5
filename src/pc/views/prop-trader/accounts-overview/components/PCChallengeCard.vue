@@ -78,7 +78,7 @@ const handleStartChallenge = () => {
 
 .challenge-card {
   width: 100%;
-  max-width: 800px;
+  max-width: 50%;
   border: 1px solid #e35728;
   border-radius: 4px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 10%);

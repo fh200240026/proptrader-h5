@@ -52,13 +52,38 @@
             <div class="label">{{ t('ME.PAY_OUT.AVAILABLE_CASH') }}</div>
             <div class="amount">{{ selectedAccount.amount || '-' }}</div>
           </div>
+
+          <!-- 账户不可提款时显示提款条件 -->
+          <div class="account-status" v-if="selectedAccount.login">
+            <div class="status-message" v-if="!isAccountAvailableForPayout">
+              <div class="error-message">
+                <img :src="notPassIcon" alt="not-pass" class="error-icon" />
+                {{ t('ME.PAY_OUT.ACCOUNT_NOT_AVAILABLE') }}
+              </div>
+              <div class="reason-title">
+                {{ t('ME.PAY_OUT.REASON') }}
+              </div>
+              <div class="payout-conditions-container">
+                <payout-conditions
+                  :payout-conditions="selectedAccount.payoutRequirementVO"
+                  :hide-title="true"
+                />
+              </div>
+            </div>
+            <div class="status-message success" v-else>
+              <div class="success-message">
+                <img :src="passIcon" alt="pass" class="success-icon" />
+                {{ t('ME.PAY_OUT.ACCOUNT_AVAILABLE') }}
+              </div>
+            </div>
+          </div>
         </div>
         <!-- 提交按钮 -->
         <van-button
           class="submit-btn"
           block
           :loading="submitLoading"
-          :disabled="!selectedAccount.login"
+          :disabled="!selectedAccount.login || !isAccountAvailableForPayout"
           @click="handleSubmit"
         >
           {{ t('ME.PAY_OUT.SUBMIT') }}
@@ -84,6 +109,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
+import PayoutConditions from '@/views/account/detail/components/PayoutConditions.vue'
 import { WITHDRAW_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import { withdrawablePropAccountApi } from '@/server/api/withdrawable-prop-account'
@@ -97,6 +123,10 @@ const showAccountPicker = ref(false)
 const submitLoading = ref(false)
 const accountList = ref([])
 
+// 图标资源
+const passIcon = new URL('@/assets/images/icon_pass@2x.png', import.meta.url).href
+const notPassIcon = new URL('@/assets/images/icon_no@2x.png', import.meta.url).href
+
 // 转换账户列表为选择器选项格式
 const accountOptions = computed(() => {
   return accountList.value.map(account => ({
@@ -104,6 +134,26 @@ const accountOptions = computed(() => {
     value: account.login,
     raw: account
   }))
+})
+
+// 判断当前账户是否可以提款
+const isAccountAvailableForPayout = computed(() => {
+  const account = selectedAccount.value
+  if (!account || !account.login) return false
+
+  // 如果payoutRequirementVO为空，账户可提款
+  if (!account.payoutRequirementVO) return true
+
+  const {
+    safetyCushionSummary = false,
+    maxLossOverMaxProfit = true,
+    consistencySummary = false
+  } = account.payoutRequirementVO || {}
+
+  // 当所有条件都满足时，账户可提款
+  return (
+    safetyCushionSummary === true && maxLossOverMaxProfit === false && consistencySummary === true
+  )
 })
 
 // 获取可提现账户列表
@@ -128,6 +178,11 @@ const onAccountSelect = option => {
 const handleSubmit = async () => {
   if (!selectedAccount.value.login) {
     showToast(t('ME.PAY_OUT.MESSAGES.SELECT_ACCOUNT'))
+    return
+  }
+
+  if (!isAccountAvailableForPayout.value) {
+    showToast(t('ME.PAY_OUT.MESSAGES.ACCOUNT_NOT_AVAILABLE'))
     return
   }
 
@@ -286,6 +341,65 @@ onMounted(() => {
       }
     }
 
+    .account-status {
+      .payout-conditions-container {
+        margin-left: -25px;
+
+        :deep(.payout-conditions) {
+          padding: 0 15px !important;
+          background: transparent !important;
+
+          &::before {
+            content: '';
+            display: none !important;
+            background: transparent !important;
+          }
+        }
+      }
+
+      .status-message {
+        padding: 0 12px;
+        border-radius: 10px;
+
+        .error-message {
+          display: flex;
+          align-items: center;
+          margin-bottom: 10px;
+          color: $error-color;
+          font-size: 13px;
+
+          .error-icon {
+            width: 18px;
+            height: 18px;
+            color: $error-color;
+            margin-right: 8px;
+          }
+        }
+
+        .reason-title {
+          margin-bottom: 10px;
+          color: $error-color;
+          font-size: 12px;
+        }
+
+        &.success {
+          .success-message {
+            display: flex;
+            align-items: center;
+            color: #4cd964;
+            font-size: 13px;
+
+            .success-icon {
+              width: 18px;
+              height: 18px;
+              color: #4cd964;
+              margin-right: 8px;
+            }
+          }
+        }
+      }
+    }
+
     .submit-btn {
       height: 44px;
       background: $primary-color;
@@ -293,6 +407,10 @@ onMounted(() => {
       font-size: 16px;
       border: none;
       border-radius: 22px;
+
+      &:disabled {
+        opacity: 0.5;
+      }
     }
   }
 }

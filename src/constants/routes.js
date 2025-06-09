@@ -61,6 +61,7 @@ export const ROUTES = {
   COMMISSION_DETAILS: 'CommissionDetails',
   COMMISSION_WITHDRAW_HISTORY: 'CommissionWithdrawHistory',
   TERMS: 'Terms',
+  FREE1K: 'Free1K',
 
   // 避免和移动端权限跳转判断(如白名单white-list.js)冲突，区分PC端和移动端路由name
   PC: {
@@ -76,7 +77,8 @@ export const ROUTES = {
     AFFILIATE: 'Affiliate_PC',
     SYMBOL: 'Symbol_PC',
     PROP_TRADER: 'PropTrader_PC',
+    PROP_TRADER_HOME: 'PropTraderHome_PC',
     ACCOUNTS_OVERVIEW: 'AccountsOverview_PC',
-    PROP_TRADER_HOME: 'PropTraderHome_PC'
+    ACCOUNT_DETAIL: 'AccountDetail_PC'
   }
 }

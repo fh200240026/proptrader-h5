@@ -10,7 +10,8 @@ import {
   vOptionalScroll,
   vOptionSelected,
   vDrag,
-  vOutside
+  vOutside,
+  vElLoading
 } from '@/directives'
 
 export function setupDirectives(app) {
@@ -26,4 +27,6 @@ export function setupDirectives(app) {
   app.directive('option-selected', vOptionSelected)
   app.directive('drag', vDrag)
   app.directive('outside', vOutside)
+
+  app.directive('el-loading', vElLoading)
 }

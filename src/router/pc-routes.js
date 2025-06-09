@@ -18,6 +18,8 @@ const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vu
 const PropTraderAccountsOverview = () =>
   import('@/pc/views/prop-trader/accounts-overview/index.vue')
 const PropTraderHome = () => import('@/pc/views/prop-trader/home/index.vue')
+const PropTraderAccountDetail = () =>
+  import('@/pc/views/prop-trader/accounts-overview/detail/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -132,6 +134,14 @@ export const pcNestedRoutes = [
             component: PropTraderAccountsOverview,
             meta: {
               keepAlive: true
+            }
+          },
+          {
+            path: 'account/:id',
+            name: ROUTES.PC.ACCOUNT_DETAIL,
+            component: PropTraderAccountDetail,
+            meta: {
+              keepAlive: false
             }
           }
         ]

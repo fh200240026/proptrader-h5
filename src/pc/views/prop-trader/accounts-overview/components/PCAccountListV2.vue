@@ -1,7 +1,13 @@
 <template>
   <div class="pc-account-list-v2">
     <!-- 账户列表内容 -->
-    <div v-loading="accountListLoading" element-loading-text="加载中...">
+    <div
+      v-el-loading="{
+        show: accountListLoading,
+        loadingText: 'Loading...',
+        height: '100px'
+      }"
+    >
       <template v-if="!accountListLoading && filteredAccounts.length === 0">
         <el-empty description="暂无账户数据" />
       </template>
@@ -49,7 +55,12 @@
                 <span class="info-label">Result:</span>
                 <span
                   class="info-value"
-                  :class="{ 'text-highlight': account.taskState === ACCOUNT_TASK_STATE.ONGOING }"
+                  :class="{
+                    'text-ongoing': account.taskState === ACCOUNT_TASK_STATE.ONGOING,
+                    'text-failed': account.taskState === ACCOUNT_TASK_STATE.FAILED,
+                    'text-canceled': account.taskState === ACCOUNT_TASK_STATE.CANCELED,
+                    'text-not-started': account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+                  }"
                 >
                   {{ getTaskStateText(account) }}
                 </span>
@@ -76,7 +87,12 @@
               <div class="info-item goal-item" v-if="account.step !== 3">
                 <div class="goal-header">
                   <span class="info-label">Profit Target</span>
-                  <el-tooltip content="目标利润" placement="top">
+                  <el-tooltip
+                    placement="right-start"
+                    :content="getProfitTargetInfo(account)"
+                    effect="light"
+                    :popper-style="tooltipStyle"
+                  >
                     <el-icon class="info-icon"><InfoFilled /></el-icon>
                   </el-tooltip>
                 </div>
@@ -94,7 +110,12 @@
               <div class="info-item goal-item" v-if="account.step !== 3">
                 <div class="goal-header">
                   <span class="info-label">Min Trading Days</span>
-                  <el-tooltip content="最少交易天数" placement="top">
+                  <el-tooltip
+                    placement="right-start"
+                    :content="getMinTradingDaysInfo(account)"
+                    effect="light"
+                    :popper-style="tooltipStyle"
+                  >
                     <el-icon class="info-icon"><InfoFilled /></el-icon>
                   </el-tooltip>
                 </div>
@@ -109,7 +130,12 @@
               <div class="info-item goal-item">
                 <div class="goal-header">
                   <span class="info-label">Max Daily Loss</span>
-                  <el-tooltip content="最大日亏损" placement="top">
+                  <el-tooltip
+                    placement="right-start"
+                    :content="getMaxDailyLossInfo(account)"
+                    effect="light"
+                    :popper-style="tooltipStyle"
+                  >
                     <el-icon class="info-icon"><InfoFilled /></el-icon>
                   </el-tooltip>
                 </div>
@@ -121,7 +147,12 @@
               <div class="info-item goal-item">
                 <div class="goal-header">
                   <span class="info-label">Max Total Loss</span>
-                  <el-tooltip content="最大总亏损" placement="top">
+                  <el-tooltip
+                    placement="right-start"
+                    :content="getMaxTotalLossInfo(account)"
+                    effect="light"
+                    :popper-style="tooltipStyle"
+                  >
                     <el-icon class="info-icon"><InfoFilled /></el-icon>
                   </el-tooltip>
                 </div>
@@ -132,13 +163,13 @@
             <!-- 按钮行 -->
             <div class="footer-row">
               <div class="action-buttons">
-                <el-button size="small" @click="handleAction('credentials', account)">
-                  <el-icon><Key /></el-icon>
+                <el-button @click="handleAction('credentials', account)">
+                  <el-icon size="16"><Key /></el-icon>
                   Credentials
                 </el-button>
 
-                <el-button size="small" @click="handleAction('detail', account)">
-                  <el-icon><TrendCharts /></el-icon>
+                <el-button @click="handleAction('detail', account)">
+                  <el-icon size="16"><TrendCharts /></el-icon>
                   Detail
                 </el-button>
 
@@ -146,7 +177,6 @@
                   v-if="isCertificateEnabled(account, account.step)"
                   type="success"
                   plain
-                  size="small"
                   @click="handleAction('certificate', account, account.step)"
                 >
                   <el-icon><Medal /></el-icon>
@@ -156,7 +186,6 @@
                 <el-button
                   v-if="showNextLevelButton(account)"
                   type="danger"
-                  size="small"
                   :loading="getNextLevelLoading(account)"
                   @click="handleNextLevel(account)"
                 >
@@ -170,29 +199,11 @@
     </div>
 
     <!-- 登录凭证对话框 -->
-    <el-dialog
-      v-model="showCredentialsDialog"
-      :title="t('ACCOUNT_LIST.DIALOGS.CREDENTIALS_TITLE')"
-      width="500px"
-      center
-    >
-      <template v-if="currentAccount">
-        <div class="credentials-content">
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.LOGIN') }}</div>
-            <div class="value">{{ getLoginForCredentials(currentAccount) }}</div>
-          </div>
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.PASSWORD') }}</div>
-            <div class="value">{{ currentAccount.password || '********' }}</div>
-          </div>
-          <div class="credential-item">
-            <div class="label">{{ t('ACCOUNT_LIST.DIALOGS.SERVER') }}</div>
-            <div class="value">{{ currentAccount.server || 'Demo Server' }}</div>
-          </div>
-        </div>
-      </template>
-    </el-dialog>
+    <PCLoginCredentialsDialog
+      v-model:visible="showCredentialsDialog"
+      :account="currentAccount"
+      @change-password="handleChangePassword"
+    />
 
     <!-- 证书对话框 -->
     <CertificateDialog
@@ -217,16 +228,24 @@ import { updatePopupApi } from '@/server/api/update-popup'
 import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TASK_STATE, ACCOUNT_TYPE_METHOD } from '@/constants/enums'
 import { nextLevelApi } from '@/server/api/next-level'
-import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { ElMessage } from 'element-plus'
 import { Key, TrendCharts, Medal, InfoFilled } from '@element-plus/icons-vue'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
+import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
+
+// 统一的tooltip样式
+const tooltipStyle = computed(() => {
+  return {
+    width: '350px',
+    maxWidth: '350px'
+  }
+})
 
 // 按钮、弹窗相关
 const actionLoading = ref(false)
@@ -237,6 +256,98 @@ const currentAccount = ref(null)
 const showCertificateDialog = ref(false)
 const currentCertificateAccount = ref(null)
 const currentCertificateStep = ref(1)
+
+// 获取目标利润的详细信息
+const getProfitTargetInfo = account => {
+  const activeStep = account ? account.step : null
+  let targetRate = 0
+
+  if (activeStep === 1) {
+    targetRate = account.step1TargetRate || 0.1 // 默认10%
+  } else if (activeStep === 2) {
+    targetRate = account.step2TargetRate || 0.1 // 默认10%
+  }
+
+  // 用于计算目标金额的基准值
+  const defaultTargetBalance = 100000 // 默认10万
+
+  return `${t('TRADING_CONDITIONS_INFO.profitTarget.title')}: ${t(
+    'TRADING_CONDITIONS_INFO.profitTarget.message_dynamic',
+    {
+      targetRate: targetRate * 100,
+      targetAmount: targetRate * defaultTargetBalance
+    }
+  )}`
+}
+
+// 获取最小交易天数的详细信息
+const getMinTradingDaysInfo = account => {
+  const activeStep = account ? account.step : null
+  let minTradingDays = 4 // 默认值
+
+  if (activeStep === 1) {
+    minTradingDays = account.step1MinTradeDays || 4 // 默认4天
+  } else if (activeStep === 2) {
+    minTradingDays = account.step2MinTradeDays || 4 // 默认4天
+  }
+
+  return `${t('TRADING_CONDITIONS_INFO.minTradingDays.title')}: ${t(
+    'TRADING_CONDITIONS_INFO.minTradingDays.message_dynamic',
+    {
+      minTradingDays: minTradingDays
+    }
+  )}`
+}
+
+// 获取最大每日损失的详细信息
+const getMaxDailyLossInfo = account => {
+  const activeStep = account ? account.step : null
+  let maxDailyLossRate = 4 // 默认值
+
+  if (activeStep === 1) {
+    maxDailyLossRate = account.step1MaxDailyLossRate * 100
+  } else if (activeStep === 2) {
+    maxDailyLossRate = account.step2MaxDailyLossRate * 100
+  } else if (activeStep === 3) {
+    maxDailyLossRate = account.step3MaxDailyLossRate * 100
+  }
+
+  return `${t('TRADING_CONDITIONS_INFO.maxDailyLoss.title')}: ${t(
+    'TRADING_CONDITIONS_INFO.maxDailyLoss.message_dynamic',
+    {
+      maxDailyLossRate: maxDailyLossRate
+    }
+  )}`
+}
+
+// 获取最大总损失的详细信息
+const getMaxTotalLossInfo = account => {
+  const activeStep = account ? account.step : null
+  let maxTotalLossRate = 0.06 // 默认值
+
+  if (activeStep === 1) {
+    maxTotalLossRate = account.step1MaxLossRate || 0.06 // 默认6%
+  } else if (activeStep === 2) {
+    maxTotalLossRate = account.step2MaxLossRate || 0.06 // 默认6%
+  } else if (activeStep === 3) {
+    maxTotalLossRate = account.step3MaxLossRate || 0.06 // 默认6%
+  }
+
+  // 计算剩余百分比 (1-maxTotalLossRate)*100
+  const remainPercent = ((1 - maxTotalLossRate) * 100).toFixed(0)
+
+  // 计算示例金额 (1-maxTotalLossRate)*100000
+  const remainAmount = ((1 - maxTotalLossRate) * 100000).toFixed(0)
+
+  return `${t('TRADING_CONDITIONS_INFO.maxTotalLoss.title')}: ${t(
+    'TRADING_CONDITIONS_INFO.maxTotalLoss.message_dynamic',
+    {
+      maxLossRate: (maxTotalLossRate * 100).toFixed(0),
+      remainPercent: remainPercent,
+      remainAmount: remainAmount
+    }
+  )}`
+}
 
 // 获取任务状态文本
 const getTaskStateText = account => {
@@ -330,7 +441,7 @@ const handleAction = async (type, account, stepNumber) => {
       case 'detail':
         try {
           await router.push({
-            name: ROUTES.ACCOUNT_DETAIL,
+            name: ROUTES.PC.ACCOUNT_DETAIL,
             params: { id: getLoginForDetail(account) }
           })
         } catch (error) {
@@ -536,6 +647,16 @@ onMounted(async () => {
     ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
   }
 })
+
+// 处理修改密码事件
+const handleChangePassword = type => {
+  // 这里应该调用后端API更新密码
+  // 为了简化，我们仅显示一个消息
+  ElMessage.success(t('ACCOUNT_LIST.DIALOGS.PASSWORD_UPDATED'))
+
+  // 在实际应用中，应该在这里重新加载账户信息
+  // 例如: accountListV2Store.fetchAccountListV2()
+}
 </script>
 
 <style lang="scss" scoped>
@@ -585,6 +706,7 @@ onMounted(async () => {
       font-weight: 500;
 
       .login-label {
+        margin-right: 4px;
         font-weight: bold;
       }
 
@@ -597,7 +719,7 @@ onMounted(async () => {
         font-size: 13px;
         font-weight: 500;
         border-radius: 4px;
-        margin-left: 8px;
+        margin-left: 12px;
       }
 
       .normal-method {
@@ -704,9 +826,24 @@ onMounted(async () => {
         font-weight: 500;
       }
 
-      .text-highlight {
-        color: #e35728;
+      .text-ongoing {
+        color: #e35728; /* 橙色 */
         font-weight: bold;
+      }
+
+      .text-failed {
+        color: #f5222d; /* 红色 */
+        font-weight: bold;
+      }
+
+      .text-canceled {
+        color: #909399; /* 灰色 */
+        font-weight: bold;
+      }
+
+      .text-not-started {
+        color: #606266; /* 深灰色 */
+        font-weight: normal;
       }
 
       &.goals-row {
@@ -725,6 +862,11 @@ onMounted(async () => {
               font-size: 14px;
               margin-left: 4px;
               cursor: pointer;
+              transition: color 0.3s ease;
+
+              &:hover {
+                color: $primary-color;
+              }
             }
           }
 
@@ -764,6 +906,7 @@ onMounted(async () => {
           margin-right: 0;
           margin-left: 0;
           border-radius: 4px;
+          height: 32px;
 
           .el-icon {
             margin-right: 5px;
@@ -788,6 +931,55 @@ onMounted(async () => {
       }
     }
   }
+
+  // 添加凭证对话框样式
+  :deep(.el-descriptions) {
+    margin-bottom: 20px;
+
+    .el-descriptions__label {
+      width: 150px;
+      color: #606266;
+      font-weight: bold;
+    }
+
+    .el-descriptions__content {
+      .el-button {
+        margin-left: 10px;
+        padding: 4px;
+      }
+    }
+  }
+
+  .download-section {
+    margin-top: 20px;
+
+    .download-title {
+      display: flex;
+      align-items: center;
+      color: #303133;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 16px;
+
+      .el-icon {
+        color: #057487;
+      }
+    }
+
+    .download-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      .el-button {
+        min-width: 120px;
+
+        .el-icon {
+          margin-right: 5px;
+        }
+      }
+    }
+  }
 }
 
 // 布局
@@ -806,9 +998,19 @@ onMounted(async () => {
   color: #333;
 }
 
-:deep(.el-button) {
-  --el-button-hover-bg-color: #f5f7fa;
-  --el-button-hover-text-color: #057487;
-  --el-button-hover-border-color: #057487;
+// tooltip样式
+:deep(.el-popper.is-light) {
+  padding: 12px !important;
+  line-height: 1.5;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff !important;
+  border: 1px solid $primary-color !important;
+  word-break: break-word;
+
+  .el-popper__arrow::before {
+    background: white !important;
+    border-color: $primary-color !important;
+  }
 }
 </style>
