@@ -2493,6 +2493,14 @@ export const PC_TEXT = {
       PAYMENT: 'Payment',
       SOCIAL: 'Socials'
     }
+  },
+  MENU: {
+    HOME: 'Home',
+    ACCOUNT: 'Accounts Overview',
+    SETTLEMENT: 'Pay out',
+    CHARGE: 'Billing',
+    LEADERBOARD: 'Leaderboard',
+    COUPON: 'My Coupons'
   }
 }
 

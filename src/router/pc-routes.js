@@ -12,10 +12,12 @@ import Affiliate from '@/pc/views/affiliate/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
 // import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
+import PropTrader from '@/pc/views/prop-trader/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 const PropTraderAccountsOverview = () =>
   import('@/pc/views/prop-trader/accounts-overview/index.vue')
+const PropTraderHome = () => import('@/pc/views/prop-trader/home/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -112,14 +114,18 @@ export const pcNestedRoutes = [
       },
       {
         path: '/prop-trader',
-        name: ROUTES.PC.PROP_TRADER,
-        component: Trading, // 使用相同的布局组件
-        redirect: '/prop-trader/accounts-overview',
-        meta: {
-          keepAlive: true,
-          themeColor: '#03242a'
-        },
+        component: PropTrader, // 使用相同的布局组件
+        noFlatten: true,
+        redirect: '/prop-trader/home',
         children: [
+          {
+            path: 'home',
+            name: ROUTES.PC.PROP_TRADER_HOME,
+            component: PropTraderHome,
+            meta: {
+              keepAlive: true
+            }
+          },
           {
             path: 'accounts-overview',
             name: ROUTES.PC.ACCOUNTS_OVERVIEW,

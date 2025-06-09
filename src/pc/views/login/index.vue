@@ -181,7 +181,7 @@ const handleLogin = async formData => {
     )
 
     showToast(MESSAGES.SUCCESS.LOGIN)
-    router.push({ name: ROUTES.PC.HOME })
+    router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
   } finally {
@@ -245,7 +245,7 @@ const handleRegister = async formData => {
     )
 
     // 直接跳转到首页
-    router.push({ name: ROUTES.PC.HOME })
+    router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))
     if (error.code === '1007') {

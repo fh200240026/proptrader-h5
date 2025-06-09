@@ -57,11 +57,12 @@
           </div>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item command="logout" class="dropdown-item">
-                <img class="logout-img" :src="iconLogout" alt="" />{{
-                  $t('MENU.LOGOUT')
-                }}</el-dropdown-item
-              >
+              <el-dropdown-item command="propTrader" class="dropdown-item">
+                Prop Trader
+              </el-dropdown-item>
+              <el-dropdown-item divided command="logout" class="dropdown-item">
+                <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
+              </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -130,8 +131,7 @@ import { ref, nextTick, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
 import { ROUTES } from '@/constants/routes'
 import { MENU_CONFIG } from '@/constants/menu-pc'
-import { ArrowDown } from '@element-plus/icons-vue'
-import iconLogout from '@assets/images/icon_logout.png'
+import { ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 
 defineOptions({ name: 'Header' })
@@ -150,6 +150,10 @@ const avatar = computed(() => {
 const isUserVerified = computed(() => {
   return userStore.userInfo?.infoCompleteProgress === 3
 })
+
+const handleVerifyClick = () => {
+  router.push({ name: ROUTES.PERSONAL_CENTER })
+}
 
 // 子菜单相关
 const activeSubMenu = ref(null)
@@ -361,6 +365,9 @@ const handleCommand = command => {
     case 'logout':
       handleLogout()
       break
+    case 'propTrader':
+      router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
+      break
   }
 }
 
@@ -511,11 +518,16 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 12px;
+    :deep(.el-dropdown) {
+      border: none !important;
+      box-shadow: none !important;
+    }
 
     .avatar-dropdown {
       display: flex;
       align-items: flex-end;
       gap: 12px;
+      outline: none;
       .avatar-con {
         display: flex;
         align-items: center;
@@ -728,10 +740,8 @@ onUnmounted(() => {
   .dropdown-item {
     display: flex;
     align-items: center;
-    .logout-img {
-      height: 16px;
-      margin-right: 12px;
-    }
+    gap: 6px;
+    font-size: 12px;
   }
 }
 </style>

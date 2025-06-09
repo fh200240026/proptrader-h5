@@ -17,7 +17,7 @@ export function flattenRoutes(routes, parentPath = '', result = []) {
     }
 
     // 删除 children 属性
-    if (flatRoute.children) {
+    if (flatRoute.children && !route.noFlatten) {
       delete flatRoute.children
     }
 
@@ -25,7 +25,7 @@ export function flattenRoutes(routes, parentPath = '', result = []) {
     result.push(flatRoute)
 
     // 递归处理子路由
-    if (route.children) {
+    if (route.children && !route.noFlatten) {
       flattenRoutes(route.children, fullPath, result)
     }
   })
