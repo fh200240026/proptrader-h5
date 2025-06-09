@@ -244,6 +244,9 @@ const showNextLevelButton = computed(() => {
   // 如果目标为空，不显示按钮
   if (!props.objectives) return false
 
+  // 检查是否为当前进行阶段的详情页，只有当前阶段才显示按钮
+  if (isStepDone.value) return false
+
   // 检查所有必要的条件是否都满足
   let requiredConditions = [
     props.objectives.maxDailyLossAmountSummary,

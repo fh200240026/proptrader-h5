@@ -336,7 +336,7 @@ const onePhaseAllData = ref(null)
 const twoPhaseAllData = ref(null)
 const instantAllData = ref(null)
 
-const selectedPhase = ref('one-phase')
+const selectedPhase = ref('two-phase')
 const selectedVbsType = ref('basic')
 const selectedBalance = ref('')
 
@@ -462,7 +462,7 @@ const checkNeedsScroll = () => {
 
 onMounted(async () => {
   console.log('AccountSize component mounted')
-  selectedPhase.value = 'one-phase'
+  selectedPhase.value = 'two-phase'
   selectedVbsType.value = 'basic'
 
   await fetchAllPhaseData()
@@ -475,28 +475,14 @@ onMounted(async () => {
         : instantAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
-    let defaultOptionValue = null
-    const suitableOption =
-      initialPhaseFullData.options.find(opt => parseInt(opt.value) >= 5000) ||
-      (initialPhaseFullData.options.length > 0 ? initialPhaseFullData.options[0] : null)
-    if (suitableOption) {
-      defaultOptionValue = suitableOption.value
-    }
-
-    if (defaultOptionValue) {
-      const formattedBalance = formatBalanceToDisplay(defaultOptionValue)
-      if (balanceOptions.value.includes(formattedBalance)) {
-        selectedBalance.value = formattedBalance
-      } else if (balanceOptions.value.length > 0) {
-        selectedBalance.value = balanceOptions.value[0]
-      }
+    const formattedBalance = '2K'
+    if (balanceOptions.value.includes(formattedBalance)) {
+      selectedBalance.value = formattedBalance
     } else if (balanceOptions.value.length > 0) {
       selectedBalance.value = balanceOptions.value[0]
-    } else {
-      selectedBalance.value = '5K'
     }
   } else {
-    selectedBalance.value = '5K'
+    selectedBalance.value = '2K'
   }
   console.log('Initial selectedBalance:', selectedBalance.value)
 

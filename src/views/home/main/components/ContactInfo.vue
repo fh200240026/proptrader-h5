@@ -4,10 +4,10 @@
     <p>VPROP TECHNOLOGY PTE. LTD</p>
     <h3>{{ t('HOME.CONTACT.TITLE') }}</h3>
     <a href="mailto:support@vproptrader.com">support@vproptrader.com</a>
-    <a href="tel:+6581533380">+65 81533380</a>
+    <!-- <a href="tel:+6581533380">+65 81533380</a> -->
 
     <h3>{{ t('HOME.CONTACT.REGISTERED_ADDRESS') }}</h3>
-    <p>2 VENTURE DRIVE, #24-01, VISION EXCHANGE, SINGAPORE 608526</p>
+    <p>2 VENTURE DRIVE, VISION EXCHANGE, SINGAPORE 608526</p>
   </div>
 </template>
 
