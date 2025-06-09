@@ -203,6 +203,7 @@ $header-height: 60px;
   width: 100vw;
   height: 100vh;
   display: flex;
+  background-color: #f5f5f5;
   .prop-trader-menu {
     width: $menu-width;
     min-width: $menu-width;
