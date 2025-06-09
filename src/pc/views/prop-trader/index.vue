@@ -197,13 +197,15 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+$menu-width: 250px;
 $header-height: 60px;
 .prop-trader-con {
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   .prop-trader-menu {
-    width: 250px;
+    width: $menu-width;
+    min-width: $menu-width;
     background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
     color: #fff;
     .logo-con {
@@ -240,6 +242,7 @@ $header-height: 60px;
     }
   }
   .prop-trader-content {
+    width: calc(100vw - $menu-width);
     flex: 1;
     .prop-trader-header {
       height: $header-height;
@@ -337,9 +340,10 @@ $header-height: 60px;
       }
     }
     .prop-trader-main {
+      width: 100%;
       height: calc(100% - $header-height);
       flex: 1;
-      overflow-y: auto;
+      overflow: auto;
     }
   }
 }
