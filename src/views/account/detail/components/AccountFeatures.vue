@@ -113,7 +113,7 @@ const props = defineProps({
     default: () => ({
       allowNewsTimeTrade: false,
       newsTimeTradeSummary: false,
-      allowOverNightTrade: true,
+      allowOverNightTrade: false,
       overNightTradeSummary: false,
       allowWeekendTrade: false,
       weekendTradeSummary: false

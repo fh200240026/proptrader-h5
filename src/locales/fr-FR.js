@@ -1512,7 +1512,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         TITLE_PART1: 'Acheter 1',
         TITLE_PART2: 'Recevoir 1 Gratuit',
         SUBTITLE_LINE1: 'Disponible pour les défis de 2 000 $ à 50 000 $',
-        SUBTITLE_LINE2: '12 mai – 11 juin',
+        SUBTITLE_LINE2: '12 mai – 15 juin',
         GET_IT_BTN: 'Obtenir'
       },
       SERVICE: {
@@ -2384,7 +2384,7 @@ time.<br/>
         STEP_1:
           'Payez seulement {rate} du prix original pour réinitialiser votre défi et continuer.',
         STEP_2:
-          "Payez seulement {rate} du prix original pour réinitialiser votre compte et continuer directement à partir de l'étape 2."
+          "Payez seulement {resetAmount} pour réinitialiser votre défi et continuer directement à partir de l'étape 2."
       },
       PAY_TEXT: 'Payer {resetAmount}'
     }

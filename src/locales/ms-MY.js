@@ -1502,7 +1502,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         TITLE_PART1: 'Beli 1',
         TITLE_PART2: 'Dapatkan 1 Percuma',
         SUBTITLE_LINE1: 'Tersedia untuk Cabaran $2K hingga $50K',
-        SUBTITLE_LINE2: '12 Mei – 11 Jun',
+        SUBTITLE_LINE2: '12 Mei – 15 Jun',
         GET_IT_BTN: 'Dapatkannya'
       },
       SERVICE: {
@@ -2376,7 +2376,7 @@ time.<br/>
         STEP_1:
           'Hanya bayar {rate} daripada harga asal untuk set semula cabaran anda dan teruskan.',
         STEP_2:
-          'Hanya bayar {rate} daripada harga asal untuk set semula akaun anda dan teruskan terus dari langkah 2.'
+          'Hanya bayar {resetAmount} untuk set semula cabaran anda dan teruskan terus dari Langkah 2.'
       },
       PAY_TEXT: 'Bayar {resetAmount}'
     }

@@ -54,15 +54,28 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
 
 // 根据账户步骤确定弹窗消息
+// const dialogMessage = computed(() => {
+//   if (!props.account) return ''
+
+//   const rate = `${(props.account.resetPriceRate * 100).toFixed(0)}%`
+
+//   // 根据失败的步骤显示不同的消息
+//   if (props.account.step === 2) {
+//     // 第二步失败
+//     return t('RESET_ACCOUNT.RESET_DIALOG.MESSAGE.STEP_2', { rate })
+//   } else {
+//     // 第一步失败（一步挑战或两步挑战的第一步）
+//     return t('RESET_ACCOUNT.RESET_DIALOG.MESSAGE.STEP_1', { rate })
+//   }
+// })
 const dialogMessage = computed(() => {
   if (!props.account) return ''
 
   const rate = `${(props.account.resetPriceRate * 100).toFixed(0)}%`
-
   // 根据失败的步骤显示不同的消息
   if (props.account.step === 2) {
     // 第二步失败
-    return t('RESET_ACCOUNT.RESET_DIALOG.MESSAGE.STEP_2', { rate })
+    return t('RESET_ACCOUNT.RESET_DIALOG.MESSAGE.STEP_2', { resetAmount: resetAmount.value })
   } else {
     // 第一步失败（一步挑战或两步挑战的第一步）
     return t('RESET_ACCOUNT.RESET_DIALOG.MESSAGE.STEP_1', { rate })

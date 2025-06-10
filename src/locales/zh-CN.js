@@ -1486,7 +1486,7 @@ export const TEXTS = {
         TITLE_PART1: '买1',
         TITLE_PART2: '送1',
         SUBTITLE_LINE1: '适用于$2K至$50K的挑战',
-        SUBTITLE_LINE2: '5月12日 - 6月11日',
+        SUBTITLE_LINE2: '5月12日 - 6月15日',
         GET_IT_BTN: '立即获取'
       },
       SERVICE: {
@@ -2341,8 +2341,8 @@ time.<br/>
     RESET_DIALOG: {
       TITLE: '复活账户',
       MESSAGE: {
-        STEP_1: '只需支付原价的{rate}，即可复活您的挑战并继续。',
-        STEP_2: '只需支付原价的{rate}，即可复活您的账户并直接从第二步继续。'
+        STEP_1: '只需支付{rate}即可重置您的挑战并继续。',
+        STEP_2: '只需支付{resetAmount}即可重置您的挑战并直接从第2步继续。'
       },
       PAY_TEXT: '支付 {resetAmount}'
     }
