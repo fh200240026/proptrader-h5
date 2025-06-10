@@ -1,6 +1,6 @@
 <template>
   <div class="step-01-view">
-    <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="" />
+    <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="" />
     <div class="container">
       <div class="title">{{ TEXTS.GUIDE.STEP01.TITLE }}</div>
       <div class="desc">{{ TEXTS.GUIDE.STEP01.LI01 }}</div>

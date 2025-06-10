@@ -2,7 +2,17 @@
   <div class="home-main" ref="homeMainRef">
     <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
     <div class="home-fixed-logo-container">
-      <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
+      <!-- <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" /> -->
+      <img src="@/assets/images/logo/logo-white2.png" alt="Logo" class="home-fixed-logo" />
+      <!-- <video
+        src="@/assets/video/logo.webm"
+        alt="Logo"
+        class="home-fixed-logo-video"
+        autoplay
+        loop
+        muted
+        playsinline
+      ></video> -->
     </div>
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
@@ -149,6 +159,12 @@ onActivated(() => {
 
   .home-fixed-logo {
     height: 40px;
+    margin-top: -2px;
+    object-fit: contain;
+  }
+
+  .home-fixed-logo-video {
+    height: 44px;
     margin-top: -2px;
     object-fit: contain;
   }

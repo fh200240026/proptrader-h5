@@ -16,7 +16,7 @@
         />
         <div class="dialog-content">
           <div class="logo-container">
-            <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" />
+            <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="PROP TRADER" />
           </div>
 
           <div class="invite-text">
@@ -42,7 +42,7 @@
               render-as="svg"
               class="qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v.png" alt="V" />
           </div>
 
           <div class="instructions">
@@ -51,7 +51,7 @@
           </div>
 
           <div class="trustpilot-container">
-            <img class="logo" src="@/assets/images/logo/vlogo_color.png" />
+            <img class="logo" src="@/assets/images/logo/logo-v.png" />
             <div class="trustpilot-content">
               <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
               <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>
@@ -86,7 +86,7 @@ import QrcodeVue from 'qrcode.vue'
 import html2canvas from 'html2canvas'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useFreeAccountStore } from '@/stores/free-account'
-import logoColor from '@/assets/images/logo/logo_color_new.png'
+import logoColor from '@/assets/images/logo/logo-color2.png'
 import { _getUrlParamValue } from '@/utils'
 
 // 对话框props
@@ -107,7 +107,7 @@ const show = ref(false)
 const homeDataStore = useHomeDataStore()
 const freeAccountStore = useFreeAccountStore()
 const imgSettings = ref({
-  // src: new URL('@/assets/images/logo/logo_color_new.png', import.meta.url).href,
+  // src: new URL('@/assets/images/logo/logo-color.png', import.meta.url).href,
   src: logoColor,
   width: 30,
   height: 30,

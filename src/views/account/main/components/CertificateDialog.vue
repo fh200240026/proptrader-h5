@@ -43,7 +43,7 @@
           <!-- {{ certificateUrl }} -->
           <div class="qrcode-container">
             <div class="qrcode-logo-small">
-              <img class="qrcode-logo-img" src="/logo_white_height_auto.png" alt="" />
+              <img class="qrcode-logo-img" src="@/assets/images/logo/logo-white2.png" alt="" />
             </div>
             <qrcode-vue
               :value="certificateUrl"
@@ -52,7 +52,7 @@
               render-as="svg"
               class="qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v.png" alt="V" />
           </div>
 
           <div class="signature-section">
@@ -406,14 +406,13 @@ const saveImage = async () => {
       }
 
       .user-name {
+        background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
         color: #e25728;
         font-size: 25px;
         font-weight: 800;
-        line-height: normal;
         text-align: left;
+        line-height: normal;
         margin-bottom: 15px;
-        background: linear-gradient(180deg, #ffffff 14%, #fff56a 82%);
-        -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
         text-fill-color: transparent;
@@ -474,9 +473,10 @@ const saveImage = async () => {
 
       .qrcode-logo-small {
         position: absolute;
-        left: 50%;
         top: -30px;
+        left: 50%;
         transform: translate(-50%, -100%);
+
         .qrcode-logo-img {
           width: 140px;
         }

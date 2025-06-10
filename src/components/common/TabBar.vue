@@ -22,7 +22,7 @@
       </van-tabbar-item>
 
       <van-tabbar-item class="home-tab" @click="handleTabClick('/home/main')">
-        <img src="@/assets/images/logo/vlogo.png" class="home-icon" />
+        <img src="@/assets/images/logo/logo-v.png" class="home-icon" />
         <span class="tab-text home-tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 
@@ -304,8 +304,8 @@ const getTabIcon = (type, isActive) => {
       position: absolute;
       top: 40%;
       left: 53%;
-      width: 40px;
-      height: 35px;
+      width: 35px;
+      height: 30px;
       transform: translate(-50%, -50%);
       transition: transform 0.15s ease;
     }
