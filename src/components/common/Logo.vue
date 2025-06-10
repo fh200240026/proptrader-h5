@@ -17,7 +17,9 @@
   img {
     width: 166px;
     height: 166px;
-    object-fit: cover;
+
+    // object-fit: cover;
+    object-fit: contain;
   }
 }
 </style>
