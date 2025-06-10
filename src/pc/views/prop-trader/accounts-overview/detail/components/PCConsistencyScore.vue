@@ -145,9 +145,7 @@ watch(locale, () => {
   }
 
   .score-container {
-    padding: 16px;
-    border: 1px solid #ebeef5;
-    border-radius: 0;
+    padding: 24px 0;
     background-color: #fff;
   }
 

@@ -7,7 +7,7 @@
     </div>
     <div class="card-content">
       <div class="features-table">
-        <el-table :data="featuresData" style="width: 100%" border>
+        <el-table :data="featuresData" style="width: 100%">
           <el-table-column
             prop="feature"
             :label="t('ACCOUNT_DETAIL.FEATURES.TABLE_HEADERS.FEATURE')"
@@ -113,7 +113,6 @@ const featuresData = computed(() => [
   }
 
   .card-content {
-    padding: 20px;
     background: #fff;
     border-radius: 0;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);

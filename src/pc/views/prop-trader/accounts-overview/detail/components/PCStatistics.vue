@@ -4,13 +4,7 @@
       <h3 class="title">{{ t('ACCOUNT_DETAIL.STATISTICS.TITLE') }}</h3>
     </div>
     <div class="card-content">
-      <el-table
-        class="statistics-table"
-        :data="statisticRows"
-        :show-header="false"
-        border
-        height="100%"
-      >
+      <el-table class="statistics-table" :data="statisticRows" :show-header="false" height="100%">
         <el-table-column>
           <template #default="{ row }">
             <div class="stat-item">
@@ -169,7 +163,6 @@ const statisticRows = computed(() => [
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 20px;
     background: #fff;
     border-radius: 0;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
@@ -181,6 +174,12 @@ const statisticRows = computed(() => [
 
     :deep(.el-table__cell) {
       padding: 0;
+    }
+
+    // 设置第二列（值列）的背景色
+    :deep(.el-table__body tr td:nth-child(2)),
+    :deep(.el-table__header tr th:nth-child(2)) {
+      background-color: #f9f9f9;
     }
   }
 
@@ -199,6 +198,7 @@ const statisticRows = computed(() => [
     .label {
       color: #909399;
       font-size: 14px;
+      font-weight: 600;
     }
 
     .info-icon {

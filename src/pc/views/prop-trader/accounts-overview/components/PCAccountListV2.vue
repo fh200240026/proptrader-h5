@@ -3,16 +3,14 @@
     <!-- 账户列表内容 -->
     <div
       v-el-loading="{
-        show: accountListLoading,
-        loadingText: 'Loading...',
-        height: '100px'
+        show: accountListLoading
       }"
     >
       <template v-if="!accountListLoading && filteredAccounts.length === 0">
         <el-empty description="暂无账户数据" />
       </template>
 
-      <template v-else>
+      <template v-else-if="!accountListLoading">
         <div class="account-list-container">
           <el-card
             v-for="(account, index) in filteredAccounts"
@@ -1001,9 +999,9 @@ const handleChangePassword = type => {
 // tooltip样式
 :deep(.el-popper.is-light) {
   padding: 12px !important;
-  line-height: 1.5;
-  font-size: 14px;
   color: #333;
+  font-size: 14px;
+  line-height: 1.5;
   background-color: #fff !important;
   border: 1px solid $primary-color !important;
   word-break: break-word;

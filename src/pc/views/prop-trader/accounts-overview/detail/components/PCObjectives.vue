@@ -6,7 +6,7 @@
     <div class="card-content">
       <div class="objectives-table">
         <!-- 表格内容 -->
-        <el-table :data="objectivesData" style="width: 100%" border>
+        <el-table :data="objectivesData" style="width: 100%">
           <el-table-column
             prop="objective"
             :label="t('ACCOUNT_DETAIL.OBJECTIVES.TABLE_HEADERS.TRADING')"
@@ -329,7 +329,6 @@ const handleRefresh = async () => {
   }
 
   .card-content {
-    padding: 20px;
     border-radius: 0;
     background: #fff;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);

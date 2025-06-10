@@ -318,22 +318,32 @@ onMounted(async () => {
   --el-table-row-hover-bg-color: #fafafa;
   --el-table-stripe-row-bg-color: #fafafa;
 
+  border: none;
+
   &::before {
     display: none;
   }
 
   .el-table__header th {
+    height: 55px;
     color: #333;
     font-weight: 600;
     background-color: #fafafa;
+    border: none;
   }
 
   .el-table__body td {
-    height: 55px;
+    height: 58px;
     color: #606266;
     border-color: #ebeef5;
-    min-height: 55px;
+    min-height: 58px;
     vertical-align: middle;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .el-table__body tr:last-child td {
+    border-bottom: none;
   }
 }
 </style>

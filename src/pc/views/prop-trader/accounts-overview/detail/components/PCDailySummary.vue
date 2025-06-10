@@ -13,7 +13,7 @@
 
     <div class="card-content">
       <div class="daily-table">
-        <el-table :data="formattedSummary" style="width: 100%" :stripe="true" border height="100%">
+        <el-table :data="formattedSummary" style="width: 100%" height="100%">
           <template #empty>
             <el-empty :description="t('COMMON.NO_DATA')" />
           </template>
@@ -146,7 +146,6 @@ const formattedSummary = computed(() => {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 20px;
     background: #fff;
     border-radius: 0;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);

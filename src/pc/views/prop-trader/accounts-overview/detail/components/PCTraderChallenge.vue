@@ -126,6 +126,12 @@ const handleDownload = () => {
       padding: 12px 16px;
     }
 
+    // 设置第二列（值列）的背景色
+    :deep(.el-table__body tr td:nth-child(2)),
+    :deep(.el-table__header tr th:nth-child(2)) {
+      background-color: #f9f9f9;
+    }
+
     .value {
       color: #606266;
       font-size: 14px;
