@@ -2349,6 +2349,18 @@ time.<br/>
   }
 }
 
+// PC文本
+export const PC_TEXT = {
+  MENU: {
+    HOME: '介绍',
+    ACCOUNT: '账户概览',
+    SETTLEMENT: '结算',
+    CHARGE: '计费',
+    LEADERBOARD: '排行榜',
+    COUPON: '我的优惠券'
+  }
+}
+
 // 枚举文本映射
 export const ENUMS = {
   ACCOUNT_TYPE: {
@@ -2401,6 +2413,7 @@ export const ENUMS = {
 
 export default {
   ...TEXTS,
+  PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
 }

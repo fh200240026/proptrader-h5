@@ -143,49 +143,6 @@ import { useAuthStore } from '@/stores/auth-dialog'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 const { checkIsLogin } = useAuthStore()
 
-// 导入所有国旗图片
-import flagZhCN from '@/assets/images/flags/zh-CN@2x.png'
-import flagEnUK from '@/assets/images/flags/en-UK@2x.png'
-import flagHiIN from '@/assets/images/flags/hi-IN@2x.png'
-import flagMsMY from '@/assets/images/flags/ms-MY@2x.png'
-import flagThTH from '@/assets/images/flags/th-TH@2x.png'
-import flagUrPK from '@/assets/images/flags/ur-PK@2x.png'
-import flagViVN from '@/assets/images/flags/vi-VN@2x.png'
-// import flagArSA from '@/assets/images/flags/ar-SA@2x.png'
-import flagIdID from '@/assets/images/flags/id-ID@2x.png'
-import flagArSA from '@/assets/images/flags/ar-SA@2x.png'
-import flagFrFR from '@/assets/images/flags/fr-FR@2x.png'
-import flagEsES from '@/assets/images/flags/es-ES@2x.png'
-import flagPtPT from '@/assets/images/flags/pt-PT@2x.png'
-
-// 国旗图片映射
-const FLAGS = {
-  en: flagEnUK,
-  hi: flagHiIN,
-  ms: flagMsMY,
-  th: flagThTH,
-  ur: flagUrPK,
-  vi: flagViVN,
-  zh: flagZhCN,
-  id: flagIdID,
-  ar: flagArSA,
-  fr: flagFrFR,
-  es: flagEsES,
-  pt: flagPtPT,
-  'en-US': flagEnUK,
-  'hi-IN': flagHiIN,
-  'ms-MY': flagMsMY,
-  'th-TH': flagThTH,
-  'ur-PK': flagUrPK,
-  'vi-VN': flagViVN,
-  'zh-CN': flagZhCN,
-  'id-ID': flagIdID,
-  'ar-SA': flagArSA,
-  'fr-FR': flagFrFR,
-  'es-ES': flagEsES,
-  'pt-PT': flagPtPT
-}
-
 // 菜单类型枚举
 const MenuType = {
   HOME: 'home',
@@ -265,13 +222,13 @@ const walletBalance = computed(() => {
   return userStore.userInfo?.walletBalance || 0
 })
 
+const { showLanguageLoadingMask, handleLanguageSelect, FLAGS } = useLanguageSwitch()
+
 // 获取国旗图标
 const getFlagIcon = code => {
   const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
   return FLAGS[mappedCode] || FLAGS['en-US']
 }
-
-const { showLanguageLoadingMask, handleLanguageSelect } = useLanguageSwitch()
 
 // 切换语言
 const changeLanguage = code => {
