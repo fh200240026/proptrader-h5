@@ -61,29 +61,11 @@
         <div class="layout-row">
           <PCTradingJournal
             :trades="trades"
-            :has-more="hasMoreTrades"
             :loading="tradesLoading"
             @sort-change="handleSortConfirm"
+            @filter-change="handleFilterChange"
+            @page-change="handlePageChange"
           />
-        </div>
-
-        <!-- 底部加载更多 -->
-        <div class="load-more-container" v-if="trades.length > 0">
-          <el-button
-            v-if="hasMoreTrades && !loadingMore"
-            type="primary"
-            plain
-            @click="loadMoreTrades"
-          >
-            {{ t('COMMON.LOAD_MORE') }}
-          </el-button>
-          <div v-if="loadingMore" class="loading-more">
-            <el-icon class="is-loading"><Loading /></el-icon>
-            {{ t('COMMON.LOADING') }}
-          </div>
-          <div v-if="!hasMoreTrades && trades.length > 0" class="no-more">
-            {{ t('COMMON.NO_MORE_DATA') }}
-          </div>
         </div>
       </div>
       <!--
@@ -99,7 +81,7 @@ import { ref, onMounted, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { ArrowLeft, Loading } from '@element-plus/icons-vue'
+import { ArrowLeft } from '@element-plus/icons-vue'
 // import PageHeader from '@/pc/components/PageHeader.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { useTradingJournalStore } from '@/stores/trading-journal'
@@ -129,16 +111,15 @@ const tradingJournalStore = useTradingJournalStore()
 // 从 store 中获取数据和加载状态
 const detailLoading = ref(false)
 const tradesLoading = ref(false)
-const loadingMore = ref(false)
 const refreshing = ref(false)
 const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
 
 // 交易记录相关
 const trades = ref([])
-const hasMoreTrades = ref(true)
 const currentPage = ref(1)
 const pageSize = 10 // PC端显示更多数据
 const sortBy = ref('')
+const searchType = ref('')
 
 // 计算是否显示步骤相关组件
 const isStepDone = computed(() => {
@@ -154,6 +135,10 @@ const fetchTradeDetail = async () => {
       throw new Error('Account ID is required')
     }
     await tradeDetailStore.fetchTradeDetail(login)
+    // 重置分页和搜索条件
+    currentPage.value = 1
+    searchType.value = ''
+    sortBy.value = ''
     await initTrades()
   } catch (error) {
     console.error('Failed to fetch trade detail:', error)
@@ -177,56 +162,24 @@ watch(
 const initTrades = async () => {
   try {
     tradesLoading.value = true
-    currentPage.value = 1
     const response = await tradingJournalStore.fetchTradingJournal(route.params.id, {
       page: currentPage.value,
       limit: pageSize,
-      sort: sortBy.value
+      sort: sortBy.value,
+      type: searchType.value || undefined
     })
 
     if (response?.data?.trades) {
       trades.value = response.data.trades
-      hasMoreTrades.value = response.data.trades.length >= pageSize
     } else {
       trades.value = []
-      hasMoreTrades.value = false
     }
   } catch (error) {
     console.error('Failed to load trades:', error)
     trades.value = []
-    hasMoreTrades.value = false
     ElMessage.error(t('ERRORS.TRADES.FETCH_FAILED'))
   } finally {
     tradesLoading.value = false
-  }
-}
-
-// 修改 loadMoreTrades 函数
-const loadMoreTrades = async () => {
-  if (loadingMore.value || !hasMoreTrades.value) return
-
-  try {
-    loadingMore.value = true
-    const nextPage = currentPage.value + 1
-    const response = await tradingJournalStore.fetchTradingJournal(route.params.id, {
-      page: nextPage,
-      limit: pageSize,
-      sort: sortBy.value
-    })
-
-    if (response?.data?.trades && response.data.trades.length > 0) {
-      trades.value = [...trades.value, ...response.data.trades]
-      currentPage.value = nextPage
-      hasMoreTrades.value = response.data.trades.length >= pageSize
-    } else {
-      hasMoreTrades.value = false
-    }
-  } catch (error) {
-    console.error('Failed to load more trades:', error)
-    ElMessage.error(t('ERRORS.TRADES.LOAD_MORE_FAILED'))
-    hasMoreTrades.value = false
-  } finally {
-    loadingMore.value = false
   }
 }
 
@@ -237,7 +190,15 @@ const handleSortConfirm = async option => {
   // 重置页码并重新加载数据
   currentPage.value = 1
   trades.value = []
-  hasMoreTrades.value = true
+  await initTrades()
+}
+
+// 处理筛选变更
+const handleFilterChange = async params => {
+  sortBy.value = params.sortBy
+  searchType.value = params.search
+  currentPage.value = params.page || 1
+  trades.value = []
   await initTrades()
 }
 
@@ -266,6 +227,15 @@ const handleRefresh = async () => {
   }
 }
 
+// 处理分页变更
+const handlePageChange = async params => {
+  currentPage.value = params.page
+  sortBy.value = params.sortBy
+  searchType.value = params.search
+  trades.value = []
+  await initTrades()
+}
+
 onMounted(async () => {
   await fetchTradeDetail()
 })
@@ -277,7 +247,7 @@ onMounted(async () => {
   flex-direction: column;
   height: 100%;
   background-color: #f5f5f5;
-  padding: 20px;
+  padding: 0 40px 40px;
 
   .detail-content {
     display: flex;
@@ -333,23 +303,6 @@ onMounted(async () => {
     }
   }
 
-  .load-more-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 40px;
-    margin: 20px 0;
-
-    .loading-more,
-    .no-more {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #a2acbd;
-      font-size: 14px;
-    }
-  }
-
   @media (width <= 1024px) {
     .detail-content .layout-row.cols-2 {
       flex-direction: column;
@@ -376,8 +329,11 @@ onMounted(async () => {
   }
 
   .el-table__body td {
+    height: 55px;
     color: #606266;
     border-color: #ebeef5;
+    min-height: 55px;
+    vertical-align: middle;
   }
 }
 </style>

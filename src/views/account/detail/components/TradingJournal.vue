@@ -375,7 +375,7 @@ const formatDuration = duration => {
       align-items: center;
       min-height: 100px;
       background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 13px;
+      border-radius: 24px;
     }
 
     .trade-card {
@@ -383,7 +383,7 @@ const formatDuration = duration => {
       margin-bottom: 10px;
       padding: 16px;
       background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 13px;
+      border-radius: 24px;
 
       &:last-child {
         margin-bottom: 0;

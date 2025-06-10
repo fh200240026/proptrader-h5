@@ -7,8 +7,10 @@ const AsyncLoading = defineComponent({
   name: 'AsyncElLoading',
   props: {
     show: Boolean,
-    loadingText: String,
-    text: String,
+    loadingText: {
+      type: String,
+      default: 'Loading...'
+    },
     background: {
       type: String,
       default: 'rgba(255, 255, 255, 0.7)'
@@ -27,7 +29,7 @@ const AsyncLoading = defineComponent({
     },
     height: {
       type: [Number, String],
-      default: '100%'
+      default: '100px'
     }
   },
   setup(props) {
@@ -38,7 +40,7 @@ const AsyncLoading = defineComponent({
         // 使用Element Plus的loading服务
         loadingInstance.value = ElLoading.service({
           target: document.body,
-          text: props.loadingText || props.text,
+          text: props.loadingText,
           background: props.background,
           spinner: props.spinner,
           lock: props.lock,
@@ -70,7 +72,7 @@ export const vElLoading = {
 
     const state = {
       show: ref(false),
-      loadingText: ref(''),
+      loadingText: ref(binding.value?.loadingText || defaultProps.loadingText.default),
       background: ref(binding.value?.background || defaultProps.background.default),
       spinner: ref(binding.value?.spinner || defaultProps.spinner.default),
       lock: ref(binding.value?.lock !== undefined ? binding.value.lock : defaultProps.lock.default),
@@ -101,8 +103,8 @@ export const vElLoading = {
       if (value?.promise instanceof Promise) {
         // Promise模式
         state.show.value = true
-        // 处理text和loadingText参数 - loadingText优先
-        state.loadingText.value = value?.loadingText || value?.text || ''
+        // 处理loadingText参数
+        state.loadingText.value = value?.loadingText || defaultProps.loadingText.default
         state.background.value = value?.background || defaultProps.background.default
         state.spinner.value = value?.spinner || defaultProps.spinner.default
         state.lock.value = value?.lock !== undefined ? value.lock : defaultProps.lock.default
@@ -141,8 +143,8 @@ export const vElLoading = {
       } else if (typeof value === 'object') {
         // 对象模式
         state.show.value = value?.show || false
-        // 处理text和loadingText参数 - loadingText优先
-        state.loadingText.value = value?.loadingText || value?.text || ''
+        // 处理loadingText参数
+        state.loadingText.value = value?.loadingText || defaultProps.loadingText.default
         state.background.value = value?.background || defaultProps.background.default
         state.spinner.value = value?.spinner || defaultProps.spinner.default
         state.lock.value = value?.lock !== undefined ? value.lock : defaultProps.lock.default
@@ -175,7 +177,8 @@ export const vElLoading = {
         state.show.value = !!value
 
         // 获取参数
-        state.loadingText.value = el.getAttribute('element-loading-text') || ''
+        state.loadingText.value =
+          el.getAttribute('element-loading-text') || defaultProps.loadingText.default
         state.height.value =
           el.getAttribute('element-loading-height') || defaultProps.height.default
 
