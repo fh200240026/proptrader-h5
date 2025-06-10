@@ -1513,7 +1513,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         TITLE_PART1: 'Compra 1',
         TITLE_PART2: 'Recibe 1 Gratis',
         SUBTITLE_LINE1: 'Disponible para desafíos de $2K a $50K',
-        SUBTITLE_LINE2: '12 de mayo – 11 de junio',
+        SUBTITLE_LINE2: '12 de mayo – 15 de junio',
         GET_IT_BTN: 'Obtener'
       },
       SERVICE: {
@@ -2389,9 +2389,9 @@ time.<br/>
     RESET_DIALOG: {
       TITLE: 'Reiniciar cuenta',
       MESSAGE: {
-        STEP_1: 'Solo pague {rate} del precio original para reiniciar su desafío y continuar.',
+        STEP_1: 'Pague solo {rate} del precio original para reiniciar su desafío y continuar.',
         STEP_2:
-          'Solo pague {rate} del precio original para reiniciar su cuenta y continuar directamente desde el paso 2.'
+          'Pague solo {resetAmount} para reiniciar su desafío y continuar directamente desde el Paso 2.'
       },
       PAY_TEXT: 'Pagar {resetAmount}'
     }

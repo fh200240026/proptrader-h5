@@ -66,6 +66,7 @@
         :key="index"
         :coupon="coupon"
         :is-expired="currentStatusTab !== COUPON_STATE.VALID"
+        @click="handleCouponClick(coupon)"
       />
       <div
         v-if="noListData"
@@ -105,7 +106,8 @@ import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { useI18n } from 'vue-i18n'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
 import noCouponsImage from '@/assets/images/no_coupons@2x.png'
 import { POPUP_CODE } from '@/constants/enums'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
@@ -121,7 +123,7 @@ const props = defineProps({
 const { t } = useI18n()
 const myCouponsStore = useMyCouponsStore()
 const { loading: myCouponsLoading } = storeToRefs(myCouponsStore)
-
+const router = useRouter()
 const route = useRoute()
 
 // 优惠券类型标签
@@ -290,6 +292,17 @@ watch(
   },
   { immediate: true }
 )
+
+// 处理优惠券点击事件
+const handleCouponClick = coupon => {
+  // 只有有效的优惠券才能点击跳转
+  if (currentStatusTab.value === COUPON_STATE.VALID) {
+    router.push({
+      name: ROUTES.ADD_CHALLENGE,
+      query: { couponId: coupon.id }
+    })
+  }
+}
 
 onMounted(() => {
   // 仅在优惠券标签激活时初始化数据

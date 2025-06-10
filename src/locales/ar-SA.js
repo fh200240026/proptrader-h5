@@ -1500,7 +1500,7 @@ export const TEXTS = {
         TITLE_PART1: 'اشترِ 1',
         TITLE_PART2: 'واحصل على 1 مجاناً',
         SUBTITLE_LINE1: 'متاح لتحديات $2K إلى $50K',
-        SUBTITLE_LINE2: '12 مايو – 11 يونيو',
+        SUBTITLE_LINE2: '12 مايو – 15 يونيو',
         GET_IT_BTN: 'احصل عليه'
       },
       SERVICE: {

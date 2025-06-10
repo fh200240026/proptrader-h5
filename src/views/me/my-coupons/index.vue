@@ -62,6 +62,7 @@
             :key="index"
             :coupon="coupon"
             :is-expired="currentStatusTab !== COUPON_STATE.VALID"
+            @click="handleCouponClick(coupon)"
           />
 
           <!-- 加载更多 -->
@@ -88,13 +89,14 @@ import CouponCard from '@/components/common/CouponCard.vue'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
 import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
 
 const myCouponsStore = useMyCouponsStore()
 const { loading: myCouponsLoading } = storeToRefs(myCouponsStore)
 const { t } = useI18n()
-
+const router = useRouter()
 const route = useRoute()
 
 // 优惠券类型标签
@@ -166,6 +168,17 @@ const fetchCoupons = async (isLoadMore = false) => {
     if (isLoadMore) {
       loadingMore.value = false
     }
+  }
+}
+
+// 处理优惠券点击事件
+const handleCouponClick = coupon => {
+  // 只有有效的优惠券才能点击跳转
+  if (currentStatusTab.value === COUPON_STATE.VALID) {
+    router.push({
+      name: ROUTES.ADD_CHALLENGE,
+      query: { couponId: coupon.id }
+    })
   }
 }
 

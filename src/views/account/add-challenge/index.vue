@@ -1135,19 +1135,19 @@ const setSelectedCoupon = async couponId => {
       ftmoChallengeOrderId: ftmoChallengeOrderId
     })
 
-    // 如果优惠券有适用产品，自动选择账户规格最大的那个价格
+    // 如果优惠券有适用产品，自动选择账户规格最小的那个价格
     if (matchedCoupon.applicableProduct) {
       // 从applicableProduct字段中解析出所有适用的账户规格并转为数字
       const applicableBalances = matchedCoupon.applicableProduct
         .split(',')
         .map(size => Number(size))
 
-      // 找出其中最大的账户规格
-      const maxApplicableBalance = Math.max(...applicableBalances)
+      // 找出其中最小的账户规格
+      const minApplicableBalance = Math.min(...applicableBalances)
 
-      // 检查最大账户规格是否在可选的余额列表中
-      if (maxApplicableBalance && balanceAmounts.value.includes(maxApplicableBalance)) {
-        formData.balance = maxApplicableBalance
+      // 检查最小账户规格是否在可选的余额列表中
+      if (minApplicableBalance && balanceAmounts.value.includes(minApplicableBalance)) {
+        formData.balance = minApplicableBalance
       }
     }
 

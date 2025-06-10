@@ -1500,7 +1500,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         TITLE_PART1: 'Mua 1',
         TITLE_PART2: 'Nhận 1 miễn phí',
         SUBTITLE_LINE1: 'Áp dụng cho thử thách từ $2K đến $50K',
-        SUBTITLE_LINE2: '12/05 - 11/06',
+        SUBTITLE_LINE2: '12/05 - 15/06',
         GET_IT_BTN: 'Nhận ngay'
       },
       SERVICE: {
@@ -2372,10 +2372,9 @@ time.<br/>
     RESET_DIALOG: {
       TITLE: 'Khởi động lại tài khoản',
       MESSAGE: {
-        STEP_1:
-          'Chỉ cần thanh toán {rate} của giá gốc để khởi động lại thử thách của bạn và tiếp tục.',
+        STEP_1: 'Chỉ cần thanh toán {rate} giá gốc để khởi động lại thử thách của bạn và tiếp tục.',
         STEP_2:
-          'Chỉ cần thanh toán {rate} của giá gốc để khởi động lại tài khoản của bạn và tiếp tục trực tiếp từ Bước 2.'
+          'Chỉ cần thanh toán {resetAmount} để khởi động lại thử thách của bạn và tiếp tục trực tiếp từ Bước 2.'
       },
       PAY_TEXT: 'Thanh toán {resetAmount}'
     }

@@ -187,15 +187,6 @@
               <span class="payment-method normal-method" v-else>{{
                 t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
               }}</span>
-
-              <!-- 复活按钮 -->
-              <div
-                v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-                class="reset-button-inline"
-                @click="handleResetAccount(account)"
-              >
-                {{ t('RESET_ACCOUNT.RESET') }}
-              </div>
             </div>
           </div>
 
@@ -304,12 +295,24 @@
 
           <!-- 证书按钮 -->
           <van-button
-            v-if="account.challengeType !== 3 && getActiveCardTab(account) !== 3"
+            v-if="
+              account.challengeType !== 3 &&
+              getActiveCardTab(account) !== 3 &&
+              isCertificateEnabled(account, getActiveCardTab(account))
+            "
             class="action-btn certificate-btn"
-            :class="{ disabled: !isCertificateEnabled(account, getActiveCardTab(account)) }"
             @click="handleAction('certificate', account, getActiveCardTab(account))"
           >
             {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
+          </van-button>
+
+          <!-- 复活按钮 - 移到证书按钮位置 -->
+          <van-button
+            v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
+            class="action-btn reset-btn"
+            @click="handleResetAccount(account)"
+          >
+            {{ t('RESET_ACCOUNT.RESET') }}
           </van-button>
 
           <!-- 进入下一阶段按钮 -->
@@ -1499,27 +1502,6 @@ const cancelResetAccount = () => {
           font-weight: bold;
           line-height: normal;
         }
-
-        .reset-button-inline {
-          margin-left: auto;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 40px;
-          height: 40px;
-          background: #62a000;
-          color: #fff;
-          font-size: 12px;
-          font-weight: bold;
-          border-radius: 50%;
-          cursor: pointer;
-
-          &:hover,
-          &:active {
-            transform: scale(0.95);
-            opacity: 0.9;
-          }
-        }
       }
     }
 
@@ -1780,6 +1762,29 @@ const cancelResetAccount = () => {
         &.disabled {
           background: #ccc;
           color: #fff;
+        }
+      }
+
+      // 添加复活按钮样式
+      .reset-btn {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        height: 36px;
+        margin: 0 auto;
+
+        // background: linear-gradient(90deg, #f36d42 0%, #fdb839 100%); // 官方橙色渐变
+        background: $primary-color;
+        color: #fff; // 白色文字
+        font-family: $font-family-bold;
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 15px;
+        border: none;
+        border-radius: 22px;
+
+        &:active {
+          opacity: 0.9;
         }
       }
 

@@ -1506,7 +1506,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         TITLE_PART1: 'Beli 1',
         TITLE_PART2: 'Dapatkan 1 Gratis',
         SUBTITLE_LINE1: 'Tersedia untuk Tantangan $2K hingga $50K',
-        SUBTITLE_LINE2: '12 Mei – 11 Juni',
+        SUBTITLE_LINE2: '12 Mei – 15 Juni',
         GET_IT_BTN: 'Dapatkan'
       },
       SERVICE: {
@@ -2375,9 +2375,9 @@ time.<br/>
     RESET_DIALOG: {
       TITLE: 'Reset Akun',
       MESSAGE: {
-        STEP_1: 'Hanya bayar {rate} dari harga asli untuk mereset tantangan Anda dan lanjutkan.',
+        STEP_1: 'Bayar hanya {rate} dari harga asli untuk mereset tantangan Anda dan lanjutkan.',
         STEP_2:
-          'Hanya bayar {rate} dari harga asli untuk mereset akun Anda dan lanjutkan langsung dari langkah 2.'
+          'Bayar hanya {resetAmount} untuk mereset tantangan Anda dan lanjutkan langsung dari langkah 2.'
       },
       PAY_TEXT: 'Bayar {resetAmount}'
     }

@@ -1519,7 +1519,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         TITLE_PART1: 'Buy 1',
         TITLE_PART2: 'Get 1 Free',
         SUBTITLE_LINE1: 'Available for $2K to $50K Challenges',
-        SUBTITLE_LINE2: '12 May – 11 June',
+        SUBTITLE_LINE2: '12 May – 15 June',
         GET_IT_BTN: 'Get it'
       },
       SERVICE: {
@@ -2430,9 +2430,8 @@ time.<br/>
     RESET_DIALOG: {
       TITLE: 'Reset my account',
       MESSAGE: {
-        STEP_1: 'Pay only {rate} of the original price to resurrect your challenge and continue.',
-        STEP_2:
-          'Pay only {rate} of the original price to resurrect your challenge and continue directly from Step 2.'
+        STEP_1: 'Pay only {rate} of the original price to reset your challenge and continue.',
+        STEP_2: 'Pay only {resetAmount} reset your challenge and continue directly from Step 2.'
       },
       PAY_TEXT: 'Pay {resetAmount}'
     }
