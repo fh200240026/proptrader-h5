@@ -96,12 +96,30 @@ const goBack = func => {
     cancelButtonText: t('ORIGIN_IFRAME.CANCEL')
   })
     .then(() => {
-      // on confirm
-      func()
+      // on confirm - 智能后退直到离开当前页面
+      smartGoBack()
     })
     .catch(() => {
       // on cancel
     })
+}
+
+// 智能后退函数
+const smartGoBack = () => {
+  const currentRoute = route.fullPath
+  const currentLink = link.value
+
+  // 执行第一次后退
+  router.back()
+
+  // 检查是否真的离开了当前页面
+  setTimeout(() => {
+    // 如果还在同一个iframe页面（路由路径相同且link相同）
+    if (route.fullPath === currentRoute && link.value === currentLink) {
+      // 继续后退
+      smartGoBack()
+    }
+  }, 100)
 }
 </script>
 
