@@ -1,5 +1,8 @@
 <template>
   <div class="pc-trader-challenge">
+    <div class="card-header">
+      <h3 class="title">{{ account?.typeStr }} {{ account?.currentLogin }}</h3>
+    </div>
     <el-table class="challenge-table" :data="challengeData" :show-header="false" border>
       <el-table-column prop="label" />
       <el-table-column>
@@ -17,13 +20,12 @@
   </div>
 
   <!-- 登录凭证弹窗 -->
-  <el-dialog
-    v-model="showCredentialsDialog"
-    :title="t('ACCOUNT_LIST.DIALOGS.CREDENTIALS_TITLE')"
-    width="500px"
-  >
-    <!-- <pc-login-credentials-content :login="account?.currentLogin" /> -->
-  </el-dialog>
+  <PCLoginCredentialsDialog
+    v-model:visible="showCredentialsDialog"
+    :account="account"
+    @change-password="handlePasswordChanged"
+    @close="showCredentialsDialog = false"
+  />
 </template>
 
 <script setup>
@@ -31,7 +33,7 @@ import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { Download } from '@element-plus/icons-vue'
-// import PCLoginCredentialsContent from '@/pc/components/PCLoginCredentialsContent.vue'
+import PCLoginCredentialsDialog from '@/pc/views/prop-trader/accounts-overview/components/PCLoginCredentialsDialog.vue'
 
 const { t } = useI18n()
 
@@ -41,6 +43,8 @@ const props = defineProps({
     default: () => ({})
   }
 })
+
+const emit = defineEmits(['password-changed'])
 
 // 添加计算属性来获取挑战类型文本
 const getChallengeTypeText = computed(() => {
@@ -106,6 +110,11 @@ const handleDownload = () => {
   }
   showCredentialsDialog.value = true
 }
+
+// 处理密码修改事件
+const handlePasswordChanged = type => {
+  emit('password-changed', type)
+}
 </script>
 
 <style lang="scss" scoped>
@@ -114,12 +123,26 @@ const handleDownload = () => {
   flex-direction: column;
   flex: 1;
   width: 100%;
-  background: #fff;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    .title {
+      margin: 0;
+      color: #303133;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
 
   .challenge-table {
     border-radius: 0;
     overflow: hidden;
     flex: 1;
+    background: #fff;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
     :deep(.el-table__cell) {

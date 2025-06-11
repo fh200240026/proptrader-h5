@@ -44,7 +44,15 @@ export const TEXTS = {
     SIGN_IN: 'Sign in',
     REMEMBER_ME: 'Remember me',
     INVITE_FRIENDS: 'Invite friends',
-    RESET: 'Reset'
+    COPY: 'Copy',
+    RESET: 'Reset',
+    BACK: 'Back',
+    REFRESH: 'Refresh',
+    CREDENTIALS: 'Credentials',
+    CHALLENGE_PHASE_CERTIFICATE: 'Challenge Phase Certificate',
+    EVALUATION_PHASE_CERTIFICATE: 'Evaluation Phase Certificate',
+    CHALLENGE_PHASE_RESULT: 'Challenge Phase Result',
+    EVALUATION_PHASE_RESULT: 'Evaluation Phase Result'
   },
   // 链接文本
   LINKS: {

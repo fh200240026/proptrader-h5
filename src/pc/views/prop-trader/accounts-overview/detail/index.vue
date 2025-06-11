@@ -1,26 +1,60 @@
 <template>
   <div class="pc-account-detail">
-    <!-- <page-header :title="t('ACCOUNT_DETAIL.TITLE')">
-      <template #actions>
-        <el-button @click="goBack" icon="ArrowLeft">
-          {{ t('COMMON.BACK') }}
+    <!-- 按钮工具栏 -->
+    <div class="action-toolbar" v-if="tradeDetail">
+      <div class="toolbar-left">
+        <el-button type="primary" text @click="goBack" :icon="ArrowLeft">
+          {{ t('BUTTONS.BACK') }}
         </el-button>
-        <el-button type="primary" :loading="refreshing" @click="handleRefresh">
-          {{ t('ACCOUNT_DETAIL.OBJECTIVES.BUTTONS.REFRESH') }}
+      </div>
+      <div class="toolbar-right">
+        <!-- Credentials 按钮 - 始终显示 -->
+        <el-button @click="handleCredentials">
+          {{ t('BUTTONS.CREDENTIALS') }}
         </el-button>
-      </template>
-    </page-header> -->
+
+        <!-- Refresh 按钮 - 始终显示 -->
+        <el-button :icon="Refresh" :loading="refreshing" @click="handleRefresh">
+          {{ t('BUTTONS.REFRESH') }}
+        </el-button>
+
+        <!-- Challenge Phase Certificate - 根据条件显示 -->
+        <el-button v-if="shouldShowChallengePhaseButtons" @click="handleChallengePhaseCertificate">
+          {{ t('BUTTONS.CHALLENGE_PHASE_CERTIFICATE') }}
+        </el-button>
+
+        <!-- Challenge Phase Result - 根据条件显示 -->
+        <el-button v-if="shouldShowChallengePhaseButtons" @click="handleChallengePhaseResult">
+          {{ t('BUTTONS.CHALLENGE_PHASE_RESULT') }}
+        </el-button>
+
+        <!-- Evaluation Phase Certificate - 仅两步挑战第三步显示 -->
+        <el-button
+          v-if="shouldShowEvaluationPhaseButtons"
+          @click="handleEvaluationPhaseCertificate"
+        >
+          {{ t('BUTTONS.EVALUATION_PHASE_CERTIFICATE') }}
+        </el-button>
+
+        <!-- Evaluation Phase Result - 仅两步挑战第三步显示 -->
+        <el-button v-if="shouldShowEvaluationPhaseButtons" @click="handleEvaluationPhaseResult">
+          {{ t('BUTTONS.EVALUATION_PHASE_RESULT') }}
+        </el-button>
+      </div>
+    </div>
 
     <div class="detail-content" v-el-loading="{ show: detailLoading }">
       <div class="content-scroll-wrapper">
         <div class="layout-row cols-2">
           <div class="layout-col" style="flex: 2">
-            <div class="card-title">{{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}</div>
             <PCCurrentResultsChart :results="tradeDetail" />
           </div>
           <div class="layout-col" style="flex: 1">
-            <div class="card-title">{{ tradeDetail?.typeStr }} {{ tradeDetail?.currentLogin }}</div>
-            <PCTraderChallenge v-if="!isStepDone" :account="tradeDetail" />
+            <PCTraderChallenge
+              v-if="!isStepDone"
+              :account="tradeDetail"
+              @password-changed="handleChangePassword"
+            />
           </div>
         </div>
 
@@ -73,6 +107,29 @@
         <PCCurrentResults v-if="!isStepDone" :results="tradeDetail" />
         -->
     </div>
+
+    <!-- 登录凭证弹窗 -->
+    <PCLoginCredentialsDialog
+      v-model:visible="showCredentialsDialog"
+      :account="currentAccount"
+      @change-password="handleChangePassword"
+    />
+
+    <!-- 证书弹窗 -->
+    <PCCertificateDialog
+      v-model:visible="showCertificateDialog"
+      :account="currentAccount"
+      :stepNumber="currentCertificateStep"
+      @close="showCertificateDialog = false"
+    />
+
+    <!-- 阶段结果弹窗 (通用组件) -->
+    <PhaseResultDialog
+      v-model:visible="showPhaseResultDialog"
+      :account="currentAccount || tradeDetail"
+      :phaseNumber="currentPhaseNumber"
+      @close="showPhaseResultDialog = false"
+    />
   </div>
 </template>
 
@@ -81,11 +138,13 @@ import { ref, onMounted, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { ArrowLeft } from '@element-plus/icons-vue'
+import { ArrowLeft, Refresh } from '@element-plus/icons-vue'
 // import PageHeader from '@/pc/components/PageHeader.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { useTradingJournalStore } from '@/stores/trading-journal'
+import { useAccountListV2Store } from '@/stores/account-list-v2'
 import { refreshFtmoAccountApi } from '@/server/api/refresh-ftmo'
+import { storeToRefs } from 'pinia'
 
 // 导入PC端组件
 import PCCurrentResultsChart from './components/PCCurrentResultsChart.vue'
@@ -97,22 +156,34 @@ import PCDailySummary from './components/PCDailySummary.vue'
 import PCTradingJournal from './components/PCTradingJournal.vue'
 import PCAccountFeatures from './components/PCAccountFeatures.vue'
 import PCPayoutConditions from './components/PCPayoutConditions.vue'
-// The following components are not used in the new layout based on the screenshot
-// import PCCurrentResults from './components/PCCurrentResults.vue'
-// import PCPayoutConditions from './components/PCPayoutConditions.vue'
-// import PCAccountFeatures from './components/PCAccountFeatures.vue'
+
+// 导入弹窗组件
+import PCLoginCredentialsDialog from '../components/PCLoginCredentialsDialog.vue'
+import PCCertificateDialog from './components/PCCertificateDialog.vue'
+import PhaseResultDialog from './components/PCPhaseResultDialog.vue'
 
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 const tradeDetailStore = useTradeDetailStore()
 const tradingJournalStore = useTradingJournalStore()
+const accountListV2Store = useAccountListV2Store()
 
 // 从 store 中获取数据和加载状态
 const detailLoading = ref(false)
 const tradesLoading = ref(false)
 const refreshing = ref(false)
 const tradeDetail = computed(() => tradeDetailStore.tradeDetailData)
+
+// 从accountListV2Store获取currentAccount
+const { currentAccount } = storeToRefs(accountListV2Store)
+
+// 弹窗状态
+const showCredentialsDialog = ref(false)
+const showCertificateDialog = ref(false)
+const currentCertificateStep = ref(1)
+const showPhaseResultDialog = ref(false)
+const currentPhaseNumber = ref(1)
 
 // 交易记录相关
 const trades = ref([])
@@ -126,6 +197,66 @@ const isStepDone = computed(() => {
   return route.query.isStepDone === 'true'
 })
 
+// 计算当前登录账号
+const currentLogin = computed(() => {
+  if (!tradeDetail.value) return ''
+  return route.params.id
+})
+
+// 计算是否显示Challenge Phase相关按钮
+const shouldShowChallengePhaseButtons = computed(() => {
+  if (!tradeDetail.value) return false
+
+  const { challengeType, step } = tradeDetail.value
+
+  // 两步挑战：第二步或第三步时显示
+  if (challengeType !== 1 && challengeType !== 3) {
+    return step >= 2
+  }
+
+  // 一步挑战：第三步时显示
+  if (challengeType === 1) {
+    return step >= 3
+  }
+
+  return false
+})
+
+// 计算是否显示Evaluation Phase相关按钮
+const shouldShowEvaluationPhaseButtons = computed(() => {
+  if (!tradeDetail.value) return false
+
+  const { challengeType, step } = tradeDetail.value
+
+  // 只有两步挑战的第三步才显示Evaluation Phase按钮
+  return challengeType !== 1 && challengeType !== 3 && step >= 3
+})
+
+// 按钮事件处理函数
+const handleCredentials = () => {
+  showCredentialsDialog.value = true
+}
+
+const handleChallengePhaseCertificate = () => {
+  currentCertificateStep.value = 1
+  showCertificateDialog.value = true
+}
+
+const handleEvaluationPhaseCertificate = () => {
+  currentCertificateStep.value = 2
+  showCertificateDialog.value = true
+}
+
+const handleChallengePhaseResult = () => {
+  currentPhaseNumber.value = 1
+  showPhaseResultDialog.value = true
+}
+
+const handleEvaluationPhaseResult = () => {
+  currentPhaseNumber.value = 2
+  showPhaseResultDialog.value = true
+}
+
 // 获取交易详情数据
 const fetchTradeDetail = async () => {
   try {
@@ -135,6 +266,24 @@ const fetchTradeDetail = async () => {
       throw new Error('Account ID is required')
     }
     await tradeDetailStore.fetchTradeDetail(login)
+
+    // 获取完整的账户列表信息以确保有所有步骤的登录信息
+    try {
+      const accountList = await accountListV2Store.fetchAccountListV2()
+      // 根据当前login找到对应的完整账户信息
+      const currentAccountData = accountList.find(
+        account =>
+          account.step1Login === login ||
+          account.step2Login === login ||
+          account.step3Login === login
+      )
+      if (currentAccountData) {
+        accountListV2Store.setCurrentAccount(currentAccountData)
+      }
+    } catch (error) {
+      console.warn('Failed to fetch account list for currentAccount:', error)
+    }
+
     // 重置分页和搜索条件
     currentPage.value = 1
     searchType.value = ''
@@ -236,6 +385,15 @@ const handlePageChange = async params => {
   await initTrades()
 }
 
+// 处理密码更改
+const handleChangePassword = type => {
+  // 密码更改成功后重新获取账户详情
+  ElMessage.success(t('DIALOGS.PASSWORD_UPDATED'))
+
+  // 重新获取账户详情以获得最新的密码信息
+  fetchTradeDetail()
+}
+
 onMounted(async () => {
   await fetchTradeDetail()
 })
@@ -249,11 +407,53 @@ onMounted(async () => {
   background-color: #f5f5f5;
   padding: 0 40px 40px;
 
+  .action-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px 0;
+    border-bottom: 1px solid #e6e6e6;
+    margin-bottom: 20px;
+    gap: 10px;
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    // 右侧按钮组间距调整
+    .toolbar-right {
+      gap: 8px;
+      margin-left: auto;
+
+      .el-button + .el-button {
+        margin-left: 0;
+      }
+    }
+
+    // 小屏幕响应式处理
+    @media (width <= 1024px) {
+      .toolbar-left,
+      .toolbar-right {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .toolbar-right {
+        margin-top: 10px;
+        margin-left: 0;
+      }
+    }
+  }
+
   .detail-content {
     display: flex;
     flex: 1;
     gap: 24px;
-    margin-top: 20px;
+    margin-top: 0;
     overflow: hidden;
 
     .content-scroll-wrapper {

@@ -1,5 +1,8 @@
 <template>
   <div class="pc-current-results-chart">
+    <div class="card-header">
+      <h3 class="title">{{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}</h3>
+    </div>
     <div class="chart-wrapper">
       <div class="chart-container-wrapper">
         <div v-show="hasData" class="chart-container" ref="chartRef"></div>
@@ -371,19 +374,34 @@ onUnmounted(() => {
 .pc-current-results-chart {
   display: flex;
   flex-direction: column;
-  flex: 1;
   width: 100%;
+  height: 100%;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    .title {
+      margin: 0;
+      color: #303133;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
 
   .chart-wrapper {
     position: relative;
     flex: 1;
     width: 100%;
-    min-height: 400px;
+    height: 100%;
+    min-height: 360px;
     padding: 20px;
     background: #fff;
-    border-radius: 0;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
-    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 0;
   }
 
   .chart-container-wrapper {

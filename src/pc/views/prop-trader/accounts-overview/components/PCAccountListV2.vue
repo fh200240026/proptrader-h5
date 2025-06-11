@@ -207,7 +207,7 @@
     <CertificateDialog
       v-if="showCertificateDialog"
       :visible="showCertificateDialog"
-      :account="currentCertificateAccount"
+      :account="currentAccount"
       :stepNumber="currentCertificateStep"
       @update:visible="showCertificateDialog = $event"
       @close="showCertificateDialog = false"
@@ -232,7 +232,11 @@ import CertificateDialog from '@/views/account/main/components/CertificateDialog
 import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
-const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
+const {
+  filteredAccounts,
+  loading: accountListLoading,
+  currentAccount
+} = storeToRefs(accountListV2Store)
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
@@ -248,11 +252,9 @@ const tooltipStyle = computed(() => {
 // 按钮、弹窗相关
 const actionLoading = ref(false)
 const showCredentialsDialog = ref(false)
-const currentAccount = ref(null)
 
 // 添加证书弹窗相关的状态
 const showCertificateDialog = ref(false)
-const currentCertificateAccount = ref(null)
 const currentCertificateStep = ref(1)
 
 // 获取目标利润的详细信息
@@ -429,7 +431,8 @@ const handleAction = async (type, account, stepNumber) => {
   if (actionLoading.value || !account) return
   try {
     actionLoading.value = true
-    currentAccount.value = account
+    // 使用store的方法设置当前账户
+    accountListV2Store.setCurrentAccount(account)
 
     switch (type) {
       case 'credentials':
@@ -450,8 +453,8 @@ const handleAction = async (type, account, stepNumber) => {
       case 'certificate':
         // 判断是否可以获取证书
         if (isCertificateEnabled(account, stepNumber)) {
-          // 打开证书弹窗
-          currentCertificateAccount.value = account
+          // 使用store的方法设置当前账户，与index.vue保持一致
+          accountListV2Store.setCurrentAccount(account)
           currentCertificateStep.value = stepNumber
           showCertificateDialog.value = true
         } else {

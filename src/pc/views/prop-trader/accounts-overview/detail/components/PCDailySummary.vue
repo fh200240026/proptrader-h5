@@ -4,7 +4,7 @@
       <h3 class="title">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TITLE') }}</h3>
       <el-tooltip
         :content="t('ACCOUNT_DETAIL.DAILY_SUMMARY.INFO_MESSAGE')"
-        placement="left"
+        placement="right"
         effect="light"
       >
         <el-icon class="info-icon"><InfoFilled /></el-icon>
@@ -119,9 +119,9 @@ const formattedSummary = computed(() => {
 
   .card-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
+    gap: 8px;
 
     .title {
       margin: 0;

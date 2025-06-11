@@ -35,7 +35,7 @@
       </div>
 
       <!-- 进入下一阶段按钮 -->
-      <div class="action-row" v-if="showNextLevelButton">
+      <div class="action-row" v-if="showNextLevelButton && !readonly">
         <el-button type="primary" size="large" :loading="nextLevelLoading" @click="handleNextLevel">
           {{ nextLevelButtonText }}
         </el-button>
@@ -116,6 +116,10 @@ const props = defineProps({
   challengeType: {
     type: Number,
     default: 0
+  },
+  readonly: {
+    type: Boolean,
+    default: false
   }
 })
 

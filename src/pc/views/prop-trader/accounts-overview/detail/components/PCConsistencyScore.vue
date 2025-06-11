@@ -114,9 +114,11 @@ watch(locale, () => {
 
   .card-header {
     display: flex;
-    justify-content: space-between;
+
+    // justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
+    gap: 8px;
 
     .title {
       margin: 0;
