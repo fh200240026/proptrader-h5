@@ -30,7 +30,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-v.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-white.png" alt="V" />
             </div>
 
             <div class="instructions">
@@ -39,7 +39,7 @@
             </div>
 
             <div class="trustpilot-container">
-              <img class="logo" src="@/assets/images/logo/logo-v.png" />
+              <img class="logo" src="@/assets/images/logo/logo-v-white.png" />
               <div class="trustpilot-content">
                 <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
                 <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>

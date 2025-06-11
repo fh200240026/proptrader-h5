@@ -42,7 +42,7 @@
 
             <div class="rating">
               <div class="vlogo-container">
-                <img src="@/assets/images/logo/logo-v.png" class="logo-icon" />
+                <img src="@/assets/images/logo/logo-v-white.png" class="logo-icon" />
               </div>
               <div class="rating-container">
                 <div class="trustpilot-container">

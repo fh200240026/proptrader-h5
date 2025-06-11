@@ -1,7 +1,7 @@
 <template>
   <div class="register-logo">
     <div class="logo-item">
-      <img class="img" src="@/assets/images/logo/logo-v.png" alt="" />
+      <img class="img" src="@/assets/images/logo/logo-v-white.png" alt="" />
       <span>{{ t('TABS.REGISTER') }}</span>
     </div>
     <div class="info">{{ t('REGISTER.INFO') }}</div>

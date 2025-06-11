@@ -22,7 +22,7 @@
       </van-tabbar-item>
 
       <van-tabbar-item class="home-tab" @click="handleTabClick('/home/main')">
-        <img src="@/assets/images/logo/logo-v.png" class="home-icon" />
+        <img src="@/assets/images/logo/logo-v-white.png" class="home-icon" />
         <span class="tab-text home-tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 

@@ -19,11 +19,7 @@
           <div class="certificate-title">{{ t('CERTIFICATE.DIALOG.VERIFICATION') }}</div>
 
           <div class="logo-container">
-            <img
-              class="mask-logo"
-              src="@/assets/images/certificate/certificate-dialog-mask-logo@2x.png"
-              alt="PROP TRADER"
-            />
+            <img class="mask-logo" src="@/assets/images/logo/logo-v-mask.png" alt="PROP TRADER" />
             <!-- <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" /> -->
           </div>
 
@@ -52,7 +48,7 @@
               render-as="svg"
               class="qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
           </div>
 
           <div class="signature-section">

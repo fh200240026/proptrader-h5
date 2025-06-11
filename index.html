@@ -40,7 +40,8 @@
         padding-top: calc(constant(safe-area-inset-top));
         padding-bottom: calc(env(safe-area-inset-bottom));
         padding-bottom: calc(constant(safe-area-inset-bottom));
-        background-color: #074854;
+        /* background-color: #074854; */
+        background: linear-gradient(180deg, #074854 0%, #010206 100%);
         overflow: hidden;
         height: 100%;
       }
@@ -55,13 +56,12 @@
       .welcome-image {
         position: absolute;
         left: 50%;
-        transform: translateX(-50%);
-        height: 100%;
+        top: 50%;
+        transform: translate(-50%, -50%);
         width: 100%;
-        /* width: auto; */
-        /* min-width: 100%; */
-        /* object-fit: contain; */
-        object-position: center center;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
       }
 
       .timer {
@@ -287,7 +287,7 @@
           document.write(`
             <div id="welcome">
               <div class="welcome-container">
-                <img src="/start/start-page.png" class="welcome-image" alt="" />
+                <img src="/start/start-page-new.png" class="welcome-image" alt="" />
                 <div id="timer" class="timer">2s</div>
               </div>
             </div>

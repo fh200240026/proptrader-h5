@@ -75,3 +75,14 @@ export const _downloadFile = (url, fileName) => {
   link.download = fileName
   link.click()
 }
+
+/**
+ * 检测当前设备是否为PC端
+ * @returns {boolean} 是否为PC端设备
+ */
+export const _isPCDevice = () => {
+  // 通过用户代理检测设备类型
+  const userAgent = navigator.userAgent.toLowerCase()
+  const mobile = /iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(userAgent)
+  return !mobile
+}
