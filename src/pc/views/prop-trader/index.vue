@@ -114,7 +114,7 @@ const menuList = ref([
     label: t('PC.MENU.LEADERBOARD')
   },
   {
-    value: ROUTES.PC.PROP_TRADER_HOME,
+    value: ROUTES.PC.COUPON,
     label: t('PC.MENU.COUPON')
   }
 ])
