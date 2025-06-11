@@ -2633,6 +2633,78 @@ export const PC_TEXT = {
     CHARGE: 'Billing',
     LEADERBOARD: 'Leaderboard',
     COUPON: 'My Coupons'
+  },
+  PROP_TRADER: {
+    HOME: {
+      BANNER: {
+        li1: 'Up to<',
+        'li1-1': 'Simulated Funds',
+        li2: 'Start from only',
+        'li2-1': 'Refundable Upon First Payout',
+        li3: 'Achievable',
+        'li3-1': 'Profit Targets',
+        li4: 'Bi-weekly',
+        'li4-1': 'Payout Circle'
+      },
+      WORK: {
+        TITLE: 'How the <span style="color:#e35728">V Prop Trader Challeng</span> Works',
+        DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
+        INSTANT: 'Instant',
+        STEP1: '1 Step',
+        STEP2: '2 Step',
+        BECOME_PROP_TRADER: {
+          TITLE: 'Become An Prop Trader',
+          ELITE_CONTENT_0: `We offer a V Prop Trader Instant Account, allowing them to trade and earn profits.`,
+          ELITE_CONTENT_1: `By successfully completing challenge phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
+          ELITE_CONTENT_2: `By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
+          ELITE_LI_1: 'No profit target',
+          ELITE_LI_2: '10% loss limit',
+          ELITE_LI_3: 'Get refund.',
+          INSTANT_ELITE_LI_1: 'Consistency on Rewards: 15%',
+          INSTANT_ELITE_LI_2: '5% loss limit',
+          INSTANT_ELITE_LI_3: 'Reward Cycles：Bi-weekly 95%',
+          INSTANT_ELITE_LI_4: 'Minimum Trading Days：7 days'
+        },
+        EVALUATION: {
+          TITLE: 'Evaluation of your trading skills',
+          CHALLENGE_PHASE: 'Challenge Phase',
+          CHALLENGE_PHASE_CONTENT:
+            'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+          CHALLENGE_PHASE_LI_1: 'Profit target 10%',
+          CHALLENGE_PHASE_LI_2: 'Loss limits 10%',
+          CHALLENGE_PHASE_LI_3: 'No time limit',
+          EVALUATION_PHASE: 'Evaluation Phase',
+          EVALUATION_PHASE_CONTENT:
+            'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Vebson Prop Traders.',
+          EVALUATION_PHASE_LI_1: 'Profit target 5%',
+          EVALUATION_PHASE_LI_2: 'Loss limits 10%',
+          EVALUATION_PHASE_LI_3: 'No time limit'
+        }
+      },
+      CHALLENGE: {
+        TITLE: 'Vebson Prop Challenge',
+        TITLE1: 'Trading Conditions',
+        CHALLENGE_TYPE: 'Challenge Type',
+        INSTANT: 'Instant',
+        STEP1: '1 Step',
+        STEP2: '2 Step',
+        ACCOUNT_TYPE: 'Account Type',
+        ACCOUNT_BALANCE: 'Account Balance',
+        QUICK_OVERVIEW: 'QUICK OVERVIEW',
+        fees: 'Fees',
+        profitTarget: 'Profit Target',
+        maxDailyLoss: 'Maximum Daily Loss',
+        maxTotalLoss: 'Maximum Total Loss',
+        minTradeDays: 'Minimum Trade Days',
+        totalTradePeriod: 'Total Trading Period',
+        CHALLENGE_PHASE: 'Challenge Phase',
+        Unlimited: 'Unlimited',
+        EVALUATION_PHASE: 'Evaluation Phase',
+        Free: 'Free',
+        Refundable: 'Refundable',
+        accountBalance: 'Account Balance'
+      }
+    }
   }
 }
 

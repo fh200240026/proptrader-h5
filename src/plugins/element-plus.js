@@ -32,6 +32,7 @@ import {
   ElTabPane,
   ElTooltip,
   ElDivider,
+  ElSegmented,
 
   // 反馈组件
   ElAlert,
@@ -99,6 +100,7 @@ const elementPlusPlugins = [
   ElTabPane,
   ElTooltip,
   ElDivider,
+  ElSegmented,
 
   // 反馈组件
   ElAlert,
