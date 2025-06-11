@@ -132,7 +132,7 @@ const getIconPath = type => {
     ).href,
     default: new URL('@/assets/images/home/home-default@2x.png', import.meta.url).href
   }
-  return iconMap[type] || new URL('@/assets/images/logo/logo_white_new.png', import.meta.url).href
+  return iconMap[type] || new URL('@/assets/images/logo/logo-white.png', import.meta.url).href
 }
 </script>
 

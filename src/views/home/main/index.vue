@@ -1,8 +1,12 @@
 <template>
   <div class="home-main" ref="homeMainRef">
-    <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
     <div class="home-fixed-logo-container">
-      <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
+      <img src="@/assets/images/logo/logo-white2.png" alt="Logo" class="home-fixed-logo" />
+      <!-- 兼容透明通道：移动设备推荐使用HEVC编码的MP4格式，PC设备推荐使用WebM格式 -->
+      <!-- <video alt="Logo" class="home-fixed-logo-video" autoplay loop muted playsinline>
+        <source v-if="isPC" src="@/assets/video/logo.webm" type="video/webm" />
+        <source v-else src="@/assets/video/logo.mp4" type="video/mp4" />
+      </video> -->
     </div>
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
@@ -49,6 +53,7 @@ import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { _isPCDevice } from '@/utils'
 
 const { t } = useI18n()
 defineOptions({
@@ -63,7 +68,7 @@ const homeMainRef = ref(null)
 const router = useRouter()
 const route = useRoute()
 const showAdDialog = ref(false) // 初始设置为false，不显示AdDialog
-
+const isPC = _isPCDevice()
 // 获取首页数据
 const fetchAllHomeData = async () => {
   try {
@@ -149,6 +154,12 @@ onActivated(() => {
 
   .home-fixed-logo {
     height: 40px;
+    margin-top: -2px;
+    object-fit: contain;
+  }
+
+  .home-fixed-logo-video {
+    height: 80px;
     margin-top: -2px;
     object-fit: contain;
   }

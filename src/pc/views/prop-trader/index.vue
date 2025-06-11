@@ -2,7 +2,7 @@
   <div class="prop-trader-con">
     <div class="prop-trader-menu">
       <div class="logo-con" @click="handleGo(ROUTES.PC.HOME)">
-        <img class="logo" src="/logo_white_height_auto.png" alt="" />
+        <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="" />
       </div>
       <div class="menu-con">
         <div
@@ -199,60 +199,70 @@ onMounted(() => {
 <style lang="scss" scoped>
 $menu-width: 250px;
 $header-height: 60px;
+
 .prop-trader-con {
+  display: flex;
   width: 100vw;
   height: 100vh;
-  display: flex;
   background-color: #f5f5f5;
+
   .prop-trader-menu {
     width: $menu-width;
     min-width: $menu-width;
     background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
     color: #fff;
+
     .logo-con {
-      height: $header-height;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      height: $header-height;
       cursor: pointer;
+
       .logo {
         height: 70%;
       }
     }
+
     .menu-con {
       padding: 15px;
+
       .menu-item {
-        height: 48px;
-        padding: 0 20px;
         display: flex;
         align-items: center;
+        height: 48px;
+        padding: 0 20px;
+        color: #fff9;
+        font-size: 14px;
         border-radius: 48px;
         cursor: pointer;
         transition: all 0.3s;
-        font-size: 14px;
-        color: #fff9;
+
         &:hover {
           color: #fff;
         }
+
         &.is-actived {
+          background: linear-gradient(90deg, #1d4752, rgb(29 71 82 / 0%));
           color: #fff;
           font-weight: 700;
-          background: linear-gradient(90deg, #1d4752, rgba(29, 71, 82, 0));
         }
       }
     }
   }
+
   .prop-trader-content {
-    width: calc(100vw - $menu-width);
     flex: 1;
+    width: calc(100vw - $menu-width);
+
     .prop-trader-header {
-      height: $header-height;
-      border-bottom: 1px solid rgba(5, 5, 5, 0.06);
-      background-color: #fff;
       display: flex;
-      align-items: center;
       justify-content: flex-end;
+      align-items: center;
+      height: $header-height;
       padding: 0 15px;
+      border-bottom: 1px solid rgb(5 5 5 / 6%);
+      background-color: #fff;
 
       .locale-con {
         margin-right: 20px;
@@ -266,12 +276,15 @@ $header-height: 60px;
         align-items: flex-end;
         gap: 12px;
         outline: none;
+
         .avatar-con {
           display: flex;
           align-items: center;
+
           .avatar {
             height: 40px;
           }
+
           .user-info {
             font-size: 12px;
             padding-left: 5px;
@@ -334,16 +347,18 @@ $header-height: 60px;
             }
           }
         }
+
         .avatar-icon {
-          font-size: 18px;
           color: #fff;
+          font-size: 18px;
         }
       }
     }
+
     .prop-trader-main {
+      flex: 1;
       width: 100%;
       height: calc(100% - $header-height);
-      flex: 1;
       overflow: auto;
     }
   }
@@ -354,9 +369,11 @@ $header-height: 60px;
     display: flex;
     align-items: center;
     gap: 6px;
+
     .flag-icon {
       margin-right: 5px;
     }
+
     .check-icon {
       margin-left: 15px;
     }

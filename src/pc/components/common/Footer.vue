@@ -1,7 +1,7 @@
 <template>
   <div class="pc-page-footer-bar">
     <div class="footer-header">
-      <img class="logo" src="/logo_white_height_auto.png" alt="logo" />
+      <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="logo" />
       <div class="text">{{ $t('PC.FOOTER.HEADER') }}</div>
       <div class="btn-group">
         <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN1') }}</div>
@@ -10,7 +10,7 @@
     </div>
     <div class="footer-bar">
       <div class="logo-info">
-        <img class="logo" src="/logo_white_height_auto.png" alt="logo" />
+        <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="logo" />
         <div class="info-text">{{ $t('PC.FOOTER.BAR.INFO') }}</div>
       </div>
       <div class="footer-content">

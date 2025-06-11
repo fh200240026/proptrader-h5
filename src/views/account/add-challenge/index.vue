@@ -320,6 +320,11 @@
                     class="payment-icon"
                     src="@/assets/images/payment-methods-THB@2x.png"
                   />
+                  <img
+                    v-else-if="option.value === 7"
+                    class="idr-icon"
+                    src="@/assets/images/payment-methods-idr.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -327,13 +332,20 @@
                     />
                     <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
                   </div>
-                  <div v-else-if="option.value !== 4" class="payment-info">
-                    <div class="payment-name">{{ option.label }}</div>
-                    <div v-if="option.type === 0" class="payment-balance">
-                      (Balance: {{ option.balance }} USD)
-                    </div>
-                    <div v-if="option.type === 2" class="payment-limit">
-                      (Limit: {{ option.limits }} PKR)
+                  <div v-else-if="option.value !== 4" class="payment-info-container">
+                    <img
+                      v-if="option.value === 0"
+                      class="vebson-icon"
+                      src="@/assets/images/logo/logo-v-white.png"
+                    />
+                    <div class="payment-info">
+                      <div class="payment-name">{{ option.label }}</div>
+                      <div v-if="option.type === 0" class="payment-balance">
+                        (Balance: {{ option.balance }} USD)
+                      </div>
+                      <div v-if="option.type === 2" class="payment-limit">
+                        (Limit: {{ option.limits }} PKR)
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -756,6 +768,11 @@ const onConfirm = async () => {
         if (error.code === '1008') {
           kycStatus.value = 0 // 设置为未完成 KYC 状态
           showKycDialog.value = true
+          return
+        }
+        // 处理错误码 9999，显示接口报错信息提示
+        if (error.code === '9999') {
+          showToast(error.msg || error.message)
           return
         }
       }
@@ -1383,11 +1400,12 @@ const paymentCurrencyMap = {
   3: 1, // PKR
   4: 3, // MYR
   5: 2, // INR
-  6: 11 // THB
+  6: 11, // THB
+  7: 4 // IDR
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1443,7 +1461,8 @@ const currencyMap = {
   3: 'PKR',
   4: 'MYR',
   5: 'INR',
-  6: 'THB'
+  6: 'THB',
+  7: 'IDR'
 }
 
 // 获取当前货币单位
@@ -2282,9 +2301,20 @@ const handleKycCancel = () => {
           border-radius: 50%;
         }
 
+        .idr-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
         .fpx-icon {
           width: 81px;
           height: 34px;
+        }
+
+        .vebson-icon {
+          width: 25px;
+          height: 20px;
         }
 
         .payment-info-easypaisa-jazzcash {
@@ -2313,6 +2343,12 @@ const handleKycCancel = () => {
           }
         }
 
+        .payment-info-container {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
         .payment-info {
           display: flex;
           flex-direction: column;
@@ -2338,7 +2374,7 @@ const handleKycCancel = () => {
           .payment-balance,
           .payment-limit {
             opacity: 0.8;
-            font-size: 10px;
+            font-size: 9px;
             line-height: 14px;
             transition: color var(--transition-duration) ease;
           }

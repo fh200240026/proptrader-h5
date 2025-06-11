@@ -1,7 +1,7 @@
 <template>
   <div class="home-main" ref="homeMainRef">
     <Header />
-    <!-- <img src="@/assets/images/logo/logo_white_new.png" alt="Logo" class="fixed-logo" /> -->
+    <!-- <img src="@/assets/images/logo/logo-white.png" alt="Logo" class="fixed-logo" /> -->
     <!-- <div class="home-fixed-logo-container">
       <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
     </div> -->

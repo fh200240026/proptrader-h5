@@ -17,7 +17,7 @@
           />
           <div class="dialog-content">
             <div class="logo-container">
-              <img class="logo" src="@/assets/images/logo/logo_color_new.png" alt="PROP TRADER" />
+              <img class="logo" src="@/assets/images/logo/logo-color2.png" alt="PROP TRADER" />
             </div>
 
             <div class="poster-content">
@@ -32,7 +32,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/logo_color.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" />
             </div>
 
             <div class="footer-text">
@@ -42,7 +42,7 @@
 
             <div class="rating">
               <div class="vlogo-container">
-                <img src="@/assets/images/logo/vlogo.png" class="logo-icon" />
+                <img src="@/assets/images/logo/logo-v-white.png" class="logo-icon" />
               </div>
               <div class="rating-container">
                 <div class="trustpilot-container">
@@ -273,7 +273,6 @@ const handleDownload = async () => {
     .logo-container {
       display: flex;
       align-items: center;
-      margin: -45px 0 0;
 
       .logo {
         width: 138px;
@@ -283,7 +282,7 @@ const handleDownload = async () => {
     }
 
     .poster-content {
-      margin: -25px 0 20px;
+      margin: 10px 0 20px;
 
       .title {
         width: 274px;

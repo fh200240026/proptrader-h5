@@ -35,7 +35,7 @@
                 <span class="name">{{ trader.name }}</span>
               </div>
               <!-- <div class="vebson-logo">
-                <img src="@/assets/images/logo/vlogo.png" alt="Vebson" />
+                <img src="@/assets/images/logo/logo-v-white.png" alt="Vebson" />
               </div> -->
             </div>
           </div>

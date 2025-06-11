@@ -34,7 +34,7 @@
           ]"
           @click="leverage = item.value"
         >
-          <img class="img" src="@/assets/images/logo/vlogo_color.png" alt="" />
+          <img class="img" src="@/assets/images/logo/logo-v-color.png" alt="" />
           {{ item.label }}
         </div>
       </div>
@@ -331,90 +331,106 @@ const quickColumns = computed(() => [
 .challenge-container {
   padding: 96px 65px 30px;
   background-color: #e8e9ed;
+
   .color-primary {
     color: $primary-color;
   }
+
   .mb-12 {
     margin-bottom: 12px;
   }
+
   .title {
-    text-align: center;
     font-size: 40px;
-    line-height: 1.05;
     font-weight: 600;
+    text-align: center;
+    line-height: 1.05;
   }
+
   .select-con {
     margin-bottom: 46px;
   }
+
   .select-title {
     font-size: 30px;
     font-weight: bold;
     margin-bottom: 10px;
   }
+
   .select-list {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 18px;
+
     .select-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: calc(25% - 18px);
       height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 16px;
+      font-weight: bold;
       background-color: #f4f4f4;
       cursor: pointer;
-      font-weight: bold;
-      font-size: 16px;
       border-radius: 8px;
+
       &.active {
         background-color: #06869c;
         color: #fff;
       }
+
       .img {
         margin-right: 5px;
         height: 32px;
       }
     }
   }
+
   .quick-switch {
     display: flex;
     align-items: center;
     margin-bottom: 20px;
-    color: rgb(3, 72, 84);
+    color: rgb(3 72 84);
     font-size: 16px;
     font-weight: bold;
   }
+
   :deep(.challenge-table) {
     .el-table__header {
       th {
         padding: 16px;
       }
+
       th:nth-child(2) {
         background-color: #818181;
         color: #fff;
       }
+
       th:nth-child(3) {
         background: linear-gradient(to right, #06869c 10%, #034854 100%);
         color: #fff;
       }
+
       th:nth-child(4) {
         background: linear-gradient(to right, #eb8462 10%, #f56a00 100%);
         color: #fff;
       }
     }
+
     .el-table__body {
       td {
-        color: rgba(#000, 0.88);
         padding: 16px;
+        color: rgba(#000, 0.88);
       }
     }
   }
+
   .table-header {
-    background-color: #818181;
+    padding: 16px;
     color: #fff;
     text-align: center;
-    padding: 16px;
+    background-color: #818181;
     line-height: 1.2;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;

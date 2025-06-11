@@ -1,6 +1,6 @@
 <template>
   <div class="logo">
-    <img src="@/assets/images/logo/logo_white_new.png" alt="Prop Trader" />
+    <img src="@/assets/images/logo/logo-white2.png" alt="Prop Trader" />
   </div>
 </template>
 
@@ -17,7 +17,9 @@
   img {
     width: 250px;
     height: 250px;
-    object-fit: cover;
+
+    // object-fit: cover;
+    object-fit: contain;
   }
 }
 </style>

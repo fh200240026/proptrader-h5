@@ -215,7 +215,7 @@ onMounted(async () => {
     padding: 26px 24px;
     border-radius: 0 0 20px 20px;
     overflow: hidden;
-    background-image: url('@/assets/images/affiliate/affiliate-un-applied-header-background@2x.png');
+    background-image: url('@/assets/images/affiliate/affiliate-un-applied-header-background.png');
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;

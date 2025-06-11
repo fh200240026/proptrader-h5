@@ -457,7 +457,7 @@ onMounted(() => {
       position: relative;
       display: flex;
       height: 110px;
-      background: url('@/assets/images/bg_coupon@2x.png') no-repeat center/cover;
+      background: url('@/assets/images/bg_coupon_new.png') no-repeat center/cover;
       border-radius: 13px;
       overflow: hidden;
 

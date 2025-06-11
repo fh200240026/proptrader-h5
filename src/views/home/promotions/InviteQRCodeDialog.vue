@@ -17,7 +17,7 @@
           />
           <div class="dialog-content">
             <div class="logo-container">
-              <img class="logo" src="@/assets/images/logo/logo_white_new.png" alt="PROP TRADER" />
+              <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="PROP TRADER" />
             </div>
 
             <div class="invite-text" v-html="formattedInviteText"></div>
@@ -30,7 +30,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-white.png" alt="V" />
             </div>
 
             <div class="instructions">
@@ -39,7 +39,7 @@
             </div>
 
             <div class="trustpilot-container">
-              <img class="logo" src="@/assets/images/logo/vlogo_color.png" />
+              <img class="logo" src="@/assets/images/logo/logo-v-white.png" />
               <div class="trustpilot-content">
                 <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
                 <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>

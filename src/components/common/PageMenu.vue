@@ -96,7 +96,7 @@
 
             <!-- 其他菜单项 -->
           </div>
-          <!-- <img class="logo" src="@/assets/images/logo/logo_color_new.png" alt="" /> -->
+          <!-- <img class="logo" src="@/assets/images/logo/logo-color.png" alt="" /> -->
         </div>
       </div>
 

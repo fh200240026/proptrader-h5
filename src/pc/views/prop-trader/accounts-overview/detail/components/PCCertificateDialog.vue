@@ -43,7 +43,7 @@
 
             <div class="qrcode-container">
               <div class="qrcode-logo-small">
-                <img class="qrcode-logo-img" src="/logo_white_height_auto.png" alt="" />
+                <img class="qrcode-logo-img" src="@/assets/images/logo/logo-white2.png" alt="" />
               </div>
               <qrcode-vue
                 :value="certificateUrl"
@@ -52,7 +52,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/vlogo_color.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
             </div>
 
             <div class="signature-section">

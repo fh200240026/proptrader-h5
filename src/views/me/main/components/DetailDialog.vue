@@ -3,7 +3,7 @@
     <van-dialog v-model:show="open" class-name="detail-modal" :close-on-click-overlay="true">
       <div class="detail-content" ref="contentRef">
         <div class="header">
-          <img class="img" src="/logo_white_height_auto.png" alt="" />
+          <img class="img" src="@/assets/images/logo/logo-white2.png" alt="" />
           <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
         <div class="line-con">
@@ -188,26 +188,32 @@ const handleCustomClose = () => {
   border-radius: 0 !important;
   background-color: transparent !important;
   position: relative;
+
   .detail-content {
     border-radius: 0 !important;
     background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
     color: #fff !important;
   }
+
   .header {
     padding: 20px 38px 15px;
+
     .img {
       height: 28px;
     }
+
     .reward {
-      font-size: 40px;
-      line-height: 32px;
-      font-weight: bold;
       font-family: $font-family-alumnisans-bold;
+      font-size: 40px;
+      font-weight: bold;
+      line-height: 32px;
     }
   }
+
   .line-con {
     position: relative;
     height: 20px;
+
     .line-img {
       position: absolute;
       top: 0;
@@ -215,76 +221,87 @@ const handleCustomClose = () => {
       width: 100%;
       height: 100%;
     }
+
     .card-img {
       position: absolute;
-      right: 0;
       top: 0;
+      right: 0;
       width: 35.56%;
       height: 100%;
     }
   }
+
   .info-con {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     padding: 0 26px 10px 38px;
+
     .info-text {
       .title {
+        font-family: $font-family-sf-ui-display;
         font-size: 14px;
         line-height: 1.2;
         margin-bottom: 5px;
-        font-family: $font-family-sf-ui-display;
       }
+
       .name {
         color: #e25728;
-        font-size: 16px;
-        line-height: 1.2;
-        font-weight: bold;
-        margin-bottom: 12px;
         font-family: $font-family-sf-ui-display;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 1.2;
+        margin-bottom: 12px;
       }
+
       .price {
         color: #e25728;
-        font-size: 28px;
-        line-height: 1.2;
-        font-weight: bold;
         font-family: $font-family-sf-ui-display;
+        font-size: 28px;
+        font-weight: bold;
+        line-height: 1.2;
         letter-spacing: 0.06em;
       }
     }
+
     .info-erwei {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 75px;
       height: 75px;
       background-color: #fff;
       border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
       .erwei-img {
         width: 70px;
         height: 70px;
       }
     }
   }
+
   .info-footer {
     display: flex;
-    padding: 0 20px 20px;
     justify-content: space-around;
+    padding: 0 20px 20px;
+
     .footer-item {
-      text-align: center;
       width: 30%;
+      text-align: center;
+
       .footer-text {
         font-size: 12px;
-        line-height: 1.2;
         padding-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        border-bottom: 1px solid rgb(255 255 255 / 50%);
         line-height: 32px;
+
         &.ceo {
           font-family: $font-family-whisper-regular;
-          font-weight: bold;
           font-size: 26px;
+          font-weight: bold;
         }
       }
+
       .footer-title {
         font-size: 10px;
         line-height: 1.2;
@@ -292,6 +309,7 @@ const handleCustomClose = () => {
       }
     }
   }
+
   .van-dialog__footer {
     display: none;
   }

@@ -182,7 +182,7 @@ import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import ClipboardJS from 'clipboard'
-import appIcon from '@/assets/images/logo/logo_color_new.png'
+import appIcon from '@/assets/images/logo/logo-color2.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
