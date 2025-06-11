@@ -332,13 +332,20 @@
                     />
                     <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
                   </div>
-                  <div v-else-if="option.value !== 4" class="payment-info">
-                    <div class="payment-name">{{ option.label }}</div>
-                    <div v-if="option.type === 0" class="payment-balance">
-                      (Balance: {{ option.balance }} USD)
-                    </div>
-                    <div v-if="option.type === 2" class="payment-limit">
-                      (Limit: {{ option.limits }} PKR)
+                  <div v-else-if="option.value !== 4" class="payment-info-container">
+                    <img
+                      v-if="option.value === 0"
+                      class="vebson-icon"
+                      src="@/assets/images/logo/logo-v-white.png"
+                    />
+                    <div class="payment-info">
+                      <div class="payment-name">{{ option.label }}</div>
+                      <div v-if="option.type === 0" class="payment-balance">
+                        (Balance: {{ option.balance }} USD)
+                      </div>
+                      <div v-if="option.type === 2" class="payment-limit">
+                        (Limit: {{ option.limits }} PKR)
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2305,6 +2312,11 @@ const handleKycCancel = () => {
           height: 34px;
         }
 
+        .vebson-icon {
+          width: 25px;
+          height: 20px;
+        }
+
         .payment-info-easypaisa-jazzcash {
           position: relative;
           display: flex;
@@ -2329,6 +2341,12 @@ const handleKycCancel = () => {
             font-size: 10px;
             opacity: 0.8;
           }
+        }
+
+        .payment-info-container {
+          display: flex;
+          align-items: center;
+          gap: 4px;
         }
 
         .payment-info {
@@ -2356,7 +2374,7 @@ const handleKycCancel = () => {
           .payment-balance,
           .payment-limit {
             opacity: 0.8;
-            font-size: 10px;
+            font-size: 9px;
             line-height: 14px;
             transition: color var(--transition-duration) ease;
           }
