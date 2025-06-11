@@ -110,7 +110,7 @@ const menuList = ref([
     label: t('PC.MENU.CHARGE')
   },
   {
-    value: ROUTES.PC.PROP_TRADER_HOME,
+    value: ROUTES.PC.PROP_TRADER_LEADERBOARD,
     label: t('PC.MENU.LEADERBOARD')
   },
   {

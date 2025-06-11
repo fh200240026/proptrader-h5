@@ -80,6 +80,7 @@ export const ROUTES = {
     PROP_TRADER_HOME: 'PropTraderHome_PC',
     ACCOUNTS_OVERVIEW: 'AccountsOverview_PC',
     ACCOUNT_DETAIL: 'AccountDetail_PC',
-    COUPON: 'coupons'
+    COUPON: 'coupons',
+    PROP_TRADER_LEADERBOARD: 'PropTraderLeaderboard_PC'
   }
 }

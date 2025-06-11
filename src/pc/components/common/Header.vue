@@ -3,7 +3,7 @@
     <div class="header-inner">
       <!-- LOGO -->
       <div class="logo-container" @click="navigateTo(ROUTES.PC.HOME)">
-        <img src="@/assets/images/logo/header-logo@2x.png" alt="Logo" class="logo" />
+        <img src="@/assets/images/logo/logo-white2.png" alt="Logo" class="logo" />
       </div>
       <!-- 主导航 -->
       <div class="nav-menu" @mouseleave="closeSubMenuWithDelay">
@@ -518,6 +518,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 12px;
+
     :deep(.el-dropdown) {
       border: none !important;
       box-shadow: none !important;
@@ -528,18 +529,22 @@ onUnmounted(() => {
       align-items: flex-end;
       gap: 12px;
       outline: none;
+
       .avatar-con {
         display: flex;
         align-items: center;
+
         .avatar {
           height: 60px;
         }
       }
+
       .avatar-icon {
-        font-size: 18px;
         color: #fff;
+        font-size: 18px;
       }
     }
+
     .verify-badge {
       /* 自动布局 */
       display: flex;
