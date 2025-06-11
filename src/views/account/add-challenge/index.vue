@@ -320,6 +320,11 @@
                     class="payment-icon"
                     src="@/assets/images/payment-methods-THB@2x.png"
                   />
+                  <img
+                    v-else-if="option.value === 7"
+                    class="idr-icon"
+                    src="@/assets/images/payment-methods-idr.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -1383,11 +1388,12 @@ const paymentCurrencyMap = {
   3: 1, // PKR
   4: 3, // MYR
   5: 2, // INR
-  6: 11 // THB
+  6: 11, // THB
+  7: 4 // IDR
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1443,7 +1449,8 @@ const currencyMap = {
   3: 'PKR',
   4: 'MYR',
   5: 'INR',
-  6: 'THB'
+  6: 'THB',
+  7: 'IDR'
 }
 
 // 获取当前货币单位
@@ -2279,6 +2286,12 @@ const handleKycCancel = () => {
         .inr-icon {
           width: 30px;
           height: 30px;
+          border-radius: 50%;
+        }
+
+        .idr-icon {
+          width: 26px;
+          height: 26px;
           border-radius: 50%;
         }
 

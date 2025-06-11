@@ -35,22 +35,22 @@
             </div>
 
             <div class="bank-info">
-              <div class="info-item">
+              <div class="info-item" v-if="Number(bank.type) !== 0">
                 <span class="label">{{ t('ME.BANK.BANK_NAME') }}:</span>
                 <span class="value">{{ bank.bankName }}</span>
               </div>
 
-              <div class="info-item">
+              <div class="info-item" v-if="Number(bank.type) !== 0">
                 <span class="label">{{ t('ME.BANK.ACCOUNT_NUMBER') }}:</span>
                 <span class="value">{{ bank.accountNo }}</span>
               </div>
 
-              <div class="info-item">
+              <div class="info-item" v-if="Number(bank.type) !== 0">
                 <span class="label">{{ t('ME.BANK.ACCOUNT_NAME') }}:</span>
                 <span class="value">{{ bank.accountName }}</span>
               </div>
 
-              <div class="info-item currency-address">
+              <div class="info-item currency-address" v-if="Number(bank.type) !== 1">
                 <span class="label">{{ t('ME.BANK.DIGITAL_CURRENCY_ADDRESS') }}:</span>
                 <span class="value">{{ bank.usdtUrl }}</span>
               </div>
@@ -59,7 +59,7 @@
                 <span class="label">{{ t('ME.BANK.STATUS') }}</span>
                 <span class="value">{{
                   Number(bank.state) === BANK_STATE.ENABLED
-                    ? t('ME.BANK.STATUS_TEXT.ENABLE')
+                    ? t('ME.BANK.STATUS_TEXT.ENABLED')
                     : t('ME.BANK.STATUS_TEXT.DISABLE')
                 }}</span>
               </div>
