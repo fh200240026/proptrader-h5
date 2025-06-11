@@ -763,6 +763,11 @@ const onConfirm = async () => {
           showKycDialog.value = true
           return
         }
+        // 处理错误码 9999，显示接口报错信息提示
+        if (error.code === '9999') {
+          showToast(error.msg || error.message)
+          return
+        }
       }
     }
 
