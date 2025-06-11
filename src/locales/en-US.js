@@ -2672,6 +2672,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_2: 'Loss limits 10%',
           EVALUATION_PHASE_LI_3: 'No time limit'
         }
+      },
+      CHALLENGE: {
+        TITLE: 'Vebson Prop Challenge',
+        TITLE1: 'Trading Conditions',
+        CHALLENGE_TYPE: 'Challenge Type',
+        INSTANT: 'Instant',
+        STEP1: '1 Step',
+        STEP2: '2 Step',
+        ACCOUNT_TYPE: 'Account Type',
+        ACCOUNT_BALANCE: 'Account Balance',
+        QUICK_OVERVIEW: 'QUICK OVERVIEW',
+        fees: 'Fees',
+        profitTarget: 'Profit Target',
+        maxDailyLoss: 'Maximum Daily Loss',
+        maxTotalLoss: 'Maximum Total Loss',
+        minTradeDays: 'Minimum Trade Days',
+        totalTradePeriod: 'Total Trading Period',
+        CHALLENGE_PHASE: 'Challenge Phase',
+        Unlimited: 'Unlimited',
+        EVALUATION_PHASE: 'Evaluation Phase',
+        Free: 'Free',
+        Refundable: 'Refundable',
+        accountBalance: 'Account Balance'
       }
     }
   }

@@ -47,6 +47,7 @@ const transformApiData = (data = [], params = {}) => {
     }
 
     const options = data.map(item => ({
+      ...item,
       value: item.balance,
       key: item.balance.toString(),
       price: item.price,
