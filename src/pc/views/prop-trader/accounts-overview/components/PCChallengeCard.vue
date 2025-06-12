@@ -79,7 +79,7 @@ const handleStartChallenge = () => {
 .challenge-card {
   width: 100%;
   max-width: 50%;
-  border: 1px solid #e35728;
+  border: 1px solid $primary-color-pc;
   border-radius: 4px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
   overflow: hidden;
@@ -97,7 +97,7 @@ const handleStartChallenge = () => {
 
     .icon-container {
       margin-bottom: 30px;
-      color: #e35728;
+      color: $primary-color-pc;
     }
 
     .card-title {
@@ -112,7 +112,7 @@ const handleStartChallenge = () => {
       padding: 0 16px;
       line-height: 26px;
       color: #fff;
-      background-color: #e35728;
+      background-color: $primary-color-pc;
       border-radius: 1000px;
       margin-bottom: 20px;
     }
@@ -175,14 +175,14 @@ const handleStartChallenge = () => {
       padding: 0 24px;
       color: #fff;
       font-weight: bold;
-      background-color: #e35728;
-      border-color: #e35728;
+      background-color: $primary-color-pc;
+      border-color: $primary-color-pc;
       white-space: nowrap;
 
       &:hover,
       &:focus {
-        background-color: color.adjust(#e35728, $lightness: -10%);
-        border-color: color.adjust(#e35728, $lightness: -10%);
+        background-color: color.adjust($primary-color-pc, $lightness: -10%);
+        border-color: color.adjust($primary-color-pc, $lightness: -10%);
       }
     }
   }

@@ -311,7 +311,7 @@ defineOptions({
         align-items: center;
         width: 28px;
         height: 28px;
-        background: #e35728;
+        background: $primary-color-pc;
         color: #fff;
         font-size: 12px;
         font-weight: 600;

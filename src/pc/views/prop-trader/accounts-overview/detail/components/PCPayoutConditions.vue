@@ -1,6 +1,6 @@
 <template>
   <div class="pc-payout-conditions">
-    <div class="card-header">
+    <div class="card-header" v-if="!hideTitle">
       <h3 class="title">{{ t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TITLE') }}</h3>
     </div>
     <div class="card-content">
@@ -149,10 +149,18 @@ const payoutData = computed(() => [
   }
 
   .card-content {
-    padding: 20px;
     background: #fff;
     border-radius: 0;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+
+    // 当隐藏标题时，调整上边距
+    .card-header + & {
+      margin-top: 0;
+    }
+
+    &:first-child {
+      margin-top: 0;
+    }
   }
 
   .payout-table {

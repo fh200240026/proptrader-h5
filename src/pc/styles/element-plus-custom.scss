@@ -4,13 +4,13 @@
 // Element Plus 组件样式覆盖
 :root {
   // 主色调
-  --el-color-primary: #{$primary-color};
-  --el-color-primary-light-3: #{color.adjust($primary-color, $lightness: 10%)};
-  --el-color-primary-light-5: #{color.adjust($primary-color, $lightness: 20%)};
-  --el-color-primary-light-7: #{color.adjust($primary-color, $lightness: 30%)};
-  --el-color-primary-light-8: #{color.adjust($primary-color, $lightness: 40%)};
-  --el-color-primary-light-9: #{color.adjust($primary-color, $lightness: 50%)};
-  --el-color-primary-dark-2: #{color.adjust($primary-color, $lightness: -10%)};
+  --el-color-primary: #{$primary-color-pc};
+  --el-color-primary-light-3: #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-color-primary-light-5: #{color.adjust($primary-color-pc, $lightness: 20%)};
+  --el-color-primary-light-7: #{color.adjust($primary-color-pc, $lightness: 30%)};
+  --el-color-primary-light-8: #{color.adjust($primary-color-pc, $lightness: 40%)};
+  --el-color-primary-light-9: #{color.adjust($primary-color-pc, $lightness: 50%)};
+  --el-color-primary-dark-2: #{color.adjust($primary-color-pc, $lightness: -10%)};
 
   // Loading 样式变量
   --el-mask-color: rgb(255 255 255 / 90%);
@@ -24,12 +24,12 @@
   }
 
   .path {
-    stroke: $primary-color;
+    stroke: $primary-color-pc;
     stroke-width: 3;
   }
 
   .el-loading-text {
-    color: $primary-color;
+    color: $primary-color-pc;
     font-size: 18px;
     margin-top: 12px;
   }
@@ -38,10 +38,10 @@
 // 按钮样式
 .el-button {
   &--primary {
-    --el-button-hover-bg-color: #{color.adjust($primary-color, $lightness: 10%)};
-    --el-button-hover-border-color: #{color.adjust($primary-color, $lightness: 10%)};
-    --el-button-active-bg-color: #{color.adjust($primary-color, $lightness: -10%)};
-    --el-button-active-border-color: #{color.adjust($primary-color, $lightness: -10%)};
+    --el-button-hover-bg-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+    --el-button-hover-border-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+    --el-button-active-bg-color: #{color.adjust($primary-color-pc, $lightness: -10%)};
+    --el-button-active-border-color: #{color.adjust($primary-color-pc, $lightness: -10%)};
   }
 }
 
@@ -62,7 +62,7 @@
   .el-loading-spinner {
     // 自定义主色调
     .path {
-      stroke: $primary-color; // 使用主题颜色
+      stroke: $primary-color-pc; // 使用主题颜色
     }
 
     .el-loading-text {

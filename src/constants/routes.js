@@ -83,6 +83,8 @@ export const ROUTES = {
     COUPON: 'coupons',
     PROP_TRADER_LEADERBOARD: 'PropTraderLeaderboard_PC',
     PROP_TRADER_BILLING: 'PropTraderBilling_PC',
-    PROP_TRADER_PAY_OUT: 'PropTraderPayOut_PC'
+    PROP_TRADER_PAY_OUT: 'PropTraderPayOut_PC',
+    REQUEST_PAYOUT: 'RequestPayout_PC',
+    ADD_CHALLENGE: 'AddChallenge_PC'
   }
 }

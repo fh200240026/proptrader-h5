@@ -361,6 +361,10 @@ defineOptions({
       border-radius: 50%;
       cursor: pointer;
 
+      &:hover {
+        opacity: 0.8;
+      }
+
       &.disabled {
         opacity: 0.5;
         cursor: not-allowed;

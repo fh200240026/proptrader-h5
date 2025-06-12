@@ -54,9 +54,11 @@ const AsyncLoading = defineComponent({
       return h('div', {
         'data-el-loading': '',
         'data-loading-state': props.show ? 'active' : 'inactive',
-        style: {
-          minHeight: styleUtils.convertToVw(props.height, 1920) || props.height
-        }
+        style: props.show
+          ? {
+              minHeight: styleUtils.convertToVw(props.height, 1920) || props.height
+            }
+          : {}
       })
     }
   }
@@ -93,7 +95,8 @@ export const vElLoading = {
 
     // 设置最小高度
     const heightValue = styleUtils.convertToVw(state.height.value) || state.height.value
-    el.style.minHeight = heightValue
+    // 不再默认设置最小高度，而是根据初始状态决定
+    // el.style.minHeight = heightValue
 
     // 创建loading实例
     let loadingInstance = null
@@ -135,6 +138,8 @@ export const vElLoading = {
           state.show.value = false
           // 更新状态
           el.setAttribute('data-loading-state', 'inactive')
+          // 清除最小高度
+          el.style.removeProperty('minHeight')
           if (loadingInstance) {
             loadingInstance.close()
             loadingInstance = null
@@ -153,8 +158,13 @@ export const vElLoading = {
         state.height.value =
           value?.height || el.getAttribute('element-loading-height') || defaultProps.height.default
 
-        // 更新高度
-        el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
+        // 只在显示loading时更新高度
+        if (state.show.value) {
+          el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
+        } else {
+          // 清除最小高度
+          el.style.removeProperty('minHeight')
+        }
 
         // 更新状态
         el.setAttribute('data-loading-state', state.show.value ? 'active' : 'inactive')
@@ -182,8 +192,13 @@ export const vElLoading = {
         state.height.value =
           el.getAttribute('element-loading-height') || defaultProps.height.default
 
-        // 更新高度
-        el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
+        // 只在显示loading时更新高度
+        if (state.show.value) {
+          el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
+        } else {
+          // 清除最小高度
+          el.style.removeProperty('minHeight')
+        }
 
         // 更新状态
         el.setAttribute('data-loading-state', state.show.value ? 'active' : 'inactive')

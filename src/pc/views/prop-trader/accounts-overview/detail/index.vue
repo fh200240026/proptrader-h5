@@ -3,7 +3,7 @@
     <!-- 按钮工具栏 -->
     <div class="action-toolbar" v-if="tradeDetail">
       <div class="toolbar-left">
-        <el-button type="primary" text @click="goBack" :icon="ArrowLeft">
+        <el-button type="primary" text @click="goBack" :icon="ArrowLeft" class="back-button">
           {{ t('BUTTONS.BACK') }}
         </el-button>
       </div>
@@ -406,6 +406,14 @@ onMounted(async () => {
   height: 100%;
   background-color: #f5f5f5;
   padding: 0 40px 40px;
+
+  .back-button {
+    :deep(.el-icon) {
+      font-size: 18px;
+    }
+
+    font-weight: 600;
+  }
 
   .action-toolbar {
     display: flex;

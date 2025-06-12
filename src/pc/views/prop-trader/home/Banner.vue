@@ -87,53 +87,61 @@ const list = [
 <style lang="scss" scoped>
 $scroll-height: 175px;
 $margin-bottom: 87.5px;
+
 .home-banner {
-  font-size: 0.46vw;
+  position: relative;
   width: 100%;
   height: 80em;
+  font-family: $font-family-sf-ui-display;
+  font-size: 0.46vw;
   background-image: url('@/assets/images/pc/prop-trader/home-banner.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-color: #05064c;
-  font-family: $font-family-sf-ui-display;
-  position: relative;
   margin-bottom: $margin-bottom;
+
   .info-content {
     padding: 9.6em 10.9em;
     color: #fff;
+
     .info-item {
       font-size: 3.6em;
       line-height: 0.8;
       font-weight: 500;
     }
+
     .primary-info {
-      line-height: 0.52;
-      color: $primary-color;
       margin: 1em 0 0.8em;
+      color: $primary-color;
+      line-height: 0.52;
     }
+
     .desc-item {
-      font-size: 2.4em;
       width: 30.5em;
+      font-size: 2.4em;
       line-height: 1.3;
       margin-bottom: 2.5em;
       opacity: 0.7;
     }
+
     .btn-con {
       display: flex;
       align-items: center;
       gap: 1.6em;
+
       .btn-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 10.92em;
         height: 3em;
+        color: #000;
         font-size: 2.4em;
         font-weight: bold;
         border-radius: 22.75em;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         cursor: pointer;
         background-color: #fff;
-        color: #000;
+
         &.primary {
           background-color: $primary-color;
           color: #fff;
@@ -141,53 +149,60 @@ $margin-bottom: 87.5px;
       }
     }
   }
+
   .scroll-con {
+    position: absolute;
+    right: 6em;
+    bottom: 0;
+    left: 6em;
     height: $scroll-height;
     border-radius: 0.8em;
     background-color: #fff;
-    position: absolute;
-    bottom: 0;
-    left: 6em;
-    right: 6em;
     transform: translateY(50%);
+
     .swiper-con {
+      height: 100%;
       font-size: 16px;
       line-height: 1.5;
-      height: 100%;
+
       :deep(.swiper-wrapper) {
         transition-timing-function: linear !important;
       }
+
       :deep(.info-li) {
-        min-width: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         height: 100%;
         padding: 0 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
         text-align: center;
-        position: relative;
+        min-width: 100%;
+
         h3 {
+          color: $primary-color-pc;
           font-size: 26px;
           font-weight: 600;
           line-height: 33px;
-          color: #e35728;
           margin-bottom: 10px;
+
           span {
             font-size: 16px;
             font-weight: 400;
           }
         }
+
         &::after {
-          content: '';
+          position: absolute;
+          top: 50%;
+          right: 0;
           display: block;
           width: 1px;
           height: 64px;
           background: #c6c6c6;
-          position: absolute;
-          top: 50%;
+          content: '';
           transform: translateY(-50%);
-          right: 0;
         }
       }
     }

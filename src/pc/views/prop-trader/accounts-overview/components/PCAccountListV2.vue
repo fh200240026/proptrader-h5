@@ -828,7 +828,7 @@ const handleChangePassword = type => {
       }
 
       .text-ongoing {
-        color: #e35728; /* 橙色 */
+        color: $primary-color-pc; /* 橙色 */
         font-weight: bold;
       }
 
@@ -876,7 +876,7 @@ const handleChangePassword = type => {
             font-weight: bold;
 
             &.na-value {
-              color: #e35728;
+              color: $primary-color-pc;
             }
           }
         }

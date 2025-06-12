@@ -26,7 +26,7 @@ const handleStartChallenge = async () => {
   if (startChallengeLoading.value) return
   try {
     startChallengeLoading.value = true
-    await router.push({ name: ROUTES.ADD_CHALLENGE })
+    await router.push({ name: ROUTES.PC.ADD_CHALLENGE })
   } finally {
     startChallengeLoading.value = false
   }
