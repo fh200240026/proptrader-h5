@@ -62,6 +62,7 @@
           :total="pageData.total"
           :page-size="pageData.pageSize"
           v-model:current-page="pageData.current"
+          @current-change="fetchCoupons"
         />
       </div>
     </div>
@@ -129,7 +130,7 @@ const pageData = ref({
   pageSize: 10
 })
 const coupons = ref([])
-const fetchCoupons = async (isLoadMore = false) => {
+const fetchCoupons = async () => {
   const result = await myCouponsStore.fetchMyCoupons({
     page: pageData.value.current,
     limit: pageData.value.pageSize,
