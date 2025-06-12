@@ -23,6 +23,9 @@ const PropTraderAccountDetail = () =>
 
 const PropTraderCoupon = () => import('@/pc/views/prop-trader/coupon/index.vue')
 const PropTraderLeaderboard = () => import('@/pc/views/prop-trader/leaderboard/index.vue')
+const PropTraderBilling = () => import('@/pc/views/prop-trader/billing/index.vue')
+const PropTraderPayOut = () => import('@/pc/views/prop-trader/pay-out/index.vue')
+
 // PC端的路由配置
 export const pcNestedRoutes = [
   {
@@ -158,6 +161,22 @@ export const pcNestedRoutes = [
             path: 'leaderboard',
             name: ROUTES.PC.PROP_TRADER_LEADERBOARD,
             component: PropTraderLeaderboard,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'billing',
+            name: ROUTES.PC.PROP_TRADER_BILLING,
+            component: PropTraderBilling,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'pay-out',
+            name: ROUTES.PC.PROP_TRADER_PAY_OUT,
+            component: PropTraderPayOut,
             meta: {
               keepAlive: true
             }

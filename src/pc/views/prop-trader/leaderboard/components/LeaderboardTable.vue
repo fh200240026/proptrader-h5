@@ -7,7 +7,6 @@
           <el-button
             v-for="filter in filterOptions"
             :key="filter.value"
-            :type="activeAmount === filter.value ? 'primary' : 'default'"
             :class="{ active: activeAmount === filter.value }"
             :disabled="loading"
             @click="handleFilterChange(filter.value)"
@@ -16,21 +15,24 @@
             {{ filter.label }}
           </el-button>
         </div>
+      </div>
+
+      <!-- 日期显示 -->
+      <div class="date-section">
         <div class="date-display">
           {{ currentDate }}
         </div>
       </div>
 
       <!-- 排行榜表格 -->
-      <div class="table-wrapper" v-loading="loading">
+      <div class="table-wrapper" v-el-loading="loading">
         <el-table
           :data="leaderboardData"
-          :stripe="true"
           class="leaderboard-table"
           header-cell-class-name="table-header-cell"
           cell-class-name="table-cell"
         >
-          <el-table-column prop="name" label="Name" min-width="200">
+          <el-table-column prop="name" label="Name" min-width="250">
             <template #default="{ row }">
               <div class="name-cell">
                 <div class="rank-part">
@@ -43,21 +45,21 @@
                   <span v-else class="rank-number">{{ row.ranking }}</span>
                 </div>
                 <div class="user-info">
-                  <img v-if="row.avatar" :src="row.avatar" class="avatar-img" alt="avatar" />
-                  <span v-else class="avatar">{{ row.name?.charAt(0) || 'U' }}</span>
+                  <!-- <img v-if="row.avatar" :src="row.avatar" class="avatar-img" alt="avatar" />
+                  <span v-else class="avatar">{{ row.name?.charAt(0) || 'U' }}</span> -->
                   <span class="name">{{ row.name || '-' }}</span>
                 </div>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column prop="profit" label="Profit" min-width="120" align="left">
+          <el-table-column prop="profit" label="Profit" min-width="150" align="left">
             <template #default="{ row }">
               <span class="profit-amount">{{ _formatMoney(row.profit) }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="equity" label="Equity" min-width="120" align="left">
+          <el-table-column prop="equity" label="Equity" min-width="150" align="left">
             <template #default="{ row }">
               <span class="equity-amount">{{ _formatMoney(row.equity) }}</span>
             </template>
@@ -97,7 +99,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useAccountPriceStore } from '@/stores/account-price'
@@ -180,36 +182,37 @@ defineOptions({
   }
 
   .table-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 
     .filter-buttons {
       display: flex;
-      gap: 8px;
+      justify-content: flex-start;
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 10px;
 
       .filter-btn {
-        height: 44px;
-        padding: 10px 20px;
+        height: 40px;
+        margin: 0;
         background: #fff;
-        color: #666;
+        color: #333;
         font-size: 14px;
         font-weight: 600;
-        min-width: 80px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
+        min-width: 130px;
+        border: none;
+        border-radius: 4px;
         transition: all 0.3s ease;
 
         &:hover:not(:disabled) {
-          border-color: #e35728;
-          color: #e35728;
+          border-color: $primary-color;
+          color: $primary-color;
+          border: 1px solid $primary-color;
         }
 
         &.active {
-          background: #e35728;
-          border-color: #e35728;
-          color: #fff;
+          background: $primary-color;
+          border-color: $primary-color;
+          color: #fff !important;
         }
 
         &:disabled {
@@ -218,41 +221,45 @@ defineOptions({
         }
       }
     }
+  }
+
+  .date-section {
+    margin-bottom: 20px;
 
     .date-display {
       color: #333;
       font-size: 24px;
-      font-weight: 600;
-      line-height: 1;
+      font-weight: 500;
+      line-height: 1.2;
     }
   }
 
   .table-wrapper {
     position: relative;
     background: #fff;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 8%);
-    min-height: 600px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    min-height: 500px;
   }
 }
 
 :deep(.leaderboard-table) {
   .table-header-cell {
-    height: 64px;
-    padding: 16px 20px;
+    height: 48px;
+    padding: 12px 16px;
     background: #f8f9fa !important;
     color: #333 !important;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     border-bottom: 1px solid #eee;
   }
 
   .table-cell {
-    height: 72px;
-    padding: 16px 20px;
+    height: 56px;
+    padding: 12px 16px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     border-bottom: 1px solid #f5f5f5;
   }
 
@@ -265,35 +272,35 @@ defineOptions({
   .name-cell {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 
     .rank-part {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-width: 40px;
+      min-width: 32px;
 
       .rank-icon {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
         object-fit: contain;
       }
 
       .rank-number {
         color: #666;
-        font-size: 16px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 600;
       }
     }
 
     .user-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
 
       .avatar-img {
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         object-fit: cover;
       }
@@ -302,11 +309,11 @@ defineOptions({
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 32px;
-        height: 32px;
+        width: 28px;
+        height: 28px;
         background: #e35728;
         color: #fff;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 600;
         border-radius: 50%;
       }
@@ -314,7 +321,8 @@ defineOptions({
       .name {
         flex: 1;
         color: #333;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 500;
       }
     }
   }
@@ -323,12 +331,14 @@ defineOptions({
   .equity-amount,
   .account-size {
     color: #333;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .gain-percent {
     color: #22c55e;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
 
     &.negative {
       color: #ef4444;
@@ -338,11 +348,11 @@ defineOptions({
   .country-cell {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 
     .flag-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background-size: cover;
       background-position: center;
@@ -350,6 +360,7 @@ defineOptions({
 
     .country-name {
       color: #333;
+      font-size: 14px;
       font-weight: 500;
     }
   }

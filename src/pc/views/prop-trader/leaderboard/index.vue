@@ -45,7 +45,8 @@ onMounted(async () => {
   overflow: auto;
 
   .leaderboard-content {
-    padding: 40px;
+    margin: 0 auto;
+    padding: 32px 40px 40px;
   }
 }
 </style>

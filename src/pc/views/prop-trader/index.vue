@@ -102,12 +102,12 @@ const menuList = ref([
     label: t('PC.MENU.ACCOUNT')
   },
   {
-    value: ROUTES.PC.PROP_TRADER_HOME,
-    label: t('PC.MENU.SETTLEMENT')
+    value: ROUTES.PC.PROP_TRADER_PAY_OUT,
+    label: t('PC.MENU.PAY_OUT')
   },
   {
-    value: ROUTES.PC.PROP_TRADER_HOME,
-    label: t('PC.MENU.CHARGE')
+    value: ROUTES.PC.PROP_TRADER_BILLING,
+    label: t('PC.MENU.BILLING')
   },
   {
     value: ROUTES.PC.PROP_TRADER_LEADERBOARD,

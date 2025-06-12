@@ -2629,8 +2629,8 @@ export const PC_TEXT = {
   MENU: {
     HOME: 'Home',
     ACCOUNT: 'Accounts Overview',
-    SETTLEMENT: 'Pay out',
-    CHARGE: 'Billing',
+    PAY_OUT: 'Pay out',
+    BILLING: 'Billing',
     LEADERBOARD: 'Leaderboard',
     COUPON: 'My Coupons'
   },

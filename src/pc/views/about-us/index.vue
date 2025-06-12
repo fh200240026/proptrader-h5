@@ -37,6 +37,7 @@ defineOptions({
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 100%;
   background: linear-gradient(180deg, #003640 0%, #05414c 100%);
   overflow: hidden;
   font-family: $font-family-sf-ui-display;

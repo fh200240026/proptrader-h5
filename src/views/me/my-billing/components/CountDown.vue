@@ -9,6 +9,10 @@ const props = defineProps({
   seconds: {
     type: [Number, String],
     required: true
+  },
+  showSeconds: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -25,11 +29,17 @@ const formattedTime = computed(() => {
   const minutes = Math.floor((remainingSeconds.value % (60 * 60)) / 60)
   const seconds = remainingSeconds.value % 60
 
-  if (days > 0) {
-    return `${days}d ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+  if (props.showSeconds) {
+    if (days > 0) {
+      return `${days}d ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+    }
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+  } else {
+    if (days > 0) {
+      return `${days}d ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+    }
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
   }
-
-  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 })
 
 const startTimer = () => {
