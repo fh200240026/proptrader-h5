@@ -1060,6 +1060,11 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
+  // 如果售价低于10，不允许使用优惠券
+  if (currentPrice.value < 10) {
+    return []
+  }
+
   const coupons = myCouponsStore.myCoupons?.data || []
 
   const filteredCoupons = coupons.filter(coupon => {

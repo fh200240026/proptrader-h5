@@ -234,8 +234,12 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
+  // 如果售价低于10，不允许使用优惠券
+  if (accountData.value.price < 10) {
+    return []
+  }
+
   const coupons = myCouponsStore.myCoupons?.data || []
-  console.log('coupons:', coupons)
 
   const filteredCoupons = coupons.filter(coupon => {
     // 如果有applicableProduct字段，检查当前balance是否在适用范围内
