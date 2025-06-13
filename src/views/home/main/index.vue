@@ -143,7 +143,7 @@ onActivated(() => {
     display: flex;
     align-items: center;
     width: 100%;
-    height: 44px;
+    height: 36px;
 
     // backdrop-filter: blur(8px) brightness(0.9) contrast(0.9) grayscale(0) hue-rotate(0deg) invert(0)
     //   opacity(0.9) saturate(0.9) sepia(0);
@@ -153,7 +153,7 @@ onActivated(() => {
   }
 
   .home-fixed-logo {
-    height: 40px;
+    height: 28px;
     margin-top: -2px;
     object-fit: contain;
   }
