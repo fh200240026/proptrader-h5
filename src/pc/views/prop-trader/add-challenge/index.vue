@@ -22,12 +22,18 @@
       </div>
 
       <!-- 表单内容 -->
-      <div class="form-container" v-el-loading="balanceAmountsLoading || paymentMethodsLoading">
+      <!-- v-el-loading="balanceAmountsLoading || paymentMethodsLoading" -->
+      <div class="form-container">
         <!-- Trading Account Currency -->
         <div class="form-section">
           <div class="form-label">
             {{ t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY') }}
-            <el-tooltip content="Trading account currency information" placement="right">
+            <el-tooltip
+              :content="tm('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO.message')"
+              placement="right"
+              effect="light"
+              popper-class="custom-tooltip"
+            >
               <el-icon class="info-icon"><QuestionFilled /></el-icon>
             </el-tooltip>
           </div>
@@ -56,8 +62,52 @@
           </div>
         </div>
 
-        <!-- Account Balance -->
+        <!-- Account Type -->
         <div class="form-section">
+          <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}</div>
+          <div class="option-group">
+            <el-button
+              v-for="type in accountTypes"
+              :key="type.value"
+              :type="formData.accountType === type.value ? 'primary' : 'default'"
+              size="large"
+              class="option-button account-type-button"
+              @click="handleAccountTypeChange(type.value)"
+            >
+              <div class="account-type-content">
+                <img src="@/assets/images/logo/logo-v-color.png" class="type-icon" alt="Basic" />
+                <span class="type-name">{{ type.label }}</span>
+              </div>
+            </el-button>
+          </div>
+
+          <!-- 账户特性说明 -->
+          <div class="account-features">
+            <div v-if="formData.accountType === 'basic'" class="features-basic">
+              <div class="feature-item">
+                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
+                <span>{{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}</span>
+              </div>
+            </div>
+            <div v-else class="features-pro">
+              <div v-if="formData.challengeType !== 3" class="feature-item">
+                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
+                <span>{{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}</span>
+              </div>
+              <div v-if="formData.challengeType !== 3" class="feature-item">
+                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
+                <span>{{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}</span>
+              </div>
+              <div class="feature-item">
+                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
+                <span>{{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_30') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Balance -->
+        <div class="form-section" v-el-loading="{ show: balanceAmountsLoading, height: '100%' }">
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}</div>
           <div class="balance-container">
             <div v-for="amount in balanceAmounts" :key="amount" class="balance-item-wrapper">
@@ -76,58 +126,38 @@
             </div>
           </div>
 
-          <!-- 促销提示信息 -->
-          <div class="promotion-notice" v-if="selectedPriceInfo?.promotions">
+          <!-- 提示信息 -->
+          <div class="tip-info" v-show="shouldShowPromotionNotice">
             <div class="notice-icon-container">
-              <el-icon class="notice-icon"><InfoFilled /></el-icon>
+              <el-icon class="notice-icon" size="18"><InfoFilled /></el-icon>
             </div>
             <div class="notice-content">
-              <div class="notice-title">Special Promotion Available!</div>
-              <div class="notice-text">{{ getPromotionNotice() }}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Account Type -->
-        <div class="form-section">
-          <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}</div>
-          <div class="option-group">
-            <el-button
-              v-for="type in accountTypes"
-              :key="type.value"
-              :type="formData.accountType === type.value ? 'primary' : 'default'"
-              size="large"
-              class="option-button account-type-button"
-              @click="handleAccountTypeChange(type.value)"
-            >
-              <div class="account-type-content">
-                <el-icon class="type-icon"><Trophy /></el-icon>
-                <span class="type-name">{{ type.label }}</span>
-              </div>
-            </el-button>
-          </div>
-
-          <!-- 账户特性说明 -->
-          <div class="account-features">
-            <div v-if="formData.accountType === 'basic'" class="features-basic">
-              <div class="feature-item">
-                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
-                <span>Leverage 1:100</span>
-              </div>
-            </div>
-            <div v-else class="features-pro">
-              <div v-if="formData.challengeType !== 3" class="feature-item">
-                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
-                <span>Trade overnight &amp; weekends</span>
-              </div>
-              <div v-if="formData.challengeType !== 3" class="feature-item">
-                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
-                <span>Trade during news releases</span>
-              </div>
-              <div class="feature-item">
-                <el-icon class="success-icon" color="#07b67a"><Check /></el-icon>
-                <span>Leverage 1:30</span>
-              </div>
+              <template v-if="isFromPayLaterPay">
+                <div class="notice-text">
+                  {{
+                    t('PAY_LATER.COMPLETE_STEP_TIP', {
+                      accountSize: `$${formData.balance?.toLocaleString()}`
+                    })
+                  }}
+                </div>
+              </template>
+              <template
+                v-else-if="getBalanceOption(formData.balance)?.promotions?.includes('First')"
+              >
+                <div class="notice-text">
+                  {{
+                    t('ADD_CHALLENGE.PROMOTION_INFO', {
+                      balance: formData.balance,
+                      price: currentPrice,
+                      balance2: formData.balance
+                    })
+                  }}
+                </div>
+              </template>
+              <template v-else-if="getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon">
+                <div class="notice-text">{{ getBuyOneGetOneInfo(formData.balance) }}</div>
+              </template>
+              <template v-else></template>
             </div>
           </div>
         </div>
@@ -145,28 +175,74 @@
               @click="handlePaymentMethodChange(option.value)"
             >
               <div class="payment-method-content">
+                <!-- USDT -->
                 <img
                   v-if="option.value === 1"
                   class="payment-icon"
                   src="@/assets/images/payment-methods-usdt@2x.png"
                   alt="USDT"
                 />
+                <!-- Local Transfer -->
                 <img
                   v-else-if="option.value === 3"
                   class="payment-icon"
                   src="@/assets/images/payment-methods-local-transfer@2x.png"
                   alt="Local Transfer"
                 />
+                <!-- FPX -->
+                <img
+                  v-else-if="option.value === 4"
+                  class="fpx-icon"
+                  src="@/assets/images/payment-methods-FPX@2x.png"
+                  alt="FPX"
+                />
+                <!-- INR -->
+                <img
+                  v-else-if="option.value === 5"
+                  class="inr-icon"
+                  src="@/assets/images/payment-methods-inr@2x.png"
+                  alt="INR"
+                />
+                <!-- THB -->
+                <img
+                  v-else-if="option.value === 6"
+                  class="payment-icon"
+                  src="@/assets/images/payment-methods-THB@2x.png"
+                  alt="THB"
+                />
+                <!-- IDR -->
+                <img
+                  v-else-if="option.value === 7"
+                  class="idr-icon"
+                  src="@/assets/images/payment-methods-idr.png"
+                  alt="IDR"
+                />
+                <!-- Wallet -->
                 <img
                   v-else-if="option.value === 0"
-                  class="payment-icon"
-                  src="@/assets/images/logo/logo-v-white.png"
+                  class="vebson-icon"
+                  src="@/assets/images/logo/logo-v-color.png"
                   alt="Wallet"
                 />
-                <div class="payment-info">
+
+                <!-- Easypaisa/Jazzcash 特殊处理 -->
+                <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
+                  <img
+                    class="easypaisa-jazzcash-icon"
+                    src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
+                    alt="Easypaisa/Jazzcash"
+                  />
+                  <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
+                </div>
+
+                <!-- 其他支付方式的信息显示 -->
+                <div v-else-if="option.value !== 4" class="payment-info">
                   <div class="payment-name">{{ option.label }}</div>
                   <div v-if="option.type === 0" class="payment-balance">
                     (Balance: {{ option.balance }} USD)
+                  </div>
+                  <div v-if="option.type === 2" class="payment-limit">
+                    (Limit: {{ option.limits }} PKR)
                   </div>
                 </div>
               </div>
@@ -177,17 +253,42 @@
         <!-- Coupon -->
         <div class="form-section">
           <div class="form-label">{{ t('ADD_CHALLENGE.COUPON') }}</div>
-          <div class="coupon-selector" @click="handleCouponSelectorClick">
-            <div v-if="couponOptions.length > 0" class="coupon-content">
-              <img class="coupon-icon" src="@/assets/images/choose-coupon@2x.png" alt="Coupon" />
-              <span class="coupon-text" :class="{ highlight: selectedCoupons.length > 0 }">
-                {{ getSelectedCouponText }}
-              </span>
-              <el-icon class="arrow-icon"><ArrowRight /></el-icon>
-            </div>
-            <div v-else class="no-coupon">
-              {{ t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE') }}
-            </div>
+          <div class="coupon-selector-wrapper">
+            <!-- 使用真实的下拉选择器 -->
+            <el-select
+              v-model="selectedCouponIds"
+              :placeholder="getSelectedCouponText"
+              :class="['coupon-select-styled', { 'has-selection': selectedCoupons.length > 0 }]"
+              multiple
+              collapse-tags
+              collapse-tags-tooltip
+              popper-class="coupon-select-dropdown no-check-icon"
+              placement="bottom-end"
+              @change="handleCouponChange"
+            >
+              <!-- 自定义显示内容 -->
+              <template #prefix>
+                <img class="coupon-icon" src="@/assets/images/choose-coupon@2x.png" alt="Coupon" />
+              </template>
+
+              <el-option
+                v-for="option in couponOptions"
+                :key="option.value"
+                :label="option.label"
+                :value="option.value"
+                :disabled="option.disabled"
+              >
+                <div class="coupon-option-content">
+                  <CouponCard
+                    :coupon="option.coupon"
+                    :is-active="selectedCouponIds.includes(option.value)"
+                    :disabled="option.disabled"
+                    class="mini-coupon-card"
+                    @click.stop
+                  />
+                </div>
+              </el-option>
+            </el-select>
           </div>
         </div>
 
@@ -217,22 +318,25 @@
             >
               <div ref="pdfContainer" id="pdfContainer" class="pdf-container"></div>
             </div>
-            <div class="terms-agreement">
-              <el-checkbox v-model="formData.termsAgreed">
-                I have read and agree to the Terms and Conditions
-              </el-checkbox>
-            </div>
           </div>
         </div>
       </div>
 
       <!-- 价格和确认按钮 -->
       <div class="price-section">
-        <div class="price-info" v-el-loading="{ show: actualAmountLoading, height: '50px' }">
+        <div class="price-info" v-el-loading="{ show: actualAmountLoading, height: '100%' }">
           <div class="price-display">
-            <span class="current-price">${{ Number(discountedPrice).toFixed(2) }}</span>
+            <span class="current-price">
+              {{ displayPrice }}
+              <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                {{ currentCurrency }}
+              </span>
+            </span>
             <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
-              ${{ Number(originalPrice).toFixed(2) }}
+              {{ displayOriginalPrice }}
+              <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                {{ currentCurrency }}
+              </span>
             </span>
           </div>
           <div class="price-label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
@@ -250,15 +354,15 @@
       </div>
     </div>
 
-    <!-- 优惠券选择弹窗 -->
-    <coupon-select-dialog
+    <!-- 优惠券选择弹窗 - 已改用下拉选择器，保留备用 -->
+    <!-- <coupon-select-dialog
       v-model="showCouponDialog"
       :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
       :options="couponOptions"
       :value="selectedCoupons"
       @select="handleCouponDialogSelect"
       @close="handleCouponDialogClose"
-    />
+    /> -->
   </div>
 </template>
 
@@ -278,10 +382,11 @@ import { COUPON_STATE } from '@/constants/enums'
 import Pdfh5 from 'pdfh5'
 import '@/pc/styles/pdfh5.css'
 import CouponSelectDialog from '@/pc/views/prop-trader/add-challenge/components/CouponSelectDialog.vue'
+import CouponCard from '@/pc/components/common/CouponCard.vue'
 
 const router = useRouter()
 const route = useRoute()
-const { t } = useI18n()
+const { t, tm } = useI18n()
 
 // Stores
 const accountPriceStore = useAccountPriceStore()
@@ -303,8 +408,7 @@ const formData = reactive({
   accountType: 'basic',
   paymentMethod: 0,
   couponsIds: [],
-  platform: 'MT5',
-  termsAgreed: false
+  platform: 'MT5'
 })
 
 // Challenge types
@@ -390,6 +494,7 @@ const filteredPaymentMethods = computed(() => {
 // 优惠券相关
 const showCouponDialog = ref(false)
 const selectedCoupons = ref([])
+const selectedCouponIds = ref([])
 
 // 获取可用优惠券列表
 const fetchValidCoupons = async () => {
@@ -461,12 +566,6 @@ const getSelectedCouponText = computed(() => {
   return 'Choose coupon'
 })
 
-const handleCouponSelectorClick = () => {
-  if (couponOptions.value.length > 0) {
-    showCouponDialog.value = true
-  }
-}
-
 const handleCouponDialogSelect = coupons => {
   // 更新选中的优惠券
   selectedCoupons.value = [...coupons]
@@ -477,6 +576,34 @@ const handleCouponDialogSelect = coupons => {
 
 const handleCouponDialogClose = () => {
   // 关闭弹窗时的处理逻辑
+}
+
+const handleCouponChange = selectedIds => {
+  // 获取选中的优惠券对象
+  const newSelectedCoupons = []
+
+  for (const id of selectedIds) {
+    const option = couponOptions.value.find(opt => opt.value === id)
+    if (option && !option.disabled) {
+      // 检查是否有不可叠加的券
+      if (option.coupon.overlayState === 0) {
+        // 如果选择了不可叠加的券，只保留这一个
+        newSelectedCoupons.length = 0
+        newSelectedCoupons.push(option.coupon)
+        selectedCouponIds.value = [id]
+        break
+      } else {
+        // 检查是否已经有不可叠加的券被选中
+        const hasNonOverlay = newSelectedCoupons.some(c => c.overlayState === 0)
+        if (!hasNonOverlay) {
+          newSelectedCoupons.push(option.coupon)
+        }
+      }
+    }
+  }
+
+  selectedCoupons.value = newSelectedCoupons
+  formData.couponsIds = newSelectedCoupons.map(c => c.id)
 }
 
 // 折扣价格计算
@@ -503,9 +630,38 @@ const initializePaymentMethod = async () => {
   await fetchActualAmount()
 }
 
+// 获取当前货币单位
+const currentCurrency = computed(() => {
+  return currencyMap[formData.paymentMethod] || '$'
+})
+
+// 判断是否显示实际金额
+const shouldShowActualAmount = computed(() => {
+  return needActualAmountPayments.includes(formData.paymentMethod) && actualAmountStore.actualAmount
+})
+
+// 获取显示价格
+const displayPrice = computed(() => {
+  if (shouldShowActualAmount.value) {
+    return actualAmountStore.actualAmount
+  }
+  return formData.paymentMethod === 1 ? discountedPrice.value : `$${discountedPrice.value}`
+})
+
+// 获取原始价格显示
+const displayOriginalPrice = computed(() => {
+  if (shouldShowActualAmount.value) {
+    return (
+      (originalPrice.value * actualAmountStore.actualAmount) /
+      Number(discountedPrice.value)
+    ).toFixed(2)
+  }
+  return formData.paymentMethod === 1 ? originalPrice.value : `$${originalPrice.value}`
+})
+
 // 获取实际支付金额
 const fetchActualAmount = async () => {
-  if (![2, 3, 4, 5, 6, 7].includes(formData.paymentMethod)) return
+  if (!needActualAmountPayments.includes(formData.paymentMethod)) return
 
   try {
     actualAmountLoading.value = true
@@ -531,14 +687,23 @@ const paymentCurrencyMap = {
   7: 4 // IDR
 }
 
+// 判断是否需要获取实际金额的支付方式
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7]
+
+// 货币符号映射
+const currencyMap = {
+  1: 'U',
+  2: 'PKR',
+  3: 'PKR',
+  4: 'MYR',
+  5: 'INR',
+  6: 'THB',
+  7: 'IDR'
+}
+
 // Form validation
 const isFormValid = computed(() => {
-  return (
-    formData.challengeType !== '' &&
-    formData.balance &&
-    formData.accountType &&
-    formData.termsAgreed
-  )
+  return formData.challengeType !== '' && formData.balance && formData.accountType
 })
 
 // Get balance option
@@ -546,15 +711,33 @@ const getBalanceOption = amount => {
   return accountPriceStore.accountPriceData?.options?.find(opt => opt.value === amount)
 }
 
-// Get promotion notice
-const getPromotionNotice = () => {
-  const promotions = selectedPriceInfo.value?.promotions
-  if (!promotions) return ''
+// 判断是否来自PayLaterPay
+const isFromPayLaterPay = computed(() => {
+  return route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY'
+})
 
-  if (promotions.includes('First')) {
-    return `Special offer: Get ${formData.balance} USD account for only $${currentPrice.value}!`
-  }
-  return promotions
+// 判断是否显示促销提示 - 参照移动版tooltip逻辑
+const shouldShowPromotionNotice = computed(() => {
+  return (
+    (isFromPayLaterPay.value ||
+      getBalanceOption(formData.balance)?.isBuyOneGetOneCoupon ||
+      getBalanceOption(formData.balance)?.promotions?.includes('First')) &&
+    formData.balance
+  )
+})
+
+// Buy One Get One 信息
+const getBuyOneGetOneInfo = amount => {
+  const giftAmountMap = new Map([
+    [10000, 1000],
+    [25000, 2000],
+    [50000, 5000],
+    [100000, 10000],
+    [200000, 10000]
+  ])
+
+  const giftAmount = giftAmountMap.get(amount)
+  return `Buy a $${amount?.toLocaleString()} account and get an additional $${giftAmount?.toLocaleString()} account for free!`
 }
 
 // Event handlers
@@ -589,12 +772,6 @@ const handleConfirm = async () => {
   if (!isFormValid.value || addChallengeLoading.value) return
 
   try {
-    // 验证用户是否同意条款
-    if (!formData.termsAgreed) {
-      ElMessage.warning('Please agree to the Terms and Conditions')
-      return
-    }
-
     addChallengeLoading.value = true
 
     // 参数验证
@@ -690,6 +867,7 @@ watch(
       balanceAmountsLoading.value = true
       // 清空已选择的优惠券
       selectedCoupons.value = []
+      selectedCouponIds.value = []
       formData.couponsIds = []
 
       await Promise.all([
@@ -712,7 +890,7 @@ watch(
   }
 )
 
-// 添加对 discountedPrice 的监听
+// 监听discountedPrice变化
 watch(discountedPrice, async () => {
   await fetchActualAmount()
 })
@@ -839,7 +1017,7 @@ defineOptions({
 
       .info-icon {
         color: #999;
-        font-size: 14px;
+        font-size: 18px;
         cursor: pointer;
 
         &:hover {
@@ -861,7 +1039,7 @@ defineOptions({
       background: $primary-color-pc;
       color: #fff;
       border-radius: 6px;
-      font-weight: 500;
+      font-weight: 600;
 
       .flag-icon {
         width: 20px;
@@ -883,6 +1061,8 @@ defineOptions({
           gap: 8px;
 
           .type-icon {
+            width: 25px;
+            height: 20px;
             font-size: 16px;
           }
 
@@ -953,34 +1133,9 @@ defineOptions({
         pointer-events: none;
       }
     }
-
-    // Responsive breakpoints
-    // @media (width <= 1400px) {
-    //   .balance-item-wrapper {
-    //     flex: 1 1 calc(20% - 10px); // 5 items per row
-    //   }
-    // }
-
-    // @media (width <= 1200px) {
-    //   .balance-item-wrapper {
-    //     flex: 1 1 calc(25% - 9px); // 4 items per row
-    //   }
-    // }
-
-    // @media (width <= 900px) {
-    //   .balance-item-wrapper {
-    //     flex: 1 1 calc(33.333% - 8px); // 3 items per row
-    //   }
-    // }
-
-    // @media (width <= 600px) {
-    //   .balance-item-wrapper {
-    //     flex: 1 1 calc(50% - 6px); // 2 items per row
-    //   }
-    // }
   }
 
-  .promotion-notice {
+  .tip-info {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -988,7 +1143,7 @@ defineOptions({
     background: #fff3e0;
     border: 1px solid #ffcc80;
     border-radius: 6px;
-    color: #e65100;
+    color: $primary-color-pc;
     font-size: 14px;
 
     .notice-icon-container {
@@ -1019,26 +1174,33 @@ defineOptions({
     .price-info {
       .price-display {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 12px;
-        margin-bottom: 8px;
 
         .current-price {
           color: $primary-color-pc;
           font-size: 28px;
           font-weight: 700;
+
+          .currency-text {
+            font-size: 24px;
+          }
         }
 
         .original-price {
           color: #999;
           font-size: 20px;
           text-decoration: line-through;
+
+          .currency-text {
+            font-size: 18px;
+          }
         }
       }
 
       .price-label {
         color: #666;
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 500;
       }
     }
@@ -1178,6 +1340,52 @@ defineOptions({
         border-radius: 50%;
       }
 
+      .fpx-icon {
+        width: 81px;
+        height: 34px;
+      }
+
+      .inr-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+      }
+
+      .idr-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+
+      .vebson-icon {
+        width: 25px;
+        height: 20px;
+      }
+
+      .payment-info-easypaisa-jazzcash {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+
+        .easypaisa-jazzcash-icon {
+          width: 120px;
+          height: auto;
+          margin-top: -20px;
+        }
+
+        .payment-limit {
+          position: absolute;
+          top: 55%;
+          font-size: 10px;
+          opacity: 0.8;
+          text-align: center;
+        }
+      }
+
       .payment-info {
         display: flex;
         flex-direction: column;
@@ -1197,54 +1405,93 @@ defineOptions({
           line-height: 14px;
           opacity: 0.8;
         }
+
+        .payment-limit {
+          color: #666;
+          font-size: 12px;
+          line-height: 14px;
+          opacity: 0.8;
+        }
       }
     }
   }
 }
 
-.coupon-selector {
-  width: 380px;
-  cursor: pointer;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 12px 16px;
-  background-color: #f9f9f9;
-  transition: all 0.3s ease;
+.coupon-selector-wrapper {
+  .coupon-select-styled {
+    width: 375px;
 
-  &:hover {
-    border-color: $primary-color-pc;
-  }
-
-  .coupon-content {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    .coupon-icon {
-      width: 24px;
-      height: 24px;
+    :deep(.el-tag) {
+      height: 38px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .coupon-text {
-      flex: 1;
+    :deep(.el-input__wrapper) {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      background-color: #f9f9f9;
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        border-color: $primary-color-pc;
+      }
+    }
+
+    :deep(.el-input__prefix) {
+      display: flex;
+      align-items: center;
+      margin-right: 8px;
+    }
+
+    :deep(.coupon-icon) {
+      width: 50px;
+      height: 50px;
+    }
+
+    :deep(.el-input__inner) {
+      padding: 0;
+      background: transparent;
       color: #666;
       font-size: 14px;
+      border: none;
 
-      &.highlight {
+      &::placeholder {
+        color: #666;
+      }
+    }
+
+    :deep(.el-input__suffix) {
+      .el-input__suffix-inner {
+        .el-select__icon {
+          color: #999;
+          font-size: 14px;
+        }
+      }
+    }
+
+    // 当有选中项时，改变颜色
+    &.has-selection {
+      :deep(.el-input__inner) {
         color: $primary-color-pc;
         font-weight: 500;
       }
     }
-
-    .arrow-icon {
-      color: #999;
-      font-size: 14px;
-    }
   }
 
-  .no-coupon {
-    color: #999;
-    font-size: 14px;
+  // 优惠券下拉选项样式
+  .coupon-option-content {
+    width: 100%;
+    margin: 8px 0;
+
+    .mini-coupon-card {
+      transform: scale(0.95);
+      transform-origin: left center;
+      pointer-events: none;
+      margin: 0;
+    }
   }
 }
 
@@ -1259,6 +1506,7 @@ defineOptions({
     padding: 12px 20px;
     background: #f5f5f5;
     border-radius: 8px;
+    font-weight: 600;
 
     .platform-icon {
       width: 24px;
@@ -1268,7 +1516,6 @@ defineOptions({
     &.selected {
       background: $primary-color-pc;
       color: #fff;
-      font-weight: 500;
     }
   }
 }
@@ -1362,12 +1609,58 @@ defineOptions({
       }
     }
   }
+}
+</style>
 
-  .terms-agreement {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
+<style lang="scss">
+.custom-tooltip {
+  max-width: 300px;
+}
+
+// 全局样式，用于优惠券下拉选择框的弹出层
+.coupon-select-dropdown {
+  width: 500px !important;
+
+  .el-select-dropdown__item {
+    height: auto !important;
+    line-height: normal !important;
+    padding: 8px 12px !important;
+
+    // 隐藏默认的勾选图标
+    .el-select-dropdown__item-icon {
+      display: none !important;
+    }
+
+    // 隐藏选中状态的勾选样式
+    &.selected::after,
+    &.is-selected::after {
+      display: none !important;
+    }
+
+    .coupon-option-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: auto;
+      height: 100%;
+      padding: 10px;
+
+      .mini-coupon-card {
+        width: 100%;
+        pointer-events: none;
+        margin: 4px 0;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+    }
+
+    &.selected {
+      background-color: rgb(242 100 67 / 10%) !important;
+    }
+
+    &:hover {
+      background-color: rgb(242 100 67 / 5%) !important;
+    }
   }
 }
 </style>

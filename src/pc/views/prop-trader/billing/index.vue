@@ -233,7 +233,7 @@ const handlePay = bill => {
 
   // 跳转到支付页面，添加来源标识
   router.push({
-    name: ROUTES.PAY_ORDER,
+    name: ROUTES.PC.PAY_ORDER,
     query: { from: 'billing' }
   })
 }

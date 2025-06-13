@@ -85,6 +85,7 @@ export const ROUTES = {
     PROP_TRADER_BILLING: 'PropTraderBilling_PC',
     PROP_TRADER_PAY_OUT: 'PropTraderPayOut_PC',
     REQUEST_PAYOUT: 'RequestPayout_PC',
-    ADD_CHALLENGE: 'AddChallenge_PC'
+    ADD_CHALLENGE: 'AddChallenge_PC',
+    PAY_ORDER: 'PayOrder_PC'
   }
 }

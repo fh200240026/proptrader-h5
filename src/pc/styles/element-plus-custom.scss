@@ -73,3 +73,20 @@
     }
   }
 }
+
+// Select组件多选标签样式
+.el-select {
+  .el-tag {
+    background-color: $primary-color-pc !important;
+    border-color: $primary-color-pc !important;
+    color: #fff !important;
+
+    .el-tag__close {
+      color: #fff !important;
+
+      &:hover {
+        background-color: rgb(255 255 255 / 20%) !important;
+      }
+    }
+  }
+}
