@@ -1173,6 +1173,11 @@ const setSelectedCoupon = async couponId => {
       }
     }
 
+    // 检查售价是否低于10，如果是则不使用优惠券
+    if (currentPrice.value < 10) {
+      return
+    }
+
     // 自动选中优惠券
     selectedCoupons.value = [matchedCoupon]
     formData.couponsIds = [matchedCoupon.id]
