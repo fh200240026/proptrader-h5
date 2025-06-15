@@ -196,7 +196,7 @@
                           >
                             {{ getBalanceOption(amount).promotions }}
                           </div>
-                          <div v-else class="tag tag-blue" style="pointer-events: auto">
+                          <div v-else class="tag tag-green" style="pointer-events: auto">
                             {{ getBalanceOption(amount).promotions }}
                           </div>
                         </template>

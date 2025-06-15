@@ -795,6 +795,10 @@ const isLastStep = index => {
   const data = currentConditionData.value
   return index === data.length - 1
 }
+
+watch(selectedPhase, () => {
+  selectedBalance.value = balanceOptions.value[0]
+})
 </script>
 
 <style lang="scss" scoped>
