@@ -5,18 +5,24 @@
         <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="" />
       </div>
       <div class="menu-con">
-        <div
-          v-for="item in menuList"
-          :key="item.value"
-          :class="['menu-item', { 'is-actived': currentRoute === item.value }]"
-          @click="handleGo(item.value)"
+        <el-menu
+          class="el-menu-vertical-demo"
+          backgroundColor="transparent"
+          textColor="#fff"
+          style="border-right: none"
+          :default-active="currentRoute"
+          @select="handleGo"
         >
-          {{ item.label }}
-        </div>
+          <el-menu-item v-for="item in menuList" :key="item.value" :index="item.value">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <template #title>{{ item.label }}</template>
+          </el-menu-item>
+        </el-menu>
       </div>
     </div>
     <div class="prop-trader-content">
       <div class="prop-trader-header">
+        <div class="wallet-item">{{ t('COMMON.WALLET_BALANCE') }}: ${{ walletBalance ?? 0 }}</div>
         <el-dropdown popper-class="avatar-dropdown-popper" @command="handleLanguageCommand">
           <div class="locale-con">{{ currentLocaleName }}</div>
           <template #dropdown>
@@ -36,7 +42,7 @@
             </el-dropdown-menu>
           </template>
         </el-dropdown>
-        <div v-loading="logoutLoading">
+        <div v-el-loading="logoutLoading" style="min-height: unset !important">
           <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
             <div class="avatar-dropdown">
               <div class="avatar-con">
@@ -80,6 +86,7 @@
 
 <script setup>
 import Cookies from 'js-cookie'
+import { useInfoStore } from '@/stores/get-info'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { ROUTES } from '@/constants/routes'
 import { useI18n } from 'vue-i18n'
@@ -89,36 +96,49 @@ import defaultAvatar from '@images/avatar.png'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
+import { House, Menu, Coin, Shop, Histogram, Wallet, UserFilled } from '@element-plus/icons-vue'
 
 const { t, locale } = useI18n()
 
 const menuList = ref([
   {
+    icon: House,
     value: ROUTES.PC.PROP_TRADER_HOME,
     label: t('PC.MENU.HOME')
   },
   {
+    icon: Menu,
     value: ROUTES.PC.ACCOUNTS_OVERVIEW,
     label: t('PC.MENU.ACCOUNT')
   },
   {
+    icon: Coin,
     value: ROUTES.PC.PROP_TRADER_PAY_OUT,
     label: t('PC.MENU.PAY_OUT')
   },
   {
+    icon: Shop,
     value: ROUTES.PC.PROP_TRADER_BILLING,
     label: t('PC.MENU.BILLING')
   },
   {
+    icon: Histogram,
     value: ROUTES.PC.PROP_TRADER_LEADERBOARD,
     label: t('PC.MENU.LEADERBOARD')
   },
   {
+    icon: Wallet,
     value: ROUTES.PC.COUPON,
     label: t('PC.MENU.COUPON')
+  },
+  {
+    icon: UserFilled,
+    value: ROUTES.PC.PROP_TRADER_INFO_PC,
+    label: t('PC.MENU.INFO')
   }
 ])
 
+const infoStore = useInfoStore()
 const userStore = useCurrentUserInfoStore()
 const { handleLanguageSelect, FLAGS } = useLanguageSwitch()
 
@@ -150,6 +170,11 @@ const getFlagIcon = code => {
 const handleVerifyClick = () => {
   router.push({ name: ROUTES.PERSONAL_CENTER })
 }
+
+// 计算钱包余额
+const walletBalance = computed(() => {
+  return userStore.userInfo?.walletBalance || 0
+})
 
 const router = useRouter()
 const route = useRoute()
@@ -193,6 +218,7 @@ const handleGo = name => {
 
 onMounted(() => {
   userStore.getUserInfo()
+  infoStore.getInfo()
 })
 </script>
 
@@ -263,6 +289,11 @@ $header-height: 60px;
       padding: 0 15px;
       border-bottom: 1px solid rgb(5 5 5 / 6%);
       background-color: #fff;
+      .wallet-item {
+        opacity: 0.45;
+        font-size: 12px;
+        margin-right: 20px;
+      }
 
       .locale-con {
         margin-right: 20px;
