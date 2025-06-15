@@ -190,13 +190,17 @@
                         </template>
                         <template v-else-if="getBalanceOption(amount).promotions">
                           <div
-                            v-if="getBalanceOption(amount).promotions.includes('First')"
+                            v-if="
+                              ['first', 'Just $9.99'].find(key =>
+                                getBalanceOption(amount).promotions.includes(key)
+                              )
+                            "
                             class="tag tag-green"
                             style="pointer-events: auto"
                           >
                             {{ getBalanceOption(amount).promotions }}
                           </div>
-                          <div v-else class="tag tag-green" style="pointer-events: auto">
+                          <div v-else class="tag tag-blue" style="pointer-events: auto">
                             {{ getBalanceOption(amount).promotions }}
                           </div>
                         </template>
