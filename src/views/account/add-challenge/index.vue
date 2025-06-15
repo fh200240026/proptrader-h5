@@ -1060,6 +1060,11 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
+  // 如果售价低于10，不允许使用优惠券
+  if (currentPrice.value < 10) {
+    return []
+  }
+
   const coupons = myCouponsStore.myCoupons?.data || []
 
   const filteredCoupons = coupons.filter(coupon => {
@@ -1166,6 +1171,11 @@ const setSelectedCoupon = async couponId => {
       if (minApplicableBalance && balanceAmounts.value.includes(minApplicableBalance)) {
         formData.balance = minApplicableBalance
       }
+    }
+
+    // 检查售价是否低于10，如果是则不使用优惠券
+    if (currentPrice.value < 10) {
+      return
     }
 
     // 自动选中优惠券

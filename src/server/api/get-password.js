@@ -24,10 +24,23 @@ export const getPasswordApi = login => {
 // 数据转换方法
 const transformApiData = (data = {}) => {
   try {
-    const { passMain = '', passInvestor = '' } = data
+    const {
+      passMain = '',
+      passInvestor = '',
+      tradePlatform = 0,
+      host = '',
+      androidUrl = '',
+      iosUrl = '',
+      webUrl = ''
+    } = data
     return {
       passMain,
-      passInvestor
+      passInvestor,
+      tradePlatform,
+      host,
+      androidUrl,
+      iosUrl,
+      webUrl
     }
   } catch (error) {
     console.error('Error transforming password data:', error)
