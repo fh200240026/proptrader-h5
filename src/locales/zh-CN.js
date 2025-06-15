@@ -1505,6 +1505,12 @@ export const TEXTS = {
         TITLE_LINE3: '资金账户!',
         SUBTITLE: '仅限一次性使用',
         CHALLENGE_NOW: '立即挑战'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: '从$9.99起',
+        TITLE_LINE2: '全球',
+        TITLE_LINE3: '最低价!',
+        CHALLENGE_NOW: '立即挑战'
       }
     },
     ACCOUNTSIZE: {

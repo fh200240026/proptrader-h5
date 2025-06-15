@@ -1536,6 +1536,12 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         TITLE_LINE3: '$9.99!',
         SUBTITLE: 'Only limited to one-time use',
         CHALLENGE_NOW: 'Challenge now'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: 'Start from $9.99',
+        TITLE_LINE2: 'The last price of',
+        TITLE_LINE3: 'the world!',
+        CHALLENGE_NOW: 'Challenge now'
       }
     },
     ACCOUNTSIZE: {

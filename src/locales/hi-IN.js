@@ -1519,6 +1519,12 @@ export const TEXTS = {
         TITLE_LINE3: 'मात्र $9.99 में!',
         SUBTITLE: 'केवल एक बार उपयोग के लिए',
         CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: '$9.99 से शुरू',
+        TITLE_LINE2: 'दुनिया की',
+        TITLE_LINE3: 'आखिरी कीमत!',
+        CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
       }
     },
     ACCOUNTSIZE: {
