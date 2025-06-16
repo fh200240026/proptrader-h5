@@ -80,12 +80,13 @@ export const ROUTES = {
     PROP_TRADER_HOME: 'PropTraderHome_PC',
     ACCOUNTS_OVERVIEW: 'AccountsOverview_PC',
     ACCOUNT_DETAIL: 'AccountDetail_PC',
-    COUPON: 'coupons',
+    COUPON: 'coupons_PC',
     PROP_TRADER_LEADERBOARD: 'PropTraderLeaderboard_PC',
     PROP_TRADER_BILLING: 'PropTraderBilling_PC',
     PROP_TRADER_PAY_OUT: 'PropTraderPayOut_PC',
     REQUEST_PAYOUT: 'RequestPayout_PC',
     ADD_CHALLENGE: 'AddChallenge_PC',
+    PROP_TRADER_INFO_PC: 'PropTraderInfo_PC',
     PAY_ORDER: 'PayOrder_PC'
   }
 }

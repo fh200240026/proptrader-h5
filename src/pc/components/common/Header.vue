@@ -27,24 +27,26 @@
           Log in
         </button>
       </div>
-      <div v-else v-loading="logoutLoading" class="header-users">
-        <div class="info">
-          <div
-            class="verify-badge"
-            :class="{ verified: isUserVerified }"
-            @click="handleVerifyClick"
-          >
-            <span v-if="!isUserVerified" class="icon-circle">
-              <van-icon name="cross" size="8" color="#fff" />
-            </span>
-            <span v-else class="icon-circle verified-icon">
-              <van-icon name="success" size="8" color="#fff" />
-            </span>
-            <span class="verify-text">{{
-              isUserVerified ? $t('COMMON.VERIFIED') : $t('COMMON.VERIFY')
-            }}</span>
-          </div>
-        </div>
+      <div v-else v-el-loading="logoutLoading" class="header-users">
+        <el-dropdown popper-class="avatar-dropdown-popper" @command="handleLanguageCommand">
+          <div class="locale-con">{{ currentLocaleName }}</div>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item
+                v-for="(name, code) in SUPPORTED_LOCALES_NAME"
+                :key="code"
+                :command="code"
+                class="dropdown-item"
+              >
+                <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
+                <span>{{ name }}</span>
+                <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
+                  <van-icon name="success" color="#F15B44" size="18" />
+                </span>
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
 
         <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
           <div class="avatar-dropdown">
@@ -123,6 +125,7 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import defaultAvatar from '@images/avatar.png'
@@ -133,8 +136,12 @@ import { ROUTES } from '@/constants/routes'
 import { MENU_CONFIG } from '@/constants/menu-pc'
 import { ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
+import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
+import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 
 defineOptions({ name: 'Header' })
+
+const { locale } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
@@ -371,6 +378,28 @@ const handleCommand = command => {
   }
 }
 
+// 语言
+const { handleLanguageSelect, FLAGS } = useLanguageSwitch()
+const currentLocale = computed(() => locale.value)
+const currentLocaleName = computed(() => SUPPORTED_LOCALES_NAME[currentLocale.value])
+
+// 检查语言代码是否匹配
+const isLocaleMatch = (code1, code2) => {
+  return SUPPORTED_LOCALES_MAP[code1] === SUPPORTED_LOCALES_MAP[code2]
+}
+
+// 获取国旗图标
+const getFlagIcon = code => {
+  const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
+  return FLAGS[mappedCode] || FLAGS['en-US']
+}
+
+const handleLanguageCommand = code => {
+  // 直接设置语言切换标记，确保在调用handleLanguageSelect前就设置
+  sessionStorage.setItem('language_switching', 'true')
+  handleLanguageSelect(code)
+}
+
 // 清理动画和定时器
 onUnmounted(() => {
   if (subMenuTimeline) {
@@ -518,6 +547,13 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 12px;
+
+    .locale-con {
+      margin-right: 20px;
+      outline: none;
+      color: #fff;
+      cursor: pointer;
+    }
 
     :deep(.el-dropdown) {
       border: none !important;
@@ -747,6 +783,14 @@ onUnmounted(() => {
     align-items: center;
     gap: 6px;
     font-size: 12px;
+
+    .flag-icon {
+      margin-right: 5px;
+    }
+
+    .check-icon {
+      margin-left: 15px;
+    }
   }
 }
 </style>

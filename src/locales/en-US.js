@@ -2638,7 +2638,8 @@ export const PC_TEXT = {
     PAY_OUT: 'Pay out',
     BILLING: 'Billing',
     LEADERBOARD: 'Leaderboard',
-    COUPON: 'My Coupons'
+    COUPON: 'My Coupons',
+    INFO: 'Infomation'
   },
   PROP_TRADER: {
     HOME: {
@@ -2709,6 +2710,28 @@ export const PC_TEXT = {
         Free: 'Free',
         Refundable: 'Refundable',
         accountBalance: 'Account Balance'
+      }
+    },
+    INFO: {
+      info: 'Information',
+      safe: 'Security Management',
+      bank: 'Bank',
+      changeIB: 'Change IB',
+      INFO: {
+        userName: 'Name',
+        email: 'Email',
+        phone: 'Phone',
+        birthDay: 'Birth Day',
+        gender: 'Gender',
+        nationality: 'Nationality',
+        primaryCountry: 'Primary country of residence',
+        cardType: 'Card Type',
+        identification: 'ID Card',
+        passport: 'Passport',
+        documentNumber: 'ID Number',
+        front: 'Front',
+        reverse: 'Reverse',
+        apply: 'Apply IB'
       }
     }
   }

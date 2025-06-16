@@ -39,7 +39,7 @@
         </div>
       </div>
     </div>
-    <div v-loading="balanceLoading" class="select-con">
+    <div v-el-loading="balanceLoading" class="select-con">
       <div class="select-title">{{ $t('PC.PROP_TRADER.HOME.CHALLENGE.ACCOUNT_BALANCE') }}</div>
       <div class="select-list">
         <div
@@ -349,6 +349,7 @@ const quickColumns = computed(() => [
 
   .select-con {
     margin-bottom: 46px;
+    min-height: unset !important;
   }
 
   .select-title {

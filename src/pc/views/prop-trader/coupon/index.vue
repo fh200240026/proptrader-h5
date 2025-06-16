@@ -36,7 +36,7 @@
         :value="item.value"
       />
     </el-radio-group>
-    <div v-loading="myCouponsLoading" class="coupons-list">
+    <div v-el-loading="myCouponsLoading" class="coupons-list">
       <el-empty v-if="coupons.length === 0" :image-size="100" />
       <el-row v-else :gutter="20">
         <el-col

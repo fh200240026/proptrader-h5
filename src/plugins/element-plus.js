@@ -33,6 +33,9 @@ import {
   ElTooltip,
   ElDivider,
   ElSegmented,
+  ElMenu,
+  ElMenuItem,
+  ElSubMenu,
 
   // 反馈组件
   ElAlert,
@@ -101,6 +104,9 @@ const elementPlusPlugins = [
   ElTooltip,
   ElDivider,
   ElSegmented,
+  ElMenu,
+  ElMenuItem,
+  ElSubMenu,
 
   // 反馈组件
   ElAlert,
