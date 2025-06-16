@@ -8,7 +8,7 @@
         Become a Vebson Prop Trader to gain 80% of your profits and we will get your fees refunded.
       </div>
       <div class="btn-con">
-        <div class="btn-item primary">Start Challenge</div>
+        <div class="btn-item primary" @click="handleStartChallenge">Start Challenge</div>
         <!-- <div class="btn-item">Download VEBSON</div> -->
       </div>
     </div>
@@ -36,6 +36,8 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
 // Import Swiper Vue.js components
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
@@ -43,6 +45,8 @@ import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 
 const { t } = useI18n()
+
+const router = useRouter()
 
 const list = [
   {
@@ -82,6 +86,10 @@ const list = [
     info: `<h3><span></span><br>${t('PC.PROP_TRADER.HOME.BANNER.li4')}</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li4-1')}</p>`
   }
 ]
+
+const handleStartChallenge = () => {
+  router.push({ name: ROUTES.PC.ADD_CHALLENGE })
+}
 </script>
 
 <style lang="scss" scoped>

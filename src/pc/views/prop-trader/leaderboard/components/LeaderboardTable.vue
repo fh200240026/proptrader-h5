@@ -79,7 +79,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="country" label="Country" min-width="140">
+          <el-table-column prop="country" label="Country" min-width="180">
             <template #default="{ row }">
               <div class="country-cell">
                 <span
@@ -347,10 +347,12 @@ defineOptions({
 
   .country-cell {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
 
     .flag-icon {
+      flex-shrink: 0;
       width: 18px;
       height: 18px;
       border-radius: 50%;
