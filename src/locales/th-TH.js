@@ -1515,8 +1515,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: 'เริ่มต้นที่ $9.99',
-        TITLE_LINE2: 'ราคาสุดท้ายของ',
-        TITLE_LINE3: 'โลก!',
+        TITLE_LINE2: 'ราคาสุดท้ายของโลก!',
         CHALLENGE_NOW: 'เริ่มท้าทายตอนนี้'
       }
     },

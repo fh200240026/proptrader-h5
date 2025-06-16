@@ -1539,8 +1539,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'Start from $9.99',
-        TITLE_LINE2: 'The last price of',
-        TITLE_LINE3: 'the world!',
+        TITLE_LINE2: "World's lowest price!",
         CHALLENGE_NOW: 'Challenge now'
       }
     },

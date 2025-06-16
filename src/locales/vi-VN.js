@@ -1522,8 +1522,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       },
       STAR_FROM: {
         TITLE_LINE1: 'Bắt đầu từ $9.99',
-        TITLE_LINE2: 'Mức giá cuối cùng',
-        TITLE_LINE3: 'của thế giới!',
+        TITLE_LINE2: 'Giá thấp nhất thế giới!',
         CHALLENGE_NOW: 'Thử thách ngay'
       }
     },

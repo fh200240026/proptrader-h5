@@ -1522,8 +1522,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: '$9.99 से शुरू',
-        TITLE_LINE2: 'दुनिया की',
-        TITLE_LINE3: 'आखिरी कीमत!',
+        TITLE_LINE2: 'दुनिया की सबसे कम कीमत!',
         CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
       }
     },

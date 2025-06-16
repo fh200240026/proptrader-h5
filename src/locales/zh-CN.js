@@ -1508,8 +1508,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: '从$9.99起',
-        TITLE_LINE2: '全球',
-        TITLE_LINE3: '最低价!',
+        TITLE_LINE2: '全球最低价!',
         CHALLENGE_NOW: '立即挑战'
       }
     },

@@ -1538,8 +1538,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: '$9.99 سے شروع کریں',
-        TITLE_LINE2: 'دنیا کی آخری',
-        TITLE_LINE3: 'قیمت!',
+        TITLE_LINE2: 'دنیا کی آخری قیمت!',
         CHALLENGE_NOW: 'ابھی چیلنج کریں'
       }
     },

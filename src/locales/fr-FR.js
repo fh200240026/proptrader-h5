@@ -1534,8 +1534,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'À partir de 9.99$',
-        TITLE_LINE2: 'Le dernier prix',
-        TITLE_LINE3: 'du monde!',
+        TITLE_LINE2: 'Le dernier prix du monde!',
         CHALLENGE_NOW: 'Relevez le défi maintenant'
       }
     },

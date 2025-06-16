@@ -1522,8 +1522,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: 'ابدأ من 9.99 دولار',
-        TITLE_LINE2: 'آخر سعر في',
-        TITLE_LINE3: 'العالم!',
+        TITLE_LINE2: 'آخر سعر في العالم!',
         CHALLENGE_NOW: 'ابدأ التحدي الآن'
       }
     },
