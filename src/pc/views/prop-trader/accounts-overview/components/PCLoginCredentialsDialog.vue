@@ -5,6 +5,7 @@
     :show-close="true"
     width="800px"
     center
+    :align-center="true"
     class="pc-login-credentials-dialog-custom"
     :close-on-click-modal="false"
   >

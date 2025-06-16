@@ -5,6 +5,7 @@
     :before-close="handleClose"
     append-to-body
     class="pc-certificate-dialog"
+    :align-center="true"
   >
     <div class="certificate-container" ref="contentRef">
       <div class="certificate-content">

@@ -6,6 +6,7 @@
     :before-close="handleClose"
     append-to-body
     :class="dialogClass"
+    :align-center="true"
   >
     <div class="dialog-content" v-el-loading="loading">
       <div class="detail-layout" v-if="stepAccountData">

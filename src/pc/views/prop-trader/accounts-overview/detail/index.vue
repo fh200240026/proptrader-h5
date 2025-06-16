@@ -40,6 +40,11 @@
         <el-button v-if="shouldShowEvaluationPhaseButtons" @click="handleEvaluationPhaseResult">
           {{ t('BUTTONS.EVALUATION_PHASE_RESULT') }}
         </el-button>
+
+        <!-- Reset 按钮 - 根据条件显示 -->
+        <el-button v-if="shouldShowResetButton" @click="handleReset">
+          {{ t('BUTTONS.RESET') }}
+        </el-button>
       </div>
     </div>
 
@@ -130,6 +135,15 @@
       :phaseNumber="currentPhaseNumber"
       @close="showPhaseResultDialog = false"
     />
+
+    <!-- Reset 弹窗 -->
+    <PCResetDialog
+      v-model:visible="showResetDialog"
+      :account="currentAccount"
+      :loading="resetLoading"
+      @confirm="handleResetConfirm"
+      @cancel="handleResetCancel"
+    />
   </div>
 </template>
 
@@ -144,6 +158,10 @@ import { useTradeDetailStore } from '@/stores/trade-detail'
 import { useTradingJournalStore } from '@/stores/trading-journal'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
 import { refreshFtmoAccountApi } from '@/server/api/refresh-ftmo'
+import { resetAccountApi } from '@/server/api/reset-account'
+import { usePayOrderStore } from '@/stores/pay-order'
+import { ACCOUNT_TASK_STATE } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 import { storeToRefs } from 'pinia'
 
 // 导入PC端组件
@@ -161,6 +179,7 @@ import PCPayoutConditions from './components/PCPayoutConditions.vue'
 import PCLoginCredentialsDialog from '../components/PCLoginCredentialsDialog.vue'
 import PCCertificateDialog from './components/PCCertificateDialog.vue'
 import PhaseResultDialog from './components/PCPhaseResultDialog.vue'
+import PCResetDialog from './components/PCResetDialog.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -168,6 +187,7 @@ const route = useRoute()
 const tradeDetailStore = useTradeDetailStore()
 const tradingJournalStore = useTradingJournalStore()
 const accountListV2Store = useAccountListV2Store()
+const payOrderStore = usePayOrderStore()
 
 // 从 store 中获取数据和加载状态
 const detailLoading = ref(false)
@@ -184,6 +204,10 @@ const showCertificateDialog = ref(false)
 const currentCertificateStep = ref(1)
 const showPhaseResultDialog = ref(false)
 const currentPhaseNumber = ref(1)
+
+// 复活相关状态
+const showResetDialog = ref(false)
+const resetLoading = ref(false)
 
 // 交易记录相关
 const trades = ref([])
@@ -230,6 +254,16 @@ const shouldShowEvaluationPhaseButtons = computed(() => {
 
   // 只有两步挑战的第三步才显示Evaluation Phase按钮
   return challengeType !== 1 && challengeType !== 3 && step >= 3
+})
+
+// 计算是否显示Reset按钮
+const shouldShowResetButton = computed(() => {
+  if (!currentAccount.value) return false
+
+  const { isCanReset, taskState } = currentAccount.value
+
+  // 显示条件：可以复活 且 任务状态为失败（与移动端保持一致）
+  return isCanReset === 1 && taskState === ACCOUNT_TASK_STATE.FAILED
 })
 
 // 按钮事件处理函数
@@ -392,6 +426,57 @@ const handleChangePassword = type => {
 
   // 重新获取账户详情以获得最新的密码信息
   fetchTradeDetail()
+}
+
+// 处理Reset按钮点击
+const handleReset = () => {
+  showResetDialog.value = true
+}
+
+// 处理Reset确认
+const handleResetConfirm = async () => {
+  if (resetLoading.value || !currentAccount.value) return
+
+  try {
+    resetLoading.value = true
+
+    const response = await resetAccountApi({
+      ftmoChallengeOrderId: currentAccount.value.ftmoChallengeOrderId
+    })
+
+    // 成功后关闭弹窗
+    showResetDialog.value = false
+
+    // 设置订单数据到payOrder store
+    const orderData = {
+      id: response.data?.ftmoChallengeOrderId,
+      proformaNo: response.data?.proformaNo,
+      balance: response.data?.balance,
+      price: response.data?.price,
+      accountType: response.data?.accountTypeStr,
+      platform: 'MT5',
+      tradingAccountCurrency: 'USD'
+    }
+    payOrderStore.setOrderData(orderData)
+
+    // 跳转到支付页面，标记为复活订单
+    router.push({
+      name: ROUTES.PC.PAY_ORDER,
+      query: {
+        from: 'reset',
+        isReset: '1'
+      }
+    })
+  } catch (error) {
+    ElMessage.error(error.message || t('ERRORS.RESET.FAILED'))
+  } finally {
+    resetLoading.value = false
+  }
+}
+
+// 处理Reset取消
+const handleResetCancel = () => {
+  showResetDialog.value = false
 }
 
 onMounted(async () => {

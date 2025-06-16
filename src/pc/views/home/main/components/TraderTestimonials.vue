@@ -52,7 +52,7 @@
       </div>
     </div>
     <div class="button-container">
-      <!-- <StartChallengeButton /> -->
+      <StartChallengeButton />
     </div>
 
     <!-- 视频播放器组件 -->

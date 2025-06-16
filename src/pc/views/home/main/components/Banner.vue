@@ -12,6 +12,9 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { ROUTES } from '@/constants/routes'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 defineOptions({
   name: 'BannerPC'
@@ -22,9 +25,18 @@ const { checkIsLogin } = useAuthStore()
 
 // 处理"加入我们"按钮点击
 const handleJoinClick = () => {
-  if (checkIsLogin()) {
-    router.push('/challenge')
-  }
+  if (!checkIsLogin()) return
+
+  // 记录埋点
+  Promise.resolve(
+    saveProBurialPointLogApi({
+      pointType: BURIAL_POINT_TYPE.CLICK_START_CHALLENGE,
+      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CLICK_START_CHALLENGE]
+    })
+  )
+
+  // 跳转到PC端PROP_TRADER_HOME页面
+  router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
 }
 </script>
 
