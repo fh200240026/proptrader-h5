@@ -111,7 +111,7 @@
         @blur="handleAccountInfoBlur"
       >
         <template #left-icon>
-          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
+          <span style="color: #fff; font-size: 16px; font-weight: bold; margin-right: 2.67vw">{{
             phoneNumberCode
           }}</span>
         </template>
@@ -195,7 +195,7 @@ const router = useRouter()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
-const registerType = ref(2) // 默认为 WhatsApp
+const registerType = ref(0) // 默认为 邮箱
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')

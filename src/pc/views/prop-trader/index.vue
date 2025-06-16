@@ -13,10 +13,22 @@
           :default-active="currentRoute"
           @select="handleGo"
         >
-          <el-menu-item v-for="item in menuList" :key="item.value" :index="item.value">
-            <el-icon><component :is="item.icon" /></el-icon>
-            <template #title>{{ item.label }}</template>
-          </el-menu-item>
+          <template v-for="item in menuList" :key="item.value">
+            <el-menu-item v-if="!item.children?.length" :index="item.value">
+              <el-icon><component :is="item.icon" /></el-icon>
+              <template #title>{{ item.label }}</template>
+            </el-menu-item>
+
+            <el-sub-menu v-else :index="item.value">
+              <template #title>
+                <el-icon><component :is="item.icon" /></el-icon>
+                <span>{{ item.label }}</span>
+              </template>
+              <el-menu-item v-for="child in item.children" :key="child.value" :index="child.value">
+                <template #title>{{ child.label }}</template>
+              </el-menu-item>
+            </el-sub-menu>
+          </template>
         </el-menu>
       </div>
     </div>
@@ -96,7 +108,16 @@ import defaultAvatar from '@images/avatar.png'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
-import { House, Menu, Coin, Shop, Histogram, Wallet, UserFilled } from '@element-plus/icons-vue'
+import {
+  House,
+  Menu,
+  Coin,
+  Shop,
+  Histogram,
+  Wallet,
+  UserFilled,
+  CollectionTag
+} from '@element-plus/icons-vue'
 
 const { t, locale } = useI18n()
 
@@ -135,6 +156,21 @@ const menuList = ref([
     icon: UserFilled,
     value: ROUTES.PC.PROP_TRADER_INFO_PC,
     label: t('PC.MENU.INFO')
+  },
+  {
+    icon: CollectionTag,
+    value: ROUTES.PC.PROP_TRADER_SUPPORT_PC,
+    label: t('PC.MENU.SUPPORT'),
+    children: [
+      {
+        value: ROUTES.PC.CONTACT_US,
+        label: t('PC.MENU.CONTACT_US')
+      },
+      {
+        value: ROUTES.PC.MY_TICKETS,
+        label: t('PC.MENU.MY_TICKETS')
+      }
+    ]
   }
 ])
 

@@ -12,6 +12,7 @@
     <InfoItem v-if="currentTypeTab === 'info'" />
     <PasswordItem v-if="currentTypeTab === 'safe'" />
     <BankItem v-if="currentTypeTab === 'bank'" />
+    <ChangeIB v-if="currentTypeTab === 'changeIB'" />
   </div>
 </template>
 
@@ -20,6 +21,7 @@ import { t } from '@/plugins/i18n'
 import InfoItem from './components/info/index.vue'
 import PasswordItem from './components/password/index.vue'
 import BankItem from './components/bank/index.vue'
+import ChangeIB from './components/changeIB/index.vue'
 // 个人信息
 const currentTypeTab = ref('info')
 const typeTabs = [
