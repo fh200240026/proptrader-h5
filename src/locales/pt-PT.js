@@ -1531,6 +1531,12 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE3: '$9.99!',
         SUBTITLE: 'Limitado a uso único',
         CHALLENGE_NOW: 'Iniciar Desafio'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: 'A partir de $9.99',
+        TITLE_LINE2: 'O último preço',
+        TITLE_LINE3: 'do mundo!',
+        CHALLENGE_NOW: 'Desafie agora'
       }
     },
     ACCOUNTSIZE: {

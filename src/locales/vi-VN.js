@@ -1519,6 +1519,12 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         TITLE_LINE3: '$9.99!',
         SUBTITLE: 'Giới hạn sử dụng 1 lần',
         CHALLENGE_NOW: 'Bắt đầu thử thách'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: 'Bắt đầu từ $9.99',
+        TITLE_LINE2: 'Mức giá cuối cùng',
+        TITLE_LINE3: 'của thế giới!',
+        CHALLENGE_NOW: 'Thử thách ngay'
       }
     },
     ACCOUNTSIZE: {

@@ -269,6 +269,7 @@ const handleCustomClose = () => {
       justify-content: center;
       align-items: center;
       width: 75px;
+      min-width: 75px;
       height: 75px;
       background-color: #fff;
       border-radius: 4px;
