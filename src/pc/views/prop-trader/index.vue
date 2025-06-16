@@ -81,7 +81,10 @@
             </div>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="logout" class="dropdown-item">
+                <el-dropdown-item command="verify" class="dropdown-item">
+                  <el-icon><UserFilled /></el-icon>{{ $t('PC.VERIFY.VERIFY') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="logout" divided class="dropdown-item">
                   <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
                 </el-dropdown-item>
               </el-dropdown-menu>
@@ -90,10 +93,15 @@
         </div>
       </div>
       <div class="prop-trader-main">
+        <div v-if="userStore?.userInfo?.infoCompleteProgress !== 3" class="auth-con">
+          <AuthCard />
+        </div>
         <router-view />
       </div>
     </div>
   </div>
+  <UserVerify />
+  <AuthForm />
 </template>
 
 <script setup>
@@ -118,6 +126,10 @@ import {
   UserFilled,
   CollectionTag
 } from '@element-plus/icons-vue'
+import UserVerify from './components/UserVerify/index.vue'
+import AuthCard from './components/UserVerify/Card.vue'
+import AuthForm from './components/UserVerify/AuthForm/index.vue'
+import { useUserVerifyStore } from '@/stores/user-verify'
 
 const { t, locale } = useI18n()
 
@@ -176,6 +188,7 @@ const menuList = ref([
 
 const infoStore = useInfoStore()
 const userStore = useCurrentUserInfoStore()
+const userVerifyStore = useUserVerifyStore()
 const { handleLanguageSelect, FLAGS } = useLanguageSwitch()
 
 // 计算头像路径
@@ -233,6 +246,9 @@ const handleLogout = async () => {
 
 const handleCommand = command => {
   switch (command) {
+    case 'verify':
+      userVerifyStore.open = true
+      break
     case 'logout':
       handleLogout()
       break
@@ -427,6 +443,9 @@ $header-height: 60px;
       width: 100%;
       height: calc(100% - $header-height);
       overflow: auto;
+      .auth-con {
+        padding: 20px 20px 0;
+      }
     }
   }
 }

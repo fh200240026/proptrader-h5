@@ -2766,6 +2766,51 @@ export const PC_TEXT = {
       createTime: 'Create Time',
       SUCCESS: 'Ticket created successfully'
     }
+  },
+  VERIFY: {
+    VERIFY: 'Verify',
+    noVerify: 'Not Verified',
+    verified: 'Verified',
+    underReview: 'Under Review',
+    accountOpening: {
+      title: 'Account Opening',
+      verify: 'Account Opening Verification',
+      accountOpeningTip:
+        'After completing the account opening verification, you can make a deposit.',
+      firstName: 'First Name',
+      lastName: 'Last Name',
+      gender: 'Gender',
+      birthday: 'Birthday',
+      nationality: 'Nationality',
+      nationalityTip:
+        'We do not offer our services to residents of certain jurisdictions such as Canada, Malaysia, Romania, Singapore, the United States and to jurisdictions on the FATF and EU/UN sanctions lists.',
+      areaCode: 'Area Code',
+      phoneNumber: 'Phone Number',
+      man: 'Male',
+      woman: 'Female'
+    },
+    demand: 'Demand',
+    permission: 'Permission',
+    selfInfo: 'Self Information',
+    accountSetting: 'Account Setting',
+    tradingAccount: 'Trading Account',
+    Deposit: 'Deposit',
+    identification: {
+      approve: 'Identification Approval',
+      tip: 'Upload ID proof to unlock trading rights',
+      type: 'Card Type',
+      identification: 'ID Card',
+      passport: 'Passport',
+      idNumber: 'ID Number',
+      frontUrl: 'Front Image',
+      reverseUrl: 'Reverse Image'
+    },
+    userInfo: 'User Info',
+    IdentificationPhoto: 'Identification Photo',
+    trading: 'Trading',
+    SUBMIT: 'Submit',
+    CANCEL: 'Cancel',
+    success: 'Success'
   }
 }
 
