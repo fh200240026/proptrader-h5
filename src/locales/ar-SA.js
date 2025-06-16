@@ -1519,6 +1519,12 @@ export const TEXTS = {
         TITLE_LINE3: 'مقابل 9.99$!',
         SUBTITLE: 'محدود لاستخدام لمرة واحدة',
         CHALLENGE_NOW: 'ابدأ التحدي الآن'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: 'ابدأ من 9.99 دولار',
+        TITLE_LINE2: 'آخر سعر في',
+        TITLE_LINE3: 'العالم!',
+        CHALLENGE_NOW: 'ابدأ التحدي الآن'
       }
     },
     ACCOUNTSIZE: {

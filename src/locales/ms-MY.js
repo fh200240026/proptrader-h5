@@ -1521,6 +1521,12 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE3: '$9.99!',
         SUBTITLE: 'Terhad untuk satu kali penggunaan',
         CHALLENGE_NOW: 'Mulai Cabaran'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: 'Bermula dari $9.99',
+        TITLE_LINE2: 'Harga terakhir',
+        TITLE_LINE3: 'di dunia!',
+        CHALLENGE_NOW: 'Cabaran sekarang'
       }
     },
     ACCOUNTSIZE: {

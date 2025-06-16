@@ -1535,6 +1535,12 @@ export const TEXTS = {
         TITLE_LINE3: 'اکاؤنٹ حاصل کریں!',
         SUBTITLE: 'صرف ایک بار استعمال کی حد',
         CHALLENGE_NOW: 'چیلنج کریں'
+      },
+      STAR_FROM: {
+        TITLE_LINE1: '$9.99 سے شروع کریں',
+        TITLE_LINE2: 'دنیا کی آخری',
+        TITLE_LINE3: 'قیمت!',
+        CHALLENGE_NOW: 'ابھی چیلنج کریں'
       }
     },
     ACCOUNTSIZE: {
