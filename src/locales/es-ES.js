@@ -174,7 +174,7 @@ export const TEXTS = {
         'La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.',
       message_two:
         'La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.',
-      message_instant: `La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.`
+      message_instant: `La comisión de evaluación no se puede reembolsar.`
     },
     profitTarget: {
       title: 'Objetivo de Beneficio',

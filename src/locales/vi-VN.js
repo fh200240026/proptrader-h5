@@ -171,7 +171,7 @@ export const TEXTS = {
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
       message_two:
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
-      message_instant: `Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.`
+      message_instant: `Phí đánh giá không được hoàn lại.`
     },
     profitTarget: {
       title: 'Mục tiêu lợi nhuận',

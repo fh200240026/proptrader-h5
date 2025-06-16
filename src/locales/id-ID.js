@@ -171,8 +171,7 @@ export const TEXTS = {
         'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.',
       message_two:
         'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.',
-      message_instant:
-        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.'
+      message_instant: `Biaya penilaian tidak dapat dikembalikan.`
     },
     profitTarget: {
       title: 'Target Profit',

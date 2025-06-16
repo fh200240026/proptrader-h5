@@ -172,7 +172,7 @@ export const TEXTS = {
       message: 'A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.',
       message_two:
         'A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.',
-      message_instant: `A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.`
+      message_instant: `A taxa de avaliação não é reembolsável.`
     },
     profitTarget: {
       title: 'Meta de Lucro',

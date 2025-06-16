@@ -170,8 +170,7 @@ export const TEXTS = {
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
       message_two:
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
-      message_instant:
-        'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.'
+      message_instant: `Yuran penilaian tidak boleh dikembalikan.`
     },
     profitTarget: {
       title: 'Sasaran Keuntungan',

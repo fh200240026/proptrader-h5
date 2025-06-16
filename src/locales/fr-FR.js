@@ -173,7 +173,7 @@ export const TEXTS = {
         'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
       message_two:
         'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
-      message_instant: `Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.`
+      message_instant: `Les frais d'évaluation ne sont pas remboursables.`
     },
     profitTarget: {
       title: 'Objectif de Profit',

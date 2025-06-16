@@ -170,7 +170,7 @@ export const TEXTS = {
       title: 'Fees',
       message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
       message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
-      message_instant: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
+      message_instant: `The evaluation fee is non-refundable.`
     },
     profitTarget: {
       title: 'Profit Target',

@@ -169,7 +169,7 @@ export const TEXTS = {
       title: '费用',
       message: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
       message_two: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
-      message_instant: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。'
+      message_instant: `评估费用不退还。`
     },
     profitTarget: {
       title: '盈利目标',
