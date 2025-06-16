@@ -87,6 +87,9 @@ export const ROUTES = {
     REQUEST_PAYOUT: 'RequestPayout_PC',
     ADD_CHALLENGE: 'AddChallenge_PC',
     PROP_TRADER_INFO_PC: 'PropTraderInfo_PC',
-    PAY_ORDER: 'PayOrder_PC'
+    PAY_ORDER: 'PayOrder_PC',
+    PROP_TRADER_SUPPORT_PC: 'PropTraderSupport_PC',
+    CONTACT_US: 'ContactUs_PC',
+    MY_TICKETS: 'MyTickets_PC'
   }
 }

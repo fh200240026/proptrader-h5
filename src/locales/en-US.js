@@ -2606,7 +2606,23 @@ export const ENUMS = {
   }
 }
 
+export const PC_MENU = {
+  HOME: 'Home',
+  ACCOUNT: 'Accounts Overview',
+  PAY_OUT: 'Pay out',
+  BILLING: 'Billing',
+  LEADERBOARD: 'Leaderboard',
+  COUPON: 'My Coupons',
+  INFO: 'Infomation',
+  SUPPORT: 'Support',
+  CONTACT_US: 'Contact Us',
+  MY_TICKETS: 'My Tickets'
+}
+
 export const PC_TEXT = {
+  MENU: {
+    ...PC_MENU
+  },
   HOME: {
     ACCOUNT_SIZE: {
       TITLE: 'Select your preferred account size to begin the challenge！',
@@ -2631,15 +2647,6 @@ export const PC_TEXT = {
       PAYMENT: 'Payment',
       SOCIAL: 'Socials'
     }
-  },
-  MENU: {
-    HOME: 'Home',
-    ACCOUNT: 'Accounts Overview',
-    PAY_OUT: 'Pay out',
-    BILLING: 'Billing',
-    LEADERBOARD: 'Leaderboard',
-    COUPON: 'My Coupons',
-    INFO: 'Infomation'
   },
   PROP_TRADER: {
     HOME: {
@@ -2732,7 +2739,32 @@ export const PC_TEXT = {
         front: 'Front',
         reverse: 'Reverse',
         apply: 'Apply IB'
+      },
+      CHANGE_IB: {
+        ibAccount: 'IB Email or IB Invitation Code',
+        reason: 'Reason',
+        comfirm1: 'I confimm that I have closed all open positions',
+        comfirm2: 'I agree to transfer all my trading accounts to the new lB',
+        comfirmTip: 'Please agree',
+        NOTE: 'Please note:',
+        TIP: `1.IB transfer requests are subject to review based on trading and deposit history.<br/>
+        2.A client account can only be connected to one affiliate.<br/>
+3.Only one lB transfer is permitted per client.`,
+        SUCCESS: 'Successfully'
       }
+    },
+    CONTACT_US: {
+      TIP: "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
+      Contact: 'Contact Your Sales Agent'
+    },
+    TICKETS: {
+      ADD_TICKET: 'Add ticket',
+      requestNo: 'Request Number',
+      describe: 'Description',
+      replyContent: 'Reply Content',
+      state: 'State',
+      createTime: 'Create Time',
+      SUCCESS: 'Ticket created successfully'
     }
   }
 }

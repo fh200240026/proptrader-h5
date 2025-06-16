@@ -376,6 +376,7 @@ const handleCancel = () => {
 }
 
 // 提交修改密码
+const saveLoading = ref(false)
 const handleSubmit = async () => {
   if (!formRef.value) return
 
@@ -415,7 +416,7 @@ const handleSubmit = async () => {
     console.error('add bank change failed:', error)
     ElMessage.error(error.message || t('ME.BANK.MESSAGES.ERROR.ADD_FAILED'))
   } finally {
-    loading.value = false
+    saveLoading.value = false
   }
 }
 

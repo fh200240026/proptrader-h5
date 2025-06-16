@@ -13,10 +13,22 @@
           :default-active="currentRoute"
           @select="handleGo"
         >
-          <el-menu-item v-for="item in menuList" :key="item.value" :index="item.value">
-            <el-icon><component :is="item.icon" /></el-icon>
-            <template #title>{{ item.label }}</template>
-          </el-menu-item>
+          <template v-for="item in menuList" :key="item.value">
+            <el-menu-item v-if="!item.children?.length" :index="item.value">
+              <el-icon><component :is="item.icon" /></el-icon>
+              <template #title>{{ item.label }}</template>
+            </el-menu-item>
+
+            <el-sub-menu v-else :index="item.value">
+              <template #title>
+                <el-icon><component :is="item.icon" /></el-icon>
+                <span>{{ item.label }}</span>
+              </template>
+              <el-menu-item v-for="child in item.children" :key="child.value" :index="child.value">
+                <template #title>{{ child.label }}</template>
+              </el-menu-item>
+            </el-sub-menu>
+          </template>
         </el-menu>
       </div>
     </div>
@@ -135,6 +147,21 @@ const menuList = ref([
     icon: UserFilled,
     value: ROUTES.PC.PROP_TRADER_INFO_PC,
     label: t('PC.MENU.INFO')
+  },
+  {
+    icon: UserFilled,
+    value: ROUTES.PC.PROP_TRADER_SUPPORT_PC,
+    label: t('PC.MENU.SUPPORT'),
+    children: [
+      {
+        value: ROUTES.PC.CONTACT_US,
+        label: t('PC.MENU.CONTACT_US')
+      },
+      {
+        value: ROUTES.PC.MY_TICKETS,
+        label: t('PC.MENU.MY_TICKETS')
+      }
+    ]
   }
 ])
 

@@ -29,6 +29,8 @@ const RequestPayout = () => import('@/pc/views/prop-trader/pay-out/request/index
 const PropTraderAddChallenge = () => import('@/pc/views/prop-trader/add-challenge/index.vue')
 const PropTraderInfo = () => import('@/pc/views/prop-trader/info/index.vue')
 const PropTraderPayOrder = () => import('@/pc/views/prop-trader/pay-order/index.vue')
+const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact/index.vue')
+const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -215,6 +217,22 @@ export const pcNestedRoutes = [
             path: 'pay-order',
             name: ROUTES.PC.PAY_ORDER,
             component: PropTraderPayOrder,
+            meta: {
+              keepAlive: false
+            }
+          },
+          {
+            path: 'support/contact',
+            name: ROUTES.PC.CONTACT_US,
+            component: PropTraderContactUs,
+            meta: {
+              keepAlive: false
+            }
+          },
+          {
+            path: 'support/ticket',
+            name: ROUTES.PC.MY_TICKETS,
+            component: PropTraderMyTickets,
             meta: {
               keepAlive: false
             }
