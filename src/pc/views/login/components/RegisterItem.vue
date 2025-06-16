@@ -111,7 +111,7 @@
         @blur="handleAccountInfoBlur"
       >
         <template #left-icon>
-          <span style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">{{
+          <span style="color: #fff; font-size: 16px; font-weight: bold; margin-right: 2.67vw">{{
             phoneNumberCode
           }}</span>
         </template>

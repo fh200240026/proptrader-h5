@@ -108,7 +108,16 @@ import defaultAvatar from '@images/avatar.png'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
-import { House, Menu, Coin, Shop, Histogram, Wallet, UserFilled } from '@element-plus/icons-vue'
+import {
+  House,
+  Menu,
+  Coin,
+  Shop,
+  Histogram,
+  Wallet,
+  UserFilled,
+  CollectionTag
+} from '@element-plus/icons-vue'
 
 const { t, locale } = useI18n()
 
@@ -149,7 +158,7 @@ const menuList = ref([
     label: t('PC.MENU.INFO')
   },
   {
-    icon: UserFilled,
+    icon: CollectionTag,
     value: ROUTES.PC.PROP_TRADER_SUPPORT_PC,
     label: t('PC.MENU.SUPPORT'),
     children: [
