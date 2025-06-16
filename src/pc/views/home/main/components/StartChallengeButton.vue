@@ -36,10 +36,10 @@ const props = defineProps({
     type: Object,
     default: () => ({})
   },
-  // 链接地址，默认为添加挑战页面
+  // 链接地址，默认为PC端添加挑战页面
   to: {
     type: String,
-    default: ROUTES.ADD_CHALLENGE
+    default: ROUTES.PC.ADD_CHALLENGE
   },
   // 埋点类型
   burialPointType: {

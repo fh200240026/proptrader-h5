@@ -4,6 +4,7 @@
     :title="t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.TITLE')"
     width="400px"
     center
+    :align-center="true"
     destroy-on-close
     append-to-body
     class="pc-change-password-dialog"

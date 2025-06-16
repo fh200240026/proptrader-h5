@@ -9,7 +9,7 @@
       class-name="ad-modal"
     >
       <div class="ad-content">
-        <div class="auth-dialog">
+        <div :class="isPCDevice ? 'ignore-auth-dialog' : 'auth-dialog'">
           <div class="common-dialog-wrapper">
             <!-- 使用CommonDialog的样式，但不使用组件本身 -->
             <div class="common-dialog-content">
@@ -43,11 +43,14 @@ import { ROUTES } from '@/constants/routes'
 import router from '@/router'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { useI18n } from 'vue-i18n'
+import { useDeviceType } from '@/composables/useDeviceType'
 
 // 响应式状态
 const { data } = useAuthStore()
 
 const { t } = useI18n()
+
+const { isPCDevice } = useDeviceType()
 
 // 处理文本高亮的方法
 const formatHighlightText = text => {
@@ -242,7 +245,8 @@ const handleLogin = isRegister => {
   opacity: 0;
 }
 
-.auth-dialog {
+.auth-dialog,
+.ignore-auth-dialog {
   position: relative;
   display: flex;
   justify-content: center;
@@ -293,8 +297,7 @@ const handleLogin = isRegister => {
       width: 100%;
       height: 210px;
       border-radius: 8px;
-      background:
-        linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+      background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
         linear-gradient(
           203deg,
           rgb(255 243 23 / 23.5%) -2%,

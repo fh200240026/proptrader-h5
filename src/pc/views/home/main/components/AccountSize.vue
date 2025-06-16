@@ -755,7 +755,7 @@ const goToChallenge = () => {
     accountType: selectedVbsType.value,
     balance: currentBalanceValue.value
   }
-  router.push({ name: ROUTES.ADD_CHALLENGE, query: params })
+  router.push({ name: ROUTES.PC.ADD_CHALLENGE, query: params })
 }
 
 const handleGoTerms = () => {

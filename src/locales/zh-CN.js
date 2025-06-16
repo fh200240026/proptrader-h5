@@ -43,7 +43,14 @@ export const TEXTS = {
     CONTINUE_BROWSER: '继续使用浏览器',
     SIGN_IN: '登录',
     REMEMBER_ME: '记住我',
-    INVITE_FRIENDS: '邀请好友'
+    INVITE_FRIENDS: '邀请好友',
+    RESET: '复活',
+    CREDENTIALS: '凭证',
+    REFRESH: '刷新',
+    CHALLENGE_PHASE_CERTIFICATE: '挑战阶段证书',
+    CHALLENGE_PHASE_RESULT: '挑战阶段结果',
+    EVALUATION_PHASE_CERTIFICATE: '评估阶段证书',
+    EVALUATION_PHASE_RESULT: '评估阶段结果'
   },
   // 链接文本
   LINKS: {
@@ -576,6 +583,9 @@ export const TEXTS = {
     NEXT_LEVEL: {
       FAILED: '进入下一级别失败',
       NO_LOGIN_ID: '获取下一阶段账户信息失败'
+    },
+    RESET: {
+      FAILED: '复活失败，请重试'
     }
   },
   // 添加账户详情相关的文本

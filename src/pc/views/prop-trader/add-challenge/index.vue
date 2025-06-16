@@ -764,9 +764,8 @@ const handleBack = () => {
 
 const handleChallengeTypeChange = value => {
   formData.challengeType = value
-  if (value === 3) {
-    formData.accountType = 'pro'
-  }
+  // 设置对应的账户类型
+  setAccountType()
 }
 
 const handleBalanceChange = value => {
@@ -938,10 +937,69 @@ const handleConfirm = async () => {
   }
 }
 
+// 添加路由参数处理函数 - 参考移动端实现
+const setChallengeType = () => {
+  if (route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY') {
+    // 当来自PayLaterPay时，固定为2阶段挑战
+    return 0
+  }
+  // 检查路由参数是否特别指定了instant类型
+  if (route.query.challengeType === '3') {
+    return 3
+  }
+  // 优先使用路由参数中的 challengeType
+  return Number(route.query.challengeType) || 0
+}
+
+// 设置账户类型
+const setAccountType = () => {
+  // 当来自PayLaterPay时，固定为基础账户类型
+  if (route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY') {
+    formData.accountType = 'basic'
+    return
+  }
+
+  // 如果是instant挑战，固定为pro账户类型
+  if (formData.challengeType === 3) {
+    formData.accountType = 'pro'
+    return
+  }
+
+  // 如果路由参数中有 accountType，则使用该值
+  if (route.query.accountType && ['basic', 'pro'].includes(route.query.accountType)) {
+    formData.accountType = route.query.accountType
+  }
+}
+
+// 设置默认余额
+const setDefaultBalance = () => {
+  const availableAmounts = balanceAmounts.value || []
+  const balanceFromQuery = Number(route.query.balance)
+
+  // 如果 URL 中有余额参数且在可选范围内，则使用该余额
+  if (balanceFromQuery && availableAmounts.includes(balanceFromQuery)) {
+    formData.balance = balanceFromQuery
+  } else {
+    // 否则选择第一个可用选项
+    if (availableAmounts.length > 0) {
+      formData.balance = availableAmounts[0]
+    }
+  }
+}
+
+// 初始化表单数据
+const initializeFormData = () => {
+  formData.challengeType = setChallengeType()
+  setAccountType()
+}
+
 // Initialize data
 const initializeData = async () => {
   try {
     balanceAmountsLoading.value = true
+
+    // 首先初始化表单数据（从路由参数设置）
+    initializeFormData()
 
     await Promise.all([
       accountPriceStore.refreshAccountPriceData({
@@ -951,11 +1009,8 @@ const initializeData = async () => {
       fetchValidCoupons()
     ])
 
-    // Set default balance
-    const amounts = balanceAmounts.value
-    if (amounts.length > 0) {
-      formData.balance = amounts[0]
-    }
+    // Set default balance based on route params
+    setDefaultBalance()
 
     // 初始化支付方式
     await initializePaymentMethod()
@@ -984,17 +1039,24 @@ watch(
         fetchValidCoupons()
       ])
 
-      // Reset balance selection
-      const amounts = balanceAmounts.value
-      if (amounts.length > 0) {
-        formData.balance = amounts[0]
-      }
+      // Reset balance selection based on route params
+      setDefaultBalance()
     } catch (error) {
       ElMessage.error('Failed to load account data')
     } finally {
       balanceAmountsLoading.value = false
     }
   }
+)
+
+// 监听路由参数变化
+watch(
+  () => route.query,
+  () => {
+    initializeFormData()
+    setDefaultBalance()
+  },
+  { deep: true }
 )
 
 // 监听discountedPrice变化
