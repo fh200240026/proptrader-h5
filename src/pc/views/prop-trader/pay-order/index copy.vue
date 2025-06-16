@@ -469,7 +469,7 @@ const handlePay = async () => {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
         router.push({
-          name: ROUTES.ORIGIN_IFRAME,
+          name: ROUTES.PC.ORIGIN_IFRAME,
           query: {
             title: t('PAY_ORDER.TITLE'),
             key: BACK_ORIGIN_IFRAME_KEYS.PAY,

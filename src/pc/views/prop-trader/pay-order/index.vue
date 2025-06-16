@@ -263,6 +263,11 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
+  // 如果售价低于10，不允许使用优惠券
+  if (accountData.value.price < 10) {
+    return []
+  }
+
   const coupons = myCouponsStore.myCoupons?.data || []
 
   const filteredCoupons = coupons.filter(coupon => {
@@ -469,7 +474,7 @@ const handlePay = async () => {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
         router.push({
-          name: ROUTES.ORIGIN_IFRAME,
+          name: ROUTES.PC.ORIGIN_IFRAME,
           query: {
             title: t('PAY_ORDER.TITLE'),
             key: BACK_ORIGIN_IFRAME_KEYS.PAY,

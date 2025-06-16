@@ -263,7 +263,7 @@
               collapse-tags
               collapse-tags-tooltip
               popper-class="coupon-select-dropdown no-check-icon"
-              placement="bottom-end"
+              placement="bottom-start"
               @change="handleCouponChange"
             >
               <!-- 自定义显示内容 -->
@@ -354,15 +354,12 @@
       </div>
     </div>
 
-    <!-- 优惠券选择弹窗 - 已改用下拉选择器，保留备用 -->
-    <!-- <coupon-select-dialog
-      v-model="showCouponDialog"
-      :title="t('PAY_ORDER.SHEETS.COUPON.TITLE')"
-      :options="couponOptions"
-      :value="selectedCoupons"
-      @select="handleCouponDialogSelect"
-      @close="handleCouponDialogClose"
-    /> -->
+    <!-- KYC验证弹窗 -->
+    <kyc-verification-dialog
+      v-model:visible="showKycDialog"
+      :kyc-status="kycStatus"
+      @go-to-kyc="handleKycConfirm"
+    />
   </div>
 </template>
 
@@ -373,16 +370,33 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage, ElDialog } from 'element-plus'
 import { QuestionFilled, InfoFilled, Trophy, Check, ArrowRight } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
+import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-account-and-confirm-pay'
 import { useActualAmountStore } from '@/stores/actual-amount'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
-import { COUPON_STATE } from '@/constants/enums'
+import {
+  COUPON_STATE,
+  BURIAL_POINT_TYPE,
+  BURIAL_EVENT_TYPE_MAP,
+  POPUP_EVENTS
+} from '@/constants/enums'
+import { asyncWindowOpen } from '@/utils/window-utils'
+import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import {
+  triggerPopup,
+  addPopupListener,
+  removePopupListener,
+  POPUP_CLOSED_EVENT
+} from '@/utils/popup-event'
+import { updatePopupApi } from '@/server/api/update-popup'
+import { useConfirmPayStore } from '@/stores/confirm-pay'
 import Pdfh5 from 'pdfh5'
 import '@/pc/styles/pdfh5.css'
-import CouponSelectDialog from '@/pc/views/prop-trader/add-challenge/components/CouponSelectDialog.vue'
+
 import CouponCard from '@/pc/components/common/CouponCard.vue'
+import KycVerificationDialog from '@/pc/components/common/KycVerificationDialog.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -393,12 +407,17 @@ const accountPriceStore = useAccountPriceStore()
 const createRealAccountAndConfirmPayStore = useCreateRealAccountAndConfirmPayStore()
 const actualAmountStore = useActualAmountStore()
 const myCouponsStore = useMyCouponsStore()
+const confirmPayStore = useConfirmPayStore()
 
 // Loading states
 const balanceAmountsLoading = ref(false)
 const addChallengeLoading = ref(false)
 const actualAmountLoading = ref(false)
 const paymentMethodsLoading = ref(false)
+
+// KYC相关状态
+const showKycDialog = ref(false)
+const kycStatus = ref(0)
 
 // Form data
 const formData = reactive({
@@ -408,7 +427,8 @@ const formData = reactive({
   accountType: 'basic',
   paymentMethod: 0,
   couponsIds: [],
-  platform: 'MT5'
+  platform: 'MT5',
+  referralCode: ''
 })
 
 // Challenge types
@@ -492,7 +512,6 @@ const filteredPaymentMethods = computed(() => {
 })
 
 // 优惠券相关
-const showCouponDialog = ref(false)
 const selectedCoupons = ref([])
 const selectedCouponIds = ref([])
 
@@ -523,6 +542,11 @@ const fetchValidCoupons = async () => {
 
 // 优惠券选项
 const couponOptions = computed(() => {
+  // 如果售价低于10，不允许使用优惠券
+  if (currentPrice.value < 10) {
+    return []
+  }
+
   const coupons = myCouponsStore.myCoupons?.data || []
 
   const filteredCoupons = coupons.filter(coupon => {
@@ -566,16 +590,9 @@ const getSelectedCouponText = computed(() => {
   return 'Choose coupon'
 })
 
-const handleCouponDialogSelect = coupons => {
-  // 更新选中的优惠券
-  selectedCoupons.value = [...coupons]
-
-  // 更新表单数据中的优惠券ID列表
-  formData.couponsIds = selectedCoupons.value.map(c => c.id)
-}
-
-const handleCouponDialogClose = () => {
-  // 关闭弹窗时的处理逻辑
+const handleKycConfirm = () => {
+  showKycDialog.value = false
+  kycStatus.value = 1 // 设置为完成 KYC 状态
 }
 
 const handleCouponChange = selectedIds => {
@@ -774,6 +791,14 @@ const handleConfirm = async () => {
   try {
     addChallengeLoading.value = true
 
+    // 点击【Confirm & Proceed to payment】按钮埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON]
+      })
+    )
+
     // 参数验证
     if (!formData.balance) {
       ElMessage.warning(t('ADD_CHALLENGE.VALIDATION.SELECT_BALANCE'))
@@ -791,40 +816,122 @@ const handleConfirm = async () => {
       return
     }
 
-    const params = {
-      balance: formData.balance,
-      leverage: formData.accountType === 'basic' ? 100 : 30,
-      paymentMethods: formData.paymentMethod,
-      couponsIds: formData.couponsIds,
-      challengeType: formData.challengeType
+    let result
+
+    // 判断是否是从PayLaterPay页面进入
+    if (isFromPayLaterPay.value) {
+      // 使用 confirmPay 接口
+      const confirmPayParams = {
+        id: route.query.ftmoChallengeOrderId, // 从路由获取 ftmoChallengeOrderId 参数
+        paymentMethods: formData.paymentMethod,
+        couponsIds: formData.couponsIds
+      }
+
+      result = await confirmPayStore.confirmPay(confirmPayParams)
+    } else {
+      // 准备创建账户和支付的统一参数
+      const params = {
+        balance: formData.balance,
+        leverage: formData.accountType === 'basic' ? 100 : 30,
+        paymentMethods: formData.paymentMethod,
+        couponsIds: formData.couponsIds,
+        popupCode: route.query.popupCode,
+        challengeType: formData.challengeType
+      }
+
+      // 如果有推荐码才添加到参数中
+      if (formData.referralCode) {
+        params.referralCode = formData.referralCode
+      }
+
+      // 调用统一接口
+      try {
+        result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
+      } catch (error) {
+        // 处理错误码 1008，显示 KYC 验证弹窗
+        if (error.code === '1008') {
+          kycStatus.value = 0 // 设置为未完成 KYC 状态
+          showKycDialog.value = true
+          return
+        }
+        // 处理错误码 9999，显示接口报错信息提示
+        if (error.code === '9999') {
+          ElMessage.error(error.msg || error.message)
+          return
+        }
+        throw error
+      }
     }
 
-    const result = await createRealAccountAndConfirmPayStore.createRealAccountAndConfirmPay(params)
-
     if (formData.paymentMethod === 0) {
-      // 钱包支付成功，跳转到账户页面
-      ElMessage.success(t('ADD_CHALLENGE.PAYMENT_SUCCESS'))
-      router.push({ name: ROUTES.PC.ACCOUNTS_OVERVIEW })
+      // 钱包支付方式
+      // 购买成功埋点
+      Promise.resolve(
+        saveProBurialPointLogApi({
+          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
+          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
+        })
+      )
+
+      // 检查是否需要显示弹窗
+      if (result.isNeedPopup === 1) {
+        // 先触发弹窗
+        triggerPopup(POPUP_EVENTS.PAY_SUCCESS_CONGRATULATION)
+        // 更新弹窗状态
+        try {
+          await updatePopupApi({ login: result.login })
+        } catch (error) {
+          console.error('Failed to update popup status:', error)
+        }
+      } else {
+        ElMessage.success(t('ADD_CHALLENGE.PAYMENT_SUCCESS'))
+        router.push({ name: ROUTES.PC.ACCOUNTS_OVERVIEW })
+      }
     } else if (result.payLink) {
       // 其他支付方式处理
       if (result.linkType === 0) {
+        // 泰铢支付方式需要在新窗口打开 或者 FPX支付方式需要在新窗口打开
+        if (formData.paymentMethod === 6 || formData.paymentMethod === 4) {
+          await asyncWindowOpen(result.payLink)
+          return
+        }
         // 外部链接 - USDT或其他第三方支付
-        window.open(result.payLink, '_blank')
+        router.push({
+          name: ROUTES.PC.ORIGIN_IFRAME,
+          query: {
+            title: t('ORIGIN_IFRAME.PAY'),
+            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+            link: result.payLink ? encodeURIComponent(result.payLink) : ''
+          }
+        })
+        return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
-        router.push({
-          name: ROUTES.PC.PROP_TRADER_BILLING,
-          query: { id: result.login, amount: discountedPrice.value }
-        })
+        if (formData.paymentMethod === 3) {
+          router.push({
+            name: ROUTES.PC.PROP_TRADER_BILLING,
+            query: { id: result.login, amount: discountedPrice.value }
+          })
+        } else {
+          router.push({
+            name: ROUTES.PC.PROP_TRADER_BILLING,
+            query: { amount: discountedPrice.value }
+          })
+        }
+        return
       } else {
         router.push({ name: ROUTES.PC.ACCOUNTS_OVERVIEW })
       }
+    } else {
+      throw new Error('Payment link not found')
     }
   } catch (error) {
     ElMessage.error(error.message || t('ERRORS.ACCOUNT.CREATE_FAILED'))
+    // 如果是钱包支付方式且错误码为1003（余额不足），跳转到入金页面
     if (formData.paymentMethod === 0 && error.code === '1003') {
-      // 余额不足，可以跳转到充值页面
       ElMessage.warning(t('ERRORS.ACCOUNT.INSUFFICIENT_BALANCE'))
+      // 可以在这里添加跳转到充值页面的逻辑
+      // router.push({ name: ROUTES.ADD_DEPOSIT_FUNDS })
     }
   } finally {
     addChallengeLoading.value = false
@@ -997,6 +1104,7 @@ defineOptions({
     border-radius: 8px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
     margin-bottom: 24px;
+    overflow: auto;
   }
 
   .form-section {
@@ -1164,12 +1272,14 @@ defineOptions({
 
   .price-section {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: 24px 40px;
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+    overflow: auto;
 
     .price-info {
       .price-display {

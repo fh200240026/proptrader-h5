@@ -29,6 +29,7 @@ const RequestPayout = () => import('@/pc/views/prop-trader/pay-out/request/index
 const PropTraderAddChallenge = () => import('@/pc/views/prop-trader/add-challenge/index.vue')
 const PropTraderInfo = () => import('@/pc/views/prop-trader/info/index.vue')
 const PropTraderPayOrder = () => import('@/pc/views/prop-trader/pay-order/index.vue')
+const PCOriginIframe = () => import('@/pc/views/origin-iframe/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -237,6 +238,14 @@ export const pcNestedRoutes = [
         meta: {
           keepAlive: true,
           themeColor: '#01272e'
+        }
+      },
+      {
+        path: '/origin-iframe',
+        name: ROUTES.PC.ORIGIN_IFRAME,
+        component: PCOriginIframe,
+        meta: {
+          keepAlive: false
         }
       }
     ]
