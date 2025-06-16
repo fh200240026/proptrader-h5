@@ -475,14 +475,14 @@ onMounted(async () => {
         : instantAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
-    const formattedBalance = '2K'
+    const formattedBalance = balanceOptions.value[0] || '2K'
     if (balanceOptions.value.includes(formattedBalance)) {
       selectedBalance.value = formattedBalance
     } else if (balanceOptions.value.length > 0) {
       selectedBalance.value = balanceOptions.value[0]
     }
   } else {
-    selectedBalance.value = '2K'
+    selectedBalance.value = balanceOptions.value[0] || '2K'
   }
   console.log('Initial selectedBalance:', selectedBalance.value)
 
