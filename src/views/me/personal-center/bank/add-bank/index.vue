@@ -266,6 +266,7 @@ const formData = reactive({
   type: '',
   currency: '',
   bankName: '',
+  bankCode: '',
   accountNo: '',
   accountName: '',
   usdtUrl: '',
@@ -352,6 +353,13 @@ const bankNameOptions = computed(() => {
 // 选择银行名称
 const handleSelectBankName = action => {
   formData.bankName = action.value
+
+  // 根据选择的银行名称找到对应的银行代码
+  const selectedBank = bankNameListStore.bankNameList.find(item => item.bankName === action.value)
+  if (selectedBank) {
+    formData.bankCode = selectedBank.bankCode
+  }
+
   showBankNameSheet.value = false
 }
 
@@ -465,9 +473,10 @@ const handleSave = async () => {
     if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
       submitData.usdtUrl = formData.usdtUrl
     } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-      // 当货币类型不为 INR 时，添加银行名称
+      // 当货币类型不为 INR 时，添加银行名称和银行代码
       if (formData.currency !== 2) {
         submitData.bankName = formData.bankName
+        submitData.bankCode = formData.bankCode
       }
       submitData.accountNo = formData.accountNo
       submitData.accountName = formData.accountName
@@ -509,6 +518,7 @@ const resetForm = () => {
     type: '',
     currency: '',
     bankName: '',
+    bankCode: '',
     accountNo: '',
     accountName: '',
     usdtUrl: '',
