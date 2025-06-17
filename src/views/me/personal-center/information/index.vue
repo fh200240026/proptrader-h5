@@ -95,11 +95,11 @@
                 <template #label>
                   <span class="required">*</span>
                   {{ t('ME.INFORMATION.NATIONALITY') }}
-                  <img
+                  <!-- <img
                     class="icon-detail"
                     src="@/assets/images/icon_xiangqing@2x.png"
                     @click.stop="handleNationalityInfoClick"
-                  />
+                  /> -->
                 </template>
                 <template #right-icon>
                   <van-icon v-if="showSaveButton" name="arrow-down" color="#fff" size="14" />

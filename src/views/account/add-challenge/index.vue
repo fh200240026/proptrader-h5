@@ -341,6 +341,9 @@
                     />
                     <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
                   </div>
+                  <div v-else-if="option.value === 9" class="payment-info-visa">
+                    <img class="visa-icon" src="@/assets/images/payment-methods-VISA@2x.png" />
+                  </div>
                   <div v-else-if="option.value !== 4" class="payment-info-container">
                     <img
                       v-if="option.value === 0"
@@ -813,8 +816,12 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX支付方式需要在新窗口打开
-        if (formData.paymentMethod === 6 || formData.paymentMethod === 4) {
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 支付方式需要在新窗口打开
+        if (
+          formData.paymentMethod === 6 ||
+          formData.paymentMethod === 4 ||
+          formData.paymentMethod === 9
+        ) {
           await asyncWindowOpen(result.payLink)
           return
         }
@@ -2367,6 +2374,20 @@ const handleKycCancel = () => {
             font-family: $font-family-sf-ui-display;
             font-size: 10px;
             opacity: 0.8;
+          }
+        }
+
+        .payment-info-visa {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 162px;
+          height: 44px;
+
+          .visa-icon {
+            width: 60px;
+            height: 24px;
+            object-fit: contain;
           }
         }
 
