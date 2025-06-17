@@ -1,18 +1,13 @@
 <template>
   <div class="affiliate-banner-pc">
     <div class="banner-content">
-      <h1 class="banner-title">{{ t('AFFILIATE.PAGE_TITLE', 'Affiliate') }}</h1>
-      <p class="partner-text">{{ t('AFFILIATE.BANNER.PARTNER_TEXT', 'V Prop Trader Partner') }}</p>
+      <h1 class="banner-title">{{ t('PC.AFFILIATE.PAGE_TITLE') }}</h1>
+      <p class="partner-text">{{ t('PC.AFFILIATE.BANNER.PARTNER_TEXT') }}</p>
       <p class="commission-structure-text">
-        {{ t('AFFILIATE.BANNER.COMMISSION_STRUCTURE', 'Commission Structure') }}
+        {{ t('PC.AFFILIATE.BANNER.COMMISSION_STRUCTURE') }}
       </p>
       <p class="earn-text">
-        {{
-          t(
-            'AFFILIATE.BANNER.EARN_UP_TO',
-            'Earn up to 20% in commission paid out for each of your referral efforts!'
-          )
-        }}
+        {{ t('PC.AFFILIATE.BANNER.EARN_UP_TO') }}
       </p>
     </div>
   </div>

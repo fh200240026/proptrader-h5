@@ -7,19 +7,12 @@
         </div>
       </div>
       <div class="team-right">
-        <h2 class="team-title">Our Team</h2>
+        <h2 class="team-title">{{ t('PC.ABOUT_US.TEAM.TITLE') }}</h2>
         <p class="team-description">
-          V Prop Trader is a place where talent is cherished and cultivated. Our team is built by
-          highly committed professionals, but what truly stands behind the success of V Prop Trader
-          is tight cooperation between our agents and the overall friendly spirit that rules our
-          company. Thanks to close coordination with our team members.
+          {{ t('PC.ABOUT_US.TEAM.DESCRIPTION_LINE1') }}
         </p>
         <p class="team-description">
-          Every colleague is an expert in their field just as our V Prop Traders are experts in
-          trading. With smart V Prop Trader Team leaders our associates are secondary to satisfy
-          their trading needs. Providing with a 1v2.4 customer care, creating an analytic trading
-          environment with the best possible conditions, or providing high-class education - all of
-          that is a part of our goal. Trading is our passion.
+          {{ t('PC.ABOUT_US.TEAM.DESCRIPTION_LINE2') }}
         </p>
       </div>
     </div>

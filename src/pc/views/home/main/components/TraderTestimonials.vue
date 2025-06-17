@@ -1,6 +1,6 @@
 <template>
   <div class="trader-testimonials">
-    <h2 class="section-title">{{ t('HOME.TRADER_TESTIMONIALS.TITLE') }}</h2>
+    <h2 class="section-title" v-html="t('HOME.TRADER_TESTIMONIALS.TITLE')"></h2>
     <div
       class="testimonials-slider"
       v-optional-scroll="{

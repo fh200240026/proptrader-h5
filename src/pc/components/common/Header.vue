@@ -494,14 +494,14 @@ onUnmounted(() => {
 
   .header-actions {
     display: flex;
-    gap: 10px;
+    gap: 16px;
     color: #fff;
 
     .header-btn {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 118px;
+      min-width: 118px;
       height: 44px;
       padding: 0 16px;
       border-radius: 10px;
@@ -509,7 +509,6 @@ onUnmounted(() => {
     }
 
     .signup-btn {
-      height: 34px;
       padding: 0 16px;
       background: transparent;
       color: #fff;
@@ -526,7 +525,6 @@ onUnmounted(() => {
     }
 
     .login-btn {
-      height: 34px;
       padding: 0 16px;
       background: #e25728;
       color: #fff;

@@ -9,17 +9,12 @@
           />
         </div>
         <div class="text-container">
-          <h2>{{ t('AFFILIATE.JOIN_PROGRAMME.TITLE', 'Join our Affiliate Programme') }}</h2>
+          <h2>{{ t('PC.AFFILIATE.JOIN_PROGRAMME.TITLE') }}</h2>
           <p class="subtitle">
-            {{ t('AFFILIATE.JOIN_PROGRAMME.SUBTITLE', 'Fulfil your potential to the maximum') }}
+            {{ t('PC.AFFILIATE.JOIN_PROGRAMME.SUBTITLE') }}
           </p>
           <p class="description">
-            {{
-              t(
-                'AFFILIATE.JOIN_PROGRAMME.DESCRIPTION',
-                'Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme. Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we will reach out to discuss the next steps.'
-              )
-            }}
+            {{ t('PC.AFFILIATE.JOIN_PROGRAMME.DESCRIPTION') }}
           </p>
         </div>
       </div>

@@ -759,7 +759,7 @@ const goToChallenge = () => {
 }
 
 const handleGoTerms = () => {
-  router.push({ name: ROUTES.TERMS })
+  router.push({ name: ROUTES.PC.TERMS })
 }
 
 const getCurrentValueIsNull = (item, index) => {

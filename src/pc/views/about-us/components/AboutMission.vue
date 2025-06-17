@@ -2,16 +2,12 @@
   <div class="about-mission-pc">
     <div class="mission-container">
       <div class="mission-left">
-        <h2 class="mission-title">Our Mission</h2>
+        <h2 class="mission-title">{{ t('PC.ABOUT_US.MISSION.TITLE') }}</h2>
         <p class="mission-description">
-          We are continuously developing this project into an international investment company. This
-          change will allow us to create a global platform where, at certain points, we will be able
-          to offer a unique composition of retail traders trading for our company to investors with
-          the possibility to invest in a portfolio of traders of their choice.
+          {{ t('PC.ABOUT_US.MISSION.DESCRIPTION_LINE1') }}
         </p>
         <p class="mission-description">
-          Let's get together to create a global community of successful retail traders and build an
-          investment portfolio that has no precedent in the world.
+          {{ t('PC.ABOUT_US.MISSION.DESCRIPTION_LINE2') }}
         </p>
       </div>
       <div class="mission-right">

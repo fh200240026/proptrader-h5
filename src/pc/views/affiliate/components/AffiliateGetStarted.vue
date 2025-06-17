@@ -1,22 +1,12 @@
 <template>
   <div class="affiliate-get-started-pc">
-    <h2>{{ t('AFFILIATE.GET_STARTED.TITLE', 'Ready to get started?') }}</h2>
+    <h2>{{ t('PC.AFFILIATE.GET_STARTED.TITLE') }}</h2>
     <p>
-      {{
-        t(
-          'AFFILIATE.GET_STARTED.DESCRIPTION_LINE1',
-          "Once you're ready, hit register to find the registration form of our Affiliate Programme."
-        )
-      }}
-      {{
-        t(
-          'AFFILIATE.GET_STARTED.DESCRIPTION_LINE2',
-          "Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner."
-        )
-      }}
+      {{ t('PC.AFFILIATE.GET_STARTED.DESCRIPTION_LINE1') }}
+      {{ t('PC.AFFILIATE.GET_STARTED.DESCRIPTION_LINE2') }}
     </p>
     <button class="register-button" @click="handleRegister">
-      {{ t('AFFILIATE.GET_STARTED.REGISTER_BUTTON', 'Register') }}
+      {{ t('PC.AFFILIATE.GET_STARTED.REGISTER_BUTTON') }}
     </button>
   </div>
 </template>
