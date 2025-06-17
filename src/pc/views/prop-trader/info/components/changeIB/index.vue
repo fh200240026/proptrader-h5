@@ -15,13 +15,6 @@
       <el-form-item :label="t('PC.PROP_TRADER.INFO.CHANGE_IB.reason')" prop="reason">
         <el-input v-model="formData.reason" type="textarea" :rows="4" clearable />
       </el-form-item>
-      <el-form-item :label="' '" prop="comfirm1">
-        <el-checkbox
-          v-model="formData.comfirm1"
-          :label="t('PC.PROP_TRADER.INFO.CHANGE_IB.comfirm1')"
-          size="large"
-        />
-      </el-form-item>
       <el-form-item :label="' '" prop="comfirm2">
         <el-checkbox
           v-model="formData.comfirm2"
@@ -36,23 +29,6 @@
         </el-button>
       </el-form-item>
     </el-form>
-    <el-alert
-      style="
-        width: 500px;
-        margin: 0 auto;
-        background-color: #fff2f0;
-        color: #333;
-        border: 1px solid #ffccc7;
-      "
-      :closable="false"
-    >
-      <template #title>
-        <div style="font-weight: bold; margin-bottom: 10px">
-          {{ t('PC.PROP_TRADER.INFO.CHANGE_IB.NOTE') }}
-        </div>
-        <div v-html="t('PC.PROP_TRADER.INFO.CHANGE_IB.TIP')"></div>
-      </template>
-    </el-alert>
   </el-card>
 </template>
 
@@ -70,7 +46,6 @@ const form = ref(null)
 const formData = reactive({
   ibAccount: '',
   reason: '',
-  comfirm1: false,
   comfirm2: false
 })
 

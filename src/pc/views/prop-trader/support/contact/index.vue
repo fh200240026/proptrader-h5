@@ -7,7 +7,7 @@
           <el-icon><Message /></el-icon>
           <span>support@vebson.com</span>
         </div>
-        <div class="info-item">
+        <div v-if="data.whatsappNumber" class="info-item">
           <el-icon><Link /></el-icon>
           <span class="info-text" @click="handleGo(`https://wa.me/${data.whatsappNumber}`)">{{
             $t('PC.PROP_TRADER.CONTACT_US.Contact')

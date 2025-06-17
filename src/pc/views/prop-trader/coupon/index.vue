@@ -80,11 +80,11 @@ import CouponCard from './CouponCard.vue'
 
 // 优惠券类型标签
 const typeTabs = [
-  { label: t('MY_COUPONS.TABS.REFERRAL'), value: COUPON_TYPE.REFERRAL },
+  // { label: t('MY_COUPONS.TABS.REFERRAL'), value: COUPON_TYPE.REFERRAL },
   { label: t('MY_COUPONS.TABS.LOYALTY'), value: COUPON_TYPE.LOYALTY },
   { label: t('MY_COUPONS.TABS.VIP'), value: COUPON_TYPE.VIP }
 ]
-const currentTypeTab = ref(COUPON_TYPE.REFERRAL)
+const currentTypeTab = ref(typeTabs[0].value)
 
 // 获取当前类型的说明文本
 const currentDescription = computed(() => {

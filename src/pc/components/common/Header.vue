@@ -20,7 +20,11 @@
       </div>
       <!-- 右侧按钮 -->
       <div v-if="!token" class="header-actions">
-        <button class="header-btn signup-btn" plain @click="navigateTo(ROUTES.LOGIN)">
+        <button
+          class="header-btn signup-btn"
+          plain
+          @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
+        >
           Sign up
         </button>
         <button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.LOGIN)">
@@ -145,7 +149,7 @@ const { locale } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
-const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const token = ref(Cookies.get('VEBSON_PROP_TRADER_TOKEN'))
 
 const userStore = useCurrentUserInfoStore()
 // 计算头像路径
@@ -178,9 +182,9 @@ const navItems = ref([
 ])
 
 // 导航函数
-const navigateTo = name => {
+const navigateTo = (name, query) => {
   closeSubMenuImmediately()
-  router.push({ name })
+  router.push({ name, query })
 }
 
 // 判断当前路由是否激活
@@ -361,7 +365,8 @@ const handleLogout = async () => {
     // 重置所有 store
     resetAllStores()
     Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
-    router.push({ name: ROUTES.LOGIN })
+    token.value = ''
+    router.push({ name: ROUTES.PC.HOME })
   } finally {
     logoutLoading.value = false
   }

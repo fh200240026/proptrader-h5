@@ -5,7 +5,7 @@
       <div class="text">{{ $t('PC.FOOTER.HEADER') }}</div>
       <div class="btn-group">
         <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN1') }}</div>
-        <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN2') }}</div>
+        <!-- <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN2') }}</div> -->
       </div>
     </div>
     <div class="footer-bar">
