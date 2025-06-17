@@ -172,7 +172,7 @@ export const TEXTS = {
       message: 'A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.',
       message_two:
         'A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.',
-      message_instant: `A taxa é reembolsada com a primeira recompensa quando se torna um Trader V Prop.`
+      message_instant: `A taxa de avaliação não é reembolsável.`
     },
     profitTarget: {
       title: 'Meta de Lucro',
@@ -1534,8 +1534,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'A partir de $9.99',
-        TITLE_LINE2: 'O último preço',
-        TITLE_LINE3: 'do mundo!',
+        TITLE_LINE2: 'Preço mais baixo do mundo!',
         CHALLENGE_NOW: 'Desafie agora'
       }
     },

@@ -170,8 +170,7 @@ export const TEXTS = {
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
       message_two:
         'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.',
-      message_instant:
-        'Yuran ini akan dikembalikan kepada anda bersama ganjaran pertama apabila anda menjadi Pedagang V Prop.'
+      message_instant: `Yuran penilaian tidak boleh dikembalikan.`
     },
     profitTarget: {
       title: 'Sasaran Keuntungan',
@@ -1524,8 +1523,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'Bermula dari $9.99',
-        TITLE_LINE2: 'Harga terakhir',
-        TITLE_LINE3: 'di dunia!',
+        TITLE_LINE2: 'Harga terakhir di dunia!',
         CHALLENGE_NOW: 'Cabaran sekarang'
       }
     },

@@ -171,8 +171,7 @@ export const TEXTS = {
         'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.',
       message_two:
         'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.',
-      message_instant:
-        'Biaya ini akan diganti kepada Anda dengan hadiah pertama saat Anda menjadi Trader V Prop.'
+      message_instant: `Biaya penilaian tidak dapat dikembalikan.`
     },
     profitTarget: {
       title: 'Target Profit',
@@ -1528,8 +1527,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'Mulai dari $9.99',
-        TITLE_LINE2: 'Harga terakhir',
-        TITLE_LINE3: 'di dunia!',
+        TITLE_LINE2: 'Harga terakhir di dunia!',
         CHALLENGE_NOW: 'Tantang sekarang'
       }
     },

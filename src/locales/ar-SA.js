@@ -169,7 +169,7 @@ export const TEXTS = {
       title: 'الرسوم',
       message: 'يتم استرداد الرسوم لك مع أول مكافأة عندما تصبح متداولًا في V Prop.',
       message_two: 'يتم استرداد الرسوم لك مع أول مكافأة عندما تصبح متداولًا في V Prop.',
-      message_instant: 'يتم استرداد الرسوم لك مع أول مكافأة عندما تصبح متداولًا في V Prop.'
+      message_instant: `الرسوم المدفوعة للتقييم لا يمكن استردادها.`
     },
     profitTarget: {
       title: 'هدف الربح',
@@ -1522,8 +1522,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: 'ابدأ من 9.99 دولار',
-        TITLE_LINE2: 'آخر سعر في',
-        TITLE_LINE3: 'العالم!',
+        TITLE_LINE2: 'آخر سعر في العالم!',
         CHALLENGE_NOW: 'ابدأ التحدي الآن'
       }
     },

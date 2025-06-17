@@ -176,7 +176,7 @@ export const TEXTS = {
       title: '费用',
       message: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
       message_two: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。',
-      message_instant: '当您成为 V Prop 交易员时，费用将在您获得第一笔奖励时返还给您。'
+      message_instant: `评估费用不退还。`
     },
     profitTarget: {
       title: '盈利目标',
@@ -1518,8 +1518,7 @@ export const TEXTS = {
       },
       STAR_FROM: {
         TITLE_LINE1: '从$9.99起',
-        TITLE_LINE2: '全球',
-        TITLE_LINE3: '最低价!',
+        TITLE_LINE2: '全球最低价!',
         CHALLENGE_NOW: '立即挑战'
       }
     },
