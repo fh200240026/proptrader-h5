@@ -107,7 +107,7 @@
         </div>
 
         <!-- Account Balance -->
-        <div class="form-section" v-el-loading="{ show: balanceAmountsLoading, height: '100%' }">
+        <div class="form-section" v-el-loading="{ show: balanceAmountsLoading, height: 'auto' }">
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}</div>
           <div class="balance-container">
             <div v-for="amount in balanceAmounts" :key="amount" class="balance-item-wrapper">
@@ -1126,12 +1126,13 @@ defineOptions({
 
 <style lang="scss" scoped>
 .pc-add-challenge {
+  position: relative;
   min-height: 100vh;
   background: #f8f9fa;
 
   .add-challenge-container {
     margin: 0 auto;
-    padding: 32px 24px;
+    padding: 32px 24px 120px; // 增加底部padding为price-section留空间
   }
 
   .page-header {
@@ -1333,14 +1334,19 @@ defineOptions({
   }
 
   .price-section {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 250px;
+    z-index: 100;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: 24px 40px;
     background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+    flex-wrap: wrap;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 12%);
     overflow: auto;
 
     .price-info {
