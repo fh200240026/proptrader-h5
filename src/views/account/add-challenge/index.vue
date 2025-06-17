@@ -423,16 +423,20 @@
         <div class="price">
           <span class="current-price">
             {{ displayPrice }}
-            <span v-if="formData.paymentMethod !== 0" class="currency-text">{{
-              currentCurrency
-            }}</span>
+            <span
+              v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+              class="currency-text"
+              >{{ currentCurrency }}</span
+            >
           </span>
 
           <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
             {{ displayOriginalPrice }}
-            <span v-if="formData.paymentMethod !== 0" class="currency-text">{{
-              currentCurrency
-            }}</span>
+            <span
+              v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+              class="currency-text"
+              >{{ currentCurrency }}</span
+            >
           </span>
         </div>
         <div class="label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
