@@ -69,6 +69,7 @@
                   v-model="formData.paymentMethod"
                   :placeholder="t('PAY_ORDER.VALUES.CHOOSE')"
                   class="payment-select"
+                  placement="bottom-end"
                   @change="handlePaymentSelect"
                 >
                   <el-option
@@ -534,10 +535,12 @@ defineOptions({
 
 <style lang="scss" scoped>
 .prop-trader-pay-order {
-  min-height: 100vh;
+  height: 100%;
   background: #f8f9fa;
 
   .pay-order-container {
+    display: flex;
+    height: 100%;
     margin: 0 auto;
     padding: 32px 24px;
   }
@@ -558,6 +561,7 @@ defineOptions({
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    flex: 1;
   }
 
   .order-card {

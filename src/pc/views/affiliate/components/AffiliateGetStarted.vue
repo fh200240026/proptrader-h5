@@ -25,13 +25,24 @@
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { useAuthStore } from '@/stores/auth-dialog'
 
 const { t } = useI18n()
 const router = useRouter()
+const { checkIsLogin } = useAuthStore()
 
 const handleRegister = () => {
-  console.log('Navigate to registration')
-  alert('Registration form/page would open here.')
+  // 检查登录状态
+  if (checkIsLogin()) {
+    // 已登录，跳转到prop trader主页
+    router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
+  } else {
+    // 未登录，跳转到注册页
+    router.push({
+      name: ROUTES.LOGIN,
+      query: { isRegister: true }
+    })
+  }
 }
 </script>
 

@@ -12,10 +12,7 @@
         <div class="info-group">
           <p>LEGAL: This website is operated by V Prop Trader LTD Registration No: 2023-00468</p>
           <p>Contact us at:</p>
-          <p><a href="mailto:support@V.Prop.Trader.com">support@V.Prop.Trader.com</a></p>
-          <p><a href="mailto:accounts@V.Prop.Trader.com">accounts@V.Prop.Trader.com</a></p>
-          <p><a href="mailto:info@V.Prop.Trader.com">info@V.Prop.Trader.com</a></p>
-          <p><a href="tel:+254708780928">+254 708780928</a></p>
+          <p><a href="mailto:support@vproptrader.com">support@vproptrader.com</a></p>
         </div>
 
         <div class="info-group">

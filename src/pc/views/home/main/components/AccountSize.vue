@@ -1069,7 +1069,6 @@ const isLastStep = index => {
   background: rgb(255 255 255 / 8%);
   border-radius: 16px;
   backdrop-filter: blur(20px);
-  border: 1px solid rgb(255 255 255 / 10%);
   flex-shrink: 0;
 }
 

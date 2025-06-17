@@ -1,6 +1,6 @@
 <template>
   <teleport to="body">
-    <div class="video-player-modal" v-if="visible">
+    <div class="ignore-video-player-modal" v-if="visible">
       <div class="modal-content">
         <img
           class="close-btn"
@@ -81,7 +81,7 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.video-player-modal {
+.ignore-video-player-modal {
   position: fixed;
   top: 0;
   left: 0;
