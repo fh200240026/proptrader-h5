@@ -109,6 +109,7 @@
         <!-- Account Balance -->
         <div class="form-section" v-el-loading="{ show: balanceAmountsLoading, height: '100%' }">
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}</div>
+
           <div class="balance-container">
             <div v-for="amount in balanceAmounts" :key="amount" class="balance-item-wrapper">
               <!-- 促销标签 -->
@@ -121,7 +122,7 @@
                 class="balance-button"
                 @click="handleBalanceChange(amount)"
               >
-                {{ amount.toLocaleString() }} USD
+                {{ formatAmount(amount) }} USD
               </el-button>
             </div>
           </div>
@@ -324,23 +325,46 @@
 
       <!-- 价格和确认按钮 -->
       <div class="price-section">
-        <div class="price-info" v-el-loading="{ show: actualAmountLoading, height: '100%' }">
-          <div class="price-display">
-            <span class="current-price">
-              {{ displayPrice }}
-              <span v-if="formData.paymentMethod !== 0" class="currency-text">
-                {{ currentCurrency }}
-              </span>
-            </span>
-            <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
-              {{ displayOriginalPrice }}
-              <span v-if="formData.paymentMethod !== 0" class="currency-text">
-                {{ currentCurrency }}
-              </span>
-            </span>
-          </div>
-          <div class="price-label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
-        </div>
+        <LoadingSlot
+          :loading="actualAmountLoading"
+          loading-text="Calculating price..."
+          class="price-loading-wrapper"
+          height="66px"
+          :spinner-size="28"
+          :text-size="14"
+          justify="flex-start"
+          align="flex-start"
+        >
+          <!-- 默认价格显示 -->
+          <template #default>
+            <div class="price-info">
+              <div class="price-display">
+                <span class="current-price">
+                  {{ displayPrice }}
+                  <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                    {{ currentCurrency }}
+                  </span>
+                </span>
+                <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
+                  {{ displayOriginalPrice }}
+                  <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                    {{ currentCurrency }}
+                  </span>
+                </span>
+              </div>
+              <div class="price-label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
+            </div>
+          </template>
+
+          <!-- 价格loading插槽 -->
+          <!-- <template #loading>
+            <div class="price-loading">
+              <div class="price-loading-spinner"></div>
+              <div class="price-loading-text">Calculating price...</div>
+            </div>
+          </template> -->
+        </LoadingSlot>
+
         <el-button
           type="primary"
           size="large"
@@ -397,6 +421,7 @@ import '@/pc/styles/pdfh5.css'
 
 import CouponCard from '@/pc/components/common/CouponCard.vue'
 import KycVerificationDialog from '@/pc/components/common/KycVerificationDialog.vue'
+import LoadingSlot from '@/pc/components/common/LoadingSlot.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -755,6 +780,12 @@ const getBuyOneGetOneInfo = amount => {
 
   const giftAmount = giftAmountMap.get(amount)
   return `Buy a $${amount?.toLocaleString()} account and get an additional $${giftAmount?.toLocaleString()} account for free!`
+}
+
+// 格式化金额，使用空格分隔
+const formatAmount = amount => {
+  if (!amount) return ''
+  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }
 
 // Event handlers
@@ -1126,12 +1157,13 @@ defineOptions({
 
 <style lang="scss" scoped>
 .pc-add-challenge {
+  position: relative;
   min-height: 100vh;
   background: #f8f9fa;
 
   .add-challenge-container {
     margin: 0 auto;
-    padding: 32px 24px;
+    padding: 32px 24px 120px; // 增加底部padding为price-section留空间
   }
 
   .page-header {
@@ -1333,14 +1365,19 @@ defineOptions({
   }
 
   .price-section {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 250px;
+    z-index: 100;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: 24px 40px;
     background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+    flex-wrap: wrap;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 12%);
     overflow: auto;
 
     .price-info {
@@ -1718,7 +1755,7 @@ defineOptions({
   .terms-content {
     position: relative;
     width: 100%;
-    height: 600px;
+    height: 800px;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
@@ -1780,6 +1817,46 @@ defineOptions({
         }
       }
     }
+  }
+}
+
+// 价格加载样式
+.price-loading-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.price-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 66px;
+  gap: 12px;
+
+  .price-loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid $primary-color-pc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .price-loading-text {
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }
 </style>

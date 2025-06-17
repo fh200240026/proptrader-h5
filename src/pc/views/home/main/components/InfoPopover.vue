@@ -1,6 +1,15 @@
 <template>
   <div class="info-popover-wrapper" :class="{ 'info-visible': localVisible }">
-    <div v-show="localVisible" ref="popoverRef" class="pc-info-popover" :style="popoverStyle">
+    <!-- 全屏遮罩层 -->
+    <div v-show="localVisible" class="pc-popover-overlay" @click="closePopover"></div>
+
+    <!-- 居中弹窗 -->
+    <div
+      v-show="localVisible"
+      ref="popoverRef"
+      class="ignore-pc-info-popover"
+      :style="popoverStyle"
+    >
       <div class="el-popover__title" v-if="title">{{ title }}</div>
       <div class="pc-popover-close" @click.stop="closePopover">
         <van-icon name="cross" />
@@ -42,14 +51,16 @@ const emit = defineEmits(['update:visible'])
 const localVisible = ref(props.visible)
 // 弹窗DOM引用
 const popoverRef = ref(null)
-// 弹窗样式
+// 弹窗样式 - 改为全屏居中，宽度保持比例，高度自适应内容
 const popoverStyle = ref({
-  width: '320px',
-  position: 'absolute',
-  top: '0px',
-  left: '0px',
-  zIndex: '2000',
-  transformOrigin: 'center left',
+  width: '800px',
+  maxWidth: '90vw',
+  maxHeight: '80vh',
+  position: 'fixed',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  zIndex: '3000',
   display: 'none'
 })
 
@@ -60,33 +71,21 @@ watch(
     localVisible.value = newValue
 
     if (newValue) {
-      // 显示弹窗时，首先应用宽度
+      // 显示弹窗时，设置宽度（高度自适应）
       nextTick(() => {
-        // 先设置宽度和内容
+        const width = calculateWidth()
         popoverStyle.value = {
           ...popoverStyle.value,
-          width: calculateWidth(),
+          width: width,
           display: 'block'
         }
-
-        // 内容渲染后再计算位置
-        nextTick(() => {
-          updatePopoverPosition()
-        })
       })
-    }
-  }
-)
-
-// 监听triggerEl的变化
-watch(
-  () => props.triggerEl,
-  newEl => {
-    if (newEl && localVisible.value) {
-      // 延迟一帧，确保DOM已更新
-      requestAnimationFrame(() => {
-        updatePopoverPosition()
-      })
+    } else {
+      // 隐藏弹窗
+      popoverStyle.value = {
+        ...popoverStyle.value,
+        display: 'none'
+      }
     }
   }
 )
@@ -97,85 +96,57 @@ const closePopover = () => {
   emit('update:visible', false)
 }
 
-// 计算弹窗宽度
+// 计算弹窗宽度（基于长宽比逻辑，但高度自适应）
 const calculateWidth = () => {
   const contentLength = props.content?.length || 0
-  if (contentLength > 500) {
-    return '500px'
-  } else if (contentLength > 300) {
-    return '400px'
+
+  let baseWidth = 600 // 默认宽度
+
+  // 根据内容长度调整基础宽度
+  if (contentLength > 1200) {
+    baseWidth = 900
+  } else if (contentLength > 800) {
+    baseWidth = 800
+  } else if (contentLength > 400) {
+    baseWidth = 700
   } else {
-    return '320px'
+    baseWidth = 600
+  }
+
+  // 确保不超过视窗宽度限制
+  const maxWidth = window.innerWidth * 0.9
+
+  if (baseWidth > maxWidth) {
+    baseWidth = maxWidth
+  }
+
+  return `${baseWidth}px`
+}
+
+// 计算保持长宽比的尺寸 - 保留用于兼容性，但现在只返回宽度
+const calculateSizeWithRatio = () => {
+  const width = calculateWidth()
+  return {
+    width: width,
+    height: 'auto' // 高度自适应
   }
 }
 
-// 更新弹窗位置
-const updatePopoverPosition = () => {
-  if (!props.triggerEl || !popoverRef.value) return
-
-  // 获取触发元素位置
-  const triggerRect = props.triggerEl.getBoundingClientRect()
-
-  // 确保弹窗已经渲染并有正确的尺寸
-  const popoverRect = popoverRef.value.getBoundingClientRect()
-  const popoverWidth = popoverRect.width || parseInt(calculateWidth())
-  const popoverHeight = popoverRect.height
-
-  // 默认显示在问号图标右侧
-  const gap = 12 // 间隙
-
-  // 计算相对于文档的绝对位置
-  const container = document.querySelector('.pc-account-size-container')
-  const containerRect = container ? container.getBoundingClientRect() : { left: 0, top: 0 }
-
-  let left = triggerRect.right + gap - containerRect.left
-  let top = triggerRect.top + triggerRect.height / 2 - popoverHeight / 2 - containerRect.top
-
-  // 检查是否会超出容器右侧
-  const containerWidth = container ? container.offsetWidth : window.innerWidth
-  if (left + popoverWidth > containerWidth) {
-    // 如果超出右侧，则显示在左侧
-    left = triggerRect.left - popoverWidth - gap - containerRect.left
-  }
-
-  // 确保弹窗不会超出顶部
-  if (top < 0) {
-    top = 10
-  }
-
-  // 确保弹窗不会超出底部
-  const containerHeight = container ? container.offsetHeight : window.innerHeight
-  if (top + popoverHeight > containerHeight) {
-    top = containerHeight - popoverHeight - 10
-  }
-
-  // 更新样式
-  popoverStyle.value = {
-    ...popoverStyle.value,
-    position: 'absolute',
-    top: `${top}px`,
-    left: `${left}px`
+// 处理ESC键关闭
+const handleKeydown = event => {
+  if (event.key === 'Escape' && localVisible.value) {
+    closePopover()
   }
 }
 
-// 处理窗口大小改变事件
-const handleResize = () => {
-  if (localVisible.value && props.triggerEl) {
-    // 延迟一点时间让布局稳定
-    setTimeout(() => {
-      updatePopoverPosition()
-    }, 100)
-  }
-}
-
-// 监听窗口大小改变
+// 监听键盘事件
 onMounted(() => {
-  window.addEventListener('resize', handleResize)
+  document.addEventListener('keydown', handleKeydown)
 })
 
 // 清除事件监听
 onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
+  document.removeEventListener('keydown', handleKeydown)
 })
 
 // 根据内容长度计算宽度
@@ -186,45 +157,87 @@ const width = computed(() => {
 
 <style lang="scss" scoped>
 .info-popover-wrapper {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 2000;
-  width: 100%;
-  height: 100%;
+  z-index: 2999;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
+
+  &.info-visible {
+    pointer-events: auto;
+  }
 }
 
-.info-visible {
+.pc-popover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2999;
+  width: 100vw;
+  height: 100vh;
+  background: rgb(0 0 0 / 50%);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
 }
 
-.pc-info-popover {
-  padding: 24px;
-  background: linear-gradient(180deg, #e25728 0%, #064854 100%);
+.ignore-pc-info-popover {
+  position: relative;
+  padding: 32px;
   color: #fff;
   box-sizing: border-box;
   border-radius: 16px;
-  box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
+  border: 2px solid rgb(255 255 255 / 30%);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 30%);
   pointer-events: auto;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #e25728 0%, #064854 100%);
+    border-radius: 16px;
+  }
 
   .el-popover__title {
     color: #fff;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 28px;
     text-align: center;
     margin-bottom: 16px;
-    padding-right: 20px;
+    padding-right: 30px;
   }
 
   .pc-popover-content {
     color: #fff;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
+    opacity: 0.95;
+    padding-right: 8px;
+    max-height: calc(80vh - 120px); // 限制最大高度，超出时显示滚动条
     overflow-y: auto;
-    max-height: 65vh;
-    opacity: 0.9;
-    padding-right: 4px;
+
+    // 美化滚动条
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(255 255 255 / 30%);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: rgb(255 255 255 / 10%);
+      border-radius: 3px;
+    }
   }
 
   .pc-popover-close {
@@ -232,14 +245,69 @@ const width = computed(() => {
     top: 16px;
     right: 16px;
     z-index: 10;
-    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
     color: #fff;
-    font-size: 18px;
+    font-size: 20px;
     cursor: pointer;
     opacity: 0.8;
+    border-radius: 50%;
+    transition: all 0.3s ease;
 
     &:hover {
       opacity: 1;
+      background: rgb(255 255 255 / 10%);
+    }
+  }
+}
+
+// 响应式设计 - 宽度保持逻辑，高度自适应
+@media (width <= 768px) {
+  .ignore-pc-info-popover {
+    padding: 20px;
+
+    .el-popover__title {
+      font-size: 18px;
+      padding-right: 25px;
+      margin-bottom: 12px;
+    }
+
+    .pc-popover-content {
+      font-size: 14px;
+      line-height: 1.5;
+      max-height: calc(80vh - 100px);
+    }
+
+    .pc-popover-close {
+      top: 12px;
+      right: 12px;
+      padding: 6px;
+      font-size: 18px;
+    }
+  }
+}
+
+@media (width <= 480px) {
+  .ignore-pc-info-popover {
+    padding: 16px;
+
+    .el-popover__title {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .pc-popover-content {
+      font-size: 13px;
+      max-height: calc(80vh - 80px);
+    }
+
+    .pc-popover-close {
+      top: 10px;
+      right: 10px;
+      padding: 4px;
+      font-size: 16px;
     }
   }
 }

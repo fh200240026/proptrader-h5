@@ -87,11 +87,16 @@ export const vElLoading = {
         binding.value?.height ||
           el.getAttribute('element-loading-height') ||
           defaultProps.height.default
-      )
+      ),
+      originalPosition: null
     }
 
-    // 初始化样式
-    el.style.position = 'relative'
+    // 保存原始position值并设置relative
+    state.originalPosition = getComputedStyle(el).position
+    el._originalPosition = state.originalPosition // 保存到元素上
+    if (state.originalPosition === 'static') {
+      el.style.position = 'relative'
+    }
 
     // 设置最小高度
     const heightValue = styleUtils.convertToVw(state.height.value) || state.height.value
@@ -100,6 +105,15 @@ export const vElLoading = {
 
     // 创建loading实例
     let loadingInstance = null
+
+    // 清除所有loading相关样式的函数
+    const clearLoadingStyles = () => {
+      el.style.removeProperty('min-height')
+      // 恢复原始position
+      if (el._originalPosition === 'static') {
+        el.style.removeProperty('position')
+      }
+    }
 
     // 更新加载状态的函数
     const updateLoadingState = value => {
@@ -138,8 +152,8 @@ export const vElLoading = {
           state.show.value = false
           // 更新状态
           el.setAttribute('data-loading-state', 'inactive')
-          // 清除最小高度
-          el.style.removeProperty('minHeight')
+          // 清除内联样式
+          clearLoadingStyles()
           if (loadingInstance) {
             loadingInstance.close()
             loadingInstance = null
@@ -162,8 +176,8 @@ export const vElLoading = {
         if (state.show.value) {
           el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
         } else {
-          // 清除最小高度
-          el.style.removeProperty('minHeight')
+          // 清除内联样式
+          clearLoadingStyles()
         }
 
         // 更新状态
@@ -196,8 +210,8 @@ export const vElLoading = {
         if (state.show.value) {
           el.style.minHeight = styleUtils.convertToVw(state.height.value) || state.height.value
         } else {
-          // 清除最小高度
-          el.style.removeProperty('minHeight')
+          // 清除内联样式
+          clearLoadingStyles()
         }
 
         // 更新状态
@@ -239,8 +253,16 @@ export const vElLoading = {
       el._el_loading_instance.close()
       el._el_loading_instance = null
     }
+    // 清除内联样式
+    el.style.removeProperty('min-height')
+    // 恢复原始position
+    if (el._originalPosition === 'static') {
+      el.style.removeProperty('position')
+    }
     // 移除属性
     el.removeAttribute('data-el-loading')
     el.removeAttribute('data-loading-state')
+    // 清理保存的原始值
+    delete el._originalPosition
   }
 }
