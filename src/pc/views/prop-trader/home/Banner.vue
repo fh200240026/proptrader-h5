@@ -22,7 +22,7 @@
           disableOnInteraction: false, // 不设置只会轮播一次
           pauseOnMouseEnter: true // 鼠标移入暂停
         }"
-        :speed="3000"
+        :speed="6000"
         :loop="true"
         :modules="[Autoplay]"
       >
@@ -109,7 +109,7 @@ $margin-bottom: 87.5px;
   margin-bottom: $margin-bottom;
 
   .info-content {
-    padding: 9.6em 10.9em;
+    padding: 15em 10.9em 0;
     color: #fff;
 
     .info-item {
@@ -160,13 +160,14 @@ $margin-bottom: 87.5px;
 
   .scroll-con {
     position: absolute;
-    right: 6em;
     bottom: 0;
-    left: 6em;
+    left: 50%;
+    width: 1150px;
+    max-width: 100%;
     height: $scroll-height;
     border-radius: 0.8em;
     background-color: #fff;
-    transform: translateY(50%);
+    transform: translateX(-50%) translateY(50%);
 
     .swiper-con {
       height: 100%;

@@ -114,10 +114,9 @@ const tabs = ref([
 ])
 
 const propTraderList = computed(() =>
-  type === 0
+  type.value === 0
     ? [
         t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_1'),
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_2'),
         t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_3'),
         t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_4')
       ]
@@ -131,6 +130,9 @@ const propTraderList = computed(() =>
 
 <style lang="scss" scoped>
 .work-con {
+  width: 1200px;
+  max-width: 100%;
+  margin: 0 auto;
   padding-top: 64px;
   padding-bottom: 32px;
   .title {

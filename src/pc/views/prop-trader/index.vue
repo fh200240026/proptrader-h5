@@ -238,7 +238,7 @@ const handleLogout = async () => {
     // 重置所有 store
     resetAllStores()
     Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
-    router.push({ name: ROUTES.LOGIN })
+    router.push({ name: ROUTES.PC.HOME })
   } finally {
     logoutLoading.value = false
   }

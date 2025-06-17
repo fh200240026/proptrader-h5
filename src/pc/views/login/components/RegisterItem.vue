@@ -155,6 +155,9 @@
       :title="t('PICKERS.REGISTER_TYPE')"
       @confirm="handleRegisterTypeConfirm"
     />
+
+    <!-- 协议弹窗 -->
+    <PolicyModal v-model:open="showPolicyModal" />
   </div>
 </template>
 
@@ -175,6 +178,7 @@ import CountryPicker from './CountryPicker.vue'
 import SinglePicker from './SinglePicker.vue'
 import { _getUrlParamValue } from '@/utils'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import PolicyModal from './PolicyModal.vue'
 
 const { t } = useI18n()
 // 图标资源
@@ -483,11 +487,9 @@ const handleLogin = async () => {
   }
 }
 
+const showPolicyModal = ref(false)
 const handlePrivacyPolicyClick = () => {
-  router.push({
-    name: ROUTES.PRIVACY_POLICY,
-    query: { showBack: 'true' }
-  })
+  showPolicyModal.value = true
 }
 
 const showRegisterTypePicker = ref(false)

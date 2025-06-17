@@ -2667,7 +2667,7 @@ export const PC_TEXT = {
         STEP2: '2 Step',
         BECOME_PROP_TRADER: {
           TITLE: 'Become An Prop Trader',
-          ELITE_CONTENT_0: `We offer a V Prop Trader Instant Account, allowing them to trade and earn profits.`,
+          ELITE_CONTENT_0: `By choosing the Instant Account, traders can skip the evaluation process entirely and gain immediate access to a funded trading account. This fast-track model is designed for confident and experienced traders who are ready to perform in live market conditions from day one. As V Prop Traders, they can trade real capital and earn profit shares without completing any challenge phases.`,
           ELITE_CONTENT_1: `By successfully completing challenge phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
           ELITE_CONTENT_2: `By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
           ELITE_LI_1: 'No profit target',
