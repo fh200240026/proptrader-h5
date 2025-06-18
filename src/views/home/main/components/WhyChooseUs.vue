@@ -101,7 +101,8 @@ const statItems = computed(() => {
     'top-earning', // Top-Earning Trader
     'average-return', // Vebson Users
     'countries-worldwide', // Countries Worldwide
-    'high-success-rate' // High success rate
+    // 'high-success-rate', // High success rate
+    'reset-account-rate' // Reset Account rate
   ]
 
   // 预定义描述文本，不再使用API返回的name
@@ -111,7 +112,8 @@ const statItems = computed(() => {
     t('HOME.WHY_CHOOSE_US.TOP_EARNING_TRADER'),
     t('HOME.WHY_CHOOSE_US.VEBSON_USERS'),
     t('HOME.WHY_CHOOSE_US.COUNTRIES_WORLDWIDE'),
-    t('HOME.WHY_CHOOSE_US.HIGH_SUCCESS_RATE')
+    // t('HOME.WHY_CHOOSE_US.HIGH_SUCCESS_RATE'),
+    t('HOME.WHY_CHOOSE_US.RESET_ACCOUNT_RATE')
   ]
 
   return productData.value.map((item, index) => {
@@ -151,6 +153,10 @@ const getIconPath = type => {
       import.meta.url
     ).href,
     'high-success-rate': new URL(
+      '@/assets/images/home/home-high-success-rate@2x.png',
+      import.meta.url
+    ).href,
+    'reset-account-rate': new URL(
       '@/assets/images/home/home-high-success-rate@2x.png',
       import.meta.url
     ).href,

@@ -436,7 +436,6 @@ const transformHomeApiData = (data = [], params = {}) => {
           }
         ]
       }
-      console.log('acc:sssssssss ', acc)
       return acc
     }, {})
 

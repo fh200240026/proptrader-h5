@@ -7,7 +7,7 @@
       }"
     >
       <template v-if="!accountListLoading && filteredAccounts.length === 0">
-        <el-empty description="暂无账户数据" />
+        <!-- <el-empty description="No account data" /> -->
       </template>
 
       <template v-else-if="!accountListLoading">

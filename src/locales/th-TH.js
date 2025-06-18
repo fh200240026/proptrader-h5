@@ -1583,7 +1583,8 @@ export const TEXTS = {
       TOP_EARNING_TRADER: 'เทรดเดอร์รายได้สูงสุด',
       VEBSON_USERS: 'ผู้ใช้ V Prop Trader',
       COUNTRIES_WORLDWIDE: 'ประเทศทั่วโลก',
-      HIGH_SUCCESS_RATE: 'อัตราความสำเร็จสูง'
+      HIGH_SUCCESS_RATE: 'อัตราความสำเร็จสูง',
+      RESET_ACCOUNT_RATE: 'อัตราการรีเซ็ตบัญชี'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'เทรดเดอร์ของเรากล่าวว่า',

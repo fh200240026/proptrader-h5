@@ -1,51 +1,53 @@
 <template>
   <div class="trader-testimonials">
     <h2 class="section-title" v-html="t('HOME.TRADER_TESTIMONIALS.TITLE')"></h2>
-    <div
-      class="testimonials-slider"
-      v-optional-scroll="{
-        enabled: true,
-        speed: 30,
-        direction: 'left',
-        hover: true,
-        manualScroll: true,
-        infinite: true,
-        inertia: { enabled: true, force: 0.1, threshold: 0.5 },
-        reset: {
-          enabled: false,
-          resetStartPauseTime: 1000,
-          resetEndPauseTime: 1000
-        }
-      }"
-    >
-      <!-- <div class="slider-blur slider-blur-left"></div>
+    <div class="testimonials-slider-container">
+      <div
+        class="testimonials-slider"
+        v-optional-scroll="{
+          enabled: true,
+          speed: 30,
+          direction: 'left',
+          hover: true,
+          manualScroll: true,
+          infinite: true,
+          inertia: { enabled: true, force: 0.1, threshold: 0.5 },
+          reset: {
+            enabled: false,
+            resetStartPauseTime: 1000,
+            resetEndPauseTime: 1000
+          }
+        }"
+      >
+        <!-- <div class="slider-blur slider-blur-left"></div>
       <div class="slider-blur slider-blur-right"></div> -->
-      <div class="testimonials-slider-content">
-        <div
-          v-for="(trader, index) in videoData"
-          :key="trader.name + index"
-          class="testimonial-card"
-          @mousedown="onCardMouseDown"
-          @click="onCardClick(trader)"
-        >
-          <div class="video-preview">
-            <img :src="trader.picUrl" class="trader-image" alt="trader" />
-          </div>
-          <div class="trader-info">
-            <div class="name-country">
-              <span
-                v-if="trader.countryCode"
-                :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
-              ></span>
-              <span class="name">{{ trader.name }}</span>
+        <div class="testimonials-slider-content">
+          <div
+            v-for="(trader, index) in videoData"
+            :key="trader.name + index"
+            class="testimonial-card"
+            @mousedown="onCardMouseDown"
+            @click="onCardClick(trader)"
+          >
+            <div class="video-preview">
+              <img :src="trader.picUrl" class="trader-image" alt="trader" />
             </div>
-            <span class="payout">{{
-              t('HOME.TRADER_TESTIMONIALS.PAYOUT', {
-                amount: trader.payout?.toLocaleString() || '0'
-              })
-            }}</span>
-            <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
-              <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+            <div class="trader-info">
+              <div class="name-country">
+                <span
+                  v-if="trader.countryCode"
+                  :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
+                ></span>
+                <span class="name">{{ trader.name }}</span>
+              </div>
+              <span class="payout">{{
+                t('HOME.TRADER_TESTIMONIALS.PAYOUT', {
+                  amount: trader.payout?.toLocaleString() || '0'
+                })
+              }}</span>
+              <!-- <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+                <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
+              </div> -->
             </div>
           </div>
         </div>
@@ -70,6 +72,7 @@ import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from './StartChallengeButton.vue'
 import VideoPlayer from '@/components/common/VideoPlayer.vue'
+import { showToast } from 'vant'
 
 defineOptions({
   name: 'TraderTestimonials'
@@ -97,7 +100,10 @@ const currentVideoUrl = ref('')
 
 // 播放视频
 const playVideo = videoUrl => {
-  if (!videoUrl) return
+  if (!videoUrl) {
+    showToast('This trader has no video')
+    return
+  }
   currentVideoUrl.value = videoUrl
   videoPlayerVisible.value = true
 }
@@ -152,39 +158,6 @@ function onCardClick(trader) {
     font-family: $font-family-sf-ui-display;
   }
 
-  &::before {
-    position: absolute;
-    top: 127px;
-    left: 220px;
-    z-index: 2;
-    width: 80px;
-    height: 400px;
-
-    // background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    // backdrop-filter: blur(8px);
-    opacity: 1;
-    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
-    content: '';
-    pointer-events: none;
-  }
-
-  &::after {
-    position: absolute;
-    top: 127px;
-    right: 220px;
-    z-index: 2;
-    width: 80px;
-    height: 400px;
-
-    // background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    // backdrop-filter: blur(8px);
-    transform: rotate(180deg);
-    opacity: 1;
-    background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 50%, rgb(6 69 81 / 0%) 100%);
-    content: '';
-    pointer-events: none;
-  }
-
   .section-title {
     position: relative;
     display: flex;
@@ -200,9 +173,60 @@ function onCardClick(trader) {
     margin-bottom: 35px;
   }
 
+  .testimonials-slider-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1460px;
+    margin: 0 auto;
+
+    // &::before {
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   z-index: 200;
+    //   width: 80px;
+    //   height: 400px;
+
+    //   // background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    //   // backdrop-filter: blur(8px);
+    //   opacity: 1;
+    //   background: linear-gradient(
+    //     90deg,
+    //     #064551 0%,
+    //     rgb(6 69 81 / 80%) 50%,
+    //     rgb(6 69 81 / 0%) 100%
+    //   );
+    //   content: '';
+    //   pointer-events: none;
+    // }
+
+    // &::after {
+    //   position: absolute;
+    //   top: 0;
+    //   right: 0;
+    //   z-index: 200;
+    //   width: 80px;
+    //   height: 400px;
+
+    //   // background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
+    //   // backdrop-filter: blur(8px);
+    //   transform: rotate(180deg);
+    //   opacity: 1;
+    //   background: linear-gradient(
+    //     90deg,
+    //     #064551 0%,
+    //     rgb(6 69 81 / 80%) 50%,
+    //     rgb(6 69 81 / 0%) 100%
+    //   );
+    //   content: '';
+    //   pointer-events: none;
+    // }
+  }
+
   .testimonials-slider {
     // Element v-optional-scroll is attached to
     position: relative;
+    z-index: 10;
     display: flex; // The directive might override this, ensure compatibility
     align-items: center;
     height: 400px; // Or original height: 190px;

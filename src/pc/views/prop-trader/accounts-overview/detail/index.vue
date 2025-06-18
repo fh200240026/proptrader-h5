@@ -59,6 +59,7 @@
               v-if="!isStepDone"
               :account="tradeDetail"
               @password-changed="handleChangePassword"
+              @show-credentials="handleCredentials"
             />
           </div>
         </div>

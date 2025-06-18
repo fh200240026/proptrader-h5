@@ -440,10 +440,8 @@ const showInfoDialog = async (row, event) => {
 }
 
 const formatDisplayToBalance = display => {
-  console.log('display: ', display)
   const hasK = String(display).includes('K')
   const num = parseInt(String(display).replace('K', ''))
-  console.log('num: ', num)
   return hasK ? num * 1000 : num
 }
 const formatBalanceToDisplay = balance => {
@@ -456,29 +454,20 @@ const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalanc
 const fetchAllPhaseData = async () => {
   accountSizeLoading.value = true
   try {
-    console.log('Fetching data for one-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 1 })
     onePhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('One-phase data fetched:', onePhaseAllData.value)
 
-    console.log('Fetching data for two-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 0 })
     twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('Two-phase data fetched:', twoPhaseAllData.value)
 
-    console.log('Fetching data for instant...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 3 })
     instantAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('Instant data fetched:', instantAllData.value)
 
     const initialChallengeType =
       selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
-    console.log(
-      `Restoring store to initial phase: ${selectedPhase.value} (type: ${initialChallengeType})`
-    )
+
     await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
-    console.error('Error fetching all account price data:', error)
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
     onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} }
     instantAllData.value = instantAllData.value || { options: [], homeData: {} }
@@ -488,8 +477,7 @@ const fetchAllPhaseData = async () => {
 }
 
 onMounted(async () => {
-  console.log('AccountSize component mounted')
-  selectedPhase.value = 'one-phase'
+  selectedPhase.value = 'two-phase'
   selectedVbsType.value = 'basic'
 
   await fetchAllPhaseData()
@@ -503,11 +491,15 @@ onMounted(async () => {
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
     let defaultOptionValue = null
-    const suitableOption =
-      initialPhaseFullData.options.find(opt => parseInt(opt.value) >= 5000) ||
-      (initialPhaseFullData.options.length > 0 ? initialPhaseFullData.options[0] : null)
-    if (suitableOption) {
-      defaultOptionValue = suitableOption.value
+    // 优先选择2K余额，如果不存在则选择第一个可用选项
+    const preferredOption = initialPhaseFullData.options.find(opt => parseInt(opt.value) === 2000)
+    const fallbackOption =
+      initialPhaseFullData.options.length > 0 ? initialPhaseFullData.options[0] : null
+
+    if (preferredOption) {
+      defaultOptionValue = preferredOption.value
+    } else if (fallbackOption) {
+      defaultOptionValue = fallbackOption.value
     }
 
     if (defaultOptionValue) {
@@ -520,18 +512,15 @@ onMounted(async () => {
     } else if (balanceOptions.value.length > 0) {
       selectedBalance.value = balanceOptions.value[0]
     } else {
-      selectedBalance.value = '5K'
+      selectedBalance.value = '2K'
     }
   } else {
-    selectedBalance.value = '5K'
+    selectedBalance.value = '2K'
   }
-  console.log('Initial selectedBalance:', selectedBalance.value)
 })
 
 const currentConditionData = computed(() => {
-  console.log('currentBalanceValue.value: ', currentBalanceValue.value)
   const balanceKey = currentBalanceValue.value.toString()
-  console.log('balanceKey: ', balanceKey)
   let dataToUse = null
   if (selectedPhase.value === 'one-phase') {
     dataToUse = onePhaseAllData.value?.homeData
@@ -709,8 +698,6 @@ const getCurrentOption = computed(() => {
 
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    console.log(`Phase changed from ${oldValue} to ${newValue}`)
-
     // 当切换到instant时，自动设置为pro类型
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'

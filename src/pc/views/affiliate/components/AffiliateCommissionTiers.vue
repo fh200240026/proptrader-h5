@@ -36,7 +36,15 @@
               <span class="value">{{ tier.secondPurchaseRate }}</span>
             </div>
             <div class="detail-item">
-              <span>{{ t('AFFILIATE.COMMISSION_TIERS.TEAM_BONUS', 'Team Bonus') }}</span>
+              <span class="label-with-help">
+                {{ t('AFFILIATE.COMMISSION_TIERS.TEAM_BONUS', 'Team Bonus') }}
+                <van-icon
+                  name="question-o"
+                  class="help-icon"
+                  size="15"
+                  @click.stop="showTeamBonusInfo($event)"
+                />
+              </span>
               <span class="value">{{ tier.teamBonusRate }}</span>
             </div>
             <div class="detail-item">
@@ -49,16 +57,31 @@
         </div>
       </div>
     </div>
+
+    <!-- 团队奖金说明弹窗 -->
+    <info-popover
+      v-model:visible="teamBonusDialogVisible"
+      :title="t('AFFILIATE.TEAM_BONUS_INFO.TITLE')"
+      :content="t('AFFILIATE.TEAM_BONUS_INFO.DESCRIPTION')"
+      :type="'long'"
+      :trigger-el="currentTriggerEl"
+      :teleported="false"
+    />
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getCommissionLevels } from '@/constants/affiliate'
+import InfoPopover from '@/pc/views/home/main/components/InfoPopover.vue'
 
 const { t } = useI18n()
 const rawCommissionLevels = getCommissionLevels()
+
+// 团队奖金弹窗控制
+const teamBonusDialogVisible = ref(false)
+const currentTriggerEl = ref(null)
 
 const commissionLevels = computed(() => {
   return rawCommissionLevels.map(level => ({
@@ -73,6 +96,28 @@ const formatRequiredRevenue = tier => {
   if (tier.key === 'gold') return '$10,000 - $19,999'
   if (tier.key === 'platinum') return '$20,000+'
   return tier.requiredRevenue
+}
+
+// 显示团队奖金信息弹窗
+const showTeamBonusInfo = async event => {
+  // 设置触发元素为当前点击的元素
+  if (event && event.target) {
+    currentTriggerEl.value = event.target
+  }
+
+  // 如果当前已经有弹窗显示，先关闭再打开，以确保位置正确计算
+  if (teamBonusDialogVisible.value) {
+    teamBonusDialogVisible.value = false
+    // 使用setTimeout确保DOM已更新后再显示新弹窗
+    setTimeout(() => {
+      teamBonusDialogVisible.value = true
+    }, 50)
+  } else {
+    // 直接显示弹窗
+    nextTick(() => {
+      teamBonusDialogVisible.value = true
+    })
+  }
 }
 </script>
 
@@ -199,6 +244,28 @@ const formatRequiredRevenue = tier => {
           font-size: 16px;
           font-weight: normal;
           line-height: normal;
+        }
+
+        .label-with-help {
+          display: flex;
+          align-items: center;
+
+          .help-icon {
+            margin-left: 8px;
+            color: rgb(255 255 255 / 60%);
+            font-size: 16px;
+            cursor: pointer;
+            vertical-align: middle;
+            transition: all 0.3s ease;
+
+            &:hover {
+              color: rgb(255 255 255 / 80%);
+            }
+
+            &:active {
+              opacity: 0.7;
+            }
+          }
         }
 
         .value {

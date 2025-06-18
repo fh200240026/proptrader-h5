@@ -1590,7 +1590,8 @@ export const TEXTS = {
       TOP_EARNING_TRADER: 'उच्चतम आमदनी वाला ट्रेडर',
       VEBSON_USERS: 'V Prop Trader उपयोगकर्ता',
       COUNTRIES_WORLDWIDE: 'वैश्विक देश',
-      HIGH_SUCCESS_RATE: 'उच्च सफलता दर'
+      HIGH_SUCCESS_RATE: 'उच्च सफलता दर',
+      RESET_ACCOUNT_RATE: 'खाता रीसेट दर'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'हमारे ट्रेडर्स क्या कह रहे हैं',

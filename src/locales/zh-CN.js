@@ -1588,7 +1588,8 @@ export const TEXTS = {
       TOP_EARNING_TRADER: '顶级盈利交易者',
       VEBSON_USERS: 'V Prop Trader用户',
       COUNTRIES_WORLDWIDE: '全球国家',
-      HIGH_SUCCESS_RATE: '高成功率'
+      HIGH_SUCCESS_RATE: '高成功率',
+      RESET_ACCOUNT_RATE: '重置账户率'
     },
     TRADER_TESTIMONIALS: {
       TITLE: '我们的交易者怎么说',

@@ -52,7 +52,7 @@ import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
 defineOptions({
-  name: 'HomeMain'
+  name: 'HomeMainPC'
 })
 
 const { keepScrollWrapper } = useKeepScroll()

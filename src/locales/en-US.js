@@ -1502,6 +1502,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       ACHIEVABLE: 'Achievable',
       PROFIT_TARGET: 'Profit Targets',
       HIGH_SUCCESS: 'High success rate',
+      RESET_ACCOUNT_RATE: 'Reset Account rate',
       UP_TO: 'Up to',
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',
@@ -1618,7 +1619,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       TOP_EARNING_TRADER: 'Top-Earning Trader',
       VEBSON_USERS: 'V Prop Trader Users',
       COUNTRIES_WORLDWIDE: 'Countries Worldwide',
-      HIGH_SUCCESS_RATE: 'High success rate'
+      HIGH_SUCCESS_RATE: 'High success rate',
+      RESET_ACCOUNT_RATE: 'Reset Account rate'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Trading changed their lives.<br/>It can change yours too. ',
@@ -1944,6 +1946,10 @@ time.<br/>
     SUCCESS_RATE: {
       VALUE: '80%',
       LABEL: 'High success rate'
+    },
+    RESET_ACCOUNT_RATE: {
+      VALUE: '80%',
+      LABEL: 'Reset Account rate'
     },
     SIMULATED_FUNDS: {
       PREFIX: 'up to',
@@ -2822,7 +2828,7 @@ export const PC_TEXT = {
       TITLE: 'Join our Affiliate Programme',
       SUBTITLE: 'Fulfil your potential to the maximum',
       DESCRIPTION:
-        "Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we'll reach out to discuss the next steps."
+        'Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach.'
     },
     COMMISSION_TIERS: {
       TITLE: 'V Prop Trader Affiliate',

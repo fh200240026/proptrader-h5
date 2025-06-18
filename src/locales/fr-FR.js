@@ -1605,7 +1605,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       TOP_EARNING_TRADER: 'Top-Earning Trader',
       VEBSON_USERS: 'Utilisateurs V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Pays dans le monde',
-      HIGH_SUCCESS_RATE: 'Taux de réussite élevé'
+      HIGH_SUCCESS_RATE: 'Taux de réussite élevé',
+      RESET_ACCOUNT_RATE: 'Taux de réinitialisation de compte'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Ce que disent nos traders',

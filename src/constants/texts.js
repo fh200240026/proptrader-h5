@@ -1287,6 +1287,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       ACHIEVABLE: 'Achievable',
       PROFIT_TARGET: 'Profit Targets',
       HIGH_SUCCESS: 'High success rate',
+      RESET_ACCOUNT_RATE: 'Reset Account rate',
       UP_TO: 'Up to',
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',

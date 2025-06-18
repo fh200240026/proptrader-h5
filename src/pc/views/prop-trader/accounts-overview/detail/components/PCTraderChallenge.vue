@@ -18,22 +18,13 @@
       </el-table-column>
     </el-table>
   </div>
-
-  <!-- 登录凭证弹窗 -->
-  <PCLoginCredentialsDialog
-    v-model:visible="showCredentialsDialog"
-    :account="account"
-    @change-password="handlePasswordChanged"
-    @close="showCredentialsDialog = false"
-  />
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { Download } from '@element-plus/icons-vue'
-import PCLoginCredentialsDialog from '@/pc/views/prop-trader/accounts-overview/components/PCLoginCredentialsDialog.vue'
 
 const { t } = useI18n()
 
@@ -44,7 +35,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['password-changed'])
+const emit = defineEmits(['password-changed', 'show-credentials'])
 
 // 添加计算属性来获取挑战类型文本
 const getChallengeTypeText = computed(() => {
@@ -101,17 +92,16 @@ const challengeData = computed(() => [
   }
 ])
 
-const showCredentialsDialog = ref(false)
-
 const handleDownload = () => {
   if (!props.account?.currentLogin) {
     ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
     return
   }
-  showCredentialsDialog.value = true
+  // 通过事件通知父组件显示凭证弹窗，复用头部按钮的逻辑
+  emit('show-credentials')
 }
 
-// 处理密码修改事件
+// 处理密码修改事件 - 保持向上传递
 const handlePasswordChanged = type => {
   emit('password-changed', type)
 }

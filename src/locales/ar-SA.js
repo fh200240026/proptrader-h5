@@ -1591,7 +1591,8 @@ export const TEXTS = {
       TOP_EARNING_TRADER: 'أعلى المتداولين ربحاً',
       VEBSON_USERS: 'مستخدمي V Prop Trader',
       COUNTRIES_WORLDWIDE: 'الدول حول العالم',
-      HIGH_SUCCESS_RATE: 'معدل نجاح مرتفع'
+      HIGH_SUCCESS_RATE: 'معدل نجاح مرتفع',
+      RESET_ACCOUNT_RATE: 'معدل إعادة تعيين الحساب'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'ماذا يقول متداولونا',

@@ -1596,7 +1596,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TOP_EARNING_TRADER: 'Pedagang Pendapatan Tertinggi',
       VEBSON_USERS: 'Pengguna V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Negara di Seluruh Dunia',
-      HIGH_SUCCESS_RATE: 'Kadar Kejayaan Tinggi'
+      HIGH_SUCCESS_RATE: 'Kadar Kejayaan Tinggi',
+      RESET_ACCOUNT_RATE: 'Kadar Pengembalian Akaun'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Apa kata Trader kami',

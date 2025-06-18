@@ -96,28 +96,45 @@ const closePopover = () => {
   emit('update:visible', false)
 }
 
-// 计算弹窗宽度（基于长宽比逻辑，但高度自适应）
+// 计算弹窗宽度（基于内容长度自适应）
 const calculateWidth = () => {
   const contentLength = props.content?.length || 0
+  const titleLength = props.title?.length || 0
 
-  let baseWidth = 600 // 默认宽度
+  // 综合考虑标题和内容的长度
+  const totalLength = Math.max(contentLength, titleLength * 2) // 标题权重更高
 
-  // 根据内容长度调整基础宽度
-  if (contentLength > 1200) {
+  let baseWidth = 400 // 最小宽度
+
+  // 根据内容长度调整基础宽度，更精细化的划分
+  if (totalLength > 1200) {
     baseWidth = 900
-  } else if (contentLength > 800) {
+  } else if (totalLength > 800) {
     baseWidth = 800
-  } else if (contentLength > 400) {
+  } else if (totalLength > 500) {
     baseWidth = 700
-  } else {
+  } else if (totalLength > 300) {
     baseWidth = 600
+  } else if (totalLength > 150) {
+    baseWidth = 500
+  } else if (totalLength > 80) {
+    baseWidth = 450
+  } else {
+    // 短文本时，基于实际内容长度计算，但有最小和最大限制
+    const estimatedWidth = Math.max(titleLength * 12 + contentLength * 8, 300)
+    baseWidth = Math.min(estimatedWidth, 500)
   }
 
   // 确保不超过视窗宽度限制
   const maxWidth = window.innerWidth * 0.9
+  const minWidth = 300 // 设置最小宽度避免过窄
 
   if (baseWidth > maxWidth) {
     baseWidth = maxWidth
+  }
+
+  if (baseWidth < minWidth) {
+    baseWidth = minWidth
   }
 
   return `${baseWidth}px`

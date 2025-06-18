@@ -9,9 +9,9 @@
     class="pc-login-credentials-dialog-custom"
     :close-on-click-modal="false"
   >
-    <div class="login-credentials-content">
+    <div v-el-loading="{ show: isLoadingLinks, height: '100%' }" class="login-credentials-content">
       <!-- 内部标题 -->
-      <h2 class="dialog-inner-title">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE') }}</h2>
+      <h2 class="dialog-inner-title">{{ platformInfo.title }}</h2>
 
       <div class="credentials-container">
         <div v-for="item in credentialItems" :key="item.type" class="credential-row">
@@ -56,9 +56,9 @@
       </div>
 
       <div class="download-section">
-        <div class="mt5-title">
-          <el-icon><Download /></el-icon>
-          <span>MT5</span>
+        <div class="platform-title">
+          <img :src="platformInfo.icon" class="platform-icon" />
+          <span>{{ platformInfo.name }}</span>
         </div>
         <div class="download-buttons">
           <el-button
@@ -149,9 +149,48 @@ const downloadLinks = ref({
 })
 const isLoadingLinks = ref(false)
 
+// 平台信息
+const platformData = ref({
+  tradePlatform: 0,
+  host: '',
+  androidUrl: '',
+  iosUrl: '',
+  webUrl: ''
+})
+
+// 图标资源
+const mt5Icon = new URL('@/assets/images/platform-mt5@2x.png', import.meta.url).href
+const fortexIcon = new URL('@/assets/images/platform-fortex.png', import.meta.url).href
+
+// 计算平台信息
+const platformInfo = computed(() => {
+  const isMT5 = platformData.value.tradePlatform === 0
+
+  return {
+    name: isMT5 ? 'MT5' : 'Fortex',
+    title: isMT5
+      ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')
+      : `Fortex ${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')}`,
+    icon: isMT5 ? mt5Icon : fortexIcon,
+    serverLabel: isMT5 ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER') : 'Host',
+    host: platformData.value.host
+  }
+})
+
 const resetPasswords = () => {
   passwords.value.passMain = ''
   passwords.value.passInvestor = ''
+}
+
+// 重置平台数据
+const resetPlatformData = () => {
+  platformData.value = {
+    tradePlatform: 0,
+    host: '',
+    androidUrl: '',
+    iosUrl: '',
+    webUrl: ''
+  }
 }
 
 watch(
@@ -162,6 +201,7 @@ watch(
       masterPasswordVisible.value = false
       readOnlyPasswordVisible.value = false
       resetPasswords()
+      resetPlatformData()
       await fetchPasswords()
     }
   },
@@ -192,6 +232,7 @@ const fetchPasswords = async () => {
   const login = getLoginFromAccount.value
   if (!login) {
     resetPasswords()
+    resetPlatformData()
     return
   }
 
@@ -200,19 +241,30 @@ const fetchPasswords = async () => {
     if (response?.data) {
       passwords.value.passMain = response.data.passMain || ''
       passwords.value.passInvestor = response.data.passInvestor || ''
+
+      // 更新平台相关信息
+      platformData.value = {
+        tradePlatform: response.data.tradePlatform || 0,
+        host: response.data.host || '',
+        androidUrl: response.data.androidUrl || '',
+        iosUrl: response.data.iosUrl || '',
+        webUrl: response.data.webUrl || ''
+      }
     } else {
       resetPasswords()
+      resetPlatformData()
     }
   } catch (error) {
     console.error('Failed to fetch passwords:', error)
     ElMessage.error(t('ERRORS.FETCH_PASSWORDS_ERROR') || 'Failed to fetch passwords')
     resetPasswords()
+    resetPlatformData()
   }
 }
 
 // 获取下载链接
 const fetchDownloadLinks = async () => {
-  if (isLoadingLinks.value) return
+  // if (isLoadingLinks.value) return
 
   try {
     isLoadingLinks.value = true
@@ -257,7 +309,7 @@ const credentialItems = computed(() => {
   const loginValue = getLoginFromAccount.value
   const masterPassValue = passwords.value.passMain
   const readOnlyPassValue = passwords.value.passInvestor
-  const serverValue = t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
+  const serverValue = platformInfo.value.host || t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
 
   return [
     {
@@ -284,7 +336,7 @@ const credentialItems = computed(() => {
       canChange: true
     },
     {
-      label: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER'),
+      label: platformInfo.value.serverLabel,
       type: 'server',
       value: serverValue,
       valueToCopy: serverValue,
@@ -325,9 +377,34 @@ const handlePasswordUpdated = async () => {
 }
 
 const handleDownload = platform => {
-  const url = downloadLinks.value[platform]
-  if (url) {
-    window.open(url, '_blank')
+  // 优先使用API返回的下载链接
+  let link = ''
+
+  if (platform === 'android' && platformData.value.androidUrl) {
+    link = platformData.value.androidUrl
+  } else if (platform === 'ios' && platformData.value.iosUrl) {
+    link = platformData.value.iosUrl
+  } else if (platform === 'web' && platformData.value.webUrl) {
+    link = platformData.value.webUrl
+  } else {
+    // 如果API没有返回对应链接，使用默认链接
+    const defaultLinks = {
+      windows: downloadLinks.value.windows,
+      mac: downloadLinks.value.mac,
+      android: downloadLinks.value.android,
+      ios: downloadLinks.value.ios,
+      web: 'https://webtrading.vebson.com'
+    }
+    link = defaultLinks[platform]
+  }
+
+  if (link) {
+    try {
+      window.open(link, '_blank')
+    } catch (error) {
+      console.error('Failed to open download link:', error)
+      ElMessage.error(t('ERRORS.OPEN_DOWNLOAD_LINK'))
+    }
   } else {
     ElMessage.error(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
   }
@@ -467,7 +544,7 @@ const handleDownload = platform => {
     padding-top: 10px;
     border-top: none;
 
-    .mt5-title {
+    .platform-title {
       display: flex;
       align-items: center;
       color: #303133;
@@ -476,9 +553,9 @@ const handleDownload = platform => {
       margin-bottom: 20px;
       padding-left: 5px;
 
-      .el-icon {
-        color: #606266;
-        font-size: 18px;
+      .platform-icon {
+        width: 18px;
+        height: 18px;
         margin-right: 8px;
       }
     }

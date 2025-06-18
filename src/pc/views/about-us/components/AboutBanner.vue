@@ -1,8 +1,8 @@
 <template>
   <div class="about-banner-pc">
     <div class="banner-content">
-      <h1 class="banner-title">About us</h1>
-      <p class="subtitle-text">V Prop Trader- Everyone's Preferred CFD Broker</p>
+      <h1 class="banner-title">{{ t('PC.ABOUT_US.BANNER.TITLE') }}</h1>
+      <p class="subtitle-text">{{ t('PC.ABOUT_US.BANNER.SUBTITLE') }}</p>
     </div>
   </div>
 </template>

@@ -402,10 +402,8 @@ const showInfoDialog = async row => {
 }
 
 const formatDisplayToBalance = display => {
-  console.log('display: ', display)
   const hasK = String(display).includes('K')
   const num = parseInt(String(display).replace('K', ''))
-  console.log('num: ', num)
   return hasK ? num * 1000 : num
 }
 const formatBalanceToDisplay = balance => {
@@ -418,29 +416,20 @@ const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalanc
 const fetchAllPhaseData = async () => {
   accountSizeLoading.value = true
   try {
-    console.log('Fetching data for one-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 1 })
     onePhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('One-phase data fetched:', onePhaseAllData.value)
 
-    console.log('Fetching data for two-phase...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 0 })
     twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('Two-phase data fetched:', twoPhaseAllData.value)
 
-    console.log('Fetching data for instant...')
     await accountPriceStore.refreshAccountPriceData({ challengeType: 3 })
     instantAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-    console.log('Instant data fetched:', instantAllData.value)
 
     const initialChallengeType =
       selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
-    console.log(
-      `Restoring store to initial phase: ${selectedPhase.value} (type: ${initialChallengeType})`
-    )
+
     await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
-    console.error('Error fetching all account price data:', error)
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
     onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} }
     instantAllData.value = instantAllData.value || { options: [], homeData: {} }
@@ -461,7 +450,6 @@ const checkNeedsScroll = () => {
 }
 
 onMounted(async () => {
-  console.log('AccountSize component mounted')
   selectedPhase.value = 'two-phase'
   selectedVbsType.value = 'basic'
 
@@ -484,7 +472,6 @@ onMounted(async () => {
   } else {
     selectedBalance.value = balanceOptions.value[0] || '2K'
   }
-  console.log('Initial selectedBalance:', selectedBalance.value)
 
   // 在组件挂载后检查是否需要滑动
   nextTick(() => {
@@ -493,9 +480,7 @@ onMounted(async () => {
 })
 
 const currentConditionData = computed(() => {
-  console.log('currentBalanceValue.value: ', currentBalanceValue.value)
   const balanceKey = currentBalanceValue.value.toString()
-  console.log('balanceKey: ', balanceKey)
   let dataToUse = null
   if (selectedPhase.value === 'one-phase') {
     dataToUse = onePhaseAllData.value?.homeData
@@ -673,8 +658,6 @@ const getCurrentOption = computed(() => {
 
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    console.log(`Phase changed from ${oldValue} to ${newValue}`)
-
     // 当切换到instant时，自动设置为pro类型
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'

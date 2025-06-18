@@ -1606,7 +1606,8 @@ export const TEXTS = {
       TOP_EARNING_TRADER: 'اوپر آمدنی والا ٹریڈر',
       VEBSON_USERS: 'ویبسن استعمال کرنے والے',
       COUNTRIES_WORLDWIDE: 'دنیا کے سب سے بڑے ملک',
-      HIGH_SUCCESS_RATE: 'ہمیشہ کے پاس ہے'
+      HIGH_SUCCESS_RATE: 'ہمیشہ کے پاس ہے',
+      RESET_ACCOUNT_RATE: 'ریسٹ اکاؤنٹ ریٹ'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'ہمارے ٹریڈرز کیا کہہ رہے ہیں',

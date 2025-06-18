@@ -1591,7 +1591,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       TOP_EARNING_TRADER: 'Trader thu nhập cao nhất',
       VEBSON_USERS: 'Người dùng V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Quốc gia trên toàn thế giới',
-      HIGH_SUCCESS_RATE: 'Tỷ lệ thành công cao'
+      HIGH_SUCCESS_RATE: 'Tỷ lệ thành công cao',
+      RESET_ACCOUNT_RATE: 'Tỷ lệ đặt lại tài khoản'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Các Trader của chúng tôi nói gì',

@@ -1604,7 +1604,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       TOP_EARNING_TRADER: 'Trader con Mayores Ganancias',
       VEBSON_USERS: 'Usuarios de V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Países en Todo el Mundo',
-      HIGH_SUCCESS_RATE: 'Alta tasa de éxito'
+      HIGH_SUCCESS_RATE: 'Alta tasa de éxito',
+      RESET_ACCOUNT_RATE: 'Tasa de Reajuste de Cuenta'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Lo que dicen nuestros Traders',

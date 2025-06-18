@@ -281,6 +281,7 @@
               collapse-tags-tooltip
               popper-class="coupon-select-dropdown no-check-icon"
               placement="bottom-start"
+              :no-data-text="t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')"
               @change="handleCouponChange"
             >
               <!-- 自定义显示内容 -->
@@ -632,6 +633,10 @@ const getSelectedCouponText = computed(() => {
   const availableCouponsCount = couponOptions.value?.length || 0
   if (availableCouponsCount > 0) {
     return `Available coupons (${availableCouponsCount})`
+  }
+
+  if (couponOptions.value.length === 0) {
+    return t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')
   }
 
   return 'Choose coupon'

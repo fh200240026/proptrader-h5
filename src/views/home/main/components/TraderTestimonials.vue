@@ -41,9 +41,9 @@
                 amount: trader.payout?.toLocaleString() || '0'
               })
             }}</span>
-            <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
+            <!-- <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
               <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -67,6 +67,7 @@ import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
 import VideoPlayer from '@/components/common/VideoPlayer.vue'
+import { showToast } from 'vant'
 
 defineOptions({
   name: 'TraderTestimonials'
@@ -94,7 +95,10 @@ const currentVideoUrl = ref('')
 
 // 播放视频
 const playVideo = videoUrl => {
-  if (!videoUrl) return
+  if (!videoUrl) {
+    showToast('This trader has no video')
+    return
+  }
   currentVideoUrl.value = videoUrl
   videoPlayerVisible.value = true
 }
