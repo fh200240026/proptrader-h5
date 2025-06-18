@@ -53,7 +53,7 @@ const list = [
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li1')}/span> <br> $200,000</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li1-1')}</p>`
   },
   {
-    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $48</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
+    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $9.99</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
   },
   {
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li3')}</span> <br> 5-10%</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li3-1')}</p>`
@@ -65,7 +65,7 @@ const list = [
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li1')}/span> <br> $200,000</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li1-1')}</p>`
   },
   {
-    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $48</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
+    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $9.99</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
   },
   {
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li3')}</span> <br> 5-10%</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li3-1')}</p>`
@@ -77,7 +77,7 @@ const list = [
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li1')}/span> <br> $200,000</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li1-1')}</p>`
   },
   {
-    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $48</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
+    info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li2')}</span> <br> $9.99</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li2-1')}</p>`
   },
   {
     info: `<h3><span>${t('PC.PROP_TRADER.HOME.BANNER.li3')}</span> <br> 5-10%</h3><p>${t('PC.PROP_TRADER.HOME.BANNER.li3-1')}</p>`

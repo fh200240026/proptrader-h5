@@ -57,6 +57,10 @@
           />
         </div>
 
+        <div class="action-links">
+          <router-link :to="{ name: ROUTES.LOGIN }" class="link">{{ t('PC.LOGIN') }}</router-link>
+        </div>
+
         <van-button
           block
           type="primary"
@@ -295,6 +299,18 @@ const handleSubmit = async () => {
         .van-field__control {
           color: $primary-color;
         }
+      }
+    }
+
+    .action-links {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0 40px;
+
+      .link {
+        color: $text-white-0;
+        font-size: 13px;
+        text-decoration: none;
       }
     }
 

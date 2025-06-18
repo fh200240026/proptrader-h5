@@ -52,6 +52,8 @@ const handleChange = data => {
   gap: 40px;
   padding: 0 229px;
   .faq-list {
+    max-height: calc(100vh - 476px);
+    overflow-y: auto;
     .faq-item-card {
       border-radius: 0;
       &:first-child {

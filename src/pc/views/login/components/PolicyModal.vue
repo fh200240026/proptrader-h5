@@ -97,7 +97,7 @@ onMounted(() => {
 
 <style lang="scss">
 .pc-policy-dialog {
-  background-color: #0d1b36;
+  background-color: #0d1b36 !important;
   .el-dialog__title {
     color: $text-white-0;
   }

@@ -1,32 +1,39 @@
 <template>
   <div class="email-login">
     <div class="input-wrapper">
-      <van-field
+      <el-select
         v-model="formData.country"
         :placeholder="t('PLACEHOLDERS.COUNTRY')"
-        readonly
-        @click="showCountryPicker = true"
+        popper-class="country-select-popper"
+        class="country-select-con"
+        clearable
+        filterable
+        @change="onConfirmCountry"
       >
-        <template #left-icon>
-          <div style="color: #fff; font-size: 16px; font-weight: bold; margin-right: 2.67vw">
-            <span
-              style="margin-right: 8px"
-              :class="['flag-icon', `flag-icon-${countryCode.toLowerCase()}`]"
-            ></span>
-            <span>{{ formData.country }}</span>
+        <template #label>
+          <div class="country-label-con">
+            <div style="color: #fff; font-size: 16px; font-weight: bold; margin-right: 2.67vw">
+              <span
+                style="margin-right: 8px"
+                :class="['flag-icon', `flag-icon-${countryCode.toLowerCase()}`]"
+              ></span>
+              <span>{{ formData.country }}</span>
+            </div>
           </div>
         </template>
-        <template #input
-          ><div
-            style="width: 100%; color: rgb(255 255 255 / 50%); text-align: right; line-height: 1"
-          >
-            {{ t('REGISTER.COUNTRY_ANOTHER') }}
-          </div></template
+        <el-option
+          v-for="item in countries"
+          :key="item.value"
+          :label="item.text"
+          :value="item.value"
         >
-        <template #right-icon>
-          <van-icon name="arrow" color="#fff" size="16" />
-        </template>
-      </van-field>
+          <div class="country-item">
+            <span :class="['flag-icon', `flag-icon-${item.countryCode.toLowerCase()}`]"></span>
+            <span class="text">{{ item.text }}</span>
+            <span class="phone-code">（{{ item.dialCode }}）</span>
+          </div>
+        </el-option>
+      </el-select>
     </div>
 
     <div class="input-wrapper password-input-wrapper">
@@ -44,9 +51,29 @@
         @blur="handleContactInfoBlur"
       >
         <template #left-icon>
-          <div class="register-type-selector" @click="showRegisterTypePicker = true">
-            <span>{{ registerTypeText }}</span>
-            <van-icon name="arrow-down" color="#fff" size="14" />
+          <div class="register-type-selector">
+            <el-select
+              v-model="registerType"
+              popper-class="country-select-popper"
+              class="country-select-con"
+              @change="handleRegisterTypeConfirm"
+            >
+              <el-option
+                v-for="item in [
+                  {
+                    value: 0,
+                    text: 'Email'
+                  },
+                  {
+                    value: 2,
+                    text: 'Whatsapp'
+                  }
+                ]"
+                :key="item.value"
+                :label="item.text"
+                :value="item.value"
+              />
+            </el-select>
           </div>
         </template>
       </van-field>
@@ -246,9 +273,9 @@ const fetchCountries = async () => {
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
   }
 }
-// 国家选择器确认事件
+// 国家改变
 const onConfirmCountry = value => {
-  const selectedCountry = value
+  const selectedCountry = countries.value.find(item => item.value === value)
   if (selectedCountry) {
     formData.country = selectedCountry.text
     formData.countryId = selectedCountry.value
@@ -498,8 +525,7 @@ const registerTypeText = computed(() => {
   return registerType.value === 2 ? 'WhatsApp' : 'Email'
 })
 
-const handleRegisterTypeConfirm = value => {
-  registerType.value = value === 'WhatsApp' ? 2 : 0
+const handleRegisterTypeConfirm = () => {
   formData.contact = ''
 }
 
@@ -762,6 +788,7 @@ defineExpose({
 }
 
 .register-type-selector {
+  width: 120px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -772,6 +799,47 @@ defineExpose({
     color: #fff;
     font-size: 14px;
     white-space: nowrap;
+  }
+  .country-select-con {
+    :deep(.el-select__wrapper) {
+      padding-left: 0;
+    }
+  }
+}
+.country-select-con {
+  height: 50px;
+  :deep(.el-select__wrapper) {
+    height: 100%;
+    background-color: #2c364c;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    &:hover {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .el-select__placeholder {
+      color: #fff;
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+.country-select-popper {
+  .country-item {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+
+    .text {
+      margin-left: 12px;
+    }
+
+    .phone-code {
+      color: $text-gray-5;
+    }
   }
 }
 </style>

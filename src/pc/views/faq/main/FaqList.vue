@@ -29,5 +29,7 @@ const handleChange = data => {
   gap: 56px;
   flex-wrap: wrap;
   margin: 0 229px;
+  max-height: calc(100vh - 476px);
+  overflow-y: auto;
 }
 </style>

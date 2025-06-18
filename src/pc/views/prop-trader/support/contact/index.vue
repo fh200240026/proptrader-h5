@@ -5,7 +5,7 @@
       <div class="content">
         <div class="info-item">
           <el-icon><Message /></el-icon>
-          <span>support@vebson.com</span>
+          <span>support@vproptrader.com</span>
         </div>
         <div v-if="data.whatsappNumber" class="info-item">
           <el-icon><Link /></el-icon>
