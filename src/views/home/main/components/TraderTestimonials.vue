@@ -28,7 +28,7 @@
           <div class="video-preview">
             <img :src="trader.picUrl" class="trader-image" alt="trader" />
           </div>
-          <div class="trader-info">
+          <!-- <div class="trader-info">
             <div class="name-country">
               <span
                 v-if="trader.countryCode"
@@ -41,10 +41,7 @@
                 amount: trader.payout?.toLocaleString() || '0'
               })
             }}</span>
-            <!-- <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
-              <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
-            </div> -->
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -52,7 +49,6 @@
       <StartChallengeButton />
     </div>
 
-    <!-- 视频播放器组件 -->
     <VideoPlayer
       v-model:visible="videoPlayerVisible"
       :video-url="currentVideoUrl"
@@ -76,24 +72,18 @@ defineOptions({
 const homeDataStore = useHomeDataStore()
 const { t } = useI18n()
 
-// 将原始videoData数据拼接多次以实现更平滑的无限滚动
 const originalVideoData = computed(() => homeDataStore.homeData?.videoData || [])
 const videoData = computed(() => {
-  // 原始数据
   const original = originalVideoData.value
 
-  // 如果数据为空，直接返回
   if (original.length === 0) return []
 
-  // 拼接原始数据2次，确保足够长的内容
   return [...original, ...original]
 })
 
-// 视频播放相关状态
 const videoPlayerVisible = ref(false)
 const currentVideoUrl = ref('')
 
-// 播放视频
 const playVideo = videoUrl => {
   if (!videoUrl) {
     showToast('This trader has no video')
@@ -103,14 +93,10 @@ const playVideo = videoUrl => {
   videoPlayerVisible.value = true
 }
 
-// 关闭视频播放器
 const closeVideoPlayer = () => {
   videoPlayerVisible.value = false
   currentVideoUrl.value = ''
 }
-
-// Note: All previous custom scrolling logic (refs, state, functions, watchers, lifecycle hooks for scroll)
-// has been removed as v-optional-scroll will handle it.
 </script>
 
 <style lang="scss" scoped>
@@ -118,7 +104,7 @@ const closeVideoPlayer = () => {
   position: relative;
   margin-top: 80px;
   padding: 0 16px;
-  overflow: hidden; // Keep this on the main container if it helps layout, or remove if not needed
+  overflow: hidden;
   margin-left: auto;
   margin-right: auto;
 
@@ -138,43 +124,32 @@ const closeVideoPlayer = () => {
   }
 
   .testimonials-slider {
-    // Element v-optional-scroll is attached to
     position: relative;
-    display: flex; // The directive might override this, ensure compatibility
+    display: flex;
     align-items: center;
-    height: 190px; // Or original height: 190px;
-    margin: 0 -16px; // Keep if this is for edge bleed layout
-    padding: 0 16px; // Keep if this is for edge bleed layout
-    // overflow: auto hidden; // Directive will set overflow: hidden
+    height: 190px;
+    margin: 0 -16px;
+    padding: 0 16px;
   }
 
   .testimonials-slider-content {
-    // New wrapper, el.children[0] for the directive
-    display: flex; // Directive will also set this
-    flex-wrap: nowrap; // Directive will also set this
-    gap: 12px; // Moved from .testimonials-slider for spacing between cards
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
   .testimonial-card {
     position: relative;
-    flex: 0 0 140px; // Maintain fixed width for cards
+    flex: 0 0 140px;
     width: 140px;
-    height: 190px; // Or original height: 170px / 190px
+    height: 190px;
     border-radius: 0 0 8px 8px;
     overflow: hidden;
-
-    // scroll-snap-align: center; // No longer needed with directive scroll
-    transition: transform 0.3s ease; // Keep if there are other transforms (e.g., hover effects not related to 'active')
+    transition: transform 0.3s ease;
     transform-origin: center;
 
-    // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
-    cursor: pointer; // Indicate clickable for video play
-
-    // Remove .active state styling as currentIndex is gone
-    // &.active {
-    //   height: 190px;
-    // }
+    // background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
+    cursor: pointer;
 
     .video-preview {
       position: relative;
@@ -184,7 +159,7 @@ const closeVideoPlayer = () => {
       height: 100%;
       background-size: contain;
       background-position: center;
-      transition: height 0.3s ease; // Keep if relevant for other interactions
+      transition: height 0.3s ease;
 
       .trader-image {
         position: absolute;
@@ -207,7 +182,8 @@ const closeVideoPlayer = () => {
       align-items: start;
       height: 100%;
       padding: 10px;
-      background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+
+      // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
 
       .name-country {
         display: flex;

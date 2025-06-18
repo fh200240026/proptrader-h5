@@ -1603,6 +1603,10 @@ export const TEXTS = {
       READ_MORE: '阅读更多',
       READ_LESS: '阅读更少'
     },
+    TRADING_PLATFORMS: {
+      TITLE: '最佳交易平台',
+      SUBTITLE: '在所有主要交易平台上助力您的成功'
+    },
     CONTACT: {
       TITLE: '联系我们',
       REGISTERED_ADDRESS: '注册地址',

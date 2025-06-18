@@ -1502,7 +1502,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       ACHIEVABLE: 'Achievable',
       PROFIT_TARGET: 'Profit Targets',
       HIGH_SUCCESS: 'High success rate',
-      RESET_ACCOUNT_RATE: 'Reset Account rate',
+      RESET_ACCOUNT_RATE: 'Reset Account Rate',
       UP_TO: 'Up to',
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',
@@ -1620,7 +1620,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       VEBSON_USERS: 'V Prop Trader Users',
       COUNTRIES_WORLDWIDE: 'Countries Worldwide',
       HIGH_SUCCESS_RATE: 'High success rate',
-      RESET_ACCOUNT_RATE: 'Reset Account rate'
+      RESET_ACCOUNT_RATE: 'Reset Account Rate'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Trading changed their lives.<br/>It can change yours too. ',
@@ -1633,6 +1633,10 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       RATING: 'Rated { rating } / 5 based on',
       READ_MORE: 'Read More',
       READ_LESS: 'Read Less'
+    },
+    TRADING_PLATFORMS: {
+      TITLE: 'Best Trading Platform',
+      SUBTITLE: 'Empowering your Success on All Major Trading Platforms'
     },
     CONTACT: {
       TITLE: 'Contact Us',
@@ -1950,7 +1954,7 @@ time.<br/>
     },
     RESET_ACCOUNT_RATE: {
       VALUE: '80%',
-      LABEL: 'Reset Account rate'
+      LABEL: 'Reset Account Rate'
     },
     SIMULATED_FUNDS: {
       PREFIX: 'up to',

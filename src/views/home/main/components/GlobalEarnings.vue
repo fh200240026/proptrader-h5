@@ -106,7 +106,7 @@ watch(
 <style lang="scss" scoped>
 .global-earnings {
   position: relative;
-  margin-top: 50px;
+  margin-top: 30px;
   padding: 52px 0 20px;
   overflow: visible;
   margin-left: auto;

@@ -19,8 +19,6 @@
           }
         }"
       >
-        <!-- <div class="slider-blur slider-blur-left"></div>
-      <div class="slider-blur slider-blur-right"></div> -->
         <div class="testimonials-slider-content">
           <div
             v-for="(trader, index) in videoData"
@@ -32,7 +30,7 @@
             <div class="video-preview">
               <img :src="trader.picUrl" class="trader-image" alt="trader" />
             </div>
-            <div class="trader-info">
+            <!-- <div class="trader-info">
               <div class="name-country">
                 <span
                   v-if="trader.countryCode"
@@ -45,10 +43,7 @@
                   amount: trader.payout?.toLocaleString() || '0'
                 })
               }}</span>
-              <!-- <div class="play-button" @click.stop="playVideo(trader.videoUrl)">
-                <img src="@/assets/images/home/home-video-start@2x.png" class="play-icon" />
-              </div> -->
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -57,7 +52,6 @@
       <StartChallengeButton />
     </div>
 
-    <!-- 视频播放器组件 -->
     <VideoPlayer
       v-model:visible="videoPlayerVisible"
       :video-url="currentVideoUrl"
@@ -81,24 +75,18 @@ defineOptions({
 const homeDataStore = useHomeDataStore()
 const { t } = useI18n()
 
-// 将原始videoData数据拼接多次以实现更平滑的无限滚动
 const originalVideoData = computed(() => homeDataStore.homeData?.videoData || [])
 const videoData = computed(() => {
-  // 原始数据
   const original = originalVideoData.value
 
-  // 如果数据为空，直接返回
   if (original.length === 0) return []
 
-  // 拼接原始数据2次，确保足够长的内容
   return [...original, ...original]
 })
 
-// 视频播放相关状态
 const videoPlayerVisible = ref(false)
 const currentVideoUrl = ref('')
 
-// 播放视频
 const playVideo = videoUrl => {
   if (!videoUrl) {
     showToast('This trader has no video')
@@ -108,14 +96,10 @@ const playVideo = videoUrl => {
   videoPlayerVisible.value = true
 }
 
-// 关闭视频播放器
 const closeVideoPlayer = () => {
   videoPlayerVisible.value = false
   currentVideoUrl.value = ''
 }
-
-// Note: All previous custom scrolling logic (refs, state, functions, watchers, lifecycle hooks for scroll)
-// has been removed as v-optional-scroll will handle it.
 
 const isDragging = ref(false)
 let dragStartX = 0
@@ -141,7 +125,7 @@ function onCardMouseUp() {
 }
 
 function onCardClick(trader) {
-  if (isDragging.value) return // 拖动时不触发
+  if (isDragging.value) return
   playVideo(trader.videoUrl)
 }
 </script>
@@ -151,7 +135,7 @@ function onCardClick(trader) {
   position: relative;
   margin: 80px auto 0;
   padding: 0 16px;
-  overflow: hidden; // Keep this on the main container if it helps layout, or remove if not needed
+  overflow: hidden;
   font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
@@ -178,6 +162,7 @@ function onCardClick(trader) {
     z-index: 10;
     max-width: 1460px;
     margin: 0 auto;
+    mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
 
     // &::before {
     //   position: absolute;
@@ -186,9 +171,7 @@ function onCardClick(trader) {
     //   z-index: 200;
     //   width: 80px;
     //   height: 400px;
-
-    //   // background: linear-gradient(90deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    //   // backdrop-filter: blur(8px);
+    //   backdrop-filter: blur(8px);
     //   opacity: 1;
     //   background: linear-gradient(
     //     90deg,
@@ -207,9 +190,7 @@ function onCardClick(trader) {
     //   z-index: 200;
     //   width: 80px;
     //   height: 400px;
-
-    //   // background: linear-gradient(270deg, #064551 0%, rgb(6 69 81 / 80%) 0%, rgb(6 69 81 / 0%) 100%);
-    //   // backdrop-filter: blur(8px);
+    //   backdrop-filter: blur(8px);
     //   transform: rotate(180deg);
     //   opacity: 1;
     //   background: linear-gradient(
@@ -224,44 +205,34 @@ function onCardClick(trader) {
   }
 
   .testimonials-slider {
-    // Element v-optional-scroll is attached to
     position: relative;
     z-index: 10;
-    display: flex; // The directive might override this, ensure compatibility
+    display: flex;
     align-items: center;
-    height: 400px; // Or original height: 190px;
+    height: 400px;
     margin: 0 auto;
-    padding: 0 16px; // Keep if this is for edge bleed layout
+    padding: 0 16px;
     max-width: 1460px;
   }
 
   .testimonials-slider-content {
-    // New wrapper, el.children[0] for the directive
-    display: flex; // Directive will also set this
-    flex-wrap: nowrap; // Directive will also set this
-    gap: 12px; // Moved from .testimonials-slider for spacing between cards
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
   .testimonial-card {
     position: relative;
-    flex: 0 0 342px; // Maintain fixed width for cards
-    width: 342px;
-    height: 400px; // Or original height: 170px / 190px
+    flex: 0 0 294px;
+    width: 294px;
+    height: 400px;
     border-radius: 0 0 8px 8px;
     overflow: hidden;
-
-    // scroll-snap-align: center; // No longer needed with directive scroll
-    transition: transform 0.3s ease; // Keep if there are other transforms (e.g., hover effects not related to 'active')
+    transition: transform 0.3s ease;
     transform-origin: center;
 
-    // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
-    cursor: pointer; // Indicate clickable for video play
-
-    // Remove .active state styling as currentIndex is gone
-    // &.active {
-    //   height: 190px;
-    // }
+    // background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
+    cursor: pointer;
 
     .video-preview {
       position: relative;
@@ -271,7 +242,7 @@ function onCardClick(trader) {
       height: 100%;
       background-size: contain;
       background-position: center;
-      transition: height 0.3s ease; // Keep if relevant for other interactions
+      transition: height 0.3s ease;
 
       .trader-image {
         position: absolute;
