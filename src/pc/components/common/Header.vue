@@ -5,19 +5,41 @@
       <div class="logo-container" @click="navigateTo(ROUTES.PC.HOME)">
         <img src="@/assets/images/logo/logo-white2.png" alt="Logo" class="logo" />
       </div>
+
       <!-- 主导航 -->
-      <div class="nav-menu" @mouseleave="closeSubMenuWithDelay">
-        <span
-          v-for="item in navItems"
-          :key="item.name"
-          class="nav-item"
-          :class="{ active: isActive(item.name) }"
-          @click="navigateTo(item.name)"
-          @mouseenter="openSubMenu(item)"
-        >
-          {{ item.title }}
-        </span>
-      </div>
+      <el-menu
+        class="nav-menu"
+        mode="horizontal"
+        :default-active="activeMenu"
+        background-color="transparent"
+        text-color="#fff"
+        :popper-offset="0"
+        active-text-color="#f15b44"
+        :ellipsis="false"
+        @select="handleMenuSelect"
+      >
+        <template v-for="item in navItems" :key="item.name">
+          <el-sub-menu
+            v-if="getSubMenuItems(item.name).length > 0"
+            :index="item.name"
+            popper-class="nav-submenu-popper"
+          >
+            <template #title>{{ item.title }}</template>
+            <el-menu-item
+              v-for="child in getSubMenuItems(item.name)"
+              :key="child.name"
+              :index="child.pathName || child.path"
+              :disabled="child.disabled"
+            >
+              {{ child.name }}
+            </el-menu-item>
+          </el-sub-menu>
+          <el-menu-item v-else :index="item.name">
+            {{ item.title }}
+          </el-menu-item>
+        </template>
+      </el-menu>
+
       <!-- 右侧按钮 -->
       <div v-if="!token" class="header-actions">
         <button
@@ -74,57 +96,6 @@
         </el-dropdown>
       </div>
     </div>
-
-    <!-- 子菜单 -->
-    <!-- @mouseleave="closeSubMenuImmediately" -->
-    <div
-      v-if="activeSubMenu"
-      ref="subMenuRef"
-      class="sub-menu-container"
-      @mouseenter="keepSubMenuOpen"
-      @mouseleave="closeSubMenuImmediately"
-    >
-      <div class="sub-menu-overlay" @click="closeSubMenuImmediately"></div>
-      <div class="sub-menu-content">
-        <div class="sub-menu-inner">
-          <!-- 左侧描述区域 -->
-          <div class="sub-menu-description">
-            <h5 class="sub-menu-title">{{ activeSubMenu.title?.toUpperCase() }}</h5>
-            <div class="sub-menu-desc">{{ activeSubMenu.describe }}</div>
-          </div>
-          <!-- 右侧菜单列表 -->
-          <div
-            v-for="(section, index) in activeSubMenu.children"
-            :key="index"
-            class="sub-menu-section"
-          >
-            <h5 class="section-title">{{ section.name }}</h5>
-            <ul class="section-list">
-              <li
-                v-for="child in section.children"
-                :key="child.name"
-                class="section-item"
-                :class="{ disabled: child.disabled }"
-                @click="handleSubMenuClick(child)"
-              >
-                <a
-                  v-if="child.isExternal"
-                  :href="child.path"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="section-link"
-                >
-                  {{ child.name }}
-                </a>
-                <span v-else class="section-link" :class="{ active: isPathActive(child.path) }">
-                  {{ child.name }}
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -134,8 +105,7 @@ import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import defaultAvatar from '@images/avatar.png'
 import { useRouter, useRoute } from 'vue-router'
-import { ref, nextTick, onUnmounted } from 'vue'
-import { gsap } from 'gsap'
+import { ref, computed } from 'vue'
 import { ROUTES } from '@/constants/routes'
 import { MENU_CONFIG } from '@/constants/menu-pc'
 import { ArrowDown, SwitchButton } from '@element-plus/icons-vue'
@@ -157,21 +127,6 @@ const avatar = computed(() => {
   return userStore.userInfo?.avatar || defaultAvatar
 })
 
-// 计算用户是否已认证
-const isUserVerified = computed(() => {
-  return userStore.userInfo?.infoCompleteProgress === 3
-})
-
-const handleVerifyClick = () => {
-  router.push({ name: ROUTES.PERSONAL_CENTER })
-}
-
-// 子菜单相关
-const activeSubMenu = ref(null)
-const subMenuRef = ref(null)
-let subMenuTimeline = null
-let closeMenuTimer = null
-
 // 导航菜单数据
 const navItems = ref([
   { title: 'Home', name: ROUTES.PC.HOME },
@@ -181,180 +136,57 @@ const navItems = ref([
   { title: 'Affiliate', name: ROUTES.PC.AFFILIATE }
 ])
 
+const activeMenu = computed(() => {
+  // Match parent route for sub-menu items
+  const parentRoute = Object.keys(MENU_CONFIG).find(key => {
+    const subMenuItems = getSubMenuItems(key)
+    return subMenuItems.some(child => child.pathName === route.name)
+  })
+  return parentRoute || route.name
+})
+
+const getSubMenuItems = itemName => {
+  const menuConfig = MENU_CONFIG[itemName]
+  if (menuConfig?.children) {
+    return menuConfig.children.flatMap(section => section.children || [])
+  }
+  return []
+}
+
 // 导航函数
 const navigateTo = (name, query) => {
-  closeSubMenuImmediately()
+  if (!name) return
   router.push({ name, query })
 }
 
-// 判断当前路由是否激活
-const isActive = name => {
-  return route.name === name
+const findSubMenuItem = indexPath => {
+  const path = indexPath[indexPath.length - 1]
+  for (const key in MENU_CONFIG) {
+    const items = getSubMenuItems(key)
+    const found = items.find(item => item.pathName === path || item.path === path)
+    if (found) return found
+  }
+  return null
 }
 
-// 判断路径是否激活
-const isPathActive = path => {
-  return route.path.includes(path)
-}
+const handleMenuSelect = (index, indexPath) => {
+  const subMenuItem = findSubMenuItem(indexPath)
 
-// 打开子菜单
-const openSubMenu = item => {
-  // 清除关闭定时器
-  if (closeMenuTimer) {
-    clearTimeout(closeMenuTimer)
-    closeMenuTimer = null
-  }
-
-  const menuConfig = MENU_CONFIG[item.name]
-  if (menuConfig) {
-    activeSubMenu.value = menuConfig
-    nextTick(() => {
-      animateSubMenuIn()
-    })
-  } else {
-    closeSubMenuWithDelay()
-  }
-}
-
-// 保持子菜单打开状态
-const keepSubMenuOpen = () => {
-  if (closeMenuTimer) {
-    clearTimeout(closeMenuTimer)
-    closeMenuTimer = null
-  }
-}
-
-// 延迟关闭子菜单
-const closeSubMenuWithDelay = () => {
-  if (closeMenuTimer) {
-    clearTimeout(closeMenuTimer)
-  }
-
-  closeMenuTimer = setTimeout(() => {
-    if (activeSubMenu.value) {
-      animateSubMenuOut(() => {
-        activeSubMenu.value = null
-      })
+  if (subMenuItem) {
+    if (subMenuItem.isExternal) {
+      window.open(subMenuItem.path, '_blank')
+      return
     }
-    closeMenuTimer = null
-  }, 150) // 150ms延迟
-}
-
-// 立即关闭子菜单
-const closeSubMenuImmediately = () => {
-  if (closeMenuTimer) {
-    clearTimeout(closeMenuTimer)
-    closeMenuTimer = null
+    if (subMenuItem.pathName) {
+      router.push({ name: subMenuItem.pathName })
+      return
+    }
   }
 
-  if (activeSubMenu.value) {
-    animateSubMenuOut(() => {
-      activeSubMenu.value = null
-    })
+  // Handle top-level menu items
+  if (index) {
+    router.push({ name: index })
   }
-}
-
-// 子菜单项点击处理
-const handleSubMenuClick = child => {
-  if (child.disabled) return
-
-  closeSubMenuImmediately()
-
-  if (child.isExternal) {
-    window.open(child.path, '_blank')
-  } else {
-    router.push({ name: child.pathName })
-  }
-}
-
-// 子菜单进入动画
-const animateSubMenuIn = () => {
-  if (!subMenuRef.value) return
-
-  // 清除之前的动画
-  if (subMenuTimeline) {
-    subMenuTimeline.kill()
-  }
-
-  subMenuTimeline = gsap.timeline()
-
-  // 设置初始状态
-  gsap.set(subMenuRef.value, { opacity: 0 })
-  gsap.set(subMenuRef.value.querySelector('.sub-menu-content'), { y: -20 })
-  gsap.set(subMenuRef.value.querySelectorAll('.sub-menu-description, .sub-menu-section'), {
-    opacity: 0,
-    y: 20
-  })
-
-  // 执行动画
-  subMenuTimeline
-    .to(subMenuRef.value, {
-      opacity: 1,
-      duration: 0.2,
-      ease: 'power2.out'
-    })
-    .to(
-      subMenuRef.value.querySelector('.sub-menu-content'),
-      {
-        y: 0,
-        duration: 0.3,
-        ease: 'power2.out'
-      },
-      '-=0.1'
-    )
-    .to(
-      subMenuRef.value.querySelectorAll('.sub-menu-description, .sub-menu-section'),
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.1,
-        ease: 'power2.out'
-      },
-      '-=0.2'
-    )
-}
-
-// 子菜单退出动画
-const animateSubMenuOut = callback => {
-  if (!subMenuRef.value) {
-    callback?.()
-    return
-  }
-
-  // 清除之前的动画
-  if (subMenuTimeline) {
-    subMenuTimeline.kill()
-  }
-
-  subMenuTimeline = gsap.timeline({ onComplete: callback })
-
-  subMenuTimeline
-    .to(subMenuRef.value.querySelectorAll('.sub-menu-description, .sub-menu-section'), {
-      opacity: 0,
-      y: -10,
-      duration: 0.2,
-      stagger: 0.05,
-      ease: 'power2.in'
-    })
-    .to(
-      subMenuRef.value.querySelector('.sub-menu-content'),
-      {
-        y: -20,
-        duration: 0.2,
-        ease: 'power2.in'
-      },
-      '-=0.1'
-    )
-    .to(
-      subMenuRef.value,
-      {
-        opacity: 0,
-        duration: 0.2,
-        ease: 'power2.in'
-      },
-      '-=0.1'
-    )
 }
 
 const logoutLoading = ref(false)
@@ -404,16 +236,6 @@ const handleLanguageCommand = code => {
   sessionStorage.setItem('language_switching', 'true')
   handleLanguageSelect(code)
 }
-
-// 清理动画和定时器
-onUnmounted(() => {
-  if (subMenuTimeline) {
-    subMenuTimeline.kill()
-  }
-  if (closeMenuTimer) {
-    clearTimeout(closeMenuTimer)
-  }
-})
 </script>
 
 <style lang="scss" scoped>
@@ -468,32 +290,50 @@ onUnmounted(() => {
   }
 
   .nav-menu {
-    display: flex;
     justify-content: center;
-    align-items: center;
     flex: 1;
+    height: 100%;
+    border-bottom: none !important;
     gap: 8%;
 
-    .nav-item {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 60px;
+    :deep(.el-menu-item) {
+      height: 100%;
       padding: 0 15px;
-      color: #fff;
+      color: #fff !important;
       font-size: 20px;
       font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-      line-height: 18px;
-      cursor: pointer !important;
-      user-select: none;
+      background-color: transparent !important;
+      border-bottom: none;
 
-      &:hover,
-      &:active {
-        color: $primary-color;
+      &:hover {
+        color: #f15b44 !important;
+        background-color: transparent !important;
       }
+    }
+
+    :deep(.el-sub-menu__title) {
+      height: 100%;
+      color: #fff !important;
+      font-size: 20px;
+      font-weight: 500;
+
+      &:hover {
+        color: #f15b44 !important;
+        background-color: transparent !important;
+      }
+    }
+
+    :deep(.el-sub-menu__icon-arrow) {
+    }
+
+    :deep(.el-menu-item.is-active) {
+      color: #f15b44 !important;
+      border-bottom: none;
+    }
+
+    :deep(.el-sub-menu.is-active .el-sub-menu__title) {
+      color: #f15b44 !important;
+      border-bottom: none !important;
     }
   }
 
@@ -583,200 +423,59 @@ onUnmounted(() => {
         font-size: 18px;
       }
     }
+  }
+}
+</style>
 
-    .verify-badge {
-      /* 自动布局 */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      min-height: 30px;
-      padding: 0 12px;
-      background: #ffdcdd;
-      color: #f90000;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      min-width: 74px;
-      background-color: #ffdcdd;
-      border-radius: 4px;
-      opacity: 1;
-      box-sizing: border-box;
-      border: 1px solid rgb(255 0 0 / 37%);
-      line-height: normal;
-      letter-spacing: 0.35px;
+<style lang="scss">
+.nav-submenu-popper {
+  // background: rgb(30 30 40 / 75%) !important;
+  border: none !important;
+  background: rgb(255 255 255 / 5%) !important;
+  backdrop-filter: blur(20px);
 
-      .verify-text {
-        height: 100%;
-        line-height: 24px;
-      }
+  .el-menu {
+    background-color: transparent !important;
+    border-right: none;
+  }
 
-      .icon-circle {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 12px;
-        height: 12px;
-        background-color: #f90000;
-        border-radius: 50%;
-        margin-right: 4px;
+  .el-menu--popup {
+    padding: 0 0 0 20px !important;
+    min-height: 68px !important;
+  }
 
-        .van-icon {
-          margin-left: 1px;
-        }
+  .el-menu-item {
+    height: 100% !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
 
-        &.verified-icon {
-          background-color: #009303;
-        }
-      }
+    // transition:
+    //   background-color 0.2s ease,
+    //   color 0.2s ease !important;
 
-      &.verified {
-        border: 1px solid #009303;
-        background-color: rgba(#ccffda, 0.4);
-        color: #009303;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+    &:hover {
+      // background-color: rgb(255 255 255 / 10%) !important;
+      background-color: transparent !important;
+      border-right: 5px solid #e25728 !important;
+
+      // color: #e25728 !important;
+    }
+
+    &.is-active {
+      // color: #e25728 !important;
+      background-color: transparent !important;
+      font-weight: 500 !important;
+    }
+
+    &.is-disabled {
+      color: #999 !important;
+      opacity: 0.5 !important;
     }
   }
 
-  // 子菜单样式
-  .sub-menu-container {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 1000;
-    width: 100%;
-    height: 406px;
-
-    // background: #fff;
-    border-top: 2px solid #e25728;
-    overflow: hidden;
-
-    &::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      content: '';
-
-      // background: #fff;
-      background: rgb(255 255 255 / 90%);
-
-      // filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
-
-    .sub-menu-overlay {
-      position: absolute;
-      top: 406px;
-      left: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100vh;
-
-      // background: rgb(0 0 0 / 50%);
-    }
-
-    .sub-menu-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .sub-menu-inner {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      padding: 0 40px;
-      max-width: 1460px;
-      gap: 200px;
-    }
-
-    .sub-menu-description {
-      max-width: 400px;
-      padding-top: 54px;
-      flex-shrink: 0;
-
-      .sub-menu-title {
-        color: #333;
-        font-size: 28px;
-        font-weight: 600;
-        margin-bottom: 24px;
-        line-height: 30px;
-      }
-
-      .sub-menu-desc {
-        color: #666;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 25px;
-      }
-    }
-
-    .sub-menu-section {
-      padding-top: 54px;
-      flex-shrink: 0;
-
-      .section-title {
-        color: #666;
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 16px;
-      }
-
-      .section-list {
-        display: flex;
-        flex-direction: column;
-        margin: 0;
-        padding: 0;
-        gap: 10px;
-        list-style: none;
-
-        .section-item {
-          cursor: pointer;
-          transition: all 0.2s ease;
-
-          &.disabled {
-            cursor: not-allowed;
-            opacity: 0.5;
-
-            .section-link {
-              color: #999 !important;
-            }
-          }
-
-          &:not(.disabled):hover {
-            transform: scale(1.05);
-
-            .section-link {
-              color: #e25728;
-            }
-          }
-
-          .section-link {
-            color: #333;
-            font-family: $font-family-sf-ui-display;
-            font-size: 20px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.2s ease;
-
-            &.active {
-              color: #e25728;
-              font-weight: 600;
-            }
-          }
-        }
-      }
-    }
+  .el-popper__arrow {
+    display: none;
   }
 }
 
