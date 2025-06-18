@@ -1749,6 +1749,7 @@ in availability. All participants must comply with the terms and conditions outl
 • The same device must not be linked to any other user.<br/>
 • Login IP and MT5 server IP must be unique and not associated with other 
 participants.<br/>
+• The IP address used to claim the o2er must match the IP used to access MT5. If  there is a discrepancy, users may be required to provide valid travel  documentation or video proof of their current location for verification purposes.<br/>
 • If a device or IP is detected to be shared, <b>the account will be disqualified</b> and 
 <b>withdrawals will be denied</b>.`,
       free1kMessageTitle4: '4. Challenge Period',
