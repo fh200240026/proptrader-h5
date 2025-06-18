@@ -1,7 +1,7 @@
 <template>
   <div class="faq-card">
     <div class="header">{{ data.faqType }}</div>
-    <div class="content">
+    <div :class="['content', { 'overflow-auto': props.isOverflow }]">
       <div
         v-for="item in data.list"
         :class="{ active: item.question === props.active }"
@@ -28,6 +28,10 @@ const props = defineProps({
   active: {
     type: String,
     default: ''
+  },
+  isOverflow: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -54,6 +58,10 @@ const emits = defineEmits(['change'])
     padding: 20px 0;
     background-color: #fff;
     flex: 1;
+    &.overflow-auto {
+      max-height: 440px;
+      overflow-y: auto;
+    }
     .faq-item {
       font-size: 16px;
       font-weight: 500;

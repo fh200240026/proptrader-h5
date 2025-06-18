@@ -1,6 +1,12 @@
 <template>
   <div class="faq-list">
-    <FaqCard v-for="item in props.list" :key="item.id" :data="item" @change="handleChange" />
+    <FaqCard
+      v-for="item in props.list"
+      :key="item.id"
+      :data="item"
+      is-overflow
+      @change="handleChange"
+    />
   </div>
 </template>
 
@@ -29,7 +35,5 @@ const handleChange = data => {
   gap: 56px;
   flex-wrap: wrap;
   margin: 0 229px;
-  max-height: calc(100vh - 476px);
-  overflow-y: auto;
 }
 </style>
