@@ -184,7 +184,7 @@ const width = computed(() => {
 
 .ignore-pc-info-popover {
   position: relative;
-  padding: 32px;
+  padding: 20px 32px 32px;
   color: #fff;
   box-sizing: border-box;
   border-radius: 16px;
@@ -212,7 +212,6 @@ const width = computed(() => {
     line-height: 28px;
     text-align: center;
     margin-bottom: 16px;
-    padding-right: 30px;
   }
 
   .pc-popover-content {
@@ -242,7 +241,7 @@ const width = computed(() => {
 
   .pc-popover-close {
     position: absolute;
-    top: 16px;
+    top: 5px;
     right: 16px;
     z-index: 10;
     display: flex;
@@ -264,51 +263,51 @@ const width = computed(() => {
 }
 
 // 响应式设计 - 宽度保持逻辑，高度自适应
-@media (width <= 768px) {
-  .ignore-pc-info-popover {
-    padding: 20px;
+// @media (width <= 768px) {
+//   .ignore-pc-info-popover {
+//     padding: 20px;
 
-    .el-popover__title {
-      font-size: 18px;
-      padding-right: 25px;
-      margin-bottom: 12px;
-    }
+//     .el-popover__title {
+//       font-size: 18px;
+//       padding-right: 25px;
+//       margin-bottom: 12px;
+//     }
 
-    .pc-popover-content {
-      font-size: 14px;
-      line-height: 1.5;
-      max-height: calc(80vh - 100px);
-    }
+//     .pc-popover-content {
+//       font-size: 14px;
+//       line-height: 1.5;
+//       max-height: calc(80vh - 100px);
+//     }
 
-    .pc-popover-close {
-      top: 12px;
-      right: 12px;
-      padding: 6px;
-      font-size: 18px;
-    }
-  }
-}
+//     .pc-popover-close {
+//       top: 12px;
+//       right: 12px;
+//       padding: 6px;
+//       font-size: 18px;
+//     }
+//   }
+// }
 
-@media (width <= 480px) {
-  .ignore-pc-info-popover {
-    padding: 16px;
+// @media (width <= 480px) {
+//   .ignore-pc-info-popover {
+//     padding: 16px;
 
-    .el-popover__title {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
+//     .el-popover__title {
+//       font-size: 16px;
+//       margin-bottom: 10px;
+//     }
 
-    .pc-popover-content {
-      font-size: 13px;
-      max-height: calc(80vh - 80px);
-    }
+//     .pc-popover-content {
+//       font-size: 13px;
+//       max-height: calc(80vh - 80px);
+//     }
 
-    .pc-popover-close {
-      top: 10px;
-      right: 10px;
-      padding: 4px;
-      font-size: 16px;
-    }
-  }
-}
+//     .pc-popover-close {
+//       top: 10px;
+//       right: 10px;
+//       padding: 4px;
+//       font-size: 16px;
+//     }
+//   }
+// }
 </style>

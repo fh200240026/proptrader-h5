@@ -173,7 +173,7 @@ export const TEXTS = {
         'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
       message_two:
         'Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.',
-      message_instant: `Les frais vous sont remboursés avec la première récompense lorsque vous devenez un Trader V Prop.`
+      message_instant: `Les frais d'évaluation ne sont pas remboursables.`
     },
     profitTarget: {
       title: 'Objectif de Profit',
@@ -1534,8 +1534,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'À partir de 9.99$',
-        TITLE_LINE2: 'Le dernier prix',
-        TITLE_LINE3: 'du monde!',
+        TITLE_LINE2: 'Le dernier prix du monde!',
         CHALLENGE_NOW: 'Relevez le défi maintenant'
       }
     },

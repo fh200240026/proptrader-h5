@@ -171,7 +171,7 @@ export const TEXTS = {
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
       message_two:
         'Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.',
-      message_instant: `Phí sẽ được hoàn lại cho bạn cùng với phần thưởng đầu tiên khi bạn trở thành Nhà giao dịch V Prop.`
+      message_instant: `Phí đánh giá không được hoàn lại.`
     },
     profitTarget: {
       title: 'Mục tiêu lợi nhuận',
@@ -1522,8 +1522,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       },
       STAR_FROM: {
         TITLE_LINE1: 'Bắt đầu từ $9.99',
-        TITLE_LINE2: 'Mức giá cuối cùng',
-        TITLE_LINE3: 'của thế giới!',
+        TITLE_LINE2: 'Giá thấp nhất thế giới!',
         CHALLENGE_NOW: 'Thử thách ngay'
       }
     },

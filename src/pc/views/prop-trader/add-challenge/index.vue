@@ -218,6 +218,13 @@
                   src="@/assets/images/payment-methods-idr.png"
                   alt="IDR"
                 />
+                <!-- NGN -->
+                <img
+                  v-else-if="option.value === 8"
+                  class="ngn-icon"
+                  src="@/assets/images/payment-methods-NGN@2x.png"
+                  alt="NGN"
+                />
                 <!-- Wallet -->
                 <img
                   v-else-if="option.value === 0"
@@ -234,6 +241,15 @@
                     alt="Easypaisa/Jazzcash"
                   />
                   <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
+                </div>
+
+                <!-- VISA 特殊处理 -->
+                <div v-else-if="option.value === 9" class="payment-info-visa">
+                  <img
+                    class="visa-icon"
+                    src="@/assets/images/payment-methods-VISA@2x.png"
+                    alt="VISA"
+                  />
                 </div>
 
                 <!-- 其他支付方式的信息显示 -->
@@ -341,13 +357,19 @@
               <div class="price-display">
                 <span class="current-price">
                   {{ displayPrice }}
-                  <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                  <span
+                    v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                    class="currency-text"
+                  >
                     {{ currentCurrency }}
                   </span>
                 </span>
                 <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
                   {{ displayOriginalPrice }}
-                  <span v-if="formData.paymentMethod !== 0" class="currency-text">
+                  <span
+                    v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                    class="currency-text"
+                  >
                     {{ currentCurrency }}
                   </span>
                 </span>
@@ -726,11 +748,13 @@ const paymentCurrencyMap = {
   4: 3, // MYR
   5: 2, // INR
   6: 11, // THB
-  7: 4 // IDR
+  7: 4, // IDR
+  8: 6 // NGN
+  // 9: VISA 不需要货币转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8]
 
 // 货币符号映射
 const currencyMap = {
@@ -740,7 +764,9 @@ const currencyMap = {
   4: 'MYR',
   5: 'INR',
   6: 'THB',
-  7: 'IDR'
+  7: 'IDR',
+  8: 'NGN',
+  9: 'VISA'
 }
 
 // Form validation
@@ -920,8 +946,12 @@ const handleConfirm = async () => {
     } else if (result.payLink) {
       // 其他支付方式处理
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX支付方式需要在新窗口打开
-        if (formData.paymentMethod === 6 || formData.paymentMethod === 4) {
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 支付方式需要在新窗口打开
+        if (
+          formData.paymentMethod === 6 ||
+          formData.paymentMethod === 4 ||
+          formData.paymentMethod === 9
+        ) {
           await asyncWindowOpen(result.payLink)
           return
         }
@@ -1566,6 +1596,12 @@ defineOptions({
         border-radius: 50%;
       }
 
+      .ngn-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+
       .vebson-icon {
         width: 25px;
         height: 20px;
@@ -1592,6 +1628,20 @@ defineOptions({
           font-size: 10px;
           opacity: 0.8;
           text-align: center;
+        }
+      }
+
+      .payment-info-visa {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+
+        .visa-icon {
+          width: 60px;
+          height: 24px;
+          object-fit: contain;
         }
       }
 

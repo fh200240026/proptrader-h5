@@ -30,7 +30,7 @@
           cell-class-name="table-cell"
         >
           <!-- Pay 列 -->
-          <el-table-column label="Pay" width="120" align="center">
+          <el-table-column label="Pay" min-width="120" align="center">
             <template #default="{ row }">
               <div class="pay-cell">
                 <!-- 需要支付时显示$图标和倒计时 -->
@@ -71,42 +71,42 @@
           </el-table-column>
 
           <!-- Challenge Type 列 -->
-          <el-table-column label="Challenge Type" width="200" align="left">
+          <el-table-column label="Challenge Type" min-width="200" align="left">
             <template #default="{ row }">
               <div class="challenge-type">{{ row.challengeType || '2 Step' }}</div>
             </template>
           </el-table-column>
 
           <!-- Dates 列 -->
-          <el-table-column label="Dates" width="220">
+          <el-table-column label="Dates" min-width="220">
             <template #default="{ row }">
               <div class="dates">{{ row.date }}</div>
             </template>
           </el-table-column>
 
           <!-- Amount To Pay 列 -->
-          <el-table-column label="Amount To Pay" width="200" align="left">
+          <el-table-column label="Amount To Pay" min-width="200" align="left">
             <template #default="{ row }">
               <div class="amount">${{ row.price }}</div>
             </template>
           </el-table-column>
 
           <!-- Order 列 -->
-          <el-table-column label="Order" width="120" align="left">
+          <el-table-column label="Order" min-width="120" align="left">
             <template #default="{ row }">
               <div class="order">${{ row.orderAmount }}</div>
             </template>
           </el-table-column>
 
           <!-- Account 列 -->
-          <el-table-column label="Account" width="120" align="center">
+          <el-table-column label="Account" min-width="120" align="center">
             <template #default="{ row }">
               <div class="account">MT5</div>
             </template>
           </el-table-column>
 
           <!-- Status 列 -->
-          <el-table-column label="Status" width="150" align="center">
+          <el-table-column label="Status" min-width="150" align="center">
             <template #default="{ row }">
               <div class="status-cell">
                 <div class="status" :class="`status-${row.payState}`">

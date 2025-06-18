@@ -38,28 +38,28 @@
           cell-class-name="table-cell"
         >
           <!-- Login 列 -->
-          <el-table-column label="Login" width="200" align="left">
+          <el-table-column label="Login" min-width="150" align="left">
             <template #default="{ row }">
               <div class="login-cell">{{ row.login }}</div>
             </template>
           </el-table-column>
 
           <!-- Type 列 -->
-          <el-table-column label="Type" width="200" align="left">
+          <el-table-column label="Type" min-width="150" align="left">
             <template #default="{ row }">
               <div class="type-cell">{{ row.typeStr || 'Payout' }}</div>
             </template>
           </el-table-column>
 
           <!-- Amount 列 -->
-          <el-table-column label="Amount" width="200" align="right">
+          <el-table-column label="Amount" min-width="150" align="right">
             <template #default="{ row }">
               <div class="amount-cell">{{ row.amount }}</div>
             </template>
           </el-table-column>
 
           <!-- State 列 -->
-          <el-table-column label="State" min-width="250" align="center">
+          <el-table-column label="State" min-width="200" align="center">
             <template #default="{ row }">
               <div class="state-cell">
                 <div class="status" :class="`status-${row.state}`">
@@ -70,7 +70,7 @@
           </el-table-column>
 
           <!-- Create Time 列 -->
-          <el-table-column label="Create Time" width="200" align="right">
+          <el-table-column label="Create Time" min-width="250" align="right">
             <template #default="{ row }">
               <div class="create-time-cell">{{ row.createTime }}</div>
             </template>

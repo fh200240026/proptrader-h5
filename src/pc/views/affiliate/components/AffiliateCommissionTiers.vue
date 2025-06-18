@@ -2,18 +2,13 @@
   <div class="affiliate-commission-tiers-pc">
     <div class="content-wrapper">
       <h2 class="section-title">
-        {{ t('AFFILIATE.COMMISSION_TIERS.TITLE', 'V Prop Trader Affiliate') }}
+        {{ t('PC.AFFILIATE.COMMISSION_TIERS.TITLE') }}
       </h2>
       <p class="section-subtitle">
-        {{ t('AFFILIATE.COMMISSION_TIERS.SUBTITLE', 'Commission Structure') }}
+        {{ t('PC.AFFILIATE.COMMISSION_TIERS.SUBTITLE') }}
       </p>
       <p class="section-description">
-        {{
-          t(
-            'AFFILIATE.COMMISSION_TIERS.DESCRIPTION',
-            'Earn up to 20% in commission paid out for each of your referral efforts!'
-          )
-        }}
+        {{ t('PC.AFFILIATE.COMMISSION_TIERS.DESCRIPTION') }}
       </p>
       <div class="tiers-container">
         <div v-for="tier in commissionLevels" :key="tier.key" :class="['tier-card', tier.key]">
@@ -39,6 +34,10 @@
                 )
               }}</span>
               <span class="value">{{ tier.secondPurchaseRate }}</span>
+            </div>
+            <div class="detail-item">
+              <span>{{ t('AFFILIATE.COMMISSION_TIERS.TEAM_BONUS', 'Team Bonus') }}</span>
+              <span class="value">{{ tier.teamBonusRate }}</span>
             </div>
             <div class="detail-item">
               <span>{{
@@ -120,7 +119,8 @@ const formatRequiredRevenue = tier => {
   }
 
   .tier-card {
-    height: 244px;
+    min-height: 244px;
+    height: auto;
     padding: 32px;
     text-align: left;
     border-radius: 8px;

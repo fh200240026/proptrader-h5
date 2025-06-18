@@ -179,7 +179,7 @@ export const TEXTS = {
       title: 'Fees',
       message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
       message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
-      message_instant: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
+      message_instant: `The evaluation fee is non-refundable.`
     },
     profitTarget: {
       title: 'Profit Target',
@@ -1549,8 +1549,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'Start from $9.99',
-        TITLE_LINE2: 'The last price of',
-        TITLE_LINE3: 'the world!',
+        TITLE_LINE2: "World's lowest price!",
         CHALLENGE_NOW: 'Challenge now'
       }
     },
@@ -1622,7 +1621,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       HIGH_SUCCESS_RATE: 'High success rate'
     },
     TRADER_TESTIMONIALS: {
-      TITLE: 'What our Traders are saying',
+      TITLE: 'Trading changed their lives.<br/>It can change yours too. ',
       PAYOUT: 'Payout: ${amount}'
     },
     COMMUNITY_REVIEWS: {
@@ -2815,7 +2814,62 @@ export const PC_TEXT = {
     CANCEL: 'Cancel',
     success: 'Success'
   },
-  LOGIN: 'Login'
+  LOGIN: 'Login',
+  AFFILIATE: {
+    PAGE_TITLE: 'Affiliate',
+    BANNER: {
+      PARTNER_TEXT: 'V Prop Trader Partner',
+      COMMISSION_STRUCTURE: 'Commission Structure',
+      EARN_UP_TO: 'Earn up to 20% in commission paid out for each of your referral efforts!'
+    },
+    JOIN_PROGRAMME: {
+      TITLE: 'Join our Affiliate Programme',
+      SUBTITLE: 'Fulfil your potential to the maximum',
+      DESCRIPTION:
+        "Assists traders lacking capital or facing psychological barriers to unleash their trading potential through our Affiliate Programme! Spread the word about our project to help them grow, and be rightfully rewarded for it. Our Affiliate programme contains different levels and benefits that you can gradually reach. Simply fill out the registration form to get started, and we'll reach out to discuss the next steps."
+    },
+    COMMISSION_TIERS: {
+      TITLE: 'V Prop Trader Affiliate',
+      SUBTITLE: 'Commission Structure',
+      DESCRIPTION: 'Earn up to 20% in commission paid out for each of your referral efforts!'
+    },
+    GET_STARTED: {
+      TITLE: 'Ready to get started?',
+      DESCRIPTION_LINE1:
+        "Once you're ready, hit register to find the registration form of our Affiliate Programme.",
+      DESCRIPTION_LINE2:
+        "Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner.",
+      REGISTER_BUTTON: 'Register'
+    }
+  },
+  ABOUT_US: {
+    PAGE_TITLE: 'About us',
+    BANNER: {
+      TITLE: 'About us',
+      SUBTITLE: "V Prop Trader- Everyone's Preferred CFD Broker"
+    },
+    STORY: {
+      TITLE: 'V Prop Trader Story',
+      DESCRIPTION_LINE1:
+        "We were contributing to each other's trading system as well as bringing up different ideas about money and risk management.",
+      DESCRIPTION_LINE2:
+        "Despite our different approaches to trading, we mutually agree that professionalism can only be achieved through strong discipline in observing one's own rules. By maintaining rigorous self-discipline, one reaches a point where team spirit and unobtrusive supervision of other traders form the backbone of conscientious and successful trading."
+    },
+    MISSION: {
+      TITLE: 'Our Mission',
+      DESCRIPTION_LINE1:
+        'We are continuously developing this project into an international investment company. This change will allow us to create a global platform where, at certain points, we will be able to offer a unique composition of retail traders trading for our company to investors with the possibility to invest in a portfolio of traders of their choice.',
+      DESCRIPTION_LINE2:
+        "Let's get together to create a global community of successful retail traders and build an investment portfolio that has no precedent in the world."
+    },
+    TEAM: {
+      TITLE: 'Our Team',
+      DESCRIPTION_LINE1:
+        "V Prop Trader is a place where talent is cherished and cultivated. Our team is built by highly committed professionals, but what truly stands behind the success of V Prop Trader is tight cooperation between our teams and the overall friendly spirit that rules our company. Thanks to such environment, we're able to grow our skillsets both individually and also as a team.",
+      DESCRIPTION_LINE2:
+        'Every colleague is an expert in their field just as our V Prop Traders are experts in trading. With more V Prop Traders, more V Prop Trader Team players are necessary to satisfy their trading needs. Providing an A to Z customer care, creating an analytic trading environment with the best possible conditions, or providing high-class education – all of that is a part of our goal. Trading is our passion.'
+    }
+  }
 }
 
 export default {

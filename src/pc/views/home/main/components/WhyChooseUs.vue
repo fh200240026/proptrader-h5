@@ -10,7 +10,7 @@
             <div class="rating">
               <div class="logo-container">
                 <img
-                  src="@/assets/images/logo/header-logo@2x.png"
+                  src="@/assets/images/logo/logo-white.png"
                   :alt="item.description"
                   class="logo-icon"
                 />
@@ -26,7 +26,7 @@
 
               <div class="trustpilot-container">
                 <img
-                  src="@/assets/images/home/home-star@2x.png"
+                  src="@/assets/images/home/home-star.png"
                   alt="trustpilot"
                   class="trustpilot-icon"
                 />
@@ -220,10 +220,11 @@ const getIconPath = type => {
         display: flex;
         align-items: center;
         gap: 4px;
+        margin-top: -25px;
 
         .logo-icon {
-          width: 90px;
-          height: 36px;
+          width: 100px;
+          height: 100px;
           object-fit: contain;
         }
       }
@@ -231,7 +232,7 @@ const getIconPath = type => {
       .rating-container {
         display: flex;
         align-items: flex-start;
-        margin: 30px 0 15px;
+        margin: 5px 0 15px;
         gap: 10px;
       }
 
@@ -239,10 +240,12 @@ const getIconPath = type => {
         display: flex;
         align-items: center;
         gap: 2px;
+        margin-top: -10px;
 
         .trustpilot-icon {
           width: 20px;
           height: 20px;
+          margin-right: 5px;
         }
 
         .trustpilot-text {
@@ -250,7 +253,7 @@ const getIconPath = type => {
           opacity: 0.8;
           font-size: 20px;
           font-weight: normal;
-          line-height: 14px;
+          line-height: 20px;
         }
       }
 

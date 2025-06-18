@@ -10,16 +10,12 @@
         </div>
       </div>
       <div class="story-right">
-        <h2 class="story-title">V Prop Trader Story</h2>
+        <h2 class="story-title">{{ t('PC.ABOUT_US.STORY.TITLE') }}</h2>
         <p class="story-description">
-          We were contributing to each other's trading system as well as bringing up different ideas
-          about money and risk management.
+          {{ t('PC.ABOUT_US.STORY.DESCRIPTION_LINE1') }}
         </p>
         <p class="story-description">
-          Despite our different approaches to trading, we mutually agree that professionalism can
-          only be achieved through rigorous discipline and conservative risk. During the ups and
-          downs, there was always a time when risk reaches a point where team spirit and unwavering
-          cooperation from the backbone of concentrated and successful trading.
+          {{ t('PC.ABOUT_US.STORY.DESCRIPTION_LINE2') }}
         </p>
       </div>
     </div>

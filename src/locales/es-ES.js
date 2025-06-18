@@ -174,7 +174,7 @@ export const TEXTS = {
         'La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.',
       message_two:
         'La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.',
-      message_instant: `La comisión se te reembolsa con la primera recompensa cuando te conviertes en un Trader V Prop.`
+      message_instant: `La comisión de evaluación no se puede reembolsar.`
     },
     profitTarget: {
       title: 'Objetivo de Beneficio',
@@ -1535,8 +1535,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       },
       STAR_FROM: {
         TITLE_LINE1: 'Desde $9.99',
-        TITLE_LINE2: 'El último precio',
-        TITLE_LINE3: 'del mundo!',
+        TITLE_LINE2: 'El último precio del mundo!',
         CHALLENGE_NOW: 'Desafíe ahora'
       }
     },

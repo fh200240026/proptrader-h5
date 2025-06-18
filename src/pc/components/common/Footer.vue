@@ -58,13 +58,46 @@
               />
             </div>
           </div>
+          <div class="img-item">
+            <div class="title">{{ $t('PC.FOOTER.BAR.SOCIAL') }}</div>
+            <div class="img-list large">
+              <a :href="socialLinks.facebook.url" target="_blank" class="social-link">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-1.png" alt="Facebook" />
+              </a>
+              <a :href="socialLinks.x.url" target="_blank" class="social-link">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="X" />
+              </a>
+              <a :href="socialLinks.instagram.url" target="_blank" class="social-link">
+                <img
+                  class="img"
+                  src="@/assets/images/pc-footer/icon/social-3.png"
+                  alt="Instagram"
+                />
+              </a>
+              <a :href="socialLinks.youtube.url" target="_blank" class="social-link">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-4.png" alt="YouTube" />
+              </a>
+              <a :href="socialLinks.discord.url" target="_blank" class="social-link">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-5.png" alt="Discord" />
+              </a>
+              <a :href="socialLinks.linkedin.url" target="_blank" class="social-link">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-6.png" alt="LinkedIn" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { ref } from 'vue'
+import { SOCIAL_MEDIA_CONFIG } from '@/config'
+
+// 获取社交媒体链接
+const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
+</script>
 
 <style lang="scss" scoped>
 .pc-page-footer-bar {
@@ -222,6 +255,21 @@
 
             .img {
               height: 48em;
+            }
+          }
+
+          // 社交媒体链接样式
+          .social-link {
+            display: inline-block;
+            transition: all 0.3s ease;
+
+            &:hover {
+              transform: translateY(-2em);
+              opacity: 0.8;
+            }
+
+            .img {
+              display: block;
             }
           }
         }
