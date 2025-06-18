@@ -15,6 +15,11 @@ export const MENU_CONFIG = {
           //   disabled: false
           // },
           {
+            name: 'Trading Platforms',
+            pathName: ROUTES.PC.TRADING_MAIN,
+            disabled: false
+          },
+          {
             name: 'Leaderboard',
             pathName: ROUTES.PC.TRADING_LEADERBOARD,
             disabled: false
