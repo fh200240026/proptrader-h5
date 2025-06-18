@@ -2639,7 +2639,10 @@ export const PC_TEXT = {
     HEADER_BTN2: 'Free Tral',
     BAR: {
       INFO: "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
-      COMPANY: 'Company',
+      COMPANY: 'Company Name',
+      COMPANY_NAME: 'VPROP TECHNOLOGY PTE. LTD',
+      CONTACT_US: 'Contact Us',
+      REGISTERED_ADDRESS: 'Registered Address',
       ABOUT_US: 'About Us',
       HOW: 'How V Prop Trader works',
       AFFILIATE: 'Affiliate Programme',
@@ -2811,7 +2814,8 @@ export const PC_TEXT = {
     SUBMIT: 'Submit',
     CANCEL: 'Cancel',
     success: 'Success'
-  }
+  },
+  LOGIN: 'Login'
 }
 
 export default {

@@ -15,15 +15,27 @@
       </div>
       <div class="footer-content">
         <div class="company-con">
-          <div class="title">{{ $t('PC.FOOTER.BAR.COMPANY') }}</div>
           <div class="list-flex-box">
             <div class="list-con">
-              <div class="li">{{ $t('PC.FOOTER.BAR.ABOUT_US') }}</div>
-              <div class="li">{{ $t('PC.FOOTER.BAR.HOW') }}</div>
+              <div class="list-title">{{ $t('PC.FOOTER.BAR.COMPANY') }}</div>
+              <div class="li">VPROP TECHNOLOGY PTE. LTD</div>
+              <div class="list-title">{{ $t('PC.FOOTER.BAR.CONTACT_US') }}</div>
+              <div class="li">support@vproptrader.com</div>
             </div>
             <div class="list-con">
-              <div class="li">{{ $t('PC.FOOTER.BAR.AFFILIATE') }}</div>
-              <div class="li">{{ $t('PC.FOOTER.BAR.HREF') }}</div>
+              <div class="list-title">{{ $t('PC.FOOTER.BAR.REGISTERED_ADDRESS') }}</div>
+              <div class="li">2 VENTURE DRIVE, VISION EXCHANGE, SINGAPORE 608526</div>
+            </div>
+            <div class="list-con">
+              <div class="list-title">{{ $t('PC.FOOTER.BAR.SOCIAL') }}</div>
+              <div class="img-list large">
+                <img class="img" src="@/assets/images/pc-footer/icon/social-1.png" alt="social-1" />
+                <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="social-2" />
+                <img class="img" src="@/assets/images/pc-footer/icon/social-3.png" alt="social-3" />
+                <img class="img" src="@/assets/images/pc-footer/icon/social-4.png" alt="social-4" />
+                <img class="img" src="@/assets/images/pc-footer/icon/social-5.png" alt="social-5" />
+                <img class="img" src="@/assets/images/pc-footer/icon/social-6.png" alt="social-6" />
+              </div>
             </div>
           </div>
         </div>
@@ -44,17 +56,6 @@
                 src="@/assets/images/pc-footer/icon/Paysafecard@2x.png"
                 alt="Paysafecard"
               />
-            </div>
-          </div>
-          <div class="img-item">
-            <div class="title">{{ $t('PC.FOOTER.BAR.SOCIAL') }}</div>
-            <div class="img-list large">
-              <img class="img" src="@/assets/images/pc-footer/icon/social-1.png" alt="social-1" />
-              <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="social-2" />
-              <img class="img" src="@/assets/images/pc-footer/icon/social-3.png" alt="social-3" />
-              <img class="img" src="@/assets/images/pc-footer/icon/social-4.png" alt="social-4" />
-              <img class="img" src="@/assets/images/pc-footer/icon/social-5.png" alt="social-5" />
-              <img class="img" src="@/assets/images/pc-footer/icon/social-6.png" alt="social-6" />
             </div>
           </div>
         </div>
@@ -151,17 +152,47 @@
 
         .list-flex-box {
           display: flex;
-          gap: 9.16em;
+          gap: 4.16em;
           font-size: 18em;
           line-height: 1.2;
 
           .list-con {
+            .list-title {
+              line-height: 1.2;
+              font-weight: bold;
+              margin-bottom: 1.33em;
+            }
             .li {
               margin-bottom: 0.88em;
               opacity: 0.8;
 
               &:last-child {
                 margin-bottom: 0;
+              }
+            }
+
+            .img-list {
+              font-size: 0.052vw;
+              width: 200em;
+              display: flex;
+              align-items: center;
+              gap: 24em;
+              flex-wrap: wrap;
+
+              .img {
+                height: 32em;
+              }
+
+              .mini {
+                height: 24em;
+              }
+
+              &.large {
+                margin-top: unset;
+
+                .img {
+                  height: 48em;
+                }
               }
             }
           }
