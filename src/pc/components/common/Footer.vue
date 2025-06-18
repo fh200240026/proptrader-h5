@@ -29,12 +29,44 @@
             <div class="list-con">
               <div class="list-title">{{ $t('PC.FOOTER.BAR.SOCIAL') }}</div>
               <div class="img-list large">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-1.png" alt="social-1" />
-                <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="social-2" />
-                <img class="img" src="@/assets/images/pc-footer/icon/social-3.png" alt="social-3" />
-                <img class="img" src="@/assets/images/pc-footer/icon/social-4.png" alt="social-4" />
-                <img class="img" src="@/assets/images/pc-footer/icon/social-5.png" alt="social-5" />
-                <img class="img" src="@/assets/images/pc-footer/icon/social-6.png" alt="social-6" />
+                <a :href="socialLinks.facebook.url" target="_blank" class="social-link">
+                  <img
+                    class="img"
+                    src="@/assets/images/pc-footer/icon/social-1.png"
+                    alt="Facebook"
+                  />
+                </a>
+                <a :href="socialLinks.x.url" target="_blank" class="social-link">
+                  <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="X" />
+                </a>
+                <a :href="socialLinks.instagram.url" target="_blank" class="social-link">
+                  <img
+                    class="img"
+                    src="@/assets/images/pc-footer/icon/social-3.png"
+                    alt="Instagram"
+                  />
+                </a>
+                <a :href="socialLinks.youtube.url" target="_blank" class="social-link">
+                  <img
+                    class="img"
+                    src="@/assets/images/pc-footer/icon/social-4.png"
+                    alt="YouTube"
+                  />
+                </a>
+                <a :href="socialLinks.discord.url" target="_blank" class="social-link">
+                  <img
+                    class="img"
+                    src="@/assets/images/pc-footer/icon/social-5.png"
+                    alt="Discord"
+                  />
+                </a>
+                <a :href="socialLinks.linkedin.url" target="_blank" class="social-link">
+                  <img
+                    class="img"
+                    src="@/assets/images/pc-footer/icon/social-6.png"
+                    alt="LinkedIn"
+                  />
+                </a>
               </div>
             </div>
           </div>
@@ -56,33 +88,6 @@
                 src="@/assets/images/pc-footer/icon/Paysafecard@2x.png"
                 alt="Paysafecard"
               />
-            </div>
-          </div>
-          <div class="img-item">
-            <div class="title">{{ $t('PC.FOOTER.BAR.SOCIAL') }}</div>
-            <div class="img-list large">
-              <a :href="socialLinks.facebook.url" target="_blank" class="social-link">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-1.png" alt="Facebook" />
-              </a>
-              <a :href="socialLinks.x.url" target="_blank" class="social-link">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-2.png" alt="X" />
-              </a>
-              <a :href="socialLinks.instagram.url" target="_blank" class="social-link">
-                <img
-                  class="img"
-                  src="@/assets/images/pc-footer/icon/social-3.png"
-                  alt="Instagram"
-                />
-              </a>
-              <a :href="socialLinks.youtube.url" target="_blank" class="social-link">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-4.png" alt="YouTube" />
-              </a>
-              <a :href="socialLinks.discord.url" target="_blank" class="social-link">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-5.png" alt="Discord" />
-              </a>
-              <a :href="socialLinks.linkedin.url" target="_blank" class="social-link">
-                <img class="img" src="@/assets/images/pc-footer/icon/social-6.png" alt="LinkedIn" />
-              </a>
             </div>
           </div>
         </div>
@@ -225,6 +230,21 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
 
                 .img {
                   height: 48em;
+                }
+              }
+
+              // 社交媒体链接样式
+              .social-link {
+                display: inline-block;
+                transition: all 0.3s ease;
+
+                &:hover {
+                  transform: translateY(-2em);
+                  opacity: 0.8;
+                }
+
+                .img {
+                  display: block;
                 }
               }
             }
