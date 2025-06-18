@@ -58,7 +58,9 @@
         </div>
 
         <div class="action-links">
-          <router-link :to="{ name: ROUTES.LOGIN }" class="link">{{ t('PC.LOGIN') }}</router-link>
+          <router-link :to="{ name: ROUTES.LOGIN }" class="link">
+            {{ '< ' }} Go {{ t('BUTTONS.BACK') }}
+          </router-link>
         </div>
 
         <van-button

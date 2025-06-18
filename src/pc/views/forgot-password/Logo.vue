@@ -15,8 +15,8 @@
   text-align: center;
 
   img {
-    width: 250px;
-    height: 250px;
+    width: 166px;
+    height: 166px;
 
     // object-fit: cover;
     object-fit: contain;
