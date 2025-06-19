@@ -162,7 +162,9 @@ function onCardClick(trader) {
     z-index: 10;
     max-width: 1460px;
     margin: 0 auto;
-    mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+
+    // mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
 
     // &::before {
     //   position: absolute;

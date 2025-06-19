@@ -40,7 +40,7 @@
                     @click="!timeUpMap[row.id] ? handlePay(row) : null"
                     :class="{ disabled: timeUpMap[row.id] }"
                   >
-                    $
+                    {{ t('MY_BILLING.LABELS.PAY') }}
                   </span>
                   <CountDown
                     :seconds="row.remainingSeconds"
@@ -352,13 +352,15 @@ defineOptions({
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 24px;
-      height: 24px;
+      height: 28px;
+
+      // width: 24px;
+      padding: 0 12px;
       background: $primary-color;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      border-radius: 50%;
+      border-radius: 4px;
       cursor: pointer;
 
       &:hover {

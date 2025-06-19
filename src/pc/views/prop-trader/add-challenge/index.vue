@@ -1471,11 +1471,11 @@ defineOptions({
     background-color: $primary-color-pc;
     border-color: $primary-color-pc;
 
-    &:hover,
-    &:focus {
-      background-color: $primary-color-pc-2;
-      border-color: $primary-color-pc-2;
-    }
+    // &:hover,
+    // &:focus {
+    //   background-color: $primary-color-pc-2;
+    //   border-color: $primary-color-pc-2;
+    // }
   }
 
   &.el-button--default {
@@ -1506,11 +1506,11 @@ defineOptions({
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgb(227 87 40 / 30%);
 
-    &:hover,
-    &:focus {
-      background-color: $primary-color-pc-2;
-      border-color: $primary-color-pc-2;
-    }
+    // &:hover,
+    // &:focus {
+    //   background-color: $primary-color-pc-2;
+    //   border-color: $primary-color-pc-2;
+    // }
   }
 
   &.el-button--default {
@@ -1554,11 +1554,11 @@ defineOptions({
       transform: translateY(-1px);
       box-shadow: 0 4px 8px rgb(227 87 40 / 30%);
 
-      &:hover,
-      &:focus {
-        background-color: $primary-color-pc-2;
-        border-color: $primary-color-pc-2;
-      }
+      // &:hover,
+      // &:focus {
+      //   background-color: $primary-color-pc-2;
+      //   border-color: $primary-color-pc-2;
+      // }
 
       .payment-method-content {
         .payment-name {

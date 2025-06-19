@@ -162,42 +162,42 @@ const platforms = computed(() => {
       margin-bottom: 0;
     }
 
-    &::before {
-      position: absolute;
-      top: 0;
-      left: -16px;
-      z-index: 2;
-      width: 64px;
-      height: 100%;
-      opacity: 1;
-      background: linear-gradient(
-        90deg,
-        #064551 0%,
-        rgb(6 69 81 / 80%) 50%,
-        rgb(6 69 81 / 0%) 100%
-      );
-      content: '';
-      pointer-events: none;
-    }
+    // &::before {
+    //   position: absolute;
+    //   top: 0;
+    //   left: -16px;
+    //   z-index: 2;
+    //   width: 64px;
+    //   height: 100%;
+    //   opacity: 1;
+    //   background: linear-gradient(
+    //     90deg,
+    //     #064551 0%,
+    //     rgb(6 69 81 / 80%) 50%,
+    //     rgb(6 69 81 / 0%) 100%
+    //   );
+    //   content: '';
+    //   pointer-events: none;
+    // }
 
-    &::after {
-      position: absolute;
-      top: 0;
-      right: -16px;
-      z-index: 2;
-      width: 64px;
-      height: 100%;
-      transform: rotate(180deg);
-      opacity: 1;
-      background: linear-gradient(
-        90deg,
-        #064551 0%,
-        rgb(6 69 81 / 80%) 50%,
-        rgb(6 69 81 / 0%) 100%
-      );
-      content: '';
-      pointer-events: none;
-    }
+    // &::after {
+    //   position: absolute;
+    //   top: 0;
+    //   right: -16px;
+    //   z-index: 2;
+    //   width: 64px;
+    //   height: 100%;
+    //   transform: rotate(180deg);
+    //   opacity: 1;
+    //   background: linear-gradient(
+    //     90deg,
+    //     #064551 0%,
+    //     rgb(6 69 81 / 80%) 50%,
+    //     rgb(6 69 81 / 0%) 100%
+    //   );
+    //   content: '';
+    //   pointer-events: none;
+    // }
   }
 
   .platforms-scroll-area {

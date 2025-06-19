@@ -540,7 +540,7 @@ defineOptions({
 
   .pay-order-container {
     display: flex;
-    height: 100%;
+    min-height: 100%;
     margin: 0 auto;
     padding: 32px 24px;
   }
