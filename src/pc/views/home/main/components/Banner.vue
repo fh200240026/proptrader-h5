@@ -2,9 +2,11 @@
   <div class="banner-container">
     <div class="banner-content">
       <div class="banner-text">
-        <h1>Where Traders Become <span class="highlight">Professionals</span></h1>
+        <h1>{{ t('HOME.BANNER.TITLE') }}</h1>
       </div>
-      <button class="join-btn" type="primary" @click="handleJoinClick">Join us now</button>
+      <button class="join-btn" type="primary" @click="handleJoinClick">
+        {{ t('HOME.BANNER.BTN') }}
+      </button>
     </div>
   </div>
 </template>
@@ -92,10 +94,6 @@ const handleJoinClick = () => {
     font-weight: 800;
     line-height: 132px;
     max-width: 1396px;
-
-    .highlight {
-      // color: #00c8ff;
-    }
   }
 }
 

@@ -423,7 +423,7 @@ const handleDownload = async platform => {
           display: flex;
           justify-content: flex-end;
           align-items: center;
-          flex: 2;
+          flex: 3;
           min-width: 0;
           gap: 8px;
 

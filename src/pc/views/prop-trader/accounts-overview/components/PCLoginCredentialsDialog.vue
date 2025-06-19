@@ -73,7 +73,7 @@
             <el-icon><Iphone /></el-icon>
             iPhone/iPad
           </el-button>
-          <el-button type="primary" class="platform-button mac" @click="handleDownload('mac')">
+          <el-button type="primary" class="platform-button mac" @click="handleDownload('ios')">
             <el-icon><Apple /></el-icon>
             Mac OS
           </el-button>
@@ -155,7 +155,8 @@ const platformData = ref({
   host: '',
   androidUrl: '',
   iosUrl: '',
-  webUrl: ''
+  webUrl: '',
+  winUrl: ''
 })
 
 // 图标资源
@@ -189,7 +190,8 @@ const resetPlatformData = () => {
     host: '',
     androidUrl: '',
     iosUrl: '',
-    webUrl: ''
+    webUrl: '',
+    winUrl: ''
   }
 }
 
@@ -248,7 +250,8 @@ const fetchPasswords = async () => {
         host: response.data.host || '',
         androidUrl: response.data.androidUrl || '',
         iosUrl: response.data.iosUrl || '',
-        webUrl: response.data.webUrl || ''
+        webUrl: response.data.webUrl || '',
+        winUrl: response.data.winUrl || ''
       }
     } else {
       resetPasswords()
@@ -380,7 +383,9 @@ const handleDownload = platform => {
   // 优先使用API返回的下载链接
   let link = ''
 
-  if (platform === 'android' && platformData.value.androidUrl) {
+  if (platform === 'windows' && platformData.value.winUrl) {
+    link = platformData.value.winUrl
+  } else if (platform === 'android' && platformData.value.androidUrl) {
     link = platformData.value.androidUrl
   } else if (platform === 'ios' && platformData.value.iosUrl) {
     link = platformData.value.iosUrl

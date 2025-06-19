@@ -88,7 +88,8 @@
               <div class="value">
                 <el-select
                   v-model="selectedCouponIds"
-                  :placeholder="t('PAY_ORDER.VALUES.CHOOSE')"
+                  :placeholder="getSelectedCouponText"
+                  :no-data-text="t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')"
                   class="coupon-select"
                   multiple
                   collapse-tags
@@ -527,6 +528,14 @@ const handleInstantPopupClosed = () => {
   // 弹窗关闭后的处理逻辑
   router.push({ name: ROUTES.PC.ACCOUNTS_OVERVIEW })
 }
+
+const getSelectedCouponText = computed(() => {
+  if (couponOptions.value.length === 0) {
+    return t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')
+  }
+
+  return t('PAY_ORDER.VALUES.CHOOSE')
+})
 
 defineOptions({
   name: 'PropTraderPayOrder'

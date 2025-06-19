@@ -298,7 +298,6 @@ const handleLanguageCommand = code => {
     gap: 8%;
 
     :deep(.el-menu-item) {
-      height: 100%;
       padding: 0 15px;
       color: #fff !important;
       font-size: 20px;
@@ -446,7 +445,7 @@ const handleLanguageCommand = code => {
   }
 
   .el-menu-item {
-    // height: 100% !important;
+    height: 58px !important;
     color: #fff !important;
     font-size: 16px !important;
     font-weight: 500 !important;

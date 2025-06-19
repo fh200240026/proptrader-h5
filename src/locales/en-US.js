@@ -2635,6 +2635,10 @@ export const PC_TEXT = {
     ...PC_MENU
   },
   HOME: {
+    BANNER: {
+      TITLE: 'Where Traders Become Professionals',
+      BTN: 'Join us now'
+    },
     ACCOUNT_SIZE: {
       TITLE: 'Select your preferred account size to begin the challenge！',
       DESCRIPTION:

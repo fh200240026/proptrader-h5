@@ -31,7 +31,8 @@ const transformApiData = (data = {}) => {
       host = '',
       androidUrl = '',
       iosUrl = '',
-      webUrl = ''
+      webUrl = '',
+      winUrl = ''
     } = data
     return {
       passMain,
@@ -40,7 +41,8 @@ const transformApiData = (data = {}) => {
       host,
       androidUrl,
       iosUrl,
-      webUrl
+      webUrl,
+      winUrl
     }
   } catch (error) {
     console.error('Error transforming password data:', error)

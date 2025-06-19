@@ -2379,6 +2379,19 @@ export const PC_TEXT = {
     CHARGE: '计费',
     LEADERBOARD: '排行榜',
     COUPON: '我的优惠券'
+  },
+  HOME: {
+    BANNER: {
+      TITLE: '交易者蜕变为专业人士的地方',
+      BTN: '立即加入'
+    },
+    ACCOUNT_SIZE: {
+      TITLE: '选择您偏好的账户规模开始挑战！',
+      DESCRIPTION: '一旦您达到交易目标，您将解锁一个资金账户并开始赚取您的利润份额。'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: '加入全球交易者社区，与V prop traders一起赚取收益'
+    }
   }
 }
 
