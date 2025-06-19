@@ -58,7 +58,8 @@
           <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
             <div class="avatar-dropdown">
               <div class="avatar-con">
-                <img class="avatar" :src="avatar" alt="" />
+                <!-- <img class="avatar" :src="avatar" alt="" /> -->
+                <img class="avatar" src="@/assets/images/logo/logo-v-color.png" alt="" />
                 <div class="user-info">
                   <div>{{ userStore.userInfo?.username || '--' }}</div>
                   <div
@@ -287,7 +288,10 @@ $header-height: 60px;
   .prop-trader-menu {
     width: $menu-width;
     min-width: $menu-width;
-    background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
+
+    // background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
+    background: linear-gradient(180deg, #04064f 0%, #064854 100%);
+    box-shadow: 0 0 10px 0 rgb(255 255 255 / 50%);
     color: #fff;
 
     .logo-con {
@@ -341,6 +345,7 @@ $header-height: 60px;
       padding: 0 15px;
       border-bottom: 1px solid rgb(5 5 5 / 6%);
       background-color: #fff;
+
       .wallet-item {
         opacity: 0.45;
         font-size: 12px;
@@ -361,11 +366,18 @@ $header-height: 60px;
         outline: none;
 
         .avatar-con {
+          background-color: #fff;
+          border-radius: 50%;
           display: flex;
+          justify-content: center;
           align-items: center;
+          overflow: hidden;
+          padding: 10px;
 
           .avatar {
-            height: 40px;
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
           }
 
           .user-info {
@@ -443,6 +455,7 @@ $header-height: 60px;
       width: 100%;
       height: calc(100% - $header-height);
       overflow: auto;
+
       .auth-con {
         padding: 20px 20px 0;
       }

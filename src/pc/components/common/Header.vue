@@ -78,7 +78,8 @@
         <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
           <div class="avatar-dropdown">
             <div class="avatar-con">
-              <img class="avatar" :src="avatar" alt="" />
+              <!-- <img class="avatar" :src="avatar" alt="" /> -->
+              <img class="avatar" src="@/assets/images/logo/logo-v-color.png" alt="" />
             </div>
             <el-icon class="avatar-icon">
               <arrow-down />
@@ -412,10 +413,20 @@ const handleLanguageCommand = code => {
 
       .avatar-con {
         display: flex;
+        justify-content: center;
         align-items: center;
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+        background-color: #fff;
+        border-radius: 50%;
+        overflow: hidden;
 
         .avatar {
-          height: 60px;
+          margin-top: 4px;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
         }
       }
 
