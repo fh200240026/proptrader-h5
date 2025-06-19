@@ -2622,6 +2622,7 @@ export const PC_MENU = {
   PAY_OUT: 'Pay out',
   BILLING: 'Billing',
   LEADERBOARD: 'Leaderboard',
+  PLATFORMS: 'Trading Platforms',
   COUPON: 'My Coupons',
   INFO: 'Infomation',
   SUPPORT: 'Support',

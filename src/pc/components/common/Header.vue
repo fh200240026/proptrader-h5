@@ -16,6 +16,7 @@
         :popper-offset="0"
         active-text-color="#f15b44"
         :ellipsis="false"
+        trigger="click"
         @select="handleMenuSelect"
       >
         <template v-for="item in navItems" :key="item.name">
@@ -445,7 +446,7 @@ const handleLanguageCommand = code => {
   }
 
   .el-menu-item {
-    height: 100% !important;
+    // height: 100% !important;
     color: #fff !important;
     font-size: 16px !important;
     font-weight: 500 !important;
