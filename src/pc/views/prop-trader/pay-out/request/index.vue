@@ -17,11 +17,10 @@
               ></path>
             </svg>
           </el-icon>
-          Request a new payout
+          {{ t('PC.PAY_OUT.REQUEST.TITLE') }}
         </h1>
         <p class="page-description">
-          Use this form to request a new payout, we will verify and get in touch with you for
-          further advancements
+          {{ t('ME.PAY_OUT.DESCRIPTION') }}
         </p>
       </div>
 

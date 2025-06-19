@@ -43,7 +43,16 @@ export const TEXTS = {
     CONTINUE_BROWSER: 'Continuar usando el navegador',
     SIGN_IN: 'Iniciar sesión',
     REMEMBER_ME: 'Recordarme',
-    INVITE_FRIENDS: 'Invitar amigos'
+    INVITE_FRIENDS: 'Invitar amigos',
+    COPY: 'Copiar',
+    RESET: 'Restablecer',
+    BACK: 'Volver',
+    REFRESH: 'Actualizar',
+    CREDENTIALS: 'Credenciales',
+    CHALLENGE_PHASE_CERTIFICATE: 'Certificado de la Fase de Desafío',
+    EVALUATION_PHASE_CERTIFICATE: 'Certificado de la Fase de Evaluación',
+    CHALLENGE_PHASE_RESULT: 'Resultado de la Fase de Desafío',
+    EVALUATION_PHASE_RESULT: 'Resultado de la Fase de Evaluación'
   },
   // 链接文本
   LINKS: {
@@ -116,6 +125,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Clasificación',
+    DESCRIPTION: 'Resumen de las cuentas Prop Trader más rentables actualmente.',
     ALL: 'Todos',
     NAME: 'Nombre',
     PROFIT: 'Beneficio',
@@ -254,6 +264,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
   },
   ADD_CHALLENGE: {
     TITLE: 'Añadir Desafío',
+    TITLE_PC: 'Configure su requisitos y comience el Desafío Prop Trader',
+    CALCULATING_PRICE: 'Calculando precio...',
     TRADING_ACCOUNT_CURRENCY: 'Moneda de la Cuenta de Trading',
     TRADING_ACCOUNT_CURRENCY_INFO: {
       title: 'Moneda de la Cuenta de Trading',
@@ -328,7 +340,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     STATUS: {
       TITLE: 'El pedido ha sido recibido',
       DESCRIPTION:
-        'Comenzaremos a procesar su Desafío de Trader Prop tan pronto como recibamos el pago. Sus credenciales de acceso se le enviarán por correo electrónico dentro de las 24 horas posteriores a la recepción del pago.'
+        'Comenzaremos a procesar su Desafío de Trader Prop tan pronto como recibamos el pago. Sus credenciales de acceso se le enviarán por correo electrónico dentro de las <b>24 horas</b> posteriores a la recepción del pago.'
     },
     LABELS: {
       ORDER_NUMBER: 'Número de pedido',
@@ -337,7 +349,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       COUPON: 'Cupón',
       TRADING_ACCOUNT_CURRENCY: 'Moneda de la cuenta de trading',
       PLATFORM: 'Plataforma',
-      PAYMENT_METHOD: 'Método de pago'
+      PAYMENT_METHOD: 'Método de pago',
+      TO_BE_PAID: 'A Pagar'
     },
     VALUES: {
       WALLET: 'Billetera',
@@ -407,7 +420,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         LOGIN: 'Inicio de sesión:',
         MASTER_PASSWORD: 'Contraseña principal:',
         READ_ONLY_PASSWORD: 'Contraseña de solo lectura:',
-        SERVER: 'Servidor:'
+        SERVER: 'Servidor:',
+        HOST: 'Anfitrión:'
       },
       BUTTONS: {
         CHANGE: 'CAMBIAR',
@@ -493,6 +507,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
   },
   // 公共文本
   COMMON: {
+    COPY: 'Copiar',
     COPY_SUCCESS: 'Copiado con éxito',
     COPY_FAILED: 'Error al copiar',
     NO_CONTENT: 'No hay contenido para copiar',
@@ -502,7 +517,9 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     WALLET_BALANCE: 'Saldo de billetera',
     SAVE_THIS_PICTURE: 'Guardar esta imagen',
     SAVE_SUCCESS: 'Guardado con éxito',
-    SAVE_FAILED: 'Error al guardar'
+    SAVE_FAILED: 'Error al guardar',
+    PASSWORD_UPDATED: 'Contraseña actualizada con éxito',
+    STATUS: 'Estado'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Error al obtener contraseñas: {message}',
@@ -775,7 +792,15 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         SL: 'SL',
         CLOSE_PRICE: 'Precio de Cierre',
         PROFIT: 'Beneficio',
-        DURATION: 'Duración'
+        DURATION: 'Duración',
+        SERIAL_NUMBER: 'Nº',
+        TYPE: 'Tipo',
+        TICKET: 'Ticket',
+        OPEN: 'Apertura',
+        CLOSE: 'Cierre',
+        VOLUME: 'Volumen',
+        SYMBOL: 'Símbolo',
+        OPEN_PRICE: 'Precio de Apertura'
       }
     },
     DAILY_SUMMARY: {
@@ -1215,7 +1240,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       PAY: 'Pagar',
       PROP_TRADER_CHALLENGE: 'Desafío de Trader Prop',
       ACCOUNT_SIZE: 'Tamaño de cuenta',
-      PROFORMA_NO: 'Proforma nº:',
+      PROFORMA_NO: 'Proforma nº',
       DATES: 'Fechas:',
       AMOUNT_TO_PAY: 'Importe a pagar',
       ORDER: 'Pedido',
@@ -1618,6 +1643,10 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       RATING: 'Reseña { rating } / 5 basada en',
       READ_MORE: 'Leer más',
       READ_LESS: 'Leer menos'
+    },
+    TRADING_PLATFORMS: {
+      TITLE: 'Mejor Plataforma de Trading',
+      SUBTITLE: 'Potencia tu éxito en todas las principales plataformas de trading'
     },
     CONTACT: {
       TITLE: 'Contáctenos',
@@ -2091,11 +2120,11 @@ time.<br/>
   },
   PAYOUT_DETAIL: {
     TITLE: 'Detalles',
-    LOGIN: 'Inicio de sesión:',
+    LOGIN: 'Inicio de sesión',
     TYPE: 'Tipo',
     AMOUNT: 'Cantidad',
     STATE: 'Estado',
-    CREATE_TIME: 'Fecha de creación:'
+    CREATE_TIME: 'Fecha de creación'
   },
   REGISTER: {
     INFO: 'Obtén un gran descuento, hasta 50% de descuento',
@@ -2402,6 +2431,110 @@ time.<br/>
       },
       PAY_TEXT: 'Pagar {resetAmount}'
     }
+  },
+
+  PC_SEARCH: {
+    WRITE_HRER: 'Escribe aquí'
+  },
+  TRADING: {
+    BANNER: {
+      TITLE: 'Plataformas de Trading',
+      DESC: 'Elige una plataforma de trading profesional adaptada a tus preferencias'
+    },
+    MT5: {
+      TITLE: 'Plataforma de Trading MetaTrader 5 (MT5)',
+      INFO: `¿Qué es MetaTrader 5 (MT5)? MetaTrader 5, comúnmente conocido como MT5, es la cima de la tecnología de trading de MetaQuotes, tras el éxito generalizado de su predecesor, MetaTrader 4 (MT4), diseñado para operar CFDs, forex y futuros.<br/><br/><br/> Diseñada como una plataforma multi-activos, la fortaleza de MetaTrader 5 (MT5) reside en sus funciones avanzadas. Al operar en MT5 con Vantage, puedes aprovechar la última versión de MT5 que ha activado todos los Asesores Expertos (EA), el trading de señales y, lo más importante, incluye la capacidad de cubrir posiciones.<br/><br/><br/> Comienza a utilizar las herramientas avanzadas y las órdenes de trading disponibles, así como la posibilidad de cubrir posiciones en la plataforma MT5 cuando abras una cuenta real con Vantage hoy mismo.`,
+      DOWNLOAD: 'DESCARGAR',
+      GET_IT_ON: 'OBTENER',
+      CARD_1: 'Reduce tus costes con spreads bajos',
+      CARD_2: 'Utiliza Expert Advisors en MT5 sin complicaciones',
+      CARD_3: 'Accede a guías de ayuda para el lenguaje MQL5',
+      CARD_4: 'Confía en la copia de seguridad completa de datos y la seguridad'
+    },
+    EMPOWER: {
+      TITLE: 'Potencia tu trading con MetaTrader 5 (MT5)',
+      CARD1: {
+        TITLE: 'Plataforma de Trading de Nueva Generación: MetaTrader 5 (MT5)',
+        DESC: `MetaTrader 5 (MT5) combina la potencia de una plataforma de trading multi-activos moderna con la interfaz intuitiva que los traders conocen de MT4. Soporta una gama completa de tipos de órdenes de trading, permitiendo operar CFDs de forma flexible en una amplia variedad de clases de activos.
+<br/><br/>
+Con la integración de la plataforma MT5 de V Prop Trader, los traders obtienen acceso instantáneo a la profundidad de mercado, ofreciendo información valiosa sobre dónde se sitúan las grandes órdenes en la escala de precios. Junto con el sistema de contabilidad de doble posición de MT5, esta configuración brinda a los traders un control preciso sobre la gestión de riesgos y una mayor eficiencia en la ejecución.`
+      },
+      CARD2: {
+        TITLE: 'Robots de Trading y Señales FX en MT5',
+        DESC: `Con el servicio de señales integrado de MT5, los traders de V Prop Trader pueden copiar automáticamente las operaciones de profesionales preseleccionados — directamente desde el Mercado MetaTrader. Cada proveedor de señales es evaluado por su rendimiento y fiabilidad, facilitando encontrar estrategias que se alineen con tus objetivos de trading.
+<br/><br/>
+Además, el Mercado MetaTrader ofrece acceso a más de 2.000 robots de trading e indicadores técnicos, permitiéndote mejorar tu experiencia de trading con sistemas automatizados adaptados a tu estrategia.
+<br/><br/>
+Explora, prueba e implementa potentes herramientas — todo dentro de la plataforma MT5.`
+      },
+      CARD3: {
+        TITLE: 'Una Experiencia de Trading Superior con MetaTrader 5 (MT5)',
+        DESC: `Operar en MT5 con tu cuenta de V Prop Trader te da una ventaja competitiva en los mercados actuales. Benefíciate de velocidades de ejecución más rápidas, spreads más ajustados y capacidades avanzadas de gráficos que superan lo que ofrece MT4.
+<br/><br/>
+MT5 ofrece mayor flexibilidad, permitiendo a los traders monitorizar múltiples gráficos en 21 marcos temporales diferentes — una mejora importante respecto al rango limitado de MT4.
+<br/><br/>
+Con su sistema de alertas integrado, MT5 también te mantiene informado de los eventos clave del mercado en tiempo real, por lo que no necesitas calendarios económicos externos. Es una plataforma creada para traders serios que exigen velocidad, precisión y control.`
+      },
+      CARD4: {
+        TITLE: 'Opera en Cualquier Momento y Lugar con MT5',
+        DESC: `Comenzar con MT5 en V Prop Trader es rápido y sencillo. Los nuevos traders pueden abrir una cuenta en minutos, mientras que los usuarios existentes de MT4 pueden actualizar fácilmente a través del portal de clientes.
+<br/><br/>
+Ya sea que utilices la app móvil de MT5 para acceso 24/7 o que operes directamente desde tu navegador a través de MT5 WebTrader, disfrutarás de la libertad de operar desde cualquier lugar — sin necesidad de descargas.
+<br/><br/>
+Solo necesitas una conexión a internet estable para mantenerte conectado a los mercados en cualquier momento y lugar.`
+      }
+    }
+  },
+  SYMBOL: {
+    BANNER: {
+      TITLE: 'Símbolos',
+      DESC: 'Puedes comparar spreads en tiempo real y explorar los detalles de cada símbolo'
+    },
+    SYMBOLS: {
+      TITLE: 'Símbolos',
+      FOREX: 'Forex',
+      INDICES: 'Índices',
+      CRYPTO: 'Cripto',
+      COMMODITIES: 'Commodities',
+      CUSTOM: 'Personalizado',
+      SYMBOL: 'Símbolo',
+      bidPrice: 'Precio de compra',
+      askPrice: 'Precio de venta',
+      spread: 'Spread',
+      commission: 'Comisión'
+    },
+    TRADING: {
+      TITLE: 'ESPECIFICACIONES DE SÍMBOLOS Y HORARIOS DE TRADING',
+      DESC: `<b>Nota</b>: Los horarios de trading de <b>Criptomonedas</b> durante el fin de semana pueden variar en cada plataforma debido a los mantenimientos programados semanalmente. Por favor, revisa los horarios de trading del símbolo en la plataforma que estés utilizando y consulta nuestro sitio de <b>Actualizaciones de Trading</b> para conocer los últimos horarios de mantenimiento de la plataforma, interrupciones programadas y otras actualizaciones relacionadas con el trading. Ten en cuenta que la cuenta regresiva estándar de cierre de mercado en la tabla a continuación no considera ningún cambio en los horarios de mercado, tiempos de mantenimiento de la plataforma u otros cambios mostrados en el sitio de <b>Actualizaciones de Trading</b>.`,
+      SEARCH_PLACEHOLDER: 'Escribe el símbolo para buscar (por ejemplo, EUR/USD)',
+      OPEN: 'Apertura',
+      CLOSE: 'Cierre',
+      Information: 'Información',
+      Trading_Hours: 'Horarios de Trading',
+      CONTRACT_SIZE: 'TAMAÑO DEL CONTRATO',
+      MARGIN_PERCENT: 'PORCENTAJE DE MARGEN',
+      LEVERAGE_NORMAL: 'APALANCAMIENTO NORMAL',
+      LEVERAGE_SWING: 'APALANCAMIENTO SWING',
+      COMMISSION: 'COMISIÓN',
+      COMMISSION_TYPE: 'TIPO DE COMISIÓN',
+      LIST_DESC: '* o equivalente en tu moneda de trading',
+      MONDAY: 'LUNES',
+      TUESDAY: 'MARTES',
+      WEDNESDAY: 'MIÉRCOLES',
+      THURSDAY: 'JUEVES',
+      FRIDAY: 'VIERNES',
+      SATURDAY: 'SÁBADO',
+      SUNDAY: 'DOMINGO'
+    }
+  },
+  ECONOMIC_CALENDAR: {
+    economicCalendar: 'Calendario Económico',
+    DESC: 'Obtén información financiera en tiempo real para garantizar la seguridad de tus transacciones',
+    DAY: 'Día',
+    IMPACT: 'Impacto',
+    RESTRICTIONS: 'Restricciones',
+    TIME_ZONE: 'Zona Horaria',
+    SOURCE: 'Fuente: forexfactory.com'
   }
 }
 
@@ -2455,8 +2588,293 @@ export const ENUMS = {
   }
 }
 
+export const PC_MENU = {
+  HOME: 'Inicio',
+  FAQ: 'Preguntas Frecuentes',
+  TRADING: 'Trading',
+  ABOUT_US: 'Sobre Nosotros',
+  AFFILIATE: 'Afiliado',
+  ACCOUNT: 'Resumen de Cuentas',
+  PAY_OUT: 'Pago',
+  BILLING: 'Facturación',
+  LEADERBOARD: 'Clasificación',
+  PLATFORMS: 'Plataformas de Trading',
+  COUPON: 'Mis Cupones',
+  INFO: 'Información',
+  SUPPORT: 'Soporte',
+  CONTACT_US: 'Contáctanos',
+  MY_TICKETS: 'Mis Tickets'
+}
+
+export const PC_TEXT = {
+  MENU: {
+    ...PC_MENU
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Donde los Traders se convierten en Profesionales',
+      BTN: 'Únete ahora'
+    },
+    ACCOUNT_SIZE: {
+      TITLE: '¡Selecciona el tamaño de cuenta que prefieras para comenzar el reto!',
+      DESCRIPTION:
+        'Una vez que cumplas los objetivos de trading, desbloquearás una cuenta financiada y comenzarás a ganar tu parte de las ganancias.'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Únete a una comunidad global de traders que ganan con V prop traders'
+    }
+  },
+  FOOTER: {
+    HEADER: 'Descubre tu potencial y conviértete en un V Prop Trader',
+    HEADER_BTN1: 'Comenzar Reto',
+    HEADER_BTN2: 'Prueba Gratis',
+    BAR: {
+      INFO: 'El equipo multilingüe global de V Prop Trader está disponible para ayudarte y brindarte un servicio para una experiencia de trading inigualable',
+      COMPANY: 'Nombre de la Compañía',
+      COMPANY_NAME: 'VPROP TECHNOLOGY PTE. LTD',
+      CONTACT_US: 'Contáctanos',
+      REGISTERED_ADDRESS: 'Dirección Registrada',
+      ABOUT_US: 'Sobre Nosotros',
+      HOW: 'Cómo funciona V Prop Trader',
+      AFFILIATE: 'Programa de Afiliados',
+      HREF: 'V Prop Trader.COM',
+      PAYMENT: 'Pago',
+      SOCIAL: 'Redes Sociales'
+    }
+  },
+  PROP_TRADER: {
+    HOME: {
+      BANNER: {
+        li1: 'Hasta<',
+        'li1-1': 'Fondos Simulados',
+        li2: 'Comienza desde solo',
+        'li2-1': 'Reembolsable en el Primer Pago',
+        li3: 'Alcanzable',
+        'li3-1': 'Objetivos de Ganancia',
+        li4: 'Quincenal',
+        'li4-1': 'Ciclo de Pago'
+      },
+      WORK: {
+        TITLE: 'Cómo funciona el <span style="color:#e35728">Reto V Prop Trader</span>',
+        DESC: 'Aprueba con éxito la Fase de Reto y la Fase de Evaluación para convertirte en un Prop Trader.',
+        INSTANT: 'Instantáneo',
+        STEP1: '1 Paso',
+        STEP2: '2 Pasos',
+        BECOME_PROP_TRADER: {
+          TITLE: 'Conviértete en un Prop Trader',
+          ELITE_CONTENT_0: `Al elegir la Cuenta Instantánea, los traders pueden omitir completamente el proceso de evaluación y obtener acceso inmediato a una cuenta financiada. Este modelo rápido está diseñado para traders seguros y experimentados que están listos para operar en condiciones reales desde el primer día. Como V Prop Traders, pueden operar con capital real y ganar una parte de las ganancias sin completar ninguna fase de reto.`,
+          ELITE_CONTENT_1: `Al completar con éxito las fases de reto, los traders demuestran su dominio del trading. Como Vebson Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
+          ELITE_CONTENT_2: `Al completar con éxito ambas fases, los traders demuestran su dominio del trading. Como Vebson Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
+          ELITE_LI_1: 'Sin objetivo de ganancia',
+          ELITE_LI_2: 'Límite de pérdida del 10%',
+          ELITE_LI_3: 'Obtener reembolso.',
+          INSTANT_ELITE_LI_1: 'Consistencia en Recompensas: 15%',
+          INSTANT_ELITE_LI_2: 'Límite de pérdida del 5%',
+          INSTANT_ELITE_LI_3: 'Ciclos de Recompensa: Quincenal 95%',
+          INSTANT_ELITE_LI_4: 'Días Mínimos de Trading: 7 días'
+        },
+        EVALUATION: {
+          TITLE: 'Evaluación de tus habilidades de trading',
+          CHALLENGE_PHASE: 'Fase de Reto',
+          CHALLENGE_PHASE_CONTENT:
+            'El Reto Vebson está diseñado para educar a los traders y ayudarles a dominar hábitos de trading efectivos. Los participantes demuestran sus habilidades cumpliendo con nuestros Objetivos de Trading, que se basan en principios esenciales de gestión de riesgos. Al completar con éxito el Reto Vebson, los traders avanzan a la fase de evaluación.',
+          CHALLENGE_PHASE_LI_1: 'Objetivo de ganancia 10%',
+          CHALLENGE_PHASE_LI_2: 'Límites de pérdida 10%',
+          CHALLENGE_PHASE_LI_3: 'Sin límite de tiempo',
+          EVALUATION_PHASE: 'Fase de Evaluación',
+          EVALUATION_PHASE_CONTENT:
+            'La etapa de evaluación confirma las habilidades que los traders demostraron durante el Reto Vebson. En esta fase, los Objetivos de Trading se simplifican, con el Objetivo de Ganancia reducido a la mitad, mientras que las Reglas de Pérdida Máxima permanecen sin cambios. Al completar con éxito, los traders son reconocidos como Vebson Prop Traders.',
+          EVALUATION_PHASE_LI_1: 'Objetivo de ganancia 5%',
+          EVALUATION_PHASE_LI_2: 'Límites de pérdida 10%',
+          EVALUATION_PHASE_LI_3: 'Sin límite de tiempo'
+        }
+      },
+      CHALLENGE: {
+        TITLE: 'Reto Vebson Prop',
+        TITLE1: 'Condiciones de Trading',
+        CHALLENGE_TYPE: 'Tipo de Reto',
+        INSTANT: 'Instantáneo',
+        STEP1: '1 Paso',
+        STEP2: '2 Pasos',
+        ACCOUNT_TYPE: 'Tipo de Cuenta',
+        ACCOUNT_BALANCE: 'Saldo de la Cuenta',
+        QUICK_OVERVIEW: 'RESUMEN RÁPIDO',
+        fees: 'Tarifas',
+        profitTarget: 'Objetivo de Ganancia',
+        maxDailyLoss: 'Pérdida Máxima Diaria',
+        maxTotalLoss: 'Pérdida Máxima Total',
+        minTradeDays: 'Días Mínimos de Trading',
+        totalTradePeriod: 'Periodo Total de Trading',
+        CHALLENGE_PHASE: 'Fase de Reto',
+        Unlimited: 'Ilimitado',
+        EVALUATION_PHASE: 'Fase de Evaluación',
+        Free: 'Gratis',
+        Refundable: 'Reembolsable',
+        accountBalance: 'Saldo de la Cuenta'
+      }
+    },
+    INFO: {
+      info: 'Información',
+      safe: 'Gestión de Seguridad',
+      bank: 'Banco',
+      changeIB: 'Cambiar IB',
+      INFO: {
+        userName: 'Nombre',
+        email: 'Correo electrónico',
+        phone: 'Teléfono',
+        birthDay: 'Fecha de Nacimiento',
+        gender: 'Género',
+        nationality: 'Nacionalidad',
+        primaryCountry: 'País principal de residencia',
+        cardType: 'Tipo de Documento',
+        identification: 'DNI',
+        passport: 'Pasaporte',
+        documentNumber: 'Número de Documento',
+        front: 'Frontal',
+        reverse: 'Reverso',
+        apply: 'Solicitar IB'
+      },
+      CHANGE_IB: {
+        ibAccount: 'Correo IB o Código de Invitación IB',
+        reason: 'Motivo',
+        comfirm1: 'Confirmo que he cerrado todas las posiciones abiertas',
+        comfirm2: 'Acepto transferir todas mis cuentas de trading al nuevo IB',
+        comfirmTip: 'Por favor, acepta',
+        NOTE: 'Por favor, ten en cuenta:',
+        TIP: `1.Las solicitudes de transferencia de IB están sujetas a revisión según el historial de trading y depósitos.<br/>
+        2.Una cuenta de cliente solo puede estar conectada a un afiliado.<br/>
+3.Solo se permite una transferencia de IB por cliente.`,
+        SUCCESS: 'Exitosamente'
+      }
+    },
+    CONTACT_US: {
+      TIP: 'El equipo multilingüe global de Vebson está disponible para ayudarte y brindarte un servicio para una experiencia de trading inigualable',
+      Contact: 'Contacta a tu Agente de Ventas'
+    },
+    TICKETS: {
+      ADD_TICKET: 'Agregar ticket',
+      requestNo: 'Número de Solicitud',
+      describe: 'Descripción',
+      replyContent: 'Contenido de la Respuesta',
+      state: 'Estado',
+      createTime: 'Fecha de Creación',
+      SUCCESS: 'Ticket creado exitosamente'
+    },
+    PAY_OUT: {
+      TITLE: 'Bienvenido a la sección de pagos.',
+      SUBTITLE: '¿Listo para solicitar tu pago?',
+      DESCRIPTION:
+        'Por favor, haz clic en el botón de solicitar pago y luego procede a completar la información requerida, nuestro equipo se pondrá en contacto contigo para más avances.',
+      REQUEST_PAYOUT: 'Solicitar Pago',
+      REQUEST: {
+        TITLE: 'Solicitar un nuevo pago'
+      }
+    }
+  },
+  VERIFY: {
+    VERIFY: 'Verificar',
+    noVerify: 'No Verificado',
+    verified: 'Verificado',
+    underReview: 'En Revisión',
+    accountOpening: {
+      title: 'Apertura de Cuenta',
+      verify: 'Verificación de Apertura de Cuenta',
+      accountOpeningTip:
+        'Después de completar la verificación de apertura de cuenta, puedes realizar un depósito.',
+      firstName: 'Nombre',
+      lastName: 'Apellido',
+      gender: 'Género',
+      birthday: 'Fecha de Nacimiento',
+      nationality: 'Nacionalidad',
+      nationalityTip:
+        'No ofrecemos nuestros servicios a residentes de ciertas jurisdicciones como Canadá, Malasia, Rumanía, Singapur, Estados Unidos y jurisdicciones en las listas de sanciones FATF y UE/ONU.',
+      areaCode: 'Código de Área',
+      phoneNumber: 'Número de Teléfono',
+      man: 'Hombre',
+      woman: 'Mujer'
+    },
+    demand: 'Demanda',
+    permission: 'Permiso',
+    selfInfo: 'Información Personal',
+    accountSetting: 'Configuración de la Cuenta',
+    tradingAccount: 'Cuenta de Trading',
+    Deposit: 'Depósito',
+    identification: {
+      approve: 'Aprobación de Identidad',
+      tip: 'Sube una prueba de identidad para desbloquear los derechos de trading',
+      type: 'Tipo de Documento',
+      identification: 'DNI',
+      passport: 'Pasaporte',
+      idNumber: 'Número de Documento',
+      frontUrl: 'Imagen Frontal',
+      reverseUrl: 'Imagen Reverso'
+    },
+    userInfo: 'Información del Usuario',
+    IdentificationPhoto: 'Foto de Identificación',
+    trading: 'Trading',
+    SUBMIT: 'Enviar',
+    CANCEL: 'Cancelar',
+    success: 'Éxito'
+  },
+  LOGIN: 'Iniciar Sesión',
+  AFFILIATE: {
+    PAGE_TITLE: 'Afiliado',
+    BANNER: {
+      PARTNER_TEXT: 'Socio de V Prop Trader',
+      COMMISSION_STRUCTURE: 'Estructura de Comisiones',
+      EARN_UP_TO: '¡Gana hasta un 20% de comisión por cada uno de tus referidos!'
+    },
+    JOIN_PROGRAMME: {
+      TITLE: 'Únete a nuestro Programa de Afiliados',
+      SUBTITLE: 'Alcanza tu máximo potencial',
+      DESCRIPTION:
+        '¡Ayuda a traders que carecen de capital o enfrentan barreras psicológicas a liberar su potencial de trading a través de nuestro Programa de Afiliados! Difunde nuestro proyecto para ayudarles a crecer y recibe la recompensa que mereces. Nuestro programa de afiliados contiene diferentes niveles y beneficios que puedes alcanzar gradualmente.'
+    },
+    COMMISSION_TIERS: {
+      TITLE: 'Afiliado de V Prop Trader',
+      SUBTITLE: 'Estructura de Comisiones',
+      DESCRIPTION: '¡Gana hasta un 20% de comisión por cada uno de tus referidos!'
+    },
+    GET_STARTED: {
+      TITLE: '¿Listo para comenzar?',
+      DESCRIPTION:
+        'Regístrate con nosotros usando el enlace de abajo para acceder a tu enlace de afiliado personalizado—es rápido, sencillo y sin complicaciones.',
+      REGISTER_BUTTON: 'Registrarse'
+    }
+  },
+  ABOUT_US: {
+    PAGE_TITLE: 'Sobre Nosotros',
+    BANNER: {
+      TITLE: 'Sobre Nosotros',
+      SUBTITLE: 'V Prop Trader- El Broker de CFD Preferido por Todos'
+    },
+    STORY: {
+      TITLE: 'Historia de V Prop Trader',
+      DESCRIPTION_LINE1:
+        'Contribuíamos al sistema de trading de cada uno y aportábamos diferentes ideas sobre el dinero y la gestión de riesgos.',
+      DESCRIPTION_LINE2:
+        'A pesar de nuestros diferentes enfoques de trading, estamos de acuerdo en que el profesionalismo solo se logra mediante una fuerte disciplina en la observancia de las propias reglas. Al mantener una rigurosa autodisciplina, se llega a un punto donde el espíritu de equipo y la supervisión discreta de otros traders forman la base de un trading consciente y exitoso.'
+    },
+    MISSION: {
+      TITLE: 'Nuestra Misión',
+      DESCRIPTION_LINE1:
+        'Estamos desarrollando continuamente este proyecto para convertirlo en una empresa internacional de inversiones. Este cambio nos permitirá crear una plataforma global donde, en ciertos momentos, podremos ofrecer una composición única de traders minoristas operando para nuestra empresa a inversores con la posibilidad de invertir en una cartera de traders de su elección.',
+      DESCRIPTION_LINE2:
+        'Unámonos para crear una comunidad global de traders minoristas exitosos y construir una cartera de inversión sin precedentes en el mundo.'
+    },
+    TEAM: {
+      TITLE: 'Nuestro Equipo',
+      DESCRIPTION_LINE1:
+        'V Prop Trader es un lugar donde el talento es valorado y cultivado. Nuestro equipo está formado por profesionales altamente comprometidos, pero lo que realmente está detrás del éxito de V Prop Trader es la estrecha cooperación entre nuestros equipos y el ambiente amistoso que reina en nuestra empresa. Gracias a este entorno, podemos desarrollar nuestras habilidades tanto individualmente como en equipo.',
+      DESCRIPTION_LINE2:
+        'Cada colega es un experto en su campo, al igual que nuestros V Prop Traders son expertos en trading. Con más V Prop Traders, se necesitan más miembros en el equipo de V Prop Trader para satisfacer sus necesidades de trading. Brindar atención al cliente de la A a la Z, crear un entorno analítico de trading con las mejores condiciones posibles o proporcionar educación de alto nivel, todo esto forma parte de nuestro objetivo. El trading es nuestra pasión.'
+    }
+  }
+}
+
 export default {
   ...TEXTS,
+  PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
 }

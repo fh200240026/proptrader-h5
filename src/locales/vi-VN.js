@@ -42,7 +42,16 @@ export const TEXTS = {
     CONTINUE_BROWSER: 'Tiếp tục sử dụng trình duyệt',
     SIGN_IN: 'Đăng nhập',
     REMEMBER_ME: 'Ghi nhớ tôi',
-    INVITE_FRIENDS: 'Mời bạn bè'
+    INVITE_FRIENDS: 'Mời bạn bè',
+    COPY: 'Sao chép',
+    RESET: 'Đặt lại',
+    BACK: 'Quay lại',
+    REFRESH: 'Làm mới',
+    CREDENTIALS: 'Thông tin đăng nhập',
+    CHALLENGE_PHASE_CERTIFICATE: 'Chứng chỉ giai đoạn thử thách',
+    EVALUATION_PHASE_CERTIFICATE: 'Chứng chỉ giai đoạn đánh giá',
+    CHALLENGE_PHASE_RESULT: 'Kết quả giai đoạn thử thách',
+    EVALUATION_PHASE_RESULT: 'Kết quả giai đoạn đánh giá'
   },
   // 链接文本
   LINKS: {
@@ -114,6 +123,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Bảng xếp hạng',
+    DESCRIPTION: 'Tổng quan về tài khoản Prop Trader hoạt động hiện tại.',
     ALL: 'Tất cả',
     NAME: 'Tên',
     PROFIT: 'Lợi nhuận',
@@ -249,6 +259,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
   },
   ADD_CHALLENGE: {
     TITLE: 'Thêm thử thách',
+    TITLE_PC: 'Cấu hình yêu cầu của bạn và bắt đầu thử thách Prop Trader',
+    CALCULATING_PRICE: 'Đang tính giá...',
     TRADING_ACCOUNT_CURRENCY: 'Tiền tệ tài khoản giao dịch',
     TRADING_ACCOUNT_CURRENCY_INFO: {
       title: 'Tiền tệ tài khoản giao dịch',
@@ -322,7 +334,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     STATUS: {
       TITLE: 'Đơn hàng đã được nhận',
       DESCRIPTION:
-        'Chúng tôi sẽ bắt đầu xử lý Prop Trader Challenge của bạn ngay khi nhận được thanh toán. Thông tin đăng nhập của bạn sẽ được gửi qua email trong vòng 24 giờ sau khi nhận được thanh toán.'
+        'Chúng tôi sẽ bắt đầu xử lý Prop Trader Challenge của bạn ngay khi nhận được thanh toán. Thông tin đăng nhập của bạn sẽ được gửi qua email trong vòng <b>24 giờ</b> sau khi nhận được thanh toán.'
     },
     LABELS: {
       ORDER_NUMBER: 'Số đơn hàng',
@@ -331,7 +343,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       COUPON: 'Phiếu giảm giá',
       TRADING_ACCOUNT_CURRENCY: 'Tiền tệ tài khoản giao dịch',
       PLATFORM: 'Nền tảng',
-      PAYMENT_METHOD: 'Phương thức thanh toán'
+      PAYMENT_METHOD: 'Phương thức thanh toán',
+      TO_BE_PAID: 'Phải thanh toán'
     },
     VALUES: {
       WALLET: 'Ví',
@@ -399,7 +412,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         LOGIN: 'Đăng nhập:',
         MASTER_PASSWORD: 'Mật khẩu chính:',
         READ_ONLY_PASSWORD: 'Mật khẩu chỉ đọc:',
-        SERVER: 'Máy chủ:'
+        SERVER: 'Máy chủ:',
+        HOST: 'Máy chủ:'
       },
       BUTTONS: {
         CHANGE: 'THAY ĐỔI',
@@ -484,6 +498,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     }
   },
   COMMON: {
+    COPY: 'Sao chép',
     COPY_SUCCESS: 'Sao chép thành công',
     COPY_FAILED: 'Sao chép thất bại',
     NO_CONTENT: 'Không có nội dung để sao chép',
@@ -493,7 +508,9 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     WALLET_BALANCE: 'Số dư ví',
     SAVE_THIS_PICTURE: 'Lưu hình ảnh này',
     SAVE_SUCCESS: 'Lưu thành công',
-    SAVE_FAILED: 'Lưu thất bại'
+    SAVE_FAILED: 'Lưu thất bại',
+    PASSWORD_UPDATED: 'Mật khẩu đã được cập nhật',
+    STATUS: 'Trạng thái'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Không thể lấy mật khẩu: {message}',
@@ -764,7 +781,15 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         SL: 'SL',
         CLOSE_PRICE: 'Giá đóng',
         PROFIT: 'Lợi nhuận',
-        DURATION: 'Thời gian'
+        DURATION: 'Thời lượng',
+        SERIAL_NUMBER: 'Số thứ tự',
+        TYPE: 'Loại',
+        TICKET: 'Mã giao dịch',
+        OPEN: 'Mở',
+        CLOSE: 'Đóng',
+        VOLUME: 'Khối lượng',
+        SYMBOL: 'Mã',
+        OPEN_PRICE: 'Giá mở'
       }
     },
     DAILY_SUMMARY: {
@@ -1204,7 +1229,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       PAY: 'Thanh toán',
       PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
       ACCOUNT_SIZE: 'Quy mô tài khoản',
-      PROFORMA_NO: 'Số hóa đơn:',
+      PROFORMA_NO: 'Số hóa đơn',
       DATES: 'Ngày:',
       AMOUNT_TO_PAY: 'Số tiền cần thanh toán',
       ORDER: 'Đơn hàng',
@@ -1605,6 +1630,10 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       RATING: 'Đánh giá { rating } / 5 dựa trên',
       READ_MORE: 'Đọc thêm',
       READ_LESS: 'Đọc ít hơn'
+    },
+    TRADING_PLATFORMS: {
+      TITLE: 'Nền tảng Giao dịch Tốt Nhất',
+      SUBTITLE: 'Tạo điều kiện thành công trên tất cả các nền tảng giao dịch chính'
     },
     CONTACT: {
       TITLE: 'Liên hệ chúng tôi',
@@ -2079,11 +2108,11 @@ time.<br/>
   },
   PAYOUT_DETAIL: {
     TITLE: 'Chi tiết',
-    LOGIN: 'Đăng nhập:',
+    LOGIN: 'Đăng nhập',
     TYPE: 'Loại',
     AMOUNT: 'Số tiền',
     STATE: 'Trạng thái',
-    CREATE_TIME: 'Thời gian tạo:'
+    CREATE_TIME: 'Thời gian tạo'
   },
   REGISTER: {
     INFO: 'Nhận giảm giá lớn, lên đến 50%!',
@@ -2385,6 +2414,110 @@ time.<br/>
       },
       PAY_TEXT: 'Thanh toán {resetAmount}'
     }
+  },
+
+  PC_SEARCH: {
+    WRITE_HRER: 'Viết tại đây'
+  },
+  TRADING: {
+    BANNER: {
+      TITLE: 'Nền tảng giao dịch',
+      DESC: 'Chọn nền tảng giao dịch chuyên nghiệp phù hợp với sở thích của bạn'
+    },
+    MT5: {
+      TITLE: 'Nền tảng giao dịch MetaTrader 5 (MT5)',
+      INFO: `MetaTrader 5 (MT5) là gì? MetaTrader 5, thường được gọi là MT5, là đỉnh cao của công nghệ giao dịch từ MetaQuotes, tiếp nối thành công vang dội của người tiền nhiệm MetaTrader 4 (MT4) – được thiết kế cho giao dịch CFD, forex và hợp đồng tương lai.<br/><br/><br/> Được xây dựng như một nền tảng đa tài sản, sức mạnh của MetaTrader 5 (MT5) nằm ở các tính năng tiên tiến. Khi giao dịch trên MT5 với Vantage, bạn có thể tận dụng phiên bản mới nhất của MT5 đã kích hoạt tất cả các Chuyên gia tư vấn (EA), giao dịch tín hiệu và quan trọng nhất là bao gồm khả năng phòng ngừa rủi ro.<br/><br/><br/> Hãy bắt đầu sử dụng các công cụ nâng cao và lệnh giao dịch có sẵn, cũng như khả năng phòng ngừa rủi ro trên nền tảng MT5 khi bạn mở tài khoản thực với Vantage ngay hôm nay.`,
+      DOWNLOAD: 'TẢI XUỐNG',
+      GET_IT_ON: 'TẢI VỀ',
+      CARD_1: 'Tiết kiệm chi phí với mức chênh lệch thấp',
+      CARD_2: 'Sử dụng liền mạch Chuyên gia tư vấn MT5',
+      CARD_3: 'Truy cập hướng dẫn cho ngôn ngữ MQL5',
+      CARD_4: 'Dữ liệu được sao lưu và bảo mật đầy đủ'
+    },
+    EMPOWER: {
+      TITLE: 'Tăng sức mạnh giao dịch với MetaTrader 5 (MT5)',
+      CARD1: {
+        TITLE: 'Nền tảng giao dịch thế hệ mới: MetaTrader 5 (MT5)',
+        DESC: `MetaTrader 5 (MT5) kết hợp sức mạnh của một nền tảng giao dịch đa tài sản hiện đại với giao diện trực quan mà các nhà giao dịch đã quen thuộc từ MT4. Nền tảng này hỗ trợ đầy đủ các loại lệnh giao dịch, cho phép giao dịch CFD linh hoạt trên nhiều loại tài sản khác nhau.
+<br/><br/>
+Với sự tích hợp MT5 của V Prop Trader, nhà giao dịch có thể truy cập tức thì vào độ sâu thị trường, cung cấp cái nhìn giá trị về vị trí các lệnh lớn trên thang giá. Kết hợp với hệ thống kế toán vị thế kép của MT5, thiết lập này giúp nhà giao dịch kiểm soát rủi ro chính xác và nâng cao hiệu quả khớp lệnh.`
+      },
+      CARD2: {
+        TITLE: 'Robot giao dịch & Tín hiệu FX trên MT5',
+        DESC: `Với dịch vụ tín hiệu tích hợp sẵn của MT5, các nhà giao dịch V Prop Trader có thể tự động sao chép giao dịch của các chuyên gia đã được kiểm duyệt — trực tiếp từ MetaTrader Market. Mỗi nhà cung cấp tín hiệu đều được đánh giá về hiệu suất và độ tin cậy, giúp bạn dễ dàng tìm ra chiến lược phù hợp với mục tiêu giao dịch của mình.
+<br/><br/>
+Ngoài ra, MetaTrader Market cung cấp quyền truy cập hơn 2.000 robot giao dịch và chỉ báo kỹ thuật, cho phép bạn nâng cao trải nghiệm giao dịch với các hệ thống tự động phù hợp với chiến lược của mình.
+<br/><br/>
+Khám phá, thử nghiệm và triển khai các công cụ mạnh mẽ — tất cả đều trong nền tảng MT5.`
+      },
+      CARD3: {
+        TITLE: 'Trải nghiệm giao dịch vượt trội với MetaTrader 5 (MT5)',
+        DESC: `Giao dịch trên MT5 với tài khoản V Prop Trader mang lại cho bạn lợi thế cạnh tranh trên thị trường hiện nay. Hưởng lợi từ tốc độ khớp lệnh nhanh hơn, chênh lệch thấp hơn và các tính năng biểu đồ nâng cao vượt trội so với MT4.
+<br/><br/>
+MT5 mang lại sự linh hoạt lớn hơn, cho phép nhà giao dịch theo dõi nhiều biểu đồ trên 21 khung thời gian khác nhau — một nâng cấp lớn so với phạm vi hạn chế của MT4.
+<br/><br/>
+Với hệ thống cảnh báo tích hợp, MT5 cũng giúp bạn cập nhật các sự kiện thị trường quan trọng theo thời gian thực, không cần lịch kinh tế bên ngoài. Đây là nền tảng dành cho những nhà giao dịch nghiêm túc, đòi hỏi tốc độ, độ chính xác và kiểm soát tối đa.`
+      },
+      CARD4: {
+        TITLE: 'Giao dịch mọi lúc, mọi nơi với MT5',
+        DESC: `Bắt đầu với MT5 trên V Prop Trader rất nhanh chóng và liền mạch. Nhà giao dịch mới có thể mở tài khoản chỉ trong vài phút, trong khi người dùng MT4 hiện tại có thể nâng cấp dễ dàng qua cổng khách hàng.
+<br/><br/>
+Dù bạn sử dụng ứng dụng di động MT5 để truy cập 24/7 hay giao dịch trực tiếp từ trình duyệt qua MT5 WebTrader, bạn đều tận hưởng sự tự do giao dịch ở bất cứ đâu — không cần tải về.
+<br/><br/>
+Tất cả những gì bạn cần là kết nối internet ổn định để luôn kết nối với thị trường mọi lúc, mọi nơi.`
+      }
+    }
+  },
+  SYMBOL: {
+    BANNER: {
+      TITLE: 'Ký hiệu',
+      DESC: 'Bạn có thể so sánh chênh lệch trực tiếp và khám phá chi tiết từng ký hiệu'
+    },
+    SYMBOLS: {
+      TITLE: 'Ký hiệu',
+      FOREX: 'Ngoại hối',
+      INDICES: 'Chỉ số',
+      CRYPTO: 'Tiền mã hóa',
+      COMMODITIES: 'Hàng hóa',
+      CUSTOM: 'Tùy chỉnh',
+      SYMBOL: 'Ký hiệu',
+      bidPrice: 'Giá mua',
+      askPrice: 'Giá bán',
+      spread: 'Chênh lệch',
+      commission: 'Hoa hồng'
+    },
+    TRADING: {
+      TITLE: 'THÔNG SỐ KÝ HIỆU & GIỜ GIAO DỊCH',
+      DESC: `<b>Lưu ý</b>: Giờ giao dịch cuối tuần của <b>Tiền mã hóa</b> có thể khác nhau trên mỗi nền tảng do lịch bảo trì định kỳ hàng tuần. Vui lòng kiểm tra giờ giao dịch của ký hiệu trên nền tảng bạn đang sử dụng và tham khảo trang <b>Cập nhật giao dịch</b> của chúng tôi để biết thời gian bảo trì nền tảng mới nhất, các lần ngừng hoạt động dự kiến và các cập nhật liên quan đến giao dịch khác. Lưu ý rằng bộ đếm ngược đóng cửa thị trường tiêu chuẩn trong bảng dưới đây không tính đến bất kỳ thay đổi nào về giờ giao dịch, thời gian bảo trì nền tảng hoặc các thay đổi khác như hiển thị trên trang <b>Cập nhật giao dịch</b>.`,
+      SEARCH_PLACEHOLDER: 'Nhập ký hiệu để tìm kiếm (ví dụ: EUR/USD)',
+      OPEN: 'Mở cửa',
+      CLOSE: 'Đóng cửa',
+      Information: 'Thông tin',
+      Trading_Hours: 'Giờ giao dịch',
+      CONTRACT_SIZE: 'KÍCH THƯỚC HỢP ĐỒNG',
+      MARGIN_PERCENT: 'TỶ LỆ KÝ QUỸ',
+      LEVERAGE_NORMAL: 'ĐÒN BẨY THÔNG THƯỜNG',
+      LEVERAGE_SWING: 'ĐÒN BẨY SWING',
+      COMMISSION: 'HOA HỒNG',
+      COMMISSION_TYPE: 'LOẠI HOA HỒNG',
+      LIST_DESC: '* hoặc tương đương với đơn vị tiền tệ giao dịch của bạn',
+      MONDAY: 'THỨ HAI',
+      TUESDAY: 'THỨ BA',
+      WEDNESDAY: 'THỨ TƯ',
+      THURSDAY: 'THỨ NĂM',
+      FRIDAY: 'THỨ SÁU',
+      SATURDAY: 'THỨ BẢY',
+      SUNDAY: 'CHỦ NHẬT'
+    }
+  },
+  ECONOMIC_CALENDAR: {
+    economicCalendar: 'Lịch kinh tế',
+    DESC: 'Nắm bắt thông tin tài chính theo thời gian thực để đảm bảo an toàn giao dịch của bạn',
+    DAY: 'Ngày',
+    IMPACT: 'Tác động',
+    RESTRICTIONS: 'Hạn chế',
+    TIME_ZONE: 'Múi giờ',
+    SOURCE: 'Nguồn: forexfactory.com'
   }
 }
 
@@ -2438,8 +2571,292 @@ export const ENUMS = {
   }
 }
 
+export const PC_MENU = {
+  HOME: 'Trang chủ',
+  FAQ: 'Câu hỏi thường gặp',
+  TRADING: 'Giao dịch',
+  ABOUT_US: 'Về chúng tôi',
+  AFFILIATE: 'Đối tác',
+  ACCOUNT: 'Tổng quan tài khoản',
+  PAY_OUT: 'Rút tiền',
+  BILLING: 'Thanh toán',
+  LEADERBOARD: 'Bảng xếp hạng',
+  PLATFORMS: 'Nền tảng giao dịch',
+  COUPON: 'Phiếu giảm giá của tôi',
+  INFO: 'Thông tin',
+  SUPPORT: 'Hỗ trợ',
+  CONTACT_US: 'Liên hệ',
+  MY_TICKETS: 'Vé của tôi'
+}
+
+export const PC_TEXT = {
+  MENU: {
+    ...PC_MENU
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Nơi các nhà giao dịch trở thành chuyên gia',
+      BTN: 'Tham gia ngay'
+    },
+    ACCOUNT_SIZE: {
+      TITLE: 'Chọn kích thước tài khoản bạn muốn để bắt đầu thử thách!',
+      DESCRIPTION:
+        'Khi bạn đạt được các mục tiêu giao dịch, bạn sẽ mở khóa tài khoản được cấp vốn và bắt đầu nhận phần lợi nhuận của mình.'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: 'Tham gia cộng đồng nhà giao dịch toàn cầu cùng V prop traders'
+    }
+  },
+  FOOTER: {
+    HEADER: 'Khám phá tiềm năng của bạn và trở thành V Prop Trader',
+    HEADER_BTN1: 'Bắt đầu thử thách',
+    HEADER_BTN2: 'Dùng thử miễn phí',
+    BAR: {
+      INFO: 'Đội ngũ đa ngôn ngữ toàn cầu của V Prop Trader luôn sẵn sàng hỗ trợ bạn để mang lại trải nghiệm giao dịch tuyệt vời',
+      COMPANY: 'Tên công ty',
+      COMPANY_NAME: 'VPROP TECHNOLOGY PTE. LTD',
+      CONTACT_US: 'Liên hệ',
+      REGISTERED_ADDRESS: 'Địa chỉ đăng ký',
+      ABOUT_US: 'Về chúng tôi',
+      HOW: 'Cách V Prop Trader hoạt động',
+      AFFILIATE: 'Chương trình Đối tác',
+      HREF: 'V Prop Trader.COM',
+      PAYMENT: 'Thanh toán',
+      SOCIAL: 'Mạng xã hội'
+    }
+  },
+  PROP_TRADER: {
+    HOME: {
+      BANNER: {
+        li1: 'Lên đến<',
+        'li1-1': 'Quỹ mô phỏng',
+        li2: 'Bắt đầu chỉ từ',
+        'li2-1': 'Hoàn tiền khi rút lần đầu',
+        li3: 'Có thể đạt được',
+        'li3-1': 'Mục tiêu lợi nhuận',
+        li4: 'Hai tuần một lần',
+        'li4-1': 'Chu kỳ rút tiền'
+      },
+      WORK: {
+        TITLE: 'Cách <span style="color:#e35728">Thử thách V Prop Trader</span> hoạt động',
+        DESC: 'Vượt qua Giai đoạn Thử thách và Đánh giá để trở thành Prop Trader.',
+        INSTANT: 'Ngay lập tức',
+        STEP1: '1 Bước',
+        STEP2: '2 Bước',
+        BECOME_PROP_TRADER: {
+          TITLE: 'Trở thành Prop Trader',
+          ELITE_CONTENT_0: `Bằng cách chọn Tài khoản Ngay lập tức, nhà giao dịch có thể bỏ qua hoàn toàn quá trình đánh giá và truy cập ngay vào tài khoản giao dịch được cấp vốn. Mô hình này dành cho những nhà giao dịch tự tin và giàu kinh nghiệm, sẵn sàng giao dịch trong điều kiện thị trường thực tế ngay từ ngày đầu tiên. Là V Prop Trader, bạn có thể giao dịch vốn thực và nhận chia sẻ lợi nhuận mà không cần hoàn thành bất kỳ giai đoạn thử thách nào.`,
+          ELITE_CONTENT_1: `Bằng cách hoàn thành các giai đoạn thử thách, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là Vebson Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
+          ELITE_CONTENT_2: `Bằng cách hoàn thành cả hai giai đoạn, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là Vebson Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
+          ELITE_LI_1: 'Không có mục tiêu lợi nhuận',
+          ELITE_LI_2: 'Giới hạn lỗ 10%',
+          ELITE_LI_3: 'Nhận hoàn tiền.',
+          INSTANT_ELITE_LI_1: 'Tính nhất quán phần thưởng: 15%',
+          INSTANT_ELITE_LI_2: 'Giới hạn lỗ 5%',
+          INSTANT_ELITE_LI_3: 'Chu kỳ thưởng: Hai tuần một lần 95%',
+          INSTANT_ELITE_LI_4: 'Số ngày giao dịch tối thiểu: 7 ngày'
+        },
+        EVALUATION: {
+          TITLE: 'Đánh giá kỹ năng giao dịch của bạn',
+          CHALLENGE_PHASE: 'Giai đoạn Thử thách',
+          CHALLENGE_PHASE_CONTENT:
+            'Thử thách Vebson được thiết kế để đào tạo nhà giao dịch và giúp họ làm chủ thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng bằng cách tuân thủ các Mục tiêu Giao dịch dựa trên các nguyên tắc quản lý rủi ro thiết yếu. Sau khi hoàn thành Thử thách Vebson, nhà giao dịch sẽ chuyển sang giai đoạn đánh giá.',
+          CHALLENGE_PHASE_LI_1: 'Mục tiêu lợi nhuận 10%',
+          CHALLENGE_PHASE_LI_2: 'Giới hạn lỗ 10%',
+          CHALLENGE_PHASE_LI_3: 'Không giới hạn thời gian',
+          EVALUATION_PHASE: 'Giai đoạn Đánh giá',
+          EVALUATION_PHASE_CONTENT:
+            'Giai đoạn đánh giá xác nhận kỹ năng mà nhà giao dịch đã thể hiện trong Thử thách Vebson. Ở giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, Mục tiêu Lợi nhuận giảm một nửa, trong khi Quy tắc Lỗ tối đa không thay đổi. Sau khi hoàn thành, nhà giao dịch được công nhận là Vebson Prop Trader.',
+          EVALUATION_PHASE_LI_1: 'Mục tiêu lợi nhuận 5%',
+          EVALUATION_PHASE_LI_2: 'Giới hạn lỗ 10%',
+          EVALUATION_PHASE_LI_3: 'Không giới hạn thời gian'
+        }
+      },
+      CHALLENGE: {
+        TITLE: 'Thử thách Vebson Prop',
+        TITLE1: 'Điều kiện giao dịch',
+        CHALLENGE_TYPE: 'Loại thử thách',
+        INSTANT: 'Ngay lập tức',
+        STEP1: '1 Bước',
+        STEP2: '2 Bước',
+        ACCOUNT_TYPE: 'Loại tài khoản',
+        ACCOUNT_BALANCE: 'Số dư tài khoản',
+        QUICK_OVERVIEW: 'TỔNG QUAN NHANH',
+        fees: 'Phí',
+        profitTarget: 'Mục tiêu lợi nhuận',
+        maxDailyLoss: 'Lỗ tối đa trong ngày',
+        maxTotalLoss: 'Tổng lỗ tối đa',
+        minTradeDays: 'Số ngày giao dịch tối thiểu',
+        totalTradePeriod: 'Tổng thời gian giao dịch',
+        CHALLENGE_PHASE: 'Giai đoạn Thử thách',
+        Unlimited: 'Không giới hạn',
+        EVALUATION_PHASE: 'Giai đoạn Đánh giá',
+        Free: 'Miễn phí',
+        Refundable: 'Hoàn tiền',
+        accountBalance: 'Số dư tài khoản'
+      }
+    },
+    INFO: {
+      info: 'Thông tin',
+      safe: 'Quản lý bảo mật',
+      bank: 'Ngân hàng',
+      changeIB: 'Thay đổi IB',
+      INFO: {
+        userName: 'Tên',
+        email: 'Email',
+        phone: 'Số điện thoại',
+        birthDay: 'Ngày sinh',
+        gender: 'Giới tính',
+        nationality: 'Quốc tịch',
+        primaryCountry: 'Quốc gia cư trú chính',
+        cardType: 'Loại giấy tờ',
+        identification: 'CMND/CCCD',
+        passport: 'Hộ chiếu',
+        documentNumber: 'Số giấy tờ',
+        front: 'Mặt trước',
+        reverse: 'Mặt sau',
+        apply: 'Đăng ký IB'
+      },
+      CHANGE_IB: {
+        ibAccount: 'Email IB hoặc Mã mời IB',
+        reason: 'Lý do',
+        comfirm1: 'Tôi xác nhận đã đóng tất cả vị thế mở',
+        comfirm2: 'Tôi đồng ý chuyển tất cả tài khoản giao dịch sang IB mới',
+        comfirmTip: 'Vui lòng đồng ý',
+        NOTE: 'Lưu ý:',
+        TIP: `1. Yêu cầu chuyển IB sẽ được xem xét dựa trên lịch sử giao dịch và nạp tiền.<br/>
+        2. Một tài khoản khách hàng chỉ có thể liên kết với một đối tác.<br/>
+3. Mỗi khách hàng chỉ được chuyển IB một lần.`,
+        SUCCESS: 'Thành công'
+      }
+    },
+    CONTACT_US: {
+      TIP: 'Đội ngũ đa ngôn ngữ toàn cầu của Vebson luôn sẵn sàng hỗ trợ bạn để mang lại trải nghiệm giao dịch tuyệt vời',
+      Contact: 'Liên hệ với đại lý bán hàng của bạn'
+    },
+    TICKETS: {
+      ADD_TICKET: 'Thêm vé',
+      requestNo: 'Số yêu cầu',
+      describe: 'Mô tả',
+      replyContent: 'Nội dung phản hồi',
+      state: 'Trạng thái',
+      createTime: 'Thời gian tạo',
+      SUCCESS: 'Tạo vé thành công'
+    },
+    PAY_OUT: {
+      TITLE: 'Chào mừng đến với mục rút tiền.',
+      SUBTITLE: 'Sẵn sàng yêu cầu rút tiền?',
+      DESCRIPTION:
+        'Vui lòng nhấn nút yêu cầu rút tiền và điền thông tin cần thiết, đội ngũ của chúng tôi sẽ liên hệ với bạn để hỗ trợ thêm.',
+      REQUEST_PAYOUT: 'Yêu cầu rút tiền',
+      REQUEST: {
+        TITLE: 'Yêu cầu rút tiền mới'
+      }
+    }
+  },
+  VERIFY: {
+    VERIFY: 'Xác minh',
+    noVerify: 'Chưa xác minh',
+    verified: 'Đã xác minh',
+    underReview: 'Đang xem xét',
+    accountOpening: {
+      title: 'Mở tài khoản',
+      verify: 'Xác minh mở tài khoản',
+      accountOpeningTip: 'Sau khi hoàn tất xác minh mở tài khoản, bạn có thể nạp tiền.',
+      firstName: 'Tên',
+      lastName: 'Họ',
+      gender: 'Giới tính',
+      birthday: 'Ngày sinh',
+      nationality: 'Quốc tịch',
+      nationalityTip:
+        'Chúng tôi không cung cấp dịch vụ cho cư dân của một số khu vực pháp lý như Canada, Malaysia, Romania, Singapore, Hoa Kỳ và các khu vực nằm trong danh sách trừng phạt của FATF và EU/UN.',
+      areaCode: 'Mã vùng',
+      phoneNumber: 'Số điện thoại',
+      man: 'Nam',
+      woman: 'Nữ'
+    },
+    demand: 'Yêu cầu',
+    permission: 'Quyền hạn',
+    selfInfo: 'Thông tin cá nhân',
+    accountSetting: 'Cài đặt tài khoản',
+    tradingAccount: 'Tài khoản giao dịch',
+    Deposit: 'Nạp tiền',
+    identification: {
+      approve: 'Phê duyệt giấy tờ',
+      tip: 'Tải lên giấy tờ tùy thân để mở khóa quyền giao dịch',
+      type: 'Loại giấy tờ',
+      identification: 'CMND/CCCD',
+      passport: 'Hộ chiếu',
+      idNumber: 'Số giấy tờ',
+      frontUrl: 'Ảnh mặt trước',
+      reverseUrl: 'Ảnh mặt sau'
+    },
+    userInfo: 'Thông tin người dùng',
+    IdentificationPhoto: 'Ảnh giấy tờ tùy thân',
+    trading: 'Giao dịch',
+    SUBMIT: 'Gửi',
+    CANCEL: 'Hủy',
+    success: 'Thành công'
+  },
+  LOGIN: 'Đăng nhập',
+  AFFILIATE: {
+    PAGE_TITLE: 'Đối tác',
+    BANNER: {
+      PARTNER_TEXT: 'Đối tác V Prop Trader',
+      COMMISSION_STRUCTURE: 'Cấu trúc hoa hồng',
+      EARN_UP_TO: 'Nhận hoa hồng lên đến 20% cho mỗi lượt giới thiệu của bạn!'
+    },
+    JOIN_PROGRAMME: {
+      TITLE: 'Tham gia chương trình Đối tác',
+      SUBTITLE: 'Phát huy tối đa tiềm năng của bạn',
+      DESCRIPTION:
+        'Hỗ trợ các nhà giao dịch thiếu vốn hoặc gặp rào cản tâm lý phát huy tiềm năng giao dịch thông qua Chương trình Đối tác của chúng tôi! Hãy lan tỏa dự án để giúp họ phát triển và nhận phần thưởng xứng đáng. Chương trình Đối tác của chúng tôi có nhiều cấp độ và quyền lợi mà bạn có thể đạt được dần dần.'
+    },
+    COMMISSION_TIERS: {
+      TITLE: 'Đối tác V Prop Trader',
+      SUBTITLE: 'Cấu trúc hoa hồng',
+      DESCRIPTION: 'Nhận hoa hồng lên đến 20% cho mỗi lượt giới thiệu của bạn!'
+    },
+    GET_STARTED: {
+      TITLE: 'Sẵn sàng bắt đầu?',
+      DESCRIPTION:
+        'Đăng ký với chúng tôi qua liên kết bên dưới để nhận liên kết đối tác cá nhân hóa của bạn – nhanh chóng, đơn giản và dễ dàng.',
+      REGISTER_BUTTON: 'Đăng ký'
+    }
+  },
+  ABOUT_US: {
+    PAGE_TITLE: 'Về chúng tôi',
+    BANNER: {
+      TITLE: 'Về chúng tôi',
+      SUBTITLE: 'V Prop Trader - Nhà môi giới CFD được mọi người tin chọn'
+    },
+    STORY: {
+      TITLE: 'Câu chuyện V Prop Trader',
+      DESCRIPTION_LINE1:
+        'Chúng tôi đã cùng nhau đóng góp cho hệ thống giao dịch của nhau cũng như đưa ra nhiều ý tưởng khác nhau về quản lý tiền và rủi ro.',
+      DESCRIPTION_LINE2:
+        'Dù có những cách tiếp cận giao dịch khác nhau, chúng tôi đều đồng ý rằng sự chuyên nghiệp chỉ đạt được thông qua kỷ luật nghiêm ngặt trong việc tuân thủ các quy tắc của bản thân. Bằng cách duy trì kỷ luật tự giác, bạn sẽ đạt đến điểm mà tinh thần đồng đội và sự giám sát nhẹ nhàng của các nhà giao dịch khác trở thành nền tảng cho giao dịch thành công và có trách nhiệm.'
+    },
+    MISSION: {
+      TITLE: 'Sứ mệnh của chúng tôi',
+      DESCRIPTION_LINE1:
+        'Chúng tôi không ngừng phát triển dự án này thành một công ty đầu tư quốc tế. Sự thay đổi này sẽ cho phép chúng tôi tạo ra một nền tảng toàn cầu, nơi tại một số thời điểm nhất định, chúng tôi có thể cung cấp danh mục các nhà giao dịch bán lẻ giao dịch cho công ty chúng tôi để các nhà đầu tư có thể đầu tư vào danh mục các nhà giao dịch mà họ lựa chọn.',
+      DESCRIPTION_LINE2:
+        'Hãy cùng nhau xây dựng cộng đồng nhà giao dịch bán lẻ thành công toàn cầu và tạo ra danh mục đầu tư chưa từng có trên thế giới.'
+    },
+    TEAM: {
+      TITLE: 'Đội ngũ của chúng tôi',
+      DESCRIPTION_LINE1:
+        'V Prop Trader là nơi tài năng được trân trọng và phát triển. Đội ngũ của chúng tôi được xây dựng bởi những chuyên gia tận tâm, nhưng điều thực sự tạo nên thành công của V Prop Trader là sự hợp tác chặt chẽ giữa các nhóm và tinh thần thân thiện chung trong công ty. Nhờ môi trường như vậy, chúng tôi có thể phát triển kỹ năng cả cá nhân lẫn tập thể.',
+      DESCRIPTION_LINE2:
+        'Mỗi đồng nghiệp đều là chuyên gia trong lĩnh vực của mình cũng như các V Prop Trader là chuyên gia trong giao dịch. Khi có nhiều V Prop Trader hơn, cần nhiều thành viên đội ngũ V Prop Trader hơn để đáp ứng nhu cầu giao dịch của họ. Cung cấp dịch vụ khách hàng từ A đến Z, tạo môi trường giao dịch phân tích với điều kiện tốt nhất, hoặc cung cấp giáo dục chất lượng cao – tất cả đều là một phần trong mục tiêu của chúng tôi. Giao dịch là đam mê của chúng tôi.'
+    }
+  }
+}
+
 export default {
   ...TEXTS,
+  PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
 }

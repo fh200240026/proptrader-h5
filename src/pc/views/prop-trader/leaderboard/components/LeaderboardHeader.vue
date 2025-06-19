@@ -3,11 +3,9 @@
     <div class="header-container">
       <div class="title-wrapper">
         <span class="title-icon">🏆</span>
-        <h1 class="header-title">Leaderboard</h1>
+        <h1 class="header-title">{{ t('LEADERBOARD.TITLE') }}</h1>
       </div>
-      <p class="header-description">
-        Overview of currently most profitable active Prop Trader Accounts.
-      </p>
+      <p class="header-description">{{ t('LEADERBOARD.DESCRIPTION') }}</p>
     </div>
   </div>
 </template>

@@ -18,26 +18,24 @@
           </div>
           <div class="tier-details">
             <div class="detail-item">
-              <span>{{
-                t(
-                  'AFFILIATE.COMMISSION_TIERS.COMMISSION_FIRST_PURCHASE',
-                  'Commission (First Purchase)'
-                )
-              }}</span>
+              <span
+                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                  t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')
+                }})</span
+              >
               <span class="value">{{ tier.firstPurchaseRate }}</span>
             </div>
             <div class="detail-item">
-              <span>{{
-                t(
-                  'AFFILIATE.COMMISSION_TIERS.COMMISSION_SECOND_PURCHASE',
-                  'Commission (Second Purchase)'
-                )
-              }}</span>
+              <span
+                >{{ t('AFFILIATE.UNAPPLIED.COMMISSION') }} ({{
+                  t('AFFILIATE.UNAPPLIED.SECOND_PURCHASE')
+                }})</span
+              >
               <span class="value">{{ tier.secondPurchaseRate }}</span>
             </div>
             <div class="detail-item">
               <span class="label-with-help">
-                {{ t('AFFILIATE.COMMISSION_TIERS.TEAM_BONUS', 'Team Bonus') }}
+                {{ t('AFFILIATE.UNAPPLIED.TEAM_BONUS') }}
                 <van-icon
                   name="question-o"
                   class="help-icon"
@@ -48,9 +46,7 @@
               <span class="value">{{ tier.teamBonusRate }}</span>
             </div>
             <div class="detail-item">
-              <span>{{
-                t('AFFILIATE.COMMISSION_TIERS.REQUIRED_REVENUE', 'Required Revenue')
-              }}</span>
+              <span>{{ t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE') }}</span>
               <span class="value">{{ formatRequiredRevenue(tier) }}</span>
             </div>
           </div>

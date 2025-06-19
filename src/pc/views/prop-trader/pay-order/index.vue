@@ -30,7 +30,7 @@
             </div>
             <div class="status-content">
               <h2 class="status-title">{{ t('PAY_ORDER.STATUS.TITLE') }}</h2>
-              <p class="status-description">{{ t('PAY_ORDER.STATUS.DESCRIPTION') }}</p>
+              <p class="status-description" v-html="t('PAY_ORDER.STATUS.DESCRIPTION')"></p>
             </div>
           </div>
 

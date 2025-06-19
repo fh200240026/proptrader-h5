@@ -25,7 +25,8 @@
           >
             <!-- 登录信息行 -->
             <div class="login-row">
-              <span class="login-label">Login:</span> {{ getLoginForCredentials(account) }}
+              <span class="login-label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
+              {{ getLoginForCredentials(account) }}
               <span
                 class="payment-method"
                 v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
@@ -45,12 +46,12 @@
             <!-- 信息行 -->
             <div class="info-row">
               <div class="info-item">
-                <span class="info-label">Balance:</span>
+                <span class="info-label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
                 <span class="info-value">${{ account.balance }}</span>
               </div>
 
               <div class="info-item">
-                <span class="info-label">Result:</span>
+                <span class="info-label">{{ t('ACCOUNT_LIST.LABELS.RESULT') }}</span>
                 <span
                   class="info-value"
                   :class="{
@@ -65,7 +66,7 @@
               </div>
 
               <div class="info-item">
-                <span class="info-label">Challenge Type:</span>
+                <span class="info-label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
                 <span class="info-value">
                   {{
                     Number(account.challengeType) === 1
@@ -84,7 +85,7 @@
             <div class="info-row goals-row">
               <div class="info-item goal-item" v-if="account.step !== 3">
                 <div class="goal-header">
-                  <span class="info-label">Profit Target</span>
+                  <span class="info-label">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
                   <el-tooltip
                     placement="right-start"
                     :content="getProfitTargetInfo(account)"
@@ -107,7 +108,7 @@
 
               <div class="info-item goal-item" v-if="account.step !== 3">
                 <div class="goal-header">
-                  <span class="info-label">Min Trading Days</span>
+                  <span class="info-label">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
                   <el-tooltip
                     placement="right-start"
                     :content="getMinTradingDaysInfo(account)"
@@ -127,7 +128,7 @@
 
               <div class="info-item goal-item">
                 <div class="goal-header">
-                  <span class="info-label">Max Daily Loss</span>
+                  <span class="info-label">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
                   <el-tooltip
                     placement="right-start"
                     :content="getMaxDailyLossInfo(account)"
@@ -144,7 +145,7 @@
 
               <div class="info-item goal-item">
                 <div class="goal-header">
-                  <span class="info-label">Max Total Loss</span>
+                  <span class="info-label">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
                   <el-tooltip
                     placement="right-start"
                     :content="getMaxTotalLossInfo(account)"
@@ -163,12 +164,12 @@
               <div class="action-buttons">
                 <el-button @click="handleAction('credentials', account)">
                   <el-icon size="16"><Key /></el-icon>
-                  Credentials
+                  {{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}
                 </el-button>
 
                 <el-button @click="handleAction('detail', account)">
                   <el-icon size="16"><TrendCharts /></el-icon>
-                  Detail
+                  {{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}
                 </el-button>
 
                 <el-button
@@ -651,12 +652,7 @@ onMounted(async () => {
 
 // 处理修改密码事件
 const handleChangePassword = type => {
-  // 这里应该调用后端API更新密码
-  // 为了简化，我们仅显示一个消息
-  ElMessage.success(t('ACCOUNT_LIST.DIALOGS.PASSWORD_UPDATED'))
-
-  // 在实际应用中，应该在这里重新加载账户信息
-  // 例如: accountListV2Store.fetchAccountListV2()
+  console.log('handleChangePassword', type)
 }
 </script>
 

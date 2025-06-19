@@ -32,7 +32,7 @@
           header-cell-class-name="table-header-cell"
           cell-class-name="table-cell"
         >
-          <el-table-column prop="name" label="Name" min-width="250">
+          <el-table-column prop="name" :label="t('LEADERBOARD.NAME')" min-width="250">
             <template #default="{ row }">
               <div class="name-cell">
                 <div class="rank-part">
@@ -53,25 +53,40 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="profit" label="Profit" min-width="150" align="left">
+          <el-table-column
+            prop="profit"
+            :label="t('LEADERBOARD.PROFIT')"
+            min-width="150"
+            align="left"
+          >
             <template #default="{ row }">
               <span class="profit-amount">{{ _formatMoney(row.profit) }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="equity" label="Equity" min-width="150" align="left">
+          <el-table-column
+            prop="equity"
+            :label="t('LEADERBOARD.EQUITY')"
+            min-width="150"
+            align="left"
+          >
             <template #default="{ row }">
               <span class="equity-amount">{{ _formatMoney(row.equity) }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="accountSize" label="Account Size" min-width="140" align="left">
+          <el-table-column
+            prop="accountSize"
+            :label="t('LEADERBOARD.ACCOUNT_SIZE')"
+            min-width="140"
+            align="left"
+          >
             <template #default="{ row }">
               <span class="account-size">{{ _formatMoney(row.accountSize) }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column prop="gain" label="Gain %" min-width="120" align="left">
+          <el-table-column prop="gain" :label="t('LEADERBOARD.GAIN')" min-width="120" align="left">
             <template #default="{ row }">
               <span :class="['gain-percent', { negative: row.gain < 0 }]">{{
                 _formatPercent(row.gain)
@@ -79,7 +94,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column prop="country" label="Country" min-width="180">
+          <el-table-column prop="country" :label="t('LEADERBOARD.COUNTRY')" min-width="180">
             <template #default="{ row }">
               <div class="country-cell">
                 <span
@@ -130,7 +145,7 @@ const filterOptions = computed(() => {
       value: option.key
     })) || []
 
-  return [{ label: 'All', value: 'all' }, ...amounts]
+  return [{ label: t('LEADERBOARD.ALL'), value: 'all' }, ...amounts]
 })
 
 // 获取当前日期

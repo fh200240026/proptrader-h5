@@ -136,10 +136,11 @@ const goBack = () => {
   }
 
   // 二次确认
-  ElMessageBox.confirm(t(`ORIGIN_IFRAME.CONFIRM.${key.value}`), 'Confirm', {
+  ElMessageBox.confirm(t(`ORIGIN_IFRAME.CONFIRM.${key.value}`), '', {
     confirmButtonText: t('ORIGIN_IFRAME.CONFIRM_BTN'),
     cancelButtonText: t('ORIGIN_IFRAME.CANCEL'),
-    type: 'warning'
+    type: 'warning',
+    customClass: 'pc-origin-iframe-confirm'
   })
     .then(() => {
       // on confirm - 智能后退直到离开当前页面
@@ -266,6 +267,14 @@ defineOptions({
     .iframe-content {
       height: calc(100vh - 60px);
     }
+  }
+}
+</style>
+
+<style lang="scss">
+.pc-origin-iframe-confirm {
+  .el-message-box__container {
+    margin-top: 10px !important;
   }
 }
 </style>

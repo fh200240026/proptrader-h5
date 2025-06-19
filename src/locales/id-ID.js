@@ -43,7 +43,16 @@ export const TEXTS = {
     CONTINUE_BROWSER: 'Lanjutkan menggunakan browser',
     SIGN_IN: 'Masuk',
     REMEMBER_ME: 'Ingat saya',
-    INVITE_FRIENDS: 'Undang Teman'
+    INVITE_FRIENDS: 'Undang Teman',
+    COPY: 'Salin',
+    RESET: 'Atur Ulang',
+    BACK: 'Kembali',
+    REFRESH: 'Muat Ulang',
+    CREDENTIALS: 'Kredensial',
+    CHALLENGE_PHASE_CERTIFICATE: 'Sertifikat Tahap Tantangan',
+    EVALUATION_PHASE_CERTIFICATE: 'Sertifikat Tahap Evaluasi',
+    CHALLENGE_PHASE_RESULT: 'Hasil Tahap Tantangan',
+    EVALUATION_PHASE_RESULT: 'Hasil Tahap Evaluasi'
   },
   // 链接文本
   LINKS: {
@@ -115,6 +124,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Papan Peringkat',
+    DESCRIPTION: 'Paparan keseluruhan akaun Prop Trader yang paling menguntungkan secara aktif.',
     ALL: 'Semua',
     NAME: 'Nama',
     PROFIT: 'Profit',
@@ -252,6 +262,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
   },
   ADD_CHALLENGE: {
     TITLE: 'Tambah Challenge',
+    TITLE_PC: 'Konfigurasi kebutuhan Anda dan mulai Challenge Prop Trader',
+    CALCULATING_PRICE: 'Mengira harga...',
     TRADING_ACCOUNT_CURRENCY: 'Mata Uang Akun Trading',
     TRADING_ACCOUNT_CURRENCY_INFO: {
       title: 'Mata Uang Akun Trading',
@@ -325,7 +337,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     STATUS: {
       TITLE: 'Pesanan telah diterima',
       DESCRIPTION:
-        'Kami akan mulai memproses Prop Trader Challenge Anda segera setelah kami menerima pembayaran. Kredensial login Anda akan dikirim melalui email dalam waktu 24 jam setelah menerima pembayaran.'
+        'Kami akan mulai memproses Prop Trader Challenge Anda segera setelah kami menerima pembayaran. Kredensial login Anda akan dikirim melalui email dalam waktu <b>24 jam</b> setelah menerima pembayaran.'
     },
     LABELS: {
       ORDER_NUMBER: 'Nomor pesanan',
@@ -334,7 +346,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       COUPON: 'Kupon',
       TRADING_ACCOUNT_CURRENCY: 'Mata Uang Akun Trading',
       PLATFORM: 'Platform',
-      PAYMENT_METHOD: 'Metode Pembayaran'
+      PAYMENT_METHOD: 'Metode Pembayaran',
+      TO_BE_PAID: 'Akan Dibayar'
     },
     VALUES: {
       WALLET: 'Dompet',
@@ -402,7 +415,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         LOGIN: 'Login:',
         MASTER_PASSWORD: 'Kata Sandi Utama:',
         READ_ONLY_PASSWORD: 'Kata Sandi Hanya-Baca:',
-        SERVER: 'Server:'
+        SERVER: 'Server:',
+        HOST: 'Host:'
       },
       BUTTONS: {
         CHANGE: 'UBAH',
@@ -487,6 +501,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     }
   },
   COMMON: {
+    COPY: 'Salin',
     COPY_SUCCESS: 'Berhasil disalin',
     COPY_FAILED: 'Gagal menyalin',
     NO_CONTENT: 'Tidak ada konten untuk disalin',
@@ -496,7 +511,9 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     WALLET_BALANCE: 'Saldo Dompet',
     SAVE_THIS_PICTURE: 'Simpan gambar ini',
     SAVE_SUCCESS: 'Berjaya disimpan',
-    SAVE_FAILED: 'Gagal menyimpan'
+    SAVE_FAILED: 'Gagal menyimpan',
+    PASSWORD_UPDATED: 'Kata sandi berhasil diubah',
+    STATUS: 'Status'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata sandi: {message}',
@@ -768,7 +785,15 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         SL: 'SL',
         CLOSE_PRICE: 'Harga Tutup',
         PROFIT: 'Profit',
-        DURATION: 'Durasi'
+        DURATION: 'Durasi',
+        SERIAL_NUMBER: 'Nomor Seri',
+        TYPE: 'Tipe',
+        TICKET: 'Tiket',
+        OPEN: 'Buka',
+        CLOSE: 'Tutup',
+        VOLUME: 'Volume',
+        SYMBOL: 'Simbol',
+        OPEN_PRICE: 'Harga Buka'
       }
     },
     DAILY_SUMMARY: {
@@ -1210,7 +1235,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       PAY: 'Bayar',
       PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
       ACCOUNT_SIZE: 'Ukuran Akun',
-      PROFORMA_NO: 'No Proforma:',
+      PROFORMA_NO: 'No Proforma',
       DATES: 'Tanggal:',
       AMOUNT_TO_PAY: 'Jumlah Yang Harus Dibayar',
       ORDER: 'Pesanan',
@@ -1610,6 +1635,10 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       RATING: 'Ulasan { rating } / 5 berdasarkan',
       READ_MORE: 'Baca lebih lanjut',
       READ_LESS: 'Baca kurang'
+    },
+    TRADING_PLATFORMS: {
+      TITLE: 'Platform Perdagangan Terbaik',
+      SUBTITLE: 'Menguatkan Kejayaan Anda di Semua Platform Perdagangan Utama'
     },
     CONTACT: {
       TITLE: 'Hubungi Kami',
@@ -2082,11 +2111,11 @@ time.<br/>
   },
   PAYOUT_DETAIL: {
     TITLE: 'Detail',
-    LOGIN: 'Login:',
+    LOGIN: 'Login',
     TYPE: 'Tipe',
     AMOUNT: 'Jumlah',
     STATE: 'Status',
-    CREATE_TIME: 'Waktu Dibuat:'
+    CREATE_TIME: 'Waktu Dibuat'
   },
   REGISTER: {
     INFO: 'Dapatkan diskon besar, hingga 50%!',
@@ -2387,6 +2416,110 @@ time.<br/>
       },
       PAY_TEXT: 'Bayar {resetAmount}'
     }
+  },
+
+  PC_SEARCH: {
+    WRITE_HRER: 'Tulis di sini'
+  },
+  TRADING: {
+    BANNER: {
+      TITLE: 'Platform Trading',
+      DESC: 'Pilih platform trading profesional yang sesuai dengan preferensi Anda'
+    },
+    MT5: {
+      TITLE: 'Platform Trading MetaTrader 5 (MT5)',
+      INFO: `Apa itu MetaTrader 5 (MT5)? MetaTrader 5, yang biasa disebut MT5, adalah puncak teknologi trading dari MetaQuotes, setelah kesuksesan besar pendahulunya, MetaTrader 4 (MT4) – yang dirancang untuk trading CFD, forex, dan futures.<br/><br/><br/> Dirancang sebagai platform multi-aset, kekuatan Metatrader 5 (MT5) terletak pada fitur-fiturnya yang canggih. Dengan trading di MT5 bersama Vantage, Anda dapat memanfaatkan versi terbaru MT5 yang telah mengaktifkan semua Expert Advisors (EA), trading sinyal, dan yang terpenting, termasuk kemampuan untuk melakukan hedging posisi.<br/><br/><br/> Mulailah memanfaatkan alat canggih dan perintah trading yang tersedia, serta kemampuan untuk melakukan hedging posisi di platform trading MT5 saat Anda membuka akun live dengan Vantage hari ini.`,
+      DOWNLOAD: 'UNDUH',
+      GET_IT_ON: 'DAPATKAN DI',
+      CARD_1: 'Kurangi biaya Anda dengan spread rendah',
+      CARD_2: 'Gunakan Expert Advisors MT5 dengan mulus',
+      CARD_3: 'Akses panduan bantuan untuk bahasa MQL5',
+      CARD_4: 'Andalkan pencadangan data penuh dan keamanan'
+    },
+    EMPOWER: {
+      TITLE: 'Tingkatkan Trading Anda dengan MetaTrader 5 (MT5)',
+      CARD1: {
+        TITLE: 'Platform Trading Generasi Berikutnya: MetaTrader 5 (MT5)',
+        DESC: `MetaTrader 5 (MT5) menggabungkan kekuatan platform trading multi-aset modern dengan antarmuka intuitif yang sudah dikenal trader dari MT4. Platform ini mendukung semua jenis order trading, memungkinkan trading CFD yang fleksibel di berbagai kelas aset.
+<br/><br/>
+Dengan integrasi platform MT5 di V Prop Trader, trader mendapatkan akses instan ke kedalaman pasar, memberikan wawasan berharga tentang di mana order besar berada pada tangga harga. Dipadukan dengan sistem akuntansi posisi ganda MT5, pengaturan ini memberikan kontrol presisi atas manajemen risiko dan efisiensi eksekusi yang lebih baik.`
+      },
+      CARD2: {
+        TITLE: 'Robot Trading & Sinyal FX di MT5',
+        DESC: `Dengan layanan sinyal bawaan MT5, trader V Prop Trader dapat secara otomatis menyalin trading dari profesional yang telah disaring — langsung dari MetaTrader Market. Setiap penyedia sinyal dievaluasi berdasarkan performa dan keandalannya, sehingga lebih mudah menemukan strategi yang sesuai dengan tujuan trading Anda.
+<br/><br/>
+Selain itu, MetaTrader Market menawarkan akses ke lebih dari 2.000 robot trading dan indikator teknikal, memungkinkan Anda meningkatkan pengalaman trading dengan sistem otomatis yang disesuaikan dengan strategi Anda.
+<br/><br/>
+Jelajahi, uji, dan terapkan alat-alat canggih — semuanya di dalam platform MT5.`
+      },
+      CARD3: {
+        TITLE: 'Pengalaman Trading Unggul dengan MetaTrader 5 (MT5)',
+        DESC: `Trading di MT5 dengan akun V Prop Trader Anda memberikan keunggulan kompetitif di pasar saat ini. Nikmati kecepatan eksekusi yang lebih cepat, spread yang lebih ketat, dan kemampuan charting canggih yang melampaui MT4.
+<br/><br/>
+MT5 memberikan fleksibilitas lebih besar, memungkinkan trader memantau banyak chart di 21 timeframe berbeda — peningkatan besar dibandingkan jangkauan terbatas MT4.
+<br/><br/>
+Dengan sistem peringatan terintegrasi, MT5 juga membuat Anda tetap mendapat informasi tentang peristiwa pasar penting secara real time, sehingga tidak perlu kalender ekonomi eksternal. Ini adalah platform yang dibangun untuk trader serius yang menuntut kecepatan, presisi, dan kontrol.`
+      },
+      CARD4: {
+        TITLE: 'Trading Kapan Saja, di Mana Saja dengan MT5',
+        DESC: `Memulai dengan MT5 di V Prop Trader sangat cepat dan mudah. Trader baru dapat membuka akun dalam hitungan menit, sementara pengguna MT4 yang sudah ada dapat upgrade dengan mudah melalui portal klien.
+<br/><br/>
+Baik Anda menggunakan aplikasi mobile MT5 untuk akses 24/7 atau trading langsung dari browser melalui MT5 WebTrader, Anda akan menikmati kebebasan trading dari mana saja — tanpa perlu unduhan.
+<br/><br/>
+Yang Anda butuhkan hanyalah koneksi internet yang stabil untuk tetap terhubung ke pasar kapan saja, di mana saja.`
+      }
+    }
+  },
+  SYMBOL: {
+    BANNER: {
+      TITLE: 'Simbol',
+      DESC: 'Anda dapat membandingkan spread live dan menjelajahi detail setiap simbol'
+    },
+    SYMBOLS: {
+      TITLE: 'Simbol',
+      FOREX: 'Forex',
+      INDICES: 'Indeks',
+      CRYPTO: 'Kripto',
+      COMMODITIES: 'Komoditas',
+      CUSTOM: 'Kustom',
+      SYMBOL: 'Simbol',
+      bidPrice: 'Harga Bid',
+      askPrice: 'Harga Ask',
+      spread: 'Spread',
+      commission: 'Komisi'
+    },
+    TRADING: {
+      TITLE: 'SPESIFIKASI SIMBOL & JAM TRADING',
+      DESC: `<b>Catatan</b>: Jam trading akhir pekan untuk <b>Kripto</b> dapat berbeda di setiap platform karena jadwal pemeliharaan mingguan. Silakan periksa jam trading simbol di platform yang Anda gunakan dan lihat situs <b>Pembaruan Trading</b> kami untuk waktu pemeliharaan platform terbaru, pemadaman terjadwal, dan pembaruan terkait trading lainnya. Perlu dicatat bahwa hitung mundur penutupan pasar standar pada tabel di bawah ini tidak mempertimbangkan perubahan jam pasar, waktu pemeliharaan platform, atau perubahan lain seperti yang ditampilkan di situs <b>Pembaruan Trading</b>.`,
+      SEARCH_PLACEHOLDER: 'Ketik Simbol untuk mencari (misal: EUR/USD)',
+      OPEN: 'Buka',
+      CLOSE: 'Tutup',
+      Information: 'Informasi',
+      Trading_Hours: 'Jam Trading',
+      CONTRACT_SIZE: 'UKURAN KONTRAK',
+      MARGIN_PERCENT: 'PERSEN MARGIN',
+      LEVERAGE_NORMAL: 'LEVERAGE NORMAL',
+      LEVERAGE_SWING: 'LEVERAGE SWING',
+      COMMISSION: 'KOMISI',
+      COMMISSION_TYPE: 'JENIS KOMISI',
+      LIST_DESC: '* atau setara dalam mata uang trading Anda',
+      MONDAY: 'SENIN',
+      TUESDAY: 'SELASA',
+      WEDNESDAY: 'RABU',
+      THURSDAY: 'KAMIS',
+      FRIDAY: 'JUMAT',
+      SATURDAY: 'SABTU',
+      SUNDAY: 'MINGGU'
+    }
+  },
+  ECONOMIC_CALENDAR: {
+    economicCalendar: 'Kalender Ekonomi',
+    DESC: 'Dapatkan informasi keuangan real-time untuk memastikan keamanan transaksi Anda',
+    DAY: 'Hari',
+    IMPACT: 'Dampak',
+    RESTRICTIONS: 'Pembatasan',
+    TIME_ZONE: 'Zona Waktu',
+    SOURCE: 'Sumber: forexfactory.com'
   }
 }
 
@@ -2440,8 +2573,294 @@ export const ENUMS = {
   }
 }
 
+export const PC_MENU = {
+  HOME: 'Beranda',
+  FAQ: 'FAQ',
+  TRADING: 'Perdagangan',
+  ABOUT_US: 'Tentang Kami',
+  AFFILIATE: 'Afiliasi',
+  ACCOUNT: 'Ringkasan Akun',
+  PAY_OUT: 'Pembayaran',
+  BILLING: 'Penagihan',
+  LEADERBOARD: 'Papan Peringkat',
+  PLATFORMS: 'Platform Trading',
+  COUPON: 'Kupon Saya',
+  INFO: 'Informasi',
+  SUPPORT: 'Dukungan',
+  CONTACT_US: 'Hubungi Kami',
+  MY_TICKETS: 'Tiket Saya'
+}
+
+export const PC_TEXT = {
+  MENU: {
+    ...PC_MENU
+  },
+  HOME: {
+    BANNER: {
+      TITLE: 'Tempat Trader Menjadi Profesional',
+      BTN: 'Bergabung sekarang'
+    },
+    ACCOUNT_SIZE: {
+      TITLE: 'Pilih ukuran akun yang Anda inginkan untuk memulai tantangan!',
+      DESCRIPTION:
+        'Setelah Anda memenuhi tujuan trading, Anda akan membuka akun pendanaan dan mulai mendapatkan bagian keuntungan Anda.'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE:
+        'Bergabunglah dengan komunitas trader global yang mendapatkan penghasilan bersama V Prop Trader'
+    }
+  },
+  FOOTER: {
+    HEADER: 'Temukan potensi Anda dan jadilah V Prop Trader',
+    HEADER_BTN1: 'Mulai Tantangan',
+    HEADER_BTN2: 'Uji Coba Gratis',
+    BAR: {
+      INFO: 'Tim multibahasa global V Prop Trader siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
+      COMPANY: 'Nama Perusahaan',
+      COMPANY_NAME: 'VPROP TECHNOLOGY PTE. LTD',
+      CONTACT_US: 'Hubungi Kami',
+      REGISTERED_ADDRESS: 'Alamat Terdaftar',
+      ABOUT_US: 'Tentang Kami',
+      HOW: 'Bagaimana V Prop Trader bekerja',
+      AFFILIATE: 'Program Afiliasi',
+      HREF: 'V Prop Trader.COM',
+      PAYMENT: 'Pembayaran',
+      SOCIAL: 'Sosial Media'
+    }
+  },
+  PROP_TRADER: {
+    HOME: {
+      BANNER: {
+        li1: 'Hingga<',
+        'li1-1': 'Dana Simulasi',
+        li2: 'Mulai dari hanya',
+        'li2-1': 'Dikembalikan Saat Pembayaran Pertama',
+        li3: 'Dapat Dicapai',
+        'li3-1': 'Target Keuntungan',
+        li4: 'Dua Mingguan',
+        'li4-1': 'Siklus Pembayaran'
+      },
+      WORK: {
+        TITLE: 'Bagaimana <span style="color:#e35728">Tantangan V Prop Trader</span> Bekerja',
+        DESC: 'Berhasil melewati Fase Tantangan dan Fase Evaluasi untuk menjadi Prop Trader.',
+        INSTANT: 'Instan',
+        STEP1: '1 Langkah',
+        STEP2: '2 Langkah',
+        BECOME_PROP_TRADER: {
+          TITLE: 'Menjadi Prop Trader',
+          ELITE_CONTENT_0: `Dengan memilih Akun Instan, trader dapat melewati proses evaluasi sepenuhnya dan langsung mendapatkan akses ke akun trading yang didanai. Model jalur cepat ini dirancang untuk trader percaya diri dan berpengalaman yang siap beraksi di pasar nyata sejak hari pertama. Sebagai V Prop Trader, mereka dapat memperdagangkan modal nyata dan mendapatkan bagian keuntungan tanpa harus menyelesaikan fase tantangan apa pun.`,
+          ELITE_CONTENT_1: `Dengan berhasil menyelesaikan fase tantangan, trader menunjukkan penguasaan mereka dalam trading. Sebagai Vebson Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
+          ELITE_CONTENT_2: `Dengan berhasil menyelesaikan kedua fase, trader menunjukkan penguasaan mereka dalam trading. Sebagai Vebson Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
+          ELITE_LI_1: 'Tanpa target keuntungan',
+          ELITE_LI_2: 'Batas kerugian 10%',
+          ELITE_LI_3: 'Dapatkan pengembalian dana.',
+          INSTANT_ELITE_LI_1: 'Konsistensi pada Imbalan: 15%',
+          INSTANT_ELITE_LI_2: 'Batas kerugian 5%',
+          INSTANT_ELITE_LI_3: 'Siklus Imbalan: Dua Mingguan 95%',
+          INSTANT_ELITE_LI_4: 'Hari Trading Minimum: 7 hari'
+        },
+        EVALUATION: {
+          TITLE: 'Evaluasi keterampilan trading Anda',
+          CHALLENGE_PHASE: 'Fase Tantangan',
+          CHALLENGE_PHASE_CONTENT:
+            'Vebson Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko penting. Setelah berhasil menyelesaikan Vebson Challenge, trader melanjutkan ke fase evaluasi.',
+          CHALLENGE_PHASE_LI_1: 'Target keuntungan 10%',
+          CHALLENGE_PHASE_LI_2: 'Batas kerugian 10%',
+          CHALLENGE_PHASE_LI_3: 'Tanpa batas waktu',
+          EVALUATION_PHASE: 'Fase Evaluasi',
+          EVALUATION_PHASE_CONTENT:
+            'Tahap evaluasi mengonfirmasi keterampilan yang ditunjukkan trader selama Vebson Challenge. Pada fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil, trader diakui sebagai Vebson Prop Trader.',
+          EVALUATION_PHASE_LI_1: 'Target keuntungan 5%',
+          EVALUATION_PHASE_LI_2: 'Batas kerugian 10%',
+          EVALUATION_PHASE_LI_3: 'Tanpa batas waktu'
+        }
+      },
+      CHALLENGE: {
+        TITLE: 'Vebson Prop Challenge',
+        TITLE1: 'Kondisi Trading',
+        CHALLENGE_TYPE: 'Tipe Tantangan',
+        INSTANT: 'Instan',
+        STEP1: '1 Langkah',
+        STEP2: '2 Langkah',
+        ACCOUNT_TYPE: 'Tipe Akun',
+        ACCOUNT_BALANCE: 'Saldo Akun',
+        QUICK_OVERVIEW: 'TINJAUAN CEPAT',
+        fees: 'Biaya',
+        profitTarget: 'Target Keuntungan',
+        maxDailyLoss: 'Kerugian Harian Maksimum',
+        maxTotalLoss: 'Kerugian Total Maksimum',
+        minTradeDays: 'Hari Trading Minimum',
+        totalTradePeriod: 'Periode Trading Total',
+        CHALLENGE_PHASE: 'Fase Tantangan',
+        Unlimited: 'Tidak Terbatas',
+        EVALUATION_PHASE: 'Fase Evaluasi',
+        Free: 'Gratis',
+        Refundable: 'Dapat Dikembalikan',
+        accountBalance: 'Saldo Akun'
+      }
+    },
+    INFO: {
+      info: 'Informasi',
+      safe: 'Manajemen Keamanan',
+      bank: 'Bank',
+      changeIB: 'Ganti IB',
+      INFO: {
+        userName: 'Nama',
+        email: 'Email',
+        phone: 'Telepon',
+        birthDay: 'Tanggal Lahir',
+        gender: 'Jenis Kelamin',
+        nationality: 'Kebangsaan',
+        primaryCountry: 'Negara tempat tinggal utama',
+        cardType: 'Tipe Kartu',
+        identification: 'KTP',
+        passport: 'Paspor',
+        documentNumber: 'Nomor ID',
+        front: 'Depan',
+        reverse: 'Belakang',
+        apply: 'Ajukan IB'
+      },
+      CHANGE_IB: {
+        ibAccount: 'Email IB atau Kode Undangan IB',
+        reason: 'Alasan',
+        comfirm1: 'Saya mengonfirmasi bahwa saya telah menutup semua posisi terbuka',
+        comfirm2: 'Saya setuju untuk mentransfer semua akun trading saya ke IB baru',
+        comfirmTip: 'Silakan setujui',
+        NOTE: 'Harap dicatat:',
+        TIP: `1. Permintaan transfer IB akan ditinjau berdasarkan riwayat trading dan deposit.<br/>
+        2. Satu akun klien hanya dapat terhubung ke satu afiliasi.<br/>
+3. Hanya satu kali transfer IB yang diizinkan per klien.`,
+        SUCCESS: 'Berhasil'
+      }
+    },
+    CONTACT_US: {
+      TIP: 'Tim multibahasa global Vebson siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
+      Contact: 'Hubungi Agen Penjualan Anda'
+    },
+    TICKETS: {
+      ADD_TICKET: 'Tambah tiket',
+      requestNo: 'Nomor Permintaan',
+      describe: 'Deskripsi',
+      replyContent: 'Isi Balasan',
+      state: 'Status',
+      createTime: 'Waktu Pembuatan',
+      SUCCESS: 'Tiket berhasil dibuat'
+    },
+    PAY_OUT: {
+      TITLE: 'Selamat datang di bagian pembayaran.',
+      SUBTITLE: 'Siap untuk meminta pembayaran Anda?',
+      DESCRIPTION:
+        'Silakan klik tombol permintaan pembayaran lalu lanjutkan untuk mengisi informasi yang diperlukan, tim kami akan menghubungi Anda untuk langkah selanjutnya.',
+      REQUEST_PAYOUT: 'Minta Pembayaran',
+      REQUEST: {
+        TITLE: 'Minta pembayaran baru'
+      }
+    }
+  },
+  VERIFY: {
+    VERIFY: 'Verifikasi',
+    noVerify: 'Belum Diverifikasi',
+    verified: 'Terverifikasi',
+    underReview: 'Sedang Ditinjau',
+    accountOpening: {
+      title: 'Pembukaan Akun',
+      verify: 'Verifikasi Pembukaan Akun',
+      accountOpeningTip:
+        'Setelah menyelesaikan verifikasi pembukaan akun, Anda dapat melakukan deposit.',
+      firstName: 'Nama Depan',
+      lastName: 'Nama Belakang',
+      gender: 'Jenis Kelamin',
+      birthday: 'Tanggal Lahir',
+      nationality: 'Kebangsaan',
+      nationalityTip:
+        'Kami tidak menawarkan layanan kami kepada penduduk dari yurisdiksi tertentu seperti Kanada, Malaysia, Rumania, Singapura, Amerika Serikat dan yurisdiksi dalam daftar sanksi FATF dan EU/UN.',
+      areaCode: 'Kode Area',
+      phoneNumber: 'Nomor Telepon',
+      man: 'Laki-laki',
+      woman: 'Perempuan'
+    },
+    demand: 'Permintaan',
+    permission: 'Izin',
+    selfInfo: 'Informasi Pribadi',
+    accountSetting: 'Pengaturan Akun',
+    tradingAccount: 'Akun Trading',
+    Deposit: 'Deposit',
+    identification: {
+      approve: 'Persetujuan Identitas',
+      tip: 'Unggah bukti identitas untuk membuka hak trading',
+      type: 'Tipe Kartu',
+      identification: 'KTP',
+      passport: 'Paspor',
+      idNumber: 'Nomor ID',
+      frontUrl: 'Gambar Depan',
+      reverseUrl: 'Gambar Belakang'
+    },
+    userInfo: 'Info Pengguna',
+    IdentificationPhoto: 'Foto Identitas',
+    trading: 'Trading',
+    SUBMIT: 'Kirim',
+    CANCEL: 'Batal',
+    success: 'Berhasil'
+  },
+  LOGIN: 'Masuk',
+  AFFILIATE: {
+    PAGE_TITLE: 'Afiliasi',
+    BANNER: {
+      PARTNER_TEXT: 'Mitra V Prop Trader',
+      COMMISSION_STRUCTURE: 'Struktur Komisi',
+      EARN_UP_TO: 'Dapatkan hingga 20% komisi dari setiap referensi Anda!'
+    },
+    JOIN_PROGRAMME: {
+      TITLE: 'Bergabung dengan Program Afiliasi Kami',
+      SUBTITLE: 'Maksimalkan potensi Anda',
+      DESCRIPTION:
+        'Membantu trader yang kekurangan modal atau menghadapi hambatan psikologis untuk melepaskan potensi trading mereka melalui Program Afiliasi kami! Sebarkan tentang proyek kami untuk membantu mereka berkembang, dan dapatkan imbalan yang pantas. Program afiliasi kami memiliki berbagai level dan manfaat yang dapat Anda capai secara bertahap.'
+    },
+    COMMISSION_TIERS: {
+      TITLE: 'Afiliasi V Prop Trader',
+      SUBTITLE: 'Struktur Komisi',
+      DESCRIPTION: 'Dapatkan hingga 20% komisi dari setiap referensi Anda!'
+    },
+    GET_STARTED: {
+      TITLE: 'Siap untuk memulai?',
+      DESCRIPTION:
+        'Daftar dengan kami menggunakan tautan di bawah ini untuk mengakses tautan afiliasi pribadi Anda—cepat, mudah, dan tanpa repot.',
+      REGISTER_BUTTON: 'Daftar'
+    }
+  },
+  ABOUT_US: {
+    PAGE_TITLE: 'Tentang Kami',
+    BANNER: {
+      TITLE: 'Tentang Kami',
+      SUBTITLE: 'V Prop Trader- Broker CFD Pilihan Semua Orang'
+    },
+    STORY: {
+      TITLE: 'Kisah V Prop Trader',
+      DESCRIPTION_LINE1:
+        'Kami saling berkontribusi pada sistem trading masing-masing serta membawa ide-ide berbeda tentang uang dan manajemen risiko.',
+      DESCRIPTION_LINE2:
+        'Meskipun pendekatan trading kami berbeda, kami sepakat bahwa profesionalisme hanya dapat dicapai melalui disiplin yang kuat dalam mematuhi aturan sendiri. Dengan menjaga disiplin diri yang ketat, seseorang mencapai titik di mana semangat tim dan pengawasan tidak mencolok dari trader lain menjadi tulang punggung trading yang hati-hati dan sukses.'
+    },
+    MISSION: {
+      TITLE: 'Misi Kami',
+      DESCRIPTION_LINE1:
+        'Kami terus mengembangkan proyek ini menjadi perusahaan investasi internasional. Perubahan ini akan memungkinkan kami menciptakan platform global di mana, pada titik tertentu, kami dapat menawarkan komposisi unik trader ritel yang trading untuk perusahaan kami kepada investor dengan kemungkinan berinvestasi dalam portofolio trader pilihan mereka.',
+      DESCRIPTION_LINE2:
+        'Mari kita bersama-sama membangun komunitas global trader ritel yang sukses dan membangun portofolio investasi yang belum pernah ada di dunia.'
+    },
+    TEAM: {
+      TITLE: 'Tim Kami',
+      DESCRIPTION_LINE1:
+        'V Prop Trader adalah tempat di mana bakat dihargai dan dikembangkan. Tim kami dibangun oleh para profesional yang sangat berdedikasi, tetapi yang benar-benar menjadi kunci keberhasilan V Prop Trader adalah kerja sama erat antar tim dan semangat persahabatan yang mengatur perusahaan kami. Berkat lingkungan seperti itu, kami dapat mengembangkan keterampilan baik secara individu maupun sebagai tim.',
+      DESCRIPTION_LINE2:
+        'Setiap rekan adalah ahli di bidangnya seperti halnya V Prop Trader adalah ahli dalam trading. Dengan semakin banyaknya V Prop Trader, semakin banyak pula anggota Tim V Prop Trader yang dibutuhkan untuk memenuhi kebutuhan trading mereka. Memberikan layanan pelanggan dari A sampai Z, menciptakan lingkungan trading analitik dengan kondisi terbaik, atau menyediakan pendidikan kelas atas – semua itu adalah bagian dari tujuan kami. Trading adalah passion kami.'
+    }
+  }
+}
+
 export default {
   ...TEXTS,
+  PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
 }

@@ -108,7 +108,7 @@ import defaultAvatar from '@images/avatar.png'
 import { useRouter, useRoute } from 'vue-router'
 import { ref, computed } from 'vue'
 import { ROUTES } from '@/constants/routes'
-import { MENU_CONFIG } from '@/constants/menu-pc'
+import { getMenuConfig } from '@/constants/menu-pc'
 import { ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
@@ -116,7 +116,7 @@ import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 
 defineOptions({ name: 'Header' })
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
@@ -130,16 +130,19 @@ const avatar = computed(() => {
 
 // 导航菜单数据
 const navItems = ref([
-  { title: 'Home', name: ROUTES.PC.HOME },
-  { title: 'FAQ', name: ROUTES.PC.FAQ },
-  { title: 'Trading', name: ROUTES.PC.TRADING },
-  { title: 'About us', name: ROUTES.PC.ABOUT_US },
-  { title: 'Affiliate', name: ROUTES.PC.AFFILIATE }
+  { title: t('PC.MENU.HOME'), name: ROUTES.PC.HOME },
+  { title: t('PC.MENU.FAQ'), name: ROUTES.PC.FAQ },
+  { title: t('PC.MENU.TRADING'), name: ROUTES.PC.TRADING },
+  { title: t('PC.MENU.ABOUT_US'), name: ROUTES.PC.ABOUT_US },
+  { title: t('PC.MENU.AFFILIATE'), name: ROUTES.PC.AFFILIATE }
 ])
+
+// 获取菜单配置
+const MENU_CONFIG = computed(() => getMenuConfig())
 
 const activeMenu = computed(() => {
   // Match parent route for sub-menu items
-  const parentRoute = Object.keys(MENU_CONFIG).find(key => {
+  const parentRoute = Object.keys(MENU_CONFIG.value).find(key => {
     const subMenuItems = getSubMenuItems(key)
     return subMenuItems.some(child => child.pathName === route.name)
   })
@@ -147,7 +150,7 @@ const activeMenu = computed(() => {
 })
 
 const getSubMenuItems = itemName => {
-  const menuConfig = MENU_CONFIG[itemName]
+  const menuConfig = MENU_CONFIG.value[itemName]
   if (menuConfig?.children) {
     return menuConfig.children.flatMap(section => section.children || [])
   }
@@ -162,7 +165,7 @@ const navigateTo = (name, query) => {
 
 const findSubMenuItem = indexPath => {
   const path = indexPath[indexPath.length - 1]
-  for (const key in MENU_CONFIG) {
+  for (const key in MENU_CONFIG.value) {
     const items = getSubMenuItems(key)
     const found = items.find(item => item.pathName === path || item.path === path)
     if (found) return found
@@ -405,7 +408,7 @@ const handleLanguageCommand = code => {
 
     .avatar-dropdown {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       gap: 12px;
       outline: none;
 

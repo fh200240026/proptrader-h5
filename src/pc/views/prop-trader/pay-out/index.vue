@@ -9,12 +9,11 @@
     <div class="pay-out-container" v-if="$route.name === ROUTES.PC.PROP_TRADER_PAY_OUT">
       <!-- 页面标题和描述 -->
       <div class="page-header">
-        <h1 class="page-title">Welcome to the payout section.</h1>
+        <h1 class="page-title">{{ t('PC.PROP_TRADER.PAY_OUT.TITLE') }}</h1>
         <div class="page-description">
-          <h2 class="sub-title">Ready to request your payout?</h2>
+          <h2 class="sub-title">{{ t('PC.PROP_TRADER.PAY_OUT.SUBTITLE') }}</h2>
           <p class="description-text">
-            Please click on the request payout button then proceed to fill out the required
-            information, our team will reach out to you for further advancements.
+            {{ t('PC.PROP_TRADER.PAY_OUT.DESCRIPTION') }}
           </p>
           <el-button
             type="primary"
@@ -23,7 +22,7 @@
             @click="handleRequestPayout"
           >
             <el-icon><Key /></el-icon>
-            Request Payout
+            {{ t('PC.PROP_TRADER.PAY_OUT.REQUEST_PAYOUT') }}
           </el-button>
         </div>
       </div>
@@ -38,28 +37,28 @@
           cell-class-name="table-cell"
         >
           <!-- Login 列 -->
-          <el-table-column label="Login" min-width="150" align="left">
+          <el-table-column :label="t('PAYOUT_DETAIL.LOGIN')" min-width="150" align="left">
             <template #default="{ row }">
               <div class="login-cell">{{ row.login }}</div>
             </template>
           </el-table-column>
 
           <!-- Type 列 -->
-          <el-table-column label="Type" min-width="150" align="left">
+          <el-table-column :label="t('PAYOUT_DETAIL.TYPE')" min-width="150" align="left">
             <template #default="{ row }">
               <div class="type-cell">{{ row.typeStr || 'Payout' }}</div>
             </template>
           </el-table-column>
 
           <!-- Amount 列 -->
-          <el-table-column label="Amount" min-width="150" align="right">
+          <el-table-column :label="t('PAYOUT_DETAIL.AMOUNT')" min-width="150" align="right">
             <template #default="{ row }">
               <div class="amount-cell">{{ row.amount }}</div>
             </template>
           </el-table-column>
 
           <!-- State 列 -->
-          <el-table-column label="State" min-width="200" align="center">
+          <el-table-column :label="t('PAYOUT_DETAIL.STATE')" min-width="200" align="center">
             <template #default="{ row }">
               <div class="state-cell">
                 <div class="status" :class="`status-${row.state}`">
@@ -70,7 +69,7 @@
           </el-table-column>
 
           <!-- Create Time 列 -->
-          <el-table-column label="Create Time" min-width="250" align="right">
+          <el-table-column :label="t('PAYOUT_DETAIL.CREATE_TIME')" min-width="250" align="right">
             <template #default="{ row }">
               <div class="create-time-cell">{{ row.createTime }}</div>
             </template>

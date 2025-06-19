@@ -1187,10 +1187,13 @@ const isLastStep = index => {
 }
 
 .pc-purchase-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 
   .pc-price-display {
-    margin: 76px 0 48px;
+    margin: 76px 0;
     color: #fff;
     font-size: 72px;
     font-weight: bold;
@@ -1228,7 +1231,7 @@ const isLastStep = index => {
   font-weight: normal;
   text-align: center;
   opacity: 0.8;
-  margin-top: 30px;
+  margin-top: 50px;
   cursor: pointer;
 
   .pc-a-btn {

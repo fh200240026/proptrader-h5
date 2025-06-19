@@ -17,7 +17,7 @@
               ></path>
             </svg>
           </el-icon>
-          Configure your requirements and start Prop Trader Challenge
+          {{ t('ADD_CHALLENGE.TITLE_PC') }}
         </h1>
       </div>
 
@@ -344,7 +344,7 @@
       <div class="price-section">
         <LoadingSlot
           :loading="actualAmountLoading"
-          loading-text="Calculating price..."
+          :loading-text="t('ADD_CHALLENGE.CALCULATING_PRICE')"
           class="price-loading-wrapper"
           height="66px"
           :spinner-size="28"
@@ -396,7 +396,7 @@
           :disabled="!isFormValid"
           @click="handleConfirm"
         >
-          Confirm &amp; Proceed to payment
+          {{ t('ADD_CHALLENGE.BUTTON.CONFIRM') }}
         </el-button>
       </div>
     </div>
@@ -1404,7 +1404,7 @@ defineOptions({
     right: 0;
     bottom: 0;
     left: 250px;
-    z-index: 100;
+    z-index: 10000;
     display: flex;
     justify-content: space-between;
     align-items: center;

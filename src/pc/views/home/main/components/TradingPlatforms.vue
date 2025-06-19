@@ -224,12 +224,14 @@ const platforms = computed(() => {
     flex: 0 0 auto;
     width: 160px;
     height: 160px;
-    background: linear-gradient(
-      138deg,
-      rgb(34 85 99 / 80%) 2%,
-      rgb(13 35 50 / 80%) 49%,
-      rgb(34 85 99 / 80%) 98%
-    );
+
+    // background: linear-gradient(
+    //   138deg,
+    //   rgb(34 85 99 / 80%) 2%,
+    //   rgb(13 35 50 / 80%) 49%,
+    //   rgb(34 85 99 / 80%) 98%
+    // );
+    background: #1b4f5c;
     border-radius: 16px;
     transition: all 0.3s ease;
     border: 1px solid rgb(255 255 255 / 10%);

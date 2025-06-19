@@ -34,7 +34,7 @@
             />
           </el-button>
         </div>
-        <el-input v-model="searchType" placeholder="Search Type" class="search-input" />
+        <el-input v-model="searchType" placeholder="" class="search-input" />
         <div class="button-group">
           <el-button @click="handleReset">{{ t('BUTTONS.RESET') }}</el-button>
           <el-button type="primary" class="submit-btn" @click="handleSubmit">{{
@@ -48,40 +48,94 @@
           <template #empty>
             <el-empty :description="t('COMMON.NO_DATA')" />
           </template>
-          <el-table-column type="index" label="Serial Number" width="160" />
-          <el-table-column prop="ticket" label="Ticket" min-width="150" />
-          <el-table-column prop="openTime" label="Open" min-width="170" />
-          <el-table-column label="Type" min-width="100" align="center">
+          <el-table-column
+            type="index"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SERIAL_NUMBER')"
+            width="160"
+          />
+          <el-table-column
+            prop="ticket"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.TICKET')"
+            min-width="150"
+          />
+          <el-table-column
+            prop="openTime"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.OPEN')"
+            min-width="170"
+          />
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.TYPE')"
+            min-width="100"
+            align="center"
+          >
             <template #default="scope">
               <div class="trade-type" :class="getTradeTypeClass(scope.row.type)">
                 {{ scope.row.type }}
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="volume" label="Volume" align="right" width="90">
+          <el-table-column
+            prop="volume"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.VOLUME')"
+            align="right"
+            width="90"
+          >
             <template #default="scope">
               {{ Number(scope.row.volume).toFixed(2) }}
             </template>
           </el-table-column>
-          <el-table-column prop="symbol" label="Symbol" min-width="100" align="center" />
-          <el-table-column prop="openPrice" label="Open Price" align="right" width="110">
+          <el-table-column
+            prop="symbol"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SYMBOL')"
+            min-width="100"
+            align="center"
+          />
+          <el-table-column
+            prop="openPrice"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.OPEN_PRICE')"
+            align="right"
+            width="110"
+          >
             <template #default="scope">
               {{ Number(scope.row.openPrice).toFixed(2) }}
             </template>
           </el-table-column>
-          <el-table-column prop="tp" label="TP" align="right" width="80" />
-          <el-table-column prop="sl" label="SL" align="right" width="80" />
-          <el-table-column prop="closeTime" label="Close" min-width="170">
+          <el-table-column
+            prop="tp"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.TP')"
+            align="right"
+            width="80"
+          />
+          <el-table-column
+            prop="sl"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.SL')"
+            align="right"
+            width="80"
+          />
+          <el-table-column
+            prop="closeTime"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.CLOSE')"
+            min-width="170"
+          >
             <template #default="scope">
               {{ scope.row.closeTime || '-' }}
             </template>
           </el-table-column>
-          <el-table-column prop="closePrice" label="Close Price" align="right" width="110">
+          <el-table-column
+            prop="closePrice"
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.CLOSE_PRICE')"
+            align="right"
+            width="110"
+          >
             <template #default="scope">
               {{ scope.row.closePrice ? Number(scope.row.closePrice).toFixed(2) : '-' }}
             </template>
           </el-table-column>
-          <el-table-column label="Profit" align="right" width="110">
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.PROFIT')"
+            align="right"
+            width="110"
+          >
             <template #default="scope">
               <span
                 v-if="scope.row.profit !== null && scope.row.profit !== undefined"
@@ -95,7 +149,11 @@
               <span v-else>-</span>
             </template>
           </el-table-column>
-          <el-table-column label="Duration" align="right" width="120">
+          <el-table-column
+            :label="t('ACCOUNT_DETAIL.TRADING_JOURNAL.TABLE_HEADERS.DURATION')"
+            align="right"
+            width="120"
+          >
             <template #default="scope">
               {{ formatDuration(scope.row.duration) }}
             </template>

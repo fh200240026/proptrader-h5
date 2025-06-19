@@ -124,6 +124,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: 'Leaderboard',
+    DESCRIPTION: 'Overview of currently most profitable active Prop Trader Accounts.',
     ALL: 'All',
     NAME: 'Name',
     PROFIT: 'Profit',
@@ -271,6 +272,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
   },
   ADD_CHALLENGE: {
     TITLE: 'Add Challenge',
+    TITLE_PC: 'Configure your requirements and start Prop Trader Challenge',
+    CALCULATING_PRICE: 'Calculating price...',
     TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
     TRADING_ACCOUNT_CURRENCY_INFO: {
       title: 'Trading Account Currency',
@@ -344,7 +347,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     STATUS: {
       TITLE: 'The order has been received',
       DESCRIPTION:
-        'We will start processing your Prop Trader Challenge as soon as we receive the payment. Your login credentials will be emailed to you within 24 hours of receiving the payment.'
+        'We will start processing your Prop Trader Challenge as soon as we receive the payment. Your login credentials will be emailed to you <b>within 24 hours</b> of receiving the payment.'
     },
     LABELS: {
       ORDER_NUMBER: 'Order number',
@@ -353,7 +356,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       COUPON: 'Coupon',
       TRADING_ACCOUNT_CURRENCY: 'Trading Account Currency',
       PLATFORM: 'Platform',
-      PAYMENT_METHOD: 'Payment Method'
+      PAYMENT_METHOD: 'Payment Method',
+      TO_BE_PAID: 'To be paid'
     },
     VALUES: {
       WALLET: 'Wallet',
@@ -423,7 +427,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         LOGIN: 'Login:',
         MASTER_PASSWORD: 'Master Password:',
         READ_ONLY_PASSWORD: 'Read-only password:',
-        SERVER: 'Server:'
+        SERVER: 'Server:',
+        HOST: 'Host:'
       },
       BUTTONS: {
         CHANGE: 'CHANGE',
@@ -519,7 +524,9 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     WALLET_BALANCE: 'Wallet Balance',
     SAVE_THIS_PICTURE: 'Save this Picture',
     SAVE_SUCCESS: 'Save successfully',
-    SAVE_FAILED: 'Save failed'
+    SAVE_FAILED: 'Save failed',
+    PASSWORD_UPDATED: 'Password updated successfully',
+    STATUS: 'Status'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
@@ -791,7 +798,15 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         SL: 'SL',
         CLOSE_PRICE: 'Close Price',
         PROFIT: 'Profit',
-        DURATION: 'Duration'
+        DURATION: 'Duration',
+        SERIAL_NUMBER: 'Serial Number',
+        TYPE: 'Type',
+        TICKET: 'Ticket',
+        OPEN: 'Open',
+        CLOSE: 'Close',
+        VOLUME: 'Volume',
+        SYMBOL: 'Symbol',
+        OPEN_PRICE: 'Open Price'
       }
     },
     DAILY_SUMMARY: {
@@ -1230,7 +1245,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       PAY: 'Pay',
       PROP_TRADER_CHALLENGE: 'Prop Trader Challenge',
       ACCOUNT_SIZE: 'Account Size',
-      PROFORMA_NO: 'Proforma no:',
+      PROFORMA_NO: 'Proforma no',
       DATES: 'Dates:',
       AMOUNT_TO_PAY: 'Amount To Pay',
       ORDER: 'Order',
@@ -2153,11 +2168,11 @@ time.<br/>
   },
   PAYOUT_DETAIL: {
     TITLE: 'Details',
-    LOGIN: 'Login:',
+    LOGIN: 'Login',
     TYPE: 'Type',
     AMOUNT: 'Amount',
     STATE: 'State',
-    CREATE_TIME: 'Create Time:'
+    CREATE_TIME: 'Create Time'
   },
   REGISTER: {
     INFO: 'Get the big discount,up to 50%off',
@@ -2485,11 +2500,11 @@ time.<br/>
         TITLE: 'Next-Gen Trading Platform: MetaTrader 5 (MT5)',
         DESC: `MetaTrader 5 (MT5) combines the power of a modern multi-asset trading platform with the intuitive interface traders know from MT4. It supports a full suite of trading order types, enabling flexible CFD trading across a wide range of asset classes.
 <br/><br/>
-With Vebson’s integration of the MT5 platform, traders gain instant access to market depth, offering valuable insight into where large orders sit on the price ladder. Paired with MT5’s dual position accounting system, this setup gives traders precise control over risk management and enhanced execution efficiency.`
+With V Prop Trader’s integration of the MT5 platform, traders gain instant access to market depth, offering valuable insight into where large orders sit on the price ladder. Paired with MT5’s dual position accounting system, this setup gives traders precise control over risk management and enhanced execution efficiency.`
       },
       CARD2: {
         TITLE: 'Rading Robots & FX Signals on MT5',
-        DESC: `With MT5’s built-in signal service, Vebson traders can automatically copy the trades of pre-screened professionals — directly from the MetaTrader Market. Each signal provider is evaluated for performance and reliability, making it easier to find strategies that align with your trading goals.
+        DESC: `With MT5’s built-in signal service, V Prop Trader traders can automatically copy the trades of pre-screened professionals — directly from the MetaTrader Market. Each signal provider is evaluated for performance and reliability, making it easier to find strategies that align with your trading goals.
 <br/><br/>
 In addition, the MetaTrader Market offers access to over 2,000 trading robots and technical indicators, allowing you to enhance your trading experience with automated systems tailored to your strategy.
 <br/><br/>
@@ -2497,7 +2512,7 @@ Explore, test, and implement powerful tools — all within the MT5 platform.`
       },
       CARD3: {
         TITLE: 'A Superior Trading Experience with MetaTrader 5 (MT5)',
-        DESC: `Trading on MT5 with your Vebson account gives you a competitive edge in today’s markets. Benefit from faster execution speeds, tighter spreads, and advanced charting capabilities that go beyond what MT4 offers.
+        DESC: `Trading on MT5 with your V Prop Trader account gives you a competitive edge in today’s markets. Benefit from faster execution speeds, tighter spreads, and advanced charting capabilities that go beyond what MT4 offers.
 <br/><br/>
 MT5 delivers greater flexibility, allowing traders to monitor multiple charts across 21 different timeframes — a major upgrade over MT4’s limited range.
 <br/><br/>
@@ -2505,7 +2520,7 @@ With its integrated alert system, MT5 also keeps you informed of key market even
       },
       CARD4: {
         TITLE: 'Trade Anytime, Anywhere with MT5',
-        DESC: `Getting started with MT5 on Vebson is fast and seamless. New traders can open an account in minutes, while existing MT4 users can upgrade easily through the client portal.
+        DESC: `Getting started with MT5 on V Prop Trader is fast and seamless. New traders can open an account in minutes, while existing MT4 users can upgrade easily through the client portal.
 <br/><br/>
 Whether you're using the MT5 mobile app for 24/7 access or trading directly from your browser via MT5 WebTrader, you’ll enjoy the freedom to trade from anywhere — with no downloads needed.
 <br/><br/>
@@ -2618,6 +2633,10 @@ export const ENUMS = {
 
 export const PC_MENU = {
   HOME: 'Home',
+  FAQ: 'FAQ',
+  TRADING: 'Trading',
+  ABOUT_US: 'About Us',
+  AFFILIATE: 'Affiliate',
   ACCOUNT: 'Accounts Overview',
   PAY_OUT: 'Pay out',
   BILLING: 'Billing',
@@ -2783,6 +2802,16 @@ export const PC_TEXT = {
       state: 'State',
       createTime: 'Create Time',
       SUCCESS: 'Ticket created successfully'
+    },
+    PAY_OUT: {
+      TITLE: 'Welcome to the payout section.',
+      SUBTITLE: 'Ready to request your payout?',
+      DESCRIPTION:
+        'Please click on the request payout button then proceed to fill out the required information, our team will reach out to you for further advancements.',
+      REQUEST_PAYOUT: 'Request Payout',
+      REQUEST: {
+        TITLE: 'Request a new payout'
+      }
     }
   },
   VERIFY: {
@@ -2851,10 +2880,8 @@ export const PC_TEXT = {
     },
     GET_STARTED: {
       TITLE: 'Ready to get started?',
-      DESCRIPTION_LINE1:
-        "Once you're ready, hit register to find the registration form of our Affiliate Programme.",
-      DESCRIPTION_LINE2:
-        "Fill out the form and send it to us. We'll promptly reach out to discuss the specific steps and opportunities awaiting you as our valued partner.",
+      DESCRIPTION:
+        "Register with us using the link below to access your personalized affiliate link—it's quick, simple, and hassle-free.",
       REGISTER_BUTTON: 'Register'
     }
   },

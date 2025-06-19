@@ -31,7 +31,7 @@
             <!-- Proforma编号和状态 -->
             <div class="proforma-info">
               <div class="proforma">
-                <span class="label">{{ t('MY_BILLING.LABELS.PROFORMA_NO') }}</span>
+                <span class="label">{{ t('MY_BILLING.LABELS.PROFORMA_NO') }}:</span>
                 <span class="value">{{ bill.proformaNo }}</span>
               </div>
               <div class="status-wrapper">

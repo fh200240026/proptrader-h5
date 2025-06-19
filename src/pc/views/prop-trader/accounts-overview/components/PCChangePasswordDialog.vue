@@ -156,7 +156,7 @@ const formRules = {
     {
       required: true,
       message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.INVALID_PASSWORD'),
-      trigger: 'blur'
+      trigger: 'change'
     },
     {
       validator: (rule, value, callback) => {
@@ -168,14 +168,14 @@ const formRules = {
           callback()
         }
       },
-      trigger: 'blur'
+      trigger: 'change'
     }
   ],
   confirmPassword: [
     {
       required: true,
       message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.CHANGE_PASSWORD_DIALOG.PASSWORD_MISMATCH'),
-      trigger: 'blur'
+      trigger: 'change'
     },
     {
       validator: (rule, value, callback) => {
@@ -187,7 +187,7 @@ const formRules = {
           callback()
         }
       },
-      trigger: 'blur'
+      trigger: 'change'
     }
   ]
 }

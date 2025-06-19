@@ -44,12 +44,14 @@ export const TEXTS = {
     SIGN_IN: '登录',
     REMEMBER_ME: '记住我',
     INVITE_FRIENDS: '邀请好友',
-    RESET: '复活',
-    CREDENTIALS: '凭证',
+    COPY: '复制',
+    RESET: '重置',
+    BACK: '返回',
     REFRESH: '刷新',
+    CREDENTIALS: '凭证',
     CHALLENGE_PHASE_CERTIFICATE: '挑战阶段证书',
-    CHALLENGE_PHASE_RESULT: '挑战阶段结果',
     EVALUATION_PHASE_CERTIFICATE: '评估阶段证书',
+    CHALLENGE_PHASE_RESULT: '挑战阶段结果',
     EVALUATION_PHASE_RESULT: '评估阶段结果'
   },
   // 链接文本
@@ -122,6 +124,7 @@ export const TEXTS = {
   // 排行榜相关文本
   LEADERBOARD: {
     TITLE: '排行榜',
+    DESCRIPTION: '当前最盈利的活跃Prop Trader账户概览。',
     ALL: '全部',
     NAME: '姓名',
     PROFIT: '利润',
@@ -257,6 +260,8 @@ export const TEXTS = {
   },
   ADD_CHALLENGE: {
     TITLE: '添加挑战',
+    TITLE_PC: '配置您的需求并开始 Prop Trader 挑战',
+    CALCULATING_PRICE: '计算价格...',
     TRADING_ACCOUNT_CURRENCY: '交易账户货币',
     TRADING_ACCOUNT_CURRENCY_INFO: {
       title: '交易账户货币',
@@ -335,7 +340,7 @@ export const TEXTS = {
     STATUS: {
       TITLE: '订单已收到',
       DESCRIPTION:
-        '我们将在收到付款后立即开始处理您的 Prop Trader 挑战赛。您的登录凭证将在收到付款后24小时内通过电子邮件发送给您。'
+        '我们将在收到付款后立即开始处理您的 Prop Trader 挑战赛。您的登录凭证将在收到付款后<b>24小时内</b>通过电子邮件发送给您。'
     },
     LABELS: {
       ORDER_NUMBER: '订单号',
@@ -344,7 +349,8 @@ export const TEXTS = {
       COUPON: '优惠券',
       TRADING_ACCOUNT_CURRENCY: '交易账户货币',
       PLATFORM: '平台',
-      PAYMENT_METHOD: '支付方式'
+      PAYMENT_METHOD: '支付方式',
+      TO_BE_PAID: '应付金额'
     },
     VALUES: {
       WALLET: '钱包',
@@ -413,7 +419,8 @@ export const TEXTS = {
         LOGIN: '登录:',
         MASTER_PASSWORD: '主密码:',
         READ_ONLY_PASSWORD: '只读密码:',
-        SERVER: '服务器:'
+        SERVER: '服务器:',
+        HOST: '主机:'
       },
       BUTTONS: {
         CHANGE: '修改',
@@ -496,6 +503,7 @@ export const TEXTS = {
     }
   },
   COMMON: {
+    COPY: '复制',
     COPY_SUCCESS: '复制成功',
     COPY_FAILED: '复制失败',
     NO_CONTENT: '没有内容可复制',
@@ -504,7 +512,9 @@ export const TEXTS = {
     VERIFIED: '已认证',
     SAVE_THIS_PICTURE: '保存图片',
     SAVE_SUCCESS: '保存成功',
-    SAVE_FAILED: '保存失败'
+    SAVE_FAILED: '保存失败',
+    PASSWORD_UPDATED: '密码更新成功',
+    STATUS: '状态'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: '获取密码失败: {message}',
@@ -770,7 +780,15 @@ export const TEXTS = {
         SL: 'SL',
         CLOSE_PRICE: '收盘价',
         PROFIT: '盈利',
-        DURATION: '持续时间'
+        DURATION: '持续时间',
+        SERIAL_NUMBER: '序号',
+        TYPE: '类型',
+        TICKET: '票',
+        OPEN: '开盘',
+        CLOSE: '收盘',
+        VOLUME: '成交量',
+        SYMBOL: '符号',
+        OPEN_PRICE: '开盘价'
       }
     },
     DAILY_SUMMARY: {
@@ -1201,7 +1219,7 @@ export const TEXTS = {
       PAY: '支付',
       PROP_TRADER_CHALLENGE: 'Prop Trader 挑战',
       ACCOUNT_SIZE: '账户规模',
-      PROFORMA_NO: '形式编号:',
+      PROFORMA_NO: '形式编号',
       DATES: '日期:',
       AMOUNT_TO_PAY: '应付金额',
       ORDER: '订单',
@@ -1602,6 +1620,10 @@ export const TEXTS = {
       RATING: '评分 { rating } / 5 基于',
       READ_MORE: '阅读更多',
       READ_LESS: '阅读更少'
+    },
+    TRADING_PLATFORMS: {
+      TITLE: '最佳交易平台',
+      SUBTITLE: '在所有主流交易平台上助力您的成功'
     },
     TRADING_PLATFORMS: {
       TITLE: '最佳交易平台',
@@ -2076,11 +2098,11 @@ time.<br/>
   },
   PAYOUT_DETAIL: {
     TITLE: '详情',
-    LOGIN: '登录:',
+    LOGIN: '登录',
     TYPE: '类型',
     AMOUNT: '金额',
     STATE: '状态',
-    CREATE_TIME: '创建时间:'
+    CREATE_TIME: '创建时间'
   },
   REGISTER: {
     INFO: '享受大折扣，低至5折！',
@@ -2367,31 +2389,110 @@ time.<br/>
       },
       PAY_TEXT: '支付 {resetAmount}'
     }
-  }
-}
-
-// PC文本
-export const PC_TEXT = {
-  MENU: {
-    HOME: '介绍',
-    ACCOUNT: '账户概览',
-    SETTLEMENT: '结算',
-    CHARGE: '计费',
-    LEADERBOARD: '排行榜',
-    COUPON: '我的优惠券'
   },
-  HOME: {
+
+  PC_SEARCH: {
+    WRITE_HRER: '请输入内容'
+  },
+  TRADING: {
     BANNER: {
-      TITLE: '交易者蜕变为专业人士的地方',
-      BTN: '立即加入'
+      TITLE: '交易平台',
+      DESC: '选择一款适合您偏好的专业交易平台'
     },
-    ACCOUNT_SIZE: {
-      TITLE: '选择您偏好的账户规模开始挑战！',
-      DESCRIPTION: '一旦您达到交易目标，您将解锁一个资金账户并开始赚取您的利润份额。'
+    MT5: {
+      TITLE: 'MetaTrader 5（MT5）交易平台',
+      INFO: `什么是MetaTrader 5（MT5）？MetaTrader 5，简称MT5，是MetaQuotes推出的顶级交易技术平台，继前代MetaTrader 4（MT4）广受欢迎之后而推出，适用于CFD、外汇和期货交易。<br/><br/><br/> 作为一款多资产平台，MT5的强大之处在于其先进的功能。通过Vantage在MT5上交易，您可以使用最新版本的MT5，支持所有智能交易系统（EA）、信号交易，最重要的是具备对冲持仓的能力。<br/><br/><br/> 立即开设Vantage真实账户，体验MT5平台上的高级工具和交易指令，以及对冲持仓的功能。`,
+      DOWNLOAD: '下载',
+      GET_IT_ON: '获取',
+      CARD_1: '低点差降低您的交易成本',
+      CARD_2: '无缝使用MT5智能交易系统',
+      CARD_3: '获取MQL5语言帮助指南',
+      CARD_4: '依靠全面的数据备份与安全保障'
     },
-    GLOBAL_EARNINGS: {
-      TITLE: '加入全球交易者社区，与V prop traders一起赚取收益'
+    EMPOWER: {
+      TITLE: '用MetaTrader 5（MT5）赋能您的交易',
+      CARD1: {
+        TITLE: '新一代交易平台：MetaTrader 5（MT5）',
+        DESC: `MetaTrader 5（MT5）结合了现代多资产交易平台的强大功能与MT4用户熟悉的直观界面。它支持全套交易指令类型，使您能够灵活地进行多种资产类别的CFD交易。
+<br/><br/>
+通过V Prop Trader集成的MT5平台，交易者可即时获取市场深度，洞察大额订单在价格阶梯上的分布。配合MT5的双重持仓记账系统，为交易者带来更精准的风险管理和更高效的执行体验。`
+      },
+      CARD2: {
+        TITLE: 'MT5上的交易机器人与外汇信号',
+        DESC: `借助MT5内置的信号服务，V Prop Trader用户可自动复制经过筛选的专业交易员的交易——直接来自MetaTrader市场。每位信号提供者都经过业绩和可靠性评估，帮助您更轻松地找到符合您交易目标的策略。
+<br/><br/>
+此外，MetaTrader市场还提供超过2,000个交易机器人和技术指标，让您可根据自身策略，提升自动化交易体验。
+<br/><br/>
+在MT5平台内探索、测试并应用强大的工具。`
+      },
+      CARD3: {
+        TITLE: 'MetaTrader 5（MT5）带来卓越交易体验',
+        DESC: `使用V Prop Trader账户在MT5上交易，让您在当今市场中更具竞争力。享受更快的执行速度、更低的点差，以及超越MT4的高级图表功能。
+<br/><br/>
+MT5带来更高的灵活性，允许交易者在21种不同时间周期下监控多张图表——这是对MT4有限时间周期的重大升级。
+<br/><br/>
+MT5集成的提醒系统还能实时通知您关键市场事件，无需外部财经日历。它是为追求速度、精准与掌控的专业交易者打造的平台。`
+      },
+      CARD4: {
+        TITLE: '随时随地用MT5交易',
+        DESC: `在V Prop Trader上使用MT5，开户快速便捷。新用户几分钟即可开设账户，现有MT4用户也可通过客户门户轻松升级。
+<br/><br/>
+无论您使用MT5移动端应用实现全天候访问，还是通过MT5网页版直接在浏览器交易，都能享受随时随地自由交易，无需下载。
+<br/><br/>
+您只需稳定的网络连接，即可随时随地把握市场机会。`
+      }
     }
+  },
+  SYMBOL: {
+    BANNER: {
+      TITLE: '交易品种',
+      DESC: '您可以对比实时点差并探索每个品种的详细信息'
+    },
+    SYMBOLS: {
+      TITLE: '品种',
+      FOREX: '外汇',
+      INDICES: '指数',
+      CRYPTO: '加密货币',
+      COMMODITIES: '大宗商品',
+      CUSTOM: '自定义',
+      SYMBOL: '品种',
+      bidPrice: '买价',
+      askPrice: '卖价',
+      spread: '点差',
+      commission: '手续费'
+    },
+    TRADING: {
+      TITLE: '品种规格与交易时间',
+      DESC: `<b>注意</b>：<b>加密货币</b>的周末交易时间因各平台每周维护时间不同而有所差异。请在您所用平台内查看该品种的交易时间，并参考我们的<b>交易更新</b>页面，获取最新的维护时间、计划停机及其他交易相关信息。下表中的标准市场收盘倒计时未考虑任何调整后的市场时间、平台维护或其他如<b>交易更新</b>页面所示的变更。`,
+      SEARCH_PLACEHOLDER: '输入品种搜索（如EUR/USD）',
+      OPEN: '开盘',
+      CLOSE: '收盘',
+      Information: '信息',
+      Trading_Hours: '交易时间',
+      CONTRACT_SIZE: '合约规模',
+      MARGIN_PERCENT: '保证金比例',
+      LEVERAGE_NORMAL: '常规杠杆',
+      LEVERAGE_SWING: '隔夜杠杆',
+      COMMISSION: '手续费',
+      COMMISSION_TYPE: '手续费类型',
+      LIST_DESC: '*或等值于您的交易货币',
+      MONDAY: '星期一',
+      TUESDAY: '星期二',
+      WEDNESDAY: '星期三',
+      THURSDAY: '星期四',
+      FRIDAY: '星期五',
+      SATURDAY: '星期六',
+      SUNDAY: '星期日'
+    }
+  },
+  ECONOMIC_CALENDAR: {
+    economicCalendar: '财经日历',
+    DESC: '掌握实时财经资讯，保障您的交易安全',
+    DAY: '日期',
+    IMPACT: '影响',
+    RESTRICTIONS: '限制',
+    TIME_ZONE: '时区',
+    SOURCE: '来源：forexfactory.com'
   }
 }
 
@@ -2442,6 +2543,284 @@ export const ENUMS = {
     PROFIT_DESC: '盈利 ↓',
     DURATION_ASC: '持续时间 ↑',
     DURATION_DESC: '持续时间 ↓'
+  }
+}
+
+export const PC_MENU = {
+  HOME: '首页',
+  FAQ: '常见问题',
+  TRADING: '交易',
+  ABOUT_US: '关于我们',
+  AFFILIATE: '联盟计划',
+  ACCOUNT: '账户总览',
+  PAY_OUT: '出金',
+  BILLING: '账单',
+  LEADERBOARD: '排行榜',
+  PLATFORMS: '交易平台',
+  COUPON: '我的优惠券',
+  INFO: '信息',
+  SUPPORT: '支持',
+  CONTACT_US: '联系我们',
+  MY_TICKETS: '我的工单'
+}
+
+export const PC_TEXT = {
+  MENU: {
+    ...PC_MENU
+  },
+  HOME: {
+    BANNER: {
+      TITLE: '让交易者成为专业人士的地方',
+      BTN: '立即加入我们'
+    },
+    ACCOUNT_SIZE: {
+      TITLE: '选择您偏好的账户规模，开启挑战！',
+      DESCRIPTION: '当您达成交易目标后，将解锁实盘账户并开始赚取您的利润分成。'
+    },
+    GLOBAL_EARNINGS: {
+      TITLE: '加入V Prop Trader全球交易员社区，共同盈利'
+    }
+  },
+  FOOTER: {
+    HEADER: '发现您的潜力，成为V Prop Trader',
+    HEADER_BTN1: '开始挑战',
+    HEADER_BTN2: '免费试用',
+    BAR: {
+      INFO: 'V Prop Trader全球多语言团队为您提供无与伦比的交易体验与服务',
+      COMPANY: '公司名称',
+      COMPANY_NAME: 'VPROP TECHNOLOGY PTE. LTD',
+      CONTACT_US: '联系我们',
+      REGISTERED_ADDRESS: '注册地址',
+      ABOUT_US: '关于我们',
+      HOW: 'V Prop Trader如何运作',
+      AFFILIATE: '联盟计划',
+      HREF: 'V Prop Trader.COM',
+      PAYMENT: '支付方式',
+      SOCIAL: '社交媒体'
+    }
+  },
+  PROP_TRADER: {
+    HOME: {
+      BANNER: {
+        li1: '高达<',
+        'li1-1': '模拟资金',
+        li2: '仅需',
+        'li2-1': '首次出金可退还',
+        li3: '可达成',
+        'li3-1': '盈利目标',
+        li4: '每两周',
+        'li4-1': '出金周期'
+      },
+      WORK: {
+        TITLE: 'V Prop Trader挑战<span style="color:#e35728">如何运作</span>',
+        DESC: '成功通过挑战阶段和评估阶段，即可成为Prop Trader。',
+        INSTANT: '极速',
+        STEP1: '一步',
+        STEP2: '两步',
+        BECOME_PROP_TRADER: {
+          TITLE: '成为Prop Trader',
+          ELITE_CONTENT_0: `选择极速账户，交易者可完全跳过评估流程，立即获得实盘交易账户。此快速通道专为自信且有经验的交易者设计，让您从第一天起即可在真实市场环境中操作。作为V Prop Trader，您无需完成任何挑战阶段即可交易真实资金并获得利润分成。`,
+          ELITE_CONTENT_1: `成功完成挑战阶段，交易者展现了其交易能力。作为Vebson Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
+          ELITE_CONTENT_2: `成功完成两个阶段，交易者展现了其交易能力。作为Vebson Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
+          ELITE_LI_1: '无盈利目标',
+          ELITE_LI_2: '10%亏损限制',
+          ELITE_LI_3: '可获退款',
+          INSTANT_ELITE_LI_1: '奖励一致性：15%',
+          INSTANT_ELITE_LI_2: '5%亏损限制',
+          INSTANT_ELITE_LI_3: '奖励周期：每两周95%',
+          INSTANT_ELITE_LI_4: '最少交易天数：7天'
+        },
+        EVALUATION: {
+          TITLE: '交易技能评估',
+          CHALLENGE_PHASE: '挑战阶段',
+          CHALLENGE_PHASE_CONTENT:
+            'Vebson挑战旨在帮助交易者养成有效的交易习惯。参与者需遵守我们的交易目标，这些目标基于重要的风险管理原则。成功完成Vebson挑战后，交易者将进入评估阶段。',
+          CHALLENGE_PHASE_LI_1: '盈利目标10%',
+          CHALLENGE_PHASE_LI_2: '亏损限制10%',
+          CHALLENGE_PHASE_LI_3: '无时间限制',
+          EVALUATION_PHASE: '评估阶段',
+          EVALUATION_PHASE_CONTENT:
+            '评估阶段确认交易者在Vebson挑战中展现的技能。本阶段交易目标更为简化，盈利目标减半，最大亏损规则保持不变。成功完成后，交易者将被认定为Vebson Prop Trader。',
+          EVALUATION_PHASE_LI_1: '盈利目标5%',
+          EVALUATION_PHASE_LI_2: '亏损限制10%',
+          EVALUATION_PHASE_LI_3: '无时间限制'
+        }
+      },
+      CHALLENGE: {
+        TITLE: 'Vebson Prop 挑战',
+        TITLE1: '交易条件',
+        CHALLENGE_TYPE: '挑战类型',
+        INSTANT: '极速',
+        STEP1: '一步',
+        STEP2: '两步',
+        ACCOUNT_TYPE: '账户类型',
+        ACCOUNT_BALANCE: '账户余额',
+        QUICK_OVERVIEW: '快速概览',
+        fees: '费用',
+        profitTarget: '盈利目标',
+        maxDailyLoss: '最大日亏损',
+        maxTotalLoss: '最大总亏损',
+        minTradeDays: '最少交易天数',
+        totalTradePeriod: '总交易周期',
+        CHALLENGE_PHASE: '挑战阶段',
+        Unlimited: '无限制',
+        EVALUATION_PHASE: '评估阶段',
+        Free: '免费',
+        Refundable: '可退还',
+        accountBalance: '账户余额'
+      }
+    },
+    INFO: {
+      info: '信息',
+      safe: '安全管理',
+      bank: '银行',
+      changeIB: '更换IB',
+      INFO: {
+        userName: '姓名',
+        email: '邮箱',
+        phone: '手机号',
+        birthDay: '出生日期',
+        gender: '性别',
+        nationality: '国籍',
+        primaryCountry: '主要居住国家',
+        cardType: '证件类型',
+        identification: '身份证',
+        passport: '护照',
+        documentNumber: '证件号码',
+        front: '正面',
+        reverse: '反面',
+        apply: '申请IB'
+      },
+      CHANGE_IB: {
+        ibAccount: 'IB邮箱或邀请码',
+        reason: '原因',
+        comfirm1: '我确认已平掉所有持仓',
+        comfirm2: '我同意将所有交易账户转移至新IB',
+        comfirmTip: '请同意',
+        NOTE: '请注意：',
+        TIP: `1.IB转移申请将根据交易和入金历史进行审核。<br/>
+        2.一个客户账户只能关联一个代理。<br/>
+3.每位客户仅允许一次IB转移。`,
+        SUCCESS: '操作成功'
+      }
+    },
+    CONTACT_US: {
+      TIP: 'Vebson全球多语言团队为您提供无与伦比的交易体验与服务',
+      Contact: '联系您的客户经理'
+    },
+    TICKETS: {
+      ADD_TICKET: '新建工单',
+      requestNo: '请求编号',
+      describe: '描述',
+      replyContent: '回复内容',
+      state: '状态',
+      createTime: '创建时间',
+      SUCCESS: '工单创建成功'
+    },
+    PAY_OUT: {
+      TITLE: '欢迎来到出金专区。',
+      SUBTITLE: '准备好申请您的出金了吗？',
+      DESCRIPTION: '请点击申请出金按钮并填写相关信息，我们的团队会与您联系以推进后续流程。',
+      REQUEST_PAYOUT: '申请出金',
+      REQUEST: {
+        TITLE: '申请新出金'
+      }
+    }
+  },
+  VERIFY: {
+    VERIFY: '去认证',
+    noVerify: '未认证',
+    verified: '已认证',
+    underReview: '审核中',
+    accountOpening: {
+      title: '开户',
+      verify: '开户认证',
+      accountOpeningTip: '完成开户认证后，您即可进行入金操作。',
+      firstName: '名',
+      lastName: '姓',
+      gender: '性别',
+      birthday: '出生日期',
+      nationality: '国籍',
+      nationalityTip:
+        '我们不向加拿大、马来西亚、罗马尼亚、新加坡、美国及FATF和欧盟/联合国制裁名单上的地区居民提供服务。',
+      areaCode: '区号',
+      phoneNumber: '手机号',
+      man: '男',
+      woman: '女'
+    },
+    demand: '需求',
+    permission: '权限',
+    selfInfo: '个人信息',
+    accountSetting: '账户设置',
+    tradingAccount: '交易账户',
+    Deposit: '入金',
+    identification: {
+      approve: '身份认证',
+      tip: '上传身份证明以解锁交易权限',
+      type: '证件类型',
+      identification: '身份证',
+      passport: '护照',
+      idNumber: '证件号码',
+      frontUrl: '正面照片',
+      reverseUrl: '反面照片'
+    },
+    userInfo: '用户信息',
+    IdentificationPhoto: '身份证照片',
+    trading: '交易',
+    SUBMIT: '提交',
+    CANCEL: '取消',
+    success: '成功'
+  },
+  LOGIN: '登录',
+  AFFILIATE: {
+    PAGE_TITLE: '联盟计划',
+    BANNER: {
+      PARTNER_TEXT: 'V Prop Trader合作伙伴',
+      COMMISSION_STRUCTURE: '佣金结构',
+      EARN_UP_TO: '每次推荐最高可获得20%佣金！'
+    },
+    JOIN_PROGRAMME: {
+      TITLE: '加入我们的联盟计划',
+      SUBTITLE: '充分发挥您的潜力',
+      DESCRIPTION:
+        '通过我们的联盟计划，帮助缺乏资金或心理障碍的交易者释放他们的交易潜力！宣传我们的项目，助力他们成长，并获得应有的回报。我们的联盟计划包含不同等级和福利，您可以逐步达成。'
+    },
+    COMMISSION_TIERS: {
+      TITLE: 'V Prop Trader联盟',
+      SUBTITLE: '佣金结构',
+      DESCRIPTION: '每次推荐最高可获得20%佣金！'
+    },
+    GET_STARTED: {
+      TITLE: '准备好开始了吗？',
+      DESCRIPTION: '通过下方链接注册，即可获取您的专属联盟链接——快捷、简单、无忧。',
+      REGISTER_BUTTON: '注册'
+    }
+  },
+  ABOUT_US: {
+    PAGE_TITLE: '关于我们',
+    BANNER: {
+      TITLE: '关于我们',
+      SUBTITLE: 'V Prop Trader——每个人的首选CFD经纪商'
+    },
+    STORY: {
+      TITLE: 'V Prop Trader故事',
+      DESCRIPTION_LINE1: '我们共同完善彼此的交易系统，并提出了许多关于资金和风险管理的新想法。',
+      DESCRIPTION_LINE2:
+        '尽管我们在交易方式上各有不同，但我们一致认为，只有严格遵守自身规则，才能实现专业化。通过保持高度自律，团队精神和对其他交易者的无声监督成为了良好和成功交易的基石。'
+    },
+    MISSION: {
+      TITLE: '我们的使命',
+      DESCRIPTION_LINE1:
+        '我们正不断将该项目发展为国际投资公司。这一转变将使我们能够打造一个全球平台，在特定阶段为投资者提供独特的零售交易员组合，并可自由选择投资对象。',
+      DESCRIPTION_LINE2: '让我们携手共建全球成功零售交易员社区，打造世界前所未有的投资组合。'
+    },
+    TEAM: {
+      TITLE: '我们的团队',
+      DESCRIPTION_LINE1:
+        'V Prop Trader是一个重视和培养人才的地方。我们的团队由高度敬业的专业人士组成，而V Prop Trader成功的真正秘诀在于团队间的紧密协作和公司整体的友好氛围。正因如此，我们才能不断提升个人和团队的能力。',
+      DESCRIPTION_LINE2:
+        '每位同事都是各自领域的专家，正如我们的V Prop Trader都是交易领域的专家。随着V Prop Trader数量的增加，我们也需要更多团队成员来满足他们的需求。无论是全方位客户服务、打造优质分析交易环境，还是提供高水平教育，这些都是我们的目标。交易是我们的热情所在。'
+    }
   }
 }
 

@@ -1,8 +1,9 @@
 import { ROUTES } from './routes'
+import { i18n } from '@/plugins/i18n'
 
-export const MENU_CONFIG = {
+export const getMenuConfig = () => ({
   [ROUTES.PC.TRADING]: {
-    title: 'TRADING',
+    title: i18n.global.t('PC.MENU.TRADING'),
     describe:
       'How the V Prop Trader Challeng Works \nSuccessfully pass the Challenge \nPhase and Evaluation Phase to become an Prop Trader.',
     children: [
@@ -15,12 +16,12 @@ export const MENU_CONFIG = {
           //   disabled: false
           // },
           {
-            name: 'Trading Platforms',
+            name: i18n.global.t('PC.MENU.PLATFORMS'),
             pathName: ROUTES.PC.TRADING_MAIN,
             disabled: false
           },
           {
-            name: 'Leaderboard',
+            name: i18n.global.t('PC.MENU.LEADERBOARD'),
             pathName: ROUTES.PC.TRADING_LEADERBOARD,
             disabled: false
           }
@@ -43,4 +44,4 @@ export const MENU_CONFIG = {
       // }
     ]
   }
-}
+})

@@ -509,6 +509,7 @@ const saveImage = async () => {
 <style lang="scss">
 .pc-certificate-dialog {
   background: transparent !important;
+  box-shadow: none !important;
 
   .el-dialog__body {
     padding: 20px 0 10px;
@@ -517,6 +518,10 @@ const saveImage = async () => {
   .el-dialog__close {
     color: #fff;
     font-size: 28px;
+  }
+
+  .el-dialog__headerbtn {
+    right: 15px;
   }
 }
 </style>

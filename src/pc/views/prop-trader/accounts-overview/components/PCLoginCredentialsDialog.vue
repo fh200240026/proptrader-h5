@@ -173,7 +173,9 @@ const platformInfo = computed(() => {
       ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')
       : `Fortex ${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')}`,
     icon: isMT5 ? mt5Icon : fortexIcon,
-    serverLabel: isMT5 ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER') : 'Host',
+    serverLabel: isMT5
+      ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER')
+      : t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.HOST'),
     host: platformData.value.host
   }
 })

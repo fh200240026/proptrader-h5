@@ -2,8 +2,7 @@
   <div class="affiliate-get-started-pc">
     <h2>{{ t('PC.AFFILIATE.GET_STARTED.TITLE') }}</h2>
     <p>
-      {{ t('PC.AFFILIATE.GET_STARTED.DESCRIPTION_LINE1') }}
-      {{ t('PC.AFFILIATE.GET_STARTED.DESCRIPTION_LINE2') }}
+      {{ t('PC.AFFILIATE.GET_STARTED.DESCRIPTION') }}
     </p>
     <button class="register-button" @click="handleRegister">
       {{ t('PC.AFFILIATE.GET_STARTED.REGISTER_BUTTON') }}
@@ -55,7 +54,7 @@ const handleRegister = () => {
     font-size: 24px;
     font-weight: bold;
     line-height: 36px;
-    max-width: 1248px;
+    max-width: 1300px;
   }
 
   .register-button {

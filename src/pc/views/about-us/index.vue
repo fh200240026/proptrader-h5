@@ -7,7 +7,7 @@
         <AboutStory />
         <AboutMission />
         <AboutTeam />
-        <AboutFooterInfo />
+        <!-- <AboutFooterInfo /> -->
         <Footer />
       </div>
     </div>

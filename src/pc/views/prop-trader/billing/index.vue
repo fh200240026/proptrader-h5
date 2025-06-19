@@ -3,7 +3,7 @@
     <div class="billing-container">
       <!-- 页面标题 -->
       <div class="page-header">
-        <h1 class="page-title">My Billing</h1>
+        <h1 class="page-title">{{ t('MY_BILLING.TITLE') }}</h1>
       </div>
 
       <!-- 状态切换标签 -->
@@ -30,7 +30,7 @@
           cell-class-name="table-cell"
         >
           <!-- Pay 列 -->
-          <el-table-column label="Pay" min-width="120" align="center">
+          <el-table-column :label="t('MY_BILLING.LABELS.PAY')" min-width="120" align="center">
             <template #default="{ row }">
               <div class="pay-cell">
                 <!-- 需要支付时显示$图标和倒计时 -->
@@ -58,55 +58,69 @@
           </el-table-column>
 
           <!-- Prop Trader Challenge 列 -->
-          <el-table-column label="Prop Trader Challenge" min-width="220">
+          <el-table-column :label="t('MY_BILLING.LABELS.PROP_TRADER_CHALLENGE')" min-width="220">
             <template #default="{ row }">
               <div class="challenge-info">
-                <div class="challenge-title">Prop Trader Challenge</div>
+                <div class="challenge-title">
+                  {{ t('MY_BILLING.LABELS.PROP_TRADER_CHALLENGE') }}
+                </div>
                 <div class="account-details">
-                  <div class="account-size">Account Size: {{ row.balance }}</div>
-                  <div class="proforma">Proforma no: {{ row.proformaNo }}</div>
+                  <div class="account-size">
+                    {{ t('MY_BILLING.LABELS.ACCOUNT_SIZE') }}: {{ row.balance }}
+                  </div>
+                  <div class="proforma">
+                    {{ t('MY_BILLING.LABELS.PROFORMA_NO') }}: {{ row.proformaNo }}
+                  </div>
                 </div>
               </div>
             </template>
           </el-table-column>
 
           <!-- Challenge Type 列 -->
-          <el-table-column label="Challenge Type" min-width="200" align="left">
+          <el-table-column
+            :label="t('ADD_CHALLENGE.CHALLENGE_TYPE.TITLE')"
+            min-width="200"
+            align="left"
+          >
             <template #default="{ row }">
               <div class="challenge-type">{{ row.challengeType || '2 Step' }}</div>
             </template>
           </el-table-column>
 
           <!-- Dates 列 -->
-          <el-table-column label="Dates" min-width="220">
+          <el-table-column :label="t('MY_BILLING.LABELS.DATES')" min-width="220">
             <template #default="{ row }">
               <div class="dates">{{ row.date }}</div>
             </template>
           </el-table-column>
 
           <!-- Amount To Pay 列 -->
-          <el-table-column label="Amount To Pay" min-width="200" align="left">
+          <el-table-column
+            :label="t('MY_BILLING.LABELS.AMOUNT_TO_PAY')"
+            min-width="200"
+            align="left"
+          >
             <template #default="{ row }">
               <div class="amount">${{ row.price }}</div>
             </template>
           </el-table-column>
 
           <!-- Order 列 -->
-          <el-table-column label="Order" min-width="120" align="left">
+          <el-table-column :label="t('MY_BILLING.LABELS.ORDER')" min-width="120" align="left">
             <template #default="{ row }">
               <div class="order">${{ row.orderAmount }}</div>
             </template>
           </el-table-column>
 
           <!-- Account 列 -->
-          <el-table-column label="Account" min-width="120" align="center">
+          <el-table-column :label="t('MY_BILLING.LABELS.ACCOUNT')" min-width="120" align="center">
             <template #default="{ row }">
               <div class="account">MT5</div>
             </template>
           </el-table-column>
 
           <!-- Status 列 -->
-          <el-table-column label="Status" min-width="150" align="center">
+          <el-table-column :label="t('COMMON.STATUS')" min-width="150" align="center">
             <template #default="{ row }">
               <div class="status-cell">
                 <div class="status" :class="`status-${row.payState}`">
@@ -157,12 +171,12 @@ const { loading: unPaidAccountListLoading } = storeToRefs(unPaidAccountListStore
 
 // 状态标签
 const tabs = [
-  { label: 'All', value: '' },
-  { label: 'Waiting', value: PAY_STATE.WAITING.toString() },
-  { label: 'Success', value: PAY_STATE.SUCCESS.toString() },
-  { label: 'Fail', value: PAY_STATE.FAIL.toString() }
+  { label: t('MY_BILLING.TABS.ALL'), value: '' },
+  { label: t('MY_BILLING.TABS.WAITING'), value: PAY_STATE.WAITING.toString() },
+  { label: t('MY_BILLING.TABS.SUCCESS'), value: PAY_STATE.SUCCESS.toString() },
+  { label: t('MY_BILLING.TABS.FAIL'), value: PAY_STATE.FAIL.toString() }
 ]
-const currentTab = ref('')
+const currentTab = ref(PAY_STATE.WAITING.toString())
 
 // 分页参数
 const currentPage = ref(1)

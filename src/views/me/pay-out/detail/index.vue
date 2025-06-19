@@ -16,7 +16,7 @@
           >
             <!-- 登录账号 -->
             <div class="login-info">
-              <span class="label">{{ t('PAYOUT_DETAIL.LOGIN') }}</span>
+              <span class="label">{{ t('PAYOUT_DETAIL.LOGIN') }}:</span>
               <span class="value">{{ detail.login }}</span>
             </div>
 
@@ -38,7 +38,7 @@
 
             <!-- 创建时间 -->
             <div class="create-time">
-              <span class="label">{{ t('PAYOUT_DETAIL.CREATE_TIME') }}</span>
+              <span class="label">{{ t('PAYOUT_DETAIL.CREATE_TIME') }}:</span>
               <span class="value">{{ detail.createTime }}</span>
             </div>
           </div>

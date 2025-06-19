@@ -329,7 +329,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         LOGIN: 'Login:',
         MASTER_PASSWORD: 'Master Password:',
         READ_ONLY_PASSWORD: 'Read-only password:',
-        SERVER: 'Server:'
+        SERVER: 'Server:',
+        HOST: 'Host:'
       },
       BUTTONS: {
         CHANGE: 'CHANGE',

@@ -2,16 +2,17 @@
   <div class="banner-container">
     <div class="banner-content">
       <div class="banner-text">
-        <h1>{{ t('HOME.BANNER.TITLE') }}</h1>
+        <h1>{{ t('PC.HOME.BANNER.TITLE') }}</h1>
       </div>
       <button class="join-btn" type="primary" @click="handleJoinClick">
-        {{ t('HOME.BANNER.BTN') }}
+        {{ t('PC.HOME.BANNER.BTN') }}
       </button>
     </div>
   </div>
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { ROUTES } from '@/constants/routes'
@@ -24,6 +25,7 @@ defineOptions({
 
 const router = useRouter()
 const { checkIsLogin } = useAuthStore()
+const { t } = useI18n()
 
 // 处理"加入我们"按钮点击
 const handleJoinClick = () => {

@@ -16,7 +16,7 @@ export const VALIDATION = {
       LOWERCASE: /[a-z]/,
       UPPERCASE: /[A-Z]/,
       NUMBER: /\d/,
-      SPECIAL: /[@$!%*?&]/
+      SPECIAL: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/
     }
   }
 }
