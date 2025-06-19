@@ -86,7 +86,7 @@ const currentVideoUrl = ref('')
 
 const playVideo = videoUrl => {
   if (!videoUrl) {
-    showToast('This trader has no video')
+    // showToast('This trader has no video')
     return
   }
   currentVideoUrl.value = videoUrl
