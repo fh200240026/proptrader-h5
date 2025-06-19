@@ -29,7 +29,7 @@ const transformApiData = (response = {}) => {
         faqType: item.faqType || '',
         list: (item.list || []).map(faq => ({
           question: faq.question || '',
-          content: faq.content || ''
+          content: formatContent(faq.content || '')
         }))
       }))
     }
@@ -41,4 +41,15 @@ const transformApiData = (response = {}) => {
       data: []
     }
   }
+}
+
+// 格式化内容，将换行符转换为HTML
+const formatContent = content => {
+  if (!content) return ''
+
+  // 将换行符转换为<br>标签
+  return content
+    .replace(/\r\n/g, '<br>') // Windows换行符
+    .replace(/\n/g, '<br>') // Unix换行符
+    .replace(/\r/g, '<br>') // Mac换行符
 }

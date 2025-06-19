@@ -19,6 +19,9 @@
       <a :href="socialLinks.linkedin.url" target="_blank" class="icon-link">
         <img src="@/assets/images/home/home-link-linkedin@2x.png" alt="LinkedIn" />
       </a>
+      <a :href="socialLinks.tiktok.url" target="_blank" class="icon-link">
+        <img src="@/assets/images/home/home-link-tiktok@2x.png" alt="TikTok" />
+      </a>
     </div>
     <div class="icon-row payment-icons">
       <a href="javascript:void(0);" class="icon-link payment-icon">
@@ -67,7 +70,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
     justify-content: center;
     align-items: center;
     width: 100%;
-    padding: 0 16px;
+    padding: 0 8px;
     flex-wrap: wrap;
     box-sizing: border-box;
   }
@@ -77,10 +80,11 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
     width: auto;
     height: 30px;
     object-fit: contain;
+    border-radius: 50%;
   }
 
   .social-media-icons {
-    gap: 24px;
+    gap: 18px;
   }
 
   .payment-icons {

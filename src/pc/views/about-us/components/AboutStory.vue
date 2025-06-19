@@ -5,7 +5,8 @@
         <div class="logo-section">
           <!-- 使用 V Prop Trader logo -->
           <div class="brand-logo">
-            <img src="@/pc/assets/images/about-us/pc-about-us-image1.png" alt="V Prop Trader" />
+            <!-- <img src="@/pc/assets/images/about-us/pc-about-us-image1.png" alt="V Prop Trader" /> -->
+            <img src="@/assets/images/logo/logo-white2.png" alt="V Prop Trader" />
           </div>
         </div>
       </div>
@@ -58,8 +59,9 @@ const { t } = useI18n()
     height: 150px;
 
     img {
+      width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
   }
 

@@ -48,10 +48,10 @@
           plain
           @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
         >
-          Sign up
+          {{ $t('AUTH_LOGIN_DIALOG.SIGN_IN_BTN') }}
         </button>
         <button class="header-btn login-btn" type="primary" @click="navigateTo(ROUTES.LOGIN)">
-          Log in
+          {{ $t('AUTH_LOGIN_DIALOG.LOGIN_BTN') }}
         </button>
       </div>
       <div v-else v-el-loading="logoutLoading" class="header-users">
@@ -344,6 +344,7 @@ const handleLanguageCommand = code => {
     display: flex;
     gap: 16px;
     color: #fff;
+    font-size: 16px;
 
     .header-btn {
       display: flex;
@@ -360,14 +361,12 @@ const handleLanguageCommand = code => {
       padding: 0 16px;
       background: transparent;
       color: #fff;
-      font-size: 13px;
       font-weight: 500;
       border: 1px solid #fff;
       border-radius: 10px;
 
       &:hover,
       &:active {
-        transform: scale(0.98);
         opacity: 0.8;
       }
     }
@@ -376,14 +375,12 @@ const handleLanguageCommand = code => {
       padding: 0 16px;
       background: #e25728;
       color: #fff;
-      font-size: 13px;
       font-weight: 500;
       border: none;
       border-radius: 10px;
 
       &:hover,
       &:active {
-        transform: scale(0.98);
         opacity: 0.8;
       }
     }
@@ -395,9 +392,10 @@ const handleLanguageCommand = code => {
     gap: 12px;
 
     .locale-con {
+      color: #fff;
+      font-size: 20px;
       margin-right: 20px;
       outline: none;
-      color: #fff;
       cursor: pointer;
     }
 

@@ -27,6 +27,10 @@ export default {
     linkedin: {
       name: 'LinkedIn',
       url: 'https://www.linkedin.com/in/vprop-trader-443564367/'
+    },
+    tiktok: {
+      name: 'TikTok',
+      url: 'https://tiktok.com/@vpropofficial'
     }
   }
 }

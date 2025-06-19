@@ -2401,7 +2401,7 @@ time.<br/>
     },
     MT5: {
       TITLE: 'MetaTrader 5（MT5）交易平台',
-      INFO: `什么是MetaTrader 5（MT5）？MetaTrader 5，简称MT5，是MetaQuotes推出的顶级交易技术平台，继前代MetaTrader 4（MT4）广受欢迎之后而推出，适用于CFD、外汇和期货交易。<br/><br/><br/> 作为一款多资产平台，MT5的强大之处在于其先进的功能。通过Vantage在MT5上交易，您可以使用最新版本的MT5，支持所有智能交易系统（EA）、信号交易，最重要的是具备对冲持仓的能力。<br/><br/><br/> 立即开设Vantage真实账户，体验MT5平台上的高级工具和交易指令，以及对冲持仓的功能。`,
+      INFO: `什么是MetaTrader 5（MT5）？MetaTrader 5，简称MT5，是MetaQuotes推出的顶级交易技术平台，继前代MetaTrader 4（MT4）在CFD、外汇和期货交易领域取得巨大成功后推出。<br/><br/><br/> MT5作为多资产交易平台，其强大之处在于丰富的高级功能。通过在V Prop Trader上使用MT5，您可以体验最新版本的MT5，支持所有智能交易系统（EA）、信号交易，最重要的是具备对冲持仓的能力。<br/><br/><br/> 当您在V Prop Trader开启挑战时，即可使用MT5平台上的各种高级工具和交易指令，并灵活运用对冲功能。`,
       DOWNLOAD: '下载',
       GET_IT_ON: '获取',
       CARD_1: '低点差降低您的交易成本',

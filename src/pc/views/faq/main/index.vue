@@ -112,8 +112,8 @@ onActivated(() => {})
 
 <style lang="scss" scoped>
 .faq-main {
-  height: 100%;
   position: relative;
+  height: 100%;
 
   .scroll-wrapper {
     position: absolute;
@@ -130,24 +130,27 @@ onActivated(() => {})
   }
 
   .scroll-content {
+    position: relative;
+    z-index: 1;
     padding: 244px 0 0;
     background: linear-gradient(180deg, #003640 0%, #f2f2f2 57%);
     min-height: 100%;
     overscroll-behavior: none;
-    position: relative;
-    z-index: 1;
     font-family: $font-family-sf-ui-display;
+
     .title {
-      text-align: center;
       color: #fff;
       font-size: 40px;
-      line-height: 1.8;
       font-weight: bold;
+      text-align: center;
+      line-height: 1.8;
       margin-bottom: 32px;
     }
+
     .search-item {
       width: 1232px;
       margin: 0 auto 104px;
+
       .input-con {
         height: 64px;
       }

@@ -67,6 +67,9 @@
                     alt="LinkedIn"
                   />
                 </a>
+                <a :href="socialLinks.tiktok.url" target="_blank" class="social-link">
+                  <img class="img" src="@/assets/images/pc-footer/icon/social-7.png" alt="TikTok" />
+                </a>
               </div>
             </div>
           </div>
@@ -200,6 +203,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
               font-weight: bold;
               margin-bottom: 1.33em;
             }
+
             .li {
               margin-bottom: 0.88em;
               opacity: 0.8;
@@ -210,10 +214,10 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
             }
 
             .img-list {
-              font-size: 0.052vw;
-              width: 200em;
               display: flex;
               align-items: center;
+              width: 200em;
+              font-size: 0.052vw;
               gap: 24em;
               flex-wrap: wrap;
 
@@ -237,6 +241,8 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
               .social-link {
                 display: inline-block;
                 transition: all 0.3s ease;
+                border-radius: 50%;
+                overflow: hidden;
 
                 &:hover {
                   transform: translateY(-2em);
