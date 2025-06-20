@@ -325,6 +325,14 @@ export const TEXTS = {
     NO_COUPONS_AVAILABLE: 'ยังไม่มีคูปองที่ใช้ได้',
     PLATFORM: 'แพลตฟอร์ม',
     TERMS_AND_CONDITIONS: 'ข้อกำหนดและเงื่อนไข',
+    I_AGREE_WITH_ALL_TERMS: 'ฉันยอมรับทุกข้อกำหนดและเงื่อนไข',
+    I_HAVE_READ_TERMS: 'ฉันอ่านและยอมรับ',
+    TERMS_OF_USE: 'ข้อกำหนดและเงื่อนไข',
+    ALL_INFO_CORRECT: 'ข้อมูลทั้งหมดที่ให้มาถูกต้องและเหมาะสมกับบัตรประชาชนที่ออกโดยรัฐบาล',
+    I_HAVE_READ_TERMS_CONDITIONS: 'ฉันอ่านและยอมรับ',
+    CONFIRM_NOT_US_CITIZEN: 'ฉันยืนยันว่าฉันไม่ใช่ผู้ดำรงชีพชาวอเมริกันหรือผู้อาศัยในอเมริกา',
+    TRADING_RULES: 'กฎการซื้อขาย',
+    I_UNDERSTAND: 'ฉันเข้าใจ',
     BUY_ONE_GET_ONE_TITLE: 'ซื้อ 1 แถม 1 ฟรี',
     BUY_ONE_GET_ONE_INFO:
       'ผู้ใช้ที่ซื้อความท้าทาย ${amount} สำเร็จจะได้รับสิทธิ์ในความท้าทาย prop trader ${giftAmount} ฟรี'

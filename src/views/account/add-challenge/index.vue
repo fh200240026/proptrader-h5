@@ -401,16 +401,45 @@
               </div>
             </div>
 
-            <!-- Terms and Conditions -->
-            <div class="terms-section">
-              <div class="terms-title">
-                <span class="dot">●</span>
-                <span class="text">{{ t('ADD_CHALLENGE.TERMS_AND_CONDITIONS') }}</span>
-                <span class="dot">●</span>
-              </div>
-              <div class="terms-content">
-                <div class="terms-text">
-                  <div id="pdfContainer" ref="pdfContainer" class="pdf-container"></div>
+            <!-- Terms and Conditions Agreement -->
+            <div class="terms-agreement-section">
+              <div class="terms-agreement-box" data-title="">
+                <div class="agreement-header">
+                  <van-checkbox v-model="formData.agreeToTerms" class="terms-checkbox">
+                    {{ t('ADD_CHALLENGE.I_AGREE_WITH_ALL_TERMS') }}
+                  </van-checkbox>
+                </div>
+
+                <div class="terms-items">
+                  <div class="terms-item">
+                    <van-icon name="success" class="check-icon" />
+                    <span class="terms-text">
+                      {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS') }}
+                      <span class="terms-link" @click="openTermsOfUse">
+                        {{ t('ADD_CHALLENGE.TERMS_OF_USE') }} </span
+                      >.
+                    </span>
+                  </div>
+
+                  <div class="terms-item">
+                    <van-icon name="success" class="check-icon" />
+                    <span class="terms-text">{{ t('ADD_CHALLENGE.ALL_INFO_CORRECT') }}.</span>
+                  </div>
+
+                  <div class="terms-item">
+                    <van-icon name="success" class="check-icon" />
+                    <span class="terms-text">
+                      {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS_CONDITIONS') }}
+                      <span class="terms-link" @click="openTermsAndConditions">
+                        {{ t('ADD_CHALLENGE.TERMS_AND_CONDITIONS') }} </span
+                      >.
+                    </span>
+                  </div>
+
+                  <div class="terms-item">
+                    <van-icon name="success" class="check-icon" />
+                    <span class="terms-text">{{ t('ADD_CHALLENGE.CONFIRM_NOT_US_CITIZEN') }}.</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -444,7 +473,7 @@
       <van-button
         class="confirm-button"
         :loading="addChallengeLoading"
-        :disabled="addChallengeLoading"
+        :disabled="addChallengeLoading || !formData.agreeToTerms"
         @click="onConfirm"
       >
         {{ t('ADD_CHALLENGE.BUTTON.CONFIRM') }}
@@ -502,6 +531,15 @@
       :kyc-status="kycStatus"
       @go-to-kyc="handleKycConfirm"
     />
+
+    <!-- PDF预览弹窗 -->
+    <PdfPreviewDialog
+      v-model:visible="showPdfDialog"
+      :pdf-url="currentPdfUrl"
+      :title="currentPdfTitle"
+      :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
+      @close="showPdfDialog = false"
+    />
   </div>
 </template>
 
@@ -511,8 +549,6 @@ import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
-import Pdfh5 from 'pdfh5'
-import 'pdfh5/css/pdfh5.css'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
@@ -541,6 +577,7 @@ import { useConfirmPayStore } from '@/stores/confirm-pay'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
+import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -688,7 +725,8 @@ const formData = reactive({
   referralCode: '',
   paymentMethod: '',
   couponsIds: [],
-  platform: 'MT5'
+  platform: 'MT5',
+  agreeToTerms: false
 })
 
 // 修改balanceAmounts计算属性
@@ -734,6 +772,11 @@ const onConfirm = async () => {
     // 参数验证
     if (!formData.balance) {
       showToast('Please select account balance')
+      return
+    }
+
+    if (!formData.agreeToTerms) {
+      showToast('Please agree to all terms and conditions')
       return
     }
 
@@ -913,8 +956,7 @@ const showInfoDialog = info => {
   }
 }
 
-const pdfContainer = ref(null)
-let pdfh5Instance = null
+// 移除原来的PDF容器相关代码
 
 // 计算当前选中的价格信息
 const selectedPriceInfo = computed(() => {
@@ -952,21 +994,6 @@ onMounted(async () => {
   // 预加载挽留弹窗所需的数据
   preloadHomeData()
 
-  // 确保DOM已经渲染
-  nextTick(() => {
-    pdfh5Instance = new Pdfh5('#pdfContainer', {
-      pdfurl: '/Vebson-Prop-Trading-PTC.pdf'
-    })
-
-    pdfh5Instance.on('complete', function (status, msg, time) {
-      console.log('加载完成', status, msg, time)
-    })
-
-    pdfh5Instance.on('error', function (msg) {
-      console.error('PDF加载错误:', msg)
-    })
-  })
-
   // 访问购买页埋点
   Promise.resolve(
     saveProBurialPointLogApi({
@@ -985,9 +1012,6 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
-  if (pdfh5Instance) {
-    pdfh5Instance.destroy()
-  }
   removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
@@ -1564,6 +1588,11 @@ const preloadHomeData = async () => {
 const showKycDialog = ref(false)
 const kycStatus = ref(0)
 
+// PDF预览弹窗状态
+const showPdfDialog = ref(false)
+const currentPdfUrl = ref('')
+const currentPdfTitle = ref('')
+
 const handleKycConfirm = () => {
   showKycDialog.value = false
   kycStatus.value = 1 // 设置为完成 KYC 状态
@@ -1572,6 +1601,30 @@ const handleKycConfirm = () => {
 const handleKycCancel = () => {
   showKycDialog.value = false
   kycStatus.value = 0 // 设置为未完成 KYC 状态
+}
+
+// 挑战类型对应的PDF文件映射
+const challengeTypePdfMap = {
+  0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+}
+
+// 显示不同PDF预览弹窗
+const openTermsOfUse = () => {
+  // 根据challengeType选择对应的PDF文件
+  const pdfFileName =
+    challengeTypePdfMap[formData.challengeType] || '/VProp Trader Terms and Conditions.pdf'
+
+  currentPdfUrl.value = pdfFileName
+  currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_OF_USE')
+  showPdfDialog.value = true
+}
+
+const openTermsAndConditions = () => {
+  currentPdfUrl.value = '/VProp Trader Terms and Conditions.pdf'
+  currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_AND_CONDITIONS')
+  showPdfDialog.value = true
 }
 </script>
 
@@ -2143,135 +2196,105 @@ const handleKycCancel = () => {
     .coupon-selector {
     }
 
-    // 条款部分
-    .terms-section {
+    // Terms Agreement 部分
+    .terms-agreement-section {
       position: relative;
-      margin: -25px 0 0;
-      padding: 10px 0;
-      overflow: hidden;
+      z-index: 0;
+      margin: 20px 0;
 
-      .terms-title {
+      .terms-agreement-box {
         position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 0 0 5px;
-        color: #fdfdb4;
-        font-family: $font-family-sf-bold;
-        font-size: 16px;
-        font-weight: 700;
-        text-align: center;
-        line-height: 22px;
-        letter-spacing: 0;
-
-        .dot {
-          margin: 10px;
-          font-size: 12px;
-          font-weight: 400;
-        }
-      }
-
-      .terms-content {
-        position: relative;
-        width: 100%;
-        height: 426px;
-        border: 0.5px solid rgb(255 255 255 / 40%);
+        padding: 20px 16px;
+        margin-top: 10px;
+        background: $bg-dark-4-1;
         border-radius: 8px;
-        padding: 0 0 10px;
 
-        .terms-text {
-          height: 100%;
-          overflow: hidden;
+        .agreement-header {
+          position: relative;
+          z-index: 2;
+          margin-bottom: 16px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid rgb(255 255 255 / 20%);
 
-          .pdf-container {
-            width: 100%;
-            height: 100%;
-          }
+          .terms-checkbox {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
 
-          :deep(.zoom-controls) {
-            position: absolute;
-            right: 10px;
-            bottom: 10px;
-            z-index: 100;
-            display: flex;
-            gap: 8px;
+            :deep(.van-checkbox__label) {
+              color: #fff;
+              font-size: 14px;
+              font-weight: 600;
+              line-height: 20px;
+            }
 
-            .zoom-btn {
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              width: 30px;
-              height: 30px;
-              background: $primary-color-2;
-              color: white;
-              font-size: 18px;
-              border: none;
-              border-radius: 50%;
-              cursor: pointer;
+            :deep(.van-checkbox__icon) {
+              .van-icon {
+                border-color: rgb(255 255 255 / 40%);
+                background-color: transparent;
+              }
+            }
 
-              &:active {
-                opacity: 0.8;
+            :deep(.van-checkbox__icon--checked) {
+              .van-icon {
+                background-color: $primary-color;
+                border-color: $primary-color;
+                color: #fff;
               }
             }
           }
+        }
 
-          :deep(.pdfjs) {
-            background: transparent !important;
-          }
+        .terms-items {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
 
-          :deep(.loading) {
-            color: $primary-color-2 !important;
-          }
+          .terms-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
 
-          :deep(.pageNumber) {
-            color: $primary-color-2 !important;
-          }
+            .check-icon {
+              margin-top: 2px;
+              color: #07b67a;
+              font-size: 12px;
+              flex-shrink: 0;
+            }
 
-          :deep(.loadingBar) {
-            background: $primary-color-2 !important;
+            .terms-text {
+              flex: 1;
+              color: rgb(255 255 255 / 80%);
+              font-size: 12px;
+              line-height: 16px;
+
+              .terms-link {
+                color: $primary-color;
+                text-decoration: underline;
+                cursor: pointer;
+                transition: color 0.3s ease;
+
+                &:active {
+                  opacity: 0.8;
+                }
+              }
+            }
           }
         }
 
-        .price-section {
+        // 添加顶部标签样式
+        &::before {
+          content: attr(data-title);
           position: absolute;
-          right: 0;
-          bottom: 0;
-          left: 0;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          height: 47px;
-          margin: 0 0 4px;
-          background: url('@/assets/images/rectangle@2x.png') no-repeat center/100% 100%;
-          text-align: center;
-
-          .price-info {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            line-height: 18px;
-
-            .original-price {
-              color: $text-gray-3;
-              font-family: $font-family-bold;
-              font-size: 16px;
-              text-decoration: line-through;
-            }
-
-            .current-price {
-              color: $primary-color-2;
-              font-family: $font-family-bold;
-              font-size: 16px;
-            }
-          }
-
-          .promotion-text {
-            color: $primary-color-2;
-            font-size: 12px;
-            line-height: 14px;
-          }
+          top: -8px;
+          left: 12px;
+          z-index: 3;
+          padding: 0 6px;
+          background: $bg-dark-1-3;
+          color: $primary-color;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.5px;
         }
       }
     }

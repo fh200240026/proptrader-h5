@@ -325,6 +325,16 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     NO_COUPONS_AVAILABLE: 'Chưa có phiếu giảm giá',
     PLATFORM: 'Nền tảng',
     TERMS_AND_CONDITIONS: 'Điều khoản và điều kiện',
+    I_AGREE_WITH_ALL_TERMS: 'Tôi đồng ý với tất cả các điều khoản',
+    I_HAVE_READ_TERMS: 'Tôi đã đọc và đồng ý',
+    TERMS_OF_USE: 'Điều khoản sử dụng',
+    ALL_INFO_CORRECT:
+      'Tất cả thông tin được cung cấp đều chính xác và phù hợp với giấy tờ chứng minh nhân dân',
+    I_HAVE_READ_TERMS_CONDITIONS: 'Tôi đã đọc và đồng ý',
+    CONFIRM_NOT_US_CITIZEN:
+      'Tôi xác nhận rằng tôi không phải là công dân Hoa Kỳ hoặc cư trú ở Hoa Kỳ',
+    TRADING_RULES: 'Quy tắc giao dịch',
+    I_UNDERSTAND: 'Tôi hiểu',
     BUY_ONE_GET_ONE_TITLE: 'Mua 1 tặng 1',
     BUY_ONE_GET_ONE_INFO:
       'Người dùng đã mua thành công thử thách ${amount} sẽ được nhận miễn phí thử thách prop trader ${giftAmount}.'

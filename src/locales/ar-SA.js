@@ -327,6 +327,14 @@ export const TEXTS = {
     NO_COUPONS_AVAILABLE: 'لا توجد قسائم متاحة بعد',
     PLATFORM: 'المنصة',
     TERMS_AND_CONDITIONS: 'الشروط والأحكام',
+    I_AGREE_WITH_ALL_TERMS: 'أوافق على جميع الشروط',
+    I_HAVE_READ_TERMS: 'قرأت وأوافق على',
+    TERMS_OF_USE: 'الشروط والأحكام',
+    ALL_INFO_CORRECT: 'جميع المعلومات المقدمة صحيحة وتتوافق مع الهوية الرسمية المصدرة',
+    I_HAVE_READ_TERMS_CONDITIONS: 'قرأت وأوافق على',
+    CONFIRM_NOT_US_CITIZEN: 'أوافق أنني لست مواطنًا أو مقيمًا في الولايات المتحدة',
+    TRADING_RULES: 'قواعد التداول',
+    I_UNDERSTAND: 'أفهم',
     BUY_ONE_GET_ONE_TITLE: 'اشتر 1 واحصل على 1 مجانًا',
     BUY_ONE_GET_ONE_INFO:
       'المستخدمون الذين اشتروا بنجاح تحدي ${amount} سيحصلون على تحدي Prop Trader مجاني بقيمة ${giftAmount}.'

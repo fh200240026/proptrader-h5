@@ -332,6 +332,15 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     NO_COUPONS_AVAILABLE: 'Ainda não há cupões disponíveis',
     PLATFORM: 'Plataforma',
     TERMS_AND_CONDITIONS: 'Termos e Condições',
+    I_AGREE_WITH_ALL_TERMS: 'Eu concordo com todos os termos',
+    I_HAVE_READ_TERMS: 'Eu li e concordo',
+    TERMS_OF_USE: 'Termos de Uso',
+    ALL_INFO_CORRECT:
+      'Todas as informações fornecidas estão corretas e correspondem a um documento de identificação emitido pelo governo',
+    I_HAVE_READ_TERMS_CONDITIONS: 'Eu li e concordo',
+    CONFIRM_NOT_US_CITIZEN: 'Eu confirmo que não sou cidadão dos EUA ou residente dos EUA',
+    TRADING_RULES: 'Regras de Negociação',
+    I_UNDERSTAND: 'Eu entendo',
     BUY_ONE_GET_ONE_TITLE: 'Compre 1 Receba 1 Grátis',
     BUY_ONE_GET_ONE_INFO:
       'Os utilizadores que adquirirem com sucesso um challenge de ${amount} terão direito a um challenge de prop trader gratuito de ${giftAmount}.'

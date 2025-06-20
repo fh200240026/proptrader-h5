@@ -1,0 +1,274 @@
+<template>
+  <el-dialog
+    v-model="dialogVisible"
+    :title="title"
+    width="50%"
+    :before-close="handleClose"
+    class="ignore-pdf-preview-dialog"
+    append-to-body
+    align-center
+    :close-on-click-modal="false"
+    destroy-on-close
+  >
+    <template #header="{ titleId, titleClass }">
+      <div class="pdf-dialog-header">
+        <h4 :id="titleId" :class="titleClass" class="pdf-dialog-title">
+          {{ title }}
+        </h4>
+      </div>
+    </template>
+
+    <div class="pdf-preview-container">
+      <div
+        ref="pdfContainer"
+        :id="pdfContainerId"
+        class="pdf-container"
+        v-el-loading="pdfLoading"
+      ></div>
+    </div>
+
+    <template #footer>
+      <div class="pdf-dialog-footer">
+        <el-button type="primary" size="large" @click="handleClose" class="understand-button">
+          {{ confirmText }}
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
+</template>
+
+<script setup>
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { ElMessage } from 'element-plus'
+import Pdfh5 from 'pdfh5'
+import '@/pc/styles/pdfh5.css'
+
+const { t } = useI18n()
+
+// Props
+const props = defineProps({
+  visible: {
+    type: Boolean,
+    default: false
+  },
+  pdfUrl: {
+    type: String,
+    required: true
+  },
+  title: {
+    type: String,
+    default: 'PDF Preview'
+  },
+  confirmText: {
+    type: String,
+    default: 'I Understand'
+  }
+})
+
+// Emits
+const emit = defineEmits(['update:visible', 'close'])
+
+// Reactive data
+const pdfContainer = ref(null)
+const pdfLoading = ref(true)
+let pdfh5Instance = null
+
+// Generate unique ID for PDF container
+const pdfContainerId = `pdfContainer_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+
+// Computed
+const dialogVisible = computed({
+  get: () => props.visible,
+  set: value => emit('update:visible', value)
+})
+
+// Methods
+const handleClose = () => {
+  emit('update:visible', false)
+  emit('close')
+}
+
+const initializePdf = async () => {
+  if (!props.pdfUrl || !dialogVisible.value) return
+
+  await nextTick()
+
+  const container = document.getElementById(pdfContainerId)
+  if (container && !pdfh5Instance) {
+    try {
+      pdfLoading.value = true
+
+      pdfh5Instance = new Pdfh5(`#${pdfContainerId}`, {
+        pdfurl: props.pdfUrl,
+        width: '100%',
+        height: '100%',
+        renderType: 'canvas',
+        maxZoom: 3,
+        scrollEnable: true,
+        zoomEnable: true,
+        lazy: false
+      })
+
+      pdfh5Instance.on('complete', function (status, msg, time) {
+        console.log('PDF loaded successfully', status, msg, time)
+        pdfLoading.value = false
+      })
+
+      pdfh5Instance.on('error', function (msg) {
+        console.error('PDF loading error:', msg)
+        pdfLoading.value = false
+        ElMessage.error('Failed to load PDF document')
+      })
+
+      // 设置超时，如果加载时间过长则停止loading
+      setTimeout(() => {
+        if (pdfLoading.value) {
+          pdfLoading.value = false
+          console.warn('PDF loading timeout')
+        }
+      }, 10000)
+    } catch (error) {
+      console.error('Failed to initialize PDF viewer:', error)
+      pdfLoading.value = false
+      ElMessage.error('Failed to initialize PDF viewer')
+    }
+  }
+}
+
+const destroyPdf = () => {
+  if (pdfh5Instance) {
+    try {
+      pdfh5Instance.destroy()
+      pdfh5Instance = null
+    } catch (error) {
+      console.warn('Error destroying PDF instance:', error)
+    }
+  }
+}
+
+// Watch for dialog visibility changes
+watch(dialogVisible, async newVisible => {
+  if (newVisible) {
+    await initializePdf()
+  } else {
+    destroyPdf()
+  }
+})
+
+onBeforeUnmount(() => {
+  destroyPdf()
+})
+</script>
+
+<style lang="scss" scoped>
+// PDF预览弹窗样式
+.ignore-pdf-preview-dialog {
+  .pdf-dialog-header {
+    .pdf-dialog-title {
+      margin: 0;
+      color: #1f2937;
+      font-size: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .pdf-preview-container {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+
+    .pdf-container {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+
+      :deep(.pdfjs) {
+        width: 100% !important;
+        height: 100% !important;
+        background: #fff !important;
+      }
+
+      :deep(.pdfh5-container) {
+        width: 100% !important;
+        height: 100% !important;
+        background: #fff !important;
+      }
+
+      // 确保PDF页面背景是白色
+      :deep(canvas) {
+        background: #fff !important;
+      }
+
+      :deep(.page) {
+        margin: 0 auto;
+        background: #fff !important;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+      }
+    }
+  }
+
+  .pdf-dialog-footer {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+
+    .understand-button {
+      width: 100%;
+      max-width: 400px;
+      height: 48px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+  }
+}
+</style>
+
+<style lang="scss">
+.el-overlay {
+  z-index: 20000 !important;
+}
+
+// PDF预览弹窗全局样式
+.pdf-preview-dialog {
+  .el-dialog {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .el-dialog__header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+  }
+
+  .el-dialog__body {
+    padding: 24px;
+    background: #fff;
+  }
+
+  .el-dialog__footer {
+    padding: 16px 24px 24px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+    text-align: center;
+  }
+
+  .el-dialog__headerbtn {
+    top: 16px;
+    right: 16px;
+    color: #6b7280;
+    font-size: 20px;
+
+    &:hover {
+      color: #374151;
+    }
+  }
+}
+</style>
