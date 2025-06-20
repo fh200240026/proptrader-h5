@@ -195,7 +195,7 @@ const handleSend = async (str, contentType = 1, problemId) => {
   console.log('发送消息', str, contentType, problemId)
   const v = str || value.value
   try {
-    if (sendLoading.value) return
+    if (sendLoading.value || !v) return
     sendLoading.value = true
     const { code, data } = await sendIm({
       contentType: contentType,
