@@ -2839,8 +2839,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'بدأ في',
+  aiTip: 'إذا لم يحل الذكاء الاصطناعي مشكلتك، يرجى النقر هنا',
+  noLogin: 'الحساب الحالي غير مسجل الدخول. هل تريد تسجيل الدخول الآن؟',
+  closed: 'تم إنهاء الجلسة',
+  hotQuestion: 'يمكنك النقر على الأسئلة الشائعة:',
+  typeMessage: 'اكتب رسالة',
+  rateChat: 'قيم هذه المحادثة',
+  thank: 'شكرًا لتقييمك'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS

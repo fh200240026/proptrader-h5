@@ -2857,8 +2857,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'Bermula pada',
+  aiTip: 'Jika AI tidak menyelesaikan masalah anda, sila klik di sini',
+  noLogin: 'Akaun semasa tidak log masuk. Adakah anda ingin log masuk sekarang?',
+  closed: 'Sesi ditutup',
+  hotQuestion: 'Anda boleh klik soalan popular:',
+  typeMessage: 'Taip mesej',
+  rateChat: 'Nilai sembang ini',
+  thank: 'Terima kasih atas penilaian anda'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS

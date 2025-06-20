@@ -2870,8 +2870,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'شروع ہوا',
+  aiTip: 'اگر AI نے آپ کا مسئلہ حل نہیں کیا، تو براہ کرم یہاں کلک کریں',
+  noLogin: 'موجودہ اکاؤنٹ لاگ ان نہیں ہے۔ کیا آپ فوراً لاگ ان کرنا چاہتے ہیں؟',
+  closed: 'سیشن بند',
+  hotQuestion: 'آپ مشہور سوالات پر کلک کر سکتے ہیں:',
+  typeMessage: 'پیغام ٹائپ کریں',
+  rateChat: 'اس چیٹ کو درجہ دیں',
+  thank: 'آپ کے جائزے کا شکریہ'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
