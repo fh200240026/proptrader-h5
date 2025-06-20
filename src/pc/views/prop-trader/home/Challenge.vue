@@ -39,9 +39,16 @@
         </div>
       </div>
     </div>
-    <div v-el-loading="balanceLoading" class="select-con">
+    <div class="select-con">
       <div class="select-title">{{ $t('PC.PROP_TRADER.HOME.CHALLENGE.ACCOUNT_BALANCE') }}</div>
-      <div class="select-list">
+      <div
+        v-el-loading="{
+          show: balanceLoading,
+          background: '#e8e9ed',
+          height: '100%'
+        }"
+        class="select-list"
+      >
         <div
           v-for="item in balances"
           :key="item.value"

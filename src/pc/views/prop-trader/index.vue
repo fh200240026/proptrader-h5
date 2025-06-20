@@ -472,8 +472,9 @@ $header-height: 60px;
 
 <style lang="scss">
 .avatar-dropdown-popper-2 {
-  border: none !important;
+  z-index: 100001 !important;
   background: #fff !important;
+  border: none !important;
   backdrop-filter: blur(20px);
   box-shadow: 0 4px 12px rgb(0 0 0 / 15%) !important;
 
@@ -492,7 +493,7 @@ $header-height: 60px;
     align-items: center;
     gap: 6px;
     min-width: 220px !important;
-    height: 58px !important;
+    height: 48px !important;
     padding: 0 20px !important;
     color: #333 !important;
     font-size: 16px !important;
@@ -513,7 +514,7 @@ $header-height: 60px;
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 58px !important;
+    height: 48px !important;
     padding: 0 20px !important;
     color: #333 !important;
     font-size: 16px !important;
