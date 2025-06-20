@@ -7,6 +7,7 @@
     </router-view>
     <instant-popup-dialog />
     <auth-dialog />
+    <chat-tool v-if="isPCDevice" />
   </div>
 </template>
 
@@ -21,6 +22,7 @@ import { useVersionPolling } from '@/composables/useVersionPolling'
 import { detectDeviceType } from '@/composables/useDeviceType'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 import AuthDialog from '@/components/common/AuthDialog.vue'
+import ChatTool from '@/components_px/chat/Tool.vue'
 
 // 检测设备类型
 const isPCDevice = ref(detectDeviceType())

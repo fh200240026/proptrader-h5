@@ -21,7 +21,7 @@ export default {
       minPixelValue: 1,
       mediaQuery: false,
       replace: true,
-      exclude: [/\/ad\//, /\/pc\//],
+      exclude: [/\/ad\//, /\/pc\//, /\/components_px\//],
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
@@ -42,7 +42,8 @@ export default {
         /\/pc\/styles\//,
         /\/pc\/views\/prop-trader\//,
         /\/pc\/views\/login\//,
-        /\/pc\/views\/forgot-password\//
+        /\/pc\/views\/forgot-password\//,
+        /\/components_px\//
       ],
       landscape: false,
       landscapeUnit: 'vw',

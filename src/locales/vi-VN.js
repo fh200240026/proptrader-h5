@@ -2865,8 +2865,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'Bắt đầu lúc',
+  aiTip: 'Nếu AI không giải quyết được vấn đề của bạn, vui lòng nhấp vào đây',
+  noLogin: 'Tài khoản hiện tại chưa đăng nhập. Bạn có muốn đăng nhập ngay không?',
+  closed: 'Phiên đã đóng',
+  hotQuestion: 'Bạn có thể nhấp vào các câu hỏi thường gặp:',
+  typeMessage: 'Nhập tin nhắn',
+  rateChat: 'Đánh giá cuộc trò chuyện này',
+  thank: 'Cảm ơn đánh giá của bạn'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS

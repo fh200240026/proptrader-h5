@@ -2879,8 +2879,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'Iniciado às',
+  aiTip: 'Se a IA não resolveu o seu problema, clique aqui',
+  noLogin: 'A conta atual não está logada. Deseja fazer login imediatamente?',
+  closed: 'Sessão encerrada',
+  hotQuestion: 'Pode clicar nas perguntas frequentes:',
+  typeMessage: 'Digite uma mensagem',
+  rateChat: 'Avalie este chat',
+  thank: 'Obrigado pela sua avaliação'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS

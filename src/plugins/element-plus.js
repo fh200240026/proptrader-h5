@@ -17,6 +17,8 @@ import {
   ElRadioGroup,
   ElSwitch,
   ElDatePicker,
+  ElUpload,
+  ElRate,
 
   // 数据展示
   ElTable,
@@ -36,6 +38,7 @@ import {
   ElMenu,
   ElMenuItem,
   ElSubMenu,
+  ElImage,
 
   // 反馈组件
   ElAlert,
@@ -89,6 +92,8 @@ const elementPlusPlugins = [
   ElRadioGroup,
   ElSwitch,
   ElDatePicker,
+  ElUpload,
+  ElRate,
 
   // 数据展示
   ElTable,
@@ -108,6 +113,7 @@ const elementPlusPlugins = [
   ElMenu,
   ElMenuItem,
   ElSubMenu,
+  ElImage,
 
   // 反馈组件
   ElAlert,

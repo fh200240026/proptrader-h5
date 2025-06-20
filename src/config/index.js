@@ -12,3 +12,7 @@ export const CHAT_LINK = 'https://client.vebson.com/chat'
 export const APP_DOWNLOAD_LINK = 'https://download.vebson.com/app/vproptrader.apk'
 
 export const SOCIAL_MEDIA_CONFIG = socialMediaConfig
+
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/'
+
+export const WS_URL = 'wss://pay.vebson.com/'

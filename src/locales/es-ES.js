@@ -2882,8 +2882,21 @@ export const PC_TEXT = {
   }
 }
 
+// 在线客服
+const CHAT = {
+  beginAt: 'Comenzó a las',
+  aiTip: 'Si la IA no resolvió tu problema, haz clic aquí',
+  noLogin: 'La cuenta actual no ha iniciado sesión. ¿Deseas iniciar sesión ahora?',
+  closed: 'Sesión cerrada',
+  hotQuestion: 'Puedes hacer clic en preguntas frecuentes:',
+  typeMessage: 'Escribe un mensaje',
+  rateChat: 'Califica este chat',
+  thank: 'Gracias por tu evaluación'
+}
+
 export default {
   ...TEXTS,
+  CHAT,
   PC: PC_TEXT,
   ENUMS,
   BACK_ORIGIN_IFRAME_KEYS
