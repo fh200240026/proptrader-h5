@@ -1,0 +1,20 @@
+<template>
+  <div v-el-loading="loading" class="ai-chat">
+    <iframe
+      src="https://www.chatbase.co/chatbot-iframe/se7gf_GAT6d3ZMK2eYMVQ"
+      width="100%"
+      :style="{ height: '100%', border: 'none' }"
+      :onLoad="() => (loading = false)"
+    ></iframe>
+  </div>
+</template>
+
+<script setup>
+const loading = ref(true)
+</script>
+
+<style lang="scss" scoped>
+.ai-chat {
+  flex: 1;
+}
+</style>

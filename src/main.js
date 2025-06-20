@@ -12,6 +12,7 @@ import { setupPWA } from './plugins/pwa'
 import { setupI18n } from './plugins/i18n'
 import { setupRouter } from './router'
 import './plugins/startPage'
+import './plugins/fontIcon'
 
 // 异步初始化应用
 async function initApp() {
