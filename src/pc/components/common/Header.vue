@@ -1,5 +1,5 @@
 <template>
-  <div class="header">
+  <div class="pc-header">
     <div class="header-inner">
       <!-- LOGO -->
       <div class="logo-container" @click="navigateTo(ROUTES.PC.HOME)">
@@ -55,7 +55,11 @@
         </button>
       </div>
       <div v-else v-el-loading="logoutLoading" class="header-users">
-        <el-dropdown popper-class="avatar-dropdown-popper" @command="handleLanguageCommand">
+        <el-dropdown
+          popper-class="avatar-dropdown-popper"
+          placement="bottom-end"
+          @command="handleLanguageCommand"
+        >
           <div class="locale-con">{{ currentLocaleName }}</div>
           <template #dropdown>
             <el-dropdown-menu>
@@ -68,14 +72,18 @@
                 <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
                 <span>{{ name }}</span>
                 <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
-                  <van-icon name="success" color="#F15B44" size="18" />
+                  <el-icon color="#f15b44"><Select /></el-icon>
                 </span>
               </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
 
-        <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
+        <el-dropdown
+          popper-class="avatar-dropdown-popper"
+          placement="bottom-end"
+          @command="handleCommand"
+        >
           <div class="avatar-dropdown">
             <div class="avatar-con">
               <!-- <img class="avatar" :src="avatar" alt="" /> -->
@@ -114,6 +122,7 @@ import { ArrowDown, SwitchButton } from '@element-plus/icons-vue'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
+import { ElIcon } from 'element-plus'
 
 defineOptions({ name: 'Header' })
 
@@ -244,7 +253,7 @@ const handleLanguageCommand = code => {
 </script>
 
 <style lang="scss" scoped>
-.header {
+.pc-header {
   position: absolute;
   top: 0;
   z-index: 1000;
@@ -317,6 +326,7 @@ const handleLanguageCommand = code => {
 
     :deep(.el-sub-menu__title) {
       height: 100%;
+      padding: 0 !important;
       color: #fff !important;
       font-size: 20px;
       font-weight: 500;
@@ -328,6 +338,11 @@ const handleLanguageCommand = code => {
     }
 
     :deep(.el-sub-menu__icon-arrow) {
+      position: absolute;
+      top: 42.5%;
+      right: -35%;
+      margin: 0;
+      font-size: 18px !important;
     }
 
     :deep(.el-menu-item.is-active) {
@@ -452,7 +467,7 @@ const handleLanguageCommand = code => {
   }
 
   .el-menu--popup {
-    padding: 0 0 0 20px !important;
+    padding: 0 !important;
     min-height: 68px !important;
   }
 
@@ -492,19 +507,76 @@ const handleLanguageCommand = code => {
 }
 
 .avatar-dropdown-popper {
+  border: none !important;
+  background: rgb(255 255 255 / 5%) !important;
+  backdrop-filter: blur(20px);
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+
+    .el-dropdown-menu__item--divided {
+      margin: 0 !important;
+    }
+  }
+
+  .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 220px !important;
+    height: 58px !important;
+    padding: 0 20px !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: transparent !important;
+      border-right: 5px solid #e25728 !important;
+    }
+
+    &.is-divided {
+      border-top: 1px solid rgb(255 255 255 / 10%);
+    }
+  }
+
   .dropdown-item {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    height: 58px !important;
+    padding: 0 20px !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+
+    &:hover {
+      background-color: transparent !important;
+      border-right: 5px solid #e25728 !important;
+    }
 
     .flag-icon {
       margin-right: 5px;
     }
 
     .check-icon {
-      margin-left: 15px;
+      position: absolute;
+      right: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .el-icon {
+        font-size: 20px !important;
+      }
     }
+  }
+
+  .el-popper__arrow {
+    display: none;
   }
 }
 </style>

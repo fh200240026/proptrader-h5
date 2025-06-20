@@ -93,9 +93,6 @@ const statItems = computed(() => {
   ]
 
   return productData.value.map((item, index) => {
-    if (index === 5) {
-      item.dataContent = ''
-    }
     const dataContent = item.dataContent
     const type = index < typeMap.length ? typeMap[index] : 'default'
     const description = index < descriptionMap.length ? descriptionMap[index] : 'Default'
@@ -110,7 +107,8 @@ const statItems = computed(() => {
     } else {
       return {
         type,
-        highlight: dataContent,
+        // 最后一个数据内容为空，用空格代替
+        highlight: index !== 5 ? dataContent : '\u00A0',
         description
       }
     }
