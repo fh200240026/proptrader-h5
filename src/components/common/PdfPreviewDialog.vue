@@ -58,7 +58,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import Pdfh5 from 'pdfh5'
-import 'pdfh5/css/pdfh5.css'
+import '@/pc/styles/pdfh5.css'
 
 const { t } = useI18n()
 

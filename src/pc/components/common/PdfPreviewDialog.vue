@@ -4,7 +4,7 @@
     :title="title"
     width="50%"
     :before-close="handleClose"
-    class="pdf-preview-dialog"
+    class="ignore-pdf-preview-dialog"
     append-to-body
     align-center
     :close-on-click-modal="false"
@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 // PDF预览弹窗样式
-.pdf-preview-dialog {
+.ignore-pdf-preview-dialog {
   .pdf-dialog-header {
     .pdf-dialog-title {
       margin: 0;
