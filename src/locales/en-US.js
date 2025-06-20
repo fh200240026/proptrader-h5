@@ -338,6 +338,14 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     NO_COUPONS_AVAILABLE: 'No coupons available yet',
     PLATFORM: 'Platform',
     TERMS_AND_CONDITIONS: 'Terms and Conditions',
+    I_AGREE_WITH_ALL_TERMS: 'I agree with all the following terms',
+    I_HAVE_READ_TERMS: 'I have read and agreed to the',
+    TERMS_OF_USE: 'Terms of Use',
+    ALL_INFO_CORRECT: 'All information provided is correct and matches government-issued ID',
+    I_HAVE_READ_TERMS_CONDITIONS: 'I have read and agree with the',
+    CONFIRM_NOT_US_CITIZEN: 'I confirm that I am not a U.S. citizen or resident',
+    TRADING_RULES: 'Trading Rules',
+    I_UNDERSTAND: 'I Understand',
     BUY_ONE_GET_ONE_TITLE: 'Buy 1 Get 1 Free',
     BUY_ONE_GET_ONE_INFO:
       'Users who successfully purchased a ${amount} challenge will be entitled to a free ${giftAmount} prop trader challenge.'

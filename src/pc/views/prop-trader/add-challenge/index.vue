@@ -323,20 +323,47 @@
 
         <!-- Terms and Conditions -->
         <div class="form-section">
-          <div class="terms-header">
-            <span class="dot">●</span>
-            <span class="terms-title">{{ t('ADD_CHALLENGE.TERMS_AND_CONDITIONS') }}</span>
-            <span class="dot">●</span>
-          </div>
-          <div class="terms-container">
-            <div
-              class="terms-content"
-              v-loading="pdfLoading"
-              element-loading-text="Loading Terms and Conditions..."
-            >
-              <div ref="pdfContainer" id="pdfContainer" class="pdf-container"></div>
+          <fieldset class="terms-fieldset">
+            <legend class="terms-legend">
+              <el-checkbox v-model="formData.agreeToTerms" class="terms-checkbox">
+                <span class="agreement-text">
+                  {{ t('ADD_CHALLENGE.I_AGREE_WITH_ALL_TERMS') }}
+                </span>
+              </el-checkbox>
+            </legend>
+
+            <div class="terms-links">
+              <div class="terms-item">
+                <el-icon class="check-icon"><Check /></el-icon>
+                <span>
+                  {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS') }}
+                  <a href="javascript:void(0)" @click="openTermsOfUse" class="terms-link">
+                    {{ t('ADD_CHALLENGE.TERMS_OF_USE') }} </a
+                  >.
+                </span>
+              </div>
+
+              <div class="terms-item">
+                <el-icon class="check-icon"><Check /></el-icon>
+                <span>{{ t('ADD_CHALLENGE.ALL_INFO_CORRECT') }}.</span>
+              </div>
+
+              <div class="terms-item">
+                <el-icon class="check-icon"><Check /></el-icon>
+                <span>
+                  {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS_CONDITIONS') }}
+                  <a href="javascript:void(0)" @click="openTermsAndConditions" class="terms-link">
+                    {{ t('ADD_CHALLENGE.TERMS_AND_CONDITIONS') }} </a
+                  >.
+                </span>
+              </div>
+
+              <div class="terms-item">
+                <el-icon class="check-icon"><Check /></el-icon>
+                <span>{{ t('ADD_CHALLENGE.CONFIRM_NOT_US_CITIZEN') }}.</span>
+              </div>
             </div>
-          </div>
+          </fieldset>
         </div>
       </div>
 
@@ -407,6 +434,15 @@
       :kyc-status="kycStatus"
       @go-to-kyc="handleKycConfirm"
     />
+
+    <!-- PDF预览弹窗 -->
+    <PdfPreviewDialog
+      v-model:visible="showPdfDialog"
+      :pdf-url="currentPdfUrl"
+      :title="currentPdfTitle"
+      :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
+      @close="showPdfDialog = false"
+    />
   </div>
 </template>
 
@@ -439,12 +475,11 @@ import {
 } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
 import { useConfirmPayStore } from '@/stores/confirm-pay'
-import Pdfh5 from 'pdfh5'
-import '@/pc/styles/pdfh5.css'
 
 import CouponCard from '@/pc/components/common/CouponCard.vue'
 import KycVerificationDialog from '@/pc/components/common/KycVerificationDialog.vue'
 import LoadingSlot from '@/pc/components/common/LoadingSlot.vue'
+import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -467,6 +502,11 @@ const paymentMethodsLoading = ref(false)
 const showKycDialog = ref(false)
 const kycStatus = ref(0)
 
+// PDF预览弹窗状态
+const showPdfDialog = ref(false)
+const currentPdfUrl = ref('')
+const currentPdfTitle = ref('')
+
 // Form data
 const formData = reactive({
   currency: 'USD',
@@ -476,7 +516,8 @@ const formData = reactive({
   paymentMethod: 0,
   couponsIds: [],
   platform: 'MT5',
-  referralCode: ''
+  referralCode: '',
+  agreeToTerms: false
 })
 
 // Challenge types
@@ -500,10 +541,29 @@ const accountTypes = computed(() => [
   }
 ])
 
-// Terms dialog
-const pdfContainer = ref(null)
-const pdfLoading = ref(true)
-let pdfh5Instance = null
+// 挑战类型对应的PDF文件映射
+const challengeTypePdfMap = {
+  0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+}
+
+// 显示不同PDF预览弹窗
+const openTermsOfUse = () => {
+  // 根据challengeType选择对应的PDF文件
+  const pdfFileName =
+    challengeTypePdfMap[formData.challengeType] || '/VProp Trader Terms and Conditions.pdf'
+
+  currentPdfUrl.value = pdfFileName
+  currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_OF_USE')
+  showPdfDialog.value = true
+}
+
+const openTermsAndConditions = () => {
+  currentPdfUrl.value = '/VProp Trader Terms and Conditions.pdf'
+  currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_AND_CONDITIONS')
+  showPdfDialog.value = true
+}
 
 // Balance amounts
 const balanceAmounts = computed(() => {
@@ -776,7 +836,12 @@ const currencyMap = {
 
 // Form validation
 const isFormValid = computed(() => {
-  return formData.challengeType !== '' && formData.balance && formData.accountType
+  return (
+    formData.challengeType !== '' &&
+    formData.balance &&
+    formData.accountType &&
+    formData.agreeToTerms
+  )
 })
 
 // Get balance option
@@ -1132,57 +1197,6 @@ watch(discountedPrice, async () => {
 
 onMounted(async () => {
   await initializeData()
-
-  // 初始化PDF查看器，添加延时确保DOM完全渲染
-  setTimeout(() => {
-    const container = document.getElementById('pdfContainer')
-    if (container && !pdfh5Instance) {
-      try {
-        pdfh5Instance = new Pdfh5('#pdfContainer', {
-          pdfurl: '/Vebson-Prop-Trading-PTC.pdf',
-          width: '100%',
-          height: '100%',
-          renderType: 'canvas',
-          maxZoom: 3,
-          scrollEnable: true,
-          zoomEnable: true
-        })
-
-        pdfh5Instance.on('complete', function (status, msg, time) {
-          console.log('PDF loaded successfully', status, msg, time)
-          pdfLoading.value = false
-        })
-
-        pdfh5Instance.on('error', function (msg) {
-          console.error('PDF loading error:', msg)
-          pdfLoading.value = false
-          ElMessage.error('Failed to load Terms and Conditions document')
-        })
-
-        // 设置超时，如果加载时间过长则停止loading
-        setTimeout(() => {
-          if (pdfLoading.value) {
-            pdfLoading.value = false
-            console.warn('PDF loading timeout')
-          }
-        }, 10000)
-      } catch (error) {
-        console.error('Failed to initialize PDF viewer:', error)
-        pdfLoading.value = false
-        ElMessage.error('Failed to initialize PDF viewer')
-      }
-    } else {
-      console.warn('PDF container not found or already initialized')
-      pdfLoading.value = false
-    }
-  }, 500)
-})
-
-onBeforeUnmount(() => {
-  if (pdfh5Instance) {
-    pdfh5Instance.destroy()
-    pdfh5Instance = null
-  }
 })
 
 defineOptions({
@@ -1784,90 +1798,101 @@ defineOptions({
   }
 }
 
-.terms-header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
+.terms-fieldset {
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
 
-  .dot {
-    color: #999;
-    font-size: 14px;
-  }
+  // border: 1px solid rgb(229 231 235 / 100%);
+  border-radius: 8px;
 
-  .terms-title {
+  .terms-legend {
+    padding: 0 8px;
+    background: #fff;
+    color: #333;
     font-size: 16px;
     font-weight: 600;
+    margin-left: 8px;
+
+    .terms-checkbox {
+      margin: 0;
+
+      :deep(.el-checkbox__inner) {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+
+        &::after {
+          position: absolute;
+          top: 2px;
+          left: 5px;
+          width: 4px;
+          height: 8px;
+          border: 2px solid #fff;
+          border-left: 0;
+          border-top: 0;
+          box-sizing: content-box;
+          content: '';
+          transform-origin: center;
+          transition: -webkit-transform 0.15s ease-in 0.05s;
+          transition: transform 0.15s ease-in 0.05s;
+          transition:
+            transform 0.15s ease-in 0.05s,
+            -webkit-transform 0.15s ease-in 0.05s;
+          transform: rotate(45deg) scaleY(1);
+        }
+      }
+
+      :deep(.el-checkbox__label) {
+        .agreement-text {
+          color: #333;
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+
+      :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+        background-color: $primary-color-pc;
+        border-color: $primary-color-pc;
+      }
+
+      :deep(.el-checkbox__inner:hover) {
+        border-color: $primary-color-pc;
+      }
+    }
   }
-}
 
-.terms-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  .terms-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 24px;
 
-  .terms-content {
-    position: relative;
-    width: 100%;
-    height: 800px;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    overflow: hidden;
+    .terms-item {
+      display: flex;
+      align-items: center;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.5;
 
-    .pdf-container {
-      width: 100%;
-      height: 100%;
-      background: #fff;
-
-      :deep(.pdfjs) {
-        width: 100% !important;
-        height: 100% !important;
-        background: #fff !important;
+      .check-icon {
+        color: #07b67a;
+        font-size: 14px;
+        flex-shrink: 0;
+        margin-right: 8px;
       }
 
-      :deep(.pdfh5-container) {
-        width: 100% !important;
-        height: 100% !important;
-      }
-
-      :deep(.loading) {
-        padding: 20px;
-        color: $primary-color-pc !important;
-        text-align: center;
-      }
-
-      :deep(.pageNumber) {
-        color: $primary-color-pc !important;
-      }
-
-      :deep(.loadingBar) {
-        background: $primary-color-pc !important;
-      }
-
-      :deep(.zoom-controls) {
-        position: absolute;
-        right: 10px;
-        bottom: 10px;
-        z-index: 100;
-        display: flex;
-        gap: 8px;
-
-        .zoom-btn {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 30px;
-          height: 30px;
-          background: $primary-color-pc;
-          color: white;
-          font-size: 18px;
-          border: none;
-          border-radius: 50%;
+      span {
+        .terms-link {
+          color: $primary-color-pc;
+          text-decoration: underline;
           cursor: pointer;
+          transition: color 0.3s ease;
 
           &:hover {
-            background: $primary-color-pc-2;
+            color: #c44721;
+            text-decoration: none;
           }
         }
       }

@@ -330,6 +330,15 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     NO_COUPONS_AVAILABLE: 'Aucun coupon disponible pour le moment',
     PLATFORM: 'Plateforme',
     TERMS_AND_CONDITIONS: 'Conditions générales',
+    I_AGREE_WITH_ALL_TERMS: 'Je accepte tous les termes',
+    I_HAVE_READ_TERMS: "J'ai lu et accepté",
+    TERMS_OF_USE: "Conditions d'utilisation",
+    ALL_INFO_CORRECT:
+      "Toutes les informations fournies sont correctes et correspondent à l'identité officielle",
+    I_HAVE_READ_TERMS_CONDITIONS: "J'ai lu et accepté",
+    CONFIRM_NOT_US_CITIZEN: 'Je confirme que je ne suis pas un citoyen ou un résident américain',
+    TRADING_RULES: 'Règles de trading',
+    I_UNDERSTAND: 'Je comprends',
     BUY_ONE_GET_ONE_TITLE: 'Un acheté, un offert',
     BUY_ONE_GET_ONE_INFO:
       'Les utilisateurs qui ont acheté avec succès un défi de ${amount} auront droit à un défi prop trader ${giftAmount} gratuit.'

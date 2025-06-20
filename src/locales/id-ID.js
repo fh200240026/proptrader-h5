@@ -328,6 +328,15 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     NO_COUPONS_AVAILABLE: 'Belum ada kupon tersedia',
     PLATFORM: 'Platform',
     TERMS_AND_CONDITIONS: 'Syarat dan Ketentuan',
+    I_AGREE_WITH_ALL_TERMS: 'Saya setuju dengan semua terma',
+    I_HAVE_READ_TERMS: 'Saya telah membaca dan setuju',
+    TERMS_OF_USE: 'Terma Penggunaan',
+    ALL_INFO_CORRECT:
+      'Semua maklumat yang diberikan adalah betul dan sepadan dengan dokumen pengenalan yang dikeluarkan oleh pihak berkuasa',
+    I_HAVE_READ_TERMS_CONDITIONS: 'Saya telah membaca dan setuju',
+    CONFIRM_NOT_US_CITIZEN: 'Saya mengesahkan bahawa saya bukan warganegara atau penduduk AS',
+    TRADING_RULES: 'Peraturan Perdagangan',
+    I_UNDERSTAND: 'Saya memahami',
     BUY_ONE_GET_ONE_TITLE: 'Beli 1 Gratis 1',
     BUY_ONE_GET_ONE_INFO:
       'Pengguna yang berhasil membeli challenge ${amount} akan berhak mendapatkan prop trader challenge ${giftAmount} gratis.'

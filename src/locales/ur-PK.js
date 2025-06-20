@@ -345,6 +345,14 @@ export const TEXTS = {
     NO_COUPONS_AVAILABLE: 'ابھی تک کوئی کوپن دستیاب نہیں',
     PLATFORM: 'پلیٹ فارم',
     TERMS_AND_CONDITIONS: 'شرائط و ضوابط',
+    I_AGREE_WITH_ALL_TERMS: 'میں تمام شرائط کو قبول کرتا ہوں',
+    I_HAVE_READ_TERMS: 'میں پڑھا ہوں اور قبول کرتا ہوں',
+    TERMS_OF_USE: 'استعمال شرائط',
+    ALL_INFO_CORRECT: 'موجودہ سارے معلومات درست ہیں اور حکومت کے ثبت شدہ معاملے کے لیے مناسب ہیں',
+    I_HAVE_READ_TERMS_CONDITIONS: 'میں پڑھا ہوں اور قبول کرتا ہوں',
+    CONFIRM_NOT_US_CITIZEN: 'میں سمجھتا ہوں کہ میں امریکی ساتھی ہوں یا ساتھی نہیں',
+    TRADING_RULES: 'تریڈنگ رولز',
+    I_UNDERSTAND: 'میں سمجھتا ہوں',
     BUY_ONE_GET_ONE_TITLE: 'ایک خریدیں 1 مفت پائیں',
     BUY_ONE_GET_ONE_INFO:
       'جن صارفین نے ${amount} چیلنج کامیابی سے خریدا ہے وہ ${giftAmount} prop trader چیلنج مفت حاصل کرنے کے مستحق ہوں گے۔'

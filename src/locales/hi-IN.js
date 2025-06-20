@@ -327,6 +327,16 @@ export const TEXTS = {
     NO_COUPONS_AVAILABLE: 'अभी तक कोई कूपन उपलब्ध नहीं है',
     PLATFORM: 'प्लेटफॉर्म',
     TERMS_AND_CONDITIONS: 'नियम और शर्तें',
+    I_AGREE_WITH_ALL_TERMS: 'मैं सभी नियमों को सहमत हूं',
+    I_HAVE_READ_TERMS: 'मैंने पढ़ा है और सहमत हूं',
+    TERMS_OF_USE: 'उपयोग की शर्तें',
+    ALL_INFO_CORRECT:
+      'दिए गए सभी जानकारी सही हैं और सरकार द्वारा जारी पहचान दस्तावेज के साथ मेल खाती है',
+    I_HAVE_READ_TERMS_CONDITIONS: 'मैंने पढ़ा है और सहमत हूं',
+    CONFIRM_NOT_US_CITIZEN:
+      'मैं सहमत हूं कि मैं अमेरिका का नागरिक नहीं हूं या अमेरिका का निवासी नहीं हूं',
+    TRADING_RULES: 'ट्रेडिंग नियम',
+    I_UNDERSTAND: 'मैं समझता हूं',
     BUY_ONE_GET_ONE_TITLE: '1 खरीदें 1 मुफ्त पाएं',
     BUY_ONE_GET_ONE_INFO:
       'जिन उपयोगकर्ताओं ने सफलतापूर्वक ${amount} चैलेंज खरीदा है, वे ${giftAmount} prop trader चैलेंज मुफ्त पाने के हकदार होंगे।'

@@ -332,6 +332,15 @@
       :trigger-el="currentTriggerEl"
       :teleported="false"
     />
+
+    <!-- PDF预览弹窗 -->
+    <PdfPreviewDialog
+      v-model:visible="showPdfDialog"
+      :pdf-url="currentPdfUrl"
+      :title="currentPdfTitle"
+      :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
+      @close="showPdfDialog = false"
+    />
   </div>
 </template>
 
@@ -343,6 +352,7 @@ import { useAccountPriceStore } from '@/stores/account-price'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
 import InfoPopover from './InfoPopover.vue'
+import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -745,8 +755,31 @@ const goToChallenge = () => {
   router.push({ name: ROUTES.PC.ADD_CHALLENGE, query: params })
 }
 
+// PDF预览弹窗状态
+const showPdfDialog = ref(false)
+const currentPdfUrl = ref('')
+const currentPdfTitle = ref('')
+
+// 挑战类型对应的PDF文件映射
+const challengeTypePdfMap = {
+  0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+}
+
+// 计算当前选中的挑战类型
+const currentChallengeType = computed(() => {
+  return selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
+})
+
 const handleGoTerms = () => {
-  router.push({ name: ROUTES.PC.TERMS })
+  // 根据当前选中的挑战类型选择对应的PDF文件
+  const pdfFileName =
+    challengeTypePdfMap[currentChallengeType.value] || '/VProp Trader Terms and Conditions.pdf'
+
+  currentPdfUrl.value = pdfFileName
+  currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')
+  showPdfDialog.value = true
 }
 
 const getCurrentValueIsNull = (item, index) => {
