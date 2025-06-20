@@ -26,6 +26,9 @@ import dayjs from 'dayjs'
 import { ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import AIChat from './AIChat.vue'
 import HumanChat from './HumanChat.vue'
 
@@ -33,10 +36,12 @@ const router = useRouter()
 const { t } = useI18n()
 const startDate = dayjs().format('MM/DD HH:mm')
 const type = ref('AI')
-const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const token = ref(Cookies.get('VEBSON_PROP_TRADER_TOKEN'))
+const currentUserInfoStore = useCurrentUserInfoStore()
+const { userInfo } = storeToRefs(currentUserInfoStore)
 
 const handleCheckHuman = () => {
-  if (!token) {
+  if (!token.value) {
     ElMessageBox.confirm(t('CHAT.noLogin'), 'Warning', {
       title: 'Tip',
       type: 'warning'
@@ -49,6 +54,17 @@ const handleCheckHuman = () => {
   }
   type.value = 'human'
 }
+
+watch(
+  userInfo,
+  () => {
+    type.value = 'AI'
+    token.value = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  },
+  {
+    immediate: true
+  }
+)
 </script>
 
 <style lang="scss" scoped>
