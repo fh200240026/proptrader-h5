@@ -1517,7 +1517,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       ACHIEVABLE: 'Achievable',
       PROFIT_TARGET: 'Profit Targets',
       HIGH_SUCCESS: 'High success rate',
-      RESET_ACCOUNT_RATE: 'Reset Account Rate',
+      RESET_ACCOUNT_RATE: 'Reset Account',
       UP_TO: 'Up to',
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',
@@ -1635,7 +1635,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       VEBSON_USERS: 'V Prop Trader Users',
       COUNTRIES_WORLDWIDE: 'Countries Worldwide',
       HIGH_SUCCESS_RATE: 'High success rate',
-      RESET_ACCOUNT_RATE: 'Reset Account Rate'
+      RESET_ACCOUNT_RATE: 'Reset Account'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Trading changed their lives.<br/>It can change yours too. ',
@@ -1968,8 +1968,8 @@ time.<br/>
       LABEL: 'High success rate'
     },
     RESET_ACCOUNT_RATE: {
-      VALUE: '80%',
-      LABEL: 'Reset Account Rate'
+      VALUE: '',
+      LABEL: 'Reset Account'
     },
     SIMULATED_FUNDS: {
       PREFIX: 'up to',
@@ -2668,7 +2668,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'Discover your potential and become a V Prop Trader',
+    HEADER1: 'Victory Starts Here!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'Start Challenge',
     HEADER_BTN2: 'Free Tral',
     BAR: {
@@ -2889,7 +2890,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'About us',
     BANNER: {
       TITLE: 'About us',
-      SUBTITLE: "V Prop Trader- Everyone's Preferred CFD Broker"
+      SUBTITLE: 'V Prop Trader - Victory Starts Here'
     },
     STORY: {
       TITLE: 'V Prop Trader Story',

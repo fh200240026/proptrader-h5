@@ -48,9 +48,9 @@
         </div>
       </div>
     </div>
-    <div class="button-container">
+    <!-- <div class="button-container">
       <StartChallengeButton />
-    </div>
+    </div> -->
 
     <VideoPlayer
       v-model:visible="videoPlayerVisible"

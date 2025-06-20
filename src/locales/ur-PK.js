@@ -1633,7 +1633,7 @@ export const TEXTS = {
       VEBSON_USERS: 'ویبسن استعمال کرنے والے',
       COUNTRIES_WORLDWIDE: 'دنیا کے سب سے بڑے ملک',
       HIGH_SUCCESS_RATE: 'ہمیشہ کے پاس ہے',
-      RESET_ACCOUNT_RATE: 'ریسٹ اکاؤنٹ ریٹ'
+      RESET_ACCOUNT_RATE: 'ریسٹ اکاؤنٹ'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'ہمارے ٹریڈرز کیا کہہ رہے ہیں',
@@ -2623,7 +2623,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'اپنی صلاحیت دریافت کریں اور V Prop Trader بنیں',
+    HEADER1: 'فتح یہاں سے شروع ہوتی ہے!',
+    HEADER2: 'وی پروپ ٹریڈر',
     HEADER_BTN1: 'چیلنج شروع کریں',
     HEADER_BTN2: 'مفت آزمائش',
     BAR: {
@@ -2843,7 +2844,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'ہمارے بارے میں',
     BANNER: {
       TITLE: 'ہمارے بارے میں',
-      SUBTITLE: 'V Prop Trader - سب کا پسندیدہ CFD بروکر'
+      SUBTITLE: 'V Prop Trader - فتح یہاں سے شروع ہوتی ہے'
     },
     STORY: {
       TITLE: 'V Prop Trader کی کہانی',

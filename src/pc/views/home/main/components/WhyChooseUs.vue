@@ -93,6 +93,9 @@ const statItems = computed(() => {
   ]
 
   return productData.value.map((item, index) => {
+    if (index === 5) {
+      item.dataContent = ''
+    }
     const dataContent = item.dataContent
     const type = index < typeMap.length ? typeMap[index] : 'default'
     const description = index < descriptionMap.length ? descriptionMap[index] : 'Default'

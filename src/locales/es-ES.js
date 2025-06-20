@@ -1630,7 +1630,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       VEBSON_USERS: 'Usuarios de V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Países en Todo el Mundo',
       HIGH_SUCCESS_RATE: 'Alta tasa de éxito',
-      RESET_ACCOUNT_RATE: 'Tasa de Reajuste de Cuenta'
+      RESET_ACCOUNT_RATE: 'Tasa de Reset de Cuenta'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Lo que dicen nuestros Traders',
@@ -2625,7 +2625,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'Descubre tu potencial y conviértete en un V Prop Trader',
+    HEADER1: '¡La Victoria Comienza Aquí!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'Comenzar Reto',
     HEADER_BTN2: 'Prueba Gratis',
     BAR: {
@@ -2846,7 +2847,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'Sobre Nosotros',
     BANNER: {
       TITLE: 'Sobre Nosotros',
-      SUBTITLE: 'V Prop Trader- El Broker de CFD Preferido por Todos'
+      SUBTITLE: 'V Prop Trader - ¡La Victoria Comienza Aquí!'
     },
     STORY: {
       TITLE: 'Historia de V Prop Trader',

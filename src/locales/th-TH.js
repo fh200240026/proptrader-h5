@@ -1609,7 +1609,7 @@ export const TEXTS = {
       VEBSON_USERS: 'ผู้ใช้ V Prop Trader',
       COUNTRIES_WORLDWIDE: 'ประเทศทั่วโลก',
       HIGH_SUCCESS_RATE: 'อัตราความสำเร็จสูง',
-      RESET_ACCOUNT_RATE: 'อัตราการรีเซ็ตบัญชี'
+      RESET_ACCOUNT_RATE: 'รีเซ็ตบัญชี'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'เทรดเดอร์ของเรากล่าวว่า',
@@ -2594,7 +2594,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'ค้นพบศักยภาพของคุณและเป็น V Prop Trader',
+    HEADER1: 'ชัยชนะเริ่มต้นที่นี่!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'เริ่มความท้าทาย',
     HEADER_BTN2: 'ทดลองใช้ฟรี',
     BAR: {
@@ -2814,7 +2815,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'เกี่ยวกับเรา',
     BANNER: {
       TITLE: 'เกี่ยวกับเรา',
-      SUBTITLE: 'V Prop Trader - โบรกเกอร์ CFD ที่ทุกคนเลือก'
+      SUBTITLE: 'V Prop Trader - ชัยชนะเริ่มต้นที่นี่!'
     },
     STORY: {
       TITLE: 'เรื่องราวของ V Prop Trader',

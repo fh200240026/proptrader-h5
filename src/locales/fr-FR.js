@@ -1631,7 +1631,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       VEBSON_USERS: 'Utilisateurs V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Pays dans le monde',
       HIGH_SUCCESS_RATE: 'Taux de réussite élevé',
-      RESET_ACCOUNT_RATE: 'Taux de réinitialisation de compte'
+      RESET_ACCOUNT_RATE: 'Réinitialiser le compte'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Ce que disent nos traders',
@@ -2618,7 +2618,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'Découvrez votre potentiel et devenez un V Prop Trader',
+    HEADER1: 'La Victoire Commence Ici!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'Commencer le challenge',
     HEADER_BTN2: 'Essai gratuit',
     BAR: {
@@ -2839,7 +2840,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'À propos de nous',
     BANNER: {
       TITLE: 'À propos de nous',
-      SUBTITLE: 'V Prop Trader - Le courtier CFD préféré de tous'
+      SUBTITLE: 'V Prop Trader - La Victoire Commence Ici!'
     },
     STORY: {
       TITLE: 'L’histoire de V Prop Trader',

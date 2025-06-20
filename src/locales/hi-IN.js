@@ -1616,7 +1616,7 @@ export const TEXTS = {
       VEBSON_USERS: 'V Prop Trader उपयोगकर्ता',
       COUNTRIES_WORLDWIDE: 'वैश्विक देश',
       HIGH_SUCCESS_RATE: 'उच्च सफलता दर',
-      RESET_ACCOUNT_RATE: 'खाता रीसेट दर'
+      RESET_ACCOUNT_RATE: 'खाता रीसेट करें'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'हमारे ट्रेडर्स क्या कह रहे हैं',
@@ -2612,7 +2612,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'अपनी क्षमता को खोजें और V प्रॉप ट्रेडर बनें',
+    HEADER1: 'विजय यहीं से शुरू होती है!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'चुनौती शुरू करें',
     HEADER_BTN2: 'मुफ्त प्रयास',
     BAR: {
@@ -2832,7 +2833,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'हमारे बारे में',
     BANNER: {
       TITLE: 'हमारे बारे में',
-      SUBTITLE: 'V प्रॉप ट्रेडर- सभी का पसंदीदा CFD ब्रोकर'
+      SUBTITLE: 'V प्रॉप ट्रेडर - विजय यहीं से शुरू होती है!'
     },
     STORY: {
       TITLE: 'V प्रॉप ट्रेडर की कहानी',
