@@ -107,7 +107,8 @@ const statItems = computed(() => {
     } else {
       return {
         type,
-        highlight: dataContent,
+        // 最后一个数据内容为空，用空格代替
+        highlight: index !== 5 ? dataContent : '\u00A0',
         description
       }
     }

@@ -1622,7 +1622,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       VEBSON_USERS: 'Pengguna V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Negara di Seluruh Dunia',
       HIGH_SUCCESS_RATE: 'Kadar Kejayaan Tinggi',
-      RESET_ACCOUNT_RATE: 'Kadar Pengembalian Akaun'
+      RESET_ACCOUNT_RATE: 'Kadar Reset Akaun'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Apa kata Trader kami',
@@ -2611,7 +2611,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'Temukan potensi Anda dan jadilah V Prop Trader',
+    HEADER1: 'Kemenangan Dimulai Di Sini!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'Mulai Tantangan',
     HEADER_BTN2: 'Uji Coba Gratis',
     BAR: {
@@ -2832,7 +2833,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'Tentang Kami',
     BANNER: {
       TITLE: 'Tentang Kami',
-      SUBTITLE: 'V Prop Trader- Broker CFD Pilihan Semua Orang'
+      SUBTITLE: 'V Prop Trader - Kemenangan Dimulai Di Sini!'
     },
     STORY: {
       TITLE: 'Kisah V Prop Trader',

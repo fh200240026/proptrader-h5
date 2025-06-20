@@ -1617,7 +1617,7 @@ export const TEXTS = {
       VEBSON_USERS: 'مستخدمي V Prop Trader',
       COUNTRIES_WORLDWIDE: 'الدول حول العالم',
       HIGH_SUCCESS_RATE: 'معدل نجاح مرتفع',
-      RESET_ACCOUNT_RATE: 'معدل إعادة تعيين الحساب'
+      RESET_ACCOUNT_RATE: 'إعادة تعيين الحساب'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'ماذا يقول متداولونا',
@@ -2592,7 +2592,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'اكتشف إمكانياتك وكن متداول V Prop',
+    HEADER1: 'اكتشف إمكانياتك وكن متداول V Prop',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'ابدأ التحدي',
     HEADER_BTN2: 'تجربة مجانية',
     BAR: {
@@ -2812,7 +2813,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'من نحن',
     BANNER: {
       TITLE: 'من نحن',
-      SUBTITLE: 'V Prop Trader - وسيط العقود مقابل الفروقات المفضل للجميع'
+      SUBTITLE: 'V Prop Trader - فوز يبدأ هنا'
     },
     STORY: {
       TITLE: 'قصة V Prop Trader',

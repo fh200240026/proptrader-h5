@@ -9,6 +9,7 @@
           class="el-menu-vertical-demo"
           backgroundColor="transparent"
           textColor="#fff"
+          :popper-offset="0"
           style="border-right: none"
           :default-active="currentRoute"
           @select="handleGo"
@@ -35,7 +36,11 @@
     <div class="prop-trader-content">
       <div class="prop-trader-header">
         <div class="wallet-item">{{ t('COMMON.WALLET_BALANCE') }}: ${{ walletBalance ?? 0 }}</div>
-        <el-dropdown popper-class="avatar-dropdown-popper" @command="handleLanguageCommand">
+        <el-dropdown
+          popper-class="avatar-dropdown-popper-2"
+          placement="bottom-end"
+          @command="handleLanguageCommand"
+        >
           <div class="locale-con">{{ currentLocaleName }}</div>
           <template #dropdown>
             <el-dropdown-menu>
@@ -48,14 +53,14 @@
                 <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
                 <span>{{ name }}</span>
                 <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
-                  <van-icon name="success" color="#F15B44" size="18" />
+                  <el-icon color="#f15b44"><Select /></el-icon>
                 </span>
               </el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
         <div v-el-loading="logoutLoading" style="min-height: unset !important">
-          <el-dropdown popper-class="avatar-dropdown-popper" @command="handleCommand">
+          <el-dropdown popper-class="avatar-dropdown-popper-2" @command="handleCommand">
             <div class="avatar-dropdown">
               <div class="avatar-con">
                 <!-- <img class="avatar" :src="avatar" alt="" /> -->
@@ -125,7 +130,8 @@ import {
   Histogram,
   Wallet,
   UserFilled,
-  CollectionTag
+  CollectionTag,
+  Select
 } from '@element-plus/icons-vue'
 import UserVerify from './components/UserVerify/index.vue'
 import AuthCard from './components/UserVerify/Card.vue'
@@ -462,20 +468,81 @@ $header-height: 60px;
     }
   }
 }
+</style>
 
-.avatar-dropdown-popper {
+<style lang="scss">
+.avatar-dropdown-popper-2 {
+  border: none !important;
+  background: #fff !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%) !important;
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+
+    .el-dropdown-menu__item--divided {
+      margin: 0 !important;
+    }
+  }
+
+  .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 220px !important;
+    height: 58px !important;
+    padding: 0 20px !important;
+    color: #333 !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: transparent !important;
+      border-right: 5px solid #e25728 !important;
+    }
+
+    &.is-divided {
+      border-top: 1px solid rgb(0 0 0 / 10%);
+    }
+  }
+
   .dropdown-item {
     display: flex;
     align-items: center;
     gap: 6px;
+    height: 58px !important;
+    padding: 0 20px !important;
+    color: #333 !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+
+    &:hover {
+      background-color: transparent !important;
+      border-right: 5px solid #e25728 !important;
+    }
 
     .flag-icon {
       margin-right: 5px;
     }
 
     .check-icon {
-      margin-left: 15px;
+      position: absolute;
+      right: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .el-icon {
+        font-size: 20px !important;
+      }
     }
+  }
+
+  .el-popper__arrow {
+    display: none;
   }
 }
 </style>

@@ -28,7 +28,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, watch, nextTick } from 'vue'
 import FaqCard from './FaqCard.vue'
 
 const props = defineProps({
@@ -61,6 +61,50 @@ const formattedContent = computed(() => {
   // 否则将换行符转换为<br>标签
   return content.replace(/\r\n/g, '<br>').replace(/\n/g, '<br>').replace(/\r/g, '<br>')
 })
+
+// 监听FAQ问题变化，自动滚动到页面顶部
+watch(
+  () => props.modelValue?.question,
+  (newQuestion, oldQuestion) => {
+    if (newQuestion && newQuestion !== oldQuestion) {
+      nextTick(() => {
+        // 找到正确的滚动容器
+        const scrollContainer = document.querySelector('.scroll-wrapper')
+        if (!scrollContainer) {
+          console.warn('无法找到滚动容器 .scroll-wrapper')
+          return
+        }
+
+        // 获取FAQ内容区域
+        const faqDetailElement = document.querySelector('.faq-detail-con')
+        if (faqDetailElement) {
+          // 获取滚动容器的位置
+          const containerRect = scrollContainer.getBoundingClientRect()
+          const elementRect = faqDetailElement.getBoundingClientRect()
+
+          // 计算元素在滚动容器中的相对位置
+          const elementTopInContainer =
+            elementRect.top - containerRect.top + scrollContainer.scrollTop
+
+          // 根据1920px设计稿基准计算偏移量 (100px / 1920px = 5.208333vw)
+          const offsetPx = (window.innerWidth * 120) / 1920
+
+          // 滚动到该位置，留一些顶部间距
+          scrollContainer.scrollTo({
+            top: elementTopInContainer - offsetPx,
+            behavior: 'smooth'
+          })
+        } else {
+          // 如果找不到FAQ内容区域，则滚动到容器顶部
+          scrollContainer.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          })
+        }
+      })
+    }
+  }
+)
 </script>
 
 <style lang="scss" scoped>

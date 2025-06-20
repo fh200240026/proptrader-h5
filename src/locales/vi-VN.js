@@ -1617,7 +1617,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       VEBSON_USERS: 'Người dùng V Prop Trader',
       COUNTRIES_WORLDWIDE: 'Quốc gia trên toàn thế giới',
       HIGH_SUCCESS_RATE: 'Tỷ lệ thành công cao',
-      RESET_ACCOUNT_RATE: 'Tỷ lệ đặt lại tài khoản'
+      RESET_ACCOUNT_RATE: 'Tỷ lệ tài khoản đặt lại'
     },
     TRADER_TESTIMONIALS: {
       TITLE: 'Các Trader của chúng tôi nói gì',
@@ -2608,7 +2608,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: 'Khám phá tiềm năng của bạn và trở thành V Prop Trader',
+    HEADER1: 'Chiến thắng bắt đầu từ đây!',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: 'Bắt đầu thử thách',
     HEADER_BTN2: 'Dùng thử miễn phí',
     BAR: {
@@ -2828,7 +2829,7 @@ export const PC_TEXT = {
     PAGE_TITLE: 'Về chúng tôi',
     BANNER: {
       TITLE: 'Về chúng tôi',
-      SUBTITLE: 'V Prop Trader - Nhà môi giới CFD được mọi người tin chọn'
+      SUBTITLE: 'V Prop Trader - Chiến thắng bắt đầu từ đây'
     },
     STORY: {
       TITLE: 'Câu chuyện V Prop Trader',

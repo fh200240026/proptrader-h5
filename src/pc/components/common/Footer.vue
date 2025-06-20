@@ -2,7 +2,10 @@
   <div class="pc-page-footer-bar">
     <div class="footer-header">
       <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="logo" />
-      <div class="text">{{ $t('PC.FOOTER.HEADER') }}</div>
+      <div class="text">
+        <p>{{ $t('PC.FOOTER.HEADER1') }}</p>
+        <p>{{ $t('PC.FOOTER.HEADER2') }}</p>
+      </div>
       <div class="btn-group">
         <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN1') }}</div>
         <!-- <div class="btn-item">{{ $t('PC.FOOTER.HEADER_BTN2') }}</div> -->
@@ -128,10 +131,11 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
       width: 17.58em;
       color: #fff;
       font-size: 64em;
+      font-size: 64px;
       font-weight: bold;
       text-align: center;
-      line-height: 1.2;
       margin-bottom: 0.75em;
+      line-height: 72px;
     }
 
     .btn-group {

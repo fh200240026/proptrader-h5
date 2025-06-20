@@ -1607,7 +1607,7 @@ export const TEXTS = {
       VEBSON_USERS: 'V Prop Trader用户',
       COUNTRIES_WORLDWIDE: '全球国家',
       HIGH_SUCCESS_RATE: '高成功率',
-      RESET_ACCOUNT_RATE: '重置账户率'
+      RESET_ACCOUNT_RATE: '重置账户'
     },
     TRADER_TESTIMONIALS: {
       TITLE: '我们的交易者怎么说',
@@ -2582,7 +2582,8 @@ export const PC_TEXT = {
     }
   },
   FOOTER: {
-    HEADER: '发现您的潜力，成为V Prop Trader',
+    HEADER1: '胜利从这里开始！',
+    HEADER2: 'V Prop Trader',
     HEADER_BTN1: '开始挑战',
     HEADER_BTN2: '免费试用',
     BAR: {
@@ -2800,7 +2801,7 @@ export const PC_TEXT = {
     PAGE_TITLE: '关于我们',
     BANNER: {
       TITLE: '关于我们',
-      SUBTITLE: 'V Prop Trader——每个人的首选CFD经纪商'
+      SUBTITLE: 'V Prop Trader - 胜利从这里开始'
     },
     STORY: {
       TITLE: 'V Prop Trader故事',

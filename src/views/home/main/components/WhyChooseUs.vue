@@ -131,7 +131,7 @@ const statItems = computed(() => {
     } else {
       return {
         type,
-        highlight: dataContent,
+        highlight: index !== 5 ? dataContent : '\u00A0',
         description
       }
     }
