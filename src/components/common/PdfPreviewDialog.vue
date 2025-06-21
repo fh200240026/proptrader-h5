@@ -4,7 +4,7 @@
     :style="{ height: '80%' }"
     round
     position="bottom"
-    :close-on-click-overlay="false"
+    :close-on-click-overlay="true"
     :close-on-popstate="false"
     :safe-area-inset-top="true"
     :safe-area-inset-bottom="true"
