@@ -171,7 +171,7 @@ const handleDownload = async platform => {
     }
   }
   .mt5-img {
-    width: 522px;
+    width: 471px;
   }
 }
 .mt5-card-iist {

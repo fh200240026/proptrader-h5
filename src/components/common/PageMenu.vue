@@ -283,10 +283,10 @@ const menuList = computed(() => {
       type: MenuType.LEADERBOARD
     },
     {
-      icon: iconChat,
-      text: t('MENU.CHAT'),
-      href: ROUTES.CHAT,
-      type: MenuType.CHAT
+      icon: iconFaq,
+      text: t('MENU.FAQ'),
+      href: ROUTES.FAQ,
+      type: MenuType.FAQ
     }
   ]
 

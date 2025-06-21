@@ -99,9 +99,6 @@
         </div>
       </div>
       <div class="prop-trader-main">
-        <div v-if="userStore?.userInfo?.infoCompleteProgress !== 3" class="auth-con">
-          <AuthCard />
-        </div>
         <router-view />
       </div>
     </div>

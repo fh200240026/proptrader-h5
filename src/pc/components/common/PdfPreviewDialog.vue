@@ -5,6 +5,7 @@
     width="50%"
     :before-close="handleClose"
     class="ignore-pdf-preview-dialog"
+    modal-class="ignore-pdf-preview-dialog-modal"
     append-to-body
     align-center
     :close-on-click-modal="false"
@@ -230,7 +231,7 @@ onBeforeUnmount(() => {
 </style>
 
 <style lang="scss">
-.el-overlay {
+.ignore-pdf-preview-dialog-modal {
   z-index: 20000 !important;
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="open" title="KYC" width="800" :before-close="handleCancel">
+  <el-dialog v-model="open" title="KYC" width="800" append-to="body" :before-close="handleCancel">
     <OpenAccount v-if="step === 0" :ref="el => (formRef = el)" />
     <Identification v-else :ref="el => (formRef = el)" />
     <template #footer>

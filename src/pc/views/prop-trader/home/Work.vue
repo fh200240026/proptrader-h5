@@ -5,7 +5,7 @@
     <div class="tab-con">
       <el-segmented v-model="type" :options="tabs" style="background-color: #eee" />
     </div>
-    <div class="card-list">
+    <div :class="['card-list', `type-${type}`]">
       <div v-if="type !== 0" class="card-item left">
         <div class="card-header">{{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.TITLE') }}</div>
         <div class="left-content">
@@ -159,9 +159,11 @@ const propTraderList = computed(() =>
   }
   .card-list {
     display: flex;
+    justify-content: center;
     gap: 24px;
     padding: 0 30px;
     .card-item {
+      max-width: 500px;
       .card-header {
         padding: 12px 20px;
         text-align: center;
@@ -228,6 +230,11 @@ const propTraderList = computed(() =>
         .card-header {
           background: #e35728;
         }
+      }
+    }
+    &.type-2 {
+      .card-item {
+        max-width: unset;
       }
     }
     @media screen and (max-width: 1200px) {

@@ -156,14 +156,15 @@ watch(
     width: 100%;
     height: 100%;
     border-radius: 12px;
-    background: linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
-      linear-gradient(
-        202deg,
-        rgb(255 243 23 / 23.5%) -2%,
-        rgb(255 255 255 / 0%) 51%,
-        rgb(255 255 255 / 0%) 51%
-      ),
-      linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+    // background:
+    // linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+    // linear-gradient(
+    //   202deg,
+    //   rgb(255 243 23 / 23.5%) -2%,
+    //   rgb(255 255 255 / 0%) 51%,
+    //   rgb(255 255 255 / 0%) 51%
+    // ),
+    // linear-gradient(179deg, #ffd19f -17%, #fff 45%);
     content: '';
   }
 }

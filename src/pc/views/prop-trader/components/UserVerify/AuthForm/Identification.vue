@@ -1,5 +1,5 @@
 <template>
-  <el-form ref="form" :model="formData" :rules="rules" label-width="auto" label-position="top">
+  <el-form id="kycForm" :model="formData" :rules="rules" label-width="auto" label-position="top">
     <el-row :gutter="20">
       <el-col :span="12">
         <el-form-item :label="$t('PC.VERIFY.accountOpening.firstName')" prop="firstName">
@@ -12,16 +12,16 @@
         </el-form-item>
       </el-col>
       <el-col :span="12">
-        <el-form-item prop="nationalityCountryId">
-          <template #label>
-            <span style="display: inline-flex; align-items: center">
-              <span>{{ $t('PC.VERIFY.accountOpening.nationality') }}</span>
-              <el-tooltip :content="$t('PC.VERIFY.accountOpening.nationalityTip')" placement="top">
-                <el-icon style="margin-left: 5px; color: #e35728"><Warning /></el-icon>
-              </el-tooltip>
-            </span>
-          </template>
-          <el-select v-model="formData.nationalityCountryId" disabled @change="handleCountryChange">
+        <el-form-item
+          :label="$t('PC.VERIFY.accountOpening.nationality')"
+          prop="nationalityCountryId"
+        >
+          <el-select
+            v-model="formData.nationalityCountryId"
+            append-to="body"
+            disabled
+            @change="handleCountryChange"
+          >
             <el-option
               v-for="option in countryList"
               :key="option.value"
@@ -33,7 +33,7 @@
       </el-col>
       <el-col :span="12">
         <el-form-item :label="$t('PC.VERIFY.identification.type')" prop="type">
-          <el-select v-model="formData.type">
+          <el-select v-model="formData.type" append-to="body">
             <el-option
               v-for="option in [
                 { value: 0, text: $t('PC.VERIFY.identification.identification') },

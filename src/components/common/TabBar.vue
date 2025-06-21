@@ -33,21 +33,21 @@
         <span class="tab-text">{{ $t('TABBAR.CHAT') }}</span>
       </van-tabbar-item> -->
 
-      <van-tabbar-item @click="handleTabClick('/faq')">
-        <template #icon="props">
-          <img :src="getTabIcon('faq', active === 3)" class="faq-icon" />
-        </template>
-        <span class="tab-text">{{ $t('TABBAR.FAQ') }}</span>
-      </van-tabbar-item>
-
       <van-tabbar-item @click="handleTabClick('/home/promotions')">
         <template #icon="props">
           <div class="icon-wrapper">
-            <img :src="getTabIcon('promotions', active === 4)" />
+            <img :src="getTabIcon('promotions', active === 3)" />
             <div v-if="couponCount > 0" class="badge">{{ couponCount }}</div>
           </div>
         </template>
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
+      </van-tabbar-item>
+
+      <van-tabbar-item @click="handleTabClick('/chat')">
+        <template #icon="props">
+          <img :src="getTabIcon('chat', active === 4)" class="chat-icon" />
+        </template>
+        <span class="tab-text">{{ $t('TABBAR.CHAT') }}</span>
       </van-tabbar-item>
     </van-tabbar>
 
@@ -94,9 +94,8 @@ watch(
 
     if (path.startsWith('/home/main')) active.value = 2
     else if (path.startsWith('/account')) active.value = 1
-    else if (path.startsWith('/chat')) active.value = 3
-    else if (path.startsWith('/faq')) active.value = 3
-    else if (path.startsWith('/home/promotions')) active.value = 4
+    else if (path.startsWith('/chat')) active.value = 4
+    else if (path.startsWith('/home/promotions')) active.value = 3
     else active.value = 2
   },
   { immediate: true }
@@ -112,9 +111,8 @@ watch(
       const path = route.path
       if (path.startsWith('/home/main')) active.value = 2
       else if (path.startsWith('/account')) active.value = 1
-      else if (path.startsWith('/chat')) active.value = 3
-      else if (path.startsWith('/faq')) active.value = 3
-      else if (path.startsWith('/home/promotions')) active.value = 4
+      else if (path.startsWith('/chat')) active.value = 4
+      else if (path.startsWith('/home/promotions')) active.value = 3
       else active.value = 2
     }
   }
@@ -162,17 +160,17 @@ const tabIcons = {
     active: accountActiveIcon,
     default: accountIcon
   },
-  // chat: {
-  //     active: chatActiveIcon,
-  //     default: chatIcon
-  // },
-  faq: {
-    active: faqActiveIcon,
-    default: faqIcon
+  chat: {
+    active: chatActiveIcon,
+    default: chatIcon
   },
   promotions: {
     active: promotionsActiveIcon,
     default: promotionsIcon
+  },
+  faq: {
+    active: faqActiveIcon,
+    default: faqIcon
   }
 }
 
@@ -222,6 +220,12 @@ const getTabIcon = (type, isActive) => {
       width: 18px;
       height: 23px;
       margin-top: -4px;
+      margin-bottom: 2px;
+    }
+    .chat-icon {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
       margin-bottom: 2px;
     }
 

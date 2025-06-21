@@ -29,6 +29,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import CommonDialog from '@/pc/components/common/CommonDialog.vue'
+import { useUserVerifyStore } from '@/stores/user-verify'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -67,10 +68,12 @@ const isShowUnderReview = computed({
 })
 
 // 跳转到KYC页面
+const userVerifyStore = useUserVerifyStore()
 const handleGoToKyc = () => {
   emit('update:visible', false)
   emit('go-to-kyc')
-  router.push({ name: ROUTES.PC.PROP_TRADER_INFO_PC })
+  // router.push({ name: ROUTES.PC.PROP_TRADER_INFO_PC })
+  userVerifyStore.openVerify = true
 }
 
 defineOptions({
@@ -91,14 +94,15 @@ defineOptions({
 
   &::after {
     border-radius: 12px !important;
-    background: linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
-      linear-gradient(
-        205deg,
-        rgb(255 243 23 / 23.5%) -2%,
-        rgb(255 255 255 / 0%) 48%,
-        rgb(255 255 255 / 0%) 48%
-      ),
-      linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
+    // background:
+    //   linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
+    //   linear-gradient(
+    //     205deg,
+    //     rgb(255 243 23 / 23.5%) -2%,
+    //     rgb(255 255 255 / 0%) 48%,
+    //     rgb(255 255 255 / 0%) 48%
+    //   ),
+    //   linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
   }
 
   /* 自定义dialog内容容器 */

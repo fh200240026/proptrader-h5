@@ -4,6 +4,7 @@
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <div class="banner-con">
+          <div class="banner-bac"></div>
           <div class="banner-title">{{ t('TRADING.BANNER.TITLE') }}</div>
           <div class="banner-desc">{{ t('TRADING.BANNER.DESC') }}</div>
         </div>
@@ -62,21 +63,35 @@ const { keepScrollWrapper } = useKeepScroll()
     color: #fff;
     .banner-con {
       background-color: #003640;
-      background-image: url(@/assets/images/pc/trading/banner.png);
-      background-size: cover;
       height: 820px;
       text-align: center;
       padding-top: 316px;
+      position: relative;
+      .banner-bac {
+        width: 100%;
+        height: 100%;
+        background-image: url(@/assets/images/pc/trading/banner.png);
+        background-size: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        opacity: 0.25;
+      }
       .banner-title {
         font-size: 100px;
         font-weight: 800;
         line-height: 132px;
         margin-bottom: 56px;
+        position: relative;
+        z-index: 2;
       }
       .banner-desc {
         font-size: 24px;
         font-weight: 500;
         line-height: 36px;
+        position: relative;
+        z-index: 2;
       }
     }
     .trading-content {
