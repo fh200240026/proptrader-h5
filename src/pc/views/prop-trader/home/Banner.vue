@@ -102,7 +102,7 @@ $margin-bottom: 87.5px;
   height: 80em;
   font-family: $font-family-sf-ui-display;
   font-size: 0.46vw;
-  background-image: url('@/assets/images/pc/prop-trader/home-banner.png');
+  background-image: url('@/pc/assets/images/home/pc-home-banner1@2x.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-color: #05064c;
@@ -110,7 +110,7 @@ $margin-bottom: 87.5px;
 
   .info-content {
     padding: 15em 10.9em 0;
-    color: #fff;
+    color: #333;
 
     .info-item {
       font-size: 3.6em;
