@@ -2623,7 +2623,7 @@ export const PC_TEXT = {
       WORK: {
         TITLE: 'V Prop Trader挑战<span style="color:#e35728">如何运作</span>',
         DESC: '成功通过挑战阶段和评估阶段，即可成为Prop Trader。',
-        INSTANT: '极速',
+        INSTANT: '即时',
         STEP1: '一步',
         STEP2: '两步',
         BECOME_PROP_TRADER: {

@@ -207,7 +207,9 @@ const isUserVerified = computed(() => {
 
 // 语言
 const currentLocale = computed(() => locale.value)
-const currentLocaleName = computed(() => SUPPORTED_LOCALES_NAME[currentLocale.value])
+const currentLocaleName = computed(
+  () => SUPPORTED_LOCALES_NAME[SUPPORTED_LOCALES_MAP[currentLocale.value]]
+)
 
 // 检查语言代码是否匹配
 const isLocaleMatch = (code1, code2) => {

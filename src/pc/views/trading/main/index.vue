@@ -76,7 +76,6 @@ const { keepScrollWrapper } = useKeepScroll()
         top: 0;
         left: 0;
         z-index: 1;
-        opacity: 0.25;
       }
       .banner-title {
         font-size: 100px;

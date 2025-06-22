@@ -1,5 +1,12 @@
 <template>
-  <el-form id="kycForm" :model="formData" :rules="rules" label-width="auto" label-position="top">
+  <el-form
+    id="kycForm"
+    ref="form"
+    :model="formData"
+    :rules="rules"
+    label-width="auto"
+    label-position="top"
+  >
     <el-row :gutter="20">
       <el-col :span="12">
         <el-form-item :label="$t('PC.VERIFY.accountOpening.firstName')" prop="firstName">
