@@ -36,7 +36,11 @@ export function setupI18n(app) {
   const storedLocale = getStoredLocale()
   const browserLocale = getBrowserLocale()
   // 优先使用存储的语言,其次使用浏览器语言,最后默认英文
-  const locale = storedLocale || browserLocale || 'en-US'
+  let locale = storedLocale || browserLocale || 'en-US'
+  if (['zh', 'zh-CN'].includes(locale)) {
+    locale = 'en-US'
+    setStoredLocale(locale)
+  }
   console.log('locale: ', locale)
   i18n = createI18n({
     legacy: false,
@@ -45,7 +49,7 @@ export function setupI18n(app) {
     fallbackLocale: 'en-US', // 设置回退语言
     messages: {
       en: enUS,
-      zh: zhCN,
+      // zh: zhCN,
       hi: hiIN,
       ms: msMY,
       th: thTH,
@@ -56,7 +60,7 @@ export function setupI18n(app) {
       fr: frFR,
       es: esES,
       pt: ptPT,
-      'zh-CN': zhCN,
+      // 'zh-CN': zhCN,
       'en-US': enUS,
       'hi-IN': hiIN,
       'ms-MY': msMY,

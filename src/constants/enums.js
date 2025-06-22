@@ -11,7 +11,7 @@ export const SUPPORTED_LOCALES = [
   'ms-MY',
   'th-TH',
   'vi-VN',
-  'zh-CN',
+  // 'zh-CN',
   'ar-SA',
   'fr-FR'
   // 'id-ID',
@@ -70,8 +70,8 @@ export const SUPPORTED_LOCALES_NAME = {
   'ar-SA': 'العربية',
   'fr-FR': 'Français',
   'es-ES': 'Español',
-  'pt-PT': 'Português',
-  'zh-CN': '中文'
+  'pt-PT': 'Português'
+  // 'zh-CN': '中文'
 }
 
 export const VERIFICATION_CODE_TYPES = {
