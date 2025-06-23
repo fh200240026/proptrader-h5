@@ -1,5 +1,20 @@
 <template>
   <div class="email-login">
+    <div
+      class="pc-phase-selector"
+      v-option-group="{
+        value: registerType,
+        onChange: handleRegisterTypeConfirm
+      }"
+    >
+      <div class="pc-phase-option" :class="{ active: registerType === 0 }" :data-option="0">
+        Email
+      </div>
+      <div class="pc-phase-option" :class="{ active: registerType === 2 }" :data-option="2">
+        Whatsapp
+      </div>
+    </div>
+
     <div class="input-wrapper">
       <el-select
         v-model="formData.country"
@@ -50,32 +65,6 @@
         clearable
         @blur="handleContactInfoBlur"
       >
-        <template #left-icon>
-          <div class="register-type-selector">
-            <el-select
-              v-model="registerType"
-              popper-class="country-select-popper"
-              class="country-select-con"
-              @change="handleRegisterTypeConfirm"
-            >
-              <el-option
-                v-for="item in [
-                  {
-                    value: 0,
-                    text: 'Email'
-                  },
-                  {
-                    value: 2,
-                    text: 'Whatsapp'
-                  }
-                ]"
-                :key="item.value"
-                :label="item.text"
-                :value="item.value"
-              />
-            </el-select>
-          </div>
-        </template>
       </van-field>
     </div>
 
@@ -553,7 +542,7 @@ const handlePrivacyPolicyClick = () => {
 }
 
 const handleRegisterTypeConfirm = value => {
-  registerType.value = value
+  registerType.value = Number(value)
   formData.contact = ''
   // 清空所有联系方式相关字段，让用户重新填写
   formData.phone = ''
@@ -875,6 +864,51 @@ defineExpose({
 
     .phone-code {
       color: $text-gray-5;
+    }
+  }
+}
+
+.pc-phase-selector {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 4px;
+  background: rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 12px;
+
+  .pc-phase-option {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: normal;
+    border-radius: 8px;
+    line-height: normal;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &.active {
+      background: #e25728;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .pc-popular-tag {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      padding: 2px 8px;
+      background: #e25728;
+      color: #fff;
+      font-size: 10px;
+      transform: translateX(-50%);
+      border-radius: 4px;
+      white-space: nowrap;
     }
   }
 }

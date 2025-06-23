@@ -77,27 +77,39 @@
             </div>
           </div>
         </div>
-        <div class="img-group">
-          <div class="img-item">
-            <div class="title">{{ $t('PC.FOOTER.BAR.PAYMENT') }}</div>
-            <div class="img-list">
-              <img class="img" src="@/assets/images/pc-footer/icon/visa.png" alt="visa" />
-              <img class="img" src="@/assets/images/pc-footer/icon/astropay.png" alt="astropay" />
-              <img
-                class="img"
-                src="@/assets/images/pc-footer/icon/applepay@2x.png"
-                alt="applepay"
-              />
-              <img class="img" src="@/assets/images/pc-footer/icon/ms.png" alt="ms" />
-              <img
-                class="img mini"
-                src="@/assets/images/pc-footer/icon/Paysafecard@2x.png"
-                alt="Paysafecard"
-              />
-            </div>
+      </div>
+    </div>
+    <div class="footer-footer">
+      <div class="footer-info-text">
+        All information provided on this site is intended solely for educational purposes related to
+        trading on financial markets and does not serve in any way as a specific investment
+        recommendation, business recommendation, investment opportunity analysis or similar general
+        recommendation regarding the trading of investment instruments. V Prop Trder only provides
+        services of simulated trading and educational tools for traders. The information on this
+        site is not directed at residents in any country or jurisdiction where such distribution or
+        use would be contrary to local laws or regulations. V Prop Trder companies do not act as a
+        broker. The offered technical solution for the V Prop Trder platforms and data feed is
+        powered by liquidity providers.
+      </div>
+
+      <div class="img-group">
+        <div class="img-item">
+          <div class="title">{{ $t('PC.FOOTER.BAR.PAYMENT') }}</div>
+          <div class="img-list">
+            <img class="img" src="@/assets/images/pc-footer/icon/visa.png" alt="visa" />
+            <img class="img" src="@/assets/images/pc-footer/icon/astropay.png" alt="astropay" />
+            <img class="img" src="@/assets/images/pc-footer/icon/applepay@2x.png" alt="applepay" />
+            <img class="img" src="@/assets/images/pc-footer/icon/ms.png" alt="ms" />
+            <img
+              class="img mini"
+              src="@/assets/images/pc-footer/icon/Paysafecard@2x.png"
+              alt="Paysafecard"
+            />
           </div>
         </div>
       </div>
+
+      <div class="footer-copyright">Copyright © 2025 VPropTrader. All Rights Reserved</div>
     </div>
   </div>
 </template>
@@ -164,7 +176,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
   .footer-bar {
     display: flex;
     justify-content: center;
-    padding: 64em 0 160em;
+    padding: 64em 0 0;
     background: #01272e;
     color: #fff;
 
@@ -261,49 +273,68 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
           }
         }
       }
+    }
+  }
 
-      .img-group {
+  .footer-footer {
+    background: #01272e;
+    padding: 20em 0 160em;
+    .footer-info-text {
+      text-align: center;
+      font-size: 16em;
+      line-height: 1.4;
+      color: #fff;
+      opacity: 0.88;
+      padding: 0 7em;
+    }
+    .img-group {
+      display: flex;
+      justify-content: center;
+      gap: 100em;
+      margin-top: 32em;
+
+      .img-list {
         display: flex;
-        gap: 100em;
+        align-items: center;
+        gap: 24em;
 
-        .img-list {
-          margin-top: 32em;
-          display: flex;
-          align-items: center;
-          gap: 24em;
+        .img {
+          height: 32em;
+        }
+
+        .mini {
+          height: 24em;
+        }
+
+        &.large {
+          margin-top: unset;
 
           .img {
-            height: 32em;
+            height: 48em;
+          }
+        }
+
+        // 社交媒体链接样式
+        .social-link {
+          display: inline-block;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-2em);
+            opacity: 0.8;
           }
 
-          .mini {
-            height: 24em;
-          }
-
-          &.large {
-            margin-top: unset;
-
-            .img {
-              height: 48em;
-            }
-          }
-
-          // 社交媒体链接样式
-          .social-link {
-            display: inline-block;
-            transition: all 0.3s ease;
-
-            &:hover {
-              transform: translateY(-2em);
-              opacity: 0.8;
-            }
-
-            .img {
-              display: block;
-            }
+          .img {
+            display: block;
           }
         }
       }
+    }
+    .footer-copyright {
+      font-size: 16em;
+      margin-top: 2em;
+      text-align: center;
+      color: #fff;
     }
   }
 }
