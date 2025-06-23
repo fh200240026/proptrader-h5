@@ -522,7 +522,8 @@ export const TEXTS = {
     SAVE_SUCCESS: 'تم الحفظ بنجاح',
     SAVE_FAILED: 'فشل الحفظ',
     PASSWORD_UPDATED: 'تم تحديث كلمة المرور بنجاح',
-    STATUS: 'الحالة'
+    STATUS: 'الحالة',
+    PLACEHOLDER: 'الرجاء إدخال'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'فشل في جلب كلمات المرور: {message}',
@@ -2366,7 +2367,8 @@ time.<br/>
       LEVEL_DETAIL: 'التفاصيل',
       COMMISSION_TYPE: 'نوع العمولة',
       COMMISSION_TYPE_DIRECT: 'عمولة العميل المباشر',
-      COMMISSION_TYPE_TEAM_BONUS: 'مكافأة الفريق'
+      COMMISSION_TYPE_TEAM_BONUS: 'مكافأة الفريق',
+      COMMISSION_INFO_TOOLTIP: 'سوف نقدم لك عمولة بناءً على مبلغ المبيعات'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'مكافأة الفريق',

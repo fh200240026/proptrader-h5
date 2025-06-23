@@ -522,7 +522,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     SAVE_SUCCESS: 'Berjaya disimpan',
     SAVE_FAILED: 'Gagal menyimpan',
     PASSWORD_UPDATED: 'Kata sandi berhasil diubah',
-    STATUS: 'Status'
+    STATUS: 'Status',
+    PLACEHOLDER: 'Silakan masukkan'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata sandi: {message}',
@@ -2383,7 +2384,8 @@ time.<br/>
       LEVEL_DETAIL: 'Detail',
       COMMISSION_TYPE: 'Jenis Komisi',
       COMMISSION_TYPE_DIRECT: 'Komisi klien langsung',
-      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Tim'
+      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Tim',
+      COMMISSION_INFO_TOOLTIP: 'Kami akan memberikan komisi berdasarkan jumlah penjualan Anda'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'Bonus Tim',

@@ -522,7 +522,8 @@ export const TEXTS = {
     SAVE_SUCCESS: '保存成功',
     SAVE_FAILED: '保存失败',
     PASSWORD_UPDATED: '密码更新成功',
-    STATUS: '状态'
+    STATUS: '状态',
+    PLACEHOLDER: '请输入'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: '获取密码失败: {message}',
@@ -2356,7 +2357,8 @@ time.<br/>
       LEVEL_DETAIL: '详情',
       COMMISSION_TYPE: '佣金类型',
       COMMISSION_TYPE_DIRECT: '直属佣金',
-      COMMISSION_TYPE_TEAM_BONUS: '团队奖金'
+      COMMISSION_TYPE_TEAM_BONUS: '团队奖金',
+      COMMISSION_INFO_TOOLTIP: '我们根据您的销售金额给予您佣金'
     },
     TEAM_BONUS_INFO: {
       TITLE: '团队奖金说明',

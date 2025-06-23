@@ -520,7 +520,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     SAVE_SUCCESS: 'Lưu thành công',
     SAVE_FAILED: 'Lưu thất bại',
     PASSWORD_UPDATED: 'Mật khẩu đã được cập nhật',
-    STATUS: 'Trạng thái'
+    STATUS: 'Trạng thái',
+    PLACEHOLDER: 'Vui lòng nhập'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Không thể lấy mật khẩu: {message}',
@@ -2383,7 +2384,8 @@ time.<br/>
       LEVEL_DETAIL: 'Chi tiết',
       COMMISSION_TYPE: 'Loại hoa hồng',
       COMMISSION_TYPE_DIRECT: 'Hoa hồng khách hàng trực tiếp',
-      COMMISSION_TYPE_TEAM_BONUS: 'Thưởng đội'
+      COMMISSION_TYPE_TEAM_BONUS: 'Thưởng đội',
+      COMMISSION_INFO_TOOLTIP: 'Chúng tôi sẽ trả hoa hồng cho bạn dựa trên số tiền bán hàng'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'Thưởng đội',

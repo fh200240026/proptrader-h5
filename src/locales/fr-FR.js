@@ -527,7 +527,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     SAVE_SUCCESS: 'Enregistré avec succès',
     SAVE_FAILED: "Échec de l'enregistrement",
     PASSWORD_UPDATED: 'Mot de passe modifié avec succès',
-    STATUS: 'Statut'
+    STATUS: 'Statut',
+    PLACEHOLDER: 'Veuillez entrer'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Échec de la récupération des mots de passe : {message}',
@@ -2390,7 +2391,8 @@ time.<br/>
       LEVEL_DETAIL: 'Détail',
       COMMISSION_TYPE: 'Type de commission',
       COMMISSION_TYPE_DIRECT: 'Commission client direct',
-      COMMISSION_TYPE_TEAM_BONUS: "Bonus d'équipe"
+      COMMISSION_TYPE_TEAM_BONUS: "Bonus d'équipe",
+      COMMISSION_INFO_TOOLTIP: 'Nous vous donnerons une commission basée sur le montant des ventes'
     },
     TEAM_BONUS_INFO: {
       TITLE: "Bonus d'équipe",

@@ -538,7 +538,8 @@ export const TEXTS = {
     SAVE_SUCCESS: 'محفوظ کرنے میں موفق',
     SAVE_FAILED: 'محفوظ کرنے میں ناکام',
     PASSWORD_UPDATED: 'پاس ورڈ موفقیت سے تبدیل ہو گیا',
-    STATUS: 'حالت'
+    STATUS: 'حالت',
+    PLACEHOLDER: 'براہ کرم درج کریں'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'پاس ورڈز حاصل کرنے میں ناکام: {message}',
@@ -2396,7 +2397,8 @@ time.<br/>
       LEVEL_DETAIL: 'تفصیل',
       COMMISSION_TYPE: 'کمیشن کی قسم',
       COMMISSION_TYPE_DIRECT: 'براہ راست کلائنٹ کمیشن',
-      COMMISSION_TYPE_TEAM_BONUS: 'ٹیم بونس'
+      COMMISSION_TYPE_TEAM_BONUS: 'ٹیم بونس',
+      COMMISSION_INFO_TOOLTIP: 'ہم آپ کو فروخت کی رقم کی بنیاد پر کمیشن دیں گے'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'ٹیم بونس',
