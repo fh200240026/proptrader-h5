@@ -1,9 +1,7 @@
 export const ROUTES = {
   ROOT: 'Root',
   HOME: 'Home',
-  HOME_OLD: 'HomeOld',
   HOME_MAIN: 'HomeMain',
-  HOME_OLD_MAIN: 'HomeOldMain',
   ACCOUNT: 'Account',
   ACCOUNT_MAIN: 'AccountMain',
   ACCOUNT_DETAIL: 'AccountDetail',
