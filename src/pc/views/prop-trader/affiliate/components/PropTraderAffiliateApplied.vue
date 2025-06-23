@@ -345,8 +345,7 @@ const withdrawPageSize = ref(10)
 
 // 本地数据
 const allCommissionRecords = ref([])
-const totalCommissionRecords = ref(1)
-const totalWithdrawRecords = ref(13)
+const allWithdrawRecords = ref([])
 
 // 佣金结构数据
 const commissionStructureData = ref([
@@ -424,41 +423,23 @@ const withdrawRecords = computed(() => {
   return commissionWithdrawLogData.value?.records || []
 })
 
-// 显示的佣金记录（用于演示）
+// 显示的佣金记录
 const displayCommissionRecords = computed(() => {
-  if (allCommissionRecords.value.length > 0) {
-    return allCommissionRecords.value
-  }
-  // 返回示例数据
-  return [
-    {
-      createTime: '2024-10-12 13:15:49',
-      email: 'xuemei@comein.club',
-      productBalance: '5000',
-      billAmount: '7.68',
-      commissionRate: 0.08,
-      commission: '0.61',
-      type: 1
-    }
-  ]
+  return allCommissionRecords.value
 })
 
-// 显示的提现记录（用于演示）
+// 显示的提现记录
 const displayWithdrawRecords = computed(() => {
-  if (withdrawRecords.value.length > 0) {
-    return withdrawRecords.value
-  }
-  // 返回示例数据
-  return Array.from({ length: 10 }, (_, index) => ({
-    createTime: `2025-${String(6 - Math.floor(index / 3)).padStart(2, '0')}-${String(
-      17 - index
-    ).padStart(2, '0')} 10:${String(40 + index).padStart(2, '0')}:${String(38 - index).padStart(
-      2,
-      '0'
-    )}`,
-    amount: index < 2 ? '540.61' : ['0.61', '70', '80', '90', '20', '30', '40', '50'][index % 8],
-    state: COMMISSION_WITHDRAW_STATE.SUCCESS
-  }))
+  return allWithdrawRecords.value
+})
+
+// 计算总记录数
+const totalCommissionRecords = computed(() => {
+  return commissionLogData.value?.dataCount || 0
+})
+
+const totalWithdrawRecords = computed(() => {
+  return commissionWithdrawLogData.value?.dataCount || 0
 })
 
 // 状态类型映射
@@ -578,6 +559,9 @@ const fetchCashableCommission = async () => {
 
 const fetchCommissionLog = async () => {
   const params = {
+    email: accountInput.value,
+    startDate: dateRange.value?.[0] || '',
+    endDate: dateRange.value?.[1] || '',
     page: currentPage.value,
     limit: pageSize.value
   }
@@ -590,7 +574,8 @@ const fetchCommissionWithdrawLog = async () => {
     page: withdrawCurrentPage.value,
     limit: withdrawPageSize.value
   }
-  return commissionWithdrawLogStore.fetchCommissionWithdrawLog(params)
+  await commissionWithdrawLogStore.fetchCommissionWithdrawLog(params)
+  allWithdrawRecords.value = commissionWithdrawLogData.value?.records || []
 }
 
 // 清空筛选条件
@@ -793,6 +778,7 @@ defineOptions({
 
         .filter-inputs {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           gap: 16px;
         }
@@ -838,7 +824,7 @@ defineOptions({
 
       .stat-item {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         gap: 8px;
 
         .stat-label {
