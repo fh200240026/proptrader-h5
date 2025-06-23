@@ -2,19 +2,12 @@ import { ROUTES } from '@/constants/routes'
 import commonRoutes from './common-router'
 
 // 导入移动端组件
-import HomeOld from '@/views/home_old/index.vue'
-import HomeOldMain from '@/views/home_old/main/index.vue'
-import ChallengeRules from '@/views/home_old/challenge-rules/index.vue'
-import HomeStepPhaseOne from '@/views/home_old/step/PhaseOne.vue'
-import HomeStepPhaseTwo from '@/views/home_old/step/PhaseTwo.vue'
-import HomeTradingConditionPhaseOne from '@/views/home_old/tradingCondition/PhaseOne.vue'
-import HomeTradingConditionPhaseTwo from '@/views/home_old/tradingCondition/PhaseTwo.vue'
 import FreeAccount from '@/views/free-account/index.vue'
 import PayLater from '@/views/pay-later/index.vue'
 import Certificate from '@/views/certificate/index.vue'
 import Home from '@/views/home/index.vue'
 import HomeMain from '@/views/home/main/index.vue'
-import Leaderboard from '@/views/home_old/leaderboard/index.vue'
+import Leaderboard from '@/views/home/leaderboard/index.vue'
 import Promotions from '@/views/home/promotions/index.vue'
 import PromotionDetail from '@/views/home/promotions/detail/index.vue'
 import Account from '@/views/account/index.vue'
@@ -65,73 +58,6 @@ export const mobileNestedRoutes = [
     children: [
       ...commonRoutes,
       {
-        path: '/home-old',
-        name: ROUTES.HOME_OLD,
-        component: HomeOld,
-        redirect: '/home-old/main',
-        meta: {
-          keepAlive: true,
-          themeColor: '#03242a'
-        },
-        children: [
-          {
-            path: 'main',
-            name: ROUTES.HOME_OLD_MAIN,
-            component: HomeOldMain,
-            meta: {
-              keepAlive: true
-            }
-          },
-          {
-            path: 'challenge-rules',
-            name: ROUTES.CHALLENGE_RULES,
-            component: ChallengeRules
-          },
-          {
-            path: 'leaderboard',
-            name: ROUTES.LEADERBOARD,
-            component: Leaderboard
-          },
-          {
-            path: 'promotions',
-            name: ROUTES.PROMOTIONS,
-            component: Promotions,
-            children: [
-              {
-                path: 'detail/:id',
-                name: ROUTES.PROMOTION_DETAIL,
-                component: PromotionDetail
-              }
-            ]
-          },
-          {
-            path: 'step-phase-one',
-            name: ROUTES.HOME_STEP_PHASE_ONE,
-            component: HomeStepPhaseOne
-          },
-          {
-            path: 'step-phase-two',
-            name: ROUTES.HOME_STEP_PHASE_TWO,
-            component: HomeStepPhaseTwo
-          },
-          {
-            path: 'trading-condition-phase-one',
-            name: ROUTES.HOME_TRADING_CONDITION_PHASE_ONE,
-            component: HomeTradingConditionPhaseOne
-          },
-          {
-            path: 'trading-condition-phase-two',
-            name: ROUTES.HOME_TRADING_CONDITION_PHASE_TWO,
-            component: HomeTradingConditionPhaseTwo
-          },
-          {
-            path: 'chat',
-            name: ROUTES.CHAT,
-            component: Chat
-          }
-        ]
-      },
-      {
         path: '/home',
         name: ROUTES.HOME,
         component: Home,
@@ -154,6 +80,11 @@ export const mobileNestedRoutes = [
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
             component: Promotions
+          },
+          {
+            path: 'leaderboard',
+            name: ROUTES.LEADERBOARD,
+            component: Leaderboard
           }
         ]
       },
