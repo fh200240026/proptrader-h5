@@ -8,7 +8,7 @@
     </div>
 
     <div class="statistics-info">
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.EQUITY') }}</span>
@@ -25,7 +25,7 @@
         </div>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.BALANCE') }}</span>
@@ -40,7 +40,7 @@
         </div>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.TRADES') }}</span>
@@ -60,7 +60,7 @@
         </div>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.LOTS') }}</span>
@@ -80,7 +80,7 @@
         </div>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.WIN_RATE') }}</span>
@@ -100,7 +100,7 @@
         </div>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <div class="info-item-left">
           <div class="label-container">
             <span class="label">{{ t('ACCOUNT_DETAIL.STATISTICS.LABELS.SHARPE_RATIO') }}</span>
@@ -212,7 +212,7 @@ const showInfoDialog = info => {
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .statistics-header {
     display: flex;
@@ -247,22 +247,22 @@ const showInfoDialog = info => {
       height: 50px;
       padding: 10px 14px;
       background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 13px;
+      border-radius: 6px;
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        border-radius: 13px;
-      }
+      // &::before {
+      //   content: '';
+      //   position: absolute;
+      //   inset: 0;
+      //   padding: 1px;
+      //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+      //   mask:
+      //     linear-gradient(#fff 0 0) content-box,
+      //     linear-gradient(#fff 0 0);
+      //   mask-composite: xor;
+      //   mask-composite: exclude;
+      //   pointer-events: none;
+      //   border-radius: 13px;
+      // }
 
       .info-item-left,
       .info-item-right {

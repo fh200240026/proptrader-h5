@@ -6,7 +6,7 @@
       </h3>
     </div>
 
-    <div class="account-features-table">
+    <div class="account-features-table" v-pseudo-class:before="'gradient-border-3'">
       <!-- 表头 -->
       <div class="table-header">
         <div class="col feature">
@@ -133,7 +133,7 @@ const crossIcon = new URL('@/assets/images/icon_cross@2x.png', import.meta.url).
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .account-features-header {
     display: flex;
@@ -151,24 +151,24 @@ const crossIcon = new URL('@/assets/images/icon_cross@2x.png', import.meta.url).
 
   .account-features-table {
     position: relative;
-    border-radius: 13px;
+    border-radius: 6px;
     overflow: hidden;
     margin-bottom: 20px;
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      border-radius: 13px;
-    }
+    // &::before {
+    //   content: '';
+    //   position: absolute;
+    //   inset: 0;
+    //   padding: 1px;
+    //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
+    //   mask:
+    //     linear-gradient(#fff 0 0) content-box,
+    //     linear-gradient(#fff 0 0);
+    //   mask-composite: xor;
+    //   mask-composite: exclude;
+    //   pointer-events: none;
+    //   border-radius: 13px;
+    // }
 
     .table-header {
       display: flex;
@@ -182,7 +182,9 @@ const crossIcon = new URL('@/assets/images/icon_cross@2x.png', import.meta.url).
         display: flex;
         justify-content: center;
         align-items: center;
-        color: $text-white-0;
+
+        // color: $text-white-0;
+        color: #fff;
         font-family: $font-family-bold;
         font-size: 14px;
         line-height: 16px;

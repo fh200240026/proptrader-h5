@@ -9,19 +9,20 @@
 
     <!-- 搜索和排序区域 -->
     <div class="search-area">
-      <!-- <div class="search-container">
+      <div class="search-container">
         <div class="input-wrapper">
           <van-field
             v-model="searchText"
             :placeholder="t('ACCOUNT_DETAIL.TRADING_JOURNAL.SEARCH.PLACEHOLDER')"
             clearable
             class="search-field"
+            @keypress.enter="handleSearch"
           />
         </div>
-        <div class="search-icon-wrapper">
+        <div class="search-icon-wrapper" @click="handleSearch">
           <img src="@/assets/images/icon_search@2x.png" class="search-icon" />
         </div>
-      </div> -->
+      </div>
       <div class="sort-select">
         <van-field
           v-model="currentSortLabel"
@@ -43,7 +44,7 @@
         v-for="(trade, index) in trades"
         :key="index"
         class="trade-card"
-        v-pseudo-class:before="'gradient-border-1'"
+        v-pseudo-class:before="'gradient-border-3_1'"
       >
         <!-- 交易基本信息 -->
         <div class="trade-header">
@@ -98,10 +99,10 @@
         </div>
 
         <!-- 交易结果信息 -->
-        <div class="trade-result" v-if="trade.closed">
+        <div class="trade-result">
           <div class="close-time">
             <span class="label">{{ t('ACCOUNT_DETAIL.TRADING_JOURNAL.LABELS.CLOSE') }}:</span>
-            <span class="value">{{ trade.closeTime }}</span>
+            <span class="value">{{ trade.closeTime || '-' }}</span>
           </div>
 
           <div class="trade-details">
@@ -118,12 +119,21 @@
             </div>
             <div class="result-row">
               <div class="result-item close-price">
-                <span class="value">{{ Number(trade.closePrice).toFixed(5) }}</span>
+                <span class="value">{{
+                  trade.closePrice ? Number(trade.closePrice).toFixed(5) : '-'
+                }}</span>
               </div>
               <div class="result-item profit">
-                <span class="value" :class="{ negative: Number(trade.profit) < 0 }"
-                  >{{ trade.profit > 0 ? '+' : '' }}${{ Number(trade.profit).toFixed(2) }}</span
+                <span
+                  v-if="trade.profit !== null && trade.profit !== undefined"
+                  class="value"
+                  :class="{
+                    negative: Number(trade.profit) < 0,
+                    positive: Number(trade.profit) > 0
+                  }"
+                  >{{ (trade.profit > 0 ? '+' : '') + Number(trade.profit).toFixed(2) }}</span
                 >
+                <span v-else class="value">-</span>
               </div>
               <div class="result-item duration">
                 <span class="value">{{ formatDuration(trade.duration) }}</span>
@@ -177,7 +187,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['sort-change'])
+const emit = defineEmits(['sort-change', 'search'])
 const searchText = ref('')
 const sortBy = ref(0) // 默认使用 OPEN_TIME_ASC
 const showSortPicker = ref(false)
@@ -187,6 +197,11 @@ const currentSortLabel = computed(() => {
   const option = TRADING_JOURNAL_SORT_OPTIONS.find(opt => opt.value === sortBy.value)
   return option ? option.label : TRADING_JOURNAL_SORT_OPTIONS[0].label
 })
+
+// 处理搜索
+const handleSearch = () => {
+  emit('search', searchText.value)
+}
 
 // 处理排序确认
 const handleSortConfirm = option => {
@@ -238,19 +253,47 @@ const hasTrades = computed(() => props.trades && props.trades.length > 0)
 
 // 格式化持续时间显示
 const formatDuration = duration => {
-  if (!duration) return ''
-  const parts = duration.split(':')
-  if (parts.length !== 3) return duration
+  // 处理数字类型的秒数（接口返回的格式）
+  if (typeof duration === 'number') {
+    if (duration <= 0) return '-'
 
-  const hours = parseInt(parts[0], 10)
-  const days = Math.floor(hours / 24)
-  const remainingHours = hours % 24
+    const totalSeconds = Math.floor(duration)
+    const hours = Math.floor(totalSeconds / 3600)
+    const minutes = Math.floor((totalSeconds % 3600) / 60)
+    const seconds = totalSeconds % 60
 
-  if (days > 0) {
-    return `${days}d ${remainingHours}h`
-  } else {
-    return `${remainingHours}h ${parts[1]}m`
+    if (hours > 0) {
+      // 超过1小时显示为 XhYm 格式
+      return `${hours}h${minutes}m`
+    } else if (minutes > 0) {
+      // 超过1分钟显示为 XmYs 格式
+      return `${minutes}m${seconds}s`
+    } else {
+      // 不到1分钟显示为 Xs 格式
+      return `${seconds}s`
+    }
   }
+
+  // 兼容原来的字符串格式（如果还有的话）
+  if (typeof duration === 'string' && duration.includes(':')) {
+    const parts = duration.split(':')
+    if (parts.length !== 3) return duration
+
+    const hours = parseInt(parts[0], 10)
+    const minutes = parseInt(parts[1], 10)
+    const seconds = parseInt(parts[2], 10)
+
+    if (hours > 0) {
+      return `${hours}h${minutes}m`
+    } else if (minutes > 0) {
+      return `${minutes}m${seconds}s`
+    } else {
+      return `${seconds}s`
+    }
+  }
+
+  // 其他情况返回 -
+  return '-'
 }
 </script>
 
@@ -259,7 +302,7 @@ const formatDuration = duration => {
   width: 335px;
   padding: 20px 10px 16px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .journal-header {
     display: flex;
@@ -291,15 +334,23 @@ const formatDuration = duration => {
 
       .input-wrapper {
         flex: 1;
+        background: rgb(255 255 255 / 5%);
 
         :deep(.van-field) {
+          height: 40px;
           padding: 5px 12px;
           background: transparent;
           border: 1px solid rgb(255 255 255 / 65%);
           border-radius: 15px;
 
+          .van-field__body {
+            height: 100%;
+          }
+
           .van-field__control {
+            height: 100%;
             color: $text-white-0;
+            line-height: 28px;
 
             &:autofill,
             &:-webkit-autofill,
@@ -324,9 +375,9 @@ const formatDuration = duration => {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 36px;
-        height: 36px;
-        background: transparent;
+        width: 40px;
+        height: 40px;
+        background: rgb(255 255 255 / 5%);
         border: 1px solid rgb(255 255 255 / 65%);
         border-radius: 15px;
         cursor: pointer;
@@ -339,6 +390,8 @@ const formatDuration = duration => {
     }
 
     .sort-select {
+      background: rgb(255 255 255 / 5%);
+
       :deep(.van-field) {
         height: 40px;
         background: transparent;
@@ -380,10 +433,11 @@ const formatDuration = duration => {
 
     .trade-card {
       position: relative;
-      margin-bottom: 10px;
-      padding: 16px;
-      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 24px;
+      margin-bottom: 25px;
+      padding: 16px 16px 0;
+
+      // background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+      border-radius: 12px;
 
       &:last-child {
         margin-bottom: 0;
@@ -477,7 +531,7 @@ const formatDuration = duration => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          height: 30px;
+          height: 40px;
           padding: 0 14px;
           background: $bg-dark-2;
           border-radius: 8px;
@@ -588,6 +642,10 @@ const formatDuration = duration => {
               &.negative {
                 color: $error-color;
               }
+
+              &.positive {
+                color: $success-color;
+              }
             }
           }
         }
@@ -596,6 +654,10 @@ const formatDuration = duration => {
       .trade-result {
         padding-top: 12px;
         border-top: 1px solid rgb(255 255 255 / 10%);
+
+        .trade-details {
+          margin: 0;
+        }
 
         .close-time {
           padding: 0 14px;

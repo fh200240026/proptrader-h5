@@ -79,7 +79,14 @@ export const mobileNestedRoutes = [
           {
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
-            component: Promotions
+            component: Promotions,
+            children: [
+              {
+                path: 'detail/:id',
+                name: ROUTES.PROMOTION_DETAIL,
+                component: PromotionDetail
+              }
+            ]
           },
           {
             path: 'leaderboard',

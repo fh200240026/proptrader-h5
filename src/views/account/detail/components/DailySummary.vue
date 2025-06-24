@@ -7,7 +7,7 @@
       <img src="@/assets/images/icon_xiangqing@2x.png" class="info-icon" @click="handleInfoClick" />
     </div>
 
-    <div class="daily-table">
+    <div class="daily-table" v-pseudo-class:before="'gradient-border-3'">
       <!-- 表头 -->
       <div class="table-header">
         <div class="col date">{{ t('ACCOUNT_DETAIL.DAILY_SUMMARY.TABLE_HEADERS.DATE') }}</div>
@@ -116,7 +116,7 @@ const formattedSummary = computed(() => {
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .daily-header {
     display: flex;
@@ -140,23 +140,23 @@ const formattedSummary = computed(() => {
 
   .daily-table {
     position: relative;
-    border-radius: 13px;
+    border-radius: 6px;
     overflow: hidden;
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
-      mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      border-radius: 13px;
-    }
+    // &::before {
+    //   content: '';
+    //   position: absolute;
+    //   inset: 0;
+    //   padding: 1px;
+    //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(242 100 67 / 100%));
+    //   mask:
+    //     linear-gradient(#fff 0 0) content-box,
+    //     linear-gradient(#fff 0 0);
+    //   mask-composite: xor;
+    //   mask-composite: exclude;
+    //   pointer-events: none;
+    //   border-radius: 13px;
+    // }
 
     .table-header {
       display: flex;
@@ -197,7 +197,7 @@ const formattedSummary = computed(() => {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        height: 40px;
+        height: 48px;
         padding: 0 14px;
         border-top: 1px solid $text-gray-5;
 

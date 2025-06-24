@@ -309,6 +309,9 @@ div[data-v-loading] {
 
   // 渐变边框效果
   &[data-v-pseudo-class-before="gradient-border-3"] {
+    position: relative;
+    z-index: 10;
+
     &::before {
       content: "";
       position: absolute;
@@ -325,11 +328,74 @@ div[data-v-loading] {
     }
 
     &::after {
-      content: "";
       position: absolute;
+      z-index: -1;
+      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+      content: "";
       inset: 2px;
       border-radius: 6px;
-      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+    }
+  }
+
+  &[data-v-pseudo-class-before="gradient-border-3_1"] {
+    position: relative;
+    z-index: 10;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+
+      // border-image: linear-gradient(150deg, #f6e6e5 11%, 241,91,68 93%) 0.5;
+      background: linear-gradient(104deg, rgb(246 230 229 / 50%) 11%, rgb(241 91 68 / 50%) 93%);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      border-radius: 12px;
+    }
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      background: rgb(255 252 252 / 8%);
+      content: "";
+      inset: 2px;
+      border-radius: 12px;
+    }
+  }
+
+  &[data-v-pseudo-class-before="gradient-border-3_2"] {
+    position: relative;
+    z-index: 10;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+
+      // border-image: linear-gradient(150deg, #f6e6e5 11%, 241,91,68 93%) 0.5;
+      background: linear-gradient(104deg, rgb(246 230 229 / 50%) 11%, rgb(241 91 68 / 50%) 93%);
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      border-radius: 12px;
+    }
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      background: rgb(255 255 255 / 6%);
+      content: "";
+      inset: 2px;
+      border-radius: 12px;
     }
   }
 }

@@ -48,6 +48,7 @@
           :has-more="hasMoreTrades"
           :loading="tradesLoading"
           @sort-change="handleSortConfirm"
+          @search="handleSearch"
         />
 
         <!-- 底部加载状态 -->
@@ -101,6 +102,7 @@ const hasMoreTrades = ref(true)
 const currentPage = ref(1)
 const pageSize = 3
 const sortBy = ref('')
+const searchText = ref('')
 const containerRef = ref(null)
 
 // 计算是否显示步骤相关组件
@@ -144,7 +146,8 @@ const initTrades = async () => {
     const response = await tradingJournalStore.fetchTradingJournal(route.params.id, {
       page: currentPage.value,
       limit: pageSize,
-      sort: sortBy.value
+      sort: sortBy.value,
+      type: searchText.value
     })
 
     if (response?.data?.trades) {
@@ -174,7 +177,8 @@ const loadMoreTrades = async () => {
     const response = await tradingJournalStore.fetchTradingJournal(route.params.id, {
       page: nextPage,
       limit: pageSize,
-      sort: sortBy.value
+      sort: sortBy.value,
+      search: searchText.value
     })
 
     if (response?.data?.trades && response.data.trades.length > 0) {
@@ -197,6 +201,16 @@ const loadMoreTrades = async () => {
 const handleSortConfirm = async option => {
   if (option.value === sortBy.value) return
   sortBy.value = option.value
+  // 重置页码并重新加载数据
+  currentPage.value = 1
+  trades.value = []
+  hasMoreTrades.value = true
+  await initTrades()
+}
+
+const handleSearch = async searchValue => {
+  if (searchValue === searchText.value) return
+  searchText.value = searchValue
   // 重置页码并重新加载数据
   currentPage.value = 1
   trades.value = []
@@ -235,5 +249,9 @@ onMounted(async () => {
       border-radius: 2px;
     }
   }
+}
+
+.sub-page-layout {
+  background: linear-gradient(180deg, #003640 37%, #074854 100%) !important;
 }
 </style>

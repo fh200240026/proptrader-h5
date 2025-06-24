@@ -312,6 +312,7 @@
       :message="currentDialog?.message"
       :type="dialogConfig.type"
       :height="dialogConfig.height"
+      :video-url="dialogConfig.videoUrl"
     >
       <div v-html="currentDialog?.message"></div>
     </info-dialog-type2>
@@ -336,6 +337,7 @@ import { ROUTES } from '@/constants/routes'
 import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
+import { DIALOG_CONFIG } from '@/config/dialog-config'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -380,15 +382,6 @@ const termsDialogVisible = ref(false)
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
-const DIALOG_CONFIG = {
-  fees: { type: 'short' },
-  profitTarget: { type: 'long' },
-  maxDailyLoss: { type: 'long' },
-  maxTotalLoss: { type: 'long' },
-  minTradingDays: { type: 'long' },
-  tradingPeriod: { type: 'long' },
-  default: { type: 'long' }
-}
 const dialogConfig = computed(() => {
   if (!currentDialog.value?.type) return DIALOG_CONFIG.default
   return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default

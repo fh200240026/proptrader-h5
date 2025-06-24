@@ -103,7 +103,7 @@ const handleDownload = () => {
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .challenge-header {
     margin: 0 0 20px 6px;
@@ -147,7 +147,7 @@ const handleDownload = () => {
       // }
 
       .label {
-        color: $text-gray-1;
+        color: #fff;
         font-size: $font-size-small;
       }
 
