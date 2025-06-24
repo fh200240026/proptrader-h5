@@ -278,7 +278,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
 
   .footer-footer {
     background: #01272e;
-    padding: 20em 0 160em;
+    padding: 20em 0 120em;
     .footer-info-text {
       text-align: center;
       font-size: 16em;
@@ -291,7 +291,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
       display: flex;
       justify-content: center;
       gap: 100em;
-      margin-top: 32em;
+      margin-top: 80em;
 
       .img-list {
         display: flex;
