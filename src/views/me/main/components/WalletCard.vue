@@ -100,8 +100,8 @@ const handleDeposit = async () => {
 
   // background: url('@images/bg_wallet balance@2x.png') no-repeat center/cover;
   background: linear-gradient(116deg, #064854 0%, #e25728 49%, #064854 100%);
-  filter: blur(0);
   text-align: center;
+  filter: blur(0);
   border-radius: 12px;
 
   &::before {
@@ -121,16 +121,16 @@ const handleDeposit = async () => {
   .title {
     margin-top: 20px;
     color: $text-white-0;
-    font-family: $font-family-bold;
     font-size: 18px;
+    font-weight: 500;
     line-height: 22px;
   }
 
   .balance {
     margin: 10px 0 20px;
     color: $text-white-0;
-    font-family: $font-family-bold;
     font-size: 34px;
+    font-weight: bold;
     line-height: 34px;
   }
 
@@ -145,7 +145,7 @@ const handleDeposit = async () => {
       height: 36px;
       font-size: 13px;
       font-weight: bold;
-      line-height: 20px;
+      line-height: normal;
       border-radius: 10px;
 
       &.withdraw {

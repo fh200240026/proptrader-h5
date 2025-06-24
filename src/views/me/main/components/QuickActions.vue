@@ -36,7 +36,7 @@ const handleBilling = () => {
 .quick-actions {
   display: flex;
   justify-content: center;
-  gap: 40px;
+  gap: 100px;
   margin: 25px 0;
 
   .action-item {
@@ -63,9 +63,9 @@ const handleBilling = () => {
 
     .text {
       color: $text-white-0;
-      font-family: $font-family-bold;
       font-size: 14px;
-      line-height: 16px;
+      font-weight: 500;
+      line-height: normal;
     }
   }
 }

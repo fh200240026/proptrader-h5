@@ -186,6 +186,11 @@ const handleUserInfo = () => {
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   .mr-8 {
     margin-right: 8px;
@@ -224,7 +229,6 @@ const handleUserInfo = () => {
         min-width: 110px;
         max-width: 180px;
         color: $text-gray-2;
-        font-family: $font-family-bold;
         font-size: 14px;
         line-height: 16px;
       }
@@ -243,7 +247,7 @@ const handleUserInfo = () => {
       margin-left: 8px;
       line-height: 14px;
       border: 1px solid $primary-color;
-      border-radius: 12px;
+      border-radius: 6px;
     }
 
     .logout-btn {
@@ -261,7 +265,7 @@ const handleUserInfo = () => {
       margin-left: 8px;
       line-height: 14px;
       border: 0.5px solid $primary-color;
-      border-radius: 12px;
+      border-radius: 6px;
     }
   }
 
@@ -274,11 +278,11 @@ const handleUserInfo = () => {
     width: 200px;
     height: 44px;
     margin: 20px auto;
-    background: $primary-color;
+    background: #e25728;
     color: $text-white-0;
     font-size: $font-size-medium;
     border: none;
-    border-radius: 22px;
+    border-radius: 10px;
   }
 }
 </style>
