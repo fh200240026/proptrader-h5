@@ -1574,6 +1574,12 @@ export const TEXTS = {
         TITLE_LINE1: '$9.99 سے شروع کریں',
         TITLE_LINE2: 'دنیا کی آخری قیمت!',
         CHALLENGE_NOW: 'ابھی چیلنج کریں'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]بڑا خریداری[[/large]]</br>سب چیلنجز کے لیے</br>تک [[large]]50% خریداری[[/large]]',
+        DESC: 'صرف 100 جائزہ',
+        BUTTON: 'ابھی جمع کریں'
       }
     },
     ACCOUNTSIZE: {

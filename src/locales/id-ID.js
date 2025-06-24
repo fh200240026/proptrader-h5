@@ -1564,6 +1564,12 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE1: 'Mulai dari $9.99',
         TITLE_LINE2: 'Harga terakhir di dunia!',
         CHALLENGE_NOW: 'Tantang sekarang'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]Promosi Terbesar[[/large]]</br>untuk semua cabaran</br>hingga [[large]]50% diskaun[[/large]]',
+        DESC: 'Hanya 100 tempat',
+        BUTTON: 'Sertai sekarang'
       }
     },
     ACCOUNTSIZE: {

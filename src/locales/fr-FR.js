@@ -1571,6 +1571,12 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE1: 'À partir de 9.99$',
         TITLE_LINE2: 'Le dernier prix du monde!',
         CHALLENGE_NOW: 'Relevez le défi maintenant'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          "[[large]]Promotion la plus grande[[/large]]</br>pour tous les défis</br>jusqu'à [[large]]50% de réduction[[/large]]",
+        DESC: 'Seulement 100 places',
+        BUTTON: "S'inscrire maintenant"
       }
     },
     ACCOUNTSIZE: {

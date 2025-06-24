@@ -1560,6 +1560,12 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         TITLE_LINE1: 'Bắt đầu từ $9.99',
         TITLE_LINE2: 'Giá thấp nhất thế giới!',
         CHALLENGE_NOW: 'Thử thách ngay'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]Khuyến mãi lớn nhất[[/large]]</br>cho tất cả thử thách</br>lên đến [[large]]50% giảm giá[[/large]]',
+        DESC: 'Chỉ 100 suất',
+        BUTTON: 'Tham gia ngay'
       }
     },
     ACCOUNTSIZE: {

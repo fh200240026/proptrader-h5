@@ -1550,6 +1550,12 @@ export const TEXTS = {
         TITLE_LINE1: 'เริ่มต้นที่ $9.99',
         TITLE_LINE2: 'ราคาสุดท้ายของโลก!',
         CHALLENGE_NOW: 'เริ่มท้าทายตอนนี้'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]ลดราคาสูงสุด[[/large]]</br>สำหรับทุกความท้าทาย</br>ถึง [[large]]50%[[/large]]',
+        DESC: 'มีเพียง 100 ครั้ง',
+        BUTTON: 'เริ่มทันที'
       }
     },
     ACCOUNTSIZE: {

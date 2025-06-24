@@ -116,7 +116,8 @@ export const mobileNestedRoutes = [
             name: ROUTES.ACCOUNT_DETAIL,
             component: AccountDetail,
             meta: {
-              keepAlive: false
+              keepAlive: false,
+              themeColor: '#003640'
             }
           },
           {

@@ -1,6 +1,10 @@
 <template>
   <div class="account-detail">
-    <sub-page-layout :title="t('ACCOUNT_DETAIL.TITLE')">
+    <sub-page-layout
+      :title="t('ACCOUNT_DETAIL.TITLE')"
+      :background="'#003640'"
+      :navBar-bg-color="'#003640'"
+    >
       <div class="content-container" v-loading="detailLoading" ref="containerRef">
         <!-- Current Results Chart 信息卡片 -->
         <current-results-chart :results="tradeDetail" />
