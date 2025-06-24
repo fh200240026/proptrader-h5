@@ -1,5 +1,17 @@
 <template>
   <div class="email-login">
+    <div
+      class="phase-selector"
+      v-option-group="{
+        value: registerType,
+        onChange: handleRegisterTypeConfirm
+      }"
+    >
+      <div class="phase-option" :class="{ active: registerType === 0 }" :data-option="0">Email</div>
+      <div class="phase-option" :class="{ active: registerType === 2 }" :data-option="2">
+        Whatsapp
+      </div>
+    </div>
     <div class="input-wrapper">
       <van-field
         v-model="formData.country"
@@ -43,12 +55,6 @@
         clearable
         @blur="handleContactInfoBlur"
       >
-        <template #left-icon>
-          <div class="register-type-selector" @click="showRegisterTypePicker = true">
-            <span>{{ registerTypeText }}</span>
-            <van-icon name="arrow-down" color="#fff" size="14" />
-          </div>
-        </template>
       </van-field>
     </div>
 
@@ -546,7 +552,7 @@ const registerTypeText = computed(() => {
 })
 
 const handleRegisterTypeConfirm = value => {
-  registerType.value = value === 'WhatsApp' ? 2 : 0
+  registerType.value = Number(value)
   // 清空所有联系方式相关字段，让用户重新填写
   formData.contact = ''
   formData.phone = ''
@@ -588,6 +594,55 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+// 阶段选择器
+.phase-selector {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin: 0 auto 16px;
+  padding: 2px;
+  background: rgba(#fff, 10%);
+  border-radius: 2px;
+  overflow: visible;
+  margin-bottom: 12px;
+
+  .popular-tag {
+    position: absolute;
+    top: -10px;
+    left: -2px;
+    z-index: 1;
+
+    .popular-icon {
+      width: 55px;
+      height: 18px;
+      object-fit: contain;
+    }
+  }
+
+  .phase-option {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    height: 40px;
+    font-family: $font-family-sf-ui-display;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 2px;
+
+    &:active {
+      opacity: 0.8;
+    }
+
+    &.active {
+      background: #e25728;
+    }
+  }
+}
+
 .password-input-wrapper {
   margin-top: 12px;
 }
