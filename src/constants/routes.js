@@ -90,6 +90,7 @@ export const ROUTES = {
     PROP_TRADER_SUPPORT_PC: 'PropTraderSupport_PC',
     CONTACT_US: 'ContactUs_PC',
     MY_TICKETS: 'MyTickets_PC',
-    TERMS: 'Terms_PC'
+    TERMS: 'Terms_PC',
+    PROP_TRADER_AFFILIATE: 'PropTraderAffiliate_PC'
   }
 }

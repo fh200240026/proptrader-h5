@@ -534,7 +534,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     SAVE_SUCCESS: 'Save successfully',
     SAVE_FAILED: 'Save failed',
     PASSWORD_UPDATED: 'Password updated successfully',
-    STATUS: 'Status'
+    STATUS: 'Status',
+    PLACEHOLDER: 'Please enter'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Failed to fetch passwords: {message}',
@@ -2440,7 +2441,8 @@ time.<br/>
       LEVEL_DETAIL: 'Detail',
       COMMISSION_TYPE: 'Commission Type',
       COMMISSION_TYPE_DIRECT: 'Direct client commission',
-      COMMISSION_TYPE_TEAM_BONUS: 'Team Bonus'
+      COMMISSION_TYPE_TEAM_BONUS: 'Team Bonus',
+      COMMISSION_INFO_TOOLTIP: 'We will give you commission based on sales amount'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'Team Bonus',

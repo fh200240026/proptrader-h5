@@ -529,7 +529,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     SAVE_SUCCESS: 'Salvado com sucesso',
     SAVE_FAILED: 'Falha ao salvar',
     PASSWORD_UPDATED: 'Palavra-passe atualizada com sucesso',
-    STATUS: 'Estado'
+    STATUS: 'Estado',
+    PLACEHOLDER: 'Por favor introduza'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Falha ao obter palavras-passe: {message}',
@@ -2395,7 +2396,8 @@ time.<br/>
       LEVEL_DETAIL: 'Detalhe',
       COMMISSION_TYPE: 'Tipo de Comissão',
       COMMISSION_TYPE_DIRECT: 'Comissão de cliente direto',
-      COMMISSION_TYPE_TEAM_BONUS: 'Bônus de Equipe'
+      COMMISSION_TYPE_TEAM_BONUS: 'Bônus de Equipe',
+      COMMISSION_INFO_TOOLTIP: 'Vamos te dar comissão com base no valor das vendas'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'Bônus de Equipe',

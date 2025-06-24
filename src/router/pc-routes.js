@@ -33,6 +33,7 @@ const PCOriginIframe = () => import('@/pc/views/origin-iframe/index.vue')
 const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact/index.vue')
 const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 const Terms = () => import('@/pc/views/terms/index.vue')
+const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -235,6 +236,14 @@ export const pcNestedRoutes = [
             path: 'support/ticket',
             name: ROUTES.PC.MY_TICKETS,
             component: PropTraderMyTickets,
+            meta: {
+              keepAlive: false
+            }
+          },
+          {
+            path: 'affiliate',
+            name: ROUTES.PC.PROP_TRADER_AFFILIATE,
+            component: PropTraderAffiliate,
             meta: {
               keepAlive: false
             }

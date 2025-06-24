@@ -16,13 +16,15 @@
         >
           <template v-for="item in menuList" :key="item.value">
             <el-menu-item v-if="!item.children?.length" :index="item.value">
-              <el-icon><component :is="item.icon" /></el-icon>
+              <img v-if="item.isImg" :src="item.icon" class="menu-img-icon" />
+              <el-icon v-else><component :is="item.icon" /></el-icon>
               <template #title>{{ item.label }}</template>
             </el-menu-item>
 
             <el-sub-menu v-else :index="item.value">
               <template #title>
-                <el-icon><component :is="item.icon" /></el-icon>
+                <img v-if="item.isImg" :src="item.icon" class="menu-img-icon" />
+                <el-icon v-else><component :is="item.icon" /></el-icon>
                 <span>{{ item.label }}</span>
               </template>
               <el-menu-item v-for="child in item.children" :key="child.value" :index="child.value">
@@ -128,12 +130,14 @@ import {
   Wallet,
   UserFilled,
   CollectionTag,
-  Select
+  Select,
+  Share
 } from '@element-plus/icons-vue'
 import UserVerify from './components/UserVerify/index.vue'
 import AuthCard from './components/UserVerify/Card.vue'
 import AuthForm from './components/UserVerify/AuthForm/index.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
+import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
 
 const { t, locale } = useI18n()
 
@@ -167,6 +171,13 @@ const menuList = ref([
     icon: Wallet,
     value: ROUTES.PC.COUPON,
     label: t('PC.MENU.COUPON')
+  },
+  {
+    icon: Share,
+    // icon: iconAffiliatee,
+    // isImg: true,
+    value: ROUTES.PC.PROP_TRADER_AFFILIATE,
+    label: t('PC.MENU.AFFILIATE')
   },
   {
     icon: UserFilled,
@@ -334,6 +345,12 @@ $header-height: 60px;
           color: #fff;
           font-weight: 700;
         }
+      }
+
+      .menu-img-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 10px;
       }
     }
   }

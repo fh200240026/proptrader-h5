@@ -1,11 +1,11 @@
 <template>
   <el-card>
     <div class="info-con">
-      <div v-if="[0, 2].includes(userStore.userInfo.type)" style="padding: 12px 0">
+      <!-- <div v-if="[0, 2].includes(userStore.userInfo.type)" style="padding: 12px 0">
         <el-button type="primary" :loading="applyLoading" @click="handleApply">{{
           $t('PC.PROP_TRADER.INFO.INFO.apply')
         }}</el-button>
-      </div>
+      </div> -->
       <div v-for="item in list" :key="item.label" class="info-item">
         <div :style="{ width: '30%', paddingRight: '10px' }">{{ item.label }}</div>
         <div :style="{ width: '50%', fontWeight: 700 }">

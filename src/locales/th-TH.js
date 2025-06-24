@@ -517,7 +517,8 @@ export const TEXTS = {
     SAVE_SUCCESS: 'บันทึกสำเร็จ',
     SAVE_FAILED: 'บันทึกล้มเหลว',
     PASSWORD_UPDATED: 'รหัสผ่านอัปเดตสำเร็จ',
-    STATUS: 'สถานะ'
+    STATUS: 'สถานะ',
+    PLACEHOLDER: 'กรุณาป้อน'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'ไม่สามารถดึงรหัสผ่าน: {message}',
@@ -2368,7 +2369,8 @@ time.<br/>
       LEVEL_DETAIL: 'รายละเอียด',
       COMMISSION_TYPE: 'ประเภทค่าคอมมิชชั่น',
       COMMISSION_TYPE_DIRECT: 'ค่าคอมมิชชั่นลูกค้าโดยตรง',
-      COMMISSION_TYPE_TEAM_BONUS: 'โบนัสทีม'
+      COMMISSION_TYPE_TEAM_BONUS: 'โบนัสทีม',
+      COMMISSION_INFO_TOOLTIP: 'คุณจะได้รับค่าคอมมิชชั่นตามจำนวนการขาย'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'โบนัสทีม',

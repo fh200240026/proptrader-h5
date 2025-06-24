@@ -23,8 +23,8 @@ const { checkIsLogin } = useAuthStore()
 const handleRegister = () => {
   // 检查登录状态
   if (checkIsLogin()) {
-    // 已登录，跳转到prop trader主页
-    router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
+    // 已登录，跳转到prop trader affiliate
+    router.push({ name: ROUTES.PC.PROP_TRADER_AFFILIATE })
   } else {
     // 未登录，跳转到注册页
     router.push({

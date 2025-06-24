@@ -521,7 +521,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     SAVE_SUCCESS: 'Berjaya disimpan',
     SAVE_FAILED: 'Gagal menyimpan',
     PASSWORD_UPDATED: 'Kata laluan berjaya diubah',
-    STATUS: 'Status'
+    STATUS: 'Status',
+    PLACEHOLDER: 'Sila masukkan'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'Gagal mengambil kata laluan: {message}',
@@ -2382,7 +2383,8 @@ time.<br/>
       LEVEL_DETAIL: 'Butiran',
       COMMISSION_TYPE: 'Jenis Komisen',
       COMMISSION_TYPE_DIRECT: 'Komisen pelanggan langsung',
-      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Pasukan'
+      COMMISSION_TYPE_TEAM_BONUS: 'Bonus Pasukan',
+      COMMISSION_INFO_TOOLTIP: 'Kami akan memberikan komisen berdasarkan jumlah jualan anda'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'Bonus Pasukan',

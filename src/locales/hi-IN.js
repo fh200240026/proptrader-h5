@@ -522,7 +522,8 @@ export const TEXTS = {
     SAVE_SUCCESS: 'सहेजने में सफल',
     SAVE_FAILED: 'सहेजने में विफल',
     PASSWORD_UPDATED: 'पासवर्ड सफलतापूर्वक बदल दिया गया',
-    STATUS: 'स्थिति'
+    STATUS: 'स्थिति',
+    PLACEHOLDER: 'कृपया दर्ज करें'
   },
   ERRORS: {
     FETCH_PASSWORDS_ERROR: 'पासवर्ड प्राप्त करने में विफल: {message}',
@@ -2386,7 +2387,8 @@ time.<br/>
       LEVEL_DETAIL: 'विवरण',
       COMMISSION_TYPE: 'कमीशन प्रकार',
       COMMISSION_TYPE_DIRECT: 'प्रत्यक्ष ग्राहक कमीशन',
-      COMMISSION_TYPE_TEAM_BONUS: 'टीम बोनस'
+      COMMISSION_TYPE_TEAM_BONUS: 'टीम बोनस',
+      COMMISSION_INFO_TOOLTIP: 'हम आपको बिक्री राशि के आधार पर कमीशन देंगे'
     },
     TEAM_BONUS_INFO: {
       TITLE: 'टीम बोनस',
