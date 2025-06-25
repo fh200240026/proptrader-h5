@@ -6,6 +6,12 @@
           <MessageItem :data="item" @send="handleSend" />
         </template>
         <el-empty v-if="messages.length === 0"></el-empty>
+        <div v-if="outLineData.workState === 0" class="out-line-con">
+          {{ $t('CHAT.your_account_manager') }}
+          <span style="font-weight: bold">{{ ` ${outLineData.bdName} ` }}</span>
+          {{ $t('CHAT.out_line_tip') }}
+          <a class="ai-btn" @click="emit('changeType')">Victor </a>
+        </div>
       </div>
     </div>
     <div class="footer-con">
@@ -71,6 +77,8 @@ import useWs from '@/utils/useWs'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
 
+const emit = defineEmits(['changeType'])
+
 const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
 const containerRef = ref()
 const showBottom = ref(false)
@@ -78,6 +86,10 @@ const showEvaluate = ref(false)
 const loading = ref(false)
 const total = ref(0)
 const messages = ref([])
+const outLineData = ref({
+  bdName: '',
+  workState: 1
+})
 const uploadHeader = {
   'U-Auth-Token': token
 }
@@ -126,6 +138,10 @@ const { ws, initWs } = useWs({
           if (data.content) {
             setTimeout(() => {
               messages.value = [...messages.value, JSON.parse(data.content)]
+              outLineData.value = {
+                ...outLineData.value,
+                workState: 1
+              }
               total.value = total.value + 1
               // 当前滚动条是否距离底部小于30px，是则滚动条滑动到最底部
               if (
@@ -215,6 +231,10 @@ const handleSend = async (str, contentType = 1, problemId) => {
         senderType: 0
       }
     ]
+    outLineData.value = {
+      bdName: data.bdName,
+      workState: data.workState ?? 0
+    }
     total.value = total.value + 1
     value.value = ''
     // 滚动条滑动到最底部
@@ -289,7 +309,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   containerRef.value?.removeEventListener('scroll', handleScroll)
-  ws?.close()
+  ws?.close?.()
   showEvaluateTime && clearTimeout(showEvaluateTime)
 })
 </script>
@@ -324,5 +344,18 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.out-line-con {
+  padding: 2px 5px;
+  border-radius: 10px;
+  background-color: rgba(#03242a, 0.3);
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+  .ai-btn {
+    color: $primary-color;
+    cursor: pointer;
+  }
 }
 </style>

@@ -2884,7 +2884,10 @@ const CHAT = {
   hotQuestion: 'Bạn có thể nhấp vào các câu hỏi thường gặp:',
   typeMessage: 'Nhập tin nhắn',
   rateChat: 'Đánh giá cuộc trò chuyện này',
-  thank: 'Cảm ơn đánh giá của bạn'
+  thank: 'Cảm ơn đánh giá của bạn',
+  your_account_manager: 'Quản lý tài khoản của bạn',
+  out_line_tip:
+    'hiện đang ngoại tuyến. Bạn có thể để lại tin nhắn và anh ấy sẽ liên hệ với bạn sớm nhất có thể trong giờ làm việc, hoặc bạn có thể hỏi trợ lý AI của mình'
 }
 
 export default {

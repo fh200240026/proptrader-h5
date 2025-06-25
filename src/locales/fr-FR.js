@@ -2894,7 +2894,10 @@ const CHAT = {
   hotQuestion: 'Vous pouvez cliquer sur les questions fréquentes :',
   typeMessage: 'Tapez un message',
   rateChat: 'Évaluez ce chat',
-  thank: 'Merci pour votre évaluation'
+  thank: 'Merci pour votre évaluation',
+  your_account_manager: 'Votre gestionnaire de compte',
+  out_line_tip:
+    'est actuellement hors ligne. Vous pouvez laisser un message et il vous contactera dès que possible pendant les heures de travail, ou vous pouvez interroger votre assistant IA'
 }
 
 export default {

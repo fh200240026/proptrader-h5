@@ -2887,7 +2887,10 @@ const CHAT = {
   hotQuestion: 'Anda dapat mengklik pertanyaan populer:',
   typeMessage: 'Ketik pesan',
   rateChat: 'Beri nilai obrolan ini',
-  thank: 'Terima kasih atas evaluasi Anda'
+  thank: 'Terima kasih atas evaluasi Anda',
+  your_account_manager: 'Manajer akun Anda',
+  out_line_tip:
+    'saat ini sedang offline. Anda dapat meninggalkan pesan dan dia akan menghubungi Anda secepat mungkin selama jam kerja, atau Anda dapat bertanya kepada asisten AI Anda'
 }
 
 export default {

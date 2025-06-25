@@ -2943,7 +2943,10 @@ const CHAT = {
   hotQuestion: 'You can click on the hot questions:',
   typeMessage: 'Type a message',
   rateChat: 'Rate this chat',
-  thank: 'Thank you for your evaluation'
+  thank: 'Thank you for your evaluation',
+  your_account_manager: 'Your account manager',
+  out_line_tip:
+    'is currently offline. You can leave a message and he will contact you as soon as possible during working hours, or you can ask your AI assistant'
 }
 
 export default {

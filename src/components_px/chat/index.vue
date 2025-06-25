@@ -5,7 +5,7 @@
         <div :style="{ display: 'flex', alignItems: 'center' }">
           <img class="img" src="/logo-v-color.png" alt="" />
           <span :style="{ marginLeft: '15px', fontSize: '14px' }">
-            {{ $t('CHAT.beginAt') }} {{ startDate }}
+            {{ $t('CHAT.beginAt') }} {{ startDate }}{{ type }}
           </span>
         </div>
       </div>
@@ -14,8 +14,9 @@
         <div>{{ $t('CHAT.aiTip') }}</div>
       </div>
     </div>
+
     <AIChat v-if="type === 'AI'" />
-    <HumanChat v-else />
+    <HumanChat v-else @changeType="() => (type = 'AI')" />
   </div>
 </template>
 
