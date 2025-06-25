@@ -14,7 +14,20 @@
       <div class="pc-popover-close" @click.stop="closePopover">
         <van-icon name="cross" />
       </div>
-      <div class="pc-popover-content" v-html="content"></div>
+      <div class="pc-popover-content-container">
+        <div v-if="embedUrl" class="pc-video-container">
+          <iframe
+            width="560"
+            height="315"
+            :src="embedUrl"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="pc-popover-content" v-html="content"></div>
+      </div>
     </div>
   </div>
 </template>
@@ -42,10 +55,31 @@ const props = defineProps({
   triggerEl: {
     type: Object,
     default: null
+  },
+  videoUrl: {
+    type: String,
+    default: ''
   }
 })
 
 const emit = defineEmits(['update:visible'])
+
+// 计算嵌入式视频URL
+const embedUrl = computed(() => {
+  if (!props.videoUrl) return ''
+  try {
+    const url = new URL(props.videoUrl)
+    if (url.hostname === 'www.youtube.com' || url.hostname === 'youtube.com') {
+      const videoId = url.searchParams.get('v')
+      if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`
+      }
+    }
+  } catch (e) {
+    console.error('Invalid video URL passed to InfoPopover', e)
+  }
+  return ''
+})
 
 // 创建本地状态来跟踪visible的值
 const localVisible = ref(props.visible)
@@ -54,8 +88,9 @@ const popoverRef = ref(null)
 // 弹窗样式 - 改为全屏居中，宽度保持比例，高度自适应内容
 const popoverStyle = ref({
   width: '800px',
-  maxWidth: '90vw',
-  maxHeight: '80vh',
+  maxWidth: '50vw',
+  maxHeight: '70vh',
+  height: 'auto',
   position: 'fixed',
   top: '50%',
   left: '50%',
@@ -77,6 +112,7 @@ watch(
         popoverStyle.value = {
           ...popoverStyle.value,
           width: width,
+          height: 'auto',
           display: 'block'
         }
       })
@@ -201,8 +237,12 @@ const width = computed(() => {
 
 .ignore-pc-info-popover {
   position: relative;
-  padding: 20px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: 20px 0 32px;
   color: #fff;
+  max-height: 70vh;
   box-sizing: border-box;
   border-radius: 16px;
   border: 2px solid rgb(255 255 255 / 30%);
@@ -229,6 +269,36 @@ const width = computed(() => {
     line-height: 28px;
     text-align: center;
     margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .pc-popover-content-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    max-height: calc(70vh - 100px);
+    padding: 0 32px;
+    overflow: auto;
+  }
+
+  .pc-video-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #000;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
   }
 
   .pc-popover-content {
@@ -237,8 +307,9 @@ const width = computed(() => {
     line-height: 1.6;
     opacity: 0.95;
     padding-right: 8px;
-    max-height: calc(80vh - 120px); // 限制最大高度，超出时显示滚动条
-    overflow-y: auto;
+
+    // max-height: calc(70vh - 120px); // 限制最大高度，超出时显示滚动条
+    // overflow-y: auto;
 
     // 美化滚动条
     &::-webkit-scrollbar {
