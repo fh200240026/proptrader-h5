@@ -1396,7 +1396,9 @@ export const TEXTS = {
   },
   FAQ: {
     TITLE: 'คำถามที่พบบ่อย',
-    SEARCH_PLACEHOLDER: 'กรุณากรอกคำถามของคุณ'
+    SEARCH_PLACEHOLDER: 'กรุณากรอกคำถามของคุณ',
+    CHAT: 'แชทสด',
+    MY_TICKET: 'ตั๋วของฉัน'
   },
   // 网络状态相关文本
   NETWORK: {

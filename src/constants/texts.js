@@ -1186,7 +1186,9 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
   },
   FAQ: {
     TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    SEARCH_PLACEHOLDER: 'Please enter your question',
+    CHAT: 'Live Chat',
+    MY_TICKET: 'My Ticket'
   },
   // 网络状态相关文本
   NETWORK: {

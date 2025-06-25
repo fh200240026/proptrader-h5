@@ -41,7 +41,8 @@ const transformApiData = (data = []) => {
       promotionType: item.promotionType ?? 0, // 活动类型：0-营销活动，1-优惠券活动
       durationType: item.durationType ?? 0, // 活动时长类型：0-时间段，1-每周几
       weekDays: item.weekDays || '', // 活动时间：每周几（逗号分隔）
-      ftmoCouponsTypeConfigId: item.ftmoCouponsTypeConfigId || null // 优惠券ID
+      ftmoCouponsTypeConfigId: item.ftmoCouponsTypeConfigId || null, // 优惠券ID
+      isParticipate: item.isParticipate ?? 0 // 是否参加
     }))
   } catch (error) {
     console.error('Error transforming event list data:', error)

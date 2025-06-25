@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { getFaqListApi } from '@/server/api/faq-list'
+import { getFaqListApi, getFaqCountApi } from '@/server/api/faq-list'
 
 export const useFaqListStore = defineStore(
   'faqList',
@@ -10,7 +10,12 @@ export const useFaqListStore = defineStore(
       dataCount: 0,
       data: []
     })
+    const faqCountData = ref({
+      unReadCount: 0,
+      unTicketCount: 0
+    })
     const loading = ref(false)
+    const countLoading = ref(false)
     const error = ref(null)
     const currentQuestion = ref(null) // 当前查看的问题详情
 
@@ -30,6 +35,22 @@ export const useFaqListStore = defineStore(
       }
     }
 
+    const fetchFaqCountList = async () => {
+      try {
+        countLoading.value = true
+        error.value = null
+        const { data } = await getFaqCountApi()
+        faqCountData.value = data
+        return faqCountData.value
+      } catch (err) {
+        console.error('Error fetching FAQ list:', err)
+        error.value = err
+        throw err
+      } finally {
+        countLoading.value = false
+      }
+    }
+
     // 保存当前查看的问题详情
     const saveCurrentQuestion = (section, item) => {
       currentQuestion.value = {
@@ -40,10 +61,13 @@ export const useFaqListStore = defineStore(
 
     return {
       faqListData,
+      faqCountData,
+      countLoading,
       loading,
       error,
       currentQuestion,
       fetchFaqList,
+      fetchFaqCountList,
       saveCurrentQuestion
     }
   },

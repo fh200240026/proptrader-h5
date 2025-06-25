@@ -115,6 +115,11 @@ const hasMore = computed(() => {
   return ticketsList.value.length < dataCount.value
 })
 
+// 已读工单
+const handleReadTicket = ticketId => {
+  myTicketsStore.readTicket(ticketId)
+}
+
 // 获取工单列表数据
 const fetchTicketsList = async (isLoadMore = false) => {
   try {
@@ -128,6 +133,11 @@ const fetchTicketsList = async (isLoadMore = false) => {
 
     // 更新总数据条数
     dataCount.value = result.dataCount
+    if (result.list.length) {
+      result.list.forEach(item => {
+        handleReadTicket(item.requestNo)
+      })
+    }
 
     // 处理数据合并
     if (isLoadMore) {

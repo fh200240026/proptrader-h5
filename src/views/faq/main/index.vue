@@ -48,10 +48,26 @@
           </div>
         </div>
       </div>
+      <!-- 对话/工单按钮 -->
+      <div class="btn-group">
+        <div class="btn-item" @click="handleChatClick()">
+          {{ t('FAQ.CHAT') }}
+          <div v-if="faqCount.unReadCount" class="badge">{{ faqCount.unReadCount }}</div>
+        </div>
+        <div class="btn-item" @click="handleMessageClick()">
+          {{ t('FAQ.MY_TICKET') }}
+          <div v-if="faqCount.unTicketCount" class="badge">{{ faqCount.unTicketCount }}</div>
+        </div>
+      </div>
 
       <!-- FAQ 列表 -->
       <div class="faq-list" v-loading="faqLoading">
-        <div v-for="(section, index) in faqSections" :key="index" class="faq-section">
+        <div
+          v-for="(section, index) in faqSections"
+          :key="index"
+          v-pseudo-class:before="'gradient-border-1_2'"
+          class="faq-section"
+        >
           <!-- 分类标题 -->
           <div class="section-title">{{ section.faqType }}</div>
 
@@ -75,9 +91,9 @@
     </div>
 
     <!-- 添加固定的跳转按钮 -->
-    <div class="fixed-message-btn" v-touch @click="handleMessageClick">
+    <!-- <div class="fixed-message-btn" v-touch @click="handleMessageClick">
       <span>{{ t('ME.PERSONAL_CENTER.MY_TICKETS.TITLE') }}</span>
-    </div>
+    </div> -->
     <!-- </sub-page-layout> -->
   </div>
   <tab-bar />
@@ -104,7 +120,7 @@ defineOptions({
 })
 
 const faqListStore = useFaqListStore()
-const { loading: faqLoading } = storeToRefs(faqListStore)
+const { loading: faqLoading, countLoading } = storeToRefs(faqListStore)
 const { keepScrollWrapper } = useKeepScroll()
 const router = useRouter()
 
@@ -159,12 +175,24 @@ const searchResults = computed(() => {
   return results
 })
 
+// 统计数据
+const faqCount = computed(() => faqListStore.faqCountData)
+
 // 获取 FAQ 列表
 const fetchFaqList = async () => {
   try {
     await faqListStore.fetchFaqList({
       question: searchQuery.value
     })
+  } catch (error) {
+    console.error('Error fetching FAQ list:', error)
+  }
+}
+
+// 获取 FAQ 统计
+const fetchFaqCount = async () => {
+  try {
+    await faqListStore.fetchFaqCountList()
   } catch (error) {
     console.error('Error fetching FAQ list:', error)
   }
@@ -210,6 +238,14 @@ const highlightText = text => {
   return `${before}<span class="highlight">${match}</span>${after}`
 }
 
+// 处理对话按钮点击
+const handleChatClick = () => {
+  if (!checkIsLogin()) return
+  router.push({
+    name: ROUTES.CHAT
+  })
+}
+
 // 处理消息按钮点击
 const handleMessageClick = () => {
   if (!checkIsLogin()) return
@@ -220,6 +256,7 @@ const handleMessageClick = () => {
 
 onMounted(() => {
   fetchFaqList()
+  fetchFaqCount()
 })
 
 onActivated(() => {})
@@ -289,17 +326,22 @@ onActivated(() => {})
     margin: 0 20px 25px;
     padding: 25px 10px 10px;
     min-height: calc(100% - var(--van-nav-bar-height) - 25px);
-    background: $bg-dark-4;
+    background: linear-gradient(
+      168deg,
+      rgba(#eff8f8, 0.1) 0%,
+      rgba(#fdf6ff, 0.1) 47%,
+      rgba(#f2e1d4, 0.1) 98%
+    );
 
     // background: url('@/assets/images/faq-background.png') 100% no-repeat;
     background-size: 100% 100%;
-    border-radius: 30px;
+    border-radius: 12px;
 
     .search-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       padding: 0;
 
       .search-input {
@@ -309,7 +351,7 @@ onActivated(() => {})
           height: 40px;
           padding: 10px 16px;
           background: rgb(255 255 255 / 5%);
-          border-radius: 15px;
+          border-radius: 10px;
           border: 1px solid rgb(255 255 255 / 65%);
 
           .van-field__value {
@@ -334,25 +376,62 @@ onActivated(() => {})
         width: 40px;
         height: 40px;
         background: rgb(255 255 255 / 5%);
-        border-radius: 15px;
+        border-radius: 10px;
         border: 1px solid rgb(255 255 255 / 65%);
         cursor: pointer;
 
         img {
-          width: 24px;
-          height: 24px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      .btn-item {
+        flex: 1;
+        height: 40px;
+        border-radius: 10px;
+        background: $primary-color;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: normal;
+        color: $text-white-0;
+        position: relative;
+        .badge {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          opacity: 1;
+          border: 0.5px solid $primary-color;
+          background: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: absolute;
+          top: 0;
+          right: 0;
+          font-size: 10px;
+          font-weight: 500;
+          color: $primary-color;
+          transform: translate(50%, -50%);
         }
       }
     }
 
     .faq-list {
+      margin-top: 24px;
       .faq-section {
         position: relative;
-        height: 429px;
-        margin-bottom: 25px;
-        padding: 0 16px 16px;
-        background: url('@/assets/images/bg_rules@2x.png') no-repeat center center;
-        background-size: 100% 100%;
+        margin-bottom: 20px;
+        padding: 0 4px 4px;
+        border-radius: 13px;
+        font-family: $font-family-sf-ui-display;
 
         &:last-child {
           margin-bottom: 0;
@@ -360,19 +439,17 @@ onActivated(() => {})
 
         .section-title {
           display: flex;
-          justify-content: center;
           align-items: center;
           height: 44px;
-
-          //   margin-bottom: 15px;
-          color: $primary-color;
-          font-family: $font-family-bold;
+          color: $text-white-0;
+          font-weight: bold;
           font-size: 18px;
           line-height: 22px;
+          padding-left: 12px;
         }
 
         .question-list {
-          height: calc(100% - 44px);
+          max-height: 448px;
           overflow: hidden auto;
           -webkit-overflow-scrolling: touch;
           overscroll-behavior: none;
@@ -380,10 +457,12 @@ onActivated(() => {})
           .question-item {
             position: relative;
             display: flex;
-            align-items: flex-start;
-            padding: 16px 10px;
+            align-items: center;
+            padding: 11px 16px 11px 27px;
+            margin-bottom: 4px;
             cursor: pointer;
             transition: color 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
 
             &.clicked,
             &:active {
@@ -392,35 +471,20 @@ onActivated(() => {})
               }
             }
 
-            // border-bottom: 1px solid rgb($bg-dark-1, 10%);
-
-            &:not(:last-child)::after {
-              position: absolute;
-              bottom: 0;
-              left: 50%;
-              width: 275px;
-              height: 1px;
-              background: #fcb560;
-              content: '';
-              transform: translateX(-50%) scaleY(0.5);
-            }
-
-            // &:last-child {
-            //   border-bottom: none;
-            // }
-
             .question-arrow {
-              width: 14px;
-              height: 14px;
-              margin-right: 5px;
-              margin-top: 2px;
-              background: url('@/assets/images/icon_buzhou@2x.png') no-repeat center center;
-              background-size: contain;
+              width: 6px;
+              height: 6px;
+              background-color: $primary-color;
+              border-radius: 50%;
+              position: absolute;
+              left: 16px;
+              top: 50%;
+              transform: translateY(-50%);
             }
 
             .question-text {
               flex: 1;
-              color: $text-black-1;
+              color: $text-white-0;
               font-size: 14px;
               line-height: 20px;
 
@@ -441,7 +505,7 @@ onActivated(() => {})
 
     .search-results {
       //   background: #1c3c40;
-      border-radius: 20px;
+      border-radius: 13px;
       margin-bottom: 20px;
       overflow: hidden;
 

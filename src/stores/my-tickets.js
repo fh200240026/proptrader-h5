@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { ticketsGetLogApi } from '@/server/api/tickets-get-log'
-import { ticketsCreateApi } from '@/server/api/tickets-create'
+import { ticketsCreateApi, ticketsReadApi } from '@/server/api/tickets-create'
 
 export const useMyTicketsStore = defineStore('my-tickets', () => {
   // 状态
@@ -43,11 +43,25 @@ export const useMyTicketsStore = defineStore('my-tickets', () => {
     }
   }
 
+  // 工单已读
+  const readTicket = async ticketId => {
+    try {
+      const { data } = await ticketsReadApi({
+        ticketId
+      })
+      return data
+    } catch (err) {
+      console.error('Error creating ticket:', err)
+      throw err
+    }
+  }
+
   return {
     myTicketsData,
     loading,
     error,
     fetchMyTickets,
-    addTicket
+    addTicket,
+    readTicket
   }
 })

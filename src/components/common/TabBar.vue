@@ -37,7 +37,7 @@
         <template #icon="props">
           <div class="icon-wrapper">
             <img :src="getTabIcon('promotions', active === 3)" />
-            <div v-if="couponCount > 0" class="badge">{{ couponCount }}</div>
+            <div v-if="totalCount > 0" class="badge">{{ totalCount }}</div>
           </div>
         </template>
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
@@ -84,6 +84,7 @@ const menuShow = ref(false)
 
 // 获取优惠券数量
 const couponCount = computed(() => homeStore.homeData.couponCount || 0)
+const totalCount = computed(() => homeStore.homeData.totalCount || 0)
 
 // 监听路由变化，更新active值
 watch(

@@ -1416,7 +1416,9 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
   },
   FAQ: {
     TITLE: 'Preguntas Frecuentes',
-    SEARCH_PLACEHOLDER: 'Por favor ingrese su pregunta'
+    SEARCH_PLACEHOLDER: 'Por favor ingrese su pregunta',
+    CHAT: 'Chat en vivo',
+    MY_TICKET: 'Mi ticket'
   },
   // 网络状态相关文本
   NETWORK: {

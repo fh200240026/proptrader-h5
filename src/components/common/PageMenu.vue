@@ -65,14 +65,14 @@
                   v-if="item.key === 'language' && showLanguageMenu"
                   class="arrow"
                   name="arrow-down"
-                  color="#333"
+                  color="#fff"
                   size="14"
                 />
                 <van-icon
                   v-else-if="item.key === 'language'"
                   class="arrow"
                   name="arrow-up"
-                  color="#333"
+                  color="#fff"
                   size="14"
                 />
               </div>
@@ -96,7 +96,12 @@
 
             <!-- 其他菜单项 -->
           </div>
-          <!-- <img class="logo" src="@/assets/images/logo/logo-color.png" alt="" /> -->
+          <img
+            class="fold-icon"
+            src="@/assets/images/icon_collage.png"
+            alt=""
+            @click="updateShow(false)"
+          />
         </div>
       </div>
 
@@ -116,19 +121,19 @@
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import defaultAvatar from '@images/avatar.png'
 import { useI18n } from 'vue-i18n'
-import iconHome from '@assets/images/icon_home.png'
+import iconHome from '@assets/images/icon_home_white.png'
 import iconAccount from '@assets/images/icon_account.png'
-import iconPersonal from '@assets/images/icon_person.png'
+import iconPersonal from '@assets/images/icon_person_white.png'
 import iconAcademy from '@assets/images/icon_academy.png'
-import iconLeaderboard from '@assets/images/icon_leaderboard.png'
-import iconFaq from '@assets/images/icon_faq.png'
+import iconLeaderboard from '@assets/images/icon_leaderboard_white.png'
+import iconFaq from '@assets/images/icon_faq_white.png'
 import iconPromotions from '@assets/images/icon_promotions.png'
-import iconBills from '@assets/images/icon_bills.png'
-import iconLogout from '@assets/images/icon_logout.png'
+import iconBills from '@assets/images/icon_bills_white.png'
+import iconLogout from '@assets/images/icon_logout_white.png'
 import iconFreeTrial from '@assets/images/icon_free-trial@2x.png'
 import iconChat from '@/assets/images/icon_chat@2x.png'
 import iconWalletBalance from '@assets/images/wallet-balance@2x.png'
-import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
+import iconAffiliatee from '@assets/images/icon_affiliate_white@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -408,7 +413,7 @@ onUnmounted(() => {
   z-index: 2200;
   width: 100%;
   height: 100%;
-  background: rgb(0 0 0 / 70%);
+  background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(16.32px);
   font-family: $font-family-sf-ui-display;
 
@@ -420,23 +425,18 @@ onUnmounted(() => {
     width: 80%;
     height: 100%;
     opacity: 1;
-    background-color: #fff;
+    background-color: #003640;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
     scroll-behavior: auto;
     padding-bottom: calc(env(safe-area-inset-bottom) + 65px);
+    position: relative;
 
     .layout-content {
       width: 100%;
       min-height: 100%;
-      padding: 70px 0 0;
-      background: linear-gradient(
-        212deg,
-        rgb(227 245 129 / 30%) -2%,
-        rgb(170 249 253 / 30%) 25%,
-        rgb(255 255 255 / 30%) 81%
-      );
+      padding: 60px 0 0;
 
       .avatar-container {
         position: relative;
@@ -444,7 +444,7 @@ onUnmounted(() => {
         flex-wrap: wrap;
         align-items: center;
         margin-left: 30px;
-        margin-bottom: 32px;
+        margin-bottom: 20px;
       }
 
       .avatar {
@@ -501,7 +501,7 @@ onUnmounted(() => {
 
         &.verified {
           border: 1px solid #009303;
-          background-color: rgba(#ccffda, 0.4);
+          background-color: #ccffda;
           color: #009303;
           white-space: nowrap;
           overflow: hidden;
@@ -521,7 +521,7 @@ onUnmounted(() => {
       }
 
       .wallet-label {
-        color: #3d3d3d;
+        color: #fff;
         font-size: 14px;
         font-weight: bold;
       }
@@ -559,9 +559,10 @@ onUnmounted(() => {
           font-size: 16px;
           line-height: 22px;
           cursor: pointer;
+          color: #fff;
 
           &.active {
-            background: rgb(0 0 0 / 4%);
+            background: rgb(255 255 255 / 4%);
           }
 
           .icon {
@@ -589,6 +590,12 @@ onUnmounted(() => {
       width: 130px;
       object-fit: contain;
     }
+    .fold-icon {
+      position: absolute;
+      top: 24px;
+      right: 20px;
+      width: 18px;
+    }
   }
 }
 
@@ -601,6 +608,7 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     padding: 12px 30px;
+    color: $text-white-0;
 
     // background: rgb(0 0 0 / 4%);
     font-size: 16px;
@@ -612,7 +620,7 @@ onUnmounted(() => {
     }
 
     &.active {
-      color: var(--primary-color);
+      color: $primary-color;
     }
 
     .flag-icon {
@@ -626,7 +634,7 @@ onUnmounted(() => {
     .check-icon {
       position: absolute;
       right: 18px;
-      color: var(--primary-color);
+      color: $primary-color;
     }
   }
 }

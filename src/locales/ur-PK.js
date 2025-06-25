@@ -1420,7 +1420,9 @@ export const TEXTS = {
   },
   FAQ: {
     TITLE: 'اکثر پوچھے گئے سوالات',
-    SEARCH_PLACEHOLDER: 'براہ کرم اپنا سوال درج کریں'
+    SEARCH_PLACEHOLDER: 'براہ کرم اپنا سوال درج کریں',
+    CHAT: 'لائیو چیٹ',
+    MY_TICKET: 'میرا ٹکٹ'
   },
   // 网络状态相关文本
   NETWORK: {
