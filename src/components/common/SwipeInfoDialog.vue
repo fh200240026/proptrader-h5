@@ -105,18 +105,22 @@ const dialogStyle = computed(() => {
     width: 295px;
     height: 100%;
     padding: 20px 15px;
-    border-radius: 30px;
+    border-radius: 8px;
 
     &.bg-short {
       height: 200px;
-      background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-      background-size: 100% 100%;
+
+      // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+      // background-size: 100% 100%;
+      background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
     }
 
     &.bg-default {
       height: 238px;
-      background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-      background-size: 100% 100%;
+
+      // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+      // background-size: 100% 100%;
+      background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
     }
 
     .title {

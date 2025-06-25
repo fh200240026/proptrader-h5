@@ -157,14 +157,16 @@ const dialogStyle = computed(() => {
 
     // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
     // background-size: 100% 100%;
-    background: linear-gradient(126deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 37%),
-      linear-gradient(
-        215deg,
-        rgb(255 243 23 / 23.5%) -1%,
-        rgb(255 255 255 / 0%) 38%,
-        rgb(255 255 255 / 0%) 38%
-      ),
-      linear-gradient(178deg, #ffd19f -14%, #fff 45%);
+    // background: linear-gradient(126deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 37%),
+    //   linear-gradient(
+    //     215deg,
+    //     rgb(255 243 23 / 23.5%) -1%,
+    //     rgb(255 255 255 / 0%) 38%,
+    //     rgb(255 255 255 / 0%) 38%
+    //   ),
+    //   linear-gradient(178deg, #ffd19f -14%, #fff 45%);
+
+    background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
   }
 
   &.bg-long {
@@ -172,14 +174,17 @@ const dialogStyle = computed(() => {
 
     // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
     // background-size: 100% 100%;
-    background: linear-gradient(161deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 19%),
-      linear-gradient(
-        195deg,
-        rgb(255 243 23 / 23.5%) -3%,
-        rgb(255 255 255 / 0%) 15%,
-        rgb(255 255 255 / 0%) 15%
-      ),
-      linear-gradient(179deg, #ffd19f -18%, #fff 19%);
+
+    // background: linear-gradient(161deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 19%),
+    //   linear-gradient(
+    //     195deg,
+    //     rgb(255 243 23 / 23.5%) -3%,
+    //     rgb(255 255 255 / 0%) 15%,
+    //     rgb(255 255 255 / 0%) 15%
+    //   ),
+    //   linear-gradient(179deg, #ffd19f -18%, #fff 19%);
+
+    background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
   }
 
   .dialog-title {
@@ -220,7 +225,21 @@ const dialogStyle = computed(() => {
     text-align: left;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    opacity: 0.8;
+
+    // 美化滚动条 - 始终显示
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(0 0 0 / 20%);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: rgb(0 0 0 / 5%);
+      border-radius: 3px;
+    }
   }
 
   .action-buttons {

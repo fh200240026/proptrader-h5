@@ -66,7 +66,7 @@ import WalletCard from './components/WalletCard.vue'
 import QuickActions from './components/QuickActions.vue'
 import PayoutSection from './components/PayoutSection.vue'
 import TransactionList from './components/TransactionList.vue'
-import defaultAvatar from '@images/avatar.png'
+import defaultAvatar from '@images/logo/logo-v-color.png'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 
 const router = useRouter()
@@ -101,7 +101,8 @@ const isSupportedCheckLanguage = computed(() => {
 
 // 计算头像路径
 const avatar = computed(() => {
-  return userStore.userInfo?.avatar || defaultAvatar
+  // return userStore.userInfo?.avatar || defaultAvatar
+  return defaultAvatar
 })
 
 // 获取用户数据
@@ -220,9 +221,11 @@ const handleUserInfo = () => {
       }
 
       .avatar {
-        width: 30px;
-        height: 30px;
+        width: 35px;
+        height: 35px;
+        padding: 6px 6px 4px;
         border-radius: 50%;
+        background-color: #fff;
       }
 
       .username {

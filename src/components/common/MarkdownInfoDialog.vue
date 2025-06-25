@@ -93,12 +93,14 @@ const handleConfirm = () => {
     flex-direction: column;
     width: 295px;
     padding: 20px 15px;
-    border-radius: 30px;
+    border-radius: 8px;
 
     &.bg-default {
       height: 538px;
-      background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-      background-size: 100% 100%;
+      background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+
+      // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+      // background-size: 100% 100%;
     }
 
     .title {
@@ -146,8 +148,24 @@ const handleConfirm = () => {
     text-align: left;
     overflow: hidden auto;
     line-height: 1.5;
-    -webkit-overflow-scrolling: touch;
     padding-bottom: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    // 美化滚动条 - 始终显示
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(0 0 0 / 20%);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: rgb(0 0 0 / 5%);
+      border-radius: 3px;
+    }
 
     :deep(h1) {
       margin: 12px 0 8px;

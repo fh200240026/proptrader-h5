@@ -119,7 +119,7 @@
 
 <script setup>
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
-import defaultAvatar from '@images/avatar.png'
+import defaultAvatar from '@images/logo/logo-v-color.png'
 import { useI18n } from 'vue-i18n'
 import iconHome from '@assets/images/icon_home_white.png'
 import iconAccount from '@assets/images/icon_account.png'
@@ -214,7 +214,8 @@ const userStore = useCurrentUserInfoStore()
 
 // 计算头像路径
 const avatar = computed(() => {
-  return userStore.userInfo?.avatar || defaultAvatar
+  // return userStore.userInfo?.avatar || defaultAvatar
+  return defaultAvatar
 })
 
 // 计算用户是否已认证
@@ -450,7 +451,9 @@ onUnmounted(() => {
       .avatar {
         width: 50px;
         height: 50px;
+        padding: 8px 8px 6px;
         border-radius: 50%;
+        background-color: #fff;
       }
 
       .verify-badge {
