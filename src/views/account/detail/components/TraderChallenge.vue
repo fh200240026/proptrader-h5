@@ -5,12 +5,12 @@
     </div>
 
     <div class="challenge-info">
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CHALLENGE_TYPE') }}</span>
         <span class="value">{{ getChallengeTypeText }}</span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.STATUS') }}</span>
         <span
           class="value"
@@ -22,27 +22,27 @@
         </span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.START') }}</span>
         <span class="value">{{ account?.start }}</span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_SIZE') }}</span>
         <span class="value">${{ account?.accountSize }}</span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.ACCOUNT_TYPE') }}</span>
         <span class="value">{{ account?.accountType }}</span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.CURRENT_PHASE') }}</span>
         <span class="value">{{ account?.stepStr }}</span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.PLATFORM') }}</span>
         <span class="value download-link" @click="handleDownload">
           <span class="download-text">{{
@@ -51,7 +51,7 @@
         </span>
       </div>
 
-      <div class="info-row">
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED') }}</span>
         <span class="value">{{ account?.lastUpdateTime }}</span>
       </div>
@@ -103,7 +103,7 @@ const handleDownload = () => {
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .challenge-header {
     margin: 0 0 20px 6px;
@@ -127,26 +127,27 @@ const handleDownload = () => {
       align-items: center;
       height: 40px;
       padding: 10px 14px;
-      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 13px;
 
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        border-radius: 13px;
-      }
+      // background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+      border-radius: 6px;
+
+      // &::before {
+      //   content: '';
+      //   position: absolute;
+      //   inset: 0;
+      //   padding: 1px;
+      //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+      //   mask:
+      //     linear-gradient(#fff 0 0) content-box,
+      //     linear-gradient(#fff 0 0);
+      //   mask-composite: xor;
+      //   mask-composite: exclude;
+      //   pointer-events: none;
+      //   border-radius: 13px;
+      // }
 
       .label {
-        color: $text-gray-1;
+        color: #fff;
         font-size: $font-size-small;
       }
 

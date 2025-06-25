@@ -73,7 +73,8 @@ const hasData = computed(() => {
 })
 
 // 控制是否使用测试数据的常量，在生产环境下强制为false
-const USE_TEST_DATA = import.meta.env.PROD ? false : true
+// const USE_TEST_DATA = import.meta.env.PROD ? false : true
+const USE_TEST_DATA = false
 
 // 添加临时数据转换函数
 const getTestBalance = value => {
@@ -465,7 +466,7 @@ onUnmounted(() => {
   width: 335px;
   padding: 20px 10px 16px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .chart-header {
     display: flex;

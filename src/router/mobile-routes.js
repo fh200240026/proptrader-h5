@@ -79,7 +79,14 @@ export const mobileNestedRoutes = [
           {
             path: 'promotions',
             name: ROUTES.PROMOTIONS,
-            component: Promotions
+            component: Promotions,
+            children: [
+              {
+                path: 'detail/:id',
+                name: ROUTES.PROMOTION_DETAIL,
+                component: PromotionDetail
+              }
+            ]
           },
           {
             path: 'leaderboard',
@@ -116,7 +123,8 @@ export const mobileNestedRoutes = [
             name: ROUTES.ACCOUNT_DETAIL,
             component: AccountDetail,
             meta: {
-              keepAlive: false
+              keepAlive: false,
+              themeColor: '#003640'
             }
           },
           {

@@ -1560,6 +1560,12 @@ export const TEXTS = {
         TITLE_LINE1: 'ابدأ من 9.99 دولار',
         TITLE_LINE2: 'آخر سعر في العالم!',
         CHALLENGE_NOW: 'ابدأ التحدي الآن'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]الترويج الأكبر[[/large]]</br>لجميع التحديات</br>حتى [[large]]50% تخفيض[[/large]]',
+        DESC: 'فقط 100 مكان',
+        BUTTON: 'انضم الآن'
       }
     },
     ACCOUNTSIZE: {

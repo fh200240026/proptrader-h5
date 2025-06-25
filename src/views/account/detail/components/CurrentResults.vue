@@ -12,7 +12,7 @@
         v-for="(item, index) in resultItems"
         :key="index"
         class="info-row"
-        v-pseudo-class:before="'gradient-border-1'"
+        v-pseudo-class:before="'gradient-border-3'"
       >
         <span class="label">{{ item.label }}</span>
         <span class="value">${{ item.value || 0 }}</span>
@@ -79,7 +79,7 @@ const handleInfoClick = () => {
   width: 335px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .results-header {
     display: flex;
@@ -113,11 +113,11 @@ const handleInfoClick = () => {
       align-items: center;
       height: 40px;
       padding: 10px 14px;
-      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
-      border-radius: 13px;
+      border-radius: 6px;
 
       .label {
-        color: $text-gray-1;
+        // color: $text-gray-1;
+        color: #fff;
         font-size: $font-size-small;
       }
 

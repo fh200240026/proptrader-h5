@@ -99,10 +99,10 @@ watch(locale, () => {
 <style lang="scss" scoped>
 .consistency-score {
   width: 335px;
-  height: 126px;
+  height: 136px;
   padding: 20px 10px;
   background: rgb(255 255 255 / 6%);
-  border-radius: 30px;
+  border-radius: 12px;
 
   .score-header {
     display: flex;

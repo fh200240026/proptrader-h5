@@ -1574,6 +1574,12 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE1: 'Desde $9.99',
         TITLE_LINE2: 'El último precio del mundo!',
         CHALLENGE_NOW: 'Desafíe ahora'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]Promoción más grande[[/large]]</br>para todos los desafíos</br>hasta [[large]]50% de descuento[[/large]]',
+        DESC: 'Solo 100 lugares',
+        BUTTON: 'Únete ahora'
       }
     },
     ACCOUNTSIZE: {

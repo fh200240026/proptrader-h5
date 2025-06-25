@@ -86,6 +86,7 @@ const handleDeposit = async () => {
 
 <style lang="scss" scoped>
 .wallet-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -96,23 +97,40 @@ const handleDeposit = async () => {
   // width: 100%;
   height: 162px;
   padding: 20px;
-  background: url('@images/bg_wallet balance@2x.png') no-repeat center/cover;
+
+  // background: url('@images/bg_wallet balance@2x.png') no-repeat center/cover;
+  background: linear-gradient(116deg, #064854 0%, #e25728 49%, #064854 100%);
   text-align: center;
-  border-radius: $border-radius-large;
+  filter: blur(0);
+  border-radius: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(120deg, #fff 11%, #e25728 100%);
+    border-radius: 12px;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
   .title {
     margin-top: 20px;
     color: $text-white-0;
-    font-family: $font-family-bold;
     font-size: 18px;
+    font-weight: 500;
     line-height: 22px;
   }
 
   .balance {
     margin: 10px 0 20px;
     color: $text-white-0;
-    font-family: $font-family-bold;
     font-size: 34px;
+    font-weight: bold;
     line-height: 34px;
   }
 
@@ -125,18 +143,21 @@ const handleDeposit = async () => {
     .action-btn {
       width: 142px;
       height: 36px;
-      font-size: $font-size-small;
-      border-radius: 22px;
+      font-size: 13px;
+      font-weight: bold;
+      line-height: normal;
+      border-radius: 10px;
 
       &.withdraw {
-        background: rgb(255 255 255 / 10%);
+        background: rgb(255 255 255 / 20%);
         color: $text-white-0;
-        border: 1px solid #fff;
+        border: 0.5px solid #fff;
       }
 
       &.deposit {
         background: $bg-white-0;
         color: $primary-color;
+        border: 0.5px solid #fff;
       }
     }
   }

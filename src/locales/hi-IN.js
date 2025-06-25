@@ -1561,6 +1561,12 @@ export const TEXTS = {
         TITLE_LINE1: '$9.99 से शुरू',
         TITLE_LINE2: 'दुनिया की सबसे कम कीमत!',
         CHALLENGE_NOW: 'अभी चुनौती शुरू करें'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]अधिकतम प्रोमोशन[[/large]]</br>सभी चैलेंज के लिए</br>[[large]]50% डिस्काउंट[[/large]]',
+        DESC: 'केवल 100 स्थान',
+        BUTTON: 'अभी साइन अप करें'
       }
     },
     ACCOUNTSIZE: {

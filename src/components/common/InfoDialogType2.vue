@@ -7,6 +7,17 @@
     >
       <div class="info-dialog-content-container" :class="dialogClass" :style="dialogStyle">
         <div class="dialog-title">{{ title }}</div>
+        <div v-if="embedUrl" class="video-container">
+          <iframe
+            width="560"
+            height="315"
+            :src="embedUrl"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
         <div class="dialog-content">
           <slot>{{ message }}</slot>
         </div>
@@ -86,6 +97,10 @@ export default {
     loading: {
       type: Boolean,
       default: false
+    },
+    videoUrl: {
+      type: String,
+      default: ''
     }
   }
 }
@@ -98,6 +113,22 @@ import BaseDialog from './BaseDialog.vue'
 defineEmits(['update:modelValue', 'confirm', 'cancel'])
 
 const props = defineProps()
+
+const embedUrl = computed(() => {
+  if (!props.videoUrl) return ''
+  try {
+    const url = new URL(props.videoUrl)
+    if (url.hostname === 'www.youtube.com' || url.hostname === 'youtube.com') {
+      const videoId = url.searchParams.get('v')
+      if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`
+      }
+    }
+  } catch (e) {
+    console.error('Invalid video URL passed to InfoDialogType2', e)
+  }
+  return ''
+})
 
 const dialogClass = computed(() => ({
   [`bg-${props.type}`]: true
@@ -160,6 +191,24 @@ const dialogStyle = computed(() => {
     margin-bottom: 13px;
     text-align: center;
     flex-shrink: 0;
+  }
+
+  .video-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #000;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
   }
 
   .dialog-content {

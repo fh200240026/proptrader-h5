@@ -1549,6 +1549,11 @@ export const TEXTS = {
         TITLE_LINE1: '从$9.99起',
         TITLE_LINE2: '全球最低价!',
         CHALLENGE_NOW: '立即挑战'
+      },
+      PROMOTIONS_OFF: {
+        TITLE: '[[large]]最大促销[[/large]]</br>所有挑战赛</br>高达[[large]]50%折扣[[/large]]',
+        DESC: '仅限100个名额',
+        BUTTON: '立即加入'
       }
     },
     ACCOUNTSIZE: {

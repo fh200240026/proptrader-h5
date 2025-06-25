@@ -3,7 +3,7 @@
     <div class="list-content" v-loading="withdrawLogLoading && isFirstMount">
       <div class="detail-list" v-no-data="noListData">
         <template v-for="(detail, index) in transactions" :key="index">
-          <div class="detail-card" v-pseudo-class:before="'gradient-border-1'">
+          <div class="detail-card" v-pseudo-class:before="'gradient-border-3_1'">
             <!-- 登录账号 -->
             <div class="login-info">
               <span class="label">{{ t('ME.TRANSACTION_LIST.LABELS.LOGIN') }}</span>
@@ -127,8 +127,8 @@ onActivated(() => {
       .detail-card {
         position: relative;
         padding: 16px;
-        background: rgb(255 252 252 / 8%);
-        border-radius: 24px;
+        background: rgb(255 252 252 / 5%);
+        border-radius: 12px;
 
         &:last-child {
           margin-bottom: 0;

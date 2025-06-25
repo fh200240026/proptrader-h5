@@ -172,7 +172,10 @@
         <div class="account-card-content">
           <div class="info-row">
             <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
+              <!-- <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span> -->
+              <span class="label"
+                >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
+              >
               <span
                 class="payment-method pay-later-method-container"
                 v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
@@ -357,6 +360,7 @@
       :title="currentDialog?.title"
       :message="currentDialog?.message"
       :type="dialogConfig.type"
+      :video-url="dialogConfig.videoUrl"
     >
       <div v-html="currentDialog?.message"></div>
     </info-dialog-type2>
@@ -411,6 +415,7 @@ import CertificateDialog from '@/views/account/main/components/CertificateDialog
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
 import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
+import { DIALOG_CONFIG } from '@/config/dialog-config'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -492,25 +497,6 @@ const currentAccount = ref(null)
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
-
-// 弹窗配置
-const DIALOG_CONFIG = {
-  profitTarget: {
-    type: 'long'
-  },
-  minTradingDays: {
-    type: 'long'
-  },
-  maxDailyLoss: {
-    type: 'long'
-  },
-  maxTotalLoss: {
-    type: 'long'
-  },
-  default: {
-    type: 'long'
-  }
-}
 
 // 计算弹窗配置
 const dialogConfig = computed(() => {
@@ -723,6 +709,15 @@ const getLoginForTab = (account, step) => {
 
 // 获取当前步骤的登录凭证
 const getLoginForCredentials = account => {
+  if (!account) return ''
+
+  // 使用当前选中的步骤来获取登录凭证
+  const activeTab = getActiveCardTab(account)
+  return getLoginForTab(account, activeTab)
+}
+
+// 获取当前激活阶段的stepLogin
+const getActiveStepLogin = account => {
   if (!account) return ''
 
   // 使用当前选中的步骤来获取登录凭证

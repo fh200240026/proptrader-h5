@@ -1573,6 +1573,12 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         TITLE_LINE1: 'A partir de $9.99',
         TITLE_LINE2: 'Preço mais baixo do mundo!',
         CHALLENGE_NOW: 'Desafie agora'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]Maior Promoção[[/large]]</br>em todos os Desafios</br>até [[large]]50% de desconto[[/large]]',
+        DESC: 'Apenas 100 lugares',
+        BUTTON: 'Inscreva-se agora'
       }
     },
     ACCOUNTSIZE: {

@@ -1578,6 +1578,12 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         TITLE_LINE1: 'Start from $9.99',
         TITLE_LINE2: "World's lowest price!",
         CHALLENGE_NOW: 'Challenge now'
+      },
+      PROMOTIONS_OFF: {
+        TITLE:
+          '[[large]]Biggest Sale[[/large]]</br>is on all challenges</br>up to [[large]]50% off[[/large]]',
+        DESC: 'Only 100 quote places',
+        BUTTON: 'Join now'
       }
     },
     ACCOUNTSIZE: {
