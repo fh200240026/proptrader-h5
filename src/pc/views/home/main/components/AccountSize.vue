@@ -329,6 +329,7 @@
       :title="currentDialog?.title"
       :content="currentDialog?.message"
       :type="dialogConfig.type"
+      :video-url="dialogConfig.videoUrl"
       :trigger-el="currentTriggerEl"
       :teleported="false"
     />
@@ -353,6 +354,7 @@ import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
 import InfoPopover from './InfoPopover.vue'
 import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
+import { DIALOG_CONFIG } from '@/config/dialog-config'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -398,16 +400,6 @@ const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
 const currentTriggerEl = ref(null)
-
-const DIALOG_CONFIG = {
-  fees: { type: 'short' },
-  profitTarget: { type: 'long' },
-  maxDailyLoss: { type: 'long' },
-  maxTotalLoss: { type: 'long' },
-  minTradingDays: { type: 'long' },
-  tradingPeriod: { type: 'long' },
-  default: { type: 'long' }
-}
 
 const dialogConfig = computed(() => {
   if (!currentDialog.value?.type) return DIALOG_CONFIG.default
