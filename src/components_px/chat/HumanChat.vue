@@ -6,7 +6,7 @@
           <MessageItem :data="item" @send="handleSend" />
         </template>
         <el-empty v-if="messages.length === 0"></el-empty>
-        <div v-if="outLineData.workState === 1" class="out-line-con">
+        <div v-if="outLineData.workState === 0" class="out-line-con">
           {{ $t('CHAT.your_account_manager') }}
           <span style="font-weight: bold">{{ ` ${outLineData.bdName} ` }}</span>
           {{ $t('CHAT.out_line_tip') }}:
