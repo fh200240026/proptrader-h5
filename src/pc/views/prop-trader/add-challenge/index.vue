@@ -67,7 +67,7 @@
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}</div>
           <div class="option-group">
             <el-button
-              v-for="type in accountTypes"
+              v-for="type in filteredAccountTypes"
               :key="type.value"
               :type="formData.accountType === type.value ? 'primary' : 'default'"
               size="large"
@@ -540,6 +540,13 @@ const accountTypes = computed(() => [
     badge: ''
   }
 ])
+
+const filteredAccountTypes = computed(() => {
+  if (formData.challengeType === 3) {
+    return accountTypes.value.filter(type => type.value === 'pro')
+  }
+  return accountTypes.value
+})
 
 // 挑战类型对应的PDF文件映射
 const challengeTypePdfMap = {

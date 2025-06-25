@@ -172,10 +172,10 @@
         <div class="account-card-content">
           <div class="info-row">
             <div class="info-item">
-              <!-- <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span> -->
-              <span class="label"
+              <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
+              <!-- <span class="label"
                 >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
-              >
+              > -->
               <span
                 class="payment-method pay-later-method-container"
                 v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
