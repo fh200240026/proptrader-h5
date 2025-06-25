@@ -652,7 +652,7 @@ defineOptions({
 
     .page-subtitle {
       margin: 0 0 8px;
-      color: #e25728;
+      color: $primary-color;
       font-size: 24px;
       font-weight: 600;
     }
@@ -723,14 +723,14 @@ defineOptions({
 
       .commission-amount {
         margin: 0 24px;
-        color: #e25728;
+        color: $primary-color;
         font-size: 24px;
         font-weight: bold;
       }
 
       .withdraw-btn {
-        background: #e25728;
-        border-color: #e25728;
+        background: $primary-color;
+        border-color: $primary-color;
 
         &:hover {
           background: #d45124;
@@ -833,7 +833,7 @@ defineOptions({
         }
 
         .stat-value {
-          color: #e25728;
+          color: $primary-color;
           font-size: 16px;
           font-weight: bold;
         }

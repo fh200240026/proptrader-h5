@@ -2375,7 +2375,7 @@ const openTermsAndConditions = () => {
 
         .vebson-icon {
           width: 25px;
-          height: 20px;
+          height: 25px;
         }
 
         .payment-info-easypaisa-jazzcash {

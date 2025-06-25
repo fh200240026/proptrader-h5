@@ -527,7 +527,7 @@ defineExpose({
   align-items: center;
   width: 100%;
   height: 22px;
-  background: linear-gradient(180deg, #ffbd34 0%, #e25728 100%);
+  background: linear-gradient(180deg, #ffbd34 0%, $primary-color 100%);
   color: #fff;
   font-size: 11px;
   font-weight: bold;

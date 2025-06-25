@@ -72,7 +72,7 @@ const handleButtonClick = () => {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    background: linear-gradient(90deg, #fff 5%, #ffc445 57%, #e25728 94%);
+    background: linear-gradient(90deg, #fff 5%, #ffc445 57%, $primary-color 94%);
     font-size: 38px;
     font-weight: bold;
     font-weight: 800;
@@ -91,7 +91,7 @@ const handleButtonClick = () => {
   }
 
   .title-highlight {
-    color: #e25728;
+    color: $primary-color;
     margin-left: 0.25em;
   }
 
@@ -118,7 +118,7 @@ const handleButtonClick = () => {
     font-weight: bold;
     font-weight: 500;
     min-width: 134px;
-    background-color: #e25728;
+    background-color: $primary-color;
     border: none;
     border-radius: 8px;
     cursor: pointer;

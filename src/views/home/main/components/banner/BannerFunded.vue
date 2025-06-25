@@ -66,6 +66,7 @@ const handleButtonClick = () => {
   margin-top: -44px;
 
   .title {
+    background: linear-gradient(180deg, #fff 0%, #ff7b00 94%);
     font-size: 36px;
     font-weight: bold;
     font-weight: 800;
@@ -76,8 +77,7 @@ const handleButtonClick = () => {
     letter-spacing: 0;
     font-variation-settings: 'opsz' auto;
     background-clip: text;
-    background: linear-gradient(180deg, #ffffff 0%, #ff7b00 94%);
-    -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
   }
@@ -106,7 +106,7 @@ const handleButtonClick = () => {
     font-weight: bold;
     font-weight: 500;
     min-width: 134px;
-    background-color: #e25728;
+    background-color: $primary-color;
     border: none;
     border-radius: 8px;
     cursor: pointer;

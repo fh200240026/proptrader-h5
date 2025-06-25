@@ -346,7 +346,7 @@ const saveImage = async () => {
 
       .user-name {
         background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
-        color: #e25728;
+        color: $primary-color;
         font-size: 25px;
         font-weight: 800;
         text-align: left;
@@ -425,7 +425,7 @@ const saveImage = async () => {
         top: 50%;
         left: 50%;
         width: 35px;
-        height: 30px;
+        height: 35px;
         padding: 2px;
         transform: translate(-50%, -50%);
         background-color: #fff;

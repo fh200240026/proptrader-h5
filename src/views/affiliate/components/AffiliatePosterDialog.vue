@@ -364,7 +364,7 @@ const handleDownload = async () => {
 
         .logo-icon {
           width: 45px;
-          height: 40px;
+          height: 45px;
         }
       }
 

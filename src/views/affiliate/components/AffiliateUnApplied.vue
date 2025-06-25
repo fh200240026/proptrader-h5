@@ -350,7 +350,7 @@ onMounted(async () => {
         }
 
         .value {
-          color: #e25728;
+          color: $primary-color;
           font-size: 15px;
           font-weight: bold;
         }

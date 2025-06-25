@@ -111,7 +111,7 @@ const formattedTitleText = computed(() => {
     font-weight: bold;
     font-weight: 500;
     min-width: 134px;
-    background-color: #e25728;
+    background-color: $primary-color;
     border: none;
     border-radius: 8px;
     cursor: pointer;

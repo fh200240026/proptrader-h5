@@ -38,36 +38,44 @@
     line-height: 72px;
     text-align: center;
   }
+
   .card-list {
     display: flex;
     gap: 32px;
+
     .item {
-      flex: 1;
       display: flex;
       flex-direction: column;
+      flex: 1;
       gap: 32px;
+
       .card {
         padding: 40px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.1);
+        background: rgb(255 255 255 / 10%);
+
         &:last-child {
           flex: 1;
         }
+
         .card-title {
           font-size: 40px;
           font-weight: bold;
           line-height: 52px;
           margin-bottom: 32px;
         }
+
         .card-desc {
           font-size: 20px;
           line-height: 32px;
         }
+
         &.black {
           background-color: #121f2e;
         }
+
         &.red {
-          background-color: #e25728;
+          background-color: $primary-color;
         }
       }
     }

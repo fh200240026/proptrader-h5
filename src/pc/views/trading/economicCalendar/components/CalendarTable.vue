@@ -206,10 +206,11 @@ onMounted(async () => {
     display: flex;
     align-items: center;
     margin-bottom: 40px;
+
     .form-laber {
+      color: #fff;
       font-size: 18px;
       font-weight: bold;
-      color: #fff;
     }
 
     .filter-buttons {
@@ -229,12 +230,12 @@ onMounted(async () => {
         line-height: 72px;
 
         &:hover:not(:disabled) {
-          border-color: #e25728;
+          border-color: $primary-color;
         }
 
         &.active {
-          background: #e25728;
-          border-color: #e25728;
+          background: $primary-color;
+          border-color: $primary-color;
           color: #fff;
         }
 
@@ -252,28 +253,34 @@ onMounted(async () => {
 
     .checkbox-group {
       margin-right: 198px;
+
       .checkbox-item {
         font-size: 16px;
+
         :deep(.el-checkbox__input) {
           font-size: 24px;
+
           .el-checkbox__inner {
             width: 24px;
             height: 24px;
             line-height: 24px;
-            &:after {
+
+            &::after {
               width: 7px;
             }
           }
         }
       }
     }
+
     .form-select {
       width: 400px;
     }
+
     .header-desc {
+      color: #fff;
       font-size: 14px;
       font-weight: 500;
-      color: #ffffff;
     }
   }
 
@@ -358,7 +365,7 @@ onMounted(async () => {
         align-items: center;
         width: 32px;
         height: 32px;
-        background: #e25728;
+        background: $primary-color;
         color: #fff;
         font-size: 14px;
         font-weight: 600;

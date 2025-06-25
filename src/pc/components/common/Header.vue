@@ -389,7 +389,7 @@ const handleLanguageCommand = code => {
 
     .login-btn {
       padding: 0 16px;
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-weight: 500;
       border: none;
@@ -432,7 +432,7 @@ const handleLanguageCommand = code => {
         align-items: center;
         width: 50px;
         height: 50px;
-        padding: 10px;
+        padding: 8px;
         background-color: #fff;
         border-radius: 50%;
         overflow: hidden;
@@ -484,13 +484,13 @@ const handleLanguageCommand = code => {
     &:hover {
       // background-color: rgb(255 255 255 / 10%) !important;
       background-color: transparent !important;
-      border-right: 5px solid #e25728 !important;
+      border-right: 5px solid $primary-color !important;
 
-      // color: #e25728 !important;
+      // color: $primary-color !important;
     }
 
     &.is-active {
-      // color: #e25728 !important;
+      // color: $primary-color !important;
       background-color: transparent !important;
       font-weight: 500 !important;
     }
@@ -535,7 +535,7 @@ const handleLanguageCommand = code => {
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid #e25728 !important;
+      border-right: 5px solid $primary-color !important;
     }
 
     &.is-divided {
@@ -555,7 +555,7 @@ const handleLanguageCommand = code => {
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid #e25728 !important;
+      border-right: 5px solid $primary-color !important;
     }
 
     .flag-icon {

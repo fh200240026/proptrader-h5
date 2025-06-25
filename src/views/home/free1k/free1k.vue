@@ -59,18 +59,22 @@ const currentContent = computed(() => {
   height: 100%;
   background-color: $bg-dark-1;
   color: $text-white-0;
+
   // padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
   padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+
   .content {
     height: 100%;
     overflow-y: auto;
+
     .title {
+      padding: 16px 0 32px;
       font-size: 18px;
       font-weight: bold;
-      line-height: 24px;
-      padding: 16px 0 32px;
       text-align: center;
+      line-height: 24px;
     }
+
     // 阶段选择器
     .phase-selector {
       position: relative;
@@ -115,20 +119,22 @@ const currentContent = computed(() => {
         }
 
         &.active {
-          background: #e25728;
+          background: $primary-color;
         }
       }
     }
 
     .info-directory {
       padding: 0 10px;
+
       .info-directory-item {
         padding: 8px 16px;
         cursor: pointer;
         border-radius: 8px;
         opacity: 0.8;
+
         &.active {
-          background-color: #e25728;
+          background-color: $primary-color;
           opacity: 1;
         }
       }
@@ -136,9 +142,10 @@ const currentContent = computed(() => {
 
     .info-title {
       padding: 16px;
-      font-weight: bold;
       font-size: 24px;
+      font-weight: bold;
     }
+
     .info-content {
       padding: 0 16px;
       line-height: 1.5;

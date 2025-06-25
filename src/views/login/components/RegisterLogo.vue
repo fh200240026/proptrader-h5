@@ -30,7 +30,7 @@ const { t } = useI18n()
 
     img {
       width: 55px;
-      height: 46px;
+      height: 55px;
     }
   }
 

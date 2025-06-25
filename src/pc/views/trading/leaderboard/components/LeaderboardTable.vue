@@ -216,12 +216,12 @@ onMounted(async () => {
         line-height: 72px;
 
         &:hover:not(:disabled) {
-          border-color: #e25728;
+          border-color: $primary-color;
         }
 
         &.active {
-          background: #e25728;
-          border-color: #e25728;
+          background: $primary-color;
+          border-color: $primary-color;
           color: #fff;
         }
 
@@ -326,7 +326,7 @@ onMounted(async () => {
         align-items: center;
         width: 32px;
         height: 32px;
-        background: #e25728;
+        background: $primary-color;
         color: #fff;
         font-size: 14px;
         font-weight: 600;

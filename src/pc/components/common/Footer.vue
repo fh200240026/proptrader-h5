@@ -157,7 +157,7 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
 
       .btn-item {
         padding: 1.11em 1.6em;
-        background: #e25728;
+        background: $primary-color;
         color: #fff;
         font-size: 18em;
         font-weight: 500;
@@ -277,16 +277,18 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
   }
 
   .footer-footer {
-    background: #01272e;
     padding: 20em 0 120em;
+    background: #01272e;
+
     .footer-info-text {
-      text-align: center;
-      font-size: 16em;
-      line-height: 1.4;
-      color: #fff;
-      opacity: 0.88;
       padding: 0 7em;
+      color: #fff;
+      font-size: 16em;
+      text-align: center;
+      line-height: 1.4;
+      opacity: 0.88;
     }
+
     .img-group {
       display: flex;
       justify-content: center;
@@ -330,11 +332,12 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
         }
       }
     }
+
     .footer-copyright {
-      font-size: 16em;
-      margin-top: 2em;
-      text-align: center;
       color: #fff;
+      font-size: 16em;
+      text-align: center;
+      margin-top: 2em;
     }
   }
 }

@@ -893,7 +893,7 @@ defineExpose({
     transition: all 0.3s ease;
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-weight: 600;
     }
@@ -903,7 +903,7 @@ defineExpose({
       top: -8px;
       left: 50%;
       padding: 2px 8px;
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-size: 10px;
       transform: translateX(-50%);

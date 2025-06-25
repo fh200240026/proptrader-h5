@@ -1213,7 +1213,7 @@ const activeCommissionTab = ref('details')
     .search-btn {
       width: 100%;
       height: 36px;
-      background: linear-gradient(180deg, #e25728 0%, #fcaf3a 100%);
+      background: linear-gradient(180deg, $primary-color 0%, #fcaf3a 100%);
       font-size: 14px;
       font-weight: 500;
       border: none;
