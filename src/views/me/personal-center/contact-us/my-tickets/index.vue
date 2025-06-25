@@ -135,7 +135,7 @@ const fetchTicketsList = async (isLoadMore = false) => {
     dataCount.value = result.dataCount
     if (result.list.length) {
       result.list.forEach(item => {
-        handleReadTicket(item.requestNo)
+        handleReadTicket(item.ticketId)
       })
     }
 
