@@ -289,6 +289,22 @@ div[data-v-loading] {
       border-radius: 30px;
     }
   }
+  &[data-v-pseudo-class-before="gradient-border-1_2"] {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.5px;
+      padding: 0.5px;
+      background: linear-gradient(153deg, rgb(246 230 229 / 50%), rgb(241 91 68 / 50%));
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      border-radius: 13px;
+    }
+  }
 
   &[data-v-pseudo-class-before="gradient-border-2"] {
     &::before {

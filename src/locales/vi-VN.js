@@ -1406,7 +1406,9 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
   },
   FAQ: {
     TITLE: 'Câu hỏi thường gặp',
-    SEARCH_PLACEHOLDER: 'Vui lòng nhập câu hỏi của bạn'
+    SEARCH_PLACEHOLDER: 'Vui lòng nhập câu hỏi của bạn',
+    CHAT: 'Trò chuyện trực tiếp',
+    MY_TICKET: 'Vé của tôi'
   },
   // 网络状态相关文本
   NETWORK: {

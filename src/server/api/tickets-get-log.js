@@ -32,7 +32,8 @@ const transformApiData = (response = {}) => {
         state: item.state,
         stateStr: item.stateStr || '',
         createTime: item.createTime || '',
-        updateTime: item.updateTime || ''
+        updateTime: item.updateTime || '',
+        ticketId: item.ticketId || null
       })),
       pageCount,
       dataCount

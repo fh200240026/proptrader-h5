@@ -1415,7 +1415,9 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
   },
   FAQ: {
     TITLE: 'Foire aux questions',
-    SEARCH_PLACEHOLDER: 'Veuillez saisir votre question'
+    SEARCH_PLACEHOLDER: 'Veuillez saisir votre question',
+    CHAT: 'Chat en direct',
+    MY_TICKET: 'Mon ticket'
   },
   // 网络状态相关文本
   NETWORK: {

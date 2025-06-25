@@ -1403,7 +1403,9 @@ export const TEXTS = {
   },
   FAQ: {
     TITLE: 'الأسئلة الشائعة',
-    SEARCH_PLACEHOLDER: 'الرجاء إدخال سؤالك'
+    SEARCH_PLACEHOLDER: 'الرجاء إدخال سؤالك',
+    CHAT: 'الدردشة المباشرة',
+    MY_TICKET: 'تذكرتي'
   },
   // 网络状态相关文本
   NETWORK: {

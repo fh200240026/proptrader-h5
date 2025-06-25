@@ -1420,7 +1420,9 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
   },
   FAQ: {
     TITLE: 'Frequently Asked Questions',
-    SEARCH_PLACEHOLDER: 'Please enter your question'
+    SEARCH_PLACEHOLDER: 'Please enter your question',
+    CHAT: 'Live Chat',
+    MY_TICKET: 'My Ticket'
   },
   // 网络状态相关文本
   NETWORK: {

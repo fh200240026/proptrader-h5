@@ -8,6 +8,7 @@
           @click="switchTab('promotions')"
         >
           {{ t('PROMOTIONS.TITLE') }}
+          <div v-if="unParticipateCount > 0" class="badge">{{ unParticipateCount }}</div>
         </div>
         <div
           class="tab-item"
@@ -32,14 +33,16 @@
           <div
             v-for="(promotion, index) in promotionList"
             :key="index"
-            class="promotion-card"
+            :class="['promotion-card', { 'is-expired': promotion.isParticipate === 1 }]"
             @click="handleClickPromotion(promotion, index)"
           >
             <div class="promotion-image">
               <img :src="promotion.picUrl" :alt="promotion.promotionName" />
             </div>
             <div class="promotion-info">
-              <div class="promotion-name">{{ promotion.promotionName }}</div>
+              <div class="promotion-name">
+                {{ promotion.promotionName }}
+              </div>
               <div class="promotion-time">
                 {{ t('PROMOTIONS.PROMOTION.TIME_LABEL') }}
                 {{
@@ -99,6 +102,8 @@ const currentTab = ref('promotions')
 
 // 获取优惠券数量
 const couponCount = computed(() => homeStore.homeData.couponCount || 0)
+// 待使用优惠卷
+const unParticipateCount = computed(() => homeStore.homeData.unParticipateCount || 0)
 
 // 切换标签
 const switchTab = tab => {
@@ -296,8 +301,8 @@ watch(
       // min-height: calc(100vh - var(--van-nav-bar-height) - 35px);
       min-height: calc(100% - var(--van-nav-bar-height) + 50px);
       padding: 20px 10px 25px;
-      background: $bg-dark-4;
-      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
     }
 
     .promotion-card {
@@ -309,7 +314,7 @@ watch(
         position: relative;
         width: 100%;
         height: 178px;
-        border-radius: 30px;
+        border-radius: 12px;
         background: $bg-dark-3;
         overflow: hidden;
 
@@ -336,11 +341,11 @@ watch(
       }
 
       .promotion-info {
-        padding: 13px 10px;
+        padding: 7px 13px;
+        font-family: $font-family-sf-ui-display;
 
         .promotion-name {
           color: $text-white-0;
-          font-family: $font-family-bold;
           font-size: 15px;
           line-height: 17px;
           margin-bottom: 8px;
@@ -352,6 +357,32 @@ watch(
           line-height: 14px;
           word-break: break-all;
         }
+      }
+      &.is-expired {
+        .promotion-image {
+          background-color: rgba(0, 0, 0, 0.5);
+          position: relative;
+          &::before {
+            content: 'Participated';
+            position: absolute;
+            left: calc(100% - 91px);
+            top: 12px;
+            width: 118.32px;
+            height: 26.02px;
+            transform: rotate(37.4deg);
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            opacity: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(161, 161, 161, 0.8);
+            z-index: 9999;
+            font-size: 13px;
+            font-weight: bold;
+          }
+        }
+        opacity: 0.6;
       }
     }
   }

@@ -53,3 +53,37 @@ const formatContent = content => {
     .replace(/\n/g, '<br>') // Unix换行符
     .replace(/\r/g, '<br>') // Mac换行符
 }
+
+// 获取 FAQ 统计数据
+export const getFaqCountApi = () => {
+  return apiAdapter(
+    `/ftmo/faqData`,
+    {
+      method: 'GET'
+    },
+    {
+      path: 'faq-list.js',
+      delay: 300
+    }
+  ).then(response => ({
+    data: transformCountApiData(response)
+  }))
+}
+
+// 数据转换方法
+const transformCountApiData = (response = {}) => {
+  try {
+    const { data = {} } = response
+
+    return {
+      unReadCount: data.unReadCount || 0,
+      unTicketCount: data.unTicketCount || 0
+    }
+  } catch (error) {
+    console.error('Error transforming FAQ list data:', error)
+    return {
+      unReadCount: 0,
+      unTicketCount: 0
+    }
+  }
+}

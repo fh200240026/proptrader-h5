@@ -1406,7 +1406,9 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
   },
   FAQ: {
     TITLE: 'Soalan Lazim',
-    SEARCH_PLACEHOLDER: 'Sila masukkan soalan anda'
+    SEARCH_PLACEHOLDER: 'Sila masukkan soalan anda',
+    CHAT: 'Sembang Langsung',
+    MY_TICKET: 'Tiket Saya'
   },
   // 网络状态相关文本
   NETWORK: {

@@ -1406,7 +1406,9 @@ export const TEXTS = {
   },
   FAQ: {
     TITLE: 'अक्सर पूछे जाने वाले प्रश्न',
-    SEARCH_PLACEHOLDER: 'कृपया अपना प्रश्न दर्ज करें'
+    SEARCH_PLACEHOLDER: 'कृपया अपना प्रश्न दर्ज करें',
+    CHAT: 'लाइव चैट',
+    MY_TICKET: 'मेरा टिकट'
   },
   // नेटवर्क स्थिति संबंधित टेक्स्ट
   NETWORK: {

@@ -1393,7 +1393,9 @@ export const TEXTS = {
   },
   FAQ: {
     TITLE: '常见问题',
-    SEARCH_PLACEHOLDER: '请输入您的问题'
+    SEARCH_PLACEHOLDER: '请输入您的问题',
+    CHAT: '在线聊天',
+    MY_TICKET: '我的工单'
   },
   // 网络状态相关文本
   NETWORK: {
