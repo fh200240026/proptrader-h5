@@ -36,6 +36,7 @@ defineProps({
     align-items: center;
     height: 44px;
     padding: 0 16px;
+    background: #0d4855 !important;
     font-family: $font-family-bold;
     border-radius: 20px;
 

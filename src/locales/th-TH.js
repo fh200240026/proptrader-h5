@@ -418,8 +418,8 @@ export const TEXTS = {
       TITLE: 'ข้อมูลการเข้าสู่ระบบ',
       LABELS: {
         LOGIN: 'เข้าสู่ระบบ:',
-        MASTER_PASSWORD: 'รหัสผ่านหลัก:',
-        READ_ONLY_PASSWORD: 'รหัสผ่านสำหรับอ่านอย่างเดียว:',
+        MASTER_PASSWORD: 'รหัสผ่านหลัก',
+        READ_ONLY_PASSWORD: 'รหัสผ่านสำหรับอ่านอย่างเดียว',
         SERVER: 'เซิร์ฟเวอร์:',
         HOST: 'โฮสต์:'
       },
@@ -428,6 +428,12 @@ export const TEXTS = {
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'การซื้อขายบนเว็บ'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'ใช้รหัสผ่านนี้เพื่อเข้าสู่ระบบบัญชีของคุณเพื่อดำเนินการและจัดการการซื้อขาย',
+        READ_ONLY_PASSWORD:
+          'ใช้รหัสผ่านนี้เพื่อเข้าสู่ระบบบัญชีของคุณเพื่อดูผลลัพธ์เท่านั้น รหัสผ่านนักลงทุนเป็นแบบอ่านอย่างเดียวและไม่อนุญาตให้ดำเนินการหรือจัดการการซื้อขาย'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1276,7 +1282,8 @@ export const TEXTS = {
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'ยังไม่มีข้อความที่ส่งมา'
+    NO_MESSAGES: 'ยังไม่มีข้อความที่ส่งมา',
+    SUCCESS_WITHDRAW: '{userName} ถอนเงินสำเร็จ ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

@@ -422,8 +422,8 @@ export const TEXTS = {
       TITLE: 'بيانات تسجيل الدخول',
       LABELS: {
         LOGIN: 'تسجيل الدخول:',
-        MASTER_PASSWORD: 'كلمة المرور الرئيسية:',
-        READ_ONLY_PASSWORD: 'كلمة مرور القراءة فقط:',
+        MASTER_PASSWORD: 'كلمة المرور الرئيسية',
+        READ_ONLY_PASSWORD: 'كلمة مرور القراءة فقط',
         SERVER: 'الخادم:',
         HOST: 'المضيف:'
       },
@@ -432,6 +432,11 @@ export const TEXTS = {
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'تداول الويب'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD: 'استخدم كلمة المرور هذه لتسجيل الدخول إلى حسابك لتنفيذ وإدارة الصفقات.',
+        READ_ONLY_PASSWORD:
+          'استخدم كلمة المرور هذه لتسجيل الدخول إلى حسابك لعرض نتائجك فقط. كلمة مرور المستثمر للقراءة فقط ولا تسمح بتنفيذ أو إدارة الصفقات.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1284,7 +1289,8 @@ export const TEXTS = {
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'لا توجد رسائل إشعار حتى الآن'
+    NO_MESSAGES: 'لا توجد رسائل إشعار حتى الآن',
+    SUCCESS_WITHDRAW: 'قام {userName} بسحب ${payoutAmount} بنجاح'
   },
   DEPOSIT_RECORD: {
     TITLE: 'سجل الإيداع',

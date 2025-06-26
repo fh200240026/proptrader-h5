@@ -36,7 +36,7 @@ const handleBilling = () => {
 .quick-actions {
   display: flex;
   justify-content: center;
-  gap: 100px;
+  gap: 80px;
   margin: 25px 0;
 
   .action-item {

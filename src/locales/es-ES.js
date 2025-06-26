@@ -427,8 +427,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Credenciales de inicio de sesión',
       LABELS: {
         LOGIN: 'Inicio de sesión:',
-        MASTER_PASSWORD: 'Contraseña principal:',
-        READ_ONLY_PASSWORD: 'Contraseña de solo lectura:',
+        MASTER_PASSWORD: 'Contraseña principal',
+        READ_ONLY_PASSWORD: 'Contraseña de solo lectura',
         SERVER: 'Servidor:',
         HOST: 'Anfitrión:'
       },
@@ -437,6 +437,12 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Trading web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Usa esta contraseña para iniciar sesión en tu cuenta para ejecutar y gestionar operaciones.',
+        READ_ONLY_PASSWORD:
+          'Usa esta contraseña para iniciar sesión en tu cuenta solo para revisar tus resultados. La contraseña de Inversor es de solo lectura y no permite la ejecución o gestión de operaciones.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1296,7 +1302,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Aún no hay mensajes de notificación'
+    NO_MESSAGES: 'Aún no hay mensajes de notificación',
+    SUCCESS_WITHDRAW: '{userName} ha retirado ${payoutAmount} con éxito'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

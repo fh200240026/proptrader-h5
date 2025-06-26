@@ -29,7 +29,12 @@
             <div class="row-content">
               <div class="label">
                 <span>
-                  {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD') }}
+                  {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD') }}:
+                  <img
+                    src="@/assets/images/icon_xiangqing@2x.png"
+                    class="info-icon"
+                    @click="handleMasterPasswordInfoClick"
+                  />
                 </span>
                 <div v-touch class="change-btn" @click="handleChangePassword('master')">
                   <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
@@ -64,7 +69,14 @@
           <div class="info-row">
             <div class="row-content">
               <div class="label">
-                <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD') }}</span>
+                <span
+                  >{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD') }}:
+                  <img
+                    src="@/assets/images/icon_xiangqing@2x.png"
+                    class="info-icon"
+                    @click="handleReadOnlyPasswordInfoClick"
+                  />
+                </span>
                 <div v-touch class="change-btn" @click="handleChangePassword('readonly')">
                   <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
                   <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}</span>
@@ -141,6 +153,15 @@
     :login="login"
     @password-updated="fetchPasswords"
   />
+
+  <!-- 信息提示弹窗 -->
+  <info-dialog
+    v-model="dialogVisible"
+    :title="currentDialogInfo?.title"
+    :message="currentDialogInfo?.message"
+    :type="dialogConfig.type"
+    :height="dialogConfig.height"
+  />
 </template>
 
 <script setup>
@@ -148,6 +169,7 @@ import { ref, watch, onMounted, computed } from 'vue'
 import { showToast } from 'vant'
 import BaseDialog from './BaseDialog.vue'
 import ChangePasswordDialog from './ChangePasswordDialog.vue'
+import InfoDialog from './InfoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import { useDownloadStore } from '@/stores/download'
 import { asyncWindowOpen } from '@/utils/window-utils'
@@ -288,10 +310,58 @@ watch(
 const showChangePasswordDialog = ref(false)
 const changePasswordType = ref('')
 
+// 定义弹窗配置
+const DIALOG_CONFIG = {
+  [t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD')]: {
+    type: 'short',
+    height: 200
+  },
+  [t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')]: {
+    type: 'long',
+    height: 300
+  },
+  default: {
+    type: 'short',
+    height: 200
+  }
+}
+
+// 信息弹窗相关状态
+const dialogVisible = ref(false)
+const currentDialogInfo = ref(null)
+
+// 根据当前弹窗内容动态计算配置
+const dialogConfig = computed(() => {
+  if (!currentDialogInfo.value?.title) return DIALOG_CONFIG.default
+  return DIALOG_CONFIG[currentDialogInfo.value.title] || DIALOG_CONFIG.default
+})
+
 // 修改 handleChangePassword 函数
 const handleChangePassword = type => {
   changePasswordType.value = type
   showChangePasswordDialog.value = true
+}
+
+// 处理主密码信息点击
+const handleMasterPasswordInfoClick = () => {
+  showInfoDialog({
+    title: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD')}`,
+    message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.MASTER_PASSWORD')
+  })
+}
+
+// 处理只读密码信息点击
+const handleReadOnlyPasswordInfoClick = () => {
+  showInfoDialog({
+    title: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')}`,
+    message: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.READ_ONLY_PASSWORD')
+  })
+}
+
+// 显示信息弹窗
+const showInfoDialog = info => {
+  dialogVisible.value = true
+  currentDialogInfo.value = info
 }
 
 // 获取下载链接
@@ -351,9 +421,11 @@ const handleDownload = async platform => {
   width: 295px;
   height: 376px;
   padding: 20px 15px;
-  background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-  border-radius: 30px;
-  background-size: 100% 100%;
+
+  // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+  // background-size: 100% 100%;
+  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  border-radius: 8px;
   overflow: auto;
 
   .title {
@@ -392,6 +464,13 @@ const handleDownload = async platform => {
           margin-right: 8px;
           line-height: 16px;
           white-space: nowrap;
+
+          .info-icon {
+            width: 11px;
+            height: 11px;
+            margin-left: 4px;
+            cursor: pointer;
+          }
 
           .change-btn {
             display: flex;

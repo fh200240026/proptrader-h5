@@ -154,6 +154,7 @@ const handleConfirm = () => {
 
     // 美化滚动条 - 始终显示
     &::-webkit-scrollbar {
+      display: block;
       width: 6px;
     }
 

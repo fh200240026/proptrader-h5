@@ -433,8 +433,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       TITLE: 'Login Credentials',
       LABELS: {
         LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Master Password:',
-        READ_ONLY_PASSWORD: 'Read-only password:',
+        MASTER_PASSWORD: 'Master Password',
+        READ_ONLY_PASSWORD: 'Read-only password',
         SERVER: 'Server:',
         HOST: 'Host:'
       },
@@ -443,6 +443,12 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Web trading'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Use this password to log in to your account to execute and manage trades.',
+        READ_ONLY_PASSWORD:
+          'Use this password to log in to your account to overview your results only. The Investor password is on a read-only basis and does not allow execution or management of trades.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1300,7 +1306,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'No push messages yet'
+    NO_MESSAGES: 'No push messages yet',
+    SUCCESS_WITHDRAW: '{userName} successfully Withdraw ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {
