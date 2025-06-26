@@ -67,12 +67,12 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount, watch } from 'vue'
 import debounce from 'lodash-es/debounce'
 import dayjs from 'dayjs'
 import { CaretBottom, Link, Position } from '@element-plus/icons-vue'
 import { BASE_URL, WS_URL } from '@/config'
-import { getMessageList, sendIm } from '@/server/api/chat'
+import { getMessageList, sendIm, updateReadStatus } from '@/server/api/chat'
 import useWs from '@/utils/useWs'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
@@ -287,6 +287,21 @@ const handleEvaluateSuccess = async type => {
     handleDown()
   }, 200)
 }
+
+// 消息已读
+watch(
+  () => messages.value,
+  () => {
+    if (messages.value.length && messages.value[messages.value.length - 1].conversationId) {
+      updateReadStatus({
+        conversationId: messages.value[messages.value.length - 1].conversationId
+      })
+    }
+  },
+  {
+    immediate: true
+  }
+)
 
 let showEvaluateTime = null
 onMounted(async () => {

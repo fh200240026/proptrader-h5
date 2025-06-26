@@ -107,7 +107,7 @@ const handleChangeState = async (newState, bank) => {
   try {
     await updateBankAccountApi({
       id: bank.id,
-      state: newState
+      state: newState ? 1 : 0
     })
     await fetchList()
   } catch (error) {

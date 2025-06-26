@@ -59,3 +59,23 @@ export async function conversationScore(params) {
     }
   )
 }
+
+/**
+ * 更新已读
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function updateReadStatus(params) {
+  return apiAdapter(
+    '/user/im/update-read-status',
+    {
+      method: 'GET',
+      params
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}
