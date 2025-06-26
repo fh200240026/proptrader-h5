@@ -19,19 +19,34 @@
         :label="t('ME.BANK.BANK_NAME')"
         min-width="100"
         align="center"
-      ></el-table-column>
+      >
+        <template #default="scope">
+          <span v-if="scope.row.currency === 12">-</span>
+          <span v-else>{{ scope.row.bankName }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         prop="accountNo"
         :label="t('ME.BANK.ACCOUNT_NUMBER')"
         min-width="100"
         align="center"
-      ></el-table-column>
+      >
+        <template #default="scope">
+          <span v-if="scope.row.currency === 12">{{ scope.row.accountNo || 'Mobile' }}</span>
+          <span v-else>{{ scope.row.accountNo }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         prop="accountName"
         :label="t('ME.BANK.ACCOUNT_NAME')"
         min-width="100"
         align="center"
-      ></el-table-column>
+      >
+        <template #default="scope">
+          <span v-if="scope.row.currency === 12">-</span>
+          <span v-else>{{ scope.row.accountName }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         prop="usdtUrl"
         :label="t('ME.BANK.DIGITAL_CURRENCY_ADDRESS')"
@@ -133,6 +148,7 @@ onMounted(() => {
   display: flex;
   justify-content: flex-end;
   margin-top: 10px;
+
   :deep(.footer-pagination) {
     > button {
       background-color: transparent;
