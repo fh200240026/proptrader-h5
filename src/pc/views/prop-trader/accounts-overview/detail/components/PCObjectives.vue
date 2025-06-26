@@ -339,8 +339,6 @@ const handleRefresh = async () => {
   }
 
   .objectives-table {
-    margin-bottom: 20px;
-
     .status-cell {
       display: flex;
       justify-content: center;
@@ -357,7 +355,8 @@ const handleRefresh = async () => {
   .action-row {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    align-items: center;
+    height: 66px;
 
     .el-button {
       min-width: 200px;
