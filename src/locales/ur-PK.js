@@ -1191,6 +1191,11 @@ export const TEXTS = {
           LABEL: 'شہر',
           PLACEHOLDER: 'براہ کرم شہر درج کریں'
         },
+        MOBILE: {
+          LABEL: 'فون نمبر',
+          PLACEHOLDER: 'براہ کرم درج کریں',
+          HINT: '12 عددی نمبر، 2541 یا 2547 سے شروع ہونا چاہئیں'
+        },
         SAVE: 'محفوظ کریں',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'ڈیجیٹل کرنسی',

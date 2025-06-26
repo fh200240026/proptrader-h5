@@ -1185,6 +1185,11 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Ville',
           PLACEHOLDER: 'Veuillez saisir la ville'
         },
+        MOBILE: {
+          LABEL: 'Numéro de téléphone',
+          PLACEHOLDER: 'Veuillez saisir',
+          HINT: '12 chiffres, commençant par 2541 ou 2547'
+        },
         SAVE: 'Enregistrer',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Monnaie numérique',

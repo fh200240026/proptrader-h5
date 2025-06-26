@@ -334,6 +334,11 @@
                     class="ngn-icon"
                     src="@/assets/images/payment-methods-NGN@2x.png"
                   />
+                  <img
+                    v-else-if="option.value === 10"
+                    class="kes-icon"
+                    src="@/assets/images/payment-methods-kes.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -1456,11 +1461,12 @@ const paymentCurrencyMap = {
   5: 2, // INR
   6: 11, // THB
   7: 4, // IDR
-  8: 6 // NGN
+  8: 6, // NGN
+  10: 12 // KES
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1518,7 +1524,8 @@ const currencyMap = {
   5: 'INR',
   6: 'THB',
   7: 'IDR',
-  8: 'NGN'
+  8: 'NGN',
+  10: 'KES'
 }
 
 // 获取当前货币单位
@@ -2368,9 +2375,15 @@ const openTermsAndConditions = () => {
           border-radius: 50%;
         }
 
+        .kes-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
         .fpx-icon {
-          width: 81px;
-          height: 34px;
+          width: 68px;
+          height: 28px;
         }
 
         .vebson-icon {

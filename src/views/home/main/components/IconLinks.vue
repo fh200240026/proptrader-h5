@@ -83,6 +83,10 @@ const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
     border-radius: 50%;
   }
 
+  .payment-icons img {
+    border-radius: 0;
+  }
+
   .social-media-icons {
     gap: 18px;
   }

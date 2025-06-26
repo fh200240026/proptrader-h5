@@ -236,9 +236,13 @@ const resetForm = () => {
 .change-password-dialog {
   width: 295px;
   padding: 20px 15px;
-  border-radius: 30px;
-  background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-  background-size: 100% 100%;
+
+  // border-radius: 30px;
+  // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+  // background-size: 100% 100%;
+
+  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  border-radius: 8px;
 
   .title {
     margin-bottom: 20px;

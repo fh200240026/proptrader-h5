@@ -1176,6 +1176,11 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
           LABEL: 'Thành phố',
           PLACEHOLDER: 'Vui lòng nhập thành phố'
         },
+        MOBILE: {
+          LABEL: 'Số điện thoại',
+          PLACEHOLDER: 'Vui lòng nhập',
+          HINT: '12 số, bắt đầu bằng 2541 hoặc 2547'
+        },
         SAVE: 'Lưu',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Tiền điện tử',

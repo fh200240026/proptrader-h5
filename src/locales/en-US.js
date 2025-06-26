@@ -1190,6 +1190,11 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
           LABEL: 'City',
           PLACEHOLDER: 'Please enter city'
         },
+        MOBILE: {
+          LABEL: 'Mobile',
+          PLACEHOLDER: 'Please enter',
+          HINT: '12-digit number prefixed with 2541 or 2547'
+        },
         SAVE: 'Save',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Digital currency',

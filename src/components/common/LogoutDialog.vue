@@ -80,9 +80,12 @@ const handleConfirm = async () => {
   flex-direction: column;
   width: 295px;
   padding: 20px 15px;
-  border-radius: 30px;
-  background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-  background-size: 100% 100%;
+
+  // border-radius: 30px;
+  // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+  // background-size: 100% 100%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
   opacity: 1;
   transition: opacity 0.3s ease-out;
 
@@ -122,7 +125,7 @@ const handleConfirm = async () => {
 
       &.cancel {
         color: $text-black-1;
-        border: 0.5px solid $text-gray-1;
+        border: 0.95px solid $text-gray-1;
       }
 
       &.confirm {

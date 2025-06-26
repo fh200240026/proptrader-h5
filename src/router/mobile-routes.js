@@ -189,7 +189,7 @@ export const mobileNestedRoutes = [
             component: MeMain,
             meta: {
               keepAlive: true,
-              themeColor: '#111111'
+              themeColor: '#003640'
             }
           },
           {

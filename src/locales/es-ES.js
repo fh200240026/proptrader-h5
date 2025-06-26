@@ -1186,6 +1186,11 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Ciudad',
           PLACEHOLDER: 'Por favor ingrese la ciudad'
         },
+        MOBILE: {
+          LABEL: 'Número de teléfono',
+          PLACEHOLDER: 'Por favor ingrese',
+          HINT: '12 dígitos, comenzando con 2541 o 2547'
+        },
         SAVE: 'Guardar',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Moneda digital',

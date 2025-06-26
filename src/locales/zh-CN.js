@@ -1168,6 +1168,11 @@ export const TEXTS = {
           LABEL: '城市',
           PLACEHOLDER: '请输入城市'
         },
+        MOBILE: {
+          LABEL: '手机号',
+          PLACEHOLDER: '请输入',
+          HINT: '12位数字，以2541或2547开头'
+        },
         SAVE: '保存',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: '数字货币',

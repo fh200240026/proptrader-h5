@@ -159,14 +159,12 @@ const handleLoadMore = async () => {
 // 初始化数据
 const initData = async () => {
   try {
-    // 直接获取homeStore的最新数据
-    await homeStore.fetchHomeData()
+    currentPage.value = 1
+    // 使用Promise.all并行执行两个异步操作
+    await Promise.all([homeStore.fetchHomeData(), fetchPromotionList()])
   } catch (error) {
-    console.error('获取首页数据失败:', error)
+    console.error('获取数据失败:', error)
   }
-
-  currentPage.value = 1
-  await fetchPromotionList()
 }
 
 onMounted(() => {
@@ -175,12 +173,7 @@ onMounted(() => {
 
 // 组件激活时重新获取列表数据
 onActivated(() => {
-  // 获取最新的homeStore数据
-  homeStore.fetchHomeData()
-
-  // 重置页码并重新获取列表
-  currentPage.value = 1
-  fetchPromotionList()
+  initData()
 })
 
 // 点击活动卡片
@@ -301,7 +294,7 @@ watch(
       // min-height: calc(100vh - var(--van-nav-bar-height) - 35px);
       min-height: calc(100% - var(--van-nav-bar-height) + 50px);
       padding: 20px 10px 25px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgb(255 255 255 / 10%);
       border-radius: 12px;
     }
 
@@ -358,30 +351,33 @@ watch(
           word-break: break-all;
         }
       }
+
       &.is-expired {
         .promotion-image {
-          background-color: rgba(0, 0, 0, 0.5);
+          background-color: rgb(0 0 0 / 50%);
           position: relative;
+
           &::before {
-            content: 'Participated';
             position: absolute;
-            left: calc(100% - 91px);
             top: 12px;
+            left: calc(100% - 91px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             width: 118.32px;
             height: 26.02px;
-            transform: rotate(37.4deg);
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 4px;
-            opacity: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(161, 161, 161, 0.8);
-            z-index: 9999;
+            background: rgb(255 255 255 / 40%);
+            color: rgb(161 161 161 / 80%);
             font-size: 13px;
             font-weight: bold;
+            content: 'Participated';
+            transform: rotate(37.4deg);
+            border-radius: 4px;
+            opacity: 1;
           }
         }
+
         opacity: 0.6;
       }
     }

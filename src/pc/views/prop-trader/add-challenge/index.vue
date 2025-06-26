@@ -194,7 +194,7 @@
                 <img
                   v-else-if="option.value === 4"
                   class="fpx-icon"
-                  src="@/assets/images/payment-methods-FPX@2x.png"
+                  src="@/assets/images/payment-methods-FPX_color@2x.png"
                   alt="FPX"
                 />
                 <!-- INR -->
@@ -224,6 +224,13 @@
                   class="ngn-icon"
                   src="@/assets/images/payment-methods-NGN@2x.png"
                   alt="NGN"
+                />
+                <!-- KES -->
+                <img
+                  v-else-if="option.value === 10"
+                  class="kes-icon"
+                  src="@/assets/images/payment-methods-kes.png"
+                  alt="KES"
                 />
                 <!-- Wallet -->
                 <img
@@ -821,12 +828,13 @@ const paymentCurrencyMap = {
   5: 2, // INR
   6: 11, // THB
   7: 4, // IDR
-  8: 6 // NGN
+  8: 6, // NGN
+  10: 12 // KES
   // 9: VISA 不需要货币转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10]
 
 // 货币符号映射
 const currencyMap = {
@@ -838,7 +846,8 @@ const currencyMap = {
   6: 'THB',
   7: 'IDR',
   8: 'NGN',
-  9: 'VISA'
+  9: 'VISA',
+  10: 'KES'
 }
 
 // Form validation
@@ -1606,8 +1615,8 @@ defineOptions({
       }
 
       .fpx-icon {
-        width: 81px;
-        height: 34px;
+        width: 58px;
+        height: 58px;
       }
 
       .inr-icon {
@@ -1623,6 +1632,12 @@ defineOptions({
       }
 
       .ngn-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+
+      .kes-icon {
         width: 26px;
         height: 26px;
         border-radius: 50%;

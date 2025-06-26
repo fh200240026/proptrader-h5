@@ -1177,6 +1177,11 @@ export const TEXTS = {
           LABEL: 'المدينة',
           PLACEHOLDER: 'يرجى إدخال المدينة'
         },
+        MOBILE: {
+          LABEL: 'رقم الهاتف',
+          PLACEHOLDER: 'يرجى إدخال',
+          HINT: '12 رقم، يبدأ بـ 2541 أو 2547'
+        },
         SAVE: 'حفظ',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'عملة رقمية',

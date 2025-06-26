@@ -1180,6 +1180,11 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
           LABEL: 'Kota',
           PLACEHOLDER: 'Silakan masukkan kota'
         },
+        MOBILE: {
+          LABEL: 'Nomor Telepon',
+          PLACEHOLDER: 'Silakan masukkan',
+          HINT: '12 digit nombor, bermula dengan 2541 atau 2547'
+        },
         SAVE: 'Simpan',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Mata uang digital',

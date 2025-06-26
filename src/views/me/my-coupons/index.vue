@@ -101,7 +101,7 @@ const route = useRoute()
 
 // 优惠券类型标签
 const typeTabs = [
-  { label: t('MY_COUPONS.TABS.REFERRAL'), value: COUPON_TYPE.REFERRAL },
+  // { label: t('MY_COUPONS.TABS.REFERRAL'), value: COUPON_TYPE.REFERRAL },
   { label: t('MY_COUPONS.TABS.LOYALTY'), value: COUPON_TYPE.LOYALTY },
   { label: t('MY_COUPONS.TABS.VIP'), value: COUPON_TYPE.VIP }
 ]

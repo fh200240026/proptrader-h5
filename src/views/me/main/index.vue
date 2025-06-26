@@ -36,7 +36,7 @@
     <payout-section />
 
     <!-- 提现通知 -->
-    <notice-bar :messages="payoutMessages" class="notice-bar" />
+    <!-- <notice-bar :messages="payoutMessages" class="notice-bar" /> -->
 
     <!-- 交易记录列表 -->
     <transaction-list :transactions="transactions" />
@@ -57,7 +57,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useInfoStore } from '@/stores/get-info'
-import { usePayoutAmountListStore } from '@/stores/get-payout-amount-list'
+// import { usePayoutAmountListStore } from '@/stores/get-payout-amount-list'
 import { ROUTES } from '@/constants/routes'
 import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import PageMenu from '@/components/common/PageMenu.vue'
@@ -73,7 +73,7 @@ import { useKeepScroll } from '@/composables/useKeepScroll'
 const router = useRouter()
 const userStore = useCurrentUserInfoStore()
 const infoStore = useInfoStore()
-const payoutAmountStore = usePayoutAmountListStore()
+// const payoutAmountStore = usePayoutAmountListStore()
 const { t, locale } = useI18n()
 const { keepScrollWrapper } = useKeepScroll()
 const checkLoading = ref(false)
@@ -117,8 +117,8 @@ const fetchUserData = async () => {
   try {
     await Promise.all([
       userStore.getUserInfo(),
-      infoStore.getInfo(),
-      payoutAmountStore.fetchPayoutAmountList()
+      infoStore.getInfo()
+      // payoutAmountStore.fetchPayoutAmountList()
     ])
   } catch (error) {
     console.error('Failed to fetch user data:', error)

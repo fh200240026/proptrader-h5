@@ -1175,6 +1175,11 @@ export const TEXTS = {
           LABEL: 'शहर',
           PLACEHOLDER: 'कृपया दर्ज करें'
         },
+        MOBILE: {
+          LABEL: 'मोबाइल नंबर',
+          PLACEHOLDER: 'कृपया दर्ज करें',
+          HINT: '12 अंकों का नंबर, 2541 या 2547 से शुरू होना चाहिए'
+        },
         SAVE: 'सहेजें',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'डिजिटल मुद्रा',

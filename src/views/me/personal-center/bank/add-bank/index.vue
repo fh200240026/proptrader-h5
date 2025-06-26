@@ -81,8 +81,8 @@
               </van-field>
             </div>
 
-            <!-- 账户名称 -->
-            <div class="input-wrapper">
+            <!-- 账户名称 - 肯尼亚货币类型不显示 -->
+            <div v-if="formData.currency !== 12" class="input-wrapper">
               <van-field
                 v-model="formData.accountName"
                 :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NAME.PLACEHOLDER')"
@@ -97,8 +97,8 @@
               </van-field>
             </div>
 
-            <!-- 账号 -->
-            <div class="input-wrapper">
+            <!-- 账号 - 肯尼亚货币类型不显示 -->
+            <div v-if="formData.currency !== 12" class="input-wrapper">
               <van-field
                 v-model="formData.accountNo"
                 :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER')"
@@ -143,6 +143,24 @@
                   {{ t('ME.BANK.ADD_BANK.CITY.LABEL') }}
                 </template>
               </van-field>
+            </div>
+
+            <!-- Mobile输入框 - 仅肯尼亚货币类型显示 -->
+            <div v-if="formData.currency === 12" class="input-wrapper mobile-wrapper">
+              <van-field
+                v-model="formData.mobile"
+                :placeholder="t('ME.BANK.ADD_BANK.MOBILE.PLACEHOLDER')"
+                @input="validateMobileFormat"
+                @focus="mobileError = ''"
+              >
+                <template #label>
+                  <span class="required">*</span>
+                  Mobile
+                </template>
+              </van-field>
+              <div v-if="mobileFormatError" class="mobile-format-error">
+                {{ mobileFormatError }}
+              </div>
             </div>
           </template>
         </div>
@@ -271,7 +289,8 @@ const formData = reactive({
   accountName: '',
   usdtUrl: '',
   ifsc: '',
-  city: ''
+  city: '',
+  mobile: ''
 })
 
 // 错误信息
@@ -281,6 +300,8 @@ const accountNameError = ref('')
 const usdtUrlError = ref('')
 const ifscError = ref('')
 const cityError = ref('')
+const mobileError = ref('')
+const mobileFormatError = ref('')
 
 // 账户类型选项
 const accountTypeActions = computed(() => {
@@ -380,6 +401,10 @@ const canSubmit = computed(() => {
     if (formData.currency === 11) {
       return !!(formData.bankName && formData.accountNo && formData.accountName && formData.city)
     }
+    // 当货币类型为 KES 时，只需要验证 mobile
+    if (formData.currency === 12) {
+      return !!formData.mobile && !mobileFormatError.value
+    }
     return !!(formData.bankName && formData.accountNo && formData.accountName)
   }
 
@@ -391,7 +416,8 @@ const showBankNameField = computed(() => {
   return (
     formData.type === ACCOUNT_TYPE.BANK_CARD &&
     !_isNothing(formData.currency) &&
-    formData.currency !== 2
+    formData.currency !== 2 &&
+    formData.currency !== 12
   )
 })
 
@@ -419,38 +445,54 @@ const validateForm = () => {
       isValid = false
     }
   } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-    // 当货币类型不为 INR 时，验证银行名称
-    if (formData.currency !== 2 && !formData.bankName) {
-      bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
-        field: t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')
-      })
-      isValid = false
-    }
-    if (!formData.accountNo) {
-      accountNoError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
-        field: t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL')
-      })
-      isValid = false
-    }
-    if (!formData.accountName) {
-      accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
-        field: t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL')
-      })
-      isValid = false
-    }
-    // 当货币类型为 INR 时，验证 IFSC
-    if (formData.currency === 2 && !formData.ifsc) {
-      ifscError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
-        field: t('ME.BANK.ADD_BANK.IFSC.LABEL')
-      })
-      isValid = false
-    }
-    // 当货币类型为 THB 时，验证城市
-    if (formData.currency === 11 && !formData.city) {
-      cityError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
-        field: t('ME.BANK.ADD_BANK.CITY.LABEL')
-      })
-      isValid = false
+    // 当货币类型为 KES 时，只验证 mobile
+    if (formData.currency === 12) {
+      if (!formData.mobile) {
+        mobileError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: 'Mobile'
+        })
+        isValid = false
+      } else {
+        // 验证格式
+        validateMobileFormat()
+        if (mobileFormatError.value) {
+          isValid = false
+        }
+      }
+    } else {
+      // 当货币类型不为 INR 和 KES 时，验证银行名称
+      if (formData.currency !== 2 && !formData.bankName) {
+        bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')
+        })
+        isValid = false
+      }
+      if (!formData.accountNo) {
+        accountNoError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL')
+        })
+        isValid = false
+      }
+      if (!formData.accountName) {
+        accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL')
+        })
+        isValid = false
+      }
+      // 当货币类型为 INR 时，验证 IFSC
+      if (formData.currency === 2 && !formData.ifsc) {
+        ifscError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.IFSC.LABEL')
+        })
+        isValid = false
+      }
+      // 当货币类型为 THB 时，验证城市
+      if (formData.currency === 11 && !formData.city) {
+        cityError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.CITY.LABEL')
+        })
+        isValid = false
+      }
     }
   }
 
@@ -473,20 +515,25 @@ const handleSave = async () => {
     if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
       submitData.usdtUrl = formData.usdtUrl
     } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-      // 当货币类型不为 INR 时，添加银行名称和银行代码
-      if (formData.currency !== 2) {
-        submitData.bankName = formData.bankName
-        submitData.bankCode = formData.bankCode
-      }
-      submitData.accountNo = formData.accountNo
-      submitData.accountName = formData.accountName
-      // 当货币类型为 INR 时，添加 IFSC
-      if (formData.currency === 2) {
-        submitData.ifsc = formData.ifsc
-      }
-      // 当货币类型为 THB 时，添加城市
-      if (formData.currency === 11) {
-        submitData.city = formData.city
+      // 当货币类型为 KES 时，将 mobile 传给 accountNo
+      if (formData.currency === 12) {
+        submitData.accountNo = formData.mobile
+      } else {
+        // 当货币类型不为 INR 和 KES 时，添加银行名称和银行代码
+        if (formData.currency !== 2) {
+          submitData.bankName = formData.bankName
+          submitData.bankCode = formData.bankCode
+        }
+        submitData.accountNo = formData.accountNo
+        submitData.accountName = formData.accountName
+        // 当货币类型为 INR 时，添加 IFSC
+        if (formData.currency === 2) {
+          submitData.ifsc = formData.ifsc
+        }
+        // 当货币类型为 THB 时，添加城市
+        if (formData.currency === 11) {
+          submitData.city = formData.city
+        }
       }
     }
 
@@ -506,6 +553,25 @@ const displayCurrency = computed(() => {
   return selectedCurrency?.currencyName || ''
 })
 
+// 验证Mobile格式
+const validateMobileFormat = () => {
+  if (!formData.mobile) {
+    mobileFormatError.value = ''
+    return
+  }
+
+  // 检查是否为12位纯数字且以2541或2547开头
+  const isValid =
+    /^\d{12}$/.test(formData.mobile) &&
+    (formData.mobile.startsWith('2541') || formData.mobile.startsWith('2547'))
+
+  if (!isValid) {
+    mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT')
+  } else {
+    mobileFormatError.value = ''
+  }
+}
+
 // 货币类型字段是否可点击
 const isCurrencyClickable = computed(() => {
   return !formData.type || formData.type === ACCOUNT_TYPE.BANK_CARD
@@ -523,7 +589,8 @@ const resetForm = () => {
     accountName: '',
     usdtUrl: '',
     ifsc: '',
-    city: ''
+    city: '',
+    mobile: ''
   })
 
   // 重置错误信息
@@ -533,6 +600,8 @@ const resetForm = () => {
   usdtUrlError.value = ''
   ifscError.value = ''
   cityError.value = ''
+  mobileError.value = ''
+  mobileFormatError.value = ''
 
   // 重置其他状态
   showAccountTypeSheet.value = false
@@ -677,6 +746,24 @@ onDeactivated(() => {
               font-size: 12px;
               white-space: nowrap;
             }
+          }
+        }
+
+        &.mobile-wrapper {
+          .mobile-hint {
+            margin-top: 8px;
+            color: $text-gray-2;
+            font-size: 12px;
+            line-height: 1.4;
+            padding-left: 16px;
+          }
+
+          .mobile-format-error {
+            margin-top: 4px;
+            color: #ff9500;
+            font-size: 12px;
+            line-height: 1.4;
+            padding-left: 16px;
           }
         }
       }

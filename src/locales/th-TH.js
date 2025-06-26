@@ -1169,6 +1169,11 @@ export const TEXTS = {
           LABEL: 'เมือง',
           PLACEHOLDER: 'กรุณากรอกเมือง'
         },
+        MOBILE: {
+          LABEL: 'หมายเลขโทรศัพท์',
+          PLACEHOLDER: 'กรุณากรอก',
+          HINT: '12 หมายเลข ขึ้นต้นด้วย 2541 หรือ 2547'
+        },
         SAVE: 'บันทึก',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'สกุลเงินดิจิทัล',
