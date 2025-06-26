@@ -531,7 +531,7 @@ onUnmounted(() => {
 
     .login-btn {
       padding: 0 16px;
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-size: 13px;
       font-weight: 500;
@@ -651,7 +651,7 @@ onUnmounted(() => {
     height: 406px;
 
     // background: #fff;
-    border-top: 2px solid #e25728;
+    border-top: 2px solid $primary-color;
     overflow: hidden;
 
     &::after {
@@ -757,7 +757,7 @@ onUnmounted(() => {
             transform: scale(1.05);
 
             .section-link {
-              color: #e25728;
+              color: $primary-color;
             }
           }
 
@@ -770,7 +770,7 @@ onUnmounted(() => {
             transition: color 0.2s ease;
 
             &.active {
-              color: #e25728;
+              color: $primary-color;
               font-weight: 600;
             }
           }

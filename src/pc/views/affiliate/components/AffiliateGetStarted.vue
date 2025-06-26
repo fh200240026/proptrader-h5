@@ -62,14 +62,14 @@ const handleRegister = () => {
     color: #fff;
     font-size: 20px;
     font-weight: bold;
-    background-color: #e25728;
+    background-color: $primary-color;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: rgba(#e25728, 0.9);
+      background-color: rgba($primary-color, 0.9);
     }
   }
 }

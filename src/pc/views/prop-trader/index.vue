@@ -518,7 +518,7 @@ $header-height: 60px;
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid #e25728 !important;
+      border-right: 5px solid $primary-color !important;
     }
 
     &.is-divided {
@@ -538,7 +538,7 @@ $header-height: 60px;
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid #e25728 !important;
+      border-right: 5px solid $primary-color !important;
     }
 
     .flag-icon {

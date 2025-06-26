@@ -426,8 +426,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Identifiants de connexion',
       LABELS: {
         LOGIN: 'Identifiant :',
-        MASTER_PASSWORD: 'Mot de passe principal :',
-        READ_ONLY_PASSWORD: 'Mot de passe en lecture seule :',
+        MASTER_PASSWORD: 'Mot de passe principal',
+        READ_ONLY_PASSWORD: 'Mot de passe en lecture seule',
         SERVER: 'Serveur :',
         HOST: 'Hôte :'
       },
@@ -436,6 +436,12 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Trading web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          "Utilisez ce mot de passe pour vous connecter à votre compte afin d'exécuter et gérer vos transactions.",
+        READ_ONLY_PASSWORD:
+          "Utilisez ce mot de passe pour vous connecter à votre compte et consulter uniquement vos résultats. Le mot de passe Investisseur est en lecture seule et ne permet pas l'exécution ou la gestion des transactions."
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1295,7 +1301,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Pas encore de messages push'
+    NO_MESSAGES: 'Pas encore de messages push',
+    SUCCESS_WITHDRAW: '{userName} a retiré ${payoutAmount} avec succès'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

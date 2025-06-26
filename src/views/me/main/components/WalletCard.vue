@@ -99,7 +99,7 @@ const handleDeposit = async () => {
   padding: 20px;
 
   // background: url('@images/bg_wallet balance@2x.png') no-repeat center/cover;
-  background: linear-gradient(116deg, #064854 0%, #e25728 49%, #064854 100%);
+  background: linear-gradient(116deg, #064854 0%, $primary-color 49%, #064854 100%);
   text-align: center;
   filter: blur(0);
   border-radius: 12px;
@@ -109,7 +109,7 @@ const handleDeposit = async () => {
     position: absolute;
     inset: 0;
     padding: 1px;
-    background: linear-gradient(120deg, #fff 11%, #e25728 100%);
+    background: linear-gradient(120deg, #fff 11%, $primary-color 100%);
     border-radius: 12px;
     mask:
       linear-gradient(#fff 0 0) content-box,

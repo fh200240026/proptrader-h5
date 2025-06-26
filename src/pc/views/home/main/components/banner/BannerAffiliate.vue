@@ -89,7 +89,7 @@ const handleButtonClick = () => {
     font-size: 18px;
     font-weight: 600;
     min-width: 180px;
-    background-color: #e25728;
+    background-color: $primary-color;
     border: none;
     border-radius: 8px;
     cursor: pointer;

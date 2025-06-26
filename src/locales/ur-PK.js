@@ -438,8 +438,8 @@ export const TEXTS = {
       TITLE: 'لاگ ان کی تفصیلات',
       LABELS: {
         LOGIN: 'لاگ ان:',
-        MASTER_PASSWORD: 'ماسٹر پاس ورڈ:',
-        READ_ONLY_PASSWORD: 'صرف پڑھنے کا پاس ورڈ:',
+        MASTER_PASSWORD: 'ماسٹر پاس ورڈ',
+        READ_ONLY_PASSWORD: 'صرف پڑھنے کا پاس ورڈ',
         SERVER: 'سرور:',
         HOST: 'ہوسٹ:'
       },
@@ -448,6 +448,12 @@ export const TEXTS = {
         ANDROID: 'اینڈرائیڈ',
         IOS: 'آئی او ایس',
         WEB_TRADING: 'ویب ٹریڈنگ'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'اپنے اکاؤنٹ میں لاگ ان کرنے اور ٹریڈز کو انجام دینے اور منظم کرنے کے لیے اس پاس ورڈ کا استعمال کریں۔',
+        READ_ONLY_PASSWORD:
+          'صرف اپنے نتائج کا جائزہ لینے کے لیے اپنے اکاؤنٹ میں لاگ ان کرنے کے لیے اس پاس ورڈ کا استعمال کریں۔ سرمایہ کار کا پاس ورڈ صرف پڑھنے کی بنیاد پر ہے اور ٹریڈز کی انجام دہی یا منظوری کی اجازت نہیں دیتا۔'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1300,7 +1306,8 @@ export const TEXTS = {
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'ابھی تک کوئی پش پیغامات نہیں'
+    NO_MESSAGES: 'ابھی تک کوئی پش پیغامات نہیں',
+    SUCCESS_WITHDRAW: '{userName} کو ادائیگی کی درخواست کامیابی سے جمع کر دی گئی ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

@@ -70,39 +70,42 @@ watch(
 
 <style lang="scss" scoped>
 .chat-con {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   border-radius: 20px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  position: relative;
   background-color: #e9e5e1;
   background-image: url('@/assets/images/chat_bac.png');
+
   .header {
-    padding: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #fff;
-    border-bottom: 1px solid #eaeaea;
+    padding: 12px;
     color: #333;
     font-size: 18px;
     font-weight: 700;
+    background-color: #fff;
+    border-bottom: 1px solid #eaeaea;
+
     .img {
       width: 30px;
       min-width: 30px;
     }
   }
+
   .alert-con {
-    background-color: $primary-color;
-    color: rgb(255, 255, 255);
-    cursor: pointer;
-    padding: 8px 12px;
-    font-size: 12px;
-    line-height: 1.6;
     display: flex;
     align-items: center;
+    padding: 8px 12px;
+    color: rgb(255 255 255);
+    font-size: 12px;
+    background-color: $primary-color;
+    cursor: pointer;
+    line-height: 1.6;
     word-wrap: break-word;
     gap: 10px;
   }

@@ -638,7 +638,7 @@ defineExpose({
     }
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
     }
   }
 }

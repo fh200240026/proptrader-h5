@@ -425,8 +425,8 @@ export const TEXTS = {
       TITLE: '登录凭证',
       LABELS: {
         LOGIN: '登录:',
-        MASTER_PASSWORD: '主密码:',
-        READ_ONLY_PASSWORD: '只读密码:',
+        MASTER_PASSWORD: '主密码',
+        READ_ONLY_PASSWORD: '只读密码',
         SERVER: '服务器:',
         HOST: '主机:'
       },
@@ -435,6 +435,11 @@ export const TEXTS = {
         ANDROID: '安卓',
         IOS: 'IOS',
         WEB_TRADING: '网页交易'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD: '使用此密码登录您的账户以执行和管理交易。',
+        READ_ONLY_PASSWORD:
+          '使用此密码登录您的账户仅查看结果。投资者密码是只读的，不允许执行或管理交易。'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1273,7 +1278,8 @@ export const TEXTS = {
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: '没有推送消息'
+    NO_MESSAGES: '没有推送消息',
+    SUCCESS_WITHDRAW: '{userName} 成功提现 ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

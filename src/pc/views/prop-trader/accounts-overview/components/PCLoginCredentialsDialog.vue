@@ -15,7 +15,21 @@
 
       <div class="credentials-container">
         <div v-for="item in credentialItems" :key="item.type" class="credential-row">
-          <span class="credential-label">{{ item.label }}</span>
+          <span class="credential-label">
+            {{ item.label }}
+            <el-tooltip
+              v-if="item.tooltipContent"
+              :content="item.tooltipContent"
+              placement="bottom-start"
+              effect="light"
+              :popper-style="tooltipStyle"
+              class="tooltip-wrapper"
+            >
+              <el-icon class="info-icon">
+                <WarningFilled />
+              </el-icon>
+            </el-tooltip>
+          </span>
           <div class="credential-value-area">
             <div class="value-with-icon">
               <el-icon
@@ -119,7 +133,8 @@ import {
   Iphone,
   Cellphone,
   Connection,
-  Edit
+  Edit,
+  WarningFilled
 } from '@element-plus/icons-vue'
 import PCChangePasswordDialog from './PCChangePasswordDialog.vue'
 
@@ -140,6 +155,14 @@ const emit = defineEmits(['update:visible', 'change-password', 'close'])
 
 const dialogVisible = ref(false)
 const passwords = ref({ passMain: '', passInvestor: '' })
+
+// 统一的tooltip样式
+const tooltipStyle = computed(() => {
+  return {
+    width: '350px',
+    maxWidth: '350px'
+  }
+})
 const downloadLinks = ref({
   windows: '',
   mac: '',
@@ -325,20 +348,22 @@ const credentialItems = computed(() => {
       canChange: false
     },
     {
-      label: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD'),
+      label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD')}:`,
       type: 'master-password',
       value: masterPassValue,
       displayValue: masterPasswordVisible.value ? masterPassValue : '******',
       valueToCopy: masterPassValue,
-      canChange: true
+      canChange: true,
+      tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.MASTER_PASSWORD')
     },
     {
-      label: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD'),
+      label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')}:`,
       type: 'read-only-password',
       value: readOnlyPassValue,
       displayValue: readOnlyPasswordVisible.value ? readOnlyPassValue : '******',
       valueToCopy: readOnlyPassValue,
-      canChange: true
+      canChange: true,
+      tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.READ_ONLY_PASSWORD')
     },
     {
       label: platformInfo.value.serverLabel,
@@ -464,11 +489,24 @@ const handleDownload = platform => {
     }
 
     .credential-label {
-      width: 140px;
+      display: flex;
+      align-items: center;
+      min-width: 180px;
       color: #303133;
       font-size: 14px;
       font-weight: 500;
       flex-shrink: 0;
+      gap: 6px;
+
+      .info-icon {
+        color: #909399;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover {
+          color: #f56c6c;
+        }
+      }
     }
 
     .credential-value-area {

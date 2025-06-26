@@ -119,7 +119,7 @@
 
 <script setup>
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
-import defaultAvatar from '@images/avatar.png'
+import defaultAvatar from '@images/logo/logo-v-color.png'
 import { useI18n } from 'vue-i18n'
 import iconHome from '@assets/images/icon_home_white.png'
 import iconAccount from '@assets/images/icon_account.png'
@@ -214,7 +214,8 @@ const userStore = useCurrentUserInfoStore()
 
 // 计算头像路径
 const avatar = computed(() => {
-  return userStore.userInfo?.avatar || defaultAvatar
+  // return userStore.userInfo?.avatar || defaultAvatar
+  return defaultAvatar
 })
 
 // 计算用户是否已认证
@@ -413,7 +414,7 @@ onUnmounted(() => {
   z-index: 2200;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgb(0 0 0 / 70%);
   backdrop-filter: blur(16.32px);
   font-family: $font-family-sf-ui-display;
 
@@ -422,6 +423,7 @@ onUnmounted(() => {
   }
 
   .layout-container {
+    position: relative;
     width: 80%;
     height: 100%;
     opacity: 1;
@@ -431,7 +433,6 @@ onUnmounted(() => {
     overscroll-behavior: none;
     scroll-behavior: auto;
     padding-bottom: calc(env(safe-area-inset-bottom) + 65px);
-    position: relative;
 
     .layout-content {
       width: 100%;
@@ -450,7 +451,9 @@ onUnmounted(() => {
       .avatar {
         width: 50px;
         height: 50px;
+        padding: 8px 8px 6px;
         border-radius: 50%;
+        background-color: #fff;
       }
 
       .verify-badge {
@@ -529,7 +532,7 @@ onUnmounted(() => {
       .balance-amount {
         display: flex;
         align-items: center;
-        color: #e25728;
+        color: $primary-color;
         font-size: 14px;
         font-weight: bold;
       }
@@ -556,10 +559,10 @@ onUnmounted(() => {
           height: 46px;
           margin: 0;
           padding: 0 30px;
+          color: #fff;
           font-size: 16px;
           line-height: 22px;
           cursor: pointer;
-          color: #fff;
 
           &.active {
             background: rgb(255 255 255 / 4%);
@@ -590,6 +593,7 @@ onUnmounted(() => {
       width: 130px;
       object-fit: contain;
     }
+
     .fold-icon {
       position: absolute;
       top: 24px;

@@ -159,7 +159,7 @@ defineOptions({
 
     .page-subtitle {
       margin: 0 0 8px;
-      color: #e25728;
+      color: $primary-color;
       font-size: 24px;
       font-weight: 600;
     }
@@ -180,7 +180,7 @@ defineOptions({
       justify-content: center;
       align-items: center;
       padding: 16px 32px;
-      background: linear-gradient(135deg, #e25728 0%, #fcaf3a 100%);
+      background: linear-gradient(135deg, $primary-color 0%, #fcaf3a 100%);
       color: #fff;
       font-size: 16px;
       font-weight: 600;

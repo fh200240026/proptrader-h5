@@ -207,7 +207,7 @@ const currentContent = computed(() => {
         }
 
         &.active {
-          background: #e25728;
+          background: $primary-color;
         }
       }
     }
@@ -222,7 +222,7 @@ const currentContent = computed(() => {
         opacity: 0.8;
 
         &.active {
-          background-color: #e25728;
+          background-color: $primary-color;
           opacity: 1;
         }
       }

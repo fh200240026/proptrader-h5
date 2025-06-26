@@ -428,8 +428,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Credenciais de Login',
       LABELS: {
         LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Palavra-passe Principal:',
-        READ_ONLY_PASSWORD: 'Palavra-passe só de leitura:',
+        MASTER_PASSWORD: 'Palavra-passe Principal',
+        READ_ONLY_PASSWORD: 'Palavra-passe só de leitura',
         SERVER: 'Servidor:',
         HOST: 'Host:'
       },
@@ -438,6 +438,12 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Negociação Web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Use esta palavra-passe para fazer login na sua conta para executar e gerir negociações.',
+        READ_ONLY_PASSWORD:
+          'Use esta palavra-passe para fazer login na sua conta apenas para ver os seus resultados. A palavra-passe do Investidor é apenas de leitura e não permite execução ou gestão de negociações.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1295,7 +1301,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Ainda não há mensagens push'
+    NO_MESSAGES: 'Ainda não há mensagens push',
+    SUCCESS_WITHDRAW: '{userName} levantou ${payoutAmount} com sucesso'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

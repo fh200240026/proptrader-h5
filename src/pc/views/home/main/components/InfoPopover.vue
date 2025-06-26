@@ -258,7 +258,7 @@ const width = computed(() => {
     z-index: -1;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, #e25728 0%, #064854 100%);
+    background: linear-gradient(180deg, $primary-color 0%, #064854 100%);
     border-radius: 16px;
   }
 

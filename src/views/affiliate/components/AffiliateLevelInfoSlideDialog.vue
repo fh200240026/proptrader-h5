@@ -230,7 +230,7 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
       cursor: pointer;
 
       &.active {
-        color: #e25728;
+        color: $primary-color;
         font-size: 16px;
         font-weight: 500;
         line-height: normal;
@@ -242,7 +242,7 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
           left: 0;
           width: 100%;
           height: 2px;
-          background: #e25728;
+          background: $primary-color;
         }
       }
     }
@@ -382,7 +382,7 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
         }
 
         .value {
-          color: #e25728;
+          color: $primary-color;
           font-size: 15px;
           font-weight: bold;
         }

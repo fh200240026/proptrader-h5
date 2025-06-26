@@ -250,46 +250,51 @@ function getTimeUntilNextOpening(symbolId) {
 <style lang="scss" scoped>
 .trading-module {
   padding: 0 229px 144px;
+
   .title {
-    text-align: center;
+    color: #064854;
     font-size: 40px;
     font-weight: bold;
+    text-align: center;
     line-height: 72px;
-    color: #064854;
     margin-bottom: 24px;
   }
+
   .desc {
+    color: #333;
     font-size: 16px;
     line-height: 28px;
-    color: #333333;
     margin-bottom: 28px;
   }
 
   .search-con {
-    width: 100%;
-    height: 64px;
+    position: relative;
     display: flex;
     align-items: center;
-    background-color: #fff;
+    width: 100%;
+    height: 64px;
     color: #333;
+    background-color: #fff;
     border-radius: 10px;
     transition: all 0.3s;
-    position: relative;
     margin-bottom: 44px;
+
     .search-icon {
       height: 28px;
       padding: 0 24px;
     }
+
     .seach-input {
       flex: 1;
+      height: 100%;
+      color: #333;
+      font-size: 20px;
       background-color: transparent;
       border: none;
-      color: #333;
       outline: unset;
-      font-size: 20px;
-      height: 100%;
+
       &::placeholder {
-        color: rgba(51, 51, 51, 0.5);
+        color: rgb(51 51 51 / 50%);
       }
     }
   }
@@ -317,12 +322,12 @@ function getTimeUntilNextOpening(symbolId) {
         line-height: 72px;
 
         &:hover:not(:disabled) {
-          border-color: #e25728;
+          border-color: $primary-color;
         }
 
         &.active {
-          background: #e25728;
-          border-color: #e25728;
+          background: $primary-color;
+          border-color: $primary-color;
           color: #fff;
         }
 
@@ -345,61 +350,73 @@ function getTimeUntilNextOpening(symbolId) {
       line-height: 72px;
     }
   }
+
   .collapse-con {
-    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px 0 rgb(0 0 0 / 20%);
+
     :deep(.el-collapse-item__header) {
       height: 92px;
       gap: 20px;
       padding: 0 32px;
     }
+
     :deep(.el-collapse-item__wrap) {
-      background: #f2f2f2;
       padding: 24px;
+      background: #f2f2f2;
+
       .el-collapse-item__content {
         padding-bottom: 0;
       }
     }
+
     .title-wrapper {
       display: flex;
       align-items: center;
-      font-weight: 500;
       font-size: 16px;
+      font-weight: 500;
+
       .tag-con {
-        box-sizing: border-box;
-        background: rgba(255, 53, 72, 0.15);
-        border-color: #ff3548;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 32px;
+        padding: 0 20px;
+        background: rgb(255 53 72 / 15%);
         color: #ff3548;
-        border-radius: 8px;
         font-size: 14px;
         font-weight: bold;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0 20px;
+        box-sizing: border-box;
+        border-color: #ff3548;
+        border-radius: 8px;
         margin-left: 16px;
         margin-right: 12px;
+
         &.is-open {
-          border: 1px solid #02c7b4;
+          background: rgb(2 199 180 / 15%);
           color: #02c7b4;
-          background: rgba(2, 199, 180, 0.15);
+          border: 1px solid #02c7b4;
         }
       }
+
       .market-con {
+        color: #ff3548;
         font-size: 14px;
         font-weight: 800;
-        color: #ff3548;
+
         &.is-open {
           color: #02c7b4;
         }
       }
     }
+
     .deatil-con {
       display: flex;
       align-items: center;
       gap: 32px;
+
       .detail-list {
         flex: 1;
+
         .detail-title {
           font-size: 20px;
           font-weight: bold;
@@ -407,39 +424,45 @@ function getTimeUntilNextOpening(symbolId) {
           margin-top: 12px;
           margin-bottom: 16px;
         }
+
         .list-con {
           .list-item {
-            background-color: #fff;
-            height: 64px;
-            border-bottom: 1px solid #f2f2f2;
             display: flex;
+            height: 64px;
+            background-color: #fff;
+            border-bottom: 1px solid #f2f2f2;
+
             &:first-child {
               border-top-left-radius: 12px;
               border-top-right-radius: 12px;
             }
+
             &:last-child {
               border-bottom: none;
               border-bottom-left-radius: 12px;
               border-bottom-right-radius: 12px;
             }
+
             .left,
             .right {
               display: flex;
-              align-items: center;
               justify-content: center;
+              align-items: center;
             }
+
             .right {
-              background: #f9f9f9;
               flex: 1;
+              background: #f9f9f9;
             }
           }
         }
+
         .list-deatil {
           height: 64px;
-          line-height: 64px;
+          color: #333;
           font-size: 14px;
           font-weight: bold;
-          color: #333333;
+          line-height: 64px;
         }
       }
     }

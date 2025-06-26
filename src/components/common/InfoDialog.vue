@@ -101,9 +101,9 @@ const dialogClass = computed(() => ({
 }))
 
 const dialogStyle = computed(() => {
-  if (props.height) {
-    return { height: styleUtils.convertToVw(props.height) }
-  }
+  // if (props.height) {
+  //   return { height: styleUtils.convertToVw(props.height) }
+  // }
   return {}
 })
 </script>
@@ -114,19 +114,26 @@ const dialogStyle = computed(() => {
   flex-direction: column;
   width: 295px;
   padding: 20px 15px;
-  background-size: cover;
-  border-radius: 30px;
+
+  // background-size: cover;
+  // border-radius: 30px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
 
   &.bg-short {
-    height: 150px;
-    background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-    background-size: 100% 100%;
+    // height: 150px;
+    // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    // background-size: 100% 100%;
+
+    max-height: 350px;
   }
 
   &.bg-long {
-    height: 538px;
-    background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-    background-size: 100% 100%;
+    // height: 538px;
+    // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
+    // background-size: 100% 100%;
+
+    max-height: 538px;
   }
 
   .dialog-title {
@@ -146,6 +153,22 @@ const dialogStyle = computed(() => {
     text-align: left;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+
+    // 美化滚动条 - 始终显示
+    &::-webkit-scrollbar {
+      display: block;
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(0 0 0 / 20%);
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: rgb(0 0 0 / 5%);
+      border-radius: 3px;
+    }
   }
 
   .action-buttons {

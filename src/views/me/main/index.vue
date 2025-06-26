@@ -36,7 +36,7 @@
     <payout-section />
 
     <!-- 提现通知 -->
-    <notice-bar text="XXXX successfully Withdraw $65.21" class="notice-bar" />
+    <notice-bar :messages="payoutMessages" class="notice-bar" />
 
     <!-- 交易记录列表 -->
     <transaction-list :transactions="transactions" />
@@ -57,6 +57,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useInfoStore } from '@/stores/get-info'
+import { usePayoutAmountListStore } from '@/stores/get-payout-amount-list'
 import { ROUTES } from '@/constants/routes'
 import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import PageMenu from '@/components/common/PageMenu.vue'
@@ -66,12 +67,13 @@ import WalletCard from './components/WalletCard.vue'
 import QuickActions from './components/QuickActions.vue'
 import PayoutSection from './components/PayoutSection.vue'
 import TransactionList from './components/TransactionList.vue'
-import defaultAvatar from '@images/avatar.png'
+import defaultAvatar from '@images/logo/logo-v-color.png'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 
 const router = useRouter()
 const userStore = useCurrentUserInfoStore()
 const infoStore = useInfoStore()
+const payoutAmountStore = usePayoutAmountListStore()
 const { t, locale } = useI18n()
 const { keepScrollWrapper } = useKeepScroll()
 const checkLoading = ref(false)
@@ -101,13 +103,23 @@ const isSupportedCheckLanguage = computed(() => {
 
 // 计算头像路径
 const avatar = computed(() => {
-  return userStore.userInfo?.avatar || defaultAvatar
+  // return userStore.userInfo?.avatar || defaultAvatar
+  return defaultAvatar
+})
+
+// 计算提现通知消息
+const payoutMessages = computed(() => {
+  return payoutAmountStore.formatPayoutMessages()
 })
 
 // 获取用户数据
 const fetchUserData = async () => {
   try {
-    await Promise.all([userStore.getUserInfo(), infoStore.getInfo()])
+    await Promise.all([
+      userStore.getUserInfo(),
+      infoStore.getInfo(),
+      payoutAmountStore.fetchPayoutAmountList()
+    ])
   } catch (error) {
     console.error('Failed to fetch user data:', error)
   }
@@ -220,9 +232,11 @@ const handleUserInfo = () => {
       }
 
       .avatar {
-        width: 30px;
-        height: 30px;
+        width: 35px;
+        height: 35px;
+        padding: 6px 6px 4px;
         border-radius: 50%;
+        background-color: #fff;
       }
 
       .username {
@@ -278,7 +292,7 @@ const handleUserInfo = () => {
     width: 200px;
     height: 44px;
     margin: 20px auto;
-    background: #e25728;
+    background: $primary-color;
     color: $text-white-0;
     font-size: $font-size-medium;
     border: none;

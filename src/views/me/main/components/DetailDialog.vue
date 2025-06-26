@@ -246,7 +246,7 @@ const handleCustomClose = () => {
       }
 
       .name {
-        color: #e25728;
+        color: $primary-color;
         font-family: $font-family-sf-ui-display;
         font-size: 16px;
         font-weight: bold;
@@ -255,7 +255,7 @@ const handleCustomClose = () => {
       }
 
       .price {
-        color: #e25728;
+        color: $primary-color;
         font-family: $font-family-sf-ui-display;
         font-size: 28px;
         font-weight: bold;

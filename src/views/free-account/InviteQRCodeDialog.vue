@@ -400,7 +400,7 @@ const saveImage = async () => {
         top: -50%;
         left: -50%;
         width: 48px;
-        height: 40px;
+        height: 48px;
         margin: 40px 130px;
         transform: translate(-50%, -50%);
       }

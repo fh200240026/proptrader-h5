@@ -422,8 +422,8 @@ export const TEXTS = {
       TITLE: 'लॉगिन क्रेडेंशियल्स',
       LABELS: {
         LOGIN: 'लॉगिन:',
-        MASTER_PASSWORD: 'मास्टर पासवर्ड:',
-        READ_ONLY_PASSWORD: 'रीड-ओनली पासवर्ड:',
+        MASTER_PASSWORD: 'मास्टर पासवर्ड',
+        READ_ONLY_PASSWORD: 'रीड-ओनली पासवर्ड',
         SERVER: 'सर्वर:',
         HOST: 'होस्ट:'
       },
@@ -432,6 +432,12 @@ export const TEXTS = {
         ANDROID: 'एंड्रॉइड',
         IOS: 'आईओएस',
         WEB_TRADING: 'वेब ट्रेडिंग'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'ट्रेड निष्पादित करने और प्रबंधित करने के लिए अपने खाते में लॉगिन करने के लिए इस पासवर्ड का उपयोग करें।',
+        READ_ONLY_PASSWORD:
+          'केवल अपने परिणामों को देखने के लिए अपने खाते में लॉगिन करने के लिए इस पासवर्ड का उपयोग करें। निवेशक पासवर्ड केवल पढ़ने के लिए है और यह ट्रेड के निष्पादन या प्रबंधन की अनुमति नहीं देता।'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1286,7 +1292,8 @@ export const TEXTS = {
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'अभी तक कोई पुश संदेश नहीं'
+    NO_MESSAGES: 'अभी तक कोई पुश संदेश नहीं',
+    SUCCESS_WITHDRAW: '{userName} सफलतापूर्वक निकासी की गई ${payoutAmount}'
   },
   // जमा रिकॉर्ड संबंधित टेक्स्ट
   DEPOSIT_RECORD: {

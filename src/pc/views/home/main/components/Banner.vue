@@ -109,7 +109,7 @@ const handleJoinClick = () => {
   color: #fff;
   font-size: 20px;
   font-weight: 500;
-  background-color: #e25728;
+  background-color: $primary-color;
   border: none;
   border-radius: 10px;
   transition: all 0.3s ease;

@@ -223,6 +223,7 @@ const getTabIcon = (type, isActive) => {
       margin-top: -4px;
       margin-bottom: 2px;
     }
+
     .chat-icon {
       width: 20px;
       height: 20px;
@@ -310,7 +311,7 @@ const getTabIcon = (type, isActive) => {
       top: 40%;
       left: 53%;
       width: 35px;
-      height: 30px;
+      height: 35px;
       transform: translate(-50%, -50%);
       transition: transform 0.15s ease;
     }

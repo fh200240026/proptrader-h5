@@ -80,7 +80,7 @@ defineEmits(['update:modelValue'])
 
 .close-icon {
   position: absolute;
-  top: -55px;
+  top: -40px;
   right: 0;
   z-index: 2999;
   width: 28px;

@@ -421,8 +421,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Kredensial Log Masuk',
       LABELS: {
         LOGIN: 'Log Masuk:',
-        MASTER_PASSWORD: 'Kata Laluan Utama:',
-        READ_ONLY_PASSWORD: 'Kata Laluan Hanya Baca:',
+        MASTER_PASSWORD: 'Kata Laluan Utama',
+        READ_ONLY_PASSWORD: 'Kata Laluan Hanya Baca',
         SERVER: 'Pelayan:',
         HOST: 'Host:'
       },
@@ -431,6 +431,12 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Perdagangan Web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Gunakan kata laluan ini untuk log masuk ke akaun anda bagi melaksanakan dan menguruskan dagangan.',
+        READ_ONLY_PASSWORD:
+          'Gunakan kata laluan ini untuk log masuk ke akaun anda untuk melihat keputusan anda sahaja. Kata laluan Pelabur adalah berdasarkan baca sahaja dan tidak membenarkan pelaksanaan atau pengurusan dagangan.'
       },
       SERVER_NAME: 'Pelayan Vebson',
       PLATFORM: 'MT5',
@@ -1286,7 +1292,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Tidak ada pesan push lagi'
+    NO_MESSAGES: 'Tidak ada pesan push lagi',
+    SUCCESS_WITHDRAW: '{userName} berjaya menarik ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

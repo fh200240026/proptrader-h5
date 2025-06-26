@@ -281,7 +281,8 @@ const showInfoDialog = info => {
       align-items: center;
       height: 46px;
       background: $bg-dark-2;
-      border-radius: 13px;
+
+      // border-radius: 13px;
 
       .col {
         display: flex;

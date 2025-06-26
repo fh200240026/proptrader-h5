@@ -1320,7 +1320,7 @@ defineOptions({
 
           .type-icon {
             width: 25px;
-            height: 20px;
+            height: 25px;
             font-size: 16px;
           }
 
@@ -1630,7 +1630,7 @@ defineOptions({
 
       .vebson-icon {
         width: 25px;
-        height: 20px;
+        height: 25px;
       }
 
       .payment-info-easypaisa-jazzcash {

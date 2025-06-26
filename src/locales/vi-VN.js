@@ -420,8 +420,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       TITLE: 'Thông tin đăng nhập',
       LABELS: {
         LOGIN: 'Đăng nhập:',
-        MASTER_PASSWORD: 'Mật khẩu chính:',
-        READ_ONLY_PASSWORD: 'Mật khẩu chỉ đọc:',
+        MASTER_PASSWORD: 'Mật khẩu chính',
+        READ_ONLY_PASSWORD: 'Mật khẩu chỉ đọc',
         SERVER: 'Máy chủ:',
         HOST: 'Máy chủ:'
       },
@@ -430,6 +430,12 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Giao dịch web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Sử dụng mật khẩu này để đăng nhập vào tài khoản của bạn để thực hiện và quản lý các giao dịch.',
+        READ_ONLY_PASSWORD:
+          'Sử dụng mật khẩu này để đăng nhập vào tài khoản của bạn để chỉ xem kết quả. Mật khẩu nhà đầu tư chỉ có tính chất chỉ đọc và không cho phép thực hiện hoặc quản lý các giao dịch.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1286,7 +1292,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Chưa có tin nhắn đẩy'
+    NO_MESSAGES: 'Chưa có tin nhắn đẩy',
+    SUCCESS_WITHDRAW: '{userName} đã rút tiền thành công ${payoutAmount}'
   },
   // 入金记录相关文本
   DEPOSIT_RECORD: {

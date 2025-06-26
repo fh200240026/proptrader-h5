@@ -117,7 +117,7 @@ const handleRequestPayout = async () => {
     height: 36px;
     margin: 0 auto;
     padding: 0 10px;
-    background: #e25728;
+    background: $primary-color;
     color: $text-white-0;
     font-size: 13px;
     font-weight: 500;

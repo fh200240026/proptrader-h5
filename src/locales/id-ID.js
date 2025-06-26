@@ -422,8 +422,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TITLE: 'Kredensial Login',
       LABELS: {
         LOGIN: 'Login:',
-        MASTER_PASSWORD: 'Kata Sandi Utama:',
-        READ_ONLY_PASSWORD: 'Kata Sandi Hanya-Baca:',
+        MASTER_PASSWORD: 'Kata Sandi Utama',
+        READ_ONLY_PASSWORD: 'Kata Sandi Hanya-Baca',
         SERVER: 'Server:',
         HOST: 'Host:'
       },
@@ -432,6 +432,12 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         ANDROID: 'Android',
         IOS: 'IOS',
         WEB_TRADING: 'Trading Web'
+      },
+      TOOLTIPS: {
+        MASTER_PASSWORD:
+          'Gunakan kata sandi ini untuk masuk ke akun Anda untuk mengeksekusi dan mengelola perdagangan.',
+        READ_ONLY_PASSWORD:
+          'Gunakan kata sandi ini untuk masuk ke akun Anda hanya untuk melihat hasil Anda. Kata sandi Investor bersifat hanya-baca dan tidak memungkinkan eksekusi atau pengelolaan perdagangan.'
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
@@ -1291,7 +1297,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     }
   },
   NOTICE_BAR: {
-    NO_MESSAGES: 'Belum ada pesan push'
+    NO_MESSAGES: 'Belum ada pesan push',
+    SUCCESS_WITHDRAW: '{userName} berhasil menarik ${payoutAmount}'
   },
   DEPOSIT_RECORD: {
     TITLE: 'Catatan Deposit',

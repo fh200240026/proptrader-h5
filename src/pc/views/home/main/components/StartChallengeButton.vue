@@ -78,7 +78,7 @@ const navigate = () => {
   width: 188px;
   height: 58px;
   border-radius: 10px;
-  background: #e25728;
+  background: $primary-color;
   color: #fff;
   text-align: center;
   vertical-align: middle;

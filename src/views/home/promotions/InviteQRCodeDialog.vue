@@ -317,7 +317,7 @@ const saveImage = async () => {
       text-overflow: ellipsis;
 
       :deep(.highlight) {
-        color: #e25728;
+        color: $primary-color;
         font-weight: bold;
       }
     }
@@ -341,7 +341,7 @@ const saveImage = async () => {
         top: 50%;
         left: 50%;
         width: 35px;
-        height: 30px;
+        height: 35px;
         padding: 2px;
         transform: translate(-50%, -50%);
         background-color: #fff;

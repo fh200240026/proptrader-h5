@@ -873,7 +873,7 @@ watch(selectedPhase, () => {
     }
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
     }
   }
 }
@@ -911,7 +911,7 @@ watch(selectedPhase, () => {
     }
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
     }
 
     &.disabled {
@@ -1015,7 +1015,7 @@ watch(selectedPhase, () => {
     }
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
     }
   }
@@ -1127,17 +1127,17 @@ watch(selectedPhase, () => {
     &.reward-cycles-highlight {
       margin: 0 -16px;
       padding: 10px 16px;
-      background: #e25728;
+      background: $primary-color;
       border-radius: 8px;
     }
 
     // 奖励周期高亮样式 - 字体颜色方案（备选）
     // &.reward-cycles-highlight {
     //   .row-label {
-    //     color: #e25728;
+    //     color: $primary-color;
     //   }
     //   .step-values {
-    //     color: #e25728;
+    //     color: $primary-color;
     //     font-weight: 600;
     //   }
     // }
@@ -1165,7 +1165,7 @@ watch(selectedPhase, () => {
       text-align: right;
 
       .price-text {
-        color: #e25728;
+        color: $primary-color;
         font-weight: 600;
       }
 
@@ -1201,7 +1201,7 @@ watch(selectedPhase, () => {
     width: 134px;
     height: 42px;
     padding: 0;
-    background: #e25728;
+    background: $primary-color;
     color: #fff;
     border-radius: 10px;
 

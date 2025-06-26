@@ -848,7 +848,7 @@ const isLastStep = index => {
 // .pc-button {
 //   width: 100px;
 //   height: 40px;
-//   background: #e25728;
+//   background: $primary-color;
 //   color: #fff;
 //   font-size: 16px;
 // }
@@ -933,7 +933,7 @@ const isLastStep = index => {
     transition: all 0.3s ease;
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-weight: 600;
     }
@@ -943,7 +943,7 @@ const isLastStep = index => {
       top: -8px;
       left: 50%;
       padding: 2px 8px;
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-size: 10px;
       transform: translateX(-50%);
@@ -979,7 +979,7 @@ const isLastStep = index => {
     transition: all 0.3s ease;
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-weight: 600;
     }
@@ -1041,7 +1041,7 @@ const isLastStep = index => {
     min-width: 80px;
 
     &.active {
-      background: #e25728;
+      background: $primary-color;
       color: #fff;
       font-weight: 600;
     }
@@ -1167,7 +1167,7 @@ const isLastStep = index => {
     &.pc-reward-cycles-highlight {
       margin: 0 -24px;
       padding: 12px 24px;
-      background: #e25728;
+      background: $primary-color;
       border-radius: 8px;
     }
 
@@ -1233,7 +1233,7 @@ const isLastStep = index => {
     width: 180px;
     height: 58px;
     padding: 16px 32px;
-    background: #e25728;
+    background: $primary-color;
     color: #fff;
     font-size: 18px;
     font-weight: 500;
