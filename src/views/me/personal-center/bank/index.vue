@@ -18,7 +18,7 @@
             v-for="(bank, index) in bankList"
             :key="index"
             class="bank-card"
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
           >
             <div class="bank-card-header">
               <div class="account-type">
@@ -285,7 +285,7 @@ watch(
       height: 100%;
       padding: 20px 10px 25px;
       background: rgb(255 255 255 / 6%);
-      border-radius: 30px;
+      border-radius: 12px;
       overflow: hidden auto;
     }
 
@@ -296,7 +296,7 @@ watch(
       width: 100%;
       padding: 20px 8px 16px;
       background: $bg-dark-3;
-      border-radius: 30px;
+      border-radius: 12px;
 
       .bank-card-header {
         display: flex;
@@ -334,7 +334,7 @@ watch(
           height: 62px;
           padding: 8px 16px;
           background: rgb(255 255 255 / 10%);
-          border-radius: 16px;
+          border-radius: 8px;
 
           &:last-child {
             margin-bottom: 0;
@@ -362,8 +362,9 @@ watch(
   }
 
   .add-bank-btn {
-    width: calc(100% - 40px);
-    margin: 25px 20px;
+    width: calc(100% - 60px);
+    margin: 25px 30px;
+    border-radius: 10px;
   }
 }
 </style>

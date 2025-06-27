@@ -1444,7 +1444,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       SLOW: 'Le réseau est lent, veuillez patienter...',
       TIMEOUT: "Délai d'attente réseau dépassé, veuillez réessayer",
       CHUNK_LOAD_FAILED: 'Échec du chargement des ressources, veuillez vérifier votre réseau',
-      RETRY: 'Réessayer'
+      RETRY: 'Réessayer',
+      TIMEOUT: "Délai d'attente réseau dépassé, veuillez réessayer"
     }
   },
   AD: {
@@ -1524,7 +1525,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promotions',
     LOGOUT: 'Déconnexion',
     FREE_TRIAL: 'Essai gratuit',
-    AFFILIATE: 'Affiliation'
+    AFFILIATE: 'Affiliation',
+    ABOUT_US: 'À propos de nous'
   },
   HOME: {
     BANNER: {

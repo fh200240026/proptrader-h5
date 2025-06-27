@@ -1445,7 +1445,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       SLOW: 'La red es lenta, por favor espere...',
       TIMEOUT: 'Tiempo de espera de red agotado, por favor intente de nuevo',
       CHUNK_LOAD_FAILED: 'Error al cargar recursos, por favor revise su red',
-      RETRY: 'Reintentar'
+      RETRY: 'Reintentar',
+      TIMEOUT: 'Tiempo de espera de red agotado, por favor intente de nuevo'
     }
   },
   AD: {
@@ -1525,7 +1526,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promociones',
     LOGOUT: 'Cerrar sesión',
     FREE_TRIAL: 'Prueba Gratuita',
-    AFFILIATE: 'Afiliados'
+    AFFILIATE: 'Afiliados',
+    ABOUT_US: 'Sobre Nosotros'
   },
   HOME: {
     BANNER: {

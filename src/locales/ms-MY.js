@@ -1435,7 +1435,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       SLOW: 'Jaringan lambat, sila tunggu...',
       TIMEOUT: 'Kesalahan waktu tunggu, sila coba lagi',
       CHUNK_LOAD_FAILED: 'Gagal memuatkan sumber, sila periksa jaringan anda',
-      RETRY: 'Cuba Lagi'
+      RETRY: 'Cuba Lagi',
+      TIMEOUT: 'Kesalahan waktu tunggu, sila coba lagi'
     }
   },
   AD: {
@@ -1514,7 +1515,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     LOGOUT: 'Log Keluar',
     PROMOTIONS: 'Promosi',
     BILLING: 'Pengurusan Penghutang',
-    AFFILIATE: 'Rakan Kongsi'
+    AFFILIATE: 'Rakan Kongsi',
+    ABOUT_US: 'Tentang Kami'
   },
   HOME: {
     BANNER: {

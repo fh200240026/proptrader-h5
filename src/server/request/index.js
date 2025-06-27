@@ -95,6 +95,12 @@ service.interceptors.response.use(
   error => {
     console.error('Response error:', error)
 
+    // 处理超时错误
+    if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+      showToast(t('NETWORK.MESSAGE.TIMEOUT'))
+      return Promise.reject(new Error(t('NETWORK.MESSAGE.TIMEOUT')))
+    }
+
     // 设置网络错误状态
     if (error.message.includes('Network Error') || !navigator.onLine) {
       setNetworkError(true)

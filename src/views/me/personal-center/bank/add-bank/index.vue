@@ -1,7 +1,7 @@
 <template>
   <div class="add-bank">
     <sub-page-layout :title="t('ME.BANK.ADD_BANK.TITLE')">
-      <div class="add-bank-content-container">
+      <div class="add-bank-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <div class="form-wrapper">
           <!-- 账户类型 -->
           <div class="input-wrapper">
@@ -624,10 +624,11 @@ onDeactivated(() => {
     height: calc(100% - 104px);
     margin: 10px 20px 0;
     padding: 20px 10px;
-    border-radius: 30px;
+    border-radius: 12px;
     background: $bg-dark-4;
-    background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
-    background-size: 100% 100%;
+
+    // background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+    // background-size: 100% 100%;
 
     .form-wrapper {
       .input-wrapper {
@@ -638,7 +639,7 @@ onDeactivated(() => {
           min-height: 40px;
           padding: 8px 16px;
           background: rgb(255 255 255 / 10%);
-          border-radius: 13px;
+          border-radius: 8px;
 
           .required {
             color: $primary-color;
@@ -719,7 +720,7 @@ onDeactivated(() => {
             position: relative;
             padding: 12px;
             background: rgb(255 255 255 / 10%);
-            border-radius: 13px;
+            border-radius: 8px;
 
             .custom-textarea {
               width: 100%;
@@ -778,7 +779,7 @@ onDeactivated(() => {
     color: $text-white-0;
     font-size: 18px;
     border: none;
-    border-radius: 22px;
+    border-radius: 10px;
   }
 }
 </style>

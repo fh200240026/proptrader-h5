@@ -3,7 +3,7 @@
     <sub-page-layout :title="t('ME.INFORMATION.TITLE')">
       <div class="information-content-container" v-loading="fetchInfoLoading">
         <!-- 基本信息 -->
-        <div class="info-section">
+        <div class="info-section" v-pseudo-class:before="'gradient-bg-header'">
           <h2 class="section-title">{{ t('ME.INFORMATION.BASIC_INFORMATION') }}</h2>
           <div class="form-wrapper">
             <!-- 姓名 -->
@@ -148,7 +148,7 @@
         </div>
 
         <!-- 证件信息 -->
-        <div class="info-section">
+        <div class="info-section" v-pseudo-class:before="'gradient-bg-header'">
           <h2 class="section-title">{{ t('ME.INFORMATION.ID_INFORMATION') }}</h2>
           <div class="form-wrapper">
             <!-- 证件类型 -->
@@ -640,9 +640,11 @@ const cardTypeOptions = computed(() => getCardTypeOptions())
       .info-section {
         margin-bottom: 25px;
         padding: 20px 10px;
-        background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
-        background-size: 100% 100%;
-        border-radius: 20px;
+
+        // background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+        // background-size: 100% 100%;
+        background: $bg-dark-4;
+        border-radius: 12px;
 
         .section-title {
           margin: 0 6px 16px;
@@ -663,7 +665,7 @@ const cardTypeOptions = computed(() => getCardTypeOptions())
               height: 40px;
               padding: 8px 16px;
               background: rgb(255 255 255 / 10%);
-              border-radius: 13px;
+              border-radius: 8px;
 
               .required {
                 color: $primary-color;
@@ -743,7 +745,7 @@ const cardTypeOptions = computed(() => getCardTypeOptions())
                 height: 88px;
                 padding: 4px;
                 margin-top: 8px;
-                border-radius: 13px;
+                border-radius: 8px;
                 overflow: hidden;
                 cursor: pointer;
                 background: url('@images/bg_image@2x.png') 100% no-repeat;
@@ -756,7 +758,7 @@ const cardTypeOptions = computed(() => getCardTypeOptions())
                 .content-wrapper {
                   width: 100%;
                   height: 100%;
-                  border-radius: 13px;
+                  border-radius: 8px;
                   overflow: hidden;
 
                   img {
@@ -797,7 +799,7 @@ const cardTypeOptions = computed(() => getCardTypeOptions())
       color: $text-white-0;
       font-size: 18px;
       border: none;
-      border-radius: 22px;
+      border-radius: 8px;
     }
   }
 }

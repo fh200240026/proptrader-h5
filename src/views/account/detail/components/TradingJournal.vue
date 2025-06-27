@@ -335,13 +335,14 @@ const formatDuration = duration => {
       .input-wrapper {
         flex: 1;
         background: rgb(255 255 255 / 5%);
+        border-radius: 10px;
 
         :deep(.van-field) {
           height: 40px;
           padding: 5px 12px;
           background: transparent;
           border: 1px solid rgb(255 255 255 / 65%);
-          border-radius: 15px;
+          border-radius: 10px;
 
           .van-field__body {
             height: 100%;
@@ -379,7 +380,7 @@ const formatDuration = duration => {
         height: 40px;
         background: rgb(255 255 255 / 5%);
         border: 1px solid rgb(255 255 255 / 65%);
-        border-radius: 15px;
+        border-radius: 10px;
         cursor: pointer;
 
         .search-icon {
@@ -396,7 +397,7 @@ const formatDuration = duration => {
         height: 40px;
         background: transparent;
         border: 1px solid rgb(255 255 255 / 65%);
-        border-radius: 15px;
+        border-radius: 10px;
 
         .van-field__value {
           line-height: 1;

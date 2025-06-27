@@ -26,7 +26,7 @@
             v-for="(bill, index) in bills"
             :key="index"
             class="billing-card"
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
           >
             <!-- Proforma编号和状态 -->
             <div class="proforma-info">
@@ -72,7 +72,7 @@
                 type="primary"
                 @click="handlePay(bill)"
               >
-                {{ t('MY_BILLING.BUTTONS.PAY') }}
+                {{ t('MY_BILLING.LABELS.PAY') }}
               </van-button>
             </div>
           </div>
@@ -247,7 +247,7 @@ onMounted(() => {
     height: calc(100% - var(--van-nav-bar-height) - 60px);
     margin: 10px 20px 0;
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     overflow: hidden;
 
     .status-tabs {
@@ -259,7 +259,7 @@ onMounted(() => {
       padding: 20px 5px;
 
       //   background: $bg-dark-4;
-      border-radius: 15px;
+      border-radius: 8px;
 
       .tab {
         flex: 1;
@@ -268,7 +268,7 @@ onMounted(() => {
         font-size: 13px;
         text-align: center;
         line-height: 15px;
-        border-radius: 10px;
+        border-radius: 8px;
         cursor: pointer;
 
         // &.active {
@@ -310,12 +310,14 @@ onMounted(() => {
         position: relative;
         padding: 16px;
         background: $bg-dark-3;
-        border-radius: 24px;
+        border-radius: 12px;
 
         .proforma-info {
           display: flex;
+          flex-wrap: wrap;
           justify-content: space-between;
           align-items: center;
+          gap: 4px;
           margin-bottom: 15px;
           font-size: 13px;
           line-height: 15px;
@@ -326,12 +328,15 @@ onMounted(() => {
 
             .label {
               color: $text-gray-4;
-              margin-right: 4px;
+              margin-right: 2px;
+              line-height: 13px;
             }
 
             .value {
               color: $text-white-0;
               font-family: $font-family-bold;
+              font-size: 12px;
+              line-height: 12px;
             }
           }
 
@@ -352,10 +357,10 @@ onMounted(() => {
               color: $text-white-0;
               font-size: 12px;
               text-align: center;
-              min-width: 68px;
+              min-width: 48px;
               max-width: 88px;
               line-height: 14px;
-              border-radius: 10px;
+              border-radius: 8px;
 
               &.status-2 {
                 border: 0.5px solid $primary-color;
@@ -395,7 +400,7 @@ onMounted(() => {
             justify-content: space-between;
             padding: 10px 5px;
             background: $bg-dark-2;
-            border-radius: 13px;
+            border-radius: 8px;
 
             .col {
               color: $text-white-0;
@@ -480,7 +485,7 @@ onMounted(() => {
             font-size: 12px;
             line-height: 14px;
             border: none;
-            border-radius: 13px;
+            border-radius: 8px;
           }
         }
       }
@@ -488,8 +493,9 @@ onMounted(() => {
   }
 
   .add-challenge-btn {
-    width: calc(100% - 40px);
-    margin: 25px 20px;
+    border-radius: 10px;
+    width: calc(100% - 60px);
+    margin: 25px 30px;
   }
 }
 </style>

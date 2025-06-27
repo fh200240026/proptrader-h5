@@ -1444,7 +1444,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       SLOW: 'A rede está lenta, por favor aguarde...',
       TIMEOUT: 'Tempo limite da rede excedido, tente novamente',
       CHUNK_LOAD_FAILED: 'Falha ao carregar recursos, verifique a sua rede',
-      RETRY: 'Tentar novamente'
+      RETRY: 'Tentar novamente',
+      TIMEOUT: 'Tempo limite da rede excedido, tente novamente'
     }
   },
   AD: {
@@ -1524,7 +1525,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promoções',
     LOGOUT: 'Terminar Sessão',
     FREE_TRIAL: 'Teste Gratuito',
-    AFFILIATE: 'Afiliado'
+    AFFILIATE: 'Afiliado',
+    ABOUT_US: 'Sobre Nós'
   },
   HOME: {
     BANNER: {

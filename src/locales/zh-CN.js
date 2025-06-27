@@ -1421,7 +1421,8 @@ export const TEXTS = {
       SLOW: '网络缓慢，请等待...',
       TIMEOUT: '网络超时，请重试',
       CHUNK_LOAD_FAILED: '加载资源失败，请检查您的网络',
-      RETRY: '重试'
+      RETRY: '重试',
+      TIMEOUT: '网络超时，请重试'
     }
   },
   AD: {
@@ -1500,7 +1501,8 @@ export const TEXTS = {
     PROMOTIONS: '促销活动',
     LOGOUT: '退出登录',
     FREE_TRIAL: '免费试用',
-    AFFILIATE: '合作伙伴'
+    AFFILIATE: '合作伙伴',
+    ABOUT_US: '关于我们'
   },
   HOME: {
     BANNER: {

@@ -11,7 +11,7 @@
             class="ticket-item"
             v-for="ticket in ticketsList"
             :key="ticket.requestNo"
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
           >
             <div class="ticket-header">
               <div class="request-number">
@@ -240,7 +240,7 @@ onMounted(() => {
     padding: 20px 10px;
     background: rgb(255 255 255 / 6%);
     gap: 25px;
-    border-radius: 30px;
+    border-radius: 12px;
     overflow: hidden auto;
 
     .ticket-item {
@@ -252,7 +252,7 @@ onMounted(() => {
       width: 100%;
       margin: 0 auto;
       padding: 4px;
-      border-radius: 24px;
+      border-radius: 12px;
 
       .ticket-header {
         position: relative;
@@ -285,7 +285,7 @@ onMounted(() => {
           padding: 4px 12px;
           font-size: 12px;
           text-align: right;
-          border-radius: 12px;
+          border-radius: 8px;
 
           &.unprocessed {
             //   background: $primary-color;
@@ -314,7 +314,7 @@ onMounted(() => {
           margin-bottom: 8px;
           padding: 8px 16px;
           background: rgb(255 255 255 / 10%);
-          border-radius: 13px;
+          border-radius: 8px;
 
           .label {
             color: $text-gray-4;
@@ -347,7 +347,7 @@ onMounted(() => {
       height: 44px;
       background: $primary-color;
       border: none;
-      border-radius: 22px;
+      border-radius: 10px;
       color: $text-white-0;
       font-family: $font-family-bold;
       font-size: 16px;
@@ -359,7 +359,7 @@ onMounted(() => {
   .form-item {
     position: relative;
     padding: 15px;
-    border-radius: 15px;
+    border-radius: 8px;
     border: 1px solid #ffb58a;
 
     .label {

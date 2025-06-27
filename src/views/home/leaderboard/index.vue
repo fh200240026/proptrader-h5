@@ -70,7 +70,12 @@
 
         <!-- 详细列表 -->
         <div class="rank-list" v-loading="loading">
-          <div v-for="item in leaderboardData" :key="item.ranking" class="rank-card">
+          <div
+            v-for="item in leaderboardData"
+            :key="item.ranking"
+            class="rank-card"
+            v-pseudo-class:before="'gradient-border-3_2'"
+          >
             <div class="card-header">NO.{{ item.ranking }}</div>
             <van-cell-group inset>
               <van-cell :title="t('LEADERBOARD.NAME')" :value="item.name" />
@@ -165,7 +170,7 @@ onMounted(async () => {
   flex-direction: column;
   margin: 10px 20px 25px;
   padding: 0 10px;
-  border-radius: 30px;
+  border-radius: 12px;
   background: $bg-dark-4;
 }
 
@@ -191,7 +196,7 @@ onMounted(async () => {
 
   .all-btn {
     background: #fff;
-    border-radius: 100px;
+    border-radius: 10px;
     margin-bottom: 12px;
     color: #000;
     border: none;
@@ -221,7 +226,7 @@ onMounted(async () => {
       background: #fff;
       color: $text-black-1;
       border: 1px solid rgb(255 255 255 / 20%);
-      border-radius: 14px;
+      border-radius: 8px;
       font-family: $font-family-bold;
       font-size: 14px;
       transition: all var(--transition-duration) ease;
@@ -249,7 +254,7 @@ onMounted(async () => {
   background: url('@images/bg_paihangbang@2x.png') 100% no-repeat;
   color: #fff;
   background-size: 100% 100%;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
 
   .date {
@@ -274,7 +279,7 @@ onMounted(async () => {
       width: 90px;
       padding: 30px 20px 10px;
       background: #fff;
-      border-radius: 16px 16px 0 0;
+      border-radius: 12px 12px 0 0;
 
       &.first {
         height: 182px;
@@ -322,21 +327,24 @@ onMounted(async () => {
   .rank-card {
     position: relative;
     margin-bottom: 20px;
-    background: url('@/assets/images/bg_NO.1@2x.png') 100% no-repeat;
-    background-size: 100% 100%;
-    border-radius: 20px;
+
+    // background: url('@/assets/images/bg_NO.1@2x.png') 100% no-repeat;
+    // background-size: 100% 100%;
+    border-radius: 12px;
     overflow: hidden;
 
     .card-header {
       display: flex;
       justify-content: center;
       align-items: center;
+      width: calc(100% - 8px);
       height: 50px;
-      margin: 8px 0 0;
+      margin: 4px;
+      background: #fff;
       color: $primary-color;
       font-family: $font-family-bold;
       font-size: 16px;
-      border-radius: 20px 20px 0 0;
+      border-radius: 12px 12px 0 0;
     }
 
     :deep(.van-cell-group) {
@@ -358,7 +366,7 @@ onMounted(async () => {
       color: #fff;
       min-height: 44px;
       box-sizing: border-box;
-      border-radius: 20px;
+      border-radius: 8px;
       margin-bottom: 4px;
 
       &::after {

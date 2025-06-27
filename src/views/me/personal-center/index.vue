@@ -10,7 +10,7 @@
       :title="t('ME.PERSONAL_CENTER.TITLE')"
       v-if="$route.name === ROUTES.PERSONAL_CENTER"
     >
-      <div class="personal-center-content-container">
+      <div class="personal-center-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 信息部分 -->
         <van-cell-group class="info-group">
           <van-cell
@@ -146,17 +146,18 @@ const handleContact = async () => {
       height: calc(100% - 20px);
       margin: 0 20px 20px;
       padding: 20px 10px;
-      border-radius: 30px;
+      border-radius: 12px;
       background: $bg-dark-4;
-      background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
-      background-size: 100% 100%;
+
+      // background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+      // background-size: 100% 100%;
 
       .van-cell-group {
         display: flex;
         height: 40px;
         margin-bottom: 12px;
         background: rgb(255 255 255 / 10%);
-        border-radius: 13px;
+        border-radius: 8px;
         overflow: hidden;
 
         .van-cell {
@@ -181,7 +182,7 @@ const handleContact = async () => {
             color: $primary-color;
             font-size: 12px;
             line-height: 14px;
-            border-radius: 12px;
+            border-radius: 8px;
 
             &.edit-btn {
               background: $bg-white-0;

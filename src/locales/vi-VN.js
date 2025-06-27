@@ -1435,7 +1435,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       SLOW: 'Mạng chậm, vui lòng đợi...',
       TIMEOUT: 'Hết thời gian chờ mạng, vui lòng thử lại',
       CHUNK_LOAD_FAILED: 'Không thể tải tài nguyên, vui lòng kiểm tra mạng của bạn',
-      RETRY: 'Thử lại'
+      RETRY: 'Thử lại',
+      TIMEOUT: 'Hết thời gian chờ mạng, vui lòng thử lại'
     }
   },
   AD: {
@@ -1514,7 +1515,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     LOGOUT: 'Đăng xuất',
     PROMOTIONS: 'Khuyến mãi',
     BILLING: 'Hóa đơn',
-    AFFILIATE: 'Đối tác'
+    AFFILIATE: 'Đối tác',
+    ABOUT_US: 'Về chúng tôi'
   },
   HOME: {
     BANNER: {

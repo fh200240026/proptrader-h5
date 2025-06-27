@@ -1,7 +1,10 @@
 <template>
   <div class="security-management">
     <sub-page-layout :title="t('ME.SECURITY_MANAGEMENT.TITLE')">
-      <div class="security-management-content-container">
+      <div
+        class="security-management-content-container"
+        v-pseudo-class:before="'gradient-bg-header'"
+      >
         <div class="form-wrapper">
           <!-- 旧密码 -->
           <div class="input-wrapper">
@@ -165,10 +168,11 @@ const handleSave = async () => {
       height: calc(100% - 104px);
       margin: 10px 20px 0;
       padding: 20px 10px;
-      border-radius: 30px;
+      border-radius: 12px;
       background: $bg-dark-4;
-      background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
-      background-size: 100% 100%;
+
+      // background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+      // background-size: 100% 100%;
 
       .form-wrapper {
         .input-wrapper {
@@ -178,7 +182,7 @@ const handleSave = async () => {
             height: 40px;
             padding: 8px 16px;
             background: rgb(255 255 255 / 10%);
-            border-radius: 13px;
+            border-radius: 8px;
 
             .required {
               color: $primary-color;
@@ -235,7 +239,7 @@ const handleSave = async () => {
       color: $text-white-0;
       font-size: 18px;
       border: none;
-      border-radius: 22px;
+      border-radius: 8px;
     }
   }
 }

@@ -49,6 +49,7 @@ import TestPay from '@/views/test-pay/index.vue'
 import Affiliate from '@/views/affiliate/index.vue'
 import AffiliateCommissionDetails from '@/views/affiliate/AffiliateCommissionDetails.vue'
 import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory.vue'
+import AboutUs from '@/views/about-us/index.vue'
 
 // 移动端的路由配置
 export const mobileNestedRoutes = [
@@ -405,6 +406,15 @@ export const mobileNestedRoutes = [
             }
           }
         ]
+      },
+      {
+        path: '/about-us',
+        name: ROUTES.ABOUT_US,
+        component: AboutUs,
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        }
       }
     ]
   }

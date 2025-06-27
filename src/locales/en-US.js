@@ -1449,7 +1449,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       SLOW: 'Network is slow, please wait...',
       TIMEOUT: 'Network timeout, please try again',
       CHUNK_LOAD_FAILED: 'Failed to load resources, please check your network',
-      RETRY: 'Retry'
+      RETRY: 'Retry',
+      TIMEOUT: 'Network timeout, please try again'
     }
   },
   AD: {
@@ -1529,7 +1530,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promotions',
     LOGOUT: 'Logout',
     FREE_TRIAL: 'Free Trial',
-    AFFILIATE: 'Affiliate'
+    AFFILIATE: 'Affiliate',
+    ABOUT_US: 'About Us'
   },
   HOME: {
     BANNER: {
