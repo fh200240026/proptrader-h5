@@ -12,7 +12,7 @@
     >
       <div class="contact-us-content-container">
         <!-- 描述文本 -->
-        <div class="description-box" v-pseudo-class:before="'gradient-border-2'">
+        <div class="description-box">
           <p class="description">
             {{ t('ME.PERSONAL_CENTER.CONTACT_DESCRIPTION') }}
           </p>
@@ -137,17 +137,18 @@ const handleIBProgram = () => {
       margin: 20px auto;
       padding: 4px;
       border-radius: 12px;
-      background: transparent;
+      background: #fff;
+      border: 2.5px solid #daf3b4;
 
-      &::after {
-        position: absolute;
-        z-index: 1;
-        padding: 1px;
-        background: $bg-white-0;
-        content: '';
-        inset: 4px;
-        border-radius: 12px;
-      }
+      // &::after {
+      //   position: absolute;
+      //   z-index: 1;
+      //   padding: 1px;
+      //   background: $bg-white-0;
+      //   content: '';
+      //   inset: 4px;
+      //   border-radius: 12px;
+      // }
 
       .description {
         position: relative;

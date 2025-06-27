@@ -187,6 +187,11 @@ const handleContact = async () => {
             &.edit-btn {
               background: $bg-white-0;
             }
+
+            &.check-btn,
+            &.edit-btn {
+              min-width: 70px;
+            }
           }
         }
       }
