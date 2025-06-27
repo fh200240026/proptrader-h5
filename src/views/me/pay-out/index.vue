@@ -8,9 +8,9 @@
 
     <sub-page-layout :title="t('ME.PAY_OUT.TITLE')" v-if="$route.name === ROUTES.PAY_OUT">
       <div class="pay-out-content-container">
-        <div class="pay-out-content">
+        <div class="pay-out-content" v-pseudo-class:before="'gradient-bg-header'">
           <!-- 说明文本 -->
-          <div class="description-box" v-pseudo-class:before="'gradient-border-2'">
+          <div class="description-box">
             <p class="description">
               {{ t('ME.PAY_OUT.DESCRIPTION') }}
             </p>
@@ -221,15 +221,21 @@ onMounted(() => {
       gap: 16px;
       margin-bottom: 25px;
       padding: 20px 10px;
-      background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
-      background-size: 100% 100%;
+
+      // background: url('@images/pic_bg_personal-center.png') 100% no-repeat;
+      // background-size: 100% 100%;
+      background: $bg-dark-4;
+      border-radius: 12px;
     }
 
     .description-box {
       position: relative;
       padding: 4px;
-      border-radius: 30px;
-      background: transparent;
+      border-radius: 12px;
+
+      // background: transparent;
+      background: #fff;
+      border: 2.5px solid #daf3b4;
 
       &::after {
         position: absolute;
@@ -238,7 +244,7 @@ onMounted(() => {
         background: $bg-white-0;
         content: '';
         inset: 4px;
-        border-radius: 24px;
+        border-radius: 8px;
       }
 
       .description {
@@ -258,7 +264,7 @@ onMounted(() => {
       padding: 16px;
       background: transparent;
       background: $bg-dark-6;
-      border-radius: $border-radius;
+      border-radius: 12px;
 
       .note-title {
         margin-bottom: 16px;
@@ -308,7 +314,7 @@ onMounted(() => {
       :deep(.van-field) {
         height: 40px;
         background: rgb(255 255 255 / 10%);
-        border-radius: $border-radius;
+        border-radius: 8px;
 
         .van-field__value {
           line-height: 1;
@@ -359,7 +365,7 @@ onMounted(() => {
 
       .status-message {
         padding: 0 12px;
-        border-radius: 10px;
+        border-radius: 8px;
 
         .error-message {
           display: flex;
@@ -406,7 +412,7 @@ onMounted(() => {
       color: $text-white-0;
       font-size: 16px;
       border: none;
-      border-radius: 22px;
+      border-radius: 10px;
 
       &:disabled {
         opacity: 0.5;

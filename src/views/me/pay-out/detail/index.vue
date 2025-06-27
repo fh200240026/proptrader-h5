@@ -12,7 +12,7 @@
             v-for="(detail, index) in details"
             :key="index"
             class="detail-card"
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
           >
             <!-- 登录账号 -->
             <div class="login-info">
@@ -142,13 +142,13 @@ onMounted(() => {
       gap: 25px;
       padding: 20px 10px;
       background: $bg-dark-4;
-      border-radius: 30px;
+      border-radius: 12px;
 
       .detail-card {
         position: relative;
         padding: 16px;
         background: rgb(255 252 252 / 8%);
-        border-radius: 24px;
+        border-radius: 12px;
 
         &:last-child {
           margin-bottom: 0;
@@ -192,7 +192,7 @@ onMounted(() => {
             margin: 0 8px;
             padding: 0 14px;
             background: $bg-dark-2;
-            border-radius: 13px;
+            border-radius: 8px;
 
             .col {
               flex: 1;

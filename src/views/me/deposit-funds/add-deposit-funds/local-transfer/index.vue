@@ -448,7 +448,7 @@ onUnmounted(() => {
     padding: 20px 8px;
     min-height: calc(100% - var(--van-nav-bar-height) + 10px);
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     transition: transform 0.3s ease-out;
 
     &.keyboard-active {
@@ -474,7 +474,7 @@ onUnmounted(() => {
       color: $text-white-0;
       font-size: 13px;
       line-height: 20px;
-      border-radius: 24px;
+      border-radius: 12px;
       text-align: left;
     }
 
@@ -500,7 +500,7 @@ onUnmounted(() => {
           padding: 12px 16px;
           background: rgb(255 255 255 / 10%);
           min-height: 44px;
-          border-radius: 13px;
+          border-radius: 8px;
 
           :deep(.van-cell__title) {
             flex: 1;
@@ -588,7 +588,7 @@ onUnmounted(() => {
               height: 90px;
               padding: 4px;
               background: url('@images/bg_image@2x.png') 100% no-repeat;
-              border-radius: 13px;
+              border-radius: 8px;
               overflow: hidden;
               background-size: 100% 100%;
 
@@ -596,7 +596,7 @@ onUnmounted(() => {
                 width: 100%;
                 height: 100%;
                 object-fit: contain;
-                border-radius: 13px;
+                border-radius: 8px;
               }
 
               .delete-btn {
@@ -617,7 +617,7 @@ onUnmounted(() => {
             .upload-area {
               width: calc(50% - 6px);
               height: 90px;
-              border-radius: 13px;
+              border-radius: 8px;
               overflow: hidden;
               cursor: pointer;
               background: transparent;
@@ -631,7 +631,7 @@ onUnmounted(() => {
               .content-wrapper {
                 width: 100%;
                 height: 100%;
-                border-radius: 13px;
+                border-radius: 8px;
                 overflow: hidden;
                 background: rgb(255 255 255 / 10%);
 
@@ -723,6 +723,7 @@ onUnmounted(() => {
   .submit-btn {
     width: calc(100% - 40px);
     margin: 25px 20px;
+    border-radius: 10px;
   }
 }
 </style>

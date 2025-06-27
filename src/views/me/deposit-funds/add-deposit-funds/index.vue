@@ -9,7 +9,7 @@
             :key="option.key"
             class="deposit-option"
             v-touch
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
             @click="handleSelectOption(option)"
           >
             <div class="option-content">
@@ -219,7 +219,7 @@ onActivated(() => {
       margin-bottom: 20px;
       padding: 20px 8px;
       background: $bg-dark-4;
-      border-radius: 30px;
+      border-radius: 12px;
 
       .deposit-option {
         position: relative;
@@ -229,7 +229,7 @@ onActivated(() => {
         background: rgb(255 252 252 / 8%);
         margin-bottom: 25px;
         cursor: pointer;
-        border-radius: 24px;
+        border-radius: 12px;
         will-change: transform;
 
         .option-content {

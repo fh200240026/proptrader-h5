@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
     margin: 10px 20px 0;
     padding: 20px 10px;
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
 
     .promotion-card {
       position: relative;
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
       width: 100%;
       height: 100%;
       padding: 4px;
-      border-radius: 30px;
+      border-radius: 12px;
       overflow: hidden;
       margin-bottom: 20px;
 
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
         padding: 16px 20px;
         background: $bg-white-0;
         text-align: center;
-        border-radius: 30px 30px 0 0;
+        border-radius: 12px 12px 0 0;
 
         .title {
           display: -webkit-box;
@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
         flex: 1;
         padding: 16px;
         background: $bg-dark-3;
-        border-radius: 0 0 30px 30px;
+        border-radius: 0 0 12px 12px;
         color: $text-white-0;
         font-size: 14px;
         text-align: left;
@@ -505,7 +505,7 @@ onBeforeUnmount(() => {
       color: $text-white-0;
       font-size: 18px;
       border: none;
-      border-radius: 22px;
+      border-radius: 12px;
 
       &:active {
         opacity: 0.9;

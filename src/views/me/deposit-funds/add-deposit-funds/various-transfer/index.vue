@@ -319,7 +319,7 @@ onUnmounted(() => {
     padding: 20px 8px;
     min-height: calc(100% - var(--van-nav-bar-height) - 25px);
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     transition: transform 0.3s ease-out;
 
     &.keyboard-active {
@@ -349,7 +349,7 @@ onUnmounted(() => {
       margin-bottom: 20px;
       background: rgb(255 255 255 / 10%);
       color: $text-white-0;
-      border-radius: 24px;
+      border-radius: 12px;
       text-align: left;
 
       .notice-title {
@@ -409,7 +409,7 @@ onUnmounted(() => {
             background: $bg-white-0;
             color: $primary-color;
             font-size: 14px;
-            border-radius: 13px;
+            border-radius: 8px;
           }
         }
 
@@ -437,7 +437,7 @@ onUnmounted(() => {
           background: rgb(255 255 255 / 10%);
           color: $text-white-0;
           font-size: 14px;
-          border-radius: 13px;
+          border-radius: 8px;
 
           &:last-child {
             margin-bottom: 0;
@@ -456,6 +456,7 @@ onUnmounted(() => {
   .submit-btn {
     width: calc(100% - 40px);
     margin: 25px 20px;
+    border-radius: 10px;
   }
 }
 </style>

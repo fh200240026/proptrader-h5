@@ -275,7 +275,7 @@ const handleAccountSelect = async account => {
     padding: 20px 8px;
     min-height: calc(100% - var(--van-nav-bar-height) - 60px);
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     transition: transform 0.3s ease-out;
 
     &.keyboard-active {
@@ -309,7 +309,7 @@ const handleAccountSelect = async account => {
           color: $text-white-0;
           font-family: $font-family-bold;
           font-size: 14px;
-          border-radius: 13px;
+          border-radius: 8px;
 
           .placeholder {
             color: $text-gray-1;
@@ -348,7 +348,7 @@ const handleAccountSelect = async account => {
             background: $bg-white-0;
             color: $primary-color;
             font-size: 14px;
-            border-radius: 13px;
+            border-radius: 8px;
           }
         }
 
@@ -374,7 +374,7 @@ const handleAccountSelect = async account => {
           background: rgb(255 255 255 / 10%);
           color: $text-white-0;
           font-size: 14px;
-          border-radius: 13px;
+          border-radius: 8px;
 
           &:last-child {
             margin-bottom: 0;
@@ -392,6 +392,7 @@ const handleAccountSelect = async account => {
   .submit-btn {
     width: calc(100% - 40px);
     margin: 25px 20px;
+    border-radius: 10px;
   }
 }
 

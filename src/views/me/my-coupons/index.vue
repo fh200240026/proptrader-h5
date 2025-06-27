@@ -257,7 +257,7 @@ onMounted(() => {
     min-height: calc(100% - var(--van-nav-bar-height));
     margin: 10px 20px;
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     overflow: hidden;
 
     .coupon-type-tabs {
@@ -275,7 +275,7 @@ onMounted(() => {
         font-size: 13px;
         text-align: center;
         line-height: 15px;
-        border-radius: 10px;
+        border-radius: 8px;
         cursor: pointer;
 
         // 设置不同tab的flex值
@@ -317,7 +317,7 @@ onMounted(() => {
       color: $text-white-0;
       font-size: 13px;
       line-height: 20px;
-      border-radius: 24px;
+      border-radius: 12px;
     }
 
     .invite-link {
@@ -364,7 +364,7 @@ onMounted(() => {
         color: $text-white-0;
         font-size: 13px;
         line-height: 15px;
-        border-radius: 20px;
+        border-radius: 8px;
         cursor: pointer;
 
         &.active {
@@ -388,7 +388,7 @@ onMounted(() => {
         display: flex;
         height: 110px;
         background: url('@/assets/images/bg_coupon_new.png') no-repeat center/cover;
-        border-radius: 13px;
+        border-radius: 12px;
         overflow: hidden;
 
         &.expired {

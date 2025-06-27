@@ -29,7 +29,7 @@
             v-for="(record, index) in records"
             :key="index"
             class="withdraw-card"
-            v-pseudo-class:before="'gradient-border-1'"
+            v-pseudo-class:before="'gradient-border-3_2'"
           >
             <!-- 日期 -->
             <div class="date-info">
@@ -234,7 +234,7 @@ onMounted(() => {
     margin: 10px 20px 0;
     padding: 20px 10px 0;
     background: $bg-dark-4;
-    border-radius: 30px;
+    border-radius: 12px;
     overflow: hidden;
 
     .date-range {
@@ -254,7 +254,7 @@ onMounted(() => {
         text-align: center;
         line-height: 44px;
         cursor: pointer;
-        border-radius: 13px;
+        border-radius: 8px;
 
         .placeholder {
           color: $text-gray-1;
@@ -279,7 +279,7 @@ onMounted(() => {
         position: relative;
         padding: 20px 8px 5px;
         background: transparent;
-        border-radius: 24px;
+        border-radius: 12px;
 
         .date-info {
           margin: 0 5px 15px;
@@ -304,7 +304,7 @@ onMounted(() => {
           height: 40px;
           padding: 10px;
           background: $bg-dark-2;
-          border-radius: 13px;
+          border-radius: 8px;
 
           .col {
             color: $text-white-0;
@@ -385,6 +385,7 @@ onMounted(() => {
   .add-btn {
     width: calc(100% - 40px);
     margin: 25px 20px;
+    border-radius: 10px;
   }
 }
 </style>
