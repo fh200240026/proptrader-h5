@@ -13,7 +13,7 @@
 
 const handleOpenLiu = url => {
   // uni打开外部
-  uni?.postMessage({
+  uni?.webView?.postMessage({
     data: {
       action: 'openLiu',
       data: url
