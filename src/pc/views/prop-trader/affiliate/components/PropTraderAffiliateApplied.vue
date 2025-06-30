@@ -924,7 +924,8 @@ defineOptions({
     margin-bottom: 32px;
     width: 100%;
     min-height: 70px;
-    border: 0.5px solid rgb(0 0 0 / 15%);
+
+    // border: 0.5px solid rgb(0 0 0 / 15%);
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);

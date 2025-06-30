@@ -221,13 +221,13 @@ onActivated(() => {
       .details-btn {
         display: block;
         width: 200px;
-        height: 44px;
+        height: 36px;
         margin: 15px auto 0;
         background: $primary-color;
         color: $text-white-0;
-        font-size: $font-size-medium;
+        font-size: 14px;
         border: none;
-        border-radius: 22px;
+        border-radius: 10px;
       }
     }
   }
