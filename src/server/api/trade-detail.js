@@ -107,7 +107,7 @@ const transformApiData = (data = {}) => {
         allowWeekendTrade: accountFeatures?.allowWeekendTrade || false,
         weekendTradeSummary: accountFeatures?.weekendTradeSummary || false,
         allowOverNightTrade: accountFeatures?.allowOverNightTrade || false,
-        overnightTradeSummary: accountFeatures?.overnightTradeSummary || false
+        overNightTradeSummary: accountFeatures?.overNightTradeSummary || false
       },
       // 支付条件数据 - 优先使用payoutRequirement字段的数据
       payoutConditions: {
