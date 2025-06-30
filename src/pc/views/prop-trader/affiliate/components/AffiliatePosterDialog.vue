@@ -49,7 +49,7 @@
               <div class="rating-container">
                 <div class="trustpilot-container">
                   <img
-                    src="@/assets/images/home/home-star@2x.png"
+                    src="@/assets/images/home/home-star.png"
                     alt="trustpilot"
                     class="trustpilot-icon"
                   />
@@ -349,8 +349,8 @@ const handleDownload = async () => {
           margin-bottom: 6px;
 
           .trustpilot-icon {
-            width: 11px;
-            height: 11px;
+            width: 14px;
+            height: 14px;
           }
 
           .trustpilot-text {

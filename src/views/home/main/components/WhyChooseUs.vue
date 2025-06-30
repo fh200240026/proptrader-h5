@@ -50,7 +50,7 @@
 
               <div class="trustpilot-container">
                 <img
-                  src="@/assets/images/home/home-star@2x.png"
+                  src="@/assets/images/home/home-star.png"
                   alt="trustpilot"
                   class="trustpilot-icon"
                 />
@@ -268,8 +268,8 @@ const getIconPath = type => {
         margin-top: -2px;
 
         .trustpilot-icon {
-          width: 9px;
-          height: 9px;
+          width: 10px;
+          height: 10px;
         }
 
         .trustpilot-text {
