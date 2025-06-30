@@ -87,7 +87,7 @@
               class="status-icon"
             />
             <span>{{
-              !accountFeatures
+              !accountFeatures?.overNightTradeSummary
                 ? t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.PASS')
                 : t('ACCOUNT_DETAIL.OBJECTIVES.ITEMS.TRADING_DAYS.NOT_PASS')
             }}</span>
