@@ -3,7 +3,7 @@
     <sub-page-layout :title="t('PROMOTIONS.PROMOTION.DETAIL_TITLE')">
       <div class="promotion-detail-content-container" v-pseudo-class="'gradient-bg-header'">
         <!-- 活动卡片 -->
-        <div class="promotion-card" v-pseudo-class="'gradient-border-1_1'">
+        <div class="promotion-card" v-pseudo-class="'gradient-border-3_2'">
           <!-- 顶部橙色区域 -->
           <div class="card-header">
             <div class="title">{{ promotion?.promotionName }}</div>

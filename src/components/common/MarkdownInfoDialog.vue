@@ -123,7 +123,7 @@ const handleConfirm = () => {
         flex: 1;
         height: 44px;
         font-size: 16px;
-        border-radius: 20px;
+        border-radius: 10px;
 
         &.cancel-btn {
           background: $bg-white-0;

@@ -1516,7 +1516,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promosi',
     BILLING: 'Pengurusan Penghutang',
     AFFILIATE: 'Rakan Kongsi',
-    ABOUT_US: 'Tentang Kami'
+    ABOUT_US: 'Tentang Kami',
+    DOWNLOAD: 'Muat Turun'
   },
   HOME: {
     BANNER: {
@@ -2552,6 +2553,24 @@ Sama ada anda menggunakan aplikasi mudah alih MT5 untuk akses 24/7 atau berdagan
     RESTRICTIONS: 'Sekatan',
     TIME_ZONE: 'Zon Masa',
     SOURCE: 'Sumber: forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Muat Turun',
+    TABS: {
+      V_PROP_TRADER_APP: 'Aplikasi V Prop Trader',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) adalah pengganti canggih kepada MT4. Walaupun MT5 sukar untuk mendapat penerimaan umum, ia mendapat populariti di kalangan pedagang algoritma. Apa yang luar biasa tentang platform ini adalah keupayaan untuk memaparkan kedalaman pasaran, yang boleh menjadi penting untuk strategi dagangan tertentu, 6 jenis pesanan tertunda, dan penguji berbilang benang.',
+      FORTEX:
+        'Penyelesaian dagangan ECN berbilang aset yang paling lengkap dan paling berkuasa di planet ini. Dari pengagregatan kumpulan kecairan global kepada aplikasi pengguna dan enjin dagangan algoritma — melalui awan pada kelajuan cahaya. Berdagang dengan kekuatan kami.'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'iOS',
+      WEB_TRADING: 'Dagangan Web'
+    }
   }
 }
 

@@ -1502,7 +1502,8 @@ export const TEXTS = {
     LOGOUT: '退出登录',
     FREE_TRIAL: '免费试用',
     AFFILIATE: '合作伙伴',
-    ABOUT_US: '关于我们'
+    ABOUT_US: '关于我们',
+    DOWNLOAD: '下载'
   },
   HOME: {
     BANNER: {
@@ -2523,6 +2524,24 @@ MT5集成的提醒系统还能实时通知您关键市场事件，无需外部�
     RESTRICTIONS: '限制',
     TIME_ZONE: '时区',
     SOURCE: '来源：forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: '下载',
+    TABS: {
+      V_PROP_TRADER_APP: 'V Prop Trader App',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) 是 MT4 的高级继承者。虽然 MT5 在主流采用方面曾经遇到困难，但它在算法交易者中获得了广泛认可。这个平台令人难以置信的地方在于它能够显示市场深度，这对特定的交易策略至关重要，同时提供 6 种挂单类型和多线程测试器。',
+      FORTEX:
+        '地球上最完整、最强大的多资产ECN交易解决方案。从聚合全球流动性池到用户应用程序和算法交易引擎——通过云端以光速执行。基于我们的实力进行交易。'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'IOS',
+      WEB_TRADING: '网页交易'
+    }
   }
 }
 

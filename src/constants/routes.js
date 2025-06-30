@@ -61,6 +61,7 @@ export const ROUTES = {
   TERMS: 'Terms',
   FREE1K: 'Free1K',
   ABOUT_US: 'AboutUs',
+  DOWNLOAD: 'Download',
 
   // 避免和移动端权限跳转判断(如白名单white-list.js)冲突，区分PC端和移动端路由name
   PC: {

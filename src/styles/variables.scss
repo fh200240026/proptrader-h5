@@ -178,6 +178,7 @@ $bg-dark-7: #8d8d8d;
 $bg-drak-8: #03242a;
 $bg-drak-9: #075e6d;
 $bg-dark-10: #17353b;
+$bg-dark-11: #003640;
 $bg-white-0: #fff;
 $bg-white-1: #fff4f0;
 $bg-gray-0: #dcdce6;
@@ -201,7 +202,9 @@ $spacing-medium: 15px;
 $spacing-large: 20px;
 
 // 圆角
-$border-radius: 15px;
+$border-radius-small: 8px;
+$border-radius: 10px;
+$border-radius-medium: 12px;
 $border-radius-large: 22px;
 
 // 高度

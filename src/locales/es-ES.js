@@ -1527,7 +1527,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     LOGOUT: 'Cerrar sesión',
     FREE_TRIAL: 'Prueba Gratuita',
     AFFILIATE: 'Afiliados',
-    ABOUT_US: 'Sobre Nosotros'
+    ABOUT_US: 'Sobre Nosotros',
+    DOWNLOAD: 'Descargar'
   },
   HOME: {
     BANNER: {
@@ -2568,6 +2569,24 @@ Solo necesitas una conexión a internet estable para mantenerte conectado a los 
     RESTRICTIONS: 'Restricciones',
     TIME_ZONE: 'Zona Horaria',
     SOURCE: 'Fuente: forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Descargar',
+    TABS: {
+      V_PROP_TRADER_APP: 'Aplicación V Prop Trader',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) es un sucesor avanzado de MT4. Aunque MT5 tuvo dificultades para ganar adopción masiva, ganó popularidad entre los traders algorítmicos. Lo increíble de esta plataforma es la capacidad de mostrar la profundidad del mercado, que puede ser crucial para estrategias de trading particulares, 6 tipos de órdenes pendientes y un probador multi-hilo.',
+      FORTEX:
+        'La solución de trading ECN multi-activos más completa y poderosa del planeta. Desde la agregación de pools de liquidez globales hasta la aplicación del usuario y el motor de trading algorítmico — a través de la nube a la velocidad de la luz. Opera con nuestra fortaleza.'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'iOS',
+      WEB_TRADING: 'Trading Web'
+    }
   }
 }
 

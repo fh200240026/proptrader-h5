@@ -12,6 +12,41 @@
     <!-- 佣金结构表格 -->
     <commission-structure-table />
 
+    <!-- 邀请按钮和工具区域 -->
+    <div class="invite-tools-container">
+      <el-button type="primary" class="invite-mark">
+        {{ t('AFFILIATE.APPLIED.INVITE') }}
+      </el-button>
+
+      <div class="tools-options">
+        <div class="option-wrapper">
+          <div class="option" @click="handleToolOption('link')">
+            <span>{{ t('AFFILIATE.APPLIED.REFERRAL_LINKS') }}</span>
+            <el-icon class="option-icon"><DocumentCopy /></el-icon>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="option-wrapper">
+          <div class="option" @click="handleToolOption('qr')">
+            <span>{{ t('AFFILIATE.APPLIED.QR_CODE') }}</span>
+            <el-icon class="option-icon"><View /></el-icon>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="option-wrapper">
+          <div class="option" @click="handleToolOption('poster')">
+            <span>{{ t('AFFILIATE.APPLIED.POSTER') }}</span>
+            <el-icon class="option-icon"><View /></el-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 隐藏元素用于存储邀请链接 -->
+    <div style="display: none">
+      <div class="invite-link-text">{{ inviteLink }}</div>
+    </div>
+
     <!-- 可提现佣金卡片 -->
     <div class="withdrawable-commission-section">
       <div class="commission-card">
@@ -249,13 +284,13 @@
       custom-class="kyc-dialog"
     />
 
-    <affiliate-qr-code-dialog
+    <AffiliateQRCodeDialog
       :visible="showQRCodeDialog"
       @update:visible="showQRCodeDialog = $event"
       @close="showQRCodeDialog = false"
     />
 
-    <affiliate-poster-dialog
+    <AffiliatePosterDialog
       :visible="showPosterDialog"
       @update:visible="showPosterDialog = $event"
       @close="showPosterDialog = false"
@@ -272,7 +307,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { QuestionFilled, ChatDotRound } from '@element-plus/icons-vue'
+import { QuestionFilled, ChatDotRound, DocumentCopy, View } from '@element-plus/icons-vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -291,8 +326,8 @@ import { useCommissionWithdrawLogStore } from '@/stores/get-commission-withdraw-
 import { useIBBaseInfoStore } from '@/stores/ib-base-info'
 import { withdrawApi } from '@/server/api/withdraw'
 import CommonDialog from '@/components/common/CommonDialog.vue'
-import AffiliateQRCodeDialog from '@/views/affiliate/components/AffiliateQRCodeDialog.vue'
-import AffiliatePosterDialog from '@/views/affiliate/components/AffiliatePosterDialog.vue'
+import AffiliateQRCodeDialog from './AffiliateQRCodeDialog.vue'
+import AffiliatePosterDialog from './AffiliatePosterDialog.vue'
 import AffiliateLevelInfoSlideDialog from '@/views/affiliate/components/AffiliateLevelInfoSlideDialog.vue'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 import CommissionStructureTable from './CommissionStructureTable.vue'
@@ -521,18 +556,11 @@ const handleToolOption = async type => {
         await ibBaseInfoStore.fetchIBBaseInfo()
       }
       inviteLink.value = ibBaseInfoStore.fullInviteLink || ''
-      // 复制到剪贴板
       await navigator.clipboard.writeText(inviteLink.value)
-      showToast({
-        message: t('MESSAGES.SUCCESS.COPIED'),
-        position: 'middle'
-      })
+      ElMessage.success(t('COMMON.COPY_SUCCESS'))
     } catch (error) {
       console.error('Failed to copy invite link:', error)
-      showToast({
-        message: t('MESSAGES.ERROR.COPY_FAILED'),
-        position: 'middle'
-      })
+      ElMessage.error(t('COMMON.COPY_FAILED'))
     }
   } else if (type === 'qr') {
     showQRCodeDialog.value = true
@@ -889,6 +917,105 @@ defineOptions({
 
   .status-tag {
     border-radius: 4px;
+  }
+
+  .invite-tools-container {
+    position: relative;
+    margin-bottom: 32px;
+    width: 100%;
+    min-height: 70px;
+    border: 0.5px solid rgb(0 0 0 / 15%);
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+
+    .invite-mark {
+      position: absolute;
+      top: 0;
+      transform: translateY(-50%);
+      width: 90px;
+      height: 32px;
+      background: #53b54e;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      line-height: 1;
+      cursor: default;
+    }
+
+    .tools-options {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 100%;
+      padding: 16px;
+      padding-top: 32px;
+
+      .option-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+      }
+
+      .divider {
+        width: 1px;
+        height: 22px;
+        background-color: #e0e0e0;
+      }
+
+      .option {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        color: #333;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        cursor: pointer;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: $primary-color;
+        }
+
+        span {
+          white-space: nowrap;
+        }
+
+        .option-icon {
+          color: #888;
+          font-size: 16px;
+          margin-left: 8px;
+          transition: color 0.3s ease;
+        }
+
+        &:hover .option-icon {
+          color: $primary-color;
+        }
+
+        .link-icon {
+          width: 11px;
+          height: 12px;
+          background-image: url('@/assets/images/affiliate/affiliate-icon-copy@2x.png');
+        }
+
+        .qr-icon {
+          width: 12px;
+          height: 9px;
+          background-image: url('@/assets/images/affiliate/affiliate-icon-check@2x.png');
+        }
+
+        .poster-icon {
+          width: 12px;
+          height: 9px;
+          background-image: url('@/assets/images/affiliate/affiliate-icon-check@2x.png');
+        }
+      }
+    }
   }
 }
 

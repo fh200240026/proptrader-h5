@@ -45,16 +45,16 @@ defineOptions({
   height: 100%;
   font-family: $font-family-sf-ui-display;
 
+  *:not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
+
   .sub-page-layout {
     background: linear-gradient(180deg, #003640 37%, #074854 100%);
 
     :deep(.van-nav-bar__content) {
       background: #003640;
     }
-  }
-
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
   }
 
   .about-us-content {

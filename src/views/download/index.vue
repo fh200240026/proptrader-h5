@@ -1,0 +1,279 @@
+<template>
+  <div class="download-page">
+    <sub-page-layout :title="t('DOWNLOAD.TITLE')">
+      <div class="download-container">
+        <div class="tabs-container">
+          <!-- <div class="tab disabled">
+            {{ t('DOWNLOAD.TABS.V_PROP_TRADER_APP') }}
+          </div> -->
+          <div
+            class="tab"
+            :class="{ active: activeTab === 'mt5' }"
+            @click="() => (activeTab = 'mt5')"
+          >
+            MT5
+          </div>
+          <div
+            class="tab"
+            :class="{ active: activeTab === 'fortex' }"
+            @click="() => (activeTab = 'fortex')"
+          >
+            Fortex
+          </div>
+        </div>
+
+        <div class="tab-content" :key="activeTab">
+          <div class="content-wrapper">
+            <div class="content-body">
+              <img :src="currentTab.image" alt="platform" class="platform-image" />
+              <div class="description-box">
+                <p class="description">{{ currentTab.description }}</p>
+              </div>
+            </div>
+
+            <div class="download-buttons">
+              <van-button class="download-btn" @click="handleDownload('android')">
+                <div class="download-btn-content">
+                  <img
+                    src="@/assets/images/download/download-icon-android.png"
+                    alt="android"
+                    class="btn-icon"
+                  />
+                  <p>{{ t('DOWNLOAD.BUTTONS.ANDROID') }}</p>
+                </div>
+              </van-button>
+              <van-button class="download-btn" @click="handleDownload('ios')">
+                <div class="download-btn-content">
+                  <img
+                    src="@/assets/images/download/download-icon-ios.png"
+                    alt="ios"
+                    class="btn-icon"
+                  />
+                  <p>{{ t('DOWNLOAD.BUTTONS.IOS') }}</p>
+                </div>
+              </van-button>
+              <van-button class="download-btn" @click="handleDownload('web')">
+                <div class="download-btn-content">
+                  <img
+                    src="@/assets/images/download/download-icon-web.png"
+                    alt="web"
+                    class="btn-icon"
+                  />
+                  <p>{{ t('DOWNLOAD.BUTTONS.WEB_TRADING') }}</p>
+                </div>
+              </van-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sub-page-layout>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import imgMt5 from '@/assets/images/download/download-background-mt5.png'
+import imgFortex from '@/assets/images/download/download-background-fortex.png'
+import { showToast } from 'vant'
+import { asyncWindowOpen } from '@/utils/window-utils'
+import { DOWNLOAD_LINKS } from '@/config/download-links'
+
+const { t } = useI18n()
+const activeTab = ref('mt5')
+
+const tabsData = computed(() => ({
+  mt5: {
+    image: imgMt5,
+    description: t('DOWNLOAD.DESCRIPTIONS.MT5')
+  },
+  fortex: {
+    image: imgFortex,
+    description: t('DOWNLOAD.DESCRIPTIONS.FORTEX')
+  }
+}))
+
+const currentTab = computed(() => tabsData.value[activeTab.value])
+
+const handleDownload = async platform => {
+  const platformLinks = DOWNLOAD_LINKS[activeTab.value]
+
+  if (!platformLinks) {
+    showToast(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
+    return
+  }
+
+  let link = ''
+  if (platform === 'android') {
+    link = platformLinks.androidUrl
+  } else if (platform === 'ios') {
+    link = platformLinks.iosUrl
+  } else if (platform === 'web') {
+    link = platformLinks.webUrl
+  }
+
+  if (link) {
+    try {
+      //   await asyncWindowOpen(link)
+      window.open(link, '_self')
+    } catch (error) {
+      console.error('Failed to open download link:', error)
+      showToast(t('ERRORS.OPEN_DOWNLOAD_LINK'))
+    }
+  } else {
+    showToast(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.download-page {
+  height: 100%;
+  font-family: $font-family-sf-ui-display;
+
+  :not(.van-icon, .van-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
+
+  .sub-page-layout {
+    background: linear-gradient(180deg, #003640 37%, #074854 100%);
+
+    :deep(.van-nav-bar__content) {
+      background: #003640;
+    }
+  }
+}
+
+.download-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tabs-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.tab {
+  position: relative;
+  padding: 10px 5px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 18px;
+  cursor: pointer;
+  border: none;
+  opacity: 0.8;
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.active {
+    color: $primary-color;
+    font-size: 16px;
+    font-weight: bold;
+    font-weight: 500;
+    opacity: 1;
+    line-height: 18px;
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 4px;
+      content: '';
+      background-color: $primary-color;
+      border-radius: 1.5px;
+    }
+  }
+}
+
+.tab-content {
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.content-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.platform-image {
+  max-width: 263px;
+  height: auto;
+  object-fit: contain;
+  margin-top: 20px;
+}
+
+.description-box {
+  margin: 20px 0;
+  padding: 16px;
+  background: linear-gradient(
+    124deg,
+    rgb(239 248 248 / 10%) 6%,
+    rgb(253 246 255 / 10%) 42%,
+    rgb(242 225 212 / 10%) 81%
+  );
+  border-radius: 12px;
+}
+
+.description {
+  color: #fff;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 20px;
+}
+
+.download-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 20px;
+
+  .download-btn-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .download-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: 32px;
+    padding: 0 5px;
+    background: $primary-color;
+    color: #fff;
+    flex-grow: 1;
+    border: none;
+    border-radius: 8px;
+  }
+
+  .btn-icon {
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+  }
+}
+</style>

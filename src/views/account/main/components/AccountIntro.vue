@@ -134,7 +134,7 @@ const handleTryFree = async () => {
 
   .intro-card {
     margin-bottom: 16px;
-    border-radius: 30px;
+    border-radius: 12px;
     overflow: hidden;
     padding: 4px;
 
@@ -148,7 +148,7 @@ const handleTryFree = async () => {
         height: 85px;
         padding: 16px;
         background: linear-gradient(180deg, #f15b44 0%, #fdba38 100%);
-        border-radius: 29px 29px 0 0;
+        border-radius: 12px 12px 0 0;
 
         h3 {
           font-size: 15px;
@@ -174,7 +174,7 @@ const handleTryFree = async () => {
 
           // font-family: $font-family-bold;
           font-weight: bold;
-          border-radius: 15px;
+          border-radius: 10px;
           border: 0.5px solid $text-gray-1;
           line-height: 16px;
         }
@@ -312,7 +312,7 @@ const handleTryFree = async () => {
         font-weight: bold;
         margin-bottom: 16px;
         line-height: 17px;
-        border-radius: 22px;
+        border-radius: 10px;
       }
     }
   }

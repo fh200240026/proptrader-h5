@@ -253,7 +253,7 @@ const dialogStyle = computed(() => {
       flex: 1;
       height: 40px;
       font-size: 16px;
-      border-radius: 22px;
+      border-radius: 10px;
     }
 
     .cancel-btn {
