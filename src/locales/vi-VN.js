@@ -1516,7 +1516,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     PROMOTIONS: 'Khuyến mãi',
     BILLING: 'Hóa đơn',
     AFFILIATE: 'Đối tác',
-    ABOUT_US: 'Về chúng tôi'
+    ABOUT_US: 'Về chúng tôi',
+    DOWNLOAD: 'Tải xuống'
   },
   HOME: {
     BANNER: {
@@ -2552,6 +2553,24 @@ Tất cả những gì bạn cần là kết nối internet ổn định để l
     RESTRICTIONS: 'Hạn chế',
     TIME_ZONE: 'Múi giờ',
     SOURCE: 'Nguồn: forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Tải xuống',
+    TABS: {
+      V_PROP_TRADER_APP: 'Ứng dụng V Prop Trader',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) là phiên bản nâng cao kế thừa từ MT4. Mặc dù MT5 gặp khó khăn trong việc được chấp nhận rộng rãi, nhưng nó đã trở nên phổ biến trong cộng đồng các nhà giao dịch thuật toán. Điều tuyệt vời về nền tảng này là khả năng hiển thị độ sâu thị trường, có thể rất quan trọng đối với các chiến lược giao dịch cụ thể, 6 loại lệnh chờ và bộ kiểm thử đa luồng.',
+      FORTEX:
+        'Giải pháp giao dịch ECN đa tài sản hoàn chỉnh và mạnh mẽ nhất trên hành tinh. Từ việc tổng hợp các nhóm thanh khoản toàn cầu đến ứng dụng người dùng và công cụ giao dịch thuật toán —thông qua đám mây với tốc độ ánh sáng. Giao dịch dựa trên sức mạnh của chúng tôi.'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'IOS',
+      WEB_TRADING: 'Giao dịch web'
+    }
   }
 }
 

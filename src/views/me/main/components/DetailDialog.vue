@@ -329,7 +329,7 @@ const handleCustomClose = () => {
     font-size: 16px !important;
     font-weight: bold !important;
     text-align: center !important;
-    border-radius: 22px !important;
+    border-radius: 10px !important;
     box-shadow: 0 4px 8px rgb(255 94 55 / 30%) !important;
 
     &:active {

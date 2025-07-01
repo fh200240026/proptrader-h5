@@ -41,6 +41,15 @@
               <span class="label">{{ t('PAYOUT_DETAIL.CREATE_TIME') }}:</span>
               <span class="value">{{ detail.createTime }}</span>
             </div>
+
+            <!-- 详情按钮 -->
+            <van-button
+              v-if="detail.type === 0 && detail.state === 1"
+              class="details-btn"
+              @click="handleShowDetail(detail)"
+            >
+              {{ t('ME.TRANSACTION_LIST.LABELS.BUTTONS') }}
+            </van-button>
           </div>
 
           <!-- 加载更多 -->
@@ -54,6 +63,9 @@
         </div>
       </div>
     </sub-page-layout>
+
+    <!-- 详情弹窗 -->
+    <DetailDialog v-model:open="open" :data="erweiDetail" />
   </div>
 </template>
 
@@ -64,6 +76,7 @@ import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import LoadMore from '@/components/common/LoadMore.vue'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
+import DetailDialog from '@/views/me/main/components/DetailDialog.vue'
 
 const { t } = useI18n()
 const withdrawLogStore = useWithdrawLogStore()
@@ -82,6 +95,14 @@ const dataCount = ref(0)
 const hasMore = computed(() => {
   return details.value.length < dataCount.value
 })
+
+// 展示详情弹窗相关
+const open = ref(false)
+const erweiDetail = ref({})
+const handleShowDetail = item => {
+  open.value = true
+  erweiDetail.value = item
+}
 
 // 获取提现记录
 const fetchDetails = async (isLoadMore = false) => {
@@ -253,6 +274,18 @@ onMounted(() => {
             color: $text-white-0;
             font-family: $font-family-bold;
           }
+        }
+
+        .details-btn {
+          display: block;
+          width: 200px;
+          height: 36px;
+          margin: 15px auto 0;
+          background: $primary-color;
+          color: $text-white-0;
+          font-size: 14px;
+          border: none;
+          border-radius: 10px;
         }
       }
     }

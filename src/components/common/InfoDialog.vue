@@ -181,13 +181,13 @@ const dialogStyle = computed(() => {
       flex: 1;
       height: 40px;
       font-size: 16px;
-      border-radius: 22px;
+      border-radius: 10px;
     }
 
     .cancel-btn {
       background: transparent;
       color: $text-black-3;
-      border: 0.5px solid $text-gray-1;
+      border: 0.5px solid $text-gray-2;
     }
 
     .confirm-btn {

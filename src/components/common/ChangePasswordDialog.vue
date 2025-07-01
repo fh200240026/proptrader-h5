@@ -267,7 +267,7 @@ const resetForm = () => {
           height: 50px;
           padding: 0 12px;
           background: transparent;
-          border-radius: 15px;
+          border-radius: 12px;
           border: 1px solid #ffb58a;
           background-color: #fff;
 
@@ -339,7 +339,7 @@ const resetForm = () => {
         font-family: $font-family-semibold;
         font-size: 13px;
         border: none;
-        border-radius: 18px;
+        border-radius: 10px;
       }
 
       .cancel-btn {

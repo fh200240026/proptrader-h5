@@ -53,7 +53,7 @@
           <div class="trustpilot-container">
             <img class="logo" src="@/assets/images/logo/logo-v-white.png" />
             <div class="trustpilot-content">
-              <img class="trustpilot-logo" src="@/assets/images/home/home-star@2x.png" />
+              <img class="trustpilot-logo" src="@/assets/images/home/home-star.png" />
               <div class="rating">{{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}</div>
             </div>
             <div class="rating-score">
@@ -412,8 +412,8 @@ const saveImage = async () => {
         margin: 0 0 0 70px;
 
         .trustpilot-logo {
-          width: 8px;
-          height: 8px;
+          width: 10px;
+          height: 10px;
           margin-right: 2px;
         }
 

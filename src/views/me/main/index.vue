@@ -249,6 +249,8 @@ const handleUserInfo = () => {
     }
 
     .check-btn {
+      position: absolute;
+      right: 20px;
       display: flex;
       justify-content: center;
       align-items: center;

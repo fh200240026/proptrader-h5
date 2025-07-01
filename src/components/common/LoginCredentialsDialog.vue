@@ -482,7 +482,7 @@ const handleDownload = async platform => {
             margin: 4px 0;
             background: #fff;
             color: $primary-color-2;
-            border-radius: 10px;
+            border-radius: 4px;
             border: 1px solid #f15b44;
 
             .change-icon {
@@ -570,7 +570,8 @@ const handleDownload = async platform => {
       .download-btn {
         width: 83px;
         height: 36px;
-        border-radius: 20px;
+        background: #f15b44;
+        border-radius: 10px;
         background-size: 100% 100%;
         background-position: center;
         background-repeat: no-repeat;

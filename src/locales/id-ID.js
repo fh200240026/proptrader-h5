@@ -1519,7 +1519,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     PROMOTIONS: 'Promosi',
     BILLING: 'Tagihan',
     AFFILIATE: 'Mitra',
-    ABOUT_US: 'Tentang Kami'
+    ABOUT_US: 'Tentang Kami',
+    DOWNLOAD: 'Unduh'
   },
   HOME: {
     BANNER: {
@@ -2553,6 +2554,24 @@ Yang Anda butuhkan hanyalah koneksi internet yang stabil untuk tetap terhubung k
     RESTRICTIONS: 'Pembatasan',
     TIME_ZONE: 'Zona Waktu',
     SOURCE: 'Sumber: forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Unduh',
+    TABS: {
+      V_PROP_TRADER_APP: 'Aplikasi V Prop Trader',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) adalah penerus canggih dari MT4. Meskipun MT5 mengalami kesulitan untuk mendapatkan adopsi mainstream, platform ini mendapatkan popularitas di kalangan trader algoritmik. Yang luar biasa dari platform ini adalah kemampuan untuk menampilkan kedalaman pasar, yang dapat menjadi krusial untuk strategi trading tertentu, 6 jenis pending order, dan tester multi-threading.',
+      FORTEX:
+        'Solusi trading ECN multi-aset yang paling lengkap dan paling kuat di planet ini. Dari agregasi pool likuiditas global hingga aplikasi pengguna dan mesin trading algoritmik — melalui cloud dengan kecepatan cahaya. Trading dengan kekuatan kami.'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'iOS',
+      WEB_TRADING: 'Trading Web'
+    }
   }
 }
 

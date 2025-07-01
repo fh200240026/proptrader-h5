@@ -135,6 +135,7 @@ import iconChat from '@/assets/images/icon_chat@2x.png'
 import iconWalletBalance from '@assets/images/wallet-balance@2x.png'
 import iconAffiliatee from '@assets/images/icon_affiliate_white@2x.png'
 import iconAboutUs from '@assets/images/icon_about-us@2x.png'
+import iconDownload from '@assets/images/icon_download@2x.png'
 // import iconLanguage from '@assets/images/icon_language.png'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -162,7 +163,8 @@ const MenuType = {
   FREE_TRIAL: 'free_trial',
   LOGOUT: 'logout',
   AFFILIATE: 'affiliate',
-  ABOUT_US: 'about_us'
+  ABOUT_US: 'about_us',
+  DOWNLOAD: 'download'
 }
 
 // 路由名称到MenuType的映射
@@ -176,7 +178,8 @@ const RouteToMenuType = {
   [ROUTES.CHAT]: MenuType.CHAT,
   [ROUTES.FREE_TRIAL]: MenuType.FREE_TRIAL,
   [ROUTES.AFFILIATE]: MenuType.AFFILIATE,
-  [ROUTES.ABOUT_US]: MenuType.ABOUT_US
+  [ROUTES.ABOUT_US]: MenuType.ABOUT_US,
+  [ROUTES.DOWNLOAD]: MenuType.DOWNLOAD
 }
 
 const router = useRouter()
@@ -302,6 +305,12 @@ const menuList = computed(() => {
       text: t('MENU.ABOUT_US'),
       href: ROUTES.ABOUT_US,
       type: MenuType.ABOUT_US
+    },
+    {
+      icon: iconDownload,
+      text: t('MENU.DOWNLOAD'),
+      href: ROUTES.DOWNLOAD,
+      type: MenuType.DOWNLOAD
     }
   ]
 

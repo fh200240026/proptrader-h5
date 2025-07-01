@@ -1286,7 +1286,7 @@ const cancelResetAccount = () => {
     margin: 0 auto;
     padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
     background: rgb(255 252 252 / 8%);
-    border-radius: 16px;
+    border-radius: 12px;
     box-sizing: border-box;
     border: 0.5px solid rgb(255 255 255 / 40%);
 
@@ -1296,7 +1296,7 @@ const cancelResetAccount = () => {
       padding: 1px;
       content: '';
       mask-composite: xor;
-      border-radius: 16px;
+      border-radius: 12px;
     }
 
     &.normal {
@@ -1356,8 +1356,8 @@ const cancelResetAccount = () => {
       border-radius: 0; /* 移除圆角，使其紧贴card边缘 */
       margin-bottom: 15px;
       overflow: hidden;
-      border-top-left-radius: 16px; /* 只保留顶部圆角 */
-      border-top-right-radius: 16px;
+      border-top-left-radius: 12px; /* 只保留顶部圆角 */
+      border-top-right-radius: 12px;
       background: #fff;
 
       .tab-item {
@@ -1375,11 +1375,11 @@ const cancelResetAccount = () => {
         border-right: 0.5px solid #fff;
 
         &:first-child {
-          border-top-left-radius: 16px;
+          border-top-left-radius: 12px;
         }
 
         &:last-child {
-          border-top-right-radius: 16px;
+          border-top-right-radius: 12px;
           border-right: none; /* 最后一个标签不需要右边框 */
         }
 
@@ -1731,7 +1731,7 @@ const cancelResetAccount = () => {
           font-size: 13px;
           font-weight: bold;
           border: none;
-          border-radius: 18px;
+          border-radius: 10px;
           line-height: normal;
           min-width: 80px;
         }
@@ -1748,7 +1748,7 @@ const cancelResetAccount = () => {
         font-weight: bold;
         margin-top: 15px;
         border: none;
-        border-radius: 22px;
+        border-radius: 10px;
 
         &:active {
           opacity: 0.9;
@@ -1776,7 +1776,7 @@ const cancelResetAccount = () => {
         font-weight: bold;
         margin-top: 15px;
         border: none;
-        border-radius: 22px;
+        border-radius: 10px;
 
         &:active {
           opacity: 0.9;
@@ -1798,7 +1798,7 @@ const cancelResetAccount = () => {
         font-weight: bold;
         margin-top: 15px;
         border: none;
-        border-radius: 22px;
+        border-radius: 10px;
 
         &:active {
           opacity: 0.9;

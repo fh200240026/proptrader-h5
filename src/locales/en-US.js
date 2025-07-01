@@ -1531,7 +1531,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     LOGOUT: 'Logout',
     FREE_TRIAL: 'Free Trial',
     AFFILIATE: 'Affiliate',
-    ABOUT_US: 'About Us'
+    ABOUT_US: 'About Us',
+    DOWNLOAD: 'Download'
   },
   HOME: {
     BANNER: {
@@ -2609,7 +2610,25 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
     IMPACT: 'Impact',
     RESTRICTIONS: 'Restrictions',
     TIME_ZONE: 'Time Zone',
-    SOURCE: 'Source: forexfactory.com'
+    SOURCE: 'Source: forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Download',
+    TABS: {
+      V_PROP_TRADER_APP: 'V Prop Trader App',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: 'MetaTrader 5 (MT5) is an advanced successor to MT4. Although MT5 struggled to gain mainstream adoption, it gained popularity among algorithmic traders. What’s incredible about this platform is the ability to display the depth of the market, which can be crucial for particular trading strategies, 6 types of pending orders, and a multi-threading tester.',
+      FORTEX:
+        'The most complete, most powerful multi-asset ECN trading solution on the planet. From aggregating global liquidity pools to the user’s application and algorithmic trading engine —through the cloud at the speed of light. Trade on our strength.'
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'IOS',
+      WEB_TRADING: 'Web trading'
+    }
   }
 }
 

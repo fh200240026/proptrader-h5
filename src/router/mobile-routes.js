@@ -50,6 +50,7 @@ import Affiliate from '@/views/affiliate/index.vue'
 import AffiliateCommissionDetails from '@/views/affiliate/AffiliateCommissionDetails.vue'
 import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory.vue'
 import AboutUs from '@/views/about-us/index.vue'
+import Download from '@/views/download/index.vue'
 
 // 移动端的路由配置
 export const mobileNestedRoutes = [
@@ -414,6 +415,15 @@ export const mobileNestedRoutes = [
         meta: {
           keepAlive: true,
           themeColor: '#03242a'
+        }
+      },
+      {
+        path: '/download',
+        name: ROUTES.DOWNLOAD,
+        component: Download,
+        meta: {
+          keepAlive: true,
+          themeColor: '#003640'
         }
       }
     ]

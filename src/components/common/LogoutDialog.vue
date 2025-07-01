@@ -116,7 +116,7 @@ const handleConfirm = async () => {
       height: 40px;
       font-size: 14px;
       border: none;
-      border-radius: 22px;
+      border-radius: 10px;
       transition: opacity 0.2s ease;
 
       &:active {
@@ -125,7 +125,7 @@ const handleConfirm = async () => {
 
       &.cancel {
         color: $text-black-1;
-        border: 0.95px solid $text-gray-1;
+        border: 0.95px solid $text-gray-2;
       }
 
       &.confirm {

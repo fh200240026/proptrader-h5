@@ -1526,7 +1526,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     LOGOUT: 'Déconnexion',
     FREE_TRIAL: 'Essai gratuit',
     AFFILIATE: 'Affiliation',
-    ABOUT_US: 'À propos de nous'
+    ABOUT_US: 'À propos de nous',
+    DOWNLOAD: 'Télécharger'
   },
   HOME: {
     BANNER: {
@@ -2561,6 +2562,24 @@ Tout ce dont vous avez besoin est une connexion Internet stable pour rester conn
     RESTRICTIONS: 'Restrictions',
     TIME_ZONE: 'Fuseau horaire',
     SOURCE: 'Source : forexfactory.com'
+  },
+  DOWNLOAD: {
+    TITLE: 'Télécharger',
+    TABS: {
+      V_PROP_TRADER_APP: 'Application V Prop Trader',
+      MT5: 'MT5',
+      FORTEX: 'Fortex'
+    },
+    DESCRIPTIONS: {
+      MT5: "MetaTrader 5 (MT5) est un successeur avancé de MT4. Bien que MT5 ait eu du mal à être adopté par le grand public, il a gagné en popularité parmi les traders algorithmiques. Ce qui est incroyable avec cette plateforme, c'est la capacité d'afficher la profondeur du marché, qui peut être cruciale pour certaines stratégies de trading, 6 types d'ordres en attente, et un testeur multi-threading.",
+      FORTEX:
+        "La solution de trading ECN multi-actifs la plus complète et la plus puissante de la planète. De l'agrégation des pools de liquidité mondiaux à l'application utilisateur et au moteur de trading algorithmique — via le cloud à la vitesse de la lumière. Tradez avec notre force."
+    },
+    BUTTONS: {
+      ANDROID: 'Android',
+      IOS: 'iOS',
+      WEB_TRADING: 'Trading Web'
+    }
   }
 }
 
