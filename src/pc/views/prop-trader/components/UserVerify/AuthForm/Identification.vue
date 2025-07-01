@@ -66,6 +66,7 @@
           <div
             class="upload-area"
             v-upload="{
+              fileTypeLimit: ['jpg', 'jpeg', 'png', 'webp'],
               callback: handleFrontImageUploaded
             }"
           >
@@ -81,6 +82,7 @@
           <div
             class="upload-area"
             v-upload="{
+              fileTypeLimit: ['jpg', 'jpeg', 'png', 'webp'],
               callback: handleReverseImageUploaded
             }"
           >

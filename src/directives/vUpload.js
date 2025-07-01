@@ -9,7 +9,7 @@ export const vUpload = {
     const handleUpload = async () => {
       // 获取配置参数
       const config = typeof binding.value === 'object' ? binding.value : {}
-      const { disabled = false, maxSize = DEFAULT_MAX_FILE_SIZE, callback } = config
+      const { disabled = false, maxSize = DEFAULT_MAX_FILE_SIZE, fileTypeLimit, callback } = config
 
       // 如果disabled为true，则不触发上传
       if (disabled) {
@@ -30,6 +30,11 @@ export const vUpload = {
           if (file.size > maxSize) {
             const sizeMB = Math.floor(maxSize / (1024 * 1024))
             showToast(`File size cannot exceed ${sizeMB}MB`)
+            return
+          }
+          // 检查文件格式
+          if (fileTypeLimit && !fileTypeLimit.includes(file.name.split('.').pop())) {
+            showToast(`File type must be ${fileTypeLimit.join(',')}`)
             return
           }
 
