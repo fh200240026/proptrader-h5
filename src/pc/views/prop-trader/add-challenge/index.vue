@@ -603,10 +603,31 @@ const currentPrice = computed(() => {
 
 // 支付方式相关
 const paymentMethods = ref([])
-const fetchPaymentMethods = async () => {
+const lastFetchPaymentMethodsCall = ref({ accountPrice: null, timestamp: 0 })
+
+const fetchPaymentMethods = async accountPrice => {
+  // 防重复调用逻辑：如果相同价格在500ms内被调用，则跳过
+  const now = Date.now()
+  const timeDiff = now - lastFetchPaymentMethodsCall.value.timestamp
+  const isSamePrice = lastFetchPaymentMethodsCall.value.accountPrice === accountPrice
+
+  if (isSamePrice && timeDiff < 500) {
+    console.log('🚫 fetchPaymentMethods skipped - duplicate call with same price within 500ms')
+    return
+  }
+
+  // 更新最后调用记录
+  lastFetchPaymentMethodsCall.value = {
+    accountPrice,
+    timestamp: now
+  }
+
+  console.log('🔄 fetchPaymentMethods called with accountPrice:', accountPrice)
+
   try {
     paymentMethodsLoading.value = true
-    const response = await getPaymentMethodsApi()
+    const params = accountPrice ? { accountPrice } : {}
+    const response = await getPaymentMethodsApi(params)
     if (response?.data?.length) {
       paymentMethods.value = response.data.map(item => ({
         label: item.paymentMethodsName,
@@ -632,6 +653,23 @@ const filteredPaymentMethods = computed(() => {
   }
   return paymentMethods.value
 })
+
+// 检查并更新支付方式选择
+const checkAndUpdatePaymentMethod = async () => {
+  await nextTick() // 等待 filteredPaymentMethods 计算属性更新
+  const availablePaymentMethods = filteredPaymentMethods.value
+  const currentPaymentExists = availablePaymentMethods.some(
+    method => method.value === formData.paymentMethod
+  )
+
+  // 如果当前选中的支付方式不存在，选择第一个可用的支付方式
+  if (!currentPaymentExists && availablePaymentMethods.length > 0) {
+    formData.paymentMethod = availablePaymentMethods[0].value
+    // 清空之前的实际金额并重新获取
+    actualAmountStore.resetState()
+    await fetchActualAmount()
+  }
+}
 
 // 优惠券相关
 const selectedCoupons = ref([])
@@ -911,8 +949,19 @@ const handleChallengeTypeChange = value => {
   setAccountType()
 }
 
-const handleBalanceChange = value => {
+const handleBalanceChange = async value => {
   formData.balance = value
+  // 清空已选择的优惠券
+  selectedCoupons.value = []
+  selectedCouponIds.value = []
+  formData.couponsIds = []
+
+  // 余额变化时重新获取支付方式，因为价格发生了变化
+  const currentPrice = selectedPriceInfo.value?.price || 0
+  await fetchPaymentMethods(currentPrice)
+
+  // 检查并更新支付方式选择
+  await checkAndUpdatePaymentMethod()
 }
 
 const handleAccountTypeChange = value => {
@@ -1148,16 +1197,19 @@ const initializeData = async () => {
     // 首先初始化表单数据（从路由参数设置）
     initializeFormData()
 
-    await Promise.all([
-      accountPriceStore.refreshAccountPriceData({
-        challengeType: formData.challengeType
-      }),
-      fetchPaymentMethods(),
-      fetchValidCoupons()
-    ])
+    // 先获取账户价格数据
+    await accountPriceStore.refreshAccountPriceData({
+      challengeType: formData.challengeType
+    })
 
     // Set default balance based on route params
     setDefaultBalance()
+
+    // 获取当前选中账户的价格
+    const currentPrice = selectedPriceInfo.value?.price || 0
+
+    // 然后并行获取支付方式和优惠券，支付方式需要传入价格参数
+    await Promise.all([fetchPaymentMethods(currentPrice), fetchValidCoupons()])
 
     // 初始化支付方式
     await initializePaymentMethod()
@@ -1179,6 +1231,7 @@ watch(
       selectedCouponIds.value = []
       formData.couponsIds = []
 
+      // 重新获取价格数据和优惠券
       await Promise.all([
         accountPriceStore.refreshAccountPriceData({
           challengeType: newType
@@ -1188,6 +1241,13 @@ watch(
 
       // Reset balance selection based on route params
       setDefaultBalance()
+
+      // 挑战类型变化后重新获取支付方式，因为价格可能发生了变化
+      const currentPrice = selectedPriceInfo.value?.price || 0
+      await fetchPaymentMethods(currentPrice)
+
+      // 检查并更新支付方式选择
+      await checkAndUpdatePaymentMethod()
     } catch (error) {
       ElMessage.error('Failed to load account data')
     } finally {

@@ -2,6 +2,8 @@ import { apiAdapter } from '@server/request/api-adapter'
 
 /**
  * 获取支付方式列表
+ * @param {Object} params - 请求参数
+ * @param {number} params.accountPrice - 账户价格
  * @returns {Promise<{
  *   code: string,
  *   msg: string,
@@ -13,15 +15,16 @@ import { apiAdapter } from '@server/request/api-adapter'
  *   }>
  * }>}
  */
-export async function getPaymentMethodsApi() {
+export async function getPaymentMethodsApi(params = {}) {
   return apiAdapter(
     '/ftmo/getPaymentMethods',
     {
-      method: 'GET'
+      method: 'GET',
+      params
     },
     {
       path: 'get-payment-methods.js',
-      params: {},
+      params,
       delay: 500
     }
   )

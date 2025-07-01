@@ -31,13 +31,20 @@ export const mockPaymentMethodsErrorResponse = {
 
 /**
  * 模拟获取支付方式数据
+ * @param {Object} params - 请求参数
+ * @param {number} params.accountPrice - 账户价格
  * @returns {Promise}
  */
-export async function getPaymentMethods() {
+export async function getPaymentMethods(params = {}) {
+  // 在控制台输出账户价格，用于调试
+  if (params.accountPrice) {
+    console.log('Mock getPaymentMethods - accountPrice:', params.accountPrice)
+  }
+
   return mockPaymentMethodsResponse
 }
 
 // 生成响应数据
-export const getMockResponse = () => {
-  return getPaymentMethods()
+export const getMockResponse = params => {
+  return getPaymentMethods(params)
 }
