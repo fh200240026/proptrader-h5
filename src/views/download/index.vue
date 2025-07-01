@@ -346,7 +346,7 @@ const handleDownload = async platform => {
     color: #fff;
     flex-grow: 1;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
   }
 
   .btn-icon {
