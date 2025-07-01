@@ -2571,6 +2571,13 @@ Yang Anda butuhkan hanyalah koneksi internet yang stabil untuk tetap terhubung k
       ANDROID: 'Android',
       IOS: 'iOS',
       WEB_TRADING: 'Trading Web'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'Unduh aplikasi',
+      RUN_MORE_STABLY: 'Berjalan lebih stabil',
+      DOWNLOAD: 'Unduh',
+      OPERATION_TIPS: 'Tips operasi',
+      FAQ_TITLE: 'Pertanyaan yang Sering Diajukan'
     }
   }
 }

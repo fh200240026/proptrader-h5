@@ -14,7 +14,7 @@
       <div class="content-container">
         <div class="header-line" />
         <div class="content-card">
-          <div class="content-wrapper" v-pseudo-class:before="'gradient-border-1'">
+          <div class="content-wrapper" v-pseudo-class:before="'gradient-border-3_2'">
             <div class="caontent-scroll-container">
               <h2 class="title">{{ faqData?.question }}</h2>
               <div class="content" v-html="faqData?.content"></div>

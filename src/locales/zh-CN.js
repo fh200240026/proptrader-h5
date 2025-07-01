@@ -2541,6 +2541,13 @@ MT5集成的提醒系统还能实时通知您关键市场事件，无需外部�
       ANDROID: 'Android',
       IOS: 'IOS',
       WEB_TRADING: '网页交易'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: '下载应用程序',
+      RUN_MORE_STABLY: '运行更稳定',
+      DOWNLOAD: '下载',
+      OPERATION_TIPS: '操作提示',
+      FAQ_TITLE: '常见问题'
     }
   }
 }

@@ -2579,6 +2579,13 @@ Tout ce dont vous avez besoin est une connexion Internet stable pour rester conn
       ANDROID: 'Android',
       IOS: 'iOS',
       WEB_TRADING: 'Trading Web'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: "Télécharger l'application",
+      RUN_MORE_STABLY: 'Fonctionne plus stablement',
+      DOWNLOAD: 'Télécharger',
+      OPERATION_TIPS: "Conseils d'utilisation",
+      FAQ_TITLE: 'FAQ'
     }
   }
 }

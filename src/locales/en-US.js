@@ -2628,6 +2628,13 @@ Whether you're using the MT5 mobile app for 24/7 access or trading directly from
       ANDROID: 'Android',
       IOS: 'IOS',
       WEB_TRADING: 'Web trading'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'Download the app',
+      RUN_MORE_STABLY: 'Run more stably',
+      DOWNLOAD: 'Download',
+      OPERATION_TIPS: 'Operation tips',
+      FAQ_TITLE: 'FAQ'
     }
   }
 }

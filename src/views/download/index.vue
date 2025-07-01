@@ -3,9 +3,13 @@
     <sub-page-layout :title="t('DOWNLOAD.TITLE')">
       <div class="download-container">
         <div class="tabs-container">
-          <!-- <div class="tab disabled">
-            {{ t('DOWNLOAD.TABS.V_PROP_TRADER_APP') }}
-          </div> -->
+          <div
+            class="tab"
+            :class="{ active: activeTab === 'vprop' }"
+            @click="() => (activeTab = 'vprop')"
+          >
+            V Prop Trader App
+          </div>
           <div
             class="tab"
             :class="{ active: activeTab === 'mt5' }"
@@ -22,7 +26,42 @@
           </div>
         </div>
 
-        <div class="tab-content" :key="activeTab">
+        <div v-if="activeTab === 'vprop'" class="tab-content vprop-content" key="vprop">
+          <div class="content-wrapper">
+            <div class="download-section" v-pseudo-class:before="'gradient-border-3_2'">
+              <div class="title">{{ t('DOWNLOAD.VPROP.DOWNLOAD_THE_APP') }}</div>
+              <div class="subtitle">{{ t('DOWNLOAD.VPROP.RUN_MORE_STABLY') }}</div>
+              <van-button class="download-btn-vprop" @click="downloadVpropApp">
+                {{ t('DOWNLOAD.VPROP.DOWNLOAD') }}
+              </van-button>
+            </div>
+            <div class="operation-tips-section" v-pseudo-class:before="'gradient-border-3_2'">
+              <div class="title">{{ t('DOWNLOAD.VPROP.OPERATION_TIPS') }}</div>
+              <div class="faq-list">
+                <div
+                  v-for="(section, sectionIndex) in faqSections"
+                  :key="sectionIndex"
+                  class="faq-section"
+                >
+                  <!-- <div class="section-title">{{ section.faqType }}</div> -->
+                  <div class="question-list">
+                    <div
+                      v-for="(item, itemIndex) in section.list"
+                      :key="itemIndex"
+                      class="question-item"
+                      @click="handleQuestionClick(section, item)"
+                    >
+                      <div class="question-arrow" />
+                      <div class="question-text" v-html="item.question" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="tab-content" :key="activeTab">
           <div class="content-wrapper">
             <div class="content-body">
               <img :src="currentTab.image" alt="platform" class="platform-image" />
@@ -71,17 +110,51 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
 import imgMt5 from '@/assets/images/download/download-background-mt5.png'
 import imgFortex from '@/assets/images/download/download-background-fortex.png'
 import { showToast } from 'vant'
-import { asyncWindowOpen } from '@/utils/window-utils'
 import { DOWNLOAD_LINKS } from '@/config/download-links'
+import { getFaqListApi } from '@/server/api/faq-list.js'
+import { useRouter } from 'vue-router'
+import { useFaqListStore } from '@/stores/faq-list'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
-const activeTab = ref('mt5')
+const activeTab = ref('vprop')
+const router = useRouter()
+const faqListStore = useFaqListStore()
+
+const faqSections = ref([])
+const activeFaq = ref(null)
+
+onMounted(async () => {
+  if (activeTab.value === 'vprop') {
+    await fetchFaqList()
+  }
+})
+
+const fetchFaqList = async () => {
+  try {
+    const response = await getFaqListApi({ type: 1 })
+    if (response.data?.data) {
+      faqSections.value = response.data.data
+    }
+  } catch (error) {
+    console.error('Failed to fetch FAQ list:', error)
+  }
+}
+
+const handleQuestionClick = (section, item) => {
+  faqListStore.saveCurrentQuestion(section, item)
+  router.push({ name: ROUTES.DOWNLOAD_FAQ_DETAIL })
+}
+
+const downloadVpropApp = () => {
+  window.open('https://v-prop.s3.us-east-1.amazonaws.com/vproptrader-unix.apk', '_self')
+}
 
 const tabsData = computed(() => ({
   mt5: {
@@ -115,7 +188,6 @@ const handleDownload = async platform => {
 
   if (link) {
     try {
-      //   await asyncWindowOpen(link)
       window.open(link, '_self')
     } catch (error) {
       console.error('Failed to open download link:', error)
@@ -201,6 +273,13 @@ const handleDownload = async platform => {
 .tab-content {
   flex-grow: 1;
   overflow: hidden;
+
+  &.vprop-content {
+    .content-wrapper {
+      padding: 16px;
+      padding-top: 24px;
+    }
+  }
 }
 
 .content-wrapper {
@@ -274,6 +353,122 @@ const handleDownload = async platform => {
     width: 12px;
     height: 12px;
     margin-right: 8px;
+  }
+}
+
+.download-section {
+  padding: 24px 16px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 16px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: 100px;
+    background: radial-gradient(ellipse at 50% 0%, rgb(67 173 219 / 40%), transparent 45%);
+    pointer-events: none;
+  }
+
+  .title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+  }
+
+  .subtitle {
+    margin: 12px 0 16px;
+    color: rgb(255 255 255 / 80%);
+    font-size: 16px;
+    font-weight: normal;
+    line-height: normal;
+  }
+
+  .download-btn-vprop {
+    height: 36px;
+    padding: 10px 24px;
+    background: $primary-color;
+    color: #fff;
+    font-size: 13px;
+    line-height: normal;
+    font-weight: 500;
+    border-radius: 10px;
+    border: none;
+  }
+}
+
+.operation-tips-section {
+  padding: 16px 8px;
+  border-radius: 12px;
+
+  .title {
+    margin: 0 0 16px 8px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 22px;
+  }
+
+  .faq-list {
+    .faq-section {
+      margin-bottom: 20px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        padding-left: 12px;
+        line-height: 22px;
+      }
+    }
+
+    .question-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      padding: 11px 16px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      background: rgb(255 255 255 / 5%);
+      border-radius: 6px;
+
+      &:active {
+        .question-text {
+          color: $primary-color;
+        }
+      }
+
+      .question-arrow {
+        flex-shrink: 0;
+        width: 6px;
+        height: 6px;
+        background-color: $primary-color;
+        border-radius: 50%;
+        margin-right: 8px;
+        margin-top: 7px;
+      }
+
+      .question-text {
+        flex: 1;
+        color: $text-white-0;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 19px;
+      }
+    }
   }
 }
 </style>

@@ -51,6 +51,7 @@ import AffiliateCommissionDetails from '@/views/affiliate/AffiliateCommissionDet
 import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory.vue'
 import AboutUs from '@/views/about-us/index.vue'
 import Download from '@/views/download/index.vue'
+import DownloadFaqDetail from '@/views/download/FaqDetail.vue'
 
 // 移动端的路由配置
 export const mobileNestedRoutes = [
@@ -424,7 +425,18 @@ export const mobileNestedRoutes = [
         meta: {
           keepAlive: true,
           themeColor: '#003640'
-        }
+        },
+        children: [
+          {
+            path: '/download/faq-detail',
+            name: ROUTES.DOWNLOAD_FAQ_DETAIL,
+            component: DownloadFaqDetail,
+            meta: {
+              keepAlive: false,
+              themeColor: '#03242a'
+            }
+          }
+        ]
       }
     ]
   }

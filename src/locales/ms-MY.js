@@ -2570,6 +2570,13 @@ Sama ada anda menggunakan aplikasi mudah alih MT5 untuk akses 24/7 atau berdagan
       ANDROID: 'Android',
       IOS: 'iOS',
       WEB_TRADING: 'Dagangan Web'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'Muat turun aplikasi',
+      RUN_MORE_STABLY: 'Berjalan dengan lebih stabil',
+      DOWNLOAD: 'Muat turun',
+      OPERATION_TIPS: 'Petua operasi',
+      FAQ_TITLE: 'Soalan Lazim'
     }
   }
 }

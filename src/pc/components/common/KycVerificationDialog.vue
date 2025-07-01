@@ -94,6 +94,7 @@ defineOptions({
 
   &::after {
     border-radius: 12px !important;
+
     // background:
     //   linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
     //   linear-gradient(

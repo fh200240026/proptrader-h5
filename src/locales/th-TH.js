@@ -2554,6 +2554,13 @@ MT5 มอบความยืดหยุ่นมากขึ้น ให้
       ANDROID: 'แอนดรอยด์',
       IOS: 'iOS',
       WEB_TRADING: 'เว็บเทรดดิ้ง'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'ดาวน์โหลดแอป',
+      RUN_MORE_STABLY: 'ทำงานได้เสถียรกว่า',
+      DOWNLOAD: 'ดาวน์โหลด',
+      OPERATION_TIPS: 'เคล็ดลับการใช้งาน',
+      FAQ_TITLE: 'คำถามที่พบบ่อย'
     }
   }
 }

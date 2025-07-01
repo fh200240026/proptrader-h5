@@ -167,7 +167,7 @@ const handleConfirm = () => {
       font-family: $font-family-sf-medium;
       font-size: 16px;
       border: none;
-      border-radius: 22px;
+      border-radius: 10px;
       transition: opacity 0.2s ease;
 
       &:active {

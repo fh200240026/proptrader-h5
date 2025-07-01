@@ -2574,6 +2574,13 @@ MT5 अधिक लचीलापन प्रदान करता है, �
       ANDROID: 'एंड्रॉइड',
       IOS: 'iOS',
       WEB_TRADING: 'वेब ट्रेडिंग'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'ऐप डाउनलोड करें',
+      RUN_MORE_STABLY: 'अधिक स्थिर रूप से चलाएं',
+      DOWNLOAD: 'डाउनलोड',
+      OPERATION_TIPS: 'संचालन सुझाव',
+      FAQ_TITLE: 'अक्सर पूछे जाने वाले प्रश्न'
     }
   }
 }

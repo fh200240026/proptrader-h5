@@ -2570,6 +2570,13 @@ Tất cả những gì bạn cần là kết nối internet ổn định để l
       ANDROID: 'Android',
       IOS: 'IOS',
       WEB_TRADING: 'Giao dịch web'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'Tải xuống ứng dụng',
+      RUN_MORE_STABLY: 'Chạy ổn định hơn',
+      DOWNLOAD: 'Tải xuống',
+      OPERATION_TIPS: 'Mẹo vận hành',
+      FAQ_TITLE: 'Câu hỏi thường gặp'
     }
   }
 }

@@ -65,7 +65,7 @@
         <div
           v-for="(section, index) in faqSections"
           :key="index"
-          v-pseudo-class:before="'gradient-border-1_2'"
+          v-pseudo-class:before="'gradient-border-3_2'"
           class="faq-section"
         >
           <!-- 分类标题 -->
@@ -390,35 +390,37 @@ onActivated(() => {})
     .btn-group {
       display: flex;
       gap: 10px;
+
       .btn-item {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         flex: 1;
         height: 40px;
-        border-radius: 10px;
         background: $primary-color;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        color: $text-white-0;
         font-size: 14px;
         font-weight: 500;
+        border-radius: 10px;
         line-height: normal;
-        color: $text-white-0;
-        position: relative;
+
         .badge {
-          width: 16px;
-          height: 16px;
-          border-radius: 50%;
-          opacity: 1;
-          border: 0.5px solid $primary-color;
-          background: #ffffff;
-          display: flex;
-          align-items: center;
-          justify-content: center;
           position: absolute;
           top: 0;
           right: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 16px;
+          height: 16px;
+          background: #fff;
+          color: $primary-color;
           font-size: 10px;
           font-weight: 500;
-          color: $primary-color;
+          border-radius: 50%;
+          opacity: 1;
+          border: 0.5px solid $primary-color;
           transform: translate(50%, -50%);
         }
       }
@@ -426,6 +428,7 @@ onActivated(() => {})
 
     .faq-list {
       margin-top: 24px;
+
       .faq-section {
         position: relative;
         margin-bottom: 20px;
@@ -442,8 +445,8 @@ onActivated(() => {})
           align-items: center;
           height: 44px;
           color: $text-white-0;
-          font-weight: bold;
           font-size: 18px;
+          font-weight: bold;
           line-height: 22px;
           padding-left: 12px;
         }
@@ -462,7 +465,7 @@ onActivated(() => {})
             margin-bottom: 4px;
             cursor: pointer;
             transition: color 0.3s ease;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgb(255 255 255 / 5%);
 
             &.clicked,
             &:active {
@@ -472,13 +475,13 @@ onActivated(() => {})
             }
 
             .question-arrow {
+              position: absolute;
+              top: 50%;
+              left: 16px;
               width: 6px;
               height: 6px;
               background-color: $primary-color;
               border-radius: 50%;
-              position: absolute;
-              left: 16px;
-              top: 50%;
               transform: translateY(-50%);
             }
 

@@ -2552,6 +2552,13 @@ time.<br/>
       ANDROID: 'أندرويد',
       IOS: 'iOS',
       WEB_TRADING: 'التداول عبر الويب'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'تحميل التطبيق',
+      RUN_MORE_STABLY: 'يعمل بشكل أكثر استقراراً',
+      DOWNLOAD: 'تحميل',
+      OPERATION_TIPS: 'نصائح التشغيل',
+      FAQ_TITLE: 'الأسئلة الشائعة'
     }
   }
 }

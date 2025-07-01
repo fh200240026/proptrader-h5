@@ -2583,6 +2583,13 @@ Tudo o que você precisa é de uma conexão estável à internet para se manter 
       ANDROID: 'Android',
       IOS: 'iOS',
       WEB_TRADING: 'Negociação Web'
+    },
+    VPROP: {
+      DOWNLOAD_THE_APP: 'Transferir a aplicação',
+      RUN_MORE_STABLY: 'Executar de forma mais estável',
+      DOWNLOAD: 'Transferir',
+      OPERATION_TIPS: 'Dicas de operação',
+      FAQ_TITLE: 'Perguntas Frequentes'
     }
   }
 }
