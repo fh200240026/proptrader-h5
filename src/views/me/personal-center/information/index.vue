@@ -198,6 +198,7 @@
                   class="upload-area"
                   :class="{ error: frontImageError }"
                   v-upload="{
+                    fileTypeLimit: ['jpg', 'jpeg', 'png', 'webp'],
                     disabled: !showSaveButton,
                     callback: handleFrontImageUploaded
                   }"
@@ -217,6 +218,7 @@
                   class="upload-area"
                   :class="{ error: reverseImageError }"
                   v-upload="{
+                    fileTypeLimit: ['jpg', 'jpeg', 'png', 'webp'],
                     disabled: !showSaveButton,
                     callback: handleReverseImageUploaded,
                     maxSize: 20 * 1024 * 1024
