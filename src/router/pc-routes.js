@@ -34,6 +34,8 @@ const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact
 const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
+const TermsOfUse = () => import('@/pc/views/home/terms/index.vue')
+const Free1k = () => import('@/pc/views/home/free1k/free1k.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -61,6 +63,16 @@ export const pcNestedRoutes = [
               keepAlive: true,
               themeColor: '#003640'
             }
+          },
+          {
+            path: 'terms',
+            name: ROUTES.TERMS,
+            component: TermsOfUse
+          },
+          {
+            path: 'free1k',
+            name: ROUTES.FREE1K,
+            component: Free1k
           }
         ]
       },
