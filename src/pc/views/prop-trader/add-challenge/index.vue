@@ -164,7 +164,7 @@
         </div>
 
         <!-- Payment Method -->
-        <div class="form-section">
+        <div class="form-section" v-el-loading="{ show: paymentMethodsLoading, height: '100%' }">
           <div class="form-label">{{ t('ADD_CHALLENGE.PAYMENT_METHOD') }}</div>
           <div class="payment-methods">
             <el-button
@@ -603,27 +603,8 @@ const currentPrice = computed(() => {
 
 // 支付方式相关
 const paymentMethods = ref([])
-const lastFetchPaymentMethodsCall = ref({ accountPrice: null, timestamp: 0 })
 
 const fetchPaymentMethods = async accountPrice => {
-  // 防重复调用逻辑：如果相同价格在500ms内被调用，则跳过
-  const now = Date.now()
-  const timeDiff = now - lastFetchPaymentMethodsCall.value.timestamp
-  const isSamePrice = lastFetchPaymentMethodsCall.value.accountPrice === accountPrice
-
-  if (isSamePrice && timeDiff < 500) {
-    console.log('🚫 fetchPaymentMethods skipped - duplicate call with same price within 500ms')
-    return
-  }
-
-  // 更新最后调用记录
-  lastFetchPaymentMethodsCall.value = {
-    accountPrice,
-    timestamp: now
-  }
-
-  console.log('🔄 fetchPaymentMethods called with accountPrice:', accountPrice)
-
   try {
     paymentMethodsLoading.value = true
     const params = accountPrice ? { accountPrice } : {}

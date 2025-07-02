@@ -58,34 +58,51 @@ const createTouchManager = () => {
 /**
  * 创建事件处理器
  */
-const createEventHandlers = (onChange, touchManager) => ({
-  mousedown: event => {
-    if (event.button === 2) return // 忽略右键点击
+const createEventHandlers = (onChange, touchManager) => {
+  let lastTriggerTime = 0
+  const DEBOUNCE_DELAY = 100 // 防抖延迟时间(ms)
 
-    const target = event.target.closest('[data-option]')
-    if (target?.dataset.option) {
-      onChange(target.dataset.option)
+  const safeOnChange = value => {
+    const now = Date.now()
+    if (now - lastTriggerTime < DEBOUNCE_DELAY) {
+      return // 防止重复调用
     }
-  },
-
-  touchstart: event => {
-    touchManager.handleTouchStart(event)
-  },
-
-  touchmove: event => {
-    if (touchManager.checkScroll(event.touches[0].clientY)) {
-      event.stopPropagation = () => {} // 允许滚动冒泡
-    }
-  },
-
-  touchend: event => {
-    const target = event.target.closest('[data-option]')
-    if (touchManager.shouldTriggerChange(target)) {
-      onChange(target.dataset.option)
-    }
-    touchManager.reset()
+    lastTriggerTime = now
+    onChange(value)
   }
-})
+
+  return {
+    mousedown: event => {
+      if (event.button === 2) return // 忽略右键点击
+
+      const target = event.target.closest('[data-option]')
+      if (target?.dataset.option) {
+        // 只有在非触摸设备上才响应 mousedown
+        if (!('ontouchstart' in window)) {
+          safeOnChange(target.dataset.option)
+        }
+      }
+    },
+
+    touchstart: event => {
+      touchManager.handleTouchStart(event)
+    },
+
+    touchmove: event => {
+      if (touchManager.checkScroll(event.touches[0].clientY)) {
+        event.stopPropagation = () => {} // 允许滚动冒泡
+      }
+    },
+
+    touchend: event => {
+      const target = event.target.closest('[data-option]')
+      if (touchManager.shouldTriggerChange(target)) {
+        safeOnChange(target.dataset.option)
+      }
+      touchManager.reset()
+    }
+  }
+}
 
 /**
  * 初始化事件处理器

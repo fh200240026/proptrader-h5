@@ -672,28 +672,9 @@ const setDefaultBalance = () => {
 // 支付方式相关
 const paymentMethodsLoading = ref(false)
 const paymentMethods = ref([])
-const lastFetchPaymentMethodsCall = ref({ accountPrice: null, timestamp: 0 })
 
 // 获取支付方式列表
 const fetchPaymentMethods = async accountPrice => {
-  // 防重复调用逻辑：如果相同价格在500ms内被调用，则跳过
-  const now = Date.now()
-  const timeDiff = now - lastFetchPaymentMethodsCall.value.timestamp
-  const isSamePrice = lastFetchPaymentMethodsCall.value.accountPrice === accountPrice
-
-  if (isSamePrice && timeDiff < 500) {
-    console.log('🚫 fetchPaymentMethods skipped - duplicate call with same price within 500ms')
-    return
-  }
-
-  // 更新最后调用记录
-  lastFetchPaymentMethodsCall.value = {
-    accountPrice,
-    timestamp: now
-  }
-
-  console.log('🔄 fetchPaymentMethods called with accountPrice:', accountPrice)
-
   try {
     paymentMethodsLoading.value = true
     const params = accountPrice ? { accountPrice } : {}
@@ -1063,6 +1044,7 @@ const handleInstantPopupClosed = () => {
 }
 
 const handleBalanceChange = async value => {
+  console.log('value:111111 ', value)
   formData.balance = Number(value)
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -1070,6 +1052,7 @@ const handleBalanceChange = async value => {
 
   // 余额变化时重新获取支付方式，因为价格发生了变化
   const currentPrice = selectedPriceInfo.value?.price || 0
+  console.log('currentPrice:222222 ', currentPrice)
   await fetchPaymentMethods(currentPrice)
 
   // 检查并更新支付方式选择
@@ -1295,7 +1278,6 @@ const normalInitialization = async () => {
 
   // 获取当前选中账户的价格
   const currentPrice = selectedPriceInfo.value?.price || 0
-
   // 然后并行获取支付方式和优惠券，支付方式需要传入价格参数
   await Promise.all([fetchPaymentMethods(currentPrice), fetchValidCoupons()])
 }
@@ -1556,7 +1538,7 @@ watch(discountedPrice, async () => {
 //   router.push({
 //     name: ROUTES.ORIGIN_IFRAME,
 //     query: {
-//       link: encodeURIComponent(`https://test.rosygray.com/#/payout-result?proformaNo=12345`)
+//       link: encodeURIComponent(`https://test.xxx.com/#/payout-result?proformaNo=12345`)
 //       // link: encodeURIComponent(`http://192.168.1.125:5173/#/payout-result?proformaNo=12345`)
 //     }
 //   })
@@ -1566,11 +1548,11 @@ const onTestPay = () => {
   router.push({
     name: ROUTES.ORIGIN_IFRAME,
     query: {
-      link: encodeURIComponent(`https://test.rosygray.com/#/test-pay`),
+      link: encodeURIComponent(`https://test.xxx.com/#/test-pay`),
       // link: encodeURIComponent(`http://192.168.1.125:5173/#/test-pay`),
       amount: '100',
       proformaNo: '12345',
-      returnUrl: 'https://test.rosygray.com/#/payout-result'
+      returnUrl: 'https://test.xxx.com/#/payout-result'
     }
   })
 }

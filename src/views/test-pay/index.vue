@@ -41,7 +41,7 @@ const loading = ref(false)
 // 从URL参数中获取支付金额和订单号
 const amount = ref(route.query.amount || '100')
 const proformaNo = ref(route.query.proformaNo || '12345')
-const returnUrl = ref(route.query.returnUrl || 'https://test.rosygray.com/#/payout-result')
+const returnUrl = ref(route.query.returnUrl || 'https://test.xxx.com/#/payout-result')
 
 const handlePayConfirm = async () => {
   loading.value = true
