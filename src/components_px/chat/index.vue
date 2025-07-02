@@ -9,18 +9,19 @@
           </span>
         </div>
       </div>
-      <div v-if="type === 'AI'" class="alert-con" @click="handleCheckHuman">
+      <!-- <div v-if="type === 'AI'" class="alert-con" @click="handleCheckHuman">
         <el-icon><Warning /></el-icon>
         <div>{{ $t('CHAT.aiTip') }}</div>
-      </div>
+      </div> -->
     </div>
 
-    <AIChat v-if="type === 'AI'" />
+    <AIChat v-if="type === 'AI'" @changeType="() => (type = 'Human')" />
     <HumanChat v-else @changeType="() => (type = 'AI')" />
   </div>
 </template>
 
 <script setup>
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { ROUTES } from '@/constants/routes'
 import { Warning } from '@element-plus/icons-vue'
 import dayjs from 'dayjs'
