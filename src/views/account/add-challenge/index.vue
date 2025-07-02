@@ -178,7 +178,10 @@
                   onChange: handleBalanceChange,
                   showSelectedIcon: true
                 }"
-                v-loading="balanceAmountsLoading"
+                v-loading="{
+                  show: balanceAmountsLoading,
+                  height: '100%'
+                }"
               >
                 <div class="balance-grid">
                   <template v-for="(amount, index) in balanceAmounts" :key="amount">
@@ -1665,7 +1668,8 @@ const handleKycCancel = () => {
 const challengeTypePdfMap = {
   0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
   1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
 }
 
 // 显示不同PDF预览弹窗
@@ -1863,7 +1867,7 @@ const openTermsAndConditions = () => {
     .balance-options-wrapper {
       position: relative;
       margin-bottom: 12px;
-      min-height: 120px;
+      min-height: 45px;
 
       // 添加 loading 相关样式
       :deep([data-v-loading]) {
@@ -2574,7 +2578,7 @@ const openTermsAndConditions = () => {
 
     .challenge-types {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
 
       .challenge-type {
@@ -2582,7 +2586,7 @@ const openTermsAndConditions = () => {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 106px;
+        width: 162px;
         height: 40px;
         background: $bg-dark-4-1;
         font-size: 14px;

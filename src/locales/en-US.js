@@ -313,7 +313,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       ONE_PHASE: '1 Phase Challenge',
       INSTANT: 'Instant',
       ONE_STEP: '1 Step',
-      TWO_STEP: '2 Step'
+      TWO_STEP: '2 Step',
+      CLIMBER: 'Climber'
     },
     ACCOUNT_TYPE: 'Account Type',
     ACCOUNT_TYPE_INFO: {

@@ -531,7 +531,8 @@ const formData = reactive({
 const challengeTypes = computed(() => [
   { label: 'Instant', value: 3 },
   { label: '1 Step', value: 1 },
-  { label: '2 Step', value: 0 }
+  { label: '2 Step', value: 0 },
+  { label: 'Climber', value: 4 }
 ])
 
 // Account types
@@ -559,7 +560,8 @@ const filteredAccountTypes = computed(() => {
 const challengeTypePdfMap = {
   0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
   1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
 }
 
 // 显示不同PDF预览弹窗
@@ -1359,6 +1361,7 @@ defineOptions({
   .option-group {
     display: flex;
     gap: 12px;
+    flex-wrap: wrap;
 
     .option-button {
       &.account-type-button {
@@ -1532,7 +1535,7 @@ defineOptions({
 
 // Custom button styling to match our brand colors
 :deep(.option-button) {
-  min-width: 175px;
+  min-width: 162px;
   height: 50px;
   border-radius: 8px;
   font-weight: 600;

@@ -298,7 +298,8 @@ export const TEXTS = {
       ONE_PHASE: '1阶段挑战',
       INSTANT: '即时',
       ONE_STEP: '1步',
-      TWO_STEP: '2步'
+      TWO_STEP: '2步',
+      CLIMBER: '攀登者'
     },
     ACCOUNT_TYPE: '账户类型',
     ACCOUNT_TYPE_INFO: {
@@ -1612,7 +1613,7 @@ export const TEXTS = {
       INSTANT: '即时',
       ONE_STEP: '1 步',
       TWO_STEP: '2 步',
-      CLIMBER: 'Climber',
+      CLIMBER: '攀登者',
       ONE_PHASE: '1阶段挑战',
       TWO_PHASE: '2阶段挑战',
       VBS_BASIC: 'V 基础版',

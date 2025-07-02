@@ -285,7 +285,8 @@ export const TEXTS = {
       ONE_PHASE: 'تحدي المرحلة الواحدة',
       INSTANT: 'فوري',
       ONE_STEP: '1 قدم',
-      TWO_STEP: '2 قدم'
+      TWO_STEP: '2 قدم',
+      CLIMBER: 'المنقب'
     },
     ACCOUNT_TYPE: 'نوع الحساب',
     ACCOUNT_TYPE_INFO: {
@@ -1608,6 +1609,7 @@ export const TEXTS = {
       INSTANT: 'فوري',
       ONE_STEP: '1 قدم',
       TWO_STEP: '2 قدم',
+      CLIMBER: 'المنقب',
       ONE_PHASE: 'مرحلة واحدة',
       TWO_PHASE: 'مرحلتان',
       VBS_BASIC: 'V الأساسي',
