@@ -287,7 +287,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       ONE_PHASE: 'Challenge 1 Fase',
       INSTANT: 'Segera',
       ONE_STEP: '1 Langkah',
-      TWO_STEP: '2 Langkah'
+      TWO_STEP: '2 Langkah',
+      CLIMBER: 'Pengunjung'
     },
     ACCOUNT_TYPE: 'Tipe Akun',
     ACCOUNT_TYPE_INFO: {
@@ -1615,6 +1616,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       INSTANT: 'Segera',
       ONE_STEP: '1 Langkah',
       TWO_STEP: '2 Langkah',
+      CLIMBER: 'Pengunjung',
       ONE_PHASE: 'Satu-Fase',
       TWO_PHASE: 'Dua-Fase',
       VBS_BASIC: 'V Basic',

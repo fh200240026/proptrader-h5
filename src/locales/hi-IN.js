@@ -286,7 +286,8 @@ export const TEXTS = {
       ONE_PHASE: '1 फेज चैलेंज',
       INSTANT: 'तत्काल',
       ONE_STEP: '1 चरण',
-      TWO_STEP: '2 चरण'
+      TWO_STEP: '2 चरण',
+      CLIMBER: 'चढ़ाई'
     },
     ACCOUNT_TYPE: 'खाता प्रकार',
     ACCOUNT_TYPE_INFO: {
@@ -1610,6 +1611,7 @@ export const TEXTS = {
       INSTANT: 'तत्काल',
       ONE_STEP: '1 चरण',
       TWO_STEP: '2 चरण',
+      CLIMBER: 'चढ़ाई',
       ONE_PHASE: 'एक चरण',
       TWO_PHASE: 'दो चरण',
       VBS_BASIC: 'V बेसिक',

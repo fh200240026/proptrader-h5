@@ -288,7 +288,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       ONE_PHASE: 'Défi en 1 phase',
       INSTANT: 'Instantané',
       ONE_STEP: '1 étape',
-      TWO_STEP: '2 étapes'
+      TWO_STEP: '2 étapes',
+      CLIMBER: 'Grimpeur'
     },
     ACCOUNT_TYPE: 'Type de compte',
     ACCOUNT_TYPE_INFO: {
@@ -1622,6 +1623,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       INSTANT: 'Instant',
       ONE_STEP: '1 étape',
       TWO_STEP: '2 étapes',
+      CLIMBER: 'Grimpeur',
       ONE_PHASE: 'Une phase',
       TWO_PHASE: 'Deux phases',
       VBS_BASIC: 'V Basic',

@@ -291,7 +291,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       ONE_PHASE: 'Desafio de 1 Fase',
       INSTANT: 'Instantâneo',
       ONE_STEP: '1 Etapa',
-      TWO_STEP: '2 Etapas'
+      TWO_STEP: '2 Etapas',
+      CLIMBER: 'Escalador'
     },
     ACCOUNT_TYPE: 'Tipo de Conta',
     ACCOUNT_TYPE_INFO: {
@@ -1622,6 +1623,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       INSTANT: 'Instantâneo',
       ONE_STEP: '1 Etapa',
       TWO_STEP: '2 Etapas',
+      CLIMBER: 'Escalador',
       ONE_PHASE: 'Uma Fase',
       TWO_PHASE: 'Duas Fases',
       VBS_BASIC: 'V Basic',
