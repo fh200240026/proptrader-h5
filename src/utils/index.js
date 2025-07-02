@@ -1,14 +1,14 @@
 import * as styleUtils from './style-utils'
 
 // 模拟网络延迟
-const _delay = ms => new Promise(resolve => setTimeout(resolve, ms))
+export const _delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 /**
  * 格式化金额
  * @param {number} value - 金额数值
  * @returns {string} 格式化后的金额字符串
  */
-const _formatMoney = value => {
+export const _formatMoney = value => {
   return `$${value.toLocaleString()}`
 }
 
@@ -17,7 +17,7 @@ const _formatMoney = value => {
  * @param {number} value - 百分比数值
  * @returns {string} 格式化后的百分比字符串
  */
-const _formatPercent = value => {
+export const _formatPercent = value => {
   return `${value}%`
 }
 
@@ -30,13 +30,16 @@ const _formatPercent = value => {
  * _formatText('Error: {message}', { message: 'Not found' })
  * // 返回: 'Error: Not found'
  */
-const _formatText = (template, params = {}) => {
+export const _formatText = (template, params = {}) => {
   return template.replace(/\{(\w+)\}/g, (match, key) => {
     return params[key] !== undefined ? params[key] : match
   })
 }
 
-export { _delay, _formatMoney, _formatPercent, _formatText, styleUtils }
+// 格式化数字为千分位格式
+export const _formatNumberWithCommas = number => {
+  return new Intl.NumberFormat('en-US').format(Math.abs(number))
+}
 
 /**
  * 检查值是否为空（空字符串、null 或 undefined）
@@ -107,3 +110,5 @@ export function getLocalTime(i) {
 
   return new Date(utcTime + 3600000 * i)
 }
+
+export { styleUtils }

@@ -73,6 +73,16 @@
                 >
                   {{ t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_STEP') }}
                 </div>
+                <div
+                  class="challenge-type"
+                  :class="{
+                    active: formData.challengeType === 4,
+                    disabled: isFromPayLaterPay
+                  }"
+                  :data-option="4"
+                >
+                  {{ t('HOME.ACCOUNTSIZE.CLIMBER') }}
+                </div>
               </div>
             </div>
 

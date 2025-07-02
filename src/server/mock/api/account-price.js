@@ -6,6 +6,8 @@ export function getMockResponse() {
       {
         balance: 5000.0,
         price: 33.6,
+        firstStepPrice: 16.8,
+        secondStepPrice: 16.8,
         discountRate: 0.7,
         originalPrice: 48.0,
         promotions: 'Buy One Get One Free',
@@ -26,6 +28,8 @@ export function getMockResponse() {
       {
         balance: 10000.0,
         price: 68.6,
+        firstStepPrice: 34.3,
+        secondStepPrice: 34.3,
         discountRate: 0.7,
         originalPrice: 98.0,
         promotions: 'Buy One Get One Free',
@@ -46,6 +50,8 @@ export function getMockResponse() {
       {
         balance: 25000.0,
         price: 103.6,
+        firstStepPrice: 51.8,
+        secondStepPrice: 51.8,
         discountRate: 0.7,
         originalPrice: 148.0,
         promotions: 'Buy One Get One Free',
@@ -66,6 +72,8 @@ export function getMockResponse() {
       {
         balance: 50000.0,
         price: 208.6,
+        firstStepPrice: 104.3,
+        secondStepPrice: 104.3,
         discountRate: 0.7,
         originalPrice: 298.0,
         promotions: 'Buy One Get One Free',
@@ -86,6 +94,8 @@ export function getMockResponse() {
       {
         balance: 100000.0,
         price: 348.6,
+        firstStepPrice: 174.3,
+        secondStepPrice: 174.3,
         discountRate: 0.7,
         originalPrice: 498.0,
         promotions: 'Buy One Get One Free',
@@ -106,6 +116,8 @@ export function getMockResponse() {
       {
         balance: 200000.0,
         price: 684.6,
+        firstStepPrice: 342.3,
+        secondStepPrice: 342.3,
         discountRate: 0.7,
         originalPrice: 978.0,
         promotions: 'Buy One Get One Free',

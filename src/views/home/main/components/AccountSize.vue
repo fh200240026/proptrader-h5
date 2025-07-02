@@ -41,6 +41,13 @@
       >
         {{ t('HOME.ACCOUNTSIZE.TWO_STEP') }}
       </div>
+      <div
+        class="phase-option"
+        :class="{ active: selectedPhase === 'climber' }"
+        data-option="climber"
+      >
+        {{ t('HOME.ACCOUNTSIZE.CLIMBER') }}
+      </div>
     </div>
 
     <div
@@ -175,7 +182,7 @@
                 <img
                   src="@/assets/images/home/home-info-tip@2x.png"
                   class="info-icon"
-                  @click="showInfoDialog(tableRows[2])"
+                  @click="showInfoDialog(tableRows[2], index)"
                 />
               </div>
               <div class="step-values">
@@ -192,7 +199,7 @@
                 <img
                   src="@/assets/images/home/home-info-tip@2x.png"
                   class="info-icon"
-                  @click="showInfoDialog(tableRows[3])"
+                  @click="showInfoDialog(tableRows[3], index)"
                 />
               </div>
               <div class="step-values">
@@ -209,7 +216,7 @@
                 <img
                   src="@/assets/images/home/home-info-tip@2x.png"
                   class="info-icon"
-                  @click="showInfoDialog(tableRows[4])"
+                  @click="showInfoDialog(tableRows[4], index)"
                 />
               </div>
               <div class="step-values">
@@ -338,6 +345,7 @@ import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
+import { _formatNumberWithCommas } from '@/utils'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -347,6 +355,7 @@ const accountSizeLoading = ref(false)
 const onePhaseAllData = ref(null)
 const twoPhaseAllData = ref(null)
 const instantAllData = ref(null)
+const climberAllData = ref(null)
 
 const selectedPhase = ref('two-phase')
 const selectedVbsType = ref('basic')
@@ -360,6 +369,8 @@ const balanceOptions = computed(() => {
     currentPhaseFullData = twoPhaseAllData.value
   } else if (selectedPhase.value === 'instant' && instantAllData.value) {
     currentPhaseFullData = instantAllData.value
+  } else if (selectedPhase.value === 'climber' && climberAllData.value) {
+    currentPhaseFullData = climberAllData.value
   }
 
   if (currentPhaseFullData && currentPhaseFullData.options) {
@@ -387,17 +398,130 @@ const dialogConfig = computed(() => {
   return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
 })
 
-const showInfoDialog = async row => {
+const showInfoDialog = async (row, stepIndex = null) => {
   if (showInfoLoading.value) return
   try {
     showInfoLoading.value = true
-    const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
-    const isInstant = selectedPhase.value === 'instant' ? '_instant' : ''
-    const dialogContent = {
-      title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
-      message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}`)
+
+    // 检查是否是 Climber 的特殊弹窗类型
+    const isClimberMaxDailyLoss = selectedPhase.value === 'climber' && row.type === 'maxDailyLoss'
+    const isClimberMaxTotalLoss = selectedPhase.value === 'climber' && row.type === 'maxTotalLoss'
+    const isClimberMinTradingDays =
+      selectedPhase.value === 'climber' && row.type === 'minTradingDays'
+
+    if (isClimberMaxDailyLoss) {
+      // 处理 Climber 的 Max Daily Loss（所有步骤）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射
+        const maxDailyLossFieldMap = {
+          0: 'stepOneMaxDailyLoss', // 第1步
+          1: 'stepTwoMaxDailyLoss', // 第2步
+          2: 'stepThreeMaxDailyLoss' // 第3步
+        }
+
+        const balance = currentBalanceValue.value
+        const fieldName = maxDailyLossFieldMap[stepIndex]
+        const maxDailyLoss = Math.abs(currentOption[fieldName] || 0)
+        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(1)
+
+        // 计算示例数值
+        const lossExample1 = _formatNumberWithCommas(maxDailyLoss * 0.8)
+        const lossExample2 = _formatNumberWithCommas(maxDailyLoss * 0.2)
+        const profitExample1 = _formatNumberWithCommas(maxDailyLoss * 0.2)
+        const lossAffordable = _formatNumberWithCommas(maxDailyLoss * 1.2)
+        const lossExample3 = _formatNumberWithCommas(maxDailyLoss * 0.4)
+        const floatingLoss = _formatNumberWithCommas(maxDailyLoss * 1.6)
+        const totalLoss = _formatNumberWithCommas(maxDailyLoss * 1.2)
+        const dayProfit = _formatNumberWithCommas(maxDailyLoss * 0.8)
+        const openLoss = _formatNumberWithCommas(maxDailyLoss * 1.4)
+        const currentLoss = _formatNumberWithCommas(maxDailyLoss * 0.6)
+        const midnightLoss = _formatNumberWithCommas(maxDailyLoss * 1.2)
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            dailyLossRate,
+            balance: _formatNumberWithCommas(balance),
+            maxDailyLoss: _formatNumberWithCommas(maxDailyLoss),
+            lossExample1,
+            lossExample2,
+            profitExample1,
+            lossAffordable,
+            lossExample3,
+            floatingLoss,
+            totalLoss,
+            dayProfit,
+            openLoss,
+            currentLoss,
+            midnightLoss
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else if (isClimberMaxTotalLoss) {
+      // 处理 Climber 的 Max Total Loss（所有步骤）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射
+        const maxLossFieldMap = {
+          0: 'stepOneMaxLoss', // 第1步
+          1: 'stepTwoMaxLoss', // 第2步
+          2: 'stepThreeMaxLoss' // 第3步
+        }
+
+        const balance = currentBalanceValue.value
+        const fieldName = maxLossFieldMap[stepIndex]
+        const maxTotalLoss = Math.abs(currentOption[fieldName] || 0)
+
+        // 计算动态数值
+        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(1)
+        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(1)
+        const remainAmount = _formatNumberWithCommas(balance - maxTotalLoss)
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            remainPercent,
+            balance: _formatNumberWithCommas(balance),
+            remainAmount,
+            maxLossRate
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else if (isClimberMinTradingDays) {
+      // 处理 Climber 的 Min Trading Days（第1步和第2步）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射（第3步不需要最小交易日要求）
+        const tradingDaysFieldMap = {
+          0: 'stepOneTradeDays', // 第1步
+          1: 'stepTwoTradeDays' // 第2步
+        }
+        const fieldName = tradingDaysFieldMap[stepIndex]
+        const tradingDays = currentOption[fieldName] || 0
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            tradingDays
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else {
+      // 使用原有逻辑
+      const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
+      const isInstant = selectedPhase.value === 'instant' ? '_instant' : ''
+      const isClimber = selectedPhase.value === 'climber' ? '_climber' : ''
+      const dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}${isClimber}`)
+      }
+      currentDialog.value = { ...dialogContent, type: row.type }
     }
-    currentDialog.value = { ...dialogContent, type: row.type }
+
     dialogVisible.value = true
   } finally {
     showInfoLoading.value = false
@@ -419,23 +543,38 @@ const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalanc
 const fetchAllPhaseData = async () => {
   accountSizeLoading.value = true
   try {
-    await accountPriceStore.refreshAccountPriceData({ challengeType: 1 })
-    onePhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
+    // 并行获取所有挑战类型的数据
+    const [onePhaseData, twoPhaseData, instantData, climberData] = await Promise.all([
+      accountPriceStore.refreshAccountPriceData({ challengeType: 1 }), // one-phase
+      accountPriceStore.refreshAccountPriceData({ challengeType: 0 }), // two-phase
+      accountPriceStore.refreshAccountPriceData({ challengeType: 3 }), // instant
+      accountPriceStore.refreshAccountPriceData({ challengeType: 4 }) // climber
+    ])
 
-    await accountPriceStore.refreshAccountPriceData({ challengeType: 0 })
-    twoPhaseAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
+    // 分别保存数据
+    onePhaseAllData.value = JSON.parse(JSON.stringify(onePhaseData))
+    twoPhaseAllData.value = JSON.parse(JSON.stringify(twoPhaseData))
+    instantAllData.value = JSON.parse(JSON.stringify(instantData))
+    climberAllData.value = JSON.parse(JSON.stringify(climberData))
 
-    await accountPriceStore.refreshAccountPriceData({ challengeType: 3 })
-    instantAllData.value = JSON.parse(JSON.stringify(accountPriceStore.accountPriceData))
-
+    // 设置当前选中阶段的数据到 store
     const initialChallengeType =
-      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
+      selectedPhase.value === 'one-phase'
+        ? 1
+        : selectedPhase.value === 'two-phase'
+          ? 0
+          : selectedPhase.value === 'climber'
+            ? 4
+            : 3
 
     await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
+    console.error('Error fetching phase data:', error)
+    // 确保数据有默认值
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }
     onePhaseAllData.value = onePhaseAllData.value || { options: [], homeData: {} }
     instantAllData.value = instantAllData.value || { options: [], homeData: {} }
+    climberAllData.value = climberAllData.value || { options: [], homeData: {} }
   } finally {
     accountSizeLoading.value = false
   }
@@ -463,7 +602,9 @@ onMounted(async () => {
       ? onePhaseAllData.value
       : selectedPhase.value === 'two-phase'
         ? twoPhaseAllData.value
-        : instantAllData.value
+        : selectedPhase.value === 'climber'
+          ? climberAllData.value
+          : instantAllData.value
 
   if (initialPhaseFullData && initialPhaseFullData.options) {
     const formattedBalance = balanceOptions.value[0] || '2K'
@@ -491,6 +632,8 @@ const currentConditionData = computed(() => {
     dataToUse = twoPhaseAllData.value?.homeData
   } else if (selectedPhase.value === 'instant') {
     dataToUse = instantAllData.value?.homeData
+  } else if (selectedPhase.value === 'climber') {
+    dataToUse = climberAllData.value?.homeData
   }
   return dataToUse ? dataToUse[balanceKey] || [] : []
 })
@@ -648,6 +791,8 @@ const currentPhaseOptionsList = computed(() => {
     return twoPhaseAllData.value.options || []
   } else if (selectedPhase.value === 'instant' && instantAllData.value) {
     return instantAllData.value.options || []
+  } else if (selectedPhase.value === 'climber' && climberAllData.value) {
+    return climberAllData.value.options || []
   }
   return []
 })
@@ -671,7 +816,9 @@ watch(selectedPhase, (newValue, oldValue) => {
         ? onePhaseAllData.value
         : newValue === 'two-phase'
           ? twoPhaseAllData.value
-          : instantAllData.value
+          : newValue === 'climber'
+            ? climberAllData.value
+            : instantAllData.value
 
     if (newPhaseFullData && newPhaseFullData.options) {
       const currentBalanceIsValidForNewPhase = newPhaseFullData.options.some(
@@ -701,7 +848,13 @@ const goToChallenge = () => {
   if (!checkIsLogin()) return
   const params = {
     challengeType:
-      selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3,
+      selectedPhase.value === 'one-phase'
+        ? 1
+        : selectedPhase.value === 'two-phase'
+          ? 0
+          : selectedPhase.value === 'climber'
+            ? 4
+            : 3,
     accountType: selectedVbsType.value,
     balance: currentBalanceValue.value
   }
@@ -717,12 +870,19 @@ const currentPdfTitle = ref('')
 const challengeTypePdfMap = {
   0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
   1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf'
+  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
 }
 
 // 计算当前选中的挑战类型
 const currentChallengeType = computed(() => {
-  return selectedPhase.value === 'one-phase' ? 1 : selectedPhase.value === 'two-phase' ? 0 : 3
+  return selectedPhase.value === 'one-phase'
+    ? 1
+    : selectedPhase.value === 'two-phase'
+      ? 0
+      : selectedPhase.value === 'climber'
+        ? 4
+        : 3
 })
 
 const handleGoTerms = () => {
@@ -753,6 +913,11 @@ const stepSubtitleMap = computed(() => {
       2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
     },
     'two-phase': {
+      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
+      1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
+      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+    },
+    climber: {
       0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
       1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
       2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
@@ -807,6 +972,10 @@ const isLastStep = index => {
 
 watch(selectedPhase, () => {
   selectedBalance.value = balanceOptions.value[0]
+  // 切换phase后重新检查是否需要滚动
+  nextTick(() => {
+    checkNeedsScroll()
+  })
 })
 </script>
 

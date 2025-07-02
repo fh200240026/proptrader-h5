@@ -42,7 +42,8 @@ const getChallengeTypeText = computed(() => {
   const mapper = new Map([
     [0, t('ADD_CHALLENGE.CHALLENGE_TYPE.TWO_PHASE')],
     [1, t('ADD_CHALLENGE.CHALLENGE_TYPE.ONE_PHASE')],
-    [3, t('ADD_CHALLENGE.CHALLENGE_TYPE.INSTANT')]
+    [3, t('ADD_CHALLENGE.CHALLENGE_TYPE.INSTANT')],
+    [4, t('HOME.ACCOUNTSIZE.CLIMBER')]
   ])
   return mapper.get(props.account?.challengeType)
 })

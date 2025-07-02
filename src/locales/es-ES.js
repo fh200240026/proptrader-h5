@@ -1623,6 +1623,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       INSTANT: 'Instantáneo',
       ONE_STEP: '1 Paso',
       TWO_STEP: '2 Paso',
+      CLIMBER: 'Climber',
       ONE_PHASE: 'Una Fase',
       TWO_PHASE: 'Dos Fases',
       VBS_BASIC: 'V Basic',

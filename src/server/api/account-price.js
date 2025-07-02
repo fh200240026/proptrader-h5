@@ -333,6 +333,108 @@ const transformHomeApiData = (data = [], params = {}) => {
             ]
           }
         ]
+      } else if (params.challengeType === 4) {
+        // climber挑战需要三个步骤，与两阶段类似，但前两步分开收费
+        acc[item.balance] = [
+          {
+            key: 1,
+            title: t('ACCOUNT_PRICE.STEP.STEP_01'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: `$${item.firstStepPrice || item.price}`,
+                originalPrice: item.originalPrice ? `$${item.originalPrice}` : '',
+                tag: item.isBuyOneGetOneCoupon
+                  ? t('ACCOUNT_PRICE.TAGS.BUY_ONE_GET_ONE_FREE')
+                  : undefined
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: `$${item.stepOneProfitTarget}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepOneMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepOneMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: `${item.stepOneTradeDays}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          },
+          {
+            key: 2,
+            title: t('ACCOUNT_PRICE.STEP.STEP_02'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: `$${item.secondStepPrice || item.price}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: `$${item.stepTwoProfitTarget}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepTwoMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepTwoMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: `${item.stepTwoTradeDays}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          },
+          {
+            key: 3,
+            title: t('ACCOUNT_PRICE.STEP.STEP_03'),
+            items: [
+              {
+                title: t('ACCOUNT_PRICE.TITLES.FEES'),
+                value: t('ACCOUNT_PRICE.VALUES.REFUNDABLE')
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'),
+                value: '/'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'),
+                value: `$${item.stepThreeMaxDailyLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'),
+                value: `$${item.stepThreeMaxLoss}`
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'),
+                value: '/'
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.REWARD_CYCLES'),
+                value: t('ACCOUNT_PRICE.VALUES.BI_WEEKLY', { percent: '80%' })
+              },
+              {
+                title: t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'),
+                value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
+              }
+            ]
+          }
+        ]
       } else {
         // 两阶段挑战保持原有的三个步骤
         acc[item.balance] = [
