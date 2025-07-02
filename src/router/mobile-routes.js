@@ -52,6 +52,8 @@ import AffiliateWithdrawHistory from '@/views/affiliate/AffiliateWithdrawHistory
 import AboutUs from '@/views/about-us/index.vue'
 import Download from '@/views/download/index.vue'
 import DownloadFaqDetail from '@/views/download/FaqDetail.vue'
+import TermsOfUse from '@/views/home/terms/index.vue'
+import Free1k from '@/views/home/free1k/free1k.vue'
 
 // 移动端的路由配置
 export const mobileNestedRoutes = [
@@ -95,6 +97,16 @@ export const mobileNestedRoutes = [
             path: 'leaderboard',
             name: ROUTES.LEADERBOARD,
             component: Leaderboard
+          },
+          {
+            path: 'terms',
+            name: ROUTES.TERMS,
+            component: TermsOfUse
+          },
+          {
+            path: 'free1k',
+            name: ROUTES.FREE1K,
+            component: Free1k
           }
         ]
       },
