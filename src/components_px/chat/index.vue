@@ -15,7 +15,7 @@
       </div> -->
     </div>
 
-    <AIChat v-if="type === 'AI'" @changeType="() => (type = 'Human')" />
+    <AIChat v-if="type === 'AI'" @changeType="handleCheckHuman" />
     <HumanChat v-else @changeType="() => (type = 'AI')" />
   </div>
 </template>

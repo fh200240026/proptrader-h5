@@ -14,7 +14,6 @@ const emit = defineEmits(['changeType'])
 const loading = ref(true)
 
 const handleAiMessageCallback = e => {
-  console.log(1111, e)
   if (e.data === 'live-chat') {
     emit('changeType')
   }
