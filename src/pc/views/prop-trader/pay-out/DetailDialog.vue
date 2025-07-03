@@ -1,6 +1,6 @@
 <template>
   <teleport to="body">
-    <van-dialog v-model:show="open" class-name="detail-modal-pc" :close-on-click-overlay="true">
+    <van-dialog v-model:show="open" class-name="detail-modal" :close-on-click-overlay="true">
       <div class="detail-content" ref="contentRef">
         <div class="header">
           <img class="img" src="@/assets/images/logo/logo-white2.png" alt="" />
@@ -18,7 +18,14 @@
             <div class="price">${{ data.amount }}</div>
           </div>
           <div class="info-erwei">
-            <img class="erwei-img" src="@/assets/images/certificate_erwei.png" alt="" />
+            <qrcode-vue
+              value="https://vproptrader.com"
+              :size="70"
+              level="H"
+              render-as="svg"
+              class="erwei-qrcode"
+            ></qrcode-vue>
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">
@@ -48,6 +55,7 @@ import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getPayoutCertificate } from '@/server/api/withdraw-log'
 import html2canvas from 'html2canvas'
+import QrcodeVue from 'qrcode.vue'
 
 const props = defineProps({
   open: {
@@ -183,14 +191,13 @@ const handleCustomClose = () => {
 </script>
 
 <style lang="scss">
-.detail-modal-pc {
+.detail-modal {
+  padding-top: 40px;
   border-radius: 0 !important;
   background-color: transparent !important;
-  position: fixed;
-  transform: scale(1.2) translateY(-25%);
+  position: relative;
 
   .detail-content {
-    // width: 500px;
     border-radius: 0 !important;
     background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
     color: #fff !important;
@@ -266,6 +273,7 @@ const handleCustomClose = () => {
     }
 
     .info-erwei {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -275,9 +283,26 @@ const handleCustomClose = () => {
       background-color: #fff;
       border-radius: 4px;
 
-      .erwei-img {
+      .erwei-qrcode {
         width: 70px;
         height: 70px;
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .qrcode-logo {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 25px;
+        height: 25px;
+        padding: 2px;
+        transform: translate(-50%, -50%);
+        background-color: #fff;
+        border-radius: 2px;
       }
     }
   }
