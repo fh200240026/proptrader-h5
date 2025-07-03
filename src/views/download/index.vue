@@ -188,7 +188,9 @@ const handleDownload = async platform => {
 
   if (link) {
     try {
-      window.open(link, '_self')
+      // 如果是web平台，在新窗口打开；其他平台在当前窗口打开
+      const target = platform === 'web' ? '_blank' : '_self'
+      window.open(link, target)
     } catch (error) {
       console.error('Failed to open download link:', error)
       showToast(t('ERRORS.OPEN_DOWNLOAD_LINK'))

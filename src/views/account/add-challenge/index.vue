@@ -468,23 +468,31 @@
     <div class="bottom-buttons" v-touch>
       <div v-loading="actualAmountLoading" class="estimated-price">
         <div class="price">
-          <span class="current-price">
-            {{ displayPrice }}
-            <span
-              v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
-              class="currency-text"
-              >{{ currentCurrency }}</span
-            >
-          </span>
+          <div class="price-amounts">
+            <span class="current-price">
+              {{ displayPrice }}
+              <span
+                v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                class="currency-text"
+                >{{ currentCurrency }}</span
+              >
+            </span>
 
-          <span v-if="Number(discountedPrice) !== originalPrice" class="original-price">
-            {{ displayOriginalPrice }}
             <span
-              v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
-              class="currency-text"
-              >{{ currentCurrency }}</span
+              v-if="Number(discountedPrice) !== originalPrice && formData.challengeType !== 4"
+              class="original-price"
             >
-          </span>
+              {{ displayOriginalPrice }}
+              <span
+                v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                class="currency-text"
+                >{{ currentCurrency }}</span
+              >
+            </span>
+          </div>
+
+          <!-- Climber特殊显示 -->
+          <div v-if="formData.challengeType === 4" class="step-label">Step 1</div>
         </div>
         <div class="label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
       </div>
@@ -1008,6 +1016,10 @@ const originalPrice = computed(() => {
 })
 
 const currentPrice = computed(() => {
+  // 当选择Climber时，使用firstStepPrice；否则使用price
+  if (formData.challengeType === 4) {
+    return selectedPriceInfo.value?.firstStepPrice || 0
+  }
   return selectedPriceInfo.value?.price || 0
 })
 
@@ -2661,10 +2673,17 @@ const openTermsAndConditions = () => {
 
     .price {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
       color: $primary-color;
+
+      .price-amounts {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
 
       .current-price {
         color: $primary-color;
@@ -2677,6 +2696,14 @@ const openTermsAndConditions = () => {
           font-size: 16px;
           margin-left: -2px;
         }
+      }
+
+      .step-label {
+        color: #fff;
+        font-size: 10px;
+        font-weight: 500;
+
+        // opacity: 0.8;
       }
 
       .original-price {

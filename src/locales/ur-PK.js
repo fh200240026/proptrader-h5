@@ -1665,7 +1665,12 @@ export const TEXTS = {
       BUY_CHALLENGE: 'چیلنج خریدیں',
       FOR_ACCOUNT: '{balance} اکاؤنٹ کے لیے',
       BUY_ONE_GET_ONE_FREE: '1 خریدیں 1 مفت پائیں',
-      AVAILABLE_COUPON: 'موجودہ کوپن'
+      AVAILABLE_COUPON: 'موجودہ کوپن',
+      PRICE_DESCRIPTION: 'قیمت کی وضاحت',
+      PAY_FIRST_CHALLENGE: 'پہلے قدم پر صرف {price} پر سراغ راہ لے جائیں۔',
+      PAY_AFTER_PASSING_STEP1: 'پہلے قدم پر صرف {price} پر سراغ راہ لے جائیں۔',
+      PAY_ONLY_AFTER_PASSING_STEP1_SHORT: 'پہلے قدم پر صرف {price} پر سراغ راہ لے جائیں۔',
+      PAY_AFTER_PASSING_STEP1_DETAIL: 'پہلے قدم پر صرف {price} پر سراغ راہ لے جائیں۔'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'عالمی سطح پر ٹریڈرز کی آمدنی',

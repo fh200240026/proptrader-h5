@@ -95,7 +95,7 @@
     <!-- 账户金额选择 -->
     <div
       class="balance-selector"
-      :class="{ 'needs-scroll': needsScroll }"
+      :class="{ 'needs-scroll': needsScroll, 'few-options-centered': hasFewOptions }"
       ref="balanceSelectorRef"
       v-option-group="{
         value: selectedBalance,
@@ -297,9 +297,58 @@
 
     <!-- 价格按钮 -->
     <div class="price-button-container">
-      <div class="price-display">
+      <!-- Climber 特殊价格显示 -->
+      <div v-if="selectedPhase === 'climber'" class="climber-price-container">
+        <div class="step-section price-step-section">
+          <div class="price-header">
+            <!-- <div class="price-icon"></div> -->
+            <div class="price-title">{{ t('HOME.ACCOUNTSIZE.PRICE_DESCRIPTION') }}</div>
+          </div>
+          <div class="price-content">
+            <div class="price-row">
+              <div class="price-step-header" @click="toggleStep1Expanded">
+                <span class="price-step-label">
+                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 1:
+                  <span class="price-amount">${{ firstStepPrice }}</span>
+                </span>
+                <van-icon
+                  name="arrow"
+                  class="price-arrow-icon"
+                  :class="{ expanded: step1Expanded }"
+                />
+              </div>
+              <div v-show="step1Expanded" class="price-step-desc">
+                {{ t('HOME.ACCOUNTSIZE.PAY_FIRST_CHALLENGE', { price: firstStepPrice }) }}
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-step-header" @click="toggleStep2Expanded">
+                <span class="price-step-label">
+                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 2:
+                  <span class="price-amount">${{ secondStepPrice }}</span>
+                  {{ t('HOME.ACCOUNTSIZE.PAY_ONLY_AFTER_PASSING_STEP1_SHORT') }}
+                </span>
+                <van-icon
+                  name="arrow"
+                  class="price-arrow-icon"
+                  :class="{ expanded: step2Expanded }"
+                />
+              </div>
+              <div v-show="step2Expanded" class="price-step-desc">
+                {{
+                  t('HOME.ACCOUNTSIZE.PAY_AFTER_PASSING_STEP1_DETAIL', { price: secondStepPrice })
+                }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 其他类型的价格显示 -->
+      <div v-else class="price-display">
         {{ currentPrice }} {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}
       </div>
+
       <van-button class="buy-challenge-button" type="primary" @click="goToChallenge">
         {{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}
       </van-button>
@@ -360,6 +409,19 @@ const climberAllData = ref(null)
 const selectedPhase = ref('two-phase')
 const selectedVbsType = ref('basic')
 const selectedBalance = ref('')
+
+// Climber 价格展开状态
+const step1Expanded = ref(false)
+const step2Expanded = ref(false)
+
+// 切换展开状态的方法
+const toggleStep1Expanded = () => {
+  step1Expanded.value = !step1Expanded.value
+}
+
+const toggleStep2Expanded = () => {
+  step2Expanded.value = !step2Expanded.value
+}
 
 const balanceOptions = computed(() => {
   let currentPhaseFullData = null
@@ -423,7 +485,7 @@ const showInfoDialog = async (row, stepIndex = null) => {
         const balance = currentBalanceValue.value
         const fieldName = maxDailyLossFieldMap[stepIndex]
         const maxDailyLoss = Math.abs(currentOption[fieldName] || 0)
-        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(1)
+        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(0)
 
         // 计算示例数值
         const lossExample1 = _formatNumberWithCommas(maxDailyLoss * 0.8)
@@ -475,8 +537,8 @@ const showInfoDialog = async (row, stepIndex = null) => {
         const maxTotalLoss = Math.abs(currentOption[fieldName] || 0)
 
         // 计算动态数值
-        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(1)
-        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(1)
+        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(0)
+        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(0)
         const remainAmount = _formatNumberWithCommas(balance - maxTotalLoss)
 
         const dialogContent = {
@@ -970,8 +1032,29 @@ const isLastStep = index => {
   return index === data.length - 1
 }
 
+// 判断是否为选项较少的情况，需要居中显示
+const hasFewOptions = computed(() => {
+  return balanceOptions.value.length <= 4
+})
+
+// Climber 价格参数
+const firstStepPrice = computed(() => {
+  if (selectedPhase.value !== 'climber') return ''
+  const currentOption = getCurrentOption.value
+  return currentOption?.firstStepPrice || '$2.99'
+})
+
+const secondStepPrice = computed(() => {
+  if (selectedPhase.value !== 'climber') return ''
+  const currentOption = getCurrentOption.value
+  return currentOption?.secondStepPrice || '$26.99'
+})
+
 watch(selectedPhase, () => {
   selectedBalance.value = balanceOptions.value[0]
+  // 重置 Climber 价格展开状态
+  step1Expanded.value = false
+  step2Expanded.value = false
   // 切换phase后重新检查是否需要滚动
   nextTick(() => {
     checkNeedsScroll()
@@ -1032,9 +1115,11 @@ watch(selectedPhase, () => {
     align-items: center;
     flex: 1;
     height: 40px;
+    padding: 0 4px;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: 500;
+    text-align: center;
     border-radius: 12px;
 
     &:active {
@@ -1145,6 +1230,12 @@ watch(selectedPhase, () => {
   &.needs-scroll {
     margin-right: -15px;
     border-radius: 12px 0 0 12px;
+  }
+
+  &.few-options-centered {
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto 24px;
   }
 
   .balance-option {
@@ -1361,6 +1452,95 @@ watch(selectedPhase, () => {
     font-weight: bold;
     line-height: 24px;
     text-align: center;
+  }
+
+  // Climber 价格显示样式
+  .climber-price-container {
+    width: 100%;
+    margin: 18px 0 24px;
+
+    .price-step-section {
+      margin-bottom: 0;
+      background: rgb(255 255 255 / 10%);
+      border-radius: 12px;
+    }
+
+    .price-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+
+      .price-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+
+        // background-image: url('@/assets/images/home/home-star-icon@2x.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+
+      .price-title {
+        width: 100%;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+
+    .price-content {
+      padding: 0 16px 12px;
+
+      .price-row {
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .price-step-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          padding: 4px 0;
+
+          .price-arrow-icon {
+            color: rgb(255 255 255 / 60%);
+            font-size: 12px;
+            transform: rotate(90deg);
+            transition: transform 0.2s ease;
+
+            &.expanded {
+              transform: rotate(270deg);
+            }
+          }
+        }
+
+        .price-step-label {
+          flex: 1;
+          color: #fff;
+          font-size: 13px;
+          font-weight: 700;
+
+          .price-amount {
+            color: $primary-color;
+            font-weight: 700;
+          }
+        }
+
+        .price-step-desc {
+          color: rgb(255 255 255 / 80%);
+          font-size: 12px;
+          font-weight: normal;
+          line-height: 1.3;
+          margin-top: 8px;
+          padding-left: 8px;
+          border-left: 2px solid rgb(255 255 255 / 20%);
+        }
+      }
+    }
   }
 
   .buy-challenge-button {

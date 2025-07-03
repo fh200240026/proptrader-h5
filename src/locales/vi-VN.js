@@ -1651,7 +1651,13 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       BUY_CHALLENGE: 'Mua thử thách',
       FOR_ACCOUNT: 'cho tài khoản {balance}',
       BUY_ONE_GET_ONE_FREE: 'Mua 1 tặng 1',
-      AVAILABLE_COUPON: 'Có khả năng sử dụng'
+      AVAILABLE_COUPON: 'Có khả năng sử dụng',
+      PRICE_DESCRIPTION: 'Mô tả giá',
+      PAY_FIRST_CHALLENGE: 'Chỉ cần thanh toán {price} để tham gia thử thách thứ nhất.',
+      PAY_AFTER_PASSING_STEP1: 'Thanh toán sau khi vượt qua Bước 1',
+      PAY_ONLY_AFTER_PASSING_STEP1_SHORT: 'Thanh toán sau khi vượt qua Bước 1',
+      PAY_AFTER_PASSING_STEP1_DETAIL:
+        'Sau khi vượt qua Bước 1, bạn có thể tham gia thử thách thứ hai bằng cách thanh toán {price}.'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Thu nhập của Trader trên toàn cầu',

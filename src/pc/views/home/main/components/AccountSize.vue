@@ -314,9 +314,59 @@
 
       <!-- 价格和购买按钮 -->
       <div class="pc-purchase-section">
-        <div class="pc-price-display">
+        <!-- Climber 特殊价格显示 -->
+        <div v-if="selectedPhase === 'climber'" class="pc-climber-price-container">
+          <div class="pc-price-step-section">
+            <div class="pc-price-header">
+              <div class="pc-price-title">{{ t('HOME.ACCOUNTSIZE.PRICE_DESCRIPTION') }}</div>
+            </div>
+            <div class="pc-price-content">
+              <div class="pc-price-row">
+                <div class="pc-price-step-header" @click="toggleStep1Expanded">
+                  <span class="pc-price-step-label">
+                    {{ t('HOME.ACCOUNTSIZE.STEP') }} 1:
+                    <span class="pc-price-amount">${{ firstStepPrice }}</span>
+                  </span>
+                  <van-icon
+                    name="arrow"
+                    class="pc-price-arrow-icon"
+                    :class="{ expanded: step1Expanded }"
+                  />
+                </div>
+                <div v-show="step1Expanded" class="pc-price-step-desc">
+                  {{ t('HOME.ACCOUNTSIZE.PAY_FIRST_CHALLENGE', { price: '$' + firstStepPrice }) }}
+                </div>
+              </div>
+              <div class="pc-price-row">
+                <div class="pc-price-step-header" @click="toggleStep2Expanded">
+                  <span class="pc-price-step-label">
+                    {{ t('HOME.ACCOUNTSIZE.STEP') }} 2:
+                    <span class="pc-price-amount">${{ secondStepPrice }}</span>
+                    {{ t('HOME.ACCOUNTSIZE.PAY_ONLY_AFTER_PASSING_STEP1_SHORT') }}
+                  </span>
+                  <van-icon
+                    name="arrow"
+                    class="pc-price-arrow-icon"
+                    :class="{ expanded: step2Expanded }"
+                  />
+                </div>
+                <div v-show="step2Expanded" class="pc-price-step-desc">
+                  {{
+                    t('HOME.ACCOUNTSIZE.PAY_AFTER_PASSING_STEP1_DETAIL', {
+                      price: '$' + secondStepPrice
+                    })
+                  }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 其他类型的价格显示 -->
+        <div v-else class="pc-price-display">
           {{ currentPrice }} {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}
         </div>
+
         <button class="pc-buy-button" @click="goToChallenge">
           {{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}
         </button>
@@ -378,6 +428,19 @@ const climberAllData = ref(null)
 const selectedPhase = ref('one-phase')
 const selectedVbsType = ref('basic')
 const selectedBalance = ref('')
+
+// Climber 价格展开状态
+const step1Expanded = ref(false)
+const step2Expanded = ref(false)
+
+// 切换展开状态的方法
+const toggleStep1Expanded = () => {
+  step1Expanded.value = !step1Expanded.value
+}
+
+const toggleStep2Expanded = () => {
+  step2Expanded.value = !step2Expanded.value
+}
 
 const balanceOptions = computed(() => {
   let currentPhaseFullData = null
@@ -1006,6 +1069,25 @@ const isLastStep = index => {
   const data = currentConditionData.value
   return index === data.length - 1
 }
+
+// Climber 价格参数
+const firstStepPrice = computed(() => {
+  if (selectedPhase.value !== 'climber') return ''
+  const currentOption = getCurrentOption.value
+  return currentOption?.firstStepPrice || '2.99'
+})
+
+const secondStepPrice = computed(() => {
+  if (selectedPhase.value !== 'climber') return ''
+  const currentOption = getCurrentOption.value
+  return currentOption?.secondStepPrice || '26.99'
+})
+
+watch(selectedPhase, () => {
+  // 重置 Climber 价格展开状态
+  step1Expanded.value = false
+  step2Expanded.value = false
+})
 </script>
 
 <style lang="scss" scoped>
@@ -1240,7 +1322,6 @@ const isLastStep = index => {
 }
 
 .pc-step-card {
-  width: 720px;
   padding: 24px;
   background: rgb(255 255 255 / 8%);
   border-radius: 16px;
@@ -1388,6 +1469,95 @@ const isLastStep = index => {
     font-weight: bold;
     text-align: center;
     line-height: 24px;
+  }
+
+  // PC端 Climber 价格显示样式
+  .pc-climber-price-container {
+    width: 100%;
+    max-width: 540px;
+    margin: 48px auto;
+
+    .pc-price-step-section {
+      width: 540px;
+      background: rgb(255 255 255 / 10%);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+    }
+
+    .pc-price-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 24px;
+
+      .pc-price-title {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+
+    .pc-price-content {
+      padding: 0 24px 20px;
+
+      .pc-price-row {
+        margin-bottom: 12px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .pc-price-step-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          padding: 8px 0;
+          transition: all 0.2s ease;
+
+          &:hover {
+            opacity: 0.8;
+          }
+
+          .pc-price-arrow-icon {
+            color: rgb(255 255 255 / 60%);
+            font-size: 16px;
+            transform: rotate(90deg);
+            transition: transform 0.3s ease;
+
+            &.expanded {
+              transform: rotate(270deg);
+            }
+          }
+        }
+
+        .pc-price-step-label {
+          flex: 1;
+          color: #fff;
+          font-size: 18px;
+          font-weight: 600;
+          text-align: left;
+
+          .pc-price-amount {
+            margin: 0 4px;
+            color: $primary-color;
+            font-weight: 700;
+          }
+        }
+
+        .pc-price-step-desc {
+          color: rgb(255 255 255 / 80%);
+          font-size: 16px;
+          font-weight: normal;
+          line-height: 1.4;
+          margin-top: 12px;
+          padding-left: 12px;
+          border-left: 3px solid rgb(255 255 255 / 20%);
+          text-align: left;
+        }
+      }
+    }
   }
 
   .pc-buy-button {

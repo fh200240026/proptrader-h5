@@ -1637,7 +1637,12 @@ export const TEXTS = {
       BUY_CHALLENGE: '购买挑战',
       FOR_ACCOUNT: '{balance} 账户',
       BUY_ONE_GET_ONE_FREE: '买1送1',
-      AVAILABLE_COUPON: '可用优惠券'
+      AVAILABLE_COUPON: '可用优惠券',
+      PRICE_DESCRIPTION: '价格说明',
+      PAY_FIRST_CHALLENGE: '仅需支付 {price} 即可参加第一阶段挑战。',
+      PAY_AFTER_PASSING_STEP1: '通过第一阶段后再付款',
+      PAY_ONLY_AFTER_PASSING_STEP1_SHORT: '通过第一阶段后再付款',
+      PAY_AFTER_PASSING_STEP1_DETAIL: '通过第一阶段后，您可以支付 {price} 参加第二阶段挑战。'
     },
     GLOBAL_EARNINGS: {
       TITLE: '全球交易者收益',

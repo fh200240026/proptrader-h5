@@ -1668,7 +1668,13 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       BUY_CHALLENGE: 'Buy Challenge',
       FOR_ACCOUNT: 'for {balance} account',
       BUY_ONE_GET_ONE_FREE: 'Buy 1 Get 1 Free',
-      AVAILABLE_COUPON: 'Available coupon'
+      AVAILABLE_COUPON: 'Available coupon',
+      PRICE_DESCRIPTION: 'Price Description',
+      PAY_FIRST_CHALLENGE: 'Pay just {price} to participate in the first challenge.',
+      PAY_AFTER_PASSING_STEP1: 'Pay only after passing Step 1',
+      PAY_ONLY_AFTER_PASSING_STEP1_SHORT: 'Pay only after passing Step 1',
+      PAY_AFTER_PASSING_STEP1_DETAIL:
+        'After the first step, you can participate in the second challenge by paying {price}.'
     },
     GLOBAL_EARNINGS: {
       TITLE: 'Earned by Traders Globally',
