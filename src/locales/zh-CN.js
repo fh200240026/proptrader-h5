@@ -2132,7 +2132,8 @@ time.<br/>
     TYPE: '类型',
     AMOUNT: '金额',
     STATE: '状态',
-    CREATE_TIME: '创建时间'
+    CREATE_TIME: '创建时间',
+    action: '操作'
   },
   REGISTER: {
     INFO: '享受大折扣，低至5折！',

@@ -2204,7 +2204,8 @@ time.<br/>
     TYPE: 'Type',
     AMOUNT: 'Amount',
     STATE: 'State',
-    CREATE_TIME: 'Create Time'
+    CREATE_TIME: 'Create Time',
+    ACTION: 'Action'
   },
   REGISTER: {
     INFO: 'Get the big discount,up to 50%off',

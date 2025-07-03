@@ -2146,7 +2146,8 @@ time.<br/>
     TYPE: 'Jenis',
     AMOUNT: 'Jumlah',
     STATE: 'Status',
-    CREATE_TIME: 'Masa Dibuat'
+    CREATE_TIME: 'Masa Dibuat',
+    action: 'Tindakan'
   },
   REGISTER: {
     INFO: 'Dapatkan diskaun besar, sehingga 50%!',

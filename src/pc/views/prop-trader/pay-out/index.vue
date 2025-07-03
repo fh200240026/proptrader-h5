@@ -69,9 +69,22 @@
           </el-table-column>
 
           <!-- Create Time 列 -->
-          <el-table-column :label="t('PAYOUT_DETAIL.CREATE_TIME')" min-width="250" align="right">
+          <el-table-column :label="t('PAYOUT_DETAIL.CREATE_TIME')" min-width="250" align="center">
             <template #default="{ row }">
               <div class="create-time-cell">{{ row.createTime }}</div>
+            </template>
+          </el-table-column>
+
+          <!-- 操作列 -->
+          <el-table-column :label="t('PAYOUT_DETAIL.ACTION')" min-width="250" align="center">
+            <template #default="{ row }">
+              <el-button
+                v-if="row.type === 0 && row.state === 1"
+                link
+                type="primary"
+                @click="handleShowDetail(row)"
+                >{{ t('ME.TRANSACTION_LIST.LABELS.BUTTONS') }}</el-button
+              >
             </template>
           </el-table-column>
         </el-table>
@@ -90,6 +103,8 @@
       </div>
     </div>
   </div>
+  <!-- 详情弹窗 -->
+  <DetailDialog v-model:open="open" :data="erweiDetail" />
 </template>
 
 <script setup>
@@ -100,6 +115,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { Key } from '@element-plus/icons-vue'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
 import { ROUTES } from '@/constants/routes'
+import DetailDialog from './DetailDialog.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -155,6 +171,14 @@ const fetchDetails = async (page = 1) => {
 const handlePageChange = page => {
   currentPage.value = page
   fetchDetails(page)
+}
+
+// 展示详情弹窗相关
+const open = ref(false)
+const erweiDetail = ref({})
+const handleShowDetail = item => {
+  open.value = true
+  erweiDetail.value = item
 }
 
 onMounted(() => {

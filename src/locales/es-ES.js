@@ -2157,7 +2157,8 @@ time.<br/>
     TYPE: 'Tipo',
     AMOUNT: 'Cantidad',
     STATE: 'Estado',
-    CREATE_TIME: 'Fecha de creación'
+    CREATE_TIME: 'Fecha de creación',
+    action: 'Acción'
   },
   REGISTER: {
     INFO: 'Obtén un gran descuento, hasta 50% de descuento',
