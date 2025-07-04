@@ -525,7 +525,7 @@ const currentPdfTitle = ref('')
 // Form data
 const formData = reactive({
   currency: 'USD',
-  challengeType: 0, // 默认2 Step
+  challengeType: 0, // 将在 initializeFormData 中设置
   balance: '',
   accountType: 'basic',
   paymentMethod: 0,
@@ -1131,8 +1131,8 @@ const handleConfirm = async () => {
 // 添加路由参数处理函数 - 参考移动端实现
 const setChallengeType = () => {
   if (route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY') {
-    // 当来自PayLaterPay时，固定为2阶段挑战
-    return 0
+    // 当来自PayLaterPay时，固定为climber挑战
+    return 4
   }
   // 检查路由参数是否特别指定了instant类型
   if (route.query.challengeType === '3') {

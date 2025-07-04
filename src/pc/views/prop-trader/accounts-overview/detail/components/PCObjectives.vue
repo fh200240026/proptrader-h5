@@ -43,19 +43,13 @@
     </div>
 
     <!-- 支付弹窗 -->
-    <el-dialog
+    <PCPayLaterBuyNowDialog
       v-model="showPayLaterBuyNowDialog"
-      :title="t('PAY_LATER.DIALOG_TITLE')"
-      width="500px"
-      destroy-on-close
-    >
-      <!-- <pay-later-content
-        :challenge-amount="accountBalance"
-        :ftmo-challenge-order-id="ftmoChallengeOrderId"
-        @confirm="handlePayLaterBuyNowConfirm"
-        @cancel="handlePayLaterBuyNowCancel"
-      /> -->
-    </el-dialog>
+      :challenge-amount="accountBalance"
+      :ftmo-challenge-order-id="ftmoChallengeOrderId"
+      @confirm="handlePayLaterBuyNowConfirm"
+      @cancel="handlePayLaterBuyNowCancel"
+    />
   </div>
 </template>
 
@@ -64,7 +58,7 @@ import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { useRouter, useRoute } from 'vue-router'
-// import PayLaterContent from '@/pc/components/PayLaterContent.vue'
+import PCPayLaterBuyNowDialog from './PCPayLaterBuyNowDialog.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { nextLevelApi } from '@/server/api/next-level'
@@ -76,7 +70,6 @@ const route = useRoute()
 const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
 const showPayLaterBuyNowDialog = ref(false)
-const accountBalance = ref(2000) // 默认值，将从API获取
 
 // 定义emits
 const emit = defineEmits(['data-refreshed'])
@@ -114,6 +107,10 @@ const props = defineProps({
     default: 0
   },
   challengeType: {
+    type: Number,
+    default: 0
+  },
+  accountBalance: {
     type: Number,
     default: 0
   },
@@ -267,11 +264,11 @@ const handleNextLevel = async () => {
     if (error.code === '2000') {
       try {
         // 直接从API获取数据
-        const payLaterResponse = await getPayLaterDetailApi()
-        if (payLaterResponse?.data) {
-          // 更新账户余额数据
-          accountBalance.value = payLaterResponse.data.accountBalance || 2000
-        }
+        // const payLaterResponse = await getPayLaterDetailApi()
+        // if (payLaterResponse?.data) {
+        //   // 更新账户余额数据
+        //   accountBalance.value = payLaterResponse.data.accountBalance || 2000
+        // }
         // 显示支付弹窗
         showPayLaterBuyNowDialog.value = true
       } catch (payLaterError) {

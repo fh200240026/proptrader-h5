@@ -178,7 +178,6 @@ const route = useRoute()
 const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
 const showPayLaterBuyNowDialog = ref(false)
-const accountBalance = ref(2000) // 默认值，将从API获取
 const refreshing = ref(false)
 
 // Define emits
@@ -216,6 +215,10 @@ const props = defineProps({
     default: 0
   },
   challengeType: {
+    type: Number,
+    default: 0
+  },
+  accountBalance: {
     type: Number,
     default: 0
   }
@@ -306,11 +309,11 @@ const handleNextLevel = async () => {
     if (error.code === '2000') {
       try {
         // 直接从API获取数据
-        const payLaterResponse = await getPayLaterDetailApi()
-        if (payLaterResponse?.data) {
-          // 更新账户余额数据
-          accountBalance.value = payLaterResponse.data.accountBalance || 2000
-        }
+        // const payLaterResponse = await getPayLaterDetailApi()
+        // if (payLaterResponse?.data) {
+        //   // 更新账户余额数据
+        //   accountBalance.value = payLaterResponse.data.accountBalance || 2000
+        // }
         // 显示支付弹窗
         showPayLaterBuyNowDialog.value = true
       } catch (payLaterError) {

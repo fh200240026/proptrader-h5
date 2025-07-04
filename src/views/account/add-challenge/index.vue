@@ -492,7 +492,10 @@
           </div>
 
           <!-- Climber特殊显示 -->
-          <div v-if="formData.challengeType === 4" class="step-label">Step 1</div>
+          <div v-if="formData.challengeType === 4" class="step-label">
+            <template v-if="isFromPayLaterPay"> {{ t('HOME.ACCOUNTSIZE.STEP') }} 2 </template>
+            <template v-else> {{ t('HOME.ACCOUNTSIZE.STEP') }} 1 </template>
+          </div>
         </div>
         <div class="label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
       </div>
@@ -628,8 +631,8 @@ const isBuyOneGetOne = computed(() => {
 
 const setChallengeType = () => {
   if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
-    // 当来自PayLaterPay时，固定为2阶段挑战
-    return 0
+    // 当来自PayLaterPay时，固定为climber挑战
+    return 4
   }
   if (route.query.bannerId === '1897639122125926401') {
     return 1
@@ -646,7 +649,8 @@ const setChallengeType = () => {
 const setAccountType = () => {
   // 当来自PayLaterPay时，固定为基础账户类型
   if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
-    formData.accountType = 'basic'
+    formData.accountType =
+      accountPriceStore.accountPriceData?.options?.[0]?.accountType === 0 ? 'basic' : 'pro'
     return
   }
 

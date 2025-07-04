@@ -23,6 +23,7 @@
           :objectives="tradeDetail?.objectives"
           :step="tradeDetail?.step"
           :challenge-type="tradeDetail?.challengeType"
+          :account-balance="tradeDetail?.accountSize"
           @data-refreshed="fetchTradeDetail"
         />
 
