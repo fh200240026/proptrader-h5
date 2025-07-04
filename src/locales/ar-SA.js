@@ -2164,7 +2164,8 @@ time.<br/>
     TYPE: 'النوع',
     AMOUNT: 'المبلغ',
     STATE: 'الحالة',
-    CREATE_TIME: 'وقت الإنشاء'
+    CREATE_TIME: 'وقت الإنشاء',
+    action: 'إجراء'
   },
   REGISTER: {
     INFO: 'احصل على خصم كبير، حتى 50% خصم',

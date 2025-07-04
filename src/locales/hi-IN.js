@@ -2168,7 +2168,8 @@ time.<br/>
     TYPE: 'प्रकार',
     AMOUNT: 'राशि',
     STATE: 'स्थिति',
-    CREATE_TIME: 'बनाने का समय'
+    CREATE_TIME: 'बनाने का समय',
+    action: 'कार्रवाई'
   },
   REGISTER: {
     INFO: 'बड़ी छूट पाएं, 50% तक की छूट!'

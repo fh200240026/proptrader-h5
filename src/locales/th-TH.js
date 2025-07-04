@@ -2158,7 +2158,8 @@ time.<br/>
     TYPE: 'ประเภท',
     AMOUNT: 'จำนวนเงิน',
     STATE: 'สถานะ',
-    CREATE_TIME: 'เวลาที่สร้าง'
+    CREATE_TIME: 'เวลาที่สร้าง',
+    action: 'การดำเนินการ'
   },
   REGISTER: {
     INFO: 'รับส่วนลดใหญ่สูงสุด 50%!',

@@ -2169,7 +2169,8 @@ time.<br/>
     TYPE: 'Loại',
     AMOUNT: 'Số tiền',
     STATE: 'Trạng thái',
-    CREATE_TIME: 'Thời gian tạo'
+    CREATE_TIME: 'Thời gian tạo',
+    action: 'Hành động'
   },
   REGISTER: {
     INFO: 'Nhận giảm giá lớn, lên đến 50%!',

@@ -2171,7 +2171,8 @@ time.<br/>
     TYPE: 'Tipe',
     AMOUNT: 'Jumlah',
     STATE: 'Status',
-    CREATE_TIME: 'Waktu Dibuat'
+    CREATE_TIME: 'Waktu Dibuat',
+    action: 'Tindakan'
   },
   REGISTER: {
     INFO: 'Dapatkan diskon besar, hingga 50%!',

@@ -18,7 +18,14 @@
             <div class="price">${{ data.amount }}</div>
           </div>
           <div class="info-erwei">
-            <img class="erwei-img" src="@/assets/images/certificate_erwei.png" alt="" />
+            <qrcode-vue
+              value="https://vproptrader.com"
+              :size="70"
+              level="H"
+              render-as="svg"
+              class="erwei-qrcode"
+            ></qrcode-vue>
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">
@@ -48,6 +55,7 @@ import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getPayoutCertificate } from '@/server/api/withdraw-log'
 import html2canvas from 'html2canvas'
+import QrcodeVue from 'qrcode.vue'
 
 const props = defineProps({
   open: {
@@ -265,6 +273,7 @@ const handleCustomClose = () => {
     }
 
     .info-erwei {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -274,9 +283,26 @@ const handleCustomClose = () => {
       background-color: #fff;
       border-radius: 4px;
 
-      .erwei-img {
+      .erwei-qrcode {
         width: 70px;
         height: 70px;
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .qrcode-logo {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 25px;
+        height: 25px;
+        padding: 2px;
+        transform: translate(-50%, -50%);
+        background-color: #fff;
+        border-radius: 2px;
       }
     }
   }

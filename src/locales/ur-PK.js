@@ -2182,7 +2182,8 @@ time.<br/>
     TYPE: 'قسم',
     AMOUNT: 'رقم',
     STATE: 'حالت',
-    CREATE_TIME: 'تخلیق کا وقت'
+    CREATE_TIME: 'تخلیق کا وقت',
+    action: 'عمل'
   },
   REGISTER: {
     INFO: 'بڑی رعایت حاصل کریں، 50% تک کی چھوٹ!',
