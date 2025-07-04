@@ -71,18 +71,60 @@
       }}</span>
     </div>
     <!-- 非快速 -->
-    <el-table v-if="!quick" :data="data" class="challenge-table">
-      <el-table-column label="" min-width="200" prop="title"> </el-table-column>
+    <el-table
+      v-if="!quick"
+      :data="tableDataWithExpanded"
+      class="challenge-table"
+      row-key="id"
+      ref="tableRef"
+      @row-click="handleRowClick"
+      :show-header="true"
+      :span-method="spanMethod"
+      :header-cell-class-name="headerCellClassName"
+    >
+      <el-table-column label="" min-width="200">
+        <template #default="{ row }">
+          <div v-if="!row.isExpanded" class="label-cell">
+            <span>{{ row.title }}</span>
+            <el-icon
+              v-if="row.expandable"
+              class="expand-icon"
+              :class="{ 'is-expanded': expandedRows.includes(row.title) }"
+              @click.stop="handleExpandClick(row)"
+            >
+              <ArrowDown />
+            </el-icon>
+          </div>
+          <div v-else class="expanded-content-cell">
+            <div v-html="row.expandContent" class="expand-content"></div>
+            <div
+              v-if="row.videoKey && DIALOG_CONFIG[row.videoKey]?.videoUrl"
+              class="video-container"
+            >
+              <iframe
+                width="560"
+                height="315"
+                :src="getEmbedVideoUrl(DIALOG_CONFIG[row.videoKey]?.videoUrl)"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column
         v-if="challengeType !== 3"
         :label="`1.${$t('PC.PROP_TRADER.HOME.CHALLENGE.CHALLENGE_PHASE')}`"
-        min-width="200"
+        min-width="300"
         prop="challenge"
+        label-class-name="challenge-phase-header"
       >
         <template #default="scope">
           <div style="font-weight: bold">
             <span
-              v-if="scope.$index === 0 && scope.row.discountRate !== 1"
+              v-if="scope.$index === 0 && scope.row.discountRate !== 1 && challengeType !== 4"
               :style="{
                 marginRight: '5px',
                 textDecoration: 'line-through',
@@ -99,10 +141,11 @@
         </template>
       </el-table-column>
       <el-table-column
-        v-if="challengeType === 0"
+        v-if="challengeType === 0 || challengeType === 4"
         :label="`2.${$t('PC.PROP_TRADER.HOME.CHALLENGE.EVALUATION_PHASE')}`"
-        min-width="200"
+        min-width="300"
         prop="evaluation"
+        label-class-name="evaluation-phase-header"
       >
         <template #default="scope">
           <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#e35728' : 'unset' }">
@@ -118,12 +161,15 @@
               ? '2.Prop Trader'
               : '3.Prop Trader'
         "
-        min-width="200"
+        min-width="350"
         prop="elite"
+        label-class-name="prop-trader-header"
       >
         <template #default="scope">
           <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#e35728' : 'unset' }">
-            <el-icon v-if="scope.row.elite === 'close'"><CircleCloseFilled /></el-icon>
+            <el-icon v-if="scope.row.elite === 'close'" size="24" class="close-icon"
+              ><CircleCloseFilled
+            /></el-icon>
             <span v-else>{{ scope.row.elite }}</span>
           </div>
         </template>
@@ -166,8 +212,22 @@
 <script setup>
 import { getAccountPriceDataApi } from '@/server/api/account-price'
 import { t } from '@/plugins/i18n'
-import { watch } from 'vue'
-import { CircleCloseFilled } from '@element-plus/icons-vue'
+import { watch, ref, computed } from 'vue'
+import { CircleCloseFilled, ArrowDown } from '@element-plus/icons-vue'
+import { DIALOG_CONFIG } from '@/config/dialog-config'
+
+const tableRef = ref(null)
+
+const handleExpandClick = row => {
+  if (row.expandable) {
+    if (expandedRows.value.includes(row.title)) {
+      expandedRows.value = expandedRows.value.filter(title => title !== row.title)
+    } else {
+      expandedRows.value.push(row.title)
+    }
+  }
+}
+
 const challengeType = ref(0)
 // 挑战类型选项
 const challengeTypes = [
@@ -182,6 +242,10 @@ const challengeTypes = [
   {
     label: t('PC.PROP_TRADER.HOME.CHALLENGE.STEP2'),
     value: 0
+  },
+  {
+    label: t('HOME.ACCOUNTSIZE.CLIMBER'),
+    value: 4
   }
 ]
 
@@ -240,16 +304,25 @@ watch(
 const quick = ref(false)
 
 const data = computed(() => [
-  ...(challengeType !== 3
+  ...(challengeType.value !== 3
     ? [
         {
           title: t('PC.PROP_TRADER.HOME.CHALLENGE.fees'),
-          challenge: `$${realBalance.value.price}`,
-          evaluation: t('PC.PROP_TRADER.HOME.CHALLENGE.Free'),
+          challenge:
+            challengeType.value === 4
+              ? `$${realBalance.value.firstStepPrice}`
+              : `$${realBalance.value.price}`,
+          evaluation:
+            challengeType.value === 4
+              ? `$${realBalance.value.secondStepPrice}`
+              : t('PC.PROP_TRADER.HOME.CHALLENGE.Free'),
           elite: t('PC.PROP_TRADER.HOME.CHALLENGE.Refundable'),
           originalPrice: realBalance.value.originalPrice,
           discountRate: realBalance.value.discountRate,
-          balance: realBalance.value.balance
+          balance: realBalance.value.balance,
+          expandable: true,
+          expandContent: getFeesExpandContent(),
+          videoKey: 'fees'
         }
       ]
     : []),
@@ -257,31 +330,44 @@ const data = computed(() => [
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.profitTarget'),
     challenge: `$${realBalance.value.stepOneProfitTarget}`,
     evaluation: `$${realBalance.value.stepTwoProfitTarget}`,
-    elite: 'close'
+    elite: 'close',
+    expandable: true,
+    expandContent: getProfitTargetExpandContent(),
+    videoKey: 'profitTarget'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxDailyLoss'),
     challenge: `$${realBalance.value.stepOneMaxDailyLoss}`,
     evaluation: `$${realBalance.value.stepTwoMaxDailyLoss}`,
-    elite: `$${realBalance.value.stepThreeMaxDailyLoss}`
+    elite: `$${realBalance.value.stepThreeMaxDailyLoss}`,
+    expandable: true,
+    expandContent: getMaxDailyLossExpandContent(),
+    videoKey: 'maxDailyLoss'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxTotalLoss'),
     challenge: `$${realBalance.value.stepOneMaxLoss}`,
     evaluation: `$${realBalance.value.stepTwoMaxLoss}`,
-    elite: `$${realBalance.value.stepThreeMaxLoss}`
+    elite: `$${realBalance.value.stepThreeMaxLoss}`,
+    expandable: true,
+    expandContent: getMaxTotalLossExpandContent(),
+    videoKey: 'maxTotalLoss'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.minTradeDays'),
     challenge: `${realBalance.value.stepOneTradeDays}`,
     evaluation: `${realBalance.value.stepTwoTradeDays}`,
-    elite: 'close'
+    elite: 'close',
+    expandable: true,
+    expandContent: getMinTradingDaysExpandContent(),
+    videoKey: 'minTradingDays'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod'),
     challenge: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
     evaluation: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
-    elite: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited')
+    elite: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+    expandable: false
   }
 ])
 const quickData = computed(() => {
@@ -332,12 +418,236 @@ const quickColumns = computed(() => [
     minWidth: 200
   }))
 ])
+
+const expandedRows = ref([])
+const handleRowClick = row => {
+  if (!row.isExpanded && row.expandable) {
+    if (expandedRows.value.includes(row.title)) {
+      expandedRows.value = expandedRows.value.filter(title => title !== row.title)
+    } else {
+      expandedRows.value.push(row.title)
+    }
+  }
+}
+
+const tableDataWithExpanded = computed(() => {
+  const result = []
+  data.value.forEach((item, index) => {
+    // 添加原始行，给每行一个唯一的id
+    result.push({
+      ...item,
+      id: `row-${index}`,
+      isExpanded: false
+    })
+
+    // 如果这行是展开状态，添加展开内容行
+    if (item.expandable && expandedRows.value.includes(item.title)) {
+      result.push({
+        id: `expanded-${index}`,
+        isExpanded: true,
+        expandContent: item.expandContent,
+        videoKey: item.videoKey, // 添加 videoKey 字段
+        title: '',
+        challenge: '',
+        evaluation: '',
+        elite: ''
+      })
+    }
+  })
+  return result
+})
+
+const getColspan = () => {
+  let colCount = 1 // 第一列标题列
+  if (challengeType.value !== 3) colCount++ // Challenge Phase列
+  if (challengeType.value === 0 || challengeType.value === 4) colCount++ // Evaluation Phase列
+  colCount++ // Prop Trader列
+  return colCount
+}
+
+const spanMethod = ({ row, column, rowIndex, columnIndex }) => {
+  if (row.isExpanded) {
+    if (columnIndex === 0) {
+      return {
+        rowspan: 1,
+        colspan: getColspan()
+      }
+    } else {
+      return {
+        rowspan: 0,
+        colspan: 0
+      }
+    }
+  }
+  return {
+    rowspan: 1,
+    colspan: 1
+  }
+}
+
+const headerCellClassName = ({ column }) => {
+  if (column.label && column.label.includes('CHALLENGE_PHASE')) {
+    return 'challenge-phase-header'
+  }
+  if (column.label && column.label.includes('EVALUATION_PHASE')) {
+    return 'evaluation-phase-header'
+  }
+  if (column.label && column.label.includes('Prop Trader')) {
+    return 'prop-trader-header'
+  }
+  return ''
+}
+
+// 展开内容获取函数
+const getFeesExpandContent = () => {
+  const isTwo = challengeType.value === 0 ? '_two' : ''
+  const isInstant = challengeType.value === 3 ? '_instant' : ''
+  const isClimber = challengeType.value === 4 ? '_climber' : ''
+  return t(`TRADING_CONDITIONS_INFO.fees.message${isTwo}${isInstant}${isClimber}`)
+}
+
+const getProfitTargetExpandContent = () => {
+  const isTwo = challengeType.value === 0 ? '_two' : ''
+  const isInstant = challengeType.value === 3 ? '_instant' : ''
+  const isClimber = challengeType.value === 4 ? '_climber' : ''
+  return t(`TRADING_CONDITIONS_INFO.profitTarget.message${isTwo}${isInstant}${isClimber}`)
+}
+
+const getMaxDailyLossExpandContent = () => {
+  const isTwo = challengeType.value === 0 ? '_two' : ''
+  const isInstant = challengeType.value === 3 ? '_instant' : ''
+  const isClimber = challengeType.value === 4 ? '_climber' : ''
+
+  // 对于 Climber 类型，需要提供动态参数
+  if (challengeType.value === 4) {
+    const balance = realBalance.value.balance || 10000
+    const maxDailyLoss = Math.abs(realBalance.value.stepOneMaxDailyLoss || 0)
+    const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(0)
+
+    // 计算示例数值（参考 AccountSize.vue 的计算方式）
+    const lossExample1 = (maxDailyLoss * 0.8).toLocaleString()
+    const lossExample2 = (maxDailyLoss * 0.2).toLocaleString()
+    const profitExample1 = (maxDailyLoss * 0.2).toLocaleString()
+    const lossAffordable = (maxDailyLoss * 1.2).toLocaleString()
+    const lossExample3 = (maxDailyLoss * 0.4).toLocaleString()
+    const floatingLoss = (maxDailyLoss * 1.6).toLocaleString()
+    const totalLoss = (maxDailyLoss * 1.2).toLocaleString()
+    const dayProfit = (maxDailyLoss * 0.8).toLocaleString()
+    const openLoss = (maxDailyLoss * 1.4).toLocaleString()
+    const currentLoss = (maxDailyLoss * 0.6).toLocaleString()
+    const midnightLoss = (maxDailyLoss * 1.2).toLocaleString()
+
+    return t(`TRADING_CONDITIONS_INFO.maxDailyLoss.message_climber`, {
+      dailyLossRate,
+      balance: balance.toLocaleString(),
+      maxDailyLoss: maxDailyLoss.toLocaleString(),
+      lossExample1,
+      lossExample2,
+      profitExample1,
+      lossAffordable,
+      lossExample3,
+      floatingLoss,
+      totalLoss,
+      dayProfit,
+      openLoss,
+      currentLoss,
+      midnightLoss
+    })
+  }
+
+  return t(`TRADING_CONDITIONS_INFO.maxDailyLoss.message${isTwo}${isInstant}${isClimber}`)
+}
+
+const getMaxTotalLossExpandContent = () => {
+  const isTwo = challengeType.value === 0 ? '_two' : ''
+  const isInstant = challengeType.value === 3 ? '_instant' : ''
+  const isClimber = challengeType.value === 4 ? '_climber' : ''
+
+  // 对于 Climber 类型，需要提供动态参数
+  if (challengeType.value === 4) {
+    const balance = realBalance.value.balance || 10000
+    const maxTotalLoss = Math.abs(realBalance.value.stepOneMaxLoss || 0)
+    const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(0)
+    const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(0)
+    const remainAmount = (balance - maxTotalLoss).toLocaleString()
+
+    return t(`TRADING_CONDITIONS_INFO.maxTotalLoss.message_climber`, {
+      remainPercent,
+      balance: balance.toLocaleString(),
+      remainAmount,
+      maxLossRate
+    })
+  }
+
+  return t(`TRADING_CONDITIONS_INFO.maxTotalLoss.message${isTwo}${isInstant}${isClimber}`)
+}
+
+const getMinTradingDaysExpandContent = () => {
+  const isTwo = challengeType.value === 0 ? '_two' : ''
+  const isInstant = challengeType.value === 3 ? '_instant' : ''
+  const isClimber = challengeType.value === 4 ? '_climber' : ''
+
+  // 对于 Climber 类型，需要提供动态参数
+  if (challengeType.value === 4) {
+    const tradingDays = realBalance.value.stepOneTradeDays || 0
+    return t(`TRADING_CONDITIONS_INFO.minTradingDays.message_climber`, {
+      tradingDays
+    })
+  }
+
+  return t(`TRADING_CONDITIONS_INFO.minTradingDays.message${isTwo}${isInstant}${isClimber}`)
+}
+
+// 获取展开内容的视频URL
+const getExpandVideoUrl = row => {
+  console.log('rowsssssss: ', row)
+  if (!row.expandable || !row.videoKey) return ''
+
+  if (!DIALOG_CONFIG[row.videoKey]?.videoUrl) return ''
+
+  // 将YouTube URL转换为嵌入格式
+  const videoUrl = DIALOG_CONFIG[row.videoKey].videoUrl
+  try {
+    const url = new URL(videoUrl)
+    if (url.hostname === 'www.youtube.com' || url.hostname === 'youtube.com') {
+      const videoId = url.searchParams.get('v')
+      if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`
+      }
+    }
+  } catch (e) {
+    console.error('Invalid video URL:', e)
+  }
+
+  return ''
+}
+
+const getEmbedVideoUrl = videoUrl => {
+  if (!videoUrl) return ''
+  try {
+    const url = new URL(videoUrl)
+    if (url.hostname === 'www.youtube.com' || url.hostname === 'youtube.com') {
+      const videoId = url.searchParams.get('v')
+      if (videoId) {
+        return `https://www.youtube.com/embed/${videoId}`
+      }
+    }
+  } catch (e) {
+    console.error('Invalid video URL', e)
+  }
+  return ''
+}
 </script>
 
 <style lang="scss" scoped>
 .challenge-container {
   padding: 96px 65px 30px;
   background-color: #e8e9ed;
+  font-family: $font-family-sf-ui-display;
+
+  *:not(.el-icon, .el-icon *) {
+    font-family: $font-family-sf-ui-display;
+  }
 
   .color-primary {
     color: $primary-color;
@@ -404,25 +714,35 @@ const quickColumns = computed(() => [
     font-weight: bold;
   }
 
+  :deep(.el-table .cell) {
+    padding: 0 !important;
+  }
+
+  :deep(.close-icon) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+  }
+
   :deep(.challenge-table) {
     .el-table__header {
       th {
         padding: 16px;
-      }
-
-      th:nth-child(2) {
-        background-color: #818181;
         color: #fff;
       }
 
-      th:nth-child(3) {
-        background: linear-gradient(to right, #06869c 10%, #034854 100%);
-        color: #fff;
+      .challenge-phase-header {
+        background: rgb(129 129 129);
       }
 
-      th:nth-child(4) {
-        background: linear-gradient(to right, #eb8462 10%, #f56a00 100%);
-        color: #fff;
+      .evaluation-phase-header {
+        background: linear-gradient(to right, rgb(6 134 156) 10%, rgb(3 72 84) 100%);
+      }
+
+      .prop-trader-header {
+        background: linear-gradient(to right, rgb(235 132 98) 10%, rgb(252 93 41) 100%);
       }
     }
 
@@ -430,7 +750,138 @@ const quickColumns = computed(() => [
       td {
         padding: 16px;
         color: rgba(#000, 0.88);
+        border-bottom: 1px dashed #c6c6c6;
       }
+
+      td:first-child {
+        background: #fafafa;
+        border-right: 1px solid #e5e5e5;
+        font-weight: bold;
+      }
+
+      .el-table__row:last-child {
+        td {
+          border-bottom: none;
+        }
+      }
+    }
+
+    // 隐藏默认的展开图标但保持功能
+    .el-table__expand-column {
+      width: 0 !important;
+
+      .cell {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+    }
+
+    .label-cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+
+      .expand-icon {
+        transition: transform 0.3s;
+        color: #000;
+        cursor: pointer;
+
+        &.is-expanded {
+          transform: rotate(180deg);
+        }
+
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+
+    .expanded-content {
+      padding: 20px;
+      background-color: #f5f5f5;
+      margin-top: 10px;
+      border-radius: 4px;
+
+      p {
+        margin: 0;
+        color: #333;
+        font-size: 14px;
+        font-weight: 400;
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+    }
+
+    .expanded-content-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      color: #555;
+      font-size: 14px;
+      background-color: #f5f5f5;
+      box-shadow: inset 0 1px 12px -5px;
+
+      .expand-content {
+        width: 100%;
+      }
+
+      .video-container {
+        position: relative;
+        overflow: hidden;
+        width: 50%;
+        max-width: 600px;
+        margin: 30px auto;
+        border-radius: 8px;
+        background-color: #000;
+        aspect-ratio: 16/9;
+
+        iframe {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          border: none;
+          border-radius: 8px;
+        }
+      }
+
+      p {
+        width: 100%;
+        margin: 0;
+        color: #333;
+        font-size: 14px;
+        font-weight: 400;
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+    }
+
+    // 展开内容行样式
+    tr:has(.expanded-content-cell) {
+      td {
+        background-color: #f5f5f5 !important;
+        border-bottom: 1px dashed #c6c6c6;
+        padding: 0;
+      }
+
+      td:first-child {
+        border-right: none;
+      }
+
+      td:not(:first-child) {
+        border-left: none;
+      }
+    }
+
+    .el-table__row:hover > td {
+      background-color: unset;
+    }
+
+    .el-table__row--striped > td {
+      background-color: unset;
     }
   }
 
@@ -440,8 +891,9 @@ const quickColumns = computed(() => [
     text-align: center;
     background-color: #818181;
     line-height: 1.2;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+
+    // border-top-left-radius: 16px;
+    // border-top-right-radius: 16px;
   }
 }
 </style>

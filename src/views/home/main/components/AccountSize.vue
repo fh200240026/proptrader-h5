@@ -145,7 +145,11 @@
               <div class="step-values">
                 <template v-if="index === 0">
                   <span class="price-text">{{ fees.step1 }}</span>
-                  <span class="original-price" v-if="originalPrice">{{ originalPrice }}</span>
+                  <span
+                    class="original-price"
+                    v-if="originalPrice && selectedPhase !== 'climber'"
+                    >{{ originalPrice }}</span
+                  >
                 </template>
                 <template v-else-if="index === 1">{{ fees.step2 }}</template>
                 <template v-else>{{ fees.step3 }}</template>

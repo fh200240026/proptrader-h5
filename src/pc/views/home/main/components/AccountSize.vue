@@ -162,7 +162,11 @@
                 <div class="pc-step-value">
                   <template v-if="index === 0">
                     <span class="pc-price-text">{{ fees.step1 }}</span>
-                    <span class="pc-original-price" v-if="originalPrice">{{ originalPrice }}</span>
+                    <span
+                      class="pc-original-price"
+                      v-if="originalPrice && selectedPhase !== 'climber'"
+                      >{{ originalPrice }}</span
+                    >
                   </template>
                   <template v-else-if="index === 1">{{ fees.step2 }}</template>
                   <template v-else>{{ fees.step3 }}</template>
@@ -505,7 +509,7 @@ const showInfoDialog = async (row, stepIndexOrEvent = null) => {
         const balance = currentBalanceValue.value
         const fieldName = maxDailyLossFieldMap[stepIndexOrEvent]
         const maxDailyLoss = Math.abs(currentOption[fieldName] || 0)
-        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(1)
+        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(0)
 
         // 计算示例数值
         const lossExample1 = _formatNumberWithCommas(maxDailyLoss * 0.8)
@@ -557,8 +561,8 @@ const showInfoDialog = async (row, stepIndexOrEvent = null) => {
         const maxTotalLoss = Math.abs(currentOption[fieldName] || 0)
 
         // 计算动态数值
-        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(1)
-        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(1)
+        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(0)
+        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(0)
         const remainAmount = _formatNumberWithCommas(balance - maxTotalLoss)
 
         const dialogContent = {
