@@ -127,7 +127,7 @@ const transformApiData = (data = [], params = {}) => {
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
+              title: 'Become a Prop Trader',
               value: `$${item.stepThreeMaxDailyLoss}`
             }
           ]
@@ -148,7 +148,7 @@ const transformApiData = (data = [], params = {}) => {
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
+              title: 'Become a Prop Trader',
               value: `$${item.stepThreeMaxLoss}`
             }
           ]
@@ -169,7 +169,7 @@ const transformApiData = (data = [], params = {}) => {
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
+              title: 'Become a Prop Trader',
               value: '/'
             }
           ]
@@ -190,7 +190,7 @@ const transformApiData = (data = [], params = {}) => {
             },
             {
               step: '03',
-              title: 'Become An Prop Trader',
+              title: 'Become a Prop Trader',
               value: t('ACCOUNT_PRICE.VALUES.UNLIMITED')
             }
           ]

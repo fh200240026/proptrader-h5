@@ -18,7 +18,7 @@ const generateFees = (basePrice, baseDiscount) => [
   },
   {
     step: 3,
-    title: 'Become An Prop Trader',
+    title: 'Become a Prop Trader',
     value: 'Refundable'
   }
 ]
@@ -37,7 +37,7 @@ const generateProfitTarget = baseAmount => [
   },
   {
     step: 3,
-    title: 'Become An Prop Trader',
+    title: 'Become a Prop Trader',
     value: `$${baseAmount}`
   }
 ]
@@ -100,7 +100,7 @@ const dialogContents = {
   fees: {
     title: 'Fees',
     message:
-      'The fee is reimbursed to you with the first reward when you become anV Prop TraderTrader.'
+      'The fee is reimbursed to you with the first reward when you become a V Prop TraderTrader.'
   },
   profitTarget: {
     title: 'Profit Target',

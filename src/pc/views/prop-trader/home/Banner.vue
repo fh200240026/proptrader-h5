@@ -5,7 +5,7 @@
       <div class="info-item primary-info">Enjoy 80% Profits + Refundable Fees</div>
       <div class="desc-item">
         Join our challenge and access up to $200,000 in simulated funds with a low one-time fee.
-        Become a Vebson Prop Trader to gain 80% of your profits and we will get your fees refunded.
+        Become a V Prop Trader to gain 80% of your profits and we will get your fees refunded.
       </div>
       <div class="btn-con">
         <div class="btn-item primary" @click="handleStartChallenge">Start Challenge</div>

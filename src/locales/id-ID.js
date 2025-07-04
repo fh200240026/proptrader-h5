@@ -2733,8 +2733,8 @@ export const PC_TEXT = {
         BECOME_PROP_TRADER: {
           TITLE: 'Menjadi Prop Trader',
           ELITE_CONTENT_0: `Dengan memilih Akun Instan, trader dapat melewati proses evaluasi sepenuhnya dan langsung mendapatkan akses ke akun trading yang didanai. Model jalur cepat ini dirancang untuk trader percaya diri dan berpengalaman yang siap beraksi di pasar nyata sejak hari pertama. Sebagai V Prop Trader, mereka dapat memperdagangkan modal nyata dan mendapatkan bagian keuntungan tanpa harus menyelesaikan fase tantangan apa pun.`,
-          ELITE_CONTENT_1: `Dengan berhasil menyelesaikan fase tantangan, trader menunjukkan penguasaan mereka dalam trading. Sebagai Vebson Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
-          ELITE_CONTENT_2: `Dengan berhasil menyelesaikan kedua fase, trader menunjukkan penguasaan mereka dalam trading. Sebagai Vebson Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
+          ELITE_CONTENT_1: `Dengan berhasil menyelesaikan fase tantangan, trader menunjukkan penguasaan mereka dalam trading. Sebagai V Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
+          ELITE_CONTENT_2: `Dengan berhasil menyelesaikan kedua fase, trader menunjukkan penguasaan mereka dalam trading. Sebagai V Prop Trader, mereka diberikan akses ke akun trading yang didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian biaya yang dibayarkan selama fase Tantangan.`,
           ELITE_LI_1: 'Tanpa target keuntungan',
           ELITE_LI_2: 'Batas kerugian 10%',
           ELITE_LI_3: 'Dapatkan pengembalian dana.',
@@ -2753,14 +2753,14 @@ export const PC_TEXT = {
           CHALLENGE_PHASE_LI_3: 'Tanpa batas waktu',
           EVALUATION_PHASE: 'Fase Evaluasi',
           EVALUATION_PHASE_CONTENT:
-            'Tahap evaluasi mengonfirmasi keterampilan yang ditunjukkan trader selama Vebson Challenge. Pada fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil, trader diakui sebagai Vebson Prop Trader.',
+            'Tahap evaluasi mengonfirmasi keterampilan yang ditunjukkan trader selama Vebson Challenge. Pada fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil, trader diakui sebagai V Prop Trader.',
           EVALUATION_PHASE_LI_1: 'Target keuntungan 5%',
           EVALUATION_PHASE_LI_2: 'Batas kerugian 10%',
           EVALUATION_PHASE_LI_3: 'Tanpa batas waktu'
         }
       },
       CHALLENGE: {
-        TITLE: 'Vebson Prop Challenge',
+        TITLE: 'V Prop Challenge',
         TITLE1: 'Kondisi Trading',
         CHALLENGE_TYPE: 'Tipe Tantangan',
         INSTANT: 'Instan',
@@ -2818,7 +2818,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: 'Tim multibahasa global Vebson siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
+      TIP: 'Tim multibahasa global V Prop Trader siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
       Contact: 'Hubungi Agen Penjualan Anda'
     },
     TICKETS: {

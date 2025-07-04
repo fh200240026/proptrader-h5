@@ -139,13 +139,13 @@ export const TEXTS = {
     HEADER: {
       TITLE: 'How the Prop Trader Challenge Works',
       DESCRIPTION:
-        'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
+        'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.'
     },
     STEP_1: {
       NUMBER: 'STEP 01',
       TITLE: 'Challenge Phase',
       DESCRIPTION:
-        'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+        'The V Prop Trader Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the V Prop Trader Challenge, traders advance to the evaluation phase.',
       RULES: {
         PROFIT: 'Profit target 10%',
         LOSS: 'Loss limits 10%',
@@ -156,7 +156,7 @@ export const TEXTS = {
       NUMBER: 'STEP 02',
       TITLE: 'Evaluation Phase',
       DESCRIPTION:
-        'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
+        'The evaluation stage confirms the skills traders showcased during the V Prop Trader Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
       RULES: {
         PROFIT: 'Profit target 5%',
         LOSS: 'Loss limits 10%',
@@ -165,7 +165,7 @@ export const TEXTS = {
     },
     STEP_3: {
       NUMBER: 'STEP 03',
-      TITLE: 'Become An Prop Trader',
+      TITLE: 'Become a Prop Trader',
       DESCRIPTION:
         'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
       RULES: {
@@ -178,8 +178,8 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
-      message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
+      message: `The fee is reimbursed to you with the first reward when you become a V Prop Trader.`,
+      message_two: `The fee is reimbursed to you with the first reward when you become a V Prop Trader.`,
       message_instant: `The evaluation fee is non-refundable.`,
       message_climber: `All fees for the Climber program are non-refundable. You will only get a challenge fee refund upon reaching funded stage.
 `
@@ -1517,7 +1517,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       NEXT_BTN: 'Next',
       BTN: 'Start',
       CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
+      CARD_TITLE: 'Become a Prop Trader',
       CARD_LI_01: 'No profit target',
       CARD_LI_02: 'Maximum Loss 10%',
       CARD_LI_03: 'Maximum Daily Loss 5%',
@@ -1939,8 +1939,8 @@ time.<br/>
   },
   STEP: {
     TITLE: 'How the Prop Trader Challenge Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
-    DESC_PHASE_ONE: 'Successfully pass the Challenge Phase to become an Prop Trader.',
+    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.',
+    DESC_PHASE_ONE: 'Successfully pass the Challenge Phase to become a Prop Trader.',
     STEP: 'Step 0',
     STEP_01: {
       PROFIT_TARGET: 'Profit target {percent}',
@@ -1962,11 +1962,11 @@ time.<br/>
     },
     CHALLENGE_PHASE: 'Challenge Phase',
     CHALLENGE_PHASE_DESC:
-      'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+      'The V Prop Trader Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the V Prop Trader Challenge, traders advance to the evaluation phase.',
     EVALUATION_PHASE: 'Evaluation Phase',
     EVALUATION_PHASE_DESC:
-      'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
+      'The evaluation stage confirms the skills traders showcased during the V Prop Trader Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
+    BECOME_PROP_TRADER: 'Become a Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
     BECOME_PROP_TRADER_DESC_PHASE_ONE:
@@ -2048,7 +2048,7 @@ time.<br/>
     PHASES: {
       CHALLENGE: 'Challenge Phase',
       EVALUATION: 'Evaluation Phase',
-      BECOME_TRADER: 'Become An Prop Trader'
+      BECOME_TRADER: 'Become a Prop Trader'
     },
     VALUES: {
       FREE: 'Free',
@@ -2449,7 +2449,7 @@ time.<br/>
       TEAM_BONUS: 'Team Bonus',
       REQUIRED_REVENUE: 'Required Revenue',
       BECOME_AFFILIATE: 'Become Affiliate',
-      VERIFY_FIRST: 'Please complete verification first to become an affiliate',
+      VERIFY_FIRST: 'Please complete verification first to become a affiliate',
       APPLY_SUCCESS: 'Apply successfully!'
     },
     APPLIED: {
@@ -2783,15 +2783,15 @@ export const PC_TEXT = {
       },
       WORK: {
         TITLE: 'How the <span style="color:#e35728">V Prop Trader Challeng</span> Works',
-        DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
+        DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.',
         INSTANT: 'Instant',
         STEP1: '1 Step',
         STEP2: '2 Step',
         BECOME_PROP_TRADER: {
-          TITLE: 'Become An Prop Trader',
+          TITLE: 'Become a Prop Trader',
           ELITE_CONTENT_0: `By choosing the Instant Account, traders can skip the evaluation process entirely and gain immediate access to a funded trading account. This fast-track model is designed for confident and experienced traders who are ready to perform in live market conditions from day one. As V Prop Traders, they can trade real capital and earn profit shares without completing any challenge phases.`,
-          ELITE_CONTENT_1: `By successfully completing challenge phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
-          ELITE_CONTENT_2: `By successfully completing both phases, traders demonstrate their mastery of trading. As a Vebson Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
+          ELITE_CONTENT_1: `By successfully completing challenge phases, traders demonstrate their mastery of trading. As a V Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
+          ELITE_CONTENT_2: `By successfully completing both phases, traders demonstrate their mastery of trading. As a V Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.`,
           ELITE_LI_1: 'No profit target',
           ELITE_LI_2: '10% loss limit',
           ELITE_LI_3: 'Get refund.',
@@ -2804,20 +2804,20 @@ export const PC_TEXT = {
           TITLE: 'Evaluation of your trading skills',
           CHALLENGE_PHASE: 'Challenge Phase',
           CHALLENGE_PHASE_CONTENT:
-            'The Vebson Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the Vebson Challenge, traders advance to the evaluation phase.',
+            'The V Prop Trader Challenge is designed to educate traders and help them master effective trading habits. Participants showcase their skills by adhering to our Trading Objectives, which are based on essential risk management principles. Upon successfully completing the V Prop Trader Challenge, traders advance to the evaluation phase.',
           CHALLENGE_PHASE_LI_1: 'Profit target 10%',
           CHALLENGE_PHASE_LI_2: 'Loss limits 10%',
           CHALLENGE_PHASE_LI_3: 'No time limit',
           EVALUATION_PHASE: 'Evaluation Phase',
           EVALUATION_PHASE_CONTENT:
-            'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Vebson Prop Traders.',
+            'The evaluation stage confirms the skills traders showcased during the V Prop Trader Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as V Prop Traders.',
           EVALUATION_PHASE_LI_1: 'Profit target 5%',
           EVALUATION_PHASE_LI_2: 'Loss limits 10%',
           EVALUATION_PHASE_LI_3: 'No time limit'
         }
       },
       CHALLENGE: {
-        TITLE: 'Vebson Prop Challenge',
+        TITLE: 'V Prop Trader Challenge',
         TITLE1: 'Trading Conditions',
         CHALLENGE_TYPE: 'Challenge Type',
         INSTANT: 'Instant',
@@ -2875,7 +2875,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: "Vebson's global multilingual team is on hand to help and service you for an unparalleled trading experience",
+      TIP: "V Prop Trader's global multilingual team is on hand to help and service you for an unparalleled trading experience",
       Contact: 'Contact Your Sales Agent'
     },
     TICKETS: {

@@ -2292,17 +2292,17 @@ time.<br/>
       PHASE: {
         STEP1: {
           PRESENTED_TO: '荣誉授予 :',
-          DESCRIPTION: '已成功完成并通过Vebson Prop交易挑战阶段',
+          DESCRIPTION: '已成功完成并通过V Prop交易挑战阶段',
           RECOGNITION:
-            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入Vebson Prop交易评估阶段的机会。',
-          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入V Prop交易评估阶段的机会。',
+          WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
         },
         STEP2: {
           PRESENTED_TO: '荣誉授予 :',
-          DESCRIPTION: '已成功完成并通过Vebson Prop交易评估阶段',
+          DESCRIPTION: '已成功完成并通过V Prop交易评估阶段',
           RECOGNITION:
             '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
-          WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+          WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
         }
       },
       LABELS: {
@@ -2311,16 +2311,16 @@ time.<br/>
       }
     },
     STEP1: {
-      DESCRIPTION: '已成功完成并通过[[highlight]]Vebson Prop交易挑战阶段[[/highlight]]',
+      DESCRIPTION: '已成功完成并通过[[highlight]]V Prop交易挑战阶段[[/highlight]]',
       RECOGNITION:
-        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入Vebson Prop交易评估阶段的机会。',
-      WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得进入V Prop交易评估阶段的机会。',
+      WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
     },
     STEP2: {
-      DESCRIPTION: '已成功完成并通过[[highlight]]Vebson Prop交易评估阶段[[/highlight]]',
+      DESCRIPTION: '已成功完成并通过[[highlight]]V Prop交易评估阶段[[/highlight]]',
       RECOGNITION:
         '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
-      WELCOME: '欢迎您加入Vebson Prop交易者社区，我们期待您持续取得成功。'
+      WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
     },
     LABELS: {
       ACCOUNT_AMOUNT: '授予账户规模',
@@ -2700,8 +2700,8 @@ export const PC_TEXT = {
         BECOME_PROP_TRADER: {
           TITLE: '成为Prop Trader',
           ELITE_CONTENT_0: `选择极速账户，交易者可完全跳过评估流程，立即获得实盘交易账户。此快速通道专为自信且有经验的交易者设计，让您从第一天起即可在真实市场环境中操作。作为V Prop Trader，您无需完成任何挑战阶段即可交易真实资金并获得利润分成。`,
-          ELITE_CONTENT_1: `成功完成挑战阶段，交易者展现了其交易能力。作为Vebson Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
-          ELITE_CONTENT_2: `成功完成两个阶段，交易者展现了其交易能力。作为Vebson Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
+          ELITE_CONTENT_1: `成功完成挑战阶段，交易者展现了其交易能力。作为V Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
+          ELITE_CONTENT_2: `成功完成两个阶段，交易者展现了其交易能力。作为V Prop Trader，您将获得实盘账户资格，可以进行交易并赚取利润。此外，Prop Trader有资格获得挑战阶段所支付费用的退款。`,
           ELITE_LI_1: '无盈利目标',
           ELITE_LI_2: '10%亏损限制',
           ELITE_LI_3: '可获退款',
@@ -2720,14 +2720,14 @@ export const PC_TEXT = {
           CHALLENGE_PHASE_LI_3: '无时间限制',
           EVALUATION_PHASE: '评估阶段',
           EVALUATION_PHASE_CONTENT:
-            '评估阶段确认交易者在Vebson挑战中展现的技能。本阶段交易目标更为简化，盈利目标减半，最大亏损规则保持不变。成功完成后，交易者将被认定为Vebson Prop Trader。',
+            '评估阶段确认交易者在Vebson挑战中展现的技能。本阶段交易目标更为简化，盈利目标减半，最大亏损规则保持不变。成功完成后，交易者将被认定为V Prop Trader。',
           EVALUATION_PHASE_LI_1: '盈利目标5%',
           EVALUATION_PHASE_LI_2: '亏损限制10%',
           EVALUATION_PHASE_LI_3: '无时间限制'
         }
       },
       CHALLENGE: {
-        TITLE: 'Vebson Prop 挑战',
+        TITLE: 'V Prop 挑战',
         TITLE1: '交易条件',
         CHALLENGE_TYPE: '挑战类型',
         INSTANT: '极速',
@@ -2785,7 +2785,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: 'Vebson全球多语言团队为您提供无与伦比的交易体验与服务',
+      TIP: 'V Prop Trader全球多语言团队为您提供无与伦比的交易体验与服务',
       Contact: '联系您的客户经理'
     },
     TICKETS: {

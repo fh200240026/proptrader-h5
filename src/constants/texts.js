@@ -122,7 +122,7 @@ export const TEXTS = {
     HEADER: {
       TITLE: 'How the Prop Trader Challenge Works',
       DESCRIPTION:
-        'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.'
+        'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.'
     },
     STEP_1: {
       NUMBER: 'STEP 01',
@@ -148,7 +148,7 @@ export const TEXTS = {
     },
     STEP_3: {
       NUMBER: 'STEP 03',
-      TITLE: 'Become An Prop Trader',
+      TITLE: 'Become a Prop Trader',
       DESCRIPTION:
         'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
       RULES: {
@@ -161,8 +161,8 @@ export const TEXTS = {
   TRADING_CONDITIONS_INFO: {
     fees: {
       title: 'Fees',
-      message: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`,
-      message_two: `The fee is reimbursed to you with the first reward when you become an V Prop Trader.`
+      message: `The fee is reimbursed to you with the first reward when you become a V Prop Trader.`,
+      message_two: `The fee is reimbursed to you with the first reward when you become a V Prop Trader.`
     },
     profitTarget: {
       title: 'Profit Target',
@@ -1253,7 +1253,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       NEXT_BTN: 'Next',
       BTN: 'Start',
       CARD_STEP_03: 'STEP 03',
-      CARD_TITLE: 'Become An Prop Trader',
+      CARD_TITLE: 'Become a Prop Trader',
       CARD_LI_01: 'No profit target',
       CARD_LI_02: 'Maximum Loss 10%',
       CARD_LI_03: 'Maximum Daily Loss 5%',
@@ -1536,7 +1536,7 @@ time.<br/>
   },
   STEP: {
     TITLE: 'How the Prop Trader Challeng Works',
-    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become an Prop Trader.',
+    DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.',
     STEP: 'STEP 0',
     CHALLENGE_PHASE: 'Challenge Phase',
     CHALLENGE_PHASE_DESC:
@@ -1544,7 +1544,7 @@ time.<br/>
     EVALUATION_PHASE: 'Evaluation Phase',
     EVALUATION_PHASE_DESC:
       'The evaluation stage confirms the skills traders showcased during the Vebson Challenge. In this phase, the Trading Objectives are simplified, with the Profit Target reduced by half, while the Maximum Loss Rules remain unchanged. Upon successful completion, traders are recognized as Prop Traders.',
-    BECOME_PROP_TRADER: 'Become An Prop Trader',
+    BECOME_PROP_TRADER: 'Become a Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'By successfully completing both phases, traders demonstrate their mastery of trading. As a Prop Trader, they are granted access to a funded trading account, allowing them to trade and earn profits. Additionally, Prop Traders are eligible for a refund of the fee paid during the Challenge phase.',
     CHALLENGE: 'Challenge'

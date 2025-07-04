@@ -2732,8 +2732,8 @@ export const PC_TEXT = {
         BECOME_PROP_TRADER: {
           TITLE: 'Jadi Prop Trader',
           ELITE_CONTENT_0: `Dengan memilih Akaun Segera, pedagang boleh melangkau proses penilaian sepenuhnya dan mendapat akses segera ke akaun dagangan dibiayai. Model pantas ini direka untuk pedagang yakin dan berpengalaman yang bersedia berdagang dalam keadaan pasaran sebenar dari hari pertama. Sebagai V Prop Trader, mereka boleh berdagang modal sebenar dan memperoleh bahagian keuntungan tanpa perlu melengkapkan sebarang fasa cabaran.`,
-          ELITE_CONTENT_1: `Dengan berjaya melengkapkan fasa cabaran, pedagang membuktikan penguasaan mereka dalam dagangan. Sebagai Vebson Prop Trader, mereka diberikan akses ke akaun dagangan dibiayai, membolehkan mereka berdagang dan memperoleh keuntungan. Selain itu, Prop Trader layak mendapat bayaran balik yuran yang dibayar semasa fasa Cabaran.`,
-          ELITE_CONTENT_2: `Dengan berjaya melengkapkan kedua-dua fasa, pedagang membuktikan penguasaan mereka dalam dagangan. Sebagai Vebson Prop Trader, mereka diberikan akses ke akaun dagangan dibiayai, membolehkan mereka berdagang dan memperoleh keuntungan. Selain itu, Prop Trader layak mendapat bayaran balik yuran yang dibayar semasa fasa Cabaran.`,
+          ELITE_CONTENT_1: `Dengan berjaya melengkapkan fasa cabaran, pedagang membuktikan penguasaan mereka dalam dagangan. Sebagai V Prop Trader, mereka diberikan akses ke akaun dagangan dibiayai, membolehkan mereka berdagang dan memperoleh keuntungan. Selain itu, Prop Trader layak mendapat bayaran balik yuran yang dibayar semasa fasa Cabaran.`,
+          ELITE_CONTENT_2: `Dengan berjaya melengkapkan kedua-dua fasa, pedagang membuktikan penguasaan mereka dalam dagangan. Sebagai V Prop Trader, mereka diberikan akses ke akaun dagangan dibiayai, membolehkan mereka berdagang dan memperoleh keuntungan. Selain itu, Prop Trader layak mendapat bayaran balik yuran yang dibayar semasa fasa Cabaran.`,
           ELITE_LI_1: 'Tiada sasaran keuntungan',
           ELITE_LI_2: 'Had kerugian 10%',
           ELITE_LI_3: 'Dapatkan bayaran balik.',
@@ -2752,14 +2752,14 @@ export const PC_TEXT = {
           CHALLENGE_PHASE_LI_3: 'Tiada had masa',
           EVALUATION_PHASE: 'Fasa Penilaian',
           EVALUATION_PHASE_CONTENT:
-            'Peringkat penilaian mengesahkan kemahiran yang dipamerkan pedagang semasa Cabaran Vebson. Dalam fasa ini, Objektif Dagangan dipermudahkan, dengan Sasaran Keuntungan dikurangkan separuh, manakala Peraturan Kerugian Maksimum kekal tidak berubah. Selepas berjaya, pedagang diiktiraf sebagai Vebson Prop Trader.',
+            'Peringkat penilaian mengesahkan kemahiran yang dipamerkan pedagang semasa Cabaran Vebson. Dalam fasa ini, Objektif Dagangan dipermudahkan, dengan Sasaran Keuntungan dikurangkan separuh, manakala Peraturan Kerugian Maksimum kekal tidak berubah. Selepas berjaya, pedagang diiktiraf sebagai V Prop Trader.',
           EVALUATION_PHASE_LI_1: 'Sasaran keuntungan 5%',
           EVALUATION_PHASE_LI_2: 'Had kerugian 10%',
           EVALUATION_PHASE_LI_3: 'Tiada had masa'
         }
       },
       CHALLENGE: {
-        TITLE: 'Cabaran Vebson Prop',
+        TITLE: 'Cabaran V Prop',
         TITLE1: 'Syarat Dagangan',
         CHALLENGE_TYPE: 'Jenis Cabaran',
         INSTANT: 'Segera',
@@ -2817,7 +2817,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: 'Pasukan pelbagai bahasa global Vebson sedia membantu dan melayani anda untuk pengalaman dagangan yang tiada tandingan',
+      TIP: 'Pasukan pelbagai bahasa global V Prop Trader sedia membantu dan melayani anda untuk pengalaman dagangan yang tiada tandingan',
       Contact: 'Hubungi Ejen Jualan Anda'
     },
     TICKETS: {

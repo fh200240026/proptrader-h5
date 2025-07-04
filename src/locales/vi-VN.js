@@ -2312,20 +2312,20 @@ time.<br/>
         STEP1: {
           PRESENTED_TO: 'Tự hào trao cho :',
           DESCRIPTION:
-            'đã hoàn thành thành công và vượt qua Giai đoạn Thử thách Giao dịch của Vebson Prop',
+            'đã hoàn thành thành công và vượt qua Giai đoạn Thử thách Giao dịch của V Prop',
           RECOGNITION:
             "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
           WELCOME:
-            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
         },
         STEP2: {
           PRESENTED_TO: 'Tự hào trao cho :',
           DESCRIPTION:
-            'đã hoàn thành thành công và vượt qua Giai đoạn Đánh giá Giao dịch của Vebson Prop',
+            'đã hoàn thành thành công và vượt qua Giai đoạn Đánh giá Giao dịch của V Prop',
           RECOGNITION:
             'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
           WELCOME:
-            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+            'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
         }
       },
       LABELS: {
@@ -2336,19 +2336,19 @@ time.<br/>
     // 新增证书页面使用的文本
     STEP1: {
       DESCRIPTION:
-        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Thử thách Giao dịch của Vebson Prop[[/highlight]]',
+        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Thử thách Giao dịch của V Prop[[/highlight]]',
       RECOGNITION:
         "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
       WELCOME:
-        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
     },
     STEP2: {
       DESCRIPTION:
-        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Đánh giá Giao dịch của Vebson Prop[[/highlight]]',
+        'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Đánh giá Giao dịch của V Prop[[/highlight]]',
       RECOGNITION:
         'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
       WELCOME:
-        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch Vebson Prop và mong đợi sự thành công liên tục của bạn.'
+        'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
     },
     LABELS: {
       ACCOUNT_AMOUNT: 'Quy mô tài khoản được trao',
@@ -2731,8 +2731,8 @@ export const PC_TEXT = {
         BECOME_PROP_TRADER: {
           TITLE: 'Trở thành Prop Trader',
           ELITE_CONTENT_0: `Bằng cách chọn Tài khoản Ngay lập tức, nhà giao dịch có thể bỏ qua hoàn toàn quá trình đánh giá và truy cập ngay vào tài khoản giao dịch được cấp vốn. Mô hình này dành cho những nhà giao dịch tự tin và giàu kinh nghiệm, sẵn sàng giao dịch trong điều kiện thị trường thực tế ngay từ ngày đầu tiên. Là V Prop Trader, bạn có thể giao dịch vốn thực và nhận chia sẻ lợi nhuận mà không cần hoàn thành bất kỳ giai đoạn thử thách nào.`,
-          ELITE_CONTENT_1: `Bằng cách hoàn thành các giai đoạn thử thách, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là Vebson Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
-          ELITE_CONTENT_2: `Bằng cách hoàn thành cả hai giai đoạn, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là Vebson Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
+          ELITE_CONTENT_1: `Bằng cách hoàn thành các giai đoạn thử thách, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là V Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
+          ELITE_CONTENT_2: `Bằng cách hoàn thành cả hai giai đoạn, nhà giao dịch chứng minh được kỹ năng giao dịch của mình. Là V Prop Trader, bạn sẽ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép bạn giao dịch và nhận lợi nhuận. Ngoài ra, Prop Trader còn được hoàn lại phí đã thanh toán trong giai đoạn Thử thách.`,
           ELITE_LI_1: 'Không có mục tiêu lợi nhuận',
           ELITE_LI_2: 'Giới hạn lỗ 10%',
           ELITE_LI_3: 'Nhận hoàn tiền.',
@@ -2751,14 +2751,14 @@ export const PC_TEXT = {
           CHALLENGE_PHASE_LI_3: 'Không giới hạn thời gian',
           EVALUATION_PHASE: 'Giai đoạn Đánh giá',
           EVALUATION_PHASE_CONTENT:
-            'Giai đoạn đánh giá xác nhận kỹ năng mà nhà giao dịch đã thể hiện trong Thử thách Vebson. Ở giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, Mục tiêu Lợi nhuận giảm một nửa, trong khi Quy tắc Lỗ tối đa không thay đổi. Sau khi hoàn thành, nhà giao dịch được công nhận là Vebson Prop Trader.',
+            'Giai đoạn đánh giá xác nhận kỹ năng mà nhà giao dịch đã thể hiện trong Thử thách Vebson. Ở giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, Mục tiêu Lợi nhuận giảm một nửa, trong khi Quy tắc Lỗ tối đa không thay đổi. Sau khi hoàn thành, nhà giao dịch được công nhận là V Prop Trader.',
           EVALUATION_PHASE_LI_1: 'Mục tiêu lợi nhuận 5%',
           EVALUATION_PHASE_LI_2: 'Giới hạn lỗ 10%',
           EVALUATION_PHASE_LI_3: 'Không giới hạn thời gian'
         }
       },
       CHALLENGE: {
-        TITLE: 'Thử thách Vebson Prop',
+        TITLE: 'Thử thách V Prop',
         TITLE1: 'Điều kiện giao dịch',
         CHALLENGE_TYPE: 'Loại thử thách',
         INSTANT: 'Ngay lập tức',
@@ -2816,7 +2816,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: 'Đội ngũ đa ngôn ngữ toàn cầu của Vebson luôn sẵn sàng hỗ trợ bạn để mang lại trải nghiệm giao dịch tuyệt vời',
+      TIP: 'Đội ngũ đa ngôn ngữ toàn cầu của V Prop Trader luôn sẵn sàng hỗ trợ bạn để mang lại trải nghiệm giao dịch tuyệt vời',
       Contact: 'Liên hệ với đại lý bán hàng của bạn'
     },
     TICKETS: {

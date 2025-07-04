@@ -5,7 +5,7 @@ export const getMenuConfig = () => ({
   [ROUTES.PC.TRADING]: {
     title: i18n.global.t('PC.MENU.TRADING'),
     describe:
-      'How the V Prop Trader Challeng Works \nSuccessfully pass the Challenge \nPhase and Evaluation Phase to become an Prop Trader.',
+      'How the V Prop Trader Challeng Works \nSuccessfully pass the Challenge \nPhase and Evaluation Phase to become a Prop Trader.',
     children: [
       {
         name: 'Trading',

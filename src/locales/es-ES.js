@@ -2747,8 +2747,8 @@ export const PC_TEXT = {
         BECOME_PROP_TRADER: {
           TITLE: 'Conviértete en un Prop Trader',
           ELITE_CONTENT_0: `Al elegir la Cuenta Instantánea, los traders pueden omitir completamente el proceso de evaluación y obtener acceso inmediato a una cuenta financiada. Este modelo rápido está diseñado para traders seguros y experimentados que están listos para operar en condiciones reales desde el primer día. Como V Prop Traders, pueden operar con capital real y ganar una parte de las ganancias sin completar ninguna fase de reto.`,
-          ELITE_CONTENT_1: `Al completar con éxito las fases de reto, los traders demuestran su dominio del trading. Como Vebson Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
-          ELITE_CONTENT_2: `Al completar con éxito ambas fases, los traders demuestran su dominio del trading. Como Vebson Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
+          ELITE_CONTENT_1: `Al completar con éxito las fases de reto, los traders demuestran su dominio del trading. Como V Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
+          ELITE_CONTENT_2: `Al completar con éxito ambas fases, los traders demuestran su dominio del trading. Como V Prop Trader, se les concede acceso a una cuenta financiada, permitiéndoles operar y ganar beneficios. Además, los Prop Traders son elegibles para el reembolso de la tarifa pagada durante la fase de Reto.`,
           ELITE_LI_1: 'Sin objetivo de ganancia',
           ELITE_LI_2: 'Límite de pérdida del 10%',
           ELITE_LI_3: 'Obtener reembolso.',
@@ -2767,14 +2767,14 @@ export const PC_TEXT = {
           CHALLENGE_PHASE_LI_3: 'Sin límite de tiempo',
           EVALUATION_PHASE: 'Fase de Evaluación',
           EVALUATION_PHASE_CONTENT:
-            'La etapa de evaluación confirma las habilidades que los traders demostraron durante el Reto Vebson. En esta fase, los Objetivos de Trading se simplifican, con el Objetivo de Ganancia reducido a la mitad, mientras que las Reglas de Pérdida Máxima permanecen sin cambios. Al completar con éxito, los traders son reconocidos como Vebson Prop Traders.',
+            'La etapa de evaluación confirma las habilidades que los traders demostraron durante el Reto Vebson. En esta fase, los Objetivos de Trading se simplifican, con el Objetivo de Ganancia reducido a la mitad, mientras que las Reglas de Pérdida Máxima permanecen sin cambios. Al completar con éxito, los traders son reconocidos como V Prop Traders.',
           EVALUATION_PHASE_LI_1: 'Objetivo de ganancia 5%',
           EVALUATION_PHASE_LI_2: 'Límites de pérdida 10%',
           EVALUATION_PHASE_LI_3: 'Sin límite de tiempo'
         }
       },
       CHALLENGE: {
-        TITLE: 'Reto Vebson Prop',
+        TITLE: 'Reto V Prop',
         TITLE1: 'Condiciones de Trading',
         CHALLENGE_TYPE: 'Tipo de Reto',
         INSTANT: 'Instantáneo',
@@ -2832,7 +2832,7 @@ export const PC_TEXT = {
       }
     },
     CONTACT_US: {
-      TIP: 'El equipo multilingüe global de Vebson está disponible para ayudarte y brindarte un servicio para una experiencia de trading inigualable',
+      TIP: 'El equipo multilingüe global de V Prop Trader está disponible para ayudarte y brindarte un servicio para una experiencia de trading inigualable',
       Contact: 'Contacta a tu Agente de Ventas'
     },
     TICKETS: {
