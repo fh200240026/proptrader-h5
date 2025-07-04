@@ -930,8 +930,8 @@ const currentPdfTitle = ref('')
 
 // 挑战类型对应的PDF文件映射
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 20062025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 20062025).pdf',
+  0: '/Vprop Trader 2-Step Account PTC (Updated 04072025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 04072025).pdf',
   3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf',
   4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
 }
