@@ -32,11 +32,12 @@ export const REMOVE_KEEP_ALIVE_RULES = [
 // 定义需要在特定路由跳转时添加keep-alive的规则
 export const ADD_KEEP_ALIVE_RULES = [
   // 从 account-main 跳转到 account-detail 时，添加 AccountMain 组件的缓存
-  {
-    from: ROUTES.ACCOUNT_MAIN,
-    to: [ROUTES.ACCOUNT_DETAIL],
-    addKeepAliveComponents: [ROUTES.ACCOUNT_MAIN]
-  }
+  // 因回到列表页需要更新数据，暂时屏蔽keep-alive
+  // {
+  //   from: ROUTES.ACCOUNT_MAIN,
+  //   to: [ROUTES.ACCOUNT_DETAIL],
+  //   addKeepAliveComponents: [ROUTES.ACCOUNT_MAIN]
+  // }
 ]
 
 // 需要恢复keep-alive的组件名称到路由名称的映射

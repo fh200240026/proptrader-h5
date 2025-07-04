@@ -7,8 +7,8 @@
     class="pc-certificate-dialog"
     :align-center="true"
   >
-    <div class="certificate-container" ref="contentRef">
-      <div class="certificate-content">
+    <div class="certificate-container">
+      <div class="certificate-content" ref="contentRef">
         <div class="bg-wrapper">
           <img
             class="bg-img"
@@ -21,11 +21,7 @@
             <div class="certificate-title">{{ t('CERTIFICATE.DIALOG.VERIFICATION') }}</div>
 
             <div class="logo-container">
-              <img
-                class="mask-logo"
-                src="@/assets/images/certificate/certificate-dialog-mask-logo@2x.png"
-                alt="PROP TRADER"
-              />
+              <img class="mask-logo" src="@/assets/images/logo/logo-v-mask.png" alt="PROP TRADER" />
             </div>
 
             <div class="certificate-info">
@@ -265,7 +261,6 @@ const saveImage = async () => {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 16px;
   }
 
   .bg-img {
