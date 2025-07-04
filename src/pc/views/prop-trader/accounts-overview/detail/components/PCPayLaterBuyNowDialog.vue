@@ -115,7 +115,7 @@ const handleBuyNow = () => {
     margin-bottom: 30px;
 
     :deep(.dialog-highlight) {
-      color: #f15c43;
+      color: $primary-color;
       font-weight: bold;
     }
   }

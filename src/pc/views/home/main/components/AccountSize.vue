@@ -1317,8 +1317,6 @@ watch(selectedPhase, () => {
 
 .pc-steps-container.three-cards .pc-step-card {
   width: 540px;
-  min-width: 540px;
-  max-width: 540px;
 }
 
 .pc-step-card {
@@ -1327,6 +1325,7 @@ watch(selectedPhase, () => {
   border-radius: 16px;
   backdrop-filter: blur(20px);
   flex-shrink: 0;
+  min-width: 540px;
 }
 
 .pc-step-header {
@@ -1441,7 +1440,7 @@ watch(selectedPhase, () => {
       line-height: normal;
 
       .pc-price-text {
-        color: #f15b44;
+        color: $primary-color;
         font-weight: 600;
         line-height: normal;
       }
@@ -1479,7 +1478,7 @@ watch(selectedPhase, () => {
 
     .pc-price-step-section {
       width: 540px;
-      background: rgb(255 255 255 / 10%);
+      background: rgb(255 255 255 / 8%);
       border-radius: 16px;
       backdrop-filter: blur(20px);
     }
