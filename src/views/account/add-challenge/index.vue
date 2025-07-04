@@ -1020,8 +1020,13 @@ const originalPrice = computed(() => {
 })
 
 const currentPrice = computed(() => {
-  // 当选择Climber时，使用firstStepPrice；否则使用price
+  // 当选择Climber时，使用firstStepPrice或secondStepPrice；否则使用price
   if (formData.challengeType === 4) {
+    // 如果是从PayLaterPay进入，使用第二阶段价格
+    if (isFromPayLaterPay.value) {
+      return selectedPriceInfo.value?.secondStepPrice || 0
+    }
+    // 否则使用第一阶段价格
     return selectedPriceInfo.value?.firstStepPrice || 0
   }
   return selectedPriceInfo.value?.price || 0

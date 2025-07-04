@@ -53,9 +53,11 @@
               v-for="type in challengeTypes"
               :key="type.value"
               :type="formData.challengeType === type.value ? 'primary' : 'default'"
+              :disabled="isFromPayLaterPay"
               size="large"
               class="option-button"
-              @click="handleChallengeTypeChange(type.value)"
+              :class="{ 'disabled-option': isFromPayLaterPay }"
+              @click="isFromPayLaterPay ? undefined : handleChallengeTypeChange(type.value)"
             >
               {{ type.label }}
             </el-button>
@@ -70,9 +72,11 @@
               v-for="type in filteredAccountTypes"
               :key="type.value"
               :type="formData.accountType === type.value ? 'primary' : 'default'"
+              :disabled="isFromPayLaterPay"
               size="large"
               class="option-button account-type-button"
-              @click="handleAccountTypeChange(type.value)"
+              :class="{ 'disabled-option': isFromPayLaterPay }"
+              @click="isFromPayLaterPay ? undefined : handleAccountTypeChange(type.value)"
             >
               <div class="account-type-content">
                 <img src="@/assets/images/logo/logo-v-color.png" class="type-icon" alt="Basic" />
@@ -415,7 +419,10 @@
                 </div>
 
                 <!-- Climber特殊显示 -->
-                <div v-if="formData.challengeType === 4" class="step-label">Step 1</div>
+                <div v-if="formData.challengeType === 4" class="step-label">
+                  <template v-if="isFromPayLaterPay">{{ t('HOME.ACCOUNTSIZE.STEP') }} 2</template>
+                  <template v-else>{{ t('HOME.ACCOUNTSIZE.STEP') }} 1</template>
+                </div>
               </div>
               <div class="price-label">{{ t('ADD_CHALLENGE.ESTIMATED_PRICE.LABEL') }}</div>
             </div>
@@ -478,7 +485,8 @@ import {
   COUPON_STATE,
   BURIAL_POINT_TYPE,
   BURIAL_EVENT_TYPE_MAP,
-  POPUP_EVENTS
+  POPUP_EVENTS,
+  POPUP_CODE
 } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
@@ -608,8 +616,13 @@ const originalPrice = computed(() => {
 })
 
 const currentPrice = computed(() => {
-  // 当选择Climber时，使用firstStepPrice；否则使用price
+  // 当选择Climber时，使用firstStepPrice或secondStepPrice；否则使用price
   if (formData.challengeType === 4) {
+    // 如果是从PayLaterPay进入，使用第二阶段价格
+    if (isFromPayLaterPay.value) {
+      return selectedPriceInfo.value?.secondStepPrice || 0
+    }
+    // 否则使用第一阶段价格
     return selectedPriceInfo.value?.firstStepPrice || 0
   }
   return selectedPriceInfo.value?.price || 0
@@ -900,7 +913,7 @@ const getBalanceOption = amount => {
 
 // 判断是否来自PayLaterPay
 const isFromPayLaterPay = computed(() => {
-  return route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY'
+  return route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY
 })
 
 // 判断是否显示促销提示 - 参照移动版tooltip逻辑
@@ -1130,7 +1143,7 @@ const handleConfirm = async () => {
 
 // 添加路由参数处理函数 - 参考移动端实现
 const setChallengeType = () => {
-  if (route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY') {
+  if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
     // 当来自PayLaterPay时，固定为climber挑战
     return 4
   }
@@ -1144,9 +1157,10 @@ const setChallengeType = () => {
 
 // 设置账户类型
 const setAccountType = () => {
-  // 当来自PayLaterPay时，固定为基础账户类型
-  if (route.query.popupCode === 'PAY_LATER_ACCOUNT_PAY') {
-    formData.accountType = 'basic'
+  // 当来自PayLaterPay时，根据accountPriceData设置账户类型
+  if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
+    formData.accountType =
+      accountPriceStore.accountPriceData?.options?.[0]?.accountType === 0 ? 'basic' : 'pro'
     return
   }
 
@@ -1193,8 +1207,10 @@ const initializeData = async () => {
     initializeFormData()
 
     // 先获取账户价格数据
+    const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
     await accountPriceStore.refreshAccountPriceData({
-      challengeType: formData.challengeType
+      challengeType: formData.challengeType,
+      ftmoChallengeOrderId: ftmoChallengeOrderId
     })
 
     // Set default balance based on route params
@@ -1227,9 +1243,11 @@ watch(
       formData.couponsIds = []
 
       // 重新获取价格数据和优惠券
+      const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
       await Promise.all([
         accountPriceStore.refreshAccountPriceData({
-          challengeType: newType
+          challengeType: newType,
+          ftmoChallengeOrderId: ftmoChallengeOrderId
         }),
         fetchValidCoupons()
       ])
@@ -1470,7 +1488,7 @@ defineOptions({
     font-size: 14px;
 
     .notice-icon-container {
-      margin-right: 8px;
+      margin: 5px 8px 0 0;
     }
 
     .notice-content {
@@ -2029,6 +2047,22 @@ defineOptions({
 
   100% {
     transform: rotate(360deg);
+  }
+}
+
+// 禁用状态样式
+.disabled-option {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  position: relative;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 10%);
+    content: '';
+    pointer-events: none;
+    border-radius: inherit;
   }
 }
 </style>

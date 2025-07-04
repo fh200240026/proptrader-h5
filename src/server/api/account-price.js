@@ -51,6 +51,8 @@ const transformApiData = (data = [], params = {}) => {
       value: item.balance,
       key: item.balance.toString(),
       price: item.price,
+      firstStepPrice: item.firstStepPrice,
+      secondStepPrice: item.secondStepPrice,
       discountRate: item.discountRate,
       originalPrice: item.originalPrice,
       promotions: item.promotions || null,

@@ -7,7 +7,7 @@
     destroy-on-close
     center
     :align-center="true"
-    custom-class="pc-pay-later-buy-now-dialog"
+    class="pc-pay-later-buy-now-dialog"
   >
     <div class="dialog-content">
       <div class="description" v-html="formattedDescription"></div>
@@ -138,18 +138,16 @@ const handleBuyNow = () => {
 /* 全局样式 */
 .pc-pay-later-buy-now-dialog {
   .el-dialog__header {
-    padding: 20px 20px 10px;
     text-align: center;
 
     .el-dialog__title {
-      color: #303133;
+      color: $primary-color;
       font-size: 22px;
       font-weight: 800;
     }
   }
 
   .el-dialog__body {
-    padding: 10px 20px 30px;
   }
 
   .el-dialog__header.show-close {
