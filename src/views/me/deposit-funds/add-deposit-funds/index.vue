@@ -15,7 +15,12 @@
             <div class="option-content">
               <div class="option-icons">
                 <template v-for="icon in getIconsByType(option.currency)" :key="icon.key">
-                  <img class="option-icon" :src="icon.img" :alt="option.currencyName" />
+                  <img
+                    class="option-icon"
+                    :class="{ 'fpx-logo': option.key === 3 }"
+                    :src="icon.img"
+                    :alt="option.currencyName"
+                  />
                 </template>
               </div>
               <span class="option-name">{{ option.currencyName }}</span>
@@ -60,7 +65,8 @@ import paytmLogo from '@/assets/images/deposit/paytm.png'
 import phonePeLogo from '@/assets/images/deposit/phonePe.png'
 import iMobilePayLogo from '@/assets/images/deposit/imobile[ay.png'
 import googlePayLogo from '@/assets/images/deposit/googlepay.png'
-import fpxLogo from '@/assets/images/deposit/Logo-FPX.png'
+// import fpxLogo from '@/assets/images/deposit/Logo-FPX.png'
+import fpxLogo from '@/assets/images/payment-methods-FPX@2x.png'
 import idrLogo from '@/assets/images/deposit/Logo-IDR.png'
 import vndLogo from '@/assets/images/deposit/Logo-VND.png'
 import perfectLogo from '@/assets/images/deposit/Logo-Perfect.png'
@@ -247,6 +253,12 @@ onActivated(() => {
 
             .option-icon {
               width: 48px;
+              height: 48px;
+              object-fit: contain;
+            }
+
+            .fpx-logo {
+              width: 88px;
               height: 48px;
               object-fit: contain;
             }

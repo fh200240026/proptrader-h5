@@ -917,7 +917,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 4 ||
           formData.paymentMethod === 9
         ) {
-          await asyncWindowOpen(result.payLink)
+          // await asyncWindowOpen(result.payLink)
+          window.open(result.payLink, '_blank')
           return
         }
         // 外部链接 - USDT或Easypaisa/Jazzcash

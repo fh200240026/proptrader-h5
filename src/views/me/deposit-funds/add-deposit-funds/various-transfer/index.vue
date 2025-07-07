@@ -10,7 +10,7 @@
         <div class="currency-logo">
           <div class="currency-icons">
             <template v-for="icon in currentCurrency?.icons" :key="icon.key">
-              <img :src="icon.img" :alt="currencyName" />
+              <img :class="{ 'fpx-logo': icon.key === 3 }" :src="icon.img" :alt="currencyName" />
             </template>
           </div>
         </div>
@@ -338,6 +338,12 @@ onUnmounted(() => {
 
         img {
           width: 90px;
+          height: 90px;
+          object-fit: contain;
+        }
+
+        .fpx-logo {
+          width: 120px;
           height: 90px;
           object-fit: contain;
         }
