@@ -17,7 +17,7 @@
                 <template v-for="icon in getIconsByType(option.currency)" :key="icon.key">
                   <img
                     class="option-icon"
-                    :class="{ 'fpx-logo': option.key === 3 }"
+                    :class="{ 'fpx-logo': option.currency === 3 }"
                     :src="icon.img"
                     :alt="option.currencyName"
                   />

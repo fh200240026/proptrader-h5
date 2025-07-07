@@ -237,6 +237,10 @@ const handleSubmit = async () => {
       if (!response.data.payLink) {
         throw new Error('Payment link not found')
       }
+      if (currentCurrency.value?.currency === 3) {
+        window.open(response.data.payLink, '_blank')
+        return
+      }
       // await asyncWindowOpen(response.data.payLink)
       router.push({
         name: ROUTES.ORIGIN_IFRAME,
