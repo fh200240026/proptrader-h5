@@ -461,6 +461,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: 'Comment se connecter à Fortex ?',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: 'Changer le mot de passe',
         NEW_PASSWORD: 'Nouveau mot de passe',

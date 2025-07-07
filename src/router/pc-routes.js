@@ -67,6 +67,7 @@ export const pcNestedRoutes = [
           {
             path: 'terms',
             name: ROUTES.TERMS,
+            redirect: '/terms',
             component: TermsOfUse
           },
           {

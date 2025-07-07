@@ -457,6 +457,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       },
       SERVER_NAME: 'Pelayan Vebson',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: 'Cara log masuk ke Fortex?',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: 'Ubah Kata Laluan',
         NEW_PASSWORD: 'Kata Laluan Baru',

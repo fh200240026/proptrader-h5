@@ -73,6 +73,13 @@
         <div class="platform-title">
           <img :src="platformInfo.icon" class="platform-icon" />
           <span>{{ platformInfo.name }}</span>
+          <div
+            v-if="platformData.tradePlatform === 1"
+            class="fortex-login-guide"
+            @click="showVideoDialog = true"
+          >
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
+          </div>
         </div>
         <div class="download-buttons">
           <el-button
@@ -115,6 +122,9 @@
     :login="getLoginFromAccount"
     @password-updated="handlePasswordUpdated"
   />
+
+  <!-- 视频播放弹窗 -->
+  <PCVideoDialog v-model:visible="showVideoDialog" :video-url="fortexVideoUrl" />
 </template>
 
 <script setup>
@@ -137,6 +147,7 @@ import {
   WarningFilled
 } from '@element-plus/icons-vue'
 import PCChangePasswordDialog from './PCChangePasswordDialog.vue'
+import PCVideoDialog from './PCVideoDialog.vue'
 
 const { t } = useI18n()
 
@@ -155,6 +166,10 @@ const emit = defineEmits(['update:visible', 'change-password', 'close'])
 
 const dialogVisible = ref(false)
 const passwords = ref({ passMain: '', passInvestor: '' })
+
+// 视频弹窗
+const showVideoDialog = ref(false)
+const fortexVideoUrl = 'https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4'
 
 // 统一的tooltip样式
 const tooltipStyle = computed(() => {
@@ -603,6 +618,15 @@ const handleDownload = platform => {
         height: 18px;
         margin-right: 8px;
       }
+    }
+
+    .fortex-login-guide {
+      color: $primary-color;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 8px;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .download-buttons {

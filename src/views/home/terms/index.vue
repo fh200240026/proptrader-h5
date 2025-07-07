@@ -34,6 +34,13 @@
           >
             {{ t('HOME.ACCOUNTSIZE.TWO_STEP') }}
           </div>
+          <div
+            class="phase-option"
+            :class="{ active: selectedPhase === 'climber' }"
+            data-option="climber"
+          >
+            {{ t('HOME.ACCOUNTSIZE.CLIMBER') }}
+          </div>
         </div>
         <div class="info-directory">
           <div
@@ -118,12 +125,35 @@ const step2ContentList = {
   step2MessageTitle6: t('HOME.TERMS.step2MessageContent6')
 }
 
+const climberList = [
+  'climberMessageTitle1',
+  'climberMessageTitle2',
+  'climberMessageTitle3',
+  'climberMessageTitle4',
+  'climberMessageTitle5',
+  'climberMessageTitle6'
+]
+
+const climberContentList = {
+  climberMessageTitle1: t('HOME.TERMS.climberMessageContent1'),
+  climberMessageTitle2: t('HOME.TERMS.climberMessageContent2'),
+  climberMessageTitle3: t('HOME.TERMS.climberMessageContent3'),
+  climberMessageTitle4: t('HOME.TERMS.climberMessageContent4'),
+  climberMessageTitle5: t('HOME.TERMS.climberMessageContent5'),
+  climberMessageTitle6: t('HOME.TERMS.climberMessageContent6')
+}
+
 const directoryList = computed(() => {
-  return selectedPhase.value === 'two-phase'
-    ? step2List
-    : selectedPhase.value === 'one-phase'
-      ? step1List
-      : instantList
+  if (selectedPhase.value === 'two-phase') {
+    return step2List
+  }
+  if (selectedPhase.value === 'one-phase') {
+    return step1List
+  }
+  if (selectedPhase.value === 'climber') {
+    return climberList
+  }
+  return instantList
 })
 
 watch(selectedPhase, () => {
@@ -131,12 +161,16 @@ watch(selectedPhase, () => {
 })
 
 const currentContent = computed(() => {
-  const list =
-    selectedPhase.value === 'two-phase'
-      ? step2ContentList
-      : selectedPhase.value === 'one-phase'
-        ? step1ContentList
-        : instantContentList
+  let list
+  if (selectedPhase.value === 'two-phase') {
+    list = step2ContentList
+  } else if (selectedPhase.value === 'one-phase') {
+    list = step1ContentList
+  } else if (selectedPhase.value === 'climber') {
+    list = climberContentList
+  } else {
+    list = instantContentList
+  }
   return list[selectedDirectory.value]
 })
 </script>

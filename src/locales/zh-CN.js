@@ -459,6 +459,7 @@ export const TEXTS = {
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: '如何登录 Fortex?',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: '修改密码',
         NEW_PASSWORD: '新密码',

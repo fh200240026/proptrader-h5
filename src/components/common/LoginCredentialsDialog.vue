@@ -127,6 +127,13 @@
           <div class="platform">
             <img :src="platformInfo.icon" class="platform-icon" />
             <span>{{ platformInfo.name }}</span>
+            <div
+              v-if="platformData.tradePlatform === 0"
+              class="fortex-login-guide"
+              @click="showVideoDialog = true"
+            >
+              {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
+            </div>
           </div>
 
           <!-- Download Buttons -->
@@ -145,6 +152,9 @@
       </div>
     </base-dialog>
   </teleport>
+
+  <!-- 视频播放弹窗 -->
+  <video-dialog v-model="showVideoDialog" :video-url="fortexVideoUrl" />
 
   <!-- 添加修改密码弹窗 -->
   <change-password-dialog
@@ -170,6 +180,7 @@ import { showToast } from 'vant'
 import BaseDialog from './BaseDialog.vue'
 import ChangePasswordDialog from './ChangePasswordDialog.vue'
 import InfoDialog from './InfoDialog.vue'
+import VideoDialog from './VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import { useDownloadStore } from '@/stores/download'
 import { asyncWindowOpen } from '@/utils/window-utils'
@@ -191,6 +202,10 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 const downloadStore = useDownloadStore()
+
+// 视频弹窗
+const showVideoDialog = ref(false)
+const fortexVideoUrl = 'https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4'
 
 // 图标资源
 const showIcon = new URL('@/assets/images/icon_display@2x.png', import.meta.url).href
@@ -560,6 +575,14 @@ const handleDownload = async platform => {
         font-size: 18px;
         line-height: 23px;
       }
+    }
+
+    .fortex-login-guide {
+      color: #f15b44;
+      font-size: 12px;
+      margin-left: 8px;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .download-buttons {

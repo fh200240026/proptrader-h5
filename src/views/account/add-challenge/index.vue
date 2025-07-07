@@ -1690,7 +1690,7 @@ const handleKycCancel = () => {
 const challengeTypePdfMap = {
   0: '/Vprop Trader 2-Step Account PTC (Updated 04072025).pdf',
   1: '/Vprop Trader 1-Step Account PTC (Updated 04072025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 09062025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 07072025).pdf',
   4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
 }
 

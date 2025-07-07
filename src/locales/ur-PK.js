@@ -473,6 +473,7 @@ export const TEXTS = {
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: 'فورٹیکس میں لاگ ان کرنے کا طریقہ',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: 'پاس ورڈ تبدیل کریں',
         NEW_PASSWORD: 'نیا پاس ورڈ',

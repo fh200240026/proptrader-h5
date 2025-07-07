@@ -462,6 +462,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: 'Cómo iniciar sesión en Fortex?',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: 'Cambiar contraseña',
         NEW_PASSWORD: 'Nueva contraseña',

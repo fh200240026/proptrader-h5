@@ -455,6 +455,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       },
       SERVER_NAME: 'Vebson-Server',
       PLATFORM: 'MT5',
+      FORTEX_LOGIN_GUIDE: 'Cách đăng nhập vào Fortex?',
       CHANGE_PASSWORD_DIALOG: {
         TITLE: 'Đổi mật khẩu',
         NEW_PASSWORD: 'Mật khẩu mới',
