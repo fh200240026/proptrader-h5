@@ -128,7 +128,7 @@
             <img :src="platformInfo.icon" class="platform-icon" />
             <span>{{ platformInfo.name }}</span>
             <div
-              v-if="platformData.tradePlatform === 0"
+              v-if="platformData.tradePlatform === 1"
               class="fortex-login-guide"
               @click="showVideoDialog = true"
             >
