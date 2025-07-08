@@ -326,8 +326,12 @@
           <div class="form-label">{{ t('ADD_CHALLENGE.PLATFORM') }}</div>
           <div class="platform-selector">
             <div class="platform-option selected">
-              <img src="@/assets/images/platform-mt5@2x.png" class="platform-icon" alt="MT5" />
-              <span>MT5</span>
+              <img
+                :src="shouldShowFortex ? fortexIcon : mt5Icon"
+                class="platform-icon"
+                :alt="shouldShowFortex ? 'Fortex' : 'MT5'"
+              />
+              <span>{{ shouldShowFortex ? 'Fortex' : 'MT5' }}</span>
             </div>
           </div>
         </div>
@@ -626,6 +630,19 @@ const currentPrice = computed(() => {
     return selectedPriceInfo.value?.firstStepPrice || 0
   }
   return selectedPriceInfo.value?.price || 0
+})
+
+// Platform 图标资源
+const mt5Icon = new URL('@/assets/images/platform-mt5@2x.png', import.meta.url).href
+const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import.meta.url).href
+
+// 判断是否应该显示Fortex平台
+const shouldShowFortex = computed(() => {
+  return (
+    formData.challengeType === 0 && // 两步挑战
+    formData.balance === 1000 && // 1000账户
+    currentPrice.value === 0 // 价格为0
+  )
 })
 
 // 支付方式相关
