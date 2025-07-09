@@ -1106,13 +1106,15 @@ const handleConfirm = async () => {
     } else if (result.payLink) {
       // 其他支付方式处理
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
-          formData.paymentMethod === 9
+          formData.paymentMethod === 9 ||
+          formData.paymentMethod === 2
         ) {
-          await asyncWindowOpen(result.payLink)
+          // await asyncWindowOpen(result.payLink)
+          window.open(result.payLink, '_blank')
           return
         }
         // 外部链接 - USDT或其他第三方支付
