@@ -59,7 +59,7 @@ export const asyncWindowOpen = async (url, isNewWindow = true) => {
         resolve(newWindow)
       } else {
         // 检查是否被拦截
-        alert('Popup blocked! Please allow popups for this website.')
+        // alert('Popup blocked! Please allow popups for this website.')
         resolve(null)
       }
       cancelAnimFrame(frame)
