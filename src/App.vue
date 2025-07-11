@@ -67,12 +67,13 @@ setTimeout(() => {
 #app-container {
   width: 100%;
   height: 100%;
-  background-color: #ccc;
+  background-color: #000;
 
   &.pc-device {
     position: relative;
     margin: 0 auto;
-    max-width: 1920px;
+
+    // max-width: 1920px;
   }
 }
 </style>

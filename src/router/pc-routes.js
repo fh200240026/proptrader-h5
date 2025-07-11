@@ -4,6 +4,8 @@ import commonRoutes from './common-router'
 // 导入PC端和共用组件
 import Home from '@/pc/views/home/index.vue'
 import HomeMain from '@/pc/views/home/main/index.vue'
+import HomeNew from '@/pc/views/home-new/index.vue'
+import HomeNewMain from '@/pc/views/home-new/main/index.vue'
 import FAQ from '@/pc/views/faq/index.vue'
 import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
@@ -42,9 +44,25 @@ export const pcNestedRoutes = [
   {
     path: '/',
     name: ROUTES.ROOT,
-    redirect: '/home/main',
+    redirect: '/home-new/main',
     children: [
       ...commonRoutes,
+      {
+        path: '/home-new',
+        name: ROUTES.PC.HOME_NEW,
+        component: HomeNew,
+        meta: {
+          keepAlive: true,
+          themeColor: '#03242a'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.PC.HOME_NEW_MAIN,
+            component: HomeNewMain
+          }
+        ]
+      },
       {
         path: '/home',
         name: ROUTES.PC.HOME,

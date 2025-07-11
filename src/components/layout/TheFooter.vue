@@ -1,0 +1,342 @@
+<template>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <!-- Left Column -->
+        <div class="footer-column about">
+          <img
+            src="@/assets/images/logo/text-logo.png"
+            alt="V Prop Trader Logo"
+            class="footer-logo"
+          />
+          <p class="about-text">
+            V Prop Trader's global multilingual team is on hand to help and service you for an
+            unparalleled trading experience
+          </p>
+        </div>
+
+        <!-- Right Column Group -->
+        <div class="footer-column-group">
+          <!-- Middle Column -->
+          <div class="footer-column contact-info">
+            <div class="info-block">
+              <h4 class="info-title">Company Name</h4>
+              <p class="info-text">VPROP TECHNOLOGY PTE. LTD</p>
+            </div>
+            <div class="info-block">
+              <h4 class="info-title">Contact Us</h4>
+              <p class="info-text">support@vproptrader.com</p>
+            </div>
+            <div class="info-block">
+              <h4 class="info-title">Registered Address</h4>
+              <p class="info-text">2 VENTURE DRIVE, VISION EXCHANGE, SINGAPORE 608526</p>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="footer-column links-and-payments">
+            <div class="payment-methods">
+              <img v-for="icon in paymentIcons" :key="icon.id" :src="icon.src" :alt="icon.id" />
+            </div>
+            <div class="social-links">
+              <a v-for="social in socialLinks" :key="social.id" :href="social.url" target="_blank">
+                <img :src="social.icon" :alt="social.name" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p class="disclaimer">
+          All information provided on this site is intended solely for educational purposes related
+          to trading on financial markets and does not serve in any way as a specific investment
+          recommendation, business recommendation, investment opportunity analysis or similar
+          general recommendation regarding the trading of investment instruments. V Prop Trader only
+          provides services of simulated trading and educational tools for traders. The information
+          on this site is not directed at residents in any country or jurisdiction where such
+          distribution or use would be contrary to local laws or regulations. V Prop Trader
+          companies do not act as a broker. The offered technical solution for the V Prop Trader
+          platforms and data feed is powered by liquidity providers.
+        </p>
+        <p class="copyright">Copyright © 2025 VPropTrader. All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+// Payment Icons
+import iconMastercard from '@/assets/images/home/icon-mastercard.png'
+import iconVisa from '@/assets/images/home/icon-visa.png'
+import iconApplePay from '@/assets/images/home/icon-applepay.png'
+import iconAstroPay from '@/assets/images/home/icon-astropay.png'
+import iconPaysafeCard from '@/assets/images/home/icon-paysafecard.png'
+// Social Icons
+import iconTwitter from '@/assets/images/home/icon-twitter.png'
+import iconDiscord from '@/assets/images/home/icon-discord.png'
+import iconFacebook from '@/assets/images/home/icon-facebook.png'
+import iconTelegram from '@/assets/images/home/icon-telegram.png' // Placeholder for LinkedIn
+import iconTiktok from '@/assets/images/home/icon-tiktok.png'
+import iconInstagram from '@/assets/images/home/icon-instagram.png'
+import iconYoutube from '@/assets/images/home/icon-youtube.png'
+
+defineOptions({ name: 'TheFooter' })
+
+const paymentIcons = ref([
+  { id: 'mastercard', src: iconMastercard },
+  { id: 'visa', src: iconVisa },
+  { id: 'applepay', src: iconApplePay },
+  { id: 'astropay', src: iconAstroPay },
+  { id: 'paysafecard', src: iconPaysafeCard }
+])
+
+const socialLinks = ref([
+  { id: 'twitter', name: 'Twitter', icon: iconTwitter, url: '#' },
+  { id: 'discord', name: 'Discord', icon: iconDiscord, url: '#' },
+  { id: 'instagram', name: 'Instagram', icon: iconInstagram, url: '#' },
+  { id: 'youtube', name: 'YouTube', icon: iconYoutube, url: '#' },
+  { id: 'facebook', name: 'Facebook', icon: iconFacebook, url: '#' },
+  { id: 'linkedin', name: 'LinkedIn', icon: iconTelegram, url: '#' }, // Placeholder
+  { id: 'tiktok', name: 'TikTok', icon: iconTiktok, url: '#' }
+])
+</script>
+
+<style lang="scss" scoped>
+.site-footer {
+  position: relative;
+  margin: 1rem auto 0;
+  padding: 1.3rem 0 2rem;
+  background: linear-gradient(
+    159deg,
+    rgb(59 118 236 / 7%) 19.77%,
+    rgb(255 255 255 / 2%) 27.3%,
+    rgb(153 153 153 / 0%) 86.27%
+  );
+  color: #94a3b8;
+  font-size: 0.14rem;
+  overflow: hidden;
+  border-top: 1px solid rgb(59 118 236 / 20%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: -3.298rem;
+    bottom: -6.549rem;
+    width: 19.898rem;
+    height: 12.869rem;
+    border-radius: 19.89rem;
+    opacity: 0.2;
+    background: radial-gradient(
+      121.54% 65.26% at 67.71% 52.1%,
+      #4576fb 0%,
+      rgb(41 75 149 / 0%) 100%
+    );
+    filter: blur(1.421rem);
+  }
+}
+
+.footer-content {
+  max-width: 10.4rem;
+  margin: 0 auto;
+  padding: 0 0.24rem;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1.8;
+}
+
+.footer-column-group {
+  display: flex;
+  flex: 2;
+  gap: 0.4rem;
+}
+
+.about {
+  max-width: 3.5rem;
+
+  .footer-logo {
+    height: 0.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .about-text {
+    color: #fff;
+    font-size: 0.2rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  .info-title {
+    // color: #8297c0;
+    color: #8297c0;
+    font-size: 0.12rem;
+    font-weight: 300;
+    margin-bottom: 0.08rem;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+
+  .info-text {
+    color: #fff;
+    font-size: 0.14rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+}
+
+.links-and-payments {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  max-width: 25%;
+
+  .payment-methods {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+    margin-bottom: 0.2rem;
+
+    img {
+      height: 0.2rem;
+      object-fit: contain;
+    }
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+
+    img {
+      width: 0.24rem;
+      height: 0.24rem;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.footer-divider {
+  position: relative;
+  height: 0.43rem;
+  margin: 0 0 0.4rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10.4rem;
+    height: 0.43rem;
+    background: url('@/assets/images/home/footer-shine-line.png') center/cover no-repeat;
+  }
+
+  //   background: linear-gradient(90deg, rgb(56 83 140 / 0%) 0%, #38538c 50%, rgb(56 83 140 / 0%) 100%);
+
+  //   &::before {
+  //     content: '';
+  //     position: absolute;
+  //     top: 50%;
+  //     left: 50%;
+  //     transform: translate(-50%, -50%);
+  //     width: 4.5rem;
+  //     height: 0.03rem;
+  //     background: linear-gradient(
+  //       90deg,
+  //       rgb(255 255 255 / 0%) 0%,
+  //       #fff 34.79%,
+  //       #fff 60.46%,
+  //       rgb(255 255 255 / 0%) 100%
+  //     );
+  //     filter: blur(0.45rem);
+  //   }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3.8rem;
+    height: 0.31rem;
+    background: #004cff;
+    transform: translate(-50%, -50%);
+    border-radius: 3.8rem;
+    filter: blur(0.625rem);
+  }
+}
+
+.footer-bottom {
+  text-align: center;
+
+  .disclaimer {
+    // color: #8297c0;
+    font-size: 0.12rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 0.4rem;
+    max-width: 9rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+
+  .copyright {
+    // color: #a5bcff;
+    font-size: 0.12rem;
+    font-weight: 400;
+    text-align: center;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+}
+
+@media (width <= 1024px) {
+  .footer-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .links-and-payments,
+  .contact-info {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .links-and-payments .payment-methods,
+  .links-and-payments .social-links {
+    justify-content: center;
+    align-items: center;
+  }
+}
+</style>

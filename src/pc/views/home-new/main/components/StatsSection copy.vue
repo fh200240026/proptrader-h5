@@ -1,0 +1,144 @@
+<template>
+  <section class="stats-section">
+    <div class="stats-container">
+      <div v-for="(stat, index) in stats" :key="index" class="stat-item">
+        <div class="stat-icon">
+          <!-- TODO: Replace with actual SVG icon -->
+          ICON
+        </div>
+        <div class="stat-text">
+          <p class="stat-number">{{ stat.number }}</p>
+          <p class="stat-description">{{ stat.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+defineOptions({
+  name: 'StatsSection'
+})
+
+const stats = ref([
+  { icon: 'user-group', number: '100 K+', description: 'Prop Traders' },
+  { icon: 'document', number: '100 K+', description: 'Prop Traders' },
+  { icon: 'target', number: '$ 48 M+', description: 'Total Rewarded' },
+  { icon: 'trophy', number: '100 K+', description: 'Prop Traders' }
+])
+</script>
+
+<style lang="scss" scoped>
+.stats-section {
+  position: absolute;
+
+  // Position it relative to the banner's bottom. Banner height is 10.8rem.
+  top: 8.8rem;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 0 0.24rem;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 0.2rem 0;
+
+  // Hide scrollbar for a cleaner look
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.stat-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto; // Prevent items from shrinking
+  padding: 0.3rem 0.4rem;
+  background: rgb(255 255 255 / 5%);
+  background: linear-gradient(90deg, rgb(255 255 255 / 3%) 0%, rgb(255 255 255 / 2%) 100%);
+  color: #fff;
+  gap: 0.2rem;
+  min-width: 2.75rem;
+  min-height: 1.55rem;
+  backdrop-filter: blur(10px);
+  border-radius: 0.2rem;
+  border: 0.01rem solid rgb(255 255 255 / 16%);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0.02rem;
+    background-image: url('@/assets/images/home/card-border-shine-line.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  &::after {
+    position: absolute;
+    bottom: -0.93rem;
+    left: 0.725rem;
+    z-index: 10;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: #05f;
+    content: '';
+    border-radius: 50%;
+    opacity: 0.5;
+    filter: blur(40px);
+  }
+}
+
+.stat-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  // Placeholder style for icon
+  width: 0.5rem;
+  height: 0.5rem;
+  font-size: 0.12rem;
+  background-color: rgb(255 255 255 / 10%);
+  border-radius: 50%;
+}
+
+.stat-text {
+  text-align: left;
+}
+
+.stat-number {
+  margin: 0;
+  font-size: 0.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-description {
+  margin: 0;
+  color: #acc8ff;
+  font-size: 0.14rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+// Responsive styles are removed to allow horizontal scrolling
+</style>
