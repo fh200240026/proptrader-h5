@@ -48,112 +48,193 @@
         </div>
       </div>
 
-      <div
-        class="type-selector"
-        v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
-      >
+      <div class="line-divider"></div>
+
+      <div class="type-and-feature-group">
         <div
-          class="type-option"
-          :class="{ active: selectedVbsType === 'basic' }"
-          data-option="basic"
+          class="type-selector"
+          v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
         >
-          V Basic
+          <div
+            class="type-option"
+            :class="{ active: selectedVbsType === 'basic' }"
+            data-option="basic"
+          >
+            V Basic
+          </div>
+          <div class="type-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
+            V Pro
+          </div>
         </div>
-        <div class="type-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
-          V Pro
+
+        <div class="features-container">
+          <div v-if="selectedVbsType === 'basic'" class="feature-toggle">
+            <svg
+              class="checkmark-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+            >
+              <path
+                d="M4.5 9.45455L7.83333 12L14.5 5"
+                stroke="#516DA7"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Leverage 1:100
+          </div>
+          <template v-else>
+            <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
+              <svg
+                class="checkmark-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+              >
+                <path
+                  d="M4.5 9.45455L7.83333 12L14.5 5"
+                  stroke="#516DA7"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Overnight And Weekend
+            </div>
+            <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
+              <svg
+                class="checkmark-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+              >
+                <path
+                  d="M4.5 9.45455L7.83333 12L14.5 5"
+                  stroke="#516DA7"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              During news releases
+            </div>
+            <div class="feature-toggle">
+              <svg
+                class="checkmark-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+              >
+                <path
+                  d="M4.5 9.45455L7.83333 12L14.5 5"
+                  stroke="#516DA7"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Leverage 1:30
+            </div>
+          </template>
         </div>
       </div>
 
-      <div class="feature-toggle">
-        <svg
-          class="checkmark-icon"
-          width="12"
-          height="9"
-          viewBox="0 0 12 9"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M11.0768 0.8L4.55676 7.31998L1.27676 4.03998"
-            stroke="white"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Overnight And Weekend
-      </div>
+      <div class="line-divider"></div>
 
-      <div
-        class="balance-selector"
-        v-option-group="{ value: selectedBalance, onChange: val => (selectedBalance = val) }"
-      >
-        <div
-          v-for="b in balanceOptions"
-          :key="b"
-          class="balance-option"
-          :class="{ active: selectedBalance === b }"
-          :data-option="b"
-        >
-          ${{ b }}
+      <div class="balance-selector-wrapper">
+        <div class="balance-selector">
+          <div
+            v-for="b in balanceOptions"
+            :key="b"
+            class="balance-option"
+            :class="{ active: selectedBalance === b }"
+            @click="selectedBalance = b"
+          >
+            ${{ b }}
+          </div>
         </div>
       </div>
+      <div class="line-divider"></div>
     </div>
 
-    <!-- Data Table -->
-    <div v-loading="{ show: accountSizeLoading }" class="table-wrapper">
-      <div class="table-row table-header">
+    <!-- Quick Comparison Toggle -->
+    <div class="quick-comparison-switch">
+      <el-switch v-model="quickComparison" size="large"></el-switch>
+      <span style="margin-left: 10px">Quick Overview</span>
+    </div>
+
+    <!-- Normal Table -->
+    <div
+      v-if="!quickComparison"
+      v-el-loading="{ show: accountSizeLoading }"
+      class="table-container"
+    >
+      <div class="ellipse"></div>
+
+      <!-- Vertical Lines -->
+      <div
+        v-for="(style, index) in verticalLineStyles"
+        :key="`v-line-${index}`"
+        class="vertical-line"
+        :style="style"
+      ></div>
+
+      <div class="table-row table-header" :style="tableGridStyle">
         <div class="table-cell">Account Size</div>
         <div v-for="(step, index) in currentConditionData" :key="index" class="table-cell">
           <p>{{ getStepTitle(index) }}</p>
           <span class="step-subtitle">{{ getStepSubtitle(index) }}</span>
         </div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Fees
           <svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">
-          <span class="price-main">{{ fees.step1 }}</span
-          ><span class="price-original">{{ originalPrice }}</span>
+        <div v-for="(fee, index) in feesData" :key="index" class="table-cell">
+          <span class="price-main">{{ fee.value }}</span>
+          <span v-if="fee.originalPrice" class="price-original">{{ fee.originalPrice }}</span>
         </div>
-        <div class="table-cell">{{ fees.step2 }}</div>
-        <div class="table-cell">{{ fees.step3 }}</div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Profit Target<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">{{ profitTarget.step1 }}</div>
-        <div class="table-cell">{{ profitTarget.step2 }}</div>
-        <div class="table-cell">{{ profitTarget.step3 }}</div>
+        <div v-for="(value, index) in profitTarget" :key="index" class="table-cell">
+          {{ value }}
+        </div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Max Daily Loss<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">{{ maxDailyLoss.step1 }}</div>
-        <div class="table-cell">{{ maxDailyLoss.step2 }}</div>
-        <div class="table-cell">{{ maxDailyLoss.step3 }}</div>
+        <div v-for="(value, index) in maxDailyLoss" :key="index" class="table-cell">
+          {{ value }}
+        </div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Max Total Loss<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">{{ maxTotalLoss.step1 }}</div>
-        <div class="table-cell">{{ maxTotalLoss.step2 }}</div>
-        <div class="table-cell">{{ maxTotalLoss.step3 }}</div>
+        <div v-for="(value, index) in maxTotalLoss" :key="index" class="table-cell">
+          {{ value }}
+        </div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Minimum Trading Days<svg
             class="arrow-down"
@@ -165,19 +246,47 @@
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">{{ minTradingDays.step1 }}</div>
-        <div class="table-cell">{{ minTradingDays.step2 }}</div>
-        <div class="table-cell">{{ minTradingDays.step3 }}</div>
+        <div v-for="(value, index) in minTradingDays" :key="index" class="table-cell">
+          {{ value }}
+        </div>
       </div>
-      <div class="table-row">
+      <div class="table-row" :style="tableGridStyle">
         <div class="table-cell label">
           Total Period<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
             <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="table-cell">{{ tradingPeriod.step1 }}</div>
-        <div class="table-cell">{{ tradingPeriod.step2 }}</div>
-        <div class="table-cell">{{ tradingPeriod.step3 }}</div>
+        <div v-for="(value, index) in tradingPeriod" :key="index" class="table-cell">
+          {{ value }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Comparison Table -->
+    <div v-else v-loading="{ show: accountSizeLoading }" class="quick-comparison-container">
+      <!-- <div class="quick-table-header">{{ getStepTitle(0) }} - {{ getStepSubtitle(0) }}</div> -->
+      <div class="quick-table">
+        <div class="quick-table-row quick-table-header-row">
+          <div class="quick-table-cell header">Account Details</div>
+          <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
+            ${{ balance }}
+          </div>
+        </div>
+        <div v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex" class="quick-table-row">
+          <div class="quick-table-cell label">{{ row.title }}</div>
+          <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
+            <template v-if="rowIndex === 1">
+              <!-- Fees row with original price -->
+              <span class="price-main">{{ row[balance] }}</span>
+              <span v-if="row[`${balance}_originalPrice`]" class="price-original">
+                ${{ row[`${balance}_originalPrice`] }}
+              </span>
+            </template>
+            <template v-else>
+              {{ row[balance] }}
+            </template>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -287,7 +396,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
@@ -315,6 +424,8 @@ const selectedBalance = ref('10K')
 
 const step1Expanded = ref(false)
 const step2Expanded = ref(false)
+const quickComparison = ref(false)
+
 const toggleStep1Expanded = () => {
   step1Expanded.value = !step1Expanded.value
 }
@@ -406,97 +517,79 @@ const currentConditionData = computed(() => {
   return dataToUse ? dataToUse[balanceKey] || [] : []
 })
 
-const fees = computed(() => {
-  const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-  const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-  const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
+const tableGridStyle = computed(() => {
+  const numCols = currentConditionData.value.length
+  if (!numCols) return { gridTemplateColumns: '2fr' }
   return {
-    step1: step1?.value || '-',
-    step2: step2?.value || '-',
-    step3: step3?.value || '-'
+    gridTemplateColumns: `2fr repeat(${numCols}, 1fr)`
   }
 })
 
-const originalPrice = computed(() => {
+const feesData = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return ''
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-  return step1?.originalPrice || ''
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const feeItem = stepData.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
+    return {
+      value: feeItem?.value || '-',
+      originalPrice: feeItem?.originalPrice || ''
+    }
+  })
 })
 
-const currentPrice = computed(() => fees.value.step1)
+const currentPrice = computed(() => feesData.value[0]?.value || '-')
 
 const profitTarget = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'))
-  const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'))
-  const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'))
-  return {
-    step1: step1?.value || '-',
-    step2: step2?.value || '-',
-    step3: step3?.value || '-'
-  }
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const item = stepData.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET'))
+    return item?.value || '-'
+  })
 })
 
 const maxDailyLoss = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'))
-  const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'))
-  const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'))
-  return {
-    step1: step1?.value || '-',
-    step2: step2?.value || '-',
-    step3: step3?.value || '-'
-  }
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const item = stepData.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
+    )
+    return item?.value || '-'
+  })
 })
 
 const maxTotalLoss = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'))
-  const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'))
-  const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'))
-  return {
-    step1: step1?.value || '-',
-    step2: step2?.value || '-',
-    step3: step3?.value || '-'
-  }
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const item = stepData.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
+    )
+    return item?.value || '-'
+  })
 })
 
 const minTradingDays = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(
-    item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
-  )
-  const step2 = data[1]?.items.find(
-    item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
-  )
-  const step3 = data[2]?.items.find(
-    item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
-  )
-  return {
-    step1: step1?.value || '-',
-    step2: step2?.value || '-',
-    step3: step3?.value || '-'
-  }
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const item = stepData.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
+    )
+    return item?.value || '-'
+  })
 })
 
 const tradingPeriod = computed(() => {
   const data = currentConditionData.value
-  if (!data || data.length === 0) return { step1: '-', step2: '-', step3: '-' }
-  const step1 = data[0]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'))
-  const step2 = data[1]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'))
-  const step3 = data[2]?.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD'))
-  return {
-    step1: step1?.value || 'Unlimited',
-    step2: step2?.value || 'Unlimited',
-    step3: step3?.value || 'Unlimited'
-  }
+  if (!data || !data.length) return []
+  return data.map(stepData => {
+    const item = stepData.items.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
+    )
+    return item?.value || 'Unlimited'
+  })
 })
 
 const currentPhaseOptionsList = computed(() => {
@@ -613,14 +706,144 @@ const stepSubtitleMap = computed(() => ({
 
 const getStepTitle = index => `Step ${index + 1}`
 const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
-</script>
 
+const quickComparisonData = computed(() => {
+  const rows = [
+    { title: 'Account Size' },
+    { title: 'Fees' },
+    { title: 'Profit Target' },
+    { title: 'Max Daily Loss' },
+    { title: 'Max Total Loss' },
+    { title: 'Minimum Trading Days' },
+    { title: 'Total Period' }
+  ]
+
+  // Get all available balances for current phase
+  const availableBalances = balanceOptions.value
+
+  availableBalances.forEach(balanceDisplay => {
+    const balanceValue = formatDisplayToBalance(balanceDisplay)
+    const balanceKey = balanceValue.toString()
+
+    let dataToUse = null
+    if (selectedPhase.value === 'one-phase') {
+      dataToUse = onePhaseAllData.value?.homeData
+    } else if (selectedPhase.value === 'two-phase') {
+      dataToUse = twoPhaseAllData.value?.homeData
+    } else if (selectedPhase.value === 'instant') {
+      dataToUse = instantAllData.value?.homeData
+    } else if (selectedPhase.value === 'climber') {
+      dataToUse = climberAllData.value?.homeData
+    }
+
+    const conditionData = dataToUse ? dataToUse[balanceKey] || [] : []
+
+    // Account Size
+    rows[0][balanceDisplay] = `$${balanceDisplay}`
+
+    // Fees - take first step fee
+    const feeItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.FEES')
+    )
+    rows[1][balanceDisplay] = feeItem?.value || '-'
+    rows[1][`${balanceDisplay}_originalPrice`] = feeItem?.originalPrice || ''
+
+    // Profit Target - take first step
+    const profitItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
+    )
+    rows[2][balanceDisplay] = profitItem?.value || '-'
+
+    // Max Daily Loss - take first step
+    const dailyLossItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
+    )
+    rows[3][balanceDisplay] = dailyLossItem?.value || '-'
+
+    // Max Total Loss - take first step
+    const totalLossItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
+    )
+    rows[4][balanceDisplay] = totalLossItem?.value || '-'
+
+    // Min Trading Days - take first step
+    const tradingDaysItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
+    )
+    rows[5][balanceDisplay] = tradingDaysItem?.value || '-'
+
+    // Trading Period - take first step
+    const periodItem = conditionData[0]?.items?.find(
+      item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
+    )
+    rows[6][balanceDisplay] = periodItem?.value || 'Unlimited'
+  })
+
+  return rows
+})
+
+const quickTableGridStyle = computed(() => {
+  const numCols = balanceOptions.value.length
+  if (!numCols) return { gridTemplateColumns: '2fr' }
+  return {
+    gridTemplateColumns: `2fr repeat(${numCols}, 1fr)`
+  }
+})
+
+const verticalLineStyles = computed(() => {
+  const numCols = currentConditionData.value.length
+  if (numCols === 0) return []
+
+  const lines = []
+  const totalFr = 2 + numCols
+
+  // Line after 'Account Size' column
+  lines.push({
+    left: `${(2 / totalFr) * 100}%`
+  })
+
+  // Lines between step columns
+  for (let i = 1; i < numCols; i++) {
+    const frBefore = 2 + i
+    lines.push({
+      left: `${(frBefore / totalFr) * 100}%`
+    })
+  }
+
+  return lines
+})
+</script>
 <style lang="scss" scoped>
 .account-section {
+  position: relative;
   margin: 1rem auto;
-  background: #060811;
   color: #fff;
   text-align: center;
+  max-width: 11.6rem;
+
+  &::before {
+    position: absolute;
+    bottom: 2.5rem;
+    left: -6.02rem;
+    width: 6.02rem;
+    height: 6.01rem;
+    background: #4b87ff;
+    content: '';
+    border-radius: 6.02rem;
+    filter: blur(3.32rem);
+  }
+
+  &::after {
+    position: absolute;
+    right: -6.02rem;
+    bottom: 2.5rem;
+    width: 6.02rem;
+    height: 6.01rem;
+    background: #4b87ff;
+    content: '';
+    border-radius: 6.02rem;
+    filter: blur(3.32rem);
+  }
 }
 
 .title-container {
@@ -646,86 +869,225 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
-  margin-bottom: 0.4rem;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.line-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    rgb(40 48 100 / 0%) 0%,
+    #5062ca 22.05%,
+    #5062ca 81.69%,
+    rgb(40 48 100 / 0%) 100%
+  );
+  max-width: 6rem;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.type-and-feature-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .phase-selector,
 .type-selector,
 .balance-selector {
   display: flex;
-  padding: 0.04rem;
-  background: rgb(255 255 255 / 8%);
-  border-radius: 0.1rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0;
+  background: transparent;
 }
 
 .phase-option,
 .type-option,
 .balance-option {
-  padding: 0.1rem 0.2rem;
-  border-radius: 0.08rem;
+  position: relative;
+  padding: 0.06rem 0;
+  background: transparent;
+  color: #8297c0;
+  font-size: 0.16rem;
+  text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 0.16rem;
+  border: 0.01rem solid transparent;
 
   &.active {
-    background: #3b76ec;
+    padding: 0.06rem 0.32rem;
+    background: rgb(59 118 236 / 10%);
+    color: #fff;
     font-weight: 600;
+    border-radius: 13.3rem;
+    border: 0.01rem solid rgb(59 118 236 / 20%);
+  }
+}
+
+.balance-selector-wrapper {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 0.35rem;
+    content: '';
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, rgb(3 6 12 / 80%) 5%, transparent);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, rgb(3 6 12 / 80%) 5%, transparent);
   }
 }
 
 .balance-selector {
-  gap: 0.08rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.32rem;
+}
+
+.features-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.24rem;
 }
 
 .feature-toggle {
   display: flex;
   align-items: center;
-  font-size: 0.14rem;
+  color: #516da7;
+  font-size: 0.12rem;
+  font-weight: 400;
+  text-align: center;
   gap: 0.08rem;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
 
   .checkmark-icon {
-    color: #fff;
+    color: #516da7;
   }
 }
 
-.table-wrapper {
-  max-width: 12rem;
+.table-container {
+  position: relative;
   margin: 0 auto;
-  border-radius: 0.2rem;
-  background: linear-gradient(180deg, rgb(30 41 59 / 40%), rgb(15 23 42 / 40%));
-  border: 1px solid rgb(255 255 255 / 10%);
+  max-width: 11.6rem;
   overflow: hidden;
+  border-radius: 0.2rem;
+  border: 0.01rem solid rgb(255 255 255 / 0%);
+  background: linear-gradient(
+    180deg,
+    rgb(147 157 255 / 8%) 0%,
+    rgb(204 228 255 / 2%) 59.38%,
+    rgb(147 157 255 / 8%) 100%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 1rem;
+    width: 2.92rem;
+    rotate: 180deg;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(40 48 100 / 0%) 0%,
+      #eaedff 10.58%,
+      rgb(255 246 164 / 30%) 23.08%,
+      rgb(47 92 255 / 58%) 40.87%,
+      rgb(40 48 100 / 0%) 100%
+    );
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.1rem;
+    width: 2.92rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(40 48 100 / 0%) 0%,
+      #eaedff 10.58%,
+      rgb(255 246 164 / 30%) 23.08%,
+      rgb(47 92 255 / 58%) 40.87%,
+      rgb(40 48 100 / 0%) 100%
+    );
+    box-shadow: 0 0 12.8px 0 rgb(115 99 255 / 50%);
+  }
+
+  .ellipse {
+    position: absolute;
+    bottom: -0.24rem;
+    left: -0.4167rem;
+    width: 1.29rem;
+    height: 1.29rem;
+    background: #6daaff;
+    filter: blur(0.74rem);
+  }
 }
 
 .table-row {
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  border-top: 1px solid;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(255 255 255 / 50%) 15%,
+    rgb(255 255 255 / 50%) 85%,
+    transparent 100%
+  );
+}
 
-  &:last-child {
-    border-bottom: none;
-  }
+.table-header {
+  border-top: none !important;
 }
 
 .table-cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0.2rem;
-  border-right: 1px solid rgb(255 255 255 / 10%);
-
-  &:last-child {
-    border-right: none;
-  }
+  padding: 0.14rem 0.3rem;
+  align-self: stretch;
+  min-height: 0.85rem;
 
   &.label {
     flex-direction: row;
     justify-content: flex-start;
-    color: #8297c0;
-    font-size: 0.16rem;
+    align-items: center;
+    color: #fff;
+    font-size: 0.18rem;
+    font-weight: 500;
+    text-align: center;
     gap: 0.08rem;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
 
     .arrow-down {
       width: 0.1rem;
@@ -735,14 +1097,37 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
 }
 
 .table-header .table-cell {
-  font-size: 0.2rem;
-  font-weight: 600;
+  padding: 0.4rem 0.3rem;
+  color: #fff;
+
+  &:first-child {
+    justify-content: flex-start;
+    align-items: flex-start;
+    font-size: 0.32rem;
+    font-weight: 600;
+    text-align: left;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
+  p {
+    font-size: 0.32rem;
+    font-weight: 600;
+    text-align: center;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
 
   .step-subtitle {
     color: #8297c0;
-    font-size: 0.14rem;
-    font-weight: 400;
-    margin-top: 0.04rem;
+    font-size: 0.18rem;
+    font-weight: 300;
+    text-align: center;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
   }
 }
 
@@ -774,9 +1159,17 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
 
   .price-step-section {
     width: 100%;
-    background: rgb(255 255 255 / 8%);
+
+    // background: rgb(255 255 255 / 8%);
     border-radius: 0.16rem;
-    backdrop-filter: blur(20px);
+
+    // backdrop-filter: blur(20px);
+    background: linear-gradient(
+      180deg,
+      rgb(147 157 255 / 8%) 0%,
+      rgb(204 228 255 / 2%) 59.38%,
+      rgb(147 157 255 / 8%) 100%
+    );
   }
 
   .price-header {
@@ -880,6 +1273,185 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
 
     &.terms-link {
       text-decoration: underline;
+    }
+  }
+}
+
+.vertical-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(255 255 255 / 50%) 15%,
+    rgb(255 255 255 / 50%) 85%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.quick-comparison-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #8297c0;
+  font-size: 0.16rem;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 0.6rem;
+  gap: 0.1rem;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+.quick-comparison-container {
+  position: relative;
+  margin: 0 auto;
+  max-width: 11.6rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  border: 0.01rem solid rgb(255 255 255 / 0%);
+  background: linear-gradient(
+    180deg,
+    rgb(147 157 255 / 8%) 0%,
+    rgb(204 228 255 / 2%) 59.38%,
+    rgb(147 157 255 / 8%) 100%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 1rem;
+    width: 2.92rem;
+    rotate: 180deg;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(40 48 100 / 0%) 0%,
+      #eaedff 10.58%,
+      rgb(255 246 164 / 30%) 23.08%,
+      rgb(47 92 255 / 58%) 40.87%,
+      rgb(40 48 100 / 0%) 100%
+    );
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0.1rem;
+    width: 2.92rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(40 48 100 / 0%) 0%,
+      #eaedff 10.58%,
+      rgb(255 246 164 / 30%) 23.08%,
+      rgb(47 92 255 / 58%) 40.87%,
+      rgb(40 48 100 / 0%) 100%
+    );
+    box-shadow: 0 0 12.8px 0 rgb(115 99 255 / 50%);
+  }
+
+  .ellipse {
+    position: absolute;
+    bottom: -0.24rem;
+    left: -0.4167rem;
+    width: 1.29rem;
+    height: 1.29rem;
+    background: #6daaff;
+    filter: blur(0.74rem);
+  }
+
+  .quick-table {
+    padding: 0 0.24rem 0.2rem;
+  }
+
+  .quick-table-row {
+    display: flex;
+    border-top: 1px solid;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(255 255 255 / 50%) 15%,
+      rgb(255 255 255 / 50%) 85%,
+      transparent 100%
+    );
+  }
+
+  .quick-table-header-row {
+    border-top: none !important;
+  }
+
+  .quick-table-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    padding: 0.14rem 0.16rem;
+    align-self: stretch;
+    min-height: 0.85rem;
+
+    &:first-child {
+      width: 2rem;
+      min-width: 2rem;
+      max-width: 2rem;
+      font-weight: 500;
+    }
+
+    &:not(:first-child) {
+      width: 1.2rem;
+      min-width: 1.2rem;
+      max-width: 1.2rem;
+    }
+
+    &.header {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      color: #fff;
+      font-size: 0.18rem;
+      font-weight: 500;
+      text-align: left;
+      gap: 0.08rem;
+      font-style: normal;
+      line-height: normal;
+      text-transform: capitalize;
+
+      .arrow-down {
+        width: 0.1rem;
+        height: 0.1rem;
+      }
+    }
+
+    &.label {
+      color: #fff;
+      font-size: 0.18rem;
+      font-weight: 500;
+      text-align: left;
+    }
+  }
+
+  .quick-table-header-row .quick-table-cell {
+    padding: 0.4rem 0.16rem;
+    color: #fff;
+
+    &:first-child {
+      font-size: 0.18rem;
+      font-weight: 600;
+      text-align: left;
+      font-style: normal;
+      line-height: normal;
+      text-transform: capitalize;
     }
   }
 }

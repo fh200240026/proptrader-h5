@@ -2,7 +2,7 @@
   <div>
     <!-- Header -->
     <motion.header
-      class="header"
+      class="the-header"
       :initial="{ y: -20, opacity: 0 }"
       :animate="{ y: 0, opacity: 1 }"
       :transition="{ duration: 0.6, delay: 0.2 }"
@@ -33,35 +33,35 @@
             <motion.a
               href="#"
               class="nav-link"
-              :whileHover="{ color: '#60a5fa' }"
+              :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Home</motion.a
             >
             <motion.a
               href="#"
               class="nav-link"
-              :whileHover="{ color: '#60a5fa' }"
+              :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >FAQ</motion.a
             >
             <motion.a
               href="#"
               class="nav-link"
-              :whileHover="{ color: '#60a5fa' }"
+              :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Trading</motion.a
             >
             <motion.a
               href="#"
               class="nav-link"
-              :whileHover="{ color: '#60a5fa' }"
+              :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >About Us</motion.a
             >
             <motion.a
               href="#"
               class="nav-link"
-              :whileHover="{ color: '#60a5fa' }"
+              :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Affiliate</motion.a
             >
@@ -291,7 +291,7 @@ $white: #fff;
 $gray-light: #e2e8f0;
 
 // Header 样式
-.header {
+.the-header {
   position: fixed;
   top: 0;
   left: 0;
@@ -301,10 +301,8 @@ $gray-light: #e2e8f0;
   align-items: center;
   width: 100%;
   height: 0.88rem;
-  background: #010206;
-
-  //     background: rgb(255 255 255 / 5%);
-  //   backdrop-filter: blur(10px);
+  background: rgb(255 255 255 / 7%);
+  backdrop-filter: blur(0.573rem);
 }
 
 .header-container {
