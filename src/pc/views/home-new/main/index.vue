@@ -18,6 +18,7 @@
 
     <StatsSection />
     <HowItWorks />
+    <AccountSection />
     <PlatformSection />
     <PromotionsSection />
     <RewardingTradersSection />
@@ -41,6 +42,7 @@ import RewardingTradersSection from './components/RewardingTradersSection.vue'
 import SocialSection from './components/SocialSection.vue'
 import RecentHighlightsSection from './components/RecentHighlightsSection.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
+import AccountSection from './components/AccountSection.vue'
 import { onActivated, onMounted } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useHomeNewStore } from '@/stores/home-new'
@@ -89,6 +91,13 @@ $gray-light: #e2e8f0;
   position: relative;
   min-height: 100dvh;
   overflow: auto;
+  font-family: Poppins;
+  line-height: normal;
+
+  * {
+    font-family: Poppins;
+    line-height: normal;
+  }
 }
 
 .background-gradient {
