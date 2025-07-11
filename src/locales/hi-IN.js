@@ -411,7 +411,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: 'विधि',
       FREE: 'विधि',
-      PAY_LATER: 'विधि'
+      PAY_LATER: 'क्लाइम्बर अकाउंट'
     },
     STATUS: {
       SUCCESS: 'सफल',

@@ -407,7 +407,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: 'บัญชีปกติ',
       FREE: 'บัญชีทดลอง',
-      PAY_LATER: 'บัญชีทดลอง, ชำระภายหลัง'
+      PAY_LATER: 'บัญชีนักปีนเขา'
     },
     STATUS: {
       SUCCESS: 'สำเร็จ',

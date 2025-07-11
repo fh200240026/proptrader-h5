@@ -427,7 +427,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: 'طریقہ',
       FREE: 'طریقہ',
-      PAY_LATER: 'طریقہ'
+      PAY_LATER: 'کوہ پیما اکاؤنٹ'
     },
     STATUS: {
       SUCCESS: 'موفق',

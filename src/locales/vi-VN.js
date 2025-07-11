@@ -409,7 +409,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     METHOD_TYPES: {
       NORMAL: 'Tài khoản thường',
       FREE: 'Tài khoản dùng thử',
-      PAY_LATER: 'Tài khoản dùng thử, thanh toán sau'
+      PAY_LATER: 'Tài khoản Leo núi'
     },
     STATUS: {
       SUCCESS: 'Thành công',

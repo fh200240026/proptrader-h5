@@ -414,7 +414,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Compte standard',
       FREE: "Compte d'essai retirable",
-      PAY_LATER: 'Compte payer plus tard'
+      PAY_LATER: 'Compte Grimpeur'
     },
     STEPS: {
       STEP_1: 'Étape 1',

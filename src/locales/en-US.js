@@ -422,7 +422,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Standard Account',
       FREE: 'Withdrawable Trial Account',
-      PAY_LATER: 'Pay Later Account'
+      PAY_LATER: 'Climber Account'
     },
     STEPS: {
       STEP_1: 'Step 1',

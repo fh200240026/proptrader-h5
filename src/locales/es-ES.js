@@ -415,7 +415,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Cuenta Estándar',
       FREE: 'Cuenta de Prueba con Posibilidad de Retiro',
-      PAY_LATER: 'Cuenta Pagar Después'
+      PAY_LATER: 'Cuenta de Escalador'
     },
     STEPS: {
       STEP_1: 'Paso 1',

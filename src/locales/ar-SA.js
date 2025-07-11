@@ -410,7 +410,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: 'حساب قياسي',
       FREE: 'حساب تجريبي قابل للسحب',
-      PAY_LATER: 'حساب الدفع المؤجل'
+      PAY_LATER: 'حساب المتسلق'
     },
     STEPS: {
       STEP_1: 'الخطوة 1',

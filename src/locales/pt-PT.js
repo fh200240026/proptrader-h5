@@ -416,7 +416,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Conta Standard',
       FREE: 'Conta de Teste Levantável',
-      PAY_LATER: 'Conta Pagar Depois'
+      PAY_LATER: 'Conta de Alpinista'
     },
     STEPS: {
       STEP_1: 'Etapa 1',

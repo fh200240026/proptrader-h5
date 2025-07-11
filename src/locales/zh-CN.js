@@ -413,7 +413,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: '正常账户',
       FREE: '免费账户',
-      PAY_LATER: '先用后付'
+      PAY_LATER: '攀登者账户'
     },
     STEPS: {
       STEP_1: '步骤 1',

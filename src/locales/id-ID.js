@@ -411,7 +411,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Akun Normal',
       FREE: 'Akun Percubaan',
-      PAY_LATER: 'Akun Percubaan, Bayar Kemudian'
+      PAY_LATER: 'Akun Pendaki'
     },
     STATUS: {
       SUCCESS: 'Berhasil',
