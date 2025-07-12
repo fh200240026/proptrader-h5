@@ -580,7 +580,9 @@ const updateTableViewHeight = () => {
   nextTick(() => {
     const tableEl = quickComparison.value ? quickTableRef.value : normalTableRef.value
     if (tableEl) {
-      const heightInRem = tableEl.offsetHeight / 100
+      // 获取当前实际的html font-size值，而不是固定的100px
+      const currentFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      const heightInRem = tableEl.offsetHeight / currentFontSize
       tableViewHeight.value = `${heightInRem}rem`
     }
   })

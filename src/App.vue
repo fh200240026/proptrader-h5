@@ -20,12 +20,16 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useGuideStore } from '@/stores/guide'
 import { useVersionPolling } from '@/composables/useVersionPolling'
 import { detectDeviceType } from '@/composables/useDeviceType'
+import { useDynamicRem } from '@/composables/useDynamicRem'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 import AuthDialog from '@/components/common/AuthDialog.vue'
 import ChatTool from '@/components_px/chat/Tool.vue'
 
 // 检测设备类型
 const isPCDevice = ref(detectDeviceType())
+
+// 初始化动态rem缩放（只自动处理大于1920px的屏幕,1920px以下使用css媒体查询）
+useDynamicRem()
 
 onMounted(() => {
   // 添加设备类型标记到body元素，方便全局样式定制

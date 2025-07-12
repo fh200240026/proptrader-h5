@@ -9,13 +9,7 @@
 }
 
 html {
-  font-size: 100px;
-}
-
-@media (width > 1920px) {
-  html {
-    // font-size: 120px;
-  }
+  font-size: 100px; /* 基准：1920px时为100px，>1920px时由JS动态设置 */
 }
 
 @media (width < 1280px) {
