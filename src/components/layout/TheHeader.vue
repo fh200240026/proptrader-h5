@@ -31,35 +31,43 @@
             :transition="{ duration: 0.6, delay: 0.6 }"
           >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.HOME_NEW)"
               class="nav-link"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Home</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.PROMOTIONS)"
+              class="nav-link"
+              :whileHover="{ color: '#fff' }"
+              :transition="{ duration: 0.3 }"
+              >Promotions</motion.a
+            >
+            <motion.a
+              @click="goTo(ROUTES.PC.FAQ)"
               class="nav-link"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >FAQ</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.TRADING)"
               class="nav-link"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Trading</motion.a
             >
+
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.ABOUT_US)"
               class="nav-link"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >About Us</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.AFFILIATE)"
               class="nav-link"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
@@ -181,7 +189,7 @@
             :transition="{ duration: 0.4, delay: 0.4 }"
           >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.HOME_NEW)"
               class="mobile-nav-link"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
@@ -190,7 +198,7 @@
               >Home</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.FAQ)"
               class="mobile-nav-link"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
@@ -199,7 +207,7 @@
               >FAQ</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.TRADING)"
               class="mobile-nav-link"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
@@ -208,20 +216,29 @@
               >Trading</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.PROMOTIONS)"
               class="mobile-nav-link"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
               :transition="{ duration: 0.3, delay: 0.8 }"
               :whileHover="{ scale: 1.05, x: 10 }"
-              >About Us</motion.a
+              >Promotions</motion.a
             >
             <motion.a
-              href="#"
+              @click="goTo(ROUTES.PC.ABOUT_US)"
               class="mobile-nav-link"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
               :transition="{ duration: 0.3, delay: 0.9 }"
+              :whileHover="{ scale: 1.05, x: 10 }"
+              >About Us</motion.a
+            >
+            <motion.a
+              @click="goTo(ROUTES.PC.AFFILIATE)"
+              class="mobile-nav-link"
+              :initial="{ x: 20, opacity: 0 }"
+              :animate="{ x: 0, opacity: 1 }"
+              :transition="{ duration: 0.3, delay: 1.0 }"
               :whileHover="{ scale: 1.05, x: 10 }"
               >Affiliate</motion.a
             >
@@ -265,17 +282,25 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
+import { ROUTES } from '@/constants/routes'
 
 defineOptions({
   name: 'TheHeader'
 })
 
+const router = useRouter()
 const isMobileMenuOpen = ref(false)
 
 const { buttonVariants: loginButtonVariants, shineEffectVariants } = useButtonMotion()
 const { buttonVariants: signupButtonVariants } = useButtonMotion({ hasShadow: true })
+
+const goTo = name => {
+  router.push({ name })
+  isMobileMenuOpen.value = false
+}
 </script>
 
 <style lang="scss" scoped>
@@ -303,6 +328,13 @@ $gray-light: #e2e8f0;
   height: 0.88rem;
   background: rgb(255 255 255 / 7%);
   backdrop-filter: blur(0.573rem);
+  font-family: Poppins;
+  line-height: normal;
+
+  * {
+    font-family: Poppins;
+    line-height: normal;
+  }
 }
 
 .header-container {
@@ -312,8 +344,8 @@ $gray-light: #e2e8f0;
   width: 100%;
   height: 100%;
   margin: 0 auto;
-  padding: 0.16rem 0.24rem;
-  max-width: 13.8rem;
+  padding: 0.16rem 0;
+  max-width: 11.6rem;
 }
 
 .header-content {
@@ -353,6 +385,8 @@ $gray-light: #e2e8f0;
   text-decoration: none;
   font-style: normal;
   line-height: normal;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 // 认证按钮

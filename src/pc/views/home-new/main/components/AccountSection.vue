@@ -1196,7 +1196,7 @@ const verticalLineStyles = computed(() => {
     right: 1rem;
     width: 2.92rem;
     rotate: 180deg;
-    height: 2px;
+    height: 0.02rem;
     background: linear-gradient(
       90deg,
       rgb(40 48 100 / 0%) 0%,
@@ -1213,7 +1213,7 @@ const verticalLineStyles = computed(() => {
     bottom: 0;
     left: 0.1rem;
     width: 2.92rem;
-    height: 2px;
+    height: 0.02rem;
     background: linear-gradient(
       90deg,
       rgb(40 48 100 / 0%) 0%,

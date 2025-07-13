@@ -15,6 +15,8 @@ import AboutUs from '@/pc/views/about-us/index.vue'
 // import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
 import PropTrader from '@/pc/views/prop-trader/index.vue'
+import Promotions from '@/pc/views/promotions/index.vue'
+import PromotionsMain from '@/pc/views/promotions/main/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 const PropTraderAccountsOverview = () =>
@@ -50,6 +52,7 @@ export const pcNestedRoutes = [
       {
         path: '/home-new',
         name: ROUTES.PC.HOME_NEW,
+        redirect: '/home-new/main',
         component: HomeNew,
         meta: {
           keepAlive: true,
@@ -60,6 +63,23 @@ export const pcNestedRoutes = [
             path: 'main',
             name: ROUTES.PC.HOME_NEW_MAIN,
             component: HomeNewMain
+          }
+        ]
+      },
+      {
+        path: '/promotions',
+        name: ROUTES.PC.PROMOTIONS,
+        component: Promotions,
+        redirect: '/promotions/main',
+        meta: {
+          keepAlive: true,
+          themeColor: '#000'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.PC.PROMOTIONS_MAIN,
+            component: PromotionsMain
           }
         ]
       },

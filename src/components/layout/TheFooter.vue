@@ -117,9 +117,16 @@ const socialLinks = ref([
     rgb(153 153 153 / 0%) 86.27%
   );
   color: #94a3b8;
+  font-family: Poppins;
   font-size: 0.14rem;
   overflow: hidden;
   border-top: 1px solid rgb(59 118 236 / 20%);
+  line-height: normal;
+
+  * {
+    font-family: Poppins;
+    line-height: normal;
+  }
 
   &::before {
     content: '';
