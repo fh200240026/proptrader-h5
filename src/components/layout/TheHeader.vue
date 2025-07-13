@@ -3,7 +3,7 @@
     <!-- Header -->
     <motion.header
       class="the-header"
-      :initial="{ y: -20, opacity: 0 }"
+      :initial="isInitialLoad ? { y: -20, opacity: 0 } : false"
       :animate="{ y: 0, opacity: 1 }"
       :transition="{ duration: 0.6, delay: 0.2 }"
     >
@@ -12,7 +12,7 @@
           <!-- Logo -->
           <motion.div
             class="logo-wrapper"
-            :initial="{ x: -20, opacity: 0 }"
+            :initial="isInitialLoad ? { x: -20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.4 }"
           >
@@ -26,7 +26,7 @@
           <!-- Desktop Navigation -->
           <motion.nav
             class="desktop-nav"
-            :initial="{ y: -10, opacity: 0 }"
+            :initial="isInitialLoad ? { y: -10, opacity: 0 } : false"
             :animate="{ y: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.6 }"
           >
@@ -78,7 +78,7 @@
           <!-- Auth Buttons -->
           <motion.div
             class="auth-buttons"
-            :initial="{ x: 20, opacity: 0 }"
+            :initial="isInitialLoad ? { x: 20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.8 }"
           >
@@ -281,15 +281,19 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
 import { ROUTES } from '@/constants/routes'
+import { useAnimationStore } from '@/stores/animation'
 
 defineOptions({
   name: 'TheHeader'
 })
+
+const animationStore = useAnimationStore()
+const isInitialLoad = computed(() => !animationStore.hasHeaderAnimated)
 
 const router = useRouter()
 const isMobileMenuOpen = ref(false)
@@ -301,6 +305,12 @@ const goTo = name => {
   router.push({ name })
   isMobileMenuOpen.value = false
 }
+
+onMounted(() => {
+  if (!animationStore.hasHeaderAnimated) {
+    animationStore.setHeaderAnimated(true)
+  }
+})
 </script>
 
 <style lang="scss" scoped>

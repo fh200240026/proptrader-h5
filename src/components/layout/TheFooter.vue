@@ -3,7 +3,11 @@
     <div class="footer-content">
       <div class="footer-main">
         <!-- Left Column -->
-        <div class="footer-column about">
+        <motion.div
+          class="footer-column about"
+          :initial="{ opacity: 0, x: -50 }"
+          :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.2 } }"
+        >
           <img
             src="@/assets/images/logo/text-logo.png"
             alt="V Prop Trader Logo"
@@ -13,12 +17,16 @@
             V Prop Trader's global multilingual team is on hand to help and service you for an
             unparalleled trading experience
           </p>
-        </div>
+        </motion.div>
 
         <!-- Right Column Group -->
         <div class="footer-column-group">
           <!-- Middle Column -->
-          <div class="footer-column contact-info">
+          <motion.div
+            class="footer-column contact-info"
+            :initial="{ opacity: 0, y: 50 }"
+            :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.4 } }"
+          >
             <div class="info-block">
               <h4 class="info-title">Company Name</h4>
               <p class="info-text">VPROP TECHNOLOGY PTE. LTD</p>
@@ -31,10 +39,14 @@
               <h4 class="info-title">Registered Address</h4>
               <p class="info-text">2 VENTURE DRIVE, VISION EXCHANGE, SINGAPORE 608526</p>
             </div>
-          </div>
+          </motion.div>
 
           <!-- Right Column -->
-          <div class="footer-column links-and-payments">
+          <motion.div
+            class="footer-column links-and-payments"
+            :initial="{ opacity: 0, x: 50 }"
+            :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.6 } }"
+          >
             <div class="payment-methods">
               <img v-for="icon in paymentIcons" :key="icon.id" :src="icon.src" :alt="icon.id" />
             </div>
@@ -43,13 +55,17 @@
                 <img :src="social.icon" :alt="social.name" />
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       <div class="footer-divider" />
 
-      <div class="footer-bottom">
+      <motion.div
+        class="footer-bottom"
+        :initial="{ opacity: 0, y: 50 }"
+        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.8 } }"
+      >
         <p class="disclaimer">
           All information provided on this site is intended solely for educational purposes related
           to trading on financial markets and does not serve in any way as a specific investment
@@ -62,13 +78,14 @@
           platforms and data feed is powered by liquidity providers.
         </p>
         <p class="copyright">Copyright © 2025 VPropTrader. All Rights Reserved</p>
-      </div>
+      </motion.div>
     </div>
   </footer>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { motion } from 'motion-v'
 // Payment Icons
 import iconMastercard from '@/assets/images/home/icon-mastercard.png'
 import iconVisa from '@/assets/images/home/icon-visa.png'

@@ -55,14 +55,17 @@ export const pcNestedRoutes = [
         redirect: '/home-new/main',
         component: HomeNew,
         meta: {
-          keepAlive: true,
+          keepAlive: false,
           themeColor: '#03242a'
         },
         children: [
           {
             path: 'main',
             name: ROUTES.PC.HOME_NEW_MAIN,
-            component: HomeNewMain
+            component: HomeNewMain,
+            meta: {
+              keepAlive: false
+            }
           }
         ]
       },
@@ -72,14 +75,17 @@ export const pcNestedRoutes = [
         component: Promotions,
         redirect: '/promotions/main',
         meta: {
-          keepAlive: true,
+          keepAlive: false,
           themeColor: '#000'
         },
         children: [
           {
             path: 'main',
             name: ROUTES.PC.PROMOTIONS_MAIN,
-            component: PromotionsMain
+            component: PromotionsMain,
+            meta: {
+              keepAlive: false
+            }
           }
         ]
       },

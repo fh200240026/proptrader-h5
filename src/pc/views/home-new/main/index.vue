@@ -1,4 +1,5 @@
 <template>
+  <TheHeader />
   <motion.div
     class="home-new-page"
     :initial="{ opacity: 0 }"
@@ -12,10 +13,8 @@
       :animate="{ opacity: 1, scale: 1 }"
       :transition="{ duration: 1.2, ease: 'easeOut' }"
     />
-    <TheHeader />
 
     <HeroSection />
-
     <StatsSection />
     <HowItWorks />
     <AccountSection />
@@ -25,8 +24,8 @@
     <CommunityReviews />
     <SocialSection />
     <RecentHighlightsSection />
-    <TheFooter />
   </motion.div>
+  <TheFooter />
 </template>
 
 <script setup>

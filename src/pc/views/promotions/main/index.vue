@@ -1,24 +1,22 @@
 <template>
+  <!-- <motion.div
+      class="background-gradient"
+      :initial="{ opacity: 0, scale: 1.1 }"
+      :animate="{ opacity: 1, scale: 1 }"
+      :transition="{ duration: 1.2, ease: 'easeOut' }"
+    /> -->
+  <TheHeader />
   <motion.div
     class="promotions-page"
     :initial="{ opacity: 0 }"
     :animate="{ opacity: 1 }"
     :transition="{ duration: 0.8 }"
   >
-    <!-- <motion.div
-      class="background-gradient"
-      :initial="{ opacity: 0, scale: 1.1 }"
-      :animate="{ opacity: 1, scale: 1 }"
-      :transition="{ duration: 1.2, ease: 'easeOut' }"
-    /> -->
-    <TheHeader />
-
     <HeroSection />
     <ActivitiesSection />
     <StepsSection />
-
-    <TheFooter />
   </motion.div>
+  <TheFooter />
 </template>
 
 <script setup>

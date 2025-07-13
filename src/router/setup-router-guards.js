@@ -7,6 +7,7 @@ import { setupErrorHandler } from './helpers/error-handler'
 import { setupThemeColorGuard } from './helpers/update-theme-color'
 import { setupRedirectGuard } from './helpers/redirect-guard'
 import { setupClearStorageGuard } from './helpers/clear-storage-guard'
+import { setupScrollGuard } from './helpers/scroll-guard'
 
 /**
  * 设置所有路由守卫
@@ -15,6 +16,9 @@ import { setupClearStorageGuard } from './helpers/clear-storage-guard'
 export function setupRouterGuards(router) {
   // 设置重定向守卫 (最先执行)
   setupRedirectGuard(router)
+
+  // 设置滚动守卫 (在重定向之后立即执行)
+  setupScrollGuard(router)
 
   // 设置加载状态守卫
   setupLoadingGuard(router)
