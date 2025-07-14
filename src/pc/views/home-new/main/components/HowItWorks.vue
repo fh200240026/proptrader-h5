@@ -13,7 +13,7 @@
         <motion.div
           v-for="item in column1Items"
           :key="item.number"
-          :class="['work-item', `work-item--${item.type}`]"
+          :class="['work-item', `work-item--${item.type}`, `work-item--${item.number}`]"
           :style="{ order: item.number, backgroundImage: `url(${item.image})` }"
           :initial="{ opacity: 0, y: 50 }"
           :in-view="{
@@ -34,7 +34,7 @@
         <motion.div
           v-for="item in column2Items"
           :key="item.number"
-          :class="['work-item', `work-item--${item.type}`]"
+          :class="['work-item', `work-item--${item.type}`, `work-item--${item.number}`]"
           :style="{ order: item.number, backgroundImage: `url(${item.image})` }"
           :initial="{ opacity: 0, y: 50 }"
           :in-view="{
@@ -168,6 +168,170 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
     filter: blur(1.045rem);
     opacity: 0;
     transition: opacity 0.6s ease-in-out;
+  }
+
+  &--1 {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 1.4rem;
+      left: 0.2rem;
+      z-index: 2;
+      width: 0.86rem;
+      height: 1.79rem;
+      background: linear-gradient(
+        225deg,
+        transparent 20%,
+        rgb(255 255 255 / 30%) 40%,
+        rgb(255 255 255 / 100%) 50%,
+        rgb(255 255 255 / 30%) 60%,
+        transparent 80%
+      );
+      content: '';
+      background-size: 300% 300%;
+      background-position: 200% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_1_number.png');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      transition:
+        background-position 0.8s ease-out,
+        box-shadow 0.8s ease-out;
+    }
+
+    &:hover {
+      &::after {
+        background-position: 150% 150%;
+        box-shadow:
+          0 0 30px rgb(255 255 255 / 80%),
+          0 0 60px rgb(255 255 255 / 40%);
+      }
+    }
+  }
+
+  &--2 {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 2.5rem;
+      left: 0.2rem;
+      z-index: 2;
+      width: 1.28rem;
+      height: 1.88rem;
+      background: linear-gradient(
+        225deg,
+        transparent 20%,
+        rgb(255 255 255 / 30%) 40%,
+        rgb(255 255 255 / 100%) 50%,
+        rgb(255 255 255 / 30%) 60%,
+        transparent 80%
+      );
+      content: '';
+      background-size: 300% 300%;
+      background-position: 200% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_2_number.png');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      transition:
+        background-position 0.8s ease-out,
+        box-shadow 0.8s ease-out;
+    }
+
+    &:hover {
+      &::after {
+        background-position: 150% 150%;
+        box-shadow:
+          0 0 30px rgb(255 255 255 / 80%),
+          0 0 60px rgb(255 255 255 / 40%);
+      }
+    }
+  }
+
+  &--3 {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 2.5rem;
+      left: 0;
+      z-index: 2;
+      width: 1.26rem;
+      height: 1.85rem;
+      background: linear-gradient(
+        225deg,
+        transparent 20%,
+        rgb(255 255 255 / 30%) 40%,
+        rgb(255 255 255 / 100%) 50%,
+        rgb(255 255 255 / 30%) 60%,
+        transparent 80%
+      );
+      content: '';
+      background-size: 300% 300%;
+      background-position: 200% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_3_number.png');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      transition:
+        background-position 0.8s ease-out,
+        box-shadow 0.8s ease-out;
+    }
+
+    &:hover {
+      &::after {
+        background-position: 150% 150%;
+        box-shadow:
+          0 0 30px rgb(255 255 255 / 80%),
+          0 0 60px rgb(255 255 255 / 40%);
+      }
+    }
+  }
+
+  &--4 {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 1.45rem;
+      left: 0.25rem;
+      z-index: 2;
+      width: 1.23rem;
+      height: 1.72rem;
+      background: linear-gradient(
+        225deg,
+        transparent 20%,
+        rgb(255 255 255 / 30%) 40%,
+        rgb(255 255 255 / 100%) 50%,
+        rgb(255 255 255 / 30%) 60%,
+        transparent 80%
+      );
+      content: '';
+      background-size: 300% 300%;
+      background-position: 200% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_4_number.png');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      transition:
+        background-position 0.8s ease-out,
+        box-shadow 0.8s ease-out;
+    }
+
+    &:hover {
+      &::after {
+        background-position: 150% 150%;
+        box-shadow:
+          0 0 30px rgb(255 255 255 / 80%),
+          0 0 60px rgb(255 255 255 / 40%);
+      }
+    }
   }
 
   &--short {

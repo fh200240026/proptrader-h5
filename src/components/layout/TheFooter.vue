@@ -46,6 +46,7 @@
             class="footer-column links-and-payments"
             :initial="{ opacity: 0, x: 50 }"
             :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.6 } }"
+            style="pointer-events: auto"
           >
             <div class="payment-methods">
               <img v-for="icon in paymentIcons" :key="icon.id" :src="icon.src" :alt="icon.id" />
@@ -86,6 +87,7 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
+import { SOCIAL_MEDIA_CONFIG } from '@/config'
 // Payment Icons
 import iconMastercard from '@/assets/images/home/icon-mastercard.png'
 import iconVisa from '@/assets/images/home/icon-visa.png'
@@ -112,13 +114,43 @@ const paymentIcons = ref([
 ])
 
 const socialLinks = ref([
-  { id: 'twitter', name: 'Twitter', icon: iconTwitter, url: '#' },
-  { id: 'discord', name: 'Discord', icon: iconDiscord, url: '#' },
-  { id: 'instagram', name: 'Instagram', icon: iconInstagram, url: '#' },
-  { id: 'youtube', name: 'YouTube', icon: iconYoutube, url: '#' },
-  { id: 'facebook', name: 'Facebook', icon: iconFacebook, url: '#' },
-  { id: 'linkedin', name: 'LinkedIn', icon: iconTelegram, url: '#' }, // Placeholder
-  { id: 'tiktok', name: 'TikTok', icon: iconTiktok, url: '#' }
+  { id: 'twitter', name: 'X', icon: iconTwitter, url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.x.url },
+  {
+    id: 'discord',
+    name: 'Discord',
+    icon: iconDiscord,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.discord.url
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    icon: iconInstagram,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.instagram.url
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    icon: iconYoutube,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.youtube.url
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    icon: iconFacebook,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.facebook.url
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    icon: iconTelegram,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    icon: iconTiktok,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.tiktok.url
+  }
 ])
 </script>
 
@@ -233,6 +265,9 @@ const socialLinks = ref([
   text-align: left;
   max-width: 25%;
 
+  // 确保链接可以正常点击
+  pointer-events: auto;
+
   .payment-methods {
     display: inline-flex;
     flex-direction: column;
@@ -251,14 +286,32 @@ const socialLinks = ref([
     flex-wrap: wrap;
     gap: 0.1rem;
 
-    img {
-      width: 0.24rem;
-      height: 0.24rem;
+    // 确保社交链接区域可以接收点击事件
+    pointer-events: auto;
+
+    a {
+      display: block;
+      cursor: pointer;
       transition: opacity 0.3s ease;
+
+      // 确保链接本身可以点击
+      pointer-events: auto;
+
+      // 添加调试边框，可以暂时取消注释来检查点击区域
+      // border: 1px solid red;
 
       &:hover {
         opacity: 0.8;
       }
+    }
+
+    img {
+      display: block;
+      width: 0.24rem;
+      height: 0.24rem;
+
+      // 确保图片不会阻止点击
+      pointer-events: none;
     }
   }
 }

@@ -103,6 +103,7 @@ const activities = ref([
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(3.8rem, 1fr));
   gap: 0.4rem;
+  justify-items: center;
 }
 
 .activity-card {

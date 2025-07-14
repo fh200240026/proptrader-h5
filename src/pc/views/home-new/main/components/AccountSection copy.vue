@@ -1,6 +1,10 @@
 <template>
   <section class="account-section">
-    <div class="title-container">
+    <motion.div
+      class="title-container"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
+    >
       <h2 class="section-title">
         Select Your <span class="logo-in-text">V</span> Preferred Account Size
         <br />
@@ -10,10 +14,14 @@
         Once You Meet The Trading Objectives
         <br />You'll Unlock A Funded Account And Start Earning Your Share Of The Profits.
       </p>
-    </div>
+    </motion.div>
 
     <!-- Selectors -->
-    <div class="selectors-wrapper">
+    <motion.div
+      class="selectors-wrapper"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
+    >
       <div
         class="phase-selector"
         v-option-group="{ value: selectedPhase, onChange: val => (selectedPhase = val) }"
@@ -161,137 +169,217 @@
         </div>
       </div>
       <div class="line-divider"></div>
-    </div>
+    </motion.div>
 
     <!-- Quick Comparison Toggle -->
-    <div class="quick-comparison-switch">
+    <motion.div
+      class="quick-comparison-switch"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
+    >
       <el-switch v-model="quickComparison" size="large"></el-switch>
       <span style="margin-left: 10px">Quick Overview</span>
-    </div>
+    </motion.div>
 
-    <!-- Normal Table -->
-    <div
-      v-if="!quickComparison"
-      v-el-loading="{ show: accountSizeLoading }"
-      class="table-container"
-    >
-      <div class="ellipse"></div>
+    <div class="table-view-container" :style="{ minHeight: tableViewHeight }">
+      <transition :name="transitionName" mode="out-in">
+        <!-- Normal Table -->
+        <div
+          v-if="!quickComparison && !isMobile"
+          key="normal-pc"
+          class="table-container"
+          ref="normalTableRef"
+        >
+          <div class="ellipse"></div>
 
-      <!-- Vertical Lines -->
-      <div
-        v-for="(style, index) in verticalLineStyles"
-        :key="`v-line-${index}`"
-        class="vertical-line"
-        :style="style"
-      ></div>
+          <!-- Vertical Lines -->
+          <div
+            v-for="(style, index) in verticalLineStyles"
+            :key="`v-line-${index}`"
+            class="vertical-line"
+            :style="style"
+          ></div>
 
-      <div class="table-row table-header" :style="tableGridStyle">
-        <div class="table-cell">Account Size</div>
-        <div v-for="(step, index) in currentConditionData" :key="index" class="table-cell">
-          <p>{{ getStepTitle(index) }}</p>
-          <span class="step-subtitle">{{ getStepSubtitle(index) }}</span>
+          <div class="table-row table-header" :style="tableGridStyle">
+            <div class="table-cell">Account Size</div>
+            <div v-for="(step, index) in currentConditionData" :key="index" class="table-cell">
+              <p>{{ getStepTitle(index) }}</p>
+              <span class="step-subtitle">{{ getStepSubtitle(index) }}</span>
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Fees
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[0], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(fee, index) in feesData" :key="index" class="table-cell">
+              <span class="price-main">{{ fee.value }}</span>
+              <span v-if="fee.originalPrice" class="price-original">{{ fee.originalPrice }}</span>
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Profit Target
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[1], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(value, index) in profitTarget" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Max Daily Loss
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[2], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(value, index) in maxDailyLoss" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Max Total Loss
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[3], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(value, index) in maxTotalLoss" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Minimum Trading Days
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[4], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(value, index) in minTradingDays" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
+          <div class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">
+              Total Period
+              <el-icon class="info-icon" @click="showInfoDialog(tableRows[5], $event)">
+                <QuestionFilled />
+              </el-icon>
+            </div>
+            <div v-for="(value, index) in tradingPeriod" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Fees
-          <svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(fee, index) in feesData" :key="index" class="table-cell">
-          <span class="price-main">{{ fee.value }}</span>
-          <span v-if="fee.originalPrice" class="price-original">{{ fee.originalPrice }}</span>
-        </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Profit Target<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(value, index) in profitTarget" :key="index" class="table-cell">
-          {{ value }}
-        </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Max Daily Loss<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(value, index) in maxDailyLoss" :key="index" class="table-cell">
-          {{ value }}
-        </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Max Total Loss<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(value, index) in maxTotalLoss" :key="index" class="table-cell">
-          {{ value }}
-        </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Minimum Trading Days<svg
-            class="arrow-down"
-            width="8"
-            height="5"
-            viewBox="0 0 8 5"
-            fill="none"
+
+        <!-- Mobile Table -->
+        <MobileAccountTable
+          v-else-if="!quickComparison && isMobile"
+          key="normal-mobile"
+          :table-data="mobileTableDataWithSubtitle"
+          :loading="accountSizeLoading"
+          :selected-phase="selectedPhase"
+          @show-info="showInfoDialog"
+          ref="normalTableRef"
+        />
+
+        <!-- Quick Comparison Table -->
+        <div
+          v-else
+          key="quick"
+          v-loading="{ show: accountSizeLoading }"
+          class="quick-comparison-container"
+          ref="quickTableRef"
+        >
+          <div
+            class="quick-table"
+            ref="quickTableScrollRef"
+            @scroll.passive="handleQuickTableScroll"
           >
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(value, index) in minTradingDays" :key="index" class="table-cell">
-          {{ value }}
-        </div>
-      </div>
-      <div class="table-row" :style="tableGridStyle">
-        <div class="table-cell label">
-          Total Period<svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div v-for="(value, index) in tradingPeriod" :key="index" class="table-cell">
-          {{ value }}
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Comparison Table -->
-    <div v-else v-loading="{ show: accountSizeLoading }" class="quick-comparison-container">
-      <!-- <div class="quick-table-header">{{ getStepTitle(0) }} - {{ getStepSubtitle(0) }}</div> -->
-      <div class="quick-table">
-        <div class="quick-table-row quick-table-header-row">
-          <div class="quick-table-cell header">Account Details</div>
-          <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
-            ${{ balance }}
+            <div class="quick-table-row quick-table-header-row">
+              <div class="quick-table-cell header">Account Details</div>
+              <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
+                ${{ balance }}
+              </div>
+            </div>
+            <div
+              v-for="(row, rowIndex) in quickComparisonData"
+              :key="rowIndex"
+              class="quick-table-row"
+            >
+              <div class="quick-table-cell label">{{ row.title }}</div>
+              <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
+                <template v-if="rowIndex === 1">
+                  <!-- Fees row with original price -->
+                  <span class="price-main">{{ row[balance] }}</span>
+                  <span v-if="row[`${balance}_originalPrice`]" class="price-original">
+                    ${{ row[`${balance}_originalPrice`] }}
+                  </span>
+                </template>
+                <template v-else>
+                  {{ row[balance] }}
+                </template>
+              </div>
+            </div>
           </div>
+          <!-- Scroll Buttons -->
+          <button
+            v-show="showLeftScroll"
+            class="scroll-button left"
+            @click="scrollQuickTable(-200)"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 18L9 12L15 6"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            v-show="showRightScroll"
+            class="scroll-button right"
+            @click="scrollQuickTable(200)"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 18L15 12L9 6"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
         </div>
-        <div v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex" class="quick-table-row">
-          <div class="quick-table-cell label">{{ row.title }}</div>
-          <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
-            <template v-if="rowIndex === 1">
-              <!-- Fees row with original price -->
-              <span class="price-main">{{ row[balance] }}</span>
-              <span v-if="row[`${balance}_originalPrice`]" class="price-original">
-                ${{ row[`${balance}_originalPrice`] }}
-              </span>
-            </template>
-            <template v-else>
-              {{ row[balance] }}
-            </template>
-          </div>
-        </div>
-      </div>
+      </transition>
     </div>
 
     <!-- Purchase Section -->
-    <div class="purchase-wrapper">
+    <motion.div
+      class="purchase-wrapper"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.5 } }"
+      style="pointer-events: auto"
+    >
       <!-- Climber special price display -->
       <div v-if="selectedPhase === 'climber'" class="climber-price-container">
         <div class="price-step-section">
@@ -383,7 +471,7 @@
           Detailed Info
         </p>
       </div>
-    </div>
+    </motion.div>
 
     <PdfPreviewDialog
       v-model:visible="showPdfDialog"
@@ -392,11 +480,23 @@
       :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
       @close="showPdfDialog = false"
     />
+
+    <!-- 信息弹窗 -->
+    <info-popover
+      v-model:visible="dialogVisible"
+      :title="currentDialog?.title"
+      :content="currentDialog?.message"
+      :type="dialogConfig.type"
+      :video-url="dialogConfig.videoUrl"
+      :trigger-el="currentTriggerEl"
+      :teleported="false"
+    />
   </section>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, watch, nextTick, onUnmounted } from 'vue'
+import { motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
@@ -404,6 +504,11 @@ import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
 import StartChallengeButton from './StartChallengeButton.vue'
 import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
+import MobileAccountTable from './MobileAccountTable.vue'
+import InfoPopover from '@/pc/components/common/InfoPopover.vue'
+import { DIALOG_CONFIG } from '@/config/dialog-config'
+import { _formatNumberWithCommas } from '@/utils'
+import { QuestionFilled } from '@element-plus/icons-vue'
 
 defineOptions({ name: 'AccountSection' })
 
@@ -426,11 +531,253 @@ const step1Expanded = ref(false)
 const step2Expanded = ref(false)
 const quickComparison = ref(false)
 
+// Toggle methods for climber price steps
 const toggleStep1Expanded = () => {
   step1Expanded.value = !step1Expanded.value
 }
+
 const toggleStep2Expanded = () => {
   step2Expanded.value = !step2Expanded.value
+}
+
+const isMobile = ref(window.innerWidth < 768)
+
+const handleResize = () => {
+  isMobile.value = window.innerWidth < 768
+  updateTableViewHeight()
+}
+
+const normalTableRef = ref(null)
+const quickTableRef = ref(null)
+const tableViewHeight = ref('auto')
+
+const quickTableScrollRef = ref(null)
+const showLeftScroll = ref(false)
+const showRightScroll = ref(false)
+
+// 弹窗相关状态
+const dialogVisible = ref(false)
+const currentDialog = ref(null)
+const showInfoLoading = ref(false)
+const currentTriggerEl = ref(null)
+
+// 表格行配置
+const tableRows = [
+  { key: 'FEES', type: 'fees' },
+  { key: 'PROFIT_TARGET', type: 'profitTarget' },
+  { key: 'MAX_DAILY_LOSS', type: 'maxDailyLoss' },
+  { key: 'MAX_TOTAL_LOSS', type: 'maxTotalLoss' },
+  { key: 'MIN_TRADING_DAYS', type: 'minTradingDays' },
+  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
+]
+
+const scrollQuickTable = amount => {
+  if (quickTableScrollRef.value) {
+    quickTableScrollRef.value.scrollBy({ left: amount, behavior: 'smooth' })
+  }
+}
+
+const handleQuickTableScroll = () => {
+  const el = quickTableScrollRef.value
+  console.log('el: ', el)
+  if (!el) return
+
+  const tolerance = 2
+  console.log('el.scrollLeft: ', el.scrollLeft)
+  showLeftScroll.value = el.scrollLeft > tolerance
+  const isAtEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - tolerance
+  showRightScroll.value = !isAtEnd && el.scrollWidth > el.clientWidth
+}
+
+const updateScrollButtonsVisibility = () => {
+  nextTick(() => {
+    handleQuickTableScroll()
+  })
+}
+
+const updateTableViewHeight = () => {
+  nextTick(() => {
+    const tableEl = quickComparison.value ? quickTableRef.value : normalTableRef.value
+    if (tableEl) {
+      // 获取当前实际的html font-size值，而不是固定的100px
+      const currentFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      const heightInRem = tableEl.offsetHeight / currentFontSize
+      tableViewHeight.value = `${heightInRem}rem`
+    }
+  })
+}
+
+const transitionName = ref('slide-left')
+watch(quickComparison, isQuick => {
+  transitionName.value = isQuick ? 'slide-left' : 'slide-right'
+  if (isQuick) {
+    updateScrollButtonsVisibility()
+  }
+  updateTableViewHeight()
+})
+
+const titleToTypeMap = computed(() => {
+  return tableRows.reduce((acc, row) => {
+    const title = t(`ACCOUNT_PRICE.TITLES.${row.key}`)
+    if (title) {
+      acc[title] = row.type
+    }
+    return acc
+  }, {})
+})
+
+// 弹窗配置
+const dialogConfig = computed(() => {
+  if (!currentDialog.value?.type) return DIALOG_CONFIG.default
+  return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
+})
+
+// 显示信息弹窗的方法
+const showInfoDialog = async (row, stepIndexOrEvent = null) => {
+  if (showInfoLoading.value) return
+  try {
+    showInfoLoading.value = true
+
+    // 检查是否是 Climber 的特殊弹窗类型
+    const isClimberMaxDailyLoss = selectedPhase.value === 'climber' && row.type === 'maxDailyLoss'
+    const isClimberMaxTotalLoss = selectedPhase.value === 'climber' && row.type === 'maxTotalLoss'
+    const isClimberMinTradingDays =
+      selectedPhase.value === 'climber' && row.type === 'minTradingDays'
+
+    if (isClimberMaxDailyLoss) {
+      // 处理 Climber 的 Max Daily Loss（所有步骤）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射
+        const maxDailyLossFieldMap = {
+          0: 'stepOneMaxDailyLoss', // 第1步
+          1: 'stepTwoMaxDailyLoss', // 第2步
+          2: 'stepThreeMaxDailyLoss' // 第3步
+        }
+
+        const balance = currentBalanceValue.value
+        const fieldName = maxDailyLossFieldMap[stepIndexOrEvent]
+        const maxDailyLoss = Math.abs(currentOption[fieldName] || 0)
+        const dailyLossRate = ((maxDailyLoss / balance) * 100).toFixed(0)
+
+        // 计算示例数值
+        const lossExample1 = _formatNumberWithCommas(maxDailyLoss * 0.8)
+        const lossExample2 = _formatNumberWithCommas(maxDailyLoss * 0.2)
+        const profitExample1 = _formatNumberWithCommas(maxDailyLoss * 0.2)
+        const lossAffordable = _formatNumberWithCommas(maxDailyLoss * 1.2)
+        const lossExample3 = _formatNumberWithCommas(maxDailyLoss * 0.4)
+        const floatingLoss = _formatNumberWithCommas(maxDailyLoss * 1.6)
+        const totalLoss = _formatNumberWithCommas(maxDailyLoss * 1.2)
+        const dayProfit = _formatNumberWithCommas(maxDailyLoss * 0.8)
+        const openLoss = _formatNumberWithCommas(maxDailyLoss * 1.4)
+        const currentLoss = _formatNumberWithCommas(maxDailyLoss * 0.6)
+        const midnightLoss = _formatNumberWithCommas(maxDailyLoss * 1.2)
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            dailyLossRate,
+            balance: _formatNumberWithCommas(balance),
+            maxDailyLoss: _formatNumberWithCommas(maxDailyLoss),
+            lossExample1,
+            lossExample2,
+            profitExample1,
+            lossAffordable,
+            lossExample3,
+            floatingLoss,
+            totalLoss,
+            dayProfit,
+            openLoss,
+            currentLoss,
+            midnightLoss
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else if (isClimberMaxTotalLoss) {
+      // 处理 Climber 的 Max Total Loss（所有步骤）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射
+        const maxLossFieldMap = {
+          0: 'stepOneMaxLoss', // 第1步
+          1: 'stepTwoMaxLoss', // 第2步
+          2: 'stepThreeMaxLoss' // 第3步
+        }
+
+        const balance = currentBalanceValue.value
+        const fieldName = maxLossFieldMap[stepIndexOrEvent]
+        const maxTotalLoss = Math.abs(currentOption[fieldName] || 0)
+
+        // 计算动态数值
+        const maxLossRate = ((maxTotalLoss / balance) * 100).toFixed(0)
+        const remainPercent = (((balance - maxTotalLoss) / balance) * 100).toFixed(0)
+        const remainAmount = _formatNumberWithCommas(balance - maxTotalLoss)
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            remainPercent,
+            balance: _formatNumberWithCommas(balance),
+            remainAmount,
+            maxLossRate
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else if (isClimberMinTradingDays) {
+      // 处理 Climber 的 Min Trading Days（第1步和第2步）
+      const currentOption = getCurrentOption.value
+      if (currentOption) {
+        // 步骤到数据字段的映射（第3步不需要最小交易日要求）
+        const tradingDaysFieldMap = {
+          0: 'stepOneTradeDays', // 第1步
+          1: 'stepTwoTradeDays' // 第2步
+        }
+        const fieldName = tradingDaysFieldMap[stepIndexOrEvent]
+        const tradingDays = currentOption[fieldName] || 0
+
+        const dialogContent = {
+          title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+          message: t(`TRADING_CONDITIONS_INFO.${row.type}.message_climber`, {
+            tradingDays
+          })
+        }
+        currentDialog.value = { ...dialogContent, type: row.type }
+      }
+    } else {
+      // 使用原有逻辑
+      const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
+      const isInstant = selectedPhase.value === 'instant' ? '_instant' : ''
+      const isClimber = selectedPhase.value === 'climber' ? '_climber' : ''
+      const dialogContent = {
+        title: t(`TRADING_CONDITIONS_INFO.${row.type}.title`),
+        message: t(`TRADING_CONDITIONS_INFO.${row.type}.message${isTwo}${isInstant}${isClimber}`)
+      }
+      currentDialog.value = { ...dialogContent, type: row.type }
+    }
+
+    // 设置触发元素为当前点击的元素
+    if (stepIndexOrEvent && stepIndexOrEvent.target) {
+      currentTriggerEl.value = stepIndexOrEvent.target
+    }
+
+    // 如果当前已经有弹窗显示，先关闭再打开，以确保位置正确计算
+    if (dialogVisible.value) {
+      dialogVisible.value = false
+      // 使用setTimeout确保DOM已更新后再显示新弹窗
+      setTimeout(() => {
+        dialogVisible.value = true
+      }, 50)
+    } else {
+      // 直接显示弹窗
+      nextTick(() => {
+        dialogVisible.value = true
+      })
+    }
+  } finally {
+    showInfoLoading.value = false
+  }
 }
 
 const formatDisplayToBalance = display => {
@@ -459,6 +806,12 @@ const balanceOptions = computed(() => {
     return currentPhaseFullData.options.map(option => formatBalanceToDisplay(option.value)) || []
   }
   return ['2K', '5K', '10K', '25K', '50K', '100K']
+})
+
+watch(balanceOptions, () => {
+  if (quickComparison.value) {
+    updateScrollButtonsVisibility()
+  }
 })
 
 const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
@@ -500,6 +853,14 @@ const fetchAllPhaseData = async () => {
 
 onMounted(async () => {
   await fetchAllPhaseData()
+  updateTableViewHeight()
+  window.addEventListener('resize', handleResize)
+  window.addEventListener('resize', updateScrollButtonsVisibility)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+  window.removeEventListener('resize', updateScrollButtonsVisibility)
 })
 
 const currentConditionData = computed(() => {
@@ -707,6 +1068,22 @@ const stepSubtitleMap = computed(() => ({
 const getStepTitle = index => `Step ${index + 1}`
 const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
 
+const mobileTableDataWithSubtitle = computed(() => {
+  const data = currentConditionData.value
+  if (!data || !data.length) return []
+
+  const mapping = titleToTypeMap.value
+
+  return data.map((step, index) => ({
+    ...step,
+    subtitle: getStepSubtitle(index),
+    items: step.items.map(item => ({
+      ...item,
+      type: mapping[item.title] || ''
+    }))
+  }))
+})
+
 const quickComparisonData = computed(() => {
   const rows = [
     { title: 'Account Size' },
@@ -870,7 +1247,7 @@ const verticalLineStyles = computed(() => {
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.2rem;
 }
 
 .line-divider {
@@ -1008,7 +1385,7 @@ const verticalLineStyles = computed(() => {
     right: 1rem;
     width: 2.92rem;
     rotate: 180deg;
-    height: 2px;
+    height: 0.02rem;
     background: linear-gradient(
       90deg,
       rgb(40 48 100 / 0%) 0%,
@@ -1025,7 +1402,7 @@ const verticalLineStyles = computed(() => {
     bottom: 0;
     left: 0.1rem;
     width: 2.92rem;
-    height: 2px;
+    height: 0.02rem;
     background: linear-gradient(
       90deg,
       rgb(40 48 100 / 0%) 0%,
@@ -1093,6 +1470,19 @@ const verticalLineStyles = computed(() => {
       width: 0.1rem;
       height: 0.1rem;
     }
+
+    .info-icon {
+      margin: 0;
+      color: #8297c0;
+      font-size: 0.18rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      opacity: 1;
+
+      &:hover {
+        color: #fff;
+      }
+    }
   }
 }
 
@@ -1145,11 +1535,13 @@ const verticalLineStyles = computed(() => {
 }
 
 .purchase-wrapper {
-  margin-top: 0.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
+
+  // 确保所有子元素都能接收点击事件
+  pointer-events: auto;
 }
 
 .climber-price-container {
@@ -1302,26 +1694,32 @@ const verticalLineStyles = computed(() => {
   font-size: 0.16rem;
   font-weight: 400;
   text-align: center;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.2rem;
   gap: 0.1rem;
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+
+  :deep(.el-switch) {
+    --el-switch-on-color: #3b76ec;
+  }
 }
 
 .quick-comparison-container {
   position: relative;
-  margin: 0 auto;
-  max-width: 11.6rem;
-  overflow: hidden;
-  border-radius: 0.2rem;
-  border: 0.01rem solid rgb(255 255 255 / 0%);
+  padding: 0 0.24rem 0.2rem;
   background: linear-gradient(
     180deg,
     rgb(147 157 255 / 8%) 0%,
     rgb(204 228 255 / 2%) 59.38%,
     rgb(147 157 255 / 8%) 100%
   );
+
+  //   margin: 0 auto;
+  max-width: 11.6rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  border: 0.01rem solid rgb(255 255 255 / 0%);
 
   &::before {
     content: '';
@@ -1370,7 +1768,22 @@ const verticalLineStyles = computed(() => {
   }
 
   .quick-table {
-    padding: 0 0.24rem 0.2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      height: 0.06rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgb(255 255 255 / 5%);
+      border-radius: 0.03rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgb(255 255 255 / 20%);
+      border-radius: 0.03rem;
+    }
   }
 
   .quick-table-row {
@@ -1402,10 +1815,20 @@ const verticalLineStyles = computed(() => {
     min-height: 0.85rem;
 
     &:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
       width: 2rem;
+      background: linear-gradient(
+        180deg,
+        rgb(147 157 255 / 8%) 0%,
+        rgb(204 228 255 / 2%) 59.38%,
+        rgb(147 157 255 / 8%) 100%
+      );
+      font-weight: 500;
       min-width: 2rem;
       max-width: 2rem;
-      font-weight: 500;
+      backdrop-filter: blur(5px);
     }
 
     &:not(:first-child) {
@@ -1454,5 +1877,86 @@ const verticalLineStyles = computed(() => {
       text-transform: capitalize;
     }
   }
+}
+
+.scroll-button {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: rgb(255 255 255 / 10%);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 20%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+
+  &:hover {
+    background: rgb(59 130 246 / 50%);
+  }
+
+  svg {
+    width: 0.2rem;
+    height: 0.2rem;
+  }
+
+  &.left {
+    left: 2.1rem;
+  }
+
+  &.right {
+    right: 0.2rem;
+  }
+}
+
+.table-view-container {
+  position: relative;
+  margin-bottom: 0.4rem;
+  transition: height 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+/* Slide Transitions */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.5s ease-in-out;
+}
+
+.slide-left-leave-active,
+.slide-right-leave-active {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Slide Left (Normal -> Quick) */
+.slide-left-enter-from {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-left-leave-to {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Slide Right (Quick -> Normal) */
+.slide-right-enter-from {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.slide-right-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
 }
 </style>

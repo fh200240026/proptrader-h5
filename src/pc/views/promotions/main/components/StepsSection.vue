@@ -26,6 +26,7 @@
         v-for="(step, index) in steps"
         :key="index"
         class="step-card"
+        :style="{ backgroundImage: `url(${step.backgroundImage})` }"
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 + index * 0.1 } }"
       >
@@ -45,10 +46,10 @@
 import { ref } from 'vue'
 import { motion } from 'motion-v'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
-// import iconOpen from '@/assets/images/home/icon-open-account.png'
-// import iconDeposit from '@/assets/images/home/icon-deposit.png'
-// import iconAccess from '@/assets/images/home/icon-get-access.png'
-// import iconWithdraw from '@/assets/images/home/icon-withdraw.png'
+import step1Bg from '@/assets/images/promotion/step-1.png'
+import step2Bg from '@/assets/images/promotion/step-2.png'
+import step3Bg from '@/assets/images/promotion/step-3.png'
+import step4Bg from '@/assets/images/promotion/step-4.png'
 
 defineOptions({
   name: 'StepsSection'
@@ -56,22 +57,22 @@ defineOptions({
 
 const steps = ref([
   {
-    // icon: iconOpen,
+    backgroundImage: step1Bg,
     title: 'Open',
     description: 'A Live Account And Getverified'
   },
   {
-    // icon: iconDeposit,
+    backgroundImage: step2Bg,
     title: 'Deposit',
     description: 'To Your Account Thoroughany Of Our Supporteddeposit Methods'
   },
   {
-    // icon: iconAccess,
+    backgroundImage: step3Bg,
     title: 'Get Access',
     description: 'To Hundreds Of Productsand Start Trading'
   },
   {
-    // icon: iconWithdraw,
+    backgroundImage: step4Bg,
     title: 'Withdraw',
     description: 'Your Funds Convenientlythrough Any Of Our Supported Withdrawal Start Trading'
   }
@@ -107,6 +108,9 @@ const steps = ref([
   height: 3.1rem;
   padding: 0.4rem 0.2rem;
   background: #0a0d14;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   text-align: center;
   backdrop-filter: blur(10px);
   border-radius: 0.2rem;

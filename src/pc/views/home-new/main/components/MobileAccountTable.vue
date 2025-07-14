@@ -1,24 +1,23 @@
 <template>
-  <div v-el-loading="{ show: loading }" class="mobile-account-table">
-    <div v-for="(step, stepIndex) in tableData" :key="stepIndex" class="step-card">
-      <div class="step-header">{{ step.title }} - {{ step.subtitle }}</div>
+  <div v-loading="{ show: loading }" class="mobile-table-container">
+    <div v-for="(step, stepIndex) in tableData" :key="stepIndex" class="mobile-table-step">
+      <div class="step-header">
+        <h3 class="step-title">{{ step.title }}</h3>
+        <span v-if="step.subtitle" class="step-subtitle">{{ step.subtitle }}</span>
+      </div>
       <div class="step-body">
-        <div v-for="(item, itemIndex) in step.items" :key="itemIndex" class="step-row">
-          <div class="row-label">
-            <svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-              <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
-            </svg>
+        <div v-for="(item, itemIndex) in step.items" :key="itemIndex" class="mobile-table-row">
+          <div class="mobile-table-cell label">
             {{ item.title }}
+            <el-icon
+              v-if="item.type"
+              class="info-icon"
+              @click="handleShowInfo(item, $event, stepIndex)"
+            >
+              <QuestionFilled />
+            </el-icon>
           </div>
-          <div class="row-value">
-            <template v-if="item.title === 'Fees'">
-              <span class="price-main">{{ item.value }}</span>
-              <span v-if="item.originalPrice" class="price-original">{{ item.originalPrice }}</span>
-            </template>
-            <template v-else>
-              {{ item.value }}
-            </template>
-          </div>
+          <div class="mobile-table-cell value" v-html="item.value"></div>
         </div>
       </div>
     </div>
@@ -26,7 +25,11 @@
 </template>
 
 <script setup>
-defineProps({
+import { QuestionFilled } from '@element-plus/icons-vue'
+
+defineOptions({ name: 'MobileAccountTable' })
+
+const props = defineProps({
   tableData: {
     type: Array,
     default: () => []
@@ -34,94 +37,94 @@ defineProps({
   loading: {
     type: Boolean,
     default: false
+  },
+  selectedPhase: {
+    type: String,
+    default: ''
   }
 })
+
+const emit = defineEmits(['show-info'])
+
+const handleShowInfo = (item, event, stepIndex) => {
+  const isClimber = props.selectedPhase === 'climber'
+  const climberSpecialTypes = ['maxDailyLoss', 'maxTotalLoss', 'minTradingDays']
+
+  if (isClimber && climberSpecialTypes.includes(item.type)) {
+    emit('show-info', item, stepIndex)
+  } else {
+    emit('show-info', item, event)
+  }
+}
 </script>
 
 <style lang="scss" scoped>
-.mobile-account-table {
+.mobile-table-container {
   width: 100%;
-  padding: 0 0.2rem;
 }
 
-.step-card {
+.mobile-table-step {
   margin-bottom: 0.2rem;
-  border-radius: 0.2rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.1rem;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgb(147 157 255 / 8%) 0%,
-    rgb(204 228 255 / 2%) 59.38%,
-    rgb(147 157 255 / 8%) 100%
-  );
-  border: 0.01rem solid rgb(255 255 255 / 0%);
 }
 
 .step-header {
-  padding: 0.15rem;
-  color: #fff;
-  font-weight: 600;
-  text-align: center;
+  padding: 0.16rem;
+  background-color: rgb(255 255 255 / 8%);
+}
 
-  // border-bottom: 1px solid;
-  // border-image-slice: 1;
-  // border-image-source: linear-gradient(
-  //   to right,
-  //   transparent 0%,
-  //   rgb(255 255 255 / 50%) 15%,
-  //   rgb(255 255 255 / 50%) 85%,
-  //   transparent 100%
-  // );
+.step-title {
+  margin: 0 0 0.04rem;
+  font-size: 0.2rem;
+  font-weight: 600;
+}
+
+.step-subtitle {
+  color: #8297c0;
+  font-size: 0.14rem;
 }
 
 .step-body {
-  padding: 0.1rem 0;
+  padding: 0.08rem 0.16rem;
 }
 
-.step-row {
+.mobile-table-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.2rem;
-  border-bottom: 1px solid;
-  border-image-slice: 1;
-  border-image-source: linear-gradient(
-    to right,
-    transparent 0%,
-    rgb(255 255 255 / 50%) 15%,
-    rgb(255 255 255 / 50%) 85%,
-    transparent 100%
-  );
+  padding: 0.12rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 5%);
 
   &:last-child {
     border-bottom: none;
   }
 }
 
-.row-label {
+.label {
   display: flex;
   align-items: center;
-  gap: 0.1rem;
   color: #fff;
-  font-size: 0.14rem;
+  font-size: 0.16rem;
+  font-weight: 500;
+  gap: 0.06rem;
 }
 
-.row-value {
+.info-icon {
+  color: #8297c0;
+  font-size: 0.16rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.value {
   color: #fff;
-  font-size: 0.14rem;
-  font-weight: 500;
+  font-size: 0.16rem;
   text-align: right;
-
-  .price-main {
-    color: #3b82f6;
-    font-weight: 600;
-  }
-
-  .price-original {
-    text-decoration: line-through;
-    color: #8297c0;
-    font-size: 0.12rem;
-    margin-left: 0.08rem;
-  }
 }
 </style>
