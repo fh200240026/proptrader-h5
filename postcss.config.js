@@ -21,7 +21,7 @@ export default {
       minPixelValue: 1,
       mediaQuery: false,
       replace: true,
-      exclude: [/\/ad\//, /\/pc\//, /\/components_px\//],
+      exclude: [/\/pc\//, /\/components_px\//],
       landscape: false,
       landscapeUnit: 'vw',
       landscapeWidth: 568
