@@ -36,6 +36,7 @@ const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
 const TermsOfUse = () => import('@/pc/views/home/terms/index.vue')
 const Free1k = () => import('@/pc/views/home/free1k/free1k.vue')
+const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -295,6 +296,15 @@ export const pcNestedRoutes = [
         component: Terms,
         meta: {
           keepAlive: true
+        }
+      },
+      {
+        path: '/test/trustpilot',
+        name: ROUTES.PC.TRUSTPILOT_TEST,
+        component: TrustpilotTest,
+        meta: {
+          keepAlive: false,
+          themeColor: '#667eea'
         }
       }
     ]
