@@ -15,9 +15,10 @@
             :initial="isInitialLoad ? { x: -20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.4 }"
+            @click="navigateTo(ROUTES.PC.HOME)"
           >
             <img
-              src="https://cdn.builder.io/api/v1/image/assets/TEMP/9b7d7aa6263b1ac8eafcbbd8215120bff1a1906c?width=258"
+              src="@/assets/images/logo/logo-text-gradient.png"
               alt="Trading Platform Logo"
               class="logo"
             />
@@ -26,9 +27,9 @@
           <!-- Desktop Navigation -->
           <motion.nav class="desktop-nav">
             <motion.a
-              @click="goTo(ROUTES.PC.HOME_NEW)"
+              @click="goTo(ROUTES.PC.HOME)"
               class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.HOME_NEW) }"
+              :class="{ active: isRouteActive(ROUTES.PC.HOME) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Home</motion.a
@@ -76,44 +77,107 @@
             >
           </motion.nav>
 
-          <!-- Auth Buttons -->
+          <!-- Auth Buttons / User Profile -->
           <motion.div
             class="auth-buttons"
             :initial="isInitialLoad ? { x: 20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.8 }"
           >
-            <!-- Login Button -->
-            <motion.button
-              class="btn-login"
-              :variants="loginButtonVariants"
-              initial="initial"
-              whileHover="hover"
-              whileTap="press"
+            <!-- Language Switcher -->
+            <el-dropdown
+              class="language-dropdown"
+              popper-class="language-dropdown-popper"
+              placement="bottom-end"
+              @command="handleLanguageCommand"
             >
-              <motion.div class="shine-effect" :variants="shineEffectVariants" />
-              Log in
-            </motion.button>
+              <div class="language-trigger">
+                <img :src="languageSwitchIcon" alt="Language" class="language-icon" />
+              </div>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item
+                    v-for="(name, code) in SUPPORTED_LOCALES_NAME"
+                    :key="code"
+                    :command="code"
+                    class="language-dropdown-item"
+                  >
+                    <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
+                    <span>{{ name }}</span>
+                    <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
+                      <el-icon color="#3b82f6"><Select /></el-icon>
+                    </span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
 
-            <!-- Sign up Button -->
-            <motion.button
-              class="btn-signup"
-              :variants="signupButtonVariants"
-              initial="initial"
-              whileHover="hover"
-              whileTap="press"
-            >
-              <motion.div class="shine-effect" :variants="shineEffectVariants" />
-              <p class="btn-signup-text">Sign up</p>
-              <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </motion.button>
+            <!-- Unauthenticated: Login & Sign up Buttons -->
+            <template v-if="!token">
+              <!-- Login Button -->
+              <motion.button
+                class="btn-login"
+                :variants="loginButtonVariants"
+                initial="initial"
+                whileHover="hover"
+                whileTap="press"
+                @click="navigateTo(ROUTES.LOGIN)"
+              >
+                <motion.div class="shine-effect" :variants="shineEffectVariants" />
+                Log in
+              </motion.button>
+
+              <!-- Sign up Button -->
+              <motion.button
+                class="btn-signup"
+                :variants="signupButtonVariants"
+                initial="initial"
+                whileHover="hover"
+                whileTap="press"
+                @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
+              >
+                <motion.div class="shine-effect" :variants="shineEffectVariants" />
+                <p class="btn-signup-text">Sign up</p>
+                <el-icon class="icon-arrow"><Right /></el-icon>
+              </motion.button>
+            </template>
+
+            <!-- Authenticated: User Avatar -->
+            <template v-else>
+              <motion.div
+                class="header-users"
+                v-el-loading="logoutLoading"
+                :initial="isInitialLoad ? { x: 20, opacity: 0 } : false"
+                :animate="{ x: 0, opacity: 1 }"
+                :transition="{ duration: 0.6, delay: 0.8 }"
+              >
+                <el-dropdown
+                  class="user-dropdown"
+                  popper-class="language-dropdown-popper"
+                  placement="bottom-end"
+                  @command="handleCommand"
+                >
+                  <div class="avatar-dropdown">
+                    <div class="avatar-con">
+                      <img class="avatar" :src="avatar" alt="User Avatar" />
+                    </div>
+                    <el-icon class="avatar-icon">
+                      <ArrowDown />
+                    </el-icon>
+                  </div>
+                  <template #dropdown>
+                    <el-dropdown-menu>
+                      <el-dropdown-item command="propTrader" class="language-dropdown-item">
+                        Prop Trader
+                      </el-dropdown-item>
+                      <el-dropdown-item command="logout" class="language-dropdown-item">
+                        <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
+                      </el-dropdown-item>
+                    </el-dropdown-menu>
+                  </template>
+                </el-dropdown>
+              </motion.div>
+            </template>
 
             <!-- Mobile menu button -->
             <motion.button
@@ -161,9 +225,10 @@
             :transition="{ duration: 0.4, delay: 0.2 }"
           >
             <img
-              src="https://cdn.builder.io/api/v1/image/assets/TEMP/9b7d7aa6263b1ac8eafcbbd8215120bff1a1906c?width=258"
+              src="@/assets/images/logo/logo-text-gradient.png"
               alt="Trading Platform Logo"
               class="mobile-logo"
+              @click="navigateTo(ROUTES.PC.HOME)"
             />
             <motion.button
               class="btn-close"
@@ -190,9 +255,9 @@
             :transition="{ duration: 0.4, delay: 0.4 }"
           >
             <motion.a
-              @click="goTo(ROUTES.PC.HOME_NEW)"
+              @click="goTo(ROUTES.PC.HOME)"
               class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.HOME_NEW) }"
+              :class="{ active: isRouteActive(ROUTES.PC.HOME) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
               :transition="{ duration: 0.2, delay: 0.1 }"
@@ -257,29 +322,94 @@
             :animate="{ y: 0, opacity: 1 }"
             :transition="{ duration: 0.4, delay: 1.0 }"
           >
-            <motion.button
-              class="btn-mobile-login"
-              :whileHover="{ scale: 1.02, y: -2 }"
-              :whilePress="{ scale: 0.98 }"
-              :transition="{ duration: 0.2 }"
-              >Log in</motion.button
+            <!-- Mobile Language Switcher -->
+            <el-dropdown
+              class="mobile-language-dropdown"
+              popper-class="mobile-language-dropdown-popper"
+              placement="top"
+              @command="handleLanguageCommand"
             >
-            <motion.button
-              class="btn-mobile-signup"
-              :whileHover="{ scale: 1.02, y: -2 }"
-              :whilePress="{ scale: 0.98 }"
-              :transition="{ duration: 0.2 }"
-            >
-              <p class="btn-signup-text">Sign up</p>
-              <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </motion.button>
+              <div class="mobile-language-trigger">
+                <img :src="languageSwitchIcon" alt="Language" class="language-icon" />
+                <span>{{ currentLocaleName }}</span>
+              </div>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item
+                    v-for="(name, code) in SUPPORTED_LOCALES_NAME"
+                    :key="code"
+                    :command="code"
+                    class="mobile-language-dropdown-item"
+                  >
+                    <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
+                    <span>{{ name }}</span>
+                    <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
+                      <el-icon color="#3b82f6"><Select /></el-icon>
+                    </span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+
+            <!-- Mobile Unauthenticated: Login & Sign up Buttons -->
+            <template v-if="!token">
+              <motion.button
+                class="btn-mobile-login"
+                :whileHover="{ scale: 1.02, y: -2 }"
+                :whilePress="{ scale: 0.98 }"
+                :transition="{ duration: 0.2 }"
+                @click="navigateTo(ROUTES.LOGIN)"
+                >Log in</motion.button
+              >
+              <motion.button
+                class="btn-mobile-signup"
+                :whileHover="{ scale: 1.02, y: -2 }"
+                :whilePress="{ scale: 0.98 }"
+                :transition="{ duration: 0.2 }"
+                @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
+              >
+                <p class="btn-signup-text">Sign up</p>
+                <el-icon class="icon-arrow"><Right /></el-icon>
+              </motion.button>
+            </template>
+
+            <!-- Mobile Authenticated: User Info -->
+            <template v-else>
+              <motion.div
+                class="mobile-user-info"
+                v-el-loading="logoutLoading"
+                :whileHover="{ scale: 1.02, y: -2 }"
+                :whilePress="{ scale: 0.98 }"
+                :transition="{ duration: 0.2 }"
+              >
+                <el-dropdown
+                  class="mobile-user-dropdown"
+                  popper-class="mobile-language-dropdown-popper"
+                  placement="top"
+                  @command="handleCommand"
+                >
+                  <div class="mobile-user-trigger">
+                    <div class="mobile-avatar-con">
+                      <img class="mobile-avatar" :src="avatar" alt="User Avatar" />
+                    </div>
+                    <span class="mobile-username">Prop Trader</span>
+                    <el-icon class="mobile-user-icon">
+                      <ArrowDown />
+                    </el-icon>
+                  </div>
+                  <template #dropdown>
+                    <el-dropdown-menu>
+                      <el-dropdown-item command="propTrader" class="mobile-language-dropdown-item">
+                        Prop Trader
+                      </el-dropdown-item>
+                      <el-dropdown-item command="logout" class="mobile-language-dropdown-item">
+                        <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
+                      </el-dropdown-item>
+                    </el-dropdown-menu>
+                  </template>
+                </el-dropdown>
+              </motion.div>
+            </template>
           </motion.div>
         </motion.div>
       </motion.div>
@@ -288,17 +418,27 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
 import { ROUTES } from '@/constants/routes'
 import { useAnimationStore } from '@/stores/animation'
+import { Right, Select, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
+import { useI18n } from 'vue-i18n'
+import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
+import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
+import languageSwitchIcon from '@/assets/images/common/language-switch.png'
+import Cookies from 'js-cookie'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
+import { resetAllStores } from '@/plugins/pinia-plugin-reset'
+import defaultAvatar from '@/assets/images/logo/logo-v-color.png'
 
 defineOptions({
   name: 'TheHeader'
 })
 
+const { locale, t } = useI18n()
 const animationStore = useAnimationStore()
 const isInitialLoad = computed(() => !animationStore.hasHeaderAnimated)
 
@@ -306,12 +446,77 @@ const router = useRouter()
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
 
+// 用户相关
+const token = ref(Cookies.get('VEBSON_PROP_TRADER_TOKEN'))
+const userStore = useCurrentUserInfoStore()
+const logoutLoading = ref(false)
+
+// 计算头像路径
+const avatar = computed(() => {
+  return userStore.userInfo?.avatar || defaultAvatar
+})
+
+// 语言切换相关
+const { handleLanguageSelect, FLAGS } = useLanguageSwitch()
+const currentLocale = computed(() => locale.value)
+const currentLocaleName = computed(() => SUPPORTED_LOCALES_NAME[currentLocale.value])
+
+// 检查语言代码是否匹配
+const isLocaleMatch = (code1, code2) => {
+  return SUPPORTED_LOCALES_MAP[code1] === SUPPORTED_LOCALES_MAP[code2]
+}
+
+// 获取国旗图标
+const getFlagIcon = code => {
+  const mappedCode = SUPPORTED_LOCALES_MAP[code] || 'en-US'
+  return FLAGS[mappedCode] || FLAGS['en-US']
+}
+
+const handleLanguageCommand = code => {
+  sessionStorage.setItem('language_switching', 'true')
+  handleLanguageSelect(code)
+}
+
+// 导航函数
+const navigateTo = (name, query) => {
+  if (!name) return
+  router.push({ name, query })
+  isMobileMenuOpen.value = false
+}
+
 const { buttonVariants: loginButtonVariants, shineEffectVariants } = useButtonMotion()
 const { buttonVariants: signupButtonVariants } = useButtonMotion({ hasShadow: true })
 
 const goTo = name => {
   router.push({ name })
   isMobileMenuOpen.value = false
+}
+
+// 退出登录
+const handleLogout = async () => {
+  logoutLoading.value = true
+  try {
+    await userStore.logout()
+    // 重置所有 store
+    resetAllStores()
+    Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
+    token.value = ''
+    router.push({ name: ROUTES.PC.HOME })
+  } finally {
+    logoutLoading.value = false
+  }
+}
+
+// 处理用户菜单命令
+const handleCommand = command => {
+  switch (command) {
+    case 'logout':
+      handleLogout()
+      break
+    case 'propTrader':
+      router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
+      break
+  }
 }
 
 const isRouteActive = routeName => {
@@ -329,6 +534,18 @@ onMounted(() => {
   if (!animationStore.hasHeaderAnimated) {
     animationStore.setHeaderAnimated(true)
   }
+
+  // 监听token变化
+  const checkToken = () => {
+    token.value = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  }
+
+  // 定期检查token状态
+  const tokenInterval = setInterval(checkToken, 1000)
+
+  onUnmounted(() => {
+    clearInterval(tokenInterval)
+  })
 })
 </script>
 
@@ -387,6 +604,7 @@ $gray-light: #e2e8f0;
 
 .logo-wrapper {
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .logo {
@@ -402,7 +620,7 @@ $gray-light: #e2e8f0;
   translate: -50% 0;
   display: none;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.3rem;
 }
 
 .nav-link {
@@ -430,6 +648,63 @@ $gray-light: #e2e8f0;
   gap: 0.16rem;
 }
 
+// 用户头像相关样式
+.header-users {
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+
+  .user-dropdown {
+    .avatar-dropdown {
+      display: flex;
+      align-items: center;
+      padding: 0.04rem;
+      background: transparent !important;
+      gap: 0.08rem;
+      cursor: pointer;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 0.08rem;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: rgb(255 255 255 / 10%) !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      &:focus {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      .avatar-con {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 0.36rem;
+        height: 0.36rem;
+        background-color: $white;
+        border-radius: 50%;
+        overflow: hidden;
+
+        .avatar {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .avatar-icon {
+        color: $white;
+        font-size: 0.16rem;
+      }
+    }
+  }
+}
+
 .btn-login {
   position: relative;
   display: flex;
@@ -443,9 +718,9 @@ $gray-light: #e2e8f0;
   font-weight: 400;
   cursor: pointer;
   border-radius: 5.5rem;
-  border: 1px solid #b2d9ff;
+  border: 0.01rem solid #b2d9ff;
   font-style: normal;
-  line-height: 150%; /* 24px */
+  line-height: 150%;
   overflow: hidden;
 }
 
@@ -480,6 +755,41 @@ $gray-light: #e2e8f0;
   height: 0.16rem;
 }
 
+// 语言切换器样式
+.language-dropdown {
+  .language-trigger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 0.36rem;
+    height: 0.36rem;
+    cursor: pointer;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0.08rem;
+    background: transparent !important;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 10%) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    &:focus {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .language-icon {
+      width: 0.24rem;
+      height: 0.24rem;
+    }
+  }
+}
+
 .btn-mobile-menu {
   display: block;
   padding: 0.08rem;
@@ -501,7 +811,7 @@ $gray-light: #e2e8f0;
   inset: 0;
   z-index: 50;
   background: rgb(15 23 42 / 95%);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(0.12rem);
 }
 
 .mobile-menu {
@@ -521,6 +831,7 @@ $gray-light: #e2e8f0;
 .mobile-logo {
   width: auto;
   height: 0.32rem;
+  cursor: pointer;
 }
 
 .btn-close {
@@ -568,6 +879,110 @@ $gray-light: #e2e8f0;
   gap: 0.16rem;
 }
 
+.mobile-language-dropdown {
+  margin-bottom: 0.16rem;
+
+  .mobile-language-trigger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0.12rem;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: $white;
+    font-size: 0.16rem;
+    gap: 0.08rem;
+    border-radius: 0.08rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 15%) !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    &:focus {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .language-icon {
+      width: 0.2rem;
+      height: 0.2rem;
+    }
+  }
+}
+
+// 移动端用户信息样式
+.mobile-user-info {
+  margin-bottom: 0.16rem;
+
+  .mobile-user-dropdown {
+    .mobile-user-trigger {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 0.12rem;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      color: $white;
+      font-size: 0.16rem;
+      gap: 0.08rem;
+      border-radius: 0.08rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: rgb(255 255 255 / 15%) !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      &:focus {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      .mobile-avatar-con {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 0.24rem;
+        height: 0.24rem;
+        background-color: $white;
+        border-radius: 50%;
+        overflow: hidden;
+
+        .mobile-avatar {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .mobile-username {
+        flex: 1;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .mobile-user-icon {
+        width: 0.16rem;
+        height: 0.16rem;
+      }
+    }
+  }
+}
+
 .btn-mobile-login {
   width: 100%;
   padding: 0.12rem;
@@ -604,6 +1019,14 @@ $gray-light: #e2e8f0;
     display: none;
   }
 
+  .language-dropdown {
+    display: none;
+  }
+
+  .header-users {
+    display: none;
+  }
+
   .header-container {
     padding: 0.16rem 0.24rem;
   }
@@ -621,11 +1044,150 @@ $gray-light: #e2e8f0;
   .mobile-overlay {
     display: none;
   }
+
+  .mobile-language-dropdown {
+    display: none;
+  }
+
+  .mobile-user-info {
+    display: none;
+  }
+}
+</style>
+
+<style lang="scss">
+// 全局语言下拉菜单样式
+.language-dropdown-popper {
+  border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
+  border-radius: 0.1rem !important;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 2%) 6.76%,
+    rgb(255 255 255 / 6%) 100%
+  ) !important;
+  backdrop-filter: blur(0.213rem) !important;
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+    min-width: 0.8rem !important;
+  }
+
+  .language-dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.08rem !important;
+    min-width: 2rem !important;
+    height: 0.48rem !important;
+    padding: 0 0.16rem !important;
+    color: #fff !important;
+    font-size: 0.14rem !important;
+    font-weight: 400 !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 10%) !important;
+    }
+
+    &.is-divided {
+      border-top: 0.01rem solid rgb(255 255 255 / 20%) !important;
+    }
+
+    .flag-icon {
+      width: 0.16rem !important;
+      height: 0.16rem !important;
+      border-radius: 0.02rem !important;
+    }
+
+    .check-icon {
+      position: absolute !important;
+      right: 0.12rem !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+
+      .el-icon {
+        font-size: 0.16rem !important;
+      }
+    }
+
+    // 用户菜单特殊样式
+    .el-icon:first-child {
+      font-size: 0.14rem !important;
+      margin-right: 0.04rem !important;
+    }
+  }
+
+  .el-popper__arrow {
+    display: none !important;
+  }
 }
 
-@media (width >= 1280px) {
-  .desktop-nav {
-    gap: 0.48rem;
+.mobile-language-dropdown-popper {
+  border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
+  border-radius: 0.1rem !important;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 2%) 6.76%,
+    rgb(255 255 255 / 6%) 100%
+  ) !important;
+  backdrop-filter: blur(0.213rem) !important;
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+    min-width: 2.4rem !important;
+  }
+
+  .mobile-language-dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.08rem !important;
+    min-width: 2.4rem !important;
+    height: 0.48rem !important;
+    padding: 0 0.16rem !important;
+    color: #fff !important;
+    font-size: 0.16rem !important;
+    font-weight: 400 !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 10%) !important;
+    }
+
+    &.is-divided {
+      border-top: 0.01rem solid rgb(255 255 255 / 20%) !important;
+    }
+
+    .flag-icon {
+      width: 0.16rem !important;
+      height: 0.16rem !important;
+      border-radius: 0.02rem !important;
+    }
+
+    .check-icon {
+      position: absolute !important;
+      right: 0.12rem !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+
+      .el-icon {
+        font-size: 0.16rem !important;
+      }
+    }
+
+    // 用户菜单特殊样式
+    .el-icon:first-child {
+      font-size: 0.16rem !important;
+      margin-right: 0.04rem !important;
+    }
+  }
+
+  .el-popper__arrow {
+    display: none !important;
   }
 }
 </style>

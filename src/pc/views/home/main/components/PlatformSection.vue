@@ -42,13 +42,14 @@
               <div v-if="activeTab === 'trading-platform'" class="supporting-platforms">
                 <h3 class="content-title">Supporting Platform</h3>
                 <div class="platform-logos">
-                  <img
+                  <div
                     v-for="platform in supportingPlatforms"
                     :key="platform.id"
-                    :src="platform.logo"
-                    :alt="platform.name"
-                    class="platform-logo"
-                  />
+                    class="platform-item"
+                  >
+                    <img :src="platform.logo" :alt="platform.name" class="platform-logo" />
+                    <span class="platform-name">{{ platform.name }}</span>
+                  </div>
                 </div>
               </div>
               <div v-else class="placeholder-content">
@@ -98,11 +99,11 @@ const tabs = ref([
 ])
 
 const supportingPlatforms = ref([
-  { id: 1, name: 'Platform 1', logo: supportingPlatform1 },
-  { id: 2, name: 'Platform 2', logo: supportingPlatform2 },
-  { id: 3, name: 'Platform 3', logo: supportingPlatform3 },
-  { id: 4, name: 'Platform 4', logo: supportingPlatform4 },
-  { id: 5, name: 'Platform 5', logo: supportingPlatform5 }
+  { id: 1, name: 'Match Trader', logo: supportingPlatform1 },
+  { id: 2, name: 'Forex', logo: supportingPlatform2 },
+  { id: 3, name: 'TradingViews', logo: supportingPlatform3 },
+  { id: 4, name: 'CTrader', logo: supportingPlatform4 },
+  { id: 5, name: 'MT5', logo: supportingPlatform5 }
 ])
 
 const updateArrowPosition = () => {
@@ -223,7 +224,7 @@ $content-bg: rgb(255 255 255 / 4%);
   height: 0;
   border-left: 0.1rem solid transparent;
   border-right: 0.1rem solid transparent;
-  border-bottom: 0.1rem solid $content-bg;
+  border-bottom: 0.2rem solid $content-bg;
   transform: translateX(-50%) translateY(-100%);
   transition:
     left 0.3s ease-in-out,
@@ -252,8 +253,15 @@ $content-bg: rgb(255 255 255 / 4%);
 }
 
 .content-inner {
-  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  padding: 0.24rem 0.32rem;
   min-height: 1.82rem;
+
+  > * {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .placeholder-content {
@@ -265,10 +273,14 @@ $content-bg: rgb(255 255 255 / 4%);
 }
 
 .content-title {
-  font-size: 0.18rem;
+  color: #fff;
+  font-size: 0.2rem;
   font-weight: 500;
   text-align: left;
-  margin-bottom: 0.24rem;
+  margin-bottom: 0.32rem;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
 }
 
 .platform-logos {
@@ -278,9 +290,24 @@ $content-bg: rgb(255 255 255 / 4%);
   gap: 0.4rem;
 }
 
+.platform-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+}
+
 .platform-logo {
   height: 0.45rem;
   object-fit: contain;
+}
+
+.platform-name {
+  color: #fff;
+  font-size: 0.12rem;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* Transition styles */

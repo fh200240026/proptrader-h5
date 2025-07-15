@@ -1,136 +1,99 @@
 <template>
   <div class="community-reviews">
-    <h2 class="section-title">
-      {{ t('HOME.COMMUNITY_REVIEWS.TITLE') }}
-    </h2>
+    <motion.h2
+      class="section-title"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
+    >
+      Hear It From Our Community
+    </motion.h2>
 
-    <div class="trustpilot-rating">
-      <span class="rating-text">
-        {{ t('HOME.COMMUNITY_REVIEWS.RATING', { rating: actualRating }) }}
-      </span>
+    <motion.div
+      class="trustpilot-rating"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
+    >
+      <span class="rating-text"> Rated {{ actualRating }} / 5 Based On </span>
       <span class="trustpilot-badge">
         <img src="@/assets/images/home/home-star-new.png" alt="star" class="trustpilot-star" />
-        {{ t('HOME.COMMUNITY_REVIEWS.TRUSTPILOT') }}
+        Trustpilot
       </span>
-    </div>
+    </motion.div>
 
     <div class="reviews-container">
-      <div
-        v-for="(review, index) in reviewsList.slice(0, 8)"
+      <motion.div
+        v-for="(review, index) in [...reviewsList.slice(0, 12), ...reviewsList.slice(0, 12)]"
         :key="index"
         class="review-card"
-        :class="{ highlighted: index === 0 }"
+        :initial="{ opacity: 0, y: 50 }"
+        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: index * 0.05 + 0.3 } }"
       >
-        <div class="stars-date">
-          <div class="stars">
-            <img
-              v-for="n in 5"
-              :key="n"
-              src="@/assets/images/home/home-community-card-star-green@2x.png"
-              alt="star"
-              class="star-img"
-            />
+        <div class="card-header">
+          <div class="reviewer-info">
+            <div class="avatar" v-if="review.picUrl">
+              <img :src="review.picUrl" :alt="review.name" />
+            </div>
+            <div v-else class="avatar-placeholder">
+              {{ getInitials(review.name) }}
+            </div>
+            <div class="name-handle">
+              <div class="reviewer-name">{{ review.name }}</div>
+              <div class="reviewer-handle">{{ getHandle(review.name) }}</div>
+            </div>
           </div>
-          <div class="review-date">{{ formatReviewDate(review.dataContent) }}</div>
+          <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
+            <img :src="communityTwitterIcon" alt="Twitter" />
+          </a>
         </div>
 
-        <p class="review-text" :class="{ expanded: expandedReviews[index] }">
-          {{ formatReviewContent(review.dataContent) }}
+        <p class="review-text">
+          {{ review.dataContent }}
         </p>
-
-        <div class="reviewer-info">
-          <div class="avatar" v-if="review.picUrl">
-            <img :src="review.picUrl" :alt="review.name" />
-          </div>
-          <div v-else class="avatar-placeholder">
-            {{ getInitials(review.name) }}
-          </div>
-          <div class="reviewer-name">{{ review.name }}</div>
-        </div>
-
-        <div class="read-more" @click="toggleReview(index)">
-          {{
-            expandedReviews[index]
-              ? t('HOME.COMMUNITY_REVIEWS.READ_LESS')
-              : t('HOME.COMMUNITY_REVIEWS.READ_MORE')
-          }}
-        </div>
-      </div>
+      </motion.div>
     </div>
 
     <div class="button-wrapper">
-      <StartChallengeButton text="Start Challenge" />
+      <StartChallengeButton text="Start Challenge" min-width="2.8rem" min-height="0.56rem" />
     </div>
   </div>
 </template>
 
 <script setup>
+import { motion } from 'motion-v'
 import { ref, computed, watch } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
+import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
 import StartChallengeButton from './StartChallengeButton.vue'
-import { useI18n } from 'vue-i18n'
 
 defineOptions({
   name: 'CommunityReviews'
 })
 
 const homeDataStore = useHomeDataStore()
-const { t } = useI18n()
-
-const expandedReviews = ref({})
-
-const toggleReview = index => {
-  expandedReviews.value[index] = !expandedReviews.value[index]
-}
-
 const reviewsList = ref([])
 
-// 从store中获取productData数据
 const productData = computed(() => {
   return homeDataStore.homeData?.productData || []
 })
 
-// 获取实际的评分数值
 const actualRating = computed(() => {
   if (!productData.value || productData.value.length === 0) {
-    return '5.0'
+    return '4.8'
   }
 
-  // 获取第一个元素作为评分数据，通常是Trustpilot评分
   const ratingItem = productData.value[0]
   if (ratingItem && ratingItem.dataContent) {
     return ratingItem.dataContent
   }
 
-  return '5.0'
+  return '4.8'
 })
 
-// 总评论数
-const totalReviews = computed(() => {
-  return '4,032'
-})
-
-// 格式化评论日期 - 提取||前面的部分
-const formatReviewDate = dataContent => {
-  if (!dataContent) return '1 day ago'
-
-  const parts = dataContent.split('||')
-  if (parts.length < 1) return '1 day ago'
-
-  return parts[0]
+const getHandle = name => {
+  if (!name) return ''
+  return `@${name.replace(/\s+/g, '_').toLowerCase()}`
 }
 
-// 格式化评论内容
-const formatReviewContent = dataContent => {
-  if (!dataContent) return ''
-
-  const parts = dataContent.split('||')
-  if (parts.length < 2) return dataContent
-
-  return parts[1]
-}
-
-// 获取姓名首字母作为头像占位符
 const getInitials = name => {
   if (!name) return ''
 
@@ -141,14 +104,11 @@ const getInitials = name => {
     .toUpperCase()
 }
 
-// 监听评价数据变化
 watch(
   () => homeDataStore.homeData?.evaluateData,
   newEvaluateData => {
     if (newEvaluateData && newEvaluateData.length > 0) {
       reviewsList.value = newEvaluateData
-      // Reset expanded states when reviews list changes
-      expandedReviews.value = {}
     }
   },
   { immediate: true, deep: true }
@@ -157,178 +117,163 @@ watch(
 
 <style lang="scss" scoped>
 .community-reviews {
-  position: relative;
-  padding: 116px 16px 0;
-  background: #043f4a;
+  padding: 1rem 0.16rem 1.55rem;
+  background: #000;
   color: #fff;
-  font-family: $font-family-sf-ui-display;
-
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
-  }
 
   .section-title {
-    font-size: 64px;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 40px;
-    line-height: 32px;
+    margin-bottom: 0.2rem;
   }
 
   .trustpilot-rating {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 50px;
-
-    .rating-text {
-      color: #fff;
-      font-size: 16px;
-      font-weight: 500;
-      font-weight: normal;
-      line-height: 10.49px;
-    }
+    gap: 0.08rem;
+    margin-bottom: 0.8rem;
+    color: #8297c0;
+    font-size: 0.2rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+    text-align: center;
+    text-transform: capitalize;
 
     .trustpilot-badge {
       display: flex;
       align-items: center;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      font-weight: normal;
-      margin-left: 6px;
-      line-height: 10.49px;
+      gap: 0.06rem;
 
       .trustpilot-star {
-        width: 14px;
-        height: 14px;
-        margin-right: 4px;
+        width: 0.2rem;
+        height: 0.2rem;
       }
     }
   }
 
   .reviews-container {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    max-width: 1500px;
-    margin: 0 auto 24px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 3.3rem;
+    gap: 0.32rem;
+    overflow: auto hidden;
+    margin: 0 auto 0.8rem;
+    padding-bottom: 0.2rem;
+    max-width: 19.2rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
   }
 
   .review-card {
-    position: relative;
-    width: 350px;
-    min-height: 153px;
-    padding: 12px 16px;
-    background: #fff;
-    border-radius: 8px;
+    width: 3.3rem;
+    padding: 0.25rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
+    box-sizing: border-box;
+    border-radius: 0.24rem;
+    border: 0.01rem solid rgb(167 197 255 / 20%);
 
-    &.highlighted {
-      // border: 1px solid rgba(224, 79, 26, 0.5);
-    }
-
-    .stars-date {
+    .card-header {
       display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .stars {
-      display: flex;
-      gap: 1px;
-      margin-right: 8px;
-
-      .star-img {
-        width: 20px;
-        height: 20px;
-      }
-    }
-
-    .review-date {
-      color: #666;
-      font-size: 13px;
-      font-weight: normal;
-      line-height: 7px;
-    }
-
-    .review-text {
-      display: -webkit-box;
-      color: #333;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 20px;
-      margin-bottom: 8px;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      -webkit-line-clamp: 2;
-
-      &.expanded {
-        -webkit-line-clamp: unset;
-        max-height: none;
-      }
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.16rem;
     }
 
     .reviewer-info {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 30px;
+      gap: 0.12rem;
+    }
 
-      .avatar,
-      .avatar-placeholder {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        overflow: hidden;
-        background-color: #1a5c70;
+    .avatar,
+    .avatar-placeholder {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 0.56rem;
+      height: 0.56rem;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #1a5c70;
+      flex-shrink: 0;
 
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-      }
-
-      .avatar-placeholder {
-        color: #333;
-        font-size: 10px;
-        font-weight: 600;
-      }
-
-      .reviewer-name {
-        color: #333;
-        font-family: $font-family-sf-ui-display;
-        font-size: 13px;
-        font-weight: normal;
-        line-height: 7px;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     }
 
-    .read-more {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #07b67a;
-      font-family: $font-family-sf-ui-display;
-      font-size: 16px;
-      font-weight: 500;
-      text-align: center;
-      line-height: 7px;
-      cursor: pointer;
+    .avatar-placeholder {
+      font-size: 0.18rem;
+      font-weight: 600;
     }
+
+    .name-handle {
+      display: flex;
+      flex-direction: column;
+      gap: 0.04rem;
+    }
+
+    .reviewer-name {
+      color: #fff;
+      font-size: 0.16rem;
+      font-weight: 800;
+      line-height: 0.24rem;
+    }
+
+    .reviewer-handle {
+      color: #8297c0;
+      font-size: 0.14rem;
+      font-weight: 400;
+      line-height: 0.2rem;
+    }
+
+    .community-icon-link {
+      width: 0.4rem;
+      height: 0.4rem;
+      transition: opacity 0.3s ease-in-out;
+      border-radius: 0.12rem;
+      background: linear-gradient(47deg, rgb(89 144 255 / 27%) 0%, rgb(220 232 255 / 21%) 96.4%);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+
+    .review-text {
+      color: #fff;
+      font-size: 0.18rem;
+      font-weight: 400;
+      font-style: normal;
+      line-height: 0.28rem;
+      white-space: pre-wrap;
+    }
+  }
+
+  .review-card:nth-child(odd) {
+    align-self: end;
+  }
+
+  .review-card:nth-child(even) {
+    align-self: start;
   }
 
   .button-wrapper {
     display: flex;
     justify-content: center;
-    margin-top: 50px;
   }
 }
 </style>

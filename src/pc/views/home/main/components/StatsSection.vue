@@ -3,11 +3,10 @@
     <div class="stats-container">
       <div v-for="(stat, index) in stats" :key="index" class="stat-item">
         <div class="stat-icon">
-          <!-- TODO: Replace with actual SVG icon -->
-          ICON
+          <img :src="stat.icon" :alt="stat.description" />
         </div>
         <div class="stat-text">
-          <p class="stat-number">{{ stat.number }}</p>
+          <p class="stat-title">{{ stat.title }}</p>
           <p class="stat-description">{{ stat.description }}</p>
         </div>
       </div>
@@ -17,16 +16,20 @@
 
 <script setup>
 import { ref } from 'vue'
+import stats1 from '@/assets/images/home/stats-1.png'
+import stats2 from '@/assets/images/home/stats-2.png'
+import stats3 from '@/assets/images/home/stats-3.png'
+import stats4 from '@/assets/images/home/stats-4.png'
 
 defineOptions({
   name: 'StatsSection'
 })
 
 const stats = ref([
-  { icon: 'user-group', number: '100 K+', description: 'Prop Traders' },
-  { icon: 'document', number: '100 K+', description: 'Prop Traders' },
-  { icon: 'target', number: '$ 48 M+', description: 'Total Rewarded' },
-  { icon: 'trophy', number: '100 K+', description: 'Prop Traders' }
+  { icon: stats1, title: '100K+', description: 'Prop Traders' },
+  { icon: stats2, title: '95%', description: 'Max Profit Split' },
+  { icon: stats3, title: '$48M+', description: 'Total Rewarded' },
+  { icon: stats4, title: '12.1H', description: 'Average Payout Time' }
 ])
 </script>
 
@@ -71,7 +74,7 @@ const stats = ref([
   background: rgb(255 255 255 / 5%);
   background: linear-gradient(90deg, rgb(255 255 255 / 3%) 0%, rgb(255 255 255 / 2%) 100%);
   color: #fff;
-  gap: 0.2rem;
+  gap: 0.1rem;
   min-width: 2.75rem;
   min-height: 1.55rem;
   backdrop-filter: blur(10px);
@@ -110,29 +113,33 @@ const stats = ref([
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 0.64rem;
+  height: 0.64rem;
 
-  // Placeholder style for icon
-  width: 0.5rem;
-  height: 0.5rem;
-  font-size: 0.12rem;
-  background-color: rgb(255 255 255 / 10%);
-  border-radius: 50%;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 .stat-text {
   text-align: left;
 }
 
-.stat-number {
+.stat-title {
   margin: 0;
-  font-size: 0.32rem;
+  color: #fff;
+  font-size: 0.28rem;
   font-weight: 600;
-  line-height: 1.2;
+  text-align: center;
+  font-style: normal;
+  line-height: normal;
 }
 
 .stat-description {
-  margin: 0;
-  color: #acc8ff;
+  margin: -0.08rem 0 0;
+  color: #8297c0;
   font-size: 0.14rem;
   font-weight: 400;
   font-style: normal;

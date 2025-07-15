@@ -3,7 +3,7 @@
     <!-- Header -->
     <motion.header
       class="the-header"
-      :initial="{ y: -20, opacity: 0 }"
+      :initial="isInitialLoad ? { y: -20, opacity: 0 } : false"
       :animate="{ y: 0, opacity: 1 }"
       :transition="{ duration: 0.6, delay: 0.2 }"
     >
@@ -12,27 +12,23 @@
           <!-- Logo -->
           <motion.div
             class="logo-wrapper"
-            :initial="{ x: -20, opacity: 0 }"
+            :initial="isInitialLoad ? { x: -20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.4 }"
           >
             <img
-              src="https://cdn.builder.io/api/v1/image/assets/TEMP/9b7d7aa6263b1ac8eafcbbd8215120bff1a1906c?width=258"
+              src="@/assets/images/logo/logo-text-gradient.png"
               alt="Trading Platform Logo"
               class="logo"
             />
           </motion.div>
 
           <!-- Desktop Navigation -->
-          <motion.nav
-            class="desktop-nav"
-            :initial="{ y: -10, opacity: 0 }"
-            :animate="{ y: 0, opacity: 1 }"
-            :transition="{ duration: 0.6, delay: 0.6 }"
-          >
+          <motion.nav class="desktop-nav">
             <motion.a
               @click="goTo(ROUTES.PC.HOME_NEW)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.HOME_NEW) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Home</motion.a
@@ -40,6 +36,7 @@
             <motion.a
               @click="goTo(ROUTES.PC.PROMOTIONS)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.PROMOTIONS) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Promotions</motion.a
@@ -47,6 +44,7 @@
             <motion.a
               @click="goTo(ROUTES.PC.FAQ)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.FAQ) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >FAQ</motion.a
@@ -54,6 +52,7 @@
             <motion.a
               @click="goTo(ROUTES.PC.TRADING)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Trading</motion.a
@@ -62,6 +61,7 @@
             <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >About Us</motion.a
@@ -69,6 +69,7 @@
             <motion.a
               @click="goTo(ROUTES.PC.AFFILIATE)"
               class="nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.AFFILIATE) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Affiliate</motion.a
@@ -78,7 +79,7 @@
           <!-- Auth Buttons -->
           <motion.div
             class="auth-buttons"
-            :initial="{ x: 20, opacity: 0 }"
+            :initial="isInitialLoad ? { x: 20, opacity: 0 } : false"
             :animate="{ x: 0, opacity: 1 }"
             :transition="{ duration: 0.6, delay: 0.8 }"
           >
@@ -104,14 +105,7 @@
             >
               <motion.div class="shine-effect" :variants="shineEffectVariants" />
               <p class="btn-signup-text">Sign up</p>
-              <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+              <el-icon class="icon-arrow"><Right /></el-icon>
             </motion.button>
 
             <!-- Mobile menu button -->
@@ -160,7 +154,7 @@
             :transition="{ duration: 0.4, delay: 0.2 }"
           >
             <img
-              src="https://cdn.builder.io/api/v1/image/assets/TEMP/9b7d7aa6263b1ac8eafcbbd8215120bff1a1906c?width=258"
+              src="@/assets/images/logo/logo-text-gradient.png"
               alt="Trading Platform Logo"
               class="mobile-logo"
             />
@@ -191,55 +185,61 @@
             <motion.a
               @click="goTo(ROUTES.PC.HOME_NEW)"
               class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.HOME_NEW) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 0.5 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
+              :transition="{ duration: 0.2, delay: 0.1 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >Home</motion.a
+            >
+            <motion.a
+              @click="goTo(ROUTES.PC.PROMOTIONS)"
+              class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.PROMOTIONS) }"
+              :initial="{ x: 20, opacity: 0 }"
+              :animate="{ x: 0, opacity: 1 }"
+              :transition="{ duration: 0.2, delay: 0.16 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
+              >Promotions</motion.a
             >
             <motion.a
               @click="goTo(ROUTES.PC.FAQ)"
               class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.FAQ) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 0.6 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
+              :transition="{ duration: 0.2, delay: 0.12 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >FAQ</motion.a
             >
             <motion.a
               @click="goTo(ROUTES.PC.TRADING)"
               class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 0.7 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
+              :transition="{ duration: 0.2, delay: 0.14 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >Trading</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.PROMOTIONS)"
-              class="mobile-nav-link"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 0.8 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
-              >Promotions</motion.a
             >
             <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
               class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 0.9 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
+              :transition="{ duration: 0.2, delay: 0.18 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >About Us</motion.a
             >
             <motion.a
               @click="goTo(ROUTES.PC.AFFILIATE)"
               class="mobile-nav-link"
+              :class="{ active: isRouteActive(ROUTES.PC.AFFILIATE) }"
               :initial="{ x: 20, opacity: 0 }"
               :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.3, delay: 1.0 }"
-              :whileHover="{ scale: 1.05, x: 10 }"
+              :transition="{ duration: 0.2, delay: 0.2 }"
+              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >Affiliate</motion.a
             >
           </motion.nav>
@@ -264,14 +264,7 @@
               :transition="{ duration: 0.2 }"
             >
               <p class="btn-signup-text">Sign up</p>
-              <svg class="icon-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+              <el-icon class="icon-arrow"><Right /></el-icon>
             </motion.button>
           </motion.div>
         </motion.div>
@@ -281,17 +274,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
 import { ROUTES } from '@/constants/routes'
+import { useAnimationStore } from '@/stores/animation'
+import { Right } from '@element-plus/icons-vue'
 
 defineOptions({
   name: 'TheHeader'
 })
 
+const animationStore = useAnimationStore()
+const isInitialLoad = computed(() => !animationStore.hasHeaderAnimated)
+
 const router = useRouter()
+const route = useRoute()
 const isMobileMenuOpen = ref(false)
 
 const { buttonVariants: loginButtonVariants, shineEffectVariants } = useButtonMotion()
@@ -301,6 +300,23 @@ const goTo = name => {
   router.push({ name })
   isMobileMenuOpen.value = false
 }
+
+const isRouteActive = routeName => {
+  if (!routeName) return false
+  const resolvedRoute = router.resolve({ name: routeName })
+  // 如果目标路由是根路径，则需要完全匹配
+  if (resolvedRoute.path === '/') {
+    return route.path === '/'
+  }
+  // 否则，检查当前路径是否以目标路由路径开头
+  return route.path.startsWith(resolvedRoute.path)
+}
+
+onMounted(() => {
+  if (!animationStore.hasHeaderAnimated) {
+    animationStore.setHeaderAnimated(true)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -387,6 +403,11 @@ $gray-light: #e2e8f0;
   line-height: normal;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.nav-link.active {
+  color: $white;
+  font-weight: 600;
 }
 
 // 认证按钮
@@ -519,6 +540,12 @@ $gray-light: #e2e8f0;
   font-weight: 400;
   text-decoration: none;
   border-radius: 0.08rem;
+  cursor: pointer;
+}
+
+.mobile-nav-link.active {
+  color: $primary-blue-light;
+  font-weight: 600;
 }
 
 .mobile-actions {
@@ -562,6 +589,10 @@ $gray-light: #e2e8f0;
 
   .btn-login {
     display: none;
+  }
+
+  .header-container {
+    padding: 0.16rem 0.24rem;
   }
 }
 

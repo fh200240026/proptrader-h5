@@ -99,7 +99,9 @@ const socialLinks = ref([
 }
 
 .section-title {
-  text-shadow: 0 0 15px rgb(150 180 255 / 80%);
+  width: 5.64rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .main-logo-link {

@@ -4,8 +4,6 @@ import commonRoutes from './common-router'
 // 导入PC端和共用组件
 import Home from '@/pc/views/home/index.vue'
 import HomeMain from '@/pc/views/home/main/index.vue'
-import HomeNew from '@/pc/views/home-new/index.vue'
-import HomeNewMain from '@/pc/views/home-new/main/index.vue'
 import FAQ from '@/pc/views/faq/index.vue'
 import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
@@ -38,22 +36,22 @@ const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact
 const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
-const TermsOfUse = () => import('@/pc/views/home/terms/index.vue')
-const Free1k = () => import('@/pc/views/home/free1k/free1k.vue')
+const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
+const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
   {
     path: '/',
     name: ROUTES.ROOT,
-    redirect: '/home-new/main',
+    redirect: '/home/main',
     children: [
       ...commonRoutes,
       {
-        path: '/home-new',
-        name: ROUTES.PC.HOME_NEW,
-        redirect: '/home-new/main',
-        component: HomeNew,
+        path: '/home',
+        name: ROUTES.PC.HOME,
+        redirect: '/home/main',
+        component: Home,
         meta: {
           keepAlive: false,
           themeColor: '#03242a'
@@ -61,8 +59,8 @@ export const pcNestedRoutes = [
         children: [
           {
             path: 'main',
-            name: ROUTES.PC.HOME_NEW_MAIN,
-            component: HomeNewMain,
+            name: ROUTES.PC.HOME_MAIN,
+            component: HomeMain,
             meta: {
               keepAlive: false
             }
@@ -89,38 +87,38 @@ export const pcNestedRoutes = [
           }
         ]
       },
-      {
-        path: '/home',
-        name: ROUTES.PC.HOME,
-        component: Home,
-        redirect: '/home/main',
-        meta: {
-          keepAlive: true,
-          themeColor: '#03242a'
-        },
-        children: [
-          {
-            path: 'main',
-            name: ROUTES.PC.HOME_MAIN,
-            component: HomeMain,
-            meta: {
-              keepAlive: true,
-              themeColor: '#003640'
-            }
-          },
-          {
-            path: 'terms',
-            name: ROUTES.TERMS,
-            redirect: '/terms',
-            component: TermsOfUse
-          },
-          {
-            path: 'free1k',
-            name: ROUTES.FREE1K,
-            component: Free1k
-          }
-        ]
-      },
+      // {
+      //   path: '/home',
+      //   name: ROUTES.PC.HOME,
+      //   component: Home,
+      //   redirect: '/home/main',
+      //   meta: {
+      //     keepAlive: true,
+      //     themeColor: '#03242a'
+      //   },
+      //   children: [
+      //     {
+      //       path: 'main',
+      //       name: ROUTES.PC.HOME_MAIN,
+      //       component: HomeMain,
+      //       meta: {
+      //         keepAlive: true,
+      //         themeColor: '#003640'
+      //       }
+      //     },
+      //     {
+      //       path: 'terms',
+      //       name: ROUTES.TERMS,
+      //       redirect: '/terms',
+      //       component: TermsOfUse
+      //     },
+      //     {
+      //       path: 'free1k',
+      //       name: ROUTES.FREE1K,
+      //       component: Free1k
+      //     }
+      //   ]
+      // },
       {
         path: '/faq',
         name: ROUTES.PC.FAQ,

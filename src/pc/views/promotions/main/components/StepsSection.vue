@@ -95,26 +95,71 @@ const steps = ref([
   font-weight: 600;
   margin-bottom: 0.6rem;
   line-height: 1.4;
+
+  @media (width < 11.48rem) {
+    font-size: 0.32rem;
+    margin-bottom: 0.5rem;
+  }
+
+  @media (width < 6rem) {
+    font-size: 0.28rem;
+    margin-bottom: 0.4rem;
+  }
+
+  @media (width < 5rem) {
+    font-size: 0.24rem;
+    margin-bottom: 0.35rem;
+  }
 }
 
 .steps-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.2rem;
 }
 
 .step-card {
   position: relative;
-  height: 3.1rem;
+  flex: 0 0 auto;
+  width: 2.6rem;
+  aspect-ratio: 2.75 / 3.1;
   padding: 0.4rem 0.2rem;
   background: #0a0d14;
+  text-align: center;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  text-align: center;
   backdrop-filter: blur(10px);
   border-radius: 0.2rem;
   border: 1px solid rgb(81 109 167 / 50%);
+
+  // 4个一排的最小宽度：4 * 2.6 + 3 * 0.2 + 0.48 = 11.48rem
+  // 2个一排的最小宽度：2 * 2.2 + 1 * 0.2 + 0.48 = 5.08rem
+
+  // 当宽度不够4个卡片时，切换到2个一排
+  @media (width < 11.48rem) {
+    width: 2.2rem;
+    padding: 0.34rem 0.17rem;
+  }
+
+  // 当宽度不够2个较大卡片时，进一步缩小
+  @media (width < 6rem) {
+    width: 1.9rem;
+    padding: 0.29rem 0.15rem;
+  }
+
+  // 小屏幕进一步缩小
+  @media (width < 5rem) {
+    width: 1.7rem;
+    padding: 0.26rem 0.13rem;
+  }
+
+  // 超小屏幕
+  @media (width < 4.2rem) {
+    width: 1.5rem;
+    padding: 0.23rem 0.12rem;
+  }
 }
 
 .step-icon {
@@ -127,7 +172,7 @@ const steps = ref([
 
 .text-content {
   position: absolute;
-  top: 1.75rem;
+  top: 56.45%;
   left: 50%;
   width: 80%;
   text-align: center;
@@ -142,6 +187,22 @@ const steps = ref([
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+
+  @media (width < 11.48rem) {
+    font-size: 0.2rem;
+  }
+
+  @media (width < 6rem) {
+    font-size: 0.18rem;
+  }
+
+  @media (width < 5rem) {
+    font-size: 0.16rem;
+  }
+
+  @media (width < 4.2rem) {
+    font-size: 0.14rem;
+  }
 }
 
 .step-description {
@@ -153,9 +214,41 @@ const steps = ref([
   font-style: normal;
   line-height: 0.157rem;
   text-transform: capitalize;
+
+  @media (width < 11.48rem) {
+    font-size: 0.12rem;
+    line-height: 0.135rem;
+  }
+
+  @media (width < 6rem) {
+    font-size: 0.11rem;
+    line-height: 0.124rem;
+  }
+
+  @media (width < 5rem) {
+    font-size: 0.1rem;
+    line-height: 0.113rem;
+  }
+
+  @media (width < 4.2rem) {
+    font-size: 0.09rem;
+    line-height: 0.102rem;
+  }
 }
 
 .btn-start-trading {
   margin-bottom: 0.6rem;
+
+  @media (width < 11.48rem) {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (width < 6rem) {
+    margin-bottom: 0.4rem;
+  }
+
+  @media (width < 5rem) {
+    margin-bottom: 0.35rem;
+  }
 }
 </style>

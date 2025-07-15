@@ -1,23 +1,32 @@
 <template>
-  <div class="start-challenge-btn" @click="navigate">
-    <span class="btn-text">{{ t('BUTTONS.START_CHALLENGE') }}</span>
-    <!-- <img
-      v-if="type === 'image'"
-      src="@/assets/images/home/home-start-challenge-btn-arrow@2x.png"
-      alt="arrow"
-      class="btn-arrow"
-    />
-    <van-icon v-else class="btn-arrow-type2" name="arrow" color="#fff" size="12" /> -->
-  </div>
+  <motion.div
+    class="btn-main-wrapper"
+    :style="wrapperStyle"
+    :variants="buttonVariants"
+    initial="initial"
+    animate="animate"
+    whileHover="hover"
+    whileTap="press"
+    @click="navigate"
+  >
+    <div class="btn-main" :style="mainStyle">
+      <motion.div class="shine-effect" :variants="shineEffectVariants" />
+      <div :class="ellipseClass" />
+      <div class="text-wrapper">{{ text || t('BUTTONS.START_CHALLENGE') }}</div>
+    </div>
+  </motion.div>
 </template>
 
 <script setup>
+import { motion } from 'motion-v'
+import { useButtonMotion } from '@/composables/useButtonMotion'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { computed } from 'vue'
 const { checkIsLogin } = useAuthStore()
 
 const router = useRouter()
@@ -25,6 +34,27 @@ const { t } = useI18n()
 
 // 定义props
 const props = defineProps({
+  text: {
+    type: String,
+    default: ''
+  },
+  wrapperColor: {
+    type: String,
+    default: ''
+  },
+  minWidth: {
+    type: String,
+    default: '2.8rem'
+  },
+  minHeight: {
+    type: String,
+    default: '0.56rem'
+  },
+  ellipseStyle: {
+    type: [Number, String],
+    default: 1,
+    validator: value => [1, 2, '1', '2'].includes(value)
+  },
   // 箭头类型：'image' 使用图片箭头，'icon' 使用图标箭头
   type: {
     type: String,
@@ -48,6 +78,30 @@ const props = defineProps({
   }
 })
 
+const { buttonVariants, shineEffectVariants } = useButtonMotion({
+  hasShadow: true
+})
+
+const wrapperStyle = computed(() => {
+  if (props.wrapperColor) {
+    return {
+      border: `0.01rem solid ${props.wrapperColor}`,
+      padding: '0.025rem'
+    }
+  }
+  return {}
+})
+
+const mainStyle = computed(() => ({
+  minWidth: props.minWidth,
+  minHeight: props.minHeight
+}))
+
+const ellipseClass = computed(() => ({
+  ellipse: props.ellipseStyle == 1,
+  'ellipse-2': props.ellipseStyle == 2
+}))
+
 // 点击按钮导航
 const navigate = () => {
   if (!checkIsLogin()) return
@@ -70,47 +124,70 @@ const navigate = () => {
 </script>
 
 <style lang="scss" scoped>
-.start-challenge-btn {
+.btn-main-wrapper {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 0.14rem;
+}
+
+.btn-main {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 188px;
-  height: 58px;
-  border-radius: 10px;
-  background: $primary-color;
-  color: #fff;
-  text-align: center;
-  vertical-align: middle;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.1rem;
+  gap: 0.1rem;
+  overflow: hidden;
   cursor: pointer;
-  user-select: none;
-  transition: all 0.3s ease;
+  border: 1px solid rgb(255 255 255 / 32%);
+  background: #3b76ec;
 
-  &:hover,
-  &:active {
-    transform: scale(0.98);
-    opacity: 0.8;
-  }
-
-  .btn-text {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .shine-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
     height: 100%;
-    margin: 0 3px;
-    font-family: $font-family-sf-ui-display;
-    font-size: 18px;
-    font-weight: 500;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent);
   }
 
-  .btn-arrow {
-    width: 13px;
-    height: 13px;
-    object-fit: contain;
+  .ellipse {
+    position: absolute;
+    bottom: -2.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background: #fff;
+    filter: blur(0.4rem);
   }
 
-  .btn-arrow-type2 {
-    margin-top: 1px;
+  .ellipse-2 {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    filter: blur(0.2rem);
+  }
+
+  .text-wrapper {
+    position: relative;
+    width: fit-content;
+    color: #fff;
+    font-size: 0.18rem;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
   }
 }
 </style>

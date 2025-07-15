@@ -69,32 +69,33 @@ defineOptions({
 const workItems = ref([
   {
     number: 1,
-    title: 'Select The Type Of Challenge You Want To Participate In',
-    description: 'Use V Proptrader To Help You Trade Successfully And Achieve Maximum Returns',
+    title: 'Select Your Challenge',
+    description:
+      'Choose a challenge that aligns with your trading preferences. We offer multiple options, including 1-step and 2-step evaluations, as well as direct access to real funded accounts with no challenge required.',
     image: howItWorks1,
     type: 'short'
   },
   {
     number: 2,
-    title: 'Achieve Goals And Pass Challenges',
+    title: 'Pass the Challenge',
     description:
-      'By Meeting The Risk Requirements And Profit Requirements Needed To Complete The Challenges, You Will Successfully Pass Them',
+      'Successfully complete the challenge by achieving the specified profit target while adhering to the risk management rules.',
     image: howItWorks2,
     type: 'long'
   },
   {
     number: 3,
-    title: 'Obtain A Real Capital Account',
+    title: 'Receive a Real Funded Trading Account',
     description:
-      'You Will Obtain A Real Capital Account For Trading Without The Need For Profit Targets',
+      'Upon successful completion, you will be granted a real funded account with no ongoing profit targets—allowing you to focus solely on consistent trading.',
     image: howItWorks3,
     type: 'long'
   },
   {
     number: 4,
-    title: 'Profit Withdrawal And Challenge Fee Refund',
+    title: 'Withdraw Profits and Refund of Your Challenge Fee',
     description:
-      'You Can Withdraw At Any Time. We Support Various Methods Such As Digital Currency, Visa, Mastercard, And Local Banks.',
+      'Withdraw your profits at any time through a variety of payment methods, including cryptocurrencies, Visa, Mastercard, and local bank transfers. Your initial challenge fee will also be refunded.',
     image: howItWorks4,
     type: 'short'
   }
@@ -111,6 +112,9 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 }
 
 .section-title {
+  background: linear-gradient(91deg, #fff 34.23%, #93b7ff 51.88%, #fff 66.89%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-bottom: 0.8rem;
 }
 

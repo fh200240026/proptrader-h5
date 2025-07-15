@@ -9,7 +9,7 @@
           :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.2 } }"
         >
           <img
-            src="@/assets/images/logo/text-logo.png"
+            src="@/assets/images/logo/logo-text-gradient.png"
             alt="V Prop Trader Logo"
             class="footer-logo"
           />
@@ -52,7 +52,14 @@
               <img v-for="icon in paymentIcons" :key="icon.id" :src="icon.src" :alt="icon.id" />
             </div>
             <div class="social-links">
-              <a v-for="social in socialLinks" :key="social.id" :href="social.url" target="_blank">
+              <a
+                v-for="social in socialLinks"
+                :key="social.id"
+                :href="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click="$event.stopPropagation()"
+              >
                 <img :src="social.icon" :alt="social.name" />
               </a>
             </div>
@@ -171,6 +178,7 @@ const socialLinks = ref([
   overflow: hidden;
   border-top: 1px solid rgb(59 118 236 / 20%);
   line-height: normal;
+  pointer-events: auto;
 
   * {
     font-family: Poppins;
@@ -178,27 +186,32 @@ const socialLinks = ref([
   }
 
   &::before {
-    content: '';
     position: absolute;
     right: -3.298rem;
     bottom: -6.549rem;
+    z-index: 1;
     width: 19.898rem;
     height: 12.869rem;
-    border-radius: 19.89rem;
-    opacity: 0.2;
     background: radial-gradient(
       121.54% 65.26% at 67.71% 52.1%,
       #4576fb 0%,
       rgb(41 75 149 / 0%) 100%
     );
+    content: '';
+    border-radius: 19.89rem;
+    opacity: 0.2;
     filter: blur(1.421rem);
+    pointer-events: none;
   }
 }
 
 .footer-content {
-  max-width: 10.4rem;
+  position: relative;
+  z-index: 10;
   margin: 0 auto;
   padding: 0 0.24rem;
+  max-width: 10.4rem;
+  pointer-events: auto;
 }
 
 .footer-main {
@@ -282,6 +295,8 @@ const socialLinks = ref([
   }
 
   .social-links {
+    position: relative;
+    z-index: 15;
     display: flex;
     flex-wrap: wrap;
     gap: 0.1rem;
@@ -290,18 +305,24 @@ const socialLinks = ref([
     pointer-events: auto;
 
     a {
+      position: relative;
+      z-index: 16;
       display: block;
       cursor: pointer;
       transition: opacity 0.3s ease;
+      min-width: 0.24rem;
+      min-height: 0.24rem;
 
       // 确保链接本身可以点击
       pointer-events: auto;
 
-      // 添加调试边框，可以暂时取消注释来检查点击区域
-      // border: 1px solid red;
-
       &:hover {
         opacity: 0.8;
+        transform: scale(1.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
       }
     }
 
@@ -383,7 +404,7 @@ const socialLinks = ref([
   }
 
   .copyright {
-    // color: #a5bcff;
+    color: #516da7;
     font-size: 0.12rem;
     font-weight: 400;
     text-align: center;
@@ -397,6 +418,7 @@ const socialLinks = ref([
     flex-direction: column;
     align-items: center;
     text-align: center;
+    gap: 1rem;
   }
 
   .links-and-payments,
@@ -414,6 +436,10 @@ const socialLinks = ref([
   .links-and-payments .social-links {
     justify-content: center;
     align-items: center;
+  }
+
+  .footer-divider {
+    margin: 0.4rem 0 0.2rem;
   }
 }
 </style>
