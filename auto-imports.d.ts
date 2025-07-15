@@ -12,6 +12,7 @@ declare global {
   const _downloadFile: typeof import('./src/utils/index.js')['_downloadFile']
   const _formatDateStr: typeof import('./src/utils/index.js')['_formatDateStr']
   const _formatMoney: typeof import('./src/utils/index.js')['_formatMoney']
+  const _formatNumberWithCommas: typeof import('./src/utils/index.js')['_formatNumberWithCommas']
   const _formatPercent: typeof import('./src/utils/index.js')['_formatPercent']
   const _formatText: typeof import('./src/utils/index.js')['_formatText']
   const _getUrlParamValue: typeof import('./src/utils/index.js')['_getUrlParamValue']

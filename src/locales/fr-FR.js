@@ -2847,6 +2847,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'Demander un nouveau paiement'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: 'Comment évaluez-vous votre expérience ?',
+      TELL_MORE: 'Dites-nous en plus sur votre expérience',
+      TELL_MORE_LINK: 'Lisez nos directives pour les évaluateurs',
+      WHITE_REVIEW_LINK: 'Comment rédiger un avis utile',
+      REVIEW_TITLE: 'Donnez un titre à votre avis',
+      EXPERIENCE_DATE: "Date de l'expérience",
+      EXPERIENCE_DATE_TIP:
+        "Votre avis doit porter sur une expérience passée qui a eu lieu au cours des 12 derniers mois. L'affichage d'une date permet aux autres de savoir que cet avis est authentique.",
+      SUBMIT_LINK: 'basé sur une expérience authentique',
+      SUBMIT_TIP: "En soumettant cet avis, vous confirmez qu'il est ",
+      SUBMIT_TIP1: " et que vous n'avez reçu aucune incitation pour l'écrire.",
+      SUMIT_BUTTON: "Soumettre l'avis",
+      REMARK_ERROR: 'Veuillez saisir votre expérience',
+      TITLE_ERROR: 'Veuillez saisir votre titre',
+      DATE_ERROR: 'Veuillez choisir votre date'
     }
   },
   VERIFY: {

@@ -50,6 +50,14 @@
       @confirm="handlePayLaterBuyNowConfirm"
       @cancel="handlePayLaterBuyNowCancel"
     />
+
+    <!-- 挑战完成评价弹窗 -->
+    <PCEvaluate
+      v-model:visible="showEvaluateDialog"
+      :ftmoChallengeOrderId="ftmoChallengeOrderId"
+      :login="lv3Login"
+      @close="handleEvaluateDialogClose"
+    />
   </div>
 </template>
 
@@ -59,6 +67,7 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { useRouter, useRoute } from 'vue-router'
 import PCPayLaterBuyNowDialog from './PCPayLaterBuyNowDialog.vue'
+import PCEvaluate from './PCEvaluate.vue'
 import { useTradeDetailStore } from '@/stores/trade-detail'
 import { getPayLaterDetailApi } from '@/server/api/pay-later'
 import { nextLevelApi } from '@/server/api/next-level'
@@ -70,6 +79,9 @@ const route = useRoute()
 const tradeDetailStore = useTradeDetailStore()
 const nextLevelLoading = ref(false)
 const showPayLaterBuyNowDialog = ref(false)
+const showEvaluateDialog = ref(false)
+const evaluateCloseFunc = ref(null)
+const lv3Login = ref()
 
 // 定义emits
 const emit = defineEmits(['data-refreshed'])
@@ -250,10 +262,15 @@ const handleNextLevel = async () => {
 
     // 使用新的login刷新页面
     if (response?.data) {
-      router.replace({
-        name: route.name,
-        params: { id: response.data }
-      })
+      // 如果是完成所有阶段了，则评价弹窗
+      showEvaluateDialog.value = true
+      lv3Login.value = response.data
+      evaluateCloseFunc.value = () => {
+        router.replace({
+          name: route.name,
+          params: { id: response.data }
+        })
+      }
     } else {
       ElMessage.warning(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
     }
@@ -307,6 +324,13 @@ const handleRefresh = async () => {
     emit('data-refreshed')
   } catch (error) {
     ElMessage.error(error.message || t('ACCOUNT_DETAIL.OBJECTIVES.REFRESH_MESSAGES.REFRESH_FAILED'))
+  }
+}
+
+// 评价弹窗关闭，执行callback
+const handleEvaluateDialogClose = () => {
+  if (evaluateCloseFunc.value) {
+    evaluateCloseFunc.value()
   }
 }
 </script>

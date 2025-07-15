@@ -2854,6 +2854,40 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'Solicitar un nuevo pago'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: '¿Cómo calificarías tu experiencia?',
+      TELL_MORE: 'Cuéntanos más sobre tu experiencia',
+      TELL_MORE_LINK: 'Lee nuestras Directrices para Revisores',
+      WHITE_REVIEW_LINK: 'Cómo escribir una reseña útil',
+      REVIEW_TITLE: 'Ponle un título a tu reseña',
+      EXPERIENCE_DATE: 'Fecha de la experiencia',
+      EXPERIENCE_DATE_TIP:
+        'Tu reseña debe ser sobre una experiencia pasada que ocurrió en los últimos 12 meses. Mostrar una fecha ayuda a otros a saber que esta reseña es genuina.',
+      SUBMIT_LINK: 'basado en una experiencia genuina',
+      SUBMIT_TIP: 'Al enviar esta reseña, confirmas que es ',
+      SUBMIT_TIP1: ' y que no has recibido ningún incentivo para escribirla.',
+      SUMIT_BUTTON: 'Enviar reseña',
+      REMARK_ERROR: 'Por favor ingresa tu experiencia',
+      TITLE_ERROR: 'Por favor ingresa tu título',
+      DATE_ERROR: 'Por favor elige tu fecha'
+    },
+    EVALUATION: {
+      RATE_TIP: '¿Cómo calificarías tu experiencia?',
+      TELL_MORE: 'Cuéntanos más sobre tu experiencia',
+      TELL_MORE_LINK: 'Lee nuestras Directrices para Revisores',
+      WHITE_REVIEW_LINK: 'Cómo escribir una reseña útil',
+      REVIEW_TITLE: 'Ponle un título a tu reseña',
+      EXPERIENCE_DATE: 'Fecha de la experiencia',
+      EXPERIENCE_DATE_TIP:
+        'Tu reseña debe ser sobre una experiencia pasada que ocurrió en los últimos 12 meses. Mostrar una fecha ayuda a otros a saber que esta reseña es genuina.',
+      SUBMIT_LINK: 'basado en una experiencia genuina',
+      SUBMIT_TIP: 'Al enviar esta reseña, confirmas que es ',
+      SUBMIT_TIP1: ' y que no has recibido ningún incentivo para escribirla.',
+      SUMIT_BUTTON: 'Enviar reseña',
+      REMARK_ERROR: 'Por favor ingresa tu experiencia',
+      TITLE_ERROR: 'Por favor ingresa tu título',
+      DATE_ERROR: 'Por favor elige tu fecha'
     }
   },
   VERIFY: {
