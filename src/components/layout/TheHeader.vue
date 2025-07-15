@@ -167,11 +167,13 @@
                   </div>
                   <template #dropdown>
                     <el-dropdown-menu>
-                      <el-dropdown-item command="propTrader" class="language-dropdown-item">
-                        Prop Trader
-                      </el-dropdown-item>
                       <el-dropdown-item command="logout" class="language-dropdown-item">
-                        <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
+                        <img :src="iconLogout" class="dropdown-icon" alt="Logout" />
+                        {{ $t('MENU.LOGOUT') }}
+                      </el-dropdown-item>
+                      <el-dropdown-item command="propTrader" class="language-dropdown-item">
+                        <img :src="iconPropTrader" class="dropdown-icon" alt="Prop Trader" />
+                        Prop Trader
                       </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -399,11 +401,13 @@
                   </div>
                   <template #dropdown>
                     <el-dropdown-menu>
-                      <el-dropdown-item command="propTrader" class="mobile-language-dropdown-item">
-                        Prop Trader
-                      </el-dropdown-item>
                       <el-dropdown-item command="logout" class="mobile-language-dropdown-item">
-                        <el-icon><SwitchButton /></el-icon>{{ $t('MENU.LOGOUT') }}
+                        <img :src="iconLogout" class="dropdown-icon" alt="Logout" />
+                        {{ $t('MENU.LOGOUT') }}
+                      </el-dropdown-item>
+                      <el-dropdown-item command="propTrader" class="mobile-language-dropdown-item">
+                        <img :src="iconPropTrader" class="dropdown-icon" alt="Prop Trader" />
+                        Prop Trader
                       </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -424,11 +428,13 @@ import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
 import { ROUTES } from '@/constants/routes'
 import { useAnimationStore } from '@/stores/animation'
-import { Right, Select, ArrowDown, SwitchButton } from '@element-plus/icons-vue'
+import { Right, Select, ArrowDown } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
 import { useLanguageSwitch } from '@/composables/useLanguageSwitch'
 import languageSwitchIcon from '@/assets/images/common/language-switch.png'
+import iconLogout from '@/assets/images/common/icon-logout.png'
+import iconPropTrader from '@/assets/images/common/icon-prop-trader.png'
 import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
@@ -572,8 +578,8 @@ $gray-light: #e2e8f0;
   align-items: center;
   width: 100%;
   height: 0.88rem;
-  background: rgb(255 255 255 / 7%);
-  backdrop-filter: blur(0.573rem);
+  background: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(0.2865rem);
   font-family: Poppins;
   line-height: normal;
 
@@ -1058,6 +1064,7 @@ $gray-light: #e2e8f0;
 <style lang="scss">
 // 全局语言下拉菜单样式
 .language-dropdown-popper {
+  position: relative;
   border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
   border-radius: 0.1rem !important;
   background: linear-gradient(
@@ -1066,6 +1073,19 @@ $gray-light: #e2e8f0;
     rgb(255 255 255 / 6%) 100%
   ) !important;
   backdrop-filter: blur(0.213rem) !important;
+  overflow: hidden !important;
+
+  &::before {
+    position: absolute;
+    top: -0.65rem;
+    left: -0.57rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: #05f;
+    content: '';
+    opacity: 0.3;
+    filter: blur(0.4rem);
+  }
 
   .el-dropdown-menu {
     background-color: transparent !important;
@@ -1098,6 +1118,11 @@ $gray-light: #e2e8f0;
       width: 0.16rem !important;
       height: 0.16rem !important;
       border-radius: 0.02rem !important;
+    }
+
+    .dropdown-icon {
+      width: 0.24rem;
+      height: 0.24rem;
     }
 
     .check-icon {
@@ -1165,6 +1190,11 @@ $gray-light: #e2e8f0;
       width: 0.16rem !important;
       height: 0.16rem !important;
       border-radius: 0.02rem !important;
+    }
+
+    .dropdown-icon {
+      width: 0.16rem;
+      height: 0.16rem;
     }
 
     .check-icon {

@@ -9,6 +9,7 @@ import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
+import AffiliateMain from '@/pc/views/affiliate/main/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
 // import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
@@ -318,10 +319,21 @@ export const pcNestedRoutes = [
         path: '/affiliate',
         name: ROUTES.PC.AFFILIATE,
         component: Affiliate,
+        redirect: '/affiliate/main',
         meta: {
           keepAlive: true,
           themeColor: '#01272e'
-        }
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.PC.AFFILIATE_MAIN,
+            component: AffiliateMain,
+            meta: {
+              keepAlive: true
+            }
+          }
+        ]
       },
       {
         path: '/origin-iframe',
