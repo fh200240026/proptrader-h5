@@ -175,7 +175,7 @@
     <motion.div
       class="quick-comparison-switch"
       :initial="{ opacity: 0, y: 50 }"
-      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
     >
       <el-switch v-model="quickComparison" size="large"></el-switch>
       <span style="margin-left: 10px">Quick Overview</span>
@@ -295,60 +295,37 @@
           class="quick-comparison-container"
           ref="quickTableRef"
         >
-          <!-- 左右分离的表格布局 -->
-          <div class="quick-table-wrapper">
-            <!-- 左侧固定标签列 -->
-            <div class="quick-table-left">
-              <div class="quick-table-row quick-table-header-row">
-                <div class="quick-table-cell header">Account Details</div>
-              </div>
-              <div
-                v-for="(row, rowIndex) in quickComparisonData"
-                :key="rowIndex"
-                class="quick-table-row"
-              >
-                <div class="quick-table-cell label">{{ row.title }}</div>
+          <div
+            class="quick-table"
+            ref="quickTableScrollRef"
+            @scroll.passive="handleQuickTableScroll"
+          >
+            <div class="quick-table-row quick-table-header-row">
+              <div class="quick-table-cell header">Account Details</div>
+              <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
+                ${{ balance }}
               </div>
             </div>
-
-            <!-- 右侧可滚动数据列 -->
-            <div class="quick-table-right">
-              <div
-                class="quick-table-scroll-container"
-                ref="quickTableScrollRef"
-                @scroll.passive="handleQuickTableScroll"
-              >
-                <div class="quick-table-row quick-table-header-row">
-                  <div
-                    v-for="balance in balanceOptions"
-                    :key="balance"
-                    class="quick-table-cell header"
-                  >
-                    ${{ balance }}
-                  </div>
-                </div>
-                <div
-                  v-for="(row, rowIndex) in quickComparisonData"
-                  :key="rowIndex"
-                  class="quick-table-row"
-                >
-                  <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
-                    <template v-if="rowIndex === 1">
-                      <!-- Fees row with original price -->
-                      <span class="price-main">{{ row[balance] }}</span>
-                      <span v-if="row[`${balance}_originalPrice`]" class="price-original">
-                        ${{ row[`${balance}_originalPrice`] }}
-                      </span>
-                    </template>
-                    <template v-else>
-                      {{ row[balance] }}
-                    </template>
-                  </div>
-                </div>
+            <div
+              v-for="(row, rowIndex) in quickComparisonData"
+              :key="rowIndex"
+              class="quick-table-row"
+            >
+              <div class="quick-table-cell label">{{ row.title }}</div>
+              <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
+                <template v-if="rowIndex === 1">
+                  <!-- Fees row with original price -->
+                  <span class="price-main">{{ row[balance] }}</span>
+                  <span v-if="row[`${balance}_originalPrice`]" class="price-original">
+                    ${{ row[`${balance}_originalPrice`] }}
+                  </span>
+                </template>
+                <template v-else>
+                  {{ row[balance] }}
+                </template>
               </div>
             </div>
           </div>
-
           <!-- Scroll Buttons -->
           <button
             v-show="showLeftScroll"
@@ -400,7 +377,7 @@
     <motion.div
       class="purchase-wrapper"
       :initial="{ opacity: 0, y: 50 }"
-      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.5 } }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 } }"
       style="pointer-events: auto"
     >
       <!-- Climber special price display -->
@@ -481,19 +458,51 @@
         :ellipse-style="1"
         @click="goToChallenge"
       />
-      <div class="terms-links">
-        <a href="#">
-          Price Comparison
-          <svg class="arrow-down" width="8" height="5" viewBox="0 0 8 5" fill="none">
-            <path d="M1 1L4 4L7 1" stroke="#8297C0" stroke-linecap="round" />
+      <div class="price-comparison-container">
+        <div class="price-comparison-header" @click="togglePriceComparison">
+          <span>Price Comparison</span>
+          <svg
+            class="arrow-down"
+            :class="{ expanded: priceComparisonExpanded }"
+            width="10"
+            height="6"
+            viewBox="0 0 12 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1 1.5L6 6.5L11 1.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
-        </a>
-        <p>
-          Please Check
-          <a class="terms-link" href="#" @click.prevent="handleGoTerms">Terms Of Use</a> For
-          Detailed Info
-        </p>
+        </div>
+        <div v-show="priceComparisonExpanded" class="price-comparison-content">
+          <div v-if="priceCompareStore.loading" class="loading-text">Loading...</div>
+          <div v-else-if="priceCompareStore.error" class="error-text">Failed to load data</div>
+          <div
+            v-else-if="priceCompareStore.priceCompareList.length > 0"
+            class="price-comparison-list"
+          >
+            <div
+              v-for="(item, index) in priceCompareStore.priceCompareList"
+              :key="index"
+              class="price-comparison-item"
+            >
+              <span class="company-name">{{ item.companyName }}</span>
+              <span class="company-price">${{ item.price.toFixed(2) }}</span>
+            </div>
+          </div>
+          <div v-else class="empty-text">No data available</div>
+        </div>
       </div>
+      <p class="terms-links-wrapper">
+        Please Check
+        <a class="terms-link" href="#" @click.prevent="handleGoTerms">Terms Of Use</a> For Detailed
+        Info
+      </p>
     </motion.div>
 
     <PdfPreviewDialog
@@ -523,6 +532,7 @@ import { motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
+import { usePriceCompareStore } from '@/stores/price-compare'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
 import StartChallengeButton from './StartChallengeButton.vue'
@@ -540,6 +550,7 @@ const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
 const router = useRouter()
 const accountPriceStore = useAccountPriceStore()
+const priceCompareStore = usePriceCompareStore()
 
 const accountSizeLoading = ref(false)
 const onePhaseAllData = ref(null)
@@ -554,6 +565,7 @@ const selectedBalance = ref('10K')
 const step1Expanded = ref(false)
 const step2Expanded = ref(false)
 const quickComparison = ref(false)
+const priceComparisonExpanded = ref(true)
 
 // Toggle methods for climber price steps
 const toggleStep1Expanded = () => {
@@ -562,6 +574,39 @@ const toggleStep1Expanded = () => {
 
 const toggleStep2Expanded = () => {
   step2Expanded.value = !step2Expanded.value
+}
+
+// 切换价格对比展开状态
+const togglePriceComparison = async () => {
+  priceComparisonExpanded.value = !priceComparisonExpanded.value
+
+  // 如果是展开状态且没有数据，则获取数据
+  if (priceComparisonExpanded.value && priceCompareStore.priceCompareList.length === 0) {
+    await fetchPriceCompareList()
+  }
+}
+
+// 获取价格对比列表
+const fetchPriceCompareList = async () => {
+  try {
+    const challengeType =
+      selectedPhase.value === 'one-phase'
+        ? 1
+        : selectedPhase.value === 'two-phase'
+          ? 0
+          : selectedPhase.value === 'climber'
+            ? 4
+            : 3
+
+    const accountSize = currentBalanceValue.value
+
+    await priceCompareStore.fetchPriceCompareList({
+      challengeType,
+      accountSize
+    })
+  } catch (error) {
+    console.error('获取价格对比数据失败:', error)
+  }
 }
 
 const isMobile = ref(window.innerWidth < 768)
@@ -601,57 +646,22 @@ const tableRows = [
 ]
 
 const scrollQuickTable = amount => {
-  // 只有在快速比对模式下才处理滚动
-  if (!quickComparison.value) return
-
   if (quickTableScrollRef.value) {
     quickTableScrollRef.value.scrollBy({ left: amount, behavior: 'smooth' })
   }
 }
 
 const handleQuickTableScroll = () => {
-  // 只有在快速比对模式下才处理滚动
-  if (!quickComparison.value) {
-    showLeftScroll.value = false
-    showRightScroll.value = false
-    return
-  }
-
   const el = quickTableScrollRef.value
-  if (!el) {
-    showLeftScroll.value = false
-    showRightScroll.value = false
-    return
-  }
+  if (!el) return
 
   const tolerance = 2
-  const scrollLeft = el.scrollLeft
-  const scrollWidth = el.scrollWidth
-  const clientWidth = el.clientWidth
-
-  // 如果内容宽度小于等于容器宽度，不需要滚动，隐藏所有按钮
-  if (scrollWidth <= clientWidth + tolerance) {
-    showLeftScroll.value = false
-    showRightScroll.value = false
-    return
-  }
-
-  // 左滚动按钮：只有当已经向右滚动了一定距离时才显示
-  showLeftScroll.value = scrollLeft > tolerance
-
-  // 右滚动按钮：只有当还没有滚动到最右端时才显示
-  const maxScrollLeft = scrollWidth - clientWidth
-  showRightScroll.value = scrollLeft < maxScrollLeft - tolerance
+  showLeftScroll.value = el.scrollLeft > tolerance
+  const isAtEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - tolerance
+  showRightScroll.value = !isAtEnd && el.scrollWidth > el.clientWidth
 }
 
 const updateScrollButtonsVisibility = () => {
-  // 只有在快速比对模式下才更新
-  if (!quickComparison.value) {
-    showLeftScroll.value = false
-    showRightScroll.value = false
-    return
-  }
-
   nextTick(() => {
     handleQuickTableScroll()
   })
@@ -679,10 +689,6 @@ watch(quickComparison, isQuick => {
   transitionName.value = isQuick ? 'slide-left' : 'slide-right'
   if (isQuick) {
     updateScrollButtonsVisibility()
-  } else {
-    // 退出快速比对模式时隐藏滚动按钮
-    showLeftScroll.value = false
-    showRightScroll.value = false
   }
   updateTableViewHeight()
 })
@@ -930,6 +936,9 @@ const fetchAllPhaseData = async () => {
 
 onMounted(async () => {
   await fetchAllPhaseData()
+  if (priceComparisonExpanded.value) {
+    await fetchPriceCompareList()
+  }
   updateTableViewHeight()
   window.addEventListener('resize', handleResize)
   window.addEventListener('resize', updateScrollButtonsVisibility)
@@ -943,6 +952,21 @@ onMounted(async () => {
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('resize', updateScrollButtonsVisibility)
+})
+
+// 点击外部关闭价格对比下拉列表
+const handleClickOutside = event => {
+  if (!event.target.closest('.price-comparison-container')) {
+    priceComparisonExpanded.value = false
+  }
+}
+
+watch(priceComparisonExpanded, isExpanded => {
+  if (isExpanded) {
+    document.addEventListener('click', handleClickOutside)
+  } else {
+    document.removeEventListener('click', handleClickOutside)
+  }
 })
 
 const currentConditionData = computed(() => {
@@ -1100,6 +1124,28 @@ watch(selectedPhase, (newValue, oldValue) => {
         updateScrollButtonsVisibility()
       })
     }
+
+    // 确保展开状态并刷新数据
+    priceComparisonExpanded.value = true
+    fetchPriceCompareList()
+  }
+})
+
+// 监听账户大小变化
+watch(selectedBalance, (newValue, oldValue) => {
+  if (newValue && newValue !== oldValue) {
+    // 确保展开状态并刷新数据
+    priceComparisonExpanded.value = true
+    fetchPriceCompareList()
+  }
+})
+
+// 监听账户类型变化
+watch(selectedVbsType, (newValue, oldValue) => {
+  if (newValue && newValue !== oldValue) {
+    // 确保展开状态并刷新数据
+    priceComparisonExpanded.value = true
+    fetchPriceCompareList()
   }
 })
 
@@ -1748,24 +1794,29 @@ const verticalLineStyles = computed(() => {
   font-weight: 700;
 }
 
-.terms-links {
-  display: flex;
-  flex-direction: column;
-  color: #8297c0;
-  font-size: 0.14rem;
-  gap: 0.1rem;
+.terms-links-wrapper {
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.12rem;
+  font-weight: 400;
+  text-align: center;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
 
-  a {
-    color: #8297c0;
-    text-decoration: none;
-
-    .arrow-down {
-      margin-left: 0.04rem;
-    }
-
-    &.terms-link {
-      text-decoration: underline;
-    }
+  .terms-link {
+    color: #3b76ec;
+    font-size: 0.12rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: auto;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    text-transform: capitalize;
+    text-decoration: underline;
   }
 }
 
@@ -1886,65 +1937,6 @@ const verticalLineStyles = computed(() => {
     }
   }
 
-  .quick-table-wrapper {
-    display: flex;
-    width: 100%;
-  }
-
-  .quick-table-left {
-    position: relative;
-    flex: 0 0 2rem;
-    width: 2rem;
-    background: linear-gradient(
-      180deg,
-      rgb(147 157 255 / 8%) 0%,
-      rgb(204 228 255 / 2%) 59.38%,
-      rgb(147 157 255 / 8%) 100%
-    );
-    min-width: 2rem;
-    border-right: 1px solid rgb(255 255 255 / 10%);
-
-    &::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 1px;
-      height: 100%;
-      background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgb(255 255 255 / 20%) 15%,
-        rgb(255 255 255 / 20%) 85%,
-        transparent 100%
-      );
-    }
-  }
-
-  .quick-table-right {
-    flex: 1;
-    overflow: hidden;
-  }
-
-  .quick-table-scroll-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-
-    &::-webkit-scrollbar {
-      height: 0.06rem;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: rgb(255 255 255 / 5%);
-      border-radius: 0.03rem;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: rgb(255 255 255 / 20%);
-      border-radius: 0.03rem;
-    }
-  }
-
   .quick-table-row {
     display: flex;
     border-top: 1px solid;
@@ -1956,11 +1948,6 @@ const verticalLineStyles = computed(() => {
       rgb(255 255 255 / 50%) 85%,
       transparent 100%
     );
-
-    .quick-table-left & {
-      border-image-source: none;
-      border-top: 1px solid rgb(255 255 255 / 20%);
-    }
   }
 
   .quick-table-header-row {
@@ -1978,42 +1965,48 @@ const verticalLineStyles = computed(() => {
     align-self: stretch;
     min-height: 0.85rem;
 
-    .quick-table-left & {
-      width: 100%;
+    &:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 2rem;
+      background: linear-gradient(
+        180deg,
+        rgb(147 157 255 / 8%) 0%,
+        rgb(204 228 255 / 2%) 59.38%,
+        rgb(147 157 255 / 8%) 100%
+      );
+      font-weight: 500;
+      min-width: 2rem;
+      max-width: 2rem;
+      backdrop-filter: blur(5px);
+    }
+
+    &:not(:first-child) {
+      width: 1.2rem;
+      min-width: 1.2rem;
+      max-width: 1.2rem;
+    }
+
+    &.header {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
       color: #fff;
       font-size: 0.18rem;
       font-weight: 500;
       text-align: left;
-
-      &.header {
-        font-size: 0.18rem;
-        font-weight: 600;
-      }
-
-      &.label {
-        color: #fff;
-        font-weight: 500;
-      }
+      gap: 0.08rem;
+      font-style: normal;
+      line-height: normal;
+      text-transform: capitalize;
     }
 
-    .quick-table-right & {
-      width: 1.2rem;
-      min-width: 1.2rem;
-      max-width: 1.2rem;
-
-      &.header {
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        color: #fff;
-        font-size: 0.18rem;
-        font-weight: 500;
-        text-align: left;
-        gap: 0.08rem;
-        font-style: normal;
-        line-height: normal;
-        text-transform: capitalize;
-      }
+    &.label {
+      color: #fff;
+      font-size: 0.18rem;
+      font-weight: 500;
+      text-align: left;
     }
   }
 
@@ -2021,7 +2014,7 @@ const verticalLineStyles = computed(() => {
     padding: 0.4rem 0.16rem;
     color: #fff;
 
-    .quick-table-left &:first-child {
+    &:first-child {
       font-size: 0.18rem;
       font-weight: 600;
       text-align: left;
@@ -2111,5 +2104,83 @@ const verticalLineStyles = computed(() => {
 .slide-right-leave-to {
   transform: translateX(100%);
   opacity: 0;
+}
+
+.price-comparison-container {
+  display: flex;
+  flex-direction: column;
+  width: 3.7rem;
+  margin: 0 auto;
+}
+
+.price-comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #8297c0;
+  font-size: 0.14rem;
+
+  .arrow-down {
+    transition: transform 0.3s ease;
+
+    &.expanded {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.price-comparison-content {
+  width: 100%;
+  margin-top: 0.1rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+
+  .loading-text,
+  .error-text,
+  .empty-text {
+    padding: 0.08rem 0;
+    color: #fff;
+    font-size: 0.12rem;
+    text-align: center;
+  }
+
+  .error-text {
+    color: #f44;
+  }
+}
+
+.price-comparison-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.price-comparison-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .company-name {
+    color: #fff;
+    font-size: 0.14rem;
+    font-weight: 400;
+    text-align: center;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
+  .company-price {
+    color: #5a91ff;
+    font-size: 0.14rem;
+    font-weight: 700;
+    text-align: center;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
 }
 </style>

@@ -15,7 +15,7 @@
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 * (index + 1) } }"
       >
-        <div class="card-background"></div>
+        <div class="card-background" :style="{ backgroundImage: `url(${feature.bg})` }"></div>
         <div class="card-content">
           <div class="text-content">
             <h3 class="card-title">{{ feature.title }}</h3>
@@ -33,6 +33,10 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
+import bg1 from '@/assets/images/affiliate/card-background-1.png'
+import bg2 from '@/assets/images/affiliate/card-background-2.png'
+import bg3 from '@/assets/images/affiliate/card-background-3.png'
+import bg4 from '@/assets/images/affiliate/card-background-4.png'
 
 defineOptions({
   name: 'WhyChooseUsSection'
@@ -41,20 +45,24 @@ defineOptions({
 const features = ref([
   {
     title: '30% Extra',
-    description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed'
+    description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed',
+    bg: bg1
   },
   {
     title: 'No Withdraw Limits',
-    description: 'Withdraw Anytime With No Restrictions'
+    description: 'Withdraw Anytime With No Restrictions',
+    bg: bg2
   },
   {
     title: 'Lifetime Commission',
     description:
-      "Once You Refer A Client, You'll Earn Commissions On Every Qualifying Payments They Make."
+      "Once You Refer A Client, You'll Earn Commissions On Every Qualifying Payments They Make.",
+    bg: bg3
   },
   {
     title: 'Team Commission',
-    description: "Earn Up To 50% Extra From Your Sub-Affiliates' Client Commissions."
+    description: "Earn Up To 50% Extra From Your Sub-Affiliates' Client Commissions.",
+    bg: bg4
   }
 ])
 </script>
@@ -102,7 +110,6 @@ const features = ref([
   .card-background {
     position: absolute;
     inset: 0;
-    background-image: url('@/assets/images/promotion/card-background.png');
     background-size: cover;
     background-position: center;
     opacity: 0.5;

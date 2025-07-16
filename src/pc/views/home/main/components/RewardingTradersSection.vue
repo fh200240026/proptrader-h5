@@ -25,14 +25,14 @@
         />
       </div>
       <!-- Right side: Traders list -->
-      <div class="traders-list">
-        <div v-for="trader in traders" :key="trader.id" class="trader-card">
-          <img :src="trader.avatar" :alt="trader.name" class="trader-avatar" />
+      <div class="traders-list" v-loading="loading">
+        <div v-for="trader in tradersDataList" :key="trader.name" class="trader-card">
+          <img :src="trader.picUrl || trader.avatar" :alt="trader.name" class="trader-avatar" />
           <div class="trader-info">
             <p class="trader-name">{{ trader.name }}</p>
-            <p class="trader-time">{{ trader.time }}</p>
+            <p class="trader-time">{{ trader.payoutTime }}</p>
           </div>
-          <p class="trader-reward">{{ trader.reward }}</p>
+          <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
         </div>
       </div>
     </motion.div>
@@ -40,8 +40,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { motion } from 'motion-v'
+import { useHomeDataStore } from '@/stores/home-data'
+import { storeToRefs } from 'pinia'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
 import avatar1 from '@/assets/images/home/avatar_1.png'
@@ -51,13 +53,34 @@ defineOptions({
   name: 'RewardingTradersSection'
 })
 
-const traders = ref([
-  { id: 1, name: 'Folasade Daini', time: '3 hour', reward: '$ 22118.95', avatar: avatar1 },
-  { id: 2, name: 'Folasade Daini', time: '3 hour', reward: '$ 22118.95', avatar: avatar1 },
-  { id: 3, name: 'Folasade Daini', time: '3 hour', reward: '$ 22118.95', avatar: avatar1 },
-  { id: 4, name: 'Folasade Daini', time: '3 hour', reward: '$ 22118.95', avatar: avatar1 },
-  { id: 5, name: 'Folasade Daini', time: '3 hour', reward: '$ 22118.95', avatar: avatar1 }
+const homeDataStore = useHomeDataStore()
+const { loading } = storeToRefs(homeDataStore)
+
+// 定义默认数据
+const tradersDataList = ref([
+  { id: 1, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
+  { id: 2, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
+  { id: 3, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
+  { id: 4, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
+  { id: 5, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 }
 ])
+
+// 格式化数字为千分位
+const formatNumber = num => {
+  if (!num) return '0'
+  return num.toLocaleString()
+}
+
+// 监听payoutData数据变化
+watch(
+  () => homeDataStore.homeData?.payoutData,
+  newPayoutData => {
+    if (newPayoutData && newPayoutData.length > 0) {
+      tradersDataList.value = newPayoutData.slice(0, 5) // 只取前5个
+    }
+  },
+  { immediate: true, deep: true }
+)
 </script>
 
 <style lang="scss" scoped>
