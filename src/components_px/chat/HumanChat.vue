@@ -313,7 +313,7 @@ const handleSend = async (str, contentType = 1, problemId) => {
       showEvaluate.value = true
       isInit.value = false
     }
-    inputingMessage.value = true
+    handleSetInputing()
     // 滚动条滑动到最底部
     setTimeout(() => {
       handleDown()
