@@ -13,6 +13,8 @@ import { setupI18n } from './plugins/i18n'
 import { setupRouter } from './router'
 import './plugins/startPage'
 import './plugins/fontIcon'
+// 引入@vant/touch-emulator, 用于移动端模拟触摸事件, 解决vant4 clearable不生效的问题
+import('@vant/touch-emulator')
 
 // 异步初始化应用
 async function initApp() {

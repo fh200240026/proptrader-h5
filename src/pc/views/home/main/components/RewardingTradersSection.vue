@@ -27,7 +27,6 @@
       <!-- Right side: Traders list -->
       <swiper
         class="traders-list"
-        v-loading="loading"
         :modules="[Autoplay]"
         direction="vertical"
         :slides-per-view="5"
@@ -157,12 +156,25 @@ watch(
   &::before {
     position: absolute;
     top: 0;
+    right: 0;
     left: 0;
-    border-radius: 0.1rem;
-    width: 3.39rem;
-    height: 0.7rem;
-    background: linear-gradient(270deg, rgb(3 8 18 / 0%) 0%, #030812 125%);
+    z-index: 2;
+    height: 0.4rem;
+    background: linear-gradient(to bottom, rgb(3 6 12 / 80%) 5%, transparent);
     content: '';
+    pointer-events: none;
+  }
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    height: 0.4rem;
+    background: linear-gradient(to top, rgb(3 6 12 / 80%) 5%, transparent);
+    content: '';
+    pointer-events: none;
   }
 }
 

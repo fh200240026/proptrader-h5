@@ -23,7 +23,7 @@
     <RewardingTradersSection />
     <CommunityReviews />
     <SocialSection />
-    <RecentHighlightsSection />
+    <!-- <RecentHighlightsSection /> -->
   </motion.div>
   <TheFooter />
 </template>

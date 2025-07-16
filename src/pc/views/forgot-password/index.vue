@@ -319,11 +319,11 @@ const handleSubmit = async () => {
         }
 
         .van-field__control {
-          height: 0.5rem;
+          height: 0.46rem;
           background: transparent;
           color: $text-white-0;
           font-size: 0.14rem;
-          line-height: 0.5rem;
+          line-height: 0.46rem;
 
           &::placeholder {
             // color: #888;

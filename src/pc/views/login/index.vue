@@ -113,6 +113,16 @@ const switchView = mode => {
   viewMode.value = mode
   canLogin.value = false
   loginLoading.value = false
+
+  // 同步更新路由参数
+  const query = { ...route.query }
+  if (mode === 'register') {
+    query.isRegister = 'true'
+  } else {
+    delete query.isRegister
+  }
+
+  router.replace({ query })
 }
 
 // 处理登录提交
