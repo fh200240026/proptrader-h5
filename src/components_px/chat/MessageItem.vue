@@ -1,16 +1,17 @@
 <template>
-  <el-divider v-if="item.contentType === 100">{{ $t('CHAT.closed') }}</el-divider>
-  <div
-    v-if="![99, 100].includes(item.contentType)"
-    :class="`message-item ${item.senderType === 1 ? ' left' : ''}`"
-  >
-    <img
-      v-if="item.senderType === 1"
-      src="/logo-v-color.png"
-      :style="{ width: '30px', marginRight: '10px', marginBottom: '30px' }"
-    />
+  <div v-if="item.contentType === 100" style="text-align: center">{{ $t('CHAT.closed') }}</div>
+  <div v-if="item.contentType === 98" class="message-item left">
     <div class="message-container">
-      <div class="message-name">{{ item.senderName }}</div>
+      <div class="message-content">
+        <InputLoading />
+      </div>
+    </div>
+  </div>
+  <div
+    v-if="![98, 99, 100].includes(item.contentType)"
+    :class="`message-item ${[1, 2].includes(item.senderType) ? ' left' : ''}`"
+  >
+    <div class="message-container">
       <template v-if="item.contentType === 7">
         <div :style="{ fontSize: '12px', marginBottom: '5px' }">{{ $t('CHAT.hotQuestion') }}</div>
         <div v-for="li in item.content" :key="li.problemId">
@@ -25,6 +26,11 @@
             borderRadius: [2, 4].includes(item.contentType) ? '10px' : ''
           }"
         >
+          <div v-if="item.fileList?.length" class="message-image-group">
+            <div v-for="img in item.fileList" :key="img" style="margin-bottom: 5px">
+              <el-image style="width: 150px" :src="img" :preview-src-list="item.fileList" />
+            </div>
+          </div>
           <span v-if="![2, 4].includes(item.contentType)">{{ item.content }}</span>
           <el-image
             v-if="item.contentType === 2"
@@ -38,8 +44,9 @@
             :src="item.content"
             controls
           />
+          <img v-if="item.readStatus" class="read-img" src="@/assets/images/chat/read.png" alt="" />
         </div>
-        <div :style="{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '4px' }">
+        <!-- <div :style="{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '4px' }">
           <span :class="`dot ${item.readStatus ? ' is-read' : ''}`"></span>
           <div class="message-time">
             {{
@@ -48,7 +55,7 @@
                 : item.createTime
             }}
           </div>
-        </div>
+        </div> -->
       </template>
     </div>
   </div>
@@ -57,6 +64,7 @@
 <script setup>
 import { computed } from 'vue'
 import dayjs from 'dayjs'
+import InputLoading from './InputLoading.vue'
 
 const props = defineProps({
   data: {
@@ -93,16 +101,29 @@ const handleSend = (title, key, id) => {
       margin-bottom: 4px;
     }
     .message-content {
-      padding: 8px 12px;
-      border-radius: 8px;
-      background-color: #d9fdd3;
+      padding: 11px 20px 11px 12px;
+      border-radius: 10px;
+      background-color: #7d7d7d;
       box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
-      color: #333;
+      color: #fff;
       width: max-content;
       white-space: pre-wrap;
       word-break: break-all;
-      max-width: 100%;
-      font-size: 12px;
+      font-family: Poppins;
+      font-weight: 400;
+      font-style: Regular;
+      font-size: 15px;
+      line-height: 22px;
+      letter-spacing: 0px;
+      border-bottom-right-radius: 0;
+      position: relative;
+      max-width: 65%;
+      .read-img {
+        position: absolute;
+        right: 4px;
+        bottom: 2px;
+        height: 10px;
+      }
     }
     .message-time {
       font-size: 12px;
@@ -123,8 +144,9 @@ const handleSend = (title, key, id) => {
     .message-container {
       align-items: flex-start;
       .message-content {
-        background-color: #fff;
-        color: #333;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-bottom-right-radius: 10px;
+        border-bottom-left-radius: 0px;
       }
     }
     .dot {

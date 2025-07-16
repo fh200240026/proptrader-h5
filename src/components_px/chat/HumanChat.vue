@@ -1,63 +1,74 @@
 <template>
-  <div v-el-loading="loading" class="human-chat">
+  <div v-el-loading="{ show: loading, background: 'rgba(17, 17, 17, 0.5)' }" class="human-chat">
+    <div class="chat-user">
+      <div class="user-content">
+        <img class="head-img" src="@/assets/images/chat/ai_head.png" alt="" />
+        <div class="user-info">
+          <div class="user-name">{{ aiUserInfo.name }}</div>
+          <div class="user-desc">{{ $t('CHAT.USER_DESC') }}</div>
+        </div>
+      </div>
+    </div>
     <div ref="containerRef" class="container">
       <div style="padding: 12px 0; min-height: 200px">
         <template v-for="item in messages" :key="item.id">
           <MessageItem :data="item" @send="handleSend" />
         </template>
+        <MessageItem v-if="inputingMessage" :data="{ contentType: 98 }" />
         <el-empty v-if="messages.length === 0"></el-empty>
-        <div v-if="outLineData.workState === 0" class="out-line-con">
-          {{ $t('CHAT.your_account_manager') }}
-          <span style="font-weight: bold">{{ ` ${outLineData.bdName} ` }}</span>
-          {{ $t('CHAT.out_line_tip') }}:
-          <a class="ai-btn" @click="emit('changeType')">Victor </a>
-        </div>
       </div>
     </div>
     <div class="footer-con">
-      <div
-        v-if="messages?.length && messages[messages.length - 1].conversationId && showEvaluate"
-        style="margin-bottom: 10px"
-      >
+      <div v-if="messages?.length && messages[messages.length - 1].conversationId && showEvaluate">
         <EvaluateItem
           :conversationId="messages?.[messages?.length - 1]?.conversationId"
           @success="handleEvaluateSuccess"
         />
       </div>
-      <div style="width: 100%">
-        <el-input
-          v-model="value"
-          :placeholder="$t('CHAT.typeMessage')"
-          @keydown.enter="handleSend()"
+      <div style="width: 100%" class="input-con">
+        <div class="chat-input" :style="{ borderRadius: successFile.length ? '10px' : '69px' }">
+          <div v-if="successFile.length" class="image-group">
+            <div v-for="item in successFile" class="image-item">
+              <el-image
+                :key="item"
+                style="height: 50px"
+                :src="item"
+                :preview-src-list="successFile"
+              />
+              <span class="delete-btn" @click="successFile = successFile.filter(i => i !== item)">
+                <el-icon><CircleCloseFilled /></el-icon>
+              </span>
+            </div>
+          </div>
+          <el-input
+            v-model="value"
+            :placeholder="$t('CHAT.PLACEHOLDER')"
+            @keydown.enter="handleSend()"
+          ></el-input>
+        </div>
+        <div
+          v-el-loading="{ show: sendLoading, background: 'rgba(32, 34, 46, 0.5)' }"
+          class="btn-group"
         >
-          <template #prepend>
-            <el-upload
-              ref="uploadRef"
-              accept="image/*, video/*"
-              :action="uploadUrl"
-              :before-upload="beforeUpload"
-              :headers="uploadHeader"
-              :limit="1"
-              :on-error="handleUploadError"
-              :on-success="handleUploadSuccess"
-              :show-file-list="false"
-            >
-              <el-button>
-                <el-icon><Link /></el-icon>
-              </el-button>
-            </el-upload>
-          </template>
-          <template #append>
-            <el-button
-              :disabled="!value"
-              :loading="sendLoading"
-              type="primary"
-              @click="handleSend()"
-            >
-              <el-icon><Position /></el-icon>
-            </el-button>
-          </template>
-        </el-input>
+          <el-upload
+            ref="uploadRef"
+            accept="image/*"
+            :action="uploadUrl"
+            :before-upload="beforeUpload"
+            :headers="uploadHeader"
+            :limit="3"
+            :on-error="handleUploadError"
+            :on-success="handleUploadSuccess"
+            :show-file-list="false"
+            multiple
+          >
+            <div class="btn-item">
+              <img src="@/assets/images/chat/file.png" alt="" /></div
+          ></el-upload>
+          <div class="btn-item" @click="handleSend()">
+            <img src="@/assets/images/chat/send.png" alt="" />
+          </div>
+        </div>
       </div>
     </div>
     <div v-if="showBottom" class="to-down" @click="handleDown">
@@ -72,28 +83,66 @@ import debounce from 'lodash-es/debounce'
 import dayjs from 'dayjs'
 import { CaretBottom, Link, Position } from '@element-plus/icons-vue'
 import { BASE_URL, WS_URL } from '@/config'
-import { getMessageList, sendIm, updateReadStatus } from '@/server/api/chat'
+import { getMessageList, sendAIIm, updateReadStatus } from '@/server/api/chat'
 import useWs from '@/utils/useWs'
+import aiHeadImg from '@/assets/images/chat/ai_head.png'
+import { CircleCloseFilled } from '@element-plus/icons-vue'
+import Cookies from 'js-cookie'
+import { randomName, randomPhone } from './util'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
 
+const props = defineProps({
+  isShow: {
+    // 外部弹框的是否显示，非必填字段
+    type: Boolean,
+    default: true
+  }
+})
+
 const emit = defineEmits(['changeType'])
+const isInit = ref(true)
+
+watch(
+  () => props.isShow,
+  () => {
+    if (props.isShow) {
+      isInit.value = true
+    }
+  }
+)
 
 const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const aiUserInfo = ref({
+  headImg: aiHeadImg,
+  name: ''
+})
 const containerRef = ref()
 const showBottom = ref(false)
 const showEvaluate = ref(false)
 const loading = ref(false)
 const total = ref(0)
 const messages = ref([])
-const outLineData = ref({
-  bdName: '',
-  workState: 1
-})
 const uploadHeader = {
   'U-Auth-Token': token
 }
 const uploadUrl = `${BASE_URL}uploadFile`
+
+const inputingMessage = ref(false)
+let inputingTimer = null
+const handleSetInputing = () => {
+  inputingTimer && clearTimeout(inputingTimer)
+  inputingMessage.value = true
+  inputingTimer = setTimeout(() => {
+    inputingMessage.value = false
+  }, 20000)
+}
+
+const handleClearInputing = () => {
+  clearTimeout(inputingTimer)
+  inputingMessage.value = false
+  inputingTimer = null
+}
 
 // 滚动条滑动到最底部
 const handleDown = async () => {
@@ -125,23 +174,44 @@ const handleGetMessage = async () => {
 }
 
 // 定义ws
-const { ws, initWs } = useWs({
+const { ws, initWs, changeUrl } = useWs({
   useHeartSend: true,
   onMessage: async event => {
     try {
       const data = JSON.parse(event.data)
       switch (data.type) {
         case 'touristToken':
+          // 游客登录会返回token
+          localStorage.setItem('VEBSON_PRO_CHAT_TOKEN', data.content)
+          const loginToken = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+          changeUrl(
+            WS_URL +
+              `vebson/ws/message/V3?userType=0&token=${loginToken ? loginToken : data.content}`
+          )
+          if (messages.value.length === 0) {
+            await handleGetMessage()
+            // 获取旧的消息，然后滚动条滑动到最底部
+            setTimeout(() => {
+              handleDown()
+            }, 200)
+          }
+          // !loginToken && handleCheckIsShowWhatsappLogin()
+          break
+        case 'kefu_ai_info':
+          // 客服的信息
+          if (data.content) {
+            const content = JSON.parse(data.content)
+            aiUserInfo.value = {
+              headImg: content.aiHeadIcon || aiHeadImg,
+              name: content.aiName
+            }
+          }
           break
         case 'kefu_message_type':
           // 消息接收
           if (data.content) {
             setTimeout(() => {
               messages.value = [...messages.value, JSON.parse(data.content)]
-              outLineData.value = {
-                ...outLineData.value,
-                workState: 1
-              }
               total.value = total.value + 1
               // 当前滚动条是否距离底部小于30px，是则滚动条滑动到最底部
               if (
@@ -152,6 +222,7 @@ const { ws, initWs } = useWs({
               ) {
                 setTimeout(() => {
                   handleDown()
+                  handleClearInputing()
                 }, 200)
               }
             }, 200)
@@ -206,17 +277,20 @@ const handleScroll = e => {
 
 // 发送消息
 const value = ref('')
+const successFile = ref([])
 const sendLoading = ref(false)
 const handleSend = async (str, contentType = 1, problemId) => {
+  if (sendLoading.value || !value.value) return
   console.log('发送消息', str, contentType, problemId)
   const v = str || value.value
   try {
     if (sendLoading.value || !v) return
     sendLoading.value = true
-    const { code, data } = await sendIm({
+    const { code, data } = await sendAIIm({
       contentType: contentType,
       content: v,
-      problemId
+      problemId,
+      fileList: successFile.value.length ? successFile.value : undefined
     })
     if (code !== '0000') return
 
@@ -228,15 +302,18 @@ const handleSend = async (str, contentType = 1, problemId) => {
         contentType: contentType,
         content: v,
         createTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
-        senderType: 0
+        senderType: 0,
+        fileList: successFile.value
       }
     ]
-    outLineData.value = {
-      bdName: data.bdName,
-      workState: data.workState ?? 0
-    }
     total.value = total.value + 1
     value.value = ''
+    successFile.value = []
+    if (isInit.value) {
+      showEvaluate.value = true
+      isInit.value = false
+    }
+    handleSetInputing()
     // 滚动条滑动到最底部
     setTimeout(() => {
       handleDown()
@@ -257,7 +334,8 @@ const beforeUpload = () => {
 const handleUploadSuccess = (res, file) => {
   loading.value = false
   if (res.code === '0000' && res.data) {
-    handleSend(res.data, file.raw.type && file.raw?.type.indexOf('video') > -1 ? 4 : 2)
+    successFile.value.push(res.data)
+    // handleSend(res.data, file.raw.type && file.raw?.type.indexOf('video') > -1 ? 4 : 2)
   }
 }
 
@@ -286,6 +364,7 @@ const handleEvaluateSuccess = async type => {
   setTimeout(() => {
     handleDown()
   }, 200)
+  showEvaluate.value = false
 }
 
 // 消息已读
@@ -303,21 +382,28 @@ watch(
   }
 )
 
-let showEvaluateTime = null
 onMounted(async () => {
-  // 已登录
-  // 如果ws有token，则绑定
-  token && initWs(WS_URL + `vebson/ws/message/V2?userType=0&token=${token}`)
-  await handleGetMessage()
+  const loginToken = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  if (loginToken) {
+    // 已登录
+    // 如果ws有token，则绑定
+    initWs(WS_URL + `vebson/ws/message/V3?userType=0&token=${loginToken}`)
+    await handleGetMessage()
+  } else {
+    // local取不到token就生成用户名
+    const token = localStorage.getItem('VEBSON_PRO_CHAT_TOKEN')
+    if (token) {
+      initWs(WS_URL + `vebson/ws/message/V3?userType=0&token=${token}`)
+    } else {
+      const userName = randomName()
+      const phone = randomPhone()
+      initWs(WS_URL + `vebson/ws/message/V3?userType=0&userName=${userName}&phone=${phone}`)
+    }
+  }
   // 获取旧的消息，然后滚动条滑动到最底部
   setTimeout(() => {
     handleDown()
   }, 200)
-
-  // 2分钟后展示评价
-  showEvaluateTime = setTimeout(() => {
-    showEvaluate.value = true
-  }, 120000)
   containerRef.value?.removeEventListener('scroll', handleScroll)
   containerRef.value?.addEventListener('scroll', handleScroll)
 })
@@ -325,15 +411,61 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   containerRef.value?.removeEventListener('scroll', handleScroll)
   ws?.close?.()
-  showEvaluateTime && clearTimeout(showEvaluateTime)
+  handleClearInputing()
 })
 </script>
 
 <style lang="scss" scoped>
 .human-chat {
-  height: calc(100% - 49px);
+  height: 100%;
   display: flex;
   flex-direction: column;
+}
+.chat-user {
+  padding: 28px 14px 0;
+  .user-content {
+    height: 92px;
+    border-radius: 17.5px;
+    border: 0.5px solid;
+    background: linear-gradient(
+      244.3deg,
+      rgba(255, 255, 255, 0.08) 5.68%,
+      rgba(255, 255, 255, 0.04) 66.25%
+    );
+    border-image-source: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    padding: 19px 0 0 16px;
+    display: flex;
+    gap: 20px;
+    .head-img {
+      height: 96px;
+      transform: translateY(-42px);
+    }
+    .user-info {
+      line-height: 1.5;
+      .user-name {
+        font-family: Poppins;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 16px;
+        letter-spacing: 0%;
+        text-transform: capitalize;
+      }
+      .user-desc {
+        font-family: Poppins;
+        font-weight: 300;
+        font-style: Light;
+        font-size: 12px;
+        letter-spacing: 0%;
+      }
+    }
+  }
+}
+.container-con {
+  flex: 1;
 }
 .container {
   flex: 1;
@@ -342,8 +474,62 @@ onBeforeUnmount(() => {
 }
 
 .footer-con {
-  padding: 12px;
-  background-color: #f0f2f5;
+  position: relative;
+  .input-con {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #202224;
+    padding: 16px 18px;
+    .chat-input {
+      min-height: 42px;
+      background-color: #363739;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 1;
+      :deep(.el-input__wrapper) {
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none !important;
+        height: 42px;
+        input {
+          color: #fff;
+        }
+      }
+      .image-group {
+        max-height: 80px;
+        overflow-y: auto;
+        .image-item {
+          margin-bottom: 5px;
+          position: relative;
+          text-align: center;
+          width: max-content;
+          margin: 0 auto;
+          .delete-btn {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+          }
+        }
+      }
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      min-height: unset !important;
+      .btn-item {
+        width: 32px;
+        cursor: pointer;
+        img {
+          width: 100%;
+        }
+      }
+    }
+  }
 }
 
 .to-down {
@@ -351,7 +537,7 @@ onBeforeUnmount(() => {
   bottom: 100px;
   right: 15px;
   cursor: pointer;
-  background-color: #d9fdd3;
+  background-color: rgba(255, 255, 255, 0.8);
   color: #333;
   border-radius: 50%;
   width: 32px;

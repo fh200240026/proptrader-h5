@@ -120,6 +120,10 @@ export default function useWs({
     }
   }
 
+  const changeUrl = url => {
+    wsUrl.value = url
+  }
+
   // 浏览器切屏后，如果ws已经关闭，则重新链接
   watch([() => ws.value, () => wsUrl.value], () => {
     if (!ws.value || !wsUrl.value) return
@@ -140,6 +144,7 @@ export default function useWs({
   return {
     ws,
     heartCheck,
-    initWs
+    initWs,
+    changeUrl
   }
 }
