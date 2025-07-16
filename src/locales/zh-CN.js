@@ -413,7 +413,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: '正常账户',
       FREE: '免费账户',
-      PAY_LATER: '先用后付'
+      PAY_LATER: '攀登者账户'
     },
     STEPS: {
       STEP_1: '步骤 1',
@@ -2806,6 +2806,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: '申请新出金'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: '您如何评价您的体验？',
+      TELL_MORE: '告诉我们更多关于您的体验',
+      TELL_MORE_LINK: '阅读我们的评价者指南',
+      WHITE_REVIEW_LINK: '如何撰写有用的评价',
+      REVIEW_TITLE: '为您的评价添加标题',
+      EXPERIENCE_DATE: '体验日期',
+      EXPERIENCE_DATE_TIP:
+        '您的评价必须关于过去12个月内发生的体验。显示日期有助于他人知道这是真实的评价。',
+      SUBMIT_LINK: '基于真实体验',
+      SUBMIT_TIP: '提交此评价即表示您确认这是',
+      SUBMIT_TIP1: '并且您没有收到撰写评价的奖励。',
+      SUMIT_BUTTON: '提交评价',
+      REMARK_ERROR: '请输入您的体验',
+      TITLE_ERROR: '请输入您的标题',
+      DATE_ERROR: '请选择您的日期'
     }
   },
   VERIFY: {

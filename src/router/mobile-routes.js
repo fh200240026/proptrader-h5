@@ -54,6 +54,7 @@ import Download from '@/views/download/index.vue'
 import DownloadFaqDetail from '@/views/download/FaqDetail.vue'
 import TermsOfUse from '@/views/home/terms/index.vue'
 import Free1k from '@/views/home/free1k/free1k.vue'
+import TrustpilotTest from '@/views/test/TrustpilotTest.vue'
 
 // 移动端的路由配置
 export const mobileNestedRoutes = [
@@ -449,6 +450,15 @@ export const mobileNestedRoutes = [
             }
           }
         ]
+      },
+      {
+        path: '/test/trustpilot',
+        name: ROUTES.TRUSTPILOT_TEST_MOBILE,
+        component: TrustpilotTest,
+        meta: {
+          keepAlive: false,
+          themeColor: '#667eea'
+        }
       }
     ]
   }

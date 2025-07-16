@@ -50,23 +50,23 @@
               :transition="{ duration: 0.3 }"
               >FAQ</motion.a
             >
-            <motion.a
+            <!-- <motion.a
               @click="goTo(ROUTES.PC.TRADING)"
               class="nav-link"
               :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >Trading</motion.a
-            >
+            > -->
 
-            <motion.a
+            <!-- <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
               class="nav-link"
               :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
               :whileHover="{ color: '#fff' }"
               :transition="{ duration: 0.3 }"
               >About Us</motion.a
-            >
+            > -->
             <motion.a
               @click="goTo(ROUTES.PC.AFFILIATE)"
               class="nav-link"
@@ -286,7 +286,7 @@
               :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >FAQ</motion.a
             >
-            <motion.a
+            <!-- <motion.a
               @click="goTo(ROUTES.PC.TRADING)"
               class="mobile-nav-link"
               :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
@@ -295,8 +295,8 @@
               :transition="{ duration: 0.2, delay: 0.14 }"
               :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >Trading</motion.a
-            >
-            <motion.a
+            > -->
+            <!-- <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
               class="mobile-nav-link"
               :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
@@ -305,7 +305,7 @@
               :transition="{ duration: 0.2, delay: 0.18 }"
               :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >About Us</motion.a
-            >
+            > -->
             <motion.a
               @click="goTo(ROUTES.PC.AFFILIATE)"
               class="mobile-nav-link"

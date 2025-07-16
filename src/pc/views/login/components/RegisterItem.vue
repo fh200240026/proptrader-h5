@@ -1,16 +1,18 @@
 <template>
   <div class="email-login">
-    <div
-      class="pc-phase-selector"
-      v-option-group="{
-        value: registerType,
-        onChange: handleRegisterTypeConfirm
-      }"
-    >
-      <div class="pc-phase-option" :class="{ active: registerType === 0 }" :data-option="0">
+    <div class="register-type-tabs">
+      <div
+        class="tab"
+        :class="{ active: registerType === 0 }"
+        @click="handleRegisterTypeConfirm(0)"
+      >
         Email
       </div>
-      <div class="pc-phase-option" :class="{ active: registerType === 2 }" :data-option="2">
+      <div
+        class="tab"
+        :class="{ active: registerType === 2 }"
+        @click="handleRegisterTypeConfirm(2)"
+      >
         Whatsapp
       </div>
     </div>
@@ -55,13 +57,7 @@
       <van-field
         v-model="formData.contact"
         :type="registerType === 0 ? 'email' : 'tel'"
-        :placeholder="
-          registerType === 2
-            ? t('PLACEHOLDERS.WHATSAPP')
-            : registerType === 0
-              ? t('PLACEHOLDERS.EMAIL')
-              : t('PLACEHOLDERS.PHONE')
-        "
+        :placeholder="registerType === 2 ? 'Whatsapp' : 'Email address'"
         clearable
         @blur="handleContactInfoBlur"
       >
@@ -72,7 +68,7 @@
       <van-field
         v-model="formData.verificationCode"
         type="number"
-        :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
+        :placeholder="'Code'"
         class="code-input"
         clearable
         :disabled="!accountFinished"
@@ -86,7 +82,7 @@
         :disabled="!accountFinished || cooldown > 0 || sendCodeLoading"
         @click="handleSendCode"
       >
-        {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
+        {{ cooldown > 0 ? `${cooldown}s` : 'Send code' }}
       </van-button>
     </div>
 
@@ -94,7 +90,7 @@
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
-        :placeholder="t('PLACEHOLDERS.PASSWORD')"
+        :placeholder="'Password'"
         class="password-field"
         clearable
         @blur="handlePasswordBlur"
@@ -114,7 +110,7 @@
       <van-field
         v-if="[1, 2].includes(registerType)"
         v-model="formData.email"
-        :placeholder="t('PLACEHOLDERS.EMAIL')"
+        :placeholder="'Email address'"
         clearable
         @blur="handleAccountInfoBlur"
       />
@@ -122,7 +118,7 @@
         v-else
         v-model="formData.phone"
         type="number"
-        :placeholder="t('PLACEHOLDERS.PHONE')"
+        :placeholder="'Phone Number'"
         clearable
         @blur="handleAccountInfoBlur"
       >
@@ -136,7 +132,7 @@
     <div class="input-wrapper password-input-wrapper">
       <van-field
         v-model="formData.referrer"
-        :placeholder="t('PLACEHOLDERS.REFERRER')"
+        :placeholder="'Referrer (optional)'"
         clearable
         :disabled="!!props.inviteCode"
       />
@@ -149,10 +145,9 @@
         :icon="checked => (checked ? 'success' : '')"
       >
         <span class="consent-text">
-          {{ t('CONSENT.TEXT') }}
-          <span class="privacy-link" @click="handlePrivacyPolicyClick">{{
-            t('LINKS.PRIVACY_POLICY')
-          }}</span>
+          I consent to V Prop Trader using data for product/service information, offers, events and
+          application support. You can unsubscribe at any time. For details, please refer to our
+          <span class="privacy-link" @click="handlePrivacyPolicyClick">Privacy Policy</span>
         </span>
       </van-checkbox>
     </div>
@@ -584,16 +579,53 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.register-type-tabs {
+  display: flex;
+  margin-bottom: 0.24rem;
+  gap: 0.2rem;
+
+  .tab {
+    position: relative;
+
+    // color: rgb(255 255 255 / 50%);
+    color: #fff;
+    font-family: Poppins;
+    font-size: 0.16rem;
+    font-weight: 400;
+    padding-bottom: 0.08rem;
+    cursor: pointer;
+    font-style: normal;
+    line-height: normal;
+
+    &.active {
+      color: #fff;
+      font-size: 0.18rem;
+      font-weight: 600;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0.02rem;
+        background-color: #fff;
+      }
+    }
+  }
+}
+
 .password-input-wrapper {
-  margin-top: 12px;
+  margin-top: 0.16rem;
 }
 
 .input-wrapper {
   :deep(.van-field) {
-    height: 50px;
-    padding: 0 10px;
-    background-color: $field-bg-3;
-    border-radius: 2px;
+    height: 0.5rem;
+    padding: 0 0.16rem;
+    background-color: #1a1a1a;
+    border-radius: 0.06rem;
+    border: 0.01rem solid #333;
 
     &::after {
       display: none;
@@ -602,17 +634,17 @@ defineExpose({
     .van-field__left-icon {
       display: flex;
       align-items: center;
-      height: 50px;
+      height: 0.5rem;
       color: $text-gray-1;
-      font-size: 20px;
-      line-height: 50px;
+      font-size: 0.2rem;
+      line-height: 0.5rem;
     }
 
     .van-field__right-icon {
-      height: 50px;
+      height: 0.5rem;
       color: $text-gray-1;
-      font-size: 16px;
-      line-height: 50px;
+      font-size: 0.16rem;
+      line-height: 0.5rem;
     }
 
     .van-field__body {
@@ -620,14 +652,19 @@ defineExpose({
     }
 
     .van-field__control {
-      height: 50px;
+      height: 0.5rem;
       background: transparent;
       color: $text-white-0;
-      font-size: 14px;
-      line-height: 50px;
+      font-size: 0.14rem;
+      line-height: 0.5rem;
 
       &::placeholder {
-        color: rgb(255 255 255 / 50%);
+        // color: rgb(255 255 255 / 50%);
+        color: #8297c0;
+        font-size: 0.14rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: normal;
       }
 
       &:not(:placeholder-shown) {
@@ -640,7 +677,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-3 inset !important;
+        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -659,11 +696,11 @@ defineExpose({
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 5px;
+    margin-right: 0.05rem;
 
     img {
-      width: 15px;
-      height: 11px;
+      width: 0.15rem;
+      height: 0.11rem;
     }
   }
 }
@@ -673,12 +710,12 @@ defineExpose({
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 5px;
+    margin-right: 0.05rem;
 
     img {
-      width: 12px;
-      height: 14px;
-      margin-top: -2px;
+      width: 0.12rem;
+      height: 0.14rem;
+      margin-top: -0.02rem;
     }
   }
 
@@ -693,19 +730,19 @@ defineExpose({
   }
 
   :deep(.password-hide) {
-    width: 14px;
-    height: 13px;
+    width: 0.14rem;
+    height: 0.13rem;
   }
 
   :deep(.password-display) {
-    width: 15px;
-    height: 10px;
+    width: 0.15rem;
+    height: 0.1rem;
   }
 }
 
 .send-code-wrapper {
   display: flex;
-  gap: 10px;
+  gap: 0.1rem;
   align-items: center;
 
   .code-input {
@@ -714,41 +751,46 @@ defineExpose({
 
     :deep(.van-field__control) {
       &::placeholder {
-        color: rgb(255 255 255 / 50%);
+        // color: #888;
+        color: #8297c0 !important;
+        font-size: 0.14rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: normal;
       }
 
       &:disabled {
-        -webkit-text-fill-color: rgb(255 255 255 / 50%) !important;
+        -webkit-text-fill-color: #888 !important;
       }
     }
   }
 
   .send-code-btn {
-    height: 50px;
-    padding: 0 20px;
-    background: $primary-color;
+    height: 0.5rem;
+    padding: 0 0.2rem;
+    background: linear-gradient(90deg, #3a7ff6, #5a9cff);
     font-family: AppleSDGothicNeo-SemiBold;
-    font-size: 15px;
+    font-size: 0.15rem;
     border: none;
-    border-radius: 2px;
-    line-height: 50px;
+    border-radius: 0.06rem;
+    line-height: 0.5rem;
     white-space: nowrap;
-    min-width: 90px;
+    min-width: 1.2rem;
   }
 }
 
 .consent-section {
-  margin: 15px 0;
-  padding: 0 9px;
+  margin: 0.2rem 0;
+  padding: 0;
 
   :deep(.van-checkbox) {
     align-items: flex-start;
 
     .van-checkbox__label {
-      color: #fff;
-      font-size: 14px;
-      line-height: 22px;
-      margin-left: 8px;
+      color: #888;
+      font-size: 0.12rem;
+      line-height: 1.5;
+      margin-left: 0.08rem;
     }
 
     .van-checkbox__icon {
@@ -756,16 +798,16 @@ defineExpose({
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 14px;
-      height: 14px;
+      width: 0.14rem;
+      height: 0.14rem;
       background-color: transparent;
-      border: 1px solid rgb(187 187 187 / 100%);
-      border-radius: 3px;
+      border: 0.01rem solid #333;
+      border-radius: 0.03rem;
       transition: all 0.2s;
 
       &--checked {
-        background-color: transparent;
-        border-color: $text-white-0;
+        background-color: #007bff;
+        border-color: #007bff;
 
         .van-badge__wrapper {
           width: 100% !important;
@@ -777,11 +819,11 @@ defineExpose({
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-          border: 2px solid #fff;
+          border: 0.02rem solid #fff;
           border-top: none;
           border-right: none;
-          width: 9px;
-          height: 5px;
+          width: 0.09rem;
+          height: 0.05rem;
           margin: 0;
           color: $text-white-0;
         }
@@ -796,28 +838,29 @@ defineExpose({
 
   .consent-text {
     display: inline-block;
+    color: #888;
     font-family: ArialMT;
-    font-size: 13px;
-    line-height: 16.5px;
+    font-size: 0.12rem;
+    line-height: 1.5;
   }
 
   .privacy-link {
-    color: $primary-color;
-    text-decoration: none;
+    color: #007bff;
+    text-decoration: underline;
   }
 }
 
 .register-type-selector {
   display: flex;
   align-items: center;
-  width: 120px;
-  gap: 4px;
-  padding-right: 8px;
+  width: 1.2rem;
+  gap: 0.04rem;
+  padding-right: 0.08rem;
   cursor: pointer;
 
   span {
     color: #fff;
-    font-size: 14px;
+    font-size: 0.14rem;
     white-space: nowrap;
   }
 
@@ -829,7 +872,7 @@ defineExpose({
 }
 
 .country-select-con {
-  height: 50px;
+  height: 0.5rem;
 
   :deep(.el-select__wrapper) {
     height: 100%;
@@ -856,10 +899,10 @@ defineExpose({
   .country-item {
     display: flex;
     align-items: center;
-    font-size: 15px;
+    font-size: 0.15rem;
 
     .text {
-      margin-left: 12px;
+      margin-left: 0.12rem;
     }
 
     .phone-code {
@@ -872,11 +915,11 @@ defineExpose({
   position: relative;
   display: flex;
   width: 100%;
-  padding: 4px;
+  padding: 0.04rem;
   background: rgb(255 255 255 / 10%);
-  border-radius: 12px;
+  border-radius: 0.12rem;
   backdrop-filter: blur(10px);
-  margin-bottom: 12px;
+  margin-bottom: 0.12rem;
 
   .pc-phase-option {
     position: relative;
@@ -884,10 +927,10 @@ defineExpose({
     justify-content: center;
     align-items: center;
     flex: 1;
-    padding: 12px 16px;
-    font-size: 18px;
+    padding: 0.12rem 0.16rem;
+    font-size: 0.18rem;
     font-weight: normal;
-    border-radius: 8px;
+    border-radius: 0.08rem;
     line-height: normal;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -900,14 +943,14 @@ defineExpose({
 
     .pc-popular-tag {
       position: absolute;
-      top: -8px;
+      top: -0.08rem;
       left: 50%;
-      padding: 2px 8px;
+      padding: 0.02rem 0.08rem;
       background: $primary-color;
       color: #fff;
-      font-size: 10px;
+      font-size: 0.1rem;
       transform: translateX(-50%);
-      border-radius: 4px;
+      border-radius: 0.04rem;
       white-space: nowrap;
     }
   }

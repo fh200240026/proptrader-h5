@@ -12,10 +12,11 @@
         v-for="(feature, index) in features"
         :key="index"
         class="feature-card"
+        :class="`feature-card-${index + 1}`"
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 * (index + 1) } }"
       >
-        <div class="card-background"></div>
+        <div class="card-background" :style="{ backgroundImage: `url(${feature.bg})` }"></div>
         <div class="card-content">
           <div class="text-content">
             <h3 class="card-title">{{ feature.title }}</h3>
@@ -33,6 +34,10 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
+import bg1 from '@/assets/images/affiliate/card-background-1.png'
+import bg2 from '@/assets/images/affiliate/card-background-2.png'
+import bg3 from '@/assets/images/affiliate/card-background-3.png'
+import bg4 from '@/assets/images/affiliate/card-background-4.png'
 
 defineOptions({
   name: 'WhyChooseUsSection'
@@ -41,20 +46,24 @@ defineOptions({
 const features = ref([
   {
     title: '30% Extra',
-    description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed'
+    description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed',
+    bg: bg1
   },
   {
     title: 'No Withdraw Limits',
-    description: 'Withdraw Anytime With No Restrictions'
+    description: 'Withdraw Anytime With No Restrictions',
+    bg: bg2
   },
   {
     title: 'Lifetime Commission',
     description:
-      "Once You Refer A Client, You'll Earn Commissions On Every Qualifying Payments They Make."
+      "Once You Refer A Client, You'll Earn Commissions On Every Qualifying Payments They Make.",
+    bg: bg3
   },
   {
     title: 'Team Commission',
-    description: "Earn Up To 50% Extra From Your Sub-Affiliates' Client Commissions."
+    description: "Earn Up To 50% Extra From Your Sub-Affiliates' Client Commissions.",
+    bg: bg4
   }
 ])
 </script>
@@ -102,7 +111,6 @@ const features = ref([
   .card-background {
     position: absolute;
     inset: 0;
-    background-image: url('@/assets/images/promotion/card-background.png');
     background-size: cover;
     background-position: center;
     opacity: 0.5;
@@ -114,30 +122,28 @@ const features = ref([
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: flex-end;
     height: 100%;
   }
 
-  .text-content {
-    flex-grow: 1;
-  }
-
   .card-title {
-    background: linear-gradient(90deg, #fff, #b6c6ff);
-    color: #fff;
-    font-size: 0.4rem;
-    font-weight: 500;
+    font-family: Poppins;
+    font-size: 0.5rem;
+    font-weight: 400;
     margin-bottom: 0.15rem;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-style: normal;
+    line-height: 98.7%; /* 49.35px */
+    text-transform: capitalize;
   }
 
   .card-description {
     color: #8297c0;
     font-size: 0.16rem;
-    font-weight: 400;
+    font-weight: 500;
     max-width: 90%;
-    line-height: 1.4;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
   }
 
   .card-icon-placeholder {
@@ -147,6 +153,38 @@ const features = ref([
     width: 1.2rem;
     height: 1.2rem;
     opacity: 0.2;
+  }
+}
+
+.feature-card-1 {
+  .card-title {
+    background: linear-gradient(235deg, #fff 53.64%, #a0bfff 76.09%, rgb(110 131 255 / 0%) 101.01%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.feature-card-2 {
+  .card-title {
+    background: linear-gradient(235deg, #fff 53.64%, #a0bfff 76.09%, rgb(110 131 255 / 0%) 101.01%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.feature-card-3 {
+  .card-title {
+    background: linear-gradient(243deg, #fff 29.65%, #a0bfff 47.99%, rgb(110 131 255 / 0%) 97.96%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.feature-card-4 {
+  .card-title {
+    background: linear-gradient(243deg, #fff 29.65%, #a0bfff 47.99%, rgb(110 131 255 / 0%) 97.96%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 }
 

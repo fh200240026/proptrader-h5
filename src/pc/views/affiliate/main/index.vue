@@ -9,6 +9,8 @@
     <BannerSection />
     <AchievementsSection />
     <WhyChooseUsSection />
+    <CommissionTiersSection />
+    <FaqSection />
   </motion.div>
   <TheFooter />
 </template>
@@ -20,6 +22,8 @@ import TheFooter from '@/components/layout/TheFooter.vue'
 import BannerSection from './components/BannerSection.vue'
 import AchievementsSection from './components/AchievementsSection.vue'
 import WhyChooseUsSection from './components/WhyChooseUsSection.vue'
+import CommissionTiersSection from './components/CommissionTiersSection.vue'
+import FaqSection from './components/FaqSection.vue'
 
 defineOptions({
   name: 'AffiliateMain'

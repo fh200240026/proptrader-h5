@@ -261,7 +261,6 @@ const width = computed(() => {
   flex-direction: column;
   height: auto;
   padding: 0.2rem 0 0.32rem;
-  background: #0f172a;
   background: rgb(255 255 255 / 4%);
   color: #fff;
   max-height: 80vh;

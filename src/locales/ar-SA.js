@@ -410,7 +410,7 @@ export const TEXTS = {
     METHOD_TYPES: {
       NORMAL: 'حساب قياسي',
       FREE: 'حساب تجريبي قابل للسحب',
-      PAY_LATER: 'حساب الدفع المؤجل'
+      PAY_LATER: 'حساب المتسلق'
     },
     STEPS: {
       STEP_1: 'الخطوة 1',
@@ -2816,6 +2816,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'طلب سحب جديد'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: 'كيف تقيم تجربتك؟',
+      TELL_MORE: 'أخبرنا المزيد عن تجربتك',
+      TELL_MORE_LINK: 'اقرأ إرشاداتنا للمراجعين',
+      WHITE_REVIEW_LINK: 'كيف تكتب مراجعة مفيدة',
+      REVIEW_TITLE: 'أعطِ مراجعتك عنوانًا',
+      EXPERIENCE_DATE: 'تاريخ التجربة',
+      EXPERIENCE_DATE_TIP:
+        'يجب أن تتعلق مراجعتك بتجربة سابقة حدثت خلال الـ 12 شهرًا الماضية. عرض التاريخ يساعد الآخرين على معرفة أن هذه المراجعة حقيقية.',
+      SUBMIT_LINK: 'بناءً على تجربة حقيقية',
+      SUBMIT_TIP: 'بإرسال هذه المراجعة، فإنك تؤكد أنها ',
+      SUBMIT_TIP1: 'وأنك لم تحصل على أي حافز لكتابتها.',
+      SUMIT_BUTTON: 'إرسال المراجعة',
+      REMARK_ERROR: 'الرجاء إدخال تجربتك',
+      TITLE_ERROR: 'الرجاء إدخال عنوانك',
+      DATE_ERROR: 'الرجاء اختيار تاريخك'
     }
   },
   VERIFY: {

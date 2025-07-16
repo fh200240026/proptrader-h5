@@ -7,25 +7,36 @@
     >
       Near-Term Activities
     </motion.h2>
-    <div class="activities-grid">
+    <div class="activities-grid" v-loading="loading">
       <motion.div
         v-for="(activity, index) in activities"
-        :key="index"
+        :key="activity.promotionsId"
         class="activity-card"
         :class="{ disabled: activity.participated }"
+        :style="{
+          backgroundImage: activity.coverUrl
+            ? `url(${activity.coverUrl})`
+            : 'url(@/assets/images/promotion/card-background.png)'
+        }"
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 * index } }"
+        @click="handleClickActivity(activity)"
       >
         <div v-if="activity.participated" class="disabled-mask">
           <span class="participated-text">Already Participated</span>
         </div>
         <div class="card-content">
           <div class="text-content">
-            <h3 class="card-title">{{ activity.title }}</h3>
-            <p class="card-description">{{ activity.description }}</p>
+            <!-- <h3 class="card-title">{{ activity.title }}</h3> -->
+            <!-- <p class="card-description">{{ activity.description }}</p> -->
           </div>
           <div class="card-image-container">
-            <!-- <img src="@/assets/images/home/visa-card.png" alt="Visa Card" class="card-image" /> -->
+            <!-- <img
+              v-if="activity.picUrl"
+              :src="activity.picUrl"
+              :alt="activity.title"
+              class="card-image"
+            /> -->
           </div>
         </div>
         <div class="card-footer">
@@ -36,54 +47,88 @@
             :disabled="activity.participated"
             min-width="1.2rem"
             min-height="0.4rem"
+            @click.stop="handleLearnMore(activity)"
           />
         </div>
       </motion.div>
+    </div>
+    <div v-if="!loading && activities.length === 0" class="no-data">
+      <p>暂无活动数据</p>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { motion } from 'motion-v'
+import { storeToRefs } from 'pinia'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
+import { useEventListStore } from '@/stores/event-list'
+import { ROUTES } from '@/constants/routes'
 
 defineOptions({
   name: 'ActivitiesSection'
 })
 
-const activities = ref([
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: false
-  },
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: false
-  },
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: false
-  },
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: false
-  },
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: true
-  },
-  {
-    title: 'New User Benefits',
-    description: 'Invite One Friend To Register And Complete Identity Verification',
-    participated: true
+const router = useRouter()
+const eventListStore = useEventListStore()
+const { loading } = storeToRefs(eventListStore)
+
+const promotionList = ref([])
+
+// 计算属性：将API数据转换为组件需要的格式
+const activities = computed(() => {
+  return promotionList.value.map(item => ({
+    promotionsId: item.promotionsId,
+    title: item.promotionName || 'New User Benefits',
+    description: item.content || 'Invite One Friend To Register And Complete Identity Verification',
+    participated: item.isParticipate === 1,
+    picUrl: item.picUrl,
+    coverUrl: item.coverUrl,
+    startTime: item.startTime,
+    endTime: item.endTime,
+    durationType: item.durationType,
+    weekDays: item.weekDays
+  }))
+})
+
+// 获取促销活动列表
+const fetchActivities = async () => {
+  try {
+    const result = await eventListStore.fetchEventList({
+      page: 1,
+      limit: 6 // 显示6个活动卡片
+    })
+    promotionList.value = result.data
+  } catch (error) {
+    console.error('获取活动数据失败:', error)
   }
-])
+}
+
+// 处理点击活动卡片
+const handleClickActivity = activity => {
+  if (activity.participated) return
+
+  router.push({
+    name: ROUTES.PROMOTION_DETAIL,
+    params: { id: String(activity.promotionsId) }
+  })
+}
+
+// 处理Learn More按钮点击
+const handleLearnMore = activity => {
+  if (activity.participated) return
+
+  router.push({
+    name: ROUTES.PROMOTION_DETAIL,
+    params: { id: String(activity.promotionsId) }
+  })
+}
+
+onMounted(() => {
+  fetchActivities()
+})
 </script>
 
 <style lang="scss" scoped>
@@ -111,7 +156,6 @@ const activities = ref([
   width: 5.56rem;
   height: 3.1rem;
   padding: 0.3rem;
-  background-image: url('@/assets/images/promotion/card-background.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -220,8 +264,14 @@ const activities = ref([
 }
 
 .card-image-container {
+  width: 1.2rem;
+  height: 1.2rem;
+
   .card-image {
-    width: 1.2rem;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.1rem;
   }
 }
 
@@ -245,5 +295,14 @@ const activities = ref([
   line-height: normal;
   text-transform: capitalize;
   white-space: nowrap;
+}
+
+.no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+  color: #8297c0;
+  font-size: 0.24rem;
 }
 </style>

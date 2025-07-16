@@ -1,7 +1,21 @@
 <template>
   <section class="stats-section">
-    <div class="stats-container">
-      <div v-for="(stat, index) in stats" :key="index" class="stat-item">
+    <motion.div
+      class="stats-container"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 } }"
+    >
+      <motion.div
+        v-for="(stat, index) in stats"
+        :key="index"
+        class="stat-item"
+        :initial="{ opacity: 0, y: 50 }"
+        :in-view="{
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.4, delay: 0.2 }
+        }"
+      >
         <div class="stat-icon">
           <img :src="stat.icon" :alt="stat.description" />
         </div>
@@ -9,13 +23,14 @@
           <p class="stat-title">{{ stat.title }}</p>
           <p class="stat-description">{{ stat.description }}</p>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   </section>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { motion } from 'motion-v'
 import stats1 from '@/assets/images/home/stats-1.png'
 import stats2 from '@/assets/images/home/stats-2.png'
 import stats3 from '@/assets/images/home/stats-3.png'

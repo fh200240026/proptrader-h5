@@ -37,6 +37,7 @@ const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact
 const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
+const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
 const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
 const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
 
@@ -84,6 +85,15 @@ export const pcNestedRoutes = [
             component: PromotionsMain,
             meta: {
               keepAlive: false
+            }
+          },
+          {
+            path: 'detail/:id',
+            name: ROUTES.PROMOTION_DETAIL,
+            component: () => import('@/pc/views/promotions/detail/index.vue'),
+            meta: {
+              keepAlive: false,
+              themeColor: '#000'
             }
           }
         ]
@@ -349,6 +359,15 @@ export const pcNestedRoutes = [
         component: Terms,
         meta: {
           keepAlive: true
+        }
+      },
+      {
+        path: '/test/trustpilot',
+        name: ROUTES.PC.TRUSTPILOT_TEST,
+        component: TrustpilotTest,
+        meta: {
+          keepAlive: false,
+          themeColor: '#667eea'
         }
       }
     ]

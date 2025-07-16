@@ -409,7 +409,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     METHOD_TYPES: {
       NORMAL: 'Tài khoản thường',
       FREE: 'Tài khoản dùng thử',
-      PAY_LATER: 'Tài khoản dùng thử, thanh toán sau'
+      PAY_LATER: 'Tài khoản Leo núi'
     },
     STATUS: {
       SUCCESS: 'Thành công',
@@ -2838,6 +2838,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'Yêu cầu rút tiền mới'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: 'How would you rate your experience?',
+      TELL_MORE: 'Tell us more about your experience',
+      TELL_MORE_LINK: 'Read our Guidelines for Reviewers',
+      WHITE_REVIEW_LINK: 'How to write a useful review',
+      REVIEW_TITLE: 'Give your review a title',
+      EXPERIENCE_DATE: 'Date of experience',
+      EXPERIENCE_DATE_TIP:
+        'Your review must be about a past experience that took place in the last 12 months. Displaying a date helps others know this review is genuine.',
+      SUBMIT_LINK: 'based on a genuine experience',
+      SUBMIT_TIP: 'By submitting this review, you confirm it’s ',
+      SUBMIT_TIP1: ' and you haven’t received an incentive to write it.',
+      SUMIT_BUTTON: 'Submit review',
+      REMARK_ERROR: 'Please input your experience',
+      TITLE_ERROR: 'Please input your title',
+      DATE_ERROR: 'Please choose your date'
     }
   },
   VERIFY: {
