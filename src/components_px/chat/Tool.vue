@@ -1,7 +1,12 @@
 <template>
-  <el-popover popper-class="chat-popover-con" trigger="click">
+  <el-popover
+    popper-class="chat-popover-con"
+    trigger="click"
+    @show="isShow = true"
+    @hide="isShow = false"
+  >
     <div class="chat-tool">
-      <ChatItem />
+      <ChatItem :isShow="isShow" />
     </div>
     <template #reference>
       <div class="tool">
@@ -13,6 +18,8 @@
 
 <script setup>
 import ChatItem from './index.vue'
+
+const isShow = ref(false)
 </script>
 
 <style lang="scss" scoped>
@@ -41,9 +48,17 @@ import ChatItem from './index.vue'
 
 <style lang="scss">
 .chat-popover-con {
-  width: 500px !important;
-  height: 70vh;
+  width: 390px !important;
+  max-height: 80vh;
+  height: 590px;
   padding: 0 !important;
   border-radius: 20px !important;
+  border: none !important;
+  .el-popper__arrow {
+    &::before {
+      background-color: #202224 !important;
+      border-color: #202224 !important;
+    }
+  }
 }
 </style>

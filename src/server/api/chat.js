@@ -41,6 +41,26 @@ export async function sendIm(params) {
 }
 
 /**
+ * 发送AI客服
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function sendAIIm(params) {
+  return apiAdapter(
+    '/user/im/sendV3',
+    {
+      method: 'POST',
+      data: params
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}
+
+/**
  * 评价
  * @param {Object} params - 请求参数
  * @returns {Promise}
@@ -48,6 +68,26 @@ export async function sendIm(params) {
 export async function conversationScore(params) {
   return apiAdapter(
     '/user/im/conversationScore',
+    {
+      method: 'POST',
+      data: params
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}
+
+/**
+ * 新评价
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function conversationScoreV3(params) {
+  return apiAdapter(
+    '/user/im/conversationScoreV3',
     {
       method: 'POST',
       data: params

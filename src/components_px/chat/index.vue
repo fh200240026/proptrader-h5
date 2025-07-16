@@ -1,22 +1,17 @@
 <template>
-  <div class="chat-con">
-    <div>
-      <div class="header">
-        <div :style="{ display: 'flex', alignItems: 'center' }">
-          <img class="img" src="/logo-v-color.png" alt="" />
-          <span :style="{ marginLeft: '15px', fontSize: '14px' }">
-            {{ $t('CHAT.beginAt') }} {{ startDate }}{{ type }}
-          </span>
-        </div>
+  <div class="chat-con" :style="{ borderRadius: props.hideHeader ? '0' : '20px' }">
+    <div class="header">
+      <div v-if="!props.hideHeader" class="header-title">
+        <span>{{ $t('CHAT.TITLE') }}</span>
       </div>
-      <!-- <div v-if="type === 'AI'" class="alert-con" @click="handleCheckHuman">
-        <el-icon><Warning /></el-icon>
-        <div>{{ $t('CHAT.aiTip') }}</div>
-      </div> -->
+      <slot name="header"></slot>
     </div>
-
-    <AIChat v-if="type === 'AI'" @changeType="handleCheckHuman" />
-    <HumanChat v-else @changeType="() => (type = 'AI')" />
+    <div
+      class="body"
+      :style="{ height: props.hideHeader ? 'calc(100% - 47px)' : 'calc(100% - 42px)' }"
+    >
+      <HumanChat :isShow="props.isShow" />
+    </div>
   </div>
 </template>
 
@@ -34,39 +29,23 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import AIChat from './AIChat.vue'
 import HumanChat from './HumanChat.vue'
 
+const props = defineProps({
+  hideHeader: {
+    type: Boolean,
+    default: false
+  },
+  isShow: {
+    type: Boolean,
+    default: true
+  }
+})
+
 const router = useRouter()
 const { t } = useI18n()
 const startDate = dayjs().format('MM/DD HH:mm')
-const type = ref('AI')
+const type = ref('human')
 const token = ref(Cookies.get('VEBSON_PROP_TRADER_TOKEN'))
 const currentUserInfoStore = useCurrentUserInfoStore()
-const { userInfo } = storeToRefs(currentUserInfoStore)
-
-const handleCheckHuman = () => {
-  if (!token.value) {
-    ElMessageBox.confirm(t('CHAT.noLogin'), 'Warning', {
-      title: 'Tip',
-      type: 'warning'
-    })
-      .then(() => {
-        router.push({ name: ROUTES.LOGIN })
-      })
-      .catch(() => {})
-    return
-  }
-  type.value = 'human'
-}
-
-watch(
-  userInfo,
-  () => {
-    type.value = 'AI'
-    token.value = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
-  },
-  {
-    immediate: true
-  }
-)
 </script>
 
 <style lang="scss" scoped>
@@ -78,37 +57,40 @@ watch(
   height: 100%;
   border-radius: 20px;
   overflow: hidden;
-  background-color: #e9e5e1;
-  background-image: url('@/assets/images/chat_bac.png');
+  background-color: #111111;
+  color: #fff;
 
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    color: #333;
-    font-size: 18px;
-    font-weight: 700;
-    background-color: #fff;
-    border-bottom: 1px solid #eaeaea;
-
-    .img {
-      width: 30px;
-      min-width: 30px;
-    }
+  &::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 540px;
+    max-height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url('@/assets/images/chat/bac.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    pointer-events: none;
   }
 
-  .alert-con {
-    display: flex;
-    align-items: center;
-    padding: 8px 12px;
-    color: rgb(255 255 255);
-    font-size: 12px;
-    background-color: $primary-color;
-    cursor: pointer;
-    line-height: 1.6;
-    word-wrap: break-word;
-    gap: 10px;
+  .header {
+    .header-title {
+      padding-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 22px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      text-align: center;
+      vertical-align: middle;
+    }
+  }
+  .body {
+    height: calc(100% - 42px);
+    flex: 1;
   }
 }
 </style>

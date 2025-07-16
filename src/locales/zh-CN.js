@@ -2916,7 +2916,8 @@ const CHAT = {
   rateChat: '评价本次聊天',
   thank: '感谢您的评价',
   your_account_manager: '您的客户经理',
-  out_line_tip: '当前不在线,您可以留言，他将在工作时间第一时间联系您，或者您可以询问您的AI助手'
+  out_line_tip: '当前不在线,您可以留言，他将在工作时间第一时间联系您，或者您可以询问您的AI助手',
+  TITLE: '在线对话'
 }
 
 export default {

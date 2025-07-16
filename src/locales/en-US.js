@@ -3024,7 +3024,19 @@ const CHAT = {
   thank: 'Thank you for your evaluation',
   your_account_manager: 'Your account manager',
   out_line_tip:
-    'is currently offline. You can leave a message and he will contact you as soon as possible during working hours, or you can ask your AI assistant'
+    'is currently offline. You can leave a message and he will contact you as soon as possible during working hours, or you can ask your AI assistant',
+  TITLE: 'Live Chat',
+  USER_DESC: 'Gold Medal Customer Service',
+  PLACEHOLDER: 'Please enter what you want to consult',
+  RATE_TITLE: 'Has your issue been resolved?',
+  RATE_TEXT1: 'Very Dissatisfied',
+  RATE_TEXT2: 'Dissatisfied',
+  RATE_TEXT3: 'Neutral',
+  RATE_TEXT4: 'Satisfied',
+  RATE_TEXT5: 'Very Satisfied',
+  RATE_BTN: 'Submit',
+  whatsappTip: 'Please enter your email or Whatsapp',
+  descTip: 'Please enter the problem description'
 }
 
 export default {

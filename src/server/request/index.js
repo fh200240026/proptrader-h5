@@ -30,6 +30,7 @@ service.interceptors.request.use(
 
     // 从cookies中获取token
     const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+    const CHAT_TOKEN = localStorage.getItem('VEBSON_PRO_CHAT_TOKEN')
 
     // 检查当前路由
     const currentRoute = router.currentRoute.value.name
@@ -41,8 +42,8 @@ service.interceptors.request.use(
       return Promise.reject(new Error(t('ERRORS.AUTH.FAILED')))
     }
 
-    if (token) {
-      config.headers['U-Auth-Token'] = token
+    if (token || CHAT_TOKEN) {
+      config.headers['U-Auth-Token'] = token || CHAT_TOKEN
     }
     // 添加设备ID,埋点用
     if (appsflyerid) {
