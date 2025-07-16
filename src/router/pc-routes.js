@@ -9,10 +9,13 @@ import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
 import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
+import AffiliateMain from '@/pc/views/affiliate/main/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
 // import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
 import PropTrader from '@/pc/views/prop-trader/index.vue'
+import Promotions from '@/pc/views/promotions/index.vue'
+import PromotionsMain from '@/pc/views/promotions/main/index.vue'
 
 const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 const PropTraderAccountsOverview = () =>
@@ -34,9 +37,9 @@ const PropTraderContactUs = () => import('@/pc/views/prop-trader/support/contact
 const PropTraderMyTickets = () => import('@/pc/views/prop-trader/support/ticket/index.vue')
 const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
-const TermsOfUse = () => import('@/pc/views/home/terms/index.vue')
-const Free1k = () => import('@/pc/views/home/free1k/free1k.vue')
 const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
+const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
+const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -49,10 +52,10 @@ export const pcNestedRoutes = [
       {
         path: '/home',
         name: ROUTES.PC.HOME,
-        component: Home,
         redirect: '/home/main',
+        component: Home,
         meta: {
-          keepAlive: true,
+          keepAlive: false,
           themeColor: '#03242a'
         },
         children: [
@@ -61,23 +64,63 @@ export const pcNestedRoutes = [
             name: ROUTES.PC.HOME_MAIN,
             component: HomeMain,
             meta: {
-              keepAlive: true,
-              themeColor: '#003640'
+              keepAlive: false
             }
-          },
-          {
-            path: 'terms',
-            name: ROUTES.TERMS,
-            redirect: '/terms',
-            component: TermsOfUse
-          },
-          {
-            path: 'free1k',
-            name: ROUTES.FREE1K,
-            component: Free1k
           }
         ]
       },
+      {
+        path: '/promotions',
+        name: ROUTES.PC.PROMOTIONS,
+        component: Promotions,
+        redirect: '/promotions/main',
+        meta: {
+          keepAlive: false,
+          themeColor: '#000'
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.PC.PROMOTIONS_MAIN,
+            component: PromotionsMain,
+            meta: {
+              keepAlive: false
+            }
+          }
+        ]
+      },
+      // {
+      //   path: '/home',
+      //   name: ROUTES.PC.HOME,
+      //   component: Home,
+      //   redirect: '/home/main',
+      //   meta: {
+      //     keepAlive: true,
+      //     themeColor: '#03242a'
+      //   },
+      //   children: [
+      //     {
+      //       path: 'main',
+      //       name: ROUTES.PC.HOME_MAIN,
+      //       component: HomeMain,
+      //       meta: {
+      //         keepAlive: true,
+      //         themeColor: '#003640'
+      //       }
+      //     },
+      //     {
+      //       path: 'terms',
+      //       name: ROUTES.TERMS,
+      //       redirect: '/terms',
+      //       component: TermsOfUse
+      //     },
+      //     {
+      //       path: 'free1k',
+      //       name: ROUTES.FREE1K,
+      //       component: Free1k
+      //     }
+      //   ]
+      // },
       {
         path: '/faq',
         name: ROUTES.PC.FAQ,
@@ -277,10 +320,21 @@ export const pcNestedRoutes = [
         path: '/affiliate',
         name: ROUTES.PC.AFFILIATE,
         component: Affiliate,
+        redirect: '/affiliate/main',
         meta: {
           keepAlive: true,
           themeColor: '#01272e'
-        }
+        },
+        children: [
+          {
+            path: 'main',
+            name: ROUTES.PC.AFFILIATE_MAIN,
+            component: AffiliateMain,
+            meta: {
+              keepAlive: true
+            }
+          }
+        ]
       },
       {
         path: '/origin-iframe',

@@ -40,6 +40,7 @@ export default {
       include: [/\/pc\//],
       exclude: [
         /\/pc\/styles\//,
+        /\/pc\/views\/home-new\//,
         /\/pc\/views\/prop-trader\//,
         /\/pc\/views\/login\//,
         /\/pc\/views\/forgot-password\//,

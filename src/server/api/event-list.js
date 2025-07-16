@@ -37,6 +37,7 @@ const transformApiData = (data = []) => {
       endTimeStr: item.endTimeStr || '',
       balance: item.balance || 0,
       picUrl: item.picUrl || '',
+      coverUrl: item.coverUrl || '',
       content: item.content || '',
       promotionType: item.promotionType ?? 0, // 活动类型：0-营销活动，1-优惠券活动
       durationType: item.durationType ?? 0, // 活动时长类型：0-时间段，1-每周几

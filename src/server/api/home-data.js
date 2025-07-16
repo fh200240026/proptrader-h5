@@ -45,7 +45,9 @@ import { apiAdapter } from '@server/request/api-adapter'
  *     payoutData: Array<{
  *       name: string,
  *       countryCode: string,
- *       payout: number
+ *       payout: number,
+ *       payoutTime: string,
+ *       picUrl: string
  *     }>
  *   }
  * }>}
@@ -120,7 +122,9 @@ const transformApiData = (data = {}) => {
       payoutData: payoutData.map(item => ({
         name: item.name || '',
         countryCode: item.countryCode || '',
-        payout: item.payout || 0
+        payout: item.payout || 0,
+        payoutTime: item.payoutTime || '',
+        picUrl: item.picUrl || ''
       }))
     }
     console.log('transformApiData output:', result)

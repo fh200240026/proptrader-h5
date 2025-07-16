@@ -67,6 +67,8 @@ export const ROUTES = {
   // 避免和移动端权限跳转判断(如白名单white-list.js)冲突，区分PC端和移动端路由name
   PC: {
     HOME: 'Home_PC',
+    HOME_NEW: 'HomeNew_PC',
+    HOME_NEW_MAIN: 'HomeNewMain_PC',
     FAQ: 'FAQ_PC',
     FAQ_MAIN: 'FAQMain_PC',
     TRADING: 'Trading_PC',
@@ -76,6 +78,9 @@ export const ROUTES = {
     TRADING_ECONOMIC_CALENDAR: 'TradingEconomicCalendar_PC',
     ABOUT_US: 'AboutUs_PC',
     AFFILIATE: 'Affiliate_PC',
+    AFFILIATE_MAIN: 'AffiliateMain_PC',
+    PROMOTIONS: 'Promotions_PC',
+    PROMOTIONS_MAIN: 'PromotionsMain_PC',
     SYMBOL: 'Symbol_PC',
     PROP_TRADER: 'PropTrader_PC',
     PROP_TRADER_HOME: 'PropTraderHome_PC',

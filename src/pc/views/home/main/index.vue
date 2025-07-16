@@ -1,105 +1,68 @@
 <template>
-  <div class="home-main" ref="homeMainRef">
-    <Header />
-    <!-- <img src="@/assets/images/logo/logo-white.png" alt="Logo" class="fixed-logo" /> -->
-    <!-- <div class="home-fixed-logo-container">
-      <img src="@/assets/images/home/home-fixed-logo@2x.png" alt="Logo" class="home-fixed-logo" />
-    </div> -->
-    <div class="scroll-wrapper" ref="keepScrollWrapper">
-      <div class="scroll-content">
-        <!-- <notification /> -->
-        <banner />
-        <why-choose-us />
-        <!-- <secondary-banner /> -->
-        <account-size />
-        <trader-testimonials />
-        <trading-platforms />
-        <global-earnings />
-        <community-reviews />
-        <!-- <icon-links /> -->
-        <Footer />
-      </div>
-    </div>
-    <home-popups-dialog v-if="showAdDialog" />
-  </div>
-  <!-- <tab-bar /> -->
+  <TheHeader />
+  <motion.div
+    class="home-new-page"
+    :initial="{ opacity: 0 }"
+    :animate="{ opacity: 1 }"
+    :transition="{ duration: 0.8 }"
+  >
+    <!-- Background gradient effects -->
+    <motion.div
+      class="background-gradient"
+      :initial="{ opacity: 0, scale: 1.1 }"
+      :animate="{ opacity: 1, scale: 1 }"
+      :transition="{ duration: 1.2, ease: 'easeOut' }"
+    />
+
+    <HeroSection />
+    <StatsSection />
+    <HowItWorks />
+    <AccountSection />
+    <PlatformSection />
+    <PromotionsSection />
+    <RewardingTradersSection />
+    <CommunityReviews />
+    <SocialSection />
+    <RecentHighlightsSection />
+  </motion.div>
+  <TheFooter />
 </template>
 
 <script setup>
-import { useI18n } from 'vue-i18n'
-import Header from '@/pc/components/common/Header.vue'
-import Footer from '@/pc/components/common/Footer.vue'
-import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
-import TabBar from '@/components/common/TabBar.vue'
-import AccountSize from './components/AccountSize.vue'
-import Notification from './components/Notification.vue'
-import Banner from './components/Banner.vue'
-import SecondaryBanner from './components/SecondaryBanner.vue'
-import WhyChooseUs from './components/WhyChooseUs.vue'
-import TraderTestimonials from './components/TraderTestimonials.vue'
-import TradingPlatforms from './components/TradingPlatforms.vue'
-import GlobalEarnings from './components/GlobalEarnings.vue'
+import { motion } from 'motion-v'
+import TheHeader from '@/components/layout/TheHeader.vue'
+import TheFooter from '@/components/layout/TheFooter.vue'
+import StatsSection from './components/StatsSection.vue'
+import HowItWorks from './components/HowItWorks.vue'
+import HeroSection from './components/HeroSection.vue'
+import PlatformSection from './components/PlatformSection.vue'
+import PromotionsSection from './components/PromotionsSection.vue'
+import RewardingTradersSection from './components/RewardingTradersSection.vue'
+import SocialSection from './components/SocialSection.vue'
+import RecentHighlightsSection from './components/RecentHighlightsSection.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
-import IconLinks from './components/IconLinks.vue'
-
-import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
-import { useHomeNewStore } from '@/stores/home-new'
+import AccountSection from './components/AccountSection.vue'
+import { onActivated, onMounted } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
-import { useKeepScroll } from '@/composables/useKeepScroll'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
-import { useRouter, useRoute } from 'vue-router'
-import { ROUTES } from '@/constants/routes'
+import { useHomeNewStore } from '@/stores/home-new'
 
-const { t } = useI18n()
 defineOptions({
-  name: 'HomeMainPC'
+  name: 'HomeNewPC'
 })
 
-const { keepScrollWrapper } = useKeepScroll()
-const homeNewStore = useHomeNewStore()
 const homeDataStore = useHomeDataStore()
-const homeLoading = ref(false)
-const homeMainRef = ref(null)
-const router = useRouter()
-const route = useRoute()
-const showAdDialog = ref(false) // 初始设置为false，不显示AdDialog
+const homeNewStore = useHomeNewStore()
 
-// 获取首页数据
 const fetchAllHomeData = async () => {
   try {
-    homeLoading.value = true
     await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
-    // 数据加载完成后才显示AdDialog
-    showAdDialog.value = true
   } catch (error) {
     console.error('获取首页数据失败:', error)
-  } finally {
-    homeLoading.value = false
   }
 }
 
-// 检查是否是从登录页跳转来的
-const isFromLogin = () => {
-  return router.currentRoute.value.meta?.fromRoute === ROUTES.LOGIN
-}
-
-// 发送埋点数据
-const sendBurialPoint = () => {
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
-    })
-  )
-}
-
-// 在组件挂载时获取数据
-onMounted(async () => {
-  await fetchAllHomeData()
-  // 发送埋点数据
-  sendBurialPoint()
+onMounted(() => {
+  fetchAllHomeData()
 })
 
 onActivated(() => {
@@ -111,82 +74,66 @@ onActivated(() => {
 </script>
 
 <style lang="scss" scoped>
-.home-main {
+// 颜色变量
+$primary-blue: #3b82f6;
+$primary-blue-dark: #1d4ed8;
+$primary-blue-darker: #1e40af;
+$primary-blue-light: #60a5fa;
+$blue-300: #93c5fd;
+$slate-900: #0f172a;
+$slate-800: #1e293b;
+$white: #fff;
+$gray-light: #e2e8f0;
+
+// 基础页面样式
+.home-new-page {
   position: relative;
-  width: 100%;
-  height: 100%;
-  margin-top: 0;
-  background: linear-gradient(180deg, #003640 37%, #074854 100%);
-  overflow: hidden;
-  touch-action: none;
-  overscroll-behavior: none;
+  min-height: 100dvh;
+  overflow: auto;
+  font-family: Poppins;
+  line-height: normal;
 
-  // .fixed-logo {
-  //   position: absolute;
-  //   top: -32px;
-  //   left: -4px;
-  //   z-index: 100;
-  //   width: 100px;
-  //   height: auto;
-  //   object-fit: contain;
-  // }
-
-  .home-fixed-logo-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 44px;
-
-    // backdrop-filter: blur(8px) brightness(0.9) contrast(0.9) grayscale(0) hue-rotate(0deg) invert(0)
-    //   opacity(0.9) saturate(0.9) sepia(0);
-
-    backdrop-filter: blur(8px);
-    mask-image: linear-gradient(90deg, #000, #000 150px, transparent 300px);
+  * {
+    font-family: Poppins;
+    line-height: normal;
   }
+}
 
-  .home-fixed-logo {
-    height: 40px;
-    margin-top: -2px;
-    object-fit: contain;
-  }
+.background-gradient {
+  position: absolute;
 
-  .scroll-wrapper {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    overflow: hidden auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: none;
-    scroll-behavior: auto;
+  // height: 100dvh;
+  z-index: 10;
+  height: 10.8rem;
+  margin: 0 auto;
+  inset: 0;
+  max-width: 19.2rem;
+  background-image: url('@/assets/images/home/banner-background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
+:deep(.section-title) {
+  background: linear-gradient(91deg, #fff 34.23%, #93b7ff 51.88%, #fff 66.89%);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-align: center;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-  .scroll-content {
-    min-height: 100%;
-    overscroll-behavior: none;
-    position: relative;
-    z-index: 1;
-  }
-
-  .start-challenge-container {
-    position: fixed;
-    bottom: calc(60px + env(safe-area-inset-bottom));
-    left: 0;
-    z-index: 99;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 0 20px;
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease;
-  }
+:deep(.section-subtitle) {
+  color: #8297c0;
+  font-size: 0.2rem;
+  font-weight: 400;
+  text-align: center;
+  opacity: 0.8;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
 }
 </style>
