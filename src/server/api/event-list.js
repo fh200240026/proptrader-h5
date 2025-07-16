@@ -29,7 +29,7 @@ export const getEventListApi = params => {
 const transformApiData = (data = []) => {
   try {
     return data.map(item => ({
-      promotionsId: item.promotionsId,
+      promotionsId: String(item.promotionsId),
       promotionName: item.promotionName || '',
       startTime: item.startTime || '',
       startTimeStr: item.startTimeStr || '',

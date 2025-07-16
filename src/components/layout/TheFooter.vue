@@ -72,7 +72,7 @@
       <motion.div
         class="footer-bottom"
         :initial="{ opacity: 0, y: 50 }"
-        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.8 } }"
+        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
       >
         <p class="disclaimer">
           All information provided on this site is intended solely for educational purposes related

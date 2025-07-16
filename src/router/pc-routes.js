@@ -86,6 +86,15 @@ export const pcNestedRoutes = [
             meta: {
               keepAlive: false
             }
+          },
+          {
+            path: 'detail/:id',
+            name: ROUTES.PROMOTION_DETAIL,
+            component: () => import('@/pc/views/promotions/detail/index.vue'),
+            meta: {
+              keepAlive: false,
+              themeColor: '#000'
+            }
           }
         ]
       },
