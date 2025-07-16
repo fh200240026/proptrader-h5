@@ -27,6 +27,7 @@
       <!-- Right side: Traders list -->
       <swiper
         class="traders-list"
+        v-loading="loading"
         :modules="[Autoplay]"
         direction="vertical"
         :slides-per-view="5"
@@ -38,6 +39,8 @@
           pauseOnMouseEnter: true
         }"
         :speed="4000"
+        ref="swiperRef"
+        :key="swiperKey"
       >
         <swiper-slide v-for="trader in tradersDataList" :key="trader.id">
           <div class="trader-card">
@@ -62,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, nextTick, onMounted } from 'vue'
 import { motion } from 'motion-v'
 import { useHomeDataStore } from '@/stores/home-data'
 import { storeToRefs } from 'pinia'
@@ -74,7 +77,6 @@ import 'swiper/css'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
 import logoBlue from '@/assets/images/logo/logo-blue.png'
-import videoThumbnail from '@/assets/images/home/video_1.png'
 
 defineOptions({
   name: 'RewardingTradersSection'
@@ -83,20 +85,41 @@ defineOptions({
 const homeDataStore = useHomeDataStore()
 const { loading } = storeToRefs(homeDataStore)
 
+// 添加 Swiper 实例引用
+const swiperRef = ref(null)
+// 添加 key 用于强制重新渲染
+const swiperKey = ref(0)
+
 // 定义默认数据
-const tradersDataList = ref([
-  { id: 1, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
-  { id: 2, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
-  { id: 3, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
-  { id: 4, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
-  { id: 5, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue }
-])
+const tradersDataList = ref([])
 
 // 格式化数字为千分位
 const formatNumber = num => {
   if (!num) return '0'
   return num.toLocaleString()
 }
+
+// 重新启动 autoplay 的方法
+const restartAutoplay = () => {
+  nextTick(() => {
+    if (swiperRef.value && swiperRef.value.swiper) {
+      const swiper = swiperRef.value.swiper
+      swiper.autoplay.stop()
+      swiper.autoplay.start()
+    }
+  })
+}
+
+// 组件挂载时启动 autoplay
+onMounted(() => {
+  // 立即尝试启动
+  restartAutoplay()
+
+  // 延迟 1 秒后再次尝试，确保数据加载完成
+  setTimeout(() => {
+    restartAutoplay()
+  }, 1000)
+})
 
 // 监听payoutData数据变化
 watch(
@@ -107,6 +130,10 @@ watch(
         ...item,
         country: item.country || { code: 'us' } // Mock data for country
       }))
+      // 更新 key 强制重新渲染
+      swiperKey.value++
+      // 数据更新后重新启动 autoplay
+      restartAutoplay()
     }
   },
   { immediate: true, deep: true }

@@ -34,7 +34,6 @@ defineOptions({
 .affiliate-page {
   width: 100%;
   color: #fff;
-  background-color: #030912;
   font-family: Poppins, sans-serif;
   line-height: normal;
 

@@ -39,21 +39,116 @@
         <div class="tab-content">
           <Transition name="fade" mode="out-in">
             <div :key="activeTab" class="content-inner">
-              <div v-if="activeTab === 'trading-platform'" class="supporting-platforms">
-                <h3 class="content-title">Supporting Platform</h3>
-                <div class="platform-logos">
-                  <div
-                    v-for="platform in supportingPlatforms"
-                    :key="platform.id"
-                    class="platform-item"
-                  >
-                    <img :src="platform.logo" :alt="platform.name" class="platform-logo" />
-                    <span class="platform-name">{{ platform.name }}</span>
+              <div
+                v-if="activeTab === 'supporting-platform'"
+                class="supporting-platforms"
+                data-tab="supporting-platform"
+              >
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
+                <div class="platform-content">
+                  <div class="platform-text">
+                    <p class="platform-description">
+                      {{ currentTabContent.description }}
+                    </p>
+                  </div>
+                  <div class="platform-logos">
+                    <div
+                      v-for="platform in supportingPlatforms"
+                      :key="platform.id"
+                      class="platform-item"
+                    >
+                      <img :src="platform.logo" :alt="platform.name" class="platform-logo" />
+                      <span class="platform-name">{{ platform.name }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                v-else-if="activeTab === 'lowest-point'"
+                class="supporting-platforms"
+                data-tab="lowest-point"
+              >
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
+                <div class="platform-content">
+                  <div class="platform-text">
+                    <p class="platform-description">
+                      {{ currentTabContent.description }}
+                    </p>
+                  </div>
+                  <div class="platform-logos">
+                    <div v-for="product in tradingProducts" :key="product.id" class="platform-item">
+                      <img :src="product.logo" :alt="product.name" class="platform-logo" />
+                      <span class="platform-name">{{ product.name }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                v-else-if="activeTab === 'trading-products-1'"
+                class="supporting-platforms"
+                data-tab="trading-products-1"
+              >
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
+                <div class="platform-content">
+                  <div class="platform-text">
+                    <p class="platform-description">
+                      {{ currentTabContent.description }}
+                    </p>
+                  </div>
+                  <div class="platform-logos">
+                    <div v-for="feature in pipsFeatures" :key="feature.id" class="platform-item">
+                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <span class="platform-name">{{ feature.name }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                v-else-if="activeTab === 'trading-products-2'"
+                class="supporting-platforms"
+                data-tab="trading-products-2"
+              >
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
+                <div class="platform-content">
+                  <div class="platform-text">
+                    <p class="platform-description">
+                      {{ currentTabContent.description }}
+                    </p>
+                  </div>
+                  <div class="platform-logos">
+                    <div
+                      v-for="feature in challengeFeatures"
+                      :key="feature.id"
+                      class="platform-item"
+                    >
+                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <span class="platform-name">{{ feature.name }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                v-else-if="activeTab === 'trading-products-3'"
+                class="supporting-platforms"
+                data-tab="trading-products-3"
+              >
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
+                <div class="platform-content">
+                  <div class="platform-text">
+                    <p class="platform-description">
+                      {{ currentTabContent.description }}
+                    </p>
+                  </div>
+                  <div class="platform-logos">
+                    <div v-for="feature in climberFeatures" :key="feature.id" class="platform-item">
+                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <span class="platform-name">{{ feature.name }}</span>
+                    </div>
                   </div>
                 </div>
               </div>
               <div v-else class="placeholder-content">
-                <h3 class="content-title">{{ currentTabContent.title }}</h3>
+                <h3 class="content-title">{{ currentTabContent.label }}</h3>
                 <p>{{ currentTabContent.description }}</p>
               </div>
             </div>
@@ -82,28 +177,102 @@ import supportingPlatform3 from '@/assets/images/home/supporting-platform_3.png'
 import supportingPlatform4 from '@/assets/images/home/supporting-platform_4.png'
 import supportingPlatform5 from '@/assets/images/home/supporting-platform_5.png'
 
+// Icons for trading products
+import tradingProduct1 from '@/assets/images/home/platform-icon-2_1.png'
+import tradingProduct2 from '@/assets/images/home/platform-icon-2_2.png'
+import tradingProduct3 from '@/assets/images/home/platform-icon-2_3.png'
+import tradingProduct4 from '@/assets/images/home/platform-icon-2_4.png'
+import tradingProduct5 from '@/assets/images/home/platform-icon-2_5.png'
+
+// Icons for pips features
+import pipsFeature1 from '@/assets/images/home/platform-icon-3_1.png'
+import pipsFeature2 from '@/assets/images/home/platform-icon-3_2.png'
+import pipsFeature3 from '@/assets/images/home/platform-icon-3_3.png'
+
+// Icons for resettable challenge features
+import challengeFeature1 from '@/assets/images/home/platform-icon-4_1.png'
+import challengeFeature2 from '@/assets/images/home/platform-icon-4_2.png'
+
+// Icons for climber plan features
+import climberFeature1 from '@/assets/images/home/platform-icon-5_1.png'
+import climberFeature2 from '@/assets/images/home/platform-icon-5_2.png'
+
 defineOptions({
   name: 'PlatformSection'
 })
 
-const activeTab = ref('trading-platform')
+const activeTab = ref('supporting-platform')
 const tabRefs = ref({})
 const arrowStyle = ref({ opacity: 0 })
 
 const tabs = ref([
-  { id: 'trading-platform', label: 'Trading Platform', icon: platformIcon1 },
-  { id: 'lowest-point', label: 'Lowest Point', icon: platformIcon2 },
-  { id: 'trading-products-1', label: 'Trading Products', icon: platformIcon3 },
-  { id: 'trading-products-2', label: 'Trading Products', icon: platformIcon4 },
-  { id: 'trading-products-3', label: 'Trading Products', icon: platformIcon5 }
+  {
+    id: 'supporting-platform',
+    label: 'Supporting Platform',
+    icon: platformIcon1,
+    description:
+      'As A Pioneer In The Modern Prop Trading Industry We Understand The Different Needs Of Our Clients And Therefore Have A Wide Range Of Platform Options Including'
+  },
+  {
+    id: 'lowest-point',
+    label: 'Over 1,000 Trading Products',
+    icon: platformIcon2,
+    description:
+      'We Provide Traders With Access To Over 1,000 Globally Recognized Trading Instruments—Including Forex, Gold, Cryptocurrencies, Indices, And Stocks—Designed To Showcase And Enhance Your Trading Abilities'
+  },
+  {
+    id: 'trading-products-1',
+    label: '0.0 Pips',
+    icon: platformIcon3,
+    description:
+      'To Fully Showcase Your Trading Skills, We Offer Highly Competitive Spreads—Directly Sourced From Top-Tier Liquidity Providers—With Commissions As Low As $5.'
+  },
+  {
+    id: 'trading-products-2',
+    label: 'Resettable Challenge',
+    icon: platformIcon4,
+    description:
+      "We Understand That Market Volatility And Unexpected Mistakes Are Part Of Every Trader's Journey. That's Why We Offer A Flexible Account Reset Option During The Challenge Phase—Even If You Breach The Rules. Our Goal Is To Support Your Growth, Not Punish Your Setbacks."
+  },
+  {
+    id: 'trading-products-3',
+    label: 'Climber Plan',
+    icon: platformIcon5,
+    description:
+      "Designed To Support Your Progress, The Climber Account Gives You Access To The First Step Of The Challenge At The Lowest Cost. If You Don't Succeed On The First Try, You Won't Be Charged For The Second Step—Giving You The Freedom To Climb At Your Own Pace."
+  }
 ])
 
 const supportingPlatforms = ref([
-  { id: 1, name: 'Match Trader', logo: supportingPlatform1 },
-  { id: 2, name: 'Forex', logo: supportingPlatform2 },
+  { id: 2, name: 'Match Trader', logo: supportingPlatform2 },
+  { id: 1, name: 'Forex', logo: supportingPlatform1 },
   { id: 3, name: 'TradingViews', logo: supportingPlatform3 },
   { id: 4, name: 'CTrader', logo: supportingPlatform4 },
   { id: 5, name: 'MT5', logo: supportingPlatform5 }
+])
+
+const tradingProducts = ref([
+  { id: 1, name: 'Forex', logo: tradingProduct1 },
+  { id: 2, name: 'Crypto', logo: tradingProduct2 },
+  { id: 3, name: 'XAUUSD', logo: tradingProduct3 },
+  { id: 4, name: 'Indices', logo: tradingProduct4 },
+  { id: 5, name: 'Shares', logo: tradingProduct5 }
+])
+
+const pipsFeatures = ref([
+  { id: 1, name: 'Trading Skills', logo: pipsFeature1 },
+  { id: 2, name: 'Highly Competitive Spreads', logo: pipsFeature2 },
+  { id: 3, name: 'Commissions', logo: pipsFeature3 }
+])
+
+const challengeFeatures = ref([
+  { id: 1, name: 'Flexible Account Reset', logo: challengeFeature1 },
+  { id: 2, name: 'Growth', logo: challengeFeature2 }
+])
+
+const climberFeatures = ref([
+  { id: 1, name: 'Climber', logo: climberFeature1 },
+  { id: 2, name: 'Step', logo: climberFeature2 }
 ])
 
 const updateArrowPosition = () => {
@@ -120,8 +289,8 @@ const updateArrowPosition = () => {
 const currentTabContent = computed(() => {
   const tab = tabs.value.find(t => t.id === activeTab.value)
   return {
-    title: tab?.label || '',
-    description: `Content for ${tab?.label} is coming soon.`
+    label: tab?.label || '',
+    description: tab?.description || ''
   }
 })
 
@@ -254,7 +423,7 @@ $content-bg: rgb(255 255 255 / 4%);
 
 .content-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 0.24rem 0.32rem;
   min-height: 1.82rem;
 
@@ -277,7 +446,38 @@ $content-bg: rgb(255 255 255 / 4%);
   font-size: 0.2rem;
   font-weight: 500;
   text-align: left;
-  margin-bottom: 0.32rem;
+  margin-bottom: 0.24rem;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+.supporting-platforms .content-title {
+  margin-bottom: 0.2rem;
+}
+
+.platform-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.platform-text {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  text-align: left;
+  padding-right: 0.2rem;
+}
+
+.platform-description {
+  margin: 0;
+  color: #fff;
+  font-family: Poppins;
+  font-size: 0.16rem;
+  font-weight: 400;
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
@@ -288,6 +488,8 @@ $content-bg: rgb(255 255 255 / 4%);
   justify-content: flex-start;
   align-items: center;
   gap: 0.4rem;
+  flex: 1;
+  min-height: 0.8rem;
 }
 
 .platform-item {
@@ -298,8 +500,13 @@ $content-bg: rgb(255 255 255 / 4%);
 }
 
 .platform-logo {
-  height: 0.45rem;
+  height: 0.8rem;
   object-fit: contain;
+}
+
+/* 第一个图标（Supporting Platform）的特殊样式 */
+.supporting-platforms[data-tab='supporting-platform'] .platform-logo {
+  height: 0.45rem;
 }
 
 .platform-name {
@@ -308,6 +515,13 @@ $content-bg: rgb(255 255 255 / 4%);
   font-weight: 400;
   text-align: center;
   white-space: nowrap;
+}
+
+.supporting-platforms {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
 }
 
 /* Transition styles */

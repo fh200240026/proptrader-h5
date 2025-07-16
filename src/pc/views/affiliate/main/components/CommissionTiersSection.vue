@@ -12,12 +12,8 @@
       :initial="{ opacity: 0 }"
       :in-view="{ opacity: 1, transition: { duration: 0.5, delay: 0.2, stagger: 0.1 } }"
     >
-      <div
-        v-for="tier in tiers"
-        :key="tier.key"
-        :class="['tier-card', tier.key]"
-        :style="{ backgroundImage: `url(${tier.bg})` }"
-      >
+      <div v-for="tier in tiers" :key="tier.key" :class="['tier-card', tier.key]">
+        <!-- :style="{ backgroundImage: `url(${tier.bg})` }" -->
         <div class="tier-content">
           <div class="tier-header">
             <h3 class="tier-name">{{ tier.name }}</h3>
@@ -148,15 +144,36 @@ const tiers = ref([
 .tier-card {
   position: relative;
   width: 2.75rem;
-
-  //   height: 4.46rem;
+  height: 4.46rem;
   flex-shrink: 0;
   border-radius: 0.16rem;
   overflow: hidden;
-  background-size: contain;
-  background-position: center;
+
+  // background-size: contain;
+  // background-position: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -0.4rem;
+    left: -0.3rem;
+    width: 1.29rem;
+    height: 1.29rem;
+    flex-shrink: 0;
+    filter: blur(0.74rem);
+  }
 
   &.bronze {
+    border-radius: 0.04rem;
+    border: 1px solid rgb(255 255 255 / 71%);
+    background: linear-gradient(162deg, rgb(255 255 255 / 4%) 1.22%, rgb(0 154 77 / 20%) 100%);
+    box-shadow: -0.07rem -0.06rem 0.12rem 0 rgb(0 143 121 / 31%) inset;
+    backdrop-filter: blur(1.465rem);
+
+    &::before {
+      background: rgb(177 255 229 / 50%);
+    }
+
     .tier-name {
       background: linear-gradient(270deg, #fcfdff 0%, #688878 100%);
       background-clip: text;
@@ -165,6 +182,16 @@ const tiers = ref([
   }
 
   &.silver {
+    border-radius: 0.04rem;
+    border: 1px solid rgb(255 255 255 / 47%);
+    background: linear-gradient(162deg, rgb(255 255 255 / 4%) 1.22%, rgb(0 51 154 / 20%) 100%);
+    box-shadow: -0.07rem -0.11rem 0.12rem 0 #3c4f69 inset;
+    backdrop-filter: blur(1.465rem);
+
+    &::before {
+      background: rgb(255 255 255 / 50%);
+    }
+
     .tier-name {
       background: linear-gradient(270deg, #fcfdff 0%, #818181 100%);
       background-clip: text;
@@ -173,6 +200,16 @@ const tiers = ref([
   }
 
   &.gold {
+    border-radius: 0.04rem;
+    border: 1px solid rgb(255 255 255 / 38%);
+    background: linear-gradient(162deg, rgb(255 255 255 / 4%) 1.22%, rgb(249 255 167 / 20%) 100%);
+    box-shadow: -0.04rem -0.07rem 0.12rem 0 rgb(143 119 0 / 34%) inset;
+    backdrop-filter: blur(1.465rem);
+
+    &::before {
+      background: rgb(255 240 109 / 50%);
+    }
+
     .tier-name {
       background: linear-gradient(270deg, #fcfdff 0%, #ac9666 100%);
       background-clip: text;
@@ -181,6 +218,16 @@ const tiers = ref([
   }
 
   &.platinum {
+    border-radius: 0.04rem;
+    border: 1px solid rgb(255 255 255 / 32%);
+    background: linear-gradient(162deg, rgb(255 255 255 / 6%) 1.22%, rgb(0 51 154 / 30%) 100%);
+    box-shadow: -0.05rem -0.05rem 0.12rem 0 rgb(0 59 143 / 68%) inset;
+    backdrop-filter: blur(1.465rem);
+
+    &::before {
+      background: #6daaff;
+    }
+
     .tier-name {
       background: linear-gradient(270deg, #eef6ff 0%, #4881b3 144.79%);
       background-clip: text;
