@@ -1,85 +1,94 @@
 <template>
+  <TheHeader />
   <div class="forgot-container">
-    <div class="forgot-password-page">
-      <div class="form-container">
-        <Logo />
-        <p class="form-tip">{{ t('TIPS.FORGOT_PASSWORD') }}</p>
+    <div class="login-banner"></div>
+    <div class="login-form-wrapper">
+      <div class="forgot-password-page">
+        <div class="form-container">
+          <div class="title-container">
+            <h1 class="title">Forgot password</h1>
+            <p class="subtitle">Enter your account email address to reset your password.</p>
+          </div>
 
-        <div class="input-wrapper">
-          <van-field
-            v-model="formData.email"
-            :placeholder="t('PLACEHOLDERS.EMAIL')"
-            clearable
-            :error="!!emailError"
-            :error-message="emailError"
-            @focus="emailError = ''"
-          />
-        </div>
-
-        <div class="input-wrapper verification-wrapper">
-          <div class="verification-container">
+          <div class="input-wrapper">
             <van-field
-              v-model="formData.verificationCode"
-              :placeholder="t('PLACEHOLDERS.VERIFICATION_CODE')"
-              class="code-input"
+              v-model="formData.email"
+              :placeholder="'Email'"
               clearable
-              :disabled="!formData.email || isVerifying"
-              :error="!!codeError"
-              :error-message="codeError"
-              @focus="codeError = ''"
+              :error="!!emailError"
+              :error-message="emailError"
+              @focus="emailError = ''"
             />
-            <van-button
-              size="small"
-              type="primary"
-              class="send-code-btn"
-              :loading="sendCodeLoading"
-              :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
-              @click="handleSendCode"
+          </div>
+
+          <div class="input-wrapper verification-wrapper">
+            <div class="verification-container">
+              <van-field
+                v-model="formData.verificationCode"
+                :placeholder="'Code'"
+                class="code-input"
+                clearable
+                :disabled="!formData.email || isVerifying"
+                :error="!!codeError"
+                :error-message="codeError"
+                @focus="codeError = ''"
+              />
+              <van-button
+                size="small"
+                type="primary"
+                class="send-code-btn"
+                :loading="sendCodeLoading"
+                :disabled="!formData.email || cooldown > 0 || sendCodeLoading"
+                @click="handleSendCode"
+              >
+                {{ cooldown > 0 ? `${cooldown}s` : 'Send code' }}
+              </van-button>
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <van-field
+              v-model="formData.password"
+              :type="showPassword ? 'text' : 'password'"
+              :placeholder="'password'"
+              class="password-field"
+              clearable
+              :error="!!passwordError"
+              :error-message="passwordError"
+              @focus="passwordError = ''"
+              autocomplete="new-password"
             >
-              {{ cooldown > 0 ? `${cooldown}s` : t('BUTTONS.SEND_CODE') }}
-            </van-button>
+              <template #right-icon>
+                <img
+                  class="password-toggle"
+                  :src="showPassword ? showIcon : hideIcon"
+                  @click="showPassword = !showPassword"
+                />
+              </template>
+            </van-field>
+          </div>
+
+          <van-button
+            block
+            type="primary"
+            class="submit-button"
+            :loading="resetPasswordLoading"
+            :disabled="!canSubmit || resetPasswordLoading"
+            @click="handleSubmit"
+          >
+            Submit
+          </van-button>
+          <div class="action-links">
+            <router-link :to="{ name: ROUTES.LOGIN }" class="link">Go Back</router-link>
           </div>
         </div>
-
-        <div class="input-wrapper">
-          <van-field
-            v-model="formData.password"
-            :type="showPassword ? 'text' : 'password'"
-            :placeholder="t('PLACEHOLDERS.NEW_PASSWORD')"
-            class="password-field"
-            clearable
-            :right-icon="showPassword ? 'eye-o' : 'closed-eye'"
-            :error="!!passwordError"
-            :error-message="passwordError"
-            @click-right-icon="showPassword = !showPassword"
-            @focus="passwordError = ''"
-            autocomplete="new-password"
-          />
-        </div>
-
-        <div class="action-links">
-          <router-link :to="{ name: ROUTES.LOGIN }" class="link">
-            {{ '< ' }} Go {{ t('BUTTONS.BACK') }}
-          </router-link>
-        </div>
-
-        <van-button
-          block
-          type="primary"
-          class="submit-button"
-          :loading="resetPasswordLoading"
-          :disabled="!canSubmit || resetPasswordLoading"
-          @click="handleSubmit"
-        >
-          {{ t('BUTTONS.SUBMIT') }}
-        </van-button>
       </div>
-      <div class="bottom-container"></div>
     </div>
   </div>
 </template>
 
 <script setup>
+import TheHeader from '@/components/layout/TheHeader.vue'
 import { ref, reactive, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -89,7 +98,6 @@ import { forgetPasswordApi } from '@server/api/forget-password'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
-import Logo from './Logo.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -101,6 +109,9 @@ const isVerifying = ref(false)
 const emailError = ref('')
 const codeError = ref('')
 const passwordError = ref('')
+
+const showIcon = new URL('@images/icon_display@2x.png', import.meta.url).href
+const hideIcon = new URL('@images/icon_hide@2x.png', import.meta.url).href
 
 const formData = reactive({
   email: '',
@@ -207,18 +218,42 @@ const handleSubmit = async () => {
 
 <style lang="scss" scoped>
 .forgot-container {
+  display: flex;
   width: 100%;
   height: 100%;
-  background: #0d1b36;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #000;
+  font-family: Poppins;
+  line-height: normal;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: Poppins;
+  }
+
+  :deep(.van-field) {
+    border-radius: 0 !important;
+    border: 1px solid #8297c0 !important;
+  }
 }
+
+.login-banner {
+  width: 50%;
+  height: 100%;
+  background-image: url('@/assets/images/login/login-banner-background.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+}
+
 .forgot-password-page {
   width: 100%;
-  max-width: 600px;
-  padding: 44px 24px 0;
-  background: #0d1b36;
+  max-width: 5.3rem;
+  padding: 0.44rem 0.24rem 0;
   color: $text-white-0;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
@@ -231,39 +266,52 @@ const handleSubmit = async () => {
     height: 100%;
     overflow: hidden auto;
 
-    .form-tip {
-      padding: 4px 0;
-      color: $text-white-0;
-      font-size: 16px;
-      margin-bottom: 8px;
-      line-height: 20px;
+    .title-container {
+      margin-bottom: 0.3rem;
+      text-align: left;
+
+      .title {
+        color: #fff;
+        font-size: 0.32rem;
+        font-weight: bold;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 0.1rem;
+        font-style: normal;
+        line-height: normal;
+      }
+
+      .subtitle {
+        color: #8297c0;
+        font-size: 0.14rem;
+        font-weight: 400;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+      }
     }
 
     .input-wrapper {
-      margin-bottom: 16px;
+      margin-bottom: 0.16rem;
 
       :deep(.van-field) {
-        height: 50px;
-        padding: 0 10px;
-        background-color: $field-bg-3;
-        border-radius: 2px;
+        height: 0.5rem;
+        padding: 0 0.16rem;
+        background-color: #1a1a1a;
+        border: 0.01rem solid #333;
+        border-radius: 0.06rem;
 
         &::after {
           display: none;
         }
 
-        .van-field__left-icon {
-          height: 50px;
-          color: $text-gray-1;
-          font-size: 20px;
-          line-height: 50px;
-        }
-
         .van-field__right-icon {
-          height: 50px;
+          display: flex;
+          align-items: center;
+          height: 0.5rem;
           color: $text-gray-1;
-          font-size: 16px;
-          line-height: 50px;
+          font-size: 0.16rem;
+          line-height: 0.5rem;
         }
 
         .van-field__body {
@@ -271,14 +319,19 @@ const handleSubmit = async () => {
         }
 
         .van-field__control {
-          height: 50px;
+          height: 0.5rem;
           background: transparent;
           color: $text-white-0;
-          font-size: 14px;
-          line-height: 50px;
+          font-size: 0.14rem;
+          line-height: 0.5rem;
 
           &::placeholder {
-            color: rgb(255 255 255 / 50%);
+            // color: #888;
+            color: #8297c0;
+            font-size: 0.14rem;
+            font-weight: 400;
+            font-style: normal;
+            line-height: normal;
           }
 
           &:not(:placeholder-shown) {
@@ -290,10 +343,16 @@ const handleSubmit = async () => {
           &:-webkit-autofill:focus,
           &:-webkit-autofill:active {
             -webkit-text-fill-color: $text-white-0 !important;
-            box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+            box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
             transition: background-color 5000s ease-in-out 0s;
             caret-color: $text-white-0;
           }
+        }
+
+        .password-toggle {
+          width: 0.15rem;
+          height: 0.1rem;
+          cursor: pointer;
         }
       }
 
@@ -305,21 +364,24 @@ const handleSubmit = async () => {
     }
 
     .action-links {
-      display: flex;
-      justify-content: space-between;
-      margin: 15px 0 40px;
+      margin-top: 0.2rem;
+      text-align: center;
 
       .link {
-        color: $text-white-0;
-        font-size: 13px;
+        color: #3b76ec;
+        font-size: 0.14rem;
+        font-weight: 600;
+        cursor: pointer;
         text-decoration: none;
+        font-style: normal;
+        line-height: normal;
       }
     }
 
     .verification-wrapper {
       .verification-container {
         display: flex;
-        gap: 12px;
+        gap: 0.12rem;
         align-items: center;
 
         .code-input {
@@ -327,43 +389,65 @@ const handleSubmit = async () => {
 
           :deep(.van-field__control) {
             &::placeholder {
-              color: rgb(255 255 255 / 50%);
+              // color: #888;
+              color: #8297c0;
+              font-size: 0.14rem;
+              font-weight: 400;
+              font-style: normal;
+              line-height: normal;
             }
 
             &:disabled {
-              -webkit-text-fill-color: rgb(255 255 255 / 50%) !important;
+              -webkit-text-fill-color: #888 !important;
             }
           }
         }
 
         .send-code-btn {
-          border-radius: 2px;
-          padding: 0 20px;
+          height: 0.5rem;
+          min-width: 1.2rem;
+          padding: 0 0.2rem;
+          border-radius: 0.06rem;
+          border: none;
+          background: linear-gradient(90deg, #3a7ff6, #5a9cff);
         }
       }
     }
 
     .submit-button {
-      margin: 40px 0;
-      border-radius: 2px;
+      width: 100%;
+      height: 0.48rem;
+      background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
+      color: #fff;
+      font-size: 0.14rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      border: none;
+      border-radius: 0.04rem;
+      opacity: 1;
+      line-height: normal;
 
       &.van-button--disabled {
-        background-color: $bg-dark-7;
-        color: $text-white-0;
-        opacity: 1;
+        opacity: 0.5;
       }
     }
   }
+}
 
-  .bottom-container {
-    position: fixed;
-    bottom: -76px;
-    opacity: 0.3;
-    left: 0;
+@media (width <= 1024px) {
+  .forgot-container {
+    flex-direction: column;
+  }
+
+  .login-banner {
     width: 100%;
-    height: 422px;
-    background-image: url('@/assets/images/login_bac.png');
-    background-size: cover;
+    height: 35vh;
+    background-position: center 30%;
+  }
+
+  .login-form-wrapper {
+    width: 100%;
+    padding: 0.4rem 0.2rem;
   }
 }
 </style>

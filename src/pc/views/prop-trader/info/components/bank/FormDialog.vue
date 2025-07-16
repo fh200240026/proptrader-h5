@@ -365,6 +365,7 @@ const bankNameListStore = useBankNameListStore()
 const bankNameOptions = computed(() => {
   return bankNameListStore.bankNameList.map(item => ({
     label: formData.currency === 11 ? `${item.bankName} (${item.bankCode})` : item.bankName,
+    bankCode: item.bankCode,
     value: item.bankName
   }))
 })
@@ -453,7 +454,9 @@ const handleSubmit = async () => {
       } else {
         // 当货币类型不为 INR 和 KES 时，添加银行名称
         if (formData.currency !== 2) {
+          const data = bankNameOptions.value.find(item => item.value === formData.bankName)
           submitData.bankName = formData.bankName
+          submitData.bankCode = data?.bankCode
         }
         submitData.accountNo = formData.accountNo
         submitData.accountName = formData.accountName

@@ -31,12 +31,12 @@
             <!-- <p class="card-description">{{ activity.description }}</p> -->
           </div>
           <div class="card-image-container">
-            <img
+            <!-- <img
               v-if="activity.picUrl"
               :src="activity.picUrl"
               :alt="activity.title"
               class="card-image"
-            />
+            /> -->
           </div>
         </div>
         <div class="card-footer">
@@ -264,9 +264,12 @@ onMounted(() => {
 }
 
 .card-image-container {
+  width: 1.2rem;
+  height: 1.2rem;
+
   .card-image {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 0.1rem;
   }

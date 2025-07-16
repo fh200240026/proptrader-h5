@@ -422,7 +422,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Standard Account',
       FREE: 'Withdrawable Trial Account',
-      PAY_LATER: 'Pay Later Account'
+      PAY_LATER: 'Climber Account'
     },
     STEPS: {
       STEP_1: 'Step 1',
@@ -2909,6 +2909,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'Request a new payout'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: 'How would you rate your experience?',
+      TELL_MORE: 'Tell us more about your experience',
+      TELL_MORE_LINK: 'Read our Guidelines for Reviewers',
+      WHITE_REVIEW_LINK: 'How to write a useful review',
+      REVIEW_TITLE: 'Give your review a title',
+      EXPERIENCE_DATE: 'Date of experience',
+      EXPERIENCE_DATE_TIP:
+        'Your review must be about a past experience that took place in the last 12 months. Displaying a date helps others know this review is genuine.',
+      SUBMIT_LINK: 'based on a genuine experience',
+      SUBMIT_TIP: 'By submitting this review, you confirm it’s ',
+      SUBMIT_TIP1: ' and you haven’t received an incentive to write it.',
+      SUMIT_BUTTON: 'Submit review',
+      REMARK_ERROR: 'Please input your experience',
+      TITLE_ERROR: 'Please input your title',
+      DATE_ERROR: 'Please choose your date'
     }
   },
   VERIFY: {

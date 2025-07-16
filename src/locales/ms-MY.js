@@ -411,7 +411,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     METHOD_TYPES: {
       NORMAL: 'Akaun Normal',
       FREE: 'Akaun Percubaan',
-      PAY_LATER: 'Akaun Percubaan, Bayar Kemudian'
+      PAY_LATER: 'Akaun Pendaki'
     },
     STATUS: {
       SUCCESS: 'Berjaya',
@@ -2839,6 +2839,23 @@ export const PC_TEXT = {
       REQUEST: {
         TITLE: 'Mohon pembayaran baru'
       }
+    },
+    EVALUATION: {
+      RATE_TIP: 'How would you rate your experience?',
+      TELL_MORE: 'Tell us more about your experience',
+      TELL_MORE_LINK: 'Read our Guidelines for Reviewers',
+      WHITE_REVIEW_LINK: 'How to write a useful review',
+      REVIEW_TITLE: 'Give your review a title',
+      EXPERIENCE_DATE: 'Date of experience',
+      EXPERIENCE_DATE_TIP:
+        'Your review must be about a past experience that took place in the last 12 months. Displaying a date helps others know this review is genuine.',
+      SUBMIT_LINK: 'based on a genuine experience',
+      SUBMIT_TIP: 'By submitting this review, you confirm it’s ',
+      SUBMIT_TIP1: ' and you haven’t received an incentive to write it.',
+      SUMIT_BUTTON: 'Submit review',
+      REMARK_ERROR: 'Please input your experience',
+      TITLE_ERROR: 'Please input your title',
+      DATE_ERROR: 'Please choose your date'
     }
   },
   VERIFY: {
