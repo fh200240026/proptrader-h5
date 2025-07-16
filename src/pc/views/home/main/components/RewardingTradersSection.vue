@@ -25,16 +25,39 @@
         />
       </div>
       <!-- Right side: Traders list -->
-      <div class="traders-list" v-loading="loading">
-        <div v-for="trader in tradersDataList" :key="trader.name" class="trader-card">
-          <img :src="trader.picUrl || trader.avatar" :alt="trader.name" class="trader-avatar" />
-          <div class="trader-info">
-            <p class="trader-name">{{ trader.name }}</p>
-            <p class="trader-time">{{ trader.payoutTime }}</p>
+      <swiper
+        class="traders-list"
+        v-loading="loading"
+        :modules="[Autoplay]"
+        direction="vertical"
+        :slides-per-view="5"
+        :space-between="12"
+        :loop="true"
+        :autoplay="{
+          delay: 0,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        }"
+        :speed="4000"
+      >
+        <swiper-slide v-for="trader in tradersDataList" :key="trader.id">
+          <div class="trader-card">
+            <!-- <img :src="trader.picUrl || trader.avatar" :alt="trader.name" class="trader-avatar" /> -->
+            <img :src="logoBlue" :alt="trader.name" class="trader-avatar" />
+            <div class="trader-info">
+              <p class="trader-name">{{ trader.name }}</p>
+              <div class="trader-meta">
+                <p class="trader-time">{{ trader.payoutTime }}</p>
+                <span
+                  v-if="trader.countryCode"
+                  :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
+                ></span>
+              </div>
+            </div>
+            <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
           </div>
-          <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
-        </div>
-      </div>
+        </swiper-slide>
+      </swiper>
     </motion.div>
   </section>
 </template>
@@ -44,9 +67,14 @@ import { ref, watch } from 'vue'
 import { motion } from 'motion-v'
 import { useHomeDataStore } from '@/stores/home-data'
 import { storeToRefs } from 'pinia'
+// Import Swiper Vue.js components
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Autoplay } from 'swiper/modules'
+// Import Swiper styles
+import 'swiper/css'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
-import avatar1 from '@/assets/images/home/avatar_1.png'
+import logoBlue from '@/assets/images/logo/logo-blue.png'
 import videoThumbnail from '@/assets/images/home/video_1.png'
 
 defineOptions({
@@ -58,11 +86,11 @@ const { loading } = storeToRefs(homeDataStore)
 
 // 定义默认数据
 const tradersDataList = ref([
-  { id: 1, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
-  { id: 2, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
-  { id: 3, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
-  { id: 4, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 },
-  { id: 5, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: avatar1 }
+  { id: 1, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
+  { id: 2, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
+  { id: 3, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
+  { id: 4, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue },
+  { id: 5, name: 'Folasade Daini', payoutTime: '3 hour', payout: 22118.95, picUrl: logoBlue }
 ])
 
 // 格式化数字为千分位
@@ -76,7 +104,10 @@ watch(
   () => homeDataStore.homeData?.payoutData,
   newPayoutData => {
     if (newPayoutData && newPayoutData.length > 0) {
-      tradersDataList.value = newPayoutData.slice(0, 5) // 只取前5个
+      tradersDataList.value = newPayoutData.map(item => ({
+        ...item,
+        country: item.country || { code: 'us' } // Mock data for country
+      }))
     }
   },
   { immediate: true, deep: true }
@@ -120,10 +151,8 @@ watch(
 
 .traders-list {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
   flex: 1;
+  height: 4.62rem;
 
   &::before {
     position: absolute;
@@ -175,8 +204,18 @@ watch(
   flex-grow: 1;
 
   .trader-name {
+    max-width: 1.8rem;
     font-size: 0.16rem;
     font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trader-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.08rem;
   }
 
   .trader-time {
