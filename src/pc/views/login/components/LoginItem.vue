@@ -226,15 +226,16 @@ defineExpose({
 
 <style lang="scss" scoped>
 .password-input-wrapper {
-  margin-top: 16px;
+  margin-top: 0.16rem;
 }
 
 .input-wrapper {
   :deep(.van-field) {
-    height: 50px;
-    padding: 0 10px;
-    background-color: $field-bg-3;
-    border-radius: 2px;
+    height: 0.5rem;
+    padding: 0 0.16rem;
+    background-color: #1a1a1a;
+    border-radius: 0.06rem;
+    border: 0.01rem solid #333;
 
     &::after {
       display: none;
@@ -243,10 +244,10 @@ defineExpose({
     .van-field__left-icon {
       display: flex;
       align-items: center;
-      height: 50px;
+      height: 0.5rem;
       color: $text-gray-1;
-      font-size: 20px;
-      line-height: 50px;
+      font-size: 0.2rem;
+      line-height: 0.5rem;
     }
 
     // .field-icon {
@@ -255,10 +256,10 @@ defineExpose({
     // }
 
     .van-field__right-icon {
-      height: 50px;
+      height: 0.5rem;
       color: $text-gray-1;
-      font-size: 16px;
-      line-height: 50px;
+      font-size: 0.16rem;
+      line-height: 0.5rem;
     }
 
     .van-field__body {
@@ -266,16 +267,18 @@ defineExpose({
     }
 
     .van-field__control {
-      height: 50px;
+      height: 0.5rem;
       background: transparent;
       color: $text-white-0;
-      font-size: 14px;
-      line-height: 50px;
+      font-size: 0.14rem;
+      line-height: 0.5rem;
 
       &::placeholder {
-        color: rgb(255 255 255 / 50%);
-        font-size: 14px;
-        line-height: 16px;
+        color: #8297c0;
+        font-size: 0.14rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: normal;
       }
 
       &:not(:placeholder-shown) {
@@ -288,7 +291,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 30px $field-bg-3 inset !important;
+        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -307,11 +310,11 @@ defineExpose({
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 5px;
+    margin-right: 0.05rem;
 
     img {
-      width: 15px;
-      height: 11px;
+      width: 0.15rem;
+      height: 0.11rem;
     }
   }
 }
@@ -321,12 +324,12 @@ defineExpose({
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 5px;
+    margin-right: 0.05rem;
 
     img {
-      width: 12px;
-      height: 14px;
-      margin-top: -2px;
+      width: 0.12rem;
+      height: 0.14rem;
+      margin-top: -0.02rem;
     }
   }
 
@@ -341,13 +344,13 @@ defineExpose({
   }
 
   :deep(.password-hide) {
-    width: 14px;
-    height: 13px;
+    width: 0.14rem;
+    height: 0.13rem;
   }
 
   :deep(.password-display) {
-    width: 15px;
-    height: 10px;
+    width: 0.15rem;
+    height: 0.1rem;
   }
 }
 </style>
