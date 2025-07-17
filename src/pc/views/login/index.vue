@@ -262,7 +262,8 @@ onMounted(() => {
 .login-container {
   display: flex;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  box-sizing: border-box;
   background: #000;
   font-family: Poppins;
   line-height: normal;
@@ -288,22 +289,24 @@ onMounted(() => {
 .login-form-wrapper {
   display: flex;
   justify-content: center;
-  align-items: center;
   width: 50%;
-  padding-top: 1rem;
+  overflow-y: auto;
+  padding: 0.88rem 0.24rem 0.24rem;
 }
 
 .login-page {
   position: relative;
   width: 100%;
-  max-width: 5.3rem;
+  margin: auto 0;
   padding: 0 0.22rem 0.4rem;
   background: #000;
   color: $text-white-0;
+  max-width: 5.3rem;
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
-  overflow: hidden auto;
+
+  // overflow: hidden auto;
 
   .title-container {
     margin-bottom: 0.4rem;
@@ -435,17 +438,16 @@ onMounted(() => {
 @media (width <= 1024px) {
   .login-container {
     flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
   }
 
   .login-banner {
-    width: 100%;
-    height: 35vh; /* 调整为35%视窗高度 */
-    background-position: center 30%;
+    display: none;
   }
 
   .login-form-wrapper {
     width: 100%;
-    padding: 0.4rem 0.2rem;
   }
 }
 </style>
