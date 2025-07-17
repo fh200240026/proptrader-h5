@@ -80,10 +80,11 @@ const handleStartChallenge = () => {
   width: 50%;
   max-width: 800px;
   min-width: 500px;
-  border: 1px solid $primary-color-pc;
+  border: none;
   border-radius: 4px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  box-shadow: 0 4px 12px rgb(255 255 255 / 10%);
   overflow: hidden;
+  background-color: $bg-dark-13;
 
   :deep(.el-card__body) {
     padding: 0;
@@ -98,12 +99,12 @@ const handleStartChallenge = () => {
 
     .icon-container {
       margin-bottom: 30px;
-      color: $primary-color-pc;
+      color: $primary-color-home;
     }
 
     .card-title {
       margin: 0 0 10px;
-      color: #262729;
+      color: #fff;
       font-size: 40px;
       font-weight: bold;
       line-height: 60px;
@@ -113,13 +114,13 @@ const handleStartChallenge = () => {
       padding: 0 16px;
       line-height: 26px;
       color: #fff;
-      background-color: $primary-color-pc;
+      background-color: $primary-color-home;
       border-radius: 1000px;
       margin-bottom: 20px;
     }
 
     .card-description {
-      color: #262729;
+      color: #fff;
       font-size: 14px;
       font-weight: bold;
       margin-bottom: 15px;
@@ -133,8 +134,7 @@ const handleStartChallenge = () => {
     .feature-list {
       width: 100%;
       padding: 20px;
-      background-color: #f4f4f4;
-      border: 2px solid #eaeaea;
+      background-color: $bg-dark-13;
       margin-bottom: 30px;
       border-radius: 4px;
     }
@@ -143,7 +143,7 @@ const handleStartChallenge = () => {
       display: flex;
       align-items: center;
       margin-bottom: 10px;
-      color: #262729;
+      color: #fff;
       font-size: 14px;
       font-weight: 600;
       line-height: 30px;
@@ -161,7 +161,7 @@ const handleStartChallenge = () => {
         height: 30px;
         margin-right: 20px;
         border-radius: 2px;
-        background-color: #00c7b4;
+        background-color: $primary-color-home;
       }
     }
   }
@@ -176,14 +176,14 @@ const handleStartChallenge = () => {
       padding: 0 24px;
       color: #fff;
       font-weight: bold;
-      background-color: $primary-color-pc;
-      border-color: $primary-color-pc;
+      background-color: $primary-color-home;
+      border-color: $primary-color-home;
       white-space: nowrap;
 
       &:hover,
       &:focus {
-        background-color: color.adjust($primary-color-pc, $lightness: -10%);
-        border-color: color.adjust($primary-color-pc, $lightness: -10%);
+        background-color: color.adjust($primary-color-home, $lightness: -10%);
+        border-color: color.adjust($primary-color-home, $lightness: -10%);
       }
     }
   }

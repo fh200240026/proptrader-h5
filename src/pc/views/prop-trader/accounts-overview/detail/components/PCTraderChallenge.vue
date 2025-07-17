@@ -3,7 +3,7 @@
     <div class="card-header">
       <h3 class="title">{{ account?.typeStr }} {{ account?.currentLogin }}</h3>
     </div>
-    <el-table class="challenge-table" :data="challengeData" :show-header="false" border>
+    <el-table class="challenge-table" :border="false" :data="challengeData" :show-header="false">
       <el-table-column prop="label" />
       <el-table-column>
         <template #default="{ row }">
@@ -123,7 +123,7 @@ const handlePasswordChanged = type => {
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
@@ -133,8 +133,6 @@ const handlePasswordChanged = type => {
     border-radius: 0;
     overflow: hidden;
     flex: 1;
-    background: #fff;
-    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
     :deep(.el-table__cell) {
       padding: 12px 16px;
@@ -143,11 +141,11 @@ const handlePasswordChanged = type => {
     // 设置第二列（值列）的背景色
     :deep(.el-table__body tr td:nth-child(2)),
     :deep(.el-table__header tr th:nth-child(2)) {
-      background-color: #f9f9f9;
+      background-color: $bg-dark-14;
     }
 
     .value {
-      color: #606266;
+      color: #fff;
       font-size: 14px;
       font-weight: 500;
       text-align: right;

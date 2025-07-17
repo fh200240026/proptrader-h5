@@ -2693,7 +2693,7 @@ export const PC_TEXT = {
         'li4-1': '出金周期'
       },
       WORK: {
-        TITLE: 'V Prop Trader挑战<span style="color:#e35728">如何运作</span>',
+        TITLE: 'V Prop Trader挑战<span style="color:#3B76EC">如何运作</span>',
         DESC: '成功通过挑战阶段和评估阶段，即可成为Prop Trader。',
         INSTANT: '即时',
         STEP1: '一步',

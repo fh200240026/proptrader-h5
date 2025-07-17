@@ -2737,7 +2737,7 @@ export const PC_TEXT = {
         'li4-1': 'Ciclo de Pagamento'
       },
       WORK: {
-        TITLE: 'Como funciona o <span style="color:#e35728">Desafio V Prop Trader</span>',
+        TITLE: 'Como funciona o <span style="color:#3B76EC">Desafio V Prop Trader</span>',
         DESC: 'Passe com sucesso pela Fase de Desafio e Fase de Avaliação para se tornar um Prop Trader.',
         INSTANT: 'Instantâneo',
         STEP1: '1 Etapa',

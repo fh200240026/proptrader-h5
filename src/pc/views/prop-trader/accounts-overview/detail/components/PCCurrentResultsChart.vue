@@ -385,7 +385,7 @@ onUnmounted(() => {
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
@@ -398,7 +398,7 @@ onUnmounted(() => {
     height: 100%;
     min-height: 360px;
     padding: 20px;
-    background: #fff;
+    background: $bg-dark-12;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
     box-sizing: border-box;
     border-radius: 0;
@@ -425,8 +425,8 @@ onUnmounted(() => {
     align-items: center;
     width: 100%;
     height: 100%;
-    background: #fafafa;
-    border: 1px solid #ebeef5;
+    background: $bg-dark-12;
+    border: 1px solid $bg-dark-13;
     border-radius: 0;
   }
 

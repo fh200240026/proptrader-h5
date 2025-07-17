@@ -122,7 +122,7 @@ watch(locale, () => {
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
@@ -142,13 +142,13 @@ watch(locale, () => {
   .card-content {
     padding: 20px;
     border-radius: 0;
-    background: #fff;
+    background: $bg-dark-12;
     box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
   }
 
   .score-container {
     padding: 24px 0;
-    background-color: #fff;
+    background-color: $bg-dark-12;
   }
 
   .score-info {

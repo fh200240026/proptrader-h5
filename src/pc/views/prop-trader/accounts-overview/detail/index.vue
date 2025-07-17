@@ -491,7 +491,6 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background-color: #f5f5f5;
   padding: 0 40px 40px;
 
   .back-button {
@@ -507,7 +506,7 @@ onMounted(async () => {
     align-items: center;
     flex-wrap: wrap;
     padding: 20px 0;
-    border-bottom: 1px solid #e6e6e6;
+    border-bottom: 1px solid $bg-dark-14;
     margin-bottom: 20px;
     gap: 10px;
 
@@ -606,13 +605,6 @@ onMounted(async () => {
 }
 
 :deep(.el-table) {
-  --el-table-header-bg-color: #fafafa;
-  --el-table-border-color: #ebeef5;
-  --el-table-bg-color: #fff;
-  --el-table-tr-bg-color: #fff;
-  --el-table-row-hover-bg-color: #fafafa;
-  --el-table-stripe-row-bg-color: #fafafa;
-
   border: none;
 
   &::before {
@@ -621,20 +613,15 @@ onMounted(async () => {
 
   .el-table__header th {
     height: 55px;
-    color: #333;
     font-weight: 600;
-    background-color: #fafafa;
     border: none;
   }
 
   .el-table__body td {
     height: 58px;
-    color: #606266;
-    border-color: #ebeef5;
     min-height: 58px;
     vertical-align: middle;
     border: none;
-    border-bottom: 1px solid #f0f0f0;
   }
 
   .el-table__body tr:last-child td {

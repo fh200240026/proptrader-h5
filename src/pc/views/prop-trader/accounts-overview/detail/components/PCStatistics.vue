@@ -153,7 +153,7 @@ const statisticRows = computed(() => [
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
@@ -179,7 +179,7 @@ const statisticRows = computed(() => [
     // 设置第二列（值列）的背景色
     :deep(.el-table__body tr td:nth-child(2)),
     :deep(.el-table__header tr th:nth-child(2)) {
-      background-color: #f9f9f9;
+      background-color: $bg-dark-14;
     }
   }
 
@@ -196,13 +196,13 @@ const statisticRows = computed(() => [
     margin-bottom: 6px;
 
     .label {
-      color: #909399;
+      color: #fff;
       font-size: 14px;
       font-weight: 600;
     }
 
     .info-icon {
-      color: #c0c4cc;
+      color: #fff;
       font-size: 14px;
       cursor: pointer;
       transition: color 0.3s ease;
@@ -214,7 +214,7 @@ const statisticRows = computed(() => [
   }
 
   .value {
-    color: #606266;
+    color: #fff;
     font-size: 16px;
     font-weight: 500;
 

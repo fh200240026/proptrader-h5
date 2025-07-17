@@ -1,6 +1,6 @@
 <template>
   <div class="ticket-con">
-    <el-card v-el-loading="bankLoading">
+    <el-card v-el-loading="bankLoading" class="dark-card">
       <div style="padding: 12px 0">
         <el-button type="primary" @click="handleAdd"
           ><el-icon><CirclePlus /></el-icon>{{ $t('PC.PROP_TRADER.TICKETS.ADD_TICKET') }}</el-button

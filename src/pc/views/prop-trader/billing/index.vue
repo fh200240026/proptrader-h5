@@ -264,7 +264,6 @@ defineOptions({
 <style lang="scss" scoped>
 .prop-trader-billing {
   min-height: 100vh;
-  background: #f8f9fa;
 
   .billing-container {
     margin: 0 auto;
@@ -276,7 +275,7 @@ defineOptions({
 
     .page-title {
       margin: 0;
-      color: #1a1a1a;
+      color: #fff;
       font-size: 32px;
       font-weight: 600;
     }
@@ -291,8 +290,8 @@ defineOptions({
       min-width: 130px;
       height: 40px;
       margin: 0;
-      background: #fff;
-      color: #333;
+      background: $bg-dark-13;
+      color: #fff;
       font-size: 14px;
       font-weight: 600;
       border: none;
@@ -300,13 +299,14 @@ defineOptions({
       transition: all 0.3s ease;
 
       &:hover:not(:disabled, .active) {
-        border-color: $primary-color;
-        border: 1px solid $primary-color;
+        border-color: $primary-color-pc;
+        border: 1px solid $primary-color-pc;
+        color: $primary-color-pc;
       }
 
       &.active {
-        background: $primary-color;
-        border-color: $primary-color;
+        background: $primary-color-pc;
+        border-color: $primary-color-pc;
         color: #fff !important;
       }
 
@@ -318,10 +318,8 @@ defineOptions({
   }
 
   .billing-table-wrapper {
-    background: #fff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
   }
 
   .pagination-wrapper {
@@ -336,24 +334,14 @@ defineOptions({
   .table-header-cell {
     height: 56px;
     padding: 16px;
-    background: #fafafa !important;
-    color: #333 !important;
     font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
   }
 
   .table-cell {
     height: 80px;
     padding: 16px;
     font-size: 14px;
-    border-bottom: 1px solid #f5f5f5;
-  }
-
-  .el-table__row {
-    &:hover {
-      background-color: #f8f9fa !important;
-    }
   }
 
   .pay-cell {
@@ -396,7 +384,7 @@ defineOptions({
     }
 
     .no-pay {
-      color: #999;
+      color: #fff;
       font-size: 16px;
       font-weight: 500;
     }
@@ -413,7 +401,7 @@ defineOptions({
     .account-details {
       .account-size,
       .proforma {
-        color: #666;
+        color: #fff;
         font-size: 13px;
         line-height: 1.4;
       }
@@ -421,25 +409,25 @@ defineOptions({
   }
 
   .challenge-type {
-    color: #333;
+    color: #fff;
     font-size: 14px;
     font-weight: 500;
   }
 
   .dates {
-    color: #333;
+    color: #fff;
     font-size: 14px;
   }
 
   .amount,
   .order {
-    color: #333;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
   }
 
   .account {
-    color: #666;
+    color: #fff;
     font-size: 14px;
     font-weight: 500;
   }

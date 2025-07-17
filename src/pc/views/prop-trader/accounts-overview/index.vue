@@ -41,7 +41,6 @@ const handleStartChallenge = async () => {
   flex-direction: column;
   width: 100%;
   padding: 30px;
-  background: #f5f5f5;
   gap: 30px;
 
   .page-title {

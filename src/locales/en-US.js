@@ -2795,7 +2795,7 @@ export const PC_TEXT = {
         'li4-1': 'Payout Circle'
       },
       WORK: {
-        TITLE: 'How the <span style="color:#e35728">V Prop Trader Challeng</span> Works',
+        TITLE: 'How the <span style="color:#3B76EC">V Prop Trader Challeng</span> Works',
         DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.',
         INSTANT: 'Instant',
         STEP1: '1 Step',

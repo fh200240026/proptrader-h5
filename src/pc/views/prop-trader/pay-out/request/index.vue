@@ -230,7 +230,6 @@ defineOptions({
 <style lang="scss" scoped>
 .request-payout {
   min-height: 100vh;
-  background: #f8f9fa;
 
   .request-payout-container {
     margin: 0 auto;
@@ -244,7 +243,7 @@ defineOptions({
       display: flex;
       align-items: center;
       margin: 0 0 16px;
-      color: #1a1a1a;
+      color: #fff;
       font-size: 32px;
       font-weight: 600;
 
@@ -267,7 +266,7 @@ defineOptions({
 
     .page-description {
       margin: 0;
-      color: #666;
+      color: #fff;
       font-size: 14px;
       line-height: 1.6;
     }
@@ -281,13 +280,13 @@ defineOptions({
       width: 100%;
       max-width: 700px;
       padding: 32px;
-      background: #fff;
+      background: $bg-dark-12;
       border-radius: 8px;
       box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
 
       .form-title {
         margin: 0 0 24px;
-        color: #1a1a1a;
+        color: #fff;
         font-size: 20px;
         font-weight: 600;
         text-align: center;
@@ -296,7 +295,7 @@ defineOptions({
       .note-section {
         margin-bottom: 24px;
         padding: 16px;
-        background: #fef9e7;
+        background: $bg-dark-13;
         border-radius: 6px;
 
         .note-title {
@@ -309,7 +308,7 @@ defineOptions({
         .note-mark {
           width: 60px;
           height: 22px;
-          background: #feebe7;
+          background: $bg-dark-13;
           border-radius: 9px;
           margin-bottom: 12px;
           color: $primary-color-pc;
@@ -337,7 +336,7 @@ defineOptions({
         margin-bottom: 20px;
 
         .form-label {
-          color: #333;
+          color: #fff;
           font-size: 14px;
           font-weight: 500;
           margin-bottom: 8px;

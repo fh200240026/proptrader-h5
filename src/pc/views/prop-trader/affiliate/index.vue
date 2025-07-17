@@ -38,7 +38,6 @@ defineOptions({
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background: #f9f9f9;
   font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {

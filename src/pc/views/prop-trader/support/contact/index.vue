@@ -1,6 +1,6 @@
 <template>
   <div v-el-loading="loading" class="concat-con">
-    <el-card>
+    <el-card class="dark-card">
       <div class="tip">{{ $t('PC.PROP_TRADER.CONTACT_US.TIP') }}</div>
       <div class="content">
         <div class="info-item">
@@ -55,7 +55,7 @@ onMounted(() => {
   .content {
     padding: 40px 40px 20px;
     border-radius: 12px;
-    background-color: #f6f7f8;
+    background-color: $bg-dark-13;
     display: flex;
     align-items: center;
     gap: 30px;

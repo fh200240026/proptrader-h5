@@ -1,5 +1,5 @@
 <template>
-  <el-card class="password-item">
+  <el-card class="password-item dark-card">
     <el-form
       ref="form"
       size="large"
@@ -8,6 +8,7 @@
       :rules="rules"
       label-width="auto"
       label-position="top"
+      class="dark-form"
     >
       <el-form-item :label="t('ME.SECURITY_MANAGEMENT.OLD_PASSWORD')" prop="oldPassword">
         <el-input v-model="formData.oldPassword" type="password" show-password />

@@ -2702,7 +2702,7 @@ export const PC_TEXT = {
         'li4-1': 'دورة السحب'
       },
       WORK: {
-        TITLE: 'كيف يعمل <span style="color:#e35728">تحدي V Prop Trader</span>',
+        TITLE: 'كيف يعمل <span style="color:#3B76EC">تحدي V Prop Trader</span>',
         DESC: 'اجتز مرحلة التحدي ومرحلة التقييم بنجاح لتصبح متداولًا ممولًا.',
         INSTANT: 'فوري',
         STEP1: 'خطوة واحدة',

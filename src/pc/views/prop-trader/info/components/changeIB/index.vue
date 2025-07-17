@@ -1,5 +1,5 @@
 <template>
-  <el-card class="password-item">
+  <el-card class="password-item dark-card">
     <el-form
       ref="form"
       size="large"

@@ -2724,7 +2724,7 @@ export const PC_TEXT = {
         'li4-1': 'Chu kỳ rút tiền'
       },
       WORK: {
-        TITLE: 'Cách <span style="color:#e35728">Thử thách V Prop Trader</span> hoạt động',
+        TITLE: 'Cách <span style="color:#3B76EC">Thử thách V Prop Trader</span> hoạt động',
         DESC: 'Vượt qua Giai đoạn Thử thách và Đánh giá để trở thành Prop Trader.',
         INSTANT: 'Ngay lập tức',
         STEP1: '1 Bước',

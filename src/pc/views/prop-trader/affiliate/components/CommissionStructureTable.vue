@@ -170,8 +170,6 @@ defineOptions({
   .structure-header-cell {
     height: 40px;
     padding: 0;
-    background: #fff !important;
-    border-bottom: 1px solid #e0e0e0;
 
     .cell {
       height: 100%;
@@ -208,23 +206,22 @@ defineOptions({
   .structure-cell {
     height: 55px;
     font-size: 14px;
-    border-bottom: 1px solid #f5f5f5;
 
     .row-label {
       display: flex;
       align-items: center;
-      color: #333;
+      color: #fff;
       font-weight: 500;
 
       .help-icon {
         margin-left: 4px;
-        color: #999;
+        color: #fff;
         cursor: pointer;
       }
     }
 
     .cell-value {
-      color: #333;
+      color: #fff;
       font-weight: 800;
     }
   }
