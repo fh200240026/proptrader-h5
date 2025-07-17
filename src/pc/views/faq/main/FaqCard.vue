@@ -1,10 +1,34 @@
 <template>
-  <div class="faq-card">
-    <div class="header">{{ data.faqType }}</div>
-    <div :class="['content', { 'overflow-auto': props.isOverflow }]">
+  <motion.div class="faq-card" :initial="props.motionInitial" :in-view="props.motionInView">
+    <motion.div
+      class="header"
+      :initial="{ opacity: 0, y: 20 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.1 } }"
+    >
+      {{ data.faqType }}
+    </motion.div>
+    <motion.div
+      :class="['content', { 'overflow-auto': props.isOverflow }]"
+      :initial="{ opacity: 0, y: 30 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
+    >
       <!-- 移动端布局 -->
       <template v-if="props.isMobile">
-        <div v-for="item in data.list" :key="item.id" class="mobile-question-wrapper">
+        <motion.div
+          v-for="(item, index) in data.list"
+          :key="item.id"
+          class="mobile-question-wrapper"
+          :initial="{ opacity: 0, x: -30 }"
+          :in-view="{
+            opacity: 1,
+            x: 0,
+            transition: {
+              duration: 0.4,
+              delay: index * 0.05,
+              ease: 'easeOut'
+            }
+          }"
+        >
           <div
             :class="{ active: item.question === props.activeQuestion }"
             class="faq-item"
@@ -16,25 +40,37 @@
           <div v-if="item.question === props.activeQuestion" class="mobile-detail">
             <div class="detail-content" v-html="item.content"></div>
           </div>
-        </div>
+        </motion.div>
       </template>
       <!-- 桌面端布局 -->
       <template v-else>
-        <div
-          v-for="item in data.list"
+        <motion.div
+          v-for="(item, index) in data.list"
           :key="item.id"
           :class="{ active: item.question === props.active }"
           class="faq-item"
+          :initial="{ opacity: 0, x: 0 }"
+          :in-view="{
+            opacity: 1,
+            x: 0,
+            transition: {
+              duration: 0.4,
+              delay: index * 0.05,
+              ease: 'easeOut'
+            }
+          }"
           @click="handleItemClick(item)"
         >
           <div class="question-text">{{ item.question }}</div>
-        </div>
+        </motion.div>
       </template>
-    </div>
-  </div>
+    </motion.div>
+  </motion.div>
 </template>
 
 <script setup>
+import { motion } from 'motion-v'
+
 const props = defineProps({
   data: {
     type: Object,
@@ -55,6 +91,14 @@ const props = defineProps({
   activeQuestion: {
     type: String,
     default: ''
+  },
+  motionInitial: {
+    type: Object,
+    default: () => ({})
+  },
+  motionInView: {
+    type: Object,
+    default: () => ({})
   }
 })
 

@@ -1,12 +1,22 @@
 <template>
   <div class="faq-list">
     <FaqCard
-      v-for="item in props.list"
+      v-for="(item, index) in props.list"
       :key="item.id"
       :data="item"
       :is-overflow="!props.isMobile"
       :is-mobile="props.isMobile"
       :active-question="props.modelValue?.question"
+      :motion-initial="{ opacity: 0, y: 60 }"
+      :motion-in-view="{
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: 0.5,
+          delay: index * 0.1,
+          ease: 'easeOut'
+        }
+      }"
       @change="handleChange"
     />
   </div>

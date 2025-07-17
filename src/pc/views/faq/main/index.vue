@@ -1,22 +1,37 @@
 <template>
   <TheHeader />
   <div class="faq-content">
-    <div class="title">Frequently <span class="highlight">Asked Questions</span></div>
-    <div class="search-item">
+    <motion.div
+      class="title"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.1 } }"
+    >
+      Frequently <span class="highlight">Asked Questions</span>
+    </motion.div>
+    <motion.div
+      class="search-item"
+      :initial="{ opacity: 0, y: 30 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
+    >
       <SearchInput
         v-model="searchQuery"
         :list="searchList"
         class="input-con"
         placeholder="Write here"
       />
-    </div>
-    <FaqList
-      v-if="!detailFaq.question || isMobile"
-      v-model="detailFaq"
-      :list="searchResults"
-      :is-mobile="isMobile"
-    />
-    <FaqDetail v-else v-model="detailFaq" :list="searchResults" @changeFaq="detailFaq = {}" />
+    </motion.div>
+    <motion.div
+      :initial="{ opacity: 0, y: 40 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.4 } }"
+    >
+      <FaqList
+        v-if="!detailFaq.question || isMobile"
+        v-model="detailFaq"
+        :list="searchResults"
+        :is-mobile="isMobile"
+      />
+      <FaqDetail v-else v-model="detailFaq" :list="searchResults" @changeFaq="detailFaq = {}" />
+    </motion.div>
   </div>
   <TheFooter />
 </template>
@@ -24,6 +39,7 @@
 <script setup name="FAQMain">
 import { ref, computed, onMounted, watch } from 'vue'
 // import { useI18n } from 'vue-i18n'
+import { motion } from 'motion-v'
 import { useFaqListStore } from '@/stores/faq-list'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'

@@ -1,34 +1,75 @@
 <template>
   <div class="faq-detail-con">
-    <div class="faq-list">
-      <FaqCard
-        v-for="item in props.list"
+    <motion.div
+      class="faq-list"
+      :initial="{ opacity: 0, x: -50 }"
+      :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.1 } }"
+    >
+      <motion.div
+        v-for="(item, index) in props.list"
         :key="item.id"
-        class="faq-item-card"
-        :data="item"
-        :active="props.modelValue?.question"
-        @change="handleChange"
-      />
-    </div>
-    <div class="faq-detail">
+        :initial="{ opacity: 0, y: 30 }"
+        :in-view="{
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.5,
+            delay: 0.2 + index * 0.1,
+            ease: 'easeOut'
+          }
+        }"
+      >
+        <FaqCard
+          class="faq-item-card"
+          :data="item"
+          :active="props.modelValue?.question"
+          @change="handleChange"
+        />
+      </motion.div>
+    </motion.div>
+    <motion.div
+      class="faq-detail"
+      :initial="{ opacity: 0, x: 50 }"
+      :in-view="{ opacity: 1, x: 0, transition: { duration: 0.6, delay: 0.3 } }"
+    >
       <!-- 目录 -->
-      <div class="faq-directory">
+      <motion.div
+        class="faq-directory"
+        :initial="{ opacity: 0, y: 20 }"
+        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.4 } }"
+      >
         <span class="faq-bac" @click="emits('changeFaq')">FAQ</span>
         <img class="img" src="@/assets/images/pc/san.png" alt="" />
         <span>{{ props.modelValue?.faqType }}</span>
         <img class="img" src="@/assets/images/pc/san.png" alt="" />
         <span>{{ props.modelValue?.question }}</span>
-      </div>
-      <div class="faq-content">
-        <div class="faq-question">{{ props.modelValue?.question }}</div>
-        <div class="faq-answer" v-html="formattedContent"></div>
-      </div>
-    </div>
+      </motion.div>
+      <motion.div
+        class="faq-content"
+        :initial="{ opacity: 0, y: 30 }"
+        :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.5 } }"
+      >
+        <motion.div
+          class="faq-question"
+          :initial="{ opacity: 0, y: 20 }"
+          :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.6 } }"
+        >
+          {{ props.modelValue?.question }}
+        </motion.div>
+        <motion.div
+          class="faq-answer"
+          :initial="{ opacity: 0, y: 20 }"
+          :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.7 } }"
+          v-html="formattedContent"
+        ></motion.div>
+      </motion.div>
+    </motion.div>
   </div>
 </template>
 
 <script setup>
 import { computed, watch, nextTick } from 'vue'
+import { motion } from 'motion-v'
 import FaqCard from './FaqCard.vue'
 
 const props = defineProps({

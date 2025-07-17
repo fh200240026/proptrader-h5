@@ -1,26 +1,62 @@
 <template>
-  <div v-outside="handleBlur" class="search-con" :class="{ isFocus }" @click="handleFocus">
-    <img class="search-icon" :src="isFocus ? activedIcon : searchIcon" alt="" />
-    <input v-model="value" class="seach-input" :placeholder="t('PC_SEARCH.WRITE_HRER')" />
-    <div v-if="list.length > 0" @click.stop.prevent class="search-wrappper">
+  <motion.div
+    v-outside="handleBlur"
+    class="search-con"
+    :class="{ isFocus }"
+    :initial="{ opacity: 0, scale: 0.95 }"
+    :in-view="{ opacity: 1, scale: 1, transition: { duration: 0.3 } }"
+    @click="handleFocus"
+  >
+    <motion.img
+      class="search-icon"
+      :src="isFocus ? activedIcon : searchIcon"
+      alt=""
+      :initial="{ opacity: 0, rotate: -90 }"
+      :in-view="{ opacity: 1, rotate: 0, transition: { duration: 0.4, delay: 0.1 } }"
+    />
+    <motion.input
+      v-model="value"
+      class="seach-input"
+      :placeholder="t('PC_SEARCH.WRITE_HRER')"
+      :initial="{ opacity: 0, x: 20 }"
+      :in-view="{ opacity: 1, x: 0, transition: { duration: 0.4, delay: 0.2 } }"
+    />
+    <motion.div
+      v-if="list.length > 0"
+      @click.stop.prevent
+      class="search-wrappper"
+      :initial="{ opacity: 0, y: -10 }"
+      :animate="{ opacity: 1, y: 0, transition: { duration: 0.3 } }"
+    >
       <div class="search-list">
-        <div
-          class="search-item"
-          v-for="item in filterList"
+        <motion.div
+          v-for="(item, index) in filterList"
           :key="item"
+          class="search-item"
+          :initial="{ opacity: 0, x: -20 }"
+          :animate="{
+            opacity: 1,
+            x: 0,
+            transition: {
+              duration: 0.3,
+              delay: index * 0.05,
+              ease: 'easeOut'
+            }
+          }"
           @click="handleChoose(item)"
           v-html="highlightText(item)"
-        ></div>
+        ></motion.div>
       </div>
-    </div>
-  </div>
+    </motion.div>
+  </motion.div>
 </template>
 
 <script setup>
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { motion } from 'motion-v'
 import searchIcon from '@/assets/images/pc/search.png'
 import activedIcon from '@/assets/images/pc/search-actived.png'
-import { computed } from 'vue'
 
 const props = defineProps({
   modelValue: {
