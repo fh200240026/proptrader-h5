@@ -44,7 +44,12 @@
             :src="item.content"
             controls
           />
-          <img v-if="item.readStatus" class="read-img" src="@/assets/images/chat/read.png" alt="" />
+          <img
+            v-if="item.readStatus && item.senderType === 0"
+            class="read-img"
+            src="@/assets/images/chat/read.png"
+            alt=""
+          />
         </div>
         <!-- <div :style="{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '4px' }">
           <span :class="`dot ${item.readStatus ? ' is-read' : ''}`"></span>
