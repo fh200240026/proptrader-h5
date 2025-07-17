@@ -40,63 +40,74 @@ const emits = defineEmits(['change'])
 
 <style lang="scss" scoped>
 .faq-card {
-  width: 450px;
-  border-radius: 16px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  width: 450px;
+
+  // border-radius: 16px;
+  overflow: hidden;
+
   .header {
-    height: 60px;
-    color: #fff;
-    background-color: #064854;
-    font-size: 20px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    height: 60px;
+    background: rgb(255 255 255 / 11%);
+    color: #fff;
+    font-size: 20px;
   }
+
   .content {
-    padding: 20px 0;
-    background-color: #fff;
     flex: 1;
+    padding: 20px 0;
+    background: rgb(255 255 255 / 8%);
+
     &.overflow-auto {
       max-height: 440px;
       overflow-y: auto;
     }
+
     .faq-item {
-      font-size: 16px;
-      font-weight: 500;
-      height: 80px;
-      padding: 0 32px 0 60px;
+      position: relative;
       display: flex;
       align-items: center;
-      position: relative;
+      height: 80px;
+      padding: 0 32px 0 60px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
       cursor: pointer;
+
       &::before {
-        content: '';
         position: absolute;
-        left: 32px;
         top: 50%;
-        transform: translateY(-50%);
+        left: 32px;
         width: 8px;
         height: 8px;
-        border-radius: 50%;
-        background-color: $primary-color;
-      }
-      &::after {
         content: '';
-        width: calc(100% - 64px);
-        height: 0px;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        background-color: #3b76ec;
+      }
+
+      &::after {
         position: absolute;
-        left: 32px;
         bottom: 0;
-        border-bottom: 1px solid #f2f2f2;
+        left: 32px;
+        width: calc(100% - 64px);
+        height: 0;
+        content: '';
+        border-bottom: 1px solid rgb(160 191 255 / 20%);
       }
+
       &:hover {
-        color: $primary-color;
+        color: #a0bfff;
       }
+
       &.active {
-        background: rgba(226, 87, 40, 0.2);
-        color: $primary-color;
+        background: rgb(160 191 255 / 20%);
+        color: #a0bfff;
+
         &::after {
           display: none;
         }

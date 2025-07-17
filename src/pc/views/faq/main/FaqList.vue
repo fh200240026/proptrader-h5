@@ -4,7 +4,9 @@
       v-for="item in props.list"
       :key="item.id"
       :data="item"
-      is-overflow
+      :is-overflow="!props.isMobile"
+      :is-mobile="props.isMobile"
+      :active-question="props.modelValue?.question"
       @change="handleChange"
     />
   </div>
@@ -20,20 +22,44 @@ const props = defineProps({
   modelValue: {
     type: Object,
     default: () => ({})
+  },
+  isMobile: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emits = defineEmits(['update:modelValue'])
 const handleChange = data => {
-  emits('update:modelValue', data)
+  // 在移动端时，如果点击的是同一个问题，则清空选择（收起详情）
+  if (props.isMobile && props.modelValue?.question === data.question) {
+    emits('update:modelValue', {})
+  } else {
+    emits('update:modelValue', data)
+  }
 }
 </script>
 
 <style lang="scss" scoped>
 .faq-list {
   display: flex;
-  gap: 56px;
+  justify-content: center;
+  margin: 0 1.65rem;
+  gap: 0.56rem;
   flex-wrap: wrap;
-  margin: 0 229px;
+
+  // 平板响应式
+  @media (width <= 1200px) {
+    gap: 0.4rem;
+    margin: 0 1.15rem;
+  }
+
+  // 手机响应式
+  @media (width <= 768px) {
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0.4rem;
+    gap: 0.3rem;
+  }
 }
 </style>

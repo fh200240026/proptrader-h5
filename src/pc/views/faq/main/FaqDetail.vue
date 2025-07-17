@@ -69,7 +69,7 @@ watch(
     if (newQuestion && newQuestion !== oldQuestion) {
       nextTick(() => {
         // 找到正确的滚动容器
-        const scrollContainer = document.querySelector('.scroll-wrapper')
+        const scrollContainer = document.querySelector('.faq-content')
         if (!scrollContainer) {
           console.warn('无法找到滚动容器 .scroll-wrapper')
           return
@@ -86,8 +86,8 @@ watch(
           const elementTopInContainer =
             elementRect.top - containerRect.top + scrollContainer.scrollTop
 
-          // 根据1920px设计稿基准计算偏移量 (100px / 1920px = 5.208333vw)
-          const offsetPx = (window.innerWidth * 120) / 1920
+          // 根据1920px设计稿基准计算偏移量 (120px / 1920px = 1.2rem)
+          const offsetPx = (window.innerWidth * 1.2) / 19.2
 
           // 滚动到该位置，留一些顶部间距
           scrollContainer.scrollTo({
@@ -110,36 +110,50 @@ watch(
 <style lang="scss" scoped>
 .faq-detail-con {
   display: flex;
-  gap: 40px;
-  padding: 0 229px;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0 1.65rem;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  overflow: hidden;
 
   .faq-list {
+    flex: 1;
+    min-width: 0;
+    max-width: 33.33%;
+    overflow: hidden;
+
     .faq-item-card {
       border-radius: 0;
 
       &:first-child {
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
+        border-top-left-radius: 0.16rem;
+        border-top-right-radius: 0.16rem;
       }
 
       &:last-child {
-        border-bottom-left-radius: 16px;
-        border-bottom-right-radius: 16px;
+        border-bottom-left-radius: 0.16rem;
+        border-bottom-right-radius: 0.16rem;
       }
     }
   }
 
   .faq-detail {
-    flex: 1;
+    flex: 2;
+    min-width: 0;
+    max-width: 66.67%;
+    overflow: hidden;
 
     .faq-directory {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 0.12rem;
+      margin-bottom: 0.12rem;
       color: #fff;
-      font-size: 16px;
+      font-size: 0.16rem;
       line-height: 1.5;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
 
       .faq-bac {
         cursor: pointer;
@@ -150,18 +164,20 @@ watch(
       }
 
       .img {
-        height: 8px;
+        height: 0.08rem;
       }
     }
 
     .faq-content {
-      background-color: #fff;
-      border-radius: 16px;
+      // background-color: #fff;
+      color: #fff;
+      border-radius: 0.16rem;
 
       .faq-question {
         position: relative;
-        padding: 32px 32px 24px;
-        font-size: 18px;
+        padding: 0.32rem 0.32rem 0.24rem;
+        background: rgb(255 255 255 / 11%);
+        font-size: 0.18rem;
         font-weight: 500;
         line-height: 1.5;
         border-bottom: 1px solid #f2f2f2;
@@ -171,20 +187,111 @@ watch(
           top: 50%;
           left: 0;
           display: block;
-          width: 4px;
-          height: 24px;
-          margin-top: 2px;
+          width: 0.04rem;
+          height: 0.24rem;
+          margin-top: 0.02rem;
           content: '';
-          background-color: $primary-color;
+          background-color: #3b76ec;
           transform: translateY(-50%);
         }
       }
 
       .faq-answer {
-        padding: 20px 32px 64px;
-        font-size: 16px;
+        padding: 0.2rem 0.32rem 0.64rem;
+        background: rgb(255 255 255 / 8%);
+        font-size: 0.16rem;
         font-weight: normal;
-        line-height: 24px;
+        line-height: 0.24rem;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+    }
+  }
+
+  // 平板响应式
+  @media (width <= 1200px) {
+    gap: 0.3rem;
+    padding: 0 1.15rem;
+
+    .faq-list {
+      max-width: 35%;
+    }
+
+    .faq-detail {
+      max-width: 65%;
+
+      .faq-directory {
+        font-size: 0.14rem;
+        gap: 0.1rem;
+        margin-bottom: 0.1rem;
+
+        .img {
+          height: 0.06rem;
+        }
+      }
+
+      .faq-content {
+        .faq-question {
+          padding: 0.25rem 0.25rem 0.2rem;
+          font-size: 0.16rem;
+
+          &::before {
+            width: 0.03rem;
+            height: 0.2rem;
+          }
+        }
+
+        .faq-answer {
+          padding: 0.15rem 0.25rem 0.5rem;
+          font-size: 0.14rem;
+          line-height: 0.22rem;
+        }
+      }
+    }
+  }
+
+  // 手机响应式
+  @media (width <= 768px) {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0 0.4rem;
+
+    .faq-list {
+      order: 2;
+      max-width: 100%;
+    }
+
+    .faq-detail {
+      order: 1;
+      max-width: 100%;
+
+      .faq-directory {
+        font-size: 0.12rem;
+        gap: 0.08rem;
+        margin-bottom: 0.08rem;
+        flex-wrap: wrap;
+
+        .img {
+          height: 0.05rem;
+        }
+      }
+
+      .faq-content {
+        .faq-question {
+          padding: 0.2rem 0.2rem 0.15rem;
+          font-size: 0.14rem;
+
+          &::before {
+            width: 0.025rem;
+            height: 0.15rem;
+          }
+        }
+
+        .faq-answer {
+          padding: 0.12rem 0.2rem 0.4rem;
+          font-size: 0.12rem;
+          line-height: 0.18rem;
+        }
       }
     }
   }

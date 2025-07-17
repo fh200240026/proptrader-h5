@@ -1,28 +1,23 @@
 <template>
-  <div class="faq-detail">
-    <sub-page-layout :title="faqData?.question">
-      <!-- 面包屑导航 -->
+  <div class="faq-detail-page">
+    <TheHeader />
+    <div class="page-container">
+      <!-- Breadcrumb Navigation -->
       <div class="breadcrumb">
         <span class="link" @click="router.push({ name: ROUTES.FAQ })">FAQ</span>
-        <span class="separator">&lt;</span>
+        <span class="separator">/</span>
         <span class="link" @click="router.back()">{{ faqData?.faqType }}</span>
-        <span class="separator">&lt;</span>
+        <span class="separator">/</span>
         <span class="current">{{ faqData?.question }}</span>
       </div>
 
-      <!-- 内容区域 -->
-      <div class="content-container">
-        <div class="header-line" />
-        <div class="content-card">
-          <div class="content-wrapper" v-pseudo-class:before="'gradient-border-1'">
-            <div class="caontent-scroll-container">
-              <h2 class="title">{{ faqData?.question }}</h2>
-              <div class="content" v-html="faqData?.content"></div>
-            </div>
-          </div>
-        </div>
+      <!-- Content Area -->
+      <div class="content-card">
+        <h2 class="title">{{ faqData?.question }}</h2>
+        <div class="content" v-html="faqData?.content"></div>
       </div>
-    </sub-page-layout>
+    </div>
+    <TheFooter />
   </div>
 </template>
 
@@ -31,7 +26,8 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useFaqListStore } from '@/stores/faq-list'
-import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import TheHeader from '@/components/layout/TheHeader.vue'
+import TheFooter from '@/components/layout/TheFooter.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -63,130 +59,70 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.faq-detail {
-  height: 100%;
+.faq-detail-page {
+  background: #060818;
+  color: #fff;
+}
+
+.page-container {
+  margin: 0 auto;
+  padding: 150px 20px 80px;
+  max-width: 1200px;
 }
 
 .breadcrumb {
-  position: relative;
-  z-index: 200;
   display: flex;
   align-items: center;
-  margin: 20px;
-  padding: 12px 16px;
-  background: $bg-dark-2;
-  color: $text-white-0;
-  font-size: 13px;
-  min-height: 40px;
-  gap: 8px;
-  line-height: 15px;
+  padding: 16px 20px;
+  background-color: rgb(38 43 63 / 50%);
+  border: 1px solid rgb(130 151 192 / 20%);
+  border-radius: 12px;
+  color: #8297c0;
+  font-size: 14px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
-  border-radius: 13px;
+  gap: 8px;
 
   .link {
-    color: $text-white-0;
     cursor: pointer;
 
     &:hover {
-      color: $primary-color;
+      color: #fff;
     }
   }
 
   .separator {
-    color: $text-white-0;
+    color: #555e75;
   }
 
   .current {
-    color: $text-white-0;
-    font-family: $font-family-bold;
+    color: #fff;
+    font-weight: 600;
   }
 }
 
-.content-container {
-  position: relative;
-  z-index: 100;
-  height: calc(100% - var(--van-nav-bar-height) - 75px);
-  margin: 0 0 5px;
-  padding: 0 20px;
+.content-card {
+  padding: 40px;
+  background: rgb(18 21 40 / 70%);
+  border-radius: 16px;
+  border: 1px solid rgb(130 151 192 / 20%);
 
-  .header-line {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    z-index: 5;
-
-    &::before {
-      content: '';
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      z-index: 10;
-      width: 16px;
-      height: 4px;
-      background: $bg-white-0;
-      border-radius: 2px;
-      transform: translateX(-50%);
-    }
-
-    &::after {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      z-index: 8;
-      width: 100px;
-      height: 200px;
-      background: $bg-dark-1;
-      content: '';
-      border-radius: 50%;
-      transform: translateX(-50%);
-    }
+  .title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
   }
 
-  .content-card {
-    height: 100%;
-    padding: 25px 10px;
-    background: $bg-dark-4;
-    border-radius: 20px;
+  .content {
+    color: #a0bfff;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
 
-    .content-wrapper {
-      position: relative;
-      height: 100%;
-      margin: 10px 0 0;
-      padding: 0 4px 16px;
-    }
-
-    .caontent-scroll-container {
-      position: absolute;
-      inset: 0;
-      padding: 10px 4px 16px;
-      border-radius: 24px;
-      overflow: hidden auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: none;
-    }
-
-    .title {
-      margin: 0 -4px;
-      padding: 10px 20px;
-      color: $text-white-0;
-      font-family: $font-family-bold;
-      font-size: 20px;
-      line-height: 28px;
-    }
-
-    .content {
-      padding: 10px 16px;
-      background: rgb(255 255 255 / 5%);
-      color: $text-white-0;
-      font-size: 14px;
-      border-radius: 13px;
-      line-height: 20px;
-      white-space: pre-wrap;
-
-      a {
-        color: $primary-color;
-        text-decoration: underline;
-      }
+    :deep(a) {
+      color: #a0bfff;
+      text-decoration: underline;
     }
   }
 }
