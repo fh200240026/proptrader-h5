@@ -2708,7 +2708,7 @@ export const PC_TEXT = {
         'li4-1': 'รอบการจ่ายเงิน'
       },
       WORK: {
-        TITLE: 'วิธีการทำงานของ <span style="color:#e35728">V Prop Trader Challenge</span>',
+        TITLE: 'วิธีการทำงานของ <span style="color:#3B76EC">V Prop Trader Challenge</span>',
         DESC: 'ผ่านช่วงความท้าทายและช่วงประเมินผลสำเร็จเพื่อเป็น Prop Trader',
         INSTANT: 'ทันที',
         STEP1: '1 ขั้นตอน',

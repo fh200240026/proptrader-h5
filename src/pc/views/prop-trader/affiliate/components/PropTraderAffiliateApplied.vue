@@ -665,7 +665,6 @@ defineOptions({
 <style lang="scss" scoped>
 .prop-trader-affiliate-applied {
   min-height: 100vh;
-  background: #f8f9fa;
 
   .page-header {
     text-align: center;
@@ -673,21 +672,21 @@ defineOptions({
 
     .page-title {
       margin: 0 0 8px;
-      color: #1a1a1a;
+      color: #fff;
       font-size: 32px;
       font-weight: 600;
     }
 
     .page-subtitle {
       margin: 0 0 8px;
-      color: $primary-color;
+      color: $primary-color-pc;
       font-size: 24px;
       font-weight: 600;
     }
 
     .page-description {
       margin: 0;
-      color: #666;
+      color: #fff;
       font-size: 16px;
     }
   }
@@ -710,9 +709,8 @@ defineOptions({
       align-items: center;
       flex: 1;
       padding: 24px;
-      background: #fff;
       border-radius: 8px;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+      background-color: $bg-dark-12;
 
       .commission-info {
         display: flex;
@@ -727,7 +725,7 @@ defineOptions({
 
         .commission-details {
           .commission-label {
-            color: #333;
+            color: #fff;
             font-size: 14px;
             font-weight: 500;
             margin-bottom: 4px;
@@ -736,13 +734,13 @@ defineOptions({
           .commission-level-info {
             display: flex;
             align-items: center;
-            color: #666;
+            color: #fff;
             font-size: 12px;
 
             .help-icon {
               margin-left: 4px;
               cursor: pointer;
-              color: #999;
+              color: #fff;
               font-size: 14px;
             }
           }
@@ -754,16 +752,6 @@ defineOptions({
         color: $primary-color;
         font-size: 24px;
         font-weight: bold;
-      }
-
-      .withdraw-btn {
-        background: $primary-color;
-        border-color: $primary-color;
-
-        &:hover {
-          background: #d45124;
-          border-color: #d45124;
-        }
       }
     }
 
@@ -787,14 +775,14 @@ defineOptions({
   .details-section {
     margin-bottom: 24px;
     padding: 24px;
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
 
     .filter-wrapper {
       margin-bottom: 24px;
       padding: 24px 16px;
-      border: 1px solid #f0f0f0;
+      border: 1px solid $bg-dark-14;
       border-radius: 8px;
 
       .filter-form {
@@ -817,7 +805,7 @@ defineOptions({
           gap: 8px;
 
           label {
-            color: #333;
+            color: #fff;
             font-size: 14px;
             font-weight: 500;
           }
@@ -838,10 +826,9 @@ defineOptions({
     }
 
     .commission-result-wrapper {
-      background: #fff;
+      background: $bg-dark-12;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
     }
 
     .sales-stats {
@@ -856,12 +843,12 @@ defineOptions({
         gap: 8px;
 
         .stat-label {
-          color: #666;
+          color: #fff;
           font-size: 14px;
         }
 
         .stat-value {
-          color: $primary-color;
+          color: $primary-color-pc;
           font-size: 16px;
           font-weight: bold;
         }
@@ -877,7 +864,7 @@ defineOptions({
         border-top: 1px solid #f0f0f0;
 
         .page-info {
-          color: #666;
+          color: #fff;
           font-size: 14px;
         }
       }
@@ -889,26 +876,24 @@ defineOptions({
 
     .section-title {
       margin: 0 0 16px;
-      color: #333;
+      color: #fff;
       font-size: 20px;
       font-weight: 600;
     }
 
     .withdrawal-table-wrapper {
-      background: #fff;
+      background: $bg-dark-12;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
 
       .pagination-wrapper {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 16px 24px;
-        border-top: 1px solid #f0f0f0;
 
         .page-info {
-          color: #666;
+          color: #fff;
           font-size: 14px;
         }
       }
@@ -926,9 +911,8 @@ defineOptions({
     min-height: 70px;
 
     // border: 0.5px solid rgb(0 0 0 / 15%);
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
 
     .invite-mark {
       position: absolute;
@@ -972,7 +956,7 @@ defineOptions({
         justify-content: center;
         align-items: center;
         width: 100%;
-        color: #333;
+        color: #fff;
         font-size: 14px;
         font-weight: 500;
         text-align: center;
@@ -980,7 +964,7 @@ defineOptions({
         transition: color 0.3s ease;
 
         &:hover {
-          color: $primary-color;
+          color: $primary-color-pc;
         }
 
         span {
@@ -988,14 +972,14 @@ defineOptions({
         }
 
         .option-icon {
-          color: #888;
+          color: #fff;
           font-size: 16px;
           margin-left: 8px;
           transition: color 0.3s ease;
         }
 
         &:hover .option-icon {
-          color: $primary-color;
+          color: $primary-color-pc;
         }
 
         .link-icon {
@@ -1027,26 +1011,16 @@ defineOptions({
   .withdrawal-header-cell {
     height: 56px;
     padding: 16px;
-    background: #fafafa !important;
-    color: #333 !important;
     font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
   }
 
   .details-cell,
   .withdrawal-cell {
     height: 64px;
     padding: 16px;
-    color: #333;
+    color: #fff;
     font-size: 14px;
-    border-bottom: 1px solid #f5f5f5;
-  }
-
-  .el-table__row {
-    &:hover {
-      background-color: #f8f9fa !important;
-    }
   }
 }
 </style>

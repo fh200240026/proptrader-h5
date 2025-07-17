@@ -102,15 +102,16 @@ $margin-bottom: 87.5px;
   height: 80em;
   font-family: $font-family-sf-ui-display;
   font-size: 0.46vw;
-  background-image: url('@/pc/assets/images/home/pc-home-banner1@2x.png');
+  background-image: url('@/pc/assets/images/home/banner.png');
   background-size: cover;
   background-repeat: no-repeat;
+  background-position: center;
   background-color: #05064c;
   margin-bottom: $margin-bottom;
 
   .info-content {
     padding: 15em 10.9em 0;
-    color: #333;
+    color: #fff;
 
     .info-item {
       font-size: 3.6em;
@@ -120,7 +121,7 @@ $margin-bottom: 87.5px;
 
     .primary-info {
       margin: 1em 0 0.8em;
-      color: $primary-color;
+      color: $primary-color-home;
       line-height: 0.52;
     }
 
@@ -151,7 +152,7 @@ $margin-bottom: 87.5px;
         background-color: #fff;
 
         &.primary {
-          background-color: $primary-color;
+          background-color: $primary-color-home;
           color: #fff;
         }
       }
@@ -166,7 +167,7 @@ $margin-bottom: 87.5px;
     max-width: 100%;
     height: $scroll-height;
     border-radius: 0.8em;
-    background-color: #fff;
+    background-color: $bg-dark-12;
     transform: translateX(-50%) translateY(50%);
 
     .swiper-con {
@@ -190,7 +191,7 @@ $margin-bottom: 87.5px;
         min-width: 100%;
 
         h3 {
-          color: $primary-color-pc;
+          color: $primary-color-home;
           font-size: 26px;
           font-weight: 600;
           line-height: 33px;

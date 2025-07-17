@@ -65,7 +65,11 @@
       </div>
     </div>
     <div class="quick-switch">
-      <el-switch v-model="quick" size="large"></el-switch>
+      <el-switch
+        v-model="quick"
+        size="large"
+        style="--el-switch-on-color: #3b76ec; --el-switch-off-color: #172542"
+      ></el-switch>
       <span style="margin-left: 10px">{{
         $t('PC.PROP_TRADER.HOME.CHALLENGE.QUICK_OVERVIEW')
       }}</span>
@@ -642,15 +646,15 @@ const getEmbedVideoUrl = videoUrl => {
 <style lang="scss" scoped>
 .challenge-container {
   padding: 96px 65px 30px;
-  background-color: #e8e9ed;
   font-family: $font-family-sf-ui-display;
+  background-color: #0e1117;
 
   *:not(.el-icon, .el-icon *) {
     font-family: $font-family-sf-ui-display;
   }
 
   .color-primary {
-    color: $primary-color;
+    color: $primary-color-home;
   }
 
   .mb-12 {
@@ -689,12 +693,12 @@ const getEmbedVideoUrl = videoUrl => {
       height: 50px;
       font-size: 16px;
       font-weight: bold;
-      background-color: #f4f4f4;
+      background-color: $bg-dark-13;
       cursor: pointer;
       border-radius: 8px;
 
       &.active {
-        background-color: #06869c;
+        background-color: $bg-dark-14;
         color: #fff;
       }
 
@@ -709,7 +713,7 @@ const getEmbedVideoUrl = videoUrl => {
     display: flex;
     align-items: center;
     margin-bottom: 20px;
-    color: rgb(3 72 84);
+    color: $primary-color-home;
     font-size: 16px;
     font-weight: bold;
   }
@@ -727,35 +731,37 @@ const getEmbedVideoUrl = videoUrl => {
   }
 
   :deep(.challenge-table) {
+    background-color: transparent;
+    .el-table__inner-wrapper {
+      &::before {
+        display: none;
+      }
+    }
     .el-table__header {
+      tr {
+        background-color: $bg-dark-13;
+      }
       th {
         padding: 16px;
         color: #fff;
-      }
-
-      .challenge-phase-header {
-        background: rgb(129 129 129);
-      }
-
-      .evaluation-phase-header {
-        background: linear-gradient(to right, rgb(6 134 156) 10%, rgb(3 72 84) 100%);
-      }
-
-      .prop-trader-header {
-        background: linear-gradient(to right, rgb(235 132 98) 10%, rgb(252 93 41) 100%);
+        background-color: $bg-dark-13;
+        border-bottom: none;
       }
     }
 
     .el-table__body {
+      tr {
+        background-color: transparent;
+      }
       td {
         padding: 16px;
-        color: rgba(#000, 0.88);
-        border-bottom: 1px dashed #c6c6c6;
+        color: #fff;
+        background-color: transparent;
+        border-bottom: none;
       }
 
       td:first-child {
-        background: #fafafa;
-        border-right: 1px solid #e5e5e5;
+        border-right: none;
         font-weight: bold;
       }
 
@@ -785,7 +791,7 @@ const getEmbedVideoUrl = videoUrl => {
 
       .expand-icon {
         transition: transform 0.3s;
-        color: #000;
+        color: #fff;
         cursor: pointer;
 
         &.is-expanded {
@@ -819,10 +825,10 @@ const getEmbedVideoUrl = videoUrl => {
       flex-direction: column;
       align-items: center;
       padding: 20px;
-      color: #555;
+      color: #fff;
       font-size: 14px;
-      background-color: #f5f5f5;
-      box-shadow: inset 0 1px 12px -5px;
+      background-color: $bg-dark-12;
+      border-bottom: nne;
 
       .expand-content {
         width: 100%;
@@ -889,7 +895,7 @@ const getEmbedVideoUrl = videoUrl => {
     padding: 16px;
     color: #fff;
     text-align: center;
-    background-color: #818181;
+    background-color: $bg-dark-13;
     line-height: 1.2;
 
     // border-top-left-radius: 16px;

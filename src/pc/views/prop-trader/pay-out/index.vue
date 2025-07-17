@@ -193,7 +193,6 @@ defineOptions({
 <style lang="scss" scoped>
 .prop-trader-pay-out {
   min-height: 100vh;
-  background: #f8f9fa;
 
   .pay-out-container {
     margin: 0 auto;
@@ -205,19 +204,19 @@ defineOptions({
 
     .page-title {
       margin: 0 0 24px;
-      color: #1a1a1a;
+      color: #fff;
       font-size: 32px;
       font-weight: 600;
     }
 
     .page-description {
       padding: 24px;
-      background: #fff;
+      background: $bg-dark-12;
       border-radius: 8px;
 
       .sub-title {
         margin: 0 0 12px;
-        color: #1a1a1a;
+        color: #fff;
         font-size: 18px;
         font-weight: 600;
       }
@@ -225,7 +224,7 @@ defineOptions({
       .description-text {
         max-width: 50%;
         margin: 0 0 20px;
-        color: #666;
+        color: #fff;
         font-size: 14px;
         line-height: 1.6;
       }
@@ -245,7 +244,7 @@ defineOptions({
   }
 
   .pay-out-table-wrapper {
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
@@ -263,40 +262,26 @@ defineOptions({
   .table-header-cell {
     height: 56px;
     padding: 16px;
-    background: #fafafa !important;
-    color: #333 !important;
     font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
   }
 
   .table-cell {
     height: 80px;
     padding: 16px;
     font-size: 14px;
-    border-bottom: 1px solid #f5f5f5;
   }
-
-  .el-table__row {
-    &:hover {
-      background-color: #f8f9fa !important;
-    }
-  }
-
   .login-cell {
-    color: #333;
     font-size: 14px;
     font-weight: 600;
   }
 
   .type-cell {
-    color: #333;
     font-size: 14px;
     font-weight: 500;
   }
 
   .amount-cell {
-    color: #333;
     font-size: 14px;
     font-weight: 600;
   }
@@ -341,7 +326,6 @@ defineOptions({
   }
 
   .create-time-cell {
-    color: #333;
     font-size: 14px;
   }
 }

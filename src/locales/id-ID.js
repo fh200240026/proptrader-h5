@@ -2726,7 +2726,7 @@ export const PC_TEXT = {
         'li4-1': 'Siklus Pembayaran'
       },
       WORK: {
-        TITLE: 'Bagaimana <span style="color:#e35728">Tantangan V Prop Trader</span> Bekerja',
+        TITLE: 'Bagaimana <span style="color:#3B76EC">Tantangan V Prop Trader</span> Bekerja',
         DESC: 'Berhasil melewati Fase Tantangan dan Fase Evaluasi untuk menjadi Prop Trader.',
         INSTANT: 'Instan',
         STEP1: '1 Langkah',

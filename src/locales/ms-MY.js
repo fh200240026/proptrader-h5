@@ -2725,7 +2725,7 @@ export const PC_TEXT = {
         'li4-1': 'Kitaran Pembayaran'
       },
       WORK: {
-        TITLE: 'Bagaimana <span style="color:#e35728">Cabaran V Prop Trader</span> Berfungsi',
+        TITLE: 'Bagaimana <span style="color:#3B76EC">Cabaran V Prop Trader</span> Berfungsi',
         DESC: 'Lulus Fasa Cabaran dan Fasa Penilaian dengan jayanya untuk menjadi Prop Trader.',
         INSTANT: 'Segera',
         STEP1: '1 Langkah',

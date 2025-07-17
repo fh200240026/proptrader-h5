@@ -8,7 +8,7 @@
         :name="item.value"
       ></el-tab-pane>
     </el-tabs>
-    <el-card style="margin-bottom: 20px">
+    <el-card style="margin-bottom: 20px" class="dark-card">
       <div class="coupon-description">{{ currentDescription }}</div>
       <!-- 邀请链接 -->
       <div class="invite-link" v-if="currentTypeTab === COUPON_TYPE.REFERRAL">
@@ -161,7 +161,7 @@ onMounted(() => {
   padding: 30px;
   .coupon-description {
     font-size: 12px;
-    color: rgba(0, 0, 0, 0.88);
+    color: #fff;
   }
 
   .invite-link {

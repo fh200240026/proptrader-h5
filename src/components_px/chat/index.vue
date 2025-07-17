@@ -3,6 +3,7 @@
     <div class="header">
       <div v-if="!props.hideHeader" class="header-title">
         <span>{{ $t('CHAT.TITLE') }}</span>
+        <img class="close-img" src="@/assets/images/chat/close.png" alt="" @click="handleClose" />
       </div>
       <slot name="header"></slot>
     </div>
@@ -39,6 +40,12 @@ const props = defineProps({
     default: true
   }
 })
+
+const emit = defineEmits(['close'])
+
+const handleClose = () => {
+  emit('close')
+}
 
 const router = useRouter()
 const { t } = useI18n()
@@ -102,6 +109,14 @@ watch(
       letter-spacing: 0%;
       text-align: center;
       vertical-align: middle;
+      position: relative;
+      .close-img {
+        width: 20px;
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        cursor: pointer;
+      }
     }
   }
   .body {

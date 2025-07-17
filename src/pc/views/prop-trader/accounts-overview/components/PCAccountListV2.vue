@@ -662,11 +662,11 @@ const handleChangePassword = type => {
 
   .account-card {
     margin-bottom: 16px;
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
     transition: all 0.3s ease;
+    border: none;
 
     &:hover {
       box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
@@ -697,7 +697,7 @@ const handleChangePassword = type => {
     .login-row {
       display: flex;
       align-items: center;
-      color: #333;
+      color: #fff;
       font-size: 16px;
       margin-bottom: 12px;
       font-weight: 500;
@@ -711,7 +711,7 @@ const handleChangePassword = type => {
         display: inline-flex;
         align-items: center;
         padding: 4px 10px;
-        background: #fff;
+        background: $bg-dark-12;
         color: #fff;
         font-size: 13px;
         font-weight: 500;
@@ -812,13 +812,13 @@ const handleChangePassword = type => {
       }
 
       .info-label {
-        color: #a2acbd;
+        color: #fff;
         margin-right: 6px;
         font-size: 14px;
       }
 
       .info-value {
-        color: #333;
+        color: #fff;
         font-size: 14px;
         font-weight: 500;
       }
@@ -834,12 +834,12 @@ const handleChangePassword = type => {
       }
 
       .text-canceled {
-        color: #909399; /* 灰色 */
+        color: $text-white-0; /* 灰色 */
         font-weight: bold;
       }
 
       .text-not-started {
-        color: #606266; /* 深灰色 */
+        color: $text-gray-1; /* 深灰色 */
         font-weight: normal;
       }
 
@@ -882,7 +882,7 @@ const handleChangePassword = type => {
     .divider {
       width: 100%;
       height: 1px;
-      background-color: #eaeaea;
+      background-color: $bg-dark-14;
       margin: 10px 0;
     }
 
@@ -904,6 +904,9 @@ const handleChangePassword = type => {
           margin-left: 0;
           border-radius: 4px;
           height: 32px;
+          background-color: $bg-dark-14;
+          color: #fff;
+          border: none;
 
           .el-icon {
             margin-right: 5px;

@@ -3,7 +3,7 @@
     <div class="title" v-html="$t('PC.PROP_TRADER.HOME.WORK.TITLE')"></div>
     <div class="desc">{{ $t('PC.PROP_TRADER.HOME.WORK.DESC') }}</div>
     <div class="tab-con">
-      <el-segmented v-model="type" :options="tabs" style="background-color: #eee" />
+      <el-segmented v-model="type" :options="tabs" />
     </div>
     <div :class="['card-list', `type-${type}`]">
       <div v-if="type !== 0" class="card-item left">
@@ -19,19 +19,19 @@
             </div>
             <div class="step-list">
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_1') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_2') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_3') }}
@@ -48,19 +48,19 @@
             </div>
             <div class="step-list">
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_1') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_2') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_3') }}
@@ -81,7 +81,7 @@
           </div>
           <div class="step-list">
             <div v-for="item in propTraderList" :key="item" class="step-li">
-              <el-icon style="font-size: 24px; color: #e35728; margin-right: 10px"
+              <el-icon style="font-size: 24px; color: #3b76ec; margin-right: 10px"
                 ><CircleCheckFilled /></el-icon
               >{{ item }}
             </div>
@@ -139,7 +139,7 @@ const propTraderList = computed(() =>
     font-size: 40px;
     line-height: 50px;
     text-align: center;
-    color: #262729;
+    color: #fff;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -156,6 +156,15 @@ const propTraderList = computed(() =>
     display: flex;
     justify-content: center;
     margin-bottom: 30px;
+    .el-segmented {
+      background-color: $bg-dark-13;
+      --el-segmented-item-selected-color: #fff;
+      --el-segmented-item-selected-bg-color: #172542;
+      --el-segmented-item-hover-color: #fff;
+      --el-segmented-item-hover-bg-color: #172542;
+      --el-segmented-item-active-color: #fff;
+      --el-segmented-item-active-bg-color: #172542;
+    }
   }
   .card-list {
     display: flex;
@@ -168,7 +177,7 @@ const propTraderList = computed(() =>
         padding: 12px 20px;
         text-align: center;
         color: #fff;
-        background: linear-gradient(270deg, #034854 0%, #06869c 100%);
+        background: $bg-dark-15;
         font-size: 18px;
         font-weight: 600;
       }
@@ -211,7 +220,7 @@ const propTraderList = computed(() =>
         }
       }
       .left-content {
-        border: 4px solid #079fba;
+        border: 4px solid $bg-dark-15;
         display: flex;
         flex: 1;
         border-top: none;
@@ -221,14 +230,14 @@ const propTraderList = computed(() =>
         display: flex;
         flex-direction: column;
         .card-content:nth-of-type(2) {
-          border-left: 4px solid #079fba;
+          border-left: 4px solid $bg-dark-15;
         }
       }
       &.right {
         flex: 1;
-        border: 4px solid #e35728;
+        border: 4px solid $primary-color-home;
         .card-header {
-          background: #e35728;
+          background: $primary-color-home;
         }
       }
     }

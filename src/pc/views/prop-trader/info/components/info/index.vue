@@ -1,5 +1,5 @@
 <template>
-  <el-card>
+  <el-card class="dark-card">
     <div class="info-con">
       <!-- <div v-if="[0, 2].includes(userStore.userInfo.type)" style="padding: 12px 0">
         <el-button type="primary" :loading="applyLoading" @click="handleApply">{{

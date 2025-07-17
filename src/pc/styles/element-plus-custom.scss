@@ -38,7 +38,15 @@
 
 // 按钮样式
 .el-button {
+  --el-button-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-button-border-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-button-text-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-button-hover-border-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-button-hover-bg-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-button-hover-text-color: #{color.adjust(#ffffff, $lightness: 10%)};
   &--primary {
+    --el-button-bg-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+    --el-button-text-color: #{color.adjust(#ffffff, $lightness: 10%)};
     --el-button-hover-bg-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
     --el-button-hover-border-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
     --el-button-active-bg-color: #{color.adjust($primary-color-pc, $lightness: -10%)};
@@ -48,9 +56,14 @@
 
 // 表格样式
 .el-table {
-  --el-table-header-bg-color: #f8f9fa;
-  --el-table-row-hover-bg-color: #f8f9fa;
-  --el-table-border-color: #f1f3f4;
+  --el-table-header-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-table-border-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-table-text-color: #fff;
+  --el-table-header-text-color: #fff;
+  --el-table-bg-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
+  --el-table-tr-bg-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
+  --el-table-row-hover-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-table-stripe-row-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
 }
 
 // Loading组件样式自定义
@@ -89,5 +102,30 @@
         background-color: rgb(255 255 255 / 20%) !important;
       }
     }
+  }
+}
+
+.el-pagination{
+  --el-pagination-button-disabled-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-pagination-bg-color:#{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-pagination-button-color:#ffffff;
+  .el-pagination__total{
+    color: #fff !important;
+  }
+}
+
+.el-tabs__item{
+  --el-text-color-primary: #fff;
+}
+
+.dark-card{
+  background-color: $bg-dark-12;
+  color: #fff;
+  border: none;
+}
+
+.dark-form{
+  .el-form-item__label{
+    color: #fff;
   }
 }

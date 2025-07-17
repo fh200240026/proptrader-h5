@@ -209,8 +209,8 @@ defineOptions({
       .filter-btn {
         height: 40px;
         margin: 0;
-        background: #fff;
-        color: #333;
+        background: $bg-dark-13;
+        color: #fff;
         font-size: 14px;
         font-weight: 600;
         min-width: 130px;
@@ -219,14 +219,13 @@ defineOptions({
         transition: all 0.3s ease;
 
         &:hover:not(:disabled) {
-          border-color: $primary-color;
-          color: $primary-color;
-          border: 1px solid $primary-color;
+          color: $primary-color-pc;
+          border: 1px solid $primary-color-pc;
         }
 
         &.active {
-          background: $primary-color;
-          border-color: $primary-color;
+          background: $primary-color-pc;
+          border-color: $primary-color-pc;
           color: #fff !important;
         }
 
@@ -242,7 +241,7 @@ defineOptions({
     margin-bottom: 20px;
 
     .date-display {
-      color: #333;
+      color: #fff;
       font-size: 24px;
       font-weight: 500;
       line-height: 1.2;
@@ -251,7 +250,6 @@ defineOptions({
 
   .table-wrapper {
     position: relative;
-    background: #fff;
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
@@ -263,11 +261,8 @@ defineOptions({
   .table-header-cell {
     height: 48px;
     padding: 12px 16px;
-    background: #f8f9fa !important;
-    color: #333 !important;
     font-size: 14px;
     font-weight: 600;
-    border-bottom: 1px solid #eee;
   }
 
   .table-cell {
@@ -275,13 +270,6 @@ defineOptions({
     padding: 12px 16px;
     font-size: 14px;
     font-weight: 400;
-    border-bottom: 1px solid #f5f5f5;
-  }
-
-  .el-table__row {
-    &:hover {
-      background-color: #f8f9fa !important;
-    }
   }
 
   .name-cell {
@@ -302,7 +290,7 @@ defineOptions({
       }
 
       .rank-number {
-        color: #666;
+        color: #fff;
         font-size: 14px;
         font-weight: 600;
       }
@@ -335,7 +323,7 @@ defineOptions({
 
       .name {
         flex: 1;
-        color: #333;
+        color: #fff;
         font-size: 14px;
         font-weight: 500;
       }
@@ -345,7 +333,7 @@ defineOptions({
   .profit-amount,
   .equity-amount,
   .account-size {
-    color: #333;
+    color: #fff;
     font-size: 14px;
     font-weight: 500;
   }
@@ -376,7 +364,7 @@ defineOptions({
     }
 
     .country-name {
-      color: #333;
+      color: #fff;
       font-size: 14px;
       font-weight: 500;
     }

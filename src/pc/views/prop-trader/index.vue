@@ -2,13 +2,14 @@
   <div class="prop-trader-con">
     <div class="prop-trader-menu">
       <div class="logo-con" @click="handleGo(ROUTES.PC.HOME)">
-        <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="" />
+        <img class="logo" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
       </div>
       <div class="menu-con">
         <el-menu
           class="el-menu-vertical-demo"
           backgroundColor="transparent"
           textColor="#fff"
+          activeTextColor="#3b76ec"
           :popper-offset="0"
           style="border-right: none"
           :default-active="currentRoute"
@@ -37,7 +38,10 @@
     </div>
     <div class="prop-trader-content">
       <div class="prop-trader-header">
-        <div class="wallet-item">{{ t('COMMON.WALLET_BALANCE') }}: ${{ walletBalance ?? 0 }}</div>
+        <div class="wallet-item">
+          <div>${{ walletBalance ?? 0 }}</div>
+          <div class="label-item">{{ t('COMMON.WALLET_BALANCE') }}</div>
+        </div>
         <el-dropdown
           popper-class="avatar-dropdown-popper-2"
           placement="bottom-end"
@@ -299,15 +303,15 @@ $header-height: 60px;
   display: flex;
   width: 100vw;
   height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #000000;
+  color: #fff;
 
   .prop-trader-menu {
     width: $menu-width;
     min-width: $menu-width;
 
     // background: linear-gradient(180deg, #043f4a 0%, #013a44 100%);
-    background: linear-gradient(180deg, #04064f 0%, #064854 100%);
-    box-shadow: 0 0 10px 0 rgb(255 255 255 / 50%);
+    background: $bg-dark-12;
     color: #fff;
 
     .logo-con {
@@ -318,7 +322,7 @@ $header-height: 60px;
       cursor: pointer;
 
       .logo {
-        height: 70%;
+        height: 36px;
       }
     }
 
@@ -366,18 +370,21 @@ $header-height: 60px;
       height: $header-height;
       padding: 0 15px;
       border-bottom: 1px solid rgb(5 5 5 / 6%);
-      background-color: #fff;
+      background-color: $bg-dark-12;
 
       .wallet-item {
-        opacity: 0.45;
         font-size: 12px;
         margin-right: 20px;
+        text-align: center;
+        .label-item {
+          color: #97a3ba;
+        }
       }
 
       .locale-con {
         margin-right: 20px;
         outline: none;
-        color: #333;
+        color: #fff;
         cursor: pointer;
       }
 
@@ -388,7 +395,6 @@ $header-height: 60px;
         outline: none;
 
         .avatar-con {
-          background-color: #fff;
           border-radius: 50%;
           display: flex;
           justify-content: center;
@@ -405,6 +411,7 @@ $header-height: 60px;
           .user-info {
             font-size: 12px;
             padding-left: 5px;
+            color: #fff;
 
             .verify-badge {
               /* 自动布局 */
@@ -455,7 +462,7 @@ $header-height: 60px;
 
               &.verified {
                 border: 1px solid #009303;
-                background-color: rgba(#ccffda, 0.4);
+                background-color: #ccffda;
                 color: #009303;
                 white-space: nowrap;
                 overflow: hidden;
@@ -518,7 +525,7 @@ $header-height: 60px;
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid $primary-color !important;
+      border-right: 5px solid $primary-color-home !important;
     }
 
     &.is-divided {
@@ -538,7 +545,7 @@ $header-height: 60px;
 
     &:hover {
       background-color: transparent !important;
-      border-right: 5px solid $primary-color !important;
+      border-right: 5px solid $primary-color-home !important;
     }
 
     .flag-icon {

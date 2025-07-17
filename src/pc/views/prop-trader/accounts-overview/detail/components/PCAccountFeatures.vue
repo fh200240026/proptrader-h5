@@ -106,7 +106,7 @@ const featuresData = computed(() => [
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }

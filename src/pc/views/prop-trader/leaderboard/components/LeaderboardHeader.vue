@@ -27,8 +27,8 @@ defineOptions({
 
 .header-container {
   padding: 24px;
-  background-color: #fff;
-  border: 1px solid #ebeef5;
+  background-color: $bg-dark-12;
+  border: 1px solid $bg-dark-13;
   border-radius: 8px;
 
   .title-wrapper {
@@ -37,7 +37,7 @@ defineOptions({
     gap: 12px;
     padding-bottom: 20px;
     margin-bottom: 20px;
-    border-bottom: 1px solid #ebeef5;
+    border-bottom: 1px solid $bg-dark-13;
 
     .title-icon {
       font-size: 24px;
@@ -46,7 +46,7 @@ defineOptions({
 
     .header-title {
       margin: 0;
-      color: #333;
+      color: #fff;
       font-size: 20px;
       font-weight: 600;
       line-height: 1;
@@ -55,7 +55,7 @@ defineOptions({
 
   .header-description {
     margin: 0;
-    color: #666;
+    color: #fff;
     font-size: 14px;
   }
 }

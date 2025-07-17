@@ -2733,7 +2733,7 @@ export const PC_TEXT = {
         'li4-1': 'Cycle de paiement'
       },
       WORK: {
-        TITLE: 'Comment fonctionne le <span style="color:#e35728">Challenge V Prop Trader</span>',
+        TITLE: 'Comment fonctionne le <span style="color:#3B76EC">Challenge V Prop Trader</span>',
         DESC: 'Réussissez la phase de challenge et la phase d’évaluation pour devenir un Prop Trader.',
         INSTANT: 'Instantané',
         STEP1: '1 étape',
