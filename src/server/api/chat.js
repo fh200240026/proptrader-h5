@@ -10,7 +10,8 @@ export async function getMessageList(params) {
     '/user/im/messageList',
     {
       method: 'GET',
-      params
+      params,
+      useChatToken: true
     },
     {
       path: 'chat.js',
@@ -30,7 +31,8 @@ export async function sendIm(params) {
     '/user/im/sendV2',
     {
       method: 'POST',
-      data: params
+      data: params,
+      useChatToken: true
     },
     {
       path: 'chat.js',
@@ -50,7 +52,8 @@ export async function sendAIIm(params) {
     '/user/im/sendV3',
     {
       method: 'POST',
-      data: params
+      data: params,
+      useChatToken: true
     },
     {
       path: 'chat.js',
@@ -70,7 +73,8 @@ export async function conversationScore(params) {
     '/user/im/conversationScore',
     {
       method: 'POST',
-      data: params
+      data: params,
+      useChatToken: true
     },
     {
       path: 'chat.js',
@@ -90,7 +94,8 @@ export async function conversationScoreV3(params) {
     '/user/im/conversationScoreV3',
     {
       method: 'POST',
-      data: params
+      data: params,
+      useChatToken: true
     },
     {
       path: 'chat.js',
@@ -110,7 +115,8 @@ export async function updateReadStatus(params) {
     '/user/im/update-read-status',
     {
       method: 'GET',
-      params
+      params,
+      useChatToken: true
     },
     {
       path: 'chat.js',

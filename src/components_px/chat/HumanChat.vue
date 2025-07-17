@@ -81,6 +81,7 @@
 import { onMounted, onBeforeUnmount, watch } from 'vue'
 import debounce from 'lodash-es/debounce'
 import dayjs from 'dayjs'
+import { storeToRefs } from 'pinia'
 import { CaretBottom, Link, Position } from '@element-plus/icons-vue'
 import { BASE_URL, WS_URL } from '@/config'
 import { getMessageList, sendAIIm, updateReadStatus } from '@/server/api/chat'
@@ -88,29 +89,16 @@ import useWs from '@/utils/useWs'
 import aiHeadImg from '@/assets/images/chat/ai_head.png'
 import { CircleCloseFilled } from '@element-plus/icons-vue'
 import Cookies from 'js-cookie'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { randomName, randomPhone } from './util'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
 
-const props = defineProps({
-  isShow: {
-    // 外部弹框的是否显示，非必填字段
-    type: Boolean,
-    default: true
-  }
-})
-
 const emit = defineEmits(['changeType'])
 const isInit = ref(true)
+const userStore = useCurrentUserInfoStore()
 
-watch(
-  () => props.isShow,
-  () => {
-    if (props.isShow) {
-      isInit.value = true
-    }
-  }
-)
+const { userInfo } = storeToRefs(userStore)
 
 const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
 const aiUserInfo = ref({
@@ -367,6 +355,25 @@ const handleEvaluateSuccess = async type => {
   showEvaluate.value = false
 }
 
+// 判断用户信息，登录的时候同步游客消息内容
+watch(
+  () => userInfo.value,
+  () => {
+    const loginToken = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+    if (userInfo.value?.username) {
+      ws?.value?.send(
+        JSON.stringify({
+          type: 'userLogin',
+          content: JSON.stringify({
+            userType: 0,
+            token: loginToken
+          })
+        })
+      )
+    }
+  }
+)
+
 // 消息已读
 watch(
   () => messages.value,
@@ -410,7 +417,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   containerRef.value?.removeEventListener('scroll', handleScroll)
-  ws?.close?.()
+  ws?.value.close?.()
   handleClearInputing()
 })
 </script>
