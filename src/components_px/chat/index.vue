@@ -10,7 +10,7 @@
       class="body"
       :style="{ height: props.hideHeader ? 'calc(100% - 47px)' : 'calc(100% - 42px)' }"
     >
-      <HumanChat :isShow="props.isShow" />
+      <HumanChat v-if="!isRestart" />
     </div>
   </div>
 </template>
@@ -46,6 +46,22 @@ const startDate = dayjs().format('MM/DD HH:mm')
 const type = ref('human')
 const token = ref(Cookies.get('VEBSON_PROP_TRADER_TOKEN'))
 const currentUserInfoStore = useCurrentUserInfoStore()
+const { userInfo } = storeToRefs(currentUserInfoStore)
+
+const isRestart = ref(false)
+
+// 判断用户信息，登录的时候同步游客消息内容
+watch(
+  () => userInfo.value,
+  () => {
+    setTimeout(() => {
+      isRestart.value = true
+      setTimeout(() => {
+        isRestart.value = false
+      }, 300)
+    }, 300)
+  }
+)
 </script>
 
 <style lang="scss" scoped>
