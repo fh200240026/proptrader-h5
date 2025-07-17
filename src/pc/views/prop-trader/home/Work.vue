@@ -19,19 +19,19 @@
             </div>
             <div class="step-list">
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_1') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_2') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_3') }}
@@ -48,19 +48,19 @@
             </div>
             <div class="step-list">
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_1') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_2') }}
               </div>
               <div class="step-li">
-                <el-icon style="font-size: 24px; color: #079fba; margin-right: 10px">
+                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_3') }}
@@ -177,7 +177,7 @@ const propTraderList = computed(() =>
         padding: 12px 20px;
         text-align: center;
         color: #fff;
-        background: linear-gradient(270deg, #034854 0%, #06869c 100%);
+        background: $bg-dark-15;
         font-size: 18px;
         font-weight: 600;
       }
@@ -220,7 +220,7 @@ const propTraderList = computed(() =>
         }
       }
       .left-content {
-        border: 4px solid #079fba;
+        border: 4px solid $bg-dark-15;
         display: flex;
         flex: 1;
         border-top: none;
@@ -230,7 +230,7 @@ const propTraderList = computed(() =>
         display: flex;
         flex-direction: column;
         .card-content:nth-of-type(2) {
-          border-left: 4px solid #079fba;
+          border-left: 4px solid $bg-dark-15;
         }
       }
       &.right {
