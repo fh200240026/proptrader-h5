@@ -121,6 +121,7 @@
           class="logo-image logo-light"
           ref="lightLogoRef"
         />
+        <!-- <img src="@/assets/images/common/light.gif" alt="Light effect" class="light-gif" /> -->
       </div>
     </motion.div>
     <!-- Bottom overlays -->
@@ -254,6 +255,17 @@ const handleMouseLeave = () => {
     black 0%,
     transparent 90%
   );
+}
+
+.light-gif {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 3.6rem;
+  height: 3.6rem;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .logo-shadow {

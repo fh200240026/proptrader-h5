@@ -43,7 +43,6 @@ defineOptions({
 
   * {
     font-family: Poppins;
-    line-height: normal;
   }
 }
 

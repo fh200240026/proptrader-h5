@@ -147,7 +147,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
   position: relative;
   width: 5.56rem;
   margin-bottom: 0.48rem;
-  padding: 0.42rem 0.32rem;
+  padding: 0.22rem 0.32rem;
   color: #fff;
   text-align: left;
   border-radius: 0.24rem;

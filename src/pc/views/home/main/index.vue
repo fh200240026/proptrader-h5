@@ -95,7 +95,6 @@ $gray-light: #e2e8f0;
 
   * {
     font-family: Poppins;
-    line-height: normal;
   }
 }
 
