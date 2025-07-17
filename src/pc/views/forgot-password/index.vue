@@ -239,7 +239,7 @@ const handleSubmit = async () => {
 .login-banner {
   width: 50%;
   height: 100%;
-  background-image: url('@/assets/images/login/login-banner-background.png');
+  background-image: url('@/assets/images/login/login-banner-background.webp');
   background-size: cover;
   background-position: center;
 }

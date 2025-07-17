@@ -34,10 +34,10 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
-import bg1 from '@/assets/images/affiliate/card-background-1.png'
-import bg2 from '@/assets/images/affiliate/card-background-2.png'
-import bg3 from '@/assets/images/affiliate/card-background-3.png'
-import bg4 from '@/assets/images/affiliate/card-background-4.png'
+import bg1 from '@/assets/images/affiliate/card-background-1_tiny.png'
+import bg2 from '@/assets/images/affiliate/card-background-2_tiny.png'
+import bg3 from '@/assets/images/affiliate/card-background-3_tiny.png'
+import bg4 from '@/assets/images/affiliate/card-background-4_tiny.png'
 
 defineOptions({
   name: 'WhyChooseUsSection'

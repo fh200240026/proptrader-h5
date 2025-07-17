@@ -18,7 +18,36 @@
         <div class="faq-question">
           <span>{{ faq.question }}</span>
           <div class="icon-toggle">
-            <span class="icon-toggle-text">{{ activeIndex === index ? '-' : '+' }}</span>
+            <svg
+              v-if="activeIndex === index"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="4"
+              viewBox="0 0 18 4"
+              fill="none"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M16.5 0.078125C16.8978 0.078125 17.2794 0.236161 17.5607 0.517465C17.842 0.79877 18 1.1803 18 1.57812C18 1.97595 17.842 2.35748 17.5607 2.63878C17.2794 2.92009 16.8978 3.07812 16.5 3.07812C5.66225 3.07812 12.3377 3.07812 1.5 3.07812C1.10218 3.07812 0.720645 2.92009 0.43934 2.63878C0.158036 2.35748 0 1.97595 0 1.57812C0 1.1803 0.158036 0.79877 0.43934 0.517465C0.720645 0.236161 1.10218 0.078125 1.5 0.078125C12.3377 0.078125 5.66225 0.078125 16.5 0.078125Z"
+                fill="black"
+              />
+            </svg>
+            <svg
+              v-else
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="19"
+              viewBox="0 0 18 19"
+              fill="none"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M7.5 8.07812V2.07812C7.5 1.6803 7.65804 1.29877 7.93934 1.01747C8.22064 0.736161 8.60218 0.578125 9 0.578125C9.39782 0.578125 9.77936 0.736161 10.0607 1.01747C10.342 1.29877 10.5 1.6803 10.5 2.07812V8.07812H16.5C16.8978 8.07812 17.2794 8.23616 17.5607 8.51747C17.842 8.79877 18 9.1803 18 9.57812C18 9.97595 17.842 10.3575 17.5607 10.6388C17.2794 10.9201 16.8978 11.0781 16.5 11.0781H10.5V17.0781C10.5 17.476 10.342 17.8575 10.0607 18.1388C9.77936 18.4201 9.39782 18.5781 9 18.5781C8.60218 18.5781 8.22064 18.4201 7.93934 18.1388C7.65804 17.8575 7.5 17.476 7.5 17.0781V11.0781H1.5C1.10218 11.0781 0.720645 10.9201 0.43934 10.6388C0.158036 10.3575 0 9.97595 0 9.57812C0 9.1803 0.158036 8.79877 0.43934 8.51747C0.720645 8.23616 1.10218 8.07812 1.5 8.07812H7.5Z"
+                fill="#222222"
+              />
+            </svg>
           </div>
         </div>
         <motion.div
@@ -41,47 +70,40 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { motion } from 'motion-v'
+import { useFaqListStore } from '@/stores/faq-list'
 
-defineOptions({
-  name: 'FaqSection'
-})
+defineOptions({ name: 'FaqSection' })
 
-const activeIndex = ref(0) // First item is open by default
+const activeIndex = ref(0)
+const faqs = ref([])
 
-const faqs = ref([
-  {
-    question: 'What is Vertigo?',
-    answer:
-      'Our user-friendly dashboard provides a clear overview of your business operations, allowing you to monitor important metrics and track progress in real-time. Streamline your project.'
-  },
-  {
-    question: 'How can Vertigo benefit my business?',
-    answer:
-      'Vertigo offers numerous benefits, including increased efficiency, better data-driven decision making, and seamless integration with your existing tools, ultimately boosting your overall productivity and profitability.'
-  },
-  {
-    question: 'Is Vertigo suitable for businesses of all sizes?',
-    answer:
-      'Yes, Vertigo is designed to be scalable. It is perfectly suitable for small businesses, mid-sized companies, and large enterprises, with flexible plans to match your specific needs.'
-  },
-  {
-    question: 'Can I integrate Vertigo with other tools we use?',
-    answer:
-      'Absolutely. Vertigo comes with a powerful API and supports integrations with many popular business tools. You can easily connect it to your existing workflow to create a unified ecosystem.'
-  },
-  {
-    question: 'Is my data secure with Vertigo?',
-    answer:
-      'We take data security very seriously. Vertigo uses industry-standard encryption, regular security audits, and robust access control measures to ensure your data is always safe and protected.'
+const faqListStore = useFaqListStore()
+
+const fetchAffiliateFaqs = async () => {
+  try {
+    // 请求 type: 2 的 Affiliate FAQ
+    const data = await faqListStore.fetchFaqList({ type: 2 })
+    // 合并所有 section 的 list
+    faqs.value = (data.data || []).flatMap(section =>
+      (section.list || []).map(item => ({
+        question: item.question,
+        answer: item.content // 注意接口字段为 content
+      }))
+    )
+  } catch (e) {
+    faqs.value = []
   }
-])
+}
+
+onMounted(() => {
+  fetchAffiliateFaqs()
+})
 
 const toggleFaq = index => {
   if (activeIndex.value === index) {
-    // Optionally close the item if clicked again
-    // activeIndex.value = null;
+    // activeIndex.value = null // 如需可收起，取消注释
   } else {
     activeIndex.value = index
   }
@@ -149,14 +171,6 @@ const toggleFaq = index => {
   border-radius: 50%;
   background-color: #fff;
   text-align: center;
-
-  .icon-toggle-text {
-    color: #000;
-    font-size: 0.32rem;
-    text-align: center;
-
-    // font-weight: bold;
-  }
 }
 
 .faq-answer-container {

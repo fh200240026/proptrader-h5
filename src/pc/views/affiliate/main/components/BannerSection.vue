@@ -40,7 +40,7 @@ defineOptions({
   height: 7rem;
   padding: 0 0.2rem;
   text-align: left;
-  background-image: url('@/assets/images/affiliate/banner-background.png');
+  background-image: url('@/assets/images/affiliate/banner-background.webp');
   background-size: cover;
   background-position: center;
 }

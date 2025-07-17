@@ -57,10 +57,10 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { motion } from 'motion-v'
-import howItWorks1 from '@/assets/images/home/how-it-works_1.png'
-import howItWorks2 from '@/assets/images/home/how-it-works_2.png'
-import howItWorks3 from '@/assets/images/home/how-it-works_3.png'
-import howItWorks4 from '@/assets/images/home/how-it-works_4.png'
+import howItWorks1 from '@/assets/images/home/how-it-works_1_tiny.png'
+import howItWorks2 from '@/assets/images/home/how-it-works_2_tiny.png'
+import howItWorks3 from '@/assets/images/home/how-it-works_3_tiny.png'
+import howItWorks4 from '@/assets/images/home/how-it-works_4_tiny.png'
 
 defineOptions({
   name: 'HowItWorks'

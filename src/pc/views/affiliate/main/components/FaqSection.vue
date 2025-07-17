@@ -1,19 +1,25 @@
 <template>
-  <section class="faq-section">
+  <motion.div
+    class="faq-section"
+    :initial="{ opacity: 0, y: 50 }"
+    :in-view="{ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.2 } }"
+  >
     <motion.h2
       class="section-title"
-      :initial="{ opacity: 0, y: 50 }"
-      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
+      :initial="{ opacity: 0, y: 20 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.4 } }"
     >
       FAQ
     </motion.h2>
     <div class="faq-container">
-      <div
+      <motion.div
         v-for="(faq, index) in faqs"
         :key="index"
         class="faq-item"
         :class="{ active: activeIndex === index }"
         @click="toggleFaq(index)"
+        :initial="{ opacity: 0, x: 30 }"
+        :in-view="{ opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.5 + index * 0.1 } }"
       >
         <div class="faq-question">
           <span>{{ faq.question }}</span>
@@ -60,57 +66,48 @@
           "
           :transition="{ duration: 0.3, ease: 'easeInOut' }"
         >
-          <p class="faq-answer">
-            {{ faq.answer }}
-          </p>
+          <p class="faq-answer" v-html="faq.answer"></p>
         </motion.div>
-      </div>
+      </motion.div>
     </div>
-  </section>
+  </motion.div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { motion } from 'motion-v'
+import { useFaqListStore } from '@/stores/faq-list'
 
-defineOptions({
-  name: 'FaqSection'
-})
+defineOptions({ name: 'FaqSection' })
 
-const activeIndex = ref(0) // First item is open by default
+const activeIndex = ref(0)
+const faqs = ref([])
 
-const faqs = ref([
-  {
-    question: 'What is Vertigo?',
-    answer:
-      'Our user-friendly dashboard provides a clear overview of your business operations, allowing you to monitor important metrics and track progress in real-time. Streamline your project.'
-  },
-  {
-    question: 'How can Vertigo benefit my business?',
-    answer:
-      'Vertigo offers numerous benefits, including increased efficiency, better data-driven decision making, and seamless integration with your existing tools, ultimately boosting your overall productivity and profitability.'
-  },
-  {
-    question: 'Is Vertigo suitable for businesses of all sizes?',
-    answer:
-      'Yes, Vertigo is designed to be scalable. It is perfectly suitable for small businesses, mid-sized companies, and large enterprises, with flexible plans to match your specific needs.'
-  },
-  {
-    question: 'Can I integrate Vertigo with other tools we use?',
-    answer:
-      'Absolutely. Vertigo comes with a powerful API and supports integrations with many popular business tools. You can easily connect it to your existing workflow to create a unified ecosystem.'
-  },
-  {
-    question: 'Is my data secure with Vertigo?',
-    answer:
-      'We take data security very seriously. Vertigo uses industry-standard encryption, regular security audits, and robust access control measures to ensure your data is always safe and protected.'
+const faqListStore = useFaqListStore()
+
+const fetchAffiliateFaqs = async () => {
+  try {
+    // 请求 type: 2 的 Affiliate FAQ
+    const data = await faqListStore.fetchFaqList({ type: 2 })
+    // 合并所有 section 的 list
+    faqs.value = (data.data || []).flatMap(section =>
+      (section.list || []).map(item => ({
+        question: item.question,
+        answer: item.content // 注意接口字段为 content
+      }))
+    )
+  } catch (e) {
+    faqs.value = []
   }
-])
+}
+
+onMounted(() => {
+  fetchAffiliateFaqs()
+})
 
 const toggleFaq = index => {
   if (activeIndex.value === index) {
-    // Optionally close the item if clicked again
-    // activeIndex.value = null;
+    // activeIndex.value = null // 如需可收起，取消注释
   } else {
     activeIndex.value = index
   }
