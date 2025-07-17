@@ -108,7 +108,8 @@ const tiers = ref([
 <style lang="scss" scoped>
 .commission-tiers-section {
   position: relative;
-  padding: 1rem 0;
+  margin: 1rem auto 0;
+  padding: 0 0 1rem;
   text-align: center;
 
   //   overflow: hidden;
