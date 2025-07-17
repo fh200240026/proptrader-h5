@@ -15,13 +15,31 @@
     >
       <!-- Left side: Video -->
       <div class="video-section">
+        <video
+          ref="videoPlayer"
+          class="video-player"
+          poster="https://v-prop.s3.us-east-1.amazonaws.com/D20250716s.jpg"
+          @click="toggleVideo"
+          @ended="videoEnded"
+          @pause="showPlayButton = true"
+          @play="showPlayButton = false"
+          controls
+        >
+          <source
+            src="https://v-prop.s3.us-east-1.amazonaws.com/D20250716video.mp4"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
         <motion.img
+          v-show="showPlayButton"
           :src="playButton"
           alt="Play Video"
           class="play-button"
           :initial="{ scale: 1 }"
           :while-hover="{ scale: 1.1 }"
           :transition="{ type: 'spring', stiffness: 300 }"
+          @click="playVideo"
         />
       </div>
       <!-- Right side: Traders list -->
@@ -110,6 +128,37 @@ defineOptions({
 
 const homeDataStore = useHomeDataStore()
 const { loading } = storeToRefs(homeDataStore)
+
+// Video player functionality
+const videoPlayer = ref(null)
+const showPlayButton = ref(true)
+
+const playVideo = event => {
+  event.stopPropagation()
+  if (videoPlayer.value) {
+    videoPlayer.value.play()
+    showPlayButton.value = false
+  }
+}
+
+const toggleVideo = () => {
+  if (videoPlayer.value) {
+    if (videoPlayer.value.paused) {
+      videoPlayer.value.play()
+      showPlayButton.value = false
+    } else {
+      videoPlayer.value.pause()
+      showPlayButton.value = true
+    }
+  }
+}
+
+const videoEnded = () => {
+  showPlayButton.value = true
+  if (videoPlayer.value) {
+    videoPlayer.value.currentTime = 0
+  }
+}
 
 // 添加 Swiper 实例引用
 const swiperRef = ref(null)
@@ -202,14 +251,25 @@ watch(
   width: 7.84rem;
   height: 4.62rem;
   padding: 0.4rem;
-  background: url('@/assets/images/home/video_1.png') center/contain no-repeat;
   overflow: hidden;
+  cursor: pointer;
+}
+
+.video-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .play-button {
-  cursor: pointer;
+  z-index: 2;
   width: 0.8rem;
   height: 0.8rem;
+  cursor: pointer;
 }
 
 .traders-list {

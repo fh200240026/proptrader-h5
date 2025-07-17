@@ -40,7 +40,7 @@ defineOptions({
   margin: 0.88rem auto 0;
   padding: 0 0.24rem;
   overflow: hidden;
-  background-image: url('@/assets/images/promotion/banner-background.png');
+  background-image: url('@/assets/images/promotion/banner-background.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

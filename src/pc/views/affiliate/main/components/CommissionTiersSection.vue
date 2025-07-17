@@ -9,10 +9,24 @@
     </motion.h2>
     <motion.div
       class="tiers-grid"
-      :initial="{ opacity: 0 }"
-      :in-view="{ opacity: 1, transition: { duration: 0.5, delay: 0.2, stagger: 0.1 } }"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
     >
-      <div v-for="tier in tiers" :key="tier.key" :class="['tier-card', tier.key]">
+      <motion.div
+        v-for="(tier, index) in tiers"
+        :key="tier.key"
+        :class="['tier-card', tier.key]"
+        :initial="{ opacity: 0, y: 80 }"
+        :in-view="{
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.6,
+            delay: 0.3 + index * 0.15,
+            ease: 'easeOut'
+          }
+        }"
+      >
         <img :src="tier.icon" alt="tier-icon" class="tier-icon" />
         <div class="tier-content">
           <div class="tier-header">
@@ -26,7 +40,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </motion.div>
   </section>
 </template>
@@ -34,10 +48,10 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
-import bronzeIcon from '@/assets/images/affiliate/icon-bronze.png'
-import silverIcon from '@/assets/images/affiliate/icon-silver.png'
-import goldIcon from '@/assets/images/affiliate/icon-gold.png'
-import platinumIcon from '@/assets/images/affiliate/icon-platinum.png'
+import bronzeIcon from '@/assets/images/affiliate/icon-bronze_tiny.png'
+import silverIcon from '@/assets/images/affiliate/icon-silver_tiny.png'
+import goldIcon from '@/assets/images/affiliate/icon-gold_tiny.png'
+import platinumIcon from '@/assets/images/affiliate/icon-platinum_tiny.png'
 
 defineOptions({
   name: 'CommissionTiersSection'
@@ -106,8 +120,8 @@ const tiers = ref([
     z-index: 0;
     width: 14.4rem;
     height: 2.274rem;
-    background: url('@/assets/images/affiliate/commission-tiers-bottom-background.png') no-repeat
-      center bottom;
+    background: url('@/assets/images/affiliate/commission-tiers-bottom-background_tiny.png')
+      no-repeat center bottom;
     content: '';
     transform: translateX(-50%);
     background-size: contain;

@@ -75,7 +75,7 @@ const stats = ref([
   flex-shrink: 0;
   width: 6.85rem;
   height: 8.64rem;
-  background-image: url('@/assets/images/affiliate/affiliate-logo-background.png');
+  background-image: url('@/assets/images/affiliate/affiliate-logo-background_tiny.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
