@@ -2,7 +2,7 @@
   <div class="prop-trader-con">
     <div class="prop-trader-menu">
       <div class="logo-con" @click="handleGo(ROUTES.PC.HOME)">
-        <img class="logo" src="@/assets/images/logo/logo-white2.png" alt="" />
+        <img class="logo" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
       </div>
       <div class="menu-con">
         <el-menu
@@ -322,7 +322,7 @@ $header-height: 60px;
       cursor: pointer;
 
       .logo {
-        height: 70%;
+        height: 36px;
       }
     }
 
