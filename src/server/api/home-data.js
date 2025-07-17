@@ -47,7 +47,8 @@ import { apiAdapter } from '@server/request/api-adapter'
  *       countryCode: string,
  *       payout: number,
  *       payoutTime: string,
- *       picUrl: string
+ *       picUrl: string,
+ *       trxHash: string
  *     }>
  *   }
  * }>}
@@ -124,7 +125,8 @@ const transformApiData = (data = {}) => {
         countryCode: item.countryCode || '',
         payout: item.payout || 0,
         payoutTime: item.payoutTime || '',
-        picUrl: item.picUrl || ''
+        picUrl: item.picUrl || '',
+        trxHash: item.trxHash || ''
       }))
     }
     console.log('transformApiData output:', result)

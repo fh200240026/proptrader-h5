@@ -13,7 +13,7 @@
       :in-view="{ opacity: 1, transition: { duration: 0.5, delay: 0.2, stagger: 0.1 } }"
     >
       <div v-for="tier in tiers" :key="tier.key" :class="['tier-card', tier.key]">
-        <!-- :style="{ backgroundImage: `url(${tier.bg})` }" -->
+        <img :src="tier.icon" alt="tier-icon" class="tier-icon" />
         <div class="tier-content">
           <div class="tier-header">
             <h3 class="tier-name">{{ tier.name }}</h3>
@@ -34,15 +34,10 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
-// import bronzeIcon from '@/assets/images/affiliate/bronze.png'
-// import silverIcon from '@/assets/images/affiliate/silver.png'
-// import goldIcon from '@/assets/images/affiliate/gold.png'
-// import platinumIcon from '@/assets/images/affiliate/platinum.png'
-
-import bgBronze from '@/assets/images/affiliate/card-background-bronze.png'
-import bgSilver from '@/assets/images/affiliate/card-background-silver.png'
-import bgGold from '@/assets/images/affiliate/card-background-gold.png'
-import bgPlatinum from '@/assets/images/affiliate/card-background-platinum.png'
+import bronzeIcon from '@/assets/images/affiliate/icon-bronze.png'
+import silverIcon from '@/assets/images/affiliate/icon-silver.png'
+import goldIcon from '@/assets/images/affiliate/icon-gold.png'
+import platinumIcon from '@/assets/images/affiliate/icon-platinum.png'
 
 defineOptions({
   name: 'CommissionTiersSection'
@@ -51,8 +46,7 @@ defineOptions({
 const tiers = ref([
   {
     name: 'Bronze',
-    // icon: bronzeIcon,
-    bg: bgBronze,
+    icon: bronzeIcon,
     key: 'bronze',
     details: [
       { label: 'Commission (New Clients)', value: '8%' },
@@ -63,8 +57,7 @@ const tiers = ref([
   },
   {
     name: 'Silver',
-    // icon: silverIcon,
-    bg: bgSilver,
+    icon: silverIcon,
     key: 'silver',
     details: [
       { label: 'Commission (New Clients)', value: '8%' },
@@ -75,8 +68,7 @@ const tiers = ref([
   },
   {
     name: 'Gold',
-    // icon: goldIcon,
-    bg: bgGold,
+    icon: goldIcon,
     key: 'gold',
     details: [
       { label: 'Commission (New Clients)', value: '8%' },
@@ -87,8 +79,7 @@ const tiers = ref([
   },
   {
     name: 'Platinum',
-    // icon: platinumIcon,
-    bg: bgPlatinum,
+    icon: platinumIcon,
     key: 'platinum',
     details: [
       { label: 'Commission (New Clients)', value: '8%' },
@@ -143,6 +134,9 @@ const tiers = ref([
 
 .tier-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 2.75rem;
   height: 4.46rem;
   flex-shrink: 0;
@@ -151,6 +145,12 @@ const tiers = ref([
 
   // background-size: contain;
   // background-position: center;
+
+  .tier-icon {
+    width: 1.21rem;
+    height: 1.36rem;
+    margin-top: 0.24rem;
+  }
 
   &::before {
     content: '';
@@ -242,8 +242,8 @@ const tiers = ref([
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 100%;
-  padding: 0.4rem 0.3rem;
+  width: 100%;
+  padding: 0 0.2rem;
   border-radius: 0.16rem;
 }
 
@@ -251,7 +251,6 @@ const tiers = ref([
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 1.4rem;
   margin-bottom: 0.2rem;
 
   .tier-name {
@@ -267,14 +266,13 @@ const tiers = ref([
 .divider {
   height: 1px;
   background: rgb(255 255 255 / 15%);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.35rem;
 }
 
 .tier-body {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding-bottom: 0.1rem;
+  gap: 0.12rem;
 }
 
 .detail-item {
@@ -288,7 +286,7 @@ const tiers = ref([
     font-weight: 300;
     text-align: left;
     font-style: normal;
-    line-height: normal;
+    line-height: 1.2;
     text-transform: capitalize;
   }
 
@@ -298,7 +296,7 @@ const tiers = ref([
     font-weight: 500;
     text-align: left;
     font-style: normal;
-    line-height: normal;
+    line-height: 1.2;
     text-transform: capitalize;
   }
 }

@@ -43,20 +43,44 @@
         :key="swiperKey"
       >
         <swiper-slide v-for="trader in tradersDataList" :key="trader.id">
-          <div class="trader-card">
-            <!-- <img :src="trader.picUrl || trader.avatar" :alt="trader.name" class="trader-avatar" /> -->
+          <a
+            v-if="trader.trxHash"
+            :href="trader.trxHash"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="trader-card is-link"
+          >
             <img :src="logoBlue" :alt="trader.name" class="trader-avatar" />
             <div class="trader-info">
               <p class="trader-name">{{ trader.name }}</p>
               <div class="trader-meta">
-                <p class="trader-time">{{ trader.payoutTime }}</p>
+                <p class="trader-time">{{ formatPayoutTime(trader.payoutTime) }}</p>
                 <span
                   v-if="trader.countryCode"
                   :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
                 ></span>
               </div>
             </div>
-            <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
+            <div class="trader-payout">
+              <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
+              <el-icon class="trader-details-link" size="14"><ArrowRight /></el-icon>
+            </div>
+          </a>
+          <div v-else class="trader-card">
+            <img :src="logoBlue" :alt="trader.name" class="trader-avatar" />
+            <div class="trader-info">
+              <p class="trader-name">{{ trader.name }}</p>
+              <div class="trader-meta">
+                <p class="trader-time">{{ formatPayoutTime(trader.payoutTime) }}</p>
+                <span
+                  v-if="trader.countryCode"
+                  :class="['flag-icon', `flag-icon-${trader.countryCode.toLowerCase()}`]"
+                ></span>
+              </div>
+            </div>
+            <div class="trader-payout">
+              <p class="trader-reward">${{ formatNumber(trader.payout) }}</p>
+            </div>
           </div>
         </swiper-slide>
       </swiper>
@@ -74,6 +98,8 @@ import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
 // Import Swiper styles
 import 'swiper/css'
+import { ElIcon } from 'element-plus'
+import { ArrowRight } from '@element-plus/icons-vue'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
 import logoBlue from '@/assets/images/logo/logo-blue.png'
@@ -97,6 +123,17 @@ const tradersDataList = ref([])
 const formatNumber = num => {
   if (!num) return '0'
   return num.toLocaleString()
+}
+
+// 格式化payoutTime
+const formatPayoutTime = timeStr => {
+  if (!timeStr) return ''
+  const date = new Date(timeStr)
+  return date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  })
 }
 
 // 重新启动 autoplay 的方法
@@ -233,6 +270,15 @@ watch(
   }
 }
 
+.trader-card.is-link {
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    border-color: rgb(255 255 255 / 40%);
+  }
+}
+
 .trader-avatar {
   width: 0.48rem;
   height: 0.48rem;
@@ -243,9 +289,10 @@ watch(
   flex-grow: 1;
 
   .trader-name {
-    max-width: 1.8rem;
+    color: #fff;
     font-size: 0.16rem;
     font-weight: 500;
+    max-width: 1.8rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -260,20 +307,30 @@ watch(
   .trader-time {
     color: #8297c0;
     font-size: 0.14rem;
-    font-size: 14px;
     font-weight: 400;
     font-style: normal;
     line-height: 20px;
   }
 }
 
+.trader-payout {
+  text-align: right;
+}
+
 .trader-reward {
   color: #3b76ec;
   font-size: 0.16rem;
   font-weight: 800;
-  text-align: right;
   font-style: normal;
   line-height: 24px;
+}
+
+.trader-details-link {
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.14rem;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: none;
 }
 
 @media (width <= 1024px) {
