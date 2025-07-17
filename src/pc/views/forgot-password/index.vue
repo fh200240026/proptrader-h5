@@ -220,7 +220,8 @@ const handleSubmit = async () => {
 .forgot-container {
   display: flex;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  box-sizing: border-box;
   background: #000;
   font-family: Poppins;
   line-height: normal;
@@ -246,15 +247,17 @@ const handleSubmit = async () => {
 .login-form-wrapper {
   display: flex;
   justify-content: center;
-  align-items: center;
   width: 50%;
+  overflow-y: auto;
+  padding: 0.88rem 0.24rem 0.24rem;
 }
 
 .forgot-password-page {
   width: 100%;
-  max-width: 5.3rem;
-  padding: 0.44rem 0.24rem 0;
+  margin: auto 0;
+  padding: 0 0.24rem;
   color: $text-white-0;
+  max-width: 5.3rem;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
@@ -264,7 +267,8 @@ const handleSubmit = async () => {
     position: relative;
     z-index: 1;
     height: 100%;
-    overflow: hidden auto;
+
+    // overflow: hidden auto;
 
     .title-container {
       margin-bottom: 0.3rem;
@@ -437,17 +441,18 @@ const handleSubmit = async () => {
 @media (width <= 1024px) {
   .forgot-container {
     flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
   }
 
   .login-banner {
+    display: none;
     width: 100%;
-    height: 35vh;
-    background-position: center 30%;
+    padding: 0 0.2rem;
   }
 
   .login-form-wrapper {
     width: 100%;
-    padding: 0.4rem 0.2rem;
   }
 }
 </style>

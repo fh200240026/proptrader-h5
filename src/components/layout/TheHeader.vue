@@ -881,6 +881,8 @@ $gray-light: #e2e8f0;
 .mobile-actions {
   display: flex;
   flex-direction: column;
+  width: 68%;
+  margin: 0 auto;
   padding: 0.24rem;
   gap: 0.16rem;
 }
@@ -926,7 +928,7 @@ $gray-light: #e2e8f0;
 
 // 移动端用户信息样式
 .mobile-user-info {
-  margin-bottom: 0.16rem;
+  margin: 0 auto 0.16rem;
 
   .mobile-user-dropdown {
     .mobile-user-trigger {

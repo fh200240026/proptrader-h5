@@ -58,7 +58,7 @@ const descError = ref('')
 const whatsappTip = t('CHAT.whatsappTip')
 const descTip = t('CHAT.descTip')
 const handleChooseRate = async value => {
-  if (!value) return
+  if (!value && value !== 0) return
   const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
   if (value === 0 && ((!token && !whatsapp.value) || !desc.value)) {
     if (!token && !whatsapp.value) {
@@ -80,7 +80,7 @@ const handleChooseRate = async value => {
     disabled.value = false
     if (code !== '0000') return
     ElMessage.success(t('CHAT.thank'))
-    emit('success', value > 3 ? 1 : 0)
+    emit('success', value)
   } catch (error) {
     disabled.value = false
   }
