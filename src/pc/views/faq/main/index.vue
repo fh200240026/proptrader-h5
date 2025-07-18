@@ -1,36 +1,57 @@
 <template>
-  <div class="faq-main">
-    <HeaderItem />
-    <div class="scroll-wrapper" ref="keepScrollWrapper">
-      <div class="scroll-content">
-        <div class="title">{{ t('FAQ.TITLE') }}</div>
-        <div class="search-item">
-          <SearchInput v-model="searchQuery" :list="searchList" class="input-con" />
-        </div>
-        <FaqList v-if="!detailFaq.question" v-model="detailFaq" :list="searchResults" />
-        <FaqDetail v-else v-model="detailFaq" :list="searchResults" @changeFaq="detailFaq = {}" />
-        <FooterItem style="margin-top: 82px" />
-      </div>
-    </div>
+  <TheHeader />
+  <div class="faq-content">
+    <motion.div
+      class="title"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.1 } }"
+    >
+      Frequently <span class="highlight">Asked Questions</span>
+    </motion.div>
+    <motion.div
+      class="search-item"
+      :initial="{ opacity: 0, y: 30 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
+    >
+      <SearchInput
+        v-model="searchQuery"
+        :list="searchList"
+        class="input-con"
+        placeholder="Write here"
+      />
+    </motion.div>
+    <motion.div
+      :initial="{ opacity: 0, y: 40 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.4 } }"
+    >
+      <FaqList
+        v-if="!detailFaq.question || isMobile"
+        v-model="detailFaq"
+        :list="searchResults"
+        :is-mobile="isMobile"
+      />
+      <FaqDetail v-else v-model="detailFaq" :list="searchResults" @changeFaq="detailFaq = {}" />
+    </motion.div>
   </div>
+  <TheFooter />
 </template>
 
 <script setup name="FAQMain">
 import { ref, computed, onMounted, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
+// import { useI18n } from 'vue-i18n'
+import { motion } from 'motion-v'
 import { useFaqListStore } from '@/stores/faq-list'
-import { useKeepScroll } from '@/composables/useKeepScroll'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
-import HeaderItem from '@/pc/components/common/Header.vue'
-import FooterItem from '@/pc/components/common/Footer.vue'
-import SearchInput from '@/pc/components/common/SearchInput.vue'
+import TheHeader from '@/components/layout/TheHeader.vue'
+import TheFooter from '@/components/layout/TheFooter.vue'
+import SearchInput from './SearchInput.vue'
 import FaqList from './FaqList.vue'
 import FaqDetail from './FaqDetail.vue'
 const { checkIsLogin } = useAuthStore()
 
-const { t } = useI18n()
+// const { t } = useI18n()
 
 defineOptions({
   name: 'FAQMain'
@@ -39,6 +60,21 @@ defineOptions({
 const detailFaq = ref({})
 const searchQuery = ref('')
 const faqListStore = useFaqListStore()
+const isMobile = ref(false)
+
+// 检测是否为移动端
+const checkIsMobile = () => {
+  const wasMobile = isMobile.value
+  isMobile.value = window.innerWidth <= 768
+
+  // 如果从桌面端切换到移动端，清空详情选择
+  if (!wasMobile && isMobile.value && detailFaq.value.question) {
+    // 不直接清空，而是保持选中状态，让移动端可以显示展开的详情
+  }
+}
+
+// 监听窗口大小变化
+window.addEventListener('resize', checkIsMobile)
 
 const searchList = computed(() => {
   return faqListStore.faqListData.data.map(item => item.list.map(item => item.question)).flat()
@@ -84,9 +120,9 @@ const fetchFaqList = async () => {
 
 onMounted(() => {
   fetchFaqList()
+  checkIsMobile()
 })
 
-const { keepScrollWrapper } = useKeepScroll()
 const router = useRouter()
 const activeNames = ref({})
 
@@ -111,48 +147,126 @@ onActivated(() => {})
 </script>
 
 <style lang="scss" scoped>
-.faq-main {
+.faq-content {
   position: relative;
-  height: 100%;
+  z-index: 1;
 
-  .scroll-wrapper {
+  // min-height: 100vh;
+  height: 100vh;
+  padding: 1.8rem 0 1rem;
+
+  // overscroll-behavior: none;
+
+  font-family: Poppins;
+  overflow: hidden auto;
+  line-height: normal;
+
+  * {
+    font-family: Poppins;
+  }
+
+  // 平板响应式
+  @media (width <= 1200px) {
+    padding: 1.5rem 0 0.8rem;
+  }
+
+  // 手机响应式
+  @media (width <= 768px) {
+    padding: 1.2rem 0 0.6rem;
+  }
+
+  &::before {
     position: absolute;
-    z-index: 1;
-    inset: 0;
-    overflow: hidden auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: none;
-    scroll-behavior: auto;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 10.8rem;
+    background: url('@/assets/images/faq/banner-background.webp') no-repeat center top;
+    content: '';
+    background-size: cover;
+    opacity: 0.5;
+  }
 
-    &::-webkit-scrollbar {
-      display: none;
+  .title {
+    width: 8.5rem;
+    margin: 0 auto;
+    background: linear-gradient(90deg, #fff -1.43%, #93b7ff 52.79%, #fff 100%);
+    font-size: 0.6rem;
+    font-weight: bold;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.32rem;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    .highlight {
+      color: #a0bfff;
+    }
+
+    // 平板响应式
+    @media (width <= 1200px) {
+      font-size: 0.5rem;
+      margin-bottom: 0.28rem;
+    }
+
+    // 手机响应式
+    @media (width <= 768px) {
+      width: auto;
+      max-width: 90%;
+      padding: 0 0.2rem;
+      font-size: 0.4rem;
+      margin-bottom: 0.24rem;
+      line-height: 1.2;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    // 超小屏幕响应式
+    @media (width <= 375px) {
+      max-width: 95%;
+      padding: 0 0.15rem;
+      font-size: 0.36rem;
     }
   }
 
-  .scroll-content {
-    position: relative;
-    z-index: 1;
-    padding: 244px 0 0;
-    background: linear-gradient(180deg, #003640 0%, #f2f2f2 57%);
-    min-height: 100%;
-    overscroll-behavior: none;
-    font-family: $font-family-sf-ui-display;
+  .search-item {
+    width: 11.6rem;
+    margin: 0 auto 1.04rem;
 
-    .title {
-      color: #fff;
-      font-size: 40px;
-      font-weight: bold;
-      text-align: center;
-      line-height: 1.8;
-      margin-bottom: 32px;
+    :deep(.search-con) {
+      height: 0.64rem;
+      padding: 0 0.2rem;
+      background: rgb(255 255 255 / 8%);
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 0.12rem;
     }
 
-    .search-item {
-      width: 1232px;
-      margin: 0 auto 104px;
+    // 平板响应式
+    @media (width <= 1200px) {
+      width: 70%;
+      margin: 0 auto 0.8rem;
 
-      .input-con {
-        height: 64px;
+      // max-width: 8rem;
+    }
+
+    // 手机响应式
+    @media (width <= 768px) {
+      width: 75%;
+      margin: 0 auto 0.8rem;
+
+      // max-width: 6rem;
+
+      :deep(.search-con) {
+        height: 0.5rem;
+        padding: 0 0.15rem;
+      }
+
+      :deep(.icon-search) {
+        font-size: 0.18rem;
       }
     }
   }

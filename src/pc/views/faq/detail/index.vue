@@ -1,28 +1,23 @@
 <template>
-  <div class="faq-detail">
-    <sub-page-layout :title="faqData?.question">
-      <!-- 面包屑导航 -->
+  <div class="faq-detail-page">
+    <TheHeader />
+    <div class="page-container">
+      <!-- Breadcrumb Navigation -->
       <div class="breadcrumb">
         <span class="link" @click="router.push({ name: ROUTES.FAQ })">FAQ</span>
-        <span class="separator">&lt;</span>
+        <span class="separator">/</span>
         <span class="link" @click="router.back()">{{ faqData?.faqType }}</span>
-        <span class="separator">&lt;</span>
+        <span class="separator">/</span>
         <span class="current">{{ faqData?.question }}</span>
       </div>
 
-      <!-- 内容区域 -->
-      <div class="content-container">
-        <div class="header-line" />
-        <div class="content-card">
-          <div class="content-wrapper" v-pseudo-class:before="'gradient-border-1'">
-            <div class="caontent-scroll-container">
-              <h2 class="title">{{ faqData?.question }}</h2>
-              <div class="content" v-html="faqData?.content"></div>
-            </div>
-          </div>
-        </div>
+      <!-- Content Area -->
+      <div class="content-card">
+        <h2 class="title">{{ faqData?.question }}</h2>
+        <div class="content" v-html="faqData?.content"></div>
       </div>
-    </sub-page-layout>
+    </div>
+    <TheFooter />
   </div>
 </template>
 
@@ -31,7 +26,8 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useFaqListStore } from '@/stores/faq-list'
-import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import TheHeader from '@/components/layout/TheHeader.vue'
+import TheFooter from '@/components/layout/TheFooter.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -63,130 +59,135 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.faq-detail {
-  height: 100%;
+.faq-detail-page {
+  background: #060818;
+  color: #fff;
+}
+
+.page-container {
+  margin: 0 auto;
+  padding: 1.5rem 0.2rem 0.8rem;
+  max-width: 12rem;
+
+  // 平板响应式
+  @media (width <= 1200px) {
+    padding: 1.2rem 0.15rem 0.6rem;
+    max-width: 95%;
+  }
+
+  // 手机响应式
+  @media (width <= 768px) {
+    padding: 1rem 0.1rem 0.4rem;
+    max-width: 100%;
+  }
 }
 
 .breadcrumb {
-  position: relative;
-  z-index: 200;
   display: flex;
   align-items: center;
-  margin: 20px;
-  padding: 12px 16px;
-  background: $bg-dark-2;
-  color: $text-white-0;
-  font-size: 13px;
-  min-height: 40px;
-  gap: 8px;
-  line-height: 15px;
+  padding: 0.16rem 0.2rem;
+  background-color: rgb(38 43 63 / 50%);
+  border: 1px solid rgb(130 151 192 / 20%);
+  border-radius: 0.12rem;
+  color: #8297c0;
+  font-size: 0.14rem;
+  margin-bottom: 0.24rem;
   flex-wrap: wrap;
-  border-radius: 13px;
+  gap: 0.08rem;
 
   .link {
-    color: $text-white-0;
     cursor: pointer;
 
     &:hover {
-      color: $primary-color;
+      color: #fff;
     }
   }
 
   .separator {
-    color: $text-white-0;
+    color: #555e75;
   }
 
   .current {
-    color: $text-white-0;
-    font-family: $font-family-bold;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  // 平板响应式
+  @media (width <= 1200px) {
+    padding: 0.12rem 0.15rem;
+    font-size: 0.12rem;
+    margin-bottom: 0.2rem;
+    gap: 0.06rem;
+  }
+
+  // 手机响应式
+  @media (width <= 768px) {
+    padding: 0.1rem 0.12rem;
+    font-size: 0.11rem;
+    margin-bottom: 0.16rem;
+    gap: 0.04rem;
+
+    .current {
+      word-break: break-word;
+      line-height: 1.4;
+    }
   }
 }
 
-.content-container {
-  position: relative;
-  z-index: 100;
-  height: calc(100% - var(--van-nav-bar-height) - 75px);
-  margin: 0 0 5px;
-  padding: 0 20px;
+.content-card {
+  padding: 0.4rem;
+  background: rgb(18 21 40 / 70%);
+  border-radius: 0.16rem;
+  border: 1px solid rgb(130 151 192 / 20%);
 
-  .header-line {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    z-index: 5;
+  .title {
+    color: #fff;
+    font-size: 0.28rem;
+    font-weight: 700;
+    margin-bottom: 0.24rem;
+    line-height: 1.3;
+  }
 
-    &::before {
-      content: '';
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      z-index: 10;
-      width: 16px;
-      height: 4px;
-      background: $bg-white-0;
-      border-radius: 2px;
-      transform: translateX(-50%);
-    }
+  .content {
+    color: #a0bfff;
+    font-size: 0.16rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
 
-    &::after {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      z-index: 8;
-      width: 100px;
-      height: 200px;
-      background: $bg-dark-1;
-      content: '';
-      border-radius: 50%;
-      transform: translateX(-50%);
+    :deep(a) {
+      color: #a0bfff;
+      text-decoration: underline;
     }
   }
 
-  .content-card {
-    height: 100%;
-    padding: 25px 10px;
-    background: $bg-dark-4;
-    border-radius: 20px;
-
-    .content-wrapper {
-      position: relative;
-      height: 100%;
-      margin: 10px 0 0;
-      padding: 0 4px 16px;
-    }
-
-    .caontent-scroll-container {
-      position: absolute;
-      inset: 0;
-      padding: 10px 4px 16px;
-      border-radius: 24px;
-      overflow: hidden auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: none;
-    }
+  // 平板响应式
+  @media (width <= 1200px) {
+    padding: 0.3rem;
 
     .title {
-      margin: 0 -4px;
-      padding: 10px 20px;
-      color: $text-white-0;
-      font-family: $font-family-bold;
-      font-size: 20px;
-      line-height: 28px;
+      font-size: 0.24rem;
+      margin-bottom: 0.2rem;
     }
 
     .content {
-      padding: 10px 16px;
-      background: rgb(255 255 255 / 5%);
-      color: $text-white-0;
-      font-size: 14px;
-      border-radius: 13px;
-      line-height: 20px;
-      white-space: pre-wrap;
+      font-size: 0.14rem;
+      line-height: 1.7;
+    }
+  }
 
-      a {
-        color: $primary-color;
-        text-decoration: underline;
-      }
+  // 手机响应式
+  @media (width <= 768px) {
+    padding: 0.2rem;
+
+    .title {
+      font-size: 0.2rem;
+      margin-bottom: 0.16rem;
+      line-height: 1.4;
+    }
+
+    .content {
+      font-size: 0.12rem;
+      line-height: 1.6;
     }
   }
 }

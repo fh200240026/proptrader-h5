@@ -208,7 +208,7 @@ const arrowStyle = ref({ opacity: 0 })
 const tabs = ref([
   {
     id: 'supporting-platform',
-    label: 'Supporting Platform',
+    label: 'BestSupporting Platform',
     icon: platformIcon1,
     description:
       'As A Pioneer In The Modern Prop Trading Industry We Understand The Different Needs Of Our Clients And Therefore Have A Wide Range Of Platform Options Including'

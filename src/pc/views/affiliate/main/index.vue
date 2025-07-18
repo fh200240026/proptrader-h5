@@ -9,6 +9,7 @@
     <BannerSection />
     <AchievementsSection />
     <WhyChooseUsSection />
+    <AllianceModelSection />
     <CommissionTiersSection />
     <FaqSection />
   </motion.div>
@@ -22,6 +23,7 @@ import TheFooter from '@/components/layout/TheFooter.vue'
 import BannerSection from './components/BannerSection.vue'
 import AchievementsSection from './components/AchievementsSection.vue'
 import WhyChooseUsSection from './components/WhyChooseUsSection.vue'
+import AllianceModelSection from './components/AllianceModelSection.vue'
 import CommissionTiersSection from './components/CommissionTiersSection.vue'
 import FaqSection from './components/FaqSection.vue'
 
@@ -34,7 +36,7 @@ defineOptions({
 .affiliate-page {
   width: 100%;
   color: #fff;
-  font-family: Poppins, sans-serif;
+  font-family: Poppins;
   line-height: normal;
 
   * {
