@@ -97,15 +97,18 @@ const platforms = ref([
 <style lang="scss" scoped>
 .trading-platforms {
   position: relative;
-  margin-top: 30px;
   padding: 40px 0;
+  background: #000;
   text-align: center;
+  margin-top: 30px;
 
   .section-title {
-    color: #fff;
+    background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-family: $font-family-sf-ui-display;
     font-size: 30px;
-    font-weight: 800;
+    font-weight: bold;
     text-align: center;
     margin-bottom: 16px;
     line-height: 32px;
@@ -114,7 +117,7 @@ const platforms = ref([
   .section-subtitle {
     margin: 0 auto 28px;
     padding: 0 20px;
-    color: rgb(255 255 255 / 80%);
+    color: #8297c0;
     font-family: $font-family-sf-ui-display;
     font-size: 16px;
     font-weight: 400;
@@ -162,11 +165,26 @@ const platforms = ref([
     //   rgb(13 35 50 / 80%) 49%,
     //   rgb(34 85 99 / 80%) 98%
     // );
-    background: #1b4f5c;
+    background: linear-gradient(90deg, rgb(255 255 255 / 8%) 0%, rgb(255 255 255 / 5%) 100%);
     border-radius: 16px;
     transition: all 0.3s ease;
-    border: 1px solid rgb(255 255 255 / 10%);
+    border: 1px solid rgb(255 255 255 / 25%);
     backdrop-filter: blur(10px);
+    overflow: hidden;
+
+    &::after {
+      position: absolute;
+      bottom: -40px;
+      left: 20px;
+      z-index: 10;
+      width: 60px;
+      height: 60px;
+      background: #05f;
+      content: '';
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: blur(30px);
+    }
 
     .platform-icon {
       display: flex;

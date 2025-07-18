@@ -8,13 +8,29 @@
       <button class="claim-now-btn" @click="handleButtonClick">
         {{ t('HOME.BANNER.STAR_FROM.CHALLENGE_NOW') }}
       </button>
+      <div class="logo-container">
+        <div class="logo-image-wrapper">
+          <img
+            src="@/assets/images/logo/logo_dark.png"
+            alt="V Prop Trader Logo Dark"
+            class="logo-image"
+          />
+          <img
+            src="@/assets/images/common/light-effect-1.png"
+            alt="Light effect"
+            class="light-effect"
+          />
+        </div>
+      </div>
     </div>
+    <div class="logo-shadow"></div>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import bannerBg from '@/assets/images/banner/banner-start@2x.png'
+// import bannerBg from '@/assets/images/banner/banner-start@2x.png'
+import bannerBg from '@/assets/images/home/banner-background.webp'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -38,6 +54,7 @@ const handleButtonClick = () => {
 
 <style lang="scss" scoped>
 .banner-free-2000-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -58,13 +75,18 @@ const handleButtonClick = () => {
 }
 
 .banner-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   margin-top: -44px;
+  gap: 20px;
 
   .title {
-    background: linear-gradient(180deg, #fff 0%, #00d7d9 94%);
+    // background: linear-gradient(180deg, #fff 0%, #00d7d9 94%);
+    background: linear-gradient(91deg, #3b76ec 0.95%, #c3bbff 44.25%, #fff 106.67%);
     font-size: 36px;
     font-weight: bold;
     font-weight: 800;
@@ -76,7 +98,6 @@ const handleButtonClick = () => {
     font-variation-settings: 'opsz' auto;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-fill-color: transparent;
   }
 
   .subtitle {
@@ -115,5 +136,56 @@ const handleButtonClick = () => {
       opacity: 0.9;
     }
   }
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 177px;
+  height: 143px;
+  cursor: pointer;
+}
+
+.logo-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.light-effect {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  z-index: 10;
+  width: 84px;
+  height: 61px;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.logo-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  z-index: 1;
+  width: 263px;
+  height: 113px;
+  transform: translateX(-50%);
+  background-image: url('@/assets/images/home/banner-logo_shadow.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 </style>

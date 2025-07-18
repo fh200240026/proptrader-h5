@@ -192,9 +192,9 @@ const handleUserInfo = () => {
   height: 100%;
   padding: 20px;
   padding-top: calc(env(safe-area-inset-top) + 20px);
+  background: $bg-dark-1;
 
-  // background: $bg-dark-1;
-  background: linear-gradient(180deg, #003640 37%, #074854 100%);
+  // background: linear-gradient(180deg, #003640 37%, #074854 100%);
   overflow: hidden auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
@@ -216,7 +216,9 @@ const handleUserInfo = () => {
     height: 48px;
     margin: -20px -20px 25px;
     padding: 12px 20px;
-    background: #003640;
+
+    // background: #003640;
+    background: $bg-dark-1;
 
     .user-info {
       display: flex;

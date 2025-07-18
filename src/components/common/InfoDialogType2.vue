@@ -166,7 +166,9 @@ const dialogStyle = computed(() => {
     //   ),
     //   linear-gradient(178deg, #ffd19f -14%, #fff 45%);
 
-    background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+    // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+
+    background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
   }
 
   &.bg-long {
@@ -184,7 +186,9 @@ const dialogStyle = computed(() => {
     //   ),
     //   linear-gradient(179deg, #ffd19f -18%, #fff 19%);
 
-    background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+    // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+
+    background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
   }
 
   .dialog-title {

@@ -362,7 +362,7 @@ onMounted(async () => {
       display: flex;
       align-items: center;
       padding: 12px 16px;
-      background: #3a5458;
+      background: $bg-dark-3;
       color: #fff;
       min-height: 44px;
       box-sizing: border-box;

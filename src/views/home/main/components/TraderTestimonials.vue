@@ -114,10 +114,12 @@ const closeVideoPlayer = () => {
     justify-content: center;
     align-items: center;
     padding: 10px 0;
-    color: #fff;
+    background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-family: $font-family-sf-ui-display;
     font-size: 30px;
-    font-weight: 800;
+    font-weight: bold;
     text-align: center;
     line-height: 32px;
     margin-bottom: 35px;
@@ -143,12 +145,12 @@ const closeVideoPlayer = () => {
     flex: 0 0 140px;
     width: 140px;
     height: 190px;
-    border-radius: 0 0 8px 8px;
+    border-radius: 12px;
     overflow: hidden;
     transition: transform 0.3s ease;
     transform-origin: center;
-
-    // background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, #e25928 100%);
+    border: 1px solid rgb(255 255 255 / 10%);
+    background: $bg-dark-4;
     cursor: pointer;
 
     .video-preview {
@@ -182,8 +184,7 @@ const closeVideoPlayer = () => {
       align-items: start;
       height: 100%;
       padding: 10px;
-
-      // background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
+      background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 88%, rgb(216 216 216 / 0%) 88%);
 
       .name-country {
         display: flex;
@@ -204,6 +205,7 @@ const closeVideoPlayer = () => {
           padding: 1px;
           background-color: #fff;
           box-sizing: border-box;
+          border: 1px solid rgb(255 255 255 / 10%);
         }
       }
 

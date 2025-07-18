@@ -1218,6 +1218,7 @@ const cancelResetAccount = () => {
 <style lang="scss" scoped>
 .account-list-v2 {
   padding: 25px 20px;
+  background: $bg-dark-1;
   font-family: $font-family-sf-ui-display;
 
   // 预加载但不重复声明字体
@@ -1255,10 +1256,10 @@ const cancelResetAccount = () => {
       width: 107px;
       height: 30px;
       padding: 0 12px;
-      background: rgb(255 255 255 / 15%);
+      background: rgb(255 255 255 / 5%);
       cursor: pointer;
       border-radius: 10px;
-      border: 1px solid rgb(255 255 255 / 65%);
+      border: 1px solid rgb(255 255 255 / 20%);
 
       span {
         color: #fff;
@@ -1284,10 +1285,11 @@ const cancelResetAccount = () => {
     width: 100%;
     margin: 0 auto;
     padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
-    background: rgb(255 252 252 / 8%);
+    // background: rgb(255 255 255 / 5%);
+    background: $bg-dark-3;
     border-radius: 12px;
     box-sizing: border-box;
-    border: 0.5px solid rgb(255 255 255 / 40%);
+    border: 1px solid rgb(255 255 255 / 10%);
 
     &::before {
       position: absolute;
@@ -1298,51 +1300,21 @@ const cancelResetAccount = () => {
       border-radius: 12px;
     }
 
-    &.normal {
-      border: none;
-
-      .value {
-        font-weight: bold !important;
-      }
-
-      &::before {
-        // background: linear-gradient(122deg, #fdb839 6%, #f26643 81%);
-      }
-
-      .action-btn {
-        background: $bg-white-0;
-      }
-    }
-
-    &.free {
-      border: none;
-
-      .value {
-        font-weight: bold !important;
-      }
-
-      &::before {
-        // background: linear-gradient(122deg, #0ff0b3 6%, #036ed9 79%);
-      }
-
-      .action-btn {
-        background: $bg-white-0;
-      }
-    }
-
+    &.normal,
+    &.free,
     &.pay-later {
-      border: none;
+      border: 1px solid rgb(255 255 255 / 10%);
 
       .value {
         font-weight: bold !important;
       }
 
       &::before {
-        // background: linear-gradient(122deg, #36d1dc 6%, #5b86e5 81%);
+        background: none;
       }
 
       .action-btn {
-        background: $bg-white-0;
+        background: rgb(255 255 255 / 10%);
       }
     }
 
@@ -1357,7 +1329,8 @@ const cancelResetAccount = () => {
       overflow: hidden;
       border-top-left-radius: 12px; /* 只保留顶部圆角 */
       border-top-right-radius: 12px;
-      background: #fff;
+      background: #1f222d;
+      border-bottom: 1px solid rgb(255 255 255 / 10%);
 
       .tab-item {
         position: relative;
@@ -1367,11 +1340,12 @@ const cancelResetAccount = () => {
         flex: 1; /* 默认等分空间 */
         height: 46px;
         padding: 8px 14px;
-        color: #fff;
+        background: transparent;
+        color: rgb(255 255 255 / 60%);
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 0.5px solid #fff;
+        border-right: 0.5px solid rgb(255 255 255 / 10%);
 
         &:first-child {
           border-top-left-radius: 12px;
@@ -1384,26 +1358,28 @@ const cancelResetAccount = () => {
 
         /* 默认TAB样式基于其状态而非激活状态 */
         &.success {
-          background: linear-gradient(180deg, #08a5ca 7%, #51b14d 100%);
+          border-top: 2px solid #4caf50;
         }
 
         &.fail {
-          background: linear-gradient(180deg, #f1253d 0%, #c91f34 100%);
+          border-top: 2px solid #f44336;
         }
 
         &.ongoing {
-          background: linear-gradient(180deg, #f0c653 0%, #f39f22 100%);
+          border-top: 2px solid #ffc107;
         }
 
         &.not-started,
         &.disabled {
-          background: linear-gradient(180deg, #ccc 0%, #9c9c9c 100%);
+          border-top: 2px solid #9e9e9e;
         }
 
         /* 激活状态只改变长度和字重，不改变底色 */
         &.active {
           z-index: 2; /* 提高激活TAB的层级 */
           flex: 1.5; /* 激活状态的TAB更长 */
+          color: #fff;
+          font-weight: bold;
         }
 
         &.disabled {
@@ -1414,6 +1390,7 @@ const cancelResetAccount = () => {
         .status-text {
           display: flex;
           align-items: center;
+          color: #fff;
           font-size: 13px;
           font-weight: bold;
           line-height: 15px;
@@ -1435,6 +1412,7 @@ const cancelResetAccount = () => {
         }
 
         .step-text {
+          color: #fff;
           font-size: 13px;
           font-weight: bold;
           white-space: nowrap;
@@ -1503,117 +1481,51 @@ const cancelResetAccount = () => {
       display: inline-flex;
       align-items: center;
       padding: 4px 10px;
-      background: rgb(0 0 0 / 30%);
+      background: rgb(255 255 255 / 10%);
       color: #fff;
       font-size: 13px;
       font-weight: 500;
       border-radius: 4px;
       margin-left: 8px;
-
-      // border: 1px solid rgb(255 255 255 / 30%);
+      border: none;
     }
 
-    .normal-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #fdb739 0%, #f36e41 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
-
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #fdb839 0%, #f36d42 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-      }
-    }
-
-    .free-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #0eeeb3 0%, #02a7ef 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
-
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #0ff0b3 0%, #02a7f0 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-      }
-    }
-
+    .normal-method,
+    .free-method,
     .pay-later-method-container {
       position: relative;
-      display: flex;
-      align-items: center;
-      padding: 0;
-      background: rgb(#041d1f, 60%);
-      box-sizing: border-box;
+      padding: 4px 10px;
+      background: rgb(255 255 255 / 10%);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
       border-radius: 4px;
-      overflow: hidden;
+      font-variation-settings: initial;
+      background-clip: initial;
+      -webkit-text-fill-color: initial;
+      line-height: normal;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      overflow: initial;
 
       &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #0fefb2 0%, #fdb839 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
+        display: none;
       }
     }
 
     .pay-later-method {
       display: inline-block;
       padding: 4px 10px;
-      background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
+      background: rgb(255 255 255 / 10%);
+      color: #fff;
       font-size: 12px;
       font-weight: 500;
       line-height: normal;
       letter-spacing: 0;
-      font-variation-settings: 'opsz' auto;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-variation-settings: initial;
+      background-clip: initial;
+      -webkit-text-fill-color: #fff;
     }
 
     .trading-goals {
@@ -1682,17 +1594,17 @@ const cancelResetAccount = () => {
             font-size: 13px;
             font-weight: bold;
 
-            // &.profit {
-            //   color: #0ff0b3;
-            // }
+            &.profit {
+              color: #0ff0b3;
+            }
 
-            // &.loss {
-            //   color: #fdb839;
-            // }
+            &.loss {
+              color: #fdb839;
+            }
 
-            // &.days {
-            //   color: #0ff0b3;
-            // }
+            &.days {
+              color: #0ff0b3;
+            }
           }
         }
       }
@@ -1700,7 +1612,7 @@ const cancelResetAccount = () => {
 
     .divider-line {
       width: 100%;
-      border-top: 1px dashed rgb(216 216 216 / 60%);
+      border-top: 1px dashed rgb(255 255 255 / 20%);
       margin: 15px 0;
     }
 
@@ -1725,10 +1637,11 @@ const cancelResetAccount = () => {
         .action-btn {
           flex: 1;
           height: 36px;
-          color: #000;
+          background: rgb(255 255 255 / 10%);
+          color: #fff;
           font-family: $font-family-semibold;
           font-size: 13px;
-          font-weight: bold;
+          font-weight: 500;
           border: none;
           border-radius: 10px;
           line-height: normal;
@@ -1742,12 +1655,16 @@ const cancelResetAccount = () => {
         width: 100%;
         height: 36px;
         margin: 0 auto;
+
+        // background: transparent;
+        background: #fff;
+        color: $primary-color;
         font-family: $font-family-bold;
         font-size: 13px;
         font-weight: bold;
         margin-top: 15px;
-        border: none;
         border-radius: 10px;
+        border: 1px solid $primary-color;
 
         &:active {
           opacity: 0.9;
@@ -1766,10 +1683,8 @@ const cancelResetAccount = () => {
         width: 100%;
         height: 36px;
         margin: 0 auto;
-
-        // background: linear-gradient(90deg, #f36d42 0%, #fdb839 100%); // 官方橙色渐变
-        background: $primary-color;
-        color: #fff; // 白色文字
+        background: #fff;
+        color: $primary-color;
         font-family: $font-family-bold;
         font-size: 13px;
         font-weight: bold;
@@ -1788,10 +1703,8 @@ const cancelResetAccount = () => {
         width: 100%;
         height: 36px;
         margin: 0 auto;
-
-        // background: linear-gradient(90deg, #f36d42 0%, #fdb839 100%);
-        background: #f15b44;
-        color: #fff;
+        background: #fff;
+        color: $primary-color;
         font-family: $font-family-bold;
         font-size: 13px;
         font-weight: bold;

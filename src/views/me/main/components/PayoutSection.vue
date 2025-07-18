@@ -47,42 +47,45 @@ const handleRequestPayout = async () => {
   width: 100%;
   height: 210px;
   padding: 20px;
-  background: rgb(255 255 255 / 6%);
+
+  // background: rgb(255 255 255 / 6%);
+  background: $bg-dark-4;
   font-family: $font-family-sf-ui-display;
   text-align: center;
 
   // background: url('@images/bg_pay out@2x.png') no-repeat center/cover;
   border-radius: 16px;
   margin-bottom: 25px;
+  border: 1px solid #3b76ec;
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
+  // &::before {
+  //   content: '';
+  //   position: absolute;
+  //   inset: 0;
+  //   padding: 1px;
 
-    // border-image: linear-gradient(150deg, #f6e6e5 11%, 241,91,68 93%) 0.5;
-    background: linear-gradient(104deg, rgb(246 230 229 / 50%) 11%, rgb(241 91 68 / 50%) 93%);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    border-radius: 12px;
-  }
+  //   // border-image: linear-gradient(150deg, #f6e6e5 11%, 241,91,68 93%) 0.5;
+  //   background: linear-gradient(104deg, rgb(246 230 229 / 50%) 11%, rgb(241 91 68 / 50%) 93%);
+  //   mask:
+  //     linear-gradient(#fff 0 0) content-box,
+  //     linear-gradient(#fff 0 0);
+  //   mask-composite: xor;
+  //   mask-composite: exclude;
+  //   pointer-events: none;
+  //   border-radius: 12px;
+  // }
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 0;
-    height: 100px;
-    background: radial-gradient(ellipse at 50% 0%, rgb(67 173 219 / 40%), transparent 45%);
-    pointer-events: none;
-  }
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: 0;
+  //   right: 0;
+  //   left: 0;
+  //   z-index: 0;
+  //   height: 100px;
+  //   background: radial-gradient(ellipse at 50% 0%, rgb(67 173 219 / 40%), transparent 45%);
+  //   pointer-events: none;
+  // }
 
   .title {
     color: $text-white-0;

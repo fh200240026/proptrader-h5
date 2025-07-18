@@ -1,7 +1,7 @@
 <template>
   <div class="home-main" ref="homeMainRef">
     <div class="home-fixed-logo-container">
-      <img src="@/assets/images/logo/logo-white2.png" alt="Logo" class="home-fixed-logo" />
+      <img src="@/assets/images/logo/logo-text-gradient.png" alt="Logo" class="home-fixed-logo" />
       <!-- 兼容透明通道：移动设备推荐使用HEVC编码的MP4格式，PC设备推荐使用WebM格式 -->
       <!-- <video alt="Logo" class="home-fixed-logo-video" autoplay loop muted playsinline>
         <source v-if="isPC" src="@/assets/video/logo.webm" type="video/webm" />
@@ -122,7 +122,9 @@ onActivated(() => {
   height: 100%;
   margin-top: calc(env(safe-area-inset-top));
   margin-top: calc(constant(safe-area-inset-top));
-  background: linear-gradient(180deg, #003640 37%, #074854 100%);
+
+  // background: linear-gradient(180deg, #003640 37%, #074854 100%);
+  background: $bg-dark-1;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;

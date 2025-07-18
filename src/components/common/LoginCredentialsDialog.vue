@@ -439,7 +439,8 @@ const handleDownload = async platform => {
 
   // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
   // background-size: 100% 100%;
-  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
   border-radius: 8px;
   overflow: auto;
 
@@ -457,7 +458,9 @@ const handleDownload = async platform => {
       margin-bottom: 4px;
       background: #fff;
       border-radius: 15px;
-      border: 1px solid #ffb58a;
+
+      // border: 1px solid #ffb58a;
+      border: 1px solid $primary-light-blue;
 
       .row-content {
         display: flex;
@@ -498,7 +501,9 @@ const handleDownload = async platform => {
             background: #fff;
             color: $primary-color-2;
             border-radius: 4px;
-            border: 1px solid #f15b44;
+
+            // border: 1px solid #f15b44;
+            border: 1px solid $primary-light-blue;
 
             .change-icon {
               width: 12px;

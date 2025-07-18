@@ -127,7 +127,9 @@ onActivated(() => {
       .detail-card {
         position: relative;
         padding: 16px;
-        background: rgb(255 252 252 / 5%);
+
+        // background: rgb(255 252 252 / 5%);
+        background: $bg-dark-4;
         border-radius: 12px;
 
         &:last-child {
@@ -171,7 +173,7 @@ onActivated(() => {
             height: 40px;
             margin: 0 8px;
             padding: 0 14px;
-            background: $bg-dark-2;
+            background: $bg-dark-3;
             border-radius: 13px;
 
             .col {

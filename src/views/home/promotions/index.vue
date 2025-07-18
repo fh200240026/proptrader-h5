@@ -223,7 +223,7 @@ watch(
 <style lang="scss" scoped>
 .promotions {
   height: 100%;
-  background: $bg-dark-1;
+  background: $bg-dark-12;
   padding-bottom: calc(env(safe-area-inset-bottom) + 55px);
 
   .tab-container {
@@ -236,7 +236,7 @@ watch(
 
     .tab-item {
       position: relative;
-      color: rgba($text-white-0, 0.5);
+      color: $text-gray-3;
       font-size: 18px;
       line-height: 21px;
       padding-bottom: 8px;
@@ -262,7 +262,7 @@ watch(
       }
 
       &.active {
-        color: $primary-color;
+        color: $text-white-0;
         font-family: $font-family-bold;
 
         &::after {
@@ -290,33 +290,28 @@ watch(
       flex-direction: column;
       gap: 16px;
       margin: 10px 20px 25px;
-
-      // min-height: calc(100vh - var(--van-nav-bar-height) - 35px);
       min-height: calc(100% - var(--van-nav-bar-height) + 50px);
       padding: 20px 10px 25px;
-      background: rgb(255 255 255 / 10%);
-      border-radius: 12px;
     }
 
     .promotion-card {
       position: relative;
       width: 100%;
-      border-radius: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: $bg-dark-4;
+      border: 1px solid rgb(255 255 255 / 10%);
 
       .promotion-image {
         position: relative;
         width: 100%;
         height: 178px;
-        border-radius: 12px;
-        background: $bg-dark-3;
         overflow: hidden;
 
         &::before {
           content: '';
           position: absolute;
           inset: 0;
-          background: $bg-dark-3;
-          border-radius: 30px;
         }
 
         img {
@@ -345,7 +340,7 @@ watch(
         }
 
         .promotion-time {
-          color: $text-gray-2;
+          color: $text-gray-3;
           font-size: 12px;
           line-height: 14px;
           word-break: break-all;

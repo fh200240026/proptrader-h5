@@ -138,7 +138,7 @@ const handleIBProgram = () => {
       padding: 4px;
       border-radius: 12px;
       background: #fff;
-      border: 2.5px solid #daf3b4;
+      border: 2.5px solid #3b76ec;
 
       // &::after {
       //   position: absolute;
@@ -172,9 +172,11 @@ const handleIBProgram = () => {
           height: 44px;
           margin: 0 auto;
           padding: 10px 16px;
-          background: rgb(255 252 252 / 8%);
+
+          // background: rgb(255 252 252 / 8%);
+          background: $bg-dark-3;
           border-radius: 8px;
-          border: 0.5px solid #f5ffda;
+          border: 0.5px solid #3b76ec;
 
           .van-cell__value {
             display: flex;
