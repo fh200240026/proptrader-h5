@@ -2386,7 +2386,7 @@ time.<br/>
           PRESENTED_TO: 'Proudly presented to :',
           DESCRIPTION: 'has successfully completed and passed the V Prop Trading Challenge Phase',
           RECOGNITION:
-            "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
+            'In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of V Prop Trader.',
           WELCOME:
             'We welcome you to the V Prop Trader Community and look forward to your continued success.'
         },
@@ -2409,7 +2409,7 @@ time.<br/>
       DESCRIPTION:
         'has successfully completed and passed the [[highlight]]V Prop Trading Challenge Phase[[/highlight]]',
       RECOGNITION:
-        "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of Vebson's Prop Trade.",
+        'In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to advance to the Evaluation Phase of V Prop Trader.',
       WELCOME:
         'We welcome you to the V Prop Trader Community and look forward to your continued success.'
     },

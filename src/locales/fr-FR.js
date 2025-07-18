@@ -2979,7 +2979,19 @@ const CHAT = {
   thank: 'Merci pour votre évaluation',
   your_account_manager: 'Votre gestionnaire de compte',
   out_line_tip:
-    'est actuellement hors ligne. Vous pouvez laisser un message et il vous contactera dès que possible pendant les heures de travail, ou vous pouvez interroger votre assistant IA'
+    'est actuellement hors ligne. Vous pouvez laisser un message et il vous contactera dès que possible pendant les heures de travail, ou vous pouvez interroger votre assistant IA',
+  TITLE: 'Live Chat',
+  USER_DESC: "Service Client Médaille d'Or",
+  PLACEHOLDER: 'Veuillez saisir votre question',
+  RATE_TITLE: 'Votre problème a-t-il été résolu ?',
+  RATE_TEXT1: 'Très Insatisfait',
+  RATE_TEXT2: 'Insatisfait',
+  RATE_TEXT3: 'Neutre',
+  RATE_TEXT4: 'Satisfait',
+  RATE_TEXT5: 'Très Satisfait',
+  RATE_BTN: 'Soumettre',
+  whatsappTip: 'Veuillez saisir votre email ou WhatsApp',
+  descTip: 'Veuillez saisir la description du problème'
 }
 
 export default {

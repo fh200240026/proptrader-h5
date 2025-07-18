@@ -2934,7 +2934,18 @@ const CHAT = {
   thank: '感谢您的评价',
   your_account_manager: '您的客户经理',
   out_line_tip: '当前不在线,您可以留言，他将在工作时间第一时间联系您，或者您可以询问您的AI助手',
-  TITLE: '在线对话'
+  TITLE: '在线对话',
+  USER_DESC: '金牌客户服务',
+  PLACEHOLDER: '请输入您想咨询的内容',
+  RATE_TITLE: '您的问题是否已解决？',
+  RATE_TEXT1: '非常不满意',
+  RATE_TEXT2: '不满意',
+  RATE_TEXT3: '一般',
+  RATE_TEXT4: '满意',
+  RATE_TEXT5: '非常满意',
+  RATE_BTN: '提交',
+  whatsappTip: '请输入您的邮箱或WhatsApp',
+  descTip: '请输入问题描述'
 }
 
 export default {

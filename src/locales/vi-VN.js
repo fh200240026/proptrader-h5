@@ -2315,7 +2315,7 @@ time.<br/>
           DESCRIPTION:
             'đã hoàn thành thành công và vượt qua Giai đoạn Thử thách Giao dịch của V Prop',
           RECOGNITION:
-            "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
+            'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của V Prop Trader.',
           WELCOME:
             'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
         },
@@ -2339,7 +2339,7 @@ time.<br/>
       DESCRIPTION:
         'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Thử thách Giao dịch của V Prop[[/highlight]]',
       RECOGNITION:
-        "Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của Vebson's Prop Trade.",
+        'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội tiến tới Giai đoạn Đánh giá của V Prop Trader.',
       WELCOME:
         'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
     },
@@ -2969,7 +2969,19 @@ const CHAT = {
   thank: 'Cảm ơn đánh giá của bạn',
   your_account_manager: 'Quản lý tài khoản của bạn',
   out_line_tip:
-    'hiện đang ngoại tuyến. Bạn có thể để lại tin nhắn và anh ấy sẽ liên hệ với bạn sớm nhất có thể trong giờ làm việc, hoặc bạn có thể hỏi trợ lý AI của mình'
+    'hiện đang ngoại tuyến. Bạn có thể để lại tin nhắn và anh ấy sẽ liên hệ với bạn sớm nhất có thể trong giờ làm việc, hoặc bạn có thể hỏi trợ lý AI của mình',
+  TITLE: 'Live Chat',
+  USER_DESC: 'Dịch vụ Khách hàng Huy chương Vàng',
+  PLACEHOLDER: 'Vui lòng nhập nội dung bạn muốn tư vấn',
+  RATE_TITLE: 'Vấn đề của bạn đã được giải quyết chưa?',
+  RATE_TEXT1: 'Rất Không Hài Lòng',
+  RATE_TEXT2: 'Không Hài Lòng',
+  RATE_TEXT3: 'Bình Thường',
+  RATE_TEXT4: 'Hài Lòng',
+  RATE_TEXT5: 'Rất Hài Lòng',
+  RATE_BTN: 'Gửi',
+  whatsappTip: 'Vui lòng nhập email hoặc WhatsApp của bạn',
+  descTip: 'Vui lòng nhập mô tả vấn đề'
 }
 
 export default {
