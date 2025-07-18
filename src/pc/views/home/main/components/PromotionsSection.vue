@@ -28,7 +28,7 @@
         v-for="promotion in promotions"
         :key="promotion.promotionsId"
         class="promotion-card"
-        :style="{ backgroundImage: `url(${promotion.coverUrl})` }"
+        :style="{ backgroundImage: `url(${promotion.picUrl})` }"
         @click="handleGoToDetail(promotion)"
       ></div>
     </motion.div>
@@ -60,7 +60,8 @@ const promotionList = ref([])
 const promotions = computed(() => {
   return promotionList.value.map(item => ({
     promotionsId: item.promotionsId,
-    coverUrl: item.coverUrl
+    coverUrl: item.coverUrl,
+    picUrl: item.picUrl
   }))
 })
 

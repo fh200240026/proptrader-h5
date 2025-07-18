@@ -143,8 +143,6 @@ watch(
     z-index: -10;
     width: 100%;
     height: 100%;
-    background-color: #fff;
-    border-radius: 12px;
     content: '';
   }
 
@@ -185,7 +183,7 @@ watch(
 }
 
 .description {
-  color: rgb(0 0 0 / 80%);
+  color: $text-grey-6;
   font-size: 14px;
   font-weight: normal;
   text-align: center;
@@ -211,8 +209,8 @@ watch(
   align-items: center;
   width: 220px;
   height: 40px;
-  background: linear-gradient(135deg, $primary-color-pc 0%, #d73527 100%);
-  color: white;
+  background: #fff;
+  color: #000;
   font-size: 16px;
   font-weight: 600;
   line-height: normal;
@@ -222,7 +220,6 @@ watch(
   transition: all 0.2s ease;
 
   &:hover {
-    background: linear-gradient(135deg, #d73527 0%, #c42f21 100%);
     box-shadow: 0 4px 12px rgb(227 87 40 / 40%);
     transform: translateY(-1px);
   }

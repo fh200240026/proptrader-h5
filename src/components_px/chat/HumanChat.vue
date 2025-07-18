@@ -466,6 +466,20 @@ onBeforeUnmount(() => {
         font-size: 16px;
         letter-spacing: 0%;
         text-transform: capitalize;
+        position: relative;
+        width: max-content;
+        padding-right: 12px;
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 7px;
+          right: 0;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: $success-color;
+          box-shadow: 0 0 0 2px rgba($success-color, 0.2);
+        }
       }
       .user-desc {
         font-family: Poppins;

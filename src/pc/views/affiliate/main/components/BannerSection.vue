@@ -17,6 +17,7 @@
         class="learn-more-btn"
         :minWidth="'1.98rem'"
         :minHeight="'0.47rem'"
+        :to="ROUTES.PC.PROP_TRADER_AFFILIATE"
       />
     </motion.div>
   </div>
@@ -24,6 +25,7 @@
 
 <script setup>
 import { motion } from 'motion-v'
+import { ROUTES } from '@/constants/routes'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
 
 defineOptions({

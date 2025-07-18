@@ -74,7 +74,7 @@ export function useLanguageSwitch() {
       }, 1000)
 
       // 显示语言切换成功的提示
-      showToast(t('MESSAGES.SUCCESS.LANGUAGE_CHANGED'))
+      // showToast(t('MESSAGES.SUCCESS.LANGUAGE_CHANGED'))
     }
     // 确保加载遮罩不显示
     showLanguageLoadingMask.value = false

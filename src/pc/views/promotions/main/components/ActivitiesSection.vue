@@ -238,7 +238,7 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
   max-width: 2.68rem;
 }
 

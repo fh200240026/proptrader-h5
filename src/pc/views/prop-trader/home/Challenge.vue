@@ -120,7 +120,7 @@
       </el-table-column>
       <el-table-column
         v-if="challengeType !== 3"
-        :label="`1.${$t('PC.PROP_TRADER.HOME.CHALLENGE.CHALLENGE_PHASE')}`"
+        :label="`1.${stepSubtitleMap[challengeType][0]}`"
         min-width="300"
         prop="challenge"
         label-class-name="challenge-phase-header"
@@ -146,7 +146,7 @@
       </el-table-column>
       <el-table-column
         v-if="challengeType === 0 || challengeType === 4"
-        :label="`2.${$t('PC.PROP_TRADER.HOME.CHALLENGE.EVALUATION_PHASE')}`"
+        :label="`2.${stepSubtitleMap[challengeType][1]}`"
         min-width="300"
         prop="evaluation"
         label-class-name="evaluation-phase-header"
@@ -158,13 +158,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        :label="
-          challengeType === 3
-            ? '1.Prop Trader'
-            : challengeType === 1
-              ? '2.Prop Trader'
-              : '3.Prop Trader'
-        "
+        label="Funded Account"
         min-width="350"
         prop="elite"
         label-class-name="prop-trader-header"
@@ -252,6 +246,13 @@ const challengeTypes = [
     value: 4
   }
 ]
+
+const stepSubtitleMap = computed(() => ({
+  3: { 0: 'Funded Account' },
+  1: { 0: 'Evaluation', 1: 'Funded Account' },
+  0: { 0: 'Challenge', 1: 'Evaluation', 2: 'Funded Account' },
+  4: { 0: 'Warm up', 1: 'Step up', 2: 'Funded Account' }
+}))
 
 // 杠杆
 const leverage = ref(100)

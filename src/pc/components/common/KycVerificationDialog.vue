@@ -147,13 +147,11 @@ defineOptions({
   .primary-button {
     width: 200px !important;
     height: 36px !important;
-    background: linear-gradient(135deg, $primary-color-pc 0%, #d73527 100%) !important;
     font-size: 14px !important;
     border-radius: 18px !important;
     box-shadow: 0 2px 8px rgb(227 87 40 / 25%) !important;
 
     &:hover {
-      background: linear-gradient(135deg, #d73527 0%, #c42f21 100%) !important;
       box-shadow: 0 4px 12px rgb(227 87 40 / 35%) !important;
     }
   }

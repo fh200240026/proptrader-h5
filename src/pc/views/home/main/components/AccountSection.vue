@@ -306,30 +306,28 @@
             @scroll.passive="handleQuickTableScroll"
           >
             <div class="quick-table-row quick-table-header-row">
-              <div class="quick-table-cell header">Account Details</div>
+              <div class="quick-table-cell header">Account Size</div>
               <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
                 ${{ balance }}
               </div>
             </div>
-            <div
-              v-for="(row, rowIndex) in quickComparisonData"
-              :key="rowIndex"
-              class="quick-table-row"
-            >
-              <div class="quick-table-cell label">{{ row.title }}</div>
-              <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
-                <template v-if="rowIndex === 1">
-                  <!-- Fees row with original price -->
-                  <span class="price-main">{{ row[balance] }}</span>
-                  <span v-if="row[`${balance}_originalPrice`]" class="price-original">
-                    ${{ row[`${balance}_originalPrice`] }}
-                  </span>
-                </template>
-                <template v-else>
-                  {{ row[balance] }}
-                </template>
+            <template v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex">
+              <div v-if="rowIndex > 0" class="quick-table-row">
+                <div class="quick-table-cell label">{{ row.title }}</div>
+                <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
+                  <template v-if="rowIndex === 1">
+                    <!-- Fees row with original price -->
+                    <span class="price-main">{{ row[balance] }}</span>
+                    <span v-if="row[`${balance}_originalPrice`]" class="price-original">
+                      ${{ row[`${balance}_originalPrice`] }}
+                    </span>
+                  </template>
+                  <template v-else>
+                    {{ row[balance] }}
+                  </template>
+                </div>
               </div>
-            </div>
+            </template>
           </div>
           <!-- Scroll Buttons -->
           <button
@@ -1199,10 +1197,10 @@ const handleGoTerms = () => {
 }
 
 const stepSubtitleMap = computed(() => ({
-  instant: { 0: 'Prop Trader' },
-  'one-phase': { 0: 'Challenge Phase', 1: 'Prop Trader' },
-  'two-phase': { 0: 'Challenge Phase', 1: 'Evaluation Phase', 2: 'Prop Trader' },
-  climber: { 0: 'Challenge Phase', 1: 'Evaluation Phase', 2: 'Prop Trader' }
+  instant: { 0: 'Funded Account' },
+  'one-phase': { 0: 'Evaluation', 1: 'Funded Account' },
+  'two-phase': { 0: 'Challenge', 1: 'Evaluation', 2: 'Funded Account' },
+  climber: { 0: 'Warm up', 1: 'Step up', 2: 'Funded Account' }
 }))
 
 const getStepTitle = index => `Step ${index + 1}`

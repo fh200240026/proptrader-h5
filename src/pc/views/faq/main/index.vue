@@ -236,6 +236,8 @@ onActivated(() => {})
   .search-item {
     width: 11.6rem;
     margin: 0 auto 1.04rem;
+    position: relative;
+    z-index: 99;
 
     :deep(.search-con) {
       height: 0.64rem;

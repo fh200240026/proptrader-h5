@@ -64,7 +64,13 @@
                     class="avatar-placeholder"
                     :style="{ backgroundColor: review.avatarColor, color: review.textColor }"
                   >
-                    {{ getInitials(review.name) }}
+                    <!-- {{ getInitials(review.name) }} -->
+                    <img
+                      v-if="review.picUrl"
+                      :src="review.picUrl"
+                      :alt="getInitials(review.name)"
+                    />
+                    <span v-else>{{ getInitials(review.name) }}</span>
                   </div>
                   <div class="name-handle">
                     <div class="reviewer-name">{{ review.name }}</div>
@@ -102,7 +108,13 @@
                     class="avatar-placeholder"
                     :style="{ backgroundColor: review.avatarColor, color: review.textColor }"
                   >
-                    {{ getInitials(review.name) }}
+                    <!-- {{ getInitials(review.name) }} -->
+                    <img
+                      v-if="review.picUrl"
+                      :src="review.picUrl"
+                      :alt="getInitials(review.name)"
+                    />
+                    <span v-else>{{ getInitials(review.name) }}</span>
                   </div>
                   <div class="name-handle">
                     <div class="reviewer-name">{{ review.name }}</div>
@@ -391,7 +403,11 @@ watch(
       font-size: 0.18rem;
       font-weight: 600;
       text-transform: uppercase;
-      border: 0.04rem solid #fff;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
     }
 
     .name-handle {

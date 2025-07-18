@@ -969,24 +969,24 @@ const getCurrentValueIsNull = (item, index) => {
 const stepSubtitleMap = computed(() => {
   return {
     instant: {
-      0: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      0: 'Funded Account',
       1: '',
       2: ''
     },
     'one-phase': {
-      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
-      1: t('HOME.ACCOUNTSIZE.PROP_TRADER'),
+      0: 'Evaluation',
+      1: 'Funded Account',
       2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
     },
     'two-phase': {
-      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
-      1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
-      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+      0: 'Challenge',
+      1: 'Evaluation',
+      2: 'Funded Account'
     },
     climber: {
-      0: t('HOME.ACCOUNTSIZE.CHALLENGE_PHASE'),
-      1: t('HOME.ACCOUNTSIZE.EVALUATION_PHASE'),
-      2: t('HOME.ACCOUNTSIZE.PROP_TRADER')
+      0: 'Warm up',
+      1: 'Step up',
+      2: 'Funded Account'
     }
   }
 })
