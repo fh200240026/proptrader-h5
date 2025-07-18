@@ -261,6 +261,12 @@ const onConfirmCountry = value => {
     phoneNumberCode.value = selectedCountry.dialCode
     countryCode.value = selectedCountry.countryCode
     phoneNumberLength.value = selectedCountry.phoneNumberLength
+  } else {
+    formData.country = ''
+    formData.countryId = ''
+    phoneNumberCode.value = ''
+    countryCode.value = ''
+    phoneNumberLength.value = 0
   }
 }
 
@@ -479,6 +485,7 @@ const validateForm = () => {
 }
 
 const validateAndUpdateStatus = () => {
+  console.log(1111, formData.countryId)
   // 判断是否可以注册
   emit('update:canLogin', canRegister.value)
 }
