@@ -2971,7 +2971,19 @@ const CHAT = {
   thank: 'Terima kasih atas penilaian anda',
   your_account_manager: 'Pengurus akaun anda',
   out_line_tip:
-    'sedang offline. Anda boleh meninggalkan mesej dan dia akan menghubungi anda secepat mungkin dalam waktu bekerja, atau anda boleh bertanya kepada pembantu AI anda'
+    'sedang offline. Anda boleh meninggalkan mesej dan dia akan menghubungi anda secepat mungkin dalam waktu bekerja, atau anda boleh bertanya kepada pembantu AI anda',
+  TITLE: 'Live Chat',
+  USER_DESC: 'Perkhidmatan Pelanggan Pingat Emas',
+  PLACEHOLDER: 'Sila masukkan apa yang anda ingin konsultasi',
+  RATE_TITLE: 'Adakah isu anda telah diselesaikan?',
+  RATE_TEXT1: 'Sangat Tidak Berpuas Hati',
+  RATE_TEXT2: 'Tidak Berpuas Hati',
+  RATE_TEXT3: 'Neutral',
+  RATE_TEXT4: 'Berpuas Hati',
+  RATE_TEXT5: 'Sangat Berpuas Hati',
+  RATE_BTN: 'Hantar',
+  whatsappTip: 'Sila masukkan e-mel atau WhatsApp anda',
+  descTip: 'Sila masukkan penerangan masalah'
 }
 
 export default {

@@ -2972,7 +2972,19 @@ const CHAT = {
   thank: 'Terima kasih atas evaluasi Anda',
   your_account_manager: 'Manajer akun Anda',
   out_line_tip:
-    'saat ini sedang offline. Anda dapat meninggalkan pesan dan dia akan menghubungi Anda secepat mungkin selama jam kerja, atau Anda dapat bertanya kepada asisten AI Anda'
+    'saat ini sedang offline. Anda dapat meninggalkan pesan dan dia akan menghubungi Anda secepat mungkin selama jam kerja, atau Anda dapat bertanya kepada asisten AI Anda',
+  TITLE: 'Live Chat',
+  USER_DESC: 'Layanan Pelanggan Medali Emas',
+  PLACEHOLDER: 'Silakan masukkan apa yang ingin Anda konsultasikan',
+  RATE_TITLE: 'Apakah masalah Anda sudah teratasi?',
+  RATE_TEXT1: 'Sangat Tidak Puas',
+  RATE_TEXT2: 'Tidak Puas',
+  RATE_TEXT3: 'Netral',
+  RATE_TEXT4: 'Puas',
+  RATE_TEXT5: 'Sangat Puas',
+  RATE_BTN: 'Kirim',
+  whatsappTip: 'Silakan masukkan email atau WhatsApp Anda',
+  descTip: 'Silakan masukkan deskripsi masalah'
 }
 
 export default {

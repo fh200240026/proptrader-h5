@@ -20,7 +20,7 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
             </div>
           </div>
         </div>
@@ -158,7 +158,8 @@ const handleDownload = async () => {
     position: relative;
     width: 100%;
     padding: 10px 20px;
-    background: linear-gradient(150deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 46%),
+    background:
+      linear-gradient(150deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 46%),
       linear-gradient(197deg, rgb(255 243 23 / 23.5%) -3%, rgb(255 255 255 / 0%) 56%),
       linear-gradient(179deg, #ffd19f -18%, #fff 44%);
     border-radius: 16px;
@@ -199,6 +200,7 @@ const handleDownload = async () => {
         transform: translate(-50%, -50%);
         background-color: #fff;
         border-radius: 4px;
+        object-fit: contain;
       }
     }
   }

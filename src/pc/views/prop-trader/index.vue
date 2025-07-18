@@ -76,7 +76,7 @@
             <div class="avatar-dropdown">
               <div class="avatar-con">
                 <!-- <img class="avatar" :src="avatar" alt="" /> -->
-                <img class="avatar" src="@/assets/images/logo/logo-v-color.png" alt="" />
+                <img class="avatar" src="@/assets/images/logo/logo-blue.png" alt="" />
                 <div class="user-info">
                   <div>{{ userStore.userInfo?.username || '--' }}</div>
                   <div

@@ -129,3 +129,69 @@
     color: #fff;
   }
 }
+
+.el-select{
+  --el-fill-color-blank:  #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-border-color:  #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-border-color-hover:  #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-text-color-regular: #fff;
+}
+
+.el-input,.el-date-editor,.el-textarea {
+  --el-input-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-input-border-color:  #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-input-hover-border-color:  #{color.adjust($primary-color-pc, $lightness: 10%)};
+  --el-input-text-color: #fff;
+  --el-disabled-bg-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
+  --el-disabled-border-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
+}
+
+.el-form{
+  .el-form-item__label{
+    --el-text-color-regular: #fff;
+  }
+}
+.el-checkbox{
+  --el-checkbox-text-color: #fff;
+}
+.el-radio{
+  --el-radio-text-color: #fff;
+}
+
+.el-overlay{
+  --el-overlay-color-lighter: rgba(0,0,0,0.8);
+}
+.el-dialog{
+  --el-dialog-bg-color:rgba(0,0,0,0.04);
+  --el-border-radius-base: 30px;
+  --el-text-color-primary: #fff;
+  --el-color-info: #fff;
+  backdrop-filter: blur(26.100000381469727px);
+  border: 1px solid rgba($color: #ffffff, $alpha: 0.1);
+  &::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 187px;
+    height: 187px;
+    background: url(@/assets/images/dialog-bac.png) no-repeat center;
+    background-size: 100% 100%;
+    pointer-events: none;
+    border-radius: 30px;
+  }
+  .el-dialog__footer{
+    // 按钮样式
+    .el-button {
+      &--primary {
+        --el-button-bg-color: #ffffff;
+        --el-button-text-color: #000000;
+        --el-button-border-color: #ffffff;
+        --el-button-hover-bg-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+        --el-button-hover-border-color: #{color.adjust($primary-color-pc, $lightness: 10%)};
+        --el-button-active-bg-color: #{color.adjust($primary-color-pc, $lightness: -10%)};
+        --el-button-active-border-color: #{color.adjust($primary-color-pc, $lightness: -10%)};
+      }
+    }
+  }
+}

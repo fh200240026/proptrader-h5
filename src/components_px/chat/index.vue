@@ -57,7 +57,7 @@ const { userInfo } = storeToRefs(currentUserInfoStore)
 
 const isRestart = ref(false)
 
-// 判断用户信息，登录的时候同步游客消息内容
+// 登录/取消登录重启组件
 watch(
   () => userInfo.value,
   () => {

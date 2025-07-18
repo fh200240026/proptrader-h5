@@ -11,6 +11,14 @@
     v-if="![98, 99, 100].includes(item.contentType)"
     :class="`message-item ${[1, 2].includes(item.senderType) ? ' left' : ''}`"
   >
+    <img
+      v-if="[1, 2].includes(item.senderType)"
+      :src="props.aiHead"
+      class="head-img"
+      :style="{
+        marginRight: '8px'
+      }"
+    />
     <div class="message-container">
       <template v-if="item.contentType === 7">
         <div :style="{ fontSize: '12px', marginBottom: '5px' }">{{ $t('CHAT.hotQuestion') }}</div>
@@ -63,18 +71,32 @@
         </div> -->
       </template>
     </div>
+    <img
+      v-if="item.senderType === 0"
+      :src="defaultUserAvatar"
+      class="head-img"
+      :style="{
+        marginLeft: '8px'
+      }"
+    />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import dayjs from 'dayjs'
+import defaultAvatar from '@/assets/images/chat/ai_head_small.png'
+import defaultUserAvatar from '@/assets/images/chat/user_head_small.png'
 import InputLoading from './InputLoading.vue'
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({})
+  },
+  aiHead: {
+    type: String,
+    default: defaultAvatar
   }
 })
 
@@ -91,9 +113,15 @@ const handleSend = (title, key, id) => {
 .message-item {
   display: flex;
   justify-content: flex-end;
-  align-items: flex-end;
   margin-bottom: 12px;
   position: relative;
+  .head-img {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+  }
   .message-container {
     display: flex;
     flex-direction: column;

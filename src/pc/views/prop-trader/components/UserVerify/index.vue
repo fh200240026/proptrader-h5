@@ -149,7 +149,7 @@ const handleAuth = authStep => {
   position: relative;
   padding: 20px;
   box-sizing: border-box;
-  color: #333;
+  color: #fff;
   &:first-child {
     margin-top: 0;
   }
@@ -158,12 +158,12 @@ const handleAuth = authStep => {
     right: 0;
     top: 0;
     padding: 2px 12px;
-    background: #efefef;
+    background: $primary-color-pc;
     border-radius: 0 12px 0 4px;
-    color: #1d4752;
+    color: #fff;
   }
   .card-title {
-    color: #1d1d1f;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
   }

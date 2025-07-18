@@ -537,7 +537,7 @@ onMounted(() => {
 
 :deep(.el-form-item__label) {
   padding-bottom: 5px;
-  color: #333;
+  color: #fff;
   font-weight: 500;
 }
 

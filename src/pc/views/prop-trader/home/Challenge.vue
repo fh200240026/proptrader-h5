@@ -138,7 +138,7 @@
               }"
               >${{ scope.row.originalPrice }}
             </span>
-            <span :style="{ color: scope.$index === 0 ? '#e35728' : 'unset' }">{{
+            <span :style="{ color: scope.$index === 0 ? '#3b76ec' : 'unset' }">{{
               scope.row.challenge
             }}</span>
           </div>
@@ -152,7 +152,7 @@
         label-class-name="evaluation-phase-header"
       >
         <template #default="scope">
-          <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#e35728' : 'unset' }">
+          <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#3b76ec' : 'unset' }">
             {{ scope.row.evaluation }}
           </div>
         </template>
@@ -170,7 +170,7 @@
         label-class-name="prop-trader-header"
       >
         <template #default="scope">
-          <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#e35728' : 'unset' }">
+          <div :style="{ fontWeight: 'bold', color: scope.$index === 0 ? '#3b76ec' : 'unset' }">
             <el-icon v-if="scope.row.elite === 'close'" size="24" class="close-icon"
               ><CircleCloseFilled
             /></el-icon>
@@ -203,7 +203,7 @@
                 }"
                 >${{ scope.row[[`${item.balance}&originalPrice`]] }}
               </span>
-              <span :style="{ color: '#e35728' }">{{ scope.row[item.balance] }}</span>
+              <span :style="{ color: '#3b76ec' }">{{ scope.row[item.balance] }}</span>
             </div>
             <div v-else>{{ scope.row[item.balance] }}</div>
           </template>

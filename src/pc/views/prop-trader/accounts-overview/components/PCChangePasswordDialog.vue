@@ -263,8 +263,8 @@ const handleSubmit = async () => {
     gap: 10px;
 
     .el-button--primary {
-      background-color: $primary-color;
-      border-color: $primary-color;
+      background-color: $primary-color-pc;
+      border-color: $primary-color-pc;
 
       &:hover,
       &:active {
@@ -286,7 +286,7 @@ const handleSubmit = async () => {
 
 :deep(.el-form-item__label) {
   padding-bottom: 5px;
-  color: #333;
+  color: #fff;
   font-weight: 500;
 }
 

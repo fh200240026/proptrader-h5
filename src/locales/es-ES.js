@@ -3003,7 +3003,19 @@ const CHAT = {
   thank: 'Gracias por tu evaluación',
   your_account_manager: 'Su gestor de cuenta',
   out_line_tip:
-    'está actualmente desconectado. Puede dejar un mensaje y se pondrá en contacto con usted lo antes posible durante el horario laboral, o puede consultar a su asistente de IA'
+    'está actualmente desconectado. Puede dejar un mensaje y se pondrá en contacto con usted lo antes posible durante el horario laboral, o puede consultar a su asistente de IA',
+  TITLE: 'Live Chat',
+  USER_DESC: 'Servicio al Cliente Medalla de Oro',
+  PLACEHOLDER: 'Por favor ingrese lo que desea consultar',
+  RATE_TITLE: '¿Se ha resuelto su problema?',
+  RATE_TEXT1: 'Muy Insatisfecho',
+  RATE_TEXT2: 'Insatisfecho',
+  RATE_TEXT3: 'Neutral',
+  RATE_TEXT4: 'Satisfecho',
+  RATE_TEXT5: 'Muy Satisfecho',
+  RATE_BTN: 'Enviar',
+  whatsappTip: 'Por favor ingrese su email o WhatsApp',
+  descTip: 'Por favor ingrese la descripción del problema'
 }
 
 export default {

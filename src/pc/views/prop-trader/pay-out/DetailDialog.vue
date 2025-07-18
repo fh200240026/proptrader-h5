@@ -3,7 +3,7 @@
     <van-dialog v-model:show="open" class-name="detail-modal" :close-on-click-overlay="true">
       <div class="detail-content" ref="contentRef">
         <div class="header">
-          <img class="img" src="@/assets/images/logo/logo-white2.png" alt="" />
+          <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
           <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
         <div class="line-con">
@@ -25,7 +25,7 @@
               render-as="svg"
               class="erwei-qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">

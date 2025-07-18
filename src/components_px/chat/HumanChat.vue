@@ -2,7 +2,7 @@
   <div v-el-loading="{ show: loading, background: 'rgba(17, 17, 17, 0.5)' }" class="human-chat">
     <div class="chat-user">
       <div class="user-content">
-        <img class="head-img" src="@/assets/images/chat/ai_head.png" alt="" />
+        <img class="head-img" :src="aiUserInfo.headImg" alt="" />
         <div class="user-info">
           <div class="user-name">{{ aiUserInfo.name }}</div>
           <div class="user-desc">{{ $t('CHAT.USER_DESC') }}</div>
@@ -12,7 +12,7 @@
     <div ref="containerRef" class="container">
       <div style="padding: 12px 0; min-height: 200px">
         <template v-for="item in messages" :key="item.id">
-          <MessageItem :data="item" @send="handleSend" />
+          <MessageItem :data="item" :aiHead="aiUserInfo.headSmallImg" @send="handleSend" />
         </template>
         <MessageItem v-if="inputingMessage" :data="{ contentType: 98 }" />
         <el-empty v-if="messages.length === 0"></el-empty>
@@ -87,6 +87,7 @@ import { BASE_URL, WS_URL } from '@/config'
 import { getMessageList, sendAIIm, updateReadStatus } from '@/server/api/chat'
 import useWs from '@/utils/useWs'
 import aiHeadImg from '@/assets/images/chat/ai_head.png'
+import aiHeadSmallImg from '@/assets/images/chat/ai_head_small.png'
 import { CircleCloseFilled } from '@element-plus/icons-vue'
 import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
@@ -103,6 +104,7 @@ const { userInfo } = storeToRefs(userStore)
 const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
 const aiUserInfo = ref({
   headImg: aiHeadImg,
+  headSmallImg: aiHeadSmallImg,
   name: ''
 })
 const containerRef = ref()
@@ -190,7 +192,8 @@ const { ws, initWs, changeUrl } = useWs({
           if (data.content) {
             const content = JSON.parse(data.content)
             aiUserInfo.value = {
-              headImg: content.aiHeadIcon || aiHeadImg,
+              headImg: content.aiHalfIcon || aiHeadImg,
+              headSmallImg: content.aiHeadIcon || aiHeadSmallImg,
               name: content.aiName
             }
           }
