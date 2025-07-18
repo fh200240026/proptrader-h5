@@ -257,8 +257,8 @@ onBeforeUnmount(() => {
     .understand-button {
       width: 50%;
       height: 0.48rem;
-      background: #fff;
-      color: #000;
+      background: $primary-color-pc;
+      color: #fff;
       font-family: Poppins;
       font-size: 0.16rem;
       font-weight: 600;

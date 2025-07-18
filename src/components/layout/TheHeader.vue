@@ -85,32 +85,7 @@
             :transition="{ duration: 0.6, delay: 0.8 }"
           >
             <!-- Language Switcher -->
-            <el-dropdown
-              class="language-dropdown"
-              popper-class="language-dropdown-popper"
-              placement="bottom-end"
-              @command="handleLanguageCommand"
-            >
-              <div class="language-trigger">
-                <img :src="languageSwitchIcon" alt="Language" class="language-icon" />
-              </div>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item
-                    v-for="(name, code) in SUPPORTED_LOCALES_NAME"
-                    :key="code"
-                    :command="code"
-                    class="language-dropdown-item"
-                  >
-                    <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
-                    <span>{{ name }}</span>
-                    <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
-                      <el-icon color="#3b82f6"><Select /></el-icon>
-                    </span>
-                  </el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
+            <TheLanguage />
 
             <!-- Unauthenticated: Login & Sign up Buttons -->
             <template v-if="!token">
@@ -439,6 +414,7 @@ import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import defaultAvatar from '@/assets/images/logo/logo-blue.png'
+import TheLanguage from './TheLanguage.vue'
 
 defineOptions({
   name: 'TheHeader'

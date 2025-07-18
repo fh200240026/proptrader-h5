@@ -44,6 +44,8 @@
           <el-select
             v-model="formData.nationalityCountryId"
             append-to="body"
+            clearable
+            filterable
             @change="handleCountryChange"
           >
             <el-option

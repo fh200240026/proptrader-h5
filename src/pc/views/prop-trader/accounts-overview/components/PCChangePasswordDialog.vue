@@ -293,11 +293,6 @@ const handleSubmit = async () => {
 :deep(.el-input__wrapper) {
   box-shadow: none !important;
   border-radius: 4px;
-  border: 1px solid #ffb58a !important;
-
-  &.is-focus {
-    border-color: #ffb58a !important;
-  }
 
   .el-input__suffix {
     color: #909399;

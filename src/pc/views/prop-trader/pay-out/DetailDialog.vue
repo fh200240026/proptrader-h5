@@ -303,6 +303,7 @@ const handleCustomClose = () => {
         transform: translate(-50%, -50%);
         background-color: #fff;
         border-radius: 2px;
+        object-fit: contain;
       }
     }
   }

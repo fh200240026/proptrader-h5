@@ -135,6 +135,11 @@
   --el-border-color:  #{color.adjust($bg-dark-13, $lightness: 10%)};
   --el-border-color-hover:  #{color.adjust($primary-color-pc, $lightness: 10%)};
   --el-text-color-regular: #fff;
+  .is-disabled{
+    --el-fill-color-light: #{color.adjust($bg-dark-12, $lightness: 10%)};
+    --el-select-disabled-border: #{color.adjust($bg-dark-12, $lightness: 10%)};
+  }
+
 }
 
 .el-input,.el-date-editor,.el-textarea {
@@ -163,11 +168,11 @@
 }
 .el-dialog{
   --el-dialog-bg-color:rgba(0,0,0,0.04);
-  --el-border-radius-base: 30px;
   --el-text-color-primary: #fff;
   --el-color-info: #fff;
   backdrop-filter: blur(26.100000381469727px);
   border: 1px solid rgba($color: #ffffff, $alpha: 0.1);
+  border-radius: 30px;
   &::before{
     content: "";
     position: absolute;

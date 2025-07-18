@@ -202,7 +202,10 @@ const { ws, initWs, changeUrl } = useWs({
         case 'kefu_message_type':
           // 消息接收
           if (data.content) {
+            const content = JSON.parse(data.content)
             setTimeout(() => {
+              // 特殊判断如果是欢迎语，但是messages.value有值则忽略
+              if (messages.value.length > 0 && content.senderId === '-1') return
               messages.value = [...messages.value, JSON.parse(data.content)]
               total.value = total.value + 1
               // 当前滚动条是否距离底部小于30px，是则滚动条滑动到最底部
