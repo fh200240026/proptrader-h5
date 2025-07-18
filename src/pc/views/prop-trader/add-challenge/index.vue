@@ -79,7 +79,7 @@
               @click="isFromPayLaterPay ? undefined : handleAccountTypeChange(type.value)"
             >
               <div class="account-type-content">
-                <img src="@/assets/images/logo/logo-v-color.png" class="type-icon" alt="Basic" />
+                <img src="@/assets/images/logo/logo-v-gradient.png" class="type-icon" alt="Basic" />
                 <span class="type-name">{{ type.label }}</span>
               </div>
             </el-button>
@@ -1437,6 +1437,7 @@ defineOptions({
           .type-icon {
             width: 25px;
             height: 25px;
+            object-fit: contain;
             font-size: 16px;
           }
 

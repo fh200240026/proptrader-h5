@@ -132,13 +132,11 @@ export default function useWs({
     console.log(loading)
     if (loading) return
     document.addEventListener('visibilitychange', func)
-    return () => {
-      document.removeEventListener('visibilitychange', func)
-    }
   })
 
   onBeforeUnmount(() => {
     ws.value?.close()
+    document.removeEventListener('visibilitychange', func)
   })
 
   return {

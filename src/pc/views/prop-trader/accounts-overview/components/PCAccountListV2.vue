@@ -663,7 +663,7 @@ const handleChangePassword = type => {
 
   .account-card {
     margin-bottom: 16px;
-    background: $bg-dark-12;
+    background: $bg-dark-16;
     border-radius: 4px;
     overflow: hidden;
     transition: all 0.3s ease;
@@ -905,7 +905,7 @@ const handleChangePassword = type => {
           margin-left: 0;
           border-radius: 4px;
           height: 32px;
-          background-color: $bg-dark-14;
+          background-color: $bg-dark-15;
           color: #fff;
           border: none;
 

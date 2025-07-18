@@ -42,29 +42,7 @@
           <div>${{ walletBalance ?? 0 }}</div>
           <div class="label-item">{{ t('COMMON.WALLET_BALANCE') }}</div>
         </div>
-        <el-dropdown
-          popper-class="avatar-dropdown-popper-2"
-          placement="bottom-end"
-          @command="handleLanguageCommand"
-        >
-          <div class="locale-con">{{ currentLocaleName }}</div>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item
-                v-for="(name, code) in SUPPORTED_LOCALES_NAME"
-                :key="code"
-                :command="code"
-                class="dropdown-item"
-              >
-                <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
-                <span>{{ name }}</span>
-                <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
-                  <el-icon color="#f15b44"><Select /></el-icon>
-                </span>
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+        <TheLanguage />
         <div
           v-el-loading="{
             show: logoutLoading,
@@ -148,6 +126,7 @@ import AuthCard from './components/UserVerify/Card.vue'
 import AuthForm from './components/UserVerify/AuthForm/index.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
 import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
+import TheLanguage from '@/components/layout/TheLanguage.vue'
 
 const { t, locale } = useI18n()
 
