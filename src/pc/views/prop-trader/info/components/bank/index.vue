@@ -1,5 +1,11 @@
 <template>
-  <el-card v-el-loading="bankLoading" class="dark-card">
+  <el-card
+    v-el-loading="{
+      show: bankLoading,
+      background: 'rgba(0, 0, 0, 0.7)'
+    }"
+    class="dark-card"
+  >
     <div style="padding: 12px 0">
       <el-button type="primary" @click="handleAdd"
         ><el-icon><CirclePlus /></el-icon>{{ $t('ME.BANK.ADD_BANK.TITLE') }}</el-button

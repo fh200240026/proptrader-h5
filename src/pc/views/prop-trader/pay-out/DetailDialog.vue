@@ -195,7 +195,7 @@ const handleCustomClose = () => {
   padding-top: 40px;
   border-radius: 0 !important;
   background-color: transparent !important;
-  position: relative;
+  position: fixed;
 
   .detail-content {
     border-radius: 0 !important;

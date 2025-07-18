@@ -545,7 +545,6 @@ defineOptions({
 <style lang="scss" scoped>
 .prop-trader-pay-order {
   height: 100%;
-  background: #f8f9fa;
 
   .pay-order-container {
     display: flex;
@@ -575,7 +574,7 @@ defineOptions({
 
   .order-card {
     width: 100%;
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
@@ -587,8 +586,8 @@ defineOptions({
     align-items: center;
     gap: 32px;
     padding: 32px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-bottom: 1px solid #e0e0e0;
+    background: $bg-dark-13;
+    border-bottom: 1px solid $bg-dark-12;
 
     .status-icon {
       display: flex;
@@ -596,7 +595,7 @@ defineOptions({
       align-items: center;
       width: 55px;
       height: 55px;
-      background: $primary-color;
+      background: $primary-color-pc;
       color: #fff;
       border-radius: 8px;
       flex-shrink: 0;
@@ -612,14 +611,14 @@ defineOptions({
 
       .status-title {
         margin: 0 0 8px;
-        color: #1a1a1a;
+        color: #fff;
         font-size: 24px;
         font-weight: 600;
       }
 
       .status-description {
         margin: 0;
-        color: #666;
+        color: #fff;
         font-size: 14px;
         line-height: 1.6;
       }
@@ -634,7 +633,7 @@ defineOptions({
       justify-content: space-between;
       align-items: center;
       padding: 20px 32px;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid $bg-dark-13;
 
       &:last-child {
         border-bottom: none;
@@ -706,7 +705,7 @@ defineOptions({
     justify-content: space-between;
     align-items: center;
     padding: 24px 32px;
-    background: $primary-color;
+    background: $primary-color-pc;
     color: #fff;
 
     .amount-label {

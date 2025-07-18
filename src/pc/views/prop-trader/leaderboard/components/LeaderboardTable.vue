@@ -25,7 +25,13 @@
       </div>
 
       <!-- 排行榜表格 -->
-      <div class="table-wrapper" v-el-loading="loading">
+      <div
+        class="table-wrapper"
+        v-el-loading="{
+          show: loading,
+          background: 'rgba(0, 0, 0, 0.7)'
+        }"
+      >
         <el-table
           :data="leaderboardData"
           class="leaderboard-table"

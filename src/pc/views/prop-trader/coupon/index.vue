@@ -1,6 +1,6 @@
 <template>
   <div class="coupon-con">
-    <el-tabs v-model="currentTypeTab" class="demo-tabs">
+    <el-tabs v-model="currentTypeTab" class="coupon-tabs">
       <el-tab-pane
         v-for="item in typeTabs"
         :key="item.value"
@@ -28,7 +28,7 @@
       </div>
     </el-card>
 
-    <el-radio-group v-model="currentStatusTab">
+    <el-radio-group v-model="currentStatusTab" class="coupon-radio">
       <el-radio-button
         v-for="item in statusTabs"
         :key="item.value"
@@ -36,7 +36,13 @@
         :value="item.value"
       />
     </el-radio-group>
-    <div v-el-loading="myCouponsLoading" class="coupons-list">
+    <div
+      v-el-loading="{
+        show: myCouponsLoading,
+        background: 'rgba(0, 0, 0, 0.7)'
+      }"
+      class="coupons-list"
+    >
       <el-empty v-if="coupons.length === 0" :image-size="100" />
       <el-row v-else :gutter="20">
         <el-col
@@ -159,6 +165,16 @@ onMounted(() => {
 <style lang="scss" scoped>
 .coupon-con {
   padding: 30px;
+  :deep(.coupon-radio) {
+    background-color: $bg-dark-13;
+    .el-radio-button {
+      --el-button-bg-color: #131925;
+      --el-button-text-color: #fff;
+      --el-border: 1px solid #131925;
+      --el-radio-button-checked-bg-color: #172542;
+      --el-radio-button-checked-border-color: #172542;
+    }
+  }
   .coupon-description {
     font-size: 12px;
     color: #fff;

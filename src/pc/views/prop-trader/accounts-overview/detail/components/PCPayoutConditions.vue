@@ -6,7 +6,7 @@
     <div class="card-content">
       <div class="payout-table">
         <!-- 表格内容 -->
-        <el-table :data="payoutData" style="width: 100%" border>
+        <el-table :data="payoutData" style="width: 100%">
           <el-table-column
             :label="t('ACCOUNT_DETAIL.PAYOUT_CONDITIONS.TABLE_HEADERS.CONDITION')"
             min-width="200"
@@ -142,16 +142,15 @@ const payoutData = computed(() => [
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
   }
 
   .card-content {
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 0;
-    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
 
     // 当隐藏标题时，调整上边距
     .card-header + & {
@@ -170,13 +169,13 @@ const payoutData = computed(() => [
       gap: 8px;
 
       .info-icon {
-        color: #909399;
+        color: #fff;
         font-size: 14px;
         cursor: pointer;
         transition: color 0.3s ease;
 
         &:hover {
-          color: $primary-color;
+          color: $primary-color-pc;
         }
       }
     }

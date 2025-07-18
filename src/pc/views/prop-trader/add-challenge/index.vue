@@ -111,7 +111,14 @@
         </div>
 
         <!-- Account Balance -->
-        <div class="form-section" v-el-loading="{ show: balanceAmountsLoading, height: '100%' }">
+        <div
+          class="form-section"
+          v-el-loading="{
+            show: balanceAmountsLoading,
+            height: '100%',
+            background: 'rgba(0, 0, 0, 0.7)'
+          }"
+        >
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}</div>
 
           <div class="balance-container">
@@ -168,7 +175,14 @@
         </div>
 
         <!-- Payment Method -->
-        <div class="form-section" v-el-loading="{ show: paymentMethodsLoading, height: '100%' }">
+        <div
+          class="form-section"
+          v-el-loading="{
+            show: paymentMethodsLoading,
+            height: '100%',
+            background: 'rgba(0, 0, 0, 0.7)'
+          }"
+        >
           <div class="form-label">{{ t('ADD_CHALLENGE.PAYMENT_METHOD') }}</div>
           <div class="payment-methods">
             <el-button
@@ -1317,7 +1331,6 @@ defineOptions({
 .pc-add-challenge {
   position: relative;
   min-height: 100vh;
-  background: #f8f9fa;
 
   .add-challenge-container {
     margin: 0 auto;
@@ -1331,7 +1344,7 @@ defineOptions({
       display: flex;
       align-items: center;
       margin: 0;
-      color: #1a1a1a;
+      color: #fff;
       font-size: 24px;
       font-weight: 600;
 
@@ -1343,7 +1356,7 @@ defineOptions({
         transition: all 0.3s ease;
 
         &:hover {
-          color: #c44721;
+          color: $primary-color-pc;
           transform: translateX(-2px);
         }
       }
@@ -1352,7 +1365,7 @@ defineOptions({
 
   .form-container {
     padding: 40px;
-    background: #fff;
+    background: $bg-dark-12;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
     margin-bottom: 24px;
@@ -1371,12 +1384,12 @@ defineOptions({
       align-items: center;
       gap: 8px;
       margin-bottom: 16px;
-      color: #333;
+      color: #fff;
       font-size: 16px;
       font-weight: 600;
 
       .info-icon {
-        color: #999;
+        color: #fff;
         font-size: 18px;
         cursor: pointer;
 
@@ -1396,7 +1409,7 @@ defineOptions({
       width: 175px;
       height: 50px;
       padding: 12px 20px;
-      background: $primary-color-pc;
+      background: $bg-dark-14;
       color: #fff;
       border-radius: 6px;
       font-weight: 600;
@@ -1528,12 +1541,12 @@ defineOptions({
     right: 0;
     bottom: 0;
     left: 250px;
-    z-index: 10000;
+    z-index: 9000;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 24px 40px;
-    background: #fff;
+    background: $bg-dark-13;
     flex-wrap: wrap;
     border-radius: 8px 8px 0 0;
     box-shadow: 0 -4px 16px rgb(0 0 0 / 12%);
@@ -1562,7 +1575,7 @@ defineOptions({
         }
 
         .step-label {
-          color: #666;
+          color: #fff;
           font-size: 16px;
           font-weight: 500;
 
@@ -1570,7 +1583,7 @@ defineOptions({
         }
 
         .original-price {
-          color: #999;
+          color: #fff;
           font-size: 20px;
           text-decoration: line-through;
 
@@ -1581,7 +1594,7 @@ defineOptions({
       }
 
       .price-label {
-        color: #666;
+        color: #fff;
         font-size: 16px;
         font-weight: 500;
       }
@@ -1606,8 +1619,8 @@ defineOptions({
 
   &.el-button--primary {
     color: #fff;
-    background-color: $primary-color-pc;
-    border-color: $primary-color-pc;
+    background-color: $bg-dark-14;
+    border-color: $bg-dark-14;
 
     // &:hover,
     // &:focus {
@@ -1617,15 +1630,15 @@ defineOptions({
   }
 
   &.el-button--default {
-    color: #333;
-    background-color: #f5f5f5;
+    color: #fff;
+    background-color: $bg-dark-13;
     border: none;
 
     &:hover,
     &:focus {
-      background-color: #eee;
+      background-color: $bg-dark-14;
       border: none;
-      color: #333;
+      color: #fff;
     }
   }
 }
@@ -1639,10 +1652,10 @@ defineOptions({
 
   &.el-button--primary {
     color: #fff;
-    background-color: $primary-color-pc;
-    border-color: $primary-color-pc;
+    background-color: $bg-dark-14;
+    border-color: $bg-dark-14;
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgb(227 87 40 / 30%);
+    box-shadow: 0 4px 8px rgb(59 118 236 / 30%);
 
     // &:hover,
     // &:focus {
@@ -1652,15 +1665,15 @@ defineOptions({
   }
 
   &.el-button--default {
-    background-color: #f5f5f5;
+    background-color: $bg-dark-13;
     border-color: transparent;
-    color: #333;
+    color: #fff;
 
     &:hover,
     &:focus {
-      background-color: #eee;
+      background-color: $bg-dark-13;
       border-color: transparent;
-      color: #333;
+      color: #fff;
     }
   }
 }
@@ -1676,21 +1689,22 @@ defineOptions({
     min-width: 175px;
     height: 50px;
     border-radius: 8px;
-    background-color: #f5f5f5;
+    background-color: $bg-dark-13;
     border-color: transparent;
+    color: #fff;
 
     &:hover,
     &:focus {
-      background-color: #eee;
+      background-color: $bg-dark-14;
       border-color: transparent;
     }
 
     &.el-button--primary {
       color: #fff;
-      background-color: $primary-color-pc;
-      border-color: $primary-color-pc;
+      background-color: $bg-dark-14;
+      border-color: $bg-dark-14;
       transform: translateY(-1px);
-      box-shadow: 0 4px 8px rgb(227 87 40 / 30%);
+      box-shadow: 0 4px 8px rgb(59 118 236 / 30%);
 
       // &:hover,
       // &:focus {
@@ -1801,21 +1815,21 @@ defineOptions({
         align-items: flex-start;
 
         .payment-name {
-          color: #333;
+          color: #fff;
           font-size: 14px;
           font-weight: 600;
           line-height: 20px;
         }
 
         .payment-balance {
-          color: #666;
+          color: #fff;
           font-size: 12px;
           line-height: 14px;
           opacity: 0.8;
         }
 
         .payment-limit {
-          color: #666;
+          color: #fff;
           font-size: 12px;
           line-height: 14px;
           opacity: 0.8;
@@ -1826,6 +1840,8 @@ defineOptions({
 }
 
 .coupon-selector-wrapper {
+  --el-fill-color-blank: #172542;
+  --el-border-color: #172542;
   .coupon-select-styled {
     width: 375px;
 
@@ -1912,7 +1928,7 @@ defineOptions({
     width: 175px;
     height: 50px;
     padding: 12px 20px;
-    background: #f5f5f5;
+    background: $bg-dark-13;
     border-radius: 8px;
     font-weight: 600;
 
@@ -1922,7 +1938,7 @@ defineOptions({
     }
 
     &.selected {
-      background: $primary-color-pc;
+      background: $bg-dark-14;
       color: #fff;
     }
   }
@@ -1931,16 +1947,16 @@ defineOptions({
 .terms-fieldset {
   margin: 0;
   padding: 24px;
-  background: #fff;
-  border: 1px solid #e8e8e8;
+  background: $bg-dark-12;
+  border: 1px solid $bg-dark-14;
 
   // border: 1px solid rgb(229 231 235 / 100%);
   border-radius: 8px;
 
   .terms-legend {
     padding: 0 8px;
-    background: #fff;
-    color: #333;
+    background: $bg-dark-12;
+    color: #fff;
     font-size: 16px;
     font-weight: 600;
     margin-left: 8px;
@@ -1976,7 +1992,7 @@ defineOptions({
 
       :deep(.el-checkbox__label) {
         .agreement-text {
-          color: #333;
+          color: #fff;
           font-size: 16px;
           font-weight: 600;
         }
@@ -2002,7 +2018,7 @@ defineOptions({
     .terms-item {
       display: flex;
       align-items: center;
-      color: #444;
+      color: #fff;
       font-size: 14px;
       line-height: 1.5;
 

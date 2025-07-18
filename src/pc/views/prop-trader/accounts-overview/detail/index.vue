@@ -48,7 +48,10 @@
       </div>
     </div>
 
-    <div class="detail-content" v-el-loading="{ show: detailLoading }">
+    <div
+      class="detail-content"
+      v-el-loading="{ show: detailLoading, background: 'rgba(0, 0, 0, 0.7)' }"
+    >
       <div class="content-scroll-wrapper">
         <div class="layout-row cols-2">
           <div class="layout-col" style="flex: 2">

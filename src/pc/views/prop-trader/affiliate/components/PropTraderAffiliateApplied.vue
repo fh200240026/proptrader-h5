@@ -124,7 +124,8 @@
         class="commission-result-wrapper"
         v-el-loading="{
           show: commissionLogLoading,
-          height: '100%'
+          height: '100%',
+          background: 'rgba(0, 0, 0, 0.7)'
         }"
       >
         <!-- 统计信息 -->
@@ -215,7 +216,8 @@
           :data="displayWithdrawRecords"
           v-el-loading="{
             show: commissionWithdrawLogLoading,
-            height: '100%'
+            height: '100%',
+            background: 'rgba(0, 0, 0, 0.7)'
           }"
           class="withdrawal-table"
           header-cell-class-name="withdrawal-header-cell"
