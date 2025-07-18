@@ -192,13 +192,14 @@ const features = ref([
   .features-grid {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+    padding: 0 0.24rem;
   }
 
   .feature-card {
     width: 100%;
     max-width: 5.56rem;
     height: auto;
-    min-height: 2.8rem;
+    aspect-ratio: 5.56 / 3.1;
   }
 }
 </style>

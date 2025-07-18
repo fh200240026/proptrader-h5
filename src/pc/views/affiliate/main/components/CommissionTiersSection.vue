@@ -46,8 +46,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { motion } from 'motion-v'
+import { useI18n } from 'vue-i18n'
+import { getCommissionLevels } from '@/constants/affiliate'
 import bronzeIcon from '@/assets/images/affiliate/icon-bronze_tiny.png'
 import silverIcon from '@/assets/images/affiliate/icon-silver_tiny.png'
 import goldIcon from '@/assets/images/affiliate/icon-gold_tiny.png'
@@ -57,52 +59,39 @@ defineOptions({
   name: 'CommissionTiersSection'
 })
 
-const tiers = ref([
-  {
-    name: 'Bronze',
-    icon: bronzeIcon,
-    key: 'bronze',
+const { t } = useI18n()
+const rawCommissionLevels = getCommissionLevels()
+
+const icons = {
+  bronze: bronzeIcon,
+  silver: silverIcon,
+  gold: goldIcon,
+  platinum: platinumIcon
+}
+
+const tiers = computed(() => {
+  return rawCommissionLevels.map(level => ({
+    ...level,
+    icon: icons[level.key],
     details: [
-      { label: 'Commission (New Clients)', value: '8%' },
-      { label: 'Commission (Existing Clients)', value: '4%' },
-      { label: 'Team Bonus', value: '10%' },
-      { label: 'Required Revenue', value: '$0 – $4,999' }
+      {
+        label: `${t('AFFILIATE.UNAPPLIED.COMMISSION')} (${t('AFFILIATE.UNAPPLIED.FIRST_PURCHASE')})`,
+        value: level.firstPurchaseRate
+      },
+      {
+        label: `${t('AFFILIATE.UNAPPLIED.COMMISSION')} (${t(
+          'AFFILIATE.UNAPPLIED.SECOND_PURCHASE'
+        )})`,
+        value: level.secondPurchaseRate
+      },
+      { label: t('AFFILIATE.UNAPPLIED.TEAM_BONUS'), value: level.teamBonusRate },
+      {
+        label: t('AFFILIATE.UNAPPLIED.REQUIRED_REVENUE'),
+        value: level.requiredRevenue
+      }
     ]
-  },
-  {
-    name: 'Silver',
-    icon: silverIcon,
-    key: 'silver',
-    details: [
-      { label: 'Commission (New Clients)', value: '8%' },
-      { label: 'Commission (Existing Clients)', value: '4%' },
-      { label: 'Team Bonus', value: '10%' },
-      { label: 'Required Revenue', value: '$0 – $4,999' }
-    ]
-  },
-  {
-    name: 'Gold',
-    icon: goldIcon,
-    key: 'gold',
-    details: [
-      { label: 'Commission (New Clients)', value: '8%' },
-      { label: 'Commission (Existing Clients)', value: '4%' },
-      { label: 'Team Bonus', value: '10%' },
-      { label: 'Required Revenue', value: '$0 – $4,999' }
-    ]
-  },
-  {
-    name: 'Platinum',
-    icon: platinumIcon,
-    key: 'platinum',
-    details: [
-      { label: 'Commission (New Clients)', value: '8%' },
-      { label: 'Commission (Existing Clients)', value: '4%' },
-      { label: 'Team Bonus', value: '10%' },
-      { label: 'Required Revenue', value: '$0 – $4,999' }
-    ]
-  }
-])
+  }))
+})
 </script>
 
 <style lang="scss" scoped>

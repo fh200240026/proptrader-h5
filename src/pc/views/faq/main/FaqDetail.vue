@@ -200,7 +200,7 @@ watch(
         cursor: pointer;
 
         &:hover {
-          color: $primary-color;
+          color: #3b76ec;
         }
       }
 

@@ -117,7 +117,7 @@ const toggleFaq = index => {
 <style lang="scss" scoped>
 .faq-section {
   margin: 0 auto;
-  padding: 1rem 0;
+  padding: 1rem 0.24rem;
   max-width: 12rem;
 }
 
@@ -188,5 +188,45 @@ const toggleFaq = index => {
   font-style: normal;
   line-height: 0.32rem;
   letter-spacing: -0.0025rem;
+}
+
+@media (width <= 768px) {
+  .faq-section {
+    padding: 0.8rem 0.24rem;
+  }
+
+  .section-title {
+    font-size: 0.32rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .faq-item {
+    padding: 0.16rem;
+  }
+
+  .faq-question {
+    font-size: 0.18rem;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  .icon-toggle {
+    width: 0.4rem;
+    height: 0.4rem;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .faq-answer-container {
+    margin-top: 0.16rem;
+  }
+
+  .faq-answer {
+    font-size: 0.14rem;
+    line-height: 1.6;
+  }
 }
 </style>

@@ -107,7 +107,7 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick, onMounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { motion } from 'motion-v'
 import { useHomeDataStore } from '@/stores/home-data'
 import { storeToRefs } from 'pinia'
@@ -132,6 +132,8 @@ const { loading } = storeToRefs(homeDataStore)
 // Video player functionality
 const videoPlayer = ref(null)
 const showPlayButton = ref(true)
+
+let observer = null
 
 const playVideo = event => {
   event.stopPropagation()
@@ -205,6 +207,29 @@ onMounted(() => {
   setTimeout(() => {
     restartAutoplay()
   }, 1000)
+
+  // Intersection Observer for video pausing
+  if (videoPlayer.value) {
+    const options = {
+      threshold: 0.5 // Pause when less than 50% of the video is visible
+    }
+
+    observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        if (videoPlayer.value && !videoPlayer.value.paused) {
+          videoPlayer.value.pause()
+        }
+      }
+    }, options)
+
+    observer.observe(videoPlayer.value)
+  }
+})
+
+onUnmounted(() => {
+  if (observer) {
+    observer.disconnect()
+  }
 })
 
 // 监听payoutData数据变化
@@ -276,6 +301,7 @@ watch(
   position: relative;
   flex: 1;
   height: 4.62rem;
+  overflow: hidden;
 
   &::before {
     position: absolute;
@@ -386,6 +412,7 @@ watch(
 }
 
 .trader-details-link {
+  margin-top: 0.08rem;
   color: rgb(255 255 255 / 80%);
   font-size: 0.14rem;
   font-weight: 400;
@@ -400,17 +427,15 @@ watch(
 
   .video-section {
     width: 100%;
+    height: auto;
+    aspect-ratio: 7.84 / 4.62;
+    padding: 0;
   }
 
   .traders-list {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 0.2rem;
-  }
-
-  .trader-card {
-    width: 3.2rem;
-    flex-shrink: 0;
+    flex: none;
+    width: 100%;
+    height: 4.62rem;
   }
 }
 </style>

@@ -54,8 +54,8 @@ const handleChange = data => {
 .faq-list {
   display: flex;
   justify-content: center;
-  margin: 0 1.65rem;
-  gap: 0.56rem;
+  margin: 0 1.25rem;
+  gap: 0.36rem;
   flex-wrap: wrap;
 
   // 平板响应式

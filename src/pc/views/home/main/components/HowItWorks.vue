@@ -385,4 +385,64 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
   font-weight: 700;
   user-select: none;
 }
+
+@media (width < 768px) {
+  .works-container {
+    padding: 0 0.16rem;
+    gap: 0.24rem;
+  }
+
+  .work-item {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0;
+    padding: 0.24rem;
+
+    &--1::after {
+      top: 45%;
+      left: 4%;
+      width: 15%;
+      height: 56%;
+    }
+
+    &--2::after {
+      top: 57%;
+      left: 4%;
+      width: 23%;
+      height: 43%;
+    }
+
+    &--3::after {
+      top: 57%;
+      left: 1%;
+      width: 23%;
+      height: 42%;
+    }
+
+    &--4::after {
+      top: 45%;
+      left: 5%;
+      width: 22%;
+      height: 54%;
+    }
+  }
+
+  .work-item--short {
+    min-height: unset;
+    aspect-ratio: 5.56 / 3.18;
+  }
+
+  .work-item--long {
+    min-height: unset;
+    aspect-ratio: 5.56 / 4.38;
+  }
+
+  .item-title {
+    font-size: 0.18rem;
+  }
+
+  .item-description {
+    font-size: 0.13rem;
+  }
+}
 </style>

@@ -64,6 +64,7 @@
           v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
         >
           <div
+            v-if="selectedPhase !== 'instant'"
             class="type-option"
             :class="{ active: selectedVbsType === 'basic' }"
             data-option="basic"
@@ -191,7 +192,11 @@
           ref="normalTableRef"
         >
           <div class="ellipse"></div>
-
+          <img
+            src="@/assets/images/common/light-effect-2.png"
+            alt="light-effect"
+            class="light-effect"
+          />
           <!-- Vertical Lines -->
           <div
             v-for="(style, index) in verticalLineStyles"
@@ -565,7 +570,7 @@ const selectedBalance = ref('10K')
 const step1Expanded = ref(false)
 const step2Expanded = ref(false)
 const quickComparison = ref(false)
-const priceComparisonExpanded = ref(true)
+const priceComparisonExpanded = ref(false)
 
 // Toggle methods for climber price steps
 const toggleStep1Expanded = () => {
@@ -1568,6 +1573,16 @@ const verticalLineStyles = computed(() => {
     height: 1.29rem;
     background: #6daaff;
     filter: blur(0.74rem);
+  }
+
+  .light-effect {
+    position: absolute;
+    bottom: 0;
+    left: 0.1rem;
+    width: 1.18rem;
+    height: 0.85rem;
+    opacity: 0.8;
+    background: url('@/assets/images/common/light-effect-2.png') center/cover no-repeat;
   }
 }
 

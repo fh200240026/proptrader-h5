@@ -21,37 +21,106 @@
     </motion.div>
 
     <div class="reviews-container">
-      <div class="reviews-grid" ref="reviewsGridRef" :class="{ scrolling: isScrolling }">
-        <motion.div
-          v-for="(review, index) in [...reviewsList.slice(0, 12), ...reviewsList.slice(0, 12)]"
-          :key="index"
-          class="review-card"
-          :initial="{ opacity: 0, y: 50 }"
-          :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: index * 0.05 + 0.3 } }"
-        >
-          <div class="card-header">
-            <div class="reviewer-info">
-              <div class="avatar" v-if="review.picUrl">
-                <img :src="review.picUrl" :alt="review.name" />
+      <swiper
+        class="reviews-swiper"
+        :modules="[Autoplay, FreeMode]"
+        :slides-per-view="'auto'"
+        :space-between="0"
+        :loop="true"
+        :free-mode="{
+          enabled: true,
+          momentum: true,
+          momentumRatio: 0.25,
+          momentumBounce: false
+        }"
+        :autoplay="{
+          delay: 0,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+          reverseDirection: false
+        }"
+        :speed="160000"
+        ref="swiperRef"
+        :key="swiperKey"
+        @mouseenter="handleMouseEnter"
+        @mouseleave="handleMouseLeave"
+      >
+        <swiper-slide class="reviews-grid-slide">
+          <div class="reviews-grid">
+            <motion.div
+              v-for="(review, index) in reviewsList"
+              :key="index"
+              class="review-card"
+              :initial="{ opacity: 0, y: 50 }"
+              :in-view="{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5, delay: index * 0.05 + 0.3 }
+              }"
+            >
+              <div class="card-header">
+                <div class="reviewer-info">
+                  <div class="avatar" v-if="review.picUrl">
+                    <img :src="review.picUrl" :alt="review.name" />
+                  </div>
+                  <div v-else class="avatar-placeholder">
+                    {{ getInitials(review.name) }}
+                  </div>
+                  <div class="name-handle">
+                    <div class="reviewer-name">{{ review.name }}</div>
+                    <div class="reviewer-handle">{{ getHandle(review.name) }}</div>
+                  </div>
+                </div>
+                <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
+                  <img :src="communityTwitterIcon" alt="Twitter" />
+                </a>
               </div>
-              <div v-else class="avatar-placeholder">
-                {{ getInitials(review.name) }}
-              </div>
-              <div class="name-handle">
-                <div class="reviewer-name">{{ review.name }}</div>
-                <div class="reviewer-handle">{{ getHandle(review.name) }}</div>
-              </div>
-            </div>
-            <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
-              <img :src="communityTwitterIcon" alt="Twitter" />
-            </a>
-          </div>
 
-          <p class="review-text">
-            {{ review.dataContent }}
-          </p>
-        </motion.div>
-      </div>
+              <p class="review-text">
+                {{ review.dataContent }}
+              </p>
+            </motion.div>
+          </div>
+        </swiper-slide>
+
+        <swiper-slide class="reviews-grid-slide">
+          <div class="reviews-grid">
+            <motion.div
+              v-for="(review, index) in reviewsList.slice(0, 12)"
+              :key="index + 12"
+              class="review-card"
+              :initial="{ opacity: 0, y: 50 }"
+              :in-view="{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5, delay: index * 0.05 + 0.3 }
+              }"
+            >
+              <div class="card-header">
+                <div class="reviewer-info">
+                  <div class="avatar" v-if="review.picUrl">
+                    <img :src="review.picUrl" :alt="review.name" />
+                  </div>
+                  <div v-else class="avatar-placeholder">
+                    {{ getInitials(review.name) }}
+                  </div>
+                  <div class="name-handle">
+                    <div class="reviewer-name">{{ review.name }}</div>
+                    <div class="reviewer-handle">{{ getHandle(review.name) }}</div>
+                  </div>
+                </div>
+                <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
+                  <img :src="communityTwitterIcon" alt="Twitter" />
+                </a>
+              </div>
+
+              <p class="review-text">
+                {{ review.dataContent }}
+              </p>
+            </motion.div>
+          </div>
+        </swiper-slide>
+      </swiper>
     </div>
 
     <div class="button-wrapper">
@@ -62,8 +131,14 @@
 
 <script setup>
 import { motion } from 'motion-v'
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
+// Import Swiper Vue.js components
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Autoplay, FreeMode } from 'swiper/modules'
+// Import Swiper styles
+import 'swiper/css'
+import 'swiper/css/free-mode'
 import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
 import StartChallengeButton from './StartChallengeButton.vue'
 
@@ -73,9 +148,11 @@ defineOptions({
 
 const homeDataStore = useHomeDataStore()
 const reviewsList = ref([])
-const reviewsGridRef = ref(null)
-const isScrolling = ref(false)
-let scrollInterval = null
+
+// 添加 Swiper 实例引用
+const swiperRef = ref(null)
+// 添加 key 用于强制重新渲染
+const swiperKey = ref(0)
 
 const productData = computed(() => {
   return homeDataStore.homeData?.productData || []
@@ -109,72 +186,39 @@ const getInitials = name => {
     .toUpperCase()
 }
 
-// 自动滚动功能
-const startAutoScroll = () => {
-  if (!reviewsGridRef.value) return
-
-  isScrolling.value = true
-
-  scrollInterval = setInterval(() => {
-    if (reviewsGridRef.value) {
-      const scrollWidth = reviewsGridRef.value.scrollWidth
-      const clientWidth = reviewsGridRef.value.clientWidth
-      const currentScroll = reviewsGridRef.value.scrollLeft
-
-      // 每次滚动一个卡片的宽度（3.3rem + gap）
-      const cardWidth = 3.3 * 16 + 0.32 * 16 // 转换为像素
-
-      if (currentScroll + clientWidth >= scrollWidth - cardWidth) {
-        // 滚动到末尾时，重置到开始位置
-        reviewsGridRef.value.scrollLeft = 0
-      } else {
-        // 平滑滚动
-        reviewsGridRef.value.scrollBy({
-          left: cardWidth,
-          behavior: 'smooth'
-        })
-      }
+// 重新启动 autoplay 的方法
+const restartAutoplay = () => {
+  nextTick(() => {
+    if (swiperRef.value && swiperRef.value.swiper) {
+      const swiper = swiperRef.value.swiper
+      swiper.autoplay.stop()
+      swiper.autoplay.start()
     }
-  }, 3000) // 每3秒滚动一次
-}
-
-const stopAutoScroll = () => {
-  if (scrollInterval) {
-    clearInterval(scrollInterval)
-    scrollInterval = null
-  }
-  isScrolling.value = false
+  })
 }
 
 // 鼠标事件处理
 const handleMouseEnter = () => {
-  stopAutoScroll()
+  if (swiperRef.value && swiperRef.value.swiper) {
+    swiperRef.value.swiper.autoplay.pause()
+  }
 }
 
 const handleMouseLeave = () => {
-  startAutoScroll()
+  if (swiperRef.value && swiperRef.value.swiper) {
+    swiperRef.value.swiper.autoplay.resume()
+  }
 }
 
+// 组件挂载时启动 autoplay
 onMounted(() => {
-  if (reviewsGridRef.value) {
-    reviewsGridRef.value.addEventListener('mouseenter', handleMouseEnter)
-    reviewsGridRef.value.addEventListener('mouseleave', handleMouseLeave)
-  }
+  // 立即尝试启动
+  restartAutoplay()
 
-  // 延迟启动自动滚动，确保数据加载完成
+  // 延迟 1 秒后再次尝试，确保数据加载完成
   setTimeout(() => {
-    if (reviewsList.value.length > 0) {
-      startAutoScroll()
-    }
+    restartAutoplay()
   }, 1000)
-})
-
-onUnmounted(() => {
-  stopAutoScroll()
-  if (reviewsGridRef.value) {
-    reviewsGridRef.value.removeEventListener('mouseenter', handleMouseEnter)
-    reviewsGridRef.value.removeEventListener('mouseleave', handleMouseLeave)
-  }
 })
 
 watch(
@@ -182,10 +226,10 @@ watch(
   newEvaluateData => {
     if (newEvaluateData && newEvaluateData.length > 0) {
       reviewsList.value = newEvaluateData
-      // 数据更新后重新启动自动滚动
-      setTimeout(() => {
-        startAutoScroll()
-      }, 500)
+      // 更新 key 强制重新渲染
+      swiperKey.value++
+      // 数据更新后重新启动 autoplay
+      restartAutoplay()
     }
   },
   { immediate: true, deep: true }
@@ -194,7 +238,8 @@ watch(
 
 <style lang="scss" scoped>
 .community-reviews {
-  padding: 1rem 0.16rem 1.55rem;
+  margin: 1rem auto;
+  padding: 0 0.16rem 1rem;
   background: #000;
   color: #fff;
 
@@ -260,24 +305,33 @@ watch(
     }
   }
 
+  .reviews-swiper {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    .swiper-wrapper {
+      transition-timing-function: linear;
+    }
+  }
+
+  .reviews-grid-slide {
+    width: auto;
+    height: auto;
+  }
+
   .reviews-grid {
     display: grid;
     grid-auto-flow: column;
     grid-template-rows: repeat(2, auto);
     grid-auto-columns: 3.3rem;
     gap: 0.32rem;
-    overflow: auto hidden;
-    scroll-behavior: smooth;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    width: max-content;
   }
 
   .review-card {
+    display: flex;
+    flex-direction: column;
     width: 3.3rem;
     padding: 0.25rem;
     background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
@@ -285,6 +339,7 @@ watch(
     border-radius: 0.24rem;
     border: 0.01rem solid rgb(167 197 255 / 20%);
     transition: transform 0.3s ease-in-out;
+    max-height: 4.5rem;
 
     &:hover {
       transform: translateY(-0.05rem);
@@ -295,6 +350,7 @@ watch(
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 0.16rem;
+      flex-shrink: 0;
     }
 
     .reviewer-info {
@@ -366,12 +422,16 @@ watch(
     }
 
     .review-text {
+      display: -webkit-box;
       color: #fff;
       font-size: 0.18rem;
       font-weight: 400;
       font-style: normal;
       line-height: 0.28rem;
-      white-space: pre-wrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 8;
     }
   }
 

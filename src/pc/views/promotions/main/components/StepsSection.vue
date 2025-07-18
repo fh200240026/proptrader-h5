@@ -13,13 +13,7 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } }"
     >
-      <ActionButton
-        class="btn-start-trading"
-        text="Start Trading"
-        button-type="white"
-        min-width="1.8rem"
-        min-height="0.48rem"
-      />
+      <ActionButton class="btn-start-trading" text="Start Trading" />
     </motion.div>
     <div class="steps-container">
       <motion.div

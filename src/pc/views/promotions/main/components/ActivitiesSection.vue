@@ -305,4 +305,17 @@ onMounted(() => {
   color: #8297c0;
   font-size: 0.24rem;
 }
+
+@media (width < 768px) {
+  .activities-grid {
+    grid-template-columns: 1fr;
+    gap: 0.24rem;
+  }
+
+  .activity-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5.56 / 3.1;
+  }
+}
 </style>

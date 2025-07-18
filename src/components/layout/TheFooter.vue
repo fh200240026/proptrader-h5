@@ -349,41 +349,8 @@ const socialLinks = ref([
     left: 50%;
     transform: translate(-50%, -50%);
     width: 10.4rem;
-    height: 0.43rem;
+    height: 2.33rem;
     background: url('@/assets/images/home/footer-shine-line.png') center/cover no-repeat;
-  }
-
-  //   background: linear-gradient(90deg, rgb(56 83 140 / 0%) 0%, #38538c 50%, rgb(56 83 140 / 0%) 100%);
-
-  //   &::before {
-  //     content: '';
-  //     position: absolute;
-  //     top: 50%;
-  //     left: 50%;
-  //     transform: translate(-50%, -50%);
-  //     width: 4.5rem;
-  //     height: 0.03rem;
-  //     background: linear-gradient(
-  //       90deg,
-  //       rgb(255 255 255 / 0%) 0%,
-  //       #fff 34.79%,
-  //       #fff 60.46%,
-  //       rgb(255 255 255 / 0%) 100%
-  //     );
-  //     filter: blur(0.45rem);
-  //   }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 3.8rem;
-    height: 0.31rem;
-    background: #004cff;
-    transform: translate(-50%, -50%);
-    border-radius: 3.8rem;
-    filter: blur(0.625rem);
   }
 }
 
