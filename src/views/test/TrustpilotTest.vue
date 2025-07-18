@@ -322,7 +322,7 @@ onMounted(() => {
         margin-top: 20px;
 
         :deep(.el-form-item__label) {
-          color: #606266;
+          color: #fff;
           font-weight: 600;
         }
       }

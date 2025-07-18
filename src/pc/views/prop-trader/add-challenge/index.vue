@@ -116,7 +116,7 @@
           v-el-loading="{
             show: balanceAmountsLoading,
             height: '100%',
-            background: 'rgba(0, 0, 0, 0.7)'
+            background: 'rgba(0, 0, 0, 0)'
           }"
         >
           <div class="form-label">{{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}</div>
@@ -180,7 +180,7 @@
           v-el-loading="{
             show: paymentMethodsLoading,
             height: '100%',
-            background: 'rgba(0, 0, 0, 0.7)'
+            background: 'rgba(0, 0, 0, 0)'
           }"
         >
           <div class="form-label">{{ t('ADD_CHALLENGE.PAYMENT_METHOD') }}</div>

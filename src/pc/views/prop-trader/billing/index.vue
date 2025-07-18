@@ -329,7 +329,6 @@ defineOptions({
     display: flex;
     justify-content: center;
     padding: 24px;
-    border-top: 1px solid #f0f0f0;
   }
 }
 

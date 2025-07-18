@@ -3,7 +3,7 @@
     <img style="height: 100px" src="@/assets/images/chat/message.png" />
   </div>
   <div v-show="isShow" class="chat-popover-con" v-outside="handleOutside">
-    <div class="chat-tool">
+    <div v-if="!isFirst" class="chat-tool">
       <ChatItem :isShow="isShow" @close="isShow = false" />
     </div>
   </div>
@@ -12,9 +12,13 @@
 <script setup>
 import ChatItem from './index.vue'
 
-const isShow = ref(false)
+// 用户不去点击不去渲染
+const isFirst = ref(true)
 
+// 判断缩小还是聊天框展示
+const isShow = ref(false)
 const handleOpen = () => {
+  isFirst.value = false
   setTimeout(() => {
     isShow.value = true
   }, 100)
@@ -22,7 +26,6 @@ const handleOpen = () => {
 
 const handleOutside = () => {
   if (isShow.value) {
-    console.log(2)
     isShow.value = false
   }
 }

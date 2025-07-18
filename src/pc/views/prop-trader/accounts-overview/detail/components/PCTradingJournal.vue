@@ -483,13 +483,13 @@ const formatDuration = duration => {
         width: 40px;
         height: 32px;
         border: none;
-        border-left: 1px solid #dcdfe6;
+        border-left: 1px solid $bg-dark-12;
         border-radius: 0;
-        background-color: #f5f7fa;
+        background-color: #243047;
         transition: all 0.3s;
 
         &:hover {
-          background-color: #ebeef5;
+          background-color: #243047;
         }
 
         .sort-icon {

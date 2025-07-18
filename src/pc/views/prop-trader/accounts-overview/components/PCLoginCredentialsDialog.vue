@@ -473,7 +473,7 @@ const handleDownload = platform => {
 
   .dialog-inner-title {
     margin: 0 0 20px;
-    color: #333;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
     text-align: left;
@@ -481,10 +481,10 @@ const handleDownload = platform => {
   }
 
   .credentials-container {
-    border: 1px solid $primary-color;
+    border: 1px solid $bg-dark-14;
     border-radius: 12px;
     padding: 5px;
-    background-color: #fff;
+    background-color: $bg-dark-12;
   }
 
   .credential-row {
@@ -492,7 +492,7 @@ const handleDownload = platform => {
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid #f2f2f2;
+    border-bottom: 1px solid $bg-dark-14;
 
     &:first-child {
       padding-top: 12px;
@@ -507,19 +507,19 @@ const handleDownload = platform => {
       display: flex;
       align-items: center;
       min-width: 180px;
-      color: #303133;
+      color: #fff;
       font-size: 14px;
       font-weight: 500;
       flex-shrink: 0;
       gap: 6px;
 
       .info-icon {
-        color: #909399;
+        color: #fff;
         font-size: 16px;
         cursor: pointer;
 
         &:hover {
-          color: #f56c6c;
+          color: $primary-color-pc;
         }
       }
     }
@@ -538,30 +538,30 @@ const handleDownload = platform => {
         .value-text {
           display: inline-flex;
           align-items: center;
-          color: #606266;
+          color: #ffffff;
           font-family: 'Roboto Mono', monospace;
           font-size: 14px;
         }
 
         .eye-icon {
-          color: #909399;
+          color: #ffffff;
           font-size: 16px;
           cursor: pointer;
           margin-right: 6px;
 
           &:hover {
-            color: $primary-color;
+            color: $primary-color-pc;
           }
         }
 
         .copy-button {
           padding: 0 5px;
-          color: #909399;
+          color: #ffffff;
           font-size: 16px;
           margin-left: 5px;
 
           &:hover {
-            color: $primary-color;
+            color: $primary-color-pc;
           }
         }
       }
@@ -586,12 +586,12 @@ const handleDownload = platform => {
 
           &:hover,
           &:active {
-            border-color: $primary-color;
+            border-color: $primary-color-pc;
             background-color: #f5f7fa;
-            color: $primary-color;
+            color: $primary-color-pc;
 
             .el-icon {
-              color: $primary-color;
+              color: $primary-color-pc;
             }
           }
         }
@@ -607,7 +607,7 @@ const handleDownload = platform => {
     .platform-title {
       display: flex;
       align-items: center;
-      color: #303133;
+      color: #fff;
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 20px;
@@ -621,7 +621,7 @@ const handleDownload = platform => {
     }
 
     .fortex-login-guide {
-      color: $primary-color;
+      color: $primary-color-pc;
       font-size: 12px;
       font-weight: 500;
       margin-left: 8px;
@@ -639,8 +639,8 @@ const handleDownload = platform => {
         color: white;
         font-size: 13px;
         font-weight: 500;
-        background-color: $primary-color; // 更接近图片中的粉色
-        border: 1px solid $primary-color;
+        background-color: $primary-color-pc; // 更接近图片中的粉色
+        border: 1px solid $primary-color-pc;
         border-radius: 4px;
         min-width: auto;
 

@@ -7,7 +7,7 @@
       @mouseleave="handleMouseLeave"
       @click="handleClick(i)"
     >
-      <svg :class="['icon', { active: (hoverIndex ?? value) >= i }]" aria-hidden="true">
+      <svg :class="['icon', { active: (hoverIndex ?? value) === i }]" aria-hidden="true">
         <use :xlink:href="item"></use>
       </svg>
     </span>
