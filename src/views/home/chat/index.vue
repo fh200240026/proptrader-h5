@@ -2,7 +2,7 @@
   <div class="chat-container">
     <Chat hide-header>
       <template #header>
-        <div class="header-con">
+        <div class="header-con" @click="handleBack">
           <img class="back-img" src="@/assets/images/chat/back.png" alt="" />
           {{ $t('CHAT.TITLE') }}
         </div>
