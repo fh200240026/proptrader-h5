@@ -427,6 +427,9 @@ watch(
 
   .video-section {
     width: 100%;
+    height: auto;
+    aspect-ratio: 7.84 / 4.62;
+    padding: 0;
   }
 
   .traders-list {

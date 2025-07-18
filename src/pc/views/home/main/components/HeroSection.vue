@@ -121,6 +121,11 @@
           class="logo-image logo-light"
           ref="lightLogoRef"
         />
+        <img
+          src="@/assets/images/common/light-effect-1.png"
+          alt="Light effect"
+          class="light-effect"
+        />
         <!-- <img src="@/assets/images/common/light.gif" alt="Light effect" class="light-gif" /> -->
       </div>
     </motion.div>
@@ -248,6 +253,7 @@ const handleMouseLeave = () => {
 }
 
 .logo-light {
+  z-index: 2;
   opacity: 0;
   transition: opacity 0.3s ease-out;
   mask-image: radial-gradient(
@@ -255,6 +261,18 @@ const handleMouseLeave = () => {
     black 0%,
     transparent 90%
   );
+}
+
+.light-effect {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 10;
+  width: 1.874rem;
+  height: 1.35rem;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .light-gif {

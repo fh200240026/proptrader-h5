@@ -32,6 +32,10 @@
         @click="handleGoToDetail(promotion)"
       ></div>
     </motion.div>
+
+    <div class="button-wrapper">
+      <ActionButton text="Learn More" :to="ROUTES.PC.PROMOTIONS" />
+    </div>
   </section>
 </template>
 
@@ -42,6 +46,7 @@ import { motion } from 'motion-v'
 import { storeToRefs } from 'pinia'
 import { useEventListStore } from '@/stores/event-list'
 import { ROUTES } from '@/constants/routes'
+import ActionButton from '@/pc/components/common/ActionButton.vue'
 
 defineOptions({
   name: 'PromotionsSection'
@@ -85,7 +90,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .promotions-section {
-  margin: 1rem auto;
+  margin: 1.4rem auto 1rem;
   text-align: center;
   max-width: 11.6rem;
 }
@@ -110,5 +115,11 @@ onMounted(() => {
   background-size: cover;
   background-position: center;
   border-radius: 0.1rem;
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.6rem;
 }
 </style>

@@ -2,13 +2,14 @@
   <el-dialog
     v-model="dialogVisible"
     :title="title"
-    width="50%"
+    :width="dialogWidth"
     :before-close="handleClose"
     class="ignore-pdf-preview-dialog"
     modal-class="ignore-pdf-preview-dialog-modal"
     append-to-body
     align-center
     :close-on-click-modal="false"
+    :show-close="false"
     destroy-on-close
   >
     <template #header="{ titleId, titleClass }">
@@ -16,6 +17,9 @@
         <h4 :id="titleId" :class="titleClass" class="pdf-dialog-title">
           {{ title }}
         </h4>
+        <div class="pc-popover-close" @click="handleClose">
+          <el-icon><Close /></el-icon>
+        </div>
       </div>
     </template>
 
@@ -44,6 +48,7 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import Pdfh5 from 'pdfh5'
 import '@/pc/styles/pdfh5.css'
+import { Close } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 
@@ -69,6 +74,27 @@ const props = defineProps({
 
 // Emits
 const emit = defineEmits(['update:visible', 'close'])
+
+// Responsive dialog width
+const windowWidth = ref(window.innerWidth)
+const dialogWidth = computed(() => {
+  if (windowWidth.value > 1440) {
+    return '40%'
+  }
+  if (windowWidth.value > 992) {
+    return '45%'
+  }
+  if (windowWidth.value > 768) {
+    return '50%'
+  }
+  if (windowWidth.value > 480) {
+    return '80%'
+  }
+  return '80%'
+})
+const updateWindowWidth = () => {
+  windowWidth.value = window.innerWidth
+}
 
 // Reactive data
 const pdfContainer = ref(null)
@@ -157,7 +183,12 @@ watch(dialogVisible, async newVisible => {
   }
 })
 
+onMounted(() => {
+  window.addEventListener('resize', updateWindowWidth)
+})
+
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateWindowWidth)
   destroyPdf()
 })
 </script>
@@ -166,11 +197,16 @@ onBeforeUnmount(() => {
 // PDF预览弹窗样式
 .ignore-pdf-preview-dialog {
   .pdf-dialog-header {
+    position: relative;
+
     .pdf-dialog-title {
-      margin: 0;
-      color: #1f2937;
-      font-size: 20px;
+      padding: 0;
+      color: #fff;
+      font-size: 0.22rem;
       font-weight: 600;
+      text-align: center;
+      font-style: normal;
+      line-height: normal;
     }
   }
 
@@ -179,8 +215,8 @@ onBeforeUnmount(() => {
     width: 100%;
     height: 65vh;
     background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border: 0.01rem solid #e5e7eb;
+    border-radius: 0.08rem;
     overflow: hidden;
 
     .pdf-container {
@@ -208,7 +244,7 @@ onBeforeUnmount(() => {
       :deep(.page) {
         margin: 0 auto;
         background: #fff !important;
-        box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+        box-shadow: 0 0.02rem 0.08rem rgb(0 0 0 / 10%);
       }
     }
   }
@@ -219,18 +255,71 @@ onBeforeUnmount(() => {
     padding: 0;
 
     .understand-button {
-      width: 100%;
-      max-width: 400px;
-      height: 48px;
-      font-size: 16px;
+      width: 50%;
+      height: 0.48rem;
+      background: #fff;
+      color: #000;
+      font-family: Poppins;
+      font-size: 0.16rem;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 0.34rem;
+      font-style: normal;
+      line-height: normal;
+      text-transform: capitalize;
+      border: none;
+
+      &:hover {
+        opacity: 0.9;
+      }
     }
+  }
+}
+
+.pc-popover-close {
+  position: absolute;
+  top: 0;
+  right: 0.16rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.08rem;
+  color: #fff;
+  font-size: 0.2rem;
+  cursor: pointer;
+  opacity: 0.8;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 10%);
   }
 }
 </style>
 
 <style lang="scss">
+.ignore-pdf-preview-dialog {
+  border: 0.01rem solid rgb(255 255 255 / 10%) !important;
+  backdrop-filter: blur(0.13rem) !important;
+  background: rgb(255 255 255 / 4%) !important;
+  color: #fff !important;
+  border-radius: 0.3rem !important;
+  overflow: hidden !important;
+
+  &::before {
+    position: absolute;
+    top: -0.94rem;
+    left: -0.93rem;
+    z-index: -1;
+    width: 1.87rem;
+    height: 1.87rem;
+    background: #6daaff;
+    content: '';
+    filter: blur(1.085rem);
+  }
+}
+
 .ignore-pdf-preview-dialog-modal {
   z-index: 20000 !important;
 }
@@ -238,38 +327,38 @@ onBeforeUnmount(() => {
 // PDF预览弹窗全局样式
 .pdf-preview-dialog {
   .el-dialog {
-    border-radius: 12px;
+    border-radius: 0.12rem;
     overflow: hidden;
     background: #fff;
   }
 
   .el-dialog__header {
-    padding: 20px 24px 16px;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 0.2rem 0.24rem 0.16rem;
+    border-bottom: 0.01rem solid #e5e7eb;
     background: #fff;
   }
 
   .el-dialog__body {
-    padding: 24px;
+    padding: 0.24rem;
     background: #fff;
   }
 
   .el-dialog__footer {
-    padding: 16px 24px 24px;
-    border-top: 1px solid #e5e7eb;
+    padding: 0.16rem 0.24rem 0.24rem;
+    border-top: 0.01rem solid #e5e7eb;
     background: #fff;
     text-align: center;
   }
 
-  .el-dialog__headerbtn {
-    top: 16px;
-    right: 16px;
+  /* .el-dialog__headerbtn {
+    top: 0.16rem;
+    right: 0.16rem;
     color: #6b7280;
-    font-size: 20px;
+    font-size: 0.2rem;
 
     &:hover {
       color: #374151;
     }
-  }
+  } */
 }
 </style>

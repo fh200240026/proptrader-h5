@@ -84,9 +84,9 @@
                 </div>
               </div>
               <div
-                v-else-if="activeTab === 'trading-products-1'"
+                v-else-if="activeTab === '0-pips'"
                 class="supporting-platforms"
-                data-tab="trading-products-1"
+                data-tab="0-pips"
               >
                 <h3 class="content-title">{{ currentTabContent.label }}</h3>
                 <div class="platform-content">
@@ -104,9 +104,9 @@
                 </div>
               </div>
               <div
-                v-else-if="activeTab === 'trading-products-2'"
+                v-else-if="activeTab === 'resttable-challenge'"
                 class="supporting-platforms"
-                data-tab="trading-products-2"
+                data-tab="resttable-challenge"
               >
                 <h3 class="content-title">{{ currentTabContent.label }}</h3>
                 <div class="platform-content">
@@ -128,9 +128,9 @@
                 </div>
               </div>
               <div
-                v-else-if="activeTab === 'trading-products-3'"
+                v-else-if="activeTab === 'climber-plan'"
                 class="supporting-platforms"
-                data-tab="trading-products-3"
+                data-tab="climber-plan"
               >
                 <h3 class="content-title">{{ currentTabContent.label }}</h3>
                 <div class="platform-content">
@@ -221,21 +221,21 @@ const tabs = ref([
       'We Provide Traders With Access To Over 1,000 Globally Recognized Trading Instruments—Including Forex, Gold, Cryptocurrencies, Indices, And Stocks—Designed To Showcase And Enhance Your Trading Abilities'
   },
   {
-    id: 'trading-products-1',
+    id: '0-pips',
     label: '0.0 Pips',
     icon: platformIcon3,
     description:
       'To Fully Showcase Your Trading Skills, We Offer Highly Competitive Spreads—Directly Sourced From Top-Tier Liquidity Providers—With Commissions As Low As $5.'
   },
   {
-    id: 'trading-products-2',
+    id: 'resttable-challenge',
     label: 'Resettable Challenge',
     icon: platformIcon4,
     description:
       "We Understand That Market Volatility And Unexpected Mistakes Are Part Of Every Trader's Journey. That's Why We Offer A Flexible Account Reset Option During The Challenge Phase—Even If You Breach The Rules. Our Goal Is To Support Your Growth, Not Punish Your Setbacks."
   },
   {
-    id: 'trading-products-3',
+    id: 'climber-plan',
     label: 'Climber Plan',
     icon: platformIcon5,
     description:
@@ -244,11 +244,11 @@ const tabs = ref([
 ])
 
 const supportingPlatforms = ref([
+  { id: 5, name: 'MT5', logo: supportingPlatform5 },
   { id: 2, name: 'Match Trader', logo: supportingPlatform2 },
   { id: 1, name: 'Forex', logo: supportingPlatform1 },
   { id: 3, name: 'TradingViews', logo: supportingPlatform3 },
-  { id: 4, name: 'CTrader', logo: supportingPlatform4 },
-  { id: 5, name: 'MT5', logo: supportingPlatform5 }
+  { id: 4, name: 'CTrader', logo: supportingPlatform4 }
 ])
 
 const tradingProducts = ref([

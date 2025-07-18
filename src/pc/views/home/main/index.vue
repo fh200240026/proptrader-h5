@@ -89,7 +89,7 @@ $gray-light: #e2e8f0;
 .home-new-page {
   position: relative;
   min-height: 100dvh;
-  overflow: auto;
+  overflow: hidden;
   font-family: Poppins;
   line-height: normal;
 
@@ -123,6 +123,7 @@ $gray-light: #e2e8f0;
   text-transform: capitalize;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  max-width: 100%;
 }
 
 :deep(.section-subtitle) {
@@ -134,5 +135,6 @@ $gray-light: #e2e8f0;
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+  max-width: 100%;
 }
 </style>

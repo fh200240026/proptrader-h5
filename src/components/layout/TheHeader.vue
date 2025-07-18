@@ -438,7 +438,7 @@ import iconPropTrader from '@/assets/images/common/icon-prop-trader.png'
 import Cookies from 'js-cookie'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
-import defaultAvatar from '@/assets/images/logo/logo-v-color.png'
+import defaultAvatar from '@/assets/images/logo/logo-blue.png'
 
 defineOptions({
   name: 'TheHeader'
@@ -693,9 +693,8 @@ $gray-light: #e2e8f0;
         align-items: center;
         width: 0.36rem;
         height: 0.36rem;
-        padding: 0.04rem;
-        background-color: $white;
-        border-radius: 50%;
+
+        // border-radius: 50%;
         overflow: hidden;
 
         .avatar {
@@ -792,8 +791,8 @@ $gray-light: #e2e8f0;
     }
 
     .language-icon {
-      width: 0.24rem;
-      height: 0.24rem;
+      width: 0.3rem;
+      height: 0.3rem;
     }
   }
 }

@@ -60,10 +60,10 @@
             >
               <div class="card-header">
                 <div class="reviewer-info">
-                  <div class="avatar" v-if="review.picUrl">
-                    <img :src="review.picUrl" :alt="review.name" />
-                  </div>
-                  <div v-else class="avatar-placeholder">
+                  <div
+                    class="avatar-placeholder"
+                    :style="{ backgroundColor: review.avatarColor, color: review.textColor }"
+                  >
                     {{ getInitials(review.name) }}
                   </div>
                   <div class="name-handle">
@@ -98,10 +98,10 @@
             >
               <div class="card-header">
                 <div class="reviewer-info">
-                  <div class="avatar" v-if="review.picUrl">
-                    <img :src="review.picUrl" :alt="review.name" />
-                  </div>
-                  <div v-else class="avatar-placeholder">
+                  <div
+                    class="avatar-placeholder"
+                    :style="{ backgroundColor: review.avatarColor, color: review.textColor }"
+                  >
                     {{ getInitials(review.name) }}
                   </div>
                   <div class="name-handle">
@@ -178,12 +178,25 @@ const getHandle = name => {
 
 const getInitials = name => {
   if (!name) return ''
+  const nameParts = name.split(' ').filter(Boolean)
+  if (nameParts.length === 1) {
+    return nameParts[0].charAt(0).toUpperCase()
+  }
+  if (nameParts.length > 1) {
+    return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase()
+  }
+  return ''
+}
 
-  return name
-    .split(' ')
-    .map(part => part.charAt(0))
-    .join('')
-    .toUpperCase()
+const getRandomLightColor = () => {
+  const h = Math.floor(Math.random() * 360)
+  const s = Math.floor(Math.random() * 30) + 70 // Saturation between 70% and 100%
+  const l = Math.floor(Math.random() * 10) + 85 // Lightness between 85% and 95%
+  const textColor = l > 90 ? '#555555' : '#333333'
+  return {
+    backgroundColor: `hsl(${h}, ${s}%, ${l}%)`,
+    textColor: textColor
+  }
 }
 
 // 重新启动 autoplay 的方法
@@ -225,7 +238,14 @@ watch(
   () => homeDataStore.homeData?.evaluateData,
   newEvaluateData => {
     if (newEvaluateData && newEvaluateData.length > 0) {
-      reviewsList.value = newEvaluateData
+      reviewsList.value = newEvaluateData.map(review => {
+        const { backgroundColor, textColor } = getRandomLightColor()
+        return {
+          ...review,
+          avatarColor: backgroundColor,
+          textColor: textColor
+        }
+      })
       // 更新 key 强制重新渲染
       swiperKey.value++
       // 数据更新后重新启动 autoplay
@@ -238,7 +258,8 @@ watch(
 
 <style lang="scss" scoped>
 .community-reviews {
-  padding: 1rem 0.16rem 1.55rem;
+  margin: 1rem auto;
+  padding: 0 0.16rem 1rem;
   background: #000;
   color: #fff;
 
@@ -329,6 +350,8 @@ watch(
   }
 
   .review-card {
+    display: flex;
+    flex-direction: column;
     width: 3.3rem;
     padding: 0.25rem;
     background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
@@ -336,6 +359,7 @@ watch(
     border-radius: 0.24rem;
     border: 0.01rem solid rgb(167 197 255 / 20%);
     transition: transform 0.3s ease-in-out;
+    max-height: 4.5rem;
 
     &:hover {
       transform: translateY(-0.05rem);
@@ -346,6 +370,7 @@ watch(
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 0.16rem;
+      flex-shrink: 0;
     }
 
     .reviewer-info {
@@ -354,7 +379,6 @@ watch(
       gap: 0.12rem;
     }
 
-    .avatar,
     .avatar-placeholder {
       display: flex;
       justify-content: center;
@@ -363,19 +387,11 @@ watch(
       height: 0.56rem;
       border-radius: 50%;
       overflow: hidden;
-      background-color: #1a5c70;
       flex-shrink: 0;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-
-    .avatar-placeholder {
       font-size: 0.18rem;
       font-weight: 600;
+      text-transform: uppercase;
+      border: 0.04rem solid #fff;
     }
 
     .name-handle {
@@ -417,12 +433,16 @@ watch(
     }
 
     .review-text {
+      display: -webkit-box;
       color: #fff;
       font-size: 0.18rem;
       font-weight: 400;
       font-style: normal;
       line-height: 0.28rem;
-      white-space: pre-wrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 8;
     }
   }
 
