@@ -64,6 +64,7 @@
           v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
         >
           <div
+            v-if="selectedPhase !== 'instant'"
             class="type-option"
             :class="{ active: selectedVbsType === 'basic' }"
             data-option="basic"
@@ -565,7 +566,7 @@ const selectedBalance = ref('10K')
 const step1Expanded = ref(false)
 const step2Expanded = ref(false)
 const quickComparison = ref(false)
-const priceComparisonExpanded = ref(true)
+const priceComparisonExpanded = ref(false)
 
 // Toggle methods for climber price steps
 const toggleStep1Expanded = () => {

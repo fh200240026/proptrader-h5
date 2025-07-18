@@ -43,9 +43,9 @@
 <script setup>
 import { ref } from 'vue'
 import { motion } from 'motion-v'
+import { SOCIAL_MEDIA_CONFIG } from '@/config'
 
 // Import images
-import socialBg from '@/assets/images/home/social-background.png'
 import socialLogo from '@/assets/images/home/social-logo.png'
 import iconTwitter from '@/assets/images/home/social-twitter.png'
 import iconDiscord from '@/assets/images/home/social-discord.png'
@@ -60,13 +60,48 @@ defineOptions({
 })
 
 const socialLinks = ref([
-  { id: 'twitter', name: 'Twitter', icon: iconTwitter, url: '#' },
-  { id: 'discord', name: 'Discord', icon: iconDiscord, url: '#' },
-  { id: 'facebook', name: 'Facebook', icon: iconFacebook, url: '#' },
-  { id: 'linkedin', name: 'LinkedIn', icon: iconWeibo, url: '#' }, // Placeholder
-  { id: 'tiktok', name: 'TikTok', icon: iconTiktok, url: '#' },
-  { id: 'instagram', name: 'Instagram', icon: iconInstagram, url: '#' },
-  { id: 'youtube', name: 'YouTube', icon: iconYoutube, url: '#' }
+  {
+    id: 'twitter',
+    name: 'Twitter',
+    icon: iconTwitter,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.x.url
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    icon: iconDiscord,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.discord.url
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    icon: iconFacebook,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.facebook.url
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    icon: iconWeibo,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
+  }, // Placeholder
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    icon: iconTiktok,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.tiktok.url
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    icon: iconInstagram,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.instagram.url
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    icon: iconYoutube,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.youtube.url
+  }
 ])
 </script>
 

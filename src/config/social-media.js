@@ -14,7 +14,7 @@ export default {
     },
     instagram: {
       name: 'Instagram',
-      url: 'https://www.instagram.com/vproptraderglobal?igsh=c3VxdjZudXI1Yjlp'
+      url: 'https://www.instagram.com/vproptrader/'
     },
     youtube: {
       name: 'YouTube',

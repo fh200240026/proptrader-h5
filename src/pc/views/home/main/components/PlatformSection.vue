@@ -208,7 +208,7 @@ const arrowStyle = ref({ opacity: 0 })
 const tabs = ref([
   {
     id: 'supporting-platform',
-    label: 'BestSupporting Platform',
+    label: 'Best Supporting Platform',
     icon: platformIcon1,
     description:
       'As A Pioneer In The Modern Prop Trading Industry We Understand The Different Needs Of Our Clients And Therefore Have A Wide Range Of Platform Options Including'
@@ -464,6 +464,13 @@ $content-bg: rgb(255 255 255 / 4%);
   gap: 0.4rem;
 }
 
+@media (width <= 1200px) {
+  .platform-content {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
+
 .platform-text {
   display: flex;
   align-items: center;
@@ -485,10 +492,9 @@ $content-bg: rgb(255 255 255 / 4%);
 
 .platform-logos {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.4rem;
-  flex: 1;
   min-height: 0.8rem;
 }
 

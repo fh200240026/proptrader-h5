@@ -20,31 +20,67 @@
 
     <motion.div
       class="promotions-list"
+      v-loading="loading"
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
     >
-      <div v-for="promotion in promotions" :key="promotion.id" class="promotion-card">
-        <img :src="promotion.image" :alt="promotion.alt" class="promotion-image" />
-      </div>
+      <div
+        v-for="promotion in promotions"
+        :key="promotion.promotionsId"
+        class="promotion-card"
+        :style="{ backgroundImage: `url(${promotion.coverUrl})` }"
+        @click="handleGoToDetail(promotion)"
+      ></div>
     </motion.div>
   </section>
 </template>
 
 <script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { motion } from 'motion-v'
-import promotions1 from '@/assets/images/home/promotions_1.png'
-import promotions2 from '@/assets/images/home/promotions_2.png'
-import promotions3 from '@/assets/images/home/promotions_3.png'
+import { storeToRefs } from 'pinia'
+import { useEventListStore } from '@/stores/event-list'
+import { ROUTES } from '@/constants/routes'
 
 defineOptions({
   name: 'PromotionsSection'
 })
 
-const promotions = [
-  { id: 1, image: promotions1, alt: 'Promotion 1' },
-  { id: 2, image: promotions2, alt: 'Promotion 2' },
-  { id: 3, image: promotions3, alt: 'Promotion 3' }
-]
+const router = useRouter()
+const eventListStore = useEventListStore()
+const { loading } = storeToRefs(eventListStore)
+const promotionList = ref([])
+
+const promotions = computed(() => {
+  return promotionList.value.map(item => ({
+    promotionsId: item.promotionsId,
+    coverUrl: item.coverUrl
+  }))
+})
+
+const fetchPromotions = async () => {
+  try {
+    const result = await eventListStore.fetchEventList({
+      page: 1,
+      limit: 3
+    })
+    promotionList.value = result.data
+  } catch (error) {
+    console.error('获取活动数据失败:', error)
+  }
+}
+
+const handleGoToDetail = promotion => {
+  router.push({
+    name: ROUTES.PROMOTION_DETAIL,
+    params: { id: String(promotion.promotionsId) }
+  })
+}
+
+onMounted(() => {
+  fetchPromotions()
+})
 </script>
 
 <style lang="scss" scoped>
@@ -60,20 +96,19 @@ const promotions = [
 
 .promotions-list {
   display: flex;
+  justify-content: center;
   gap: 0.24rem;
   overflow-x: auto;
 }
 
 .promotion-card {
   width: 3.7rem;
+  height: 2rem;
   flex-shrink: 0;
   overflow: hidden;
   cursor: pointer;
-}
-
-.promotion-image {
-  display: block;
-  width: 100%;
-  height: auto;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.1rem;
 }
 </style>

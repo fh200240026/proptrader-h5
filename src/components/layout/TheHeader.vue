@@ -459,7 +459,8 @@ const logoutLoading = ref(false)
 
 // 计算头像路径
 const avatar = computed(() => {
-  return userStore.userInfo?.avatar || defaultAvatar
+  // return userStore.userInfo?.avatar || defaultAvatar
+  return defaultAvatar
 })
 
 // 语言切换相关
@@ -692,6 +693,7 @@ $gray-light: #e2e8f0;
         align-items: center;
         width: 0.36rem;
         height: 0.36rem;
+        padding: 0.04rem;
         background-color: $white;
         border-radius: 50%;
         overflow: hidden;
