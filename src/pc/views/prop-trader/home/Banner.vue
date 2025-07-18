@@ -12,25 +12,25 @@
         <!-- <div class="btn-item">Download VEBSON</div> -->
       </div>
     </div>
-    <div class="scroll-con">
-      <swiper
-        class="swiper-con"
-        :slides-per-view="3"
-        :space-between="3"
-        :autoplay="{
-          delay: 0,
-          disableOnInteraction: false, // 不设置只会轮播一次
-          pauseOnMouseEnter: true // 鼠标移入暂停
-        }"
-        :speed="6000"
-        :loop="true"
-        :modules="[Autoplay]"
-      >
-        <swiper-slide v-for="(item, index) in list" :key="item.info + index">
-          <div class="info-li" v-html="item.info"></div>
-        </swiper-slide>
-      </swiper>
-    </div>
+  </div>
+  <div class="scroll-con">
+    <swiper
+      class="swiper-con"
+      :slides-per-view="3"
+      :space-between="3"
+      :autoplay="{
+        delay: 0,
+        disableOnInteraction: false, // 不设置只会轮播一次
+        pauseOnMouseEnter: true // 鼠标移入暂停
+      }"
+      :speed="6000"
+      :loop="true"
+      :modules="[Autoplay]"
+    >
+      <swiper-slide v-for="(item, index) in list" :key="item.info + index">
+        <div class="info-li" v-html="item.info"></div>
+      </swiper-slide>
+    </swiper>
   </div>
 </template>
 
@@ -94,12 +94,11 @@ const handleStartChallenge = () => {
 
 <style lang="scss" scoped>
 $scroll-height: 175px;
-$margin-bottom: 87.5px;
 
 .home-banner {
   position: relative;
   width: 100%;
-  height: 80em;
+  height: 45.5em;
   font-family: $font-family-sf-ui-display;
   font-size: 0.46vw;
   background-image: url('@/pc/assets/images/home/banner.png');
@@ -107,10 +106,10 @@ $margin-bottom: 87.5px;
   background-repeat: no-repeat;
   background-position: center;
   background-color: #05064c;
-  margin-bottom: $margin-bottom;
+  margin-bottom: 40px;
 
   .info-content {
-    padding: 15em 10.9em 0;
+    padding: 7.24em 10.9em 0;
     color: #fff;
 
     .info-item {
@@ -158,62 +157,58 @@ $margin-bottom: 87.5px;
       }
     }
   }
+}
 
-  .scroll-con {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 1150px;
-    max-width: 100%;
-    height: $scroll-height;
-    border-radius: 0.8em;
-    background-color: $bg-dark-12;
-    transform: translateX(-50%) translateY(50%);
+.scroll-con {
+  width: 1150px;
+  max-width: 100%;
+  height: $scroll-height;
+  border-radius: 0.8em;
+  background-color: $bg-dark-12;
 
-    .swiper-con {
+  .swiper-con {
+    height: 100%;
+    font-size: 16px;
+    line-height: 1.5;
+
+    :deep(.swiper-wrapper) {
+      transition-timing-function: linear !important;
+    }
+
+    :deep(.info-li) {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       height: 100%;
-      font-size: 16px;
-      line-height: 1.5;
+      padding: 0 12px;
+      text-align: center;
+      min-width: 100%;
 
-      :deep(.swiper-wrapper) {
-        transition-timing-function: linear !important;
+      h3 {
+        color: $primary-color-home;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 33px;
+        margin-bottom: 10px;
+
+        span {
+          font-size: 16px;
+          font-weight: 400;
+        }
       }
 
-      :deep(.info-li) {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        height: 100%;
-        padding: 0 12px;
-        text-align: center;
-        min-width: 100%;
-
-        h3 {
-          color: $primary-color-home;
-          font-size: 26px;
-          font-weight: 600;
-          line-height: 33px;
-          margin-bottom: 10px;
-
-          span {
-            font-size: 16px;
-            font-weight: 400;
-          }
-        }
-
-        &::after {
-          position: absolute;
-          top: 50%;
-          right: 0;
-          display: block;
-          width: 1px;
-          height: 64px;
-          background: #c6c6c6;
-          content: '';
-          transform: translateY(-50%);
-        }
+      &::after {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        display: block;
+        width: 1px;
+        height: 64px;
+        background: #c6c6c6;
+        content: '';
+        transform: translateY(-50%);
       }
     }
   }

@@ -24,7 +24,10 @@
       <div class="billing-table-wrapper">
         <el-table
           :data="bills"
-          v-el-loading="loading"
+          v-el-loading="{
+            show: loading,
+            background: 'rgba(0, 0, 0, 0.7)'
+          }"
           class="billing-table"
           header-cell-class-name="table-header-cell"
           cell-class-name="table-cell"

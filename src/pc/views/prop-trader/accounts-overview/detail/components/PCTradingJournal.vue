@@ -426,7 +426,7 @@ const formatDuration = duration => {
 
     .title {
       margin: 0;
-      color: #303133;
+      color: #fff;
       font-size: 18px;
       font-weight: 600;
     }
@@ -446,8 +446,7 @@ const formatDuration = duration => {
   .card-content {
     padding: 20px;
     border-radius: 0;
-    background: #fff;
-    box-shadow: 0 2px 12px 0 rgb(0 0 0 / 10%);
+    background: $bg-dark-12;
   }
 
   .filter-controls {
@@ -506,16 +505,6 @@ const formatDuration = duration => {
 
     .button-group {
       display: flex;
-    }
-
-    .submit-btn {
-      background-color: #f56c23;
-      border-color: #f56c23;
-
-      &:hover {
-        background-color: #f7894b;
-        border-color: #f7894b;
-      }
     }
   }
 

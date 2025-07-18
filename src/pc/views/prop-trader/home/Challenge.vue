@@ -34,7 +34,7 @@
           ]"
           @click="leverage = item.value"
         >
-          <img class="img" src="@/assets/images/logo/logo-v-color.png" alt="" />
+          <img class="img" src="@/assets/images/logo/logo-v-gradient.png" alt="" />
           {{ item.label }}
         </div>
       </div>
@@ -44,7 +44,7 @@
       <div
         v-el-loading="{
           show: balanceLoading,
-          background: '#e8e9ed',
+          background: 'rgba(0, 0, 0, 0.7)',
           height: '100%'
         }"
         class="select-list"

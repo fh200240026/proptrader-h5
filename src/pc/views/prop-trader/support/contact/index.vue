@@ -1,5 +1,11 @@
 <template>
-  <div v-el-loading="loading" class="concat-con">
+  <div
+    v-el-loading="{
+      show: loading,
+      background: 'rgba(0, 0, 0, 0.7)'
+    }"
+    class="concat-con"
+  >
     <el-card class="dark-card">
       <div class="tip">{{ $t('PC.PROP_TRADER.CONTACT_US.TIP') }}</div>
       <div class="content">

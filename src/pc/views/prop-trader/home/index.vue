@@ -15,5 +15,6 @@ import Challenge from './Challenge.vue'
 <style lang="scss" scoped>
 .home-container {
   width: 100%;
+  padding: 24px 40px;
 }
 </style>

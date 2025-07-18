@@ -65,7 +65,13 @@
             </el-dropdown-menu>
           </template>
         </el-dropdown>
-        <div v-el-loading="logoutLoading" style="min-height: unset !important">
+        <div
+          v-el-loading="{
+            show: logoutLoading,
+            background: 'rgba(0, 0, 0, 0.7)'
+          }"
+          style="min-height: unset !important"
+        >
           <el-dropdown popper-class="avatar-dropdown-popper-2" @command="handleCommand">
             <div class="avatar-dropdown">
               <div class="avatar-con">

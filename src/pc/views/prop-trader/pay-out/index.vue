@@ -31,7 +31,10 @@
       <div class="pay-out-table-wrapper">
         <el-table
           :data="details"
-          v-el-loading="loading"
+          v-el-loading="{
+            show: loading,
+            background: 'rgba(0, 0, 0, 0.7)'
+          }"
           class="pay-out-table"
           header-cell-class-name="table-header-cell"
           cell-class-name="table-cell"
@@ -247,14 +250,12 @@ defineOptions({
     background: $bg-dark-12;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
   }
 
   .pagination-wrapper {
     display: flex;
     justify-content: center;
     padding: 24px;
-    border-top: 1px solid #f0f0f0;
   }
 }
 

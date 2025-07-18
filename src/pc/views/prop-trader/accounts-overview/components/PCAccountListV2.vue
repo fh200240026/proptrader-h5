@@ -3,7 +3,8 @@
     <!-- 账户列表内容 -->
     <div
       v-el-loading="{
-        show: accountListLoading
+        show: accountListLoading,
+        background: 'rgba(0, 0, 0, 0.7)'
       }"
     >
       <template v-if="!accountListLoading && filteredAccounts.length === 0">

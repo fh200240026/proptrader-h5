@@ -132,9 +132,10 @@ const propTraderList = computed(() =>
 .work-con {
   width: 1200px;
   max-width: 100%;
-  margin: 0 auto;
+  margin: 40px auto;
   padding-top: 64px;
   padding-bottom: 32px;
+  background-color: $bg-dark-12;
   .title {
     font-size: 40px;
     line-height: 50px;

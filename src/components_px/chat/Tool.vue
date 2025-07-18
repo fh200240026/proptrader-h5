@@ -36,7 +36,7 @@ const handleOutside = () => {
   right: 20px;
   bottom: 20px;
   cursor: pointer;
-  z-index: 10;
+  z-index: 9999;
 }
 
 .chat-popover-con {
