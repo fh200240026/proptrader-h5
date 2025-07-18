@@ -445,7 +445,7 @@ onUnmounted(() => {
     width: 80%;
     height: 100%;
     opacity: 1;
-    background-color: #003640;
+    background-color: #0e1117;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;

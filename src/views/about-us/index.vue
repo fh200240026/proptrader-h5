@@ -50,10 +50,12 @@ defineOptions({
   }
 
   .sub-page-layout {
-    background: linear-gradient(180deg, #003640 37%, #074854 100%);
+    // background: linear-gradient(180deg, #003640 37%, #074854 100%);
+    background: $bg-dark-1;
 
     :deep(.van-nav-bar__content) {
-      background: #003640;
+      // background: #003640;
+      background: $bg-dark-1;
     }
   }
 

@@ -4,6 +4,7 @@
       <div class="user-content">
         <img class="head-img" :src="aiUserInfo.headImg" alt="" />
         <div class="user-info">
+          <span class="user-desc">Online</span>
           <div class="user-name">{{ aiUserInfo.name }}</div>
           <div class="user-desc">{{ $t('CHAT.USER_DESC') }}</div>
         </div>
@@ -427,56 +428,65 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 .human-chat {
-  height: 100%;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
+
 .chat-user {
   padding: 28px 14px 0;
+
   .user-content {
+    display: flex;
     height: 92px;
-    border-radius: 17.5px;
-    border: 0.5px solid;
+    padding: 19px 0 0 16px;
     background: linear-gradient(
       244.3deg,
-      rgba(255, 255, 255, 0.08) 5.68%,
-      rgba(255, 255, 255, 0.04) 66.25%
+      rgb(255 255 255 / 8%) 5.68%,
+      rgb(255 255 255 / 4%) 66.25%
     );
+    border-radius: 17.5px;
+    border: 0.5px solid;
     border-image-source: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.46) 0%,
-      rgba(255, 255, 255, 0.03) 100%
+      rgb(255 255 255 / 46%) 0%,
+      rgb(255 255 255 / 3%) 100%
     );
-    padding: 19px 0 0 16px;
-    display: flex;
     gap: 20px;
+
     .head-img {
       height: 96px;
       transform: translateY(-42px);
     }
+
     .user-info {
+      margin-top: -5px;
       line-height: 1.5;
+
       .user-name {
         font-family: Poppins;
-        font-weight: 700;
-        font-style: Bold;
         font-size: 16px;
+        font-weight: 700;
+        font-style: bold;
         letter-spacing: 0%;
         text-transform: capitalize;
       }
+
       .user-desc {
         font-family: Poppins;
-        font-weight: 300;
-        font-style: Light;
         font-size: 12px;
+        font-weight: 300;
+        font-style: light;
         letter-spacing: 0%;
       }
     }
   }
 }
+
 .container-con {
   flex: 1;
 }
+
 .container {
   flex: 1;
   padding: 0 12px;
@@ -485,55 +495,65 @@ onBeforeUnmount(() => {
 
 .footer-con {
   position: relative;
+
   .input-con {
     display: flex;
     align-items: center;
     gap: 14px;
     background-color: #202224;
     padding: 16px 18px;
+
     .chat-input {
       min-height: 42px;
       background-color: #363739;
       border-radius: 10px;
       overflow: hidden;
       flex: 1;
+
       :deep(.el-input__wrapper) {
         border-radius: 0;
         background-color: transparent;
         box-shadow: none !important;
         height: 42px;
+
         input {
           color: #fff;
         }
       }
+
       .image-group {
         max-height: 80px;
         overflow-y: auto;
+
         .image-item {
-          margin-bottom: 5px;
           position: relative;
-          text-align: center;
           width: max-content;
           margin: 0 auto;
+          text-align: center;
+          margin-bottom: 5px;
+
           .delete-btn {
             position: absolute;
-            right: -20px;
             top: 50%;
+            right: -20px;
             transform: translateY(-50%);
             cursor: pointer;
           }
         }
       }
     }
+
     .btn-group {
       display: flex;
       align-items: center;
       gap: 8px;
       height: 32px;
       min-height: unset !important;
+
       .btn-item {
         width: 32px;
         cursor: pointer;
+
         img {
           width: 100%;
         }
@@ -544,17 +564,17 @@ onBeforeUnmount(() => {
 
 .to-down {
   position: absolute;
-  bottom: 100px;
   right: 15px;
-  cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.8);
-  color: #333;
-  border-radius: 50%;
+  bottom: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 32px;
   height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #333;
+  cursor: pointer;
+  background-color: rgb(255 255 255 / 80%);
+  border-radius: 50%;
 }
 
 .out-line-con {
@@ -564,6 +584,7 @@ onBeforeUnmount(() => {
   color: #fff;
   font-size: 10px;
   text-align: center;
+
   .ai-btn {
     color: $primary-color;
     cursor: pointer;

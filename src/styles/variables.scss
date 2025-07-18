@@ -2,13 +2,13 @@
 
 // 定义主要颜色变量
 // $primary-color: #f15b44;
-$primary-color: #e45629;
+$primary-color: #3b76ec;
 
 // $primary-color-2: #f26443;
-$primary-color-2: #e45629;
+$primary-color-2: #3b76ec;
 
 // $primary-color-3: #fd6e4d;
-$primary-color-3: #e45629;
+$primary-color-3: #3b76ec;
 
 // $primary-color-pc: #e35728;
 $primary-color-pc: #3b76ec;
@@ -18,10 +18,11 @@ $primary-color-pc-2: #3b76ec;
 
 // $primary-color-home: #3b76ec;
 $primary-color-home: #3b76ec;
+$primary-light-blue: #8297c0;
 
 // 状态颜色
 $error-color: #ff4d4f;
-$success-color: #b6f144;
+$success-color: #07b67a;
 $warning-color: #faad14;
 
 // 添加全局字体变量
@@ -70,34 +71,35 @@ $text-red-0: #76380b;
 
 // 背景色
 $bg-dark-0: #000;
-$bg-dark-1: #03242a;
-$bg-dark-1-1: #03242b;
-$bg-dark-1-2: #021a1e;
+$bg-dark-1: #0e1117;
+$bg-dark-1-1: #0e1117;
+$bg-dark-1-2: #0e1117;
 $bg-dark-1-3: #0b2334;
-$bg-dark-2: #0d4855;
-$bg-dark-3: #244146;
-$bg-dark-4: #123137;
-$bg-dark-4-1: #103146;
+$bg-dark-2: #31333a;
+$bg-dark-3: #31333a;
+$bg-dark-4: #25282e;
+$bg-dark-4-1: #25282e;
 $bg-dark-4-2: #233948;
 $bg-dark-5: #0c0c0c;
-$bg-dark-6: #264443;
+$bg-dark-6: #516da7;
 $bg-dark-7: #8d8d8d;
-$bg-drak-8: #03242a;
-$bg-drak-9: #075e6d;
-$bg-dark-10: #17353b;
-$bg-dark-11: #003640;
-$bg-dark-12: #0E1117;
-$bg-dark-13: #131925;
-$bg-dark-14: #172542;
-$bg-dark-15: #1E3667;
+$bg-drak-8: #0e1117;
+$bg-drak-9: #31333a;
+$bg-dark-10: #31333a;
+$bg-dark-11: #25282e;
+$bg-dark-12: #0e1117;
+$bg-dark-13: #31333a;
+$bg-dark-14: #31333a;
+$bg-dark-15: #516da7;
 $bg-white-0: #fff;
 $bg-white-1: #fff4f0;
 $bg-gray-0: #dcdce6;
-$bg-green-0: #73d00f;
+$bg-green-0: #07b67a;
+$bg-blue-gradient: linear-gradient(135deg, #1e3667 0%, #172542 100%);
 
 // 输入框背景色
-$field-bg-1: #333e3f;
-$field-bg-2: #1b393f;
+$field-bg-1: #25282e;
+$field-bg-2: #31333a;
 $field-bg-3: #2c364c;
 
 // 字体大小

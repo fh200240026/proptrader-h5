@@ -33,6 +33,7 @@ defineProps({
   .card {
     padding: 10px 6px 6px;
     border-radius: 12px;
+    background: $bg-dark-4;
   }
 
   .card-title {
@@ -42,14 +43,16 @@ defineProps({
     font-weight: 700;
     font-weight: bold;
     line-height: 22px;
-    border-left: 4px solid #f15b44;
+    border-left: 4px solid $primary-color;
     padding-left: 15px;
   }
 
   .card-content {
     padding: 10px 16px;
     border-radius: 8px;
-    background: rgb(255 255 255 / 5%);
+
+    // background: rgb(255 255 255 / 5%);
+    background: $bg-dark-3;
 
     .card-description {
       margin: 0 0 15px;

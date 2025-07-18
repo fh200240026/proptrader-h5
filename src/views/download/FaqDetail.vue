@@ -160,7 +160,9 @@ onMounted(() => {
 
     .content {
       padding: 10px 16px;
-      background: rgb(255 255 255 / 5%);
+
+      // background: rgb(255 255 255 / 5%);
+      background: $bg-dark-3;
       color: $text-white-0;
       font-size: 14px;
       border-radius: 13px;

@@ -3,9 +3,9 @@
   <div class="add-challenge">
     <sub-page-layout
       :title="t('ADD_CHALLENGE.TITLE')"
-      nav-bar-bg-color="#0b2334"
+      nav-bar-bg-color="#0e1117"
       :callback="handleBack"
-      background="#0b2334"
+      background="#0e1117"
     >
       <div class="add-challenge-container">
         <div class="content-container">
@@ -1735,7 +1735,9 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 .add-challenge {
   position: relative;
   height: 100%;
-  background: $bg-dark-1-3;
+
+  // background: $bg-dark-1-3;
+  background: $bg-dark-1;
   overflow: hidden;
 
   &::-webkit-scrollbar {
@@ -1754,7 +1756,9 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
   // height: calc(100% - var(--van-nav-bar-height) - 25px);
   height: calc(100%);
-  background: $bg-dark-1-3;
+
+  // background: $bg-dark-1-3;
+  background: $bg-dark-1;
   overflow: hidden auto;
 
   // padding-bottom: env(safe-area-inset-bottom);
@@ -1767,7 +1771,9 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   display: flex;
   flex-direction: column;
   padding: 0 20px 70px;
-  background: $bg-dark-1-3;
+
+  // background: $bg-dark-1-3;
+  background: $bg-dark-1;
 
   .content {
     color: #fff;

@@ -137,7 +137,7 @@ watch(
     width: 100%;
     height: 143px;
     content: '';
-    background: linear-gradient(180deg, #033d47 22%, rgb(11 35 52 / 0%) 100%);
+    background: linear-gradient(180deg, #172542 22%, rgb(11 35 52 / 0%) 100%);
     filter: blur(20px);
   }
 
@@ -146,14 +146,17 @@ watch(
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 5px 0 30px;
+    margin: 0 auto;
     padding: 10px 0;
-    color: #fff;
+    background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
     font-family: $font-family-sf-ui-display;
     font-size: 30px;
-    font-weight: 800;
+    font-weight: bold;
     text-align: center;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     line-height: 32px;
+    max-width: 70%;
   }
 
   .earnings-wrapper {
@@ -190,17 +193,16 @@ watch(
     flex: 0 0 auto;
     width: 130px;
     height: 65px;
-    background: linear-gradient(
-      119deg,
-      rgb(13 35 50 / 80%) 4%,
-      rgb(34 85 99 / 80%) 46%,
-      rgb(14 42 56 / 80%) 97%
-    );
+    background: $bg-dark-4;
     border-radius: 4px;
     overflow: hidden;
     box-sizing: border-box;
-    border: 0.5px solid #527d96;
+    border: 1px solid rgb(255 255 255 / 10%);
     transition: all 0.3s ease;
+
+    &::before {
+      content: none;
+    }
 
     .card-content {
       position: relative;
@@ -214,17 +216,15 @@ watch(
     }
 
     .payout-label {
-      background: linear-gradient(181deg, #fbff6f 14%, #73d00f 106%);
+      color: $text-gray-3;
       font-family: $font-family-sf-ui-display;
       font-size: 9px;
       font-weight: 300;
       margin-bottom: 8px;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
     .amount {
-      color: #fff;
+      color: $primary-color;
       font-family: $font-family-sf-ui-display;
       font-size: 14px;
       font-weight: 800;
@@ -248,16 +248,14 @@ watch(
         background-size: cover;
         overflow: hidden;
         box-sizing: border-box;
+        border: 1px solid rgb(255 255 255 / 10%);
       }
 
       .name {
-        max-width: 80px;
-        margin: 2px 0 0 2px;
-        color: rgb(255 255 255 / 70%);
+        color: #fff;
         font-family: $font-family-sf-ui-display;
-        font-size: 8px;
-        line-height: 7px;
-        font-weight: 500;
+        font-size: 9px;
+        font-weight: 300;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;

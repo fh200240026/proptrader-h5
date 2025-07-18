@@ -159,9 +159,13 @@ watch(
 .community-reviews {
   position: relative;
   padding: 40px 16px 0;
+  background: $bg-dark-12;
   color: #fff;
 
   .section-title {
+    background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-family: $font-family-sf-ui-display;
     font-size: 30px;
     font-weight: bold;
@@ -178,7 +182,7 @@ watch(
     margin-bottom: 24px;
 
     .rating-text {
-      color: #fff;
+      color: $text-gray-3;
       font-size: 13px;
       font-weight: 500;
       font-weight: normal;
@@ -188,7 +192,7 @@ watch(
     .trustpilot-badge {
       display: flex;
       align-items: center;
-      color: #fff;
+      color: $text-gray-3;
       font-size: 13px;
       font-weight: 500;
       font-weight: normal;
@@ -215,8 +219,9 @@ watch(
     position: relative;
     width: 100%;
     padding: 12px 16px;
-    background: #225e69;
+    background: $bg-dark-4;
     border-radius: 4px;
+    border: 1px solid rgb(255 255 255 / 10%);
 
     &.highlighted {
       // border: 1px solid rgba(224, 79, 26, 0.5);
@@ -241,7 +246,7 @@ watch(
     }
 
     .review-date {
-      color: rgb(255 255 255 / 70%);
+      color: $text-gray-3;
       font-family: $font-family-sf-ui-display;
       font-size: 7px;
       font-weight: normal;
@@ -250,7 +255,7 @@ watch(
 
     .review-text {
       display: -webkit-box;
-      color: #e0e0e0;
+      color: #fff;
       font-family: $font-family-sf-ui-display;
       font-size: 9px;
       font-weight: normal;
@@ -282,7 +287,8 @@ watch(
         height: 10px;
         border-radius: 50%;
         overflow: hidden;
-        background-color: #1a5c70;
+        background-color: $bg-dark-13;
+        border: 2px solid #fff;
 
         img {
           width: 100%;
@@ -307,21 +313,21 @@ watch(
     }
 
     .read-more {
-      color: #07b67a;
+      color: $primary-color;
       font-family: $font-family-sf-ui-display;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
       text-align: center;
       line-height: 7px;
       cursor: pointer;
-      margin-top: auto;
+      margin-top: 10px;
     }
   }
 
   .button-wrapper {
     display: flex;
     justify-content: center;
-    margin-top: 32px;
+    margin-top: 24px;
   }
 }
 </style>

@@ -7,7 +7,9 @@
     class="account-size-container"
   >
     <div class="account-size-title">
-      {{ t('HOME.ACCOUNTSIZE.CHOOSE_YOUR_ACCOUNT_SIZE') }}
+      Select Your <img :src="logoVGradient" alt="V" class="logo-in-text" /> Preferred Account Size
+      <!-- <br /> -->
+      <!-- <span class="challenge-text">To Begin The Challenge !</span> -->
     </div>
 
     <div
@@ -399,6 +401,7 @@ import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
+import logoVGradient from '@/assets/images/logo/logo-v-gradient.png'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -1070,20 +1073,35 @@ watch(selectedPhase, () => {
 .account-size-container {
   position: relative;
   padding: 40px 16px 0;
+  background: #03060c;
   color: #fff;
   overflow: hidden;
 }
 
 .account-size-title {
+  background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-family: $font-family-sf-ui-display;
-
-  // font-size: 22px;
-  // font-weight: 800;
   font-size: 30px;
   font-weight: bold;
   line-height: 36px;
   margin-bottom: 24px;
   text-align: center;
+
+  .logo-in-text {
+    display: inline-block;
+    width: auto;
+    height: 24px;
+    margin: 0 5px;
+    vertical-align: middle;
+  }
+
+  .challenge-text {
+    background: #fff;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 // 阶段选择器
@@ -1091,12 +1109,9 @@ watch(selectedPhase, () => {
   position: relative;
   display: flex;
   justify-content: center;
-  width: 300px;
-  height: 44px;
+  gap: 16px;
   margin: 0 auto 16px;
-  padding: 2px;
-  background: rgba(#fff, 10%);
-  border-radius: 12px;
+  background: transparent;
   overflow: visible;
 
   .popular-tag {
@@ -1114,24 +1129,27 @@ watch(selectedPhase, () => {
 
   .phase-option {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-    height: 40px;
-    padding: 0 4px;
+    padding: 3px 0;
+    color: #8297c0;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: 500;
     text-align: center;
-    border-radius: 12px;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
 
     &:active {
       opacity: 0.8;
     }
 
     &.active {
-      background: $primary-color;
+      padding: 3px 16px;
+      background: rgb(59 118 236 / 10%);
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid rgb(59 118 236 / 20%);
     }
   }
 }
@@ -1140,36 +1158,37 @@ watch(selectedPhase, () => {
 .vbs-selector {
   display: flex;
   justify-content: center;
-  width: 240px;
-  height: 44px;
+  gap: 16px;
   margin: 0 auto 16px;
-  padding: 2px;
-  overflow: hidden;
-  background: rgba(#fff, 10%);
-  border-radius: 12px;
+  background: transparent;
 
   &.single-option {
-    width: 120px;
+    width: auto;
   }
 
   .vbs-option {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-    height: 40px;
+    padding: 3px 0;
+    color: #8297c0;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: 500;
-    border-radius: 12px;
+    text-align: center;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
 
     &:active {
       opacity: 0.8;
     }
 
     &.active {
-      background: $primary-color;
+      padding: 3px 16px;
+      background: rgb(59 118 236 / 10%);
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid rgb(59 118 236 / 20%);
     }
 
     &.disabled {
@@ -1184,14 +1203,15 @@ watch(selectedPhase, () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #07b67a;
+  color: #516da7;
   font-size: 12px;
   text-align: center;
   margin-bottom: 16px;
 
   .success-icon {
-    margin-right: 4px;
+    color: #516da7;
     font-size: 12px;
+    margin-right: 4px;
   }
 }
 
@@ -1206,11 +1226,13 @@ watch(selectedPhase, () => {
   .feature-item {
     display: flex;
     align-items: center;
+    color: #516da7;
     font-size: 12px;
 
     .success-icon {
-      margin-right: 4px;
+      color: #516da7;
       font-size: 12px;
+      margin-right: 4px;
     }
   }
 }
@@ -1223,8 +1245,8 @@ watch(selectedPhase, () => {
   margin-bottom: 24px;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
-  // background-color: #0a2234;
-  background: #194a53;
+  gap: 16px;
+  background: transparent;
   border-radius: 12px;
 
   &::-webkit-scrollbar {
@@ -1247,40 +1269,27 @@ watch(selectedPhase, () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 60px;
-    height: 40px;
-    margin: 2px 3px 2px 2px;
-    padding: 8px 16px;
-
-    // background: #174155;
-    color: #fff;
+    padding: 3px 16px;
+    color: #8297c0;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
-
-    // font-weight: 500;
     font-weight: normal;
     line-height: normal;
     text-align: center;
-    min-width: 54px;
     flex-shrink: 0;
     transition: all 0.2s ease;
-    border-radius: 12px;
-
-    &:first-child {
-      // margin-left: 8px;
-    }
-
-    &:last-child {
-      // margin-right: 8px;
-    }
+    border-radius: 60px;
+    border: 1px solid transparent;
 
     &:active {
       opacity: 0.8;
     }
 
     &.active {
-      background: $primary-color;
+      background: rgb(59 118 236 / 10%);
       color: #fff;
+      font-weight: 600;
+      border: 1px solid rgb(59 118 236 / 20%);
     }
   }
 }
@@ -1294,7 +1303,16 @@ watch(selectedPhase, () => {
 
 .step-section {
   margin-bottom: 16px;
-  background: rgb(255 255 255 / 10%);
+
+  // background: linear-gradient(
+  //   180deg,
+  //   rgb(147 157 255 / 8%) 0%,
+  //   rgb(204 228 255 / 2%) 59.38%,
+  //   rgb(147 157 255 / 8%) 100%
+  // );
+  background: $bg-dark-4;
+
+  // background: rgb(255 255 255 / 15%);
   border-radius: 12px;
 
   &:last-child {
@@ -1307,6 +1325,7 @@ watch(selectedPhase, () => {
   flex-direction: column;
   align-items: flex-start;
   padding: 12px 16px;
+  background: transparent;
 
   .header-top {
     display: flex;
@@ -1374,17 +1393,25 @@ watch(selectedPhase, () => {
 // 步骤内容
 .steps-content {
   padding: 0 16px;
+  background: transparent;
 
   .step-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
+    border-top: 1px solid;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(255 255 255 / 50%) 15%,
+      rgb(255 255 255 / 50%) 85%,
+      transparent 100%
+    );
 
-    // border-bottom: 1px solid rgb(255 255 255 / 5%);
-
-    &:last-child {
-      border-bottom: none;
+    &:first-child {
+      border-top: none;
     }
 
     // 奖励周期高亮样式 - 背景色方案
@@ -1409,7 +1436,9 @@ watch(selectedPhase, () => {
     .row-label {
       display: flex;
       align-items: center;
-      color: rgb(255 255 255 / 80%);
+
+      // color: $text-gray-3;
+      color: rgb(255 255 255 / 70%);
       font-size: 15px;
       font-weight: normal;
       line-height: 15px;
@@ -1450,7 +1479,7 @@ watch(selectedPhase, () => {
 
   .price-display {
     margin: 32px 0 24px;
-    color: #fff;
+    color: #3b82f6;
     font-family: $font-family-sf-ui-display;
     font-size: 28px;
     font-weight: bold;
@@ -1555,6 +1584,7 @@ watch(selectedPhase, () => {
     height: 42px;
     padding: 0;
     background: $primary-color;
+    border: none;
     color: #fff;
     border-radius: 10px;
 

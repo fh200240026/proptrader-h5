@@ -559,8 +559,8 @@ const saveImage = async () => {
     height: 44px !important;
     margin: 30px auto 0 !important;
     padding: 12px 0 !important;
-    background: #ff5e37 !important;
-    border-color: #ff5e37 !important;
+    background: $primary-color !important;
+    border-color: $primary-color !important;
     color: #fff !important;
     font-size: 16px !important;
     font-weight: bold !important;
@@ -574,8 +574,8 @@ const saveImage = async () => {
 
     &:disabled {
       opacity: 0.8;
-      background: #ff5e37 !important;
-      border-color: #ff5e37 !important;
+      background: $primary-color !important;
+      border-color: $primary-color !important;
     }
   }
 

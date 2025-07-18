@@ -2,8 +2,8 @@
   <div class="account-detail">
     <sub-page-layout
       :title="t('ACCOUNT_DETAIL.TITLE')"
-      :background="'#003640'"
-      :navBar-bg-color="'#003640'"
+      :background="'#0e1117'"
+      :navBar-bg-color="'#0e1117'"
     >
       <div class="content-container" v-loading="detailLoading" ref="containerRef">
         <!-- Current Results Chart 信息卡片 -->
@@ -235,6 +235,7 @@ onMounted(async () => {
     padding: 20px;
     gap: 20px;
     overflow-y: auto;
+    background: $bg-dark-1;
 
     // 自定义滚动条样式
     &::-webkit-scrollbar {
@@ -253,6 +254,7 @@ onMounted(async () => {
 }
 
 .sub-page-layout {
-  background: linear-gradient(180deg, #003640 37%, #074854 100%) !important;
+  // background: linear-gradient(180deg, #003640 37%, #074854 100%) !important;
+  background: $bg-dark-1;
 }
 </style>

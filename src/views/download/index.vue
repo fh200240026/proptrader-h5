@@ -211,10 +211,12 @@ const handleDownload = async platform => {
   }
 
   .sub-page-layout {
-    background: linear-gradient(180deg, #003640 37%, #074854 100%);
+    // background: linear-gradient(180deg, #003640 37%, #074854 100%);
+    background: $bg-dark-1;
 
     :deep(.van-nav-bar__content) {
-      background: #003640;
+      // background: #003640;
+      background: $bg-dark-1;
     }
   }
 }
@@ -360,21 +362,22 @@ const handleDownload = async platform => {
 
 .download-section {
   padding: 24px 16px;
-  border-radius: 12px;
+  background: $bg-dark-4;
   text-align: center;
+  border-radius: 12px;
   margin-bottom: 16px;
 
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 0;
-    height: 100px;
-    background: radial-gradient(ellipse at 50% 0%, rgb(67 173 219 / 40%), transparent 45%);
-    pointer-events: none;
-  }
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: 0;
+  //   right: 0;
+  //   left: 0;
+  //   z-index: 0;
+  //   height: 100px;
+  //   background: radial-gradient(ellipse at 50% 0%, rgb(67 173 219 / 40%), transparent 45%);
+  //   pointer-events: none;
+  // }
 
   .title {
     color: #fff;
@@ -406,6 +409,7 @@ const handleDownload = async platform => {
 
 .operation-tips-section {
   padding: 16px 8px;
+  background: $bg-dark-4;
   border-radius: 12px;
 
   .title {

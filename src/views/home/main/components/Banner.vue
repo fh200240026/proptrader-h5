@@ -278,6 +278,7 @@ watch(
   // height: 383px;
 
   height: 535px;
+  background: $bg-dark-12;
 
   .banner-img {
     width: 100%;

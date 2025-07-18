@@ -246,7 +246,9 @@ const showInfoDialog = info => {
       align-items: center;
       height: 50px;
       padding: 10px 14px;
-      background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+
+      // background: linear-gradient(90deg, rgb(36 123 132 / 40%) 0%, rgb(3 36 42 / 0%) 100%);
+      background: $bg-dark-3;
       border-radius: 6px;
 
       // &::before {

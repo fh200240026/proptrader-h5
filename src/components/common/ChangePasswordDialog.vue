@@ -241,7 +241,8 @@ const resetForm = () => {
   // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
   // background-size: 100% 100%;
 
-  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
   border-radius: 8px;
 
   .title {
@@ -268,7 +269,9 @@ const resetForm = () => {
           padding: 0 12px;
           background: transparent;
           border-radius: 12px;
-          border: 1px solid #ffb58a;
+
+          // border: 1px solid #ffb58a;
+          border: 1px solid $primary-light-blue;
           background-color: #fff;
 
           &::after {

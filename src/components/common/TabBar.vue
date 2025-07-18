@@ -22,7 +22,7 @@
       </van-tabbar-item>
 
       <van-tabbar-item class="home-tab" @click="handleTabClick('/home/main')">
-        <img src="@/assets/images/logo/logo-v-white.png" class="home-icon" />
+        <img src="@/assets/images/logo/logo-v-gradient.png" class="home-icon" />
         <span class="tab-text home-tab-text">{{ $t('TABBAR.HOME') }}</span>
       </van-tabbar-item>
 
@@ -177,7 +177,8 @@ const tabIcons = {
 
 // 创建一个获取图标的方法
 const getTabIcon = (type, isActive) => {
-  return isActive ? tabIcons[type].active : tabIcons[type].default
+  // return isActive ? tabIcons[type].active : tabIcons[type].default
+  return tabIcons[type].default
 }
 </script>
 
@@ -309,9 +310,9 @@ const getTabIcon = (type, isActive) => {
     .home-icon {
       position: absolute;
       top: 40%;
-      left: 53%;
+      left: 50%;
       width: 35px;
-      height: 35px;
+      height: 28px;
       transform: translate(-50%, -50%);
       transition: transform 0.15s ease;
     }

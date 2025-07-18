@@ -168,7 +168,9 @@ onMounted(() => {
       .detail-card {
         position: relative;
         padding: 16px;
-        background: rgb(255 252 252 / 8%);
+
+        // background: rgb(255 252 252 / 8%);
+        background: $bg-dark-4;
         border-radius: 12px;
 
         &:last-child {
