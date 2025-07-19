@@ -1,6 +1,26 @@
 <template>
-  <div class="email-login">
-    <div class="register-type-tabs">
+  <motion.div
+    class="email-login"
+    :initial="{ opacity: 0, y: 30 }"
+    :animate="{ opacity: 1, y: 0 }"
+    :transition="{ duration: 0.6, delay: 0.1 }"
+  >
+    <motion.div
+      class="title-container"
+      :initial="{ opacity: 0, y: 30 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.6, delay: 0.6 }"
+    >
+      <h1 class="title">Get the big discount up to 50%off</h1>
+      <p class="subtitle">Create your account right away</p>
+    </motion.div>
+
+    <motion.div
+      class="register-type-tabs"
+      :initial="{ opacity: 0, y: -20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 0.4 }"
+    >
       <div
         class="tab"
         :class="{ active: registerType === 0 }"
@@ -15,9 +35,14 @@
       >
         Whatsapp
       </div>
-    </div>
+    </motion.div>
 
-    <div class="input-wrapper">
+    <motion.div
+      class="input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.5 }"
+    >
       <el-select
         v-model="formData.country"
         :placeholder="t('PLACEHOLDERS.COUNTRY')"
@@ -51,9 +76,14 @@
           </div>
         </el-option>
       </el-select>
-    </div>
+    </motion.div>
 
-    <div class="input-wrapper password-input-wrapper">
+    <motion.div
+      class="input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.6 }"
+    >
       <van-field
         v-model="formData.contact"
         :type="registerType === 0 ? 'email' : 'tel'"
@@ -62,9 +92,14 @@
         @blur="handleContactInfoBlur"
       >
       </van-field>
-    </div>
+    </motion.div>
 
-    <div class="send-code-wrapper input-wrapper password-input-wrapper">
+    <motion.div
+      class="send-code-wrapper input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.7 }"
+    >
       <van-field
         v-model="formData.verificationCode"
         type="number"
@@ -84,9 +119,14 @@
       >
         {{ cooldown > 0 ? `${cooldown}s` : 'Send code' }}
       </van-button>
-    </div>
+    </motion.div>
 
-    <div class="input-wrapper password-input-wrapper">
+    <motion.div
+      class="input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.8 }"
+    >
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
@@ -104,9 +144,14 @@
           />
         </template>
       </van-field>
-    </div>
+    </motion.div>
 
-    <div class="input-wrapper password-input-wrapper">
+    <motion.div
+      class="input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.9 }"
+    >
       <van-field
         v-if="[1, 2].includes(registerType)"
         v-model="formData.email"
@@ -128,17 +173,28 @@
           }}</span>
         </template>
       </van-field>
-    </div>
-    <div class="input-wrapper password-input-wrapper">
+    </motion.div>
+
+    <motion.div
+      class="input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 1.0 }"
+    >
       <van-field
         v-model="formData.referrer"
         :placeholder="'Referrer (optional)'"
         clearable
         :disabled="!!props.inviteCode"
       />
-    </div>
+    </motion.div>
 
-    <div class="consent-section">
+    <motion.div
+      class="consent-section"
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 1.1 }"
+    >
       <van-checkbox
         v-model="formData.consent"
         icon-size="12"
@@ -150,11 +206,38 @@
           <span class="privacy-link" @click="handlePrivacyPolicyClick">Privacy Policy</span>
         </span>
       </van-checkbox>
-    </div>
+    </motion.div>
+
+    <motion.div
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 1.2 }"
+    >
+      <van-button
+        block
+        type="primary"
+        class="register-button"
+        :loading="loading"
+        :disabled="!canRegister || loading"
+        @click="handleLogin"
+      >
+        Register
+      </van-button>
+    </motion.div>
+
+    <motion.div
+      class="signup-link"
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 1.4 }"
+    >
+      Already have an account?
+      <span class="link" @click="handleSwitchToLogin">Sign in</span>
+    </motion.div>
 
     <!-- 协议弹窗 -->
     <PolicyModal v-model:open="showPolicyModal" />
-  </div>
+  </motion.div>
 </template>
 
 <script setup>
@@ -174,6 +257,7 @@ import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { _getUrlParamValue } from '@/utils'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import PolicyModal from './PolicyModal.vue'
+import { motion } from 'motion-v'
 
 const { t } = useI18n()
 // 图标资源
@@ -188,7 +272,13 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:loading', 'update:canLogin', 'login', 'switch-tab'])
+const emit = defineEmits([
+  'update:loading',
+  'update:canLogin',
+  'login',
+  'switch-tab',
+  'switch-to-login'
+])
 
 const router = useRouter()
 const showPassword = ref(false)
@@ -543,6 +633,11 @@ const handlePrivacyPolicyClick = () => {
   showPolicyModal.value = true
 }
 
+// 切换到登录视图
+const handleSwitchToLogin = () => {
+  emit('switch-to-login')
+}
+
 const handleRegisterTypeConfirm = value => {
   registerType.value = Number(value)
   formData.contact = ''
@@ -586,6 +681,28 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+.title-container {
+  margin-bottom: 0.4rem;
+  text-align: center;
+
+  .title {
+    color: #fff;
+    font-size: 0.32rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+    font-style: normal;
+    line-height: normal;
+  }
+
+  .subtitle {
+    color: #8297c0;
+    font-size: 0.14rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+  }
+}
+
 .register-type-tabs {
   display: flex;
   margin-bottom: 0.24rem;
@@ -897,6 +1014,34 @@ defineExpose({
     .el-select__placeholder {
       color: #fff;
     }
+  }
+}
+
+:deep(.register-button) {
+  height: 0.48rem;
+  background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
+  color: #fff;
+  font-size: 0.14rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.04rem;
+  opacity: 1;
+  line-height: normal;
+
+  &.van-button--disabled {
+    opacity: 0.5;
+  }
+}
+
+.signup-link {
+  color: #fff;
+  text-align: center;
+  margin-top: 0.2rem;
+
+  .link {
+    color: #007bff;
+    text-decoration: none;
+    cursor: pointer;
   }
 }
 </style>

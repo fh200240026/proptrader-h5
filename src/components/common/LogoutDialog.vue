@@ -85,7 +85,9 @@ const handleConfirm = async () => {
   // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
   // background-size: 100% 100%;
   border-radius: 8px;
-  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+
+  // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
   opacity: 1;
   transition: opacity 0.3s ease-out;
 

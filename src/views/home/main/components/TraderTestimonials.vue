@@ -102,11 +102,10 @@ const closeVideoPlayer = () => {
 <style lang="scss" scoped>
 .trader-testimonials {
   position: relative;
-  margin-top: 80px;
+  margin: 80px auto 0;
   padding: 0 16px;
+  background: #000;
   overflow: hidden;
-  margin-left: auto;
-  margin-right: auto;
 
   .section-title {
     position: relative;

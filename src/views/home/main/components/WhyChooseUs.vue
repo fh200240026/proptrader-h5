@@ -60,7 +60,7 @@ const stats = ref([
 .stats-section {
   position: relative;
   z-index: 10;
-  margin-top: -80px;
+  margin-top: -100px;
   padding: 0 16px;
   overflow: hidden;
 }
@@ -82,7 +82,7 @@ const stats = ref([
 .stat-item {
   display: flex;
   align-items: center;
-  height: 80px;
+  height: 100px;
   padding: 16px;
   background: rgba($bg-dark-4, 0.5);
   color: #fff;
@@ -115,13 +115,15 @@ const stats = ref([
   font-family: $font-family-sf-ui-display;
   font-size: 20px;
   font-weight: 600;
+  line-height: 1;
 }
 
 .stat-description {
   margin-top: 4px;
-  color: $text-gray-3;
+  color: #8297c0;
   font-family: $font-family-sf-ui-display;
   font-size: 14px;
   font-weight: normal;
+  line-height: 1;
 }
 </style>

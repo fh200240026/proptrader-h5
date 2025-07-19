@@ -25,10 +25,7 @@
           @play="showPlayButton = false"
           controls
         >
-          <source
-            src="https://v-prop.s3.us-east-1.amazonaws.com/D20250716video.mp4"
-            type="video/mp4"
-          />
+          <source src="https://www.youtube.com/watch?v=n2HQaFOPGIM" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <motion.img

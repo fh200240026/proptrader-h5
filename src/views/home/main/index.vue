@@ -124,7 +124,7 @@ onActivated(() => {
   margin-top: calc(constant(safe-area-inset-top));
 
   // background: linear-gradient(180deg, #003640 37%, #074854 100%);
-  background: $bg-dark-1;
+  background: #000;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;

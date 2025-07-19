@@ -1304,16 +1304,13 @@ watch(selectedPhase, () => {
 .step-section {
   margin-bottom: 16px;
 
-  // background: linear-gradient(
-  //   180deg,
-  //   rgb(147 157 255 / 8%) 0%,
-  //   rgb(204 228 255 / 2%) 59.38%,
-  //   rgb(147 157 255 / 8%) 100%
-  // );
-  background: $bg-dark-4;
-
-  // background: rgb(255 255 255 / 15%);
+  // 玻璃透明效果
+  // background: rgb(255 255 255 / 8%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 12px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
+  background: rgba($bg-dark-4, 0.6);
 
   &:last-child {
     margin-bottom: 0;

@@ -118,7 +118,9 @@ const dialogStyle = computed(() => {
   // background-size: cover;
   // border-radius: 30px;
   border-radius: 8px;
-  background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+
+  // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
+  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
 
   &.bg-short {
     // height: 150px;
