@@ -254,7 +254,7 @@
                 <img
                   v-else-if="option.value === 0"
                   class="vebson-icon"
-                  src="@/assets/images/logo/logo-v-color.png"
+                  src="@/assets/images/logo/logo-v-gradient.png"
                   alt="Wallet"
                 />
 
@@ -1769,6 +1769,7 @@ defineOptions({
       .vebson-icon {
         width: 25px;
         height: 25px;
+        object-fit: contain;
       }
 
       .payment-info-easypaisa-jazzcash {
