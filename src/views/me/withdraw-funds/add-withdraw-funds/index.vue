@@ -39,7 +39,7 @@
                 :is-active="numKeyboardActive"
                 @click="handleInputClick"
               />
-              <div class="currency-tag">USD</div>
+              <div class="currency-tag">{{ getCurrencyUnit(selectedAccount?.currency) }}</div>
             </div>
 
             <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
@@ -54,9 +54,9 @@
             <div class="real-amount" v-loading="actualAmountLoading">
               {{ t('ADD_WITHDRAW_FUNDS.REAL_AMOUNT') }}
               <span class="value" v-if="actualAmount"
-                >{{ actualAmount }} {{ selectedAccount?.currencyStr }}</span
+                >{{ actualAmount }} {{ getCurrencyUnit(selectedAccount?.currency) }}</span
               >
-              <span class="value" v-else>--{{ selectedAccount?.currencyStr }}</span>
+              <span class="value" v-else>--{{ getCurrencyUnit(selectedAccount?.currency) }}</span>
             </div>
           </div>
         </div>
@@ -131,6 +131,7 @@ import { useWithdrawAccountFilterListStore } from '@/stores/withdraw-account-fil
 import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { withdrawFundsApi } from '@/server/api/withdraw-funds'
+import { getCurrencyUnit } from '@/constants/currency-units'
 
 const router = useRouter()
 const actualAmountStore = useActualAmountStore()

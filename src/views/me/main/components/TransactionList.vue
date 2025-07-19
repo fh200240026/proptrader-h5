@@ -20,7 +20,9 @@
               <div class="table-row">
                 <div class="col type">{{ detail.typeStr }}</div>
                 <div class="col amount">{{ detail.amount }}</div>
-                <div class="col state">{{ detail.stateStr }}</div>
+                <div class="col state status" :class="`status-${detail.state}`">
+                  {{ detail.stateStr }}
+                </div>
               </div>
             </div>
 
@@ -199,6 +201,24 @@ onActivated(() => {
               font-size: 14px;
               line-height: 16px;
               text-align: center;
+            }
+
+            .status {
+              &.status-3 {
+                // color: $warning-color;
+              }
+
+              &.status-2 {
+                color: $primary-color;
+              }
+
+              &.status-1 {
+                color: $success-color;
+              }
+
+              &.status-0 {
+                color: $error-color;
+              }
             }
           }
         }

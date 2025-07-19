@@ -119,7 +119,7 @@
 
 <script setup>
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
-import defaultAvatar from '@images/logo/logo-v-color.png'
+import defaultAvatar from '@images/logo/logo-blue.png'
 import { useI18n } from 'vue-i18n'
 import iconHome from '@assets/images/icon_home_white.png'
 import iconAccount from '@assets/images/icon_account.png'
@@ -469,9 +469,10 @@ onUnmounted(() => {
       .avatar {
         width: 50px;
         height: 50px;
-        padding: 8px 8px 6px;
-        border-radius: 50%;
-        background-color: #fff;
+
+        // padding: 8px 8px 6px;
+        // border-radius: 50%;
+        // background-color: #fff;
       }
 
       .verify-badge {

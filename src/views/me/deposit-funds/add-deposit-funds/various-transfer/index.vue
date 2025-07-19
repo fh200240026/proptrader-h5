@@ -60,7 +60,7 @@
                 :is-active="numKeyboardActive"
                 @click="handleInputClick"
               />
-              <div class="currency-tag">USD</div>
+              <div class="currency-tag">{{ getCurrencyUnit(currentCurrency?.currency) }}</div>
               <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
             </div>
           </div>
@@ -133,6 +133,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import { depositApi } from '@/server/api/deposit'
 import { asyncWindowOpen } from '@/utils/window-utils'
+import { getCurrencyUnit } from '@/constants/currency-units'
 
 const router = useRouter()
 const route = useRoute()
@@ -152,9 +153,15 @@ const exchangeRate = computed(() => currentCurrency.value?.exchangeRate || 1)
 
 // 添加货币单位显示的计算属性
 const currencyUnit = computed(() => {
-  return isApp.value && packageName.value === 'com.prop.vebson'
-    ? 'USD'
-    : t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.REAL_AMOUNT_SUFFIX')
+  // 获取当前币种的货币单位
+  const currentUnit = getCurrencyUnit(currentCurrency.value?.currency)
+
+  // 对于特定应用包名，可能需要特殊处理
+  if (isApp.value && packageName.value === 'com.prop.vebson') {
+    return 'USD'
+  }
+
+  return currentUnit
 })
 
 const submitLoading = ref(false)

@@ -159,7 +159,6 @@ watch(
 .community-reviews {
   position: relative;
   padding: 40px 16px 0;
-  background: $bg-dark-12;
   color: #fff;
 
   .section-title {
@@ -219,7 +218,9 @@ watch(
     position: relative;
     width: 100%;
     padding: 12px 16px;
-    background: $bg-dark-4;
+
+    // background: $bg-dark-4;
+    background: rgb(255 255 255 / 10%);
     border-radius: 4px;
     border: 1px solid rgb(255 255 255 / 10%);
 

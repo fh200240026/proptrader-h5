@@ -137,7 +137,10 @@ watch(
     width: 100%;
     height: 143px;
     content: '';
-    background: linear-gradient(180deg, #172542 22%, rgb(11 35 52 / 0%) 100%);
+
+    // background: linear-gradient(180deg, #172542 22%, rgb(11 35 52 / 0%) 100%);
+
+    background: linear-gradient(180deg, $bg-dark-1 22%, rgb(11 35 52 / 0%) 100%);
     filter: blur(20px);
   }
 
@@ -193,7 +196,9 @@ watch(
     flex: 0 0 auto;
     width: 130px;
     height: 65px;
-    background: $bg-dark-4;
+
+    // background: $bg-dark-4;
+    background: rgb(255 255 255 / 5%);
     border-radius: 4px;
     overflow: hidden;
     box-sizing: border-box;

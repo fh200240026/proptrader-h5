@@ -28,6 +28,7 @@
           :ref="el => (tabRefs[tab.id] = el)"
           :class="['tab-item', { 'tab-item--active': activeTab === tab.id }]"
           @click="activeTab = tab.id"
+          @mouseenter="activeTab = tab.id"
         >
           <img :src="tab.icon" :alt="tab.label" class="tab-icon" />
           <span class="tab-label">{{ tab.label }}</span>

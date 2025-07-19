@@ -83,7 +83,7 @@
               </div>
 
               <p class="review-text">
-                {{ review.dataContent }}
+                {{ getProcessedContent(review.dataContent) }}
               </p>
             </motion.div>
           </div>
@@ -92,7 +92,7 @@
         <swiper-slide class="reviews-grid-slide">
           <div class="reviews-grid">
             <motion.div
-              v-for="(review, index) in reviewsList.slice(0, 12)"
+              v-for="(review, index) in reviewsList"
               :key="index + 12"
               class="review-card"
               :initial="{ opacity: 0, y: 50 }"
@@ -127,7 +127,7 @@
               </div>
 
               <p class="review-text">
-                {{ review.dataContent }}
+                {{ getProcessedContent(review.dataContent) }}
               </p>
             </motion.div>
           </div>
@@ -198,6 +198,13 @@ const getInitials = name => {
     return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase()
   }
   return ''
+}
+
+const getProcessedContent = content => {
+  if (!content) return ''
+  // 如果包含 ||，则取后面的部分
+  const parts = content.split('||')
+  return parts.length > 1 ? parts[1].trim() : content
 }
 
 const getRandomLightColor = () => {
@@ -403,6 +410,7 @@ watch(
       font-size: 0.18rem;
       font-weight: 600;
       text-transform: uppercase;
+
       img {
         width: 100%;
         height: 100%;

@@ -262,11 +262,13 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
     transform: translateY(-50%);
     border: 1px solid #4b5563;
     transition: all 0.3s;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+
+    // clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-radius: 50%;
   }
 
   &.active a {
-    color: #fff;
+    color: #8297c0;
   }
 
   &.active::before {
@@ -341,7 +343,7 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
   }
 
   .article-content {
-    color: #8297c0;
+    color: #fff;
     font-size: 0.2rem;
     font-style: normal;
     font-weight: 400;

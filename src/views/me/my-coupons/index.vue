@@ -88,7 +88,7 @@ import LoadMore from '@/components/common/LoadMore.vue'
 import CouponCard from '@/components/common/CouponCard.vue'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
-import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
+import { COUPON_STATE, COUPON_TYPE, POPUP_CODE } from '@/constants/enums'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
@@ -105,7 +105,7 @@ const typeTabs = [
   { label: t('MY_COUPONS.TABS.LOYALTY'), value: COUPON_TYPE.LOYALTY },
   { label: t('MY_COUPONS.TABS.VIP'), value: COUPON_TYPE.VIP }
 ]
-const currentTypeTab = ref(COUPON_TYPE.REFERRAL)
+const currentTypeTab = ref(typeTabs[0].value)
 
 // 状态标签
 const statusTabs = [
@@ -227,13 +227,36 @@ const currentDescription = computed(() => {
 
 // 监听路由参数
 watch(
-  () => route.query.type,
-  newType => {
-    if (newType !== undefined && newType !== currentTypeTab.value) {
+  [() => route.query.type, () => route.query.popupCode, () => route.query.showTab],
+  async ([newType, newPopupCode, newShowTab]) => {
+    // 当是从组合优惠券弹窗跳转或者从TabBar点击活动按钮跳转时
+    if (newPopupCode === POPUP_CODE.COMBINED_COUPON || newShowTab === 'coupons') {
+      // 先切换到 LOYALTY 类型
+      currentTypeTab.value = COUPON_TYPE.LOYALTY
+      currentPage.value = 1
+      coupons.value = []
+      await fetchCoupons()
+
+      // 如果没有数据，切换到 REFERRAL 类型
+      if (coupons.value.length === 0) {
+        currentTypeTab.value = COUPON_TYPE.REFERRAL
+        currentPage.value = 1
+        coupons.value = []
+        await fetchCoupons()
+
+        // 如果还是没有数据，切换到 VIP 类型
+        if (coupons.value.length === 0) {
+          currentTypeTab.value = COUPON_TYPE.VIP
+          currentPage.value = 1
+          coupons.value = []
+          await fetchCoupons()
+        }
+      }
+    } else if (newType !== undefined && newType !== currentTypeTab.value) {
       currentTypeTab.value = Number(newType)
       currentPage.value = 1
       coupons.value = []
-      fetchCoupons()
+      await fetchCoupons()
     }
   },
   { immediate: true }

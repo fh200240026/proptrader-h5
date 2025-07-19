@@ -360,7 +360,9 @@ onMounted(() => {
     position: relative;
     padding: 15px;
     border-radius: 8px;
-    border: 1px solid #ffb58a;
+
+    // border: 1px solid #ffb58a;
+    border: 1px solid $primary-light-blue;
 
     .label {
       position: relative;

@@ -1,7 +1,8 @@
 <template>
   <div class="register-logo">
     <div class="logo-item">
-      <img class="img" src="@/assets/images/logo/logo-v-white.png" alt="" />
+      <!-- <img class="img" src="@/assets/images/logo/logo-v-white.png" alt="" /> -->
+      <img class="img" src="@/assets/images/logo/logo-v-gradient.png" alt="" />
       <span>{{ t('TABS.REGISTER') }}</span>
     </div>
     <div class="info">{{ t('REGISTER.INFO') }}</div>
@@ -30,7 +31,7 @@ const { t } = useI18n()
 
     img {
       width: 55px;
-      height: 55px;
+      height: 45px;
     }
   }
 

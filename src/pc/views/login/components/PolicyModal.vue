@@ -4,11 +4,32 @@
     width="900px"
     append-to-body
     class="pc-policy-dialog"
+    modal-class="pc-policy-dialog-modal"
     :align-center="true"
-    :title="$t('PRIVACY_POLICY.TITLE')"
+    :show-close="false"
+    :close-on-click-modal="false"
+    destroy-on-close
   >
+    <template #header="{ titleId, titleClass }">
+      <div class="policy-dialog-header">
+        <h4 :id="titleId" :class="titleClass" class="policy-dialog-title">
+          {{ $t('PRIVACY_POLICY.TITLE') }}
+        </h4>
+        <div class="pc-popover-close" @click="show = false">
+          <el-icon><Close /></el-icon>
+        </div>
+      </div>
+    </template>
+
     <div class="privacy-policy-content" v-html="renderedContent"></div>
-    <template #footer></template>
+
+    <template #footer>
+      <div class="policy-dialog-footer">
+        <el-button type="primary" size="large" @click="show = false" class="understand-button">
+          I Understand
+        </el-button>
+      </div>
+    </template>
   </el-dialog>
 </template>
 
@@ -18,6 +39,7 @@ import MarkdownIt from 'markdown-it'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import { SUPPORTED_LOCALES_MAP } from '@/constants/enums'
+import { Close } from '@element-plus/icons-vue'
 
 const props = defineProps({
   open: {
@@ -97,16 +119,101 @@ onMounted(() => {
 
 <style lang="scss">
 .pc-policy-dialog {
-  background-color: #0d1b36 !important;
+  border: 0.01rem solid rgb(255 255 255 / 10%) !important;
+  backdrop-filter: blur(0.13rem) !important;
+  background: rgb(255 255 255 / 4%) !important;
+  color: #fff !important;
+  border-radius: 0.3rem !important;
+  overflow: hidden !important;
+
+  &::before {
+    position: absolute;
+    top: -0.94rem;
+    left: -0.93rem;
+    z-index: -1;
+    width: 1.87rem;
+    height: 1.87rem;
+    background: #6daaff;
+    content: '';
+    filter: blur(1.085rem);
+  }
+
   .el-dialog__title {
     color: $text-white-0;
   }
 }
+
+.pc-policy-dialog-modal {
+  z-index: 20000 !important;
+}
 </style>
 
 <style lang="scss" scoped>
+.policy-dialog-header {
+  position: relative;
+
+  .policy-dialog-title {
+    padding: 0;
+    color: #fff;
+    font-size: 0.22rem;
+    font-weight: 600;
+    text-align: center;
+    font-style: normal;
+    line-height: normal;
+  }
+}
+
+.pc-popover-close {
+  position: absolute;
+  top: 0;
+  right: 0.16rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.08rem;
+  color: #fff;
+  font-size: 0.2rem;
+  cursor: pointer;
+  opacity: 0.8;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 10%);
+  }
+}
+
+.policy-dialog-footer {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+
+  .understand-button {
+    width: 50%;
+    height: 0.48rem;
+    background: $primary-color-pc;
+    color: #fff;
+    font-family: Poppins;
+    font-size: 0.16rem;
+    font-weight: 600;
+    border-radius: 0.34rem;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+    border: none;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
 .privacy-policy-content {
   padding: 0 20px;
+  max-height: 65vh;
+  overflow-y: auto;
   color: $text-white-0;
   font-family: $font-family-normal;
   font-size: 14px;
@@ -241,17 +348,17 @@ onMounted(() => {
   }
 
   // 滚动条样式
-  :deep(*::-webkit-scrollbar) {
+  &::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
-  :deep(*::-webkit-scrollbar-track) {
+  &::-webkit-scrollbar-track {
     background: rgb(255 255 255 / 5%);
     border-radius: 3px;
   }
 
-  :deep(*::-webkit-scrollbar-thumb) {
+  &::-webkit-scrollbar-thumb {
     background: rgb(255 255 255 / 20%);
     border-radius: 3px;
 

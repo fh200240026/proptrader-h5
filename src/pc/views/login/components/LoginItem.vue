@@ -1,6 +1,26 @@
 <template>
-  <div class="email-login">
-    <div class="input-wrapper">
+  <motion.div
+    class="email-login"
+    :initial="{ opacity: 0, y: 30 }"
+    :animate="{ opacity: 1, y: 0 }"
+    :transition="{ duration: 0.6, delay: 0.1 }"
+  >
+    <motion.div
+      class="title-container"
+      :initial="{ opacity: 0, y: 30 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.6, delay: 0.6 }"
+    >
+      <h1 class="title">Welcome to V PROP TRADER</h1>
+      <p class="subtitle">Sign in to V PROP TRADER</p>
+    </motion.div>
+
+    <motion.div
+      class="input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.4 }"
+    >
       <van-field
         v-model="formData.email"
         :placeholder="t('PLACEHOLDERS.LOGIN')"
@@ -12,9 +32,14 @@
         @blur="handleEmailBlur"
       >
       </van-field>
-    </div>
+    </motion.div>
 
-    <div class="input-wrapper password-input-wrapper">
+    <motion.div
+      class="input-wrapper password-input-wrapper"
+      :initial="{ opacity: 0, x: -30 }"
+      :animate="{ opacity: 1, x: 0 }"
+      :transition="{ duration: 0.5, delay: 0.6 }"
+    >
       <van-field
         v-model="formData.password"
         :type="showPassword ? 'text' : 'password'"
@@ -36,17 +61,60 @@
           />
         </template>
       </van-field>
-    </div>
-  </div>
+    </motion.div>
+
+    <motion.div
+      class="action-links"
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 0.8 }"
+    >
+      <van-checkbox
+        v-model="isRemember"
+        icon-size="12"
+        :icon="checked => (checked ? 'success' : '')"
+        ><span class="link" style="color: #fff">{{ t('BUTTONS.REMEMBER_ME') }}</span></van-checkbox
+      >
+      <span class="link" @click="handleForgotPassword">{{ t('LINKS.FORGOT_PASSWORD') }}</span>
+    </motion.div>
+
+    <motion.div
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 1.0 }"
+    >
+      <van-button
+        block
+        type="primary"
+        class="login-button"
+        :loading="loading"
+        :disabled="!canSubmit || loading"
+        @click="handleLogin"
+      >
+        Sign in
+      </van-button>
+    </motion.div>
+
+    <motion.div
+      class="signup-link"
+      :initial="{ opacity: 0, y: 20 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.5, delay: 1.2 }"
+    >
+      No account?
+      <span class="link" @click="handleSwitchToRegister">Sign up</span>
+    </motion.div>
+  </motion.div>
 </template>
 
 <script setup>
-import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, watch, onMounted, onUnmounted, computed } from 'vue'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import { PROP_USER_ACOUNT } from '@constants/enums'
 import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
+import { motion } from 'motion-v'
 
 const { t } = useI18n()
 
@@ -58,11 +126,23 @@ const props = defineProps({
   loading: Boolean
 })
 
-const emit = defineEmits(['update:loading', 'update:canLogin', 'login'])
+const emit = defineEmits([
+  'update:loading',
+  'update:canLogin',
+  'login',
+  'switch-to-register',
+  'switch-to-forgot-password'
+])
 
 const showPassword = ref(false)
 const emailError = ref('')
 const passwordError = ref('')
+const isRemember = ref(!!localStorage.getItem(PROP_USER_ACOUNT))
+
+// 计算是否可以提交
+const canSubmit = computed(() => {
+  return formData.email && formData.password
+})
 
 const formData = reactive({
   email: '',
@@ -197,9 +277,18 @@ const handleLogin = async () => {
   }
 
   try {
+    // 登录按钮点击埋点
+    Promise.resolve(
+      saveProBurialPointLogApi({
+        pointType: BURIAL_POINT_TYPE.LOGIN_BUTTON,
+        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_BUTTON]
+      })
+    )
+
     emit('login', {
       email: formData.email,
-      password: formData.password
+      password: formData.password,
+      isRemember: isRemember.value
     })
   } catch (error) {
     if (error.response?.status === 401) {
@@ -211,20 +300,46 @@ const handleLogin = async () => {
   }
 }
 
+// 切换到注册视图
+const handleSwitchToRegister = () => {
+  emit('switch-to-register')
+}
+
+// 切换到忘记密码视图
+const handleForgotPassword = () => {
+  emit('switch-to-forgot-password')
+}
+
 // 暴露登录方法给父组件
 defineExpose({
   handleLogin,
-  canSubmit: () => {
-    return (
-      formData.email && formData.password
-      // REGEX.EMAIL.test(formData.email) &&
-      // formData.password.length >= VALIDATION.PASSWORD.MIN_LENGTH
-    )
-  }
+  canSubmit: () => canSubmit.value
 })
 </script>
 
 <style lang="scss" scoped>
+.title-container {
+  margin-bottom: 0.4rem;
+  text-align: center;
+
+  .title {
+    color: #fff;
+    font-size: 0.32rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+    font-style: normal;
+    line-height: normal;
+  }
+
+  .subtitle {
+    color: #8297c0;
+    font-size: 0.14rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+  }
+}
+
 .password-input-wrapper {
   margin-top: 0.16rem;
 }
@@ -351,6 +466,103 @@ defineExpose({
   :deep(.password-display) {
     width: 0.15rem;
     height: 0.1rem;
+  }
+}
+
+.action-links {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.15rem 0 0.4rem;
+
+  .link {
+    color: #3b76ec;
+    font-size: 0.14rem;
+    text-decoration: none;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    cursor: pointer;
+  }
+
+  :deep(.van-checkbox) {
+    align-items: center;
+
+    .van-checkbox__label {
+      color: #fff;
+      font-size: 0.14rem;
+      line-height: 0.22rem;
+      margin-left: 0.08rem;
+    }
+
+    .van-checkbox__icon {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 0.14rem;
+      height: 0.14rem;
+      background-color: transparent;
+      border: 0.01rem solid rgb(187 187 187 / 100%);
+      border-radius: 0.03rem;
+      transition: all 0.2s;
+
+      &--checked {
+        background-color: #007bff;
+        border-color: #007bff;
+
+        .van-badge__wrapper {
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .van-icon {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          border: 0.02rem solid #fff;
+          border-top: none;
+          border-right: none;
+          width: 0.09rem;
+          height: 0.05rem;
+          margin: 0;
+          color: $text-white-0;
+        }
+      }
+
+      .van-icon {
+        background: none;
+        border: none;
+      }
+    }
+  }
+}
+
+:deep(.login-button) {
+  height: 0.48rem;
+  background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
+  color: #fff;
+  font-size: 0.14rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.04rem;
+  opacity: 1;
+  line-height: normal;
+
+  &.van-button--disabled {
+    opacity: 0.5;
+  }
+}
+
+.signup-link {
+  color: #fff;
+  text-align: center;
+  margin-top: 0.2rem;
+
+  .link {
+    color: #007bff;
+    text-decoration: none;
+    cursor: pointer;
   }
 }
 </style>
