@@ -297,14 +297,16 @@ const handleLogin = isRegister => {
       width: 100%;
       height: 210px;
       border-radius: 8px;
-      background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
-        linear-gradient(
-          203deg,
-          rgb(255 243 23 / 23.5%) -2%,
-          rgb(255 255 255 / 0%) 50%,
-          rgb(255 255 255 / 0%) 50%
-        ),
-        linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+
+      // background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+      //   linear-gradient(
+      //     203deg,
+      //     rgb(255 243 23 / 23.5%) -2%,
+      //     rgb(255 255 255 / 0%) 50%,
+      //     rgb(255 255 255 / 0%) 50%
+      //   ),
+      //   linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+      background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
       content: '';
     }
   }
@@ -346,7 +348,9 @@ const handleLogin = isRegister => {
     width: 250px;
     height: 44px;
     margin-bottom: 16px;
-    background-color: #f15c43;
+
+    // background-color: #f15c43;
+    background-color: $primary-color;
     color: white;
     font-size: 18px;
     font-weight: bold;

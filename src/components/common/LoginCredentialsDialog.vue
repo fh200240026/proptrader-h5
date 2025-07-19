@@ -14,12 +14,9 @@
               <div class="label">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.LOGIN') }}</div>
               <div class="value">
                 <span class="copy-text">{{ login }}</span>
-                <img
-                  v-touch
-                  v-clipboard="'copy-text'"
-                  class="copy-icon"
-                  src="@/assets/images/icon_copy@2x.png"
-                />
+                <el-icon v-touch v-clipboard="'copy-text'" class="copy-icon">
+                  <DocumentCopy />
+                </el-icon>
               </div>
             </div>
           </div>
@@ -37,7 +34,9 @@
                   />
                 </span>
                 <div v-touch class="change-btn" @click="handleChangePassword('master')">
-                  <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
+                  <el-icon class="change-icon">
+                    <Edit />
+                  </el-icon>
                   <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}</span>
                 </div>
               </div>
@@ -54,13 +53,14 @@
                 <span class="copy-text password" :data-password="passwords.passMain">{{
                   showMasterPassword ? passwords.passMain : '******'
                 }}</span>
-                <img
+                <el-icon
                   v-touch
                   v-clipboard="'copy-text'"
                   class="copy-icon"
                   data-copy-type="password"
-                  src="@/assets/images/icon_copy@2x.png"
-                />
+                >
+                  <DocumentCopy />
+                </el-icon>
               </div>
             </div>
           </div>
@@ -78,7 +78,9 @@
                   />
                 </span>
                 <div v-touch class="change-btn" @click="handleChangePassword('readonly')">
-                  <img src="@/assets/images/icon_edit@2x.png" class="change-icon" />
+                  <el-icon class="change-icon">
+                    <Edit />
+                  </el-icon>
                   <span>{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}</span>
                 </div>
               </div>
@@ -95,13 +97,14 @@
                 <span class="copy-text password" :data-password="passwords.passInvestor">{{
                   showReadonlyPassword ? passwords.passInvestor : '******'
                 }}</span>
-                <img
+                <el-icon
                   v-touch
                   v-clipboard="'copy-text'"
                   class="copy-icon"
                   data-copy-type="password"
-                  src="@/assets/images/icon_copy@2x.png"
-                />
+                >
+                  <DocumentCopy />
+                </el-icon>
               </div>
             </div>
           </div>
@@ -113,12 +116,9 @@
                 <span class="copy-text">{{
                   platformInfo.host || t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
                 }}</span>
-                <img
-                  v-touch
-                  v-clipboard="'copy-text'"
-                  class="copy-icon"
-                  src="@/assets/images/icon_copy@2x.png"
-                />
+                <el-icon v-touch v-clipboard="'copy-text'" class="copy-icon">
+                  <DocumentCopy />
+                </el-icon>
               </div>
             </div>
           </div>
@@ -139,13 +139,16 @@
           <!-- Download Buttons -->
           <div class="download-buttons">
             <div v-touch class="download-btn android" @click="handleDownload('android')">
-              <!-- Android -->
+              <img src="@/assets/images/pc/trading/apk.png" class="download-icon" alt="Android" />
+              <span class="download-text">Android</span>
             </div>
             <div v-touch class="download-btn ios" @click="handleDownload('ios')">
-              <!-- iOS -->
+              <img src="@/assets/images/pc/trading/apple.png" class="download-icon" alt="iOS" />
+              <span class="download-text">iOS</span>
             </div>
             <div v-touch class="download-btn web" @click="handleDownload('web')">
-              <!-- Web Trading -->
+              <img src="@/assets/images/pc/trading/window.png" class="download-icon" alt="Web" />
+              <span class="download-text">Web Trading</span>
             </div>
           </div>
         </div>
@@ -177,6 +180,7 @@
 <script setup>
 import { ref, watch, onMounted, computed } from 'vue'
 import { showToast } from 'vant'
+import { DocumentCopy, Edit } from '@element-plus/icons-vue'
 import BaseDialog from './BaseDialog.vue'
 import ChangePasswordDialog from './ChangePasswordDialog.vue'
 import InfoDialog from './InfoDialog.vue'
@@ -509,6 +513,8 @@ const handleDownload = async platform => {
               width: 12px;
               height: 12px;
               line-height: 20px;
+              color: $primary-color;
+              font-size: 12px;
             }
 
             span {
@@ -546,6 +552,8 @@ const handleDownload = async platform => {
             width: 13px;
             height: 13px;
             cursor: pointer;
+            color: $primary-color;
+            font-size: 13px;
           }
 
           .password-toggle {
@@ -596,25 +604,34 @@ const handleDownload = async platform => {
       margin-top: 8px;
 
       .download-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         width: 83px;
         height: 36px;
-        background: #f15b44;
+        background: $primary-color;
         border-radius: 10px;
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
         cursor: pointer;
+        gap: 2px;
+        transition: all 0.3s ease;
 
-        &.android {
-          background-image: url('@/assets/images/btn_Android@2x.png');
+        &:hover {
+          opacity: 0.8;
         }
 
-        &.ios {
-          background-image: url('@/assets/images/btn_IOS@2x.png');
+        .download-icon {
+          width: 16px;
+          height: 16px;
+          object-fit: contain;
         }
 
-        &.web {
-          background-image: url('@/assets/images/btn_Web trading@2x.png');
+        .download-text {
+          color: #fff;
+          font-size: 10px;
+          font-weight: 500;
+          line-height: 1;
+          white-space: nowrap;
         }
       }
     }

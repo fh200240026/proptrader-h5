@@ -14,7 +14,9 @@
 
         <div class="features">
           <div v-for="(feature, index) in features.challenge" :key="index" class="feature-item">
-            <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
+            <el-icon class="check-icon">
+              <Select />
+            </el-icon>
             <span>{{ feature }}</span>
           </div>
         </div>
@@ -43,7 +45,9 @@
 
         <div class="features">
           <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
-            <img src="@/assets/images/edit_reval_select@2x.png" class="check-icon" alt="" />
+            <el-icon class="check-icon">
+              <Select />
+            </el-icon>
             <span>{{ feature }}</span>
           </div>
         </div>
@@ -65,6 +69,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { Select } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
 import { createFreeTrialAccountApi } from '@/server/api/create-free-trial-account'
 
@@ -147,7 +152,7 @@ const handleTryFree = async () => {
         width: 100%;
         height: 85px;
         padding: 16px;
-        background: linear-gradient(180deg, #f15b44 0%, #fdba38 100%);
+        background: linear-gradient(180deg, $primary-color 0%, #6daaff 50%, #8dc5ff 100%);
         border-radius: 12px 12px 0 0;
 
         h3 {
@@ -290,15 +295,22 @@ const handleTryFree = async () => {
           }
 
           .check-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 18px;
+            height: 18px;
+            color: #fff;
+            font-size: 14px;
             margin-right: 8px;
-            width: 22px;
-            height: 22px;
-            object-fit: contain;
+            background-color: $primary-color;
+            border-radius: 4px;
+            flex-shrink: 0;
           }
 
           span {
             font-size: 13px;
-            line-height: 22px;
+            line-height: 18px;
           }
         }
       }

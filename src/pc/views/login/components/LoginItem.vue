@@ -507,8 +507,8 @@ defineExpose({
       transition: all 0.2s;
 
       &--checked {
-        background-color: transparent;
-        border-color: $text-white-0;
+        background-color: #007bff;
+        border-color: #007bff;
 
         .van-badge__wrapper {
           width: 100% !important;
