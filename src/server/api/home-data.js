@@ -118,7 +118,8 @@ const transformApiData = (data = {}) => {
         picUrl: item.picUrl || '',
         videoUrl: item.videoUrl || '',
         score: item.score || 0,
-        dataContent: item.dataContent || ''
+        dataContent: item.dataContent || '',
+        socialMediaLogo: item.socialMediaLogo || ''
       })),
       payoutData: payoutData.map(item => ({
         name: item.name || '',

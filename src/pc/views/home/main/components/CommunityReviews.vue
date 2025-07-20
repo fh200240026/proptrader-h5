@@ -78,7 +78,7 @@
                   </div>
                 </div>
                 <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
-                  <img :src="communityTwitterIcon" alt="Twitter" />
+                  <img :src="review.socialMediaLogo || communityTwitterIcon" alt="Twitter" />
                 </a>
               </div>
 
@@ -122,7 +122,7 @@
                   </div>
                 </div>
                 <a href="#" class="community-icon-link" target="_blank" rel="noopener noreferrer">
-                  <img :src="communityTwitterIcon" alt="Twitter" />
+                  <img :src="review.socialMediaLogo || communityTwitterIcon" alt="Twitter" />
                 </a>
               </div>
 
