@@ -162,21 +162,25 @@ watch(
     width: 100%;
     height: 210px;
     border-radius: 8px;
-    background: linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
-      linear-gradient(
-        202deg,
-        rgb(255 243 23 / 23.5%) -2%,
-        rgb(255 255 255 / 0%) 51%,
-        rgb(255 255 255 / 0%) 51%
-      ),
-      linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+
+    // background: linear-gradient(142deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+    //   linear-gradient(
+    //     202deg,
+    //     rgb(255 243 23 / 23.5%) -2%,
+    //     rgb(255 255 255 / 0%) 51%,
+    //     rgb(255 255 255 / 0%) 51%
+    //   ),
+    //   linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+    background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
     content: '';
   }
 }
 
 .title {
   top: 25px;
-  color: #f15c43;
+
+  // color: #f15c43;
+  color: $primary-color;
   font-family: $font-family-sf-bold;
   font-size: 20px;
   font-weight: 900;
@@ -221,7 +225,9 @@ watch(
   width: 250px;
   height: 44px;
   margin-bottom: 8px;
-  background-color: #f15c43;
+
+  // background-color: #f15c43;
+  background-color: $primary-color;
   color: white;
   font-size: 18px;
   font-weight: bold;

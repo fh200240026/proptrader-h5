@@ -67,7 +67,7 @@ import WalletCard from './components/WalletCard.vue'
 import QuickActions from './components/QuickActions.vue'
 import PayoutSection from './components/PayoutSection.vue'
 import TransactionList from './components/TransactionList.vue'
-import defaultAvatar from '@images/logo/logo-v-color.png'
+import defaultAvatar from '@images/logo/logo-blue.png'
 import { useKeepScroll } from '@/composables/useKeepScroll'
 
 const router = useRouter()
@@ -236,9 +236,10 @@ const handleUserInfo = () => {
       .avatar {
         width: 35px;
         height: 35px;
-        padding: 6px 6px 4px;
-        border-radius: 50%;
-        background-color: #fff;
+
+        // padding: 6px 6px 4px;
+        // border-radius: 50%;
+        // background-color: #fff;
       }
 
       .username {

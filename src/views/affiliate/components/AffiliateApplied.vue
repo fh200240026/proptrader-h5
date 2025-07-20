@@ -812,22 +812,23 @@ const activeCommissionTab = ref('details')
     margin-bottom: 20px;
     overflow: hidden;
     box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
+    background: linear-gradient(140deg, $bg-dark-1 20%, $primary-color 88%);
 
-    &.bronze {
-      background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
-    }
+    // &.bronze {
+    //   background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
+    // }
 
-    &.silver {
-      background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
-    }
+    // &.silver {
+    //   background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
+    // }
 
-    &.gold {
-      background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
-    }
+    // &.gold {
+    //   background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
+    // }
 
-    &.platinum {
-      background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
-    }
+    // &.platinum {
+    //   background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
+    // }
 
     .loading-container {
       display: flex;
@@ -868,7 +869,8 @@ const activeCommissionTab = ref('details')
         }
 
         .amount {
-          color: #f15b44;
+          // color: #f15b44;
+          color: $primary-color;
           font-family: $font-family-sf-ui-display;
           font-size: 18px;
           font-weight: bold;
@@ -1013,7 +1015,9 @@ const activeCommissionTab = ref('details')
     width: 100%;
     min-height: 70px;
     border: 0.5px solid rgb(255 255 255 / 40%);
-    background: rgb(255 252 252 / 8%);
+
+    // background: rgb(255 252 252 / 8%);
+    background: $bg-dark-4;
     border-radius: 10px;
 
     .invite-btn {
@@ -1106,7 +1110,8 @@ const activeCommissionTab = ref('details')
     position: relative;
 
     // background: rgb(27 39 90 / 50%);
-    background: rgb(255 252 252 / 8%);
+    // background: rgb(255 252 252 / 8%);
+    background: $bg-dark-4;
     border-radius: 10px;
     overflow: hidden;
     margin-bottom: 20px;
@@ -1156,7 +1161,9 @@ const activeCommissionTab = ref('details')
               flex: 1;
               height: 24px;
               padding: 0 8px !important;
-              background: #1a2634;
+
+              // background: #1a2634;
+              background: $bg-dark-3;
               color: #fff;
               font-size: 14px;
               overflow: hidden;
@@ -1193,7 +1200,9 @@ const activeCommissionTab = ref('details')
         .filter-input {
           flex: 1;
           padding: 0 12px !important;
-          background: #1a2634;
+
+          // background: #1a2634;
+          background: $bg-dark-3;
           border-radius: 6px;
           overflow: hidden;
 
@@ -1213,7 +1222,9 @@ const activeCommissionTab = ref('details')
     .search-btn {
       width: 100%;
       height: 36px;
-      background: linear-gradient(180deg, $primary-color 0%, #fcaf3a 100%);
+
+      // background: linear-gradient(180deg, $primary-color 0%, #fcaf3a 100%);
+      background: $primary-color;
       font-size: 14px;
       font-weight: 500;
       border: none;
@@ -1251,11 +1262,13 @@ const activeCommissionTab = ref('details')
           line-height: normal;
 
           &.sales-quantity {
-            color: #ff5e37;
+            // color: #ff5e37;
+            color: $primary-color;
           }
 
           &.sales-amount {
-            color: #ff5e37;
+            // color: #ff5e37;
+            color: $primary-color;
           }
         }
       }
@@ -1264,7 +1277,9 @@ const activeCommissionTab = ref('details')
 
   .commission-data {
     padding: 16px;
-    background: rgb(255 255 255 / 5%);
+
+    // background: rgb(255 255 255 / 5%);
+    background: $bg-dark-4;
     border-radius: 10px;
     margin-bottom: 20px;
 
@@ -1302,9 +1317,9 @@ const activeCommissionTab = ref('details')
         position: relative;
         padding: 10px 0;
         margin-right: 10px;
+        color: rgb(255 255 255 / 60%);
 
-        // color: rgb(255 255 255 / 60%);
-        color: #6f9191;
+        // color: #6f9191;
         font-family: $font-family-sf-ui-display;
         font-size: 14px;
         font-weight: 500;
@@ -1312,7 +1327,8 @@ const activeCommissionTab = ref('details')
         line-height: normal;
 
         &.active {
-          color: #f15b44;
+          // color: #f15b44;
+          color: $primary-color;
 
           &::after {
             position: absolute;
@@ -1320,7 +1336,9 @@ const activeCommissionTab = ref('details')
             left: 50%;
             width: 18px;
             height: 3px;
-            background: #f15c43;
+
+            // background: #f15c43;
+            background: $primary-color;
             content: '';
             transform: translateX(-50%);
             border-radius: 1px;
@@ -1350,7 +1368,8 @@ const activeCommissionTab = ref('details')
       }
 
       .view-more {
-        color: #e25828;
+        // color: #e25828;
+        color: $primary-color;
         font-size: 14px;
         font-weight: normal;
         line-height: normal;

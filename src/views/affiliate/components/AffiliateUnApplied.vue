@@ -201,7 +201,9 @@ onMounted(async () => {
     width: 100%;
     height: 100%;
     height: calc(100% - 120px);
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    background: $bg-dark-1;
     font-family: $font-family-sf-pro-display;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
@@ -372,7 +374,9 @@ onMounted(async () => {
       width: 343px;
       height: 48px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #fcb439 0%, #f26643 100%);
+
+      // background: linear-gradient(180deg, #fcb439 0%, #f26643 100%);
+      background: $primary-color;
       font-size: 20px;
       font-weight: bold;
       border-radius: 25px;
@@ -404,7 +408,9 @@ onMounted(async () => {
         height: 15px;
         padding-left: 1px;
         background: #fff;
-        color: #f6893e;
+
+        // color: #f6893e;
+        color: $primary-color;
         font-size: 10px;
         margin-left: 8px;
         border-radius: 50%;

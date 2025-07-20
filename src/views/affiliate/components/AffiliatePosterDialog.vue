@@ -17,7 +17,12 @@
           />
           <div class="dialog-content">
             <div class="logo-container">
-              <img class="logo" src="@/assets/images/logo/logo-color2.png" alt="PROP TRADER" />
+              <!-- <img class="logo" src="@/assets/images/logo/logo-color2.png" alt="PROP TRADER" /> -->
+              <img
+                class="logo"
+                src="@/assets/images/logo/logo-text-gradient.png"
+                alt="PROP TRADER"
+              />
             </div>
 
             <div class="poster-content">
@@ -32,7 +37,8 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" />
+              <!-- <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" /> -->
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
             </div>
 
             <div class="footer-text">
@@ -42,7 +48,8 @@
 
             <div class="rating">
               <div class="vlogo-container">
-                <img src="@/assets/images/logo/logo-v-white.png" class="logo-icon" />
+                <!-- <img src="@/assets/images/logo/logo-v-white.png" class="logo-icon" /> -->
+                <img src="@/assets/images/logo/logo-v-gradient.png" class="logo-icon" />
               </div>
               <div class="rating-container">
                 <div class="trustpilot-container">
@@ -321,7 +328,7 @@ const handleDownload = async () => {
         // width: 35px;
         // height: 30px;
         width: 35px;
-        height: 35px;
+        height: 30px;
         padding: 2px;
         transform: translate(-50%, -50%);
         background-color: #fff;
@@ -364,7 +371,7 @@ const handleDownload = async () => {
 
         .logo-icon {
           width: 45px;
-          height: 45px;
+          height: 35px;
         }
       }
 
@@ -432,8 +439,11 @@ const handleDownload = async () => {
     width: 250px !important;
     height: 44px !important;
     margin: 30px auto 0 !important;
-    background: #ff5e37 !important;
-    border-color: #ff5e37 !important;
+
+    // background: #ff5e37 !important;
+    // border-color: #ff5e37 !important;
+    background: $primary-color !important;
+    border-color: $primary-color !important;
     color: #fff !important;
     font-size: 18px !important;
     font-weight: bold !important;

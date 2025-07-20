@@ -1843,6 +1843,7 @@ defineOptions({
 .coupon-selector-wrapper {
   --el-fill-color-blank: #172542;
   --el-border-color: #172542;
+
   .coupon-select-styled {
     width: 375px;
 

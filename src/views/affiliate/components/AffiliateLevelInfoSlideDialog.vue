@@ -169,7 +169,10 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
 
 <style lang="scss" scoped>
 .commission-levels-dialog {
-  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+  // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+  background: linear-gradient(91deg, $bg-dark-1 0%, $bg-dark-3 97%);
+
+  // background: $bg-dark-4;
 
   :deep(.van-popup__close-icon) {
     color: #fff;
@@ -189,7 +192,10 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
     justify-content: space-between;
     align-items: center;
     padding: 16px 20px;
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    // background: $bg-dark-4;
+    background: linear-gradient(91deg, $bg-dark-1 0%, $bg-dark-3 97%);
 
     .title {
       color: #fff;

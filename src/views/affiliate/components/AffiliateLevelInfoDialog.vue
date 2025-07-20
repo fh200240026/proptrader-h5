@@ -132,7 +132,7 @@ const handleClose = () => {
     padding: 16px 20px;
 
     // background: linear-gradient(90deg, #0c1a49 0%, #1d2273 100%);
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
 
     .title {
       color: #fff;
