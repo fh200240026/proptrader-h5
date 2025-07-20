@@ -144,7 +144,9 @@ onMounted(async () => {
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+  // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+  background: $bg-dark-1;
   font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
@@ -163,7 +165,9 @@ onMounted(async () => {
     top: var(--van-nav-bar-height);
     width: 100%;
     height: calc(100% - var(--van-nav-bar-height));
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    background: $bg-dark-1;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
@@ -176,7 +180,10 @@ onMounted(async () => {
     .commission-item {
       position: relative;
       padding: 16px;
-      background: rgb(255 252 252 / 8%);
+
+      // background: rgb(255 252 252 / 8%);
+
+      background: $bg-dark-4;
       margin-bottom: 16px;
       border-radius: 10px;
 
@@ -213,7 +220,7 @@ onMounted(async () => {
             flex: 2;
 
             &.status-position {
-              flex: 3.5;
+              flex: 3;
               align-self: flex-end;
             }
           }

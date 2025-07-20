@@ -15,29 +15,36 @@
     >
       <!-- Left side: Video -->
       <div class="video-section">
-        <video
-          ref="videoPlayer"
+        <!-- 封面图片，默认显示 -->
+        <div v-show="!isPlaying" class="video-cover" @click="playYouTubeVideo">
+          <img
+            src="https://v-prop.s3.us-east-1.amazonaws.com/D20250716s.jpg"
+            alt="Video Cover"
+            class="cover-image"
+          />
+          <motion.img
+            :src="playButton"
+            alt="Play Video"
+            class="play-button"
+            :initial="{ scale: 1 }"
+            :while-hover="{ scale: 1.1 }"
+            :transition="{ type: 'spring', stiffness: 300 }"
+            @click="playYouTubeVideo"
+          />
+        </div>
+
+        <!-- YouTube iframe，点击后显示 -->
+        <iframe
+          v-show="isPlaying"
+          ref="youtubePlayer"
+          id="youtube-player-iframe"
           class="video-player"
-          poster="https://v-prop.s3.us-east-1.amazonaws.com/D20250716s.jpg"
-          @click="toggleVideo"
-          @ended="videoEnded"
-          @pause="showPlayButton = true"
-          @play="showPlayButton = false"
-          controls
-        >
-          <source src="https://www.youtube.com/watch?v=n2HQaFOPGIM" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <motion.img
-          v-show="showPlayButton"
-          :src="playButton"
-          alt="Play Video"
-          class="play-button"
-          :initial="{ scale: 1 }"
-          :while-hover="{ scale: 1.1 }"
-          :transition="{ type: 'spring', stiffness: 300 }"
-          @click="playVideo"
-        />
+          src="https://www.youtube.com/embed/n2HQaFOPGIM?enablejsapi=1&rel=0&modestbranding=1"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
       </div>
       <!-- Right side: Traders list -->
       <swiper
@@ -126,38 +133,89 @@ defineOptions({
 const homeDataStore = useHomeDataStore()
 const { loading } = storeToRefs(homeDataStore)
 
-// Video player functionality
-const videoPlayer = ref(null)
-const showPlayButton = ref(true)
+// YouTube视频播放功能
+const youtubePlayer = ref(null)
+const isPlaying = ref(false)
+let youtubeAPIReady = false
+let player = null
 
 let observer = null
 
-const playVideo = event => {
-  event.stopPropagation()
-  if (videoPlayer.value) {
-    videoPlayer.value.play()
-    showPlayButton.value = false
+// 加载YouTube iframe API
+const loadYouTubeAPI = () => {
+  if (window.YT && window.YT.Player) {
+    youtubeAPIReady = true
+    return
   }
-}
 
-const toggleVideo = () => {
-  if (videoPlayer.value) {
-    if (videoPlayer.value.paused) {
-      videoPlayer.value.play()
-      showPlayButton.value = false
-    } else {
-      videoPlayer.value.pause()
-      showPlayButton.value = true
+  const tag = document.createElement('script')
+  tag.src = 'https://www.youtube.com/iframe_api'
+  const firstScriptTag = document.getElementsByTagName('script')[0]
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
+
+  window.onYouTubeIframeAPIReady = () => {
+    youtubeAPIReady = true
+    if (isPlaying.value) {
+      // 添加延迟确保iframe完全显示
+      setTimeout(() => {
+        initPlayer()
+      }, 200)
     }
   }
 }
 
-const videoEnded = () => {
-  showPlayButton.value = true
-  if (videoPlayer.value) {
-    videoPlayer.value.currentTime = 0
+// 初始化YouTube播放器
+const initPlayer = () => {
+  if (!youtubeAPIReady || !isPlaying.value) return
+
+  player = new window.YT.Player('youtube-player-iframe', {
+    events: {
+      onReady: event => {
+        event.target.playVideo()
+      },
+      onStateChange: event => {
+        // 当视频结束时重新显示封面
+        if (event.data === window.YT.PlayerState.ENDED) {
+          isPlaying.value = false
+        }
+      }
+    }
+  })
+}
+
+const playYouTubeVideo = event => {
+  event.stopPropagation()
+  isPlaying.value = true
+
+  nextTick(() => {
+    // 添加小延迟确保iframe完全加载
+    setTimeout(() => {
+      if (youtubeAPIReady) {
+        initPlayer()
+      } else {
+        loadYouTubeAPI()
+      }
+    }, 100)
+  })
+}
+
+// 暂停YouTube视频
+const pauseYouTubeVideo = () => {
+  if (player && player.pauseVideo) {
+    player.pauseVideo()
   }
 }
+
+// 恢复YouTube视频播放
+const resumeYouTubeVideo = () => {
+  if (player && player.playVideo) {
+    player.playVideo()
+  }
+}
+
+// 移除不再需要的video函数
+// const toggleVideo = () => { ... }
+// const videoEnded = () => { ... }
 
 // 添加 Swiper 实例引用
 const swiperRef = ref(null)
@@ -205,27 +263,45 @@ onMounted(() => {
     restartAutoplay()
   }, 1000)
 
-  // Intersection Observer for video pausing
-  if (videoPlayer.value) {
+  // 预加载YouTube API
+  loadYouTubeAPI()
+
+  // Intersection Observer for video section - 控制视频播放/暂停
+  const videoSection = document.querySelector('.video-section')
+  if (videoSection) {
     const options = {
-      threshold: 0.5 // Pause when less than 50% of the video is visible
+      threshold: 0.3 // 当少于30%可见时暂停视频
     }
 
     observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        if (videoPlayer.value && !videoPlayer.value.paused) {
-          videoPlayer.value.pause()
+      if (isPlaying.value) {
+        if (!entry.isIntersecting) {
+          // 滚动出视窗时暂停视频
+          pauseYouTubeVideo()
+        } else {
+          // 滚动回视窗时恢复播放
+          resumeYouTubeVideo()
         }
       }
     }, options)
 
-    observer.observe(videoPlayer.value)
+    observer.observe(videoSection)
   }
 })
 
 onUnmounted(() => {
   if (observer) {
     observer.disconnect()
+  }
+
+  // 清理YouTube播放器
+  if (player && player.destroy) {
+    player.destroy()
+  }
+
+  // 清理全局回调
+  if (window.onYouTubeIframeAPIReady) {
+    window.onYouTubeIframeAPIReady = null
   }
 })
 
@@ -277,6 +353,28 @@ watch(
   cursor: pointer;
 }
 
+.video-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.cover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .video-player {
   position: absolute;
   top: 0;
@@ -284,11 +382,11 @@ watch(
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: none;
 }
 
 .play-button {
-  z-index: 2;
+  z-index: 3;
   width: 0.8rem;
   height: 0.8rem;
   cursor: pointer;

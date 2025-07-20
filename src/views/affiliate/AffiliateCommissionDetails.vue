@@ -320,7 +320,9 @@ onMounted(async () => {
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+  // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+  background: $bg-dark-1;
   font-family: $font-family-sf-ui-display;
 
   *:not(.van-icon, .van-icon *) {
@@ -339,7 +341,9 @@ onMounted(async () => {
     top: var(--van-nav-bar-height);
     width: 100%;
     height: calc(100% - var(--van-nav-bar-height));
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    background: $bg-dark-1;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;
@@ -399,7 +403,9 @@ onMounted(async () => {
               flex: 1;
               height: 24px;
               padding: 0 8px !important;
-              background: #1a2634;
+
+              // background: #1a2634;
+              background: $bg-dark-3;
               color: #fff;
               font-size: 14px;
               overflow: hidden;
@@ -436,7 +442,9 @@ onMounted(async () => {
         .filter-input {
           flex: 1;
           padding: 0 12px !important;
-          background: #1a2634;
+
+          // background: #1a2634;
+          background: $bg-dark-3;
           border-radius: 6px;
           overflow: hidden;
 
@@ -456,7 +464,9 @@ onMounted(async () => {
     .search-btn {
       width: 100%;
       height: 36px;
-      background: linear-gradient(180deg, $primary-color 0%, #fcaf3a 100%);
+
+      // background: linear-gradient(180deg, $primary-color 0%, #fcaf3a 100%);
+      background: $primary-color;
       font-size: 14px;
       font-weight: 500;
       border: none;
@@ -494,11 +504,13 @@ onMounted(async () => {
           line-height: normal;
 
           &.sales-quantity {
-            color: #ff5e37;
+            // color: #ff5e37;
+            color: $primary-color;
           }
 
           &.sales-amount {
-            color: #ff5e37;
+            // color: #ff5e37;
+            color: $primary-color;
           }
         }
       }

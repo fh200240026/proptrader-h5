@@ -1336,29 +1336,29 @@ const verticalLineStyles = computed(() => {
   text-align: center;
   max-width: 11.6rem;
 
-  &::before {
-    position: absolute;
-    bottom: 2.5rem;
-    left: -6.02rem;
-    width: 6.02rem;
-    height: 6.01rem;
-    background: #4b87ff;
-    content: '';
-    border-radius: 6.02rem;
-    filter: blur(3.32rem);
-  }
+  // &::before {
+  //   position: absolute;
+  //   bottom: 2.5rem;
+  //   left: -6.02rem;
+  //   width: 6.02rem;
+  //   height: 6.01rem;
+  //   background: #4b87ff;
+  //   content: '';
+  //   border-radius: 6.02rem;
+  //   filter: blur(3.32rem);
+  // }
 
-  &::after {
-    position: absolute;
-    right: -6.02rem;
-    bottom: 2.5rem;
-    width: 6.02rem;
-    height: 6.01rem;
-    background: #4b87ff;
-    content: '';
-    border-radius: 6.02rem;
-    filter: blur(3.32rem);
-  }
+  // &::after {
+  //   position: absolute;
+  //   right: -6.02rem;
+  //   bottom: 2.5rem;
+  //   width: 6.02rem;
+  //   height: 6.01rem;
+  //   background: #4b87ff;
+  //   content: '';
+  //   border-radius: 6.02rem;
+  //   filter: blur(3.32rem);
+  // }
 }
 
 .title-container {
@@ -1698,6 +1698,7 @@ const verticalLineStyles = computed(() => {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
+  padding-bottom: 0.2rem;
 
   // 确保所有子元素都能接收点击事件
   pointer-events: auto;
@@ -2077,7 +2078,30 @@ const verticalLineStyles = computed(() => {
   position: relative;
   margin-bottom: 0.4rem;
   transition: height 0.3s ease-in-out;
-  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    bottom: 0;
+    left: -6.02rem;
+    width: 6.02rem;
+    height: 6.01rem;
+    background: #4b87ff;
+    content: '';
+    border-radius: 6.02rem;
+    filter: blur(3.32rem);
+  }
+
+  &::after {
+    position: absolute;
+    right: -6.02rem;
+    bottom: 2.5rem;
+    width: 6.02rem;
+    height: 6.01rem;
+    background: #4b87ff;
+    content: '';
+    border-radius: 6.02rem;
+    filter: blur(3.32rem);
+  }
 }
 
 /* Slide Transitions */

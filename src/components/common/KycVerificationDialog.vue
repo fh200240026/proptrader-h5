@@ -87,14 +87,15 @@ const handleGoToKyc = () => {
 
   &::after {
     border-radius: 16px !important;
-    background: linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
-      linear-gradient(
-        205deg,
-        rgb(255 243 23 / 23.5%) -2%,
-        rgb(255 255 255 / 0%) 48%,
-        rgb(255 255 255 / 0%) 48%
-      ),
-      linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
+
+    // background: linear-gradient(138deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 41%),
+    //   linear-gradient(
+    //     205deg,
+    //     rgb(255 243 23 / 23.5%) -2%,
+    //     rgb(255 255 255 / 0%) 48%,
+    //     rgb(255 255 255 / 0%) 48%
+    //   ),
+    //   linear-gradient(179deg, #ffd19f -17%, #fff 45%) !important;
   }
 
   /* 自定义dialog内容容器 */
@@ -137,7 +138,8 @@ const handleGoToKyc = () => {
   }
 
   .primary-button {
-    background: #f15c43 !important;
+    // background: #f15c43 !important;
+    background: $primary-color !important;
     font-size: 16px !important;
   }
 }

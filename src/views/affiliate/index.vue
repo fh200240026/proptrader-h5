@@ -36,7 +36,9 @@ const isUserApplied = computed(() => {
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+  // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+  background: $bg-dark-1;
 
   &:deep(.van-overlay) {
     position: fixed !important;
@@ -52,7 +54,9 @@ const isUserApplied = computed(() => {
     top: var(--van-nav-bar-height);
     width: 100%;
     height: calc(100% - var(--van-nav-bar-height));
-    background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+
+    // background: linear-gradient(91deg, #0b2334 0%, #242893 97%);
+    background: $bg-dark-1;
     overflow: hidden auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: none;

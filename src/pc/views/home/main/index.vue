@@ -89,7 +89,7 @@ $gray-light: #e2e8f0;
 .home-new-page {
   position: relative;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: hidden auto;
   font-family: Poppins;
   line-height: normal;
 
