@@ -446,3 +446,21 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
   font-size: 0.2rem;
 }
 </style>
+
+<style lang="scss">
+.article-body {
+  .article-content {
+    img,
+    table {
+      max-width: 100%;
+    }
+
+    table {
+      width: 100% !important;
+      max-width: 100%;
+      border-collapse: collapse; //表格的边框合并，如果相邻，则共用一个边框。
+      border-spacing: 0px; //设置行与单元格边框的间距。
+    }
+  }
+}
+</style>
