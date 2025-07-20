@@ -275,6 +275,7 @@ const handleScroll = e => {
 const value = ref('')
 const successFile = ref([])
 const sendLoading = ref(false)
+let pendingReadMessage = [] // 待读消息
 const handleSend = async (str, contentType = 1, problemId) => {
   if (sendLoading.value || !value.value) return
   console.log('发送消息', str, contentType, problemId)
@@ -302,6 +303,11 @@ const handleSend = async (str, contentType = 1, problemId) => {
         fileList: successFile.value
       }
     ]
+    const t = setTimeout(() => {
+      const vIndex = messages.value?.findIndex(item => item.id === data.messageId)
+      vIndex !== -1 && (messages.value[vIndex].readStatus = true)
+    }, 2000)
+    pendingReadMessage.push(t)
     total.value = total.value + 1
     value.value = ''
     successFile.value = []
@@ -426,6 +432,10 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   containerRef.value?.removeEventListener('scroll', handleScroll)
   ws?.value.close?.()
+  pendingReadMessage.forEach(item => {
+    clearTimeout(item.t)
+  })
+  pendingReadMessage = []
   handleClearInputing()
 })
 </script>
