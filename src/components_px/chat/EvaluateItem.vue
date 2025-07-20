@@ -89,10 +89,7 @@ const handleChooseRate = async value => {
 
 <style lang="scss" scoped>
 .evaluate-item {
-  position: absolute;
-  bottom: calc(100% + 18px);
-  left: 14px;
-  right: 14px;
+  margin: 0 14px 18px;
   border-radius: 10px;
   background-color: #252627;
   padding: 20px 10px;

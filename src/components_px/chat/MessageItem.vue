@@ -1,6 +1,13 @@
 <template>
   <div v-if="item.contentType === 100" style="text-align: center">{{ $t('CHAT.closed') }}</div>
   <div v-if="item.contentType === 98" class="message-item left">
+    <img
+      :src="props.aiHead"
+      class="head-img"
+      :style="{
+        marginRight: '8px'
+      }"
+    />
     <div class="message-container">
       <div class="message-content">
         <InputLoading />

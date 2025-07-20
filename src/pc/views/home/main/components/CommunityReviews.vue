@@ -443,7 +443,6 @@ watch(
       height: 0.4rem;
       transition: opacity 0.3s ease-in-out;
       border-radius: 0.12rem;
-      background: linear-gradient(47deg, rgb(89 144 255 / 27%) 0%, rgb(220 232 255 / 21%) 96.4%);
 
       img {
         width: 100%;

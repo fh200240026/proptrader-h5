@@ -33,6 +33,7 @@
               <el-image
                 :key="item"
                 style="height: 50px"
+                fit="contain"
                 :src="item"
                 :preview-src-list="successFile"
               />
@@ -340,25 +341,25 @@ const handleUploadError = () => {
 
 // 评价完成
 const handleEvaluateSuccess = async type => {
-  messages.value = [
-    ...messages.value,
-    {
-      id: 1,
-      conversationId: messages.value[messages.value.length - 1].conversationId,
-      contentType: 1,
-      content:
-        type === 0
-          ? "We're sorry to hear about your experience. A support specialist will follow up with you shortly.\nThank you for your feedback — we're working to improve."
-          : "Thank you for your rating! We're glad we could help",
-      createTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
-      senderType: 1
-    }
-  ]
-  total.value = total.value + 1
-  // 滚动条滑动到最底部
-  setTimeout(() => {
-    handleDown()
-  }, 200)
+  // messages.value = [
+  //   ...messages.value,
+  //   {
+  //     id: 1,
+  //     conversationId: messages.value[messages.value.length - 1].conversationId,
+  //     contentType: 1,
+  //     content:
+  //       type === 0
+  //         ? "We're sorry to hear about your experience. A support specialist will follow up with you shortly.\nThank you for your feedback — we're working to improve."
+  //         : "Thank you for your rating! We're glad we could help",
+  //     createTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+  //     senderType: 1
+  //   }
+  // ]
+  // total.value = total.value + 1
+  // // 滚动条滑动到最底部
+  // setTimeout(() => {
+  //   handleDown()
+  // }, 200)
   showEvaluate.value = false
 }
 
@@ -541,10 +542,13 @@ onBeforeUnmount(() => {
       .image-group {
         max-height: 80px;
         overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
         .image-item {
           position: relative;
-          width: max-content;
+          display: inline-block;
           margin: 0 auto;
           text-align: center;
           margin-bottom: 5px;
