@@ -205,57 +205,56 @@ defineOptions({
 const activeTab = ref('supporting-platform')
 const tabRefs = ref({})
 const arrowStyle = ref({ opacity: 0 })
-
 const tabs = ref([
   {
     id: 'supporting-platform',
-    label: 'Best Supporting Platform',
+    label: 'Best supporting platform',
     icon: platformIcon1,
     description:
-      'As A Pioneer In The Modern Prop Trading Industry We Understand The Different Needs Of Our Clients And Therefore Have A Wide Range Of Platform Options Including'
+      'As a pioneer in the modern prop trading industry, we understand the different needs of our clients and therefore offer a wide range of platform options, including:'
   },
   {
     id: 'lowest-point',
-    label: 'Over 1,000 Trading Products',
+    label: 'Over 1,000 trading products',
     icon: platformIcon2,
     description:
-      'We Provide Traders With Access To Over 1,000 Globally Recognized Trading Instruments—Including Forex, Gold, Cryptocurrencies, Indices, And Stocks—Designed To Showcase And Enhance Your Trading Abilities'
+      'We provide traders with access to over 1,000 globally recognized trading instruments—including forex, gold, cryptocurrencies, indices, and stocks—designed to showcase and enhance your trading abilities.'
   },
   {
     id: '0-pips',
-    label: '0.0 Pips',
+    label: '0.0 pips',
     icon: platformIcon3,
     description:
-      'To Fully Showcase Your Trading Skills, We Offer Highly Competitive Spreads—Directly Sourced From Top-Tier Liquidity Providers—With Commissions As Low As $5.'
+      'To fully showcase your trading skills, we offer highly competitive spreads—directly sourced from top-tier liquidity providers—with commissions as low as $3.'
   },
   {
     id: 'resttable-challenge',
-    label: 'Resettable Challenge',
+    label: 'Resettable challenge',
     icon: platformIcon4,
     description:
-      "We Understand That Market Volatility And Unexpected Mistakes Are Part Of Every Trader's Journey. That's Why We Offer A Flexible Account Reset Option During The Challenge Phase—Even If You Breach The Rules. Our Goal Is To Support Your Growth, Not Punish Your Setbacks."
+      "We understand that market volatility and unexpected mistakes are part of every trader's journey. That's why we offer a flexible account reset option during the challenge phase—even if you breach the rules. Our goal is to support your growth, not punish your setbacks."
   },
   {
     id: 'climber-plan',
-    label: 'Climber Plan',
+    label: 'Climber plan',
     icon: platformIcon5,
     description:
-      "Designed To Support Your Progress, The Climber Account Gives You Access To The First Step Of The Challenge At The Lowest Cost. If You Don't Succeed On The First Try, You Won't Be Charged For The Second Step—Giving You The Freedom To Climb At Your Own Pace."
+      "Designed to support your progress, the climber account gives you access to the first step of the challenge at the lowest cost. If you don't succeed on the first try, you won't be charged for the second step—giving you the freedom to climb at your own pace."
   }
 ])
 
 const supportingPlatforms = ref([
   { id: 5, name: 'MT5', logo: supportingPlatform5 },
-  { id: 2, name: 'Match Trader', logo: supportingPlatform2 },
-  { id: 1, name: 'Forex', logo: supportingPlatform1 },
-  { id: 3, name: 'TradingViews', logo: supportingPlatform3 },
-  { id: 4, name: 'CTrader', logo: supportingPlatform4 }
+  { id: 2, name: 'Match-Trade', logo: supportingPlatform2 },
+  { id: 1, name: 'Forex 7', logo: supportingPlatform1 },
+  { id: 3, name: 'TradingView', logo: supportingPlatform3 }
+  // { id: 4, name: 'CTrader', logo: supportingPlatform4 }
 ])
 
 const tradingProducts = ref([
-  { id: 1, name: 'Forex', logo: tradingProduct1 },
+  { id: 1, name: 'Forex 7', logo: tradingProduct1 },
   { id: 2, name: 'Crypto', logo: tradingProduct2 },
-  { id: 3, name: 'XAUUSD', logo: tradingProduct3 },
+  { id: 3, name: 'Precious Metals', logo: tradingProduct3 },
   { id: 4, name: 'Indices', logo: tradingProduct4 },
   { id: 5, name: 'Shares', logo: tradingProduct5 }
 ])

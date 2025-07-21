@@ -357,6 +357,7 @@ watch(
   .reviews-grid-slide {
     width: auto;
     height: auto;
+    margin: 0 0.32rem;
   }
 
   .reviews-grid {

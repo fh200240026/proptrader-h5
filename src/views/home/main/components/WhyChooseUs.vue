@@ -51,7 +51,7 @@ defineOptions({
 const stats = ref([
   { icon: stats1, title: '100K+', description: 'Prop Traders' },
   { icon: stats2, title: '95%', description: 'Max Profit Split' },
-  { icon: stats3, title: '$48M+', description: 'Total Rewarded' },
+  { icon: stats3, title: '$48M+', description: 'Total Payouts' },
   { icon: stats4, title: '12.1H', description: 'Average Payout Time' }
 ])
 </script>

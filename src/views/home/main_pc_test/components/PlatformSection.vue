@@ -245,7 +245,7 @@ const tabs = ref([
 
 const supportingPlatforms = ref([
   { id: 5, name: 'MT5', logo: supportingPlatform5 },
-  { id: 2, name: 'Match Trader', logo: supportingPlatform2 },
+  { id: 2, name: 'Match-Trade', logo: supportingPlatform2 },
   { id: 1, name: 'Forex', logo: supportingPlatform1 },
   { id: 3, name: 'TradingViews', logo: supportingPlatform3 },
   { id: 4, name: 'CTrader', logo: supportingPlatform4 }

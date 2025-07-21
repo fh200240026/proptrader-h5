@@ -6,7 +6,7 @@
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
     >
       <p class="section-title">
-        Select Your <img :src="logoVGradient" alt="V" class="logo-in-text" /> Preferred Account Size
+        Select Your <img :src="logoVText" alt="V" class="logo-in-text" /> Preferred Account Size
         <br />
         <span class="challenge-text">To Begin The Challenge !</span>
       </p>
@@ -545,7 +545,7 @@ import InfoPopover from '@/pc/components/common/InfoPopover.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
 import { QuestionFilled } from '@element-plus/icons-vue'
-import logoVGradient from '@/assets/images/logo/logo-v-gradient.png'
+import logoVText from '@/assets/images/logo/logo-v-text.png'
 
 defineOptions({ name: 'AccountSection' })
 

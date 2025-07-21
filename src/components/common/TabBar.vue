@@ -312,7 +312,7 @@ const getTabIcon = (type, isActive) => {
       top: 40%;
       left: 50%;
       width: 35px;
-      height: 28px;
+      height: 35px;
       transform: translate(-50%, -50%);
       transition: transform 0.15s ease;
     }

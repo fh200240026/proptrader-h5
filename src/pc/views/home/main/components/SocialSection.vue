@@ -50,9 +50,9 @@ import socialLogo from '@/assets/images/home/social-logo.png'
 import iconTwitter from '@/assets/images/home/social-twitter.png'
 import iconDiscord from '@/assets/images/home/social-discord.png'
 import iconFacebook from '@/assets/images/home/social-facebook.png'
-import iconWeibo from '@/assets/images/home/social-weibo.png' // Using Weibo as placeholder for LinkedIn
-import iconTiktok from '@/assets/images/home/social-tiktok.png'
 import iconInstagram from '@/assets/images/home/social-instagram.png'
+import iconTiktok from '@/assets/images/home/social-tiktok.png'
+import iconLinkedin from '@/assets/images/home/social-linkedin.png'
 import iconYoutube from '@/assets/images/home/social-youtube.png'
 
 defineOptions({
@@ -79,11 +79,11 @@ const socialLinks = ref([
     url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.facebook.url
   },
   {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    icon: iconWeibo,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
-  }, // Placeholder
+    id: 'instagram',
+    name: 'Instagram',
+    icon: iconInstagram,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.instagram.url
+  },
   {
     id: 'tiktok',
     name: 'TikTok',
@@ -91,10 +91,10 @@ const socialLinks = ref([
     url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.tiktok.url
   },
   {
-    id: 'instagram',
-    name: 'Instagram',
-    icon: iconInstagram,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.instagram.url
+    id: 'linkedin',
+    name: 'LinkedIn',
+    icon: iconLinkedin,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
   },
   {
     id: 'youtube',

@@ -261,7 +261,7 @@ const handleDownload = async () => {
         // width: 60px;
         // height: 55px;
         width: 60px;
-        height: 50px;
+        height: 60px;
         padding: 6px;
         transform: translate(-50%, -50%);
         background-color: #fff;

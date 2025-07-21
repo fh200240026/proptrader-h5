@@ -105,8 +105,8 @@ import iconPaysafeCard from '@/assets/images/home/icon-paysafecard.png'
 import iconTwitter from '@/assets/images/home/icon-twitter.png'
 import iconDiscord from '@/assets/images/home/icon-discord.png'
 import iconFacebook from '@/assets/images/home/icon-facebook.png'
-import iconTelegram from '@/assets/images/home/icon-telegram.png' // Placeholder for LinkedIn
 import iconTiktok from '@/assets/images/home/icon-tiktok.png'
+import iconLinkedin from '@/assets/images/home/icon-linkedin.png'
 import iconInstagram from '@/assets/images/home/icon-instagram.png'
 import iconYoutube from '@/assets/images/home/icon-youtube.png'
 
@@ -147,16 +147,16 @@ const socialLinks = ref([
     url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.facebook.url
   },
   {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    icon: iconTelegram,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
-  },
-  {
     id: 'tiktok',
     name: 'TikTok',
     icon: iconTiktok,
     url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.tiktok.url
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    icon: iconLinkedin,
+    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
   }
 ])
 </script>
@@ -276,7 +276,7 @@ const socialLinks = ref([
   display: flex;
   flex-direction: column;
   text-align: left;
-  max-width: 25%;
+  max-width: 30%;
 
   // 确保链接可以正常点击
   pointer-events: auto;

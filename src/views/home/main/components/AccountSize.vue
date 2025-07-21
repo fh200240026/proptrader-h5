@@ -7,7 +7,7 @@
     class="account-size-container"
   >
     <div class="account-size-title">
-      Select Your <img :src="logoVGradient" alt="V" class="logo-in-text" /> Preferred Account Size
+      Select Your <img :src="logoVText" alt="V" class="logo-in-text" /> Preferred Account Size
       <!-- <br /> -->
       <!-- <span class="challenge-text">To Begin The Challenge !</span> -->
     </div>
@@ -401,7 +401,7 @@ import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
-import logoVGradient from '@/assets/images/logo/logo-v-gradient.png'
+import logoVText from '@/assets/images/logo/logo-v-text.png'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
