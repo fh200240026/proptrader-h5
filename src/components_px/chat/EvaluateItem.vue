@@ -6,7 +6,7 @@
       <span class="rate-text">{{ rateText }}</span>
     </div>
     <template v-if="value === 0">
-      <div class="form-item">
+      <div v-if="isShowWhatsApp" class="form-item">
         <el-input
           v-model="whatsapp"
           :placeholder="$t('CHAT.whatsappTip')"
@@ -29,10 +29,11 @@
 </template>
 
 <script setup>
-import { conversationScoreV3 } from '@/server/api/chat'
+import { conversationScoreV3, isInputWhatsapp } from '@/server/api/chat'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import RateItem from './RateItem.vue'
+import { onMounted } from 'vue'
 
 const props = defineProps({
   conversationId: {
@@ -44,6 +45,7 @@ const emit = defineEmits(['success'])
 
 const { t } = useI18n()
 const value = ref(1)
+const isShowWhatsApp = ref(true)
 const whatsapp = ref('')
 const desc = ref('')
 const rateText = computed(() => {
@@ -60,8 +62,8 @@ const descTip = t('CHAT.descTip')
 const handleChooseRate = async value => {
   if (!value && value !== 0) return
   const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
-  if (value === 0 && ((!token && !whatsapp.value) || !desc.value)) {
-    if (!token && !whatsapp.value) {
+  if (value === 0 && ((isShowWhatsApp.value && !whatsapp.value) || !desc.value)) {
+    if (isShowWhatsApp.value && !whatsapp.value) {
       whatsappError.value = whatsappTip
     }
     if (!desc.value) {
@@ -85,6 +87,19 @@ const handleChooseRate = async value => {
     disabled.value = false
   }
 }
+
+onMounted(async () => {
+  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  if (token) {
+    // 登录不填whatsapp
+    isShowWhatsApp.value = false
+    return
+  }
+  // 未登录判断是否填写过whatsapp
+  const { code, data } = await isInputWhatsapp()
+  if (code !== '0000') return
+  isShowWhatsApp.value = data?.isInputWhatsapp !== 1
+})
 </script>
 
 <style lang="scss" scoped>

@@ -125,3 +125,24 @@ export async function updateReadStatus(params) {
     }
   )
 }
+
+/**
+ * 游客是否输入whatsapp
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function isInputWhatsapp(params) {
+  return apiAdapter(
+    '/user/im/isInputWhatsapp',
+    {
+      method: 'GET',
+      params,
+      useChatToken: true
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}

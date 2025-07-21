@@ -6,7 +6,7 @@
         <div class="user-info">
           <span class="user-desc">Online</span>
           <div class="user-name">{{ aiUserInfo.name }}</div>
-          <div class="user-desc">{{ $t('CHAT.USER_DESC') }}</div>
+          <div class="user-desc">{{ aiUserInfo.remark }}</div>
         </div>
       </div>
     </div>
@@ -58,10 +58,11 @@
             :action="uploadUrl"
             :before-upload="beforeUpload"
             :headers="uploadHeader"
-            :limit="3"
+            :limit="5"
             :on-error="handleUploadError"
             :on-success="handleUploadSuccess"
             :show-file-list="false"
+            :on-exceed="handleExceed"
             multiple
           >
             <div class="btn-item">
@@ -96,18 +97,23 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { randomName, randomPhone } from './util'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
+import { useI18n } from 'vue-i18n'
+import { ElMessage } from 'element-plus'
 
 const emit = defineEmits(['changeType'])
 const isInit = ref(true)
 const userStore = useCurrentUserInfoStore()
 
 const { userInfo } = storeToRefs(userStore)
+const { t } = useI18n()
 
 const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const defaultAiDesc = t('CHAT.USER_DESC')
 const aiUserInfo = ref({
   headImg: aiHeadImg,
   headSmallImg: aiHeadSmallImg,
-  name: ''
+  name: '',
+  remark: defaultAiDesc
 })
 const containerRef = ref()
 const showBottom = ref(false)
@@ -196,7 +202,8 @@ const { ws, initWs, changeUrl } = useWs({
             aiUserInfo.value = {
               headImg: content.aiHalfIcon || aiHeadImg,
               headSmallImg: content.aiHeadIcon || aiHeadSmallImg,
-              name: content.aiName
+              name: content.aiName,
+              remark: content.remark || defaultAiDesc
             }
           }
           break
@@ -328,9 +335,31 @@ const handleSend = async (str, contentType = 1, problemId) => {
 }
 
 //  上传前校验
-const beforeUpload = () => {
+const beforeUpload = file => {
+  // 限制文件数量不能超过5个
+  if (successFile.value.length >= 5) {
+    ElMessage({
+      message: 'You can only upload up to 5 files',
+      type: 'error'
+    })
+    return false
+  }
+  // 限制文件大小不超过15M
+  if (file.size / 1024 / 1024 > 15) {
+    ElMessage({
+      message: 'File size cannot exceed 15MB',
+      type: 'error'
+    })
+    return false
+  }
   loading.value = true
   return true
+}
+const handleExceed = files => {
+  ElMessage({
+    message: 'You can only upload up to 5 files',
+    type: 'error'
+  })
 }
 //  文件上上传成功
 const handleUploadSuccess = (res, file) => {
