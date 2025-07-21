@@ -45,12 +45,12 @@ defineOptions({
 
 const features = ref([
   {
-    title: '30% Extra',
+    title: '30% More',
     description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed',
     bg: bg1
   },
   {
-    title: 'No Withdraw Limits',
+    title: 'No Withdrawal Limits',
     description: 'Withdraw Anytime With No Restrictions',
     bg: bg2
   },

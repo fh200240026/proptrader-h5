@@ -2375,7 +2375,7 @@ time.<br/>
       FIRST_PURCHASE: 'ครั้งแรกซื้อ',
       SECOND_PURCHASE: 'ครั้งที่สองซื้อ',
       TEAM_BONUS: 'ค่าคอมมิชชั่นทีม',
-      REQUIRED_REVENUE: 'รายได้ที่ต้องการ',
+      REQUIRED_REVENUE: 'ยอดขายที่ต้องการ',
       BECOME_AFFILIATE: 'กลายเป็นคู่ค้า',
       VERIFY_FIRST: 'กรุณาทำการยืนยันตัวตน KYC ก่อนเพื่อกลายเป็นคู่ค้า',
       APPLY_SUCCESS: 'การสมัครสำเร็จ!'

@@ -2390,7 +2390,7 @@ time.<br/>
       FIRST_PURCHASE: 'Pembelian Pertama',
       SECOND_PURCHASE: 'Pembelian Kedua',
       TEAM_BONUS: 'Bonus Pasukan',
-      REQUIRED_REVENUE: 'Pendapatan Diperlukan',
+      REQUIRED_REVENUE: 'Jualan yang Diperlukan',
       BECOME_AFFILIATE: 'Menjadi Rakan Kongsi',
       VERIFY_FIRST: 'Sila lengkapkan pengesahan terlebih dahulu untuk menjadi rakan kongsi',
       APPLY_SUCCESS: 'Permohonan berjaya!'

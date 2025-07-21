@@ -5,7 +5,7 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
     >
-      Near-Term Activities
+      Happening Now
     </motion.h2>
     <div class="activities-grid" v-loading="loading">
       <motion.div

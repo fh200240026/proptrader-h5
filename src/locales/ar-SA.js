@@ -2369,7 +2369,7 @@ time.<br/>
       FIRST_PURCHASE: 'الشراء الأول',
       SECOND_PURCHASE: 'الشراء الثاني',
       TEAM_BONUS: 'عمولة الفريق',
-      REQUIRED_REVENUE: 'الإيرادات المطلوبة',
+      REQUIRED_REVENUE: 'المبيعات المطلوبة',
       BECOME_AFFILIATE: 'كن شريكاً',
       VERIFY_FIRST: 'يرجى إكمال التحقق أولاً لتصبح شريكاً',
       APPLY_SUCCESS: 'تم التقديم بنجاح!'

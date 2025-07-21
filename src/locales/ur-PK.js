@@ -2402,7 +2402,7 @@ time.<br/>
       FIRST_PURCHASE: 'پہلا خرید',
       SECOND_PURCHASE: 'دوسرا خرید',
       TEAM_BONUS: 'تیم بونس',
-      REQUIRED_REVENUE: 'ضروری رشد',
+      REQUIRED_REVENUE: 'مطلوب فروخت',
       BECOME_AFFILIATE: 'سعدی بنیں',
       VERIFY_FIRST: 'براہ کرم فیسٹ فارم کریں۔',
       APPLY_SUCCESS: 'منتقل ہو چکا ہے!'

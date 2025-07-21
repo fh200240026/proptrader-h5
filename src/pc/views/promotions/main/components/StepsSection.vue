@@ -5,8 +5,8 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
     >
-      Join Now To Get A Taste Of The Ultimateexperience.Take<br />
-      Off With 4 Simple Steps:
+      Join Now and Experience the Ultimate Trading Journey.<br />
+      Get Started in Just 4 Simple Steps:
     </motion.h2>
 
     <motion.div
@@ -53,22 +53,22 @@ const steps = ref([
   {
     backgroundImage: step1Bg,
     title: 'Open',
-    description: 'A Live Account And Getverified'
+    description: 'Sign Up and Verify Your Live Trading Account'
   },
   {
     backgroundImage: step2Bg,
     title: 'Deposit',
-    description: 'To Your Account Thoroughany Of Our Supporteddeposit Methods'
+    description: 'Top Up Your Wallet Through Trusted Payment Methods'
   },
   {
     backgroundImage: step3Bg,
     title: 'Get Access',
-    description: 'To Hundreds Of Productsand Start Trading'
+    description: 'Unlock Hundreds of Products and Begin Trading'
   },
   {
     backgroundImage: step4Bg,
     title: 'Withdraw',
-    description: 'Your Funds Convenientlythrough Any Of Our Supported Withdrawal Start Trading'
+    description: 'Withdraw Your Profits Smoothly and Securely'
   }
 ])
 </script>

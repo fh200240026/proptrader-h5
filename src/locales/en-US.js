@@ -2460,7 +2460,7 @@ time.<br/>
       FIRST_PURCHASE: 'New Clients',
       SECOND_PURCHASE: 'Existing Clients',
       TEAM_BONUS: 'Team Bonus',
-      REQUIRED_REVENUE: 'Required Revenue',
+      REQUIRED_REVENUE: 'Required Sales',
       BECOME_AFFILIATE: 'Become Affiliate',
       VERIFY_FIRST: 'Please complete verification first to become a affiliate',
       APPLY_SUCCESS: 'Apply successfully!'
@@ -3043,8 +3043,8 @@ const CHAT = {
   out_line_tip:
     'is currently offline. You can leave a message and he will contact you as soon as possible during working hours, or you can ask your AI assistant',
   TITLE: 'Live Chat',
-  USER_DESC: 'Gold Medal Customer Service',
-  PLACEHOLDER: 'Please enter what you want to consult',
+  USER_DESC: 'Senior Support Specialist',
+  PLACEHOLDER: 'Enter your question here',
   RATE_TITLE: 'Has your issue been resolved?',
   RATE_TEXT1: 'Very Dissatisfied',
   RATE_TEXT2: 'Dissatisfied',

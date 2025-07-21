@@ -6,7 +6,7 @@
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.2 } }"
       >
-        <p class="title">Make The Business Profitable</p>
+        <p class="title">Power Up Your Next Challenge</p>
         <p class="subtitle">Limited-time benefits are waiting for you</p>
         <ActionButton
           text="Learn More"

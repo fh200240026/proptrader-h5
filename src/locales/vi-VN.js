@@ -2390,7 +2390,7 @@ time.<br/>
       FIRST_PURCHASE: 'Mua lần đầu',
       SECOND_PURCHASE: 'Mua lần thứ hai',
       TEAM_BONUS: 'Hoa hồng đội',
-      REQUIRED_REVENUE: 'Doanh thu yêu cầu',
+      REQUIRED_REVENUE: 'Doanh số yêu cầu',
       BECOME_AFFILIATE: 'Trở thành đối tác',
       VERIFY_FIRST: 'Vui lòng hoàn thành xác minh trước để trở thành đối tác',
       APPLY_SUCCESS: 'Ứng dụng thành công!'

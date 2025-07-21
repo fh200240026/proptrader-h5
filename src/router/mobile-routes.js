@@ -70,7 +70,7 @@ export const mobileNestedRoutes = [
         redirect: '/home/main',
         meta: {
           keepAlive: true,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -79,7 +79,7 @@ export const mobileNestedRoutes = [
             component: HomeMain,
             meta: {
               keepAlive: true,
-              themeColor: '#003640'
+              themeColor: '#0e1117'
             }
           },
           {
@@ -123,7 +123,7 @@ export const mobileNestedRoutes = [
         redirect: '/account/main',
         meta: {
           keepAlive: false,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -140,7 +140,7 @@ export const mobileNestedRoutes = [
             component: AccountDetail,
             meta: {
               keepAlive: false,
-              themeColor: '#003640'
+              themeColor: '#0e1117'
             }
           },
           {
@@ -148,7 +148,7 @@ export const mobileNestedRoutes = [
             name: ROUTES.ADD_CHALLENGE,
             component: AddChallenge,
             meta: {
-              themeColor: '#0b2334'
+              themeColor: '#0e1117'
             }
           },
           {
@@ -171,7 +171,7 @@ export const mobileNestedRoutes = [
         redirect: '/faq/main',
         meta: {
           keepAlive: true,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -196,7 +196,7 @@ export const mobileNestedRoutes = [
         redirect: '/me/main',
         meta: {
           keepAlive: true,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -205,7 +205,7 @@ export const mobileNestedRoutes = [
             component: MeMain,
             meta: {
               keepAlive: true,
-              themeColor: '#003640'
+              themeColor: '#0e1117'
             }
           },
           {
@@ -335,7 +335,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.GUIDE,
         component: Guide,
         meta: {
-          themeColor: '#040818'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -343,7 +343,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.APP_LINK,
         component: APPLink,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -351,7 +351,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.ORIGIN_IFRAME,
         component: OriginIframe,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -359,7 +359,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.PAYOUT_RESULT,
         component: PayoutResult,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -367,7 +367,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.TEST_PAY,
         component: TestPay,
         meta: {
-          themeColor: '#03242b'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -375,7 +375,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.FREE_ACCOUNT,
         component: FreeAccount,
         meta: {
-          themeColor: '#f1295e'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -383,7 +383,7 @@ export const mobileNestedRoutes = [
         name: ROUTES.PAY_LATER,
         component: PayLater,
         meta: {
-          themeColor: '#2258df'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -392,7 +392,7 @@ export const mobileNestedRoutes = [
         component: Certificate,
         meta: {
           keepAlive: false,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -401,7 +401,7 @@ export const mobileNestedRoutes = [
         component: Affiliate,
         meta: {
           keepAlive: false,
-          themeColor: '#1b266f'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -428,7 +428,7 @@ export const mobileNestedRoutes = [
         component: AboutUs,
         meta: {
           keepAlive: true,
-          themeColor: '#03242a'
+          themeColor: '#0e1117'
         }
       },
       {
@@ -437,7 +437,7 @@ export const mobileNestedRoutes = [
         component: Download,
         meta: {
           keepAlive: true,
-          themeColor: '#003640'
+          themeColor: '#0e1117'
         },
         children: [
           {
@@ -446,7 +446,7 @@ export const mobileNestedRoutes = [
             component: DownloadFaqDetail,
             meta: {
               keepAlive: false,
-              themeColor: '#03242a'
+              themeColor: '#0e1117'
             }
           }
         ]
@@ -457,7 +457,7 @@ export const mobileNestedRoutes = [
         component: TrustpilotTest,
         meta: {
           keepAlive: false,
-          themeColor: '#667eea'
+          themeColor: '#0e1117'
         }
       }
     ]

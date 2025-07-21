@@ -1,62 +1,30 @@
 <template>
-  <motion.div
-    v-outside="handleBlur"
-    class="search-con"
-    :class="{ isFocus }"
-    :initial="{ opacity: 0, scale: 0.95 }"
-    :in-view="{ opacity: 1, scale: 1, transition: { duration: 0.3 } }"
-    @click="handleFocus"
-  >
-    <motion.img
-      class="search-icon"
-      :src="isFocus ? activedIcon : searchIcon"
-      alt=""
-      :initial="{ opacity: 0, rotate: -90 }"
-      :in-view="{ opacity: 1, rotate: 0, transition: { duration: 0.4, delay: 0.1 } }"
-    />
-    <motion.input
-      v-model="value"
-      class="seach-input"
-      :placeholder="t('PC_SEARCH.WRITE_HRER')"
-      :initial="{ opacity: 0, x: 20 }"
-      :in-view="{ opacity: 1, x: 0, transition: { duration: 0.4, delay: 0.2 } }"
-    />
-    <motion.div
-      v-if="list.length > 0"
-      @click.stop.prevent
-      class="search-wrappper"
-      :initial="{ opacity: 0, y: -10 }"
-      :animate="{ opacity: 1, y: 0, transition: { duration: 0.3 } }"
-    >
+  <div v-outside="handleBlur" class="search-con" :class="{ isFocus }" @click="handleFocus">
+    <el-icon class="search-icon" size="0.28rem" color="#fff">
+      <Search />
+    </el-icon>
+    <input v-model="value" class="seach-input" :placeholder="t('PC_SEARCH.WRITE_HRER')" />
+    <el-icon v-if="value" class="clear-icon" @click.stop="handleClear" size="0.28rem">
+      <CircleClose />
+    </el-icon>
+    <div v-if="list.length > 0" @click.stop.prevent class="search-wrappper">
       <div class="search-list">
-        <motion.div
-          v-for="(item, index) in filterList"
-          :key="item"
+        <div
           class="search-item"
-          :initial="{ opacity: 0, x: -20 }"
-          :animate="{
-            opacity: 1,
-            x: 0,
-            transition: {
-              duration: 0.3,
-              delay: index * 0.05,
-              ease: 'easeOut'
-            }
-          }"
+          v-for="item in filterList"
+          :key="item"
           @click="handleChoose(item)"
           v-html="highlightText(item)"
-        ></motion.div>
+        ></div>
       </div>
-    </motion.div>
-  </motion.div>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { motion } from 'motion-v'
-import searchIcon from '@/assets/images/pc/search.png'
-import activedIcon from '@/assets/images/pc/search-actived.png'
+import { Search, CircleClose } from '@element-plus/icons-vue'
+import { computed } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -94,6 +62,11 @@ const handleChoose = val => {
   handleBlur()
 }
 
+const handleClear = () => {
+  value.value = ''
+  handleBlur()
+}
+
 const filterList = computed(() => {
   return props.list.filter(
     item => !value.value || item.toLowerCase().includes(value.value.toLowerCase())
@@ -121,30 +94,39 @@ const highlightText = text => {
   display: flex;
   align-items: center;
   width: 100%;
+  height: 0.32rem;
+  background-color: rgb(255 255 255 / 40%);
+  border-radius: 0.1rem;
   transition: all 0.3s;
-  height: 0.64rem;
-  padding: 0 0.2rem;
-  background: rgb(255 255 255 / 8%);
-  border: 1px solid rgb(255 255 255 / 15%);
-  border-radius: 0.12rem;
 
   .search-icon {
-    height: 0.28rem;
-    padding: 0 0.24rem;
+    margin-right: 0.2rem;
     color: #fff;
+    font-size: 0.28rem;
   }
 
   .seach-input {
     flex: 1;
     height: 100%;
+    color: #fff;
+    font-size: 0.2rem;
     background-color: transparent;
     border: none;
-    color: #fff;
     outline: unset;
-    font-size: 0.2rem;
 
     &::placeholder {
       color: #8297c0;
+    }
+  }
+
+  .clear-icon {
+    margin-right: 0.2rem;
+    color: #8297c0;
+    cursor: pointer;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #fff;
     }
   }
 
@@ -166,13 +148,13 @@ const highlightText = text => {
       overflow-y: auto;
 
       .search-item {
-        margin-bottom: 0.12rem;
-        cursor: pointer;
         font-size: 0.2rem;
         font-weight: 500;
+        margin-bottom: 0.12rem;
+        cursor: pointer;
 
         :deep(.highlight) {
-          color: #3b76ec;
+          color: $primary-color;
           font-family: $font-family-sf-bold;
           font-weight: 700;
         }
@@ -182,7 +164,7 @@ const highlightText = text => {
         }
 
         &:hover {
-          color: #3b76ec;
+          color: $primary-color;
         }
       }
     }
@@ -190,10 +172,14 @@ const highlightText = text => {
 
   &.isFocus {
     background-color: #fff;
-    color: #fff;
+    color: #8297c0;
+
+    .search-icon {
+      color: #8297c0;
+    }
 
     .seach-input {
-      color: #fff;
+      color: #8297c0;
 
       &::placeholder {
         color: #8297c0;
@@ -201,6 +187,14 @@ const highlightText = text => {
         font-style: normal;
         font-weight: 400;
         line-height: normal;
+      }
+    }
+
+    .clear-icon {
+      color: #8297c0;
+
+      &:hover {
+        color: #666;
       }
     }
 

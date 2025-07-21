@@ -2360,7 +2360,7 @@ time.<br/>
       FIRST_PURCHASE: '首次购买',
       SECOND_PURCHASE: '二次购买',
       TEAM_BONUS: '团队奖金',
-      REQUIRED_REVENUE: '所需收入',
+      REQUIRED_REVENUE: '所需销售额',
       BECOME_AFFILIATE: '成为合作伙伴',
       VERIFY_FIRST: '请先完成验证才能成为合作伙伴',
       APPLY_SUCCESS: '申请成功！'

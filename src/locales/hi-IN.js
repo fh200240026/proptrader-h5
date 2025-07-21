@@ -2393,7 +2393,7 @@ time.<br/>
       FIRST_PURCHASE: 'पहली खरीदारी',
       SECOND_PURCHASE: 'दूसरी खरीदारी',
       TEAM_BONUS: 'टीम बोनस',
-      REQUIRED_REVENUE: 'आवश्यक राजस्व',
+      REQUIRED_REVENUE: 'आवश्यक बिक्री',
       BECOME_AFFILIATE: 'सहयोगी बनें',
       VERIFY_FIRST: 'सहयोगी बनने के लिए कृपया पहले सत्यापन पूरा करें',
       APPLY_SUCCESS: 'सफलतापूर्वक आवेदन किया गया!'

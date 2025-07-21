@@ -85,13 +85,14 @@ const handleButtonClick = () => {
   gap: 20px;
 
   .title {
+    margin: 30px 0 10px;
+
     // background: linear-gradient(180deg, #fff 0%, #00d7d9 94%);
     background: linear-gradient(91deg, #3b76ec 0.95%, #c3bbff 44.25%, #fff 106.67%);
     font-size: 36px;
     font-weight: bold;
     font-weight: 800;
     text-align: center;
-    margin-bottom: 20px;
     line-height: 1.3;
     line-height: normal;
     letter-spacing: 0;

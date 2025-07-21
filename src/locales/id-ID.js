@@ -2390,7 +2390,7 @@ time.<br/>
       FIRST_PURCHASE: 'Pembelian Pertama',
       SECOND_PURCHASE: 'Pembelian Kedua',
       TEAM_BONUS: 'Bonus Pasukan',
-      REQUIRED_REVENUE: 'Pendapatan yang Diperlukan',
+      REQUIRED_REVENUE: 'Penjualan yang Diperlukan',
       BECOME_AFFILIATE: 'Menjadi Mitra',
       VERIFY_FIRST: 'Harap selesaikan verifikasi terlebih dahulu untuk menjadi mitra',
       APPLY_SUCCESS: 'Pendaftaran berhasil!'

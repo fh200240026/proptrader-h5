@@ -6,7 +6,7 @@
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 } }"
       >
-        How Our Alliance Model Works
+        How Our Affiliate Program Works
       </motion.h2>
       <motion.div
         class="steps-scroll-wrapper"
@@ -51,28 +51,27 @@ const steps = ref([
   {
     id: 1,
     title: 'Apply',
-    description: 'Apply for the Alliance Program'
+    description: 'Apply for an account with us'
   },
   {
     id: 2,
     title: 'Get Verified',
-    description:
-      'After verification, you will receive your affiliate account credentials via email.'
+    description: 'Complete your KYC to start referring'
   },
   {
     id: 3,
-    title: 'Drive',
-    description: 'Promote FundedNext and share your affiliate link.'
+    title: 'Promote',
+    description: 'Share your unique affiliate link and promote V Prop Trader'
   },
   {
     id: 4,
     title: 'Track',
-    description: 'Track your progress through your alliance dashboard.'
+    description: 'Monitor your progress on the affiliate dashboard'
   },
   {
     id: 5,
-    title: 'Request Payment',
-    description: 'Request payment after reaching the commission goal.'
+    title: 'Get Paid',
+    description: 'Request your payout and receive your rewards'
   }
 ])
 </script>

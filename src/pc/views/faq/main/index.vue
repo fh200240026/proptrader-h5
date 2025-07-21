@@ -47,6 +47,7 @@ import { useAuthStore } from '@/stores/auth-dialog'
 import TheHeader from '@/components/layout/TheHeader.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import SearchInput from './SearchInput.vue'
+
 import FaqList from './FaqList.vue'
 import FaqDetail from './FaqDetail.vue'
 const { checkIsLogin } = useAuthStore()
@@ -234,10 +235,10 @@ onActivated(() => {})
   }
 
   .search-item {
-    width: 11.6rem;
-    margin: 0 auto 1.04rem;
     position: relative;
     z-index: 99;
+    width: 11.6rem;
+    margin: 0 auto 1.04rem;
 
     :deep(.search-con) {
       height: 0.64rem;

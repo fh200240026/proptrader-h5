@@ -2405,7 +2405,7 @@ time.<br/>
       FIRST_PURCHASE: 'Primera Compra',
       SECOND_PURCHASE: 'Segunda Compra',
       TEAM_BONUS: 'Bonus de Equipo',
-      REQUIRED_REVENUE: 'Ingresos Requeridos',
+      REQUIRED_REVENUE: 'Ventas Requeridas',
       BECOME_AFFILIATE: 'Convertirse en Afiliado',
       VERIFY_FIRST: 'Por favor, complete la verificación primero para convertirse en afiliado',
       APPLY_SUCCESS: '¡Solicitud exitosa!'

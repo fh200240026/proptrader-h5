@@ -171,6 +171,7 @@ div[data-v-loading] {
   font-size: 14px;
   border-radius: 13px;
   text-align: center;
+  border: 1px solid #3b76ec;
 
   span {
     display: inline-block;
@@ -178,18 +179,18 @@ div[data-v-loading] {
   }
 
   &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    border-radius: 13px;
+    // content: "";
+    // position: absolute;
+    // inset: 0;
+    // padding: 1px;
+    // background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
+    // mask:
+    //   linear-gradient(#fff 0 0) content-box,
+    //   linear-gradient(#fff 0 0);
+    // mask-composite: xor;
+    // mask-composite: exclude;
+    // pointer-events: none;
+    // border-radius: 13px;
   }
 
   // 纯文本模式样式 - 没有背景和边框
