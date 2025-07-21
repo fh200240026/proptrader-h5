@@ -58,7 +58,9 @@
                       :key="platform.id"
                       class="platform-item"
                     >
-                      <img :src="platform.logo" :alt="platform.name" class="platform-logo" />
+                      <div class="platform-logo-container">
+                        <img :src="platform.logo" :alt="platform.name" class="platform-logo" />
+                      </div>
                       <span class="platform-name">{{ platform.name }}</span>
                     </div>
                   </div>
@@ -78,7 +80,9 @@
                   </div>
                   <div class="platform-logos">
                     <div v-for="product in tradingProducts" :key="product.id" class="platform-item">
-                      <img :src="product.logo" :alt="product.name" class="platform-logo" />
+                      <div class="platform-logo-container">
+                        <img :src="product.logo" :alt="product.name" class="platform-logo" />
+                      </div>
                       <span class="platform-name">{{ product.name }}</span>
                     </div>
                   </div>
@@ -98,7 +102,9 @@
                   </div>
                   <div class="platform-logos">
                     <div v-for="feature in pipsFeatures" :key="feature.id" class="platform-item">
-                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <div class="platform-logo-container">
+                        <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      </div>
                       <span class="platform-name">{{ feature.name }}</span>
                     </div>
                   </div>
@@ -122,7 +128,9 @@
                       :key="feature.id"
                       class="platform-item"
                     >
-                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <div class="platform-logo-container">
+                        <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      </div>
                       <span class="platform-name">{{ feature.name }}</span>
                     </div>
                   </div>
@@ -142,7 +150,9 @@
                   </div>
                   <div class="platform-logos">
                     <div v-for="feature in climberFeatures" :key="feature.id" class="platform-item">
-                      <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      <div class="platform-logo-container">
+                        <img :src="feature.logo" :alt="feature.name" class="platform-logo" />
+                      </div>
                       <span class="platform-name">{{ feature.name }}</span>
                     </div>
                   </div>
@@ -506,14 +516,45 @@ $content-bg: rgb(255 255 255 / 4%);
   gap: 0.08rem;
 }
 
+.platform-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 0.8rem; /* 固定容器高度 */
+}
+
 .platform-logo {
-  height: 0.8rem;
+  max-height: 100%;
+  max-width: 100%;
   object-fit: contain;
 }
 
-/* 第一个图标（Supporting Platform）的特殊样式 */
-.supporting-platforms[data-tab='supporting-platform'] .platform-logo {
-  height: 0.45rem;
+/* 第一个容器（Supporting Platform）的特殊样式 */
+.supporting-platforms[data-tab='supporting-platform'] {
+  .platform-logo {
+    height: 0.45rem;
+  }
+
+  .platform-item:nth-child(1) .platform-logo {
+    height: 0.55rem;
+  }
+
+  .platform-item:nth-child(2) .platform-logo {
+    height: 0.8rem;
+  }
+
+  .platform-item:nth-child(3) .platform-logo {
+    height: 0.7rem;
+  }
+
+  .platform-item:nth-child(4) .platform-logo {
+    height: 0.4rem;
+  }
+
+  .platform-item:nth-child(5) .platform-logo {
+    height: 0.58rem;
+  }
 }
 
 .platform-name {

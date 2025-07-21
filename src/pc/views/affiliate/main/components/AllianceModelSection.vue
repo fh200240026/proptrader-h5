@@ -100,7 +100,7 @@ const steps = ref([
 }
 
 .steps-scroll-wrapper {
-  overflow-x: auto;
+  overflow: auto hidden;
 
   /* Hide scrollbar for a cleaner look */
   -ms-overflow-style: none; /* IE and Edge */
@@ -196,13 +196,13 @@ const steps = ref([
 }
 
 .step:not(:last-child)::after {
-  position: absolute;
-  top: 0.15rem;
-  right: 0.1rem; /* Position arrow inside the new padding area */
-  color: #fff;
-  font-size: 0.6rem;
-  font-weight: 100;
-  content: '>';
-  transform: scaleY(1.8);
+  // position: absolute;
+  // top: 0.15rem;
+  // right: 0.1rem; /* Position arrow inside the new padding area */
+  // color: #fff;
+  // font-size: 0.6rem;
+  // font-weight: 100;
+  // content: '>';
+  // transform: scaleY(1.8);
 }
 </style>

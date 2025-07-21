@@ -53,7 +53,7 @@ const stats = ref([
   position: absolute;
 
   // Position it relative to the banner's bottom. Banner height is 10.8rem.
-  top: 8.8rem;
+  top: 9.25rem;
   left: 0;
   z-index: 10;
   width: 100%;
@@ -68,7 +68,8 @@ const stats = ref([
   width: 100%;
   flex-wrap: nowrap;
   overflow-x: auto;
-  padding: 0.2rem 0;
+
+  // padding: 0.2rem 0;
 
   // Hide scrollbar for a cleaner look
   &::-webkit-scrollbar {
