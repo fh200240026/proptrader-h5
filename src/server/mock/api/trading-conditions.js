@@ -87,6 +87,8 @@ const tradingConditionsMap = {
 
 // 生成余额选项
 const balanceOptions = [
+  { amount: 1000 },
+  { amount: 2000 },
   { amount: 5000, tag: 'Buy one Get one Free' },
   { amount: 10000 },
   { amount: 25000 },

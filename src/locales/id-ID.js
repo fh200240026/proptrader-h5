@@ -2460,7 +2460,7 @@ time.<br/>
     }
   },
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Penawaran Spesial Mei - Diskon hingga 50% untuk Pengguna Baru!</b><br/>Daftar atau masuk untuk melanjutkan dan buka keuntungan eksklusif Anda.',
+    TIP: '<b>🎉Diskon hingga 50% untuk Pengguna Baru!</b><br/>Daftar atau masuk untuk melanjutkan dan buka keuntungan eksklusif Anda.',
     LOGIN_BTN: 'Masuk',
     SIGN_IN_BTN: 'Daftar'
   },
