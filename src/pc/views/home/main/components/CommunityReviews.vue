@@ -136,7 +136,7 @@
     </div>
 
     <div class="button-wrapper">
-      <StartChallengeButton text="Start Challenge" min-width="2.8rem" min-height="0.56rem" />
+      <ActionButton text="Start Challenge" minWidth="2.8rem" minHeight="0.56rem" />
     </div>
   </div>
 </template>
@@ -152,7 +152,7 @@ import { Autoplay, FreeMode } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/free-mode'
 import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
-import StartChallengeButton from './StartChallengeButton.vue'
+import ActionButton from '@/pc/components/common/ActionButton.vue'
 
 defineOptions({
   name: 'CommunityReviews'

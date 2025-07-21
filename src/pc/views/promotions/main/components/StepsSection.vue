@@ -207,7 +207,6 @@ const steps = ref([
   text-align: center;
   font-style: normal;
   line-height: 0.157rem;
-  text-transform: capitalize;
 
   @media (width < 11.48rem) {
     font-size: 0.12rem;

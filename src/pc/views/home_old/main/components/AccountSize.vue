@@ -973,10 +973,10 @@ const currentPdfTitle = ref('')
 
 // 挑战类型对应的PDF文件映射
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 04072025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 04072025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 07072025).pdf',
-  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
+  0: '/Vprop Trader 2-Step Account PTC (Updated 21072025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 21072025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 21072025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 21072025).pdf'
 }
 
 // 计算当前选中的挑战类型
@@ -993,7 +993,8 @@ const currentChallengeType = computed(() => {
 const handleGoTerms = () => {
   // 根据当前选中的挑战类型选择对应的PDF文件
   const pdfFileName =
-    challengeTypePdfMap[currentChallengeType.value] || '/VProp Trader Terms and Conditions.pdf'
+    challengeTypePdfMap[currentChallengeType.value] ||
+    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
 
   currentPdfUrl.value = pdfFileName
   currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')

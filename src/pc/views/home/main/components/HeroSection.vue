@@ -35,14 +35,12 @@
           <div class="text-wrapper">Join us now</div>
         </div>
       </motion.div> -->
-      <StartChallengeButton
+      <ActionButton
         text="Join us now"
-        min-width="1.98rem"
-        min-height="0.47rem"
-        wrapper-color="#5062ca"
-        ellipse-style="2"
-        @mousemove="handleMouseMove"
-        @mouseleave="handleMouseLeave"
+        minWidth="1.98rem"
+        minHeight="0.47rem"
+        wrapperColor="#5062ca"
+        ellipseStyle="2"
       />
     </motion.div>
 
@@ -139,7 +137,7 @@
 import { motion } from 'motion-v'
 import { ref } from 'vue'
 import { useButtonMotion } from '@/composables/useButtonMotion'
-import StartChallengeButton from './StartChallengeButton.vue'
+import ActionButton from '@/pc/components/common/ActionButton.vue'
 
 defineOptions({
   name: 'HeroSection'

@@ -208,35 +208,35 @@ const arrowStyle = ref({ opacity: 0 })
 const tabs = ref([
   {
     id: 'supporting-platform',
-    label: 'Best supporting platform',
+    label: 'Best Platform',
     icon: platformIcon1,
     description:
       'As a pioneer in the modern prop trading industry, we understand the different needs of our clients and therefore offer a wide range of platform options, including:'
   },
   {
     id: 'lowest-point',
-    label: 'Over 1,000 trading products',
+    label: 'Over 1,000 Products',
     icon: platformIcon2,
     description:
       'We provide traders with access to over 1,000 globally recognized trading instruments—including forex, gold, cryptocurrencies, indices, and stocks—designed to showcase and enhance your trading abilities.'
   },
   {
     id: '0-pips',
-    label: '0.0 pips',
+    label: '0.0 Pips',
     icon: platformIcon3,
     description:
       'To fully showcase your trading skills, we offer highly competitive spreads—directly sourced from top-tier liquidity providers—with commissions as low as $3.'
   },
   {
     id: 'resttable-challenge',
-    label: 'Resettable challenge',
+    label: 'Resettable Challenge',
     icon: platformIcon4,
     description:
       "We understand that market volatility and unexpected mistakes are part of every trader's journey. That's why we offer a flexible account reset option during the challenge phase—even if you breach the rules. Our goal is to support your growth, not punish your setbacks."
   },
   {
     id: 'climber-plan',
-    label: 'Climber plan',
+    label: 'Climber Plan',
     icon: platformIcon5,
     description:
       "Designed to support your progress, the climber account gives you access to the first step of the challenge at the lowest cost. If you don't succeed on the first try, you won't be charged for the second step—giving you the freedom to climb at your own pace."
@@ -247,8 +247,8 @@ const supportingPlatforms = ref([
   { id: 5, name: 'MT5', logo: supportingPlatform5 },
   { id: 2, name: 'Match-Trade', logo: supportingPlatform2 },
   { id: 1, name: 'Forex 7', logo: supportingPlatform1 },
-  { id: 3, name: 'TradingView', logo: supportingPlatform3 }
-  // { id: 4, name: 'CTrader', logo: supportingPlatform4 }
+  { id: 3, name: 'TradingView', logo: supportingPlatform3 },
+  { id: 4, name: 'CTrader', logo: supportingPlatform4 }
 ])
 
 const tradingProducts = ref([
@@ -362,9 +362,11 @@ $content-bg: rgb(255 255 255 / 4%);
   padding-bottom: 0.16rem;
   border-bottom: 2px solid transparent;
   transition: all 0.3s ease;
+  flex: 1;
 
   &--active {
-    border-bottom-color: #3b82f6;
+    // border-bottom-color: #3b82f6;
+    color: #3b82f6;
   }
 }
 
@@ -487,7 +489,6 @@ $content-bg: rgb(255 255 255 / 4%);
   font-weight: 400;
   font-style: normal;
   line-height: normal;
-  text-transform: capitalize;
 }
 
 .platform-logos {

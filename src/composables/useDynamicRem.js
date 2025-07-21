@@ -7,6 +7,7 @@ import { onMounted, onUnmounted } from 'vue'
 export function useDynamicRem() {
   // 配置参数
   const BASE_WIDTH = 1920 // 设计稿基准宽度
+  const MAX_SCALE_WIDTH = 4096 // 最大缩放宽度,超过4096px后不进行等比缩放
   const BASE_FONT_SIZE = 100 // 基准字体大小
 
   /**
@@ -16,7 +17,7 @@ export function useDynamicRem() {
     const screenWidth = window.innerWidth
 
     // 只处理大于1920px的情况
-    if (screenWidth > BASE_WIDTH) {
+    if (screenWidth > BASE_WIDTH && screenWidth < MAX_SCALE_WIDTH) {
       // 计算等比例字体大小
       const fontSize = (screenWidth / BASE_WIDTH) * BASE_FONT_SIZE
       document.documentElement.style.fontSize = `${fontSize}px`

@@ -74,17 +74,6 @@ onActivated(() => {
 </script>
 
 <style lang="scss" scoped>
-// 颜色变量
-$primary-blue: #3b82f6;
-$primary-blue-dark: #1d4ed8;
-$primary-blue-darker: #1e40af;
-$primary-blue-light: #60a5fa;
-$blue-300: #93c5fd;
-$slate-900: #0f172a;
-$slate-800: #1e293b;
-$white: #fff;
-$gray-light: #e2e8f0;
-
 // 基础页面样式
 .home-new-page {
   position: relative;

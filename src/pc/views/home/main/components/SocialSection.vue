@@ -108,6 +108,7 @@ const socialLinks = ref([
 <style lang="scss" scoped>
 .social-section {
   position: relative;
+  margin: 1rem auto;
   padding: 0 0.24rem 1rem;
   text-align: center;
   overflow: hidden;

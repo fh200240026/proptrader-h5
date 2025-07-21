@@ -164,7 +164,7 @@ const socialLinks = ref([
 <style lang="scss" scoped>
 .site-footer {
   position: relative;
-  margin: 1rem auto 0;
+  margin: 0 auto;
   padding: 1.3rem 0 2rem;
   background: linear-gradient(
     159deg,

@@ -1694,17 +1694,18 @@ const handleKycCancel = () => {
 
 // 挑战类型对应的PDF文件映射
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 04072025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 04072025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 07072025).pdf',
-  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
+  0: '/Vprop Trader 2-Step Account PTC (Updated 21072025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 21072025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 21072025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 21072025).pdf'
 }
 
 // 显示不同PDF预览弹窗
 const openTermsOfUse = () => {
   // 根据challengeType选择对应的PDF文件
   const pdfFileName =
-    challengeTypePdfMap[formData.challengeType] || '/VProp Trader Terms and Conditions.pdf'
+    challengeTypePdfMap[formData.challengeType] ||
+    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
 
   currentPdfUrl.value = pdfFileName
   currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_OF_USE')
@@ -1712,7 +1713,7 @@ const openTermsOfUse = () => {
 }
 
 const openTermsAndConditions = () => {
-  currentPdfUrl.value = '/VProp Trader Terms and Conditions.pdf'
+  currentPdfUrl.value = '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
   currentPdfTitle.value = t('ADD_CHALLENGE.TERMS_AND_CONDITIONS')
   showPdfDialog.value = true
 }

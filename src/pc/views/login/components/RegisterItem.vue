@@ -197,7 +197,7 @@
     >
       <van-checkbox
         v-model="formData.consent"
-        icon-size="12"
+        icon-size="13"
         :icon="checked => (checked ? 'success' : '')"
       >
         <span class="consent-text">

@@ -454,12 +454,12 @@
       <!-- Other types price display -->
       <div v-else class="price-display">{{ currentPrice }} For {{ selectedBalance }} Account</div>
 
-      <StartChallengeButton
+      <ActionButton
         text="Buy Challenge"
-        min-width="3.2rem"
-        min-height="0.56rem"
-        :ellipse-style="1"
-        @click="goToChallenge"
+        minWidth="3.2rem"
+        minHeight="0.56rem"
+        :ellipseStyle="1"
+        :query="challengeQuery"
       />
       <div class="price-comparison-container">
         <div class="price-comparison-header" @click="togglePriceComparison">
@@ -538,7 +538,7 @@ import { useAccountPriceStore } from '@/stores/account-price'
 import { usePriceCompareStore } from '@/stores/price-compare'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
-import StartChallengeButton from './StartChallengeButton.vue'
+import ActionButton from '@/pc/components/common/ActionButton.vue'
 import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 import MobileAccountTable from './MobileAccountTable.vue'
 import InfoPopover from '@/pc/components/common/InfoPopover.vue'
@@ -1173,10 +1173,10 @@ const showPdfDialog = ref(false)
 const currentPdfUrl = ref('')
 const currentPdfTitle = ref('')
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 04072025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 04072025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 07072025).pdf',
-  4: '/Vprop Trader Climber Account PTC (Updated 01072025).pdf'
+  0: '/Vprop Trader 2-Step Account PTC (Updated 21072025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 21072025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 21072025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 21072025).pdf'
 }
 const currentChallengeType = computed(() => {
   return selectedPhase.value === 'one-phase'
@@ -1188,9 +1188,16 @@ const currentChallengeType = computed(() => {
         : 3
 })
 
+const challengeQuery = computed(() => ({
+  challengeType: currentChallengeType.value,
+  accountType: selectedVbsType.value,
+  balance: currentBalanceValue.value
+}))
+
 const handleGoTerms = () => {
   const pdfFileName =
-    challengeTypePdfMap[currentChallengeType.value] || '/VProp Trader Terms and Conditions.pdf'
+    challengeTypePdfMap[currentChallengeType.value] ||
+    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
   currentPdfUrl.value = pdfFileName
   currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')
   showPdfDialog.value = true

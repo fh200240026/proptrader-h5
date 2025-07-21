@@ -503,26 +503,27 @@ onBeforeUnmount(() => {
     }
 
     .user-info {
-      margin-top: -5px;
+      margin-top: -10px;
       line-height: 1.5;
 
       .user-name {
+        position: relative;
+        width: max-content;
         font-family: Poppins;
         font-size: 16px;
         font-weight: 700;
         font-style: bold;
         letter-spacing: 0%;
         text-transform: capitalize;
-        position: relative;
-        width: max-content;
         padding-right: 12px;
+
         &::after {
-          content: '';
           position: absolute;
-          bottom: 7px;
           right: 0;
+          bottom: 7px;
           width: 6px;
           height: 6px;
+          content: '';
           border-radius: 50%;
           background-color: $success-color;
           box-shadow: 0 0 0 2px rgba($success-color, 0.2);

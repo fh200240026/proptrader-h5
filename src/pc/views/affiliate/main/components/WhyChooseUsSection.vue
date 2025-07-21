@@ -46,23 +46,23 @@ defineOptions({
 const features = ref([
   {
     title: '30% More',
-    description: 'Get 30% Higher Commissions Than The Industry Average—Guaranteed',
+    description: 'Get 30% higher commissions than the industry average—guaranteed',
     bg: bg1
   },
   {
     title: 'No Withdrawal Limits',
-    description: 'Withdraw Anytime With No Restrictions',
+    description: 'Withdraw anytime with no restrictions',
     bg: bg2
   },
   {
     title: 'Lifetime Commission',
     description:
-      "Once You Refer A Client, You'll Earn Commissions On Every Qualifying Payments They Make.",
+      "Once you refer a client, you'll earn commissions on every qualifying payments they make.",
     bg: bg3
   },
   {
     title: 'Team Commission',
-    description: "Earn Up To 50% Extra From Your Sub-Affiliates' Client Commissions.",
+    description: "Earn up to 50% extra from your sub-affiliates' client commissions.",
     bg: bg4
   }
 ])
@@ -143,7 +143,6 @@ const features = ref([
     max-width: 90%;
     font-style: normal;
     line-height: normal;
-    text-transform: capitalize;
   }
 
   .card-icon-placeholder {

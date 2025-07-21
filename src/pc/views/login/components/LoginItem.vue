@@ -71,7 +71,7 @@
     >
       <van-checkbox
         v-model="isRemember"
-        icon-size="12"
+        icon-size="13"
         :icon="checked => (checked ? 'success' : '')"
         ><span class="link" style="color: #fff">{{ t('BUTTONS.REMEMBER_ME') }}</span></van-checkbox
       >

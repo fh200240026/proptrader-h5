@@ -14,7 +14,11 @@
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
       >
         <div class="steps-container">
-          <div class="timeline"></div>
+          <div class="timeline">
+            <span class="timeline-item"></span>
+            <span class="timeline-line"></span>
+            <span class="timeline-light"></span>
+          </div>
           <motion.div
             v-for="(step, index) in steps"
             :key="step.id"
@@ -121,32 +125,43 @@ const steps = ref([
   right: 0;
   left: 0;
   height: 0.04rem;
-  background: #516da7;
-  opacity: 0.5;
+  background: rgba(#516da7, 0.5);
 
-  &::before {
+  .timeline-item {
+    content: '';
     position: absolute;
     top: 50%;
     left: 0;
-    width: 0.14rem;
-    height: 0.14rem;
-    background: #2a3854;
-    content: '';
+    width: 0.24rem;
+    height: 0.24rem;
+    background: #000;
     transform: translateY(-50%);
     border-radius: 50%;
-    border: 0.02rem solid #8c8c8c;
+    border: 0.04rem solid rgba(#516da7, 0.5);
   }
 
-  &::after {
+  .timeline-line {
     position: absolute;
-    top: 50%;
-    left: 0%;
-    width: 1.5rem;
-    height: 0.1rem;
+    top: -1.19rem;
+    left: 1.35rem;
+    width: 0.04rem;
+    height: 2.42rem;
+    transform: rotate(-90deg);
+    background: linear-gradient(0deg, #8297c0 0%, rgb(61 71 90 / 0%) 100%);
     content: '';
-    transform: translateY(-50%);
-    filter: blur(0.08rem);
+  }
+
+  .timeline-light {
+    content: '';
+    position: absolute;
+    top: -0.215rem;
+    left: 2.35rem;
+    width: 100%;
+    width: 0.43rem;
+    height: 0.43rem;
     background: #fff;
+    opacity: 0.3;
+    filter: blur(0.1365rem);
   }
 }
 
@@ -177,7 +192,6 @@ const steps = ref([
     max-width: 2rem;
     font-style: normal;
     line-height: normal;
-    text-transform: capitalize;
   }
 }
 
