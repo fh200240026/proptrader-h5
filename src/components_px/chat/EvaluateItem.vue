@@ -98,95 +98,102 @@ onMounted(async () => {
   // 未登录判断是否填写过whatsapp
   const { code, data } = await isInputWhatsapp()
   if (code !== '0000') return
-  isShowWhatsApp.value = data?.isInputWhatsapp !== 1
+  isShowWhatsApp.value = data?.isInputWhatsapp !== 0
 })
 </script>
 
 <style lang="scss" scoped>
 .evaluate-item {
+  z-index: 999;
   margin: 0 14px 18px;
+  padding: 20px 10px;
   border-radius: 10px;
   background-color: #252627;
-  padding: 20px 10px;
-  z-index: 999;
+
   .evaluate-title {
     font-family: Poppins;
-    font-weight: 600;
-    font-style: SemiBold;
     font-size: 14px;
-    leading-trim: NONE;
-    line-height: 22px;
-    letter-spacing: 0px;
+    font-weight: 600;
     text-align: center;
+    font-style: semibold;
+    leading-trim: none;
+    line-height: 22px;
+    letter-spacing: 0;
     margin-bottom: 10px;
   }
+
   :deep(.rate-con) {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     margin-bottom: 10px;
+
     i {
       font-size: 32px;
     }
+
     .rate-text {
-      font-family: Poppins;
-      font-weight: 400;
-      font-style: Regular;
-      font-size: 12px;
-      leading-trim: NONE;
-      line-height: 22px;
-      letter-spacing: 0px;
-      text-align: right;
-      text-transform: capitalize;
       color: #8297c0;
+      font-family: Poppins;
+      font-size: 12px;
+      font-weight: 400;
+      text-align: right;
+      font-style: regular;
+      leading-trim: none;
+      line-height: 22px;
+      letter-spacing: 0;
+      text-transform: capitalize;
     }
   }
+
   .form-item {
     margin-bottom: 10px;
+
     :deep(.el-input__wrapper) {
       background-color: transparent;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 10%) inset;
       height: 42px;
+
       input {
         color: #fff;
       }
     }
+
     :deep(.el-textarea__inner) {
       background-color: transparent;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 10%) inset;
       height: 136px;
       color: #fff;
     }
   }
+
   .error-tip {
     color: $error-color;
     margin-bottom: 10px;
   }
+
   .btn-con {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 120px;
     height: 38px;
+    margin: 0 auto;
+    color: #3b76ec;
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
     opacity: 1;
-    padding-top: 10px;
-    padding-right: 40px;
-    padding-bottom: 10px;
-    padding-left: 40px;
+    padding: 10px 40px;
     gap: 10px;
     border-radius: 10px;
     background-color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: Poppins;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 16px;
+    font-style: medium;
     line-height: 100%;
     letter-spacing: 0%;
-    text-align: center;
     vertical-align: middle;
     text-transform: capitalize;
-    color: #3b76ec;
-    margin: 0 auto;
     cursor: pointer;
   }
 }
