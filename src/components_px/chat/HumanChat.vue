@@ -16,7 +16,6 @@
           <MessageItem :data="item" :aiHead="aiUserInfo.headSmallImg" @send="handleSend" />
         </template>
         <MessageItem v-if="inputingMessage" :data="{ contentType: 98 }" />
-        <el-empty v-if="messages.length === 0"></el-empty>
       </div>
     </div>
     <div class="footer-con">
