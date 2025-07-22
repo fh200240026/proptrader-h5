@@ -9,7 +9,8 @@ export const useHomeDataStore = defineStore('homeData', () => {
     videoData: [],
     productData: [],
     evaluateData: [],
-    payoutData: []
+    payoutData: [],
+    pcVideoData: []
   })
   const loading = ref(false)
   const error = ref(null)

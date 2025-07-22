@@ -182,6 +182,28 @@ export const mockHomeDataResponse = {
         payoutTime: '4 hour',
         picUrl: 'https://randomuser.me/api/portraits/women/5.jpg'
       }
+    ],
+    pcVideoData: [
+      {
+        name: null,
+        countryCode: null,
+        payout: null,
+        picUrl: 'https://v-prop.s3.us-east-1.amazonaws.com/20250722060028098WO1TKJ.jpg',
+        videoUrl: 'https://www.youtube.com/watch?v=n2HQaFOPGIM',
+        score: null,
+        dataContent: null,
+        socialMediaLogo: null
+      },
+      {
+        name: null,
+        countryCode: null,
+        payout: null,
+        picUrl: 'https://v-prop.s3.us-east-1.amazonaws.com/20250722060433996NJG0F7.png',
+        videoUrl: 'https://www.youtube.com/watch?v=xHlpNk6Iq4A',
+        score: null,
+        dataContent: null,
+        socialMediaLogo: null
+      }
     ]
   }
 }
