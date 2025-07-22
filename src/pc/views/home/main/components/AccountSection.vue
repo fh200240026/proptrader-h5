@@ -945,6 +945,20 @@ const fetchAllPhaseData = async () => {
     instantAllData.value = JSON.parse(JSON.stringify(instantData))
     climberAllData.value = JSON.parse(JSON.stringify(climberData))
 
+    // 设置默认选中当前阶段的第一个可用账户
+    const currentPhaseData =
+      selectedPhase.value === 'one-phase'
+        ? onePhaseAllData.value
+        : selectedPhase.value === 'two-phase'
+          ? twoPhaseAllData.value
+          : selectedPhase.value === 'climber'
+            ? climberAllData.value
+            : instantAllData.value
+
+    if (currentPhaseData?.options?.length > 0) {
+      selectedBalance.value = formatBalanceToDisplay(currentPhaseData.options[0].value)
+    }
+
     const initialChallengeType =
       selectedPhase.value === 'one-phase'
         ? 1
@@ -1143,14 +1157,18 @@ watch(selectedPhase, (newValue, oldValue) => {
             ? climberAllData.value
             : instantAllData.value
 
-    if (newPhaseFullData && newPhaseFullData.options) {
+    if (newPhaseFullData && newPhaseFullData.options && newPhaseFullData.options.length > 0) {
+      // 优先检查当前选择的账户是否在新阶段中可用
       const currentBalanceIsValid = newPhaseFullData.options.some(
         opt => formatBalanceToDisplay(opt.value) === selectedBalance.value
       )
-      if (!currentBalanceIsValid && newPhaseFullData.options.length > 0) {
+
+      // 如果当前账户不可用，则选择新阶段的第一个可用账户
+      if (!currentBalanceIsValid) {
         selectedBalance.value = formatBalanceToDisplay(newPhaseFullData.options[0].value)
       }
     }
+
     // reset climber price expansion
     step1Expanded.value = false
     step2Expanded.value = false

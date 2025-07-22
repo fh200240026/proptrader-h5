@@ -448,21 +448,105 @@ onBeforeUnmount(() => {
             width: 100%;
             margin: 16px 0;
             border-collapse: collapse;
+            font-size: 14px;
 
             th,
             td {
-              padding: 12px;
+              padding: 12px 8px;
               border: 1px solid rgb(255 255 255 / 10%);
-              text-align: left;
+              text-align: center;
+              vertical-align: middle;
+              word-break: break-word;
+              hyphens: auto;
             }
 
             th {
               background: rgb(255 255 255 / 5%);
+              font-size: 13px;
               font-weight: bold;
+              line-height: 1.3;
+            }
+
+            td {
+              font-size: 14px;
+              line-height: 1.4;
+              font-weight: 500;
+
+              p {
+                margin: 0;
+                padding: 0;
+                text-align: center !important;
+              }
             }
 
             tr:nth-child(even) {
               background: rgb(255 255 255 / 2%);
+            }
+
+            /* 移动端优化 */
+            @media (width <= 480px) {
+              margin: 12px 0;
+              font-size: 12px;
+
+              th,
+              td {
+                padding: 10px 4px;
+                font-size: 11px;
+                line-height: 1.2;
+              }
+
+              th {
+                font-size: 10px;
+                font-weight: 600;
+              }
+
+              /* 第一列 - Product */
+              th:nth-child(1),
+              td:nth-child(1) {
+                width: 28%;
+                padding: 8px 2px;
+                font-size: 10px;
+              }
+
+              /* 第二列 - Original Price */
+              th:nth-child(2),
+              td:nth-child(2) {
+                width: 22%;
+                font-size: 11px;
+              }
+
+              /* 第三列 - Discounted Price */
+              th:nth-child(3),
+              td:nth-child(3) {
+                width: 26%;
+                font-size: 11px;
+              }
+
+              /* 第四列 - off% */
+              th:nth-child(4),
+              td:nth-child(4) {
+                width: 24%;
+                font-size: 11px;
+                font-weight: 600;
+              }
+            }
+
+            /* 超小屏幕优化 */
+            @media (width <= 360px) {
+              th,
+              td {
+                padding: 8px 2px;
+                font-size: 10px;
+              }
+
+              th {
+                font-size: 9px;
+              }
+
+              th:nth-child(1),
+              td:nth-child(1) {
+                font-size: 9px;
+              }
             }
           }
 
