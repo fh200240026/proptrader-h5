@@ -119,7 +119,7 @@
   <PCChangePasswordDialog
     v-model:visible="showChangePasswordDialog"
     :type="changePasswordType"
-    :login="getLoginFromAccount"
+    :login="props.login"
     @password-updated="handlePasswordUpdated"
   />
 
@@ -156,9 +156,9 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  account: {
-    type: Object,
-    default: () => ({})
+  login: {
+    type: String,
+    default: ''
   }
 })
 
@@ -265,13 +265,8 @@ watch(
 const masterPasswordVisible = ref(false)
 const readOnlyPasswordVisible = ref(false)
 
-const getLoginFromAccount = computed(() => {
-  if (!props.account) return ''
-  return props.account.step1Login || props.account.step2Login || props.account.step3Login || ''
-})
-
 const fetchPasswords = async () => {
-  const login = getLoginFromAccount.value
+  const login = props.login
   if (!login) {
     resetPasswords()
     resetPlatformData()
@@ -349,7 +344,7 @@ const toggleVisibility = type => {
 }
 
 const credentialItems = computed(() => {
-  const loginValue = getLoginFromAccount.value
+  const loginValue = props.login
   const masterPassValue = passwords.value.passMain
   const readOnlyPassValue = passwords.value.passInvestor
   const serverValue = platformInfo.value.host || t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
@@ -538,13 +533,13 @@ const handleDownload = platform => {
         .value-text {
           display: inline-flex;
           align-items: center;
-          color: #ffffff;
+          color: #fff;
           font-family: 'Roboto Mono', monospace;
           font-size: 14px;
         }
 
         .eye-icon {
-          color: #ffffff;
+          color: #fff;
           font-size: 16px;
           cursor: pointer;
           margin-right: 6px;
@@ -556,7 +551,7 @@ const handleDownload = platform => {
 
         .copy-button {
           padding: 0 5px;
-          color: #ffffff;
+          color: #fff;
           font-size: 16px;
           margin-left: 5px;
 

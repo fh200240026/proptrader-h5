@@ -219,11 +219,26 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
   top: 1.2rem;
   width: 3.18rem;
   padding: 0.24rem;
-  background: rgb(255 255 255 / 4%);
   flex-shrink: 0;
-  border-radius: 0.04rem;
-  border: 1px solid rgb(81 109 167 / 37%);
   align-self: flex-start;
+  border-radius: 4px;
+  border: 1px solid rgb(81 109 167 / 37%);
+  background: rgb(255 255 255 / 4%);
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    top: -1.25rem;
+    right: -1.92rem;
+    z-index: -1;
+    width: 3.91rem;
+    height: 3.91rem;
+    background: #3b76ec;
+    content: '';
+    border-radius: 3.91rem;
+    opacity: 0.3;
+    filter: blur(1.82rem);
+  }
 
   ul {
     display: flex;
@@ -459,7 +474,7 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
       width: 100% !important;
       max-width: 100%;
       border-collapse: collapse; //表格的边框合并，如果相邻，则共用一个边框。
-      border-spacing: 0px; //设置行与单元格边框的间距。
+      border-spacing: 0; //设置行与单元格边框的间距。
     }
   }
 }

@@ -9,7 +9,11 @@
       </div>
       <div class="toolbar-right">
         <!-- Credentials 按钮 - 始终显示 -->
-        <el-button @click="handleCredentials">
+        <el-button
+          :loading="credentialsLoading"
+          :disabled="credentialsLoading"
+          @click="handleCredentials"
+        >
           {{ t('BUTTONS.CREDENTIALS') }}
         </el-button>
 
@@ -121,7 +125,7 @@
     <!-- 登录凭证弹窗 -->
     <PCLoginCredentialsDialog
       v-model:visible="showCredentialsDialog"
-      :account="currentAccount"
+      :login="getLoginForCredentials"
       @change-password="handleChangePassword"
     />
 
@@ -148,6 +152,14 @@
       :loading="resetLoading"
       @confirm="handleResetConfirm"
       @cancel="handleResetCancel"
+    />
+
+    <!-- Fortex视频弹窗 -->
+    <PCVideoDialog
+      v-model:visible="showFortexVideoDialog"
+      :video-url="fortexVideoUrl"
+      :show-understood-button="true"
+      @understood="handleFortexVideoUnderstood"
     />
   </div>
 </template>
@@ -185,6 +197,8 @@ import PCLoginCredentialsDialog from '../components/PCLoginCredentialsDialog.vue
 import PCCertificateDialog from './components/PCCertificateDialog.vue'
 import PhaseResultDialog from './components/PCPhaseResultDialog.vue'
 import PCResetDialog from './components/PCResetDialog.vue'
+import PCVideoDialog from '../components/PCVideoDialog.vue'
+import { getPasswordApi } from '@/server/api/get-password'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -214,6 +228,24 @@ const currentPhaseNumber = ref(1)
 const showResetDialog = ref(false)
 const resetLoading = ref(false)
 
+// Fortex视频弹窗相关状态
+const showFortexVideoDialog = ref(false)
+const fortexVideoUrl = ref('')
+const credentialsLoading = ref(false)
+
+// 处理Fortex视频弹窗理解
+const handleFortexVideoUnderstood = () => {
+  showFortexVideoDialog.value = false
+  // 显示凭证弹窗
+  showCredentialsDialog.value = true
+}
+
+// 显示Fortex视频弹窗
+const showFortexVideo = url => {
+  fortexVideoUrl.value = url
+  showFortexVideoDialog.value = true
+}
+
 // 交易记录相关
 const trades = ref([])
 const currentPage = ref(1)
@@ -230,6 +262,48 @@ const isStepDone = computed(() => {
 const currentLogin = computed(() => {
   if (!tradeDetail.value) return ''
   return route.params.id
+})
+
+// 辅助函数：根据挑战类型和当前步骤确定应该使用的目标步骤
+const getTargetStep = account => {
+  if (!account) return 1
+
+  let targetStep = account.step || 1
+
+  // Instant挑战时，直接使用第3步
+  if (account.challengeType === 3) {
+    targetStep = 3
+  }
+  // 一步挑战的情况，如果当前步骤是2，应该使用第3步(Final)
+  else if (account.challengeType === 1 && account.step === 2) {
+    targetStep = 3
+  }
+
+  return targetStep
+}
+
+// 根据步骤获取登录凭证
+const getLoginForTab = (account, step) => {
+  if (!account) return ''
+
+  if (step === 1) {
+    return account.step1Login
+  } else if (step === 2) {
+    return account.step2Login
+  } else if (step === 3) {
+    return account.step3Login
+  }
+
+  return account.step1Login // 默认返回第一步登录
+}
+
+// 获取当前步骤的登录凭证
+const getLoginForCredentials = computed(() => {
+  if (!currentAccount.value) return ''
+
+  // 使用辅助函数获取目标步骤
+  const targetStep = getTargetStep(currentAccount.value)
+  return getLoginForTab(currentAccount.value, targetStep)
 })
 
 // 计算是否显示Challenge Phase相关按钮
@@ -272,8 +346,34 @@ const shouldShowResetButton = computed(() => {
 })
 
 // 按钮事件处理函数
-const handleCredentials = () => {
-  showCredentialsDialog.value = true
+const handleCredentials = async () => {
+  if (credentialsLoading.value) return // 防止重复点击
+
+  try {
+    credentialsLoading.value = true
+
+    // 先获取平台信息检查是否为Fortex
+    const login = getLoginForCredentials.value
+    if (login) {
+      const response = await getPasswordApi(login)
+      // 如果是Fortex平台（tradePlatform=1），先弹视频
+      if (response?.data?.tradePlatform === 1) {
+        showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
+      } else {
+        // 其他平台直接显示凭证弹窗
+        showCredentialsDialog.value = true
+      }
+    } else {
+      // 没有登录信息，直接显示凭证弹窗
+      showCredentialsDialog.value = true
+    }
+  } catch (error) {
+    console.error('Failed to check platform type:', error)
+    // 出错时直接显示凭证弹窗
+    showCredentialsDialog.value = true
+  } finally {
+    credentialsLoading.value = false
+  }
 }
 
 const handleChallengePhaseCertificate = () => {
