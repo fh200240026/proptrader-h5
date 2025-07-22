@@ -15,7 +15,9 @@
     >
       <!-- Left side: Video Swiper -->
       <div class="video-section">
+        <!-- Video Swiper - 只在非播放状态显示 -->
         <swiper
+          v-show="!isPlaying"
           class="video-swiper"
           :modules="[Autoplay, Pagination]"
           :slides-per-view="1"
@@ -32,7 +34,7 @@
           :key="videoSwiperKey"
         >
           <swiper-slide v-for="(video, index) in pcVideoDataList" :key="index">
-            <div class="video-cover" @click="openVideoModal(video.videoUrl)">
+            <div class="video-cover" @click="playVideo(video.videoUrl)">
               <img :src="video.picUrl" :alt="`Video ${index + 1}`" class="cover-image" />
               <motion.img
                 :src="playButton"
@@ -45,6 +47,19 @@
             </div>
           </swiper-slide>
         </swiper>
+
+        <!-- YouTube iframe - 只在播放状态显示 -->
+        <iframe
+          v-show="isPlaying"
+          ref="youtubePlayer"
+          id="youtube-player-iframe"
+          class="video-player"
+          :src="youtubeIframeSrc"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
       </div>
 
       <!-- Right side: Traders list -->
@@ -108,19 +123,11 @@
         </swiper-slide>
       </swiper>
     </motion.div>
-
-    <!-- YouTube Video Dialog -->
-    <YouTubeVideoDialog
-      v-model:visible="showVideoModal"
-      :video-url="currentVideoUrl"
-      :show-understood-button="false"
-      @update:visible="closeVideoModal"
-    />
   </section>
 </template>
 
 <script setup>
-import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted, computed } from 'vue'
 import { motion } from 'motion-v'
 import { useHomeDataStore } from '@/stores/home-data'
 import { storeToRefs } from 'pinia'
@@ -132,7 +139,6 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import { ElIcon } from 'element-plus'
 import { ArrowRight } from '@element-plus/icons-vue'
-import YouTubeVideoDialog from '../../../../components/common/YouTubeVideoDialog.vue'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
 import logoBlue from '@/assets/images/logo/logo-blue.png'
@@ -146,24 +152,124 @@ const { loading } = storeToRefs(homeDataStore)
 
 // 视频数据列表
 const pcVideoDataList = ref([])
+// 视频播放状态
+const isPlaying = ref(false)
 // 当前播放的视频URL
 const currentVideoUrl = ref('')
-// 视频模态框是否显示
-const showVideoModal = ref(false)
+// YouTube iframe引用
+const youtubePlayer = ref(null)
 
-// 打开视频模态框
-const openVideoModal = videoUrl => {
+// YouTube API相关
+let youtubeAPIReady = false
+let player = null
+let observer = null
+
+// 计算YouTube iframe src
+const youtubeIframeSrc = computed(() => {
+  if (!currentVideoUrl.value) return ''
+
+  // 从YouTube URL中提取视频ID
+  const extractVideoId = url => {
+    const regex =
+      /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/
+    const match = url.match(regex)
+    return match ? match[1] : ''
+  }
+
+  const videoId = extractVideoId(currentVideoUrl.value)
+  return videoId
+    ? `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&autoplay=1`
+    : ''
+})
+
+// 加载YouTube iframe API
+const loadYouTubeAPI = () => {
+  if (window.YT && window.YT.Player) {
+    youtubeAPIReady = true
+    return
+  }
+
+  const tag = document.createElement('script')
+  tag.src = 'https://www.youtube.com/iframe_api'
+  const firstScriptTag = document.getElementsByTagName('script')[0]
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag)
+
+  window.onYouTubeIframeAPIReady = () => {
+    youtubeAPIReady = true
+    if (isPlaying.value) {
+      setTimeout(() => {
+        initPlayer()
+      }, 200)
+    }
+  }
+}
+
+// 初始化YouTube播放器
+const initPlayer = () => {
+  if (!youtubeAPIReady || !isPlaying.value) return
+
+  player = new window.YT.Player('youtube-player-iframe', {
+    events: {
+      onReady: event => {
+        event.target.playVideo()
+      },
+      onStateChange: event => {
+        // 当视频结束时重新显示封面并恢复Swiper滚动
+        if (event.data === window.YT.PlayerState.ENDED) {
+          stopVideo()
+        }
+      }
+    }
+  })
+}
+
+// 播放视频
+const playVideo = videoUrl => {
   currentVideoUrl.value = videoUrl
-  showVideoModal.value = true
+  isPlaying.value = true
+
+  // 停止视频Swiper的autoplay
+  if (videoSwiperRef.value && videoSwiperRef.value.swiper) {
+    videoSwiperRef.value.swiper.autoplay.stop()
+  }
+
+  nextTick(() => {
+    setTimeout(() => {
+      if (youtubeAPIReady) {
+        initPlayer()
+      } else {
+        loadYouTubeAPI()
+      }
+    }, 100)
+  })
 }
 
-// 关闭视频模态框
-const closeVideoModal = () => {
-  showVideoModal.value = false
+// 停止视频播放
+const stopVideo = () => {
+  isPlaying.value = false
   currentVideoUrl.value = ''
+
+  // 恢复视频Swiper的autoplay
+  nextTick(() => {
+    if (videoSwiperRef.value && videoSwiperRef.value.swiper) {
+      videoSwiperRef.value.swiper.autoplay.start()
+    }
+  })
 }
 
-// 移除YouTube API相关代码，因为使用YouTubeVideoDialog处理视频播放
+// 暂停YouTube视频
+const pauseYouTubeVideo = () => {
+  if (player && player.pauseVideo) {
+    player.pauseVideo()
+  }
+}
+
+// 恢复YouTube视频播放
+const resumeYouTubeVideo = () => {
+  if (player && player.playVideo) {
+    player.playVideo()
+  }
+}
 
 // 添加 Swiper 实例引用
 const swiperRef = ref(null)
@@ -215,11 +321,44 @@ onMounted(() => {
   setTimeout(() => {
     restartAutoplay()
   }, 1000)
+
+  // 预加载YouTube API
+  loadYouTubeAPI()
+
+  // Intersection Observer for video section - 控制视频播放/暂停
+  const videoSection = document.querySelector('.video-section')
+  if (videoSection) {
+    const options = {
+      threshold: 0.3 // 当少于30%可见时暂停视频
+    }
+
+    observer = new IntersectionObserver(([entry]) => {
+      if (isPlaying.value) {
+        if (!entry.isIntersecting) {
+          // 滚动出视窗时回到封面滚动状态
+          stopVideo()
+        }
+      }
+    }, options)
+
+    observer.observe(videoSection)
+  }
 })
 
 onUnmounted(() => {
-  // 组件卸载时的清理工作
-  // YouTubeVideoDialog会自己处理视频播放器的清理
+  if (observer) {
+    observer.disconnect()
+  }
+
+  // 清理YouTube播放器
+  if (player && player.destroy) {
+    player.destroy()
+  }
+
+  // 清理全局回调
+  if (window.onYouTubeIframeAPIReady) {
+    window.onYouTubeIframeAPIReady = null
+  }
 })
 
 // 监听payoutData数据变化
@@ -284,26 +423,6 @@ watch(
 .video-swiper {
   width: 100%;
   height: 100%;
-
-  /* Navigation buttons are disabled
-  :deep(.swiper-button-next),
-  :deep(.swiper-button-prev) {
-    width: 0.32rem;
-    height: 0.32rem;
-    color: #fff;
-    background-color: rgb(0 0 0 / 50%);
-    border-radius: 50%;
-    margin-top: -0.14rem;
-
-    &::after {
-      font-size: 0.12rem;
-    }
-
-    &:hover {
-      background-color: rgb(0 0 0 / 70%);
-    }
-  }
-  */
 
   :deep(.swiper-pagination) {
     bottom: 0.1rem;
@@ -481,8 +600,6 @@ watch(
   text-decoration: none;
 }
 
-/* 原有模态框样式已移除，现在使用YouTubeVideoDialog组件 */
-
 @media (width <= 1024px) {
   .content-wrapper {
     flex-direction: column;
@@ -500,7 +617,5 @@ watch(
     width: 100%;
     height: 4.62rem;
   }
-
-  /* YouTubeVideoDialog会自动处理响应式样式 */
 }
 </style>
