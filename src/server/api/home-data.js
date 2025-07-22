@@ -49,6 +49,16 @@ import { apiAdapter } from '@server/request/api-adapter'
  *       payoutTime: string,
  *       picUrl: string,
  *       trxHash: string
+ *     }>,
+ *     pcVideoData: Array<{
+ *       name: string,
+ *       countryCode: string,
+ *       payout: number,
+ *       picUrl: string,
+ *       videoUrl: string,
+ *       score: number,
+ *       dataContent: string,
+ *       socialMediaLogo: string
  *     }>
  *   }
  * }>}
@@ -80,7 +90,8 @@ const transformApiData = (data = {}) => {
       videoData = [],
       productData = [],
       evaluateData = [],
-      payoutData = []
+      payoutData = [],
+      pcVideoData = []
     } = data
 
     const result = {
@@ -128,6 +139,16 @@ const transformApiData = (data = {}) => {
         payoutTime: item.payoutTime || '',
         picUrl: item.picUrl || '',
         trxHash: item.trxHash || ''
+      })),
+      pcVideoData: pcVideoData.map(item => ({
+        name: item.name || '',
+        countryCode: item.countryCode || '',
+        payout: item.payout || 0,
+        picUrl: item.picUrl || '',
+        videoUrl: item.videoUrl || '',
+        score: item.score || 0,
+        dataContent: item.dataContent || '',
+        socialMediaLogo: item.socialMediaLogo || ''
       }))
     }
     console.log('transformApiData output:', result)
@@ -139,7 +160,8 @@ const transformApiData = (data = {}) => {
       videoData: [],
       productData: [],
       evaluateData: [],
-      payoutData: []
+      payoutData: [],
+      pcVideoData: []
     }
   }
 }

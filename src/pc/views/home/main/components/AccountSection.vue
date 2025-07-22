@@ -300,28 +300,34 @@
           class="quick-comparison-container"
           ref="quickTableRef"
         >
+          <!-- 固定左侧栏 -->
+          <div class="quick-table-fixed-column">
+            <div class="quick-table-cell header">Account Size</div>
+            <template v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex">
+              <div v-if="rowIndex > 0" class="quick-table-cell label">
+                {{ row.title }}
+                <el-icon
+                  class="info-icon"
+                  @click="showInfoDialog(getTableRowByTitle(row.title), $event)"
+                >
+                  <QuestionFilled />
+                </el-icon>
+              </div>
+            </template>
+          </div>
+          <!-- 可滚动内容区域 -->
           <div
             class="quick-table"
             ref="quickTableScrollRef"
             @scroll.passive="handleQuickTableScroll"
           >
             <div class="quick-table-row quick-table-header-row">
-              <div class="quick-table-cell header">Account Size</div>
               <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell header">
                 ${{ balance }}
               </div>
             </div>
             <template v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex">
               <div v-if="rowIndex > 0" class="quick-table-row">
-                <div class="quick-table-cell label">
-                  {{ row.title }}
-                  <el-icon
-                    class="info-icon"
-                    @click="showInfoDialog(getTableRowByTitle(row.title), $event)"
-                  >
-                    <QuestionFilled />
-                  </el-icon>
-                </div>
                 <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
                   <template v-if="rowIndex === 1">
                     <!-- Fees row with original price -->
@@ -1517,6 +1523,10 @@ const verticalLineStyles = computed(() => {
 .type-option,
 .balance-option {
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 0.42rem;
   padding: 0.06rem 0;
   background: transparent;
   color: #8297c0;
@@ -1954,7 +1964,6 @@ const verticalLineStyles = computed(() => {
 
 .quick-comparison-container {
   position: relative;
-  padding: 0 0.24rem 0.2rem;
   background: linear-gradient(
     180deg,
     rgb(147 157 255 / 8%) 0%,
@@ -2014,7 +2023,128 @@ const verticalLineStyles = computed(() => {
     filter: blur(0.74rem);
   }
 
+  .quick-table-fixed-column {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: 2rem;
+    background: linear-gradient(
+      180deg,
+      rgb(147 157 255 / 8%) 0%,
+      rgb(204 228 255 / 2%) 59.38%,
+      rgb(147 157 255 / 8%) 100%
+    );
+    backdrop-filter: blur(5px);
+
+    .quick-table-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      width: 2rem;
+      padding: 0.14rem 0.16rem;
+      min-height: 0.85rem;
+      min-width: 2rem;
+      max-width: 2rem;
+
+      &.header {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 0.4rem 0.16rem;
+        color: #fff;
+        font-size: 0.18rem;
+        font-weight: 500;
+        text-align: left;
+        gap: 0.08rem;
+        font-style: normal;
+        line-height: normal;
+        text-transform: capitalize;
+      }
+
+      &.label {
+        position: relative;
+        overflow: hidden;
+
+        // border-top: 1px solid;
+        // border-image-slice: 1;
+        // border-image-source: linear-gradient(
+        //   to right,
+        //   transparent 0%,
+        //   rgb(255 255 255 / 50%) 15%,
+        //   rgb(255 255 255 / 50%) 85%,
+        //   transparent 100%
+        // );
+        &::before {
+          position: absolute;
+          top: 0;
+          right: -2rem;
+          left: 0;
+          z-index: 1;
+          height: 0.01rem;
+          content: '';
+          border-top: 0.01rem solid;
+          border-image-slice: 1;
+          border-image-source: linear-gradient(
+            to right,
+            transparent 0%,
+            rgb(255 255 255 / 50%) 15%,
+            rgb(255 255 255 / 50%) 85%,
+            transparent 100%
+          );
+        }
+
+        &::after {
+          position: absolute;
+          top: 0;
+          right: -2rem;
+          left: 0;
+          z-index: 1;
+          height: 0.01rem;
+          content: '';
+          border-top: 0.01rem solid;
+          border-image-slice: 1;
+          border-image-source: linear-gradient(
+            to right,
+            transparent 0%,
+            rgb(255 255 255 / 50%) 15%,
+            rgb(255 255 255 / 50%) 85%,
+            transparent 100%
+          );
+        }
+
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        color: #fff;
+        font-size: 0.18rem;
+        font-weight: 500;
+        text-align: left;
+        gap: 0.08rem;
+
+        .info-icon {
+          margin: 0;
+          color: #8297c0;
+          font-size: 0.18rem;
+          cursor: pointer;
+          transition: color 0.3s ease;
+          opacity: 1;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
   .quick-table {
+    margin-left: 2rem;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 
@@ -2034,16 +2164,29 @@ const verticalLineStyles = computed(() => {
   }
 
   .quick-table-row {
+    position: relative;
     display: flex;
-    border-top: 1px solid;
-    border-image-slice: 1;
-    border-image-source: linear-gradient(
-      to right,
-      transparent 0%,
-      rgb(255 255 255 / 50%) 15%,
-      rgb(255 255 255 / 50%) 85%,
-      transparent 100%
-    );
+
+    &:not(.quick-table-header-row) {
+      &::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: -2rem;
+        z-index: 1;
+        height: 0.01rem;
+        content: '';
+        border-top: 0.01rem solid;
+        border-image-slice: 1;
+        border-image-source: linear-gradient(
+          to right,
+          transparent 0%,
+          rgb(255 255 255 / 50%) 15%,
+          rgb(255 255 255 / 50%) 85%,
+          transparent 100%
+        );
+      }
+    }
   }
 
   .quick-table-header-row {
@@ -2057,32 +2200,12 @@ const verticalLineStyles = computed(() => {
     justify-content: center;
     align-items: flex-start;
     flex: 0 0 auto;
+    width: 1.2rem;
     padding: 0.14rem 0.16rem;
     align-self: stretch;
     min-height: 0.85rem;
-
-    &:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 1;
-      width: 2rem;
-      background: linear-gradient(
-        180deg,
-        rgb(147 157 255 / 8%) 0%,
-        rgb(204 228 255 / 2%) 59.38%,
-        rgb(147 157 255 / 8%) 100%
-      );
-      font-weight: 500;
-      min-width: 2rem;
-      max-width: 2rem;
-      backdrop-filter: blur(5px);
-    }
-
-    &:not(:first-child) {
-      width: 1.2rem;
-      min-width: 1.2rem;
-      max-width: 1.2rem;
-    }
+    min-width: 1.2rem;
+    max-width: 1.2rem;
 
     &.header {
       flex-direction: row;
@@ -2097,43 +2220,37 @@ const verticalLineStyles = computed(() => {
       line-height: normal;
       text-transform: capitalize;
     }
-
-    &.label {
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: center;
-      color: #fff;
-      font-size: 0.18rem;
-      font-weight: 500;
-      text-align: left;
-      gap: 0.08rem;
-
-      .info-icon {
-        margin: 0;
-        color: #8297c0;
-        font-size: 0.18rem;
-        cursor: pointer;
-        transition: color 0.3s ease;
-        opacity: 1;
-
-        &:hover {
-          color: #fff;
-        }
-      }
-    }
   }
 
   .quick-table-header-row .quick-table-cell {
     padding: 0.4rem 0.16rem;
     color: #fff;
+    font-size: 0.18rem;
+    font-weight: 600;
+    text-align: left;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
 
-    &:first-child {
-      font-size: 0.18rem;
-      font-weight: 600;
-      text-align: left;
-      font-style: normal;
-      line-height: normal;
-      text-transform: capitalize;
+  .quick-table-row:not(.quick-table-header-row) .quick-table-cell {
+    &::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: -2rem;
+      z-index: 1;
+      height: 0.01rem;
+      content: '';
+      border-top: 0.01rem solid;
+      border-image-slice: 1;
+      border-image-source: linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(255 255 255 / 50%) 15%,
+        rgb(255 255 255 / 50%) 85%,
+        transparent 100%
+      );
     }
   }
 }

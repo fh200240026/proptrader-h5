@@ -418,7 +418,8 @@ const handleDownload = async platform => {
 
   if (link) {
     try {
-      await asyncWindowOpen(link)
+      // await asyncWindowOpen(link)
+      window.open(link, '_blank')
     } catch (error) {
       console.error('Failed to open download link:', error)
       showToast({
