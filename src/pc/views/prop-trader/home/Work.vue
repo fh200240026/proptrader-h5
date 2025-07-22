@@ -288,7 +288,8 @@ const card3Data = computed(() => ({
         }
       }
     }
-    &.type-2 {
+    &.type-2,
+    &.type-3 {
       .card-item {
         max-width: unset;
       }
