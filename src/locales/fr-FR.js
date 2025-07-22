@@ -2467,7 +2467,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: "<b>🎉Jusqu'à 50% de réduction pour les nouveaux utilisateurs !</b>Inscrivez-vous ou connectez-vous pour continuer et débloquer vos avantages exclusifs.",
+    TIP: "<<b>🎉 Jusqu'à 50% DE RÉDUCTION - Spécial nouveaux utilisateurs !</b><br/>Créez un compte ou connectez-vous dès maintenant pour débloquer votre offre de bienvenue exclusive.",
     LOGIN_BTN: 'Se connecter',
     SIGN_IN_BTN: "S'inscrire"
   },
@@ -2765,6 +2765,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Objectif de profit 5%',
           EVALUATION_PHASE_LI_2: 'Limites de perte 10%',
           EVALUATION_PHASE_LI_3: 'Aucune limite de temps'
+        },
+        CLIMBER_TAB: 'Grimpeur',
+        CLIMBER: {
+          CARD_01_TITLE: 'Échauffement',
+          CARD_01_CONTENT:
+            "La phase d'échauffement est conçue pour aider les traders à développer constance et discipline avant de passer à des enjeux plus élevés. Les participants s'entraînent dans des paramètres de risque définis pour démontrer leur préparation.",
+          CARD_01_LI_1: 'Pas de limite de temps',
+          CARD_01_LI_2: 'Objectif de profit : 5%',
+          CARD_01_LI_3: 'Perte maximale : 20%',
+          CARD_01_LI_4: 'Jours de trading minimum : 2',
+          CARD_02_TITLE: 'Progression',
+          CARD_02_CONTENT:
+            'La phase de progression met les traders au défi de maintenir leurs performances dans des conditions réalistes. Le succès prouve leur capacité à gérer le capital de manière responsable. Gardez la discipline pour progresser.',
+          CARD_02_LI_1: 'Pas de limite de temps',
+          CARD_02_LI_2: 'Objectif de profit : 5%',
+          CARD_02_LI_3: 'Perte maximale : 10%',
+          CARD_02_LI_4: 'Jours de trading minimum : 4',
+          CARD_03_TITLE: 'Compte Financé',
+          CARD_03_CONTENT:
+            'Les traders ayant complété les deux phases reçoivent un compte financé et sont officiellement reconnus comme V Prop Traders. Ils peuvent commencer à gagner des parts de profit et sont éligibles au remboursement des frais lors du premier retrait.',
+          CARD_03_LI_1: "Pas d'objectif de profit",
+          CARD_03_LI_2: 'Perte maximale : 6%',
+          CARD_03_LI_3: 'Remboursement au premier retrait'
         }
       },
       CHALLENGE: {

@@ -2459,7 +2459,7 @@ time.<br/>
     }
   },
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Giảm giá lên đến 50% cho người dùng mới!</b><br/>Đăng ký hoặc đăng nhập để tiếp tục và mở khóa các ưu đãi đặc biệt của bạn.',
+    TIP: '<b>🎉 Nhận Ưu Đãi Lên Đến 50% - Dành Riêng Cho Người Dùng Mới!</b><br/>Tạo tài khoản hoặc đăng nhập ngay để mở khóa ưu đãi chào mừng độc quyền của bạn.',
     LOGIN_BTN: 'Đăng nhập',
     SIGN_IN_BTN: 'Đăng ký'
   },
@@ -2756,6 +2756,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Mục tiêu lợi nhuận 5%',
           EVALUATION_PHASE_LI_2: 'Giới hạn lỗ 10%',
           EVALUATION_PHASE_LI_3: 'Không giới hạn thời gian'
+        },
+        CLIMBER_TAB: 'Người leo núi',
+        CLIMBER: {
+          CARD_01_TITLE: 'Khởi động',
+          CARD_01_CONTENT:
+            'Giai đoạn Khởi động được thiết kế để giúp nhà giao dịch xây dựng tính nhất quán và kỷ luật trước khi bước vào mức rủi ro cao hơn. Người tham gia thực hành trong các thông số rủi ro để thể hiện sự sẵn sàng giao dịch.',
+          CARD_01_LI_1: 'Không giới hạn thời gian',
+          CARD_01_LI_2: 'Mục tiêu lợi nhuận: 5%',
+          CARD_01_LI_3: 'Thua lỗ tối đa: 20%',
+          CARD_01_LI_4: 'Số ngày giao dịch tối thiểu: 2',
+          CARD_02_TITLE: 'Nâng cấp',
+          CARD_02_CONTENT:
+            'Giai đoạn Nâng cấp thách thức nhà giao dịch duy trì hiệu suất trong điều kiện giao dịch thực tế. Thành công ở đây chứng minh khả năng quản lý vốn có trách nhiệm. Duy trì kỷ luật để tiến bộ.',
+          CARD_02_LI_1: 'Không giới hạn thời gian',
+          CARD_02_LI_2: 'Mục tiêu lợi nhuận: 5%',
+          CARD_02_LI_3: 'Thua lỗ tối đa: 10%',
+          CARD_02_LI_4: 'Số ngày giao dịch tối thiểu: 4',
+          CARD_03_TITLE: 'Tài khoản được tài trợ',
+          CARD_03_CONTENT:
+            'Nhà giao dịch hoàn thành cả hai giai đoạn sẽ nhận được tài khoản được tài trợ và được công nhận chính thức là V Prop Trader. Họ có thể bắt đầu kiếm chia lợi nhuận và đủ điều kiện hoàn phí khi rút tiền lần đầu.',
+          CARD_03_LI_1: 'Không có mục tiêu lợi nhuận',
+          CARD_03_LI_2: 'Thua lỗ tối đa: 6%',
+          CARD_03_LI_3: 'Được hoàn phí khi rút lần đầu'
         }
       },
       CHALLENGE: {

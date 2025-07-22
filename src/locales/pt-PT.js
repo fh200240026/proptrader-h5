@@ -2472,7 +2472,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Até 50% de Desconto para Novos Utilizadores!</b><br/>Registe-se ou entre para continuar e desbloquear seus benefícios exclusivos.',
+    TIP: '<b>🎉 Ganhe até 50% DE DESCONTO - Apenas para novos usuários!</b><br/>Crie uma conta ou faça login agora para desbloquear sua oferta de boas-vindas exclusiva.',
     LOGIN_BTN: 'Entrar',
     SIGN_IN_BTN: 'Registar'
   },
@@ -2769,6 +2769,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Meta de lucro 5%',
           EVALUATION_PHASE_LI_2: 'Limite de perdas 10%',
           EVALUATION_PHASE_LI_3: 'Sem limite de tempo'
+        },
+        CLIMBER_TAB: 'Escalador',
+        CLIMBER: {
+          CARD_01_TITLE: 'Aquecimento',
+          CARD_01_CONTENT:
+            'A fase de Aquecimento foi concebida para ajudar os traders a desenvolver consistência e disciplina antes de avançarem para apostas mais elevadas. Os participantes praticam dentro de parâmetros de risco para demonstrar a sua prontidão para negociar.',
+          CARD_01_LI_1: 'Sem limite de tempo',
+          CARD_01_LI_2: 'Objetivo de lucro: 5%',
+          CARD_01_LI_3: 'Perda máxima: 20%',
+          CARD_01_LI_4: 'Dias mínimos de negociação: 2',
+          CARD_02_TITLE: 'Progressão',
+          CARD_02_CONTENT:
+            'A fase de Progressão desafia os traders a manter o desempenho em condições realistas de negociação. O sucesso aqui prova a capacidade do trader de gerir o capital de forma responsável. Mantenha a disciplina para progredir.',
+          CARD_02_LI_1: 'Sem limite de tempo',
+          CARD_02_LI_2: 'Objetivo de lucro: 5%',
+          CARD_02_LI_3: 'Perda máxima: 10%',
+          CARD_02_LI_4: 'Dias mínimos de negociação: 4',
+          CARD_03_TITLE: 'Conta Financiada',
+          CARD_03_CONTENT:
+            'Os traders que completarem ambas as fases recebem uma conta financiada e são oficialmente reconhecidos como V Prop Traders. Podem começar a ganhar divisões de lucro e são elegíveis para reembolso da taxa no primeiro levantamento.',
+          CARD_03_LI_1: 'Sem objetivo de lucro',
+          CARD_03_LI_2: 'Perda máxima: 6%',
+          CARD_03_LI_3: 'Receba reembolso no primeiro levantamento'
         }
       },
       CHALLENGE: {

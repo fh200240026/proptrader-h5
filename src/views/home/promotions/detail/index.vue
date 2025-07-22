@@ -24,7 +24,11 @@
 
         <!-- 参与按钮 - 根据路由参数控制显示 -->
         <van-button
-          v-if="!Boolean(route.query.fromAd) && promotion?.promotionType === 0"
+          v-if="
+            !Boolean(route.query.fromAd) &&
+            promotion?.promotionType === 0 &&
+            promotion?.isParticipate !== 1
+          "
           block
           class="participate-btn"
           :loading="participateLoading"

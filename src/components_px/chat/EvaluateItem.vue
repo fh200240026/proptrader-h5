@@ -1,11 +1,14 @@
 <template>
   <div class="evaluate-item">
+    <div v-if="props.isTicket" class="close-btn" @click.stop="handleClose">
+      <el-icon><CloseBold /></el-icon>
+    </div>
     <div class="evaluate-title">{{ $t('CHAT.RATE_TITLE') }}</div>
-    <div class="rate-con">
+    <div v-if="!props.isTicket" class="rate-con">
       <RateItem v-model:value="value" :disabled="disabled" />
       <span class="rate-text">{{ rateText }}</span>
     </div>
-    <template v-if="value === 0">
+    <template v-if="props.isTicket">
       <div v-if="isShowWhatsApp" class="form-item">
         <el-input
           v-model="whatsapp"
@@ -34,14 +37,19 @@ import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import RateItem from './RateItem.vue'
 import { onMounted } from 'vue'
+import { CloseBold } from '@element-plus/icons-vue'
 
 const props = defineProps({
   conversationId: {
     type: String,
     default: ''
+  },
+  isTicket: {
+    type: Boolean,
+    default: false
   }
 })
-const emit = defineEmits(['success'])
+const emit = defineEmits(['success', 'update:isTicket'])
 
 const { t } = useI18n()
 const value = ref(1)
@@ -60,9 +68,7 @@ const descError = ref('')
 const whatsappTip = t('CHAT.whatsappTip')
 const descTip = t('CHAT.descTip')
 const handleChooseRate = async value => {
-  if (!value && value !== 0) return
-  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
-  if (value === 0 && ((isShowWhatsApp.value && !whatsapp.value) || !desc.value)) {
+  if (props.isTicket && ((isShowWhatsApp.value && !whatsapp.value) || !desc.value)) {
     if (isShowWhatsApp.value && !whatsapp.value) {
       whatsappError.value = whatsappTip
     }
@@ -75,17 +81,31 @@ const handleChooseRate = async value => {
     disabled.value = true
     const { code } = await conversationScoreV3({
       conversationId: props.conversationId,
-      score: value,
-      contact: whatsapp.value,
-      remark: desc.value
+      ...(props.isTicket
+        ? {
+            contact: isShowWhatsApp.value ? whatsapp.value : undefined,
+            remark: desc.value
+          }
+        : {
+            score: value
+          })
     })
     disabled.value = false
     if (code !== '0000') return
     ElMessage.success(t('CHAT.thank'))
-    emit('success', value)
+    // 如果是倒赞，需要再弹窗工单
+    if (!props.isTicket && value === 0) {
+      emit('update:isTicket', true)
+    } else {
+      emit('success', value)
+    }
   } catch (error) {
     disabled.value = false
   }
+}
+
+const handleClose = () => {
+  emit('success')
 }
 
 onMounted(async () => {
@@ -109,6 +129,18 @@ onMounted(async () => {
   padding: 20px 10px;
   border-radius: 10px;
   background-color: #252627;
+  position: relative;
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 18px;
+    &:hover {
+      color: $primary-color-pc;
+    }
+  }
 
   .evaluate-title {
     font-family: Poppins;
