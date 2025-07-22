@@ -2459,7 +2459,7 @@ time.<br/>
     }
   },
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Diskaun sehingga 50% untuk Pengguna Baharu!</b><br/>Daftar atau log masuk untuk teruskan dan buka faedah eksklusif anda.',
+    TIP: '<b>🎉 Dapatkan Diskaun Hingga 50% - Khusus untuk Pengguna Baharu!</b><br/>Buat akaun atau log masuk sekarang untuk membuka tawaran sambutan eksklusif anda.',
     LOGIN_BTN: 'Log masuk',
     SIGN_IN_BTN: 'Daftar'
   },
@@ -2757,6 +2757,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Sasaran keuntungan 5%',
           EVALUATION_PHASE_LI_2: 'Had kerugian 10%',
           EVALUATION_PHASE_LI_3: 'Tiada had masa'
+        },
+        CLIMBER_TAB: 'Pendaki',
+        CLIMBER: {
+          CARD_01_TITLE: 'Pemanasan',
+          CARD_01_CONTENT:
+            'Fasa Pemanasan direka untuk membantu peniaga membina konsistensi dan disiplin sebelum melangkah ke tahap yang lebih tinggi. Peserta berlatih dalam parameter risiko untuk menunjukkan kesediaan berdagang mereka.',
+          CARD_01_LI_1: 'Tiada had masa',
+          CARD_01_LI_2: 'Sasaran keuntungan: 5%',
+          CARD_01_LI_3: 'Kerugian maksimum: 20%',
+          CARD_01_LI_4: 'Hari Perdagangan Minimum: 2',
+          CARD_02_TITLE: 'Langkah Naik',
+          CARD_02_CONTENT:
+            'Fasa Langkah Naik mencabar peniaga untuk mengekalkan prestasi dalam keadaan perdagangan yang realistik. Kejayaan di sini membuktikan kemampuan peniaga mengurus modal dengan bertanggungjawab. Kekalkan disiplin untuk maju.',
+          CARD_02_LI_1: 'Tiada had masa',
+          CARD_02_LI_2: 'Sasaran keuntungan: 5%',
+          CARD_02_LI_3: 'Kerugian maksimum: 10%',
+          CARD_02_LI_4: 'Hari Perdagangan Minimum: 4',
+          CARD_03_TITLE: 'Akaun Dibiayai',
+          CARD_03_CONTENT:
+            'Peniaga yang melengkapkan kedua-dua fasa menerima akaun dibiayai dan diiktiraf secara rasmi sebagai V Prop Traders. Mereka boleh mula memperoleh pembahagian keuntungan dan layak untuk bayaran balik yuran pada pengeluaran pertama.',
+          CARD_03_LI_1: 'Tiada sasaran keuntungan',
+          CARD_03_LI_2: 'Kerugian maksimum: 6%',
+          CARD_03_LI_3: 'Dapatkan bayaran balik pada pengeluaran pertama'
         }
       },
       CHALLENGE: {

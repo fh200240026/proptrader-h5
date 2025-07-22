@@ -10,77 +10,53 @@
         <div class="card-header">{{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.TITLE') }}</div>
         <div class="left-content">
           <div class="card-content">
-            <div class="number">01</div>
+            <div class="number">{{ card1Data.number }}</div>
             <div class="step-title">
-              {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE') }}
+              {{ card1Data.stepTitle }}
             </div>
             <div class="step-content">
-              {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT') }}
+              {{ card1Data.stepContent }}
             </div>
             <div class="step-list">
-              <div class="step-li">
+              <div v-for="item in card1Data.list" class="step-li">
                 <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_1') }}
-              </div>
-              <div class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
-                  <CircleCheckFilled />
-                </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_2') }}
-              </div>
-              <div class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
-                  <CircleCheckFilled />
-                </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_3') }}
+                {{ item }}
               </div>
             </div>
           </div>
-          <div v-if="type === 2" class="card-content">
-            <div class="number">02</div>
+          <div v-if="[2, 3].includes(type)" class="card-content">
+            <div class="number">{{ card2Data.number }}</div>
             <div class="step-title">
-              {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE') }}
+              {{ card2Data.stepTitle }}
             </div>
             <div class="step-content">
-              {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT') }}
+              {{ card2Data.stepContent }}
             </div>
             <div class="step-list">
-              <div class="step-li">
+              <div v-for="item in card2Data.list" class="step-li">
                 <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_1') }}
-              </div>
-              <div class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
-                  <CircleCheckFilled />
-                </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_2') }}
-              </div>
-              <div class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
-                  <CircleCheckFilled />
-                </el-icon>
-                {{ $t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_3') }}
+                {{ item }}
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="card-item right">
-        <div class="card-header">{{ $t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.TITLE') }}</div>
+        <div class="card-header">{{ card3Data.stepTitle }}</div>
         <div class="card-content">
-          <div class="number">{{ `0${type + 1}` }}</div>
+          <div class="number">{{ card3Data.number }}</div>
           <div class="step-title">
-            {{ $t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.TITLE') }}
+            {{ card3Data.stepTitle }}
           </div>
           <div class="step-content">
-            {{ $t(`PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_CONTENT_${type}`) }}
+            {{ card3Data.stepContent }}
           </div>
           <div class="step-list">
-            <div v-for="item in propTraderList" :key="item" class="step-li">
+            <div v-for="item in card3Data.list" :key="item" class="step-li">
               <el-icon style="font-size: 24px; color: #3b76ec; margin-right: 10px"
                 ><CircleCheckFilled /></el-icon
               >{{ item }}
@@ -110,22 +86,92 @@ const tabs = ref([
   {
     value: 2,
     label: t('PC.PROP_TRADER.HOME.WORK.STEP2')
+  },
+  {
+    value: 3,
+    label: t('PC.PROP_TRADER.HOME.WORK.CLIMBER_TAB')
   }
 ])
 
-const propTraderList = computed(() =>
-  type.value === 0
-    ? [
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_1'),
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_3'),
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_4')
-      ]
-    : [
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_1'),
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_2'),
-        t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_3')
-      ]
-)
+const card1Data = computed(() => ({
+  number: '01',
+  stepTitle:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_TITLE')
+      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE'),
+  stepContent:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_CONTENT')
+      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT'),
+  list:
+    type.value === 3
+      ? [
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_LI_1'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_LI_2'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_LI_3'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_LI_4')
+        ]
+      : [
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_1'),
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_2'),
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_LI_3')
+        ]
+}))
+
+const card2Data = computed(() => ({
+  number: '02',
+  stepTitle:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_TITLE')
+      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE'),
+  stepContent:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_CONTENT')
+      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT'),
+  list:
+    type.value === 3
+      ? [
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_LI_1'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_LI_2'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_LI_3'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_LI_4')
+        ]
+      : [
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_1'),
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_2'),
+          t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE_LI_3')
+        ]
+}))
+
+const card3Data = computed(() => ({
+  number: `0${type.value < 3 ? type.value + 1 : 3}`,
+  stepTitle:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_TITLE')
+      : t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.TITLE'),
+  stepContent:
+    type.value === 3
+      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_CONTENT')
+      : t(`PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_CONTENT_${type.value}`),
+  list:
+    type.value === 3
+      ? [
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_LI_1'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_LI_2'),
+          t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_LI_3')
+        ]
+      : type.value === 0
+        ? [
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_1'),
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_3'),
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.INSTANT_ELITE_LI_4')
+          ]
+        : [
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_1'),
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_2'),
+            t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_LI_3')
+          ]
+}))
 </script>
 
 <style lang="scss" scoped>

@@ -2475,7 +2475,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉¡Hasta 50% de descuento para nuevos usuarios!</b><br/>Regístrate o inicia sesión para continuar y desbloquear tus beneficios exclusivos.',
+    TIP: '<b>🎉 Consigue hasta un 50% DE DESCUENTO - ¡Solo para nuevos usuarios!</b><br/>Crea una cuenta o inicia sesión ahora para desbloquear tu oferta de bienvenida exclusiva.',
     LOGIN_BTN: 'Iniciar sesión',
     SIGN_IN_BTN: 'Registrarse'
   },
@@ -2772,6 +2772,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Objetivo de ganancia 5%',
           EVALUATION_PHASE_LI_2: 'Límites de pérdida 10%',
           EVALUATION_PHASE_LI_3: 'Sin límite de tiempo'
+        },
+        CLIMBER_TAB: 'Escalador',
+        CLIMBER: {
+          CARD_01_TITLE: 'Calentamiento',
+          CARD_01_CONTENT:
+            'La fase de calentamiento está diseñada para ayudar a los traders a desarrollar consistencia y disciplina antes de operar con mayores riesgos. Los participantes practican dentro de parámetros de riesgo para demostrar su preparación.',
+          CARD_01_LI_1: 'Sin límite de tiempo',
+          CARD_01_LI_2: 'Objetivo de beneficio: 5%',
+          CARD_01_LI_3: 'Pérdida máxima: 20%',
+          CARD_01_LI_4: 'Días mínimos de trading: 2',
+          CARD_02_TITLE: 'Ascenso',
+          CARD_02_CONTENT:
+            'La fase de ascenso desafía a los traders a mantener su rendimiento en condiciones realistas de trading. El éxito aquí demuestra su capacidad para gestionar capital responsablemente. Mantén la disciplina para avanzar.',
+          CARD_02_LI_1: 'Sin límite de tiempo',
+          CARD_02_LI_2: 'Objetivo de beneficio: 5%',
+          CARD_02_LI_3: 'Pérdida máxima: 10%',
+          CARD_02_LI_4: 'Días mínimos de trading: 4',
+          CARD_03_TITLE: 'Cuenta Financiada',
+          CARD_03_CONTENT:
+            'Los traders que completen ambas fases reciben una cuenta financiada y son reconocidos oficialmente como V Prop Traders. Pueden comenzar a ganar participaciones en beneficios y son elegibles para reembolso de tarifas en su primer retiro.',
+          CARD_03_LI_1: 'Sin objetivo de beneficio',
+          CARD_03_LI_2: 'Pérdida máxima: 6%',
+          CARD_03_LI_3: 'Reembolso en el primer retiro'
         }
       },
       CHALLENGE: {

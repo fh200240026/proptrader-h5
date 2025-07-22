@@ -2530,7 +2530,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
+    TIP: '<b>🎉Get Up to 50% OFF – Just for New Users!</b><br/>Create an account or log in now to unlock your exclusive welcome offer.',
     LOGIN_BTN: 'Log in',
     SIGN_IN_BTN: 'Sign up'
   },
@@ -2827,6 +2827,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Profit target 5%',
           EVALUATION_PHASE_LI_2: 'Loss limits 10%',
           EVALUATION_PHASE_LI_3: 'No time limit'
+        },
+        CLIMBER_TAB: 'Climber',
+        CLIMBER: {
+          CARD_01_TITLE: 'Warm-Up',
+          CARD_01_CONTENT:
+            'The Warm-Up Phase is designed to help traders build consistency and discipline before stepping into higher stakes. Participants practice within risk parameters to demonstrate their trading readiness.',
+          CARD_01_LI_1: 'No time limit',
+          CARD_01_LI_2: 'Profit target: 5%',
+          CARD_01_LI_3: 'Max loss: 20%',
+          CARD_01_LI_4: 'Minimum Trading Days: 2',
+          CARD_02_TITLE: 'Step-Up',
+          CARD_02_CONTENT:
+            'The Step-Up Phase challenges traders to maintain performance under realistic trading conditions. Success here proves the trader’s ability to manage capital responsibly. Maintain discipline to progress.',
+          CARD_02_LI_1: 'No time limit',
+          CARD_02_LI_2: 'Profit target: 5%',
+          CARD_02_LI_3: 'Max loss: 10%',
+          CARD_02_LI_4: 'Minimum Trading Days: 4',
+          CARD_03_TITLE: 'Funded Account',
+          CARD_03_CONTENT:
+            'Traders who complete both phases receive a funded account and are officially recognized as V Prop Traders. They can start earning profit splits and are eligible for a fee refund on their first payout.',
+          CARD_03_LI_1: 'No profit target',
+          CARD_03_LI_2: 'Maximum Loss: 6%',
+          CARD_03_LI_3: 'Get refunded upon first withdrawal'
         }
       },
       CHALLENGE: {

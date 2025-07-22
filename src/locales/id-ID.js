@@ -2460,7 +2460,7 @@ time.<br/>
     }
   },
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Diskon hingga 50% untuk Pengguna Baru!</b><br/>Daftar atau masuk untuk melanjutkan dan buka keuntungan eksklusif Anda.',
+    TIP: '<b>🎉 Dapatkan Diskon Hingga 50% - Khusus untuk Pengguna Baru!</b><br/>Buat akun atau masuk sekarang untuk membuka penawaran selamat datang eksklusif Anda.',
     LOGIN_BTN: 'Masuk',
     SIGN_IN_BTN: 'Daftar'
   },
@@ -2758,6 +2758,29 @@ export const PC_TEXT = {
           EVALUATION_PHASE_LI_1: 'Target keuntungan 5%',
           EVALUATION_PHASE_LI_2: 'Batas kerugian 10%',
           EVALUATION_PHASE_LI_3: 'Tanpa batas waktu'
+        },
+        CLIMBER_TAB: 'Pendaki',
+        CLIMBER: {
+          CARD_01_TITLE: 'Pemanasan',
+          CARD_01_CONTENT:
+            'Fase Pemanasan dirancang untuk membantu trader membangun konsistensi dan disiplin sebelum memasuki taruhan yang lebih tinggi. Peserta berlatih dalam parameter risiko untuk menunjukkan kesiapan trading mereka.',
+          CARD_01_LI_1: 'Tidak ada batas waktu',
+          CARD_01_LI_2: 'Target profit: 5%',
+          CARD_01_LI_3: 'Kerugian maksimal: 20%',
+          CARD_01_LI_4: 'Hari trading minimum: 2',
+          CARD_02_TITLE: 'Peningkatan',
+          CARD_02_CONTENT:
+            'Fase Peningkatan menantang trader untuk mempertahankan kinerja dalam kondisi trading yang realistis. Keberhasilan di sini membuktikan kemampuan trader mengelola modal dengan bertanggung jawab. Pertahankan disiplin untuk maju.',
+          CARD_02_LI_1: 'Tidak ada batas waktu',
+          CARD_02_LI_2: 'Target profit: 5%',
+          CARD_02_LI_3: 'Kerugian maksimal: 10%',
+          CARD_02_LI_4: 'Hari trading minimum: 4',
+          CARD_03_TITLE: 'Akun Didanai',
+          CARD_03_CONTENT:
+            'Trader yang menyelesaikan kedua fase menerima akun didanai dan secara resmi diakui sebagai V Prop Trader. Mereka dapat mulai mendapatkan bagi hasil dan berhak atas pengembalian biaya pada penarikan pertama.',
+          CARD_03_LI_1: 'Tidak ada target profit',
+          CARD_03_LI_2: 'Kerugian maksimal: 6%',
+          CARD_03_LI_3: 'Dapatkan pengembalian dana saat penarikan pertama'
         }
       },
       CHALLENGE: {

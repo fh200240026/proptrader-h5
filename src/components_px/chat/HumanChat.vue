@@ -21,6 +21,7 @@
       <div v-if="messages?.length && messages[messages.length - 1].conversationId && showEvaluate">
         <EvaluateItem
           :conversationId="messages?.[messages?.length - 1]?.conversationId"
+          v-model:isTicket="isTicket"
           @success="handleEvaluateSuccess"
         />
       </div>
@@ -116,6 +117,7 @@ const aiUserInfo = ref({
 const containerRef = ref()
 const showBottom = ref(false)
 const showEvaluate = ref(false)
+const isTicket = ref(false)
 const loading = ref(false)
 const total = ref(0)
 const messages = ref([])
@@ -252,6 +254,7 @@ const { ws, initWs, changeUrl } = useWs({
         case 'ai_to_kefu':
           // 聊天框
           showEvaluate.value = true
+          isTicket.value = true
           isInit.value = false
           break
         case 'kefu_message_conversation_refresh':
@@ -379,26 +382,8 @@ const handleUploadError = () => {
 
 // 评价完成
 const handleEvaluateSuccess = async type => {
-  // messages.value = [
-  //   ...messages.value,
-  //   {
-  //     id: 1,
-  //     conversationId: messages.value[messages.value.length - 1].conversationId,
-  //     contentType: 1,
-  //     content:
-  //       type === 0
-  //         ? "We're sorry to hear about your experience. A support specialist will follow up with you shortly.\nThank you for your feedback — we're working to improve."
-  //         : "Thank you for your rating! We're glad we could help",
-  //     createTime: dayjs().format('YYYY-MM-DD HH:mm:ss'),
-  //     senderType: 1
-  //   }
-  // ]
-  // total.value = total.value + 1
-  // // 滚动条滑动到最底部
-  // setTimeout(() => {
-  //   handleDown()
-  // }, 200)
   showEvaluate.value = false
+  isTicket.value = false
 }
 
 // 判断用户信息，登录的时候同步游客消息内容
