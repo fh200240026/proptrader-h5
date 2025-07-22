@@ -2530,7 +2530,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉May Special Offer — Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
+    TIP: '<b>🎉Up to 50% OFF for New Users!</b><br/>Sign up or log in to continue and unlock your exclusive benefits.',
     LOGIN_BTN: 'Log in',
     SIGN_IN_BTN: 'Sign up'
   },

@@ -2475,7 +2475,7 @@ time.<br/>
   },
   // 是否登录弹窗
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Oferta especial de mayo — ¡Hasta 50% de descuento para nuevos usuarios!</b><br/>Regístrate o inicia sesión para continuar y desbloquear tus beneficios exclusivos.',
+    TIP: '<b>🎉¡Hasta 50% de descuento para nuevos usuarios!</b><br/>Regístrate o inicia sesión para continuar y desbloquear tus beneficios exclusivos.',
     LOGIN_BTN: 'Iniciar sesión',
     SIGN_IN_BTN: 'Registrarse'
   },

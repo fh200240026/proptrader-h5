@@ -2459,7 +2459,7 @@ time.<br/>
     }
   },
   AUTH_LOGIN_DIALOG: {
-    TIP: '<b>🎉Ưu đãi đặc biệt tháng 5 - Giảm giá lên đến 50% cho người dùng mới!</b><br/>Đăng ký hoặc đăng nhập để tiếp tục và mở khóa các ưu đãi đặc biệt của bạn.',
+    TIP: '<b>🎉Giảm giá lên đến 50% cho người dùng mới!</b><br/>Đăng ký hoặc đăng nhập để tiếp tục và mở khóa các ưu đãi đặc biệt của bạn.',
     LOGIN_BTN: 'Đăng nhập',
     SIGN_IN_BTN: 'Đăng ký'
   },

@@ -313,7 +313,15 @@
             </div>
             <template v-for="(row, rowIndex) in quickComparisonData" :key="rowIndex">
               <div v-if="rowIndex > 0" class="quick-table-row">
-                <div class="quick-table-cell label">{{ row.title }}</div>
+                <div class="quick-table-cell label">
+                  {{ row.title }}
+                  <el-icon
+                    class="info-icon"
+                    @click="showInfoDialog(getTableRowByTitle(row.title), $event)"
+                  >
+                    <QuestionFilled />
+                  </el-icon>
+                </div>
                 <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
                   <template v-if="rowIndex === 1">
                     <!-- Fees row with original price -->
@@ -330,11 +338,7 @@
             </template>
           </div>
           <!-- Scroll Buttons -->
-          <button
-            v-show="showLeftScroll"
-            class="scroll-button left"
-            @click="scrollQuickTable(-200)"
-          >
+          <button v-if="showLeftScroll" class="scroll-button left" @click="scrollQuickTable(-200)">
             <svg
               width="12"
               height="12"
@@ -351,11 +355,7 @@
               />
             </svg>
           </button>
-          <button
-            v-show="showRightScroll"
-            class="scroll-button right"
-            @click="scrollQuickTable(200)"
-          >
+          <button v-if="showRightScroll" class="scroll-button right" @click="scrollQuickTable(200)">
             <svg
               width="12"
               height="12"
@@ -530,7 +530,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, nextTick, onUnmounted } from 'vue'
+import { ref, computed, onMounted, watch, nextTick, onUnmounted, watchEffect } from 'vue'
 import { motion } from 'motion-v'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -563,7 +563,7 @@ const climberAllData = ref(null)
 
 const selectedPhase = ref('two-phase')
 const selectedVbsType = ref('basic')
-const selectedBalance = ref('10K')
+const selectedBalance = ref('1K')
 
 const step1Expanded = ref(false)
 const step2Expanded = ref(false)
@@ -655,18 +655,48 @@ const scrollQuickTable = amount => {
 }
 
 const handleQuickTableScroll = () => {
+  // 只在快速查看模式下处理
+  if (!quickComparison.value) return
+
   const el = quickTableScrollRef.value
   if (!el) return
 
   const tolerance = 2
+  const hasHorizontalScroll = el.scrollWidth > el.clientWidth + tolerance
+
+  // 如果不需要滚动，隐藏所有按钮
+  if (!hasHorizontalScroll) {
+    showLeftScroll.value = false
+    showRightScroll.value = false
+    return
+  }
+
+  // 需要滚动时，根据滚动位置显示按钮
   showLeftScroll.value = el.scrollLeft > tolerance
   const isAtEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - tolerance
-  showRightScroll.value = !isAtEnd && el.scrollWidth > el.clientWidth
+  showRightScroll.value = !isAtEnd
 }
 
 const updateScrollButtonsVisibility = () => {
+  // 如果不是快速查看模式，直接隐藏按钮
+  if (!quickComparison.value) {
+    showLeftScroll.value = false
+    showRightScroll.value = false
+    return
+  }
+
+  // 轮询检查DOM是否准备好
+  const checkAndUpdate = () => {
+    if (quickTableScrollRef.value) {
+      handleQuickTableScroll()
+    } else if (quickComparison.value) {
+      // 如果还是快速查看模式但DOM还没准备好，继续等待
+      setTimeout(checkAndUpdate, 100)
+    }
+  }
+
   nextTick(() => {
-    handleQuickTableScroll()
+    checkAndUpdate()
   })
 }
 
@@ -692,6 +722,10 @@ watch(quickComparison, isQuick => {
   transitionName.value = isQuick ? 'slide-left' : 'slide-right'
   if (isQuick) {
     updateScrollButtonsVisibility()
+  } else {
+    // 切换到普通模式时立即隐藏滚动按钮
+    showLeftScroll.value = false
+    showRightScroll.value = false
   }
   updateTableViewHeight()
 })
@@ -885,7 +919,7 @@ const balanceOptions = computed(() => {
   if (currentPhaseFullData && currentPhaseFullData.options) {
     return currentPhaseFullData.options.map(option => formatBalanceToDisplay(option.value)) || []
   }
-  return ['2K', '5K', '10K', '25K', '50K', '100K']
+  return ['1K', '2K', '5K', '10K', '25K', '50K', '100K']
 })
 
 watch(balanceOptions, () => {
@@ -1210,8 +1244,30 @@ const stepSubtitleMap = computed(() => ({
   climber: { 0: 'Warm up', 1: 'Step up', 2: 'Funded Account' }
 }))
 
-const getStepTitle = index => `Step ${index + 1}`
+const getStepTitle = index => {
+  const subtitle = stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
+  // 如果是Funded Account步骤，不显示Step标题
+  if (subtitle === 'Funded Account') {
+    return ''
+  }
+  return `Step ${index + 1}`
+}
 const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
+
+// 根据标题获取对应的表格行配置
+const getTableRowByTitle = title => {
+  const titleToKeyMap = {
+    Fees: 'FEES',
+    'Profit Target': 'PROFIT_TARGET',
+    'Max Daily Loss': 'MAX_DAILY_LOSS',
+    'Max Total Loss': 'MAX_TOTAL_LOSS',
+    'Minimum Trading Days': 'MIN_TRADING_DAYS',
+    'Total Period': 'TOTAL_PERIOD'
+  }
+
+  const key = titleToKeyMap[title]
+  return tableRows.find(row => row.key === key) || { key: '', type: '' }
+}
 
 const mobileTableDataWithSubtitle = computed(() => {
   const data = currentConditionData.value
@@ -2024,10 +2080,27 @@ const verticalLineStyles = computed(() => {
     }
 
     &.label {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
       color: #fff;
       font-size: 0.18rem;
       font-weight: 500;
       text-align: left;
+      gap: 0.08rem;
+
+      .info-icon {
+        margin: 0;
+        color: #8297c0;
+        font-size: 0.18rem;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        opacity: 1;
+
+        &:hover {
+          color: #fff;
+        }
+      }
     }
   }
 

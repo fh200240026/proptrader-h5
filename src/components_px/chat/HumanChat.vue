@@ -248,6 +248,11 @@ const { ws, initWs, changeUrl } = useWs({
               senderType: 0
             }
           ]
+          break       
+	case 'ai_to_kefu':
+	     // 聊天框
+	      showEvaluate.value = true
+      	      isInit.value = false
           break
         case 'kefu_message_conversation_refresh':
           break
