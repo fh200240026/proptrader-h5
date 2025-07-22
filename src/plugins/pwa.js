@@ -22,7 +22,8 @@ const ID_PWA_CONFIG = {
   iplayable_tha: '/pwa/manifest_iplayable_tha.webmanifest',
   myr_fb: '/pwa/manifest_myr_fb.webmanifest',
   dt001: '/pwa/manifest_dt001.webmanifest',
-  dt005: '/pwa/manifest_dt005.webmanifest'
+  dt005: '/pwa/manifest_dt005.webmanifest',
+  xk_pwa: '/pwa/manifest_xk_pwa.webmanifest'
 }
 
 export function setupPWA() {
