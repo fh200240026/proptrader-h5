@@ -4,7 +4,6 @@
       <div class="user-content">
         <img class="head-img" :src="aiUserInfo.headImg" alt="" />
         <div class="user-info">
-          <span class="user-desc">Online</span>
           <div class="user-name">{{ aiUserInfo.name }}</div>
           <div class="user-desc">{{ aiUserInfo.remark }}</div>
         </div>
