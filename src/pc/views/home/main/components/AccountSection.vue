@@ -1263,9 +1263,8 @@ const stepSubtitleMap = computed(() => ({
 }))
 
 const getStepTitle = index => {
-  const subtitle = stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
-  // 如果是Funded Account步骤，不显示Step标题
-  if (subtitle === 'Funded Account') {
+  // 如果是最后一步（Funded Account步骤），不显示Step标题
+  if (index === currentConditionData.value.length - 1) {
     return ''
   }
   return `Step ${index + 1}`
@@ -1533,7 +1532,9 @@ const verticalLineStyles = computed(() => {
     color: #fff;
     font-weight: 600;
     border-radius: 13.3rem;
-    border: 0.01rem solid rgb(59 118 236 / 20%);
+
+    // border: 0.01rem solid rgb(59 118 236 / 20%);
+    border: 0.02rem solid #516da7;
   }
 }
 

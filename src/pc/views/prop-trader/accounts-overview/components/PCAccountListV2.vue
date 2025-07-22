@@ -163,12 +163,20 @@
             <!-- 按钮行 -->
             <div class="footer-row">
               <div class="action-buttons">
-                <el-button @click="handleAction('credentials', account)">
+                <el-button
+                  :loading="getCredentialsLoading(account)"
+                  :disabled="getCredentialsLoading(account)"
+                  @click="handleAction('credentials', account)"
+                >
                   <el-icon size="16"><Key /></el-icon>
                   {{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}
                 </el-button>
 
-                <el-button @click="handleAction('detail', account)">
+                <el-button
+                  :loading="actionLoading"
+                  :disabled="actionLoading"
+                  @click="handleAction('detail', account)"
+                >
                   <el-icon size="16"><TrendCharts /></el-icon>
                   {{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}
                 </el-button>
@@ -201,7 +209,7 @@
     <!-- 登录凭证对话框 -->
     <PCLoginCredentialsDialog
       v-model:visible="showCredentialsDialog"
-      :account="currentAccount"
+      :login="getLoginForCredentials(currentAccount)"
       @change-password="handleChangePassword"
     />
 
@@ -213,6 +221,14 @@
       :stepNumber="currentCertificateStep"
       @update:visible="showCertificateDialog = $event"
       @close="showCertificateDialog = false"
+    />
+
+    <!-- Fortex视频弹窗 -->
+    <PCVideoDialog
+      v-model:visible="showFortexVideoDialog"
+      :video-url="fortexVideoUrl"
+      :show-understood-button="true"
+      @understood="handleFortexVideoUnderstood"
     />
   </div>
 </template>
@@ -232,6 +248,8 @@ import { ElMessage } from 'element-plus'
 import { Key, TrendCharts, Medal, InfoFilled } from '@element-plus/icons-vue'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
+import { getPasswordApi } from '@/server/api/get-password'
+import PCVideoDialog from './PCVideoDialog.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const {
@@ -259,9 +277,45 @@ const showCredentialsDialog = ref(false)
 const showCertificateDialog = ref(false)
 const currentCertificateStep = ref(1)
 
+// 修改credentialsLoading为Map结构，为每个账户独立保存loading状态
+const credentialsLoadingMap = reactive(new Map())
+
+// 根据账户获取loading状态
+const getCredentialsLoading = account => {
+  if (!account || !account.step1Login) return false
+  return credentialsLoadingMap.get(account.step1Login) || false
+}
+
+// 设置loading状态
+const setCredentialsLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    credentialsLoadingMap.set(account.step1Login, true)
+  } else {
+    credentialsLoadingMap.delete(account.step1Login)
+  }
+}
+
+// Fortex视频弹窗相关状态
+const showFortexVideoDialog = ref(false)
+const fortexVideoUrl = ref('')
+
+// 处理Fortex视频弹窗理解
+const handleFortexVideoUnderstood = () => {
+  showFortexVideoDialog.value = false
+  // 显示凭证弹窗
+  showCredentialsDialog.value = true
+}
+
+// 显示Fortex视频弹窗
+const showFortexVideo = url => {
+  fortexVideoUrl.value = url
+  showFortexVideoDialog.value = true
+}
+
 // 获取目标利润的详细信息
 const getProfitTargetInfo = account => {
-  const activeStep = account ? account.step : null
+  const activeStep = getTargetStep(account)
   let targetRate = 0
 
   if (activeStep === 1) {
@@ -284,7 +338,7 @@ const getProfitTargetInfo = account => {
 
 // 获取最小交易天数的详细信息
 const getMinTradingDaysInfo = account => {
-  const activeStep = account ? account.step : null
+  const activeStep = getTargetStep(account)
   let minTradingDays = 4 // 默认值
 
   if (activeStep === 1) {
@@ -303,7 +357,7 @@ const getMinTradingDaysInfo = account => {
 
 // 获取最大每日损失的详细信息
 const getMaxDailyLossInfo = account => {
-  const activeStep = account ? account.step : null
+  const activeStep = getTargetStep(account)
   let maxDailyLossRate = 4 // 默认值
 
   if (activeStep === 1) {
@@ -324,7 +378,7 @@ const getMaxDailyLossInfo = account => {
 
 // 获取最大总损失的详细信息
 const getMaxTotalLossInfo = account => {
-  const activeStep = account ? account.step : null
+  const activeStep = getTargetStep(account)
   let maxTotalLossRate = 0.06 // 默认值
 
   if (activeStep === 1) {
@@ -366,9 +420,27 @@ const getTaskStateText = account => {
   return ''
 }
 
+// 辅助函数：根据挑战类型和当前步骤确定应该使用的目标步骤
+const getTargetStep = account => {
+  if (!account) return 1
+
+  let targetStep = account.step || 1
+
+  // Instant挑战时，直接使用第3步
+  if (account.challengeType === 3) {
+    targetStep = 3
+  }
+  // 一步挑战的情况，如果当前步骤是2，应该使用第3步(Final)
+  else if (account.challengeType === 1 && account.step === 2) {
+    targetStep = 3
+  }
+
+  return targetStep
+}
+
 // 获取当前步骤的目标利润
 const getActiveStepTarget = account => {
-  const activeStep = account.step || 1
+  const activeStep = getTargetStep(account)
 
   // 第三阶段没有目标利润
   if (activeStep === 3) {
@@ -386,7 +458,7 @@ const getActiveStepTarget = account => {
 
 // 获取当前步骤的最大每日损失
 const getActiveStepMaxDailyLoss = account => {
-  const activeStep = account.step || 1
+  const activeStep = getTargetStep(account)
   if (activeStep === 1) {
     return account.step1MaxDailyLoss || 0
   } else if (activeStep === 2) {
@@ -399,7 +471,7 @@ const getActiveStepMaxDailyLoss = account => {
 
 // 获取当前步骤的最大总损失
 const getActiveStepMaxLoss = account => {
-  const activeStep = account.step || 1
+  const activeStep = getTargetStep(account)
   if (activeStep === 1) {
     return account.step1MaxLoss || 0
   } else if (activeStep === 2) {
@@ -412,7 +484,7 @@ const getActiveStepMaxLoss = account => {
 
 // 获取当前步骤的最小交易天数
 const getActiveStepMinTradeDays = account => {
-  const activeStep = account.step || 1
+  const activeStep = getTargetStep(account)
 
   // 第三阶段没有最小交易天数
   if (activeStep === 3) {
@@ -431,28 +503,65 @@ const getActiveStepMinTradeDays = account => {
 // 处理按钮点击
 const handleAction = async (type, account, stepNumber) => {
   if (actionLoading.value || !account) return
-  try {
-    actionLoading.value = true
-    // 使用store的方法设置当前账户
-    accountListV2Store.setCurrentAccount(account)
 
-    switch (type) {
-      case 'credentials':
-        // 显示凭证对话框
-        showCredentialsDialog.value = true
-        break
-      case 'detail':
-        try {
-          await router.push({
-            name: ROUTES.PC.ACCOUNT_DETAIL,
-            params: { id: getLoginForDetail(account) }
-          })
-        } catch (error) {
-          console.error('Navigation failed:', error)
-          ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+  // 使用store的方法设置当前账户
+  accountListV2Store.setCurrentAccount(account)
+
+  switch (type) {
+    case 'credentials':
+      if (getCredentialsLoading(account)) return // 防止重复点击
+
+      try {
+        setCredentialsLoading(account, true)
+
+        // 如果是免费账户类型，先显示问答弹窗
+        if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
+          // PC端暂时没有问答弹窗，直接显示凭证弹窗
+          showCredentialsDialog.value = true
+        } else {
+          // 先获取平台信息检查是否为Fortex
+          try {
+            const login = getLoginForCredentials(account)
+            if (login) {
+              const response = await getPasswordApi(login)
+              // 如果是Fortex平台（tradePlatform=1），先弹视频
+              if (response?.data?.tradePlatform === 1) {
+                showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
+              } else {
+                // 其他平台直接显示凭证弹窗
+                showCredentialsDialog.value = true
+              }
+            } else {
+              // 没有登录信息，直接显示凭证弹窗
+              showCredentialsDialog.value = true
+            }
+          } catch (error) {
+            console.error('Failed to check platform type:', error)
+            // 出错时直接显示凭证弹窗
+            showCredentialsDialog.value = true
+          }
         }
-        break
-      case 'certificate':
+      } finally {
+        setCredentialsLoading(account, false)
+      }
+      break
+    case 'detail':
+      try {
+        actionLoading.value = true
+        await router.push({
+          name: ROUTES.PC.ACCOUNT_DETAIL,
+          params: { id: getLoginForDetail(account) }
+        })
+      } catch (error) {
+        console.error('Navigation failed:', error)
+        ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+      } finally {
+        actionLoading.value = false
+      }
+      break
+    case 'certificate':
+      try {
+        actionLoading.value = true
         // 判断是否可以获取证书
         if (isCertificateEnabled(account, stepNumber)) {
           // 使用store的方法设置当前账户，与index.vue保持一致
@@ -463,10 +572,10 @@ const handleAction = async (type, account, stepNumber) => {
           // 证书不可用，显示提示
           ElMessage.warning(t('CERTIFICATE.ERRORS.NOT_AVAILABLE'))
         }
-        break
-    }
-  } finally {
-    actionLoading.value = false
+      } finally {
+        actionLoading.value = false
+      }
+      break
   }
 }
 
@@ -489,16 +598,18 @@ const getLoginForTab = (account, step) => {
 const getLoginForCredentials = account => {
   if (!account) return ''
 
-  // 默认使用当前步骤的登录信息
-  return getLoginForTab(account, account.step || 1)
+  // 使用辅助函数获取目标步骤
+  const targetStep = getTargetStep(account)
+  return getLoginForTab(account, targetStep)
 }
 
 // 获取用于详情页的登录凭证
 const getLoginForDetail = account => {
   if (!account) return ''
 
-  // 默认使用当前步骤的登录信息
-  return getLoginForTab(account, account.step || 1)
+  // 使用辅助函数获取目标步骤
+  const targetStep = getTargetStep(account)
+  return getLoginForTab(account, targetStep)
 }
 
 // 判断证书按钮是否可用
@@ -559,7 +670,10 @@ const handleNextLevel = async account => {
   try {
     setNextLevelLoading(account, true)
     currentAccount.value = account
-    const login = getLoginForTab(account, account.step || 1)
+
+    // 使用辅助函数获取目标步骤
+    const targetStep = getTargetStep(account)
+    const login = getLoginForTab(account, targetStep)
 
     if (!login) {
       throw new Error(t('ERRORS.NEXT_LEVEL.LOGIN_REQUIRED'))

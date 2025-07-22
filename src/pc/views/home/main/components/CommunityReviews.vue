@@ -423,6 +423,7 @@ watch(
       display: flex;
       flex-direction: column;
       gap: 0.04rem;
+      max-width: 1.65rem;
     }
 
     .reviewer-name {

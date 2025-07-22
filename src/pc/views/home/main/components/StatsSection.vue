@@ -3,7 +3,7 @@
     <motion.div
       class="stats-container"
       :initial="{ opacity: 0, y: 50 }"
-      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 } }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.2 } }"
     >
       <motion.div
         v-for="(stat, index) in stats"
@@ -13,7 +13,7 @@
         :in-view="{
           opacity: 1,
           y: 0,
-          transition: { duration: 0.4, delay: 0.2 }
+          transition: { duration: 0.6, delay: 0.2 }
         }"
       >
         <div class="stat-icon">
@@ -53,7 +53,7 @@ const stats = ref([
   position: absolute;
 
   // Position it relative to the banner's bottom. Banner height is 10.8rem.
-  top: 9.25rem;
+  top: 8.8rem;
   left: 0;
   z-index: 10;
   width: 100%;

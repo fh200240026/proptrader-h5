@@ -283,7 +283,9 @@
           <div class="action-btn-group">
             <van-button
               class="action-btn"
-              :class="{ disabled: actionLoading }"
+              :class="{ disabled: getCredentialsLoading(account) }"
+              :loading="getCredentialsLoading(account)"
+              :disabled="getCredentialsLoading(account)"
               @click="handleAction('credentials', account)"
               >{{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}</van-button
             >
@@ -291,6 +293,8 @@
             <van-button
               class="action-btn"
               :class="{ disabled: actionLoading }"
+              :loading="actionLoading"
+              :disabled="actionLoading"
               @click="handleAction('detail', account)"
               >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
             >
@@ -365,6 +369,14 @@
       <div v-html="currentDialog?.message"></div>
     </info-dialog-type2>
 
+    <!-- Fortex视频弹窗 -->
+    <video-dialog
+      v-model="showFortexVideoDialog"
+      :video-url="fortexVideoUrl"
+      :show-understood-button="true"
+      @understood="handleFortexVideoUnderstood"
+    />
+
     <!-- 支付弹窗 -->
     <pay-later-buy-now-dialog
       v-model="showPayLaterBuyNowDialog"
@@ -415,6 +427,8 @@ import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
 import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
+import VideoDialog from '@/components/common/VideoDialog.vue'
+import { getPasswordApi } from '@/server/api/get-password'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -502,6 +516,25 @@ const dialogConfig = computed(() => {
   if (!currentDialog.value?.type) return DIALOG_CONFIG.default
   return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
 })
+
+// 修改credentialsLoading为Map结构，为每个账户独立保存loading状态
+const credentialsLoadingMap = reactive(new Map())
+
+// 根据账户获取loading状态
+const getCredentialsLoading = account => {
+  if (!account || !account.step1Login) return false
+  return credentialsLoadingMap.get(account.step1Login) || false
+}
+
+// 设置loading状态
+const setCredentialsLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    credentialsLoadingMap.set(account.step1Login, true)
+  } else {
+    credentialsLoadingMap.delete(account.step1Login)
+  }
+}
 
 // 显示信息弹窗
 const showInfoDialog = async (type, account) => {
@@ -634,46 +667,77 @@ const currentResetAccount = ref(null)
 // 处理按钮点击
 const handleAction = async (type, account, stepNumber) => {
   if (actionLoading.value || !account) return
-  try {
-    actionLoading.value = true
-    currentAccount.value = account
 
-    switch (type) {
-      case 'credentials':
+  currentAccount.value = account
+
+  switch (type) {
+    case 'credentials':
+      if (getCredentialsLoading(account)) return // 防止重复点击
+
+      try {
+        setCredentialsLoading(account, true)
+
         // 如果是免费账户类型，先显示问答弹窗
         if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
           showFreeAccountQuizDialog.value = true
         } else {
-          // 其他账户类型直接显示凭证弹窗
-          showCredentialsDialog.value = true
-        }
-        break
-      case 'detail':
-        try {
-          // 获取当前选中的步骤
-          const activeStep = getActiveCardTab(account)
-
-          // 检查当前步骤是否已完成
-          const isStepDone = isStepCompleted(account, activeStep)
-
-          // 构建路由参数
-          const routeParams = {
-            name: ROUTES.ACCOUNT_DETAIL,
-            params: { id: getLoginForDetail(account) }
+          // 先获取平台信息检查是否为Fortex
+          try {
+            const login = getLoginForCredentials(account)
+            if (login) {
+              const response = await getPasswordApi(login)
+              // 如果是Fortex平台（tradePlatform=1），先弹视频
+              if (response?.data?.tradePlatform === 1) {
+                showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
+              } else {
+                // 其他平台直接显示凭证弹窗
+                showCredentialsDialog.value = true
+              }
+            } else {
+              // 没有登录信息，直接显示凭证弹窗
+              showCredentialsDialog.value = true
+            }
+          } catch (error) {
+            console.error('Failed to check platform type:', error)
+            // 出错时直接显示凭证弹窗
+            showCredentialsDialog.value = true
           }
-
-          // 如果步骤已完成，添加hideTraderChallenge参数
-          if (isStepDone) {
-            routeParams.query = { isStepDone: 'true' }
-          }
-
-          await router.push(routeParams)
-        } catch (error) {
-          console.error('Navigation failed:', error)
-          showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
         }
-        break
-      case 'certificate':
+      } finally {
+        setCredentialsLoading(account, false)
+      }
+      break
+    case 'detail':
+      try {
+        actionLoading.value = true
+        // 获取当前选中的步骤
+        const activeStep = getActiveCardTab(account)
+
+        // 检查当前步骤是否已完成
+        const isStepDone = isStepCompleted(account, activeStep)
+
+        // 构建路由参数
+        const routeParams = {
+          name: ROUTES.ACCOUNT_DETAIL,
+          params: { id: getLoginForDetail(account) }
+        }
+
+        // 如果步骤已完成，添加hideTraderChallenge参数
+        if (isStepDone) {
+          routeParams.query = { isStepDone: 'true' }
+        }
+
+        await router.push(routeParams)
+      } catch (error) {
+        console.error('Navigation failed:', error)
+        showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
+      } finally {
+        actionLoading.value = false
+      }
+      break
+    case 'certificate':
+      try {
+        actionLoading.value = true
         // 判断是否可以获取证书
         if (isCertificateEnabled(account, stepNumber)) {
           // 打开证书弹窗
@@ -684,10 +748,10 @@ const handleAction = async (type, account, stepNumber) => {
           // 证书不可用，显示提示
           showToast(t('CERTIFICATE.ERRORS.NOT_AVAILABLE'))
         }
-        break
-    }
-  } finally {
-    actionLoading.value = false
+      } finally {
+        actionLoading.value = false
+      }
+      break
   }
 }
 
@@ -1212,6 +1276,23 @@ const confirmResetAccount = async () => {
 const cancelResetAccount = () => {
   showResetDialog.value = false
   currentResetAccount.value = null
+}
+
+// Fortex视频弹窗相关状态
+const showFortexVideoDialog = ref(false)
+const fortexVideoUrl = ref('')
+
+// 处理Fortex视频弹窗理解
+const handleFortexVideoUnderstood = () => {
+  showFortexVideoDialog.value = false
+  // 显示凭证弹窗
+  showCredentialsDialog.value = true
+}
+
+// 显示Fortex视频弹窗
+const showFortexVideo = url => {
+  fortexVideoUrl.value = url
+  showFortexVideoDialog.value = true
 }
 </script>
 

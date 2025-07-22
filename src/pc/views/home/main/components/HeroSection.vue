@@ -41,6 +41,8 @@
         minHeight="0.47rem"
         wrapperColor="#5062ca"
         ellipseStyle="2"
+        @mousemove="handleActionButtonMouseMove"
+        @mouseleave="handleMouseLeave"
       />
     </motion.div>
 
@@ -128,7 +130,7 @@
       </div>
     </motion.div>
     <!-- Bottom overlays -->
-    <div class="logo-shadow"></div>
+    <!-- <div class="logo-shadow"></div> -->
     <div class="bottom-background"></div>
   </main>
 </template>
@@ -170,6 +172,20 @@ const handleMouseLeave = () => {
   if (lightLogo) {
     lightLogo.style.opacity = '0'
   }
+}
+
+const handleActionButtonMouseMove = event => {
+  const imageWrapper = logoImageWrapperRef.value
+  const lightLogo = lightLogoRef.value
+  if (!imageWrapper || !lightLogo) return
+
+  const rect = imageWrapper.getBoundingClientRect()
+  const x = event.clientX - rect.left
+  const y = event.clientY - rect.top
+
+  lightLogo.style.setProperty('--mouse-x', `${x}px`)
+  lightLogo.style.setProperty('--mouse-y', `${y}px`)
+  lightLogo.style.opacity = '1'
 }
 </script>
 
@@ -299,16 +315,36 @@ const handleMouseLeave = () => {
   background-repeat: no-repeat;
 }
 
+// .bottom-background {
+//   position: absolute;
+//   top: calc(10.8rem - 5.26rem);
+//   left: 50%;
+//   z-index: 4;
+//   width: 100%;
+//   height: 5.26rem;
+//   max-width: 19.2rem;
+//   transform: translateX(-50%);
+//   background-image: url('@/assets/images/home/banner-background_bottom.webp');
+//   background-size: cover;
+//   background-position: bottom center;
+//   background-repeat: no-repeat;
+//   pointer-events: none;
+// }
+
 .bottom-background {
   position: absolute;
-  top: calc(10.8rem - 5.26rem);
+
+  // top: calc(10.8rem - 5.26rem);
+  top: 0;
   left: 50%;
   z-index: 4;
   width: 100%;
-  height: 5.26rem;
+
+  // height: 5.26rem;
+  height: 10.8rem;
   max-width: 19.2rem;
   transform: translateX(-50%);
-  background-image: url('@/assets/images/home/banner-background_bottom.webp');
+  background-image: url('@/assets/images/home/banner-background_bottom2_tiny.png');
   background-size: cover;
   background-position: bottom center;
   background-repeat: no-repeat;

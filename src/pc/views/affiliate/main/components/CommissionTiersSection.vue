@@ -105,6 +105,25 @@ const tiers = computed(() => {
 
   &::before {
     position: absolute;
+    top: -1.3rem;
+    left: -4.2rem;
+    width: 11.85rem;
+    height: 2.52rem;
+    background: radial-gradient(
+      45.68% 76.16% at 86.49% 50.66%,
+      rgb(31 49 153 / 28%) 0%,
+      rgb(75 120 255 / 28%) 78.42%,
+      rgb(255 255 255 / 28%) 100%
+    );
+    content: '';
+    border-radius: 1185.784px;
+    filter: blur(0.95rem);
+    transform: rotate(25.843deg);
+    flex-shrink: 0;
+  }
+
+  &::after {
+    position: absolute;
     bottom: -0.5rem;
     left: 50%;
     z-index: 0;

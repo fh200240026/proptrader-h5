@@ -122,10 +122,10 @@
         <!-- 当selectedPhase为instant时，只显示第一个步骤 -->
         <template v-if="!(selectedPhase === 'instant' && index > 0)">
           <div class="step-header">
-            <div class="header-top">
+            <div v-if="getStepTitle(index)" class="header-top">
               <div class="step-icon" :class="`step${index + 1}-icon`"></div>
               <div class="step-title" :class="`step${index + 1}-title`">
-                {{ t('HOME.ACCOUNTSIZE.STEP') }} {{ index + 1 }}
+                {{ getStepTitle(index) }}
               </div>
             </div>
             <div class="step-subtitle">
@@ -997,6 +997,14 @@ const stepSubtitleMap = computed(() => {
 
 const getStepSubtitle = index => {
   return stepSubtitleMap.value[selectedPhase.value]?.[index] || ''
+}
+
+const getStepTitle = index => {
+  // 如果是最后一步（Funded Account步骤），不显示Step标题
+  if (index === currentConditionData.value.length - 1) {
+    return ''
+  }
+  return `${t('HOME.ACCOUNTSIZE.STEP')} ${index + 1}`
 }
 
 const consistencyRewards = computed(() => {

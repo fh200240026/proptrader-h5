@@ -198,7 +198,9 @@ const socialLinks = ref([
       rgb(41 75 149 / 0%) 100%
     );
     content: '';
-    border-radius: 19.89rem;
+
+    // border-radius: 19.89rem;
+    border-radius: 50%;
     opacity: 0.2;
     filter: blur(1.421rem);
     pointer-events: none;
