@@ -30,7 +30,7 @@ export default {
     },
     tiktok: {
       name: 'TikTok',
-      url: 'https://tiktok.com/@vpropofficial'
+      url: 'https://www.tiktok.com/@vproptraders'
     }
   }
 }
