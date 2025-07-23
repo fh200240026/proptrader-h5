@@ -726,8 +726,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Iniciar Fase de Evaluación',
-        START_PROP_TRADER_ACCOUNT: 'Iniciar Su Cuenta de Trader Prop',
+        START_PHASE_EVALUATION: 'Iniciar Paso de Evaluación',
+        START_PROP_TRADER_ACCOUNT: 'Iniciar Cuenta Financiada',
         REFRESH: 'Actualizar'
       },
       REFRESH_MESSAGES: {

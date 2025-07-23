@@ -17,7 +17,7 @@
               ></path>
             </svg>
           </el-icon>
-          {{ t('PC.PAY_OUT.REQUEST.TITLE') }}
+          {{ t('PC.PROP_TRADER.PAY_OUT.REQUEST.TITLE') }}
         </h1>
         <p class="page-description">
           {{ t('ME.PAY_OUT.DESCRIPTION') }}

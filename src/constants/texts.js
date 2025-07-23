@@ -559,8 +559,8 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account'
+        START_PHASE_EVALUATION: 'Start Evaluation Step',
+        START_PROP_TRADER_ACCOUNT: 'Start Funded Account'
       }
     },
     STATISTICS: {
@@ -701,7 +701,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       }
     },
     PAYOUT_SECTION: {
-      TITLE: 'Pay out',
+      TITLE: 'Payout',
       SUBTITLE: 'Ready to request your payout?',
       DESCRIPTION:
         'Please click on the request payout button then proceed to fill the required information, our team will reach out to you for further advancements.',
@@ -984,7 +984,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
       }
     },
     PAY_OUT: {
-      TITLE: 'Pay out',
+      TITLE: 'Payout',
       DESCRIPTION:
         'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
       NOTE_TITLE: 'Trading Account',

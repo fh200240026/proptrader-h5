@@ -720,8 +720,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Mulakan Penilaian Fasa',
-        START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Prop Trader Anda',
+        START_PHASE_EVALUATION: 'Mulakan Langkah Penilaian',
+        START_PROP_TRADER_ACCOUNT: 'Mulakan Akaun Dibiayai',
         REFRESH: 'Muat Ulang'
       },
       REFRESH_MESSAGES: {

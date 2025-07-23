@@ -718,8 +718,8 @@ export const TEXTS = {
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'بدء مرحلة التقييم',
-        START_PROP_TRADER_ACCOUNT: 'بدء حساب Prop Trader الخاص بك',
+        START_PHASE_EVALUATION: 'بدء خطوة التقييم',
+        START_PROP_TRADER_ACCOUNT: 'بدء الحساب الممول',
         REFRESH: 'تحديث'
       },
       REFRESH_MESSAGES: {
