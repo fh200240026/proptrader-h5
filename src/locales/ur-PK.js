@@ -2933,6 +2933,7 @@ export const PC_TEXT = {
       woman: 'عورت'
     },
     demand: 'مطالبہ',
+    requirements: 'ضروریات',
     permission: 'اجازت',
     selfInfo: 'ذاتی معلومات',
     accountSetting: 'اکاؤنٹ سیٹنگ',

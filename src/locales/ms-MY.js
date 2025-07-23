@@ -2923,6 +2923,7 @@ export const PC_TEXT = {
       woman: 'Perempuan'
     },
     demand: 'Permintaan',
+    requirements: 'Keperluan',
     permission: 'Kebenaran',
     selfInfo: 'Maklumat Diri',
     accountSetting: 'Tetapan Akaun',

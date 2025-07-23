@@ -2925,6 +2925,7 @@ export const PC_TEXT = {
       woman: 'महिला'
     },
     demand: 'मांग',
+    requirements: 'आवश्यकताएँ',
     permission: 'अनुमति',
     selfInfo: 'स्वयं की जानकारी',
     accountSetting: 'खाता सेटिंग',
