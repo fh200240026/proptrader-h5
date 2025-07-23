@@ -144,7 +144,10 @@ defineOptions({
 
 <style lang="scss" scoped>
 .prop-trader-affiliate-unapplied {
-  background: #f8f9fa;
+  padding: 20px;
+
+  // background: #f8f9fa;
+  background: #101116;
 
   .page-header {
     text-align: center;
@@ -152,7 +155,9 @@ defineOptions({
 
     .page-title {
       margin: 0 0 8px;
-      color: #1a1a1a;
+
+      // color: #1a1a1a;
+      color: #fff;
       font-size: 32px;
       font-weight: 600;
     }
@@ -166,7 +171,9 @@ defineOptions({
 
     .page-description {
       margin: 0;
-      color: #666;
+
+      // color: #666;
+      color: #fff;
       font-size: 16px;
     }
   }
