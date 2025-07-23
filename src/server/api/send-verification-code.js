@@ -5,6 +5,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  * @param {Object} params - 请求参数
  * @param {string} params.email - 邮箱地址
  * @param {string} params.type - 验证码类型 0.注册，1.忘记密码（注册OTP/忘记密码OTP等）
+ * @param {number} [params.platformType] - 平台类型，忘记密码时传1
  * @returns {Promise}
  */
 export async function sendVerificationCodeApi(params) {

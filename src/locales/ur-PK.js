@@ -950,7 +950,8 @@ export const TEXTS = {
       CHECK: 'چیک کریں',
       EDIT: 'ترمیم کریں',
       LOGOUT: 'لاگ آؤٹ',
-      DETAILS: 'تفصیلات'
+      DETAILS: 'تفصیلات',
+      MY_INFORMATION: 'میری معلومات'
     },
     LOGOUT_DIALOG: {
       TITLE: 'لاگ آؤٹ',

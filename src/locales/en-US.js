@@ -949,7 +949,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       CHECK: 'Check',
       EDIT: 'Edit',
       LOGOUT: 'Logout',
-      DETAILS: 'Details'
+      DETAILS: 'Details',
+      MY_INFORMATION: 'My Information'
     },
     LOGOUT_DIALOG: {
       TITLE: 'Logout',

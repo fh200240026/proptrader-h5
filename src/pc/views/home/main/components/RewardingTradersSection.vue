@@ -15,21 +15,21 @@
     >
       <!-- Left side: Video Swiper -->
       <div class="video-section">
-        <!-- Video Swiper - 只在非播放状态显示 -->
+        <!-- Video Swiper - 只在非播放状态和非加载状态显示 -->
         <swiper
-          v-show="!isPlaying"
+          v-show="!isPlaying && !isVideoLoading"
           class="video-swiper"
           :modules="[Autoplay, Pagination]"
           :slides-per-view="1"
           :loop="true"
           :autoplay="{
-            delay: 5000,
+            delay: 3000,
             disableOnInteraction: false,
             pauseOnMouseEnter: true
           }"
           :navigation="false"
           :pagination="{ clickable: true }"
-          :speed="800"
+          :speed="1000"
           ref="videoSwiperRef"
           :key="videoSwiperKey"
         >
@@ -47,6 +47,12 @@
             </div>
           </swiper-slide>
         </swiper>
+
+        <!-- 加载状态 -->
+        <div v-show="isVideoLoading" class="video-loading">
+          <div class="loading-spinner"></div>
+          <p class="loading-text">Loading video...</p>
+        </div>
 
         <!-- YouTube iframe - 只在播放状态显示 -->
         <iframe
@@ -154,6 +160,8 @@ const { loading } = storeToRefs(homeDataStore)
 const pcVideoDataList = ref([])
 // 视频播放状态
 const isPlaying = ref(false)
+// 添加加载状态
+const isVideoLoading = ref(false)
 // 当前播放的视频URL
 const currentVideoUrl = ref('')
 // YouTube iframe引用
@@ -196,7 +204,7 @@ const loadYouTubeAPI = () => {
 
   window.onYouTubeIframeAPIReady = () => {
     youtubeAPIReady = true
-    if (isPlaying.value) {
+    if (isVideoLoading.value || isPlaying.value) {
       setTimeout(() => {
         initPlayer()
       }, 200)
@@ -206,17 +214,24 @@ const loadYouTubeAPI = () => {
 
 // 初始化YouTube播放器
 const initPlayer = () => {
-  if (!youtubeAPIReady || !isPlaying.value) return
+  if (!youtubeAPIReady || (!isVideoLoading.value && !isPlaying.value)) return
 
   player = new window.YT.Player('youtube-player-iframe', {
     events: {
       onReady: event => {
+        // 播放器准备好了，隐藏加载状态，显示播放器
+        isVideoLoading.value = false
+        isPlaying.value = true
         event.target.playVideo()
       },
       onStateChange: event => {
         // 当视频结束时重新显示封面并恢复Swiper滚动
         if (event.data === window.YT.PlayerState.ENDED) {
           stopVideo()
+        }
+        // 当视频开始播放时，确保加载状态已隐藏
+        if (event.data === window.YT.PlayerState.PLAYING) {
+          isVideoLoading.value = false
         }
       }
     }
@@ -226,7 +241,9 @@ const initPlayer = () => {
 // 播放视频
 const playVideo = videoUrl => {
   currentVideoUrl.value = videoUrl
-  isPlaying.value = true
+  // 首先显示加载状态，而不是立即切换到播放状态
+  isVideoLoading.value = true
+  isPlaying.value = false
 
   // 停止视频Swiper的autoplay
   if (videoSwiperRef.value && videoSwiperRef.value.swiper) {
@@ -247,13 +264,17 @@ const playVideo = videoUrl => {
 // 停止视频播放
 const stopVideo = () => {
   isPlaying.value = false
+  isVideoLoading.value = false
   currentVideoUrl.value = ''
+
+  // 强制重新渲染视频Swiper以确保autoplay正确恢复
+  videoSwiperKey.value++
 
   // 恢复视频Swiper的autoplay
   nextTick(() => {
-    if (videoSwiperRef.value && videoSwiperRef.value.swiper) {
-      videoSwiperRef.value.swiper.autoplay.start()
-    }
+    setTimeout(() => {
+      restartVideoAutoplay()
+    }, 300) // 给重新渲染更多时间
   })
 }
 
@@ -312,15 +333,36 @@ const restartAutoplay = () => {
   })
 }
 
+// 重新启动视频Swiper autoplay的方法
+const restartVideoAutoplay = () => {
+  nextTick(() => {
+    setTimeout(() => {
+      console.log('videoSwiperRef.value: ', videoSwiperRef.value)
+      if (videoSwiperRef.value && videoSwiperRef.value.swiper) {
+        const swiper = videoSwiperRef.value.swiper
+        console.log('swiper instance found, restarting autoplay')
+        swiper.autoplay.stop()
+        swiper.autoplay.start()
+      } else {
+        console.log('swiper instance not found')
+      }
+    }, 200) // 给足够时间让DOM完全更新
+  })
+}
+
 // 组件挂载时启动 autoplay
 onMounted(() => {
-  // 立即尝试启动
+  // 立即尝试启动交易者列表autoplay
   restartAutoplay()
 
+  // 立即尝试启动视频autoplay
+  restartVideoAutoplay()
+
   // 延迟 1 秒后再次尝试，确保数据加载完成
-  setTimeout(() => {
-    restartAutoplay()
-  }, 1000)
+  // setTimeout(() => {
+  //   restartAutoplay()
+  //   restartVideoAutoplay()
+  // }, 1000)
 
   // 预加载YouTube API
   loadYouTubeAPI()
@@ -386,6 +428,12 @@ watch(
     if (newPcVideoData && newPcVideoData.length > 0) {
       pcVideoDataList.value = newPcVideoData
       videoSwiperKey.value++
+      // 数据更新后重新启动视频autoplay
+      nextTick(() => {
+        setTimeout(() => {
+          restartVideoAutoplay()
+        }, 500) // 给重新渲染足够时间
+      })
     }
   },
   { immediate: true, deep: true }
@@ -475,6 +523,46 @@ watch(
   width: 0.8rem;
   height: 0.8rem;
   cursor: pointer;
+}
+
+.video-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+
+  // background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(90deg, #04122e 0%, #000816 100%);
+  color: #fff;
+}
+
+.loading-spinner {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 0.03rem solid rgb(255 255 255 / 20%);
+  border-top: 0.03rem solid $primary-color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.2rem;
+}
+
+.loading-text {
+  margin: 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.14rem;
+  font-weight: 400;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .traders-list {

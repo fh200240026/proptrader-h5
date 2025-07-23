@@ -14,7 +14,7 @@
         @click="handleCheck"
         v-if="isSupportedCheckLanguage"
       >
-        {{ t('ME.BUTTONS.CHECK') }}
+        {{ t('ME.BUTTONS.MY_INFORMATION') }}
       </van-button>
       <!-- <van-button
         size="small"
@@ -258,7 +258,7 @@ const handleUserInfo = () => {
       justify-content: center;
       align-items: center;
       height: 24px;
-      padding: 0 17px;
+      padding: 0 10px;
       background: transparent;
       color: $primary-color;
       font-size: 12px;
@@ -267,6 +267,10 @@ const handleUserInfo = () => {
       line-height: 14px;
       border: 1px solid $primary-color;
       border-radius: 6px;
+
+      &:active {
+        opacity: 0.9;
+      }
     }
 
     .logout-btn {

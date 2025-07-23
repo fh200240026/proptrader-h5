@@ -176,7 +176,8 @@ const handleSendCode = async () => {
     sendCodeLoading.value = true
     await sendVerificationCodeApi({
       email: formData.email,
-      type: 1 // 1 表示忘记密码类型
+      type: 1, // 1 表示忘记密码类型
+      platformType: 1
     })
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()

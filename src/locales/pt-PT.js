@@ -943,7 +943,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       CHECK: 'Verificar',
       EDIT: 'Editar',
       LOGOUT: 'Terminar Sessão',
-      DETAILS: 'Detalhes'
+      DETAILS: 'Detalhes',
+      MY_INFORMATION: 'Minhas Informações'
     },
     LOGOUT_DIALOG: {
       TITLE: 'Terminar Sessão',

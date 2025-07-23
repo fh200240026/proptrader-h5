@@ -936,7 +936,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       CHECK: 'Periksa',
       EDIT: 'Edit',
       LOGOUT: 'Keluar',
-      DETAILS: 'Detail'
+      DETAILS: 'Detail',
+      MY_INFORMATION: 'Informasi Saya'
     },
     LOGOUT_DIALOG: {
       TITLE: 'Keluar',
