@@ -2899,6 +2899,7 @@ export const PC_TEXT = {
       woman: 'أنثى'
     },
     demand: 'الطلب',
+    requirements: 'المتطلبات',
     permission: 'الصلاحية',
     selfInfo: 'معلوماتي الشخصية',
     accountSetting: 'إعدادات الحساب',

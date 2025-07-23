@@ -2935,6 +2935,7 @@ export const PC_TEXT = {
       woman: 'Feminino'
     },
     demand: 'Demanda',
+    requirements: 'Requisitos',
     permission: 'Permissão',
     selfInfo: 'Informações Pessoais',
     accountSetting: 'Configuração da Conta',

@@ -2924,6 +2924,7 @@ export const PC_TEXT = {
       woman: 'Perempuan'
     },
     demand: 'Permintaan',
+    requirements: 'Persyaratan',
     permission: 'Izin',
     selfInfo: 'Informasi Pribadi',
     accountSetting: 'Pengaturan Akun',

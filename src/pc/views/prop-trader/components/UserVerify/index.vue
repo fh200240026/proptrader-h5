@@ -12,7 +12,7 @@
       <div class="card-desc">{{ $t('PC.VERIFY.accountOpening.accountOpeningTip') }}</div>
       <div class="info-content">
         <div class="info-item">
-          <div class="item-title">{{ $t('PC.VERIFY.demand') }}</div>
+          <div class="item-title">{{ $t('PC.VERIFY.requirements') }}</div>
           <div class="item-v-state">
             <span class="item-v-icon">
               <el-icon
@@ -71,7 +71,7 @@
       <div class="card-desc">{{ $t('PC.VERIFY.identification.tip') }}</div>
       <div class="info-content">
         <div class="info-item">
-          <div class="item-title">{{ $t('PC.VERIFY.demand') }}</div>
+          <div class="item-title">{{ $t('PC.VERIFY.requirements') }}</div>
           <div class="item-v-state">
             <span class="item-v-icon">
               <el-icon

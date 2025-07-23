@@ -2921,6 +2921,7 @@ export const PC_TEXT = {
       woman: 'Nữ'
     },
     demand: 'Yêu cầu',
+    requirements: 'Yêu cầu',
     permission: 'Quyền hạn',
     selfInfo: 'Thông tin cá nhân',
     accountSetting: 'Cài đặt tài khoản',
