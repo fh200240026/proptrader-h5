@@ -2725,7 +2725,7 @@ export const PC_TEXT = {
       },
       WORK: {
         TITLE: 'Cách <span style="color:#3B76EC">Thử thách V Prop Trader</span> hoạt động',
-        DESC: 'Vượt qua Giai đoạn Thử thách và Đánh giá để trở thành Prop Trader.',
+        DESC: 'Vượt qua Giai đoạn Thử thách và Đánh giá để trở thành funded Trader.',
         INSTANT: 'Ngay lập tức',
         STEP1: '1 Bước',
         STEP2: '2 Bước',
@@ -2779,6 +2779,24 @@ export const PC_TEXT = {
           CARD_03_LI_1: 'Không có mục tiêu lợi nhuận',
           CARD_03_LI_2: 'Thua lỗ tối đa: 6%',
           CARD_03_LI_3: 'Được hoàn phí khi rút lần đầu'
+        },
+        FUNDED_ACCOUNT: 'Tài Khoản Được Tài Trợ',
+        NEW_CARD: {
+          CARD_01_STEP_01_TITLE: 'Đánh Giá',
+          CARD_01_STEP_01_CONTENT:
+            'Tài khoản 1 Bước của V Prop Trader được thiết kế để phát triển trader bằng cách xây dựng thói quen giao dịch kỷ luật và hiệu quả. Người tham gia thể hiện kỹ năng bằng cách đạt được Mục Tiêu Giao Dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro chính. Khi hoàn thành thành công, trader sẽ tiến tới Tài Khoản Được Tài Trợ.',
+          CARD_01_STEP_02_TITLE: 'Thử Thách',
+          CARD_01_STEP_02_CONTENT:
+            'Bước đầu tiên của Thử Thách 2 Bước V Prop Trader được thiết kế để đánh giá kỷ luật và sự nhất quán trong giao dịch của bạn. Trader phải đạt được các mục tiêu lợi nhuận và rủi ro cụ thể trong khi tuân theo Mục Tiêu Giao Dịch của chúng tôi, nhấn mạnh vào quản lý rủi ro hợp lý.\nHoàn thành thành công bước này sẽ chuyển sang Giai đoạn Đánh Giá.',
+          CARD_02_STEP_02_TITLE: 'Đánh Giá',
+          CARD_02_STEP_02_CONTENT:
+            'Trong Bước Đánh Giá, trader phải chứng minh rằng họ có thể duy trì hiệu suất và tuân thủ các thông số rủi ro tương tự trong điều kiện thực tế. Bước này củng cố tính nhất quán và kỷ luật trước khi tiến tới tài khoản được tài trợ.',
+          CARD_03_CONTENT_0:
+            'Bằng cách chọn Tài Khoản Tức Thì, trader có thể bỏ qua toàn bộ quá trình đánh giá và có quyền truy cập ngay vào tài khoản giao dịch được tài trợ. Mô hình tăng tốc này được thiết kế cho các trader tự tin và có kinh nghiệm sẵn sàng hoạt động trong điều kiện thị trường thực từ ngày đầu tiên. Là Trader Được Tài Trợ, họ có thể giao dịch với vốn thực và kiếm phần chia lợi nhuận mà không cần hoàn thành bất kỳ giai đoạn thử thách nào.',
+          CARD_03_CONTENT_1:
+            'Bằng cách hoàn thành thành công bước đánh giá, trader thể hiện năng lực giao dịch của họ. Là Trader V Prop Được Chứng Nhận, họ có quyền truy cập vào tài khoản được tài trợ, cho phép họ giao dịch và kiếm lợi nhuận thực. Ngoài ra, họ đủ điều kiện để được hoàn lại phí đã thanh toán cho tài khoản.',
+          CARD_03_CONTENT_2:
+            'Sau khi hoàn thành thành công cả hai bước, bạn sẽ trở thành Trader V Prop Chính Thức. Bạn sẽ có quyền truy cập vào tài khoản được tài trợ, bắt đầu kiếm lợi nhuận thực và đủ điều kiện để được hoàn lại toàn bộ phí thử thách khi nhận khoản thanh toán đầu tiên.'
         }
       },
       CHALLENGE: {

@@ -2726,7 +2726,7 @@ export const PC_TEXT = {
       },
       WORK: {
         TITLE: 'Bagaimana <span style="color:#3B76EC">Cabaran V Prop Trader</span> Berfungsi',
-        DESC: 'Lulus Fasa Cabaran dan Fasa Penilaian dengan jayanya untuk menjadi Prop Trader.',
+        DESC: 'Lulus Fasa Cabaran dan Fasa Penilaian dengan jayanya untuk menjadi funded Trader.',
         INSTANT: 'Segera',
         STEP1: '1 Langkah',
         STEP2: '2 Langkah',
@@ -2780,6 +2780,24 @@ export const PC_TEXT = {
           CARD_03_LI_1: 'Tiada sasaran keuntungan',
           CARD_03_LI_2: 'Kerugian maksimum: 6%',
           CARD_03_LI_3: 'Dapatkan bayaran balik pada pengeluaran pertama'
+        },
+        FUNDED_ACCOUNT: 'Akaun Dibiayai',
+        NEW_CARD: {
+          CARD_01_STEP_01_TITLE: 'Penilaian',
+          CARD_01_STEP_01_CONTENT:
+            'Akaun 1 Langkah V Prop Trader direka untuk membangunkan peniaga dengan menanamkan tabiat perdagangan yang berdisiplin dan berkesan. Peserta menunjukkan kemahiran mereka dengan memenuhi Matlamat Perdagangan kami, yang berasaskan prinsip pengurusan risiko utama. Setelah selesai dengan jayanya, peniaga maju ke Akaun Dibiayai.',
+          CARD_01_STEP_02_TITLE: 'Cabaran',
+          CARD_01_STEP_02_CONTENT:
+            'Langkah pertama Cabaran 2 Langkah V Prop Trader direka untuk menilai disiplin dan konsistensi perdagangan anda. Peniaga mesti memenuhi sasaran keuntungan dan risiko tertentu sambil mengikut Matlamat Perdagangan kami yang menekankan pengurusan risiko yang kukuh.\nPenyelesaian jayanya membawa kepada kemajuan ke Fasa Penilaian.',
+          CARD_02_STEP_02_TITLE: 'Penilaian',
+          CARD_02_STEP_02_CONTENT:
+            'Dalam Langkah Penilaian, peniaga mesti membuktikan mereka boleh mengekalkan prestasi dan mematuhi parameter risiko yang sama dalam keadaan realistik. Langkah ini mengukuhkan konsistensi dan disiplin sebelum maju ke akaun dibiayai.',
+          CARD_03_CONTENT_0:
+            'Dengan memilih Akaun Segera, peniaga boleh melangkau sepenuhnya proses penilaian dan mendapatkan akses segera ke akaun perdagangan yang dibiayai. Model laluan pantas ini direka untuk peniaga yakin dan berpengalaman yang bersedia untuk berprestasi dalam keadaan pasaran langsung dari hari pertama. Sebagai Peniaga Dibiayai, mereka boleh berdagang modal sebenar dan memperoleh bahagian keuntungan tanpa melengkapkan fasa cabaran.',
+          CARD_03_CONTENT_1:
+            'Dengan berjaya menyelesaikan langkah penilaian, peniaga menunjukkan kemahiran perdagangan mereka. Sebagai Peniaga V Prop Bertauliah, mereka mendapat akses ke akaun dibiayai, membolehkan mereka berdagang dan memperoleh keuntungan sebenar. Selain itu, mereka layak untuk bayaran balik yuran yang dibayar untuk akaun tersebut.',
+          CARD_03_CONTENT_2:
+            'Setelah berjaya menyelesaikan kedua-dua langkah, anda menjadi Peniaga V Prop Rasmi. Anda akan mendapat akses ke akaun dibiayai, mula memperoleh keuntungan sebenar, dan layak untuk bayaran balik penuh yuran cabaran pada pembayaran pertama anda.'
         }
       },
       CHALLENGE: {
