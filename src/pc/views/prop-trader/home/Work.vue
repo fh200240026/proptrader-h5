@@ -98,11 +98,15 @@ const card1Data = computed(() => ({
   stepTitle:
     type.value === 3
       ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_TITLE')
-      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE'),
+      : type.value === 1
+        ? t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_01_STEP_01_TITLE')
+        : t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_01_STEP_02_TITLE'),
   stepContent:
     type.value === 3
       ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_01_CONTENT')
-      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT'),
+      : type.value === 1
+        ? t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_01_STEP_01_CONTENT')
+        : t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_01_STEP_02_CONTENT'),
   list:
     type.value === 3
       ? [
@@ -123,11 +127,11 @@ const card2Data = computed(() => ({
   stepTitle:
     type.value === 3
       ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_TITLE')
-      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.EVALUATION_PHASE'),
+      : t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_02_STEP_02_TITLE'),
   stepContent:
     type.value === 3
       ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_02_CONTENT')
-      : t('PC.PROP_TRADER.HOME.WORK.EVALUATION.CHALLENGE_PHASE_CONTENT'),
+      : t('PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_02_STEP_02_CONTENT'),
   list:
     type.value === 3
       ? [
@@ -145,14 +149,11 @@ const card2Data = computed(() => ({
 
 const card3Data = computed(() => ({
   number: `0${type.value < 3 ? type.value + 1 : 3}`,
-  stepTitle:
-    type.value === 3
-      ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_TITLE')
-      : t('PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.TITLE'),
+  stepTitle: t('PC.PROP_TRADER.HOME.WORK.FUNDED_ACCOUNT'),
   stepContent:
     type.value === 3
       ? t('PC.PROP_TRADER.HOME.WORK.CLIMBER.CARD_03_CONTENT')
-      : t(`PC.PROP_TRADER.HOME.WORK.BECOME_PROP_TRADER.ELITE_CONTENT_${type.value}`),
+      : t(`PC.PROP_TRADER.HOME.WORK.NEW_CARD.CARD_03_CONTENT_${type.value}`),
   list:
     type.value === 3
       ? [

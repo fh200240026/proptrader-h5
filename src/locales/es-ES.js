@@ -2742,7 +2742,7 @@ export const PC_TEXT = {
       },
       WORK: {
         TITLE: 'Cómo funciona el <span style="color:#3B76EC">Reto V Prop Trader</span>',
-        DESC: 'Aprueba con éxito la Fase de Reto y la Fase de Evaluación para convertirte en un Prop Trader.',
+        DESC: 'Aprueba con éxito la Fase de Reto y la Fase de Evaluación para convertirte en un funded Trader.',
         INSTANT: 'Instantáneo',
         STEP1: '1 Paso',
         STEP2: '2 Pasos',
@@ -2796,6 +2796,24 @@ export const PC_TEXT = {
           CARD_03_LI_1: 'Sin objetivo de beneficio',
           CARD_03_LI_2: 'Pérdida máxima: 6%',
           CARD_03_LI_3: 'Reembolso en el primer retiro'
+        },
+        FUNDED_ACCOUNT: 'Cuenta Financiada',
+        NEW_CARD: {
+          CARD_01_STEP_01_TITLE: 'Evaluación',
+          CARD_01_STEP_01_CONTENT:
+            'La Cuenta de 1 Paso de V Prop Trader está diseñada para desarrollar traders inculcando hábitos de trading disciplinados y efectivos. Los participantes demuestran sus habilidades cumpliendo con nuestros Objetivos de Trading, basados en principios clave de gestión de riesgos. Al completarlo con éxito, los traders avanzan a una Cuenta Financiada.',
+          CARD_01_STEP_02_TITLE: 'Desafío',
+          CARD_01_STEP_02_CONTENT:
+            'El primer paso del Desafío de 2 Pasos de V Prop Trader está diseñado para evaluar tu disciplina y consistencia en el trading. Los traders deben cumplir objetivos específicos de ganancias y riesgos siguiendo nuestros Objetivos de Trading, que enfatizan una sólida gestión de riesgos.\nLa finalización exitosa de este paso conduce al avance a la Fase de Evaluación.',
+          CARD_02_STEP_02_TITLE: 'Evaluación',
+          CARD_02_STEP_02_CONTENT:
+            'En el Paso de Evaluación, los traders deben demostrar que pueden mantener el rendimiento y adherirse a los mismos parámetros de riesgo en condiciones realistas. Este paso refuerza la consistencia y disciplina antes de avanzar a una cuenta financiada.',
+          CARD_03_CONTENT_0:
+            'Al elegir la Cuenta Instantánea, los traders pueden omitir por completo el proceso de evaluación y obtener acceso inmediato a una cuenta de trading financiada. Este modelo acelerado está diseñado para traders seguros y experimentados que están listos para operar en condiciones de mercado reales desde el primer día. Como Trader Financiado, pueden operar con capital real y ganar participaciones en las ganancias sin completar fases de desafío.',
+          CARD_03_CONTENT_1:
+            'Al completar con éxito el paso de evaluación, los traders demuestran su competencia en trading. Como Traders Certificados de V Prop, obtienen acceso a una cuenta financiada, lo que les permite operar y obtener ganancias reales. Además, se vuelven elegibles para un reembolso de la tarifa pagada por la cuenta.',
+          CARD_03_CONTENT_2:
+            'Después de completar con éxito ambos pasos, te conviertes en un Trader Oficial de V Prop. Obtendrás acceso a una cuenta financiada, comenzarás a ganar ganancias reales y serás elegible para un reembolso completo de la tarifa del desafío en tu primer pago.'
         }
       },
       CHALLENGE: {

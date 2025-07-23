@@ -2796,8 +2796,8 @@ export const PC_TEXT = {
         'li4-1': 'Payout Circle'
       },
       WORK: {
-        TITLE: 'How the <span style="color:#3B76EC">V Prop Trader Challeng</span> Works',
-        DESC: 'Successfully pass the Challenge Phase and Evaluation Phase to become a Prop Trader.',
+        TITLE: 'How the <span style="color:#3B76EC">V Prop Trader Challenge</span> Works',
+        DESC: 'Successfully pass the steps to become a funded trader.',
         INSTANT: 'Instant',
         STEP1: '1 Step',
         STEP2: '2 Step',
@@ -2851,6 +2851,21 @@ export const PC_TEXT = {
           CARD_03_LI_1: 'No profit target',
           CARD_03_LI_2: 'Maximum Loss: 6%',
           CARD_03_LI_3: 'Get refunded upon first withdrawal'
+        },
+        FUNDED_ACCOUNT: 'Funded Account',
+        NEW_CARD: {
+          CARD_01_STEP_01_TITLE: 'Evaluation',
+          CARD_01_STEP_01_CONTENT:
+            'The V Prop Trader 1 Step Account is crafted to develop traders by instilling disciplined and effective trading habits. Participants demonstrate their skills by meeting our Trading Objectives, which are grounded in key risk management principles. Upon successful completion, traders progress to a Funded Account.',
+          CARD_01_STEP_02_TITLE: 'Challenge',
+          CARD_01_STEP_02_CONTENT:
+            'The first step of the V Prop Trader 2-Step Challenge is designed to evaluate your trading discipline and consistency. Traders must meet specific profit and risk targets while following our Trading Objectives, which emphasize sound risk management.\nSuccessful completion of this step leads to advancement to the Evaluation Phase.',
+          CARD_02_STEP_02_TITLE: 'Evaluation',
+          CARD_02_STEP_02_CONTENT:
+            'In the Evaluation Step, traders must prove they can maintain performance and adhere to the same risk parameters under realistic conditions. This step reinforces consistency and discipline before progressing to a funded account.',
+          CARD_03_CONTENT_0: `By choosing the Instant Account, traders can skip the evaluation process entirely and gain immediate access to a funded trading account. This fast-track model is designed for confident and experienced traders who are ready to perform in live market conditions from day one. As a Funded Trader, they can trade real capital and earn profit shares without completing any challenge phases.`,
+          CARD_03_CONTENT_1: `By successfully completing the evaluation step, traders demonstrate their trading proficiency. As certified V Prop Traders, they gain access to a funded account, enabling them to trade and earn real profits. Additionally, they become eligible for a refund of the fee paid for the account.`,
+          CARD_03_CONTENT_2: `After successfully completing both steps, you become an official V Prop Trader. You'll gain access to a funded account, start earning real profits, and become eligible for a full refund of the challenge fee upon your first payout.`
         }
       },
       CHALLENGE: {

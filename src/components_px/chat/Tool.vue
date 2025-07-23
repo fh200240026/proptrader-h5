@@ -37,7 +37,7 @@ const handleOutside = () => {
   color: #fff;
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 100px;
   cursor: pointer;
   z-index: 9999;
 }

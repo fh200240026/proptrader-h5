@@ -2728,7 +2728,7 @@ export const PC_TEXT = {
       },
       WORK: {
         TITLE: 'Bagaimana <span style="color:#3B76EC">Tantangan V Prop Trader</span> Bekerja',
-        DESC: 'Berhasil melewati Fase Tantangan dan Fase Evaluasi untuk menjadi Prop Trader.',
+        DESC: 'Berhasil melewati Fase Tantangan dan Fase Evaluasi untuk menjadi funded Trader.',
         INSTANT: 'Instan',
         STEP1: '1 Langkah',
         STEP2: '2 Langkah',
@@ -2782,6 +2782,24 @@ export const PC_TEXT = {
           CARD_03_LI_1: 'Tidak ada target profit',
           CARD_03_LI_2: 'Kerugian maksimal: 6%',
           CARD_03_LI_3: 'Dapatkan pengembalian dana saat penarikan pertama'
+        },
+        FUNDED_ACCOUNT: 'Akun Didanai',
+        NEW_CARD: {
+          CARD_01_STEP_01_TITLE: 'Evaluasi',
+          CARD_01_STEP_01_CONTENT:
+            'Akun 1 Langkah V Prop Trader dirancang untuk mengembangkan trader dengan menanamkan kebiasaan trading yang disiplin dan efektif. Peserta menunjukkan keterampilan mereka dengan memenuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko utama. Setelah berhasil menyelesaikan, trader melanjutkan ke Akun Didanai.',
+          CARD_01_STEP_02_TITLE: 'Tantangan',
+          CARD_01_STEP_02_CONTENT:
+            'Langkah pertama Tantangan 2 Langkah V Prop Trader dirancang untuk mengevaluasi disiplin dan konsistensi trading Anda. Trader harus memenuhi target profit dan risiko tertentu sambil mengikuti Tujuan Trading kami yang menekankan manajemen risiko yang baik.\nPenyelesaian sukses langkah ini mengarah ke kemajuan ke Fase Evaluasi.',
+          CARD_02_STEP_02_TITLE: 'Evaluasi',
+          CARD_02_STEP_02_CONTENT:
+            'Dalam Langkah Evaluasi, trader harus membuktikan bahwa mereka dapat mempertahankan kinerja dan mematuhi parameter risiko yang sama dalam kondisi realistis. Langkah ini memperkuat konsistensi dan disiplin sebelum melanjutkan ke akun didanai.',
+          CARD_03_CONTENT_0:
+            'Dengan memilih Akun Instan, trader dapat melewati seluruh proses evaluasi dan mendapatkan akses langsung ke akun trading yang didanai. Model jalur cepat ini dirancang untuk trader percaya diri dan berpengalaman yang siap tampil dalam kondisi pasar langsung sejak hari pertama. Sebagai Trader Didanai, mereka dapat trading dengan modal nyata dan mendapatkan bagi hasil tanpa menyelesaikan fase tantangan apa pun.',
+          CARD_03_CONTENT_1:
+            'Dengan berhasil menyelesaikan langkah evaluasi, trader menunjukkan kemahiran trading mereka. Sebagai Trader V Prop Bersertifikat, mereka mendapatkan akses ke akun didanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan nyata. Selain itu, mereka berhak atas pengembalian biaya yang dibayarkan untuk akun tersebut.',
+          CARD_03_CONTENT_2:
+            'Setelah berhasil menyelesaikan kedua langkah, Anda menjadi Trader V Prop Resmi. Anda akan mendapatkan akses ke akun didanai, mulai mendapatkan keuntungan nyata, dan berhak atas pengembalian penuh biaya tantangan pada pembayaran pertama Anda.'
         }
       },
       CHALLENGE: {
