@@ -123,7 +123,8 @@ const handleSendCode = async () => {
     sendCodeLoading.value = true
     await sendVerificationCodeApi({
       email: formData.email,
-      type: 1 // 1 表示忘记密码类型
+      type: 1, // 1 表示忘记密码类型
+      platformType: 1
     })
     showToast(MESSAGES.SUCCESS.SEND_CODE)
     startCooldown()
@@ -271,15 +272,15 @@ const handleSubmit = async () => {
             font-family: $font-family-bold;
           }
 
-          &:-webkit-autofill,
-          &:-webkit-autofill:hover,
-          &:-webkit-autofill:focus,
-          &:-webkit-autofill:active {
-            -webkit-text-fill-color: $text-white-0 !important;
-            box-shadow: 0 0 0 30px $field-bg-1 inset !important;
-            transition: background-color 5000s ease-in-out 0s;
-            caret-color: $text-white-0;
-          }
+          // &:-webkit-autofill,
+          // &:-webkit-autofill:hover,
+          // &:-webkit-autofill:focus,
+          // &:-webkit-autofill:active {
+          //   -webkit-text-fill-color: $text-white-0 !important;
+          //   box-shadow: 0 0 0 30px $field-bg-1 inset !important;
+          //   transition: background-color 5000s ease-in-out 0s;
+          //   caret-color: $text-white-0;
+          // }
         }
       }
 

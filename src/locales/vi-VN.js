@@ -933,7 +933,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       CHECK: 'Kiểm tra',
       EDIT: 'Chỉnh sửa',
       LOGOUT: 'Đăng xuất',
-      DETAILS: 'Chi tiết'
+      DETAILS: 'Chi tiết',
+      MY_INFORMATION: 'Thông tin của tôi'
     },
     LOGOUT_DIALOG: {
       TITLE: 'Đăng xuất',

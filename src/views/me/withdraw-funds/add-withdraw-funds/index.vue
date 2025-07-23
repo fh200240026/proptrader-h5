@@ -348,7 +348,7 @@ const handleAccountSelect = async account => {
             height: 44px;
             background: $bg-white-0;
             color: $primary-color;
-            font-size: 14px;
+            font-size: 12px;
             border-radius: 8px;
           }
         }

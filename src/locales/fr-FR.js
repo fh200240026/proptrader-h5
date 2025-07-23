@@ -943,7 +943,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       CHECK: 'Vérifier',
       EDIT: 'Modifier',
       LOGOUT: 'Déconnexion',
-      DETAILS: 'Détails'
+      DETAILS: 'Détails',
+      MY_INFORMATION: 'Mes informations'
     },
     LOGOUT_DIALOG: {
       TITLE: 'Déconnexion',

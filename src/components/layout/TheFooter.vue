@@ -187,8 +187,10 @@ const socialLinks = ref([
 
   &::before {
     position: absolute;
-    right: -3.298rem;
     bottom: -6.549rem;
+
+    // right: -3.298rem;
+    left: 3.298rem;
     z-index: 1;
     width: 19.898rem;
     height: 12.869rem;
@@ -200,6 +202,7 @@ const socialLinks = ref([
     content: '';
 
     // border-radius: 19.89rem;
+
     border-radius: 50%;
     opacity: 0.2;
     filter: blur(1.421rem);

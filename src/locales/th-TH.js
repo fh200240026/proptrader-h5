@@ -928,7 +928,8 @@ export const TEXTS = {
       CHECK: 'ตรวจสอบ',
       EDIT: 'แก้ไข',
       LOGOUT: 'ออกจากระบบ',
-      DETAILS: 'รายละเอียด'
+      DETAILS: 'รายละเอียด',
+      MY_INFORMATION: 'ข้อมูลของฉัน'
     },
     LOGOUT_DIALOG: {
       TITLE: 'ออกจากระบบ',

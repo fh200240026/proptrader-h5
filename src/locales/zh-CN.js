@@ -927,7 +927,8 @@ export const TEXTS = {
       CHECK: '检查',
       EDIT: '编辑',
       LOGOUT: '退出登录',
-      DETAILS: '详情'
+      DETAILS: '详情',
+      MY_INFORMATION: '我的信息'
     },
     LOGOUT_DIALOG: {
       TITLE: '退出登录',

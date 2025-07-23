@@ -934,7 +934,8 @@ export const TEXTS = {
       CHECK: 'जांचें',
       EDIT: 'संपादित करें',
       LOGOUT: 'लॉगआउट',
-      DETAILS: 'विवरण'
+      DETAILS: 'विवरण',
+      MY_INFORMATION: 'मेरी जानकारी'
     },
     LOGOUT_DIALOG: {
       TITLE: 'लॉगआउट',

@@ -13,7 +13,10 @@ export async function withdrawFundsApi(params) {
     '/user/funds/withdraw',
     {
       method: 'POST',
-      data: params
+      data: {
+        ...params,
+        platformType: 1
+      }
     },
     {
       path: 'withdraw-funds.js',

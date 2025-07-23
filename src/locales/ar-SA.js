@@ -935,7 +935,8 @@ export const TEXTS = {
       CHECK: 'تحقق',
       EDIT: 'تعديل',
       LOGOUT: 'تسجيل الخروج',
-      DETAILS: 'التفاصيل'
+      DETAILS: 'التفاصيل',
+      MY_INFORMATION: 'المعلومات الشخصية'
     },
     LOGOUT_DIALOG: {
       TITLE: 'تسجيل الخروج',
