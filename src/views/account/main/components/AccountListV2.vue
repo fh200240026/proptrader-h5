@@ -177,10 +177,10 @@
                 >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
               > -->
               <span
-                class="payment-method pay-later-method-container"
+                class="payment-method pay-later-method"
                 v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
               >
-                <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
+                {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
               </span>
               <span
                 class="payment-method free-method"
@@ -1571,8 +1571,70 @@ const showFortexVideo = url => {
       border: none;
     }
 
-    .normal-method,
-    .free-method,
+    .normal-method {
+      position: relative;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-variation-settings: 'opsz' auto;
+      background: linear-gradient(90deg, #fdb739 0%, #f36e41 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      line-height: normal;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      overflow: hidden;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(180deg, #fdb739 0%, #f36d42 100%);
+        content: '';
+        border-radius: 4px;
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+    }
+
+    .free-method {
+      position: relative;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-variation-settings: 'opsz' auto;
+      background: linear-gradient(90deg, #0eeeb3 0%, #02a7ef 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      line-height: normal;
+      text-transform: capitalize;
+      letter-spacing: 0;
+      overflow: hidden;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        background: linear-gradient(180deg, #0ff0b3 0%, #02a7f0 100%);
+        content: '';
+        border-radius: 4px;
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+    }
+
     .pay-later-method-container {
       position: relative;
       padding: 4px 10px;
@@ -1598,15 +1660,16 @@ const showFortexVideo = url => {
     .pay-later-method {
       display: inline-block;
       padding: 4px 10px;
-      background: rgb(255 255 255 / 10%);
-      color: #fff;
+      border: 1px solid #0ff0b3;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
       font-size: 12px;
       font-weight: 500;
       line-height: normal;
       letter-spacing: 0;
-      font-variation-settings: initial;
-      background-clip: initial;
-      -webkit-text-fill-color: #fff;
+      font-variation-settings: 'opsz' auto;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .trading-goals {

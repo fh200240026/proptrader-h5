@@ -1,5 +1,16 @@
 import { apiAdapter } from '@server/request/api-adapter'
 
+// 社交媒体类型映射 - 根据实际接口数据
+const SOCIAL_MEDIA_TYPE_MAP = {
+  0: 'x',
+  1: 'discord',
+  2: 'facebook',
+  3: 'instagram',
+  4: 'tiktok',
+  5: 'linkedin',
+  6: 'youtube'
+}
+
 /**
  * 获取首页详细数据
  * @returns {Promise<{
@@ -59,6 +70,12 @@ import { apiAdapter } from '@server/request/api-adapter'
  *       score: number,
  *       dataContent: string,
  *       socialMediaLogo: string
+ *     }>,
+ *     socialMediaData: Array<{
+ *       type: number,
+ *       link: string,
+ *       name?: string,
+ *       platform?: string
  *     }>
  *   }
  * }>}
@@ -91,7 +108,8 @@ const transformApiData = (data = {}) => {
       productData = [],
       evaluateData = [],
       payoutData = [],
-      pcVideoData = []
+      pcVideoData = [],
+      socialMediaData = []
     } = data
 
     const result = {
@@ -149,6 +167,12 @@ const transformApiData = (data = {}) => {
         score: item.score || 0,
         dataContent: item.dataContent || '',
         socialMediaLogo: item.socialMediaLogo || ''
+      })),
+      socialMediaData: socialMediaData.map(item => ({
+        type: item.type || 0,
+        link: item.link || '',
+        name: getSocialMediaName(item.type),
+        platform: getSocialMediaPlatform(item.type)
       }))
     }
     console.log('transformApiData output:', result)
@@ -161,7 +185,27 @@ const transformApiData = (data = {}) => {
       productData: [],
       evaluateData: [],
       payoutData: [],
-      pcVideoData: []
+      pcVideoData: [],
+      socialMediaData: []
     }
   }
+}
+
+// 获取社交媒体名称
+const getSocialMediaName = type => {
+  const nameMap = {
+    0: 'X', // type 0 -> X
+    1: 'Discord', // type 1 -> Discord
+    2: 'Facebook', // type 2 -> Facebook
+    3: 'Instagram', // type 3 -> Instagram
+    4: 'TikTok', // type 4 -> TikTok
+    5: 'LinkedIn', // type 5 -> LinkedIn
+    6: 'YouTube' // type 6 -> YouTube
+  }
+  return nameMap[type] || 'Unknown'
+}
+
+// 获取社交媒体平台标识
+const getSocialMediaPlatform = type => {
+  return SOCIAL_MEDIA_TYPE_MAP[type] || 'unknown'
 }

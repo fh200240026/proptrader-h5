@@ -733,8 +733,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Start Phase Evaluation',
-        START_PROP_TRADER_ACCOUNT: 'Start Your Prop Trader Account',
+        START_PHASE_EVALUATION: 'Start Evaluation Step',
+        START_PROP_TRADER_ACCOUNT: 'Start Funded Account',
         REFRESH: 'Refresh'
       },
       REFRESH_MESSAGES: {
@@ -922,7 +922,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       }
     },
     PAYOUT_SECTION: {
-      TITLE: 'Pay out',
+      TITLE: 'Payout',
       SUBTITLE: 'Ready to request your payout?',
       DESCRIPTION:
         'Please click on the request payout button then proceed to fill the required information, our team will reach out to you for further advancements.',
@@ -1223,7 +1223,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       }
     },
     PAY_OUT: {
-      TITLE: 'Pay out',
+      TITLE: 'Payout',
       DESCRIPTION:
         'Use this form to request a new payout, we will verify and get in touch with you for further advancements',
       NOTE_TITLE: 'Trading Account',
@@ -2735,7 +2735,7 @@ export const PC_MENU = {
   ABOUT_US: 'About Us',
   AFFILIATE: 'Affiliate',
   ACCOUNT: 'Accounts Overview',
-  PAY_OUT: 'Pay out',
+  PAY_OUT: 'Payout',
   BILLING: 'Billing',
   LEADERBOARD: 'Leaderboard',
   PLATFORMS: 'Trading Platforms',
@@ -3045,6 +3045,7 @@ export const PC_TEXT = {
       woman: 'Female'
     },
     demand: 'Demand',
+    requirements: 'Requirements',
     permission: 'Permission',
     selfInfo: 'Self Information',
     accountSetting: 'Account Setting',

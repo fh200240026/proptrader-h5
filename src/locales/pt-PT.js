@@ -727,8 +727,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Iniciar Fase de Avaliação',
-        START_PROP_TRADER_ACCOUNT: 'Iniciar sua Conta Prop Trader',
+        START_PHASE_EVALUATION: 'Iniciar Etapa de Avaliação',
+        START_PROP_TRADER_ACCOUNT: 'Iniciar Conta Financiada',
         REFRESH: 'Atualizar'
       },
       REFRESH_MESSAGES: {
@@ -2962,6 +2962,7 @@ export const PC_TEXT = {
       woman: 'Feminino'
     },
     demand: 'Demanda',
+    requirements: 'Requisitos',
     permission: 'Permissão',
     selfInfo: 'Informações Pessoais',
     accountSetting: 'Configuração da Conta',

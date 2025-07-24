@@ -720,8 +720,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Mulai Fase Evaluasi',
-        START_PROP_TRADER_ACCOUNT: 'Mulai Akun Prop Trader Anda',
+        START_PHASE_EVALUATION: 'Mulai Tahap Evaluasi',
+        START_PROP_TRADER_ACCOUNT: 'Mulai Akun Prop Trader',
         REFRESH: 'Perbarui'
       },
       REFRESH_MESSAGES: {
@@ -2951,6 +2951,7 @@ export const PC_TEXT = {
       woman: 'Perempuan'
     },
     demand: 'Permintaan',
+    requirements: 'Persyaratan',
     permission: 'Izin',
     selfInfo: 'Informasi Pribadi',
     accountSetting: 'Pengaturan Akun',

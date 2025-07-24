@@ -1,26 +1,14 @@
 <template>
   <div class="icon-links-container">
     <div class="icon-row social-media-icons">
-      <a :href="socialLinks.facebook.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-facebook@2x.png" alt="Facebook" />
-      </a>
-      <a :href="socialLinks.x.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-x@2x.png" alt="X" />
-      </a>
-      <a :href="socialLinks.instagram.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-instagram@2x.png" alt="Instagram" />
-      </a>
-      <a :href="socialLinks.youtube.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-youtube@2x.png" alt="YouTube" />
-      </a>
-      <a :href="socialLinks.discord.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-discord@2x.png" alt="Discord" />
-      </a>
-      <a :href="socialLinks.linkedin.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-linkedin@2x.png" alt="LinkedIn" />
-      </a>
-      <a :href="socialLinks.tiktok.url" target="_blank" class="icon-link">
-        <img src="@/assets/images/home/home-link-tiktok@2x.png" alt="TikTok" />
+      <a
+        v-for="social in socialLinks"
+        :key="social.platform"
+        :href="social.link"
+        target="_blank"
+        class="icon-link"
+      >
+        <img :src="getSocialMediaIcon(social.platform)" :alt="social.name" />
       </a>
     </div>
     <div class="icon-row payment-icons">
@@ -44,15 +32,55 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { SOCIAL_MEDIA_CONFIG } from '@/config'
+import { ref, computed, onMounted } from 'vue'
+import { useHomeDataStore } from '@/stores/home-data'
+
+// Import social media icons
+import iconFacebook from '@/assets/images/home/home-link-facebook@2x.png'
+import iconX from '@/assets/images/home/home-link-x@2x.png'
+import iconInstagram from '@/assets/images/home/home-link-instagram@2x.png'
+import iconYoutube from '@/assets/images/home/home-link-youtube@2x.png'
+import iconDiscord from '@/assets/images/home/home-link-discord@2x.png'
+import iconLinkedin from '@/assets/images/home/home-link-linkedin@2x.png'
+import iconTiktok from '@/assets/images/home/home-link-tiktok@2x.png'
 
 defineOptions({
   name: 'IconLinks'
 })
 
+const homeDataStore = useHomeDataStore()
+
+// 社交媒体图标映射
+const socialMediaIconMap = {
+  facebook: iconFacebook,
+  x: iconX,
+  instagram: iconInstagram,
+  youtube: iconYoutube,
+  discord: iconDiscord,
+  linkedin: iconLinkedin,
+  tiktok: iconTiktok
+}
+
+// 获取社交媒体图标
+const getSocialMediaIcon = platform => {
+  return socialMediaIconMap[platform] || ''
+}
+
 // 获取社交媒体链接
-const socialLinks = ref(SOCIAL_MEDIA_CONFIG.socialMediaLinks)
+const socialLinks = computed(() => {
+  return homeDataStore.homeData.socialMediaData || []
+})
+
+// 初始化数据
+onMounted(async () => {
+  if (!homeDataStore.homeData.socialMediaData?.length) {
+    try {
+      await homeDataStore.fetchHomeData()
+    } catch (error) {
+      console.error('Failed to fetch home data:', error)
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>

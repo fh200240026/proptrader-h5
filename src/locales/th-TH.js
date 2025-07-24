@@ -713,7 +713,7 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'เริ่มขั้นตอนการประเมิน',
-        START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชี Prop Trader ของคุณ',
+        START_PROP_TRADER_ACCOUNT: 'เริ่มบัญชีที่ได้รับเงินทุน',
         REFRESH: 'รีเฟรช'
       },
       REFRESH_MESSAGES: {
@@ -2932,6 +2932,7 @@ export const PC_TEXT = {
       woman: 'หญิง'
     },
     demand: 'ความต้องการ',
+    requirements: 'ข้อกำหนด',
     permission: 'สิทธิ์',
     selfInfo: 'ข้อมูลส่วนตัว',
     accountSetting: 'ตั้งค่าบัญชี',

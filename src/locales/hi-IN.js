@@ -718,8 +718,8 @@ export const TEXTS = {
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'फेज इवैल्यूएशन शुरू करें',
-        START_PROP_TRADER_ACCOUNT: 'अपना Prop Trader खाता शुरू करें',
+        START_PHASE_EVALUATION: 'मूल्यांकन चरण शुरू करें',
+        START_PROP_TRADER_ACCOUNT: 'फंडेड खाता शुरू करें',
         REFRESH: 'अपडेट'
       },
       REFRESH_MESSAGES: {
@@ -2952,6 +2952,7 @@ export const PC_TEXT = {
       woman: 'महिला'
     },
     demand: 'मांग',
+    requirements: 'आवश्यकताएँ',
     permission: 'अनुमति',
     selfInfo: 'स्वयं की जानकारी',
     accountSetting: 'खाता सेटिंग',

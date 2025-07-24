@@ -204,6 +204,36 @@ export const mockHomeDataResponse = {
         dataContent: null,
         socialMediaLogo: null
       }
+    ],
+    socialMediaData: [
+      {
+        type: 0,
+        link: 'https://x.com/vproptrader?s=21'
+      },
+      {
+        type: 1,
+        link: 'https://discord.com/invite/NpWvYeHCDG'
+      },
+      {
+        type: 2,
+        link: 'https://www.facebook.com/people/VProp-Trader/61576271160852/'
+      },
+      {
+        type: 3,
+        link: 'https://www.instagram.com/vproptrader/'
+      },
+      {
+        type: 4,
+        link: 'https://www.tiktok.com/@vproptraders'
+      },
+      {
+        type: 5,
+        link: 'https://www.linkedin.com/in/v-prop-trader-443564367/'
+      },
+      {
+        type: 6,
+        link: 'https://www.youtube.com/@Vproptrader'
+      }
     ]
   }
 }

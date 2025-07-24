@@ -717,8 +717,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: 'Bắt đầu đánh giá giai đoạn',
-        START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Prop Trader của bạn',
+        START_PHASE_EVALUATION: 'Bắt đầu bước đánh giá',
+        START_PROP_TRADER_ACCOUNT: 'Bắt đầu tài khoản Funded',
         REFRESH: 'Cập nhật'
       },
       REFRESH_MESSAGES: {
@@ -2948,6 +2948,7 @@ export const PC_TEXT = {
       woman: 'Nữ'
     },
     demand: 'Yêu cầu',
+    requirements: 'Yêu cầu',
     permission: 'Quyền hạn',
     selfInfo: 'Thông tin cá nhân',
     accountSetting: 'Cài đặt tài khoản',

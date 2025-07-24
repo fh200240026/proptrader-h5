@@ -725,8 +725,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: "Commencer la phase d'évaluation",
-        START_PROP_TRADER_ACCOUNT: 'Commencer votre compte Prop Trader',
+        START_PHASE_EVALUATION: "Commencer l'étape d'évaluation",
+        START_PROP_TRADER_ACCOUNT: 'Commencer le compte financé',
         REFRESH: 'Actualiser'
       },
       REFRESH_MESSAGES: {
@@ -2958,6 +2958,7 @@ export const PC_TEXT = {
       woman: 'Femme'
     },
     demand: 'Demande',
+    requirements: 'Exigences',
     permission: 'Autorisation',
     selfInfo: 'Informations personnelles',
     accountSetting: 'Paramètres du compte',

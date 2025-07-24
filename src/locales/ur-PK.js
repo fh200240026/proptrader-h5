@@ -735,7 +735,7 @@ export const TEXTS = {
       },
       BUTTONS: {
         START_PHASE_EVALUATION: 'تشخیصی مرحلہ شروع کریں',
-        START_PROP_TRADER_ACCOUNT: 'اپنا Prop Trader اکاؤنٹ شروع کریں',
+        START_PROP_TRADER_ACCOUNT: 'فنڈڈ اکاؤنٹ شروع کریں',
         REFRESH: 'دوبارہ پڑھیں'
       },
       REFRESH_MESSAGES: {
@@ -2960,6 +2960,7 @@ export const PC_TEXT = {
       woman: 'عورت'
     },
     demand: 'مطالبہ',
+    requirements: 'ضروریات',
     permission: 'اجازت',
     selfInfo: 'ذاتی معلومات',
     accountSetting: 'اکاؤنٹ سیٹنگ',

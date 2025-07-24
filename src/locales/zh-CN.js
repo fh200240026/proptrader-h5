@@ -713,8 +713,8 @@ export const TEXTS = {
         }
       },
       BUTTONS: {
-        START_PHASE_EVALUATION: '开始阶段评估',
-        START_PROP_TRADER_ACCOUNT: '开始您的 Prop Trader 账户',
+        START_PHASE_EVALUATION: '开始评估阶段',
+        START_PROP_TRADER_ACCOUNT: '开始实盘账户',
         REFRESH: '刷新'
       },
       REFRESH_MESSAGES: {
@@ -2916,6 +2916,7 @@ export const PC_TEXT = {
       woman: '女'
     },
     demand: '需求',
+    requirements: '要求',
     permission: '权限',
     selfInfo: '个人信息',
     accountSetting: '账户设置',
