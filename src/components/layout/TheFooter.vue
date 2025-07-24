@@ -92,9 +92,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { motion } from 'motion-v'
-import { SOCIAL_MEDIA_CONFIG } from '@/config'
+import { useHomeDataStore } from '@/stores/home-data'
 // Payment Icons
 import iconMastercard from '@/assets/images/home/icon-mastercard.png'
 import iconVisa from '@/assets/images/home/icon-visa.png'
@@ -112,6 +112,9 @@ import iconYoutube from '@/assets/images/home/icon-youtube.png'
 
 defineOptions({ name: 'TheFooter' })
 
+const homeDataStore = useHomeDataStore()
+
+// 支付方式图标
 const paymentIcons = ref([
   { id: 'mastercard', src: iconMastercard },
   { id: 'visa', src: iconVisa },
@@ -120,45 +123,44 @@ const paymentIcons = ref([
   { id: 'paysafecard', src: iconPaysafeCard }
 ])
 
-const socialLinks = ref([
-  { id: 'twitter', name: 'X', icon: iconTwitter, url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.x.url },
-  {
-    id: 'discord',
-    name: 'Discord',
-    icon: iconDiscord,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.discord.url
-  },
-  {
-    id: 'instagram',
-    name: 'Instagram',
-    icon: iconInstagram,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.instagram.url
-  },
-  {
-    id: 'youtube',
-    name: 'YouTube',
-    icon: iconYoutube,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.youtube.url
-  },
-  {
-    id: 'facebook',
-    name: 'Facebook',
-    icon: iconFacebook,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.facebook.url
-  },
-  {
-    id: 'tiktok',
-    name: 'TikTok',
-    icon: iconTiktok,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.tiktok.url
-  },
-  {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    icon: iconLinkedin,
-    url: SOCIAL_MEDIA_CONFIG.socialMediaLinks.linkedin.url
+// 社交媒体图标映射
+const socialIconMap = {
+  facebook: iconFacebook,
+  x: iconTwitter,
+  instagram: iconInstagram,
+  youtube: iconYoutube,
+  discord: iconDiscord,
+  linkedin: iconLinkedin,
+  tiktok: iconTiktok
+}
+
+// 获取社交媒体图标
+const getSocialIcon = platform => {
+  return socialIconMap[platform] || ''
+}
+
+// 从接口数据构建社交链接
+const socialLinks = computed(() => {
+  const socialMediaData = homeDataStore.homeData.socialMediaData || []
+
+  return socialMediaData.map(item => ({
+    id: item.platform,
+    name: item.name,
+    icon: getSocialIcon(item.platform),
+    url: item.link
+  }))
+})
+
+// 初始化数据
+onMounted(async () => {
+  if (!homeDataStore.homeData.socialMediaData?.length) {
+    try {
+      await homeDataStore.fetchHomeData()
+    } catch (error) {
+      console.error('Failed to fetch home data:', error)
+    }
   }
-])
+})
 </script>
 
 <style lang="scss" scoped>
