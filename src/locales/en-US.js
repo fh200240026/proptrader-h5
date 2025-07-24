@@ -3009,7 +3009,11 @@ export const PC_TEXT = {
   `,
         BACK: 'Back',
         usdtAmount: 'Please input amount',
-        usdtAmountTip: 'The minimum deposit amount is '
+        usdtAmountTip: 'The minimum deposit amount is ',
+        bankName: 'Bank Name',
+        exchangeRate: 'Exchange rate',
+        realAmount: 'Real amount',
+        success: 'Deposit created successfully'
       }
     }
   },
