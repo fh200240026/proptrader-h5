@@ -2743,7 +2743,11 @@ export const PC_MENU = {
   INFO: 'Infomation',
   SUPPORT: 'Support',
   CONTACT_US: 'Contact Us',
-  MY_TICKETS: 'My Tickets'
+  MY_TICKETS: 'My Tickets',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2965,6 +2969,48 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Please input your experience',
       TITLE_ERROR: 'Please input your title',
       DATE_ERROR: 'Please choose your date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE: `Please Note:
+  <br />
+  <br />
+  1.Vebson strictly does not accept third-party payments. All funds deposited into your trading account must be under the same name as your Vebson trading account.
+  <br />
+  <br />
+  2.Clients acknowledge that they may be required to provide information on the source(s) of the deposit(s), the Clients’ wealth in general and any other information Vebson deems necessary to identify the source of funds when processing a deposit request and agree to provide all information required by Vebson. Failure to provide the required information may result in significant delaysin the process of your requests. Vebson will not be responsible for any delays or losses suffered as results of that delay.
+  <br />
+  <br />
+  3.Client understands that submitting a deposit request does not constitute an acceptance of funds by Vebson. If your account is close to or in a margin call, please make sure you have other arrangements in place.
+  <br />
+  <br />
+  4.Vebson will not be responsible for any delays/errors caused by payments systems.
+  <br />
+  <br />
+  5.Vebson will not be responsible any fees (i.e. conversion fees, cash in advance fees, etc.) that the sending financial institution or third-party payment providers may charge you for sending payments.`,
+      DEPOSIT: {
+        temporarily:
+          'Local bank transfer is temporarily under maintenance, please choose another deposit method',
+        local: 'Local Transfer',
+        localTip:
+          'Once you have completed the transfer, please complete the form below and attach a screenshot or photo of your transfer receipt. Please ensure that your full name, account number and transfer amount are clearly displayed on the transfer receipt so that we can process your transfer.<br/><br/>We will process your transfer immediately after submission. Please wait.',
+        des: `
+  How to deposit
+  <br />
+  <br />
+  1. Complete the form below and click "Submit"
+  <br />
+  <br />
+  2. You will be redirected to a new window
+  <br />
+  <br />
+  3. Follow the instructions in the new window to complete the payment
+  <br />
+  <br />
+  `,
+        BACK: 'Back',
+        usdtAmount: 'Please input amount',
+        usdtAmountTip: 'The minimum deposit amount is '
+      }
     }
   },
   VERIFY: {

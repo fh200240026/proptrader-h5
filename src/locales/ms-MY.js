@@ -2673,7 +2673,10 @@ export const PC_MENU = {
   INFO: 'Maklumat',
   SUPPORT: 'Sokongan',
   CONTACT_US: 'Hubungi Kami',
-  MY_TICKETS: 'Tiket Saya'
+  MY_TICKETS: 'Tiket Saya',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds'
 }
 
 export const PC_TEXT = {

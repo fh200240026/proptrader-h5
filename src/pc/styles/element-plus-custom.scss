@@ -151,6 +151,11 @@
   --el-disabled-border-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
 }
 
+.el-input-number__decrease, .el-input-number__increase{
+  --el-fill-color-light: #{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-border-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
+}
+
 .el-form{
   .el-form-item__label{
     --el-text-color-regular: #fff;
@@ -184,6 +189,9 @@
         background-size: 100% 100%;
         pointer-events: none;
         border-radius: 30px;
+      }
+      .el-dialog__body{
+        --el-text-color-regular: #fff;
       }
       .el-dialog__footer{
         // 按钮样式

@@ -2672,7 +2672,10 @@ export const PC_MENU = {
   INFO: 'Thông tin',
   SUPPORT: 'Hỗ trợ',
   CONTACT_US: 'Liên hệ',
-  MY_TICKETS: 'Vé của tôi'
+  MY_TICKETS: 'Vé của tôi',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds'
 }
 
 export const PC_TEXT = {

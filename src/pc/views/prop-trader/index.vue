@@ -162,6 +162,17 @@ const menuList = ref([
     label: t('PC.MENU.COUPON')
   },
   {
+    icon: CollectionTag,
+    value: ROUTES.PC.FUND,
+    label: t('PC.MENU.FUND'),
+    children: [
+      {
+        value: ROUTES.PC.FUND_DEPOSIT,
+        label: t('PC.MENU.FUND_DEPOSIT')
+      }
+    ]
+  },
+  {
     icon: Share,
     // icon: iconAffiliatee,
     // isImg: true,

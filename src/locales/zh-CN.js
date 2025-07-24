@@ -2642,7 +2642,11 @@ export const PC_MENU = {
   INFO: '信息',
   SUPPORT: '支持',
   CONTACT_US: '联系我们',
-  MY_TICKETS: '我的工单'
+  MY_TICKETS: '我的工单',
+  FUND: '资金',
+  FUND_DEPOSIT: '入金',
+  FUND_WITHDRAW: '出金',
+  FUND_TRANSACTION: '交易历史'
 }
 
 export const PC_TEXT = {

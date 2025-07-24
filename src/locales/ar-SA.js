@@ -2651,7 +2651,10 @@ export const PC_MENU = {
   INFO: 'المعلومات',
   SUPPORT: 'الدعم',
   CONTACT_US: 'اتصل بنا',
-  MY_TICKETS: 'تذاكري'
+  MY_TICKETS: 'تذاكري',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds'
 }
 
 export const PC_TEXT = {

@@ -2681,7 +2681,10 @@ export const PC_MENU = {
   INFO: 'Information',
   SUPPORT: 'Support',
   CONTACT_US: 'Contactez-nous',
-  MY_TICKETS: 'Mes tickets'
+  MY_TICKETS: 'Mes tickets',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds'
 }
 
 export const PC_TEXT = {

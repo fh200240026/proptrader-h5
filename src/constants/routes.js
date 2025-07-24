@@ -100,6 +100,8 @@ export const ROUTES = {
     MY_TICKETS: 'MyTickets_PC',
     TERMS: 'Terms_PC',
     PROP_TRADER_AFFILIATE: 'PropTraderAffiliate_PC',
-    TRUSTPILOT_TEST: 'TrustpilotTest_PC'
+    TRUSTPILOT_TEST: 'TrustpilotTest_PC',
+    FUND: 'Fund_PC',
+    FUND_DEPOSIT: 'FundDeposit_PC'
   }
 }

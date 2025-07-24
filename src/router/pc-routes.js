@@ -40,6 +40,7 @@ const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index
 const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
 const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
 const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
+const FundDeposit = () => import('@/pc/views/prop-trader/fund/deposit/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -312,6 +313,14 @@ export const pcNestedRoutes = [
             component: PropTraderAffiliate,
             meta: {
               keepAlive: false
+            }
+          },
+          {
+            path: 'fund/deposit',
+            name: ROUTES.PC.FUND_DEPOSIT,
+            component: FundDeposit,
+            meta: {
+              keepAlive: true
             }
           }
         ]

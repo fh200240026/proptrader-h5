@@ -2656,7 +2656,10 @@ export const PC_MENU = {
   INFO: 'ข้อมูล',
   SUPPORT: 'ฝ่ายสนับสนุน',
   CONTACT_US: 'ติดต่อเรา',
-  MY_TICKETS: 'ตั๋วของฉัน'
+  MY_TICKETS: 'ตั๋วของฉัน',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds'
 }
 
 export const PC_TEXT = {
