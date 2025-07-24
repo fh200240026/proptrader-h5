@@ -22,8 +22,10 @@ import InfoItem from './components/info/index.vue'
 import PasswordItem from './components/password/index.vue'
 import BankItem from './components/bank/index.vue'
 import ChangeIB from './components/changeIB/index.vue'
+import { useRoute } from 'vue-router'
+const route = useRoute()
 // 个人信息
-const currentTypeTab = ref('info')
+const currentTypeTab = ref(route.query.type || 'info')
 const typeTabs = [
   { label: t('PC.PROP_TRADER.INFO.info'), value: 'info' },
   { label: t('PC.PROP_TRADER.INFO.safe'), value: 'safe' },

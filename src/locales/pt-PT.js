@@ -2913,6 +2913,30 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Please input your experience',
       TITLE_ERROR: 'Please input your title',
       DATE_ERROR: 'Please choose your date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        'Por favor, note:<br /><br />1. A Vebson não aceita estritamente pagamentos de terceiros. Todos os fundos depositados na sua conta de trading devem estar em nome do titular da conta de trading da Vebson.<br /><br />2. Os clientes reconhecem que podem ser solicitados a fornecer informações sobre a(s) fonte(s) do(s) depósito(s), o património geral dos Clientes e quaisquer outras informações que a Vebson considere necessárias para identificar a origem dos fundos ao processar um pedido de depósito e concordam em fornecer todas as informações exigidas pela Vebson. A falta de fornecimento das informações necessárias pode resultar em atrasos significativos no processamento dos seus pedidos. A Vebson não será responsável por quaisquer atrasos ou perdas sofridas como resultado desse atraso.<br /><br />3. O cliente compreende que submeter um pedido de depósito não constitui uma aceitação de fundos pela Vebson. Se a sua conta estiver próxima ou em margin call, certifique-se de que tem outros arranjos.<br /><br />4. A Vebson não será responsável por quaisquer atrasos/erros causados por sistemas de pagamento.<br /><br />5. A Vebson não será responsável por quaisquer taxas (ex. taxas de conversão, taxas de adiantamento em dinheiro, etc.) que a instituição financeira remetente ou os prestadores de serviços de pagamento de terceiros possam cobrar pelo envio de pagamentos.',
+      DEPOSIT: {
+        temporarily:
+          'A transferência bancária local está temporariamente em manutenção, por favor escolha outro método de depósito',
+        local: 'Transferência Local',
+        localTip:
+          'Assim que concluir a transferência, por favor preencha o formulário abaixo e anexe um screenshot ou foto do seu comprovativo de transferência. Certifique-se de que o seu nome completo, número de conta e valor da transferência estão claramente visíveis no comprovativo para que possamos processar a sua transferência.<br/><br/>Processaremos a sua transferência imediatamente após a submissão. Por favor aguarde.',
+        des: 'Como depositar<br /><br />1. Preencha o formulário abaixo e clique em "Submeter"<br /><br />2. Será redirecionado para uma nova janela<br /><br />3. Siga as instruções na nova janela para completar o pagamento',
+        BACK: 'Voltar',
+        usdtAmount: 'Por favor insira o valor',
+        usdtAmountTip: 'O valor mínimo de depósito é ',
+        bankName: 'Nome do Banco',
+        exchangeRate: 'Taxa de câmbio',
+        realAmount: 'Valor real',
+        success: 'Depósito criado com sucesso'
+      },
+      WITHDRAW: {
+        account: 'Conta',
+        TIP: 'Por favor associe primeiro o seu cartão bancário ou endereço de carteira',
+        goBind: 'Associar Agora'
+      }
     }
   },
   VERIFY: {

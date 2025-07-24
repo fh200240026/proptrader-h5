@@ -118,7 +118,7 @@ import {
   Wallet,
   UserFilled,
   CollectionTag,
-  Select,
+  WalletFilled,
   Share
 } from '@element-plus/icons-vue'
 import UserVerify from './components/UserVerify/index.vue'
@@ -162,13 +162,17 @@ const menuList = ref([
     label: t('PC.MENU.COUPON')
   },
   {
-    icon: CollectionTag,
+    icon: WalletFilled,
     value: ROUTES.PC.FUND,
     label: t('PC.MENU.FUND'),
     children: [
       {
         value: ROUTES.PC.FUND_DEPOSIT,
         label: t('PC.MENU.FUND_DEPOSIT')
+      },
+      {
+        value: ROUTES.PC.FUND_WITHDRAW,
+        label: t('PC.MENU.FUND_WITHDRAW')
       }
     ]
   },

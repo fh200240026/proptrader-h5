@@ -3014,6 +3014,11 @@ export const PC_TEXT = {
         exchangeRate: 'Exchange rate',
         realAmount: 'Real amount',
         success: 'Deposit created successfully'
+      },
+      WITHDRAW: {
+        account: 'Accont',
+        TIP: 'Please bind your bank card or wallet address first',
+        goBind: 'Go Bind'
       }
     }
   },

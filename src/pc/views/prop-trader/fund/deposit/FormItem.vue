@@ -98,7 +98,7 @@
         v-el-loading="{
           show: actualAmountLoading,
           height: '100%',
-          background: 'rgba(0, 0, 0, 0)'
+          background: 'rgba(0, 0, 0, 0.3)'
         }"
         class="real-amount"
       >
