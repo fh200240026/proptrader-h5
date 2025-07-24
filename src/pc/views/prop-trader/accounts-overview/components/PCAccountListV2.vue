@@ -29,10 +29,10 @@
               <span class="login-label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
               {{ getLoginForCredentials(account) }}
               <span
-                class="payment-method"
+                class="payment-method pay-later-method"
                 v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
               >
-                <span class="pay-later-method">{{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}</span>
+                {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
               </span>
               <span
                 class="payment-method free-method"
@@ -826,7 +826,8 @@ const handleChangePassword = type => {
         display: inline-flex;
         align-items: center;
         padding: 4px 10px;
-        background: $bg-dark-12;
+
+        // background: $bg-dark-12;
         color: #fff;
         font-size: 13px;
         font-weight: 500;
