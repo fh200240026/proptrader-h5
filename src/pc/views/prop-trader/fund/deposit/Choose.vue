@@ -33,21 +33,10 @@ const { t } = useI18n()
 const currencyList = ref([])
 
 const allList = computed(() => {
-  return [
-    ...currencyList.value,
-    ...(baseInfoStore.baseInfo?.countryId === '2'
-      ? [
-          {
-            currency: 99,
-            currencyName: t('PC.PROP_TRADER.FUND.DEPOSIT.local'),
-            minDepositAmount: 0
-          }
-        ]
-      : [])
-  ]
+  return [...currencyList.value]
 })
 const init = async () => {
-  const { code, data } = await getCurrencyTypeApi()
+  const { code, data } = await getCurrencyTypeApi({ type: 1 })
   if (code !== '0000') return
   currencyList.value = data
 }

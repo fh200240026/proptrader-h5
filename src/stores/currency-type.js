@@ -12,9 +12,9 @@ export const useCurrencyTypeStore = defineStore(
     /**
      * 获取币种类型列表
      */
-    const fetchCurrencyTypeList = async () => {
+    const fetchCurrencyTypeList = async params => {
       try {
-        const response = await getCurrencyTypeApi()
+        const response = await getCurrencyTypeApi(params)
         currencyTypeList.value = response.data
         return response.data
       } catch (error) {

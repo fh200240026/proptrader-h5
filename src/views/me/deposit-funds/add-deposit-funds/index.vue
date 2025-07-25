@@ -71,7 +71,9 @@ import idrLogo from '@/assets/images/deposit/Logo-IDR.png'
 import vndLogo from '@/assets/images/deposit/Logo-VND.png'
 import perfectLogo from '@/assets/images/deposit/Logo-Perfect.png'
 import visaLogo from '@/assets/images/deposit/Logo-VISA.png'
+import thbLogo from '@/assets/images/deposit/Logo-THB.png'
 import localLogo from '@/assets/images/deposit/local.png'
+import paypalLogo from '@/assets/images/deposit/paypal.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -108,13 +110,17 @@ const CURRENCY_ICONS = {
   5: [{ key: 5, img: vndLogo }], // VND
   7: [{ key: 7, img: perfectLogo }], // Perfect Money
   8: [{ key: 8, img: visaLogo }], // VISA
+  11: [{ key: 11, img: thbLogo }], // THB
+  13: [{ key: 13, img: paypalLogo }], // PayPal
   99: [{ key: 99, img: localLogo }] // Local Transfer
 }
 
 // 获取币种列表
 const fetchCurrencyList = async () => {
   try {
-    await currencyTypeStore.fetchCurrencyTypeList()
+    await currencyTypeStore.fetchCurrencyTypeList({
+      type: 1
+    })
   } catch (error) {
     console.error('Failed to fetch currency list:', error)
   }

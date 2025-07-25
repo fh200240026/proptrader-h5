@@ -24,20 +24,21 @@
 
 <script setup>
 import { InfoFilled } from '@element-plus/icons-vue'
-import usdtlogo from '@/pc/assets/images/deposit/usdtlogo.png'
-import easypaisa from '@/pc/assets/images/deposit/easypaisa.png'
-import JazzCash from '@/pc/assets/images/deposit/JazzCash_logo.png'
-import paytm from '@/pc/assets/images/deposit/paytm.png'
-import phonePe from '@/pc/assets/images/deposit/phonePe.png'
-import imobile from '@/pc/assets/images/deposit/imobile[ay.png'
-import googlepay from '@/pc/assets/images/deposit/googlepay.png'
-import FPX from '@/pc/assets/images/deposit/Logo-FPX.png'
-import IDR from '@/pc/assets/images/deposit/Logo-IDR.png'
-import VND from '@/pc/assets/images/deposit/Logo-VND.png'
-import Perfect from '@/pc/assets/images/deposit/Logo-Perfect.png'
-import VISA from '@/pc/assets/images/deposit/Logo-VISA.png'
-import THB from '@/pc/assets/images/deposit/Logo-THB.png'
-import local from '@/pc/assets/images/deposit/local.png'
+import usdtlogo from '@/assets/images/deposit/usdtlogo.png'
+import easypaisa from '@/assets/images/deposit/easypaisa.png'
+import JazzCash from '@/assets/images/deposit/JazzCash_logo.png'
+import paytm from '@/assets/images/deposit/paytm.png'
+import phonePe from '@/assets/images/deposit/phonePe.png'
+import imobile from '@/assets/images/deposit/imobile[ay.png'
+import googlepay from '@/assets/images/deposit/googlepay.png'
+import FPX from '@/assets/images/deposit/Logo-FPX.png'
+import IDR from '@/assets/images/deposit/Logo-IDR.png'
+import VND from '@/assets/images/deposit/Logo-VND.png'
+import Perfect from '@/assets/images/deposit/Logo-Perfect.png'
+import VISA from '@/assets/images/deposit/Logo-VISA.png'
+import THB from '@/assets/images/deposit/Logo-THB.png'
+import local from '@/assets/images/deposit/local.png'
+import paypal from '@/assets/images/deposit/paypal.png'
 import ChooseItem from './Choose.vue'
 import FormItem from './FormItem.vue'
 const dialogVisible = ref(false)
@@ -96,6 +97,10 @@ const getImgList = currency => {
     {
       key: 11,
       img: THB
+    },
+    {
+      key: 13,
+      img: paypal
     },
     {
       key: 99,
