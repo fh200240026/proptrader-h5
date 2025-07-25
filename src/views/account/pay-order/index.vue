@@ -452,16 +452,16 @@ const handlePay = async () => {
     } else if (result.payLink) {
       if (result.linkType === 0) {
         // 外部链接 - USDT或Easypaisa/Jazzcash
-        // await asyncWindowOpen(result.payLink)
+        await asyncWindowOpen(result.payLink, true)
         // router.push({ name: ROUTES.MY_BILLING })
-        router.push({
-          name: ROUTES.ORIGIN_IFRAME,
-          query: {
-            title: t('ORIGIN_IFRAME.PAY'),
-            key: BACK_ORIGIN_IFRAME_KEYS.PAY,
-            link: result.payLink ? encodeURIComponent(result.payLink) : ''
-          }
-        })
+        // router.push({
+        //   name: ROUTES.ORIGIN_IFRAME,
+        //   query: {
+        //     title: t('ORIGIN_IFRAME.PAY'),
+        //     key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+        //     link: result.payLink ? encodeURIComponent(result.payLink) : ''
+        //   }
+        // })
         return
       } else if (result.linkType === 1) {
         // 内部链接 - Local Transfer
