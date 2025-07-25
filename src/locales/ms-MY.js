@@ -2925,6 +2925,16 @@ export const PC_TEXT = {
         account: 'Akaun',
         TIP: 'Sila ikat kad bank atau alamat dompet anda terlebih dahulu',
         goBind: 'Pergi Ikat'
+      },
+      TRANSACTION: {
+        total_deposit: 'Jumlah Deposit',
+        total_withdraw: 'Jumlah Pengeluaran',
+        createTime: 'Tarikh',
+        currency: 'Mata Wang',
+        realCurrencyAmount: 'Jumlah',
+        status: 'Status',
+        SEARCH: 'Cari',
+        Account: 'Akaun'
       }
     }
   },

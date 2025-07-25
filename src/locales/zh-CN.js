@@ -2891,6 +2891,16 @@ export const PC_TEXT = {
         account: '账户',
         TIP: '请先绑定您的银行卡或钱包地址',
         goBind: '去绑定'
+      },
+      TRANSACTION: {
+        total_deposit: '总存款',
+        total_withdraw: '总取款',
+        createTime: '日期',
+        currency: '货币',
+        realCurrencyAmount: '金额',
+        status: '状态',
+        SEARCH: '搜索',
+        Account: '账户'
       }
     }
   },

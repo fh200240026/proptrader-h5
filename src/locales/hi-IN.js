@@ -2928,6 +2928,16 @@ export const PC_TEXT = {
         account: 'खाता',
         TIP: 'कृपया पहले अपने बैंक कार्ड या वॉलेट पता बांधें',
         goBind: 'बांधने जाएं'
+      },
+      TRANSACTION: {
+        total_deposit: 'कुल जमा',
+        total_withdraw: 'कुल निकासी',
+        createTime: 'तारीख',
+        currency: 'मुद्रा',
+        realCurrencyAmount: 'राशि',
+        status: 'स्थिति',
+        SEARCH: 'खोजें',
+        Account: 'खाता'
       }
     }
   },

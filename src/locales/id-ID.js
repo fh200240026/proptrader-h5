@@ -2926,6 +2926,16 @@ export const PC_TEXT = {
         account: 'Akun',
         TIP: 'Silakan hubungkan kartu bank atau alamat wallet Anda terlebih dahulu',
         goBind: 'Pergi Hubungkan'
+      },
+      TRANSACTION: {
+        total_deposit: 'Total Deposit',
+        total_withdraw: 'Total Penarikan',
+        createTime: 'Tanggal',
+        currency: 'Mata Uang',
+        realCurrencyAmount: 'Jumlah',
+        status: 'Status',
+        SEARCH: 'Cari',
+        Account: 'Akun'
       }
     }
   },

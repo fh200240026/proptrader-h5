@@ -2936,6 +2936,16 @@ export const PC_TEXT = {
         account: 'اکاؤنٹ',
         TIP: 'براہ کرم پہلے اپنے بینک کارڈ یا والیٹ ایڈریس کو بائنڈ کریں',
         goBind: 'بائنڈ کرنے جائیں'
+      },
+      TRANSACTION: {
+        total_deposit: 'کل جمع',
+        total_withdraw: 'کل نکاسی',
+        createTime: 'تاریخ',
+        currency: 'کرنسی',
+        realCurrencyAmount: 'رقم',
+        status: 'حالت',
+        SEARCH: 'تلاش کریں',
+        Account: 'اکاؤنٹ'
       }
     }
   },

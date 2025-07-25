@@ -2937,6 +2937,16 @@ export const PC_TEXT = {
         account: 'Conta',
         TIP: 'Por favor associe primeiro o seu cartão bancário ou endereço de carteira',
         goBind: 'Associar Agora'
+      },
+      TRANSACTION: {
+        total_deposit: 'Depósito Total',
+        total_withdraw: 'Levantamento Total',
+        createTime: 'Data',
+        currency: 'Moeda',
+        realCurrencyAmount: 'Montante',
+        status: 'Estado',
+        SEARCH: 'Pesquisar',
+        Account: 'Conta'
       }
     }
   },

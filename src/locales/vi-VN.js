@@ -2925,6 +2925,16 @@ export const PC_TEXT = {
         account: 'Tài khoản',
         TIP: 'Vui lòng liên kết thẻ ngân hàng hoặc địa chỉ ví trước',
         goBind: 'Đến Liên kết'
+      },
+      TRANSACTION: {
+        total_deposit: 'Tổng Nạp Tiền',
+        total_withdraw: 'Tổng Rút Tiền',
+        createTime: 'Ngày',
+        currency: 'Tiền Tệ',
+        realCurrencyAmount: 'Số Tiền',
+        status: 'Trạng Thái',
+        SEARCH: 'Tìm Kiếm',
+        Account: 'Tài Khoản'
       }
     }
   },

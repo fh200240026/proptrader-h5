@@ -2908,6 +2908,16 @@ export const PC_TEXT = {
         account: 'บัญชี',
         TIP: 'กรุณาผูกบัตรธนาคารหรือที่อยู่กระเป๋าเงินก่อน',
         goBind: 'ไปผูกบัญชี'
+      },
+      TRANSACTION: {
+        total_deposit: 'ยอดฝากรวม',
+        total_withdraw: 'ยอดถอนรวม',
+        createTime: 'วันที่',
+        currency: 'สกุลเงิน',
+        realCurrencyAmount: 'จำนวนเงิน',
+        status: 'สถานะ',
+        SEARCH: 'ค้นหา',
+        Account: 'บัญชี'
       }
     }
   },

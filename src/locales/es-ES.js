@@ -2957,6 +2957,16 @@ export const PC_TEXT = {
         account: 'Cuenta',
         TIP: 'Por favor vincule primero su tarjeta bancaria o dirección de wallet',
         goBind: 'Vincular Ahora'
+      },
+      TRANSACTION: {
+        total_deposit: 'Depósito Total',
+        total_withdraw: 'Retiro Total',
+        createTime: 'Fecha',
+        currency: 'Moneda',
+        realCurrencyAmount: 'Cantidad',
+        status: 'Estado',
+        SEARCH: 'Buscar',
+        Account: 'Cuenta'
       }
     }
   },

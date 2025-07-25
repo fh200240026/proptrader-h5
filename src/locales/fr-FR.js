@@ -2933,6 +2933,16 @@ export const PC_TEXT = {
         account: 'Compte',
         TIP: "Veuillez d'abord lier votre carte bancaire ou adresse de portefeuille",
         goBind: 'Aller lier'
+      },
+      TRANSACTION: {
+        total_deposit: 'Dépôt Total',
+        total_withdraw: 'Retrait Total',
+        createTime: 'Date',
+        currency: 'Devise',
+        realCurrencyAmount: 'Montant',
+        status: 'Statut',
+        SEARCH: 'Rechercher',
+        Account: 'Compte'
       }
     }
   },

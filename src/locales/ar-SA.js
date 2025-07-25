@@ -2901,6 +2901,16 @@ export const PC_TEXT = {
         account: 'الحساب',
         TIP: 'الرجاء ربط بطاقتك البنكية أو عنوان المحفظة أولاً',
         goBind: 'الذهاب للربط'
+      },
+      TRANSACTION: {
+        total_deposit: 'إجمالي الإيداع',
+        total_withdraw: 'إجمالي السحب',
+        createTime: 'التاريخ',
+        currency: 'العملة',
+        realCurrencyAmount: 'المبلغ',
+        status: 'الحالة',
+        SEARCH: 'بحث',
+        Account: 'الحساب'
       }
     }
   },
