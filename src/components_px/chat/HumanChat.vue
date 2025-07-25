@@ -148,6 +148,7 @@ const handleDown = async () => {
   containerRef.value.scrollTop = containerRef.value?.scrollHeight
 }
 
+let asyncTimer = null
 // 获取旧的消息，可翻页
 const handleGetMessage = async () => {
   try {
@@ -252,10 +253,13 @@ const { ws, initWs, changeUrl } = useWs({
           ]
           break
         case 'ai_to_kefu':
-          // 聊天框
-          showEvaluate.value = true
-          isTicket.value = true
-          isInit.value = false
+          clearTimeout(asyncTimer)
+          asyncTimer = setTimeout(() => {
+            // 聊天框
+            showEvaluate.value = true
+            isTicket.value = true
+            isInit.value = false
+          }, 2000)
           break
         case 'kefu_message_conversation_refresh':
           break
@@ -454,6 +458,7 @@ onBeforeUnmount(() => {
   })
   pendingReadMessage = []
   handleClearInputing()
+  clearTimeout(asyncTimer)
 })
 </script>
 

@@ -25,7 +25,7 @@ const transformApiData = (data = []) => {
       accountNo: item.accountNo || '',
       accountName: item.accountName || '',
       usdtUrl: item.usdtUrl || '',
-      type: item.type || '',
+      type: item.type ?? '',
       typeStr: item.typeStr || '',
       state: item.state,
       stateStr: item.stateStr || '',

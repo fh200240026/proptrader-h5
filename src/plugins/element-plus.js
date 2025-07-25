@@ -19,6 +19,7 @@ import {
   ElDatePicker,
   ElUpload,
   ElRate,
+  ElInputNumber,
 
   // 数据展示
   ElTable,
@@ -94,6 +95,7 @@ const elementPlusPlugins = [
   ElDatePicker,
   ElUpload,
   ElRate,
+  ElInputNumber,
 
   // 数据展示
   ElTable,

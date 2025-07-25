@@ -2642,7 +2642,11 @@ export const PC_MENU = {
   INFO: '信息',
   SUPPORT: '支持',
   CONTACT_US: '联系我们',
-  MY_TICKETS: '我的工单'
+  MY_TICKETS: '我的工单',
+  FUND: '资金',
+  FUND_DEPOSIT: '入金',
+  FUND_WITHDRAW: '出金',
+  FUND_TRANSACTION: '交易历史'
 }
 
 export const PC_TEXT = {
@@ -2865,6 +2869,39 @@ export const PC_TEXT = {
       REMARK_ERROR: '请输入您的体验',
       TITLE_ERROR: '请输入您的标题',
       DATE_ERROR: '请选择您的日期'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        '请注意：<br /><br />1. Vebson严格不接受第三方支付。存入您交易账户的所有资金必须与您的Vebson交易账户同名。<br /><br />2.客户确认在处理存款请求时，可能需要提供有关存款来源、客户总体财富以及Vebson认为必要的任何其他信息以识别资金来源，并同意提供Vebson要求的所有信息。未能提供所需信息可能会导致您的请求处理严重延迟。Vebson不对因此类延迟造成的任何延误或损失负责。<br /><br />3.客户理解提交存款请求并不构成Vebson对资金的接受。如果您的账户接近或处于保证金追缴状态，请确保您有其他安排。<br /><br />4.Vebson不对支付系统造成的任何延迟/错误负责。<br /><br />5.Vebson不对发送资金的金融机构或第三方支付提供商可能向您收取的任何费用（即兑换费、预付现金费用等）负责。',
+      DEPOSIT: {
+        temporarily: '本地银行转账暂时维护中，请选择其他存款方式',
+        local: '本地转账',
+        localTip:
+          '完成转账后，请填写下方表格并附上转账凭证的截图或照片。请确保您的全名、账号和转账金额清晰显示在转账凭证上，以便我们处理您的转账。<br/><br/>我们将在提交后立即处理您的转账。请稍候。',
+        des: '如何存款<br /><br />1. 填写下方表格并点击"提交"<br /><br />2. 您将被重定向至新窗口<br /><br />3. 按照新窗口中的指示完成支付',
+        BACK: '返回',
+        usdtAmount: '请输入金额',
+        usdtAmountTip: '最低存款金额为 ',
+        bankName: '银行名称',
+        exchangeRate: '汇率',
+        realAmount: '实际金额',
+        success: '存款申请提交成功'
+      },
+      WITHDRAW: {
+        account: '账户',
+        TIP: '请先绑定您的银行卡或钱包地址',
+        goBind: '去绑定'
+      },
+      TRANSACTION: {
+        total_deposit: '总存款',
+        total_withdraw: '总取款',
+        createTime: '日期',
+        currency: '货币',
+        realCurrencyAmount: '金额',
+        status: '状态',
+        SEARCH: '搜索',
+        Account: '账户'
+      }
     }
   },
   VERIFY: {

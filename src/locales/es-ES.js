@@ -2688,7 +2688,11 @@ export const PC_MENU = {
   INFO: 'Información',
   SUPPORT: 'Soporte',
   CONTACT_US: 'Contáctanos',
-  MY_TICKETS: 'Mis Tickets'
+  MY_TICKETS: 'Mis Tickets',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2930,6 +2934,40 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Por favor ingresa tu experiencia',
       TITLE_ERROR: 'Por favor ingresa tu título',
       DATE_ERROR: 'Por favor elige tu fecha'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        'Tenga en cuenta:<br /><br />1. Vebson no acepta pagos de terceros. Todos los fondos depositados en su cuenta de trading deben estar a nombre del titular de la cuenta de Vebson.<br /><br />2. Los clientes reconocen que pueden ser requeridos a proporcionar información sobre el origen de los fondos, su situación patrimonial general y cualquier otra información que Vebson considere necesaria para identificar el origen de los fondos al procesar un depósito, y aceptan proporcionar toda la información requerida. La falta de proporcionar la información requerida puede resultar en retrasos significativos en el procesamiento de sus solicitudes. Vebson no será responsable por cualquier retraso o pérdida sufrida como resultado de dicho retraso.<br /><br />3. El cliente entiende que enviar una solicitud de depósito no constituye una aceptación de fondos por parte de Vebson. Si su cuenta está cerca o en un margin call, por favor asegúrese de tener otros arreglos.<br /><br />4. Vebson no será responsable por retrasos/errores causados por sistemas de pago.<br /><br />5. Vebson no será responsable por cualquier tarifa (ej. tarifas de conversión, tarifas por adelantado, etc.) que la institución financiera o proveedores de pago de terceros puedan cobrarle por enviar pagos.',
+      DEPOSIT: {
+        temporarily:
+          'Las transferencias bancarias locales están temporalmente en mantenimiento, por favor elija otro método de depósito',
+        local: 'Transferencia Local',
+        localTip:
+          'Una vez completada la transferencia, complete el formulario a continuación y adjunte una captura de pantalla o foto del recibo de transferencia. Asegúrese de que su nombre completo, número de cuenta y monto de transferencia sean claramente visibles en el recibo para que podamos procesar su transferencia.<br/><br/>Procesaremos su transferencia inmediatamente después de la presentación. Por favor espere.',
+        des: 'Cómo depositar<br /><br />1. Complete el formulario a continuación y haga clic en "Enviar"<br /><br />2. Será redirigido a una nueva ventana<br /><br />3. Siga las instrucciones en la nueva ventana para completar el pago',
+        BACK: 'Atrás',
+        usdtAmount: 'Por favor ingrese el monto',
+        usdtAmountTip: 'El monto mínimo de depósito es ',
+        bankName: 'Nombre del Banco',
+        exchangeRate: 'Tipo de cambio',
+        realAmount: 'Monto real',
+        success: 'Depósito creado con éxito'
+      },
+      WITHDRAW: {
+        account: 'Cuenta',
+        TIP: 'Por favor vincule primero su tarjeta bancaria o dirección de wallet',
+        goBind: 'Vincular Ahora'
+      },
+      TRANSACTION: {
+        total_deposit: 'Depósito Total',
+        total_withdraw: 'Retiro Total',
+        createTime: 'Fecha',
+        currency: 'Moneda',
+        realCurrencyAmount: 'Cantidad',
+        status: 'Estado',
+        SEARCH: 'Buscar',
+        Account: 'Cuenta'
+      }
     }
   },
   VERIFY: {

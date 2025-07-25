@@ -2672,7 +2672,12 @@ export const PC_MENU = {
   INFO: 'Thông tin',
   SUPPORT: 'Hỗ trợ',
   CONTACT_US: 'Liên hệ',
-  MY_TICKETS: 'Vé của tôi'
+  MY_TICKETS: 'Vé của tôi',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2897,6 +2902,40 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Please input your experience',
       TITLE_ERROR: 'Please input your title',
       DATE_ERROR: 'Please choose your date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        'Xin lưu ý:<br /><br />1. Vebson tuyệt đối không chấp nhận thanh toán từ bên thứ ba. Tất cả tiền gửi vào tài khoản giao dịch của bạn phải trùng tên với tài khoản giao dịch Vebson của bạn.<br /><br />2. Khách hàng xác nhận rằng có thể được yêu cầu cung cấp thông tin về nguồn tiền gửi, tài sản chung của Khách hàng và bất kỳ thông tin nào khác mà Vebson cho là cần thiết để xác định nguồn tiền khi xử lý yêu cầu gửi tiền và đồng ý cung cấp tất cả thông tin Vebson yêu cầu. Không cung cấp thông tin cần thiết có thể dẫn đến chậm trễ đáng kể trong việc xử lý yêu cầu của bạn. Vebson sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ hoặc thiệt hại nào phát sinh từ sự chậm trễ đó.<br /><br />3. Khách hàng hiểu rằng việc gửi yêu cầu gửi tiền không đồng nghĩa với việc Vebson chấp nhận số tiền đó. Nếu tài khoản của bạn gần hoặc trong tình trạng margin call, vui lòng đảm bảo bạn có phương án dự phòng.<br /><br />4. Vebson sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ/lỗi nào do hệ thống thanh toán gây ra.<br /><br />5. Vebson sẽ không chịu trách nhiệm cho bất kỳ khoản phí nào (ví dụ: phí chuyển đổi, phí ứng tiền mặt, v.v.) mà tổ chức tài chính gửi tiền hoặc nhà cung cấp thanh toán bên thứ ba có thể tính cho bạn khi gửi thanh toán.',
+      DEPOSIT: {
+        temporarily:
+          'Chuyển khoản ngân hàng địa phương đang tạm thời bảo trì, vui lòng chọn phương thức nạp tiền khác',
+        local: 'Chuyển Khoản Nội Địa',
+        localTip:
+          'Sau khi hoàn tất chuyển khoản, vui lòng điền vào biểu mẫu bên dưới và đính kèm ảnh chụp màn hình hoặc hình ảnh biên lai chuyển khoản của bạn. Vui lòng đảm bảo tên đầy đủ, số tài khoản và số tiền chuyển được hiển thị rõ ràng trên biên lai để chúng tôi có thể xử lý chuyển khoản của bạn.<br/><br/>Chúng tôi sẽ xử lý chuyển khoản của bạn ngay sau khi nhận được. Vui lòng chờ.',
+        des: 'Cách nạp tiền<br /><br />1. Điền vào biểu mẫu bên dưới và nhấp "Gửi"<br /><br />2. Bạn sẽ được chuyển hướng đến cửa sổ mới<br /><br />3. Làm theo hướng dẫn trong cửa sổ mới để hoàn tất thanh toán',
+        BACK: 'Quay lại',
+        usdtAmount: 'Vui lòng nhập số tiền',
+        usdtAmountTip: 'Số tiền nạp tối thiểu là ',
+        bankName: 'Tên Ngân Hàng',
+        exchangeRate: 'Tỷ giá',
+        realAmount: 'Số tiền thực tế',
+        success: 'Tạo yêu cầu nạp tiền thành công'
+      },
+      WITHDRAW: {
+        account: 'Tài khoản',
+        TIP: 'Vui lòng liên kết thẻ ngân hàng hoặc địa chỉ ví trước',
+        goBind: 'Đến Liên kết'
+      },
+      TRANSACTION: {
+        total_deposit: 'Tổng Nạp Tiền',
+        total_withdraw: 'Tổng Rút Tiền',
+        createTime: 'Ngày',
+        currency: 'Tiền Tệ',
+        realCurrencyAmount: 'Số Tiền',
+        status: 'Trạng Thái',
+        SEARCH: 'Tìm Kiếm',
+        Account: 'Tài Khoản'
+      }
     }
   },
   VERIFY: {

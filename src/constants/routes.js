@@ -103,6 +103,10 @@ export const ROUTES = {
     PROP_TRADER_AFFILIATE: 'PropTraderAffiliate_PC',
     NEWS: 'News_PC',
     NEWS_DETAIL: 'NewsDetail_PC',
-    TRUSTPILOT_TEST: 'TrustpilotTest_PC'
+    TRUSTPILOT_TEST: 'TrustpilotTest_PC',
+    FUND: 'Fund_PC',
+    FUND_DEPOSIT: 'FundDeposit_PC',
+    FUND_WITHDRAW: 'FundWithdraw_PC',
+    FUND_TRANSACTION: 'FundTransaction_PC'
   }
 }

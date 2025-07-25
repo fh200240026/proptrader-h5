@@ -2673,7 +2673,11 @@ export const PC_MENU = {
   INFO: 'Informasi',
   SUPPORT: 'Dukungan',
   CONTACT_US: 'Hubungi Kami',
-  MY_TICKETS: 'Tiket Saya'
+  MY_TICKETS: 'Tiket Saya',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2899,6 +2903,40 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Please input your experience',
       TITLE_ERROR: 'Please input your title',
       DATE_ERROR: 'Please choose your date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        'Harap diperhatikan:<br /><br />1. Vebson secara ketat tidak menerima pembayaran dari pihak ketiga. Semua dana yang disetorkan ke akun trading Anda harus atas nama yang sama dengan akun trading Vebson Anda.<br /><br />2. Klien mengakui bahwa mereka mungkin diminta untuk memberikan informasi tentang sumber setoran, kekayaan Klien secara umum dan informasi lain yang Vebson anggap perlu untuk mengidentifikasi sumber dana saat memproses permintaan setoran dan setuju untuk memberikan semua informasi yang diperlukan oleh Vebson. Kegagalan menyediakan informasi yang diperlukan dapat mengakibatkan penundaan signifikan dalam pemrosesan permintaan Anda. Vebson tidak akan bertanggung jawab atas penundaan atau kerugian yang diderita sebagai akibat dari penundaan tersebut.<br /><br />3. Klien memahami bahwa mengajukan permintaan setoran tidak berarti penerimaan dana oleh Vebson. Jika akun Anda mendekati atau dalam margin call, pastikan Anda memiliki pengaturan lain.<br /><br />4. Vebson tidak akan bertanggung jawab atas penundaan/kesalahan yang disebabkan oleh sistem pembayaran.<br /><br />5. Vebson tidak akan bertanggung jawab atas biaya apa pun (mis. biaya konversi, biaya tunai di muka, dll.) yang mungkin dibebankan oleh lembaga keuangan pengirim atau penyedia pembayaran pihak ketiga untuk mengirim pembayaran.',
+      DEPOSIT: {
+        temporarily:
+          'Transfer bank lokal sedang dalam perbaikan sementara, silakan pilih metode deposit lainnya',
+        local: 'Transfer Lokal',
+        localTip:
+          'Setelah Anda menyelesaikan transfer, silakan lengkapi formulir di bawah ini dan lampirkan screenshot atau foto bukti transfer Anda. Pastikan nama lengkap, nomor akun dan jumlah transfer Anda terlihat jelas pada bukti transfer agar kami dapat memproses transfer Anda.<br/><br/>Kami akan segera memproses transfer Anda setelah pengajuan. Harap tunggu.',
+        des: 'Cara melakukan deposit<br /><br />1. Lengkapi formulir di bawah ini dan klik "Submit"<br /><br />2. Anda akan diarahkan ke jendela baru<br /><br />3. Ikuti petunjuk di jendela baru untuk menyelesaikan pembayaran',
+        BACK: 'Kembali',
+        usdtAmount: 'Silakan masukkan jumlah',
+        usdtAmountTip: 'Jumlah deposit minimum adalah ',
+        bankName: 'Nama Bank',
+        exchangeRate: 'Nilai tukar',
+        realAmount: 'Jumlah sebenarnya',
+        success: 'Deposit berhasil dibuat'
+      },
+      WITHDRAW: {
+        account: 'Akun',
+        TIP: 'Silakan hubungkan kartu bank atau alamat wallet Anda terlebih dahulu',
+        goBind: 'Pergi Hubungkan'
+      },
+      TRANSACTION: {
+        total_deposit: 'Total Deposit',
+        total_withdraw: 'Total Penarikan',
+        createTime: 'Tanggal',
+        currency: 'Mata Uang',
+        realCurrencyAmount: 'Jumlah',
+        status: 'Status',
+        SEARCH: 'Cari',
+        Account: 'Akun'
+      }
     }
   },
   VERIFY: {

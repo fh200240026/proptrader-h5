@@ -9,11 +9,12 @@ import { apiAdapter } from '@server/request/api-adapter'
  * @returns {number} response.data[].exchangeRate - 汇率
  * @returns {number} response.data[].minDepositAmount - 最小可入金金额
  */
-export async function getCurrencyTypeApi() {
+export async function getCurrencyTypeApi(params) {
   return apiAdapter(
     '/user/funds/getCurrencyType',
     {
-      method: 'GET'
+      method: 'GET',
+      params
     },
     {
       path: 'get-currency-type.js',

@@ -6,6 +6,7 @@
     append-to-body
     class="pc-certificate-dialog"
     :align-center="true"
+    modal-class="default-modal"
   >
     <div class="certificate-container">
       <div class="certificate-content" ref="contentRef">
@@ -40,7 +41,11 @@
 
             <div class="qrcode-container">
               <div class="qrcode-logo-small">
-                <img class="qrcode-logo-img" src="@/assets/images/logo/logo-white2.png" alt="" />
+                <img
+                  class="qrcode-logo-img"
+                  src="@/assets/images/logo/logo-text-gradient.png"
+                  alt=""
+                />
               </div>
               <qrcode-vue
                 :value="certificateUrl"
@@ -49,7 +54,11 @@
                 render-as="svg"
                 class="qrcode"
               ></qrcode-vue>
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
+              <img
+                class="qrcode-logo"
+                src="@/assets/images/logo/logo-v-gradient_dark.png"
+                alt="V"
+              />
             </div>
 
             <div class="signature-section">
@@ -419,8 +428,8 @@ const saveImage = async () => {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 35px;
-        height: 35px;
+        width: 25px;
+        height: 25px;
         padding: 2px;
         transform: translate(-50%, -50%);
         background-color: #fff;

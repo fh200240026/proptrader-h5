@@ -2681,7 +2681,11 @@ export const PC_MENU = {
   INFO: 'Information',
   SUPPORT: 'Support',
   CONTACT_US: 'Contactez-nous',
-  MY_TICKETS: 'Mes tickets'
+  MY_TICKETS: 'Mes tickets',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2906,6 +2910,40 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Veuillez saisir votre expérience',
       TITLE_ERROR: 'Veuillez saisir votre titre',
       DATE_ERROR: 'Veuillez choisir votre date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        "Veuillez noter :<br /><br />1. Vebson n'accepte strictement aucun paiement de tiers. Tous les fonds déposés sur votre compte de trading doivent être au même nom que votre compte de trading Vebson.<br /><br />2. Les clients reconnaissent qu'ils peuvent être tenus de fournir des informations sur la (les) source(s) du (des) dépôt(s), leur patrimoine en général et toute autre information que Vebson juge nécessaire pour identifier l'origine des fonds lors du traitement d'une demande de dépôt et acceptent de fournir toutes les informations requises par Vebson. Le défaut de fournir les informations requises peut entraîner des retards importants dans le traitement de vos demandes. Vebson ne sera pas responsable des retards ou des pertes subis en raison de ce retard.<br /><br />3. Le client comprend que soumettre une demande de dépôt ne constitue pas une acceptation des fonds par Vebson. Si votre compte est proche ou en appel de marge, veuillez vous assurer que vous avez d'autres dispositions en place.<br /><br />4. Vebson ne sera pas responsable des retards/erreurs causés par les systèmes de paiement.<br /><br />5. Vebson ne sera pas responsable des frais (c'est-à-dire frais de conversion, frais d'avance de trésorerie, etc.) que l'institution financière émettrice ou les prestataires de paiement tiers peuvent vous facturer pour l'envoi de paiements.",
+      DEPOSIT: {
+        temporarily:
+          'Le virement bancaire local est temporairement en maintenance, veuillez choisir une autre méthode de dépôt',
+        local: 'Virement local',
+        localTip:
+          "Une fois le virement effectué, veuillez compléter le formulaire ci-dessous et joindre une capture d'écran ou une photo de votre reçu de virement. Veuillez vous assurer que votre nom complet, numéro de compte et montant du virement sont clairement visibles sur le reçu de virement afin que nous puissions traiter votre virement.<br/><br/>Nous traiterons votre virement immédiatement après soumission. Veuillez patienter.",
+        des: 'Comment effectuer un dépôt<br /><br />1. Remplissez le formulaire ci-dessous et cliquez sur "Soumettre"<br /><br />2. Vous serez redirigé vers une nouvelle fenêtre<br /><br />3. Suivez les instructions dans la nouvelle fenêtre pour compléter le paiement',
+        BACK: 'Retour',
+        usdtAmount: 'Veuillez saisir le montant',
+        usdtAmountTip: 'Le montant minimum de dépôt est ',
+        bankName: 'Nom de la banque',
+        exchangeRate: 'Taux de change',
+        realAmount: 'Montant réel',
+        success: 'Dépôt créé avec succès'
+      },
+      WITHDRAW: {
+        account: 'Compte',
+        TIP: "Veuillez d'abord lier votre carte bancaire ou adresse de portefeuille",
+        goBind: 'Aller lier'
+      },
+      TRANSACTION: {
+        total_deposit: 'Dépôt Total',
+        total_withdraw: 'Retrait Total',
+        createTime: 'Date',
+        currency: 'Devise',
+        realCurrencyAmount: 'Montant',
+        status: 'Statut',
+        SEARCH: 'Rechercher',
+        Account: 'Compte'
+      }
     }
   },
   VERIFY: {

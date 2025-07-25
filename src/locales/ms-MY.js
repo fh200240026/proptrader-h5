@@ -2673,7 +2673,11 @@ export const PC_MENU = {
   INFO: 'Maklumat',
   SUPPORT: 'Sokongan',
   CONTACT_US: 'Hubungi Kami',
-  MY_TICKETS: 'Tiket Saya'
+  MY_TICKETS: 'Tiket Saya',
+  FUND: 'Fund',
+  FUND_DEPOSIT: 'Deposit Funds',
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {
@@ -2898,6 +2902,40 @@ export const PC_TEXT = {
       REMARK_ERROR: 'Please input your experience',
       TITLE_ERROR: 'Please input your title',
       DATE_ERROR: 'Please choose your date'
+    },
+    FUND: {
+      DEPOSIT_PAGE_TITLE:
+        'Sila ambil perhatian:<br /><br />1. Vebson sama sekali tidak menerima pembayaran pihak ketiga. Semua dana yang didepositkan ke dalam akaun dagangan anda mestilah atas nama yang sama dengan akaun dagangan Vebson anda.<br /><br />2. Pelanggan mengakui bahawa mereka mungkin dikehendaki memberikan maklumat mengenai sumber deposit, kekayaan Pelanggan secara umum dan sebarang maklumat lain yang Vebson anggap perlu untuk mengenal pasti sumber dana semasa memproses permintaan deposit dan bersetuju untuk memberikan semua maklumat yang diperlukan oleh Vebson. Kegagalan untuk memberikan maklumat yang diperlukan boleh mengakibatkan kelewatan yang ketara dalam pemprosesan permintaan anda. Vebson tidak akan bertanggungjawab atas sebarang kelewatan atau kerugian yang dialami akibat kelewatan tersebut.<br /><br />3. Pelanggan memahami bahawa menghantar permintaan deposit tidak bermakna penerimaan dana oleh Vebson. Jika akaun anda hampir atau dalam margin call, sila pastikan anda mempunyai pengaturan lain.<br /><br />4. Vebson tidak akan bertanggungjawab atas sebarang kelewatan/ralat yang disebabkan oleh sistem pembayaran.<br /><br />5. Vebson tidak akan bertanggungjawab atas sebarang bayaran (cth. bayaran penukaran, bayaran tunai pendahuluan, dll.) yang mungkin dikenakan oleh institusi kewangan penghantar atau pembekal pembayaran pihak ketiga untuk menghantar pembayaran.',
+      DEPOSIT: {
+        temporarily:
+          'Pemindahan bank tempatan sedang dalam penyelenggaraan sementara, sila pilih kaedah deposit lain',
+        local: 'Pemindahan Tempatan',
+        localTip:
+          'Setelah anda menyelesaikan pemindahan, sila lengkapkan borang di bawah dan lampirkan tangkapan skrin atau gambar resit pemindahan anda. Pastikan nama penuh, nombor akaun dan jumlah pemindahan anda dipaparkan dengan jelas pada resit pemindahan supaya kami dapat memproses pemindahan anda.<br/><br/>Kami akan memproses pemindahan anda sejurus selepas penghantaran. Sila tunggu.',
+        des: 'Cara membuat deposit<br /><br />1. Lengkapkan borang di bawah dan klik "Hantar"<br /><br />2. Anda akan diarahkan ke tetingkap baru<br /><br />3. Ikuti arahan dalam tetingkap baru untuk melengkapkan pembayaran',
+        BACK: 'Kembali',
+        usdtAmount: 'Sila masukkan jumlah',
+        usdtAmountTip: 'Jumlah deposit minimum ialah ',
+        bankName: 'Nama Bank',
+        exchangeRate: 'Kadar pertukaran',
+        realAmount: 'Jumlah sebenar',
+        success: 'Deposit berjaya dibuat'
+      },
+      WITHDRAW: {
+        account: 'Akaun',
+        TIP: 'Sila ikat kad bank atau alamat dompet anda terlebih dahulu',
+        goBind: 'Pergi Ikat'
+      },
+      TRANSACTION: {
+        total_deposit: 'Jumlah Deposit',
+        total_withdraw: 'Jumlah Pengeluaran',
+        createTime: 'Tarikh',
+        currency: 'Mata Wang',
+        realCurrencyAmount: 'Jumlah',
+        status: 'Status',
+        SEARCH: 'Cari',
+        Account: 'Akaun'
+      }
     }
   },
   VERIFY: {

@@ -118,14 +118,12 @@ import {
   Wallet,
   UserFilled,
   CollectionTag,
-  Select,
+  WalletFilled,
   Share
 } from '@element-plus/icons-vue'
 import UserVerify from './components/UserVerify/index.vue'
-import AuthCard from './components/UserVerify/Card.vue'
 import AuthForm from './components/UserVerify/AuthForm/index.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
-import iconAffiliatee from '@assets/images/icon_affiliate@2x.png'
 import TheLanguage from '@/components/layout/TheLanguage.vue'
 
 const { t, locale } = useI18n()
@@ -160,6 +158,25 @@ const menuList = ref([
     icon: Wallet,
     value: ROUTES.PC.COUPON,
     label: t('PC.MENU.COUPON')
+  },
+  {
+    icon: WalletFilled,
+    value: ROUTES.PC.FUND,
+    label: t('PC.MENU.FUND'),
+    children: [
+      {
+        value: ROUTES.PC.FUND_DEPOSIT,
+        label: t('PC.MENU.FUND_DEPOSIT')
+      },
+      {
+        value: ROUTES.PC.FUND_WITHDRAW,
+        label: t('PC.MENU.FUND_WITHDRAW')
+      },
+      {
+        value: ROUTES.PC.FUND_TRANSACTION,
+        label: t('PC.MENU.FUND_TRANSACTION')
+      }
+    ]
   },
   {
     icon: Share,
