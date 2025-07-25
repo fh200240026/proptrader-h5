@@ -2688,7 +2688,8 @@ export const PC_MENU = {
   MY_TICKETS: 'Meus Tickets',
   FUND: 'Fund',
   FUND_DEPOSIT: 'Deposit Funds',
-  FUND_WITHDRAW: 'Withdraw Funds'
+  FUND_WITHDRAW: 'Withdraw Funds',
+  FUND_TRANSACTION: 'Transaction Statement'
 }
 
 export const PC_TEXT = {

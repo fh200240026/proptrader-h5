@@ -109,6 +109,8 @@
   --el-pagination-button-disabled-bg-color: #{color.adjust($bg-dark-13, $lightness: 10%)};
   --el-pagination-bg-color:#{color.adjust($bg-dark-13, $lightness: 10%)};
   --el-pagination-button-color:#ffffff;
+  --el-pagination-button-bg-color:#{color.adjust($bg-dark-13, $lightness: 10%)};
+  --el-disabled-bg-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
   .el-pagination__total{
     color: #fff !important;
   }
@@ -149,6 +151,7 @@
   --el-input-text-color: #fff;
   --el-disabled-bg-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
   --el-disabled-border-color: #{color.adjust($bg-dark-12, $lightness: 10%)};
+  --el-text-color-regular: #fff;
 }
 
 .el-input-number__decrease, .el-input-number__increase{

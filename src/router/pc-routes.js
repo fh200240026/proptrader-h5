@@ -42,6 +42,7 @@ const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
 const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
 const FundDeposit = () => import('@/pc/views/prop-trader/fund/deposit/index.vue')
 const FundWithdraw = () => import('@/pc/views/prop-trader/fund/withdraw/index.vue')
+const FundTransaction = () => import('@/pc/views/prop-trader/fund/transaction/index.vue')
 
 // PC端的路由配置
 export const pcNestedRoutes = [
@@ -328,6 +329,14 @@ export const pcNestedRoutes = [
             path: 'fund/withdraw',
             name: ROUTES.PC.FUND_WITHDRAW,
             component: FundWithdraw,
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'fund/history',
+            name: ROUTES.PC.FUND_TRANSACTION,
+            component: FundTransaction,
             meta: {
               keepAlive: true
             }

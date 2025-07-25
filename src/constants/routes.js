@@ -103,6 +103,7 @@ export const ROUTES = {
     TRUSTPILOT_TEST: 'TrustpilotTest_PC',
     FUND: 'Fund_PC',
     FUND_DEPOSIT: 'FundDeposit_PC',
-    FUND_WITHDRAW: 'FundWithdraw_PC'
+    FUND_WITHDRAW: 'FundWithdraw_PC',
+    FUND_TRANSACTION: 'FundTransaction_PC'
   }
 }

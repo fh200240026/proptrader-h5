@@ -3019,6 +3019,16 @@ export const PC_TEXT = {
         account: 'Accont',
         TIP: 'Please bind your bank card or wallet address first',
         goBind: 'Go Bind'
+      },
+      TRANSACTION: {
+        total_deposit: 'Total Deposit',
+        total_withdraw: 'Total Withdraw',
+        createTime: 'Date',
+        currency: 'Currency',
+        realCurrencyAmount: 'Amount',
+        status: 'Status',
+        SEARCH: 'Search',
+        Account: 'Account'
       }
     }
   },
