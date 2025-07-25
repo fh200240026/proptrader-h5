@@ -379,7 +379,6 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
     }
 
     :deep(p) {
-      color: #d1d5db;
       font-size: 0.16rem;
       line-height: 1.8;
       margin-bottom: 0.2rem;
@@ -392,20 +391,17 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
     }
 
     :deep(li) {
-      color: #d1d5db;
       font-size: 0.16rem;
       line-height: 1.8;
       margin-bottom: 0.1rem;
     }
 
     :deep(strong) {
-      color: #fff;
       font-weight: 600;
     }
 
     :deep(em) {
       font-style: italic;
-      color: #9ca3af;
     }
   }
 }

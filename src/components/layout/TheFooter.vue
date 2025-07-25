@@ -151,14 +151,11 @@ const socialLinks = computed(() => {
   }))
 })
 
-// 初始化数据
 onMounted(async () => {
-  if (!homeDataStore.homeData.socialMediaData?.length) {
-    try {
-      await homeDataStore.fetchHomeData()
-    } catch (error) {
-      console.error('Failed to fetch home data:', error)
-    }
+  try {
+    await homeDataStore.fetchHomeData()
+  } catch (error) {
+    console.error('Failed to fetch home data in footer:', error)
   }
 })
 </script>

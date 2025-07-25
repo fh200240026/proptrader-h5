@@ -41,6 +41,9 @@ const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
 const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
 const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
 
+const News = () => import('@/pc/views/news/index.vue')
+const NewsDetail = () => import('@/pc/views/news/detail/index.vue')
+
 // PC端的路由配置
 export const pcNestedRoutes = [
   {
@@ -360,6 +363,22 @@ export const pcNestedRoutes = [
         meta: {
           keepAlive: true
         }
+      },
+      {
+        path: '/news',
+        name: ROUTES.PC.NEWS,
+        component: News,
+        children: [
+          {
+            path: 'detail/:id',
+            name: ROUTES.PC.NEWS_DETAIL,
+            component: NewsDetail,
+            meta: {
+              keepAlive: false,
+              themeColor: '#000'
+            }
+          }
+        ]
       },
       {
         path: '/test/trustpilot',
