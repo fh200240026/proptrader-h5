@@ -25,7 +25,7 @@
               render-as="svg"
               class="erwei-qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient_dark.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">
@@ -297,8 +297,8 @@ const handleCustomClose = () => {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 25px;
-        height: 25px;
+        width: 20px;
+        height: 20px;
         padding: 2px;
         transform: translate(-50%, -50%);
         background-color: #fff;

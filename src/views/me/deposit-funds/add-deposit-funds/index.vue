@@ -28,7 +28,7 @@
           </div>
 
           <!-- 展开更多选项 -->
-          <div
+          <!-- <div
             v-if="depositOptions.length > 2"
             class="show-more"
             :class="{ disabled: toggleExpandLoading }"
@@ -38,7 +38,7 @@
               {{ expanded ? t('ACCOUNT.SHOW_LESS') : t('ACCOUNT.SHOW_ALL') }}
               <img :src="iconZhankai" :class="{ expanded }" alt="expand" />
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </sub-page-layout>
@@ -84,7 +84,7 @@ const { userInfo } = storeToRefs(currentUserInfoStore)
 import { useKeepScroll } from '@/composables/useKeepScroll'
 const { t } = useI18n()
 
-const expanded = ref(false)
+const expanded = ref(true)
 const toggleExpandLoading = ref(false)
 let isFirstMount = true
 const { keepScrollWrapper } = useKeepScroll()
