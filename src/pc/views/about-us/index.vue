@@ -1,66 +1,42 @@
 <template>
-  <div class="pc-about-us-page">
-    <Header />
-    <div class="scroll-wrapper">
-      <div class="scroll-content">
-        <AboutBanner />
-        <AboutStory />
-        <AboutMission />
-        <AboutTeam />
-        <!-- <AboutFooterInfo /> -->
-        <Footer />
-      </div>
-    </div>
-  </div>
+  <TheHeader />
+  <motion.div
+    class="affiliate-page"
+    :initial="{ opacity: 0 }"
+    :animate="{ opacity: 1 }"
+    :transition="{ duration: 0.8 }"
+  >
+    <BannerSection />
+    <PropStore />
+    <OurItem />
+    <WhyItem />
+  </motion.div>
+  <TheFooter />
 </template>
 
 <script setup>
-import Header from '@/pc/components/common/Header.vue'
-import Footer from '@/pc/components/common/Footer.vue'
-import AboutBanner from './components/AboutBanner.vue'
-import AboutStory from './components/AboutStory.vue'
-import AboutMission from './components/AboutMission.vue'
-import AboutTeam from './components/AboutTeam.vue'
-import AboutFooterInfo from './components/AboutFooterInfo.vue'
-
-import { useI18n } from 'vue-i18n'
-
-const { t } = useI18n()
+import { motion } from 'motion-v'
+import TheHeader from '@/components/layout/TheHeader.vue'
+import TheFooter from '@/components/layout/TheFooter.vue'
+import BannerSection from './components/BannerSection.vue'
+import PropStore from './components/PropStore.vue'
+import OurItem from './components/Our.vue'
+import WhyItem from './components/Why.vue'
 
 defineOptions({
-  name: 'AboutUsPC'
+  name: 'AboutUs'
 })
 </script>
 
 <style lang="scss" scoped>
-.pc-about-us-page {
-  display: flex;
-  flex-direction: column;
+.affiliate-page {
   width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #003640 0%, #05414c 100%);
-  overflow: hidden;
-  font-family: $font-family-sf-ui-display;
+  color: #fff;
+  font-family: Poppins;
+  line-height: normal;
 
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
-  }
-
-  .scroll-wrapper {
-    flex-grow: 1;
-    overflow: hidden auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    scrollbar-width: none; /* Firefox */
-    &::-webkit-scrollbar {
-      display: none; /* Safari and Chrome */
-    }
-  }
-
-  .scroll-content {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
+  * {
+    font-family: Poppins;
   }
 }
 </style>
