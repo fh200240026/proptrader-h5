@@ -63,7 +63,17 @@ export function _isNothing(val) {
  */
 export const _formatDateStr = dateStr => {
   if (!dateStr) return ''
-  return dateStr.split(' ')[0].replace(/-/g, '.')
+
+  // 确保是字符串类型
+  const dateString = String(dateStr)
+
+  // 检查是否包含空格（日期时间格式）
+  if (dateString.includes(' ')) {
+    return dateString.split(' ')[0].replace(/-/g, '.')
+  }
+
+  // 如果只是日期格式，直接替换横线
+  return dateString.replace(/-/g, '.')
 }
 
 // 获取url上某个参数

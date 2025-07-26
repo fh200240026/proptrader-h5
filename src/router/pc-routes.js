@@ -44,6 +44,9 @@ const FundDeposit = () => import('@/pc/views/prop-trader/fund/deposit/index.vue'
 const FundWithdraw = () => import('@/pc/views/prop-trader/fund/withdraw/index.vue')
 const FundTransaction = () => import('@/pc/views/prop-trader/fund/transaction/index.vue')
 
+const News = () => import('@/pc/views/news/index.vue')
+const NewsDetail = () => import('@/pc/views/news/detail/index.vue')
+
 // PC端的路由配置
 export const pcNestedRoutes = [
   {
@@ -387,6 +390,22 @@ export const pcNestedRoutes = [
         meta: {
           keepAlive: true
         }
+      },
+      {
+        path: '/news',
+        name: ROUTES.PC.NEWS,
+        component: News,
+        children: [
+          {
+            path: 'detail/:id',
+            name: ROUTES.PC.NEWS_DETAIL,
+            component: NewsDetail,
+            meta: {
+              keepAlive: false,
+              themeColor: '#000'
+            }
+          }
+        ]
       },
       {
         path: '/test/trustpilot',
