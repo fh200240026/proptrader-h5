@@ -71,7 +71,7 @@
           class="img-swiper"
           :modules="[Autoplay, FreeMode]"
           :slides-per-view="'auto'"
-          :space-between="0"
+          :space-between="24"
           :loop="true"
           :free-mode="{
             enabled: true,
@@ -82,8 +82,8 @@
           :autoplay="{
             delay: 0,
             disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-            reverseDirection: false
+            stopOnLastSlide: false,
+            pauseOnMouseEnter: true
           }"
           :speed="10000"
           ref="swiperRef"
@@ -311,7 +311,11 @@ const imgList = ref([
       .img-swiper {
         height: 100%;
         :deep(.swiper-wrapper) {
-          gap: 0.24rem;
+          -webkit-transition-timing-function: linear; /*之前是ease-out*/
+          -moz-transition-timing-function: linear;
+          -ms-transition-timing-function: linear;
+          -o-transition-timing-function: linear;
+          transition-timing-function: linear;
         }
       }
       .img-grid-slide {
