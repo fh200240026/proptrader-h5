@@ -15,7 +15,16 @@
             :initial="{ y: 30, opacity: 0 }"
             :in-view="{ y: 0, opacity: 1 }"
             :transition="{ duration: 0.8, delay: 0.4, type: 'spring' }"
-            >I Pay & You Trade</motion.span
+            >We Pay & You Trade</motion.span
+          >
+        </div>
+        <div class="sub-heading">
+          <motion.span
+            class="sub-text"
+            :initial="{ y: 20, opacity: 0 }"
+            :in-view="{ y: 0, opacity: 1 }"
+            :transition="{ duration: 0.8, delay: 0.6 }"
+            >Trade With Our Money, Change Your Life</motion.span
           >
         </div>
       </div>
@@ -240,6 +249,19 @@ const handleActionButtonMouseMove = event => {
   text-transform: capitalize;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.sub-heading {
+  margin-top: 0.2rem;
+}
+
+.sub-text {
+  display: block;
+  color: #8297c0;
+  font-size: 0.2rem;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .logo-container {

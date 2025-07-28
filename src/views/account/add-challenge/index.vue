@@ -362,6 +362,9 @@
                   <div v-else-if="option.value === 9" class="payment-info-visa">
                     <img class="visa-icon" src="@/assets/images/payment-methods-VISA@2x.png" />
                   </div>
+                  <div v-else-if="option.value === 11" class="payment-info-paypal">
+                    <img class="paypal-icon" src="@/assets/images/payment-methods-paypal.png" />
+                  </div>
                   <div v-else-if="option.value !== 4" class="payment-info-container">
                     <img
                       v-if="option.value === 0"
@@ -476,7 +479,11 @@
             <span class="current-price">
               {{ displayPrice }}
               <span
-                v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                v-if="
+                  formData.paymentMethod !== 0 &&
+                  formData.paymentMethod !== 9 &&
+                  formData.paymentMethod !== 11
+                "
                 class="currency-text"
                 >{{ currentCurrency }}</span
               >
@@ -488,7 +495,11 @@
             >
               {{ displayOriginalPrice }}
               <span
-                v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                v-if="
+                  formData.paymentMethod !== 0 &&
+                  formData.paymentMethod !== 9 &&
+                  formData.paymentMethod !== 11
+                "
                 class="currency-text"
                 >{{ currentCurrency }}</span
               >
@@ -915,13 +926,14 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
           formData.paymentMethod === 9 ||
           formData.paymentMethod === 2 ||
-          formData.paymentMethod === 5
+          formData.paymentMethod === 5 ||
+          formData.paymentMethod === 11
         ) {
           // await asyncWindowOpen(result.payLink)
           window.open(result.payLink, '_blank')
@@ -1545,6 +1557,7 @@ const paymentCurrencyMap = {
   7: 4, // IDR
   8: 6, // NGN
   10: 12 // KES
+  // PayPal 和 VISA 都是美元，不需要汇率转换
 }
 
 // 判断是否需要获取实际金额的支付方式
@@ -1607,7 +1620,8 @@ const currencyMap = {
   6: 'THB',
   7: 'IDR',
   8: 'NGN',
-  10: 'KES'
+  10: 'KES',
+  11: ''
 }
 
 // 获取当前货币单位
@@ -2530,6 +2544,20 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           .visa-icon {
             width: 60px;
             height: 24px;
+            object-fit: contain;
+          }
+        }
+
+        .payment-info-paypal {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 162px;
+          height: 44px;
+
+          .paypal-icon {
+            width: 80px;
+            height: 28px;
             object-fit: contain;
           }
         }

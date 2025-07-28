@@ -250,6 +250,13 @@
                   src="@/assets/images/payment-methods-kes.png"
                   alt="KES"
                 />
+                <!-- PayPal -->
+                <!-- <img
+                  v-else-if="option.value === 11"
+                  class="payment-icon"
+                  src="@/assets/images/payment-methods-paypal-icon2.png"
+                  alt="PayPal"
+                /> -->
                 <!-- Wallet -->
                 <img
                   v-else-if="option.value === 0"
@@ -274,6 +281,15 @@
                     class="visa-icon"
                     src="@/assets/images/payment-methods-VISA@2x.png"
                     alt="VISA"
+                  />
+                </div>
+
+                <!-- PayPal 特殊处理 -->
+                <div v-else-if="option.value === 11" class="payment-info-paypal">
+                  <img
+                    class="paypal-icon"
+                    src="@/assets/images/payment-methods-paypal.png"
+                    alt="PayPal"
                   />
                 </div>
 
@@ -416,7 +432,11 @@
                   <span class="current-price">
                     {{ displayPrice }}
                     <span
-                      v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                      v-if="
+                        formData.paymentMethod !== 0 &&
+                        formData.paymentMethod !== 9 &&
+                        formData.paymentMethod !== 11
+                      "
                       class="currency-text"
                     >
                       {{ currentCurrency }}
@@ -428,7 +448,11 @@
                   >
                     {{ displayOriginalPrice }}
                     <span
-                      v-if="formData.paymentMethod !== 0 && formData.paymentMethod !== 9"
+                      v-if="
+                        formData.paymentMethod !== 0 &&
+                        formData.paymentMethod !== 9 &&
+                        formData.paymentMethod !== 11
+                      "
                       class="currency-text"
                     >
                       {{ currentCurrency }}
@@ -908,7 +932,7 @@ const paymentCurrencyMap = {
   7: 4, // IDR
   8: 6, // NGN
   10: 12 // KES
-  // 9: VISA 不需要货币转换
+  // 9: VISA, 11: PayPal 都是美元，不需要货币转换
 }
 
 // 判断是否需要获取实际金额的支付方式
@@ -925,7 +949,8 @@ const currencyMap = {
   7: 'IDR',
   8: 'NGN',
   9: 'VISA',
-  10: 'KES'
+  10: 'KES',
+  11: ''
 }
 
 // Form validation
@@ -1121,13 +1146,14 @@ const handleConfirm = async () => {
     } else if (result.payLink) {
       // 其他支付方式处理
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
           formData.paymentMethod === 9 ||
           formData.paymentMethod === 2 ||
-          formData.paymentMethod === 5
+          formData.paymentMethod === 5 ||
+          formData.paymentMethod === 11
         ) {
           // await asyncWindowOpen(result.payLink)
           window.open(result.payLink, '_blank')
@@ -1807,6 +1833,20 @@ defineOptions({
         .visa-icon {
           width: 60px;
           height: 24px;
+          object-fit: contain;
+        }
+      }
+
+      .payment-info-paypal {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+
+        .paypal-icon {
+          width: 80px;
+          height: 28px;
           object-fit: contain;
         }
       }

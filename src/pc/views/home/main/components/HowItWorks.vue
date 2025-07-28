@@ -122,8 +122,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.48rem;
-  max-width: 11.6rem;
+  gap: 0.36rem;
+  max-width: 8.7rem;
   margin: 0 auto;
 
   @media (width >= 768px) {
@@ -145,12 +145,12 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
 .work-item {
   position: relative;
-  width: 5.56rem;
-  margin-bottom: 0.48rem;
-  padding: 0.22rem 0.32rem;
+  width: 4.17rem;
+  margin-bottom: 0.36rem;
+  padding: 0.18rem 0.24rem;
   color: #fff;
   text-align: left;
-  border-radius: 0.24rem;
+  border-radius: 0.18rem;
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -160,16 +160,16 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
   &::before {
     position: absolute;
-    top: -1.07rem;
-    right: -0.77rem;
+    top: -0.8rem;
+    right: -0.58rem;
     z-index: 1;
-    width: 2.15rem;
-    height: 2.15rem;
+    width: 1.6rem;
+    height: 1.6rem;
     background: linear-gradient(228deg, #f3f7ff 42.55%, #214386 83.23%);
     content: '';
     transform: rotate(2.268deg);
     flex-shrink: 0;
-    filter: blur(1.045rem);
+    filter: blur(0.78rem);
     opacity: 0;
     transition: opacity 0.6s ease-in-out;
   }
@@ -179,11 +179,11 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &::after {
       position: absolute;
-      top: 1.4rem;
-      left: 0.2rem;
+      top: 1.05rem;
+      left: 0.15rem;
       z-index: 2;
-      width: 0.86rem;
-      height: 1.79rem;
+      width: 0.65rem;
+      height: 1.34rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -199,7 +199,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
-      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      box-shadow: 0 0 15px rgb(255 255 255 / 50%);
       transition:
         background-position 0.8s ease-out,
         box-shadow 0.8s ease-out;
@@ -209,8 +209,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       &::after {
         background-position: 150% 150%;
         box-shadow:
-          0 0 30px rgb(255 255 255 / 80%),
-          0 0 60px rgb(255 255 255 / 40%);
+          0 0 22px rgb(255 255 255 / 80%),
+          0 0 45px rgb(255 255 255 / 40%);
       }
     }
   }
@@ -220,11 +220,11 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &::after {
       position: absolute;
-      top: 2.5rem;
-      left: 0.2rem;
+      top: 1.88rem;
+      left: 0.15rem;
       z-index: 2;
-      width: 1.28rem;
-      height: 1.88rem;
+      width: 0.96rem;
+      height: 1.41rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -240,7 +240,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
-      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      box-shadow: 0 0 15px rgb(255 255 255 / 50%);
       transition:
         background-position 0.8s ease-out,
         box-shadow 0.8s ease-out;
@@ -250,8 +250,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       &::after {
         background-position: 150% 150%;
         box-shadow:
-          0 0 30px rgb(255 255 255 / 80%),
-          0 0 60px rgb(255 255 255 / 40%);
+          0 0 22px rgb(255 255 255 / 80%),
+          0 0 45px rgb(255 255 255 / 40%);
       }
     }
   }
@@ -261,11 +261,11 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &::after {
       position: absolute;
-      top: 2.5rem;
+      top: 1.88rem;
       left: 0;
       z-index: 2;
-      width: 1.26rem;
-      height: 1.85rem;
+      width: 0.95rem;
+      height: 1.39rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -281,7 +281,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
-      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      box-shadow: 0 0 15px rgb(255 255 255 / 50%);
       transition:
         background-position 0.8s ease-out,
         box-shadow 0.8s ease-out;
@@ -291,8 +291,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       &::after {
         background-position: 150% 150%;
         box-shadow:
-          0 0 30px rgb(255 255 255 / 80%),
-          0 0 60px rgb(255 255 255 / 40%);
+          0 0 22px rgb(255 255 255 / 80%),
+          0 0 45px rgb(255 255 255 / 40%);
       }
     }
   }
@@ -302,11 +302,11 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &::after {
       position: absolute;
-      top: 1.45rem;
-      left: 0.25rem;
+      top: 1.09rem;
+      left: 0.19rem;
       z-index: 2;
-      width: 1.23rem;
-      height: 1.72rem;
+      width: 0.92rem;
+      height: 1.29rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -322,7 +322,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
-      box-shadow: 0 0 20px rgb(255 255 255 / 50%);
+      box-shadow: 0 0 15px rgb(255 255 255 / 50%);
       transition:
         background-position 0.8s ease-out,
         box-shadow 0.8s ease-out;
@@ -332,18 +332,18 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
       &::after {
         background-position: 150% 150%;
         box-shadow:
-          0 0 30px rgb(255 255 255 / 80%),
-          0 0 60px rgb(255 255 255 / 40%);
+          0 0 22px rgb(255 255 255 / 80%),
+          0 0 45px rgb(255 255 255 / 40%);
       }
     }
   }
 
   &--short {
-    min-height: 3.18rem;
+    min-height: 2.4rem;
   }
 
   &--long {
-    min-height: 4.38rem;
+    min-height: 3.3rem;
   }
 
   &:hover {
@@ -359,16 +359,16 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 }
 
 .item-title {
-  font-size: 0.2rem;
+  font-size: 0.16rem;
   font-weight: 600;
   line-height: 120%;
-  margin-bottom: 0.16rem;
+  margin-bottom: 0.12rem;
   max-width: 80%;
 }
 
 .item-description {
   color: #a0a0a0;
-  font-size: 0.14rem;
+  font-size: 0.11rem;
   font-weight: 400;
 
   // max-width: 90%;

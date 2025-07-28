@@ -1,5 +1,5 @@
 <template>
-  <section class="recent-highlights-section">
+  <section v-if="shouldShowComponent" class="recent-highlights-section">
     <motion.h2
       class="section-title"
       :initial="{ opacity: 0, y: 50 }"
@@ -15,12 +15,6 @@
     >
       <div v-if="loading" class="loading-wrapper">
         <div class="loading-text">Loading...</div>
-      </div>
-      <div v-else-if="error" class="error-wrapper">
-        <div class="error-text">Failed to load news</div>
-      </div>
-      <div v-else-if="highlights.length === 0" class="empty-wrapper">
-        <div class="empty-text">No news available</div>
       </div>
       <swiper
         v-else
@@ -147,6 +141,22 @@ const highlights = computed(() => {
 const loading = computed(() => newsStore.loading)
 const error = computed(() => newsStore.error)
 
+// 计算属性：控制组件是否显示
+const shouldShowComponent = computed(() => {
+  // 正在加载时显示组件（显示loading状态）
+  if (loading.value) {
+    return true
+  }
+
+  // 有数据时显示组件
+  if (highlights.value.length > 0) {
+    return true
+  }
+
+  // 其他情况（无数据或错误）不显示组件
+  return false
+})
+
 // 处理新闻点击事件
 const handleNewsClick = highlight => {
   router.push({
@@ -194,7 +204,7 @@ watch(
 // 组件挂载时获取数据
 onMounted(async () => {
   try {
-    await newsStore.fetchNewsReleaseTitleList({ variable: '1' })
+    await newsStore.fetchNewsReleaseTitleList()
   } catch (err) {
     console.error('Failed to fetch news release title list:', err)
   }
@@ -351,9 +361,7 @@ onMounted(async () => {
 
 // 状态样式
 
-.loading-wrapper,
-.error-wrapper,
-.empty-wrapper {
+.loading-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -365,10 +373,6 @@ onMounted(async () => {
 
 .loading-text {
   animation: pulse 2s infinite;
-}
-
-.error-text {
-  color: #ef4444;
 }
 
 @keyframes pulse {

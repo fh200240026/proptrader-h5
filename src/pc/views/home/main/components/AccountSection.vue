@@ -336,6 +336,10 @@
                       ${{ row[`${balance}_originalPrice`] }}
                     </span>
                   </template>
+                  <template v-else-if="rowIndex === 7">
+                    <!-- Refundable Fee row with price styling -->
+                    <span class="price-main">{{ row[balance] }}</span>
+                  </template>
                   <template v-else>
                     {{ row[balance] }}
                   </template>
@@ -651,7 +655,8 @@ const tableRows = [
   { key: 'MAX_DAILY_LOSS', type: 'maxDailyLoss' },
   { key: 'MAX_TOTAL_LOSS', type: 'maxTotalLoss' },
   { key: 'MIN_TRADING_DAYS', type: 'minTradingDays' },
-  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' }
+  { key: 'TOTAL_PERIOD', type: 'tradingPeriod' },
+  { key: 'REFUNDABLE_FEE', type: 'refundableFee' }
 ]
 
 const scrollQuickTable = amount => {
@@ -865,6 +870,14 @@ const showInfoDialog = async (row, stepIndexOrEvent = null) => {
         }
         currentDialog.value = { ...dialogContent, type: row.type }
       }
+    } else if (row.type === 'refundableFee') {
+      // 处理 Refundable Fee 的弹窗
+      const dialogContent = {
+        title: 'Refundable Fee',
+        message:
+          'The fee refunded to you along with your first reward when you become a V Prop Trader.'
+      }
+      currentDialog.value = { ...dialogContent, type: row.type }
     } else {
       // 使用原有逻辑
       const isTwo = selectedPhase.value === 'two-phase' ? '_two' : ''
@@ -1281,6 +1294,7 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
 const getTableRowByTitle = title => {
   const titleToKeyMap = {
     Fees: 'FEES',
+    'Refundable Fee': 'REFUNDABLE_FEE',
     'Profit Target': 'PROFIT_TARGET',
     'Max Daily Loss': 'MAX_DAILY_LOSS',
     'Max Total Loss': 'MAX_TOTAL_LOSS',
@@ -1316,7 +1330,8 @@ const quickComparisonData = computed(() => {
     { title: 'Max Daily Loss' },
     { title: 'Max Total Loss' },
     { title: 'Minimum Trading Days' },
-    { title: 'Total Period' }
+    { title: 'Total Period' },
+    { title: 'Refundable Fee' }
   ]
 
   // Get all available balances for current phase
@@ -1378,6 +1393,9 @@ const quickComparisonData = computed(() => {
       item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
     )
     rows[6][balanceDisplay] = periodItem?.value || 'Unlimited'
+
+    // Refundable Fee - same as Fees (last row)
+    rows[7][balanceDisplay] = feeItem?.value || '-'
   })
 
   return rows
