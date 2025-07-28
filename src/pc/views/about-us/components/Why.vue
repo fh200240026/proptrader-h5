@@ -46,6 +46,9 @@
         <div class="progress-con" @click="currentIndex = currentIndex === 1 ? 2 : 1">
           <div class="actived-con" @click.stop></div>
         </div>
+        <div class="next-img-con">
+          <img class="next-img" :src="currentIndex === 1 ? why2 : why1" alt="" />
+        </div>
       </motion.div>
     </div>
 
@@ -195,10 +198,12 @@ const imgList = ref([
       }
       .arrow-icon {
         position: absolute;
-        top: -1.61rem;
+        top: 50%;
         right: -1.78rem;
         width: 1.2rem;
         cursor: pointer;
+        z-index: 99;
+        transform: translateY(-50%);
         @media screen and (max-width: 1400px) {
           right: -0.4rem;
         }
@@ -209,6 +214,30 @@ const imgList = ref([
       }
       .img-main {
         width: 5rem;
+      }
+      .next-img-con {
+        position: absolute;
+        right: -0.6rem;
+        top: 50%;
+        width: 4.4rem;
+        height: 4.4rem;
+        transform: translate(100%, -50%);
+        z-index: 1;
+        .next-img {
+          height: 100%;
+        }
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(270deg, #000000 39.55%, rgba(0, 0, 0, 0.84) 110.57%);
+        }
+        @media screen and (max-width: 1400px) {
+          display: none;
+        }
       }
       .progress-con {
         width: 100%;
@@ -230,9 +259,12 @@ const imgList = ref([
 
       &.left {
         .arrow-icon {
-          transform: rotate(180deg);
+          transform: translateY(-50%) rotate(180deg);
           right: unset;
-          left: -0.4rem;
+          left: -1rem;
+          @media screen and (max-width: 1400px) {
+            left: -0.4rem;
+          }
         }
 
         .progress-con {

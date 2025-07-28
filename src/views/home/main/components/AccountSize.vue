@@ -71,7 +71,12 @@
       >
         {{ t('HOME.ACCOUNTSIZE.VBS_BASIC') }}
       </div>
-      <div class="vbs-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
+      <div
+        v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
+        class="vbs-option"
+        :class="{ active: selectedVbsType === 'pro' }"
+        data-option="pro"
+      >
         {{ t('HOME.ACCOUNTSIZE.VBS_PRO') }}
       </div>
     </div>
@@ -1056,6 +1061,9 @@ const secondStepPrice = computed(() => {
 
 watch(selectedPhase, () => {
   selectedBalance.value = balanceOptions.value[0]
+  if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
+    selectedVbsType.value = 'basic'
+  }
   // 重置 Climber 价格展开状态
   step1Expanded.value = false
   step2Expanded.value = false
@@ -1063,6 +1071,12 @@ watch(selectedPhase, () => {
   nextTick(() => {
     checkNeedsScroll()
   })
+})
+
+watch(selectedBalance, () => {
+  if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
+    selectedVbsType.value = 'basic'
+  }
 })
 </script>
 

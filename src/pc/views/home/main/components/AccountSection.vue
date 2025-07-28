@@ -71,7 +71,12 @@
           >
             V Basic
           </div>
-          <div class="type-option" :class="{ active: selectedVbsType === 'pro' }" data-option="pro">
+          <div
+            v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
+            class="type-option"
+            :class="{ active: selectedVbsType === 'pro' }"
+            data-option="pro"
+          >
             V Pro
           </div>
         </div>
@@ -1156,6 +1161,9 @@ watch(selectedPhase, (newValue, oldValue) => {
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'
     }
+    if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
+      selectedVbsType.value = 'basic'
+    }
 
     const newPhaseFullData =
       newValue === 'one-phase'
@@ -1200,6 +1208,9 @@ watch(selectedBalance, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
     // 确保展开状态并刷新数据
     priceComparisonExpanded.value = true
+    if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
+      selectedVbsType.value = 'basic'
+    }
     fetchPriceCompareList()
   }
 })
