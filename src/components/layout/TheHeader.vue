@@ -50,14 +50,70 @@
               :transition="{ duration: 0.3 }"
               >FAQ</motion.a
             >
-            <!-- <motion.a
-              @click="goTo(ROUTES.PC.TRADING)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >Trading</motion.a
-            > -->
+            <!-- Trading Dropdown -->
+            <!-- <el-dropdown
+              class="trading-dropdown"
+              popper-class="trading-dropdown-popper"
+              placement="bottom-end"
+              @command="handleTradingCommand"
+            >
+              <motion.a
+                class="nav-link trading-link"
+                :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
+                :whileHover="{ color: '#fff' }"
+                :transition="{ duration: 0.3 }"
+              >
+                Trading
+                <svg
+                  class="dropdown-arrow"
+                  width="8"
+                  height="5"
+                  viewBox="0 0 8 5"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1 1L4 4L7 1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </motion.a>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_TWO_STEP"
+                    class="trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_TWO_STEP }"
+                  >
+                    <span>Two-Step Challenge</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_ONE_STEP"
+                    class="trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_ONE_STEP }"
+                  >
+                    <span>1-Step Challenge</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_INSTANT"
+                    class="trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_INSTANT }"
+                  >
+                    <span>Instant Funding</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_CLIMBER"
+                    class="trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_CLIMBER }"
+                  >
+                    <span>Climber Challenge</span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown> -->
 
             <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
@@ -261,16 +317,72 @@
               :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >FAQ</motion.a
             >
-            <!-- <motion.a
-              @click="goTo(ROUTES.PC.TRADING)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.14 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >Trading</motion.a
-            > -->
+            <!-- Mobile Trading Dropdown -->
+            <!-- <el-dropdown
+              class="mobile-trading-dropdown"
+              popper-class="mobile-trading-dropdown-popper"
+              placement="top"
+              @command="handleTradingCommand"
+            >
+              <motion.a
+                class="mobile-nav-link trading-link"
+                :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
+                :initial="{ x: 20, opacity: 0 }"
+                :animate="{ x: 0, opacity: 1 }"
+                :transition="{ duration: 0.2, delay: 0.14 }"
+                :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
+              >
+                Trading
+                <svg
+                  class="dropdown-arrow"
+                  width="8"
+                  height="5"
+                  viewBox="0 0 8 5"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1 1L4 4L7 1"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </motion.a>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_TWO_STEP"
+                    class="mobile-trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_TWO_STEP }"
+                  >
+                    <span>Two-Step Challenge</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_ONE_STEP"
+                    class="mobile-trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_ONE_STEP }"
+                  >
+                    <span>1-Step Challenge</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_INSTANT"
+                    class="mobile-trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_INSTANT }"
+                  >
+                    <span>Instant Funding</span>
+                  </el-dropdown-item>
+                  <el-dropdown-item
+                    :command="ROUTES.PC.TRADING_CLIMBER"
+                    class="mobile-trading-dropdown-item"
+                    :class="{ active: route.name === ROUTES.PC.TRADING_CLIMBER }"
+                  >
+                    <span>Climber Challenge</span>
+                  </el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown> -->
             <motion.a
               @click="goTo(ROUTES.PC.ABOUT_US)"
               class="mobile-nav-link"
@@ -472,6 +584,12 @@ const { buttonVariants: signupButtonVariants } = useButtonMotion({ hasShadow: tr
 
 const goTo = name => {
   router.push({ name })
+  isMobileMenuOpen.value = false
+}
+
+// 处理 Trading 下拉菜单命令
+const handleTradingCommand = command => {
+  router.push({ name: command })
   isMobileMenuOpen.value = false
 }
 
@@ -1008,6 +1126,10 @@ $gray-light: #e2e8f0;
     display: none;
   }
 
+  .trading-dropdown {
+    display: none;
+  }
+
   .header-users {
     display: none;
   }
@@ -1034,6 +1156,10 @@ $gray-light: #e2e8f0;
     display: none;
   }
 
+  .mobile-trading-dropdown {
+    display: none;
+  }
+
   .mobile-user-info {
     display: none;
   }
@@ -1041,6 +1167,169 @@ $gray-light: #e2e8f0;
 </style>
 
 <style lang="scss">
+// 全局Trading下拉菜单样式
+.trading-dropdown {
+  .trading-link {
+    display: flex;
+    align-items: center;
+    gap: 0.08rem;
+    cursor: pointer;
+
+    .dropdown-arrow {
+      width: 0.1rem;
+      height: 0.06rem;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.trading-dropdown-popper {
+  position: relative;
+  border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
+  border-radius: 0.1rem !important;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 2%) 6.76%,
+    rgb(255 255 255 / 6%) 100%
+  ) !important;
+  backdrop-filter: blur(0.213rem) !important;
+  overflow: hidden !important;
+
+  &::before {
+    position: absolute;
+    top: -0.65rem;
+    left: -0.57rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    background: #05f;
+    content: '';
+    opacity: 0.3;
+    filter: blur(0.4rem);
+  }
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+    min-width: 2.4rem !important;
+  }
+
+  .trading-dropdown-item {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 0.48rem !important;
+    padding: 0 0.16rem !important;
+    color: #fff !important;
+    font-size: 0.14rem !important;
+    font-weight: 400 !important;
+    min-width: 2.4rem !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 10%) !important;
+    }
+
+    &.active {
+      color: #3b82f6 !important;
+      font-weight: 500 !important;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0.04rem;
+        height: 100%;
+        background-color: #3b82f6;
+        border-radius: 0.02rem 0 0 0.02rem;
+      }
+    }
+  }
+
+  .el-popper__arrow {
+    display: none !important;
+  }
+}
+
+.mobile-trading-dropdown {
+  .trading-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    .dropdown-arrow {
+      width: 0.1rem;
+      height: 0.06rem;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.mobile-trading-dropdown-popper {
+  border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
+  border-radius: 0.1rem !important;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 2%) 6.76%,
+    rgb(255 255 255 / 6%) 100%
+  ) !important;
+  backdrop-filter: blur(0.213rem) !important;
+
+  .el-dropdown-menu {
+    background-color: transparent !important;
+    border: none;
+    padding: 0 !important;
+    min-width: 2.8rem !important;
+  }
+
+  .mobile-trading-dropdown-item {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 0.48rem !important;
+    padding: 0 0.16rem !important;
+    color: #fff !important;
+    font-size: 0.16rem !important;
+    font-weight: 400 !important;
+    min-width: 2.8rem !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: rgb(255 255 255 / 10%) !important;
+    }
+
+    &.active {
+      color: #3b82f6 !important;
+      font-weight: 500 !important;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0.04rem;
+        height: 100%;
+        background-color: #3b82f6;
+        border-radius: 0.02rem 0 0 0.02rem;
+      }
+    }
+  }
+
+  .el-popper__arrow {
+    display: none !important;
+  }
+}
+
 // 全局语言下拉菜单样式
 .language-dropdown-popper {
   position: relative;

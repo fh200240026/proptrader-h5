@@ -977,16 +977,6 @@ const fetchAllPhaseData = async () => {
     if (currentPhaseData?.options?.length > 0) {
       selectedBalance.value = formatBalanceToDisplay(currentPhaseData.options[0].value)
     }
-
-    const initialChallengeType =
-      selectedPhase.value === 'one-phase'
-        ? 1
-        : selectedPhase.value === 'two-phase'
-          ? 0
-          : selectedPhase.value === 'climber'
-            ? 4
-            : 3
-    await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
     console.error('Error fetching phase data:', error)
     twoPhaseAllData.value = twoPhaseAllData.value || { options: [], homeData: {} }

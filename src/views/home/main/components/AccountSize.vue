@@ -625,18 +625,6 @@ const fetchAllPhaseData = async () => {
     twoPhaseAllData.value = JSON.parse(JSON.stringify(twoPhaseData))
     instantAllData.value = JSON.parse(JSON.stringify(instantData))
     climberAllData.value = JSON.parse(JSON.stringify(climberData))
-
-    // 设置当前选中阶段的数据到 store
-    const initialChallengeType =
-      selectedPhase.value === 'one-phase'
-        ? 1
-        : selectedPhase.value === 'two-phase'
-          ? 0
-          : selectedPhase.value === 'climber'
-            ? 4
-            : 3
-
-    await accountPriceStore.refreshAccountPriceData({ challengeType: initialChallengeType })
   } catch (error) {
     console.error('Error fetching phase data:', error)
     // 确保数据有默认值

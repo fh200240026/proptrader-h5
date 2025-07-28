@@ -7,17 +7,16 @@ import HomeMain from '@/pc/views/home/main/index.vue'
 import FAQ from '@/pc/views/faq/index.vue'
 import FAQPC from '@/pc/views/faq/main/index.vue'
 import Trading from '@/pc/views/trading/index.vue'
-import TradingMain from '@/pc/views/trading/main/index.vue'
 import Affiliate from '@/pc/views/affiliate/index.vue'
 import AffiliateMain from '@/pc/views/affiliate/main/index.vue'
 import AboutUs from '@/pc/views/about-us/index.vue'
 // import TradingSymbol from '@/pc/views/trading/symbol/index.vue'
 // import EconomicCalendar from '@/pc/views/trading/economicCalendar/index.vue'
+// const TradingLeaderboard = () => import('@/pc/views/trading_old/leaderboard/index.vue')
+
 import PropTrader from '@/pc/views/prop-trader/index.vue'
 import Promotions from '@/pc/views/promotions/index.vue'
 import PromotionsMain from '@/pc/views/promotions/main/index.vue'
-
-const TradingLeaderboard = () => import('@/pc/views/trading/leaderboard/index.vue')
 const PropTraderAccountsOverview = () =>
   import('@/pc/views/prop-trader/accounts-overview/index.vue')
 const PropTraderHome = () => import('@/pc/views/prop-trader/home/index.vue')
@@ -156,48 +155,93 @@ export const pcNestedRoutes = [
           }
         ]
       },
+      // {
+      //   path: '/trading',
+      //   name: ROUTES.PC.TRADING,
+      //   component: Trading,
+      //   redirect: '/trading/main',
+      //   meta: {
+      //     keepAlive: true,
+      //     themeColor: '#03242a'
+      //   },
+      //   children: [
+      //     {
+      //       path: 'main',
+      //       name: ROUTES.PC.TRADING_MAIN,
+      //       component: TradingMain,
+      //       meta: {
+      //         keepAlive: true
+      //       }
+      //     },
+      //     // {
+      //     //   path: 'symbols',
+      //     //   name: ROUTES.PC.TRADING_SYMBOLS,
+      //     //   component: TradingSymbol,
+      //     //   meta: {
+      //     //     keepAlive: true
+      //     //   }
+      //     // },
+      //     {
+      //       path: 'leaderboard',
+      //       name: ROUTES.PC.TRADING_LEADERBOARD,
+      //       component: TradingLeaderboard,
+      //       meta: {
+      //         keepAlive: true
+      //       }
+      //     }
+      //     // {
+      //     //   path: 'economic-calendar',
+      //     //   name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
+      //     //   component: EconomicCalendar,
+      //     //   meta: {
+      //     //     keepAlive: true
+      //     //   }
+      //     // }
+      //   ]
+      // },
       {
         path: '/trading',
         name: ROUTES.PC.TRADING,
         component: Trading,
-        redirect: '/trading/main',
+        noFlatten: true,
+        redirect: '/trading/two-step',
         meta: {
           keepAlive: true,
           themeColor: '#03242a'
         },
         children: [
           {
-            path: 'main',
-            name: ROUTES.PC.TRADING_MAIN,
-            component: TradingMain,
+            path: 'two-step',
+            name: ROUTES.PC.TRADING_TWO_STEP,
+            component: () => import('@/pc/views/trading/two-step/index.vue'),
             meta: {
               keepAlive: true
             }
           },
-          // {
-          //   path: 'symbols',
-          //   name: ROUTES.PC.TRADING_SYMBOLS,
-          //   component: TradingSymbol,
-          //   meta: {
-          //     keepAlive: true
-          //   }
-          // },
           {
-            path: 'leaderboard',
-            name: ROUTES.PC.TRADING_LEADERBOARD,
-            component: TradingLeaderboard,
+            path: 'one-step',
+            name: ROUTES.PC.TRADING_ONE_STEP,
+            component: () => import('@/pc/views/trading/one-step/index.vue'),
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'instant',
+            name: ROUTES.PC.TRADING_INSTANT,
+            component: () => import('@/pc/views/trading/instant/index.vue'),
+            meta: {
+              keepAlive: true
+            }
+          },
+          {
+            path: 'climber',
+            name: ROUTES.PC.TRADING_CLIMBER,
+            component: () => import('@/pc/views/trading/climber/index.vue'),
             meta: {
               keepAlive: true
             }
           }
-          // {
-          //   path: 'economic-calendar',
-          //   name: ROUTES.PC.TRADING_ECONOMIC_CALENDAR,
-          //   component: EconomicCalendar,
-          //   meta: {
-          //     keepAlive: true
-          //   }
-          // }
         ]
       },
       {
