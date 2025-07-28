@@ -68,17 +68,17 @@ const handleSubmit = async () => {
   }
 }
 
-const isFirstOpen = ref(true)
-watch(
-  () => currentUserInfoStore.userInfo,
-  () => {
-    if ([0, 1].includes(currentUserInfoStore.userInfo?.infoCompleteProgress) && isFirstOpen.value) {
-      open.value = true
-      isFirstOpen.value = false
-    }
-  },
-  { immediate: true }
-)
+// const isFirstOpen = ref(true)
+// watch(
+//   () => currentUserInfoStore.userInfo,
+//   () => {
+//     if ([0, 1].includes(currentUserInfoStore.userInfo?.infoCompleteProgress) && isFirstOpen.value) {
+//       open.value = true
+//       isFirstOpen.value = false
+//     }
+//   },
+//   { immediate: true }
+// )
 
 onMounted(() => {
   baseInfoStore.fetchBaseInfo()
