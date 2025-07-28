@@ -611,6 +611,10 @@ const filteredAccountTypes = computed(() => {
   if (formData.challengeType === 3) {
     return accountTypes.value.filter(type => type.value === 'pro')
   }
+
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    return accountTypes.value.filter(type => type.value === 'basic')
+  }
   return accountTypes.value
 })
 
@@ -1231,6 +1235,11 @@ const setAccountType = () => {
     return
   }
 
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    formData.accountType = 'basic'
+    return
+  }
+
   // 如果路由参数中有 accountType，则使用该值
   if (route.query.accountType && ['basic', 'pro'].includes(route.query.accountType)) {
     formData.accountType = route.query.accountType
@@ -1329,6 +1338,13 @@ watch(
     }
   }
 )
+
+watch([() => formData.challengeType, () => formData.balance], () => {
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    formData.accountType = 'basic'
+    return
+  }
+})
 
 // 监听路由参数变化
 watch(

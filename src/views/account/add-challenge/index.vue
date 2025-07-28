@@ -118,6 +118,7 @@
                   </div>
                 </div>
                 <div
+                  v-if="formData.challengeType !== 0 || formData.balance !== 1000"
                   class="account-type"
                   :class="{
                     active: formData.accountType === 'pro',
@@ -1421,6 +1422,13 @@ watch(
     }
   }
 )
+
+watch([() => formData.challengeType, () => formData.balance], () => {
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    formData.accountType = 'basic'
+    return
+  }
+})
 
 // 在 script setup 部分添加处理函数
 const handleCouponSelectorClick = () => {
