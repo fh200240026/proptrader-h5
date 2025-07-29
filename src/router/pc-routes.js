@@ -38,7 +38,7 @@ const Terms = () => import('@/pc/views/terms/index.vue')
 const PropTraderAffiliate = () => import('@/pc/views/prop-trader/affiliate/index.vue')
 const TrustpilotTest = () => import('@/views/test/TrustpilotTest.vue')
 const TermsOfUse = () => import('@/pc/views/home_old/terms/index.vue')
-const Free1k = () => import('@/pc/views/home_old/free1k/free1k.vue')
+const Free1k = () => import('@/pc/views/home/free1k/free1k.vue')
 const FundDeposit = () => import('@/pc/views/prop-trader/fund/deposit/index.vue')
 const FundWithdraw = () => import('@/pc/views/prop-trader/fund/withdraw/index.vue')
 const FundTransaction = () => import('@/pc/views/prop-trader/fund/transaction/index.vue')
@@ -71,6 +71,11 @@ export const pcNestedRoutes = [
             meta: {
               keepAlive: false
             }
+          },
+          {
+            path: 'free1k',
+            name: ROUTES.FREE1K,
+            component: Free1k
           }
         ]
       },

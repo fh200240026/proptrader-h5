@@ -460,7 +460,7 @@ const normalTableRef = ref(null)
 const quickTableRef = ref(null)
 const quickTableScrollRef = ref(null)
 const tableViewHeight = ref('auto')
-const transitionName = ref('slide-left')
+const transitionName = ref('fade')
 
 const showLeftScroll = ref(false)
 const showRightScroll = ref(false)
@@ -948,7 +948,7 @@ const handleResize = () => {
 }
 
 watch(quickComparison, isQuick => {
-  transitionName.value = isQuick ? 'slide-left' : 'slide-right'
+  transitionName.value = 'fade'
   if (isQuick) {
     updateScrollButtonsVisibility()
   } else {
@@ -1869,42 +1869,14 @@ $gray-light: #e2e8f0;
   }
 }
 
-/* Slide Transitions */
-.slide-left-enter-active,
-.slide-left-leave-active,
-.slide-right-enter-active,
-.slide-right-leave-active {
-  transition: all 0.5s ease-in-out;
+/* Fade Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease-in-out;
 }
 
-.slide-left-leave-active,
-.slide-right-leave-active {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  width: 100%;
-}
-
-/* Slide Left (Normal -> Quick) */
-.slide-left-enter-from {
-  transform: translateX(100%);
-  opacity: 0;
-}
-
-.slide-left-leave-to {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-/* Slide Right (Quick -> Normal) */
-.slide-right-enter-from {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-.slide-right-leave-to {
-  transform: translateX(100%);
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
 }
 

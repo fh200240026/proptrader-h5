@@ -458,29 +458,29 @@ const navigationConfig = [
     label: 'FAQ',
     route: ROUTES.PC.FAQ
   },
-  {
-    key: 'trading',
-    label: 'Trading',
-    route: ROUTES.PC.TRADING,
-    dropdown: [
-      {
-        label: 'Two-Step Challenge',
-        route: ROUTES.PC.TRADING_TWO_STEP
-      },
-      {
-        label: '1-Step Challenge',
-        route: ROUTES.PC.TRADING_ONE_STEP
-      },
-      {
-        label: 'Instant Funding',
-        route: ROUTES.PC.TRADING_INSTANT
-      },
-      {
-        label: 'Climber Challenge',
-        route: ROUTES.PC.TRADING_CLIMBER
-      }
-    ]
-  },
+  // {
+  //   key: 'trading',
+  //   label: 'Trading',
+  //   route: ROUTES.PC.TRADING,
+  //   dropdown: [
+  //     {
+  //       label: 'Two-Step Challenge',
+  //       route: ROUTES.PC.TRADING_TWO_STEP
+  //     },
+  //     {
+  //       label: '1-Step Challenge',
+  //       route: ROUTES.PC.TRADING_ONE_STEP
+  //     },
+  //     {
+  //       label: 'Instant Funding',
+  //       route: ROUTES.PC.TRADING_INSTANT
+  //     },
+  //     {
+  //       label: 'Climber Challenge',
+  //       route: ROUTES.PC.TRADING_CLIMBER
+  //     }
+  //   ]
+  // },
   {
     key: 'about',
     label: 'About Us',
