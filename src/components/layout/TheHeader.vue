@@ -26,111 +26,66 @@
 
           <!-- Desktop Navigation -->
           <motion.nav class="desktop-nav">
-            <motion.a
-              @click="goTo(ROUTES.PC.HOME)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.HOME) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >Home</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.PROMOTIONS)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.PROMOTIONS) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >Promotions</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.FAQ)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.FAQ) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >FAQ</motion.a
-            >
-            <!-- Trading Dropdown -->
-            <!-- <el-dropdown
-              class="trading-dropdown"
-              popper-class="trading-dropdown-popper"
-              placement="bottom-end"
-              @command="handleTradingCommand"
-            >
+            <template v-for="(navItem, index) in navigationConfig" :key="navItem.key">
+              <!-- Dropdown Navigation Item -->
+              <el-dropdown
+                v-if="navItem.dropdown"
+                class="nav-dropdown"
+                popper-class="nav-dropdown-popper"
+                placement="bottom-end"
+                @command="command => handleDropdownCommand(navItem.key, command)"
+              >
+                <motion.a
+                  class="nav-link nav-dropdown-link"
+                  :class="{ active: isRouteActive(navItem.route) }"
+                  :whileHover="{ color: '#fff' }"
+                  :transition="{ duration: 0.3 }"
+                >
+                  {{ navItem.label }}
+                  <svg
+                    class="dropdown-arrow"
+                    width="8"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 1L4 4L7 1"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </motion.a>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item
+                      v-for="item in navItem.dropdown"
+                      :key="item.route"
+                      :command="item.route"
+                      class="nav-dropdown-item"
+                      :class="{ active: route.name === item.route }"
+                    >
+                      <span>{{ item.label }}</span>
+                    </el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+
+              <!-- Regular Navigation Item -->
               <motion.a
-                class="nav-link trading-link"
-                :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
+                v-else
+                @click="goTo(navItem.route)"
+                class="nav-link"
+                :class="{ active: isRouteActive(navItem.route) }"
                 :whileHover="{ color: '#fff' }"
                 :transition="{ duration: 0.3 }"
               >
-                Trading
-                <svg
-                  class="dropdown-arrow"
-                  width="8"
-                  height="5"
-                  viewBox="0 0 8 5"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M1 1L4 4L7 1"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                {{ navItem.label }}
               </motion.a>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_TWO_STEP"
-                    class="trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_TWO_STEP }"
-                  >
-                    <span>Two-Step Challenge</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_ONE_STEP"
-                    class="trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_ONE_STEP }"
-                  >
-                    <span>1-Step Challenge</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_INSTANT"
-                    class="trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_INSTANT }"
-                  >
-                    <span>Instant Funding</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_CLIMBER"
-                    class="trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_CLIMBER }"
-                  >
-                    <span>Climber Challenge</span>
-                  </el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown> -->
-
-            <motion.a
-              @click="goTo(ROUTES.PC.ABOUT_US)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >About Us</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.AFFILIATE)"
-              class="nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.AFFILIATE) }"
-              :whileHover="{ color: '#fff' }"
-              :transition="{ duration: 0.3 }"
-              >Affiliate</motion.a
-            >
+            </template>
           </motion.nav>
 
           <!-- Auth Buttons / User Profile -->
@@ -198,13 +153,14 @@
                   </div>
                   <template #dropdown>
                     <el-dropdown-menu>
-                      <el-dropdown-item command="logout" class="language-dropdown-item">
-                        <img :src="iconLogout" class="dropdown-icon" alt="Logout" />
-                        {{ $t('MENU.LOGOUT') }}
-                      </el-dropdown-item>
-                      <el-dropdown-item command="propTrader" class="language-dropdown-item">
-                        <img :src="iconPropTrader" class="dropdown-icon" alt="Prop Trader" />
-                        Prop Trader
+                      <el-dropdown-item
+                        v-for="item in userMenuConfig"
+                        :key="item.command"
+                        :command="item.command"
+                        class="language-dropdown-item"
+                      >
+                        <img :src="item.icon" class="dropdown-icon" :alt="item.label" />
+                        {{ item.command === 'logout' ? $t('MENU.LOGOUT') : item.label }}
                       </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -287,122 +243,74 @@
             :animate="{ opacity: 1 }"
             :transition="{ duration: 0.4, delay: 0.4 }"
           >
-            <motion.a
-              @click="goTo(ROUTES.PC.HOME)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.HOME) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.1 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >Home</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.PROMOTIONS)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.PROMOTIONS) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.16 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >Promotions</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.FAQ)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.FAQ) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.12 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >FAQ</motion.a
-            >
-            <!-- Mobile Trading Dropdown -->
-            <!-- <el-dropdown
-              class="mobile-trading-dropdown"
-              popper-class="mobile-trading-dropdown-popper"
-              placement="top"
-              @command="handleTradingCommand"
-            >
+            <template v-for="(navItem, index) in mobileNavigationConfig" :key="navItem.key">
+              <!-- Mobile Dropdown Navigation Item -->
+              <el-dropdown
+                v-if="navItem.dropdown"
+                class="mobile-nav-dropdown"
+                popper-class="mobile-nav-dropdown-popper"
+                placement="top"
+                @command="command => handleDropdownCommand(navItem.key, command)"
+              >
+                <motion.a
+                  class="mobile-nav-link mobile-nav-dropdown-link"
+                  :class="{ active: isRouteActive(navItem.route) }"
+                  :initial="{ x: 20, opacity: 0 }"
+                  :animate="{ x: 0, opacity: 1 }"
+                  :transition="{ duration: 0.2, delay: 0.1 + index * 0.02 }"
+                  :whileHover="{
+                    scale: 1.05,
+                    x: 10,
+                    transition: { duration: 0.2, ease: 'easeOut' }
+                  }"
+                >
+                  {{ navItem.label }}
+                  <svg
+                    class="dropdown-arrow"
+                    width="8"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 1L4 4L7 1"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </motion.a>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item
+                      v-for="item in navItem.dropdown"
+                      :key="item.route"
+                      :command="item.route"
+                      class="mobile-nav-dropdown-item"
+                      :class="{ active: route.name === item.route }"
+                    >
+                      <span>{{ item.label }}</span>
+                    </el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+
+              <!-- Regular Mobile Navigation Item -->
               <motion.a
-                class="mobile-nav-link trading-link"
-                :class="{ active: isRouteActive(ROUTES.PC.TRADING) }"
+                v-else
+                @click="goTo(navItem.route)"
+                class="mobile-nav-link"
+                :class="{ active: isRouteActive(navItem.route) }"
                 :initial="{ x: 20, opacity: 0 }"
                 :animate="{ x: 0, opacity: 1 }"
-                :transition="{ duration: 0.2, delay: 0.14 }"
+                :transition="{ duration: 0.2, delay: 0.1 + index * 0.02 }"
                 :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
               >
-                Trading
-                <svg
-                  class="dropdown-arrow"
-                  width="8"
-                  height="5"
-                  viewBox="0 0 8 5"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M1 1L4 4L7 1"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                {{ navItem.label }}
               </motion.a>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_TWO_STEP"
-                    class="mobile-trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_TWO_STEP }"
-                  >
-                    <span>Two-Step Challenge</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_ONE_STEP"
-                    class="mobile-trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_ONE_STEP }"
-                  >
-                    <span>1-Step Challenge</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_INSTANT"
-                    class="mobile-trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_INSTANT }"
-                  >
-                    <span>Instant Funding</span>
-                  </el-dropdown-item>
-                  <el-dropdown-item
-                    :command="ROUTES.PC.TRADING_CLIMBER"
-                    class="mobile-trading-dropdown-item"
-                    :class="{ active: route.name === ROUTES.PC.TRADING_CLIMBER }"
-                  >
-                    <span>Climber Challenge</span>
-                  </el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown> -->
-            <motion.a
-              @click="goTo(ROUTES.PC.ABOUT_US)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.ABOUT_US) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.18 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >About Us</motion.a
-            >
-            <motion.a
-              @click="goTo(ROUTES.PC.AFFILIATE)"
-              class="mobile-nav-link"
-              :class="{ active: isRouteActive(ROUTES.PC.AFFILIATE) }"
-              :initial="{ x: 20, opacity: 0 }"
-              :animate="{ x: 0, opacity: 1 }"
-              :transition="{ duration: 0.2, delay: 0.2 }"
-              :whileHover="{ scale: 1.05, x: 10, transition: { duration: 0.2, ease: 'easeOut' } }"
-              >Affiliate</motion.a
-            >
+            </template>
           </motion.nav>
 
           <motion.div
@@ -488,13 +396,14 @@
                   </div>
                   <template #dropdown>
                     <el-dropdown-menu>
-                      <el-dropdown-item command="logout" class="mobile-language-dropdown-item">
-                        <img :src="iconLogout" class="dropdown-icon" alt="Logout" />
-                        {{ $t('MENU.LOGOUT') }}
-                      </el-dropdown-item>
-                      <el-dropdown-item command="propTrader" class="mobile-language-dropdown-item">
-                        <img :src="iconPropTrader" class="dropdown-icon" alt="Prop Trader" />
-                        Prop Trader
+                      <el-dropdown-item
+                        v-for="item in userMenuConfig"
+                        :key="item.command"
+                        :command="item.command"
+                        class="mobile-language-dropdown-item"
+                      >
+                        <img :src="item.icon" class="dropdown-icon" :alt="item.label" />
+                        {{ item.command === 'logout' ? $t('MENU.LOGOUT') : item.label }}
                       </el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -531,6 +440,75 @@ import TheLanguage from './TheLanguage.vue'
 defineOptions({
   name: 'TheHeader'
 })
+
+// Navigation Configuration
+const navigationConfig = [
+  {
+    key: 'home',
+    label: 'Home',
+    route: ROUTES.PC.HOME
+  },
+  {
+    key: 'promotions',
+    label: 'Promotions',
+    route: ROUTES.PC.PROMOTIONS
+  },
+  {
+    key: 'faq',
+    label: 'FAQ',
+    route: ROUTES.PC.FAQ
+  },
+  {
+    key: 'trading',
+    label: 'Trading',
+    route: ROUTES.PC.TRADING,
+    dropdown: [
+      {
+        label: 'Two-Step Challenge',
+        route: ROUTES.PC.TRADING_TWO_STEP
+      },
+      {
+        label: '1-Step Challenge',
+        route: ROUTES.PC.TRADING_ONE_STEP
+      },
+      {
+        label: 'Instant Funding',
+        route: ROUTES.PC.TRADING_INSTANT
+      },
+      {
+        label: 'Climber Challenge',
+        route: ROUTES.PC.TRADING_CLIMBER
+      }
+    ]
+  },
+  {
+    key: 'about',
+    label: 'About Us',
+    route: ROUTES.PC.ABOUT_US
+  },
+  {
+    key: 'affiliate',
+    label: 'Affiliate',
+    route: ROUTES.PC.AFFILIATE
+  }
+]
+
+// Mobile Navigation Configuration (same structure)
+const mobileNavigationConfig = navigationConfig
+
+// User Menu Configuration
+const userMenuConfig = [
+  {
+    command: 'logout',
+    label: 'Logout',
+    icon: iconLogout
+  },
+  {
+    command: 'propTrader',
+    label: 'Prop Trader',
+    icon: iconPropTrader
+  }
+]
 
 const { locale, t } = useI18n()
 const animationStore = useAnimationStore()
@@ -587,10 +565,12 @@ const goTo = name => {
   isMobileMenuOpen.value = false
 }
 
-// 处理 Trading 下拉菜单命令
-const handleTradingCommand = command => {
-  router.push({ name: command })
-  isMobileMenuOpen.value = false
+// 处理下拉菜单命令
+const handleDropdownCommand = (navKey, command) => {
+  if (navKey === 'trading') {
+    router.push({ name: command })
+    isMobileMenuOpen.value = false
+  }
 }
 
 // 退出登录
@@ -1126,7 +1106,7 @@ $gray-light: #e2e8f0;
     display: none;
   }
 
-  .trading-dropdown {
+  .nav-dropdown {
     display: none;
   }
 
@@ -1156,7 +1136,7 @@ $gray-light: #e2e8f0;
     display: none;
   }
 
-  .mobile-trading-dropdown {
+  .mobile-nav-dropdown {
     display: none;
   }
 
@@ -1167,9 +1147,9 @@ $gray-light: #e2e8f0;
 </style>
 
 <style lang="scss">
-// 全局Trading下拉菜单样式
-.trading-dropdown {
-  .trading-link {
+// 全局导航下拉菜单样式
+.nav-dropdown {
+  .nav-dropdown-link {
     display: flex;
     align-items: center;
     gap: 0.08rem;
@@ -1187,7 +1167,7 @@ $gray-light: #e2e8f0;
   }
 }
 
-.trading-dropdown-popper {
+.nav-dropdown-popper {
   position: relative;
   border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
   border-radius: 0.1rem !important;
@@ -1218,7 +1198,7 @@ $gray-light: #e2e8f0;
     min-width: 2.4rem !important;
   }
 
-  .trading-dropdown-item {
+  .nav-dropdown-item {
     position: relative !important;
     display: flex !important;
     align-items: center !important;
@@ -1256,8 +1236,8 @@ $gray-light: #e2e8f0;
   }
 }
 
-.mobile-trading-dropdown {
-  .trading-link {
+.mobile-nav-dropdown {
+  .mobile-nav-dropdown-link {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1275,7 +1255,7 @@ $gray-light: #e2e8f0;
   }
 }
 
-.mobile-trading-dropdown-popper {
+.mobile-nav-dropdown-popper {
   border: 0.01rem solid rgba(#4e89ff, 0.2) !important;
   border-radius: 0.1rem !important;
   background: linear-gradient(
@@ -1292,7 +1272,7 @@ $gray-light: #e2e8f0;
     min-width: 2.8rem !important;
   }
 
-  .mobile-trading-dropdown-item {
+  .mobile-nav-dropdown-item {
     position: relative !important;
     display: flex !important;
     align-items: center !important;
@@ -1327,6 +1307,19 @@ $gray-light: #e2e8f0;
 
   .el-popper__arrow {
     display: none !important;
+  }
+}
+
+// 响应式隐藏规则
+@media (width <= 1024px) {
+  .nav-dropdown {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  .mobile-nav-dropdown {
+    display: none;
   }
 }
 
