@@ -275,7 +275,7 @@ const imgList = ref([
           left: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(270deg, #000000 39.55%, rgba(0, 0, 0, 0.84) 110.57%);
+          background: linear-gradient(270deg, #020b1d 39.55%, rgba(2, 11, 29, 0.84) 110.57%);
         }
         @media screen and (max-width: 1400px) {
           display: none;
