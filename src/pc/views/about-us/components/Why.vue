@@ -2,32 +2,62 @@
   <section class="prop-store">
     <div class="features-grid">
       <motion.div
+        v-if="currentIndex === 1"
         class="text-con"
         :initial="{ opacity: 0, x: -50 }"
         :in-view="{ opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.5 } }"
       >
         <div class="title-con">
           <div class="info-title">
-            <span>Why We Wake Up and</span>
-          </div>
-          <div class="info-title">
-            <span>Come to Work Everyday</span>
+            <span>Our Industry Perspective</span>
           </div>
         </div>
         <div class="info-con">
-          <div class="sub-title">Expert financial consulting</div>
           <div class="info-text">
-            With a professional and diversified business elite team and partners, we are committed
-            to providing financial institutions with comprehensive, professional and customized
-            business consulting, including but not limited to overseas marketing strategy, brand
-            incubation, resource docking, market research and legal compliance consulting services.
+            Prop trading is emerging as the first choice for forex traders globally. Before
+            mastering their own trading strategies, traders can use prop trading to build
+            discipline, reduce risk, and still earn the majority of potential returns. We aim to be
+            at the heart of this movement—serving as a foundation for every trader’s development.
           </div>
-          <div class="sub-title">Tailored business solutions</div>
+        </div>
+      </motion.div>
+      <motion.div
+        v-if="currentIndex === 2"
+        class="text-con text-con2"
+        :initial="{ opacity: 0, x: -50 }"
+        :in-view="{ opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.5 } }"
+      >
+        <div class="title-con">
+          <div class="info-title">
+            <span>Our Industry Perspective</span>
+          </div>
+        </div>
+        <div class="info-con">
+          <div class="sub-title">Empowerment Through Trading</div>
           <div class="info-text">
-            Despite our different approaches to trading, we mutually agree that professionalism can
-            only be achieved through strong discipline in observing one's own rules. By maintaining
-            rigorous self-discipline, one reaches a point where team spirit and unobtrusive
-            supervision of other traders form the backbone of conscientious and successful trading.
+            We believe trading is more than a skill—it’s a tool for personal and financial freedom.
+            Our mission is to help individuals unlock new opportunities and take control of their
+            future.
+          </div>
+          <div class="sub-title">Fairness & Transparency</div>
+          <div class="info-text">
+            We commit to providing a fair, transparent, and trustworthy trading environment—free
+            from hidden rules and filled with real potential.
+          </div>
+          <div class="sub-title">Growth-Oriented Support</div>
+          <div class="info-text">
+            We understand that success takes time. That’s why we offer flexible tools like account
+            resets and step-by-step challenges to support traders at every stage of their journey.
+          </div>
+          <div class="sub-title">Opportunity for All</div>
+          <div class="info-text">
+            We strive to make professional trading accessible to everyone, regardless of background,
+            capital, or experience.
+          </div>
+          <div class="sub-title">Community & Connection</div>
+          <div class="info-text">
+            We are building more than a platform—we are building a global community of traders who
+            support and inspire each other.
           </div>
         </div>
       </motion.div>
@@ -147,11 +177,13 @@ const imgList = ref([
     z-index: 1;
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.59rem;
 
     .text-con {
-      width: 5.6rem;
+      width: 5.03rem;
+      margin-right: 1rem;
 
       .title-con {
         position: relative;
@@ -163,12 +195,12 @@ const imgList = ref([
         letter-spacing: 0%;
         vertical-align: middle;
         text-transform: capitalize;
-        margin-bottom: 0.85rem;
+        margin-bottom: 0.2rem;
       }
 
       .info-con {
         font-family: Poppins;
-        font-size: 0.16rem;
+        font-size: 0.18rem;
         font-weight: 400;
         font-style: regular;
         line-height: 1.5;
@@ -184,16 +216,29 @@ const imgList = ref([
           line-height: 1.5;
           letter-spacing: 0%;
           vertical-align: middle;
-          margin-bottom: 0.08rem;
+          margin-bottom: 0.04rem;
         }
 
         .info-text {
-          margin-bottom: 0.34rem;
-          color: $primary-light-blue;
+          margin-bottom: 0.24rem;
+          color: #8297c0;
 
           &:last-child {
             margin-bottom: 0;
           }
+        }
+      }
+
+      &.text-con2 {
+        width: 6.01rem;
+        margin-right: 0;
+
+        .title-con {
+          margin-bottom: 0.32rem;
+        }
+
+        .info-con {
+          font-size: 0.16rem;
         }
       }
     }
@@ -220,7 +265,7 @@ const imgList = ref([
         }
 
         @media screen and (width <= 1180px) {
-          top: -1.2rem;
+          top: -0.8rem;
           right: -0.4rem;
         }
       }
@@ -249,7 +294,7 @@ const imgList = ref([
           left: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(270deg, #000 39.55%, rgb(0 0 0 / 84%) 110.57%);
+          background: linear-gradient(270deg, #020b1d 39.55%, rgb(2 11 29 / 84%) 110.57%);
         }
 
         @media screen and (width <= 1400px) {
@@ -369,10 +414,7 @@ const imgList = ref([
         height: 100%;
 
         :deep(.swiper-wrapper) {
-          transition-timing-function: linear; /* 之前是ease-out */
-          transition-timing-function: linear;
-          transition-timing-function: linear;
-          transition-timing-function: linear;
+          /* 之前是ease-out */
           transition-timing-function: linear;
         }
       }
