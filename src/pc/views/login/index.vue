@@ -277,7 +277,7 @@ onMounted(() => {
 
   :deep(.van-field) {
     border-radius: 0 !important;
-    border: 1px solid #8297c0 !important;
+    border: 1px solid $primary-light-blue !important;
   }
 }
 

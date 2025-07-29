@@ -141,91 +141,107 @@ const imgList = ref([
 .prop-store {
   margin: 0 auto;
   padding: 1.4rem 0 2.32rem;
+
   .features-grid {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 1rem;
-    position: relative;
-    z-index: 1;
+
     .text-con {
       width: 5.6rem;
+
       .title-con {
+        position: relative;
         font-family: Poppins;
-        font-weight: 600;
-        font-style: SemiBold;
         font-size: 0.4rem;
+        font-weight: 600;
+        font-style: semibold;
         line-height: 1.5;
         letter-spacing: 0%;
         vertical-align: middle;
         text-transform: capitalize;
-        position: relative;
         margin-bottom: 0.85rem;
       }
+
       .info-con {
         font-family: Poppins;
-        font-weight: 400;
-        font-style: Regular;
         font-size: 0.16rem;
+        font-weight: 400;
+        font-style: regular;
         line-height: 1.5;
         letter-spacing: 0%;
         vertical-align: middle;
+
         .sub-title {
+          color: #ececec;
           font-family: Poppins;
-          font-weight: 600;
-          font-style: SemiBold;
           font-size: 0.22rem;
+          font-weight: 600;
+          font-style: semibold;
           line-height: 1.5;
           letter-spacing: 0%;
           vertical-align: middle;
-          color: #ececec;
           margin-bottom: 0.08rem;
         }
+
         .info-text {
           margin-bottom: 0.34rem;
-          color: #8297c0;
+          color: $primary-light-blue;
+
           &:last-child {
             margin-bottom: 0;
           }
         }
       }
     }
+
     .image-con {
-      width: 5rem;
       position: relative;
-      @media screen and (max-width: 1180px) {
+      width: 5rem;
+
+      @media screen and (width <= 1180px) {
         margin-top: 0.5rem;
       }
+
       .arrow-icon {
         position: absolute;
         top: 50%;
         right: -1.78rem;
+        z-index: 99;
         width: 1.2rem;
         cursor: pointer;
-        z-index: 99;
         transform: translateY(-50%);
-        @media screen and (max-width: 1400px) {
+
+        @media screen and (width <= 1400px) {
           right: -0.4rem;
         }
-        @media screen and (max-width: 1180px) {
-          right: -0.4rem;
+
+        @media screen and (width <= 1180px) {
           top: -1.2rem;
+          right: -0.4rem;
         }
       }
+
       .img-main {
         width: 5rem;
       }
+
       .next-img-con {
         position: absolute;
-        right: -0.6rem;
         top: 50%;
+        right: -0.6rem;
+        z-index: 1;
         width: 4.4rem;
         height: 4.4rem;
         transform: translate(100%, -50%);
-        z-index: 1;
+
         .next-img {
           height: 100%;
         }
+
         &::before {
           content: '';
           position: absolute;
@@ -233,26 +249,29 @@ const imgList = ref([
           left: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(270deg, #000000 39.55%, rgba(0, 0, 0, 0.84) 110.57%);
+          background: linear-gradient(270deg, #000 39.55%, rgb(0 0 0 / 84%) 110.57%);
         }
-        @media screen and (max-width: 1400px) {
+
+        @media screen and (width <= 1400px) {
           display: none;
         }
       }
+
       .progress-con {
+        position: relative;
         width: 100%;
         height: 0.08rem;
-        background-color: rgba(255, 255, 255, 0.2);
+        background-color: rgb(255 255 255 / 20%);
         margin-top: 0.3rem;
-        position: relative;
         cursor: pointer;
+
         .actived-con {
           position: absolute;
           top: 0;
           left: 0;
+          width: 50%;
           height: 100%;
           background-color: #516da7;
-          width: 50%;
           transition: left 0.5s ease-in-out;
         }
       }
@@ -262,7 +281,8 @@ const imgList = ref([
           transform: translateY(-50%) rotate(180deg);
           right: unset;
           left: -1rem;
-          @media screen and (max-width: 1400px) {
+
+          @media screen and (width <= 1400px) {
             left: -0.4rem;
           }
         }
@@ -284,76 +304,84 @@ const imgList = ref([
       width: 10.58rem;
       max-width: 100%;
       margin: 0 auto;
+
       .info-title {
-        text-align: center;
         font-family: Poppins;
-        font-weight: 600;
-        font-style: SemiBold;
         font-size: 0.6rem;
+        font-weight: 600;
+        text-align: center;
+        font-style: semibold;
         line-height: 1.5;
         letter-spacing: 0%;
-        text-align: center;
         vertical-align: middle;
         text-transform: capitalize;
         margin-bottom: 0.22rem;
       }
+
       .info-desc {
         font-family: Poppins;
-        font-weight: 400;
-        font-style: Regular;
         font-size: 0.18rem;
+        font-weight: 400;
+        text-align: center;
+        font-style: regular;
         line-height: 1.5;
         letter-spacing: 0%;
-        text-align: center;
         vertical-align: middle;
       }
+
       &::before {
-        content: '';
-        display: block;
-        width: 7.6rem;
-        height: 5.88rem;
-        background-image: url(@/assets/images/aboutus/pattern.png);
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
         position: absolute;
         top: -0.91rem;
         left: 50%;
-        transform: translateX(-50%);
         z-index: 0;
-      }
-      &::after {
-        content: '';
         display: block;
-        width: 6rem;
-        height: 6rem;
-        background-image: url(@/assets/images/aboutus/ellipse.png);
+        width: 7.6rem;
+        height: 5.88rem;
+        content: '';
+        background-image: url('@/assets/images/aboutus/pattern.png');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+        transform: translateX(-50%);
+      }
+
+      &::after {
         position: absolute;
         top: -1.23rem;
         left: 50%;
-        transform: translateX(-50%);
         z-index: 0;
+        display: block;
+        width: 6rem;
+        height: 6rem;
+        content: '';
+        background-image: url('@/assets/images/aboutus/ellipse.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: translateX(-50%);
       }
     }
+
     .img-list {
       height: 5.41rem;
+
       .img-swiper {
         height: 100%;
+
         :deep(.swiper-wrapper) {
-          -webkit-transition-timing-function: linear; /*之前是ease-out*/
-          -moz-transition-timing-function: linear;
-          -ms-transition-timing-function: linear;
-          -o-transition-timing-function: linear;
+          transition-timing-function: linear; /* 之前是ease-out */
+          transition-timing-function: linear;
+          transition-timing-function: linear;
+          transition-timing-function: linear;
           transition-timing-function: linear;
         }
       }
+
       .img-grid-slide {
         display: inline-block;
         width: unset;
         height: 100%;
+
         .img-item {
           height: 100%;
         }

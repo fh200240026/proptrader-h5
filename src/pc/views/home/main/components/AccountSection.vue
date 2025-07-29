@@ -1470,7 +1470,8 @@ const verticalLineStyles = computed(() => {
   margin-bottom: 0.8rem;
 
   .section-title {
-    background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+    // background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
+    background: #fff;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 0.2rem;
@@ -1548,7 +1549,7 @@ const verticalLineStyles = computed(() => {
   height: 0.42rem;
   padding: 0.06rem 0;
   background: transparent;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   text-align: center;
   cursor: pointer;
@@ -1630,7 +1631,9 @@ const verticalLineStyles = computed(() => {
   max-width: 11.6rem;
   overflow: hidden;
   border-radius: 0.2rem;
-  border: 0.01rem solid rgb(255 255 255 / 0%);
+
+  // border: 0.01rem solid rgb(255 255 255 / 0%);
+  border: 1px solid rgb(76 84 100 / 50%);
   background: linear-gradient(
     180deg,
     rgb(147 157 255 / 8%) 0%,
@@ -1743,7 +1746,7 @@ const verticalLineStyles = computed(() => {
 
     .info-icon {
       margin: 0;
-      color: #8297c0;
+      color: $primary-light-blue;
       font-size: 0.18rem;
       cursor: pointer;
       transition: color 0.3s ease;
@@ -1781,7 +1784,7 @@ const verticalLineStyles = computed(() => {
   }
 
   .step-subtitle {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.18rem;
     font-weight: 300;
     text-align: center;
@@ -1799,7 +1802,7 @@ const verticalLineStyles = computed(() => {
 
 .price-original {
   text-decoration: line-through;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
   margin-left: 0.08rem;
 }
@@ -1966,7 +1969,7 @@ const verticalLineStyles = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   font-weight: 400;
   text-align: center;
@@ -2148,7 +2151,7 @@ const verticalLineStyles = computed(() => {
 
         .info-icon {
           margin: 0;
-          color: #8297c0;
+          color: $primary-light-blue;
           font-size: 0.18rem;
           cursor: pointer;
           transition: color 0.3s ease;
@@ -2324,6 +2327,7 @@ const verticalLineStyles = computed(() => {
     content: '';
     border-radius: 6.02rem;
     filter: blur(3.32rem);
+    opacity: 0.8;
   }
 
   &::after {
@@ -2336,6 +2340,7 @@ const verticalLineStyles = computed(() => {
     content: '';
     border-radius: 6.02rem;
     filter: blur(3.32rem);
+    opacity: 0.8;
   }
 }
 
@@ -2390,7 +2395,7 @@ const verticalLineStyles = computed(() => {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
 
   .arrow-down {

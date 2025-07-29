@@ -1071,7 +1071,7 @@ $gray-light: #e2e8f0;
   height: 0.42rem;
   padding: 0.06rem 0;
   background: transparent;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   text-align: center;
   cursor: pointer;
@@ -1153,7 +1153,7 @@ $gray-light: #e2e8f0;
   height: 0.42rem;
   padding: 0.06rem 0;
   background: transparent;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   text-align: center;
   cursor: pointer;
@@ -1174,7 +1174,7 @@ $gray-light: #e2e8f0;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   font-weight: 400;
   text-align: center;
@@ -1225,7 +1225,9 @@ $gray-light: #e2e8f0;
   max-width: 11.6rem;
   overflow: hidden;
   border-radius: 0.2rem;
-  border: 0.01rem solid rgb(255 255 255 / 0%);
+
+  // border: 0.01rem solid rgb(255 255 255 / 0%);
+  border: 1px solid rgb(76 84 100 / 50%);
   background: linear-gradient(
     180deg,
     rgb(147 157 255 / 8%) 0%,
@@ -1311,7 +1313,7 @@ $gray-light: #e2e8f0;
       }
 
       .step-subtitle {
-        color: #8297c0;
+        color: $primary-light-blue;
         font-size: 0.14rem;
       }
     }
@@ -1342,7 +1344,7 @@ $gray-light: #e2e8f0;
         gap: 0.06rem;
 
         .info-icon {
-          color: #8297c0;
+          color: $primary-light-blue;
           font-size: 0.16rem;
           cursor: pointer;
           transition: color 0.3s ease;
@@ -1366,7 +1368,7 @@ $gray-light: #e2e8f0;
 
         .price-original {
           text-decoration: line-through;
-          color: #8297c0;
+          color: $primary-light-blue;
           font-size: 0.14rem;
           margin-left: 0.08rem;
         }
@@ -1502,7 +1504,7 @@ $gray-light: #e2e8f0;
 
         .info-icon {
           margin: 0;
-          color: #8297c0;
+          color: $primary-light-blue;
           font-size: 0.18rem;
           cursor: pointer;
           transition: color 0.3s ease;
@@ -1685,7 +1687,7 @@ $gray-light: #e2e8f0;
 
     .info-icon {
       margin: 0;
-      color: #8297c0;
+      color: $primary-light-blue;
       font-size: 0.18rem;
       cursor: pointer;
       transition: color 0.3s ease;
@@ -1723,7 +1725,7 @@ $gray-light: #e2e8f0;
   }
 
   .step-subtitle {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.18rem;
     font-weight: 300;
     text-align: center;
@@ -1741,7 +1743,7 @@ $gray-light: #e2e8f0;
 
 .price-original {
   text-decoration: line-through;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
   margin-left: 0.08rem;
 }
@@ -1789,7 +1791,7 @@ $gray-light: #e2e8f0;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.14rem;
 
     .arrow-down {
@@ -1911,7 +1913,7 @@ $gray-light: #e2e8f0;
 .loading-text,
 .empty-text {
   margin-top: 0.2rem;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
 }
 

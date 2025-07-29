@@ -124,12 +124,13 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .evaluate-item {
+  position: relative;
   z-index: 999;
   margin: 0 14px 18px;
   padding: 20px 10px;
   border-radius: 10px;
   background-color: #252627;
-  position: relative;
+
   .close-btn {
     position: absolute;
     top: 10px;
@@ -137,6 +138,7 @@ onMounted(async () => {
     cursor: pointer;
     color: #fff;
     font-size: 18px;
+
     &:hover {
       color: $primary-color-pc;
     }
@@ -165,7 +167,7 @@ onMounted(async () => {
     }
 
     .rate-text {
-      color: #8297c0;
+      color: $primary-light-blue;
       font-family: Poppins;
       font-size: 12px;
       font-weight: 400;
@@ -211,13 +213,13 @@ onMounted(async () => {
     width: 120px;
     height: 38px;
     margin: 0 auto;
+    padding: 10px 40px;
     color: #3b76ec;
     font-family: Poppins;
     font-size: 16px;
     font-weight: 500;
     text-align: center;
     opacity: 1;
-    padding: 10px 40px;
     gap: 10px;
     border-radius: 10px;
     background-color: #fff;

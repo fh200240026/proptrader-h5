@@ -81,7 +81,7 @@ defineOptions({
 }
 
 :deep(.section-subtitle) {
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.2rem;
   font-weight: 400;
   text-align: center;

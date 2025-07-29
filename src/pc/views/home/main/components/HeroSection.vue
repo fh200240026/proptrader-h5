@@ -15,7 +15,7 @@
             :initial="{ y: 30, opacity: 0 }"
             :in-view="{ y: 0, opacity: 1 }"
             :transition="{ duration: 0.8, delay: 0.4, type: 'spring' }"
-            >We Fund, You Trade</motion.span
+            >We Fund & You Trade</motion.span
           >
         </div>
         <div class="sub-heading">
@@ -218,7 +218,7 @@ const handleActionButtonMouseMove = event => {
   margin: 0 auto;
   padding: 2.59rem 0.24rem;
   text-align: center;
-  max-width: 8.96rem;
+  max-width: 9.15rem;
   gap: 0.6rem;
   pointer-events: none;
 }
@@ -239,7 +239,7 @@ const handleActionButtonMouseMove = event => {
 
 .heading-line {
   display: block;
-  background: linear-gradient(91deg, #3b76ec 0.95%, #c3bbff 44.25%, #fff 106.67%);
+  background: linear-gradient(90deg, #86aeff 0.22%, #e8e4ff 44.02%, #fff 107.17%);
   font-size: 0.8rem;
   font-weight: 600;
   text-align: center;
@@ -257,7 +257,7 @@ const handleActionButtonMouseMove = event => {
 
 .sub-text {
   display: block;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.2rem;
   font-weight: 400;
   text-align: center;

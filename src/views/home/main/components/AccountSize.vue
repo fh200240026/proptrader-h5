@@ -1141,7 +1141,7 @@ watch(selectedBalance, () => {
   .phase-option {
     position: relative;
     padding: 3px 0;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: 500;
@@ -1180,7 +1180,7 @@ watch(selectedBalance, () => {
   .vbs-option {
     position: relative;
     padding: 3px 0;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: 500;
@@ -1281,7 +1281,7 @@ watch(selectedBalance, () => {
     justify-content: center;
     align-items: center;
     padding: 3px 16px;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-family: $font-family-sf-ui-display;
     font-size: 15px;
     font-weight: normal;

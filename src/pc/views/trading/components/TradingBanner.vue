@@ -121,7 +121,7 @@ defineProps({
       }
 
       .commission-description {
-        color: #8297c0;
+        color: $primary-light-blue;
         font-size: 0.2rem;
         font-weight: 400;
         font-style: normal;

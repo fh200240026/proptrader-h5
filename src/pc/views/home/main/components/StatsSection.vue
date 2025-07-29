@@ -155,7 +155,7 @@ const stats = ref([
 
 .stat-description {
   margin: -0.08rem 0 0;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
   font-weight: 400;
   font-style: normal;

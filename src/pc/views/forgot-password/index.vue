@@ -233,7 +233,7 @@ const handleSubmit = async () => {
 
   :deep(.van-field) {
     border-radius: 0 !important;
-    border: 1px solid #8297c0 !important;
+    border: 1px solid $primary-light-blue !important;
   }
 }
 
@@ -287,7 +287,7 @@ const handleSubmit = async () => {
       }
 
       .subtitle {
-        color: #8297c0;
+        color: $primary-light-blue;
         font-size: 0.14rem;
         font-weight: 400;
         text-align: center;
@@ -332,7 +332,7 @@ const handleSubmit = async () => {
 
           &::placeholder {
             // color: #888;
-            color: #8297c0;
+            color: $primary-light-blue;
             font-size: 0.14rem;
             font-weight: 400;
             font-style: normal;
@@ -395,7 +395,7 @@ const handleSubmit = async () => {
           :deep(.van-field__control) {
             &::placeholder {
               // color: #888;
-              color: #8297c0;
+              color: $primary-light-blue;
               font-size: 0.14rem;
               font-weight: 400;
               font-style: normal;

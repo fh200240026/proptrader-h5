@@ -6,7 +6,11 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.2 } }"
     >
-      <p class="banner-title">Help global traders achieve innovation and success</p>
+      <p class="banner-title">
+        <span class="banner-title-part-1">Help global traders achieve</span>
+        <br />
+        <span class="banner-title-part-2">innovation and success</span>
+      </p>
     </motion.div>
   </div>
 </template>
@@ -40,7 +44,7 @@ defineOptions({
 }
 
 .banner-title {
-  background: linear-gradient(91deg, #fff -0.2%, #93b7ff 16.96%, #fff 31.56%);
+  background: #fff;
   font-size: 0.6rem;
   font-weight: 600;
   font-style: normal;
@@ -48,6 +52,12 @@ defineOptions({
   text-transform: capitalize;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+
+  .banner-title-part-1 {
+    background: linear-gradient(90deg, #fff 0%, #c1d5ff 40.4%, #fff 74.77%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .banner-subtitle {
@@ -63,7 +73,7 @@ defineOptions({
 
 .description {
   max-width: 5.62rem;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.2rem;
   font-weight: 400;
   font-style: normal;

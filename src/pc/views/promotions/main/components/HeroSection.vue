@@ -6,7 +6,11 @@
         :initial="{ opacity: 0, y: 50 }"
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.2 } }"
       >
-        <p class="title">Power Up Your Next Challenge</p>
+        <p class="title">
+          <span class="title-part-1">Make the business</span>
+          <br />
+          <span class="title-part-2">profitable</span>
+        </p>
         <p class="subtitle">Limited-time benefits are waiting for you</p>
         <ActionButton
           text="Learn More"
@@ -56,7 +60,7 @@ defineOptions({
   max-width: 7.7rem;
 
   .title {
-    background: linear-gradient(91deg, #fff 34.23%, #93b7ff 51.88%, #fff 66.89%);
+    background: #fff;
     color: #fff;
     font-size: 0.6rem;
     font-weight: 600;
@@ -67,10 +71,16 @@ defineOptions({
     margin-bottom: 0.24rem;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+
+    .title-part-1 {
+      background: linear-gradient(90deg, #fff 0%, #c1d5ff 40.4%, #fff 74.77%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   .subtitle {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.32rem;
     font-weight: 400;
     margin-bottom: 0.4rem;

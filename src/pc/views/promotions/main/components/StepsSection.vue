@@ -201,7 +201,7 @@ const steps = ref([
 
 .step-description {
   margin: 0 auto;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
   font-weight: 400;
   text-align: center;

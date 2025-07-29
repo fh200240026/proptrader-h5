@@ -117,7 +117,7 @@ const platforms = ref([
   .section-subtitle {
     margin: 0 auto 28px;
     padding: 0 20px;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-family: $font-family-sf-ui-display;
     font-size: 16px;
     font-weight: 400;

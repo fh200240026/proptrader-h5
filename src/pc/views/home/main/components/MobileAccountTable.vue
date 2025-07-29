@@ -82,7 +82,7 @@ const handleShowInfo = (item, event, stepIndex) => {
 }
 
 .step-subtitle {
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
 }
 
@@ -112,7 +112,7 @@ const handleShowInfo = (item, event, stepIndex) => {
 }
 
 .info-icon {
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.16rem;
   cursor: pointer;
   transition: color 0.3s ease;

@@ -195,13 +195,16 @@ onMounted(async () => {
   position: relative;
   margin: 0 auto;
   padding: 1.3rem 0 2rem;
-  background: linear-gradient(
-    159deg,
-    rgb(59 118 236 / 7%) 19.77%,
-    rgb(255 255 255 / 2%) 27.3%,
-    rgb(153 153 153 / 0%) 86.27%
-  );
-  color: #94a3b8;
+
+  // background: linear-gradient(
+  //   159deg,
+  //   rgb(59 118 236 / 7%) 19.77%,
+  //   rgb(255 255 255 / 2%) 27.3%,
+  //   rgb(153 153 153 / 0%) 86.27%
+  // );
+  // background: #020b1d;
+  background: rgba($primary-color, 0.15);
+  color: $primary-light-blue;
   font-family: Poppins;
   font-size: 0.14rem;
   overflow: hidden;
@@ -426,7 +429,7 @@ onMounted(async () => {
   text-align: center;
 
   .disclaimer {
-    // color: #8297c0;
+    // color: $primary-light-blue;
     font-size: 0.12rem;
     font-weight: 400;
     text-align: center;

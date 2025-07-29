@@ -115,13 +115,13 @@ const highlightText = text => {
     outline: unset;
 
     &::placeholder {
-      color: #8297c0;
+      color: $primary-light-blue;
     }
   }
 
   .clear-icon {
     margin-right: 0.2rem;
-    color: #8297c0;
+    color: $primary-light-blue;
     cursor: pointer;
     transition: color 0.3s;
 
@@ -172,17 +172,17 @@ const highlightText = text => {
 
   &.isFocus {
     background-color: #fff;
-    color: #8297c0;
+    color: $primary-light-blue;
 
     .search-icon {
-      color: #8297c0;
+      color: $primary-light-blue;
     }
 
     .seach-input {
-      color: #8297c0;
+      color: $primary-light-blue;
 
       &::placeholder {
-        color: #8297c0;
+        color: $primary-light-blue;
         font-size: 0.18rem;
         font-style: normal;
         font-weight: 400;
@@ -191,7 +191,7 @@ const highlightText = text => {
     }
 
     .clear-icon {
-      color: #8297c0;
+      color: $primary-light-blue;
 
       &:hover {
         color: #666;

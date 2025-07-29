@@ -137,7 +137,7 @@ const features = ref([
   }
 
   .card-description {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.16rem;
     font-weight: 500;
     max-width: 90%;

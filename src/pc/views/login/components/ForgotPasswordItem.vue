@@ -282,7 +282,7 @@ defineExpose({
   }
 
   .subtitle {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.14rem;
     font-weight: 400;
     font-style: normal;
@@ -329,7 +329,7 @@ defineExpose({
       line-height: 0.46rem;
 
       &::placeholder {
-        color: #8297c0;
+        color: $primary-light-blue;
         font-size: 0.14rem;
         font-weight: 400;
         font-style: normal;
@@ -392,7 +392,7 @@ defineExpose({
 
     :deep(.van-field__control) {
       &::placeholder {
-        color: #8297c0 !important;
+        color: $primary-light-blue !important;
         font-size: 0.14rem;
         font-weight: 400;
         font-style: normal;

@@ -283,7 +283,7 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
   }
 
   &.active a {
-    color: #8297c0;
+    color: $primary-light-blue;
   }
 
   &.active::before {

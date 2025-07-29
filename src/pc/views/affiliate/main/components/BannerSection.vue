@@ -54,7 +54,7 @@ defineOptions({
 }
 
 .banner-title {
-  background: linear-gradient(91deg, #fff -0.2%, #93b7ff 16.96%, #fff 31.56%);
+  background: linear-gradient(90deg, #fff 0%, #c1d5ff 40.4%, #fff 74.77%);
   font-size: 0.6rem;
   font-weight: 600;
   font-style: normal;
@@ -77,7 +77,7 @@ defineOptions({
 
 .description {
   max-width: 5.62rem;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.2rem;
   font-weight: 400;
   font-style: normal;

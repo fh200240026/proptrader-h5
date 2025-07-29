@@ -89,7 +89,7 @@ onMounted(() => {
   background-color: rgb(38 43 63 / 50%);
   border: 1px solid rgb(130 151 192 / 20%);
   border-radius: 0.12rem;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.14rem;
   margin-bottom: 0.24rem;
   flex-wrap: wrap;

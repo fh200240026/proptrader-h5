@@ -727,7 +727,7 @@ $gray-light: #e2e8f0;
 .nav-link {
   position: relative;
   color: $white;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.18rem;
   font-weight: 400;
   text-decoration: none;

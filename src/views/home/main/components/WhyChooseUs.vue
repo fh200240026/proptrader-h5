@@ -120,7 +120,7 @@ const stats = ref([
 
 .stat-description {
   margin-top: 4px;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-family: $font-family-sf-ui-display;
   font-size: 14px;
   font-weight: normal;

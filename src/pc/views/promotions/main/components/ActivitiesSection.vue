@@ -254,7 +254,7 @@ onMounted(() => {
   }
 
   .card-description {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.18rem;
     font-weight: 400;
     font-style: normal;
@@ -302,7 +302,7 @@ onMounted(() => {
   justify-content: center;
   align-items: center;
   height: 2rem;
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.24rem;
 }
 

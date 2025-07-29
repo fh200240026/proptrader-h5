@@ -116,6 +116,7 @@ onMounted(() => {
   background-size: cover;
   background-position: center;
   border-radius: 0.1rem;
+  border: 0.0068rem solid rgb(76 84 100 / 50%);
 }
 
 .button-wrapper {

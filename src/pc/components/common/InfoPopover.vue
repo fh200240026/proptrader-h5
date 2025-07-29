@@ -323,7 +323,7 @@ const width = computed(() => {
   }
 
   .pc-popover-content {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.16rem;
 
     // opacity: 0.95;

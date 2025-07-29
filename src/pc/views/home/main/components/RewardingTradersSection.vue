@@ -466,6 +466,8 @@ watch(
   height: 4.62rem;
   overflow: hidden;
   cursor: pointer;
+  border-radius: 0.2rem;
+  border: 0.01rem solid rgb(76 84 100 / 50%);
 }
 
 .video-swiper {
@@ -659,7 +661,7 @@ watch(
   }
 
   .trader-time {
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.14rem;
     font-weight: 400;
     font-style: normal;

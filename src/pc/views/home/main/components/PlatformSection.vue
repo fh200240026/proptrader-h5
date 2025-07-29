@@ -403,14 +403,28 @@ $content-bg: rgb(255 255 255 / 4%);
   z-index: 1;
   width: 0;
   height: 0;
-  border-left: 0.1rem solid transparent;
-  border-right: 0.1rem solid transparent;
-  border-bottom: 0.2rem solid $content-bg;
+  border-left: 0.11rem solid transparent;
+  border-right: 0.11rem solid transparent;
+  border-bottom: 0.21rem solid $content-bg;
   transform: translateX(-50%) translateY(-100%);
   transition:
     left 0.3s ease-in-out,
     opacity 0.3s ease;
   opacity: 0;
+
+  /* 内部三角形，用于创建边框效果 */
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: 0.02rem;
+  //   left: 50%;
+  //   width: 0;
+  //   height: 0;
+  //   border-left: 0.09rem solid transparent;
+  //   border-right: 0.09rem solid transparent;
+  //   border-bottom: 0.18rem solid #2c3445;
+  //   transform: translateX(-50%);
+  // }
 }
 
 .tab-content {
@@ -419,6 +433,7 @@ $content-bg: rgb(255 255 255 / 4%);
   background-color: $content-bg;
   backdrop-filter: blur(26.1px);
   overflow: hidden;
+  border: 1px solid #2c3445;
 
   &::before {
     position: absolute;

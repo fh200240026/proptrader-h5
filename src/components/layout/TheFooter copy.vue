@@ -258,8 +258,8 @@ onMounted(async () => {
   gap: 0.2rem;
 
   .info-title {
-    // color: #8297c0;
-    color: #8297c0;
+    // color: $primary-light-blue;
+    color: $primary-light-blue;
     font-size: 0.12rem;
     font-weight: 300;
     margin-bottom: 0.08rem;
@@ -362,7 +362,7 @@ onMounted(async () => {
   text-align: center;
 
   .disclaimer {
-    // color: #8297c0;
+    // color: $primary-light-blue;
     font-size: 0.12rem;
     font-weight: 400;
     text-align: center;

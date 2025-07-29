@@ -146,7 +146,7 @@ const steps = ref([
     width: 0.04rem;
     height: 2.42rem;
     transform: rotate(-90deg);
-    background: linear-gradient(0deg, #8297c0 0%, rgb(61 71 90 / 0%) 100%);
+    background: linear-gradient(0deg, $primary-light-blue 0%, rgb(61 71 90 / 0%) 100%);
     content: '';
   }
 
@@ -173,7 +173,7 @@ const steps = ref([
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.4rem;
     font-weight: 400;
     margin-bottom: 0.2rem;

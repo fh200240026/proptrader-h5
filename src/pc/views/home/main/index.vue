@@ -102,20 +102,20 @@ onActivated(() => {
 }
 
 :deep(.section-title) {
-  background: linear-gradient(91deg, #fff 34.23%, #93b7ff 51.88%, #fff 66.89%);
+  background: linear-gradient(91deg, #fff 34.23%, #c1d5ff 51.88%, #fff 66.89%);
   font-size: 0.6rem;
   font-weight: 600;
   text-align: center;
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+  max-width: 100%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  max-width: 100%;
 }
 
 :deep(.section-subtitle) {
-  color: #8297c0;
+  color: $primary-light-blue;
   font-size: 0.2rem;
   font-weight: 400;
   text-align: center;

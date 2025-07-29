@@ -193,7 +193,7 @@ onActivated(() => {})
   .title {
     width: 8.5rem;
     margin: 0 auto;
-    background: linear-gradient(90deg, #fff -1.43%, #93b7ff 52.79%, #fff 100%);
+    background: linear-gradient(90deg, #fff 0%, #c1d5ff 40.4%, #fff 74.77%);
     font-size: 0.6rem;
     font-weight: bold;
     font-weight: 600;

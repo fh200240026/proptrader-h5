@@ -291,7 +291,7 @@ watch(
     align-items: center;
     gap: 0.08rem;
     margin-bottom: 0.8rem;
-    color: #8297c0;
+    color: $primary-light-blue;
     font-size: 0.2rem;
     font-weight: 400;
     font-style: normal;
@@ -433,7 +433,7 @@ watch(
     }
 
     .reviewer-handle {
-      color: #8297c0;
+      color: $primary-light-blue;
       font-size: 0.14rem;
       font-weight: 400;
       line-height: 0.2rem;
