@@ -36,7 +36,7 @@
           />
         </el-form-item>
       </el-col>
-      <el-col :span="12">
+      <!-- <el-col :span="12">
         <el-form-item
           :label="$t('PC.VERIFY.accountOpening.nationality')"
           prop="nationalityCountryId"
@@ -56,7 +56,7 @@
             />
           </el-select>
         </el-form-item>
-      </el-col>
+      </el-col> -->
 
       <el-col :span="12">
         <div :style="{ width: '100%', display: 'flex', alignItems: 'center', gap: '10px' }">

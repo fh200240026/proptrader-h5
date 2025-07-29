@@ -1,7 +1,6 @@
 <template>
   <el-dialog v-model="open" title="KYC" width="800" append-to="body" :before-close="handleCancel">
-    <OpenAccount v-if="step === 0" :ref="el => (formRef = el)" />
-    <Identification v-else :ref="el => (formRef = el)" />
+    <VerifyForm :ref="el => (formRef = el)" />
     <template #footer>
       <el-button @click="handleCancel">{{ $t('PC.VERIFY.CANCEL') }}</el-button>
       <el-button type="primary" :loading="saveLoading" @click="handleSubmit">{{
@@ -12,15 +11,13 @@
 </template>
 
 <script setup>
-import OpenAccount from './OpenAccount.vue'
-import Identification from './Identification.vue'
+import VerifyForm from './VerifyForm.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { useBaseInfoStore } from '@/stores/base-info'
 import { ElMessage } from 'element-plus'
 import { t } from '@/plugins/i18n'
 import { onMounted } from 'vue'
-import { watch } from 'vue'
 
 const baseInfoStore = useBaseInfoStore()
 const userVerifyStore = useUserVerifyStore()

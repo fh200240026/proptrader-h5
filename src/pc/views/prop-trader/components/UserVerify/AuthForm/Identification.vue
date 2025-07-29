@@ -18,7 +18,7 @@
           <el-input v-model="formData.lastName" :maxlength="50" disabled />
         </el-form-item>
       </el-col>
-      <el-col :span="12">
+      <!-- <el-col :span="12">
         <el-form-item
           :label="$t('PC.VERIFY.accountOpening.nationality')"
           prop="nationalityCountryId"
@@ -37,7 +37,7 @@
             />
           </el-select>
         </el-form-item>
-      </el-col>
+      </el-col> -->
       <el-col :span="12">
         <el-form-item :label="$t('PC.VERIFY.identification.type')" prop="type">
           <el-select v-model="formData.type" append-to="body">

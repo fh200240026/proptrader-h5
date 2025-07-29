@@ -1276,16 +1276,16 @@ const handleGoTerms = () => {
 }
 
 const stepSubtitleMap = computed(() => ({
-  instant: { 0: 'Funded Account' },
-  'one-phase': { 0: 'Evaluation', 1: 'Funded Account' },
-  'two-phase': { 0: 'Challenge', 1: 'Evaluation', 2: 'Funded Account' },
-  climber: { 0: 'Warm up', 1: 'Step up', 2: 'Funded Account' }
+  instant: { 0: '' },
+  'one-phase': { 0: 'Evaluation', 1: '' },
+  'two-phase': { 0: 'Challenge', 1: 'Evaluation', 2: '' },
+  climber: { 0: 'Warm up', 1: 'Step up', 2: '' }
 }))
 
 const getStepTitle = index => {
   // 如果是最后一步（Funded Account步骤），不显示Step标题
   if (index === currentConditionData.value.length - 1) {
-    return ''
+    return 'Funded Account'
   }
   return `Step ${index + 1}`
 }
