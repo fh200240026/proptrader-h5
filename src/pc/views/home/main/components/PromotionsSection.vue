@@ -104,7 +104,8 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   gap: 0.24rem;
-  overflow-x: auto;
+
+  // overflow-x: auto;
 }
 
 .promotion-card {
@@ -117,6 +118,14 @@ onMounted(() => {
   background-position: center;
   border-radius: 0.1rem;
   border: 0.0068rem solid rgb(76 84 100 / 50%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-0.05rem);
+    box-shadow: 0 0.1rem 0.2rem rgb(0 0 0 / 20%);
+  }
 }
 
 .button-wrapper {

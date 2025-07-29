@@ -366,7 +366,7 @@ const handleActionButtonMouseMove = event => {
   height: 10.8rem;
   max-width: 19.2rem;
   transform: translateX(-50%);
-  background-image: url('@/assets/images/home/banner-background_bottom2_tiny.png');
+  background-image: url('@/assets/images/home/banner-background_bottom_tiny.png');
   background-size: cover;
   background-position: bottom center;
   background-repeat: no-repeat;

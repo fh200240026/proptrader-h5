@@ -370,7 +370,7 @@ $content-bg: rgb(255 255 255 / 4%);
   gap: 0.24rem;
   cursor: pointer;
   padding-bottom: 0.16rem;
-  border-bottom: 2px solid transparent;
+  border-bottom: 0.02rem solid transparent;
   transition: all 0.3s ease;
   flex: 1;
 
@@ -398,14 +398,14 @@ $content-bg: rgb(255 255 255 / 4%);
 
 .tab-content-arrow {
   position: absolute;
-  top: 0;
+  top: 0.01rem;
   left: 50%;
-  z-index: 1;
+  z-index: 1000;
   width: 0;
   height: 0;
   border-left: 0.11rem solid transparent;
   border-right: 0.11rem solid transparent;
-  border-bottom: 0.21rem solid $content-bg;
+  border-bottom: 0.21rem solid #2c3445;
   transform: translateX(-50%) translateY(-100%);
   transition:
     left 0.3s ease-in-out,
@@ -413,27 +413,28 @@ $content-bg: rgb(255 255 255 / 4%);
   opacity: 0;
 
   /* 内部三角形，用于创建边框效果 */
-  // &::after {
-  //   content: '';
-  //   position: absolute;
-  //   top: 0.02rem;
-  //   left: 50%;
-  //   width: 0;
-  //   height: 0;
-  //   border-left: 0.09rem solid transparent;
-  //   border-right: 0.09rem solid transparent;
-  //   border-bottom: 0.18rem solid #2c3445;
-  //   transform: translateX(-50%);
-  // }
+  &::before {
+    position: absolute;
+    top: 0.03rem;
+    left: 50%;
+    z-index: -100;
+    width: 0;
+    height: 0;
+    content: '';
+    border-left: 0.09rem solid transparent;
+    border-right: 0.09rem solid transparent;
+    border-bottom: 0.18rem solid #1c2d49;
+    transform: translateX(-50%);
+  }
 }
 
 .tab-content {
   position: relative;
   border-radius: 0.2rem;
   background-color: $content-bg;
-  backdrop-filter: blur(26.1px);
+  backdrop-filter: blur(0.261rem);
   overflow: hidden;
-  border: 1px solid #2c3445;
+  border: 0.01rem solid #2c3445;
 
   &::before {
     position: absolute;

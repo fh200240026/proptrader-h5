@@ -246,7 +246,6 @@ onMounted(async () => {
   position: relative;
   z-index: 10;
   margin: 0 auto;
-  padding: 0 0.24rem;
   max-width: 10.4rem;
   pointer-events: auto;
 }
@@ -399,7 +398,7 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: flex-start;
     height: 100%;
 
     img {
@@ -420,8 +419,9 @@ onMounted(async () => {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 10.4rem;
-    height: 2.33rem;
-    background: url('@/assets/images/home/footer-shine-line.png') center/cover no-repeat;
+    height: 2.815rem;
+    background: url('@/assets/images/home/footer-shine-line_tiny.png') center/cover no-repeat;
+    background-size: contain;
   }
 }
 
@@ -429,12 +429,12 @@ onMounted(async () => {
   text-align: center;
 
   .disclaimer {
-    // color: $primary-light-blue;
+    color: $primary-light-blue;
     font-size: 0.12rem;
     font-weight: 400;
     text-align: center;
-    margin-bottom: 0.4rem;
-    max-width: 9rem;
+    margin-bottom: 0.2rem;
+    max-width: 10.4rem;
     margin-left: auto;
     margin-right: auto;
     font-style: normal;
@@ -442,7 +442,7 @@ onMounted(async () => {
   }
 
   .copyright {
-    color: #516da7;
+    color: $primary-light-blue;
     font-size: 0.12rem;
     font-weight: 400;
     text-align: center;
