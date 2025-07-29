@@ -2,8 +2,10 @@
   <div class="banner-free-2000-container" :style="{ backgroundImage: `url(${bannerBg})` }">
     <div class="banner-content">
       <h1 class="title">
-        {{ t('HOME.BANNER.STAR_FROM.TITLE_LINE1') }}<br />
-        {{ t('HOME.BANNER.STAR_FROM.TITLE_LINE2') }}<br />
+        <!-- {{ t('HOME.BANNER.STAR_FROM.TITLE_LINE1') }}<br />
+        {{ t('HOME.BANNER.STAR_FROM.TITLE_LINE2') }}<br /> -->
+        We Fund, <br />
+        You Trade
       </h1>
       <button class="claim-now-btn" @click="handleButtonClick">
         {{ t('HOME.BANNER.STAR_FROM.CHALLENGE_NOW') }}

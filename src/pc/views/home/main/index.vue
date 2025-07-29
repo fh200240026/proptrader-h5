@@ -75,9 +75,10 @@ onActivated(() => {
 // 基础页面样式
 .home-new-page {
   position: relative;
+  background: #020b1d;
+  font-family: Poppins;
   min-height: 100dvh;
   overflow: hidden auto;
-  font-family: Poppins;
   line-height: normal;
 
   * {

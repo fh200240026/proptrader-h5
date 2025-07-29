@@ -31,6 +31,7 @@ defineOptions({
 <style lang="scss" scoped>
 .affiliate-page {
   width: 100%;
+  background: #020b1d;
   color: #fff;
   font-family: Poppins;
   line-height: normal;

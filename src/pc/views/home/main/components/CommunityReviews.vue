@@ -279,7 +279,6 @@ watch(
 .community-reviews {
   margin: 1rem auto;
   padding: 0 0.16rem 1rem;
-  background: #000;
   color: #fff;
 
   .section-title {

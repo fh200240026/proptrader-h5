@@ -60,7 +60,7 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .faq-detail-page {
-  background: #060818;
+  background: #020b1d;
   color: #fff;
 }
 

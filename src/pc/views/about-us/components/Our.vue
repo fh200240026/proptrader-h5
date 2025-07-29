@@ -98,83 +98,96 @@ const features = ref([
 .prop-store {
   margin: 0 auto;
   padding: 1.2rem 0 0.4rem;
-  background-color: #060227;
+
   .features-grid {
     position: relative;
     width: 11.82rem;
     max-width: 100%;
     margin: 0 auto;
-    background-image: url(@/assets/images/aboutus/our1.png);
+    background-image: url('@/assets/images/aboutus/our1.png');
     background-position: left;
     background-size: cover;
     background-repeat: no-repeat;
     padding-bottom: 1.07rem;
+
     .text-con {
       width: 6.84rem;
+
       .title-con {
+        position: relative;
         font-family: Poppins;
-        font-weight: 600;
-        font-style: SemiBold;
         font-size: 0.4rem;
+        font-weight: 600;
+        font-style: semibold;
         line-height: 1.5;
         letter-spacing: 0%;
         text-transform: capitalize;
-        position: relative;
         padding-top: 0.2rem;
         margin-bottom: 0.7rem;
+
         .info-title {
-          display: inline-block;
           position: relative;
+          display: inline-block;
+
           &::before {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 0.24rem;
-            background-color: $primary-color-pc;
             position: absolute;
             top: 50%;
             left: 0;
-            transform: translateY(-40%);
             z-index: 0;
+            display: block;
+            width: 100%;
+            height: 0.24rem;
+            content: '';
+            background-color: $primary-color-pc;
+            transform: translateY(-40%);
           }
+
           > span {
             position: relative;
             z-index: 1;
           }
         }
       }
+
       .info-con {
         font-family: Poppins;
-        font-weight: 400;
-        font-style: Regular;
         font-size: 0.18rem;
+        font-weight: 400;
+        font-style: regular;
         line-height: 1.5;
         letter-spacing: 0%;
         vertical-align: middle;
+
         .info-text {
           margin-bottom: 0.4rem;
+
           &:last-child {
             margin-bottom: 0;
           }
         }
       }
     }
+
     &.right {
-      background-image: url(@/assets/images/aboutus/our2.png);
+      background-image: url('@/assets/images/aboutus/our2.png');
       display: flex;
       justify-content: flex-end;
       background-position: right;
+
       .text-con {
         .title-con {
           text-align: right;
         }
       }
     }
-    @media screen and (max-width: 1182px) {
+
+    @media screen and (width <= 1182px) {
       background-image: unset;
+
       &.right {
         background-image: unset;
       }
+
       .text-con {
         width: 100%;
         padding: 0 20px;

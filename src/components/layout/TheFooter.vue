@@ -17,6 +17,29 @@
             V Prop Trader's global multilingual team is on hand to help and service you for an
             unparalleled trading experience
           </p>
+          <div class="social-links">
+            <a
+              v-for="social in socialLinks"
+              :key="social.id"
+              :href="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click="$event.stopPropagation()"
+            >
+              <img :src="social.icon" :alt="social.name" />
+            </a>
+          </div>
+          <div class="app-downloads">
+            <a
+              v-for="app in appButtons"
+              :key="app.id"
+              :href="app.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img :src="app.icon" :alt="app.alt" />
+            </a>
+          </div>
         </motion.div>
 
         <!-- Right Column Group -->
@@ -50,18 +73,6 @@
           >
             <div class="payment-methods">
               <img v-for="icon in paymentIcons" :key="icon.id" :src="icon.src" :alt="icon.id" />
-            </div>
-            <div class="social-links">
-              <a
-                v-for="social in socialLinks"
-                :key="social.id"
-                :href="social.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                @click="$event.stopPropagation()"
-              >
-                <img :src="social.icon" :alt="social.name" />
-              </a>
             </div>
           </motion.div>
         </div>
@@ -109,6 +120,9 @@ import iconTiktok from '@/assets/images/home/icon-tiktok.png'
 import iconLinkedin from '@/assets/images/home/icon-linkedin.png'
 import iconInstagram from '@/assets/images/home/icon-instagram.png'
 import iconYoutube from '@/assets/images/home/icon-youtube.png'
+// App Store Icons
+import iconIos from '@/assets/images/home/icon-ios.png'
+import iconAndroid from '@/assets/images/home/icon-android.png'
 
 defineOptions({ name: 'TheFooter' })
 
@@ -121,6 +135,22 @@ const paymentIcons = ref([
   { id: 'applepay', src: iconApplePay },
   { id: 'astropay', src: iconAstroPay },
   { id: 'paysafecard', src: iconPaysafeCard }
+])
+
+// App 下载按钮
+const appButtons = ref([
+  {
+    id: 'app-store',
+    icon: iconIos,
+    alt: 'Download on the App Store',
+    url: 'https://playgoogle.vproptrader.com/web'
+  },
+  {
+    id: 'google-play',
+    icon: iconAndroid,
+    alt: 'Get it on Google Play',
+    url: 'https://play.google.com/store/apps/details?id=com.proptr.proptrader.android'
+  }
 ])
 
 // 社交媒体图标映射
@@ -220,19 +250,21 @@ onMounted(async () => {
 
 .footer-main {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
 }
 
 .footer-column {
-  flex: 1.8;
+  // flex: 1;
 }
 
 .footer-column-group {
   display: flex;
+  justify-content: space-between;
   flex: 2;
-  gap: 0.4rem;
+  height: 1.8rem;
+  gap: 0.6rem;
 }
 
 .about {
@@ -244,58 +276,13 @@ onMounted(async () => {
   }
 
   .about-text {
-    color: #fff;
-    font-size: 0.2rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-
-  .info-title {
-    // color: #8297c0;
-    color: #8297c0;
-    font-size: 0.12rem;
-    font-weight: 300;
-    margin-bottom: 0.08rem;
-    font-style: normal;
-    line-height: 0.19rem;
-  }
-
-  .info-text {
-    color: #fff;
-    font-size: 0.14rem;
-    font-weight: 600;
-    font-style: normal;
-    line-height: 0.19rem;
-  }
-}
-
-.links-and-payments {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  max-width: 30%;
-
-  // 确保链接可以正常点击
-  pointer-events: auto;
-
-  .payment-methods {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.05rem;
+    color: $primary-light-blue;
+    font-family: Poppins;
+    font-size: 0.15rem;
+    font-weight: 400;
     margin-bottom: 0.2rem;
-
-    img {
-      height: 0.2rem;
-      object-fit: contain;
-    }
+    font-style: normal;
+    line-height: 120%; /* 18px */
   }
 
   .social-links {
@@ -304,6 +291,7 @@ onMounted(async () => {
     display: flex;
     flex-wrap: wrap;
     gap: 0.1rem;
+    margin: 0.33rem 0 0.4rem;
 
     // 确保社交链接区域可以接收点击事件
     pointer-events: auto;
@@ -339,12 +327,88 @@ onMounted(async () => {
       pointer-events: none;
     }
   }
+
+  .app-downloads {
+    display: flex;
+    gap: 0.1rem;
+    pointer-events: auto;
+
+    a {
+      position: relative;
+      z-index: 16;
+      display: block;
+      cursor: pointer;
+      min-width: 0.4rem;
+      min-height: 0.4rem;
+      pointer-events: auto;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &:active {
+        opacity: 0.8;
+      }
+
+      img {
+        display: block;
+        height: 0.4rem;
+        object-fit: contain;
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 2.55rem;
+
+  .info-title {
+    color: $primary-light-blue;
+    font-size: 0.12rem;
+    font-weight: 300;
+    margin-bottom: 0.08rem;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+
+  .info-text {
+    color: #fff;
+    font-size: 0.14rem;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 0.19rem;
+  }
+}
+
+.links-and-payments {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  // 确保链接可以正常点击
+  pointer-events: auto;
+
+  .payment-methods {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 100%;
+
+    img {
+      height: 0.2rem;
+      object-fit: contain;
+    }
+  }
 }
 
 .footer-divider {
   position: relative;
-  height: 0.43rem;
-  margin: 0 0 0.4rem;
+  height: 1.3rem;
 
   &::before {
     content: '';
@@ -398,13 +462,19 @@ onMounted(async () => {
     text-align: center;
   }
 
+  .about {
+    .social-links,
+    .app-downloads {
+      justify-content: center;
+    }
+  }
+
   .footer-column-group {
     flex-direction: column;
     align-items: center;
   }
 
-  .links-and-payments .payment-methods,
-  .links-and-payments .social-links {
+  .links-and-payments .payment-methods {
     justify-content: center;
     align-items: center;
   }

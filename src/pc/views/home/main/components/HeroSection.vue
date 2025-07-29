@@ -15,7 +15,7 @@
             :initial="{ y: 30, opacity: 0 }"
             :in-view="{ y: 0, opacity: 1 }"
             :transition="{ duration: 0.8, delay: 0.4, type: 'spring' }"
-            >We Pay & You Trade</motion.span
+            >We Fund, You Trade</motion.span
           >
         </div>
         <div class="sub-heading">

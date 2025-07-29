@@ -155,6 +155,7 @@ onActivated(() => {})
   // min-height: 100vh;
   height: 100vh;
   padding: 1.8rem 0 1rem;
+  background: #020b1d;
 
   // overscroll-behavior: none;
 

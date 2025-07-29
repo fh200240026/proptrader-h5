@@ -83,7 +83,6 @@ const steps = ref([
 <style lang="scss" scoped>
 .alliance-model-section {
   margin: 1rem auto;
-  background: #000;
   color: #fff;
   overflow: hidden;
 }
