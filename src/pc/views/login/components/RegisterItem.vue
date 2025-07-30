@@ -623,6 +623,7 @@ const handleLogin = async () => {
         type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SUCCESS]
       })
     )
+    window.fbq && window.fbq('track', 'CompleteRegistration')
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))
   }
