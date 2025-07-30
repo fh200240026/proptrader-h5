@@ -35,7 +35,7 @@ defineOptions({
 <style lang="scss" scoped>
 .promotions-page {
   position: relative;
-  background: #020b1d;
+  background: $primary-color-background;
   font-family: Poppins;
   min-height: 100dvh;
   overflow: auto;

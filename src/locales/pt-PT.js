@@ -1230,7 +1230,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         'Não é possível negociar durante o processo de levantamento. Pode continuar a negociar após a conclusão do levantamento.',
       TRADING_ACCOUNT: 'Conta de Negociação',
       PROP_TRADER_ACCOUNT: 'Conta Prop Trader',
-      SELECT_ACCOUNT: 'Conta Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'Escolha o ID de login da conta de depósito',
+      SELECT_ACCOUNT: 'Escolha a conta',
       AVAILABLE_CASH: 'Montante de dinheiro disponível:',
       SUBMIT: 'Submeter',
       MESSAGES: {
@@ -1240,7 +1241,13 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       },
       ACCOUNT_NOT_AVAILABLE: 'Esta conta não está disponível para pagamento',
       REASON: 'Motivo',
-      ACCOUNT_AVAILABLE: 'Esta conta pode ser usada para pagamento'
+      ACCOUNT_AVAILABLE: 'Esta conta pode ser usada para pagamento',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Pagamento não disponível',
+        DESCRIPTION:
+          'Ainda não completou nenhum desafio, portanto não pode solicitar pagamento.<br/>Comece o desafio agora — uma vez completado, terá acesso completo a pagamentos de lucros reais.',
+        PRIMARY_BUTTON_TEXT: 'Começar desafio'
+      }
     }
   },
   PROMOTIONS: {

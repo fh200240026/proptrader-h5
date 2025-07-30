@@ -23,22 +23,22 @@
     >
       <div
         class="tab"
-        :class="{ active: registerType === 0 }"
-        @click="handleRegisterTypeConfirm(0)"
-      >
-        Email
-      </div>
-      <div
-        class="tab"
         :class="{ active: registerType === 2 }"
         @click="handleRegisterTypeConfirm(2)"
       >
         Whatsapp
       </div>
+      <div
+        class="tab"
+        :class="{ active: registerType === 0 }"
+        @click="handleRegisterTypeConfirm(0)"
+      >
+        Email
+      </div>
     </motion.div>
 
     <motion.div
-      class="input-wrapper"
+      class="item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.5 }"
@@ -48,9 +48,12 @@
         :placeholder="t('PLACEHOLDERS.COUNTRY')"
         popper-class="country-select-popper"
         class="country-select-con"
+        :class="{ 'country-select-error': !!countryError }"
         clearable
         filterable
         @change="onConfirmCountry"
+        @focus="countryError = ''"
+        @clear="countryError = ''"
       >
         <template #label>
           <div class="country-label-con">
@@ -76,10 +79,15 @@
           </div>
         </el-option>
       </el-select>
+
+      <!-- 错误信息显示 -->
+      <div v-if="countryError" class="country-error-message">
+        {{ countryError }}
+      </div>
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.6 }"
@@ -89,13 +97,16 @@
         :type="registerType === 0 ? 'email' : 'tel'"
         :placeholder="registerType === 2 ? 'Whatsapp' : 'Email address'"
         clearable
+        :error="!!contactError"
+        :error-message="contactError"
+        @focus="contactError = ''"
         @blur="handleContactInfoBlur"
       >
       </van-field>
     </motion.div>
 
     <motion.div
-      class="send-code-wrapper input-wrapper password-input-wrapper"
+      class="send-code-wrapper input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.7 }"
@@ -107,6 +118,9 @@
         class="code-input"
         clearable
         :disabled="!accountFinished"
+        :error="!!verificationCodeError"
+        :error-message="verificationCodeError"
+        @focus="verificationCodeError = ''"
         @blur="handleVerifyCodeBlur"
       />
       <van-button
@@ -122,7 +136,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.8 }"
@@ -133,6 +147,9 @@
         :placeholder="'Password'"
         class="password-field"
         clearable
+        :error="!!passwordError"
+        :error-message="passwordError"
+        @focus="passwordError = ''"
         @blur="handlePasswordBlur"
       >
         <template #right-icon>
@@ -147,7 +164,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.9 }"
@@ -157,6 +174,9 @@
         v-model="formData.email"
         :placeholder="'Email address'"
         clearable
+        :error="!!emailError"
+        :error-message="emailError"
+        @focus="emailError = ''"
         @blur="handleAccountInfoBlur"
       />
       <van-field
@@ -165,6 +185,9 @@
         type="number"
         :placeholder="'Phone Number'"
         clearable
+        :error="!!phoneError"
+        :error-message="phoneError"
+        @focus="phoneError = ''"
         @blur="handleAccountInfoBlur"
       >
         <template #left-icon>
@@ -176,7 +199,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 1.0 }"
@@ -218,9 +241,9 @@
         type="primary"
         class="register-button"
         :loading="loading"
-        :disabled="!canRegister || loading"
         @click="handleLogin"
       >
+        <div class="ellipse"></div>
         Register
       </van-button>
     </motion.div>
@@ -283,12 +306,20 @@ const emit = defineEmits([
 const router = useRouter()
 const showPassword = ref(false)
 const countries = ref([])
-const registerType = ref(0) // 默认为 邮箱
+const registerType = ref(2) // 默认为 WhatsApp
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')
 const countryCode = ref('')
 const phoneNumberLength = ref(0)
+
+// 添加错误状态变量
+const contactError = ref('')
+const verificationCodeError = ref('')
+const passwordError = ref('')
+const emailError = ref('')
+const phoneError = ref('')
+const countryError = ref('')
 
 // 从appsFlyerStore或props获取referrer
 const { referrer } = useAppsFlyerStore()
@@ -335,8 +366,18 @@ const countryListStore = useCountryListStore()
 const fetchCountries = async () => {
   try {
     countries.value = await countryListStore.fetchCountryListOptions()
-    // 默认选择巴基斯坦
-    onConfirmCountry(countries.value.find(item => item.selectedState === 1) || {})
+
+    // 优先选择 selectedState=1 的国家（客户IP所属国家）
+    const defaultCountry = countries.value.find(item => item.selectedState === 1)
+
+    if (defaultCountry) {
+      // 找到IP所属国家，自动选中
+      onConfirmCountry(defaultCountry.value)
+    } else if (countries.value.length > 0) {
+      // 如果没有 selectedState=1 的数据，选择第一个可用国家作为降级
+      onConfirmCountry(countries.value[0].value)
+    }
+    // 如果连countries都为空，则不做任何操作，保持表单为空状态
   } catch (error) {
     console.error('Failed to fetch countries:', error)
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
@@ -344,6 +385,9 @@ const fetchCountries = async () => {
 }
 // 国家改变
 const onConfirmCountry = value => {
+  // 清除错误状态
+  countryError.value = ''
+
   const selectedCountry = countries.value.find(item => item.value === value)
   if (selectedCountry) {
     formData.country = selectedCountry.text
@@ -585,7 +629,67 @@ const handleAutoFill = () => {
 }
 
 const handleLogin = async () => {
-  if (!validateForm()) {
+  // 进行表单验证，显示具体错误信息
+  if (!formData.countryId) {
+    countryError.value = 'Please select a country'
+    return
+  }
+
+  if (!formData.contact) {
+    contactError.value =
+      registerType.value === 0
+        ? 'Please enter email address'
+        : registerType.value === 2
+          ? 'Please enter WhatsApp number'
+          : 'Please enter phone number'
+    return
+  }
+
+  // 验证主要联系方式格式
+  if (registerType.value === 0 && !REGEX.EMAIL.test(formData.contact)) {
+    contactError.value = 'Please enter a valid email address'
+    return
+  }
+  if (registerType.value !== 0 && !REGEX.PHONE.test(formData.contact)) {
+    contactError.value = 'Please enter a valid phone number'
+    return
+  }
+
+  if (!formData.verificationCode) {
+    verificationCodeError.value = 'Please enter verification code'
+    return
+  }
+
+  if (!formData.password) {
+    passwordError.value = 'Please enter password'
+    return
+  }
+
+  // 验证次要联系方式
+  if (registerType.value === 0) {
+    // 邮箱注册，需要填写手机号
+    if (!formData.phone) {
+      phoneError.value = 'Please enter phone number'
+      return
+    }
+    if (formData.phone && !REGEX.PHONE.test(formData.phone)) {
+      phoneError.value = 'Please enter a valid phone number'
+      return
+    }
+  } else {
+    // WhatsApp/手机注册，需要填写邮箱
+    if (!formData.email) {
+      emailError.value = 'Please enter email address'
+      return
+    }
+    if (formData.email && !REGEX.EMAIL.test(formData.email)) {
+      emailError.value = 'Please enter a valid email address'
+      return
+    }
+  }
+
+  if (!formData.consent) {
+    showToast('Please accept the privacy policy')
     return
   }
 
@@ -740,15 +844,25 @@ defineExpose({
   }
 }
 
-.password-input-wrapper {
-  margin-top: 0.16rem;
+.item-input-wrapper {
+  margin-bottom: 0.16rem;
+
+  // 当子元素有错误时，增加底部间距给错误信息更多空间
+  &:has(.van-field--error) {
+    margin-bottom: 0.4rem;
+  }
+
+  // 当国家选择器有错误时，也增加底部间距
+  &:has(.country-error-message) {
+    margin-bottom: 0.2rem;
+  }
 }
 
 .input-wrapper {
   :deep(.van-field) {
     height: 0.5rem;
     padding: 0 0.16rem;
-    background-color: #1a1a1a;
+    background-color: $primary-color-background;
     border-radius: 0.06rem;
     border: 0.01rem solid #333;
 
@@ -802,7 +916,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
+        box-shadow: 0 0 0 0.3rem $primary-color-background inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -893,7 +1007,9 @@ defineExpose({
   .send-code-btn {
     height: 0.5rem;
     padding: 0 0.2rem;
-    background: linear-gradient(90deg, #3a7ff6, #5a9cff);
+
+    // background: linear-gradient(90deg, #3a7ff6, #5a9cff);
+    background: $primary-color;
     font-family: AppleSDGothicNeo-SemiBold;
     font-size: 0.15rem;
     border: none;
@@ -901,6 +1017,10 @@ defineExpose({
     line-height: 0.5rem;
     white-space: nowrap;
     min-width: 1.2rem;
+
+    &:hover {
+      opacity: 0.8;
+    }
   }
 }
 
@@ -1001,13 +1121,17 @@ defineExpose({
 
   :deep(.el-select__wrapper) {
     height: 100%;
-    background-color: #2c364c;
-    border: none;
+
+    // background-color: #2c364c;
+    background-color: #020b1d;
+
+    // border: none;
+    border: 1px solid $primary-light-blue;
     border-radius: 0;
     box-shadow: none;
 
     &:hover {
-      border: none;
+      // border: none;
       border-radius: 0;
       box-shadow: none;
     }
@@ -1016,9 +1140,26 @@ defineExpose({
       color: #fff;
     }
   }
+
+  // 错误状态样式
+  &.country-select-error {
+    :deep(.el-select__wrapper) {
+      border-radius: 0;
+      border: 0.02rem solid $error-color;
+    }
+  }
+}
+
+// 国家选择器错误信息样式
+.country-error-message {
+  color: $error-color-light;
+  font-size: 0.12rem;
+  margin-top: 0.08rem;
+  line-height: 1.2;
 }
 
 :deep(.register-button) {
+  position: relative;
   height: 0.48rem;
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   color: #fff;
@@ -1028,9 +1169,39 @@ defineExpose({
   border-radius: 0.04rem;
   opacity: 1;
   line-height: normal;
+  overflow: hidden;
 
-  &.van-button--disabled {
-    opacity: 0.5;
+  .ellipse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -0.89rem;
+      left: -1.33rem;
+      width: 2.66rem;
+      height: 1.89rem;
+      background: #290bff;
+      border-radius: 2.66rem;
+      filter: blur(0.41rem);
+      opacity: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -0.94rem;
+      bottom: -1.2rem;
+      width: 2.13rem;
+      height: 2.13rem;
+      background: #85aeff;
+      filter: blur(0.51rem);
+      opacity: 1;
+    }
   }
 }
 

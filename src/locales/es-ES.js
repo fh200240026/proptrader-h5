@@ -1231,7 +1231,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         'No puede operar durante el proceso de retiro. Puede continuar operando después de que se complete el retiro.',
       TRADING_ACCOUNT: 'Cuenta de Trading',
       PROP_TRADER_ACCOUNT: 'Cuenta de Trader Prop',
-      SELECT_ACCOUNT: 'Cuenta de Trader Prop',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'Elegir ID de inicio de sesión de cuenta depositada',
+      SELECT_ACCOUNT: 'Elegir cuenta',
       AVAILABLE_CASH: 'Cantidad de efectivo disponible:',
       SUBMIT: 'Enviar',
       MESSAGES: {
@@ -1241,7 +1242,13 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       },
       ACCOUNT_NOT_AVAILABLE: 'Esta cuenta no está disponible para el pago',
       REASON: 'Razón',
-      ACCOUNT_AVAILABLE: 'Esta cuenta puede ser utilizada para el pago'
+      ACCOUNT_AVAILABLE: 'Esta cuenta puede ser utilizada para el pago',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Paiement non disponible',
+        DESCRIPTION:
+          "Vous n'avez pas encore complété de défi, vous ne pouvez donc pas demander de paiement.<br/>Commencez le défi maintenant — une fois terminé, vous aurez accès complet aux paiements de profits réels.",
+        PRIMARY_BUTTON_TEXT: 'Commencer le défi'
+      }
     }
   },
   PROMOTIONS: {

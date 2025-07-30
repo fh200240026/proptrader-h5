@@ -156,7 +156,7 @@ defineOptions({
     .page-title {
       margin: 0 0 8px;
 
-      // color: #1a1a1a;
+      // color: $primary-color-background;
       color: #fff;
       font-size: 32px;
       font-weight: 600;

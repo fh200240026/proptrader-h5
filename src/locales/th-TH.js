@@ -1212,7 +1212,8 @@ export const TEXTS = {
         'ไม่สามารถซื้อขายระหว่างกระบวนการถอนเงิน คุณสามารถซื้อขายต่อได้หลังจากการถอนเงินเสร็จสมบูรณ์',
       TRADING_ACCOUNT: 'บัญชีซื้อขาย',
       PROP_TRADER_ACCOUNT: 'บัญชี Prop Trader',
-      SELECT_ACCOUNT: 'บัญชี Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'เลือก ID ลงทะเบียนบัญชีที่ฝากเงิน',
+      SELECT_ACCOUNT: 'เลือกบัญชี',
       AVAILABLE_CASH: 'จำนวนเงินสดที่มีอยู่:',
       SUBMIT: 'ส่ง',
       MESSAGES: {
@@ -1222,7 +1223,13 @@ export const TEXTS = {
       },
       ACCOUNT_NOT_AVAILABLE: 'บัญชีนี้ไม่สามารถใช้งานได้ชั่วคราว',
       REASON: 'เหตุผล',
-      ACCOUNT_AVAILABLE: 'บัญชีนี้สามารถใช้งานได้'
+      ACCOUNT_AVAILABLE: 'บัญชีนี้สามารถใช้งานได้',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'ถอนเงินไม่สามารถใช้งานได้',
+        DESCRIPTION:
+          'คุณยังไม่ได้ทำการท้าทายอะไร ดังนั้นจึงไม่สามารถขอถอนเงินได้<br/>เริ่มท้าทายเลย — เมื่อทำการท้าทายสำเร็จ คุณจะสามารถเข้าถึงถอนเงินจริงได้',
+        PRIMARY_BUTTON_TEXT: 'เริ่มท้าทาย'
+      }
     }
   },
   PROMOTIONS: {

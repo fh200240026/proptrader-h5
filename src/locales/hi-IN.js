@@ -1221,7 +1221,8 @@ export const TEXTS = {
         'निकासी प्रक्रिया के दौरान ट्रेड नहीं कर सकते। निकासी पूरी होने के बाद आप ट्रेडिंग जारी रख सकते हैं।',
       TRADING_ACCOUNT: 'ट्रेडिंग खाता',
       PROP_TRADER_ACCOUNT: 'Prop Trader खाता',
-      SELECT_ACCOUNT: 'Prop Trader खाता',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'डिपॉजिट खाता लॉगिन आईडी चुनें',
+      SELECT_ACCOUNT: 'खाता चुनें',
       AVAILABLE_CASH: 'उपलब्ध नकद की राशि:',
       SUBMIT: 'सबमिट करें',
       MESSAGES: {
@@ -1231,7 +1232,13 @@ export const TEXTS = {
       },
       ACCOUNT_NOT_AVAILABLE: 'यह खाता भुगतान के लिए उपलब्ध नहीं है',
       REASON: 'कारण',
-      ACCOUNT_AVAILABLE: 'यह खाता भुगतान के लिए उपलब्ध है'
+      ACCOUNT_AVAILABLE: 'यह खाता भुगतान के लिए उपलब्ध है',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'भुगतान उपलब्ध नहीं है',
+        DESCRIPTION:
+          'आपने अभी तक कोई चैलेंज पूरा नहीं किया है, इसलिए आप भुगतान का अनुरोध नहीं कर सकते।<br/>चैलेंज शुरू करें — एक बार पूरा होने पर, आप वास्तविक लाभ भुगतान के लिए पूर्ण प्रवेश प्राप्त कर सकते हैं।',
+        PRIMARY_BUTTON_TEXT: 'चैलेंज शुरू करें'
+      }
     }
   },
   PROMOTIONS: {

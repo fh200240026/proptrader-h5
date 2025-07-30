@@ -16,7 +16,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.4 }"
@@ -35,7 +35,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.6 }"
@@ -83,14 +83,8 @@
       :animate="{ opacity: 1, y: 0 }"
       :transition="{ duration: 0.5, delay: 1.0 }"
     >
-      <van-button
-        block
-        type="primary"
-        class="login-button"
-        :loading="loading"
-        :disabled="!canSubmit || loading"
-        @click="handleLogin"
-      >
+      <van-button block type="primary" class="login-button" :loading="loading" @click="handleLogin">
+        <div class="ellipse"></div>
         Sign in
       </van-button>
     </motion.div>
@@ -272,7 +266,14 @@ onUnmounted(() => {
 })
 
 const handleLogin = async () => {
-  if (!validateForm()) {
+  // 先进行表单验证
+  if (!formData.email) {
+    emailError.value = 'Please enter email address'
+    return
+  }
+
+  if (!formData.password) {
+    passwordError.value = 'Please enter password'
     return
   }
 
@@ -340,15 +341,19 @@ defineExpose({
   }
 }
 
-.password-input-wrapper {
-  margin-top: 0.16rem;
+.item-input-wrapper {
+  margin-bottom: 0.16rem;
+
+  &:has(.van-field--error) {
+    margin-bottom: 0.4rem;
+  }
 }
 
 .input-wrapper {
   :deep(.van-field) {
     height: 0.5rem;
     padding: 0 0.16rem;
-    background-color: #1a1a1a;
+    background-color: $primary-color-background;
     border-radius: 0.06rem;
     border: 0.01rem solid #333;
 
@@ -406,7 +411,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
+        box-shadow: 0 0 0 0.3rem $primary-color-background inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -539,7 +544,10 @@ defineExpose({
 }
 
 :deep(.login-button) {
+  position: relative;
   height: 0.48rem;
+
+  // background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   color: #fff;
   font-size: 0.14rem;
@@ -548,9 +556,43 @@ defineExpose({
   border-radius: 0.04rem;
   opacity: 1;
   line-height: normal;
+  overflow: hidden;
 
-  &.van-button--disabled {
-    opacity: 0.5;
+  .ellipse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -0.89rem;
+      left: -1.33rem;
+      width: 2.66rem;
+      height: 1.89rem;
+      background: #290bff;
+      border-radius: 2.66rem;
+      filter: blur(0.41rem);
+      opacity: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -0.94rem;
+      bottom: -1.2rem;
+      width: 2.13rem;
+      height: 2.13rem;
+      background: #85aeff;
+      filter: blur(0.51rem);
+      opacity: 1;
+    }
+  }
+
+  &:hover {
+    opacity: 0.8;
   }
 }
 

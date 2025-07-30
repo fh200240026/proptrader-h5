@@ -1210,7 +1210,8 @@ export const TEXTS = {
       NOTE_4: '在提款过程中无法交易。您可以在提款完成后继续交易。',
       TRADING_ACCOUNT: '交易账户',
       PROP_TRADER_ACCOUNT: 'Prop Trader 账户',
-      SELECT_ACCOUNT: 'Prop Trader 账户',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: '选择已入金账户登录ID',
+      SELECT_ACCOUNT: '选择账户',
       AVAILABLE_CASH: '可用现金金额：',
       SUBMIT: '提交',
       MESSAGES: {
@@ -1220,7 +1221,13 @@ export const TEXTS = {
       },
       ACCOUNT_NOT_AVAILABLE: '此账户暂时不可用于支付',
       REASON: '原因',
-      ACCOUNT_AVAILABLE: '此账户可用于支付'
+      ACCOUNT_AVAILABLE: '此账户可用于支付',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: '支付不可用',
+        DESCRIPTION:
+          '您尚未完成任何挑战，因此无法请求支付。<br/>立即开始挑战 — 一旦通过，您将解锁对真实利润支付的完整访问权限。',
+        PRIMARY_BUTTON_TEXT: '开始挑战'
+      }
     }
   },
   PROMOTIONS: {

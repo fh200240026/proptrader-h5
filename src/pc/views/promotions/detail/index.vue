@@ -197,7 +197,7 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 
 <style lang="scss" scoped>
 .detail-page-wrapper {
-  background: #020b1d;
+  background: $primary-color-background;
   font-family: Poppins;
 
   *:not(.van-icon, .van-icon *) {

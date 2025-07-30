@@ -292,7 +292,11 @@ const imgList = ref([itemImg, itemImg1, [itemImg2_1, itemImg2_2], itemImg3])
           left: 0;
           width: 100%;
           height: 100%;
-          background: linear-gradient(270deg, #020b1d 39.55%, rgb(2 11 29 / 84%) 110.57%);
+          background: linear-gradient(
+            270deg,
+            $primary-color-background 39.55%,
+            rgb(2 11 29 / 84%) 110.57%
+          );
         }
 
         @media screen and (width <= 1400px) {

@@ -1236,7 +1236,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         'Cannot trade during the withdrawal process. You can continue trading after the withdrawal is completed.',
       TRADING_ACCOUNT: 'Trading Account',
       PROP_TRADER_ACCOUNT: 'Prop Trader Account',
-      SELECT_ACCOUNT: 'Prop Trader Account',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'Choose Funded Account Login ID',
+      SELECT_ACCOUNT: 'Select Account',
       AVAILABLE_CASH: 'Amount of cash available:',
       SUBMIT: 'Submit',
       MESSAGES: {
@@ -1246,7 +1247,13 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       },
       ACCOUNT_NOT_AVAILABLE: 'This account is temporarily not available for payment out',
       REASON: 'Reason',
-      ACCOUNT_AVAILABLE: 'This account can be used for payment out'
+      ACCOUNT_AVAILABLE: 'This account can be used for payment out',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Payout Not Available',
+        DESCRIPTION:
+          "You have not completed any challenge yet, and therefore cannot request a payout.<br/>Start challenge now — once passed, you'll unlock full access to real profit payouts.",
+        PRIMARY_BUTTON_TEXT: 'Start Challenge'
+      }
     }
   },
   PROMOTIONS: {

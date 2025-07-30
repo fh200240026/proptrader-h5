@@ -31,7 +31,7 @@
 
           <!-- 注意事项 -->
           <div class="note-section">
-            <div class="note-title">{{ t('ME.PAY_OUT.NOTE_TITLE') }}</div>
+            <!-- <div class="note-title">{{ t('ME.PAY_OUT.NOTE_TITLE') }}</div> -->
             <div class="note-mark">{{ t('ME.PAY_OUT.NOTE') }}</div>
             <div class="note-list">
               <div class="note-item">1.{{ t('ME.PAY_OUT.NOTE_1') }}</div>
@@ -45,7 +45,7 @@
           <div class="account-selection">
             <div class="form-label">
               <span class="required">*</span>
-              {{ t('ME.PAY_OUT.PROP_TRADER_ACCOUNT') }}
+              {{ t('ME.PAY_OUT.CHOOSE_FUNDED_ACCOUNT_LOGIN_ID') }}
             </div>
             <el-select
               v-model="selectedAccountLogin"
@@ -315,7 +315,6 @@ defineOptions({
           font-size: 14px;
           font-weight: 600;
           line-height: 22px;
-          text-align: center;
         }
 
         .note-list {

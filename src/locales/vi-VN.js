@@ -1221,7 +1221,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         'Không thể giao dịch trong quá trình rút tiền. Bạn có thể tiếp tục giao dịch sau khi hoàn tất rút tiền.',
       TRADING_ACCOUNT: 'Tài khoản giao dịch',
       PROP_TRADER_ACCOUNT: 'Tài khoản Prop Trader',
-      SELECT_ACCOUNT: 'Tài khoản Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'Chọn ID đăng nhập tài khoản đã nạp',
+      SELECT_ACCOUNT: 'Chọn tài khoản',
       AVAILABLE_CASH: 'Số tiền mặt khả dụng:',
       SUBMIT: 'Gửi',
       MESSAGES: {
@@ -1231,7 +1232,13 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       },
       ACCOUNT_NOT_AVAILABLE: 'Tài khoản này không khả dụng để thanh toán',
       REASON: 'Lý do',
-      ACCOUNT_AVAILABLE: 'Tài khoản này có thể được sử dụng để thanh toán'
+      ACCOUNT_AVAILABLE: 'Tài khoản này có thể được sử dụng để thanh toán',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Thanh toán không khả dụng',
+        DESCRIPTION:
+          'Bạn chưa hoàn thành bất kỳ thử thách nào, vì vậy không thể yêu cầu thanh toán.<br/>Bắt đầu thử thách ngay bây giờ — sau khi đạt được, bạn sẽ mở khóa đầy đủ quyền truy cập vào thanh toán lợi nhuận thực tế.',
+        PRIMARY_BUTTON_TEXT: 'Bắt đầu thử thách'
+      }
     }
   },
   PROMOTIONS: {
