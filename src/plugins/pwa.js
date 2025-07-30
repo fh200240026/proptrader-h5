@@ -23,7 +23,11 @@ const ID_PWA_CONFIG = {
   myr_fb: '/pwa/manifest_myr_fb.webmanifest',
   dt001: '/pwa/manifest_dt001.webmanifest',
   dt005: '/pwa/manifest_dt005.webmanifest',
-  xk_pwa: '/pwa/manifest_xk_pwa.webmanifest'
+  xk_pwa: '/pwa/manifest_xk_pwa.webmanifest',
+  dt015: '/pwa/manifest_dt015.webmanifest',
+  dt01325005: '/pwa/manifest_dt01325005.webmanifest',
+  dt01311830: '/pwa/manifest_dt01311830.webmanifest',
+  yojoy: '/pwa/manifest_yojoy.webmanifest'
 }
 
 export function setupPWA() {
