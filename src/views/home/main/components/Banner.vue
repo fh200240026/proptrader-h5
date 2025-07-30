@@ -240,8 +240,8 @@ const handleBannerClick = banner => {
     })
   } else if (banner.jumpType === 1) {
     // 外部跳转
-    // window.open(banner.url, '_blank')
-    asyncWindowOpen(banner.url)
+    window.open(banner.url, '_blank')
+    // asyncWindowOpen(banner.url)
   }
 }
 

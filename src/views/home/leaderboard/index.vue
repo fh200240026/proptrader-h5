@@ -251,7 +251,7 @@ onMounted(async () => {
   align-items: center;
   height: 260px;
   margin: 25px 0;
-  background: url('@images/bg_paihangbang@2x.png') 100% no-repeat;
+  background: url('@images/bg_rank.webp') 100% no-repeat;
   color: #fff;
   background-size: 100% 100%;
   border-radius: 12px;
@@ -278,25 +278,29 @@ onMounted(async () => {
       align-items: center;
       width: 90px;
       padding: 30px 20px 10px;
-      background: #fff;
+
+      // background: #fff;
       border-radius: 12px 12px 0 0;
 
       &.first {
         height: 182px;
-        background: url('@images/first@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+
+        // background: url('@images/first@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       &.second {
         height: 171px;
-        background: url('@images/second@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+
+        // background: url('@images/second@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       &.third {
         height: 171px;
-        background: url('@images/third@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+
+        // background: url('@images/third@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       .avatar {
@@ -307,7 +311,7 @@ onMounted(async () => {
 
       .name {
         display: -webkit-box;
-        color: $text-black-0;
+        color: #fff;
         font-family: $font-family-bold;
         font-size: 12px;
         -webkit-line-clamp: 3;

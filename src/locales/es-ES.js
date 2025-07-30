@@ -1594,7 +1594,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         GET_IT_BTN: 'Obtener'
       },
       SERVICE: {
-        TITLE: 'Contacta con tu Gestor de Cuenta para obtener una Cuenta Gratuita de $500',
+        TITLE: 'Contacta con tu Gestor de Cuenta para obtener una Cuenta Gratuita de $1K',
         BUTTON: 'Contactar al Gestor de Cuenta'
       },
       FREE_1000: {

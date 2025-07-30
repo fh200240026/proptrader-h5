@@ -1582,7 +1582,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         GET_IT_BTN: 'Nhận ngay'
       },
       SERVICE: {
-        TITLE: 'Liên hệ với Người quản lý tài khoản của bạn để nhận tài khoản miễn phí $500',
+        TITLE: 'Liên hệ với Người quản lý tài khoản của bạn để nhận tài khoản miễn phí $1K',
         BUTTON: 'Liên hệ Người quản lý tài khoản'
       },
       FREE_1000: {

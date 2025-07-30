@@ -43,7 +43,7 @@
               <div class="qrcode-logo-small">
                 <img
                   class="qrcode-logo-img"
-                  src="@/assets/images/logo/logo-text-gradient.png"
+                  src="@/assets/images/logo/logo-text-color.png"
                   alt=""
                 />
               </div>

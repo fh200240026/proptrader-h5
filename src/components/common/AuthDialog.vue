@@ -18,10 +18,10 @@
 
               <!-- 按钮区域 -->
               <div class="buttons">
-                <div class="primary-button" @click="handleLogin(true)">
+                <div class="primary-button signup-btn" @click="handleLogin(true)">
                   {{ t('AUTH_LOGIN_DIALOG.SIGN_IN_BTN', 'Sign up') }}
                 </div>
-                <div class="primary-button" @click="handleLogin()">
+                <div class="primary-button login-btn" @click="handleLogin(false)">
                   {{ t('AUTH_LOGIN_DIALOG.LOGIN_BTN', 'Login') }}
                 </div>
               </div>
@@ -29,7 +29,7 @@
 
             <!-- type="type2"样式的关闭按钮 -->
             <div class="dialog-close-btn" @click.stop="data.show = false">
-              <van-icon name="cross" />
+              <van-icon color="#fff" name="cross" />
             </div>
           </div>
         </div>
@@ -268,62 +268,85 @@ const handleLogin = isRegister => {
     align-items: center;
     width: 294px;
     padding: 24px 18px 16px;
-    font-family: $font-family-sf-pro-display;
+    background: rgb(255 255 255 / 4%);
+    color: $primary-light-blue;
+    font-family: Poppins;
+    font-size: 14px;
+    font-weight: 400;
     text-align: center;
     min-height: 214px;
-    border-radius: 8px;
+    overflow: hidden;
+    font-style: normal;
+    line-height: normal;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 10%);
+    backdrop-filter: blur(35.7px);
 
-    *:not(.van-icon, .van-icon *) {
-      font-family: $font-family-sf-pro-display;
-    }
+    // &::before {
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   z-index: -10;
+    //   width: 100%;
+    //   height: 100%;
+    //   background-color: #fff;
+    //   border-radius: 8px;
+    //   content: '';
+    // }
+
+    // &::after {
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   z-index: -1;
+    //   width: 100%;
+    //   height: 210px;
+    //   border-radius: 8px;
+
+    //   // background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
+    //   //   linear-gradient(
+    //   //     203deg,
+    //   //     rgb(255 243 23 / 23.5%) -2%,
+    //   //     rgb(255 255 255 / 0%) 50%,
+    //   //     rgb(255 255 255 / 0%) 50%
+    //   //   ),
+    //   //   linear-gradient(179deg, #ffd19f -17%, #fff 45%);
+    //   background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
+    //   content: '';
+    // }
 
     &::before {
       position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -10;
-      width: 100%;
-      height: 100%;
-      background-color: #fff;
-      border-radius: 8px;
+      top: -94px;
+      left: -93px;
+      width: 187px;
+      height: 187px;
+      background: #6daaff;
       content: '';
+      filter: blur(108.5px);
     }
 
-    &::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      width: 100%;
-      height: 210px;
-      border-radius: 8px;
-
-      // background: linear-gradient(141deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 42%),
-      //   linear-gradient(
-      //     203deg,
-      //     rgb(255 243 23 / 23.5%) -2%,
-      //     rgb(255 255 255 / 0%) 50%,
-      //     rgb(255 255 255 / 0%) 50%
-      //   ),
-      //   linear-gradient(179deg, #ffd19f -17%, #fff 45%);
-      background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
-      content: '';
+    *:not(.van-icon, .van-icon *) {
+      font-family: $font-family-sf-pro-display;
     }
   }
 
   .description {
     margin: 10px 0 0;
-    color: rgb(0 0 0 / 80%);
-    font-size: 15px;
+    color: #fff;
+    font-family: Poppins;
+    font-size: 14px;
     font-weight: normal;
+    font-weight: 400;
     text-align: left;
     margin-bottom: 84px;
-    line-height: 20px;
     min-height: 56px;
 
     // max-height: calc(100% - 125px);
     overflow-y: auto;
     letter-spacing: 0;
+    font-style: normal;
+    line-height: normal;
 
     :deep(.dialog-highlight) {
       color: #f15c43;
@@ -364,6 +387,31 @@ const handleLogin = isRegister => {
     }
   }
 
+  .login-btn {
+    border-radius: 55px;
+    background: #fff;
+    color: #000;
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
+  .signup-btn {
+    background: transparent;
+    border-radius: 55px;
+    border: 0.5px solid #fff;
+    color: #fff;
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
   /* type="type2"样式的关闭按钮 */
   .dialog-close-btn {
     position: absolute;
@@ -378,7 +426,7 @@ const handleLogin = isRegister => {
     cursor: pointer;
 
     :deep(.van-icon) {
-      color: #000;
+      color: #fff;
       font-size: 16px;
     }
 

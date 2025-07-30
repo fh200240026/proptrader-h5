@@ -18,11 +18,7 @@
           <div class="dialog-content">
             <div class="logo-container">
               <!-- <img class="logo" src="@/assets/images/logo/logo-color2.png" alt="PROP TRADER" /> -->
-              <img
-                class="logo"
-                src="@/assets/images/logo/logo-text-gradient.png"
-                alt="PROP TRADER"
-              />
+              <img class="logo" src="@/assets/images/logo/logo-text-color.png" alt="PROP TRADER" />
             </div>
 
             <div class="poster-content">
@@ -38,7 +34,7 @@
                 class="qrcode"
               ></qrcode-vue>
               <!-- <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" /> -->
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
             </div>
 
             <div class="footer-text">
@@ -49,7 +45,7 @@
             <div class="rating">
               <div class="vlogo-container">
                 <!-- <img src="@/assets/images/logo/logo-v-white.png" class="logo-icon" /> -->
-                <img src="@/assets/images/logo/logo-v-gradient.png" class="logo-icon" />
+                <img src="@/assets/images/logo/logo-v-color.png" class="logo-icon" />
               </div>
               <div class="rating-container">
                 <div class="trustpilot-container">

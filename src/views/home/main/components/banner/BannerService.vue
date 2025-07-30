@@ -11,7 +11,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import bannerBg from '@/assets/images/banner/banner-service@2x.png'
+import bannerBg from '@/assets/images/banner/banner-service.webp'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -59,23 +59,34 @@ const handleButtonClick = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: -44px;
+  margin-top: -200px;
 
   .title {
-    display: flex;
-    background: linear-gradient(116deg, #fff 25%, #00c2c5 99%);
+    // display: flex;
+    // background: linear-gradient(116deg, #fff 25%, #00c2c5 99%);
+    // color: #fff;
+    // font-size: 32px;
+    // font-weight: bold;
+    // font-weight: 800;
+    // text-align: center;
+    // margin-bottom: 30px;
+    // max-width: 90%;
+    // line-height: 38px;
+    // letter-spacing: 0;
+    // font-variation-settings: 'opsz' auto;
+    // -webkit-text-fill-color: transparent;
+    // background-clip: text;
+
     color: #fff;
-    font-size: 32px;
-    font-weight: bold;
-    font-weight: 800;
+    font-family: Poppins;
+    font-size: 28px;
+    font-weight: 700;
     text-align: center;
-    margin-bottom: 30px;
-    max-width: 90%;
-    line-height: 38px;
-    letter-spacing: 0;
-    font-variation-settings: 'opsz' auto;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    margin-bottom: 10px;
+    max-width: 300px;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
   }
 
   .get-it-now-btn {

@@ -1593,7 +1593,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         GET_IT_BTN: 'Obtenir'
       },
       SERVICE: {
-        TITLE: 'Contactez votre gestionnaire de compte pour obtenir un compte gratuit de 500 $',
+        TITLE: 'Contactez votre gestionnaire de compte pour obtenir un compte gratuit de 1K $',
         BUTTON: 'Contacter le gestionnaire de compte'
       },
       FREE_1000: {

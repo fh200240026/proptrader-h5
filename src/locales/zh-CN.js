@@ -1568,7 +1568,7 @@ export const TEXTS = {
         GET_IT_BTN: '立即获取'
       },
       SERVICE: {
-        TITLE: '联系您的客户经理获取$500免费账户',
+        TITLE: '联系您的客户经理获取$1K免费账户',
         BUTTON: '联系客户经理'
       },
       FREE_1000: {

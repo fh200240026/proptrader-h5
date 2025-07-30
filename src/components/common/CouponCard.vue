@@ -141,7 +141,8 @@ const isMultipleValues = computed(() => {
     padding: 15px 0;
 
     .type {
-      color: #ffe5b4;
+      // color: #ffe5b4;
+      color: $primary-color;
       font-family: $font-family-bold;
       font-size: 26px;
       line-height: 37px;
