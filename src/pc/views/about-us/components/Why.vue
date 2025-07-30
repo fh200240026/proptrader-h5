@@ -122,7 +122,16 @@
           ref="swiperRef"
         >
           <swiper-slide v-for="(img, index) in imgList" :key="index + 12" class="img-grid-slide">
-            <img class="img-item" :src="img" alt="" />
+            <div v-if="img.length === 2" style="display: flex; flex-direction: column; gap: 24px">
+              <img
+                v-for="(im, key) in img"
+                :key="key + 'img'"
+                :src="im"
+                alt=""
+                class="img-item-column"
+              />
+            </div>
+            <img v-else class="img-item" :src="img" alt="" />
           </swiper-slide>
         </swiper>
       </motion.div>
@@ -144,6 +153,8 @@ import why2 from '@/assets/images/aboutus/why2.png'
 import itemImg from '@/assets/images/aboutus/box.png'
 import itemImg1 from '@/assets/images/aboutus/box1.png'
 import itemImg2 from '@/assets/images/aboutus/box2.png'
+import itemImg2_1 from '@/assets/images/aboutus/box2-1.png'
+import itemImg2_2 from '@/assets/images/aboutus/box2-2.png'
 import itemImg3 from '@/assets/images/aboutus/box3.png'
 
 defineOptions({
@@ -151,20 +162,7 @@ defineOptions({
 })
 const currentIndex = ref(1)
 
-const imgList = ref([
-  itemImg,
-  itemImg1,
-  itemImg2,
-  itemImg3,
-  itemImg,
-  itemImg1,
-  itemImg2,
-  itemImg3,
-  itemImg,
-  itemImg1,
-  itemImg2,
-  itemImg3
-])
+const imgList = ref([itemImg, itemImg1, [itemImg2_1, itemImg2_2], itemImg3])
 </script>
 
 <style lang="scss" scoped>
@@ -426,6 +424,9 @@ const imgList = ref([
 
         .img-item {
           height: 100%;
+        }
+        .img-item-column {
+          width: 3.18rem;
         }
       }
     }
