@@ -33,7 +33,8 @@ const ID_PWA_CONFIG = {
   dt01397473_ng: '/pwa/manifest_.dt01397473_ngwebmanifest',
   dt01351553_ng: '/pwa/manifest_dt01351553_ng.webmanifest',
   dt007_pk: '/pwa/manifest_dt007_pk.webmanifest',
-  dt007_ng: '/pwa/manifest_dt007_ng.webmanifest'
+  dt007_ng: '/pwa/manifest_dt007_ng.webmanifest',
+  dt012_ng: '/pwa/manifest_dt012_ng.webmanifest'
 }
 
 export function setupPWA() {
