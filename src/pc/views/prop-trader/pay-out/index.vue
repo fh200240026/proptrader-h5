@@ -108,6 +108,15 @@
   </div>
   <!-- 详情弹窗 -->
   <DetailDialog v-model:open="open" :data="erweiDetail" />
+
+  <!-- Payout Not Available 弹窗 -->
+  <CommonDialog
+    v-model="payoutNotAvailableVisible"
+    :title="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.TITLE')"
+    :description="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
+    :primary-button-text="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
+    @primary-action="handleStartChallenge"
+  />
 </template>
 
 <script setup>
@@ -119,6 +128,7 @@ import { Key } from '@element-plus/icons-vue'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
 import { ROUTES } from '@/constants/routes'
 import DetailDialog from './DetailDialog.vue'
+import CommonDialog from '@/pc/components/common/CommonDialog.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -149,11 +159,6 @@ watch(
   }
 )
 
-// 跳转到请求提现页面
-const handleRequestPayout = () => {
-  router.push({ name: ROUTES.PC.REQUEST_PAYOUT })
-}
-
 // 获取提现记录
 const fetchDetails = async (page = 1) => {
   try {
@@ -182,6 +187,29 @@ const erweiDetail = ref({})
 const handleShowDetail = item => {
   open.value = true
   erweiDetail.value = item
+}
+
+// Payout Not Available 弹窗相关
+const payoutNotAvailableVisible = ref(false)
+
+// 跳转到请求提现页面
+const handleRequestPayout = () => {
+  // 检查是否有数据
+  if (!details.value || details.value.length === 0) {
+    // 无数据时弹出弹窗
+    payoutNotAvailableVisible.value = true
+    return
+  }
+
+  // 有数据时正常跳转
+  router.push({ name: ROUTES.PC.REQUEST_PAYOUT })
+}
+
+// 处理 Start Challenge 按钮点击
+const handleStartChallenge = () => {
+  // TODO: 跳转到挑战页面
+  console.log('Start Challenge clicked')
+  payoutNotAvailableVisible.value = false
 }
 
 onMounted(() => {
@@ -272,6 +300,7 @@ defineOptions({
     padding: 16px;
     font-size: 14px;
   }
+
   .login-cell {
     font-size: 14px;
     font-weight: 600;

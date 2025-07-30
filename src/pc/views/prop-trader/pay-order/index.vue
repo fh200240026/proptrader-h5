@@ -559,7 +559,7 @@ defineOptions({
 
     .page-title {
       margin: 0;
-      color: #1a1a1a;
+      color: $primary-color-background;
       font-size: 32px;
       font-weight: 600;
     }

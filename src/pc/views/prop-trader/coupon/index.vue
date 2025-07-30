@@ -76,13 +76,18 @@
 </template>
 
 <script setup>
-import { t } from '@/plugins/i18n'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
-import { watch } from 'vue'
 import CouponCard from './CouponCard.vue'
+
+const router = useRouter()
+const { t } = useI18n()
 
 // 优惠券类型标签
 const typeTabs = [
@@ -151,6 +156,45 @@ const fetchCoupons = async () => {
   coupons.value = result.data
 }
 
+// 处理优惠券点击事件
+const handleCouponClick = coupon => {
+  // 只有有效的优惠券才能点击跳转
+  if (currentStatusTab.value !== COUPON_STATE.VALID) {
+    return
+  }
+
+  // 根据优惠券适用的挑战类型，选择第一个可用的
+  let challengeType = 0 // 默认2步挑战
+
+  // 如果优惠券有challengeType字段，使用该值
+  if (coupon.challengeType !== undefined && coupon.challengeType !== null) {
+    challengeType = coupon.challengeType
+  } else {
+    // 否则根据优惠券类型设置默认挑战类型
+    switch (coupon.type) {
+      case COUPON_TYPE.LOYALTY:
+        challengeType = 0 // 2步挑战
+        break
+      case COUPON_TYPE.VIP:
+        challengeType = 1 // 1步挑战
+        break
+      default:
+        challengeType = 0 // 默认2步挑战
+    }
+  }
+
+  // 跳转到PC购买页面，携带优惠券ID和挑战类型
+  router.push({
+    name: ROUTES.PC.ADD_CHALLENGE,
+    query: {
+      couponId: coupon.id,
+      challengeType: challengeType,
+      // 如果优惠券有适用的账户余额，也传递过去
+      ...(coupon.accountSize && { balance: coupon.accountSize })
+    }
+  })
+}
+
 watch([() => currentStatusTab.value, () => currentTypeTab.value], () => {
   pageData.value.current = 1
   fetchCoupons()
@@ -165,8 +209,10 @@ onMounted(() => {
 <style lang="scss" scoped>
 .coupon-con {
   padding: 30px;
+
   :deep(.coupon-radio) {
     background-color: $bg-dark-13;
+
     .el-radio-button {
       --el-button-bg-color: #131925;
       --el-button-text-color: #fff;
@@ -175,16 +221,17 @@ onMounted(() => {
       --el-radio-button-checked-border-color: #172542;
     }
   }
+
   .coupon-description {
-    font-size: 12px;
     color: #fff;
+    font-size: 12px;
   }
 
   .invite-link {
-    margin: 20px 0 0;
-    font-weight: bold;
     display: flex;
     align-items: center;
+    margin: 20px 0 0;
+    font-weight: bold;
     flex-wrap: wrap;
 
     .label {
@@ -211,12 +258,15 @@ onMounted(() => {
       margin-left: 5px;
     }
   }
+
   .coupons-list {
     padding-top: 20px;
   }
+
   .coupons-footer {
     display: flex;
     justify-content: flex-end;
+
     :deep(.coupons-pagination) {
       > button {
         background-color: transparent;

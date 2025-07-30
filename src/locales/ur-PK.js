@@ -1236,7 +1236,8 @@ export const TEXTS = {
         'نکاسی کے عمل کے دوران ٹریڈ نہیں کر سکتے۔ نکاسی مکمل ہونے کے بعد آپ ٹریڈنگ جاری رکھ سکتے ہیں۔',
       TRADING_ACCOUNT: 'ٹریڈنگ اکاؤنٹ',
       PROP_TRADER_ACCOUNT: 'Prop Trader اکاؤنٹ',
-      SELECT_ACCOUNT: 'Prop Trader اکاؤنٹ',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'ادائیگی کے لیے منتقل شدہ اکاؤنٹ کا لاگ ان ID منتخب کریں',
+      SELECT_ACCOUNT: 'اکاؤنٹ منتخب کریں',
       AVAILABLE_CASH: 'دستیاب نقد رقم کی مقدار:',
       SUBMIT: 'جمع کریں',
       MESSAGES: {
@@ -1246,7 +1247,13 @@ export const TEXTS = {
       },
       ACCOUNT_NOT_AVAILABLE: 'اس اکاؤنٹ کو ادائیگی کے لیے موقت طور تک موجود نہیں ہے',
       REASON: 'سبب',
-      ACCOUNT_AVAILABLE: 'اس اکاؤنٹ کو ادائیگی کے لیے موجود ہے'
+      ACCOUNT_AVAILABLE: 'اس اکاؤنٹ کو ادائیگی کے لیے موجود ہے',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'ادائیگی موجود نہیں',
+        DESCRIPTION:
+          'آپ کوئی چیلنج کامیابی سے مکمل نہیں کر چکے ہیں، اس لیے ادائیگی کی درخواست نہیں کر سکتے۔<br/>ابھی چیلنج شروع کریں — جب پاس ہو سکتا ہے، آپ ادائیگی کے لیے سب کچھ دستیاب ہو جائیں گے۔',
+        PRIMARY_BUTTON_TEXT: 'چیلنج شروع کریں'
+      }
     }
   },
   PROMOTIONS: {

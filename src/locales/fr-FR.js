@@ -1230,7 +1230,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         'Impossible de trader pendant le processus de retrait. Vous pouvez continuer à trader une fois le retrait terminé.',
       TRADING_ACCOUNT: 'Compte de Trading',
       PROP_TRADER_ACCOUNT: 'Compte Prop Trader',
-      SELECT_ACCOUNT: 'Compte Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: "Choisir l'ID de connexion du compte déposé",
+      SELECT_ACCOUNT: 'Choisir le compte',
       AVAILABLE_CASH: 'Montant de liquidités disponible :',
       SUBMIT: 'Soumettre',
       MESSAGES: {
@@ -1240,7 +1241,13 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       },
       ACCOUNT_NOT_AVAILABLE: "Ce compte n'est pas disponible pour le paiement",
       REASON: 'Raison',
-      ACCOUNT_AVAILABLE: 'Ce compte peut être utilisé pour le paiement'
+      ACCOUNT_AVAILABLE: 'Ce compte peut être utilisé pour le paiement',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Paiement non disponible',
+        DESCRIPTION:
+          "Vous n'avez pas encore complété de défi, vous ne pouvez donc pas demander de paiement.<br/>Commencez le défi maintenant — une fois terminé, vous aurez accès complet aux paiements de profits réels.",
+        PRIMARY_BUTTON_TEXT: 'Commencer le défi'
+      }
     }
   },
   PROMOTIONS: {

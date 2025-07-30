@@ -348,7 +348,7 @@ defineExpose({
   :deep(.van-field) {
     height: 0.5rem;
     padding: 0 0.16rem;
-    background-color: #1a1a1a;
+    background-color: $primary-color-background;
     border-radius: 0.06rem;
     border: 0.01rem solid #333;
 
@@ -406,7 +406,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
+        box-shadow: 0 0 0 0.3rem $primary-color-background inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -539,7 +539,10 @@ defineExpose({
 }
 
 :deep(.login-button) {
+  position: relative;
   height: 0.48rem;
+
+  // background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   color: #fff;
   font-size: 0.14rem;
@@ -548,6 +551,35 @@ defineExpose({
   border-radius: 0.04rem;
   opacity: 1;
   line-height: normal;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.66rem;
+    height: 1.89rem;
+    background: #290bff;
+    border-radius: 2.66rem;
+    filter: blur(0.41rem);
+    opacity: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -0.94rem;
+    bottom: -1.2rem;
+    width: 2.13rem;
+    height: 2.13rem;
+    background: #85aeff;
+    filter: blur(0.51rem);
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
 
   &.van-button--disabled {
     opacity: 0.5;

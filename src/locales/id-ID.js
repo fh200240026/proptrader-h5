@@ -1225,9 +1225,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         'Tidak dapat trading selama proses penarikan. Anda dapat melanjutkan trading setelah penarikan selesai.',
       TRADING_ACCOUNT: 'Akun Trading',
       PROP_TRADER_ACCOUNT: 'Akun Prop Trader',
-      TRADING_ACCOUNT: 'Akun Trading',
-      PROP_TRADER_ACCOUNT: 'Akun Prop Trader',
-      SELECT_ACCOUNT: 'Akun Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'Pilih ID Login Akun Deposited',
+      SELECT_ACCOUNT: 'Pilih Akun',
       AVAILABLE_CASH: 'Jumlah uang yang tersedia:',
       SUBMIT: 'Kirim',
       MESSAGES: {
@@ -1237,7 +1236,13 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       },
       ACCOUNT_NOT_AVAILABLE: 'Akun ini tidak dapat digunakan untuk pembayaran',
       REASON: 'Alasan',
-      ACCOUNT_AVAILABLE: 'Akun ini dapat digunakan untuk pembayaran'
+      ACCOUNT_AVAILABLE: 'Akun ini dapat digunakan untuk pembayaran',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'Pembayaran tidak dapat digunakan',
+        DESCRIPTION:
+          'Anda belum menyelesaikan tantangan apa pun, jadi Anda tidak dapat meminta pembayaran.<br/>Mulai tantangan sekarang — setelah selesai, Anda akan memiliki akses penuh ke pembayaran keuntungan sebenar.',
+        PRIMARY_BUTTON_TEXT: 'Mulai tantangan'
+      }
     }
   },
   PROMOTIONS: {

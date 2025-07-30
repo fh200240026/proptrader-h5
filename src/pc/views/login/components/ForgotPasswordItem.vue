@@ -300,7 +300,7 @@ defineExpose({
   :deep(.van-field) {
     height: 0.5rem;
     padding: 0 0.16rem;
-    background-color: #1a1a1a;
+    background-color: $primary-color-background;
     border-radius: 0.06rem;
     border: 0.01rem solid #333;
 
@@ -346,7 +346,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
+        box-shadow: 0 0 0 0.3rem $primary-color-background inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }

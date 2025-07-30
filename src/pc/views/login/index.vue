@@ -267,7 +267,7 @@ onMounted(() => {
   width: 100%;
   height: 100vh;
   box-sizing: border-box;
-  background: #000;
+  background: #020b1d;
   font-family: Poppins;
   line-height: normal;
 
@@ -302,7 +302,6 @@ onMounted(() => {
   width: 100%;
   margin: auto 0;
   padding: 0 0.22rem 0.4rem;
-  background: #000;
   color: $text-white-0;
   max-width: 5.3rem;
   padding-bottom: constant(safe-area-inset-bottom);

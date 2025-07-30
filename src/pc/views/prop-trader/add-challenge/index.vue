@@ -1268,29 +1268,114 @@ const initializeFormData = () => {
   setAccountType()
 }
 
-// Initialize data
-const initializeData = async () => {
-  try {
-    balanceAmountsLoading.value = true
+// 设置选中的优惠券
+const setSelectedCoupon = async couponId => {
+  if (!couponId) return
 
-    // 首先初始化表单数据（从路由参数设置）
-    initializeFormData()
+  // 在优惠券列表中查找匹配的优惠券
+  const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
+  if (matchedCoupon) {
+    // 如果找到匹配的优惠券，设置对应的挑战类型
+    if (matchedCoupon.challengeType !== undefined) {
+      // 根据优惠券的challengeType设置正确的挑战类型
+      if (matchedCoupon.challengeType === 1) {
+        formData.challengeType = 1 // 一步挑战
+      } else if (matchedCoupon.challengeType === 3) {
+        formData.challengeType = 3 // instant挑战
+      } else if (matchedCoupon.challengeType === 4) {
+        formData.challengeType = 4 // climber挑战
+      } else {
+        formData.challengeType = 0 // 两步挑战
+      }
+    }
 
-    // 先获取账户价格数据
+    // 根据设置的挑战类型获取价格数据
     const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
     await accountPriceStore.refreshAccountPriceData({
       challengeType: formData.challengeType,
       ftmoChallengeOrderId: ftmoChallengeOrderId
     })
 
-    // Set default balance based on route params
-    setDefaultBalance()
+    // 如果优惠券有适用产品，自动选择账户规格最小的那个价格
+    if (matchedCoupon.applicableProduct) {
+      // 从applicableProduct字段中解析出所有适用的账户规格并转为数字
+      const applicableBalances = matchedCoupon.applicableProduct
+        .split(',')
+        .map(size => Number(size))
 
-    // 获取当前选中账户的价格
-    const currentPrice = selectedPriceInfo.value?.price || 0
+      // 找出其中最小的账户规格
+      const minApplicableBalance = Math.min(...applicableBalances)
 
-    // 然后并行获取支付方式和优惠券，支付方式需要传入价格参数
-    await Promise.all([fetchPaymentMethods(currentPrice), fetchValidCoupons()])
+      // 检查最小账户规格是否在可选的余额列表中
+      if (minApplicableBalance && balanceAmounts.value.includes(minApplicableBalance)) {
+        formData.balance = minApplicableBalance
+      }
+    } else if (matchedCoupon.accountSize) {
+      // 如果有accountSize字段，使用该值
+      if (balanceAmounts.value.includes(matchedCoupon.accountSize)) {
+        formData.balance = matchedCoupon.accountSize
+      }
+    }
+
+    // 检查售价是否低于10，如果是则不使用优惠券
+    if (currentPrice.value < 10) {
+      return
+    }
+
+    // 自动选中这个优惠券
+    const couponOption = couponOptions.value.find(option => option.value === couponId)
+    if (couponOption) {
+      selectedCoupons.value = [couponOption.coupon]
+      selectedCouponIds.value = [couponId]
+      formData.couponsIds = [couponId]
+    }
+  }
+}
+
+// Initialize data
+const initializeData = async () => {
+  try {
+    balanceAmountsLoading.value = true
+
+    // 检查路由参数中是否有优惠券ID
+    const couponId = route.query.couponId
+
+    if (couponId) {
+      // 如果有优惠券ID，先将challengeType设置为undefined以获取所有优惠券
+      const originalChallengeType = formData.challengeType
+      formData.challengeType = undefined
+
+      // 获取所有优惠券列表
+      await fetchValidCoupons()
+
+      // 恢复原始challengeType
+      formData.challengeType = originalChallengeType
+
+      // 查找匹配的优惠券
+      const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
+
+      if (matchedCoupon) {
+        // 设置优惠券（这会自动设置正确的挑战类型和获取价格数据）
+        await setSelectedCoupon(couponId)
+
+        // 重新设置默认余额（因为可能已经通过优惠券设置了）
+        if (!formData.balance) {
+          setDefaultBalance()
+        }
+
+        // 获取当前选中账户的价格
+        const currentPrice = selectedPriceInfo.value?.price || 0
+
+        // 获取支付方式
+        await fetchPaymentMethods(currentPrice)
+      } else {
+        // 如果没有找到匹配的优惠券，按照正常流程初始化
+        await normalInitialization()
+      }
+    } else {
+      // 如果没有优惠券ID，按照正常流程初始化
+      await normalInitialization()
+    }
 
     // 初始化支付方式
     await initializePaymentMethod()
@@ -1299,6 +1384,28 @@ const initializeData = async () => {
   } finally {
     balanceAmountsLoading.value = false
   }
+}
+
+// 正常初始化流程
+const normalInitialization = async () => {
+  // 首先初始化表单数据（从路由参数设置）
+  initializeFormData()
+
+  // 先获取账户价格数据
+  const ftmoChallengeOrderId = route.query.ftmoChallengeOrderId
+  await accountPriceStore.refreshAccountPriceData({
+    challengeType: formData.challengeType,
+    ftmoChallengeOrderId: ftmoChallengeOrderId
+  })
+
+  // Set default balance based on route params
+  setDefaultBalance()
+
+  // 获取当前选中账户的价格
+  const currentPrice = selectedPriceInfo.value?.price || 0
+
+  // 然后并行获取支付方式和优惠券，支付方式需要传入价格参数
+  await Promise.all([fetchPaymentMethods(currentPrice), fetchValidCoupons()])
 }
 
 // Watch challenge type changes

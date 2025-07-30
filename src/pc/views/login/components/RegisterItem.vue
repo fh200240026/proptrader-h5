@@ -23,17 +23,17 @@
     >
       <div
         class="tab"
-        :class="{ active: registerType === 0 }"
-        @click="handleRegisterTypeConfirm(0)"
-      >
-        Email
-      </div>
-      <div
-        class="tab"
         :class="{ active: registerType === 2 }"
         @click="handleRegisterTypeConfirm(2)"
       >
         Whatsapp
+      </div>
+      <div
+        class="tab"
+        :class="{ active: registerType === 0 }"
+        @click="handleRegisterTypeConfirm(0)"
+      >
+        Email
       </div>
     </motion.div>
 
@@ -283,7 +283,7 @@ const emit = defineEmits([
 const router = useRouter()
 const showPassword = ref(false)
 const countries = ref([])
-const registerType = ref(0) // 默认为 邮箱
+const registerType = ref(2) // 默认为 WhatsApp
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')
@@ -747,7 +747,7 @@ defineExpose({
   :deep(.van-field) {
     height: 0.5rem;
     padding: 0 0.16rem;
-    background-color: #1a1a1a;
+    background-color: $primary-color-background;
     border-radius: 0.06rem;
     border: 0.01rem solid #333;
 
@@ -801,7 +801,7 @@ defineExpose({
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
         -webkit-text-fill-color: $text-white-0 !important;
-        box-shadow: 0 0 0 0.3rem #1a1a1a inset !important;
+        box-shadow: 0 0 0 0.3rem $primary-color-background inset !important;
         transition: background-color 5000s ease-in-out 0s;
         caret-color: $text-white-0;
       }
@@ -1000,13 +1000,17 @@ defineExpose({
 
   :deep(.el-select__wrapper) {
     height: 100%;
-    background-color: #2c364c;
-    border: none;
+
+    // background-color: #2c364c;
+    background-color: #020b1d;
+
+    // border: none;
+    border: 1px solid $primary-light-blue;
     border-radius: 0;
     box-shadow: none;
 
     &:hover {
-      border: none;
+      // border: none;
       border-radius: 0;
       box-shadow: none;
     }
@@ -1027,6 +1031,31 @@ defineExpose({
   border-radius: 0.04rem;
   opacity: 1;
   line-height: normal;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.66rem;
+    height: 1.89rem;
+    background: #290bff;
+    border-radius: 2.66rem;
+    filter: blur(0.41rem);
+    opacity: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -0.94rem;
+    bottom: -1.2rem;
+    width: 2.13rem;
+    height: 2.13rem;
+    background: #85aeff;
+    filter: blur(0.51rem);
+    opacity: 1;
+  }
 
   &.van-button--disabled {
     opacity: 0.5;

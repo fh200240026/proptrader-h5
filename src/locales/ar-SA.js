@@ -1219,7 +1219,8 @@ export const TEXTS = {
       NOTE_4: 'لا يمكن التداول أثناء عملية السحب. يمكنك متابعة التداول بعد اكتمال السحب.',
       TRADING_ACCOUNT: 'حساب التداول',
       PROP_TRADER_ACCOUNT: 'حساب Prop Trader',
-      SELECT_ACCOUNT: 'حساب Prop Trader',
+      CHOOSE_FUNDED_ACCOUNT_LOGIN_ID: 'اختر ID تسجيل الدخول لحساب الإيداع',
+      SELECT_ACCOUNT: 'اختر حساب',
       AVAILABLE_CASH: 'مبلغ النقد المتاح:',
       SUBMIT: 'إرسال',
       MESSAGES: {
@@ -1229,7 +1230,13 @@ export const TEXTS = {
       },
       ACCOUNT_NOT_AVAILABLE: 'هذا الحساب غير متاح للدفع',
       REASON: 'السبب',
-      ACCOUNT_AVAILABLE: 'هذا الحساب متاح للدفع'
+      ACCOUNT_AVAILABLE: 'هذا الحساب متاح للدفع',
+      PAYOUT_NOT_AVAILABLE: {
+        TITLE: 'الدفع غير متاح',
+        DESCRIPTION:
+          'لم تنجح أي من التحديات السابقة، لذلك لا يمكنك طلب الدفع.<br/>ابدأ التحدي الآن — بمجرد الانتهاء، سيكون لديك حق الوصول الكامل للدفع.',
+        PRIMARY_BUTTON_TEXT: 'ابدأ التحدي'
+      }
     }
   },
   PROMOTIONS: {

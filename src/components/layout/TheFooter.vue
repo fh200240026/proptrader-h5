@@ -202,7 +202,7 @@ onMounted(async () => {
   //   rgb(255 255 255 / 2%) 27.3%,
   //   rgb(153 153 153 / 0%) 86.27%
   // );
-  // background: #020b1d;
+  // background: $primary-color-background;
   background: rgba($primary-color, 0.15);
   color: $primary-light-blue;
   font-family: Poppins;

@@ -204,15 +204,32 @@
         </el-table-column>
       </el-table>
     </template>
+
+    <!-- Start Challenge Button -->
+    <div class="start-challenge-section">
+      <el-button
+        type="primary"
+        size="large"
+        class="start-challenge-button"
+        @click="handleStartChallenge"
+      >
+        {{ t('BUTTONS.START_CHALLENGE') }}
+      </el-button>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { getAccountPriceDataApi } from '@/server/api/account-price'
-import { t } from '@/plugins/i18n'
+import { useI18n } from 'vue-i18n'
 import { watch, ref, computed } from 'vue'
 import { CircleCloseFilled, ArrowDown } from '@element-plus/icons-vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
+import { useRouter } from 'vue-router'
+import { ROUTES } from '@/constants/routes'
+
+const router = useRouter()
+const { t } = useI18n()
 
 const tableRef = ref(null)
 
@@ -259,18 +276,25 @@ const leverage = ref(100)
 const leverages = computed(() => {
   let arr = [
     {
-      label: 'VBS Pro',
+      label: 'V Pro',
       value: 30
     }
   ]
+
+  // 非极速挑战都显示Basic选项
   if (challengeType.value !== 3) {
     arr = [
       {
-        label: 'VBS Basic',
+        label: 'V Basic',
         value: 100
       },
       ...arr
     ]
+  }
+
+  // 两步挑战的1k账户只显示Basic，不显示Pro
+  if (challengeType.value === 0 && balance.value === 1000) {
+    arr = arr.filter(item => item.value === 100)
   }
 
   return arr
@@ -300,8 +324,20 @@ watch(
   () => {
     if (challengeType.value === 3) {
       leverage.value = 30
+    } else if (challengeType.value === 0 && balance.value === 1000) {
+      leverage.value = 100
     }
     initBalance()
+  }
+)
+
+// 监听balance变化，当两步挑战选择1k账户时自动设置为Basic
+watch(
+  () => balance.value,
+  newBalance => {
+    if (challengeType.value === 0 && newBalance === 1000) {
+      leverage.value = 100
+    }
   }
 )
 
@@ -642,6 +678,21 @@ const getEmbedVideoUrl = videoUrl => {
   }
   return ''
 }
+
+const handleStartChallenge = () => {
+  // 根据leverage值确定accountType
+  const accountType = leverage.value === 100 ? 'basic' : 'pro'
+
+  // 跳转到购买页面，传递用户选择的参数
+  router.push({
+    name: ROUTES.PC.ADD_CHALLENGE,
+    query: {
+      challengeType: challengeType.value,
+      balance: balance.value,
+      accountType: accountType
+    }
+  })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -733,15 +784,18 @@ const getEmbedVideoUrl = videoUrl => {
 
   :deep(.challenge-table) {
     background-color: transparent;
+
     .el-table__inner-wrapper {
       &::before {
         display: none;
       }
     }
+
     .el-table__header {
       tr {
         background-color: $bg-dark-13;
       }
+
       th {
         padding: 16px;
         color: #fff;
@@ -754,6 +808,7 @@ const getEmbedVideoUrl = videoUrl => {
       tr {
         background-color: transparent;
       }
+
       td {
         padding: 16px;
         color: #fff;
@@ -901,6 +956,26 @@ const getEmbedVideoUrl = videoUrl => {
 
     // border-top-left-radius: 16px;
     // border-top-right-radius: 16px;
+  }
+
+  .start-challenge-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto;
+  }
+
+  .start-challenge-button {
+    width: 300px;
+    height: 50px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    background-color: $primary-color-home;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
   }
 }
 </style>

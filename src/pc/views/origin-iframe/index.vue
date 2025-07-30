@@ -195,7 +195,7 @@ defineOptions({
       display: flex;
       align-items: center;
       margin: 0;
-      color: #1a1a1a;
+      color: $primary-color-background;
       font-size: 20px;
       font-weight: 600;
 
