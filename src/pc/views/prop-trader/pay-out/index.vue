@@ -112,9 +112,9 @@
   <!-- Payout Not Available 弹窗 -->
   <CommonDialog
     v-model="payoutNotAvailableVisible"
-    :title="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.TITLE')"
-    :description="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
-    :primary-button-text="t('PC.PROP_TRADER.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
+    :title="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.TITLE')"
+    :description="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
+    :primary-button-text="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
     @primary-action="handleStartChallenge"
   />
 </template>
