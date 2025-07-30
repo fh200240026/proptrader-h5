@@ -221,6 +221,7 @@
         :disabled="!canRegister || loading"
         @click="handleLogin"
       >
+        <div class="ellipse"></div>
         Register
       </van-button>
     </motion.div>
@@ -893,7 +894,9 @@ defineExpose({
   .send-code-btn {
     height: 0.5rem;
     padding: 0 0.2rem;
-    background: linear-gradient(90deg, #3a7ff6, #5a9cff);
+
+    // background: linear-gradient(90deg, #3a7ff6, #5a9cff);
+    background: $primary-color;
     font-family: AppleSDGothicNeo-SemiBold;
     font-size: 0.15rem;
     border: none;
@@ -901,6 +904,10 @@ defineExpose({
     line-height: 0.5rem;
     white-space: nowrap;
     min-width: 1.2rem;
+
+    &:hover {
+      opacity: 0.8;
+    }
   }
 }
 
@@ -1023,6 +1030,7 @@ defineExpose({
 }
 
 :deep(.register-button) {
+  position: relative;
   height: 0.48rem;
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   color: #fff;
@@ -1032,30 +1040,39 @@ defineExpose({
   border-radius: 0.04rem;
   opacity: 1;
   line-height: normal;
+  overflow: hidden;
 
-  &::before {
-    content: '';
+  .ellipse {
     position: absolute;
     top: 0;
     left: 0;
-    width: 2.66rem;
-    height: 1.89rem;
-    background: #290bff;
-    border-radius: 2.66rem;
-    filter: blur(0.41rem);
-    opacity: 1;
-  }
+    width: 100%;
+    height: 100%;
 
-  &::after {
-    content: '';
-    position: absolute;
-    right: -0.94rem;
-    bottom: -1.2rem;
-    width: 2.13rem;
-    height: 2.13rem;
-    background: #85aeff;
-    filter: blur(0.51rem);
-    opacity: 1;
+    &::before {
+      content: '';
+      position: absolute;
+      top: -0.89rem;
+      left: -1.33rem;
+      width: 2.66rem;
+      height: 1.89rem;
+      background: #290bff;
+      border-radius: 2.66rem;
+      filter: blur(0.41rem);
+      opacity: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -0.94rem;
+      bottom: -1.2rem;
+      width: 2.13rem;
+      height: 2.13rem;
+      background: #85aeff;
+      filter: blur(0.51rem);
+      opacity: 1;
+    }
   }
 
   &.van-button--disabled {

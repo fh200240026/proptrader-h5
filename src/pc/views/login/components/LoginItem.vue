@@ -91,6 +91,7 @@
         :disabled="!canSubmit || loading"
         @click="handleLogin"
       >
+        <div class="ellipse"></div>
         Sign in
       </van-button>
     </motion.div>
@@ -553,28 +554,37 @@ defineExpose({
   line-height: normal;
   overflow: hidden;
 
-  &::before {
-    content: '';
+  .ellipse {
     position: absolute;
     top: 0;
     left: 0;
-    width: 2.66rem;
-    height: 1.89rem;
-    background: #290bff;
-    border-radius: 2.66rem;
-    filter: blur(0.41rem);
-    opacity: 1;
-  }
+    width: 100%;
+    height: 100%;
 
-  &::after {
-    content: '';
-    position: absolute;
-    right: -0.94rem;
-    bottom: -1.2rem;
-    width: 2.13rem;
-    height: 2.13rem;
-    background: #85aeff;
-    filter: blur(0.51rem);
+    &::before {
+      content: '';
+      position: absolute;
+      top: -0.89rem;
+      left: -1.33rem;
+      width: 2.66rem;
+      height: 1.89rem;
+      background: #290bff;
+      border-radius: 2.66rem;
+      filter: blur(0.41rem);
+      opacity: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -0.94rem;
+      bottom: -1.2rem;
+      width: 2.13rem;
+      height: 2.13rem;
+      background: #85aeff;
+      filter: blur(0.51rem);
+      opacity: 1;
+    }
   }
 
   &:hover {
