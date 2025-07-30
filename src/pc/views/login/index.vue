@@ -279,6 +279,19 @@ onMounted(() => {
     border-radius: 0 !important;
     border: 1px solid $primary-light-blue !important;
   }
+
+  :deep(.van-field--error) {
+    border-radius: 0 !important;
+    border: 0.02rem solid $error-color !important;
+  }
+
+  :deep(.van-field__error-message) {
+    position: absolute;
+    bottom: -0.22rem;
+    left: -0.16rem;
+    color: $error-color-light !important;
+    font-size: 0.12rem !important;
+  }
 }
 
 .login-banner {

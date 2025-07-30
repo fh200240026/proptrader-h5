@@ -16,7 +16,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.4 }"
@@ -32,7 +32,7 @@
     </motion.div>
 
     <motion.div
-      class="send-code-wrapper input-wrapper"
+      class="send-code-wrapper input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.5 }"
@@ -60,7 +60,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.6 }"
@@ -97,7 +97,6 @@
         type="primary"
         class="submit-button"
         :loading="loading"
-        :disabled="!canSubmit || loading"
         @click="handleForgotPassword"
       >
         <div class="ellipse"></div>
@@ -230,7 +229,29 @@ const validateForm = () => {
 
 // 处理忘记密码提交
 const handleForgotPassword = async () => {
-  if (!validateForm()) {
+  // 进行表单验证，显示具体错误信息
+  if (!formData.email) {
+    emailError.value = 'Please enter email address'
+    return
+  }
+
+  if (!REGEX.EMAIL.test(formData.email)) {
+    emailError.value = 'Please enter a valid email address'
+    return
+  }
+
+  if (!formData.verificationCode) {
+    codeError.value = 'Please enter verification code'
+    return
+  }
+
+  if (!formData.password) {
+    passwordError.value = 'Please enter new password'
+    return
+  }
+
+  if (formData.password.length < VALIDATION.PASSWORD.MIN_LENGTH) {
+    passwordError.value = `Password must be at least ${VALIDATION.PASSWORD.MIN_LENGTH} characters`
     return
   }
 
@@ -291,8 +312,12 @@ defineExpose({
   }
 }
 
-.password-input-wrapper {
-  margin-top: 0.16rem;
+.item-input-wrapper {
+  margin-bottom: 0.16rem;
+
+  &:has(.van-field--error) {
+    margin-bottom: 0.4rem;
+  }
 }
 
 .input-wrapper {
@@ -466,10 +491,6 @@ defineExpose({
       filter: blur(0.51rem);
       opacity: 1;
     }
-  }
-
-  &.van-button--disabled {
-    opacity: 0.5;
   }
 }
 

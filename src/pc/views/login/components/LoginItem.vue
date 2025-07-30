@@ -16,7 +16,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.4 }"
@@ -35,7 +35,7 @@
     </motion.div>
 
     <motion.div
-      class="input-wrapper password-input-wrapper"
+      class="input-wrapper item-input-wrapper"
       :initial="{ opacity: 0, x: -30 }"
       :animate="{ opacity: 1, x: 0 }"
       :transition="{ duration: 0.5, delay: 0.6 }"
@@ -83,14 +83,7 @@
       :animate="{ opacity: 1, y: 0 }"
       :transition="{ duration: 0.5, delay: 1.0 }"
     >
-      <van-button
-        block
-        type="primary"
-        class="login-button"
-        :loading="loading"
-        :disabled="!canSubmit || loading"
-        @click="handleLogin"
-      >
+      <van-button block type="primary" class="login-button" :loading="loading" @click="handleLogin">
         <div class="ellipse"></div>
         Sign in
       </van-button>
@@ -273,7 +266,14 @@ onUnmounted(() => {
 })
 
 const handleLogin = async () => {
-  if (!validateForm()) {
+  // 先进行表单验证
+  if (!formData.email) {
+    emailError.value = 'Please enter email address'
+    return
+  }
+
+  if (!formData.password) {
+    passwordError.value = 'Please enter password'
     return
   }
 
@@ -341,8 +341,12 @@ defineExpose({
   }
 }
 
-.password-input-wrapper {
-  margin-top: 0.16rem;
+.item-input-wrapper {
+  margin-bottom: 0.16rem;
+
+  &:has(.van-field--error) {
+    margin-bottom: 0.4rem;
+  }
 }
 
 .input-wrapper {
@@ -589,10 +593,6 @@ defineExpose({
 
   &:hover {
     opacity: 0.8;
-  }
-
-  &.van-button--disabled {
-    opacity: 0.5;
   }
 }
 
