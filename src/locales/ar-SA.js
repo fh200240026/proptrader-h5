@@ -3046,7 +3046,8 @@ const CHAT = {
   RATE_TEXT5: 'راضٍ جدًا',
   RATE_BTN: 'إرسال',
   whatsappTip: 'الرجاء إدخال بريدك الإلكتروني أو واتساب',
-  descTip: 'الرجاء إدخال وصف المشكلة'
+  descTip: 'الرجاء إدخال وصف المشكلة',
+  PROBLEM_LIST_TIP: 'يمكنك طرح الأسئلة:'
 }
 
 export default {

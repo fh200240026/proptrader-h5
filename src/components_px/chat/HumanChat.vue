@@ -8,6 +8,16 @@
           <div class="user-desc">{{ aiUserInfo.remark }}</div>
         </div>
       </div>
+      <div class="keyword-list">
+        <div
+          v-for="item in hotProblemKeywordList"
+          :key="item.problemKeywordId"
+          class="keyword-item"
+          @click="handleSend(item.keyword, 1, undefined, item.problemKeywordId)"
+        >
+          {{ item.keyword }}
+        </div>
+      </div>
     </div>
     <div ref="containerRef" class="container">
       <div style="padding: 12px 0; min-height: 200px">
@@ -24,6 +34,16 @@
           v-model:isTicket="isTicket"
           @success="handleEvaluateSuccess"
         />
+      </div>
+      <div v-if="!showEvaluate && allProblemKeywordList.length" class="keyword-list">
+        <div
+          v-for="item in allProblemKeywordList"
+          :key="item.problemKeywordId"
+          class="keyword-item"
+          @click="handleSend(item.keyword, 1, undefined, item.problemKeywordId)"
+        >
+          {{ item.keyword }}
+        </div>
       </div>
       <div style="width: 100%" class="input-con">
         <div class="chat-input" :style="{ borderRadius: successFile.length ? '10px' : '69px' }">
@@ -121,6 +141,8 @@ const isTicket = ref(false)
 const loading = ref(false)
 const total = ref(0)
 const messages = ref([])
+const hotProblemKeywordList = ref([])
+const allProblemKeywordList = ref([])
 const uploadHeader = {
   'U-Auth-Token': token
 }
@@ -229,7 +251,7 @@ const { ws, initWs, changeUrl } = useWs({
                   handleClearInputing()
                 }, 200)
               }
-            }, 200)
+            }, 500)
           }
           break
         case 'kefu_message_read_status_change':
@@ -240,7 +262,7 @@ const { ws, initWs, changeUrl } = useWs({
           })
           break
         case 'kefu_message_conversation_close':
-          messages.valuet = [
+          messages.value = [
             ...messages.value,
             {
               id: 100,
@@ -252,14 +274,17 @@ const { ws, initWs, changeUrl } = useWs({
             }
           ]
           break
-        case 'ai_to_kefu':
-          clearTimeout(asyncTimer)
-          asyncTimer = setTimeout(() => {
-            // 聊天框
-            showEvaluate.value = true
-            isTicket.value = true
-            isInit.value = false
-          }, 2000)
+        case 'problem_keyword_hot':
+          if (data.content) {
+            const content = JSON.parse(data.content)
+            hotProblemKeywordList.value = content
+          }
+          break
+        case 'problem_keyword_all':
+          if (data.content) {
+            const content = JSON.parse(data.content)
+            allProblemKeywordList.value = content
+          }
           break
         case 'kefu_message_conversation_refresh':
           break
@@ -293,10 +318,10 @@ const value = ref('')
 const successFile = ref([])
 const sendLoading = ref(false)
 let pendingReadMessage = [] // 待读消息
-const handleSend = async (str, contentType = 1, problemId) => {
-  if (sendLoading.value || !value.value) return
-  console.log('发送消息', str, contentType, problemId)
+const handleSend = async (str, contentType = 1, problemId, problemKeywordId) => {
   const v = str || value.value
+  if (sendLoading.value || !v) return
+  console.log('发送消息', str, contentType, problemId, problemKeywordId)
   try {
     if (sendLoading.value || !v) return
     sendLoading.value = true
@@ -304,6 +329,7 @@ const handleSend = async (str, contentType = 1, problemId) => {
       contentType: contentType,
       content: v,
       problemId,
+      problemKeywordId,
       fileList: successFile.value.length ? successFile.value : undefined
     })
     if (code !== '0000') return
@@ -532,6 +558,24 @@ onBeforeUnmount(() => {
       }
     }
   }
+  .keyword-list {
+    padding: 10px 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    .keyword-item {
+      background: linear-gradient(
+        244.3deg,
+        rgb(255 255 255 / 8%) 5.68%,
+        rgb(255 255 255 / 4%) 66.25%
+      );
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+  }
 }
 
 .container-con {
@@ -546,6 +590,24 @@ onBeforeUnmount(() => {
 
 .footer-con {
   position: relative;
+  .keyword-list {
+    padding: 10px 5px 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    .keyword-item {
+      background: linear-gradient(
+        244.3deg,
+        rgb(255 255 255 / 8%) 5.68%,
+        rgb(255 255 255 / 4%) 66.25%
+      );
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+  }
 
   .input-con {
     display: flex;

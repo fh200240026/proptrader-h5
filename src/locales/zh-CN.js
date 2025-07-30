@@ -3032,7 +3032,8 @@ const CHAT = {
   RATE_TEXT5: '非常满意',
   RATE_BTN: '提交',
   whatsappTip: '请输入您的邮箱或WhatsApp',
-  descTip: '请输入问题描述'
+  descTip: '请输入问题描述',
+  PROBLEM_LIST_TIP: '您可以咨询以下问题：'
 }
 
 export default {

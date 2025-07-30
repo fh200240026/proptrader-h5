@@ -16,10 +16,10 @@
   </div>
   <div
     v-if="![98, 99, 100].includes(item.contentType)"
-    :class="`message-item ${[1, 2].includes(item.senderType) ? ' left' : ''}`"
+    :class="`message-item ${[1, 2, 3].includes(item.senderType) ? ' left' : ''}`"
   >
     <img
-      v-if="[1, 2].includes(item.senderType)"
+      v-if="[1, 2, 3].includes(item.senderType)"
       :src="props.aiHead"
       class="head-img"
       :style="{
@@ -59,6 +59,17 @@
             :src="item.content"
             controls
           />
+          <div v-if="item.contentType === 8 && item.probleList?.length" style="margin-top: 10px">
+            <div class="problem-title">{{ $t('CHAT.PROBLEM_LIST_TIP') }}</div>
+            <div
+              v-for="item in item.probleList"
+              :key="item.problemId"
+              class="problem-item"
+              @click="handleSend(item.problemTitle, 1, item.problemId)"
+            >
+              {{ item.problemTitle }}
+            </div>
+          </div>
           <img
             v-if="item.readStatus && item.senderType === 0"
             class="read-img"
@@ -91,7 +102,6 @@
 
 <script setup>
 import { computed } from 'vue'
-import dayjs from 'dayjs'
 import defaultAvatar from '@/assets/images/chat/ai_head_small.png'
 import defaultUserAvatar from '@/assets/images/chat/user_head_small.png'
 import InputLoading from './InputLoading.vue'
@@ -163,6 +173,38 @@ const handleSend = (title, key, id) => {
         right: 4px;
         bottom: 2px;
         height: 10px;
+      }
+      .problem-title {
+        color: #ccc;
+        font-size: 12px;
+        padding: 10px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .problem-item {
+        cursor: pointer;
+        padding: 10px 0px 10px 15px;
+        min-height: 32px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.2;
+        position: relative;
+        &:hover {
+          color: $primary-color-pc;
+        }
+        &:last-child {
+          border-bottom: none;
+        }
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 0;
+          transform: translateY(-50%);
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background-color: $primary-color-pc;
+        }
       }
     }
     .message-time {

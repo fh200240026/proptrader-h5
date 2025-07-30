@@ -3070,7 +3070,8 @@ const CHAT = {
   RATE_TEXT5: 'Rất Hài Lòng',
   RATE_BTN: 'Gửi',
   whatsappTip: 'Vui lòng nhập email hoặc WhatsApp của bạn',
-  descTip: 'Vui lòng nhập mô tả vấn đề'
+  descTip: 'Vui lòng nhập mô tả vấn đề',
+  PROBLEM_LIST_TIP: 'Bạn có thể đặt câu hỏi như:'
 }
 
 export default {
