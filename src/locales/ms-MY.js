@@ -3064,7 +3064,9 @@ const CHAT = {
   RATE_TEXT5: 'Sangat Berpuas Hati',
   RATE_BTN: 'Hantar',
   whatsappTip: 'Sila masukkan e-mel atau WhatsApp anda',
-  descTip: 'Sila masukkan penerangan masalah'
+  descTip: 'Sila masukkan penerangan masalah',
+  PROBLEM_LIST_TIP: 'Anda boleh bertanya soalan seperti:',
+  PROBLEM_LIST_TIP: 'Anda boleh bertanya soalan seperti:'
 }
 
 export default {

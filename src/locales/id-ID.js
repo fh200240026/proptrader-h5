@@ -3065,7 +3065,8 @@ const CHAT = {
   RATE_TEXT5: 'Sangat Puas',
   RATE_BTN: 'Kirim',
   whatsappTip: 'Silakan masukkan email atau WhatsApp Anda',
-  descTip: 'Silakan masukkan deskripsi masalah'
+  descTip: 'Silakan masukkan deskripsi masalah',
+  PROBLEM_LIST_TIP: 'Anda dapat menanyakan pertanyaan seperti:'
 }
 
 export default {

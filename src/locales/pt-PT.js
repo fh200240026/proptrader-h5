@@ -3076,7 +3076,8 @@ const CHAT = {
   RATE_TEXT5: 'Muito Satisfeito',
   RATE_BTN: 'Submeter',
   whatsappTip: 'Por favor insira seu email ou WhatsApp',
-  descTip: 'Por favor insira a descrição do problema'
+  descTip: 'Por favor insira a descrição do problema',
+  PROBLEM_LIST_TIP: 'Pode fazer perguntas como:'
 }
 
 export default {
