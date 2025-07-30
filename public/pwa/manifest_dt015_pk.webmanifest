@@ -1,7 +1,7 @@
 {
   "name": "Prop Trader",
   "short_name": "Prop Trader",
-  "start_url": "/?proChannelCode=dt015",
+  "start_url": "/?proChannelCode=dt015_pk",
   "display": "standalone",
   "background_color": "#ffffff",
   "lang": "en",

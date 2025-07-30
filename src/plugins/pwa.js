@@ -24,10 +24,16 @@ const ID_PWA_CONFIG = {
   dt001: '/pwa/manifest_dt001.webmanifest',
   dt005: '/pwa/manifest_dt005.webmanifest',
   xk_pwa: '/pwa/manifest_xk_pwa.webmanifest',
-  dt015: '/pwa/manifest_dt015.webmanifest',
-  dt01325005: '/pwa/manifest_dt01325005.webmanifest',
-  dt01311830: '/pwa/manifest_dt01311830.webmanifest',
-  yojoy: '/pwa/manifest_yojoy.webmanifest'
+  yojoy: '/pwa/manifest_yojoy.webmanifest',
+  dt015_pk: '/pwa/manifest_dt015_pk.webmanifest',
+  dt015_ng: '/pwa/manifest_dt015_ng.webmanifest',
+  dt012_pk: '/pwa/manifest_dt012_pk.webmanifest',
+  dt01325005_pk: '/pwa/manifest_dt01325005_pk.webmanifest',
+  dt01311830_pk: '/pwa/manifest_dt01311830_pk.webmanifest',
+  dt01397473_ng: '/pwa/manifest_.dt01397473_ngwebmanifest',
+  dt01351553_ng: '/pwa/manifest_dt01351553_ng.webmanifest',
+  dt007_pk: '/pwa/manifest_dt007_pk.webmanifest',
+  dt007_ng: '/pwa/manifest_dt007_ng.webmanifest'
 }
 
 export function setupPWA() {
