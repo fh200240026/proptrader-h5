@@ -6,7 +6,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function withdrawablePropAccountApi() {
   return apiAdapter(
-    '/ftmo/withdrawablePropAccount',
+    '/${import.meta.env.VITE_API_PREFIX}/withdrawablePropAccount',
     {
       method: 'GET'
     },

@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取交易详情数据
 export const getTradeDetailApi = login => {
   return apiAdapter(
-    `/ftmo/tradeDetail`,
+    `/${import.meta.env.VITE_API_PREFIX}/tradeDetail`,
     {
       method: 'GET',
       params: { login }

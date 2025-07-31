@@ -13,7 +13,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPayStatusApi(proformaNo) {
   return apiAdapter(
-    '/ftmo/getPayStatus',
+    '/${import.meta.env.VITE_API_PREFIX}/getPayStatus',
     {
       method: 'GET',
       params: { proformaNo }

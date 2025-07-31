@@ -8,7 +8,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getLeaderboardApi(params = {}) {
   return apiAdapter(
-    '/ftmo/getLeaderboard',
+    '/${import.meta.env.VITE_API_PREFIX}/getLeaderboard',
     {
       method: 'GET',
       params

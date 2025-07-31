@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取免费账户领取详情
 export const getFreeAccountGiveDetailApi = () => {
   return apiAdapter(
-    `/ftmo/getFreeAccountGiveDetail`,
+    `/${import.meta.env.VITE_API_PREFIX}/getFreeAccountGiveDetail`,
     {
       method: 'GET'
     },
@@ -19,7 +19,7 @@ export const getFreeAccountGiveDetailApi = () => {
 // 获取免费账户领取记录列表
 export const getFreeAccountGiveLogListApi = () => {
   return apiAdapter(
-    `/ftmo/getFreeAccountGiveLogList`,
+    `/${import.meta.env.VITE_API_PREFIX}/getFreeAccountGiveLogList`,
     {
       method: 'GET'
     },
@@ -35,7 +35,7 @@ export const getFreeAccountGiveLogListApi = () => {
 // 领取免费账户
 export const giveFreeAccountApi = (params = {}) => {
   return apiAdapter(
-    `/ftmo/giveFreeAccount`,
+    `/${import.meta.env.VITE_API_PREFIX}/giveFreeAccount`,
     {
       method: 'POST',
       data: params
@@ -52,7 +52,7 @@ export const giveFreeAccountApi = (params = {}) => {
 // 获取Prop邀请链接
 export const getPropInviteLinkApi = () => {
   return apiAdapter(
-    `/ftmo/getPropInviteLink`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPropInviteLink`,
     {
       method: 'GET'
     },
@@ -68,7 +68,7 @@ export const getPropInviteLinkApi = () => {
 // 获取Prop邀请用户列表
 export const getPropInviteUserListApi = () => {
   return apiAdapter(
-    `/ftmo/getPropInviteUserList`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPropInviteUserList`,
     {
       method: 'GET'
     },

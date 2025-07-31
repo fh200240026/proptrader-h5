@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 修改投资密码
 export const updateInvestPasswordApi = (login, newPassword) => {
   return apiAdapter(
-    `/ftmo/updateInvestPassword`,
+    `/${import.meta.env.VITE_API_PREFIX}/updateInvestPassword`,
     {
       method: 'POST',
       data: {

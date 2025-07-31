@@ -8,7 +8,7 @@ export const getAccountListV2Api = taskState => {
   }
 
   return apiAdapter(
-    `/ftmo/accountListV2`,
+    `/${import.meta.env.VITE_API_PREFIX}/accountListV2`,
     {
       method: 'GET',
       params

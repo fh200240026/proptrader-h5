@@ -18,7 +18,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getHomeNewApi() {
   return apiAdapter(
-    '/ftmo/home',
+    '/${import.meta.env.VITE_API_PREFIX}/home',
     {
       method: 'GET'
     },

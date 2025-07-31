@@ -6,7 +6,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getInviteLinkApi() {
   return apiAdapter(
-    '/ftmo/getInviteLink',
+    '/${import.meta.env.VITE_API_PREFIX}/getInviteLink',
     {
       method: 'GET'
     },

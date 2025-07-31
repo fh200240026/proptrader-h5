@@ -2,7 +2,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 
 export function createFreeTrialAccountApi(data) {
   return apiAdapter(
-    '/ftmo/createFreeTrialAccount',
+    '/${import.meta.env.VITE_API_PREFIX}/createFreeTrialAccount',
     {
       method: 'POST',
       data

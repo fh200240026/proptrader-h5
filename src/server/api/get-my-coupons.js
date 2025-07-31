@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取我的优惠券列表数据
 export const getMyCouponsApi = params => {
   return apiAdapter(
-    `/ftmo/getMyCoupons`,
+    `/${import.meta.env.VITE_API_PREFIX}/getMyCoupons`,
     {
       method: 'GET',
       params

@@ -1,7 +1,7 @@
 import { mockAdapter } from '@/server/request/mock-adapter'
 
 export default mockAdapter(
-  '/ftmo/updatePopUp',
+  '/${import.meta.env.VITE_API_PREFIX}/updatePopUp',
   'post',
   () => {
     return {

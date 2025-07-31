@@ -9,7 +9,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getEventListApi = params => {
   return apiAdapter(
-    '/ftmo/eventList',
+    '/${import.meta.env.VITE_API_PREFIX}/eventList',
     {
       method: 'GET',
       params

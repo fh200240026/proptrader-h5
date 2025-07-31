@@ -82,7 +82,7 @@ const SOCIAL_MEDIA_TYPE_MAP = {
  */
 export async function getHomeDataApi() {
   return apiAdapter(
-    '/ftmo/homeData',
+    `/${import.meta.env.VITE_API_PREFIX}/homeData`,
     {
       method: 'POST'
     },

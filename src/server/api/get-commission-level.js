@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取佣金等级
 export const getCommissionLevelApi = () => {
   return apiAdapter(
-    `/ib/ftmo/getCommissionLevel`,
+    `/ib/${import.meta.env.VITE_API_PREFIX}/getCommissionLevel`,
     {
       method: 'GET'
     },

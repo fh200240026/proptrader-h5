@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取可提现佣金金额
 export const getCashableCommissionApi = () => {
   return apiAdapter(
-    `/ftmo/getCashableCommission`,
+    `/${import.meta.env.VITE_API_PREFIX}/getCashableCommission`,
     {
       method: 'GET'
     },

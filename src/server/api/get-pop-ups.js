@@ -14,7 +14,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPopUpsApi() {
   return apiAdapter(
-    '/ftmo/pop-ups',
+    '/${import.meta.env.VITE_API_PREFIX}/pop-ups',
     {
       method: 'GET'
     },

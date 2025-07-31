@@ -22,7 +22,7 @@ export const getAccountPriceDataApi = (params = {}) => {
   })
 
   return apiAdapter(
-    `/ftmo/getAccountPrice`,
+    `/${import.meta.env.VITE_API_PREFIX}/getAccountPrice`,
     {
       method: 'GET',
       params: requestParams

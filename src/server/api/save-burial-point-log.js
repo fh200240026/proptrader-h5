@@ -17,7 +17,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function saveBurialPointLogApi(params) {
   return apiAdapter(
-    '/ftmo/saveBurialPointLog',
+    '/${import.meta.env.VITE_API_PREFIX}/saveBurialPointLog',
     {
       method: 'POST',
       data: params

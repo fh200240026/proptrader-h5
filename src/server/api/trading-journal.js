@@ -11,7 +11,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getTradingJournalApi = params => {
   return apiAdapter(
-    `/ftmo/getTradingLog`,
+    `/${import.meta.env.VITE_API_PREFIX}/getTradingLog`,
     {
       method: 'GET',
       params
