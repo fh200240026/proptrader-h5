@@ -50,7 +50,7 @@
           :key="coupon.id"
           :span="24"
           :md="12"
-          :xl="8"
+          :xxl="8"
           style="margin-bottom: 20px"
         >
           <coupon-card

@@ -16,20 +16,26 @@
         <div class="name">{{ t('MY_COUPONS.LABELS.COUPON') }}</div>
       </div>
       <div class="right-part">
-        <div class="account-size">
-          <div class="label">{{ t('MY_COUPONS.LABELS.ACCOUNT_SIZE') }}</div>
-          <div class="value" :class="{ 'multiple-values': isMultipleValues }">
-            <template v-if="displayAccountSizes.length > 0">
-              <span v-for="(size, index) in displayAccountSizes" :key="index">
-                ${{ size }}{{ index < displayAccountSizes.length - 1 ? ',' : '' }}
-              </span>
-            </template>
-            <template v-else>${{ coupon.accountSize }}</template>
+        <div class="right-con">
+          <div class="account-size">
+            <div class="label">{{ t('MY_COUPONS.LABELS.ACCOUNT_SIZE') }}</div>
+            <div class="value" :class="{ 'multiple-values': isMultipleValues }">
+              <template v-if="displayAccountSizes.length > 0">
+                <div
+                  v-for="(size, index) in displayAccountSizes"
+                  :key="index"
+                  class="multiple-item"
+                >
+                  ${{ size }}
+                </div>
+              </template>
+              <template v-else>${{ coupon.accountSize }}</template>
+            </div>
           </div>
-        </div>
-        <div class="expire-time">
-          <div class="label">{{ t('MY_COUPONS.LABELS.EXPIRE_TIME') }}</div>
-          <div class="value">{{ coupon.expirationTime }}</div>
+          <div class="expire-time">
+            <div class="label">{{ t('MY_COUPONS.LABELS.EXPIRE_TIME') }}</div>
+            <div class="value">{{ coupon.expirationTime }}</div>
+          </div>
         </div>
       </div>
       <van-icon v-if="isActive" name="success" class="check-icon" />
@@ -107,6 +113,7 @@ const isMultipleValues = computed(() => {
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
+  font-size: 1.04vw;
 
   .bg-img {
     width: 100%;
@@ -165,7 +172,7 @@ const isMultipleValues = computed(() => {
       background: linear-gradient(105deg, #1900c4 5.36%, #0c005e 86.52%);
       color: $primary-color;
       font-family: Poppins;
-      font-size: 31.392px;
+      font-size: 3.129em;
       font-weight: 700;
       text-align: center;
       background-clip: text;
@@ -176,11 +183,12 @@ const isMultipleValues = computed(() => {
 
     .name {
       position: absolute;
-      bottom: 15px;
-      color: $text-white-0;
-      font-size: 13px;
-      line-height: 15px;
+      bottom: 2em;
+      color: $text-blue-color;
+      font-size: 1em;
+      line-height: 1.5;
       margin-top: 4px;
+      opacity: 0.4;
 
       &::before,
       &::after {
@@ -192,8 +200,8 @@ const isMultipleValues = computed(() => {
         background: linear-gradient(
           90deg,
           transparent 0%,
-          $text-white-0 20%,
-          $text-white-0 80%,
+          $text-blue-color 20%,
+          $text-blue-color 80%,
           transparent 100%
         );
       }
@@ -211,52 +219,65 @@ const isMultipleValues = computed(() => {
 
   .right-part {
     display: flex;
-    flex-direction: column;
     justify-content: center;
+    flex-direction: column;
+    align-items: center;
     flex: 1;
     padding: 15px 20px;
+    .right-con {
+      display: inline-block;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
     .account-size,
     .expire-time {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: center;
       gap: 2px;
-      margin-bottom: 10px;
+      font-size: 1em;
+      width: 8.3em;
+      line-height: 1.5;
+      margin-bottom: 0.3em;
 
       .label {
-        color: rgb(255 255 255 / 80%);
-        font-size: 10px;
-        line-height: 13px;
+        color: rgb(255 255 255 / 50%);
+        font-size: 0.6em;
+        line-height: 1.5;
       }
 
       .value {
+        font-size: 0.81em;
         color: $text-white-0;
-        font-size: 10px;
-        line-height: 13px;
-        text-align: center;
         white-space: nowrap;
+        font-family: Poppins;
+        font-weight: 600;
+        font-style: SemiBold;
+        line-height: 1.5;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        margin-bottom: 0.3em;
       }
     }
 
     .account-size {
       display: flex;
-      align-items: center;
       gap: 5px;
 
       .value {
-        font-family: $font-family-bold;
-        font-size: 16px;
-        line-height: 19px;
-
         &.multiple-values {
+          width: 100%;
           display: flex;
-          justify-content: center;
-          font-size: 9px;
-          line-height: 14px;
+          justify-content: space-between;
           flex-wrap: wrap;
-          gap: 2px;
+
+          .multiple-item {
+            width: calc(50% - 1em);
+            display: inline-block;
+            margin-right: 2.5px;
+          }
         }
       }
     }
