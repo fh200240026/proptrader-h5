@@ -13,7 +13,7 @@
           v-for="item in hotProblemKeywordList"
           :key="item.problemKeywordId"
           class="keyword-item"
-          @click="handleSend(item.keyword, 1, undefined, item.problemKeywordId)"
+          @click="handleSend(item.keyword, 9, undefined, item.problemKeywordId)"
         >
           {{ item.keyword }}
         </div>
@@ -40,7 +40,7 @@
           v-for="item in allProblemKeywordList"
           :key="item.problemKeywordId"
           class="keyword-item"
-          @click="handleSend(item.keyword, 1, undefined, item.problemKeywordId)"
+          @click="handleSend(item.keyword, 9, undefined, item.problemKeywordId)"
         >
           {{ item.keyword }}
         </div>

@@ -65,9 +65,10 @@
               v-for="item in item.probleList"
               :key="item.problemId"
               class="problem-item"
-              @click="handleSend(item.problemTitle, 1, item.problemId)"
+              @click="handleSend(item.problemTitle, 6, item.problemId)"
             >
               {{ item.problemTitle }}
+              <el-icon class="arrow-icon"><ArrowRightBold /></el-icon>
             </div>
           </div>
           <img
@@ -105,6 +106,7 @@ import { computed } from 'vue'
 import defaultAvatar from '@/assets/images/chat/ai_head_small.png'
 import defaultUserAvatar from '@/assets/images/chat/user_head_small.png'
 import InputLoading from './InputLoading.vue'
+import { ArrowRightBold } from '@element-plus/icons-vue'
 
 const props = defineProps({
   data: {
@@ -184,10 +186,15 @@ const handleSend = (title, key, id) => {
         cursor: pointer;
         padding: 10px 0px 10px 15px;
         min-height: 32px;
-        line-height: 1;
         color: rgba(255, 255, 255, 0.9);
         line-height: 1.2;
         position: relative;
+        .arrow-icon {
+          margin-left: 2px;
+          font-size: 12px;
+          transform: translateY(1px);
+          color: $primary-color-pc;
+        }
         &:hover {
           color: $primary-color-pc;
         }
