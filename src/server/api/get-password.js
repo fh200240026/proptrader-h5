@@ -7,7 +7,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getPasswordApi = login => {
   return apiAdapter(
-    `/ftmo/getPassword`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPassword`,
     {
       method: 'GET',
       params: { login }

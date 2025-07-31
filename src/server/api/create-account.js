@@ -2,7 +2,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 
 export function createRealAccountApi(data) {
   return apiAdapter(
-    '/ftmo/createRealAccount',
+    '/${import.meta.env.VITE_API_PREFIX}/createRealAccount',
     {
       method: 'POST',
       data

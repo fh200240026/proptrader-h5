@@ -28,4 +28,4 @@ const getMockResponse = () => ({
   }).data
 })
 
-mock('/ftmo/getTradingLog', 'get', getMockResponse)
+mock('/${import.meta.env.VITE_API_PREFIX}/getTradingLog', 'get', getMockResponse)

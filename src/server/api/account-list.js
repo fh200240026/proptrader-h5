@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取账户列表数据
 export const getAccountListApi = () => {
   return apiAdapter(
-    `/ftmo/accountList`,
+    `/${import.meta.env.VITE_API_PREFIX}/accountList`,
     {
       method: 'GET'
     },

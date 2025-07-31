@@ -4,7 +4,7 @@ import { PAY_STATE, PAY_STATE_TEXT } from '@/constants/enums'
 // 获取未支付账户列表数据
 export const getUnPaidAccountListApi = params => {
   return apiAdapter(
-    `/ftmo/getUnPaidAccountList`,
+    `/${import.meta.env.VITE_API_PREFIX}/getUnPaidAccountList`,
     {
       method: 'GET',
       params

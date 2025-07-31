@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取佣金提现记录
 export const getCommissionWithdrawLogApi = params => {
   return apiAdapter(
-    `/ib/ftmo/getCommissionWithdrawLog`,
+    `/ib/${import.meta.env.VITE_API_PREFIX}/getCommissionWithdrawLog`,
     {
       method: 'GET',
       params

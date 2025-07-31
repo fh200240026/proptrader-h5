@@ -10,7 +10,7 @@ import { WITHDRAW_TYPE } from '@/constants/enums'
  */
 export async function withdrawApi(params) {
   return apiAdapter(
-    '/ftmo/withdraw',
+    '/${import.meta.env.VITE_API_PREFIX}/withdraw',
     {
       method: 'POST',
       data: params

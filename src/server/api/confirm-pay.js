@@ -2,7 +2,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 
 export function confirmPayApi(data) {
   return apiAdapter(
-    '/ftmo/confirmPay',
+    '/${import.meta.env.VITE_API_PREFIX}/confirmPay',
     {
       method: 'POST',
       data

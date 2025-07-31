@@ -1,5 +1,5 @@
 export default {
-  '/vebson/ftmo/accountListV2': function (req) {
+  '/vebson/${import.meta.env.VITE_API_PREFIX}/accountListV2': function (req) {
     return {
       code: '0000',
       msg: 'SUCCESS',

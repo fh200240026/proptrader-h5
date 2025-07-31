@@ -17,7 +17,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPaymentMethodsApi(params = {}) {
   return apiAdapter(
-    '/ftmo/getPaymentMethods',
+    '/${import.meta.env.VITE_API_PREFIX}/getPaymentMethods',
     {
       method: 'GET',
       params

@@ -8,7 +8,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function nextLevelApi(params) {
   return apiAdapter(
-    '/ftmo/nextLevel',
+    '/${import.meta.env.VITE_API_PREFIX}/nextLevel',
     {
       method: 'GET',
       params
@@ -34,7 +34,7 @@ export async function nextLevelApi(params) {
  */
 export async function saveScoreApi(data) {
   return apiAdapter(
-    '/ftmo/saveScore',
+    '/${import.meta.env.VITE_API_PREFIX}/saveScore',
     {
       method: 'POST',
       data

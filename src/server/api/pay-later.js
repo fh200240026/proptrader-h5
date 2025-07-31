@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取后付费账户详情
 export const getPayLaterDetailApi = () => {
   return apiAdapter(
-    `/ftmo/getPayLaterAccountGiveDetail`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPayLaterAccountGiveDetail`,
     {
       method: 'GET'
     },
@@ -19,7 +19,7 @@ export const getPayLaterDetailApi = () => {
 // 领取后付费账户
 export const claimPayLaterAccountApi = accountSize => {
   return apiAdapter(
-    `/ftmo/givePayLaterAccountV2`,
+    `/${import.meta.env.VITE_API_PREFIX}/givePayLaterAccountV2`,
     {
       method: 'POST',
       data: { accountSize }
@@ -38,7 +38,7 @@ export const claimPayLaterAccountApi = accountSize => {
 // 获取后付费账户领取记录列表
 export const getPayLaterAccountGiveLogListApi = () => {
   return apiAdapter(
-    `/ftmo/getPayLaterAccountGiveLogList`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPayLaterAccountGiveLogList`,
     {
       method: 'GET'
     },

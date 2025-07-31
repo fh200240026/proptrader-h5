@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取首页数据
 export const getHomeApi = () => {
   return apiAdapter(
-    `/ftmo/home`,
+    `/${import.meta.env.VITE_API_PREFIX}/home`,
     {
       method: 'GET'
     },
@@ -63,7 +63,7 @@ const transformApiData = (data = {}) => {
 // 获取首页数据
 export const getSystemMsgApi = () => {
   return apiAdapter(
-    `/ftmo/getSystemMsg`,
+    `/${import.meta.env.VITE_API_PREFIX}/getSystemMsg`,
     {
       method: 'GET'
     },

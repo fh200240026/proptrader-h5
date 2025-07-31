@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取证书信息
 export const getCertificateApi = params => {
   return apiAdapter(
-    `/ftmo/certificate`,
+    `/${import.meta.env.VITE_API_PREFIX}/certificate`,
     {
       method: 'GET',
       params

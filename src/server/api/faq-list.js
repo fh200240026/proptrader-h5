@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取 FAQ 列表数据
 export const getFaqListApi = params => {
   return apiAdapter(
-    `/ftmo/faqList`,
+    `/${import.meta.env.VITE_API_PREFIX}/faqList`,
     {
       method: 'GET',
       params
@@ -57,7 +57,7 @@ const formatContent = content => {
 // 获取 FAQ 统计数据
 export const getFaqCountApi = () => {
   return apiAdapter(
-    `/ftmo/faqData`,
+    `/${import.meta.env.VITE_API_PREFIX}/faqData`,
     {
       method: 'GET'
     },

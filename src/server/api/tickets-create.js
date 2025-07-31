@@ -29,7 +29,7 @@ export async function ticketsCreateApi(params) {
  */
 export async function ticketsReadApi(params) {
   return apiAdapter(
-    '/ftmo/ticketReadStatus',
+    '/${import.meta.env.VITE_API_PREFIX}/ticketReadStatus',
     {
       method: 'POST',
       data: params

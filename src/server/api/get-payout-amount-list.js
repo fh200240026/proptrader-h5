@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取提现成功列表数据
 export const getPayoutAmountListApi = () => {
   return apiAdapter(
-    `/ftmo/getPayoutAmountList`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPayoutAmountList`,
     {
       method: 'GET'
     },

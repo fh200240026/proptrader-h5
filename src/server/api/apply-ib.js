@@ -9,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function applyIbApi(params) {
   return apiAdapter(
-    '/ftmo/applyIb',
+    '/${import.meta.env.VITE_API_PREFIX}/applyIb',
     {
       method: 'POST',
       data: params

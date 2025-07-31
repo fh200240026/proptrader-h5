@@ -3,7 +3,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
 // 获取佣金记录
 export const getCommissionLogApi = params => {
   return apiAdapter(
-    `/ib/ftmo/getCommissionLogV2`,
+    `/ib/${import.meta.env.VITE_API_PREFIX}/getCommissionLogV2`,
     {
       method: 'GET',
       params

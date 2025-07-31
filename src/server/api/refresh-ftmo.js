@@ -8,7 +8,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function refreshFtmoAccountApi(params) {
   return apiAdapter(
-    '/ftmo/refresh', // API URL
+    '/${import.meta.env.VITE_API_PREFIX}/refresh', // API URL
     {
       method: 'GET',
       params: { login: params.login } // Query parameters: { login: 'account_id' }

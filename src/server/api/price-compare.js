@@ -16,7 +16,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getPriceCompareListApi = params => {
   return apiAdapter(
-    '/ftmo/getPriceCompareList',
+    '/${import.meta.env.VITE_API_PREFIX}/getPriceCompareList',
     {
       method: 'GET',
       params

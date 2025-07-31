@@ -9,7 +9,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const withdrawLogApi = params => {
   return apiAdapter(
-    `/ftmo/withdrawLog`,
+    `/${import.meta.env.VITE_API_PREFIX}/withdrawLog`,
     {
       method: 'GET',
       params
@@ -60,7 +60,7 @@ const transformApiData = (response = {}) => {
 
 export const getPayoutCertificate = params => {
   return apiAdapter(
-    `/ftmo/getPayoutCertificate`,
+    `/${import.meta.env.VITE_API_PREFIX}/getPayoutCertificate`,
     {
       method: 'GET',
       params
