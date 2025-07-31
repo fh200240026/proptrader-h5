@@ -8,7 +8,7 @@
           <div class="user-desc">{{ aiUserInfo.remark }}</div>
         </div>
       </div>
-      <div class="keyword-list">
+      <!-- <div class="keyword-list">
         <div
           v-for="item in hotProblemKeywordList"
           :key="item.problemKeywordId"
@@ -17,7 +17,7 @@
         >
           {{ item.keyword }}
         </div>
-      </div>
+      </div> -->
     </div>
     <div ref="containerRef" class="container">
       <div style="padding: 12px 0; min-height: 200px">
@@ -35,7 +35,7 @@
           @success="handleEvaluateSuccess"
         />
       </div>
-      <div v-if="!showEvaluate && allProblemKeywordList.length" class="keyword-list">
+      <!-- <div v-if="!showEvaluate && allProblemKeywordList.length" class="keyword-list">
         <div
           v-for="item in allProblemKeywordList"
           :key="item.problemKeywordId"
@@ -44,7 +44,7 @@
         >
           {{ item.keyword }}
         </div>
-      </div>
+      </div> -->
       <div style="width: 100%" class="input-con">
         <div class="chat-input" :style="{ borderRadius: successFile.length ? '10px' : '69px' }">
           <div v-if="successFile.length" class="image-group">
