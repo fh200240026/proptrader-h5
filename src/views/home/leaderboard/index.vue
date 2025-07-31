@@ -258,11 +258,12 @@ onMounted(async () => {
   overflow: hidden;
 
   .date {
-    color: #542001;
-    font-family: $font-family-bold;
-    font-size: 20px;
+    color: #74d3ff;
+    font-family: Roboto;
+    font-style: italic;
+    font-size: 24px;
+    font-weight: 900;
     text-align: center;
-    margin-bottom: 15px;
   }
 
   .top-three {
@@ -276,28 +277,40 @@ onMounted(async () => {
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 90px;
-      padding: 30px 20px 10px;
+      width: 85px;
+      padding: 30px 10px 10px;
 
       // background: #fff;
       border-radius: 12px 12px 0 0;
 
       &.first {
-        height: 182px;
+        height: 200px;
+
+        .name {
+          margin-top: -10px;
+        }
 
         // background: url('@images/first@2x.png') 100% no-repeat;
         // background-size: 100% 100%;
       }
 
       &.second {
-        height: 171px;
+        height: 200px;
+
+        .name {
+          margin-top: 15px;
+        }
 
         // background: url('@images/second@2x.png') 100% no-repeat;
         // background-size: 100% 100%;
       }
 
       &.third {
-        height: 171px;
+        height: 200px;
+
+        .name {
+          margin-top: 15px;
+        }
 
         // background: url('@images/third@2x.png') 100% no-repeat;
         // background-size: 100% 100%;
@@ -307,6 +320,10 @@ onMounted(async () => {
         width: 58px;
         height: 58px;
         margin: 15px 0 8px;
+
+        img {
+          display: none;
+        }
       }
 
       .name {

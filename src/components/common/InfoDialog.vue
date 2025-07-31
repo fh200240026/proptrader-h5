@@ -117,10 +117,25 @@ const dialogStyle = computed(() => {
 
   // background-size: cover;
   // border-radius: 30px;
-  border-radius: 8px;
 
   // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
-  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
+  overflow: auto;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(35.7px);
+
+  &::before {
+    position: absolute;
+    top: -94px;
+    left: -93px;
+    z-index: -1;
+    width: 187px;
+    height: 187px;
+    background: #6daaff;
+    content: '';
+    filter: blur(108.5px);
+  }
 
   &.bg-short {
     // height: 150px;
@@ -139,7 +154,8 @@ const dialogStyle = computed(() => {
   }
 
   .dialog-title {
-    color: $text-black-2;
+    // color: $text-black-2;
+    color: #fff;
     font-family: Arial-BoldMT;
     font-size: 20px;
     margin-bottom: 13px;
@@ -149,7 +165,9 @@ const dialogStyle = computed(() => {
 
   .dialog-content {
     flex: 1;
-    color: $text-black-2;
+
+    // color: $text-black-2;
+    color: #fff;
     font-size: 14px;
     line-height: 1.5;
     text-align: left;
@@ -188,7 +206,8 @@ const dialogStyle = computed(() => {
 
     .cancel-btn {
       background: transparent;
-      color: $text-black-3;
+
+      // color: $text-black-3;
       border: 0.5px solid $text-gray-2;
     }
 

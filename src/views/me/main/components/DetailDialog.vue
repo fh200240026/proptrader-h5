@@ -4,7 +4,7 @@
       <div class="detail-content" ref="contentRef">
         <div class="header">
           <!-- <img class="img" src="@/assets/images/logo/logo-white2.png" alt="" /> -->
-          <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
+          <img class="img" src="@/assets/images/logo/logo-text-color.png" alt="" />
           <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
         <div class="line-con">
@@ -27,7 +27,7 @@
               class="erwei-qrcode"
             ></qrcode-vue>
             <!-- <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" /> -->
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">
@@ -351,8 +351,8 @@ const handleCustomClose = () => {
     height: 44px !important;
     margin: 30px auto 0 !important;
     padding: 12px 0 !important;
-    background: #ff5e37 !important;
-    border-color: #ff5e37 !important;
+    background: $primary-color !important;
+    border-color: $primary-color !important;
     color: #fff !important;
     font-size: 16px !important;
     font-weight: bold !important;
@@ -366,8 +366,8 @@ const handleCustomClose = () => {
 
     &:disabled {
       opacity: 0.8;
-      background: #ff5e37 !important;
-      border-color: #ff5e37 !important;
+      background: $primary-color !important;
+      border-color: $primary-color !important;
     }
   }
 

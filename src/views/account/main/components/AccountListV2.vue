@@ -35,39 +35,58 @@
             }"
             @click="handleCardTabChange(account, 1)"
           >
-            <!-- 当前激活的步骤显示文字状态 -->
-            <div class="status-text" v-if="getActiveCardTab(account) === 1">
-              <span v-if="isStepCompleted(account, 1)"
-                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+            <!-- 显示状态标签和文字 -->
+            <div
+              class="tab-content"
+              :class="{
+                'has-icon':
+                  getActiveCardTab(account) !== 1 &&
+                  !isStepCompleted(account, 1) &&
+                  !isStepFailed(account, 1) &&
+                  !isStepOngoing(account, 1)
+              }"
+            >
+              <!-- 状态标签 -->
+              <div
+                v-if="
+                  isStepCompleted(account, 1) ||
+                  isStepFailed(account, 1) ||
+                  isStepOngoing(account, 1)
+                "
+                class="status-label"
+                :class="{
+                  'success-label': isStepCompleted(account, 1),
+                  'fail-label': isStepFailed(account, 1),
+                  'ongoing-label': isStepOngoing(account, 1)
+                }"
               >
-              <span v-else-if="isStepFailed(account, 1)"
-                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+                <span v-if="isStepCompleted(account, 1)">{{
+                  t('ACCOUNT_LIST.STATUS.SUCCESS')
+                }}</span>
+                <span v-else-if="isStepFailed(account, 1)">{{
+                  t('ACCOUNT_LIST.STATUS.FAILED')
+                }}</span>
+                <span v-else-if="isStepOngoing(account, 1)">{{
+                  t('ACCOUNT_LIST.STATUS.ONGOING')
+                }}</span>
+              </div>
+
+              <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
+              <div
+                class="status-icon"
+                v-if="
+                  getActiveCardTab(account) !== 1 &&
+                  !isStepCompleted(account, 1) &&
+                  !isStepFailed(account, 1) &&
+                  !isStepOngoing(account, 1)
+                "
               >
-              <span v-else-if="isStepOngoing(account, 1)"
-                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
-              >
-            </div>
-            <!-- 未激活的步骤显示图标 -->
-            <div class="status-icon" v-else>
-              <img
-                v-if="isStepCompleted(account, 1)"
-                src="@/assets/images/step-success_white@2x.png"
-                alt="success"
-              />
-              <img
-                v-else-if="isStepFailed(account, 1)"
-                src="@/assets/images/step-fail_white@2x.png"
-                alt="fail"
-              />
-              <img
-                v-else-if="isStepOngoing(account, 1)"
-                src="@/assets/images/step-on-going_white@2x.png"
-                alt="ongoing"
-              />
-              <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-            </div>
-            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
-              {{ getStepTabText(account, 1) }}
+                <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
+              </div>
+
+              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
+                {{ getStepTabText(account, 1) }}
+              </div>
             </div>
           </div>
           <!-- 只在两步挑战时显示Step 2标签 -->
@@ -84,39 +103,58 @@
             }"
             @click="canNavigateToStep(account, 2) && handleCardTabChange(account, 2)"
           >
-            <!-- 当前激活的步骤显示文字状态 -->
-            <div class="status-text" v-if="getActiveCardTab(account) === 2">
-              <span v-if="isStepCompleted(account, 2)"
-                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+            <!-- 显示状态标签和文字 -->
+            <div
+              class="tab-content"
+              :class="{
+                'has-icon':
+                  getActiveCardTab(account) !== 2 &&
+                  !isStepCompleted(account, 2) &&
+                  !isStepFailed(account, 2) &&
+                  !isStepOngoing(account, 2)
+              }"
+            >
+              <!-- 状态标签 -->
+              <div
+                v-if="
+                  isStepCompleted(account, 2) ||
+                  isStepFailed(account, 2) ||
+                  isStepOngoing(account, 2)
+                "
+                class="status-label"
+                :class="{
+                  'success-label': isStepCompleted(account, 2),
+                  'fail-label': isStepFailed(account, 2),
+                  'ongoing-label': isStepOngoing(account, 2)
+                }"
               >
-              <span v-else-if="isStepFailed(account, 2)"
-                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+                <span v-if="isStepCompleted(account, 2)">{{
+                  t('ACCOUNT_LIST.STATUS.SUCCESS')
+                }}</span>
+                <span v-else-if="isStepFailed(account, 2)">{{
+                  t('ACCOUNT_LIST.STATUS.FAILED')
+                }}</span>
+                <span v-else-if="isStepOngoing(account, 2)">{{
+                  t('ACCOUNT_LIST.STATUS.ONGOING')
+                }}</span>
+              </div>
+
+              <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
+              <div
+                class="status-icon"
+                v-if="
+                  getActiveCardTab(account) !== 2 &&
+                  !isStepCompleted(account, 2) &&
+                  !isStepFailed(account, 2) &&
+                  !isStepOngoing(account, 2)
+                "
               >
-              <span v-else-if="isStepOngoing(account, 2)"
-                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
-              >
-            </div>
-            <!-- 未激活的步骤显示图标 -->
-            <div class="status-icon" v-else>
-              <img
-                v-if="isStepCompleted(account, 2)"
-                src="@/assets/images/step-success_white@2x.png"
-                alt="success"
-              />
-              <img
-                v-else-if="isStepFailed(account, 2)"
-                src="@/assets/images/step-fail_white@2x.png"
-                alt="fail"
-              />
-              <img
-                v-else-if="isStepOngoing(account, 2)"
-                src="@/assets/images/step-on-going_white@2x.png"
-                alt="ongoing"
-              />
-              <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-            </div>
-            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
-              {{ getStepTabText(account, 2) }}
+                <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
+              </div>
+
+              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
+                {{ getStepTabText(account, 2) }}
+              </div>
             </div>
           </div>
           <div
@@ -131,39 +169,58 @@
             }"
             @click="canNavigateToStep(account, 3) && handleCardTabChange(account, 3)"
           >
-            <!-- 当前激活的步骤显示文字状态 -->
-            <div class="status-text" v-if="getActiveCardTab(account) === 3">
-              <span v-if="isStepCompleted(account, 3)"
-                >{{ t('ACCOUNT_LIST.STATUS.SUCCESS') }}:</span
+            <!-- 显示状态标签和文字 -->
+            <div
+              class="tab-content"
+              :class="{
+                'has-icon':
+                  getActiveCardTab(account) !== 3 &&
+                  !isStepCompleted(account, 3) &&
+                  !isStepFailed(account, 3) &&
+                  !isStepOngoing(account, 3)
+              }"
+            >
+              <!-- 状态标签 -->
+              <div
+                v-if="
+                  isStepCompleted(account, 3) ||
+                  isStepFailed(account, 3) ||
+                  isStepOngoing(account, 3)
+                "
+                class="status-label"
+                :class="{
+                  'success-label': isStepCompleted(account, 3),
+                  'fail-label': isStepFailed(account, 3),
+                  'ongoing-label': isStepOngoing(account, 3)
+                }"
               >
-              <span v-else-if="isStepFailed(account, 3)"
-                >{{ t('ACCOUNT_LIST.STATUS.FAILED') }}:</span
+                <span v-if="isStepCompleted(account, 3)">{{
+                  t('ACCOUNT_LIST.STATUS.SUCCESS')
+                }}</span>
+                <span v-else-if="isStepFailed(account, 3)">{{
+                  t('ACCOUNT_LIST.STATUS.FAILED')
+                }}</span>
+                <span v-else-if="isStepOngoing(account, 3)">{{
+                  t('ACCOUNT_LIST.STATUS.ONGOING')
+                }}</span>
+              </div>
+
+              <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
+              <div
+                class="status-icon"
+                v-if="
+                  getActiveCardTab(account) !== 3 &&
+                  !isStepCompleted(account, 3) &&
+                  !isStepFailed(account, 3) &&
+                  !isStepOngoing(account, 3)
+                "
               >
-              <span v-else-if="isStepOngoing(account, 3)"
-                >{{ t('ACCOUNT_LIST.STATUS.ONGOING') }}:</span
-              >
-            </div>
-            <!-- 未激活的步骤显示图标 -->
-            <div class="status-icon" v-else>
-              <img
-                v-if="isStepCompleted(account, 3)"
-                src="@/assets/images/step-success_white@2x.png"
-                alt="success"
-              />
-              <img
-                v-else-if="isStepFailed(account, 3)"
-                src="@/assets/images/step-fail_white@2x.png"
-                alt="fail"
-              />
-              <img
-                v-else-if="isStepOngoing(account, 3)"
-                src="@/assets/images/step-on-going_white@2x.png"
-                alt="ongoing"
-              />
-              <img v-else src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-            </div>
-            <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
-              {{ getStepTabText(account, 3) }}
+                <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
+              </div>
+
+              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
+                {{ getStepTabText(account, 3) }}
+              </div>
             </div>
           </div>
         </div>
@@ -1419,8 +1476,8 @@ const showFortexVideo = url => {
         flex-direction: column;
         justify-content: center;
         flex: 1; /* 默认等分空间 */
-        height: 46px;
-        padding: 8px 14px;
+        height: 50px;
+        padding: 2px 10px;
         background: transparent;
         color: rgb(255 255 255 / 60%);
         font-size: 13px;
@@ -1437,30 +1494,98 @@ const showFortexVideo = url => {
           border-right: none; /* 最后一个标签不需要右边框 */
         }
 
-        /* 默认TAB样式基于其状态而非激活状态 */
-        &.success {
-          border-top: 2px solid #4caf50;
+        /* Tab内容容器 */
+        .tab-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+          width: 100%;
+          height: 100%;
         }
 
-        &.fail {
-          border-top: 2px solid #f44336;
+        /* 状态标签样式 */
+        .status-label {
+          position: relative;
+          display: flex;
+          align-items: center;
+          height: 20px;
+          margin-bottom: 2px;
+          padding: 4px 10px;
+          color: #fff;
+          font-size: 12px;
+          font-weight: 500;
+          white-space: nowrap;
+          border-radius: 10px;
+
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin-right: 4px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background-color: #fff;
+          }
         }
 
-        &.ongoing {
-          border-top: 2px solid #ffc107;
+        .success-label {
+          background-color: #4caf50;
+          color: #fff;
+
+          // &::before {
+          //   content: '✓';
+          //   width: auto;
+          //   height: auto;
+          //   color: #fff;
+          //   font-size: 10px;
+          //   font-weight: bold;
+          //   border-radius: 0;
+          // }
         }
 
-        &.not-started,
-        &.disabled {
-          border-top: 2px solid #9e9e9e;
+        .fail-label {
+          background-color: #f44336;
+          color: #fff;
+
+          // background: #3b1113;
+          // color: $error-color;
+
+          // &::before {
+          //   content: '✕';
+          //   width: auto;
+          //   height: auto;
+          //   color: #fff;
+          //   font-size: 10px;
+          //   font-weight: bold;
+          //   border-radius: 0;
+          // }
         }
 
-        /* 激活状态只改变长度和字重，不改变底色 */
+        .ongoing-label {
+          background-color: #2196f3;
+          color: #fff;
+
+          &::before {
+            background-color: #fff;
+          }
+        }
+
+        /* 激活状态样式 */
         &.active {
           z-index: 2; /* 提高激活TAB的层级 */
           flex: 1.5; /* 激活状态的TAB更长 */
+          background: rgb(255 255 255 / 8%);
           color: #fff;
           font-weight: bold;
+
+          .tab-content {
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: flex-start !important;
+          }
         }
 
         &.disabled {
@@ -1468,22 +1593,13 @@ const showFortexVideo = url => {
           cursor: not-allowed;
         }
 
-        .status-text {
-          display: flex;
-          align-items: center;
-          color: #fff;
-          font-size: 13px;
-          font-weight: bold;
-          line-height: 15px;
-        }
-
         .status-icon {
           display: flex;
-          justify-content: center;
+          justify-content: flex-start;
           align-items: center;
           width: 18px;
           height: 18px;
-          margin-right: 5px;
+          margin-right: 6px;
 
           img {
             width: 100%;
@@ -1493,6 +1609,9 @@ const showFortexVideo = url => {
         }
 
         .step-text {
+          display: flex;
+          align-items: center;
+          height: 18px;
           color: #fff;
           font-size: 13px;
           font-weight: bold;
@@ -1505,15 +1624,29 @@ const showFortexVideo = url => {
           }
         }
 
-        /* 非激活状态下，步骤文本垂直居中 */
+        /* 非激活状态下，使用默认垂直布局 */
         &:not(.active) {
-          flex-direction: row;
-          align-items: center;
+          background: rgb(255 255 255 / 3%);
 
           .step-text {
             margin: 0;
-            padding: 0 5px;
+            padding: 0;
           }
+        }
+
+        /* 当tab包含status-icon时，强制使用水平布局 */
+        .tab-content.has-icon {
+          flex-direction: row !important;
+          align-items: center !important;
+        }
+
+        .tab-content .status-icon {
+          margin-bottom: 0;
+          margin-right: 6px;
+        }
+
+        .tab-content .status-icon + .step-text {
+          margin-top: 0;
         }
       }
     }
@@ -1739,15 +1872,18 @@ const showFortexVideo = url => {
             font-weight: bold;
 
             &.profit {
-              color: #0ff0b3;
+              // color: #0ff0b3;
+              color: $primary-color;
             }
 
             &.loss {
-              color: #fdb839;
+              // color: #fdb839;
+              color: $primary-color;
             }
 
             &.days {
-              color: #0ff0b3;
+              // color: #0ff0b3;
+              color: $primary-color;
             }
           }
         }

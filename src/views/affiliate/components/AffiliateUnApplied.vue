@@ -277,6 +277,7 @@ onMounted(async () => {
   }
 
   .commission-card {
+    position: relative;
     width: 100%;
     min-height: 166px;
     margin: 0 auto;
@@ -284,20 +285,50 @@ onMounted(async () => {
     overflow: hidden;
     border: 0.5px solid #435976;
 
+    &::before {
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      z-index: -1;
+      width: 130px;
+      height: 130px;
+      content: '';
+    }
+
     &.platinum {
-      background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
+      &::before {
+        background: #3b76ec;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.gold {
-      background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
+      &::before {
+        background: #ecb13b;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.silver {
-      background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
+      &::before {
+        background: #6f87b8;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.bronze {
-      background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
+      &::before {
+        background: #3bd7ec;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     .card-header {

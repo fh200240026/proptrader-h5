@@ -8,7 +8,7 @@
     </div>
     <div class="action-item" @click="handleBilling" v-touch>
       <div class="icon-wrapper billing">
-        <img src="@images/icon_my billing@2x.png" alt="My Billing" />
+        <img src="@images/icon_my billing.png" alt="My Billing" />
       </div>
       <span class="text">{{ t('ME.QUICK_ACTIONS.BILLING.TITLE') }}</span>
     </div>

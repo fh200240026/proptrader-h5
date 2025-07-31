@@ -158,6 +158,7 @@ const dialogStyle = computed(() => {
     position: absolute;
     top: -94px;
     left: -93px;
+    z-index: -1;
     width: 187px;
     height: 187px;
     background: #6daaff;

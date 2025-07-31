@@ -445,13 +445,29 @@ const handleDownload = async platform => {
   // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
   // background-size: 100% 100%;
   // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
-  background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
-  border-radius: 8px;
   overflow: auto;
+  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(35.7px);
+
+  &::before {
+    position: absolute;
+    top: -94px;
+    left: -93px;
+    z-index: -1;
+    width: 187px;
+    height: 187px;
+    background: #6daaff;
+    content: '';
+    filter: blur(108.5px);
+  }
 
   .title {
     margin-bottom: 8px;
-    color: $text-black-3;
+
+    // color: $text-black-3;
+    color: #fff;
     font-family: $font-family-bold;
     font-size: 20px;
     text-align: center;
@@ -584,7 +600,8 @@ const handleDownload = async platform => {
       }
 
       span {
-        color: $text-black-3;
+        // color: $text-black-3;
+        color: #fff;
         font-family: $font-family-bold;
         font-size: 18px;
         line-height: 23px;
