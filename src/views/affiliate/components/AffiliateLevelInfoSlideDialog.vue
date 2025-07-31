@@ -312,7 +312,7 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
 
     &::before {
       position: absolute;
-      top: -30px;
+      top: -60px;
       left: -30px;
       z-index: -1;
       width: 130px;

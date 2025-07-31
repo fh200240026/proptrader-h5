@@ -91,7 +91,8 @@ import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE, POPUP_CODE } from '@/constants/enums'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
+// import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
+import noCouponsImage from '@/assets/images/common/no-data.png'
 
 const myCouponsStore = useMyCouponsStore()
 const { loading: myCouponsLoading } = storeToRefs(myCouponsStore)
