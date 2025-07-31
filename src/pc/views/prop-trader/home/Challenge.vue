@@ -403,13 +403,17 @@ const data = computed(() => [
     expandContent: getMinTradingDaysExpandContent(),
     videoKey: 'minTradingDays'
   },
-  {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod'),
-    challenge: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
-    evaluation: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
-    elite: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
-    expandable: false
-  }
+  ...(challengeType.value !== 0 || balance.value !== 1000
+    ? [
+        {
+          title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod'),
+          challenge: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+          evaluation: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+          elite: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+          expandable: false
+        }
+      ]
+    : [])
 ])
 const quickData = computed(() => {
   const v1 = {

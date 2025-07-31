@@ -9,28 +9,31 @@
     }"
     @click="handleClick"
   >
-    <div class="left-part">
-      <div class="type">{{ displayText }}</div>
-      <div class="name">{{ t('MY_COUPONS.LABELS.COUPON') }}</div>
-    </div>
-    <div class="right-part">
-      <div class="account-size">
-        <div class="label">{{ t('MY_COUPONS.LABELS.ACCOUNT_SIZE') }}</div>
-        <div class="value" :class="{ 'multiple-values': isMultipleValues }">
-          <template v-if="displayAccountSizes.length > 0">
-            <span v-for="(size, index) in displayAccountSizes" :key="index">
-              ${{ size }}{{ index < displayAccountSizes.length - 1 ? ',' : '' }}
-            </span>
-          </template>
-          <template v-else>${{ coupon.accountSize }}</template>
+    <img class="bg-img" src="@/assets/images/bg_coupon_new.png" alt="" />
+    <div class="content-part">
+      <div class="left-part">
+        <div class="type">{{ displayText }}</div>
+        <div class="name">{{ t('MY_COUPONS.LABELS.COUPON') }}</div>
+      </div>
+      <div class="right-part">
+        <div class="account-size">
+          <div class="label">{{ t('MY_COUPONS.LABELS.ACCOUNT_SIZE') }}</div>
+          <div class="value" :class="{ 'multiple-values': isMultipleValues }">
+            <template v-if="displayAccountSizes.length > 0">
+              <span v-for="(size, index) in displayAccountSizes" :key="index">
+                ${{ size }}{{ index < displayAccountSizes.length - 1 ? ',' : '' }}
+              </span>
+            </template>
+            <template v-else>${{ coupon.accountSize }}</template>
+          </div>
+        </div>
+        <div class="expire-time">
+          <div class="label">{{ t('MY_COUPONS.LABELS.EXPIRE_TIME') }}</div>
+          <div class="value">{{ coupon.expirationTime }}</div>
         </div>
       </div>
-      <div class="expire-time">
-        <div class="label">{{ t('MY_COUPONS.LABELS.EXPIRE_TIME') }}</div>
-        <div class="value">{{ coupon.expirationTime }}</div>
-      </div>
+      <van-icon v-if="isActive" name="success" class="check-icon" />
     </div>
-    <van-icon v-if="isActive" name="success" class="check-icon" />
   </div>
 </template>
 
@@ -95,13 +98,31 @@ const isMultipleValues = computed(() => {
 <style lang="scss" scoped>
 .coupon-card {
   position: relative;
-  display: flex;
-  height: 110px;
-  background: url('@/assets/images/bg_coupon_new.png') no-repeat center/cover;
+  // max-width: 450px;
+  margin: 0 auto;
+  min-height: 100px;
+  // height: 110px;
+  // background: url('@/assets/images/bg_coupon_new.png') no-repeat center/cover;
   border-radius: 13px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
+
+  .bg-img {
+    width: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+  }
+  .content-part {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+  }
 
   &.expired {
     filter: grayscale(100%);

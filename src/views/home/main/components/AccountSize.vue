@@ -238,7 +238,13 @@
             </div>
 
             <!-- 交易周期 -->
-            <div v-if="!getCurrentValueIsNull(tradingPeriod, index + 1)" class="step-row">
+            <div
+              v-if="
+                !getCurrentValueIsNull(tradingPeriod, index + 1) &&
+                (selectedPhase !== 'two-phase' || selectedBalance !== '1K')
+              "
+              class="step-row"
+            >
               <div class="row-label">
                 {{ t('HOME.ACCOUNTSIZE.TOTAL_PERIOD') }}
                 <img
