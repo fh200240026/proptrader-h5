@@ -90,7 +90,7 @@ import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
-const currentTab = ref(route.query.isRegister ? 'register' : 'login')
+const currentTab = ref(route.query.isRegister === 'true' ? 'register' : 'login')
 const isRemember = ref(!!localStorage.getItem(PROP_USER_ACOUNT))
 const loginLoading = ref(false)
 const canLogin = ref(false)

@@ -1583,7 +1583,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         GET_IT_BTN: 'Dapatkannya'
       },
       SERVICE: {
-        TITLE: 'Hubungi Pengurus Akaun Anda untuk mendapatkan Akaun Percuma $500',
+        TITLE: 'Hubungi Pengurus Akaun Anda untuk mendapatkan Akaun Percuma $1K',
         BUTTON: 'Hubungi Pengurus Akaun'
       },
       FREE_1000: {

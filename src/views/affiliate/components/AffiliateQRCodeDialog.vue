@@ -19,7 +19,7 @@
                 class="qrcode"
               ></qrcode-vue>
               <!-- <img class="qrcode-logo" src="@/assets/images/logo/logo-color.png" alt="V" /> -->
-              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient.png" alt="V" />
+              <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
             </div>
           </div>
         </div>

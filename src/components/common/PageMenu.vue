@@ -34,7 +34,8 @@
                 <div class="wallet-balance">
                   <div class="wallet-label">{{ t('COMMON.WALLET_BALANCE') }}</div>
                   <div class="balance-amount">
-                    <img class="wallet-icon" :src="iconWalletBalance" alt="" />
+                    <!-- <img class="wallet-icon" :src="iconWalletBalance" alt="" /> -->
+                    <el-icon size="16" class="wallet-icon"><WalletFilled /></el-icon>
                     <span>$ {{ walletBalance }}</span>
                   </div>
                 </div>
@@ -88,7 +89,7 @@
                   <img class="flag-icon" :src="getFlagIcon(code)" alt="" />
                   <span>{{ name }}</span>
                   <span v-if="isLocaleMatch(currentLocale, code)" class="check-icon">
-                    <van-icon name="success" color="#F15B44" size="18" />
+                    <van-icon name="success" color="#3b76ec" size="18" />
                   </span>
                 </div>
               </div>
@@ -148,6 +149,8 @@ import LoadingMask from '@/components/common/LoadingMask.vue'
 import Cookies from 'js-cookie'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
+import { WalletFilled } from '@element-plus/icons-vue'
+
 const { checkIsLogin } = useAuthStore()
 
 // 菜单类型枚举

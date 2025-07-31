@@ -93,7 +93,7 @@ defineEmits(['update:modelValue'])
   top: 13px;
   right: 13px;
   z-index: 2999;
-  color: #000;
+  color: #fff;
   font-size: 18px;
 }
 </style>

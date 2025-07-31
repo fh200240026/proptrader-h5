@@ -39,10 +39,10 @@ import { Autoplay, FreeMode } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/free-mode'
 
-import stats1 from '@/assets/images/home/stats-1.png'
-import stats2 from '@/assets/images/home/stats-2.png'
-import stats3 from '@/assets/images/home/stats-3.png'
-import stats4 from '@/assets/images/home/stats-4.png'
+import stats1 from '@/assets/images/home/stats-1_white.png'
+import stats2 from '@/assets/images/home/stats-2_white.png'
+import stats3 from '@/assets/images/home/stats-3_white.png'
+import stats4 from '@/assets/images/home/stats-4_white.png'
 
 defineOptions({
   name: 'WhyChooseUs'
@@ -63,6 +63,11 @@ const stats = ref([
   margin-top: -100px;
   padding: 0 16px;
   overflow: hidden;
+  font-family: Poppins;
+
+  * {
+    font-family: Poppins;
+  }
 }
 
 .stats-swiper {
@@ -85,14 +90,15 @@ const stats = ref([
   height: 100px;
   padding: 16px;
   background: rgba($bg-dark-4, 0.5);
+  background: linear-gradient(90deg, rgb(255 255 255 / 5%) 0%, rgb(255 255 255 / 4%) 100%);
   color: #fff;
   gap: 10px;
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 1px solid rgb(255 255 255 / 10%);
   flex-shrink: 0;
   user-select: none;
   min-width: 200px;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  backdrop-filter: blur(13.4px);
 }
 
 .stat-icon {
@@ -112,7 +118,8 @@ const stats = ref([
 
 .stat-title {
   margin: 0;
-  font-family: $font-family-sf-ui-display;
+
+  // font-family: $font-family-sf-ui-display;
   font-size: 20px;
   font-weight: 600;
   line-height: 1;
@@ -120,8 +127,9 @@ const stats = ref([
 
 .stat-description {
   margin-top: 4px;
-  color: $primary-light-blue;
-  font-family: $font-family-sf-ui-display;
+
+  // color: $primary-light-blue;
+  // font-family: $font-family-sf-ui-display;
   font-size: 14px;
   font-weight: normal;
   line-height: 1;

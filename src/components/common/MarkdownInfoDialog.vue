@@ -97,14 +97,32 @@ const handleConfirm = () => {
 
     &.bg-default {
       height: 538px;
-      background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
 
       // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
       // background-size: 100% 100%;
+
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid rgb(255 255 255 / 10%);
+      background: rgb(255 255 255 / 4%);
+      backdrop-filter: blur(35.7px);
+
+      &::before {
+        position: absolute;
+        top: -94px;
+        left: -93px;
+        z-index: -1;
+        width: 187px;
+        height: 187px;
+        background: #6daaff;
+        content: '';
+        filter: blur(108.5px);
+      }
     }
 
     .title {
-      color: $text-black-2;
+      // color: $text-black-2;
+      color: #fff;
       font-family: Arial-BoldMT;
       font-size: 20px;
       margin-bottom: 13px;
@@ -143,7 +161,9 @@ const handleConfirm = () => {
   .markdown-content {
     flex: 1;
     padding: 0 5px;
-    color: $text-black-2;
+
+    // color: $text-black-2;
+    color: #fff;
     font-size: 14px;
     text-align: left;
     overflow: hidden auto;
@@ -170,7 +190,9 @@ const handleConfirm = () => {
 
     :deep(h1) {
       margin: 12px 0 8px;
-      color: $text-black-2;
+
+      // color: $text-black-2;
+      color: #fff;
       font-size: 16px;
       font-weight: bold;
       line-height: 20px;
@@ -178,7 +200,9 @@ const handleConfirm = () => {
 
     :deep(h2) {
       margin: 10px 0 8px;
-      color: $text-black-2;
+
+      // color: $text-black-2;
+      color: #fff;
       font-size: 15px;
       font-weight: bold;
       line-height: 18px;
@@ -186,7 +210,9 @@ const handleConfirm = () => {
 
     :deep(h3) {
       margin: 8px 0 6px;
-      color: $text-black-2;
+
+      // color: $text-black-2;
+      color: #fff;
       font-size: 14.5px;
       font-weight: bold;
       line-height: 1.3;
@@ -196,7 +222,9 @@ const handleConfirm = () => {
     :deep(h5),
     :deep(h6) {
       margin: 8px 0 6px;
-      color: $text-black-2;
+
+      // color: $text-black-2;
+      color: #fff;
       font-size: 14px;
       font-weight: bold;
       line-height: 1.3;

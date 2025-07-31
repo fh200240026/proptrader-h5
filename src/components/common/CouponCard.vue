@@ -141,34 +141,39 @@ const isMultipleValues = computed(() => {
     padding: 15px 0;
 
     .type {
-      color: #ffe5b4;
-      font-family: $font-family-bold;
-      font-size: 26px;
-      line-height: 37px;
+      background: linear-gradient(105deg, #1900c4 5.36%, #0c005e 86.52%);
+      color: $primary-color;
+      font-family: Poppins;
+      font-size: 31.392px;
+      font-weight: 700;
+      text-align: center;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: normal;
+      line-height: normal;
     }
 
     .name {
       position: absolute;
       bottom: 15px;
-      color: $text-white-0;
-      font-size: 13px;
-      line-height: 15px;
+      color: #325eb7;
+      font-family: Poppins;
+      font-size: 10.127px;
+      font-weight: 400;
+      text-align: center;
       margin-top: 4px;
+      font-style: normal;
+      line-height: normal;
 
       &::before,
       &::after {
         position: absolute;
         top: 50%;
-        width: 38px;
+        width: 28px;
         height: 1px;
         content: '';
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          $text-white-0 20%,
-          $text-white-0 80%,
-          transparent 100%
-        );
+        opacity: 0.4;
+        background: #325eb7;
       }
 
       &::before {

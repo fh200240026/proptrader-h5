@@ -10,7 +10,7 @@
       <button class="claim-now-btn" @click="handleButtonClick">
         {{ t('HOME.BANNER.STAR_FROM.CHALLENGE_NOW') }}
       </button>
-      <div class="logo-container">
+      <!-- <div class="logo-container">
         <div class="logo-image-wrapper">
           <img
             src="@/assets/images/logo/logo_dark.png"
@@ -23,7 +23,7 @@
             class="light-effect"
           />
         </div>
-      </div>
+      </div> -->
     </div>
     <div class="logo-shadow"></div>
   </div>
@@ -32,7 +32,7 @@
 <script setup>
 import { ref } from 'vue'
 // import bannerBg from '@/assets/images/banner/banner-start@2x.png'
-import bannerBg from '@/assets/images/home/banner-background.webp'
+import bannerBg from '@/assets/images/home/banner-background_mobile.webp'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -83,11 +83,11 @@ const handleButtonClick = () => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: -44px;
+  margin-top: -200px;
   gap: 20px;
 
   .title {
-    margin: 30px 0 10px;
+    margin: 30px 0 0;
 
     // background: linear-gradient(180deg, #fff 0%, #00d7d9 94%);
     background: linear-gradient(91deg, #3b76ec 0.95%, #c3bbff 44.25%, #fff 106.67%);

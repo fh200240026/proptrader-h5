@@ -306,11 +306,24 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
     min-height: 166px;
     margin: 0 auto;
     padding: 16px;
-    border-radius: 8px;
     overflow: hidden;
-    border: 0.5px solid #435976;
     transition: all 0.3s cubic-bezier(0.33, 0.66, 0.66, 1);
     will-change: transform, opacity;
+
+    &::before {
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      z-index: -1;
+      width: 130px;
+      height: 130px;
+      content: '';
+    }
+
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 4%);
+    backdrop-filter: blur(35.7px);
 
     .van-swipe-item--active & {
       transform: scale(1);
@@ -324,19 +337,42 @@ const { nextMonthLevel } = storeToRefs(commissionLevelStore)
 
     // 为不同级别设置不同的背景
     &.platinum {
-      background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #6d7087 20%, #0b2237 88%);
+      &::before {
+        background: #3b76ec;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.gold {
-      background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #55531d 20%, #0b2237 88%);
+
+      &::before {
+        background: #ecb13b;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.silver {
-      background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #40466c 20%, #0b2237 88%);
+
+      &::before {
+        background: #6f87b8;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     &.bronze {
-      background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
+      // background: linear-gradient(140deg, #924116 20%, #0b2237 88%);
+
+      &::before {
+        background: #3bd7ec;
+        opacity: 0.5;
+        filter: blur(74px);
+      }
     }
 
     .card-header {

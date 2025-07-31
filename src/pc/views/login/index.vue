@@ -89,7 +89,7 @@ import { motion } from 'motion-v'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
-const viewMode = ref(route.query.isRegister ? 'register' : 'login')
+const viewMode = ref(route.query.isRegister === 'true' ? 'register' : 'login')
 const loginLoading = ref(false)
 const canLogin = ref(false)
 const loginRef = ref(null)
@@ -100,7 +100,7 @@ const inviteCode = ref(route.query.inviteCode || '')
 watch(
   () => route.query.isRegister,
   isRegister => {
-    switchView(isRegister ? 'register' : 'login')
+    switchView(isRegister === 'true' ? 'register' : 'login')
   }
 )
 

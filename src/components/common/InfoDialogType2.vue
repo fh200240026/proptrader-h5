@@ -144,6 +144,7 @@ const dialogStyle = computed(() => {
 
 <style lang="scss" scoped>
 .info-dialog-content-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 295px;
@@ -151,6 +152,19 @@ const dialogStyle = computed(() => {
   background-size: cover;
   border-radius: 8px;
   max-height: 65vh;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    top: -94px;
+    left: -93px;
+    z-index: -1;
+    width: 187px;
+    height: 187px;
+    background: #6daaff;
+    content: '';
+    filter: blur(108.5px);
+  }
 
   &.bg-short {
     // height: 150px;
@@ -188,18 +202,23 @@ const dialogStyle = computed(() => {
 
     // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
 
-    background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
+    // background: linear-gradient(180deg, $primary-color 0%, #fff 32%);
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 4%);
+    backdrop-filter: blur(35.7px);
   }
 
   .dialog-title {
-    color: $text-black-2;
-    font-family: $font-family-sf-ui-display;
-    font-size: 18px;
+    color: #fff;
+    font-family: Poppins;
+    font-size: 20px;
     font-weight: 600;
-    line-height: 24px;
-    margin-bottom: 13px;
     text-align: center;
+    margin-bottom: 13px;
     flex-shrink: 0;
+    font-style: normal;
+    line-height: normal;
   }
 
   .video-container {
@@ -222,12 +241,13 @@ const dialogStyle = computed(() => {
 
   .dialog-content {
     flex: 1;
-    color: #000;
-    font-family: $font-family-sf;
+    color: $primary-light-blue;
     font-size: 14px;
     font-weight: 400;
     text-align: left;
     overflow-y: auto;
+    font-style: normal;
+    line-height: normal;
     -webkit-overflow-scrolling: touch;
 
     // 美化滚动条 - 始终显示

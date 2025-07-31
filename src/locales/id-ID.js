@@ -1584,7 +1584,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         GET_IT_BTN: 'Dapatkan'
       },
       SERVICE: {
-        TITLE: 'Hubungi Manajer Akun Anda untuk mendapatkan Akun Gratis $500',
+        TITLE: 'Hubungi Manajer Akun Anda untuk mendapatkan Akun Gratis $1K',
         BUTTON: 'Hubungi Manajer Akun'
       },
       FREE_1000: {

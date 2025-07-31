@@ -1,7 +1,7 @@
-import BronzeIcon from '@/assets/images/affiliate/affiliate-icon-bronze@2x.png'
-import SilverIcon from '@/assets/images/affiliate/affiliate-icon-silver@2x.png'
-import GoldIcon from '@/assets/images/affiliate/affiliate-icon-gold@2x.png'
-import PlatinumIcon from '@/assets/images/affiliate/affiliate-icon-platinum@2x.png'
+import BronzeIcon from '@/assets/images/affiliate/affiliate-icon-bronze.png'
+import SilverIcon from '@/assets/images/affiliate/affiliate-icon-silver.png'
+import GoldIcon from '@/assets/images/affiliate/affiliate-icon-gold.png'
+import PlatinumIcon from '@/assets/images/affiliate/affiliate-icon-platinum.png'
 import { t } from '@/plugins/i18n'
 
 /**

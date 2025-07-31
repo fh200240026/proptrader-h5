@@ -73,7 +73,7 @@
         class="no-data-container"
         v-no-data="{ show: noListData, image: noCouponsImage }"
       >
-        <p class="coupon-text">{{ t('MY_COUPONS.LABELS.COUPON') }}</p>
+        <!-- <p class="coupon-text">{{ t('MY_COUPONS.LABELS.COUPON') }}</p> -->
         <p class="no-data-text">{{ t('MY_COUPONS.LABELS.NO_DATA') }}</p>
       </div>
 
@@ -108,7 +108,8 @@ import { getInviteLinkApi } from '@/server/api/get-invite-link'
 import { COUPON_STATE, COUPON_TYPE } from '@/constants/enums'
 import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import noCouponsImage from '@/assets/images/no_coupons@2x.png'
+// import noCouponsImage from '@/assets/images/no_coupons@2x.png'
+import noCouponsImage from '@/assets/images/common/no-data.png'
 import { POPUP_CODE } from '@/constants/enums'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
 
@@ -475,10 +476,17 @@ onMounted(() => {
         padding: 15px 0;
 
         .type {
-          color: #ffe5b4;
+          background: linear-gradient(105deg, #1900c4 5.36%, #0c005e 86.52%);
+          color: $primary-color;
           font-family: $font-family-bold;
-          font-size: 26px;
-          line-height: 37px;
+          font-family: Poppins;
+          font-size: 31.392px;
+          font-weight: 700;
+          text-align: center;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-style: normal;
+          line-height: normal;
         }
 
         .name {

@@ -1599,7 +1599,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         GET_IT_BTN: 'Get it'
       },
       SERVICE: {
-        TITLE: 'Contact Your Account Manager to get $500 Free Account',
+        TITLE: 'Contact Your Account Manager to get $1K Free Account',
         BUTTON: 'Contact Account Manager'
       },
       FREE_1000: {

@@ -251,18 +251,19 @@ onMounted(async () => {
   align-items: center;
   height: 260px;
   margin: 25px 0;
-  background: url('@images/bg_paihangbang@2x.png') 100% no-repeat;
+  background: url('@images/bg_rank.webp') 100% no-repeat;
   color: #fff;
   background-size: 100% 100%;
   border-radius: 12px;
   overflow: hidden;
 
   .date {
-    color: #542001;
-    font-family: $font-family-bold;
-    font-size: 20px;
+    color: #74d3ff;
+    font-family: Roboto;
+    font-style: italic;
+    font-size: 24px;
+    font-weight: 900;
     text-align: center;
-    margin-bottom: 15px;
   }
 
   .top-three {
@@ -276,38 +277,58 @@ onMounted(async () => {
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 90px;
-      padding: 30px 20px 10px;
-      background: #fff;
+      width: 85px;
+      padding: 30px 10px 10px;
+
+      // background: #fff;
       border-radius: 12px 12px 0 0;
 
       &.first {
-        height: 182px;
-        background: url('@images/first@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+        height: 200px;
+
+        .name {
+          margin-top: -10px;
+        }
+
+        // background: url('@images/first@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       &.second {
-        height: 171px;
-        background: url('@images/second@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+        height: 200px;
+
+        .name {
+          margin-top: 15px;
+        }
+
+        // background: url('@images/second@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       &.third {
-        height: 171px;
-        background: url('@images/third@2x.png') 100% no-repeat;
-        background-size: 100% 100%;
+        height: 200px;
+
+        .name {
+          margin-top: 15px;
+        }
+
+        // background: url('@images/third@2x.png') 100% no-repeat;
+        // background-size: 100% 100%;
       }
 
       .avatar {
         width: 58px;
         height: 58px;
         margin: 15px 0 8px;
+
+        img {
+          display: none;
+        }
       }
 
       .name {
         display: -webkit-box;
-        color: $text-black-0;
+        color: #fff;
         font-family: $font-family-bold;
         font-size: 12px;
         -webkit-line-clamp: 3;
