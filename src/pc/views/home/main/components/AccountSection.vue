@@ -273,7 +273,11 @@
               {{ value }}
             </div>
           </div>
-          <div class="table-row" :style="tableGridStyle">
+          <div
+            v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
+            class="table-row"
+            :style="tableGridStyle"
+          >
             <div class="table-cell label">
               Total Period
               <el-icon class="info-icon" @click="showInfoDialog(tableRows[5], $event)">

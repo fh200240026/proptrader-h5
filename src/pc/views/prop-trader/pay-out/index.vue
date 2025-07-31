@@ -208,6 +208,7 @@ const handleRequestPayout = () => {
 // 处理 Start Challenge 按钮点击
 const handleStartChallenge = () => {
   // TODO: 跳转到挑战页面
+  router.push({ name: ROUTES.PC.ADD_CHALLENGE })
   console.log('Start Challenge clicked')
   payoutNotAvailableVisible.value = false
 }
