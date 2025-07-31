@@ -246,7 +246,7 @@
             const channelCode = getUrlParam('channelCode') || 'prop'
 
             // 直接跳转到首页，绕过登录页
-            window.location.href = `/#/home?channelCode=${channelCode}`
+            // window.location.href = `/#/home?channelCode=${channelCode}`
           } else {
             console.error('Cookies库未正确加载，无法设置token')
           }
