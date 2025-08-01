@@ -1,6 +1,7 @@
 <template>
-  <div
+  <motion.div
     class="flow-btn-wrapper"
+    :style="wrapperStyle"
     :variants="buttonVariants"
     initial="initial"
     animate="animate"
@@ -9,21 +10,23 @@
     @mousemove="handleMouseMove"
     @mouseleave="handleMouseLeave"
   >
-    <div class="flow-btn">
+    <div class="flow-btn" :style="mainStyle">
       <!-- 光泽效果 -->
-      <div class="shine-effect" :variants="shineEffectVariants" />
+      <motion.div class="shine-effect" :variants="shineEffectVariants" />
 
       <!-- 椭圆光效 -->
-      <div class="ellipse" />
+      <div :class="ellipseClass" />
 
       <!-- 按钮文字 -->
-      <div class="text-wrapper">{{ text }}</div>
+      <div class="text-wrapper" :style="textStyle">{{ text }}</div>
     </div>
-  </div>
+  </motion.div>
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from 'vue'
+import { defineProps, defineEmits, computed } from 'vue'
+import { motion } from 'motion-v'
+import { useButtonMotion } from '@/composables/useButtonMotion'
 
 defineOptions({
   name: 'FlowButton'
@@ -33,41 +36,61 @@ const props = defineProps({
   text: {
     type: String,
     default: 'Button'
+  },
+  textColor: {
+    type: String,
+    default: '#fff'
+  },
+  wrapperColor: {
+    type: String,
+    default: ''
+  },
+  minWidth: {
+    type: String,
+    default: '1.98rem'
+  },
+  minHeight: {
+    type: String,
+    default: '0.47rem'
+  },
+  ellipseStyle: {
+    type: [Number, String],
+    default: 1,
+    validator: value => [1, 2, '1', '2'].includes(value)
   }
 })
 
 const emit = defineEmits(['mousemove', 'mouseleave', 'click'])
 
-// 按钮动画变体
-const buttonVariants = {
-  initial: {
-    scale: 1,
-    transition: { duration: 0.3 }
-  },
-  animate: {
-    scale: 1,
-    transition: { duration: 0.3 }
-  },
-  hover: {
-    scale: 1.05,
-    transition: { duration: 0.3, ease: 'easeOut' }
-  },
-  press: {
-    scale: 0.98,
-    transition: { duration: 0.1 }
+// 计算属性
+const wrapperStyle = computed(() => {
+  if (props.wrapperColor) {
+    return {
+      border: `0.01rem solid ${props.wrapperColor}`,
+      padding: '0.025rem'
+    }
   }
-}
+  return {}
+})
 
-// 光泽效果变体
-const shineEffectVariants = {
-  initial: { x: '-100%', opacity: 0 },
-  animate: { x: '-100%', opacity: 0 },
-  hover: {
-    x: '100%',
-    opacity: 1,
-    transition: { duration: 0.6, ease: 'easeInOut' }
-  }
-}
+const mainStyle = computed(() => ({
+  minWidth: props.minWidth,
+  minHeight: props.minHeight
+}))
+
+const textStyle = computed(() => ({
+  color: props.textColor
+}))
+
+const ellipseClass = computed(() => ({
+  ellipse: props.ellipseStyle == 1,
+  'ellipse-2': props.ellipseStyle == 2
+}))
+
+// 使用 motion 动画
+const { buttonVariants, shineEffectVariants } = useButtonMotion({
+  hasShadow: true
+})
 
 const handleMouseMove = event => {
   emit('mousemove', event)
@@ -87,63 +110,18 @@ const handleMouseLeave = () => {
 }
 
 .flow-btn-wrapper {
-  position: relative;
   display: flex;
   justify-content: center;
   width: fit-content;
   margin: 0 auto;
-  padding: 0.01rem; // 留出流光边框的空间
-  border-radius: 0.5rem;
+  border-radius: 0.14rem;
   cursor: pointer;
 
+  // 悬停效果
   &:hover {
-    padding: 0.02rem;
-  }
-
-  // 流光边框背景 - 基于主题色的圆锥形渐变
-  //   background-image: conic-gradient(
-  //     from var(--border-gradient-angle) at 50% 50%,
-  //     transparent,
-  //     $primary-color 14%,
-  //     // 主题蓝色 #3b76ec
-  //     #6b96ff 28%,
-  //     // 亮蓝色
-  //     $primary-light-blue 42%,
-  //     // 浅蓝灰 #97a3ba
-  //     #2d5fcc 56%,
-  //     // 深蓝色
-  //     #9bb5ff 70%,
-  //     // 很亮的蓝色
-  //     transparent 84%
-  //   );
-
-  background-image: conic-gradient(
-    from var(--border-gradient-angle) at 50% 50%,
-    transparent,
-    $primary-color 14%,
-    // 主题蓝色 #3b76ec
-    #6b96ff 28%,
-    // 亮蓝色
-    $primary-light-blue 42%,
-    // 浅蓝灰 #97a3ba
-    #2d5fcc 56%,
-    // 深蓝色
-    #9bb5ff 70%,
-    // 很亮的蓝色
-    transparent 84%
-  );
-  background-size: contain;
-
-  // 流光旋转动画
-  animation: buttonBorderSpin 3.5s linear infinite;
-
-  // 悬停时加速旋转
-  &:hover {
-    animation-duration: 1s;
-
     .flow-btn {
+      //   transform: translateY(-1px);
       box-shadow:
-        inset 0 0.01rem 0.03rem rgb(255 255 255 / 20%),
         0 0.04rem 0.15rem rgba($primary-color, 0.4),
         0 0.02rem 0.08rem rgba($primary-light-blue, 0.3);
     }
@@ -154,20 +132,13 @@ const handleMouseLeave = () => {
         0 0 0.04rem rgb(255 255 255 / 60%),
         0 0.01rem 0.02rem rgb(0 0 0 / 40%);
     }
-
-    .shine-effect {
-      opacity: 1;
-      transform: translateX(100%);
-    }
   }
 
   // 激活时效果
   &:active {
     .flow-btn {
       transform: translateY(0);
-      box-shadow:
-        inset 0 0.01rem 0.02rem rgb(255 255 255 / 15%),
-        0 0.02rem 0.08rem rgba($primary-color, 0.25);
+      box-shadow: 0 0.02rem 0.08rem rgba($primary-color, 0.25);
     }
   }
 }
@@ -190,41 +161,61 @@ const handleMouseLeave = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 1.98rem;
-  height: 0.47rem;
+  width: 100%;
+  height: 100%;
   padding: 0.1rem 0.2rem;
-  border-radius: 0.5rem;
+  border-radius: 0.1rem;
   overflow: hidden;
+  background: $primary-color;
+  border: 0.01rem solid rgb(255 255 255 / 32%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-  //   background: transparent;
-  background: #0c1232;
+  // 流光边框效果 - 在内层按钮上
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.02rem;
+    border-radius: calc(0.1rem + 0.02rem);
 
-  //   background: #3b76ec;
+    // background: conic-gradient(
+    //   from var(--border-gradient-angle) at 50% 50%,
+    //   transparent,
+    //   $primary-color 14%,
+    //   #6b96ff 28%,
+    //   $primary-light-blue 42%,
+    //   #2d5fcc 56%,
+    //   #9bb5ff 70%,
+    //   transparent 84%
+    // );
+    background-image: conic-gradient(
+      from var(--border-gradient-angle) at 50% 50%,
+      $primary-color,
+      #fff 14%,
+      $primary-color 18%
+    );
+    background-size: contain;
+    animation: buttonBorderSpin 3.5s linear infinite;
+  }
 
-  // 基于项目主题的渐变背景
-  //   background: linear-gradient(
-  //     135deg,
-  //     $primary-color-background 0%,
-  //     // #020b1d
-  //     #1a2554 25%,
-  //     // 深蓝色
-  //     $bg-dark-1 50%,
-  //     // #0e1117
-  //     #1e2d5d 75%,
-  //     // 深蓝色
-  //     $primary-color-background 100% // #020b1d
-  //   );
+  // 内层背景遮罩
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0.02rem;
+    border-radius: calc(0.1rem - 0.01rem);
+    background: $primary-color;
+  }
 
-  //   // 内部微光效果
-  //   &::before {
-  //     content: '';
-  //     position: absolute;
-  //     inset: 0;
-  //     background: linear-gradient(45deg, transparent 30%, rgb(255 255 255 / 8%) 50%, transparent 70%);
-  //     background-size: 300% 300%;
-  //     animation: innerGlow 4s ease-in-out infinite;
-  //     pointer-events: none;
-  //   }
+  // 悬停时加速流光
+  &:hover::before {
+    // animation-duration: 2s;
+  }
+
+  &:hover::after {
+    // inset: 0.02rem;
+  }
 }
 
 // 内部微光动画
@@ -245,34 +236,39 @@ const handleMouseLeave = () => {
 .shine-effect {
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   z-index: 2;
-  width: 50%;
+  width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 30%) 50%, transparent);
-  transform: skewX(-20deg);
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent);
   pointer-events: none;
 }
 
 .ellipse {
   position: absolute;
-  top: 50%;
+  bottom: -1.4345rem;
   left: 50%;
   z-index: 1;
-  width: 120%;
-  height: 0.03rem;
-  background: linear-gradient(
-    ellipse,
-    rgba($primary-color, 0.4) 0%,
-    rgba($primary-light-blue, 0.3) 30%,
-    transparent 70%
-  );
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #fff;
   border-radius: 50%;
-  filter: blur(0.02rem);
-  transform: translate(-50%, -50%);
-  opacity: 0.6;
-  animation: ellipsePulse 3s ease-in-out infinite;
+  filter: blur(0.2rem);
+  transform: translateX(-50%);
+}
+
+.ellipse-2 {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: $text-white-0;
+  border-radius: 50%;
+  filter: blur(0.2rem);
+  transform: translateX(-50%);
+  opacity: 0.9;
 }
 
 // 椭圆光效脉冲动画
@@ -302,7 +298,7 @@ const handleMouseLeave = () => {
   text-shadow:
     0 0.01rem 0.02rem rgb(0 0 0 / 50%),
     0 0 0.04rem rgba($primary-color, 0.3);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 // 响应式设计

@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
 export function useButtonMotion(options = {}) {
-  const { entrance, hasShadow } = options
+  const { entrance, hasShadow, shineDuration = 0.5 } = options
 
   const buttonVariants = computed(() => {
     const variants = {
@@ -42,7 +42,7 @@ export function useButtonMotion(options = {}) {
     hover: {
       x: '110%',
       transition: {
-        duration: 0.5,
+        duration: shineDuration,
         ease: 'linear'
       }
     }

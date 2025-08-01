@@ -1,5 +1,5 @@
 <template>
-  <div
+  <motion.div
     class="flow-btn-wrapper"
     :style="wrapperStyle"
     :variants="buttonVariants"
@@ -12,7 +12,7 @@
   >
     <div class="flow-btn" :style="mainStyle">
       <!-- 光泽效果 -->
-      <div class="shine-effect" :variants="shineEffectVariants" />
+      <motion.div class="shine-effect" :variants="shineEffectVariants" />
 
       <!-- 椭圆光效 -->
       <div :class="ellipseClass" />
@@ -20,11 +20,13 @@
       <!-- 按钮文字 -->
       <div class="text-wrapper" :style="textStyle">{{ text }}</div>
     </div>
-  </div>
+  </motion.div>
 </template>
 
 <script setup>
 import { defineProps, defineEmits, computed } from 'vue'
+import { motion } from 'motion-v'
+import { useButtonMotion } from '@/composables/useButtonMotion'
 
 defineOptions({
   name: 'FlowButton'
@@ -85,36 +87,11 @@ const ellipseClass = computed(() => ({
   'ellipse-2': props.ellipseStyle == 2
 }))
 
-// 按钮动画变体
-const buttonVariants = {
-  initial: {
-    scale: 1,
-    transition: { duration: 0.3 }
-  },
-  animate: {
-    scale: 1,
-    transition: { duration: 0.3 }
-  },
-  hover: {
-    scale: 1.05,
-    transition: { duration: 0.3, ease: 'easeOut' }
-  },
-  press: {
-    scale: 0.98,
-    transition: { duration: 0.1 }
-  }
-}
-
-// 光泽效果变体
-const shineEffectVariants = {
-  initial: { x: '-100%', opacity: 0 },
-  animate: { x: '-100%', opacity: 0 },
-  hover: {
-    x: '100%',
-    opacity: 1,
-    transition: { duration: 0.6, ease: 'easeInOut' }
-  }
-}
+// 使用 motion 动画
+const { buttonVariants, shineEffectVariants } = useButtonMotion({
+  hasShadow: true,
+  shineDuration: 1.5 // 调慢扫光速度，配合流光边框 3s 的节奏
+})
 
 const handleMouseMove = event => {
   emit('mousemove', event)
@@ -134,12 +111,45 @@ const handleMouseLeave = () => {
 }
 
 .flow-btn-wrapper {
+  position: relative;
   display: flex;
   justify-content: center;
   width: fit-content;
   margin: 0 auto;
   border-radius: 0.14rem;
   cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.01rem;
+    border-radius: calc(0.1rem + 0.02rem);
+    background-image: conic-gradient(
+      from var(--border-gradient-angle) at 50% 50%,
+      transparent,
+      #fff 18%,
+      transparent 28%
+    );
+    background-size: contain;
+    animation: buttonBorderSpin 3s linear infinite;
+  }
+
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   z-index: -1;
+  //   inset: 0.01rem;
+  //   border-radius: calc(0.1rem + 0.02rem);
+  //   background-image: conic-gradient(
+  //     from var(--border-gradient-angle) at 50% 50%,
+  //     transparent,
+  //     #afc4ff 14%,
+  //     transparent 58%
+  //   );
+  //   background-size: contain;
+  //   animation: buttonBorderSpin 3s linear infinite;
+  // }
 
   // 悬停效果
   &:hover {
@@ -155,11 +165,6 @@ const handleMouseLeave = () => {
         0 0 0.08rem rgba($primary-color, 0.8),
         0 0 0.04rem rgb(255 255 255 / 60%),
         0 0.01rem 0.02rem rgb(0 0 0 / 40%);
-    }
-
-    .shine-effect {
-      opacity: 1;
-      transform: translateX(100%);
     }
   }
 
@@ -196,50 +201,55 @@ const handleMouseLeave = () => {
   border-radius: 0.1rem;
   overflow: hidden;
   background: $primary-color;
-  border: 1px solid rgb(255 255 255 / 32%);
+  border: 0.01rem solid rgb(255 255 255 / 32%);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   // 流光边框效果 - 在内层按钮上
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -2px;
-    border-radius: calc(0.1rem + 2px);
+  // &::before {
+  //   content: '';
+  //   position: absolute;
+  //   z-index: -1;
+  //   inset: -0.02rem;
+  //   border-radius: calc(0.1rem + 0.02rem);
 
-    // background: conic-gradient(
-    //   from var(--border-gradient-angle) at 50% 50%,
-    //   transparent,
-    //   $primary-color 14%,
-    //   #6b96ff 28%,
-    //   $primary-light-blue 42%,
-    //   #2d5fcc 56%,
-    //   #9bb5ff 70%,
-    //   transparent 84%
-    // );
-    background-image: conic-gradient(
-      from var(--border-gradient-angle) at 50% 50%,
-      $primary-color,
-      #fff 14%,
-      $primary-color 18%
-    );
-    background-size: contain;
-    animation: buttonBorderSpin 3.5s linear infinite;
-  }
+  //   // background: conic-gradient(
+  //   //   from var(--border-gradient-angle) at 50% 50%,
+  //   //   transparent,
+  //   //   $primary-color 14%,
+  //   //   #6b96ff 28%,
+  //   //   $primary-light-blue 42%,
+  //   //   #2d5fcc 56%,
+  //   //   #9bb5ff 70%,
+  //   //   transparent 84%
+  //   // );
+  //   background-image: conic-gradient(
+  //     from var(--border-gradient-angle) at 50% 50%,
+  //     $primary-color,
+  //     #fff 14%,
+  //     $primary-color 18%
+  //   );
+  //   background-size: contain;
+  //   animation: buttonBorderSpin 3s linear infinite;
+  // }
 
-  // 内层背景遮罩
-  &::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 1px;
-    border-radius: calc(0.1rem - 1px);
-    background: $primary-color;
-  }
+  // // 内层背景遮罩
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   z-index: -1;
+
+  //   // inset: 0.02rem;
+  //   border-radius: calc(0.1rem - 0.01rem);
+  //   background: $primary-color;
+  // }
 
   // 悬停时加速流光
   &:hover::before {
-    animation-duration: 2s;
+    // animation-duration: 2s;
+  }
+
+  &:hover::after {
+    // inset: 0.02rem;
   }
 }
 
@@ -261,28 +271,25 @@ const handleMouseLeave = () => {
 .shine-effect {
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   z-index: 2;
-  width: 50%;
+  width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 30%) 50%, transparent);
-  transform: skewX(-20deg);
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 50%), transparent);
   pointer-events: none;
 }
 
 .ellipse {
   position: absolute;
-  bottom: -2.1rem;
+  bottom: -1.4345rem;
   left: 50%;
   z-index: 1;
-  width: 2.15rem;
-  height: 2.15rem;
-  background: $text-white-0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #fff;
   border-radius: 50%;
-  filter: blur(0.4rem);
+  filter: blur(0.2rem);
   transform: translateX(-50%);
-  opacity: 0.8;
 }
 
 .ellipse-2 {

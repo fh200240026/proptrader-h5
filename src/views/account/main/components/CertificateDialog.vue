@@ -10,18 +10,13 @@
       <div class="bg-wrapper" ref="contentRef">
         <img
           class="bg-img"
-          src="@/assets/images/certificate/certificate-dialog-background@2x.png"
+          src="@/assets/images/certificate/certificate-dialog-background.webp"
           @load="handleImageLoad"
           v-loading="!imageLoaded"
         />
         <div class="dialog-content">
           <div class="passed-title">{{ t('CERTIFICATE.DIALOG.PASSED') }}</div>
           <div class="certificate-title">{{ t('CERTIFICATE.DIALOG.VERIFICATION') }}</div>
-
-          <div class="logo-container">
-            <img class="mask-logo" src="@/assets/images/logo/logo-v-mask.png" alt="PROP TRADER" />
-            <!-- <img class="logo" src="@/assets/images/logo/logo-white.png" alt="PROP TRADER" /> -->
-          </div>
 
           <div class="certificate-info">
             <div class="presented-to">
@@ -38,10 +33,6 @@
           </div>
           <!-- {{ certificateUrl }} -->
           <div class="qrcode-container">
-            <div class="qrcode-logo-small">
-              <!-- <img class="qrcode-logo-img" src="@/assets/images/logo/logo-white2.png" alt="" /> -->
-              <img class="qrcode-logo-img" src="@/assets/images/logo/logo-text-color.png" alt="" />
-            </div>
             <qrcode-vue
               :value="certificateUrl"
               :size="95"
@@ -60,11 +51,11 @@
               <div class="account-label">{{ t('CERTIFICATE.DIALOG.LABELS.ACCOUNT_AMOUNT') }}</div>
             </div>
 
-            <div class="date-section">
+            <!-- <div class="date-section">
               <div class="date">{{ formatDate }}</div>
               <div class="divider"></div>
               <div class="date-label">{{ t('CERTIFICATE.DIALOG.LABELS.DATE') }}</div>
-            </div>
+            </div> -->
 
             <div class="ceo-section">
               <div class="ceo-name">Jonny</div>
@@ -73,9 +64,9 @@
             </div>
           </div>
 
-          <div class="welcome-text">
+          <!-- <div class="welcome-text">
             {{ t(`CERTIFICATE.DIALOG.PHASE.STEP${stepNumber}.WELCOME`) }}
-          </div>
+          </div> -->
         </div>
       </div>
 
@@ -342,7 +333,7 @@ const saveImage = async () => {
       position: absolute;
       top: 48px;
       left: 64px;
-      color: #fff;
+      color: #150681;
       font-family: $font-family-alumnisans-bold;
       font-size: 64px;
       font-weight: 700;
@@ -354,7 +345,7 @@ const saveImage = async () => {
       position: absolute;
       top: 118px;
       left: 64px;
-      color: #fff;
+      color: #150681;
       font-family: $font-family-alumnisans-bold;
       font-size: 64px;
       font-weight: 700;
@@ -395,7 +386,7 @@ const saveImage = async () => {
       margin-top: 15px;
 
       .presented-to {
-        color: #fff;
+        color: #000;
         font-size: 16px;
         font-weight: 500;
         line-height: normal;
@@ -404,7 +395,7 @@ const saveImage = async () => {
       }
 
       .user-name {
-        background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
+        background: #000;
         color: $primary-color;
         font-size: 25px;
         font-weight: 800;
@@ -413,11 +404,10 @@ const saveImage = async () => {
         margin-bottom: 15px;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        text-fill-color: transparent;
       }
 
       .description {
-        color: #fff;
+        color: #000;
         font-size: 14px;
         font-weight: normal;
         line-height: 16px;
@@ -426,7 +416,7 @@ const saveImage = async () => {
       }
 
       .recognition {
-        color: #fff;
+        color: #000;
         font-size: 14px;
         font-weight: normal;
         line-height: 16px;
@@ -498,8 +488,11 @@ const saveImage = async () => {
       bottom: 55px;
       left: 20px;
       display: flex;
-      justify-content: space-between;
+
+      // justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      gap: 50px;
       width: 412px;
       margin: 24px auto;
 
@@ -515,23 +508,31 @@ const saveImage = async () => {
         .account-amount,
         .ceo-name {
           height: 16px;
-          color: #fff;
+          color: #000;
           font-size: 14px;
           font-weight: 500;
           line-height: 16px;
         }
 
+        .ceo-name {
+          font-family: $font-family-whisper-regular;
+          font-size: 26px;
+          font-weight: bold;
+        }
+
         .divider {
           width: 124px;
           height: 1px;
-          background-color: rgb(255 255 255 / 60%);
+
+          // background-color: rgb(255 255 255 / 60%);
+          background-color: #000;
           margin: 10px 0;
         }
 
         .date-label,
         .account-label,
         .ceo-label {
-          color: #fff;
+          color: #000;
           font-size: 10px;
           font-weight: 500;
         }
@@ -545,7 +546,7 @@ const saveImage = async () => {
       left: 20px;
       width: 412px;
       margin: 15px auto;
-      color: #fff;
+      color: #000;
       font-size: 14px;
       font-weight: normal;
       line-height: 16px;

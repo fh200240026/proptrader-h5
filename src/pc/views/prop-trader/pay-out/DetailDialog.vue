@@ -1,6 +1,14 @@
 <template>
-  <teleport to="body">
-    <van-dialog v-model:show="open" class-name="detail-modal" :close-on-click-overlay="true">
+  <el-dialog
+    v-model="open"
+    width="600px"
+    :before-close="handleClose"
+    append-to-body
+    class="detail-modal"
+    :align-center="true"
+    modal-class="default-modal"
+  >
+    <div class="certificate-container">
       <div class="detail-content" ref="contentRef">
         <div class="header">
           <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
@@ -39,20 +47,23 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <van-button class="save-button" type="primary" :loading="saving" @click="saveImage">
-        {{ t('CERTIFICATE.DIALOG.SAVE_THIS_PICTURE') }}
-      </van-button>
-      <div class="close-btn" @click.stop="handleCustomClose">
-        <van-icon name="cross" />
-      </div>
-    </van-dialog>
-  </teleport>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button @click="handleClose">{{ t('BUTTONS.CANCEL') }}</el-button>
+        <el-button type="primary" :loading="saving" @click="saveImage">
+          {{ t('CERTIFICATE.DIALOG.SAVE_THIS_PICTURE') }}
+        </el-button>
+      </span>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup>
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { ElMessage } from 'element-plus'
 import { getPayoutCertificate } from '@/server/api/withdraw-log'
 import html2canvas from 'html2canvas'
 import QrcodeVue from 'qrcode.vue'
@@ -171,33 +182,30 @@ const saveImage = async () => {
     }
 
     // 成功提示
-    showToast({
-      message: t('COMMON.SAVE_SUCCESS'),
-      position: 'middle'
-    })
+    ElMessage.success(t('COMMON.SAVE_SUCCESS'))
   } catch (error) {
-    showToast({
-      message: t('COMMON.SAVE_FAILED'),
-      position: 'middle'
-    })
+    console.error('Save image error:', error)
+    ElMessage.error(t('COMMON.SAVE_FAILED'))
   } finally {
     saving.value = false
   }
 }
 
-const handleCustomClose = () => {
+// 关闭对话框
+const handleClose = () => {
   open.value = false
 }
 </script>
 
-<style lang="scss">
-.detail-modal {
-  padding-top: 40px;
-  border-radius: 0 !important;
-  background-color: transparent !important;
-  position: fixed;
+<style lang="scss" scoped>
+.certificate-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   .detail-content {
+    position: relative;
+    width: 540px;
     border-radius: 0 !important;
     background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
     color: #fff !important;
@@ -337,62 +345,36 @@ const handleCustomClose = () => {
       }
     }
   }
+}
 
-  .van-dialog__footer {
-    display: none;
+.dialog-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  .el-button {
+    min-width: 80px;
+    height: 38px;
+  }
+}
+</style>
+
+<style lang="scss">
+.detail-modal {
+  background: transparent !important;
+  box-shadow: none !important;
+
+  .el-dialog__body {
+    padding: 20px 0 10px;
   }
 
-  .save-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 250px !important;
-    height: 44px !important;
-    margin: 30px auto 0 !important;
-    padding: 12px 0 !important;
-    background: #ff5e37 !important;
-    border-color: #ff5e37 !important;
-    color: #fff !important;
-    font-size: 16px !important;
-    font-weight: bold !important;
-    text-align: center !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 8px rgb(255 94 55 / 30%) !important;
-
-    &:active {
-      opacity: 0.9;
-    }
-
-    &:disabled {
-      opacity: 0.8;
-      background: #ff5e37 !important;
-      border-color: #ff5e37 !important;
-    }
+  .el-dialog__close {
+    color: #fff;
+    font-size: 28px;
   }
 
-  .close-btn {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 30px;
-    height: 30px;
-    background: transparent;
-    border-radius: 50%;
-    border: 1px solid #fff;
-    cursor: pointer;
-
-    .van-icon {
-      color: #fff;
-      padding-left: 1px;
-    }
-
-    &:active {
-      opacity: 0.8;
-    }
+  .el-dialog__headerbtn {
+    right: 15px;
   }
 }
 </style>

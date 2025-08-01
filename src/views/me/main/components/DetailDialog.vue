@@ -4,13 +4,13 @@
       <div class="detail-content" ref="contentRef">
         <div class="header">
           <!-- <img class="img" src="@/assets/images/logo/logo-white2.png" alt="" /> -->
-          <img class="img" src="@/assets/images/logo/logo-text-color.png" alt="" />
+          <!-- <img class="img" src="@/assets/images/logo/logo-text-color.png" alt="" /> -->
           <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
-        <div class="line-con">
+        <!-- <div class="line-con">
           <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
           <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
-        </div>
+        </div> -->
         <div class="info-con">
           <div class="info-text">
             <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:</div>
@@ -200,23 +200,33 @@ const handleCustomClose = () => {
   position: relative;
 
   .detail-content {
+    width: 320px;
+    height: 320px;
     border-radius: 0 !important;
-    background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
-    color: #fff !important;
+
+    // background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
+    background-image: url('@/assets/images/certificate/certificate-dialog-background.webp');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #000 !important;
   }
 
   .header {
-    padding: 20px 38px 15px;
+    padding: 20px 38px 35px;
+    min-height: 100px;
 
     .img {
       height: 28px;
     }
 
     .reward {
+      color: #150681;
       font-family: $font-family-alumnisans-bold;
       font-size: 40px;
       font-weight: bold;
       line-height: 32px;
+      margin-top: 28px;
     }
   }
 
@@ -256,7 +266,8 @@ const handleCustomClose = () => {
       }
 
       .name {
-        color: $primary-color;
+        // color: $primary-color;
+        color: #000;
         font-family: $font-family-sf-ui-display;
         font-size: 16px;
         font-weight: bold;
@@ -265,9 +276,10 @@ const handleCustomClose = () => {
       }
 
       .price {
-        color: $primary-color;
+        // color: $primary-color;
+        color: #000;
         font-family: $font-family-sf-ui-display;
-        font-size: 28px;
+        font-size: 25px;
         font-weight: bold;
         line-height: 1.2;
         letter-spacing: 0.06em;
@@ -319,9 +331,12 @@ const handleCustomClose = () => {
       text-align: center;
 
       .footer-text {
+        height: 32px;
         font-size: 12px;
         padding-bottom: 8px;
-        border-bottom: 1px solid rgb(255 255 255 / 50%);
+
+        // border-bottom: 1px solid rgb(255 255 255 / 50%);
+        border-bottom: 1px solid #000;
         line-height: 32px;
 
         &.ceo {
