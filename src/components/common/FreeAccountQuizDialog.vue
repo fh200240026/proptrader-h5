@@ -227,7 +227,7 @@ watch(
   width: 280px;
   min-height: 310px;
   padding: 25px 16px 20px;
-  border-radius: 8px;
+  border-radius: 30px;
   overflow: auto;
 
   &::before {
@@ -237,28 +237,23 @@ watch(
     z-index: -10;
     width: 100%;
     height: 100%;
-    background-color: #fff;
+    background-color: #000;
+    backdrop-filter: blur(26.100000381469727px);
     border-radius: 8px;
     content: '';
   }
 
   &::after {
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 210px;
-    border-radius: 8px;
-    background: linear-gradient(152deg, rgb(255 55 0 / 8.7%) 0%, rgb(255 255 255 / 0%) 47%),
-      linear-gradient(
-        195deg,
-        rgb(255 243 23 / 23.5%) -3%,
-        rgb(255 255 255 / 0%) 58%,
-        rgb(255 255 255 / 0%) 58%
-      ),
-      linear-gradient(179deg, #ffd19f -18%, #fff 44%);
-    content: '';
+    width: 187px;
+    height: 187px;
+    background: url(@/assets/images/dialog-bac.png) no-repeat center;
+    background-size: 100% 100%;
+    pointer-events: none;
+    border-radius: 30px;
   }
 
   .close-button {
@@ -271,7 +266,7 @@ watch(
     align-items: center;
     width: 22px;
     height: 22px;
-    color: #333;
+    color: #fff;
     font-size: 14px;
     cursor: pointer;
 
@@ -284,7 +279,7 @@ watch(
     margin: 0 0 16px;
 
     .question-title {
-      color: #333;
+      color: #fff;
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 6px;
@@ -306,7 +301,7 @@ watch(
         width: 120px;
         height: 36px;
         padding: 10px 2px;
-        color: #333;
+        color: #fff;
         font-size: 14px;
         font-weight: 600;
         text-align: center;
@@ -379,7 +374,7 @@ watch(
       justify-content: center;
       align-items: center;
       width: 100%;
-      color: #333;
+      color: #fff;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;

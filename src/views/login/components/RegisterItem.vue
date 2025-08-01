@@ -7,10 +7,10 @@
         onChange: handleRegisterTypeConfirm
       }"
     >
-      <div class="phase-option" :class="{ active: registerType === 0 }" :data-option="0">Email</div>
       <div class="phase-option" :class="{ active: registerType === 2 }" :data-option="2">
         Whatsapp
       </div>
+      <div class="phase-option" :class="{ active: registerType === 0 }" :data-option="0">Email</div>
     </div>
     <div class="input-wrapper">
       <van-field
@@ -201,7 +201,7 @@ const router = useRouter()
 const showPassword = ref(false)
 const showCountryPicker = ref(false)
 const countries = ref([])
-const registerType = ref(0) // 默认为 邮箱
+const registerType = ref(2) // 默认为 whatsapp
 const cooldown = ref(0)
 const sendCodeLoading = ref(false)
 const phoneNumberCode = ref('')
