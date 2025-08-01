@@ -44,12 +44,11 @@
           <div class="text-wrapper">Join us now</div>
         </div>
       </motion.div> -->
-      <ActionButton
+      <FlowButton
         text="Join us now"
+        wrapperColor="#5062ca"
         minWidth="1.98rem"
         minHeight="0.47rem"
-        wrapperColor="#5062ca"
-        ellipseStyle="2"
         @mousemove="handleActionButtonMouseMove"
         @mouseleave="handleMouseLeave"
       />
@@ -147,15 +146,10 @@
 <script setup>
 import { motion } from 'motion-v'
 import { ref } from 'vue'
-import { useButtonMotion } from '@/composables/useButtonMotion'
-import ActionButton from '@/pc/components/common/ActionButton.vue'
+import FlowButton from '@/pc/components/common/FlowButton.vue'
 
 defineOptions({
   name: 'HeroSection'
-})
-
-const { buttonVariants: mainButtonVariants, shineEffectVariants } = useButtonMotion({
-  hasShadow: true
 })
 
 const logoContainerRef = ref(null)
