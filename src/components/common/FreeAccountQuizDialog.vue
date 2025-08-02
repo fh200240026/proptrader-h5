@@ -229,31 +229,32 @@ watch(
   padding: 25px 16px 20px;
   border-radius: 30px;
   overflow: auto;
+  background: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(35.7px);
 
   &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: -10;
-    width: 100%;
-    height: 100%;
-    background-color: #000;
-    backdrop-filter: blur(26.100000381469727px);
-    border-radius: 8px;
-    content: '';
+    // position: absolute;
+    // top: 0;
+    // left: 0;
+    // z-index: -10;
+    // width: 100%;
+    // height: 100%;
+    // background: rgb(255 255 255 / 4%);
+    // backdrop-filter: blur(35.7px);
+    // border-radius: 8px;
+    // content: '';
   }
 
   &::after {
-    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
+    top: -94px;
+    left: -93px;
+    z-index: -1;
     width: 187px;
     height: 187px;
-    background: url(@/assets/images/dialog-bac.png) no-repeat center;
-    background-size: 100% 100%;
-    pointer-events: none;
-    border-radius: 30px;
+    background: #6daaff;
+    content: '';
+    filter: blur(108.5px);
   }
 
   .close-button {

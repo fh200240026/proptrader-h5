@@ -560,7 +560,7 @@ const handleFilterSelect = async option => {
 // 按钮、弹窗相关
 const actionLoading = ref(false)
 const showCredentialsDialog = ref(false)
-const showFreeAccountQuizDialog = ref(true)
+const showFreeAccountQuizDialog = ref(false)
 const currentAccount = ref(null)
 
 // 弹窗相关数据
