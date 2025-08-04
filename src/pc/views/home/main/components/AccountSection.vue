@@ -1591,12 +1591,12 @@ const verticalLineStyles = computed(() => {
 
   &::before {
     left: 0;
-    background: linear-gradient(to right, rgb(3 6 12 / 80%) 5%, transparent);
+    background: linear-gradient(to right, rgb($primary-color-background, 80%) 0%, transparent 100%);
   }
 
   &::after {
     right: 0;
-    background: linear-gradient(to left, rgb(3 6 12 / 80%) 5%, transparent);
+    background: linear-gradient(to left, rgb($primary-color-background, 80%) 0%, transparent 100%);
   }
 }
 

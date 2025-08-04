@@ -9,6 +9,7 @@
     whileTap="press"
     @mousemove="handleMouseMove"
     @mouseleave="handleMouseLeave"
+    @click="handleClick"
   >
     <div class="flow-btn" :style="mainStyle">
       <!-- 光泽效果 -->
@@ -99,6 +100,10 @@ const handleMouseMove = event => {
 
 const handleMouseLeave = () => {
   emit('mouseleave')
+}
+
+const handleClick = event => {
+  emit('click', event)
 }
 </script>
 

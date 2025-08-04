@@ -326,7 +326,11 @@ watch(
       z-index: 2;
       width: 0.4rem;
       height: 100%;
-      background: linear-gradient(to right, rgb(0 0 0 / 80%) 0%, transparent 100%);
+      background: linear-gradient(
+        to right,
+        rgb($primary-color-background, 80%) 0%,
+        transparent 100%
+      );
       pointer-events: none;
     }
 
@@ -338,7 +342,11 @@ watch(
       z-index: 2;
       width: 0.4rem;
       height: 100%;
-      background: linear-gradient(to left, rgb(0 0 0 / 80%) 0%, transparent 100%);
+      background: linear-gradient(
+        to left,
+        rgb($primary-color-background, 80%) 0%,
+        transparent 100%
+      );
       pointer-events: none;
     }
   }

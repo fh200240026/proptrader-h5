@@ -51,6 +51,7 @@
         minHeight="0.47rem"
         @mousemove="handleActionButtonMouseMove"
         @mouseleave="handleMouseLeave"
+        @click="handleJoinUsButtonClick"
       />
     </motion.div>
 
@@ -147,6 +148,10 @@
 import { motion } from 'motion-v'
 import { ref } from 'vue'
 import FlowButton from '@/pc/components/common/FlowButton.vue'
+import { useAuthStore } from '@/stores/auth-dialog'
+import router from '@/router'
+import { ROUTES } from '@/constants/routes'
+const { checkIsLogin } = useAuthStore()
 
 defineOptions({
   name: 'HeroSection'
@@ -189,6 +194,14 @@ const handleActionButtonMouseMove = event => {
   lightLogo.style.setProperty('--mouse-x', `${x}px`)
   lightLogo.style.setProperty('--mouse-y', `${y}px`)
   lightLogo.style.opacity = '1'
+}
+
+const handleJoinUsButtonClick = () => {
+  if (!checkIsLogin()) return
+
+  router.push({
+    name: ROUTES.PC.ADD_CHALLENGE
+  })
 }
 </script>
 
