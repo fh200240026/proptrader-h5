@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 更新账户弹窗状态
@@ -8,7 +9,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export function updatePopupApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/updatePopUp',
+    `/${API_PREFIX}/updatePopUp`,
     {
       method: 'POST',
       data: params

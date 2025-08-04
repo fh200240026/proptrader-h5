@@ -1,8 +1,9 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 export function createRealAccountAndConfirmPayApi(data) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/createRealAccountAndConfirmPay',
+    `/${API_PREFIX}/createRealAccountAndConfirmPay`,
     {
       method: 'POST',
       data

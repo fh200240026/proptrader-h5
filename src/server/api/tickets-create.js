@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 创建工单
@@ -8,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function ticketsCreateApi(params) {
   return apiAdapter(
-    '/tickets/create',
+    `/${API_PREFIX}/tickets/create`,
     {
       method: 'POST',
       data: params
@@ -29,7 +30,7 @@ export async function ticketsCreateApi(params) {
  */
 export async function ticketsReadApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/ticketReadStatus',
+    `/${API_PREFIX}/ticketReadStatus`,
     {
       method: 'POST',
       data: params

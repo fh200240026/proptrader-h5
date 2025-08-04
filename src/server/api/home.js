@@ -1,9 +1,11 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取首页数据
 export const getHomeApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/home`,
+    `/${API_PREFIX}/home`,
+
     {
       method: 'GET'
     },
@@ -63,7 +65,7 @@ const transformApiData = (data = {}) => {
 // 获取首页数据
 export const getSystemMsgApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getSystemMsg`,
+    `/${API_PREFIX}/getSystemMsg`,
     {
       method: 'GET'
     },

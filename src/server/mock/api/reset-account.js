@@ -1,5 +1,5 @@
 export default {
-  '/vebson/${import.meta.env.VITE_API_PREFIX}/resetAccount': function (req) {
+  '/vebson/ftmo/resetAccount': function (req) {
     return {
       code: '0000',
       msg: 'SUCCESS',

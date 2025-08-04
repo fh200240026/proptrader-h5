@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取佣金记录
 export const getCommissionLogApi = params => {
   return apiAdapter(
-    `/ib/${import.meta.env.VITE_API_PREFIX}/getCommissionLogV2`,
+    `/ib/${API_PREFIX}/getCommissionLogV2`,
     {
       method: 'GET',
       params

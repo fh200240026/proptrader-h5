@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取新闻发布详情
@@ -9,7 +10,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getNewsReleaseDetailApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getNewsReleaseDetail`,
+    `/${API_PREFIX}/getNewsReleaseDetail`,
     {
       method: 'GET',
       params

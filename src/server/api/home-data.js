@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 社交媒体类型映射 - 根据实际接口数据
 const SOCIAL_MEDIA_TYPE_MAP = {
@@ -82,7 +83,7 @@ const SOCIAL_MEDIA_TYPE_MAP = {
  */
 export async function getHomeDataApi() {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/homeData`,
+    `/${API_PREFIX}/homeData`,
     {
       method: 'POST'
     },

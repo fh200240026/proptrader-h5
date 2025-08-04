@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取首页数据(新版)
@@ -18,7 +19,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getHomeNewApi() {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/home',
+    `/${API_PREFIX}/home`,
     {
       method: 'GET'
     },

@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取账户密码
@@ -7,7 +8,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getPasswordApi = login => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getPassword`,
+    `/${API_PREFIX}/getPassword`,
     {
       method: 'GET',
       params: { login }

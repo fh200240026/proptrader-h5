@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取提现成功列表数据
 export const getPayoutAmountListApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getPayoutAmountList`,
+    `/${API_PREFIX}/getPayoutAmountList`,
     {
       method: 'GET'
     },

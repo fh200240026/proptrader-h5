@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取我的优惠券列表数据
 export const getMyCouponsApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getMyCoupons`,
+    `/${API_PREFIX}/getMyCoupons`,
     {
       method: 'GET',
       params

@@ -1,5 +1,6 @@
 import { apiAdapter } from '@server/request/api-adapter'
 import { WITHDRAW_TYPE } from '@/constants/enums'
+import { API_PREFIX } from '@/config'
 
 /**
  * 发起提现
@@ -10,7 +11,7 @@ import { WITHDRAW_TYPE } from '@/constants/enums'
  */
 export async function withdrawApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/withdraw',
+    `/${API_PREFIX}/withdraw`,
     {
       method: 'POST',
       data: params

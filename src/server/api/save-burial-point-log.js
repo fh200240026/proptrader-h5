@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 保存埋点日志
@@ -17,7 +18,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function saveBurialPointLogApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/saveBurialPointLog',
+    `/${API_PREFIX}/saveBurialPointLog`,
     {
       method: 'POST',
       data: params

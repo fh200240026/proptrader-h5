@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取价格对比列表
@@ -16,7 +17,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getPriceCompareListApi = params => {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/getPriceCompareList',
+    `/${API_PREFIX}/getPriceCompareList`,
     {
       method: 'GET',
       params

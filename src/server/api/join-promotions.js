@@ -1,8 +1,9 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 export function joinPromotionsApi(data) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/joinPromotions',
+    `/${API_PREFIX}/joinPromotions`,
     {
       method: 'POST',
       data

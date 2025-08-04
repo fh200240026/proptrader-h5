@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 修改投资密码
 export const updateInvestPasswordApi = (login, newPassword) => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/updateInvestPassword`,
+    `/${API_PREFIX}/updateInvestPassword`,
     {
       method: 'POST',
       data: {

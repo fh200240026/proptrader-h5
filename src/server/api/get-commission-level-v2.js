@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取佣金等级 V2
 export const getCommissionLevelV2Api = () => {
   return apiAdapter(
-    `/ib/${import.meta.env.VITE_API_PREFIX}/getCommissionLevelV2`,
+    `/ib/${API_PREFIX}/getCommissionLevelV2`,
     {
       method: 'GET',
       headers: {

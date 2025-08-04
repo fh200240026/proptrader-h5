@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取排行榜数据
@@ -8,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getLeaderboardApi(params = {}) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/getLeaderboard',
+    `/${API_PREFIX}/getLeaderboard`,
     {
       method: 'GET',
       params

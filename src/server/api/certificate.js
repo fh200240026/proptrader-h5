@@ -1,9 +1,9 @@
 import { apiAdapter } from '@/server/request/api-adapter'
-
+import { API_PREFIX } from '@/config'
 // 获取证书信息
 export const getCertificateApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/certificate`,
+    `/${API_PREFIX}/certificate`,
     {
       method: 'GET',
       params

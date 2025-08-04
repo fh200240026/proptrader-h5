@@ -1,4 +1,5 @@
 import { mock } from 'mockjs'
+import { API_PREFIX } from '@/config'
 
 const getMockResponse = () => ({
   code: '0000',
@@ -28,4 +29,4 @@ const getMockResponse = () => ({
   }).data
 })
 
-mock('/${import.meta.env.VITE_API_PREFIX}/getTradingLog', 'get', getMockResponse)
+mock(`/${API_PREFIX}/getTradingLog`, 'get', getMockResponse)

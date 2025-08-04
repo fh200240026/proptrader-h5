@@ -1,10 +1,11 @@
 import { apiAdapter } from '@/server/request/api-adapter'
 import { PAY_STATE, PAY_STATE_TEXT } from '@/constants/enums'
+import { API_PREFIX } from '@/config'
 
 // 获取未支付账户列表数据
 export const getUnPaidAccountListApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getUnPaidAccountList`,
+    `/${API_PREFIX}/getUnPaidAccountList`,
     {
       method: 'GET',
       params

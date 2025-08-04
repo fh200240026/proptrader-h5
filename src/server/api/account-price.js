@@ -1,6 +1,6 @@
 import { apiAdapter } from '@/server/request/api-adapter'
 import { t } from '@/plugins/i18n'
-
+import { API_PREFIX } from '@/config'
 // 获取账户价格数据
 export const getAccountPriceDataApi = (params = {}) => {
   // 构建请求参数，只包含必要的参数
@@ -22,7 +22,7 @@ export const getAccountPriceDataApi = (params = {}) => {
   })
 
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getAccountPrice`,
+    `/${API_PREFIX}/getAccountPrice`,
     {
       method: 'GET',
       params: requestParams

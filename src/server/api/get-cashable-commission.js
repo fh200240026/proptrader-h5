@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取可提现佣金金额
 export const getCashableCommissionApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getCashableCommission`,
+    `/${API_PREFIX}/getCashableCommission`,
     {
       method: 'GET'
     },

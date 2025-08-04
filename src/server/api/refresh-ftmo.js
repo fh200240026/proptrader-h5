@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 刷新FTMO账户数据
@@ -8,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function refreshFtmoAccountApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/refresh', // API URL
+    `/${API_PREFIX}/refresh`, // API URL
     {
       method: 'GET',
       params: { login: params.login } // Query parameters: { login: 'account_id' }

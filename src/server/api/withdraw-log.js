@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取提现记录
@@ -9,7 +10,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const withdrawLogApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/withdrawLog`,
+    `/${API_PREFIX}/withdrawLog`,
     {
       method: 'GET',
       params
@@ -60,7 +61,7 @@ const transformApiData = (response = {}) => {
 
 export const getPayoutCertificate = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getPayoutCertificate`,
+    `/${API_PREFIX}/getPayoutCertificate`,
     {
       method: 'GET',
       params

@@ -1,5 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
-
+import { API_PREFIX } from '@/config'
 /**
  * 申请成为 IB
  * @param {Object} params - 请求参数
@@ -9,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function applyIbApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/applyIb',
+    `/${API_PREFIX}/applyIb`,
     {
       method: 'POST',
       data: params

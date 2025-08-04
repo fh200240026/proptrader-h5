@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 进入下一阶段
@@ -8,7 +9,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function nextLevelApi(params) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/nextLevel',
+    `/${API_PREFIX}/nextLevel`,
     {
       method: 'GET',
       params
@@ -34,7 +35,7 @@ export async function nextLevelApi(params) {
  */
 export async function saveScoreApi(data) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/saveScore',
+    `/${API_PREFIX}/saveScore`,
     {
       method: 'POST',
       data

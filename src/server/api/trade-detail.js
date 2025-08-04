@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取交易详情数据
 export const getTradeDetailApi = login => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/tradeDetail`,
+    `/${API_PREFIX}/tradeDetail`,
     {
       method: 'GET',
       params: { login }

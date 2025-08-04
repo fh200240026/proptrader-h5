@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取支付方式列表
@@ -17,7 +18,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPaymentMethodsApi(params = {}) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/getPaymentMethods',
+    `/${API_PREFIX}/getPaymentMethods`,
     {
       method: 'GET',
       params

@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 复活账户
 export const resetAccountApi = ({ ftmoChallengeOrderId }) => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/resetAccount`,
+    `/${API_PREFIX}/resetAccount`,
     {
       method: 'POST',
       data: {

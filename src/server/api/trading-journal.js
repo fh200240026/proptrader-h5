@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取交易日志
@@ -11,7 +12,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getTradingJournalApi = params => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getTradingLog`,
+    `/${API_PREFIX}/getTradingLog`,
     {
       method: 'GET',
       params

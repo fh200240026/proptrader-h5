@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取邀请链接
@@ -6,7 +7,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getInviteLinkApi() {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/getInviteLink',
+    `/${API_PREFIX}/getInviteLink`,
     {
       method: 'GET'
     },

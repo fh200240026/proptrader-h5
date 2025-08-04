@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取支付状态
@@ -13,7 +14,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPayStatusApi(proformaNo) {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/getPayStatus',
+    `/${API_PREFIX}/getPayStatus`,
     {
       method: 'GET',
       params: { proformaNo }

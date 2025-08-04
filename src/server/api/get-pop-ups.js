@@ -1,4 +1,5 @@
 import { apiAdapter } from '@server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取弹窗数据
@@ -14,7 +15,7 @@ import { apiAdapter } from '@server/request/api-adapter'
  */
 export async function getPopUpsApi() {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/pop-ups',
+    `/${API_PREFIX}/pop-ups`,
     {
       method: 'GET'
     },

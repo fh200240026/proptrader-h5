@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 /**
  * 获取促销活动列表
@@ -9,7 +10,7 @@ import { apiAdapter } from '@/server/request/api-adapter'
  */
 export const getEventListApi = params => {
   return apiAdapter(
-    '/${import.meta.env.VITE_API_PREFIX}/eventList',
+    `/${API_PREFIX}/eventList`,
     {
       method: 'GET',
       params

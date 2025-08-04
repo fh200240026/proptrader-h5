@@ -1,4 +1,5 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取账户列表V2数据
 export const getAccountListV2Api = taskState => {
@@ -8,7 +9,7 @@ export const getAccountListV2Api = taskState => {
   }
 
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/accountListV2`,
+    `/${API_PREFIX}/accountListV2`,
     {
       method: 'GET',
       params

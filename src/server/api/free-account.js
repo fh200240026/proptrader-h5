@@ -1,9 +1,10 @@
 import { apiAdapter } from '@/server/request/api-adapter'
+import { API_PREFIX } from '@/config'
 
 // 获取免费账户领取详情
 export const getFreeAccountGiveDetailApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getFreeAccountGiveDetail`,
+    `/${API_PREFIX}/getFreeAccountGiveDetail`,
     {
       method: 'GET'
     },
@@ -19,7 +20,7 @@ export const getFreeAccountGiveDetailApi = () => {
 // 获取免费账户领取记录列表
 export const getFreeAccountGiveLogListApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getFreeAccountGiveLogList`,
+    `/${API_PREFIX}/getFreeAccountGiveLogList`,
     {
       method: 'GET'
     },
@@ -35,7 +36,7 @@ export const getFreeAccountGiveLogListApi = () => {
 // 领取免费账户
 export const giveFreeAccountApi = (params = {}) => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/giveFreeAccount`,
+    `/${API_PREFIX}/giveFreeAccount`,
     {
       method: 'POST',
       data: params
@@ -52,7 +53,7 @@ export const giveFreeAccountApi = (params = {}) => {
 // 获取Prop邀请链接
 export const getPropInviteLinkApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getPropInviteLink`,
+    `/${API_PREFIX}/getPropInviteLink`,
     {
       method: 'GET'
     },
@@ -68,7 +69,7 @@ export const getPropInviteLinkApi = () => {
 // 获取Prop邀请用户列表
 export const getPropInviteUserListApi = () => {
   return apiAdapter(
-    `/${import.meta.env.VITE_API_PREFIX}/getPropInviteUserList`,
+    `/${API_PREFIX}/getPropInviteUserList`,
     {
       method: 'GET'
     },
