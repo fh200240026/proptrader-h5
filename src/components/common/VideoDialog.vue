@@ -1,6 +1,10 @@
 <template>
   <teleport to="body">
-    <base-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
+    <base-dialog
+      :model-value="modelValue"
+      :show-close="!showUnderstoodButton"
+      @update:model-value="$emit('update:modelValue', $event)"
+    >
       <div class="video-dialog">
         <video class="video-player" :src="videoUrl" controls autoplay playsinline></video>
         <div v-if="showUnderstoodButton" class="button-container">
@@ -62,7 +66,7 @@ const handleUnderstoodClick = () => {
   .button-container {
     display: flex;
     justify-content: center;
-    margin-top: 15px;
+    margin-top: 30px;
     padding: 0 10px;
 
     .understood-btn {

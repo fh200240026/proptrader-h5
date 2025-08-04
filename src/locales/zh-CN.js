@@ -640,7 +640,7 @@ export const TEXTS = {
         ACCOUNT_SIZE: '账户规模',
         ACCOUNT_TYPE: '账户类型',
         CURRENT_PHASE: '当前阶段',
-        PLATFORM: '平台 (MT5)',
+        PLATFORM: '平台',
         LAST_UPDATED: '最后更新'
       },
       VALUES: {
@@ -2388,6 +2388,7 @@ time.<br/>
       SEARCH: '搜索',
       SALES_QUANTITY: '销售数量',
       SALES_AMOUNT: '销售金额',
+      INVITED_USERS: '邀请用户',
       COMMISSION_DETAILS: '佣金详情',
       DETAILS: '详情',
       BILL_PRODUCT: '账单产品',

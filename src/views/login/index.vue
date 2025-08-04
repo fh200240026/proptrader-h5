@@ -1,6 +1,6 @@
 <template>
   <div class="login-page" :class="{ 'register-page': currentTab === 'register' }">
-    <Logo v-if="currentTab === 'login'" />
+    <Logo class="logo" v-if="currentTab === 'login'" />
     <RegisterLogo v-else />
     <div>
       <div class="tab-container">
@@ -64,7 +64,7 @@
           {{ currentTab === 'login' ? t('BUTTONS.SIGN_IN') : t('BUTTONS.REGISTER') }}
         </van-button>
       </div>
-      <div v-if="currentTab === 'login'" class="bottom-container"></div>
+      <!-- <div v-if="currentTab === 'login'" class="bottom-container"></div> -->
     </div>
   </div>
 </template>
@@ -280,7 +280,8 @@ onMounted(() => {
 <style lang="scss" scoped>
 .login-page {
   position: relative;
-  height: 100%;
+  z-index: 0;
+  min-height: 100%;
   padding: 0 22px 40px;
   background: #0d1b36;
   color: $text-white-0;
@@ -288,6 +289,24 @@ onMounted(() => {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
   overflow: hidden auto;
+
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    content: '';
+    background-image: url('@/assets/images/login/login-banner-background_mobile.webp');
+    background-size: 100% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .logo {
+    z-index: 1;
+  }
 
   &.register-page {
     display: flex;

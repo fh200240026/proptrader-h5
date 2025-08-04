@@ -124,7 +124,11 @@
   />
 
   <!-- 视频播放弹窗 -->
-  <PCVideoDialog v-model:visible="showVideoDialog" :video-url="fortexVideoUrl" />
+  <PCVideoDialog
+    v-model:visible="showVideoDialog"
+    :video-url="fortexVideoUrl"
+    :showUnderstoodButton="true"
+  />
 </template>
 
 <script setup>
@@ -366,15 +370,15 @@ const credentialItems = computed(() => {
       canChange: true,
       tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.MASTER_PASSWORD')
     },
-    {
-      label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')}:`,
-      type: 'read-only-password',
-      value: readOnlyPassValue,
-      displayValue: readOnlyPasswordVisible.value ? readOnlyPassValue : '******',
-      valueToCopy: readOnlyPassValue,
-      canChange: true,
-      tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.READ_ONLY_PASSWORD')
-    },
+    // {
+    //   label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')}:`,
+    //   type: 'read-only-password',
+    //   value: readOnlyPassValue,
+    //   displayValue: readOnlyPasswordVisible.value ? readOnlyPassValue : '******',
+    //   valueToCopy: readOnlyPassValue,
+    //   canChange: true,
+    //   tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.READ_ONLY_PASSWORD')
+    // },
     {
       label: platformInfo.value.serverLabel,
       type: 'server',

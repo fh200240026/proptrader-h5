@@ -639,7 +639,7 @@ export const TEXTS = {
         ACCOUNT_SIZE: 'खाता आकार',
         ACCOUNT_TYPE: 'खाता प्रकार',
         CURRENT_PHASE: 'वर्तमान चरण',
-        PLATFORM: 'प्लेटफॉर्म (MT5)',
+        PLATFORM: 'प्लेटफॉर्म',
         LAST_UPDATED: 'अंतिम अपडेट'
       },
       VALUES: {
@@ -2421,6 +2421,7 @@ time.<br/>
       SEARCH: 'खोजें',
       SALES_QUANTITY: 'बिक्री मात्रा',
       SALES_AMOUNT: 'बिक्री राशि',
+      INVITED_USERS: 'आमंत्रित उपयोगकर्ता',
       COMMISSION_DETAILS: 'कमीशन विवरण',
       DETAILS: 'विवरण',
       BILL_PRODUCT: 'बिल उत्पाद',

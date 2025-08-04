@@ -644,7 +644,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         ACCOUNT_SIZE: 'Taille du compte',
         ACCOUNT_TYPE: 'Type de compte',
         CURRENT_PHASE: 'Phase actuelle',
-        PLATFORM: 'Plateforme (MT5)',
+        PLATFORM: 'Plateforme',
         LAST_UPDATED: 'Dernière mise à jour'
       },
       VALUES: {
@@ -2425,6 +2425,7 @@ time.<br/>
       SEARCH: 'Rechercher',
       SALES_QUANTITY: 'Quantité de ventes',
       SALES_AMOUNT: 'Montant des ventes',
+      INVITED_USERS: 'Utilisateurs invités',
       COMMISSION_DETAILS: 'Détails de la commission',
       DETAILS: 'Détails',
       BILL_PRODUCT: 'Produit de la facture',

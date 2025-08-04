@@ -56,33 +56,159 @@
         </div>
       </div>
 
-      <div class="line-divider"></div>
-
-      <div class="type-and-feature-group">
+      <div
+        class="type-selector"
+        v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
+      >
         <div
-          class="type-selector"
-          v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
+          v-if="selectedPhase !== 'instant'"
+          class="type-option"
+          :class="{ active: selectedVbsType === 'basic' }"
+          data-option="basic"
         >
-          <div
-            v-if="selectedPhase !== 'instant'"
-            class="type-option"
-            :class="{ active: selectedVbsType === 'basic' }"
-            data-option="basic"
+          V Basic
+        </div>
+        <div
+          v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
+          class="type-option"
+          :class="{ active: selectedVbsType === 'pro' }"
+          data-option="pro"
+        >
+          V Pro
+        </div>
+      </div>
+
+      <div class="balance-container">
+        <!-- Left Arrow -->
+        <button
+          v-if="showBalanceLeftScroll"
+          class="balance-scroll-button left"
+          @click="scrollBalance(-200)"
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            V Basic
-          </div>
+            <path
+              d="M15 18L9 12L15 6"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <!-- Balance Selector -->
+        <div class="balance-selector-wrapper">
           <div
-            v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
-            class="type-option"
-            :class="{ active: selectedVbsType === 'pro' }"
-            data-option="pro"
+            class="balance-selector"
+            ref="balanceSelectorRef"
+            @scroll.passive="handleBalanceScroll"
           >
-            V Pro
+            <div
+              v-for="b in balanceOptions"
+              :key="b"
+              class="balance-option"
+              :class="{ active: selectedBalance === b }"
+              @click="selectedBalance = b"
+            >
+              ${{ b }}
+            </div>
           </div>
         </div>
 
-        <div class="features-container">
-          <div v-if="selectedVbsType === 'basic'" class="feature-toggle">
+        <!-- Right Arrow -->
+        <button
+          v-if="showBalanceRightScroll"
+          class="balance-scroll-button right"
+          @click="scrollBalance(200)"
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9 18L15 12L9 6"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </motion.div>
+
+    <!-- Features Section with Quick Overview -->
+    <motion.div
+      class="features-wrapper"
+      :initial="{ opacity: 0, y: 50 }"
+      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.3 } }"
+    >
+      <div class="features-container">
+        <div v-if="selectedVbsType === 'basic'" class="feature-toggle">
+          <svg
+            class="checkmark-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+          >
+            <path
+              d="M4.5 9.45455L7.83333 12L14.5 5"
+              stroke="#97A3BA"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          Leverage 1:100
+        </div>
+        <template v-else>
+          <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
+            <svg
+              class="checkmark-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+            >
+              <path
+                d="M4.5 9.45455L7.83333 12L14.5 5"
+                stroke="#97A3BA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Overnight And Weekend
+          </div>
+          <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
+            <svg
+              class="checkmark-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+            >
+              <path
+                d="M4.5 9.45455L7.83333 12L14.5 5"
+                stroke="#97A3BA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            During news releases
+          </div>
+          <div class="feature-toggle">
             <svg
               class="checkmark-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -98,93 +224,16 @@
                 stroke-linecap="round"
               />
             </svg>
-            Leverage 1:100
+            Leverage 1:30
           </div>
-          <template v-else>
-            <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
-              <svg
-                class="checkmark-icon"
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="none"
-              >
-                <path
-                  d="M4.5 9.45455L7.83333 12L14.5 5"
-                  stroke="#516DA7"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              Overnight And Weekend
-            </div>
-            <div v-if="selectedPhase !== 'instant'" class="feature-toggle">
-              <svg
-                class="checkmark-icon"
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="none"
-              >
-                <path
-                  d="M4.5 9.45455L7.83333 12L14.5 5"
-                  stroke="#516DA7"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              During news releases
-            </div>
-            <div class="feature-toggle">
-              <svg
-                class="checkmark-icon"
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                fill="none"
-              >
-                <path
-                  d="M4.5 9.45455L7.83333 12L14.5 5"
-                  stroke="#516DA7"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-              Leverage 1:30
-            </div>
-          </template>
-        </div>
+        </template>
       </div>
 
-      <div class="line-divider"></div>
-
-      <div class="balance-selector-wrapper">
-        <div class="balance-selector">
-          <div
-            v-for="b in balanceOptions"
-            :key="b"
-            class="balance-option"
-            :class="{ active: selectedBalance === b }"
-            @click="selectedBalance = b"
-          >
-            ${{ b }}
-          </div>
-        </div>
+      <!-- Quick Comparison Toggle -->
+      <div class="quick-comparison-switch">
+        <span>Quick Overview</span>
+        <el-switch v-model="quickComparison" size="large"></el-switch>
       </div>
-      <div class="line-divider"></div>
-    </motion.div>
-
-    <!-- Quick Comparison Toggle -->
-    <motion.div
-      class="quick-comparison-switch"
-      :initial="{ opacity: 0, y: 50 }"
-      :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
-    >
-      <el-switch v-model="quickComparison" size="large"></el-switch>
-      <span style="margin-left: 10px">Quick Overview</span>
     </motion.div>
 
     <div class="table-view-container" :style="{ minHeight: tableViewHeight }">
@@ -651,6 +700,10 @@ const quickTableScrollRef = ref(null)
 const showLeftScroll = ref(false)
 const showRightScroll = ref(false)
 
+const balanceSelectorRef = ref(null)
+const showBalanceLeftScroll = ref(false)
+const showBalanceRightScroll = ref(false)
+
 // 弹窗相关状态
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
@@ -695,6 +748,53 @@ const handleQuickTableScroll = () => {
   showLeftScroll.value = el.scrollLeft > tolerance
   const isAtEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - tolerance
   showRightScroll.value = !isAtEnd
+}
+
+// Balance滑动相关方法
+const scrollBalance = amount => {
+  if (balanceSelectorRef.value) {
+    balanceSelectorRef.value.scrollBy({ left: amount, behavior: 'smooth' })
+  }
+}
+
+const handleBalanceScroll = () => {
+  const el = balanceSelectorRef.value
+  if (!el) return
+
+  const tolerance = 5
+  const hasHorizontalScroll = el.scrollWidth > el.clientWidth + tolerance
+
+  // 如果不需要滚动，隐藏所有按钮
+  if (!hasHorizontalScroll) {
+    showBalanceLeftScroll.value = false
+    showBalanceRightScroll.value = false
+    return
+  }
+
+  // 需要滚动时，根据滚动位置显示按钮
+  showBalanceLeftScroll.value = el.scrollLeft > tolerance
+  const isAtEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - tolerance
+  showBalanceRightScroll.value = !isAtEnd
+}
+
+const updateBalanceScrollButtonsVisibility = () => {
+  // 轮询检查DOM是否准备好
+  const checkAndUpdate = () => {
+    if (balanceSelectorRef.value) {
+      handleBalanceScroll()
+    } else {
+      // 如果DOM还没准备好，继续等待
+      setTimeout(checkAndUpdate, 100)
+    }
+  }
+
+  // 先设置默认状态，假设需要滚动
+  showBalanceLeftScroll.value = false
+  showBalanceRightScroll.value = true
+
+  nextTick(() => {
+    setTimeout(checkAndUpdate, 200) // 增加延迟确保DOM渲染完成
+  })
 }
 
 const updateScrollButtonsVisibility = () => {
@@ -954,6 +1054,7 @@ watch(balanceOptions, () => {
   if (quickComparison.value) {
     updateScrollButtonsVisibility()
   }
+  updateBalanceScrollButtonsVisibility()
 })
 
 const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
@@ -1011,16 +1112,19 @@ onMounted(async () => {
   updateTableViewHeight()
   window.addEventListener('resize', handleResize)
   window.addEventListener('resize', updateScrollButtonsVisibility)
+  window.addEventListener('resize', updateBalanceScrollButtonsVisibility)
 
   // 初始化滚动按钮状态
   if (quickComparison.value) {
     updateScrollButtonsVisibility()
   }
+  updateBalanceScrollButtonsVisibility()
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
   window.removeEventListener('resize', updateScrollButtonsVisibility)
+  window.removeEventListener('resize', updateBalanceScrollButtonsVisibility)
 })
 
 // 点击外部关闭价格对比下拉列表
@@ -1443,7 +1547,7 @@ const verticalLineStyles = computed(() => {
   margin: 1rem auto;
   color: #fff;
   text-align: center;
-  max-width: 11.6rem;
+  max-width: 16rem;
 
   // &::before {
   //   position: absolute;
@@ -1471,7 +1575,7 @@ const verticalLineStyles = computed(() => {
 }
 
 .title-container {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.32rem;
 
   .section-title {
     // background: linear-gradient(91deg, #fff 0%, #93b7ff 51.88%, #fff 80.47%);
@@ -1503,33 +1607,27 @@ const verticalLineStyles = computed(() => {
 
 .selectors-wrapper {
   display: flex;
-  flex-direction: column;
+  flex-flow: row nowrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.24rem;
   margin-bottom: 0.2rem;
+
+  @media (width <= 768px) {
+    flex-flow: column nowrap;
+    gap: 0.15rem;
+  }
 }
 
-.line-divider {
-  width: 100%;
-  height: 1px;
-  margin: 0 auto;
-  background: linear-gradient(
-    90deg,
-    rgb(40 48 100 / 0%) 0%,
-    #5062ca 22.05%,
-    #5062ca 81.69%,
-    rgb(40 48 100 / 0%) 100%
-  );
-  max-width: 6rem;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.type-and-feature-group {
+.features-wrapper {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 0.3rem;
+  margin-bottom: 0.2rem;
+  width: 100%;
+  max-width: 12rem;
+  margin: 0 auto 0.2rem;
 }
 
 .phase-selector,
@@ -1538,9 +1636,11 @@ const verticalLineStyles = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.32rem;
-  padding: 0;
-  background: transparent;
+  padding: 0.08rem 0.16rem;
+  background: rgb(147 157 255 / 8%);
+  gap: 0.24rem;
+  border-radius: 0.56rem;
+  border: 0.01rem solid rgb(76 84 100 / 50%);
 }
 
 .phase-option,
@@ -1550,7 +1650,7 @@ const verticalLineStyles = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 0.42rem;
+  height: 0.35rem;
   padding: 0.06rem 0;
   background: transparent;
   color: $primary-light-blue;
@@ -1572,50 +1672,60 @@ const verticalLineStyles = computed(() => {
   }
 }
 
+.balance-option {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.balance-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 5rem;
+  background: rgb(147 157 255 / 8%);
+  gap: 0.16rem;
+  border-radius: 0.56rem;
+  border: 0.01rem solid rgb(76 84 100 / 50%);
+}
+
 .balance-selector-wrapper {
   position: relative;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-
-  &::before,
-  &::after {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: 2;
-    width: 0.35rem;
-    content: '';
-    pointer-events: none;
-  }
-
-  &::before {
-    left: 0;
-    background: linear-gradient(to right, rgb($primary-color-background, 80%) 0%, transparent 100%);
-  }
-
-  &::after {
-    right: 0;
-    background: linear-gradient(to left, rgb($primary-color-background, 80%) 0%, transparent 100%);
-  }
+  flex: 1;
+  min-width: 0;
+  max-width: 5rem;
 }
 
 .balance-selector {
   display: flex;
-  justify-content: center;
-  gap: 0.32rem;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  flex-wrap: nowrap;
+  background: transparent;
+  border: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .features-container {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 0.24rem;
+  flex-wrap: wrap;
 }
 
 .feature-toggle {
   display: flex;
   align-items: center;
-  color: #516da7;
+  color: $primary-light-blue;
   font-size: 0.12rem;
   font-weight: 400;
   text-align: center;
@@ -1625,7 +1735,7 @@ const verticalLineStyles = computed(() => {
   text-transform: capitalize;
 
   .checkmark-icon {
-    color: #516da7;
+    color: $primary-light-blue;
   }
 }
 
@@ -1723,12 +1833,13 @@ const verticalLineStyles = computed(() => {
 .table-cell {
   position: relative;
   display: flex;
-  flex-direction: column;
+
+  // flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 0.14rem 0.3rem;
   align-self: stretch;
-  min-height: 0.85rem;
+  min-height: 0.6rem;
 
   &.label {
     flex-direction: row;
@@ -1764,13 +1875,14 @@ const verticalLineStyles = computed(() => {
 }
 
 .table-header .table-cell {
-  padding: 0.4rem 0.3rem;
+  // padding: 0.4rem 0.3rem;
+  flex-direction: column;
   color: #fff;
 
   &:first-child {
-    justify-content: flex-start;
+    // justify-content: flex-start;
     align-items: flex-start;
-    font-size: 0.32rem;
+    font-size: 0.28rem;
     font-weight: 600;
     text-align: left;
     font-style: normal;
@@ -1779,7 +1891,7 @@ const verticalLineStyles = computed(() => {
   }
 
   p {
-    font-size: 0.32rem;
+    font-size: 0.28rem;
     font-weight: 600;
     text-align: center;
     font-style: normal;
@@ -1970,18 +2082,23 @@ const verticalLineStyles = computed(() => {
 }
 
 .quick-comparison-switch {
+  position: absolute;
+  right: 0.2rem;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   color: $primary-light-blue;
-  font-size: 0.16rem;
+  font-size: 0.14rem;
   font-weight: 400;
   text-align: center;
-  margin-bottom: 0.2rem;
   gap: 0.1rem;
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+
+  span {
+    margin-right: 0.08rem;
+  }
 
   :deep(.el-switch) {
     --el-switch-on-color: #3b76ec;
@@ -2278,6 +2395,10 @@ const verticalLineStyles = computed(() => {
         transparent 100%
       );
     }
+
+    .price-original {
+      margin-left: 0;
+    }
   }
 }
 
@@ -2316,10 +2437,39 @@ const verticalLineStyles = computed(() => {
   }
 }
 
+.balance-scroll-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+
+  // background: rgb(255 255 255 / 15%);
+  // border: 1px solid rgb(255 255 255 / 25%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  flex-shrink: 0;
+
+  &:hover {
+    // background: rgb(59 130 246 / 60%);
+    // border-color: rgb(59 130 246 / 40%);
+    background: rgb(255 255 255 / 15%);
+  }
+
+  svg {
+    width: 0.24rem;
+    height: 0.24rem;
+  }
+}
+
 .table-view-container {
   position: relative;
   margin-bottom: 0.4rem;
   transition: height 0.3s ease-in-out;
+  display: flex;
+  justify-content: center;
 
   &::before {
     position: absolute;

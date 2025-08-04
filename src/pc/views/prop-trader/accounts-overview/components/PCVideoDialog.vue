@@ -2,7 +2,7 @@
   <el-dialog
     v-model="dialogVisible"
     :title="''"
-    :show-close="true"
+    :show-close="!showUnderstoodButton"
     width="800px"
     class="pc-video-dialog-custom"
     @close="handleClose"

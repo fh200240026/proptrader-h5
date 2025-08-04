@@ -487,7 +487,7 @@ The size of the Maximum Daily Loss gives trader enough space for trading and it 
         ACCOUNT_SIZE: 'Account Size',
         ACCOUNT_TYPE: 'Account Type',
         CURRENT_PHASE: 'Current Phase',
-        PLATFORM: 'Platform (MT5)',
+        PLATFORM: 'Platform',
         LAST_UPDATED: 'Last updated'
       },
       VALUES: {

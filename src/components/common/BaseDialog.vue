@@ -11,13 +11,13 @@
       <div class="dialog-wrapper">
         <slot></slot>
         <img
-          v-if="type === 'type1'"
+          v-if="type === 'type1' && showClose"
           class="close-icon"
           src="@/assets/images/icon_close@2x.png"
           @click="$emit('update:modelValue', false)"
         />
         <van-icon
-          v-else-if="type === 'type2'"
+          v-else-if="type === 'type2' && showClose"
           name="cross"
           class="close-icon-type2"
           @click="$emit('update:modelValue', false)"
@@ -37,6 +37,10 @@ defineProps({
     type: String,
     default: 'type1',
     validator: value => ['type1', 'type2'].includes(value)
+  },
+  showClose: {
+    type: Boolean,
+    default: true
   }
 })
 

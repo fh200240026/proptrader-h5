@@ -57,10 +57,10 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { motion } from 'motion-v'
-import howItWorks1 from '@/assets/images/home/how-it-works_1_tiny.png'
-import howItWorks2 from '@/assets/images/home/how-it-works_2_tiny.png'
-import howItWorks3 from '@/assets/images/home/how-it-works_3_tiny.png'
-import howItWorks4 from '@/assets/images/home/how-it-works_4_tiny.png'
+import howItWorks1 from '@/assets/images/home/how-it-works_new_1.webp'
+import howItWorks2 from '@/assets/images/home/how-it-works_new_2.webp'
+import howItWorks3 from '@/assets/images/home/how-it-works_new_3.webp'
+import howItWorks4 from '@/assets/images/home/how-it-works_new_4.webp'
 
 defineOptions({
   name: 'HowItWorks'
@@ -146,7 +146,7 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
 .work-item {
   position: relative;
-  width: 5.56rem;
+  width: 5.68rem;
   padding: 0.22rem 0.32rem;
   background: #100a37;
   color: #fff;
@@ -181,14 +181,14 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
   &--1 {
     position: relative;
+    min-height: 3.23rem;
 
     &::after {
       position: absolute;
-      top: 1.4rem;
-      left: 0.2rem;
+      inset: 0;
       z-index: 2;
-      width: 0.86rem;
-      height: 1.79rem;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -198,9 +198,9 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
         transparent 80%
       );
       content: '';
-      background-size: 300% 300%;
-      background-position: 200% 0%;
-      mask-image: url('@/assets/images/home/how-it-works_1_number.png');
+      background-size: 100% 100%;
+      background-position: 100% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_new_1_number.webp');
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
@@ -212,7 +212,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &:hover {
       &::after {
-        background-position: 150% 150%;
+        background-size: 300% 300%;
+        background-position: 200% 0%;
         box-shadow:
           0 0 30px rgb(255 255 255 / 80%),
           0 0 60px rgb(255 255 255 / 40%);
@@ -222,14 +223,12 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
   &--2 {
     position: relative;
+    min-height: 2.71rem;
 
     &::after {
       position: absolute;
-      top: 2.5rem;
-      left: 0.18rem;
+      inset: 0;
       z-index: 2;
-      width: 1.28rem;
-      height: 1.88rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -239,9 +238,9 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
         transparent 80%
       );
       content: '';
-      background-size: 300% 300%;
-      background-position: 200% 0%;
-      mask-image: url('@/assets/images/home/how-it-works_2_number.png');
+      background-size: 100% 100%;
+      background-position: 100% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_new_2_number.webp');
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
@@ -253,7 +252,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &:hover {
       &::after {
-        background-position: 150% 150%;
+        background-size: 300% 300%;
+        background-position: 200% 0%;
         box-shadow:
           0 0 30px rgb(255 255 255 / 80%),
           0 0 60px rgb(255 255 255 / 40%);
@@ -263,14 +263,12 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
   &--3 {
     position: relative;
+    min-height: 2.84rem;
 
     &::after {
       position: absolute;
-      top: 2.52rem;
-      left: -0.05rem;
+      inset: 0;
       z-index: 2;
-      width: 1.28rem;
-      height: 1.85rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -280,9 +278,9 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
         transparent 80%
       );
       content: '';
-      background-size: 300% 300%;
-      background-position: 200% 0%;
-      mask-image: url('@/assets/images/home/how-it-works_3_number.png');
+      background-size: 100% 100%;
+      background-position: 100% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_new_3_number.webp');
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
@@ -294,7 +292,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &:hover {
       &::after {
-        background-position: 150% 150%;
+        background-size: 300% 300%;
+        background-position: 200% 0%;
         box-shadow:
           0 0 30px rgb(255 255 255 / 80%),
           0 0 60px rgb(255 255 255 / 40%);
@@ -304,14 +303,12 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
   &--4 {
     position: relative;
+    min-height: 3.36rem;
 
     &::after {
       position: absolute;
-      top: 1.46rem;
-      left: 0.18rem;
+      inset: 0;
       z-index: 2;
-      width: 1.25rem;
-      height: 1.72rem;
       background: linear-gradient(
         225deg,
         transparent 20%,
@@ -321,9 +318,9 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
         transparent 80%
       );
       content: '';
-      background-size: 300% 300%;
-      background-position: 200% 0%;
-      mask-image: url('@/assets/images/home/how-it-works_4_number.png');
+      background-size: 100% 100%;
+      background-position: 100% 0%;
+      mask-image: url('@/assets/images/home/how-it-works_new_4_number.webp');
       mask-size: contain;
       mask-position: center;
       mask-repeat: no-repeat;
@@ -335,7 +332,8 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
 
     &:hover {
       &::after {
-        background-position: 150% 150%;
+        background-size: 300% 300%;
+        background-position: 200% 0%;
         box-shadow:
           0 0 30px rgb(255 255 255 / 80%),
           0 0 60px rgb(255 255 255 / 40%);
@@ -343,13 +341,13 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
     }
   }
 
-  &--short {
-    min-height: 3.18rem;
-  }
+  // &--short {
+  //   min-height: 3.18rem;
+  // }
 
-  &--long {
-    min-height: 4.38rem;
-  }
+  // &--long {
+  //   min-height: 4.38rem;
+  // }
 
   &:hover {
     &::before {
@@ -432,14 +430,34 @@ const column2Items = computed(() => workItems.value.filter((_, index) => index %
     }
   }
 
-  .work-item--short {
-    min-height: unset;
-    aspect-ratio: 5.56 / 3.18;
+  // .work-item--short {
+  //   min-height: unset;
+  //   aspect-ratio: 5.56 / 3.18;
+  // }
+
+  // .work-item--long {
+  //   min-height: unset;
+  //   aspect-ratio: 5.56 / 4.38;
+  // }
+
+  .work-item--1 {
+    min-height: 3.23rem;
+    aspect-ratio: 5.68 / 3.23;
   }
 
-  .work-item--long {
-    min-height: unset;
-    aspect-ratio: 5.56 / 4.38;
+  .work-item--2 {
+    min-height: 2.71rem;
+    aspect-ratio: 5.68 / 2.71;
+  }
+
+  .work-item--3 {
+    min-height: 2.84rem;
+    aspect-ratio: 5.68 / 2.84;
+  }
+
+  .work-item--4 {
+    min-height: 3.36rem;
+    aspect-ratio: 5.68 / 3.36;
   }
 
   .item-title {

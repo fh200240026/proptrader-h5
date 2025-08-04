@@ -655,7 +655,7 @@ export const TEXTS = {
         ACCOUNT_SIZE: 'اکاؤنٹ سائز',
         ACCOUNT_TYPE: 'اکاؤنٹ کی قسم',
         CURRENT_PHASE: 'موجودہ مرحلہ',
-        PLATFORM: 'پلیٹ فارم (MT5)',
+        PLATFORM: 'پلیٹ فارم ',
         LAST_UPDATED: 'آخری اپ ڈیٹ'
       },
       VALUES: {
@@ -2430,6 +2430,7 @@ time.<br/>
       SEARCH: 'تلاش',
       SALES_QUANTITY: 'فروخت کی قسم',
       SALES_AMOUNT: 'فروخت کی رقم',
+      INVITED_USERS: 'مدعو شدہ صارفین',
       COMMISSION_DETAILS: 'کمیشن کی تفصیل',
       DETAILS: 'تفصیل',
       BILL_PRODUCT: 'فاکٹر پروڈکٹ',

@@ -652,7 +652,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         ACCOUNT_SIZE: 'Account Size',
         ACCOUNT_TYPE: 'Account Type',
         CURRENT_PHASE: 'Current Phase',
-        PLATFORM: 'Platform (MT5)',
+        PLATFORM: 'Platform',
         LAST_UPDATED: 'Last updated'
       },
       VALUES: {
@@ -2488,6 +2488,7 @@ time.<br/>
       SEARCH: 'Search',
       SALES_QUANTITY: 'Sales Quantity',
       SALES_AMOUNT: 'Sales Amount',
+      INVITED_USERS: 'Invited Users',
       COMMISSION_DETAILS: 'Commission Details',
       DETAILS: 'Details',
       BILL_PRODUCT: 'Bill Product',

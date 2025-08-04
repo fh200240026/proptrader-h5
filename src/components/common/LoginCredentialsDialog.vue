@@ -66,7 +66,7 @@
           </div>
 
           <!-- Read-only Password -->
-          <div class="info-row">
+          <!-- <div class="info-row">
             <div class="row-content">
               <div class="label">
                 <span
@@ -107,7 +107,7 @@
                 </el-icon>
               </div>
             </div>
-          </div>
+          </div> -->
           <!-- Server/Host -->
           <div class="info-row">
             <div class="row-content">
@@ -157,7 +157,11 @@
   </teleport>
 
   <!-- 视频播放弹窗 -->
-  <video-dialog v-model="showVideoDialog" :video-url="fortexVideoUrl" />
+  <video-dialog
+    v-model="showVideoDialog"
+    :video-url="fortexVideoUrl"
+    :showUnderstoodButton="true"
+  />
 
   <!-- 添加修改密码弹窗 -->
   <change-password-dialog
@@ -439,7 +443,8 @@ const handleDownload = async platform => {
 <style lang="scss" scoped>
 .credentials-dialog {
   width: 295px;
-  height: 376px;
+
+  // height: 376px;
   padding: 20px 15px;
 
   // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;

@@ -69,7 +69,7 @@
         {{ t('BUTTONS.SUBMIT') }}
       </van-button>
     </div>
-    <div class="bottom-container"></div>
+    <!-- <div class="bottom-container"></div> -->
   </div>
 </template>
 
@@ -203,7 +203,8 @@ const handleSubmit = async () => {
 
 <style lang="scss" scoped>
 .forgot-password-page {
-  height: 100%;
+  z-index: 0;
+  min-height: 100%;
   padding: 44px 24px 0;
   background: #0d1b36;
   color: $text-white-0;
@@ -211,6 +212,19 @@ const handleSubmit = async () => {
   padding-bottom: constant(safe-area-inset-bottom);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('@/assets/images/login/login-banner-background_mobile.webp');
+    background-size: 100% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
 
   .form-container {
     position: relative;

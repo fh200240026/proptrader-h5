@@ -639,7 +639,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         ACCOUNT_SIZE: 'Saiz Akaun',
         ACCOUNT_TYPE: 'Jenis Akaun',
         CURRENT_PHASE: 'Fasa Saat Ini',
-        PLATFORM: 'Platform (MT5)',
+        PLATFORM: 'Platform',
         LAST_UPDATED: 'Dikemas kini Terakhir'
       },
       VALUES: {
@@ -2418,6 +2418,7 @@ time.<br/>
       SEARCH: 'Carian',
       SALES_QUANTITY: 'Kuantiti Jualan',
       SALES_AMOUNT: 'Jumlah Jualan',
+      INVITED_USERS: 'Pengguna yang Diundang',
       COMMISSION_DETAILS: 'Butiran Komisen',
       DETAILS: 'Butiran',
       BILL_PRODUCT: 'Produk Bil',

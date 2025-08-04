@@ -638,7 +638,7 @@ export const TEXTS = {
         ACCOUNT_SIZE: 'حجم الحساب',
         ACCOUNT_TYPE: 'نوع الحساب',
         CURRENT_PHASE: 'المرحلة الحالية',
-        PLATFORM: 'المنصة (MT5)',
+        PLATFORM: 'المنصة ',
         LAST_UPDATED: 'آخر تحديث'
       },
       VALUES: {
@@ -2397,6 +2397,7 @@ time.<br/>
       SEARCH: 'بحث',
       SALES_QUANTITY: 'كمية المبيعات',
       SALES_AMOUNT: 'مبلغ المبيعات',
+      INVITED_USERS: 'المستخدمين المدعوين',
       COMMISSION_DETAILS: 'تفاصيل العمولة',
       DETAILS: 'التفاصيل',
       BILL_PRODUCT: 'منتج الفاتورة',

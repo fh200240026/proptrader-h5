@@ -89,7 +89,13 @@ import { motion } from 'motion-v'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
-const viewMode = ref(route.query.isRegister === 'true' ? 'register' : 'login')
+const viewMode = ref(
+  route.query.isRegister === 'true'
+    ? 'register'
+    : route.query.isForgotPassword === 'true'
+      ? 'forgot-password'
+      : 'login'
+)
 const loginLoading = ref(false)
 const canLogin = ref(false)
 const loginRef = ref(null)
@@ -98,9 +104,15 @@ const forgotPasswordRef = ref(null)
 const inviteCode = ref(route.query.inviteCode || '')
 
 watch(
-  () => route.query.isRegister,
-  isRegister => {
-    switchView(isRegister === 'true' ? 'register' : 'login')
+  () => [route.query.isRegister, route.query.isForgotPassword],
+  ([isRegister, isForgotPassword]) => {
+    if (isRegister === 'true') {
+      switchView('register')
+    } else if (isForgotPassword === 'true') {
+      switchView('forgot-password')
+    } else {
+      switchView('login')
+    }
   }
 )
 
@@ -113,8 +125,13 @@ const switchView = mode => {
   const query = { ...route.query }
   if (mode === 'register') {
     query.isRegister = 'true'
+    delete query.isForgotPassword
+  } else if (mode === 'forgot-password') {
+    query.isForgotPassword = 'true'
+    delete query.isRegister
   } else {
     delete query.isRegister
+    delete query.isForgotPassword
   }
 
   router.replace({ query })

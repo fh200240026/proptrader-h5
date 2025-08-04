@@ -636,7 +636,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         ACCOUNT_SIZE: 'Quy mô tài khoản',
         ACCOUNT_TYPE: 'Loại tài khoản',
         CURRENT_PHASE: 'Giai đoạn hiện tại',
-        PLATFORM: 'Nền tảng (MT5)',
+        PLATFORM: 'Nền tảng',
         LAST_UPDATED: 'Cập nhật lần cuối'
       },
       VALUES: {
@@ -2418,6 +2418,7 @@ time.<br/>
       SEARCH: 'Tìm kiếm',
       SALES_QUANTITY: 'Số lượng bán',
       SALES_AMOUNT: 'Số tiền bán',
+      INVITED_USERS: 'Người dùng được mời',
       COMMISSION_DETAILS: 'Chi tiết hoa hồng',
       DETAILS: 'Chi tiết',
       BILL_PRODUCT: 'Sản phẩm hóa đơn',

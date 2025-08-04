@@ -646,7 +646,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         ACCOUNT_SIZE: 'Tamanho da Conta',
         ACCOUNT_TYPE: 'Tipo de Conta',
         CURRENT_PHASE: 'Fase Atual',
-        PLATFORM: 'Plataforma (MT5)',
+        PLATFORM: 'Plataforma',
         LAST_UPDATED: 'Última atualização'
       },
       VALUES: {
@@ -2430,6 +2430,7 @@ time.<br/>
       SEARCH: 'Pesquisar',
       SALES_QUANTITY: 'Quantidade de Vendas',
       SALES_AMOUNT: 'Valor das Vendas',
+      INVITED_USERS: 'Usuários Convidados',
       COMMISSION_DETAILS: 'Detalhes da Comissão',
       DETAILS: 'Detalhes',
       BILL_PRODUCT: 'Produto da Fatura',

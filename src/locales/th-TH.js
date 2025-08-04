@@ -633,7 +633,7 @@ export const TEXTS = {
         ACCOUNT_SIZE: 'ขนาดบัญชี',
         ACCOUNT_TYPE: 'ประเภทบัญชี',
         CURRENT_PHASE: 'ขั้นตอนปัจจุบัน',
-        PLATFORM: 'แพลตฟอร์ม (MT5)',
+        PLATFORM: 'แพลตฟอร์ม',
         LAST_UPDATED: 'อัปเดตล่าสุด'
       },
       VALUES: {
@@ -2403,6 +2403,7 @@ time.<br/>
       SEARCH: 'ค้นหา',
       SALES_QUANTITY: 'จำนวนการขาย',
       SALES_AMOUNT: 'จำนวนการขาย',
+      INVITED_USERS: 'ผู้ใช้งานที่ได้รับแนะนำ',
       COMMISSION_DETAILS: 'รายละเอียดค่าคอมมิชชั่น',
       DETAILS: 'รายละเอียด',
       BILL_PRODUCT: 'บิลสินค้า',

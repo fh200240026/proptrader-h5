@@ -25,6 +25,7 @@ const transformApiData = (response = {}) => {
       data = {
         salesNum: 0,
         salesAmount: 0,
+        inviteNum: 0,
         data: {
           pageCount: 0,
           dataCount: 0,
@@ -36,6 +37,7 @@ const transformApiData = (response = {}) => {
     return {
       salesNum: data.salesNum || 0,
       salesAmount: data.salesAmount || 0,
+      inviteNum: data.inviteNum || 0,
       pageCount: data.data?.pageCount || 0,
       dataCount: data.data?.dataCount || 0,
       records: (data.data?.data || []).map(item => ({
@@ -53,6 +55,7 @@ const transformApiData = (response = {}) => {
     return {
       salesNum: 0,
       salesAmount: 0,
+      inviteNum: 0,
       pageCount: 0,
       dataCount: 0,
       records: []

@@ -138,6 +138,10 @@
             <span class="stat-label">{{ t('AFFILIATE.APPLIED.SALES_AMOUNT') }}</span>
             <span class="stat-value">${{ commissionLogData.salesAmount || '0.00' }}</span>
           </div>
+          <div class="stat-item">
+            <span class="stat-label">{{ t('AFFILIATE.APPLIED.INVITED_USERS') }}</span>
+            <span class="stat-value">{{ commissionLogData.inviteNum || 0 }}</span>
+          </div>
         </div>
 
         <!-- 佣金明细表格 -->

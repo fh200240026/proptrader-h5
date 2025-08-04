@@ -175,6 +175,12 @@
                 </div>
               </div>
             </div>
+            <div class="data-row">
+              <div class="data-col">
+                <div class="data-label">{{ t('AFFILIATE.APPLIED.INVITED_USERS') }}:</div>
+                <div class="data-value invited-users">{{ commissionLogData.inviteNum || 0 }}</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1239,6 +1245,7 @@ const activeCommissionTab = ref('details')
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      margin-top: 5px;
 
       .data-col {
         display: flex;
@@ -1268,6 +1275,10 @@ const activeCommissionTab = ref('details')
 
           &.sales-amount {
             // color: #ff5e37;
+            color: $primary-color;
+          }
+
+          &.invited-users {
             color: $primary-color;
           }
         }
