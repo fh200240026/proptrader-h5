@@ -107,11 +107,8 @@ onMounted(async () => {
   sendBurialPoint()
 })
 
-onActivated(() => {
-  // 再次检查数据，如果需要则刷新
-  if (!homeDataStore.homeData || !homeNewStore.homeData) {
-    fetchAllHomeData()
-  }
+onActivated(async () => {
+  await fetchAllHomeData()
 })
 </script>
 

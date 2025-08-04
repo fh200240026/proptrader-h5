@@ -26,11 +26,11 @@ export const useHomeNewStore = defineStore('homeNew', () => {
       return fetchPromise
     }
 
-    // 如果已经有数据，直接返回
-    const hasData = homeData.value.banners?.length > 0
-    if (hasData) {
-      return homeData.value
-    }
+    // 如果已经有数据，直接返回 （注释,登录用户和未登录用户请求的结果不一致，不可缓存）
+    // const hasData = homeData.value.banners?.length > 0
+    // if (hasData) {
+    //   return homeData.value
+    // }
 
     fetchPromise = (async () => {
       try {
