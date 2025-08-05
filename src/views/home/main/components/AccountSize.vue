@@ -1089,7 +1089,7 @@ watch(selectedBalance, () => {
 <style lang="scss" scoped>
 .account-size-container {
   position: relative;
-  padding: 40px 16px 0;
+  padding: 0 16px;
   background: #03060c;
   color: #fff;
   overflow: hidden;

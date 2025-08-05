@@ -11,9 +11,12 @@
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
-        <banner />
-        <why-choose-us />
+        <!-- <banner /> -->
+        <!-- <why-choose-us /> -->
         <!-- <secondary-banner /> -->
+        <intro />
+        <promotion-banner />
+        <download-platforms />
         <account-size />
         <trader-testimonials />
         <trading-platforms />
@@ -36,6 +39,9 @@ import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import AccountSize from './components/AccountSize.vue'
+import Intro from './components/Intro.vue'
+import PromotionBanner from './components/PromotionBanner.vue'
+import DownloadPlatforms from './components/DownloadPlatforms.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'
 import SecondaryBanner from './components/SecondaryBanner.vue'
@@ -121,7 +127,7 @@ onActivated(async () => {
   margin-top: calc(constant(safe-area-inset-top));
 
   // background: linear-gradient(180deg, #003640 37%, #074854 100%);
-  background: #000;
+  background: #020b1d;
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
@@ -157,7 +163,8 @@ onActivated(async () => {
   }
 
   .home-fixed-logo {
-    height: 32px;
+    margin-left: 5px;
+    height: 21px;
     object-fit: contain;
   }
 

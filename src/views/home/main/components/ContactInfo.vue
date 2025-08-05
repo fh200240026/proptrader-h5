@@ -68,13 +68,15 @@ const { t } = useI18n()
     line-height: 1.5;
     margin: 8px 0 0;
   }
+
   .footer-info-text {
     margin-top: 32px;
     text-align: center;
   }
+
   .footer-copyright {
-    text-align: center;
     color: #fff;
+    text-align: center;
     margin-top: 16px;
   }
 }
