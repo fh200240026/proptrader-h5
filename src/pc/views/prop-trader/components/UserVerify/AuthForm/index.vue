@@ -30,12 +30,6 @@ const open = computed({
   }
 })
 
-const step = computed(() => {
-  return userVerifyStore.authStep === 0 || currentUserInfoStore.userInfo?.infoCompleteProgress === 0
-    ? 0
-    : 1
-})
-
 const formRef = ref()
 const handleCancel = () => {
   open.value = false
@@ -51,11 +45,7 @@ const handleSubmit = async () => {
       ...formData
     })
     ElMessage.success(t('PC.VERIFY.success'))
-    if (step.value !== 0) {
-      handleCancel()
-    } else {
-      userVerifyStore.authStep = 1
-    }
+    handleCancel()
     baseInfoStore.fetchBaseInfo()
     await currentUserInfoStore.getUserInfo()
   } catch (error) {
@@ -64,18 +54,6 @@ const handleSubmit = async () => {
     saveLoading.value = false
   }
 }
-
-// const isFirstOpen = ref(true)
-// watch(
-//   () => currentUserInfoStore.userInfo,
-//   () => {
-//     if ([0, 1].includes(currentUserInfoStore.userInfo?.infoCompleteProgress) && isFirstOpen.value) {
-//       open.value = true
-//       isFirstOpen.value = false
-//     }
-//   },
-//   { immediate: true }
-// )
 
 onMounted(() => {
   baseInfoStore.fetchBaseInfo()
