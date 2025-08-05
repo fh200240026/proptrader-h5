@@ -30,6 +30,9 @@
         <div class="promotion-card" @click="handleBannerClick(banner)">
           <div class="promotion-content">
             <img :src="banner.picUrl" alt="banner" class="banner-img" />
+            <button class="lets-go-button" @click.stop="handleBannerClick(banner)">
+              Let's Go!
+            </button>
           </div>
         </div>
       </swiper-slide>
@@ -41,7 +44,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Pagination } from 'swiper/modules'
@@ -121,11 +124,46 @@ defineOptions({
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 10px;
+}
+
+.lets-go-button {
+  position: absolute;
+  bottom: 15px;
+  left: 25px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 20px;
+  color: #3b76ec;
+  font-family: Poppins;
+  font-size: 10px;
+  font-weight: bold;
+  font-weight: 400;
+  text-align: center;
+  background-color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+
+  &:hover {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.95);
+  }
 }
 
 // Loading样式
-
 .loading-container {
   width: 100%;
 }
@@ -158,10 +196,9 @@ defineOptions({
 }
 
 // 自定义分页器样式
-
 :deep(.swiper-pagination) {
   position: absolute;
-  bottom: 12px;
+  bottom: 5px;
   left: 50%;
   z-index: 10;
   display: flex;
