@@ -160,11 +160,12 @@ $scroll-height: 175px;
 }
 
 .scroll-con {
-  width: 1150px;
+  width: 100%;
   max-width: 100%;
   height: $scroll-height;
   border-radius: 0.8em;
   background-color: $bg-dark-12;
+  margin: 0 auto;
 
   .swiper-con {
     height: 100%;
