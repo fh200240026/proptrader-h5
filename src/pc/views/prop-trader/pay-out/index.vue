@@ -19,6 +19,7 @@
             type="primary"
             size="large"
             class="request-payout-btn"
+            :loading="requestPayoutLoading"
             @click="handleRequestPayout"
           >
             <el-icon><Key /></el-icon>
@@ -110,12 +111,12 @@
   <DetailDialog v-model:open="open" :data="erweiDetail" />
 
   <!-- Payout Not Available 弹窗 -->
-  <CommonDialog
-    v-model="payoutNotAvailableVisible"
+  <InfoPopover
+    v-model:visible="payoutNotAvailableVisible"
     :title="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.TITLE')"
-    :description="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
-    :primary-button-text="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
-    @primary-action="handleStartChallenge"
+    :content="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
+    :confirmText="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
+    @confirm="handleStartChallenge"
   />
 </template>
 
@@ -124,11 +125,13 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRouter, useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { Key } from '@element-plus/icons-vue'
 import { useWithdrawLogStore } from '@/stores/withdraw-log'
 import { ROUTES } from '@/constants/routes'
+import { withdrawablePropAccountApi } from '@/server/api/withdrawable-prop-account'
 import DetailDialog from './DetailDialog.vue'
-import CommonDialog from '@/pc/components/common/CommonDialog.vue'
+import InfoPopover from '@/pc/components/common/InfoPopover.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -191,18 +194,35 @@ const handleShowDetail = item => {
 
 // Payout Not Available 弹窗相关
 const payoutNotAvailableVisible = ref(false)
+// 请求提现按钮加载状态
+const requestPayoutLoading = ref(false)
 
 // 跳转到请求提现页面
-const handleRequestPayout = () => {
-  // 检查是否有数据
-  if (!details.value || details.value.length === 0) {
-    // 无数据时弹出弹窗
-    payoutNotAvailableVisible.value = true
-    return
-  }
+const handleRequestPayout = async () => {
+  if (requestPayoutLoading.value) return
 
-  // 有数据时正常跳转
-  router.push({ name: ROUTES.PC.REQUEST_PAYOUT })
+  requestPayoutLoading.value = true
+  try {
+    // 检查是否有可提现账户
+    const res = await withdrawablePropAccountApi()
+    const accountList = res.data || []
+
+    if (accountList.length === 0) {
+      // 无可提现账户时弹出弹窗
+      payoutNotAvailableVisible.value = true
+      return
+    }
+
+    // 有可提现账户时正常跳转
+    router.push({ name: ROUTES.PC.REQUEST_PAYOUT })
+  } catch (error) {
+    console.error('Failed to fetch withdrawable accounts:', error)
+    ElMessage.error(t('ME.PAY_OUT.MESSAGES.ERROR') || '获取可提现账户失败')
+    // 请求失败也显示弹窗
+    payoutNotAvailableVisible.value = true
+  } finally {
+    requestPayoutLoading.value = false
+  }
 }
 
 // 处理 Start Challenge 按钮点击
