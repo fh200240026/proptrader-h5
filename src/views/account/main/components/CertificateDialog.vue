@@ -426,8 +426,8 @@ const saveImage = async () => {
 
     .qrcode-container {
       position: absolute;
-      top: 150px;
-      right: 45px;
+      top: 160px;
+      right: 60px;
       display: flex;
       justify-content: center;
       align-items: center;

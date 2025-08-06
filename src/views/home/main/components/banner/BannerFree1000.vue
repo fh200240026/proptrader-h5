@@ -76,9 +76,7 @@ const handleButtonClick = () => {
     letter-spacing: 0;
     font-variation-settings: 'opsz' auto;
     background-clip: text;
-    background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-fill-color: transparent;
   }
 
   .subtitle {

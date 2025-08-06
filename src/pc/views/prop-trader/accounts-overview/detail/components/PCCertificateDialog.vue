@@ -26,6 +26,7 @@
                 {{ t(`CERTIFICATE.DIALOG.PHASE.STEP${stepNumber}.PRESENTED_TO`) }}
               </div>
               <div class="user-name">{{ account?.userName || 'Xxx Xxxxxx' }}</div>
+              <!-- <div class="user-name">&nbsp;</div> -->
 
               <div class="description">
                 {{ t(`CERTIFICATE.DIALOG.PHASE.STEP${stepNumber}.DESCRIPTION`) }}
@@ -49,6 +50,7 @@
             <div class="signature-section">
               <div class="date-section">
                 <div class="account-amount">${{ account?.balance || 'Account Amount' }}</div>
+                <!-- <div class="account-amount">&nbsp;</div> -->
                 <div class="divider"></div>
                 <div class="account-label">{{ t('CERTIFICATE.DIALOG.LABELS.ACCOUNT_AMOUNT') }}</div>
               </div>
@@ -336,8 +338,9 @@ const saveImage = async () => {
 
       .user-name {
         // background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
-        // background: transparent;
-        background: #000;
+        background: transparent;
+
+        // background: #000;
         color: $primary-color;
         font-size: 25px;
         font-weight: 800;

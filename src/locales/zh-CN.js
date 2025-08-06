@@ -144,7 +144,7 @@ export const TEXTS = {
       NUMBER: '步骤 01',
       TITLE: '挑战阶段',
       DESCRIPTION:
-        'Vebson 挑战赛旨在教育交易者并帮助他们掌握有效的交易习惯。参与者通过遵守我们基于基本风险管理原则的交易目标来展示他们的技能。成功完成 Vebson 挑战赛后，交易者将晋级到评估阶段。',
+        'V Prop Trader 挑战赛旨在教育交易者并帮助他们掌握有效的交易习惯。参与者通过遵守我们基于基本风险管理原则的交易目标来展示他们的技能。成功完成 V Prop Trader 挑战赛后，交易者将晋级到评估阶段。',
       RULES: {
         PROFIT: '盈利目标 10%',
         LOSS: '亏损限制 10%',
@@ -155,7 +155,7 @@ export const TEXTS = {
       NUMBER: '步骤 02',
       TITLE: '评估阶段',
       DESCRIPTION:
-        '评估阶段确认交易者在 Vebson 挑战赛中展示的技能。在这个阶段，交易目标被简化，盈利目标减半，而最大亏损规则保持不变。成功完成后，交易者将被认可为 Prop Trader。',
+        '评估阶段确认交易者在 V Prop Trader 挑战赛中展示的技能。在这个阶段，交易目标被简化，盈利目标减半，而最大亏损规则保持不变。成功完成后，交易者将被认可为 Prop Trader。',
       RULES: {
         PROFIT: '盈利目标 5%',
         LOSS: '亏损限制 10%',
@@ -457,7 +457,7 @@ export const TEXTS = {
         READ_ONLY_PASSWORD:
           '使用此密码登录您的账户仅查看结果。投资者密码是只读的，不允许执行或管理交易。'
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: '如何登录 Fortex?',
       CHANGE_PASSWORD_DIALOG: {
@@ -943,7 +943,7 @@ export const TEXTS = {
       BANK: '银行',
       CONTACT: '联系我们',
       CONTACT_DESCRIPTION:
-        'Vebson 的全球多语言团队随时为您提供帮助和服务，以获得无与伦比的交易体验',
+        'V Prop Trader 的全球多语言团队随时为您提供帮助和服务，以获得无与伦比的交易体验',
       IB_PROGRAM: 'IB 程序',
       SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
@@ -1543,7 +1543,7 @@ export const TEXTS = {
       SIMULATED_FUNDS: '模拟资金',
       START_FROM: '从只有',
       START_FROM_ONLY: '从只有 $19.8',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: '评论70 Great',
       JOIN_TRADERS_COUNT: '加入100,000+交易者',
       NORMAL_TEXT: '您的技能',
@@ -1584,15 +1584,38 @@ export const TEXTS = {
         SUBTITLE: '仅限一次性使用',
         CHALLENGE_NOW: '立即挑战'
       },
+      SERVICE: {
+        TITLE: '联系您的客户经理获取$1K免费账户',
+        BUTTON: '联系客户经理',
+        PROMOTION_MAIN_TITLE: '兑换免费<br /><span class="highlight">$ 1K</span> 挑战',
+        PROMOTION_SUBTITLE: '立即联系您的客户经理！',
+        PROMOTION_BUTTON: '开始吧！'
+      },
+      FREE_1000: {
+        TITLE_LINE1: '免费$1000',
+        TITLE_LINE2: '资金账户',
+        SUBTITLE: '仅限新客户',
+        CHALLENGE_NOW: '立即挑战',
+        PROMOTION_TITLE: '免费 <span class="highlight">$1000</span><br />资金账户<br />为所有人',
+        PROMOTION_BUTTON: '开始吧！'
+      },
       STAR_FROM: {
         TITLE_LINE1: '从$9.99起',
         TITLE_LINE2: '全球最低价!',
-        CHALLENGE_NOW: '立即挑战'
+        CHALLENGE_NOW: '立即挑战',
+        PROMOTION_GLOBAL_DEAL: '全球优惠',
+        PROMOTION_CHALLENGE_TITLE: '挑战',
+        PROMOTION_PRICE_TAG: '仅需 <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: '开始吧！'
       },
       PROMOTIONS_OFF: {
         TITLE: '[[large]]最大促销[[/large]]</br>所有挑战赛</br>高达[[large]]50%折扣[[/large]]',
         DESC: '仅限100个名额',
         BUTTON: '立即加入'
+      },
+      EXTRA_OFF50: {
+        TITLE: '高达 <span class="highlight">50%</span> 折扣 +<br />额外优惠<br />使用优惠券',
+        BUTTON: '开始吧！'
       }
     },
     ACCOUNTSIZE: {
@@ -1661,7 +1684,7 @@ export const TEXTS = {
       TRADER_COUNTRY: '交易者国家'
     },
     WHY_CHOOSE_US: {
-      TITLE: '为什么选择Vebson？',
+      TITLE: '为什么选择V Prop Trader？',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: '累计收入',
       TOP_EARNING_TRADER: '顶级盈利交易者',
@@ -1903,10 +1926,10 @@ time.<br/>
 
     CHALLENGE_PHASE: '挑战阶段',
     CHALLENGE_PHASE_DESC:
-      'Vebson 挑战赛旨在教育交易者并帮助他们掌握有效的交易习惯。参与者通过遵守我们基于基本风险管理原则的交易目标来展示他们的技能。成功完成 Vebson 挑战赛后，交易者晋级到评估阶段。',
+      'V Prop Trader 挑战赛旨在教育交易者并帮助他们掌握有效的交易习惯。参与者通过遵守我们基于基本风险管理原则的交易目标来展示他们的技能。成功完成 V Prop Trader 挑战赛后，交易者晋级到评估阶段。',
     EVALUATION_PHASE: '评估阶段',
     EVALUATION_PHASE_DESC:
-      '评估阶段确认交易者在 Vebson 挑战赛中展示的技能。在这个阶段，交易目标被简化，盈利目标减半，而最大亏损规则保持不变。成功完成后，交易者将被认可为 Prop Traders。',
+      '评估阶段确认交易者在 V Prop Trader 挑战赛中展示的技能。在这个阶段，交易目标被简化，盈利目标减半，而最大亏损规则保持不变。成功完成后，交易者将被认可为 Prop Traders。',
     BECOME_PROP_TRADER: '成为 Prop Trader',
     BECOME_PROP_TRADER_DESC:
       '通过成功完成两个阶段，交易者展示了他们的交易技能。作为 Prop Trader，他们被授予资金交易账户的访问权限，允许他们进行交易并赚取利润。此外，Prop Traders 有资格获得挑战阶段支付的费用的退款。',
@@ -2023,7 +2046,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: '现在可用 $19.8 的 $2,000 挑战',
-      NOTE: '仅限 Vebson 的 $2000 挑战的首次购买',
+      NOTE: '仅限 V Prop Trader 的 $2000 挑战的首次购买',
       BUTTON: '立即开始'
     },
     FREE_TRIAL: {
@@ -2310,7 +2333,7 @@ time.<br/>
           PRESENTED_TO: '荣誉授予 :',
           DESCRIPTION: '已成功完成并通过V Prop交易评估阶段',
           RECOGNITION:
-            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
+            '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用V Prop Trader资金进行交易的机会。',
           WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
         }
       },
@@ -2328,7 +2351,7 @@ time.<br/>
     STEP2: {
       DESCRIPTION: '已成功完成并通过[[highlight]]V Prop交易评估阶段[[/highlight]]',
       RECOGNITION:
-        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用Vebson资金进行交易的机会。',
+        '在挑战期间表现出的卓越表现、纪律性和交易能力，{userName}已获得作为认证Prop交易者使用V Prop Trader资金进行交易的机会。',
       WELCOME: '欢迎您加入V Prop交易者社区，我们期待您持续取得成功。'
     },
     LABELS: {
@@ -2728,13 +2751,13 @@ export const PC_TEXT = {
           TITLE: '交易技能评估',
           CHALLENGE_PHASE: '挑战阶段',
           CHALLENGE_PHASE_CONTENT:
-            'Vebson挑战旨在帮助交易者养成有效的交易习惯。参与者需遵守我们的交易目标，这些目标基于重要的风险管理原则。成功完成Vebson挑战后，交易者将进入评估阶段。',
+            'V Prop Trader挑战旨在帮助交易者养成有效的交易习惯。参与者需遵守我们的交易目标，这些目标基于重要的风险管理原则。成功完成V Prop Trader挑战后，交易者将进入评估阶段。',
           CHALLENGE_PHASE_LI_1: '盈利目标10%',
           CHALLENGE_PHASE_LI_2: '亏损限制10%',
           CHALLENGE_PHASE_LI_3: '无时间限制',
           EVALUATION_PHASE: '评估阶段',
           EVALUATION_PHASE_CONTENT:
-            '评估阶段确认交易者在Vebson挑战中展现的技能。本阶段交易目标更为简化，盈利目标减半，最大亏损规则保持不变。成功完成后，交易者将被认定为V Prop Trader。',
+            '评估阶段确认交易者在V Prop Trader挑战中展现的技能。本阶段交易目标更为简化，盈利目标减半，最大亏损规则保持不变。成功完成后，交易者将被认定为V Prop Trader。',
           EVALUATION_PHASE_LI_1: '盈利目标5%',
           EVALUATION_PHASE_LI_2: '亏损限制10%',
           EVALUATION_PHASE_LI_3: '无时间限制'
@@ -2880,7 +2903,7 @@ export const PC_TEXT = {
     },
     FUND: {
       DEPOSIT_PAGE_TITLE:
-        '请注意：<br /><br />1. Vebson严格不接受第三方支付。存入您交易账户的所有资金必须与您的Vebson交易账户同名。<br /><br />2.客户确认在处理存款请求时，可能需要提供有关存款来源、客户总体财富以及Vebson认为必要的任何其他信息以识别资金来源，并同意提供Vebson要求的所有信息。未能提供所需信息可能会导致您的请求处理严重延迟。Vebson不对因此类延迟造成的任何延误或损失负责。<br /><br />3.客户理解提交存款请求并不构成Vebson对资金的接受。如果您的账户接近或处于保证金追缴状态，请确保您有其他安排。<br /><br />4.Vebson不对支付系统造成的任何延迟/错误负责。<br /><br />5.Vebson不对发送资金的金融机构或第三方支付提供商可能向您收取的任何费用（即兑换费、预付现金费用等）负责。',
+        '请注意：<br /><br />1. V Prop Trader严格不接受第三方支付。存入您交易账户的所有资金必须与您的V Prop Trader交易账户同名。<br /><br />2.客户确认在处理存款请求时，可能需要提供有关存款来源、客户总体财富以及V Prop Trader认为必要的任何其他信息以识别资金来源，并同意提供V Prop Trader要求的所有信息。未能提供所需信息可能会导致您的请求处理严重延迟。V Prop Trader不对因此类延迟造成的任何延误或损失负责。<br /><br />3.客户理解提交存款请求并不构成V Prop Trader对资金的接受。如果您的账户接近或处于保证金追缴状态，请确保您有其他安排。<br /><br />4.V Prop Trader不对支付系统造成的任何延迟/错误负责。<br /><br />5.V Prop Trader不对发送资金的金融机构或第三方支付提供商可能向您收取的任何费用（即兑换费、预付现金费用等）负责。',
       DEPOSIT: {
         temporarily: '本地银行转账暂时维护中，请选择其他存款方式',
         local: '本地转账',

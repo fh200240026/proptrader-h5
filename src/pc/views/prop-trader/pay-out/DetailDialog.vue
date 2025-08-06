@@ -10,40 +10,59 @@
   >
     <div class="certificate-container">
       <div class="detail-content" ref="contentRef">
-        <div class="header">
-          <!-- <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" /> -->
-          <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
-        </div>
-        <!-- <div class="line-con">
-          <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
-          <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
-        </div> -->
-        <div class="info-con">
-          <div class="info-text">
-            <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:</div>
-            <div class="name">{{ data.userName }}</div>
-            <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.YOUR_REWARD') }}</div>
-            <div class="price">${{ data.amount }}</div>
-          </div>
-          <div class="info-erwei">
-            <qrcode-vue
-              value="https://vproptrader.com"
-              :size="70"
-              level="H"
-              render-as="svg"
-              class="erwei-qrcode"
-            ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
-          </div>
-        </div>
-        <div class="info-footer">
-          <div class="footer-item">
-            <div class="footer-text">{{ formatDate }}</div>
-            <div class="footer-title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.DATE') }}</div>
-          </div>
-          <div class="footer-item">
-            <div class="footer-text ceo">{{ data.ceoName }}</div>
-            <div class="footer-title">CEO</div>
+        <div class="bg-wrapper">
+          <img
+            class="bg-img"
+            src="@/assets/images/certificate/certificate-dialog-background.webp"
+            @load="handleImageLoad"
+            v-loading="!imageLoaded"
+          />
+          <div class="dialog-content">
+            <div class="header">
+              <!-- <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" /> -->
+              <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
+            </div>
+            <!-- <div class="line-con">
+              <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
+              <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
+            </div> -->
+            <div class="info-con">
+              <div class="info-text">
+                <div class="title">
+                  {{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:
+                </div>
+                <div class="name">{{ data.userName }}</div>
+                <!-- <div class="name">&nbsp;</div> -->
+                <div class="title">
+                  {{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.YOUR_REWARD') }}
+                </div>
+                <div class="price">${{ data.amount }}</div>
+                <!-- <div class="price">&nbsp;</div> -->
+              </div>
+              <div class="info-erwei">
+                <qrcode-vue
+                  :value="certificateUrl"
+                  :size="70"
+                  level="H"
+                  render-as="svg"
+                  class="erwei-qrcode"
+                ></qrcode-vue>
+                <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
+              </div>
+            </div>
+            <div class="info-footer">
+              <div class="footer-item">
+                <div class="footer-text">{{ formatDate }}</div>
+                <!-- <div class="footer-text">&nbsp;</div> -->
+                <div class="footer-title">
+                  {{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.DATE') }}
+                </div>
+              </div>
+              <div class="footer-item">
+                <div class="footer-text ceo">{{ data.ceoName }}</div>
+                <div class="footer-title">CEO</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -61,7 +80,7 @@
 </template>
 
 <script setup>
-import { watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { getPayoutCertificate } from '@/server/api/withdraw-log'
@@ -89,6 +108,7 @@ const open = computed({
 const { t } = useI18n()
 
 const data = ref({})
+const imageLoaded = ref(false)
 
 const init = async () => {
   try {
@@ -110,6 +130,11 @@ watch(
     }
   }
 )
+
+// 证书URL
+const certificateUrl = computed(() => {
+  return `https://vproptrader.com/`
+})
 
 // 格式化的日期 - 根据账户步骤获取对应的通过时间
 const formatDate = computed(() => {
@@ -142,6 +167,11 @@ const formatDate = computed(() => {
 const saving = ref(false)
 const contentRef = ref(null)
 
+// 图片加载完成
+const handleImageLoad = () => {
+  imageLoaded.value = true
+}
+
 // 保存图片到相册
 const saveImage = async () => {
   if (saving.value) return
@@ -157,7 +187,7 @@ const saveImage = async () => {
     // 使用html2canvas将DOM元素转为canvas
     const canvas = await html2canvas(contentRef.value, {
       useCORS: true,
-      scale: 3.3334,
+      scale: 2,
       backgroundColor: null
     })
 
@@ -207,13 +237,31 @@ const handleClose = () => {
     position: relative;
     width: 540px;
     height: 540px;
-    border-radius: 0 !important;
+  }
 
-    // background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
-    background-image: url('@/assets/images/certificate/certificate-dialog-background.webp');
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+  .bg-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dialog-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
     color: #000 !important;
   }
 
@@ -316,8 +364,8 @@ const handleClose = () => {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 51px;
-        height: 51px;
+        width: 38px;
+        height: 38px;
         padding: 3px;
         transform: translate(-50%, -50%);
         background-color: #fff;

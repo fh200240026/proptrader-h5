@@ -27,13 +27,12 @@
     >
       <!-- 展示banner数据 -->
       <swiper-slide v-for="banner in banners" :key="banner.id">
-        <div class="promotion-card" @click="handleBannerClick(banner)">
-          <div class="promotion-content">
-            <img :src="banner.picUrl" alt="banner" class="banner-img" />
-            <button class="lets-go-button" @click.stop="handleBannerClick(banner)">
-              Let's Go!
-            </button>
-          </div>
+        <div class="promotion-card">
+          <component
+            :is="resolvePromotionComponent(banner.id)"
+            :banner-data="banner"
+            @handleBannerClick="handleBannerClick"
+          />
         </div>
       </swiper-slide>
     </swiper>
@@ -44,7 +43,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRouter } from 'vue-router'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Pagination } from 'swiper/modules'
@@ -61,6 +60,48 @@ const router = useRouter()
 const homeNewStore = useHomeNewStore()
 const { homeData, loading } = storeToRefs(homeNewStore)
 const { checkIsLogin } = useAuthStore()
+
+// 动态导入推广轮播组件
+const PromotionDefault = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionStarForm.vue')
+)
+const PromotionEducation = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionService.vue')
+)
+const PromotionFree1000 = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionFree1000.vue')
+)
+const PromotionStarForm = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionStarForm.vue')
+)
+
+const PromotionService = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionService.vue')
+)
+
+const PromotionExtraOff50 = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionExtraOff50.vue')
+)
+
+// bannerId到组件的映射表
+const promotionIdToComponentMap = {
+  '1928326217374760961': PromotionFree1000,
+  '1934116029532934146': PromotionStarForm,
+  '1923254591629246465': PromotionService,
+  '1953005470909411329': PromotionExtraOff50
+}
+
+// 解析推广组件
+const resolvePromotionComponent = bannerId => {
+  const component = promotionIdToComponentMap[bannerId]
+  if (!component) {
+    console.warn(
+      `PromotionBanner.vue: No component mapped for banner ID: ${bannerId}. Using default component.`
+    )
+    return PromotionDefault // 如果没有找到映射，使用默认组件
+  }
+  return component
+}
 
 // 获取banner数据
 const banners = computed(() => {
@@ -110,57 +151,7 @@ defineOptions({
   width: 100%;
   aspect-ratio: 347 / 132;
   overflow: hidden;
-  cursor: pointer;
   border-radius: 10px;
-}
-
-.promotion-content {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.banner-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.lets-go-button {
-  position: absolute;
-  bottom: 15px;
-  left: 25px;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 80px;
-  height: 20px;
-  color: #3b76ec;
-  font-family: Poppins;
-  font-size: 10px;
-  font-weight: bold;
-  font-weight: 400;
-  text-align: center;
-  background-color: #fff;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-style: normal;
-  line-height: normal;
-  text-transform: capitalize;
-
-  &:hover {
-    transform: scale(0.95);
-    opacity: 0.9;
-  }
-
-  &:active {
-    opacity: 0.9;
-    transform: scale(0.95);
-  }
 }
 
 // Loading样式

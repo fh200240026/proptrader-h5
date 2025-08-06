@@ -467,7 +467,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         READ_ONLY_PASSWORD:
           'Use this password to log in to your account to overview your results only. The Investor password is on a read-only basis and does not allow execution or management of trades.'
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: 'How to log in to Fortex?',
       CHANGE_PASSWORD_DIALOG: {
@@ -1574,7 +1574,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       SIMULATED_FUNDS: 'Simulated Funds',
       START_FROM: 'Start from only',
       START_FROM_ONLY: 'Start from only $19.8',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: 'Reviews70 Great',
       JOIN_TRADERS_COUNT: 'Join 100,000+ Traders',
       NORMAL_TEXT: 'Your Skill',
@@ -1600,13 +1600,19 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       },
       SERVICE: {
         TITLE: 'Contact Your Account Manager to get $1K Free Account',
-        BUTTON: 'Contact Account Manager'
+        BUTTON: 'Contact Account Manager',
+        PROMOTION_MAIN_TITLE: 'Redeem A Free<br /><span class="highlight">$ 1K</span> Challenge',
+        PROMOTION_SUBTITLE: 'Contact Your Account Manager Now!',
+        PROMOTION_BUTTON: "Let's Go!"
       },
       FREE_1000: {
         TITLE_LINE1: 'Free $1000',
         TITLE_LINE2: 'Funded Account',
         SUBTITLE: 'New customer only',
-        CHALLENGE_NOW: 'Challenge now'
+        CHALLENGE_NOW: 'Challenge now',
+        PROMOTION_TITLE:
+          'Free <span class="highlight">$1000</span><br />Funded Account<br />For All',
+        PROMOTION_BUTTON: "Let's Go!"
       },
       FUNDED2000: {
         TITLE_LINE1: 'Get Funded with',
@@ -1618,13 +1624,22 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       STAR_FROM: {
         TITLE_LINE1: 'Start from $9.99',
         TITLE_LINE2: "World's lowest price!",
-        CHALLENGE_NOW: 'Challenge now'
+        CHALLENGE_NOW: 'Challenge now',
+        PROMOTION_GLOBAL_DEAL: 'Global Deal',
+        PROMOTION_CHALLENGE_TITLE: 'CHALLENGE',
+        PROMOTION_PRICE_TAG: 'Just <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: "Let's Go!"
       },
       PROMOTIONS_OFF: {
         TITLE:
           '[[large]]Biggest Sale[[/large]]</br>is on all challenges</br>up to [[large]]50% off[[/large]]',
         DESC: 'Only 100 quote places',
         BUTTON: 'Join now'
+      },
+      EXTRA_OFF50: {
+        TITLE:
+          'Up To <span class="highlight">50%</span> Off +<br />Extra Savings<br />With Coupons',
+        BUTTON: "Let's Go!"
       }
     },
     ACCOUNTSIZE: {
@@ -1693,7 +1708,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       TRADER_COUNTRY: 'Trader Country'
     },
     WHY_CHOOSE_US: {
-      TITLE: 'Why Choose Vebson?',
+      TITLE: 'Why Choose V Prop Trader?',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Cumulative Revenue',
       TOP_EARNING_TRADER: 'Top-Earning Trader',
@@ -2108,7 +2123,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: 'The $2,000 Challenge is now available for just $19.8',
-      NOTE: "Only the first purchase of Vebson's $2000 Challenge is eligible",
+      NOTE: "Only the first purchase of V Prop Trader's $2000 Challenge is eligible",
       BUTTON: 'Start now'
     },
     FREE_TRIAL: {
@@ -2257,7 +2272,7 @@ time.<br/>
     COUNTRY_ANOTHER: 'Select Another Country'
   },
   GUIDE: {
-    STEP01_TITLE: 'We Trust Vebson'
+    STEP01_TITLE: 'We Trust V Prop Trader'
   },
   FREE_ACCOUNT: {
     TITLE: 'FREE ACCOUNT',
@@ -2402,7 +2417,7 @@ time.<br/>
           PRESENTED_TO: 'Proudly presented to :',
           DESCRIPTION: 'has successfully completed and passed the V Prop Trading Evaluation Phase',
           RECOGNITION:
-            "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
+            "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with V Prop Trader's funded capital as a Verified Prop Trader.",
           WELCOME:
             'We welcome you to the V Prop Trader Community and look forward to your continued success.'
         }
@@ -2425,7 +2440,7 @@ time.<br/>
       DESCRIPTION:
         'has successfully completed and passed the [[highlight]]V Prop Trading Evaluation Phase[[/highlight]]',
       RECOGNITION:
-        "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with Vebson's funded capital as a Verified Prop Trader.",
+        "In recognition of exceptional performance, discipline, and trading proficiency demonstrated during the challenge, {userName} has earned the opportunity to trade with V Prop Trader's funded capital as a Verified Prop Trader.",
       WELCOME:
         'We welcome you to the V Prop Trader Community and look forward to your continued success.'
     },
@@ -2982,19 +2997,19 @@ export const PC_TEXT = {
       DEPOSIT_PAGE_TITLE: `Please Note:
   <br />
   <br />
-  1.Vebson strictly does not accept third-party payments. All funds deposited into your trading account must be under the same name as your Vebson trading account.
+  1.V Prop Trader strictly does not accept third-party payments. All funds deposited into your trading account must be under the same name as your V Prop Trader trading account.
   <br />
   <br />
-  2.Clients acknowledge that they may be required to provide information on the source(s) of the deposit(s), the Clients’ wealth in general and any other information Vebson deems necessary to identify the source of funds when processing a deposit request and agree to provide all information required by Vebson. Failure to provide the required information may result in significant delaysin the process of your requests. Vebson will not be responsible for any delays or losses suffered as results of that delay.
+  2.Clients acknowledge that they may be required to provide information on the source(s) of the deposit(s), the Clients’ wealth in general and any other information V Prop Trader deems necessary to identify the source of funds when processing a deposit request and agree to provide all information required by V Prop Trader. Failure to provide the required information may result in significant delaysin the process of your requests. V Prop Trader will not be responsible for any delays or losses suffered as results of that delay.
   <br />
   <br />
-  3.Client understands that submitting a deposit request does not constitute an acceptance of funds by Vebson. If your account is close to or in a margin call, please make sure you have other arrangements in place.
+  3.Client understands that submitting a deposit request does not constitute an acceptance of funds by V Prop Trader. If your account is close to or in a margin call, please make sure you have other arrangements in place.
   <br />
   <br />
-  4.Vebson will not be responsible for any delays/errors caused by payments systems.
+  4.V Prop Trader will not be responsible for any delays/errors caused by payments systems.
   <br />
   <br />
-  5.Vebson will not be responsible any fees (i.e. conversion fees, cash in advance fees, etc.) that the sending financial institution or third-party payment providers may charge you for sending payments.`,
+  5.V Prop Trader will not be responsible any fees (i.e. conversion fees, cash in advance fees, etc.) that the sending financial institution or third-party payment providers may charge you for sending payments.`,
       DEPOSIT: {
         temporarily:
           'Local bank transfer is temporarily under maintenance, please choose another deposit method',

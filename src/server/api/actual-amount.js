@@ -8,7 +8,7 @@ export const getActualAmountApi = ({ currency, amount, type }) => {
       method: 'GET',
       params: {
         currency,
-        amount,
+        amount: Number(amount), // 统一转换为数字类型
         type
       }
     },

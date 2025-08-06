@@ -94,8 +94,10 @@ const appButtons = ref([
     width: 150px;
     transition: opacity 0.3s ease;
 
-    &:hover {
+    &:hover,
+    &:active {
       opacity: 0.8;
+      scale: 0.95;
     }
 
     img {

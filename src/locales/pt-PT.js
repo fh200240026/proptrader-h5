@@ -146,7 +146,7 @@ export const TEXTS = {
       NUMBER: 'ETAPA 01',
       TITLE: 'Fase de Desafio',
       DESCRIPTION:
-        'O Desafio Vebson foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio Vebson, os traders avançam para a fase de avaliação.',
+        'O Desafio V Prop Trader foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio V Prop Trader, os traders avançam para a fase de avaliação.',
       RULES: {
         PROFIT: 'Meta de lucro 10%',
         LOSS: 'Limites de perda 10%',
@@ -157,7 +157,7 @@ export const TEXTS = {
       NUMBER: 'ETAPA 02',
       TITLE: 'Fase de Avaliação',
       DESCRIPTION:
-        'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio Vebson. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
+        'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio V Prop Trader. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
       RULES: {
         PROFIT: 'Meta de lucro 5%',
         LOSS: 'Limites de perda 10%',
@@ -461,7 +461,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         READ_ONLY_PASSWORD:
           'Use esta palavra-passe para fazer login na sua conta apenas para ver os seus resultados. A palavra-passe do Investidor é apenas de leitura e não permite execução ou gestão de negociações.'
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: 'Como fazer login no Fortex?',
       CHANGE_PASSWORD_DIALOG: {
@@ -959,7 +959,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       BANK: 'Banco',
       CONTACT: 'Contacte-nos',
       CONTACT_DESCRIPTION:
-        'A equipa multilingue global da Vebson está disponível para ajudar e atendê-lo para uma experiência de negociação sem igual',
+        'A equipa multilingue global da V Prop Trader está disponível para ajudar e atendê-lo para uma experiência de negociação sem igual',
       IB_PROGRAM: 'Programa IB',
       SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
@@ -1567,7 +1567,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       SIMULATED_FUNDS: 'Fundos Simulados',
       START_FROM: 'Comece a partir de',
       START_FROM_ONLY: 'Comece a partir de apenas $19.8',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: 'Avaliações70 Excelente',
       JOIN_TRADERS_COUNT: 'Junte-se a mais de 100.000 Traders',
       NORMAL_TEXT: 'A Sua Competência',
@@ -1594,13 +1594,19 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       },
       SERVICE: {
         TITLE: 'Contacte o Seu Gestor de Conta para obter uma Conta Gratuita de $1K',
-        BUTTON: 'Contactar Gestor de Conta'
+        BUTTON: 'Contactar Gestor de Conta',
+        PROMOTION_MAIN_TITLE: 'Resgatar Desafio<br /><span class="highlight">$ 1K</span> Grátis',
+        PROMOTION_SUBTITLE: 'Contacte o Seu Gestor de Conta Agora!',
+        PROMOTION_BUTTON: 'Vamos!'
       },
       FREE_1000: {
         TITLE_LINE1: 'Conta Financiada',
         TITLE_LINE2: '$1000 Grátis',
         SUBTITLE: 'Apenas para novos clientes',
-        CHALLENGE_NOW: 'Iniciar Desafio'
+        CHALLENGE_NOW: 'Iniciar Desafio',
+        PROMOTION_TITLE:
+          'Grátis <span class="highlight">$1000</span><br />Conta Financiada<br />Para Todos',
+        PROMOTION_BUTTON: 'Vamos!'
       },
       FUNDED2000: {
         TITLE_LINE1: 'Obtenha Financiamento',
@@ -1612,13 +1618,22 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       STAR_FROM: {
         TITLE_LINE1: 'A partir de $9.99',
         TITLE_LINE2: 'Preço mais baixo do mundo!',
-        CHALLENGE_NOW: 'Desafie agora'
+        CHALLENGE_NOW: 'Desafie agora',
+        PROMOTION_GLOBAL_DEAL: 'Oferta Global',
+        PROMOTION_CHALLENGE_TITLE: 'DESAFIO',
+        PROMOTION_PRICE_TAG: 'Apenas <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: 'Vamos!'
       },
       PROMOTIONS_OFF: {
         TITLE:
           '[[large]]Maior Promoção[[/large]]</br>em todos os Desafios</br>até [[large]]50% de desconto[[/large]]',
         DESC: 'Apenas 100 lugares',
         BUTTON: 'Inscreva-se agora'
+      },
+      EXTRA_OFF50: {
+        TITLE:
+          'Até <span class="highlight">50%</span> de desconto +<br />Poupanças Extra<br />Com Cupões',
+        BUTTON: 'Vamos!'
       }
     },
     ACCOUNTSIZE: {
@@ -1687,7 +1702,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       TRADER_COUNTRY: 'País do Trader'
     },
     WHY_CHOOSE_US: {
-      TITLE: 'Por que Escolher a Vebson?',
+      TITLE: 'Por que Escolher a V Prop Trader?',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Receita Acumulada',
       TOP_EARNING_TRADER: 'Trader de Maior Ganho',
@@ -1924,10 +1939,10 @@ time.<br/>
     },
     CHALLENGE_PHASE: 'Fase de Desafio',
     CHALLENGE_PHASE_DESC:
-      'O Desafio Vebson foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio Vebson, os traders avançam para a fase de avaliação.',
+      'O Desafio V Prop Trader foi concebido para educar os traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram as suas habilidades seguindo os nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio V Prop Trader, os traders avançam para a fase de avaliação.',
     EVALUATION_PHASE: 'Fase de Avaliação',
     EVALUATION_PHASE_DESC:
-      'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio Vebson. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
+      'A fase de avaliação confirma as habilidades que os traders demonstraram durante o Desafio V Prop Trader. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida para metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como Prop Traders.',
     BECOME_PROP_TRADER: 'Torne-se um Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'Ao completar com sucesso ambas as fases, os traders demonstram o seu domínio na negociação. Como Prop Trader, têm acesso a uma conta de negociação financiada, permitindo-lhes negociar e obter lucros. Adicionalmente, os Prop Traders são elegíveis para um reembolso da taxa paga durante a fase de Desafio.',
@@ -2045,7 +2060,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: 'O Desafio de $2.000 agora está disponível por apenas $19,8',
-      NOTE: 'Apenas a primeira compra do Desafio de $2000 da Vebson é elegível',
+      NOTE: 'Apenas a primeira compra do Desafio de $2000 da V Prop Trader é elegível',
       BUTTON: 'Começar agora'
     },
     FREE_TRIAL: {
@@ -2197,7 +2212,7 @@ time.<br/>
     COUNTRY_ANOTHER: 'Selecionar Outro País'
   },
   GUIDE: {
-    STEP01_TITLE: 'Nós Confiamos na Vebson'
+    STEP01_TITLE: 'Nós Confiamos na V Prop Trader'
   },
   FREE_ACCOUNT: {
     TITLE: 'CONTA GRÁTIS',
@@ -2334,20 +2349,20 @@ time.<br/>
         STEP1: {
           PRESENTED_TO: 'Orgulhosamente apresentado a:',
           DESCRIPTION:
-            'completou com sucesso e passou na Fase de Desafio de Trading Prop da Vebson',
+            'completou com sucesso e passou na Fase de Desafio de Trading Prop da V Prop Trader',
           RECOGNITION:
-            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da Vebson.',
+            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da V Prop Trader.',
           WELCOME:
-            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da V Prop Trader e esperamos o seu contínuo sucesso.'
         },
         STEP2: {
           PRESENTED_TO: 'Orgulhosamente apresentado a:',
           DESCRIPTION:
-            'completou com sucesso e passou na Fase de Avaliação de Trading Prop da Vebson',
+            'completou com sucesso e passou na Fase de Avaliação de Trading Prop da V Prop Trader',
           RECOGNITION:
-            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da Vebson como um Prop Trader Verificado.',
+            'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da V Prop Trader como um Prop Trader Verificado.',
           WELCOME:
-            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+            'Damos-lhe as boas-vindas à Comunidade de Prop Traders da V Prop Trader e esperamos o seu contínuo sucesso.'
         }
       },
       LABELS: {
@@ -2357,19 +2372,19 @@ time.<br/>
     },
     STEP1: {
       DESCRIPTION:
-        'completou com sucesso e passou na [[highlight]]Fase de Desafio de Trading Prop da Vebson[[/highlight]]',
+        'completou com sucesso e passou na [[highlight]]Fase de Desafio de Trading Prop da V Prop Trader[[/highlight]]',
       RECOGNITION:
-        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da Vebson.',
+        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de avançar para a Fase de Avaliação do Trading Prop da V Prop Trader.',
       WELCOME:
-        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da V Prop Trader e esperamos o seu contínuo sucesso.'
     },
     STEP2: {
       DESCRIPTION:
-        'completou com sucesso e passou na [[highlight]]Fase de Avaliação de Trading Prop da Vebson[[/highlight]]',
+        'completou com sucesso e passou na [[highlight]]Fase de Avaliação de Trading Prop da V Prop Trader[[/highlight]]',
       RECOGNITION:
-        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da Vebson como um Prop Trader Verificado.',
+        'Em reconhecimento ao desempenho excepcional, disciplina e proficiência em trading demonstrados durante o desafio, {userName} conquistou a oportunidade de negociar com o capital financiado da V Prop Trader como um Prop Trader Verificado.',
       WELCOME:
-        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da Vebson e esperamos o seu contínuo sucesso.'
+        'Damos-lhe as boas-vindas à Comunidade de Prop Traders da V Prop Trader e esperamos o seu contínuo sucesso.'
     },
     LABELS: {
       ACCOUNT_AMOUNT: 'Tamanho da Conta Atribuído',
@@ -2401,7 +2416,7 @@ time.<br/>
       BRONZE: 'Bronze'
     },
     UNAPPLIED: {
-      TITLE: 'Afiliado Prop Trader Vebson',
+      TITLE: 'Afiliado Prop Trader V Prop Trader',
       DESCRIPTION:
         'Ganhe comissões indicando amigos para nossa plataforma de trading. Quanto mais eles negociarem, mais você ganha!',
       COMMISSION_STRUCTURE: 'Estrutura de Comissões',
@@ -2772,13 +2787,13 @@ export const PC_TEXT = {
           TITLE: 'Avaliação das suas habilidades de negociação',
           CHALLENGE_PHASE: 'Fase de Desafio',
           CHALLENGE_PHASE_CONTENT:
-            'O Desafio Vebson foi projetado para educar traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram suas habilidades aderindo aos nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio Vebson, os traders avançam para a fase de avaliação.',
+            'O Desafio V Prop Trader foi projetado para educar traders e ajudá-los a dominar hábitos de negociação eficazes. Os participantes demonstram suas habilidades aderindo aos nossos Objetivos de Negociação, baseados em princípios essenciais de gestão de risco. Ao completar com sucesso o Desafio V Prop Trader, os traders avançam para a fase de avaliação.',
           CHALLENGE_PHASE_LI_1: 'Meta de lucro 10%',
           CHALLENGE_PHASE_LI_2: 'Limite de perdas 10%',
           CHALLENGE_PHASE_LI_3: 'Sem limite de tempo',
           EVALUATION_PHASE: 'Fase de Avaliação',
           EVALUATION_PHASE_CONTENT:
-            'A fase de avaliação confirma as habilidades demonstradas pelos traders durante o Desafio Vebson. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida pela metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como V Prop Traders.',
+            'A fase de avaliação confirma as habilidades demonstradas pelos traders durante o Desafio V Prop Trader. Nesta fase, os Objetivos de Negociação são simplificados, com a Meta de Lucro reduzida pela metade, enquanto as Regras de Perda Máxima permanecem inalteradas. Após a conclusão bem-sucedida, os traders são reconhecidos como V Prop Traders.',
           EVALUATION_PHASE_LI_1: 'Meta de lucro 5%',
           EVALUATION_PHASE_LI_2: 'Limite de perdas 10%',
           EVALUATION_PHASE_LI_3: 'Sem limite de tempo'
@@ -2925,7 +2940,7 @@ export const PC_TEXT = {
     },
     FUND: {
       DEPOSIT_PAGE_TITLE:
-        'Por favor, note:<br /><br />1. A Vebson não aceita estritamente pagamentos de terceiros. Todos os fundos depositados na sua conta de trading devem estar em nome do titular da conta de trading da Vebson.<br /><br />2. Os clientes reconhecem que podem ser solicitados a fornecer informações sobre a(s) fonte(s) do(s) depósito(s), o património geral dos Clientes e quaisquer outras informações que a Vebson considere necessárias para identificar a origem dos fundos ao processar um pedido de depósito e concordam em fornecer todas as informações exigidas pela Vebson. A falta de fornecimento das informações necessárias pode resultar em atrasos significativos no processamento dos seus pedidos. A Vebson não será responsável por quaisquer atrasos ou perdas sofridas como resultado desse atraso.<br /><br />3. O cliente compreende que submeter um pedido de depósito não constitui uma aceitação de fundos pela Vebson. Se a sua conta estiver próxima ou em margin call, certifique-se de que tem outros arranjos.<br /><br />4. A Vebson não será responsável por quaisquer atrasos/erros causados por sistemas de pagamento.<br /><br />5. A Vebson não será responsável por quaisquer taxas (ex. taxas de conversão, taxas de adiantamento em dinheiro, etc.) que a instituição financeira remetente ou os prestadores de serviços de pagamento de terceiros possam cobrar pelo envio de pagamentos.',
+        'Por favor, note:<br /><br />1. A V Prop Trader não aceita estritamente pagamentos de terceiros. Todos os fundos depositados na sua conta de trading devem estar em nome do titular da conta de trading da V Prop Trader.<br /><br />2. Os clientes reconhecem que podem ser solicitados a fornecer informações sobre a(s) fonte(s) do(s) depósito(s), o património geral dos Clientes e quaisquer outras informações que a V Prop Trader considere necessárias para identificar a origem dos fundos ao processar um pedido de depósito e concordam em fornecer todas as informações exigidas pela V Prop Trader. A falta de fornecimento das informações necessárias pode resultar em atrasos significativos no processamento dos seus pedidos. A V Prop Trader não será responsável por quaisquer atrasos ou perdas sofridas como resultado desse atraso.<br /><br />3. O cliente compreende que submeter um pedido de depósito não constitui uma aceitação de fundos pela V Prop Trader. Se a sua conta estiver próxima ou em margin call, certifique-se de que tem outros arranjos.<br /><br />4. A V Prop Trader não será responsável por quaisquer atrasos/erros causados por sistemas de pagamento.<br /><br />5. A V Prop Trader não será responsável por quaisquer taxas (ex. taxas de conversão, taxas de adiantamento em dinheiro, etc.) que a instituição financeira remetente ou os prestadores de serviços de pagamento de terceiros possam cobrar pelo envio de pagamentos.',
       DEPOSIT: {
         temporarily:
           'A transferência bancária local está temporariamente em manutenção, por favor escolha outro método de depósito',

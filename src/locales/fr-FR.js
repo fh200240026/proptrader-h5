@@ -146,7 +146,7 @@ export const TEXTS = {
       NUMBER: 'ÉTAPE 01',
       TITLE: 'Phase de Défi',
       DESCRIPTION:
-        "Le Défi Vebson est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi Vebson, les traders passent à la phase d'évaluation.",
+        "Le Défi V Prop Trader est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi V Prop Trader, les traders passent à la phase d'évaluation.",
       RULES: {
         PROFIT: 'Objectif de profit 10%',
         LOSS: 'Limites de perte 10%',
@@ -157,7 +157,7 @@ export const TEXTS = {
       NUMBER: 'ÉTAPE 02',
       TITLE: "Phase d'Évaluation",
       DESCRIPTION:
-        "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Défi Vebson. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après une réussite, les traders sont reconnus comme Prop Traders.",
+        "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Défi V Prop Trader. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après une réussite, les traders sont reconnus comme Prop Traders.",
       RULES: {
         PROFIT: 'Objectif de profit 5%',
         LOSS: 'Limites de perte 10%',
@@ -459,7 +459,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         READ_ONLY_PASSWORD:
           "Utilisez ce mot de passe pour vous connecter à votre compte et consulter uniquement vos résultats. Le mot de passe Investisseur est en lecture seule et ne permet pas l'exécution ou la gestion des transactions."
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: 'Comment se connecter à Fortex ?',
       CHANGE_PASSWORD_DIALOG: {
@@ -959,7 +959,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       BANK: 'Banque',
       CONTACT: 'Contactez-nous',
       CONTACT_DESCRIPTION:
-        "L'équipe mondiale multilingue de Vebson est à votre disposition pour vous aider et vous servir pour une expérience de trading inégalée",
+        "L'équipe mondiale multilingue de V Prop Trader est à votre disposition pour vous aider et vous servir pour une expérience de trading inégalée",
       IB_PROGRAM: 'Programme IB',
       SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
@@ -1567,7 +1567,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       SIMULATED_FUNDS: 'Fonds simulés',
       START_FROM: 'À partir de seulement',
       START_FROM_ONLY: 'À partir de seulement 19,8 $',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: 'Avis70 Excellent',
       JOIN_TRADERS_COUNT: 'Rejoignez plus de 100 000 traders',
       NORMAL_TEXT: 'Votre compétence',
@@ -1594,13 +1594,19 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       },
       SERVICE: {
         TITLE: 'Contactez votre gestionnaire de compte pour obtenir un compte gratuit de 1K $',
-        BUTTON: 'Contacter le gestionnaire de compte'
+        BUTTON: 'Contacter le gestionnaire de compte',
+        PROMOTION_MAIN_TITLE: 'Échangez un défi<br /><span class="highlight">$ 1K</span> gratuit',
+        PROMOTION_SUBTITLE: 'Contactez votre gestionnaire de compte maintenant !',
+        PROMOTION_BUTTON: 'Allons-y !'
       },
       FREE_1000: {
         TITLE_LINE1: 'Compte financé',
         TITLE_LINE2: '1000$ gratuitement',
         SUBTITLE: 'Nouveaux clients uniquement',
-        CHALLENGE_NOW: 'Lancer le défi'
+        CHALLENGE_NOW: 'Lancer le défi',
+        PROMOTION_TITLE:
+          'Gratuit <span class="highlight">$1000</span><br />Compte financé<br />Pour tous',
+        PROMOTION_BUTTON: 'Allons-y !'
       },
       FUNDED2000: {
         TITLE_LINE1: 'Obtenez un financement de',
@@ -1612,13 +1618,22 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       STAR_FROM: {
         TITLE_LINE1: 'À partir de 9.99$',
         TITLE_LINE2: 'Le dernier prix du monde!',
-        CHALLENGE_NOW: 'Relevez le défi maintenant'
+        CHALLENGE_NOW: 'Relevez le défi maintenant',
+        PROMOTION_GLOBAL_DEAL: 'Offre mondiale',
+        PROMOTION_CHALLENGE_TITLE: 'DÉFI',
+        PROMOTION_PRICE_TAG: 'Seulement <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: 'Allons-y !'
       },
       PROMOTIONS_OFF: {
         TITLE:
           "[[large]]Promotion la plus grande[[/large]]</br>pour tous les défis</br>jusqu'à [[large]]50% de réduction[[/large]]",
         DESC: 'Seulement 100 places',
         BUTTON: "S'inscrire maintenant"
+      },
+      EXTRA_OFF50: {
+        TITLE:
+          'Jusqu\'à <span class="highlight">50%</span> de réduction +<br />Économies supplémentaires<br />Avec des coupons',
+        BUTTON: 'Allons-y !'
       }
     },
     ACCOUNTSIZE: {
@@ -1658,7 +1673,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       DURING_NEWS_RELEASES: 'Pendant les publications économiques',
       CHALLENGE_PHASE: 'Phase de défi',
       CHALLENGE_PHASE_DESC:
-        "Le Défi Vebson est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi Vebson, les traders passent à la phase d'évaluation.",
+        "Le Défi V Prop Trader est conçu pour former les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Défi V Prop Trader, les traders passent à la phase d'évaluation.",
       EVALUATION_PHASE: "Phase d'évaluation",
       PROP_TRADER: 'Prop Trader',
       FEES: 'Frais',
@@ -1689,7 +1704,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       TRADER_COUNTRY: 'Pays du trader'
     },
     WHY_CHOOSE_US: {
-      TITLE: 'Pourquoi choisir Vebson?',
+      TITLE: 'Pourquoi choisir V Prop Trader?',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Revenu cumulé',
       TOP_EARNING_TRADER: 'Top-Earning Trader',
@@ -1926,10 +1941,10 @@ time.<br/>
     },
     CHALLENGE_PHASE: 'Phase de Challenge',
     CHALLENGE_PHASE_DESC:
-      "Le Challenge Vebson est conçu pour éduquer les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Challenge Vebson, les traders passent à la phase d'évaluation.",
+      "Le Challenge V Prop Trader est conçu pour éduquer les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos Objectifs de Trading, qui sont basés sur des principes essentiels de gestion des risques. Après avoir réussi le Challenge V Prop Trader, les traders passent à la phase d'évaluation.",
     EVALUATION_PHASE: "Phase d'Évaluation",
     EVALUATION_PHASE_DESC:
-      "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Challenge Vebson. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après avoir réussi, les traders sont reconnus comme Traders Prop.",
+      "La phase d'évaluation confirme les compétences que les traders ont démontrées pendant le Challenge V Prop Trader. Dans cette phase, les Objectifs de Trading sont simplifiés, avec l'Objectif de Profit réduit de moitié, tandis que les Règles de Perte Maximale restent inchangées. Après avoir réussi, les traders sont reconnus comme Traders Prop.",
     BECOME_PROP_TRADER: 'Devenez un Trader Prop',
     BECOME_PROP_TRADER_DESC:
       'En réussissant les deux phases, les traders démontrent leur maîtrise du trading. En tant que Trader Prop, ils ont accès à un compte de trading financé, leur permettant de trader et de gagner des profits. De plus, les Traders Prop sont éligibles à un remboursement des frais payés pendant la phase de Challenge.',
@@ -2047,7 +2062,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: 'Le Défi de 2 000 $ est maintenant disponible pour seulement 19,8 $',
-      NOTE: 'Seul le premier achat du Défi Vebson de 2 000 $ est éligible',
+      NOTE: 'Seul le premier achat du Défi V Prop Trader de 2 000 $ est éligible',
       BUTTON: 'Commencer maintenant'
     },
     FREE_TRIAL: {
@@ -2199,7 +2214,7 @@ time.<br/>
     COUNTRY_ANOTHER: 'Sélectionner un autre pays'
   },
   GUIDE: {
-    STEP01_TITLE: 'Nous faisons confiance à Vebson'
+    STEP01_TITLE: 'Nous faisons confiance à V Prop Trader'
   },
   FREE_ACCOUNT: {
     TITLE: 'COMPTE GRATUIT',
@@ -2329,19 +2344,19 @@ time.<br/>
       PHASE: {
         STEP1: {
           PRESENTED_TO: 'Fièrement présenté à :',
-          DESCRIPTION: 'a réussi et réussi le Défi de Trading Prop Vebson Phase',
+          DESCRIPTION: 'a réussi et réussi le Défi de Trading Prop V Prop Trader Phase',
           RECOGNITION:
-            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de Vebson.",
+            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de V Prop Trader.",
           WELCOME:
-            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de V Prop Trader et nous nous réjouissons de votre succès continu.'
         },
         STEP2: {
           PRESENTED_TO: 'Fièrement présenté à :',
-          DESCRIPTION: "a réussi et réussi la Phase d'Évaluation de Trading Prop Vebson",
+          DESCRIPTION: "a réussi et réussi la Phase d'Évaluation de Trading Prop V Prop Trader",
           RECOGNITION:
-            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de Vebson en tant que Trader Prop Vérifié.",
+            "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de V Prop Trader en tant que Trader Prop Vérifié.",
           WELCOME:
-            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+            'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de V Prop Trader et nous nous réjouissons de votre succès continu.'
         }
       },
       LABELS: {
@@ -2352,19 +2367,19 @@ time.<br/>
     // 新增证书页面使用的文本
     STEP1: {
       DESCRIPTION:
-        'a réussi et réussi la [[highlight]]Phase de Défi de Trading Prop Vebson[[/highlight]]',
+        'a réussi et réussi la [[highlight]]Phase de Défi de Trading Prop V Prop Trader[[/highlight]]',
       RECOGNITION:
-        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de Vebson.",
+        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de passer à la Phase d'Évaluation du Trading Prop de V Prop Trader.",
       WELCOME:
-        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de V Prop Trader et nous nous réjouissons de votre succès continu.'
     },
     STEP2: {
       DESCRIPTION:
-        "a réussi et réussi la [[highlight]]Phase d'Évaluation de Trading Prop Vebson[[/highlight]]",
+        "a réussi et réussi la [[highlight]]Phase d'Évaluation de Trading Prop V Prop Trader[[/highlight]]",
       RECOGNITION:
-        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de Vebson en tant que Trader Prop Vérifié.",
+        "En reconnaissance des performances exceptionnelles, de la discipline et de la compétence en trading démontrées pendant le défi, {userName} a obtenu l'opportunité de trader avec le capital financé de V Prop Trader en tant que Trader Prop Vérifié.",
       WELCOME:
-        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de Vebson et nous nous réjouissons de votre succès continu.'
+        'Nous vous souhaitons la bienvenue dans la Communauté des Traders Prop de V Prop Trader et nous nous réjouissons de votre succès continu.'
     },
     LABELS: {
       ACCOUNT_AMOUNT: 'Montant du compte attribué',
@@ -2768,13 +2783,13 @@ export const PC_TEXT = {
           TITLE: 'Évaluation de vos compétences de trading',
           CHALLENGE_PHASE: 'Phase de challenge',
           CHALLENGE_PHASE_CONTENT:
-            'Le Challenge Vebson est conçu pour éduquer les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos objectifs de trading, basés sur des principes essentiels de gestion des risques. Après avoir réussi le Challenge Vebson, les traders passent à la phase d’évaluation.',
+            'Le Challenge V Prop Trader est conçu pour éduquer les traders et les aider à maîtriser des habitudes de trading efficaces. Les participants démontrent leurs compétences en respectant nos objectifs de trading, basés sur des principes essentiels de gestion des risques. Après avoir réussi le Challenge V Prop Trader, les traders passent à la phase d’évaluation.',
           CHALLENGE_PHASE_LI_1: 'Objectif de profit 10%',
           CHALLENGE_PHASE_LI_2: 'Limites de perte 10%',
           CHALLENGE_PHASE_LI_3: 'Aucune limite de temps',
           EVALUATION_PHASE: 'Phase d’évaluation',
           EVALUATION_PHASE_CONTENT:
-            "La phase d'évaluation confirme les compétences démontrées par les traders lors du Challenge Vebson. Dans cette phase, les objectifs de trading sont simplifiés, avec l'objectif de profit réduit de moitié, tandis que les règles de perte maximale restent inchangées. Après réussite, les traders sont reconnus comme V Prop Traders.",
+            "La phase d'évaluation confirme les compétences démontrées par les traders lors du Challenge V Prop Trader. Dans cette phase, les objectifs de trading sont simplifiés, avec l'objectif de profit réduit de moitié, tandis que les règles de perte maximale restent inchangées. Après réussite, les traders sont reconnus comme V Prop Traders.",
           EVALUATION_PHASE_LI_1: 'Objectif de profit 5%',
           EVALUATION_PHASE_LI_2: 'Limites de perte 10%',
           EVALUATION_PHASE_LI_3: 'Aucune limite de temps'
@@ -2921,7 +2936,7 @@ export const PC_TEXT = {
     },
     FUND: {
       DEPOSIT_PAGE_TITLE:
-        "Veuillez noter :<br /><br />1. Vebson n'accepte strictement aucun paiement de tiers. Tous les fonds déposés sur votre compte de trading doivent être au même nom que votre compte de trading Vebson.<br /><br />2. Les clients reconnaissent qu'ils peuvent être tenus de fournir des informations sur la (les) source(s) du (des) dépôt(s), leur patrimoine en général et toute autre information que Vebson juge nécessaire pour identifier l'origine des fonds lors du traitement d'une demande de dépôt et acceptent de fournir toutes les informations requises par Vebson. Le défaut de fournir les informations requises peut entraîner des retards importants dans le traitement de vos demandes. Vebson ne sera pas responsable des retards ou des pertes subis en raison de ce retard.<br /><br />3. Le client comprend que soumettre une demande de dépôt ne constitue pas une acceptation des fonds par Vebson. Si votre compte est proche ou en appel de marge, veuillez vous assurer que vous avez d'autres dispositions en place.<br /><br />4. Vebson ne sera pas responsable des retards/erreurs causés par les systèmes de paiement.<br /><br />5. Vebson ne sera pas responsable des frais (c'est-à-dire frais de conversion, frais d'avance de trésorerie, etc.) que l'institution financière émettrice ou les prestataires de paiement tiers peuvent vous facturer pour l'envoi de paiements.",
+        "Veuillez noter :<br /><br />1. V Prop Trader n'accepte strictement aucun paiement de tiers. Tous les fonds déposés sur votre compte de trading doivent être au même nom que votre compte de trading V Prop Trader.<br /><br />2. Les clients reconnaissent qu'ils peuvent être tenus de fournir des informations sur la (les) source(s) du (des) dépôt(s), leur patrimoine en général et toute autre information que V Prop Trader juge nécessaire pour identifier l'origine des fonds lors du traitement d'une demande de dépôt et acceptent de fournir toutes les informations requises par V Prop Trader. Le défaut de fournir les informations requises peut entraîner des retards importants dans le traitement de vos demandes. V Prop Trader ne sera pas responsable des retards ou des pertes subis en raison de ce retard.<br /><br />3. Le client comprend que soumettre une demande de dépôt ne constitue pas une acceptation des fonds par V Prop Trader. Si votre compte est proche ou en appel de marge, veuillez vous assurer que vous avez d'autres dispositions en place.<br /><br />4. V Prop Trader ne sera pas responsable des retards/erreurs causés par les systèmes de paiement.<br /><br />5. V Prop Trader ne sera pas responsable des frais (c'est-à-dire frais de conversion, frais d'avance de trésorerie, etc.) que l'institution financière émettrice ou les prestataires de paiement tiers peuvent vous facturer pour l'envoi de paiements.",
       DEPOSIT: {
         temporarily:
           'Le virement bancaire local est temporairement en maintenance, veuillez choisir une autre méthode de dépôt',

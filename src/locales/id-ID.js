@@ -144,7 +144,7 @@ export const TEXTS = {
       NUMBER: 'LANGKAH 01',
       TITLE: 'Fase Challenge',
       DESCRIPTION:
-        'Vebson Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko yang penting. Setelah berhasil menyelesaikan Vebson Challenge, trader melanjutkan ke fase evaluasi.',
+        'V Prop Trader Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko yang penting. Setelah berhasil menyelesaikan V Prop Trader Challenge, trader melanjutkan ke fase evaluasi.',
       RULES: {
         PROFIT: 'Target profit 10%',
         LOSS: 'Batas kerugian 10%',
@@ -155,7 +155,7 @@ export const TEXTS = {
       NUMBER: 'LANGKAH 02',
       TITLE: 'Fase Evaluasi',
       DESCRIPTION:
-        'Tahap evaluasi mengkonfirmasi keterampilan trader yang ditunjukkan selama Vebson Challenge. Dalam fase ini, Tujuan Trading disederhanakan, dengan Target Profit dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil menyelesaikan, trader diakui sebagai Prop Traders.',
+        'Tahap evaluasi mengkonfirmasi keterampilan trader yang ditunjukkan selama V Prop Trader Challenge. Dalam fase ini, Tujuan Trading disederhanakan, dengan Target Profit dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil menyelesaikan, trader diakui sebagai Prop Traders.',
       RULES: {
         PROFIT: 'Target profit 5%',
         LOSS: 'Batas kerugian 10%',
@@ -455,7 +455,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         READ_ONLY_PASSWORD:
           'Gunakan kata sandi ini untuk masuk ke akun Anda hanya untuk melihat hasil Anda. Kata sandi Investor bersifat hanya-baca dan tidak memungkinkan eksekusi atau pengelolaan perdagangan.'
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: 'Cara log masuk ke Fortex?',
       CHANGE_PASSWORD_DIALOG: {
@@ -952,7 +952,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       BANK: 'Bank',
       CONTACT: 'Hubungi kami',
       CONTACT_DESCRIPTION:
-        'Tim multibahasa global Vebson siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
+        'Tim multibahasa global V Prop Trader siap membantu dan melayani Anda untuk pengalaman trading yang tak tertandingi',
       IB_PROGRAM: 'Program IB',
       SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
@@ -1558,7 +1558,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       SIMULATED_FUNDS: 'Dana Simulasi',
       START_FROM: 'Mulai dari',
       START_FROM_ONLY: 'Mulai dari hanya $19.8',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: 'Ulasan70 Bagus',
       JOIN_TRADERS_COUNT: 'Bergabung dengan 100,000+ Trader',
       NORMAL_TEXT: 'Keahlian Anda',
@@ -1585,13 +1585,19 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       },
       SERVICE: {
         TITLE: 'Hubungi Manajer Akun Anda untuk mendapatkan Akun Gratis $1K',
-        BUTTON: 'Hubungi Manajer Akun'
+        BUTTON: 'Hubungi Manajer Akun',
+        PROMOTION_MAIN_TITLE: 'Tukarkan Tantangan<br /><span class="highlight">$ 1K</span> Gratis',
+        PROMOTION_SUBTITLE: 'Hubungi Manajer Akun Anda Sekarang!',
+        PROMOTION_BUTTON: 'Ayo!'
       },
       FREE_1000: {
         TITLE_LINE1: 'Akun Dibiayai',
         TITLE_LINE2: '$1000 Gratis',
         SUBTITLE: 'Hanya untuk pelanggan baru',
-        CHALLENGE_NOW: 'Mulai Tantangan'
+        CHALLENGE_NOW: 'Mulai Tantangan',
+        PROMOTION_TITLE:
+          'Gratis <span class="highlight">$1000</span><br />Akun Dibiayai<br />Untuk Semua',
+        PROMOTION_BUTTON: 'Ayo!'
       },
       FUNDED2000: {
         TITLE_LINE1: 'Dapatkan Pendanaan',
@@ -1603,7 +1609,16 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       STAR_FROM: {
         TITLE_LINE1: 'Mulai dari $9.99',
         TITLE_LINE2: 'Harga terakhir di dunia!',
-        CHALLENGE_NOW: 'Tantang sekarang'
+        CHALLENGE_NOW: 'Tantang sekarang',
+        PROMOTION_GLOBAL_DEAL: 'Penawaran Global',
+        PROMOTION_CHALLENGE_TITLE: 'TANTANGAN',
+        PROMOTION_PRICE_TAG: 'Hanya <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: 'Ayo!'
+      },
+      EXTRA_OFF50: {
+        TITLE:
+          'Hingga <span class="highlight">50%</span> Diskon +<br />Hemat Ekstra<br />Dengan Kupon',
+        BUTTON: 'Ayo!'
       },
       PROMOTIONS_OFF: {
         TITLE:
@@ -1678,7 +1693,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       TRADER_COUNTRY: 'Negara Trader'
     },
     WHY_CHOOSE_US: {
-      TITLE: 'Mengapa Memilih Vebson?',
+      TITLE: 'Mengapa Memilih V Prop Trader?',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Pendapatan Kumulatif',
       TOP_EARNING_TRADER: 'Pedagang Pendapatan Tertinggi',
@@ -1915,10 +1930,10 @@ time.<br/>
     },
     CHALLENGE_PHASE: 'Fase Tantangan',
     CHALLENGE_PHASE_DESC:
-      'Vebson Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko yang penting. Setelah berhasil menyelesaikan Vebson Challenge, trader melanjutkan ke fase evaluasi.',
+      'V Prop Trader Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko yang penting. Setelah berhasil menyelesaikan V Prop Trader Challenge, trader melanjutkan ke fase evaluasi.',
     EVALUATION_PHASE: 'Fase Evaluasi',
     EVALUATION_PHASE_DESC:
-      'Tahap evaluasi mengkonfirmasi keterampilan trader yang ditunjukkan selama Vebson Challenge. Dalam fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil menyelesaikan, trader diakui sebagai Prop Trader.',
+      'Tahap evaluasi mengkonfirmasi keterampilan trader yang ditunjukkan selama V Prop Trader Challenge. Dalam fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil menyelesaikan, trader diakui sebagai Prop Trader.',
     BECOME_PROP_TRADER: 'Menjadi Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'Dengan berhasil menyelesaikan kedua fase, trader menunjukkan penguasaan mereka dalam trading. Sebagai Prop Trader, mereka diberikan akses ke akun trading terdanai, memungkinkan mereka untuk trading dan mendapatkan keuntungan. Selain itu, Prop Trader berhak mendapatkan pengembalian dana yang dibayarkan selama fase Tantangan.',
@@ -2035,7 +2050,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: 'Tantangan $2.000 sekarang tersedia hanya dengan $19,8',
-      NOTE: 'Hanya pembelian pertama Vebson Challenge $2000 yang memenuhi syarat',
+      NOTE: 'Hanya pembelian pertama V Prop Trader Challenge $2000 yang memenuhi syarat',
       BUTTON: 'Mulai sekarang'
     },
     FREE_TRIAL: {
@@ -2186,7 +2201,7 @@ time.<br/>
     COUNTRY_ANOTHER: 'Pilih Negara Lain'
   },
   GUIDE: {
-    STEP01_TITLE: 'Kami Percaya Vebson'
+    STEP01_TITLE: 'Kami Percaya V Prop Trader'
   },
   FREE_ACCOUNT: {
     TITLE: 'Akun Gratis',
@@ -2320,19 +2335,21 @@ time.<br/>
       PHASE: {
         STEP1: {
           PRESENTED_TO: 'Dengan bangga dipersembahkan kepada :',
-          DESCRIPTION: 'telah berhasil menyelesaikan dan lulus Fase Tantangan Prop Trading Vebson',
+          DESCRIPTION:
+            'telah berhasil menyelesaikan dan lulus Fase Tantangan Prop Trading V Prop Trader',
           RECOGNITION:
-            'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk maju ke Fase Evaluasi Prop Trade Vebson.',
+            'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk maju ke Fase Evaluasi Prop Trade V Prop Trader.',
           WELCOME:
-            'Kami menyambut Anda ke Komunitas Prop Trader Vebson dan menantikan kesuksesan Anda selanjutnya.'
+            'Kami menyambut Anda ke Komunitas Prop Trader V Prop Trader dan menantikan kesuksesan Anda selanjutnya.'
         },
         STEP2: {
           PRESENTED_TO: 'Dengan bangga dipersembahkan kepada :',
-          DESCRIPTION: 'telah berhasil menyelesaikan dan lulus Fase Evaluasi Prop Trading Vebson',
+          DESCRIPTION:
+            'telah berhasil menyelesaikan dan lulus Fase Evaluasi Prop Trading V Prop Trader',
           RECOGNITION:
-            'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk berdagang dengan modal Vebson sebagai Prop Trader Terverifikasi.',
+            'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk berdagang dengan modal V Prop Trader sebagai Prop Trader Terverifikasi.',
           WELCOME:
-            'Kami menyambut Anda ke Komunitas Prop Trader Vebson dan menantikan kesuksesan Anda selanjutnya.'
+            'Kami menyambut Anda ke Komunitas Prop Trader V Prop Trader dan menantikan kesuksesan Anda selanjutnya.'
         }
       },
       LABELS: {
@@ -2343,19 +2360,19 @@ time.<br/>
     // 新增证书页面使用的文本
     STEP1: {
       DESCRIPTION:
-        'telah berhasil menyelesaikan dan lulus [[highlight]]Fase Tantangan Prop Trading Vebson[[/highlight]]',
+        'telah berhasil menyelesaikan dan lulus [[highlight]]Fase Tantangan Prop Trading V Prop Trader[[/highlight]]',
       RECOGNITION:
-        'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk maju ke Fase Evaluasi Prop Trade Vebson.',
+        'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk maju ke Fase Evaluasi Prop Trade V Prop Trader.',
       WELCOME:
-        'Kami menyambut Anda ke Komunitas Prop Trader Vebson dan menantikan kesuksesan Anda selanjutnya.'
+        'Kami menyambut Anda ke Komunitas Prop Trader V Prop Trader dan menantikan kesuksesan Anda selanjutnya.'
     },
     STEP2: {
       DESCRIPTION:
-        'telah berhasil menyelesaikan dan lulus [[highlight]]Fase Evaluasi Prop Trading Vebson[[/highlight]]',
+        'telah berhasil menyelesaikan dan lulus [[highlight]]Fase Evaluasi Prop Trading V Prop Trader[[/highlight]]',
       RECOGNITION:
-        'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk berdagang dengan modal Vebson sebagai Prop Trader Terverifikasi.',
+        'Sebagai pengakuan atas kinerja luar biasa, disiplin, dan keahlian trading yang ditunjukkan selama tantangan, {userName} telah mendapatkan kesempatan untuk berdagang dengan modal V Prop Trader sebagai Prop Trader Terverifikasi.',
       WELCOME:
-        'Kami menyambut Anda ke Komunitas Prop Trader Vebson dan menantikan kesuksesan Anda selanjutnya.'
+        'Kami menyambut Anda ke Komunitas Prop Trader V Prop Trader dan menantikan kesuksesan Anda selanjutnya.'
     },
     LABELS: {
       ACCOUNT_AMOUNT: 'Ukuran Akun yang Diberikan',
@@ -2759,13 +2776,13 @@ export const PC_TEXT = {
           TITLE: 'Evaluasi keterampilan trading Anda',
           CHALLENGE_PHASE: 'Fase Tantangan',
           CHALLENGE_PHASE_CONTENT:
-            'Vebson Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko penting. Setelah berhasil menyelesaikan Vebson Challenge, trader melanjutkan ke fase evaluasi.',
+            'V Prop Trader Challenge dirancang untuk mendidik trader dan membantu mereka menguasai kebiasaan trading yang efektif. Peserta menunjukkan keterampilan mereka dengan mematuhi Tujuan Trading kami, yang didasarkan pada prinsip manajemen risiko penting. Setelah berhasil menyelesaikan V Prop Trader Challenge, trader melanjutkan ke fase evaluasi.',
           CHALLENGE_PHASE_LI_1: 'Target keuntungan 10%',
           CHALLENGE_PHASE_LI_2: 'Batas kerugian 10%',
           CHALLENGE_PHASE_LI_3: 'Tanpa batas waktu',
           EVALUATION_PHASE: 'Fase Evaluasi',
           EVALUATION_PHASE_CONTENT:
-            'Tahap evaluasi mengonfirmasi keterampilan yang ditunjukkan trader selama Vebson Challenge. Pada fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil, trader diakui sebagai V Prop Trader.',
+            'Tahap evaluasi mengonfirmasi keterampilan yang ditunjukkan trader selama V Prop Trader Challenge. Pada fase ini, Tujuan Trading disederhanakan, dengan Target Keuntungan dikurangi setengah, sementara Aturan Kerugian Maksimum tetap tidak berubah. Setelah berhasil, trader diakui sebagai V Prop Trader.',
           EVALUATION_PHASE_LI_1: 'Target keuntungan 5%',
           EVALUATION_PHASE_LI_2: 'Batas kerugian 10%',
           EVALUATION_PHASE_LI_3: 'Tanpa batas waktu'
@@ -2912,7 +2929,7 @@ export const PC_TEXT = {
     },
     FUND: {
       DEPOSIT_PAGE_TITLE:
-        'Harap diperhatikan:<br /><br />1. Vebson secara ketat tidak menerima pembayaran dari pihak ketiga. Semua dana yang disetorkan ke akun trading Anda harus atas nama yang sama dengan akun trading Vebson Anda.<br /><br />2. Klien mengakui bahwa mereka mungkin diminta untuk memberikan informasi tentang sumber setoran, kekayaan Klien secara umum dan informasi lain yang Vebson anggap perlu untuk mengidentifikasi sumber dana saat memproses permintaan setoran dan setuju untuk memberikan semua informasi yang diperlukan oleh Vebson. Kegagalan menyediakan informasi yang diperlukan dapat mengakibatkan penundaan signifikan dalam pemrosesan permintaan Anda. Vebson tidak akan bertanggung jawab atas penundaan atau kerugian yang diderita sebagai akibat dari penundaan tersebut.<br /><br />3. Klien memahami bahwa mengajukan permintaan setoran tidak berarti penerimaan dana oleh Vebson. Jika akun Anda mendekati atau dalam margin call, pastikan Anda memiliki pengaturan lain.<br /><br />4. Vebson tidak akan bertanggung jawab atas penundaan/kesalahan yang disebabkan oleh sistem pembayaran.<br /><br />5. Vebson tidak akan bertanggung jawab atas biaya apa pun (mis. biaya konversi, biaya tunai di muka, dll.) yang mungkin dibebankan oleh lembaga keuangan pengirim atau penyedia pembayaran pihak ketiga untuk mengirim pembayaran.',
+        'Harap diperhatikan:<br /><br />1. V Prop Trader secara ketat tidak menerima pembayaran dari pihak ketiga. Semua dana yang disetorkan ke akun trading Anda harus atas nama yang sama dengan akun trading V Prop Trader Anda.<br /><br />2. Klien mengakui bahwa mereka mungkin diminta untuk memberikan informasi tentang sumber setoran, kekayaan Klien secara umum dan informasi lain yang V Prop Trader anggap perlu untuk mengidentifikasi sumber dana saat memproses permintaan setoran dan setuju untuk memberikan semua informasi yang diperlukan oleh V Prop Trader. Kegagalan menyediakan informasi yang diperlukan dapat mengakibatkan penundaan signifikan dalam pemrosesan permintaan Anda. V Prop Trader tidak akan bertanggung jawab atas penundaan atau kerugian yang diderita sebagai akibat dari penundaan tersebut.<br /><br />3. Klien memahami bahwa mengajukan permintaan setoran tidak berarti penerimaan dana oleh V Prop Trader. Jika akun Anda mendekati atau dalam margin call, pastikan Anda memiliki pengaturan lain.<br /><br />4. V Prop Trader tidak akan bertanggung jawab atas penundaan/kesalahan yang disebabkan oleh sistem pembayaran.<br /><br />5. V Prop Trader tidak akan bertanggung jawab atas biaya apa pun (mis. biaya konversi, biaya tunai di muka, dll.) yang mungkin dibebankan oleh lembaga keuangan pengirim atau penyedia pembayaran pihak ketiga untuk mengirim pembayaran.',
       DEPOSIT: {
         temporarily:
           'Transfer bank lokal sedang dalam perbaikan sementara, silakan pilih metode deposit lainnya',

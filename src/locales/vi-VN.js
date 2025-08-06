@@ -144,7 +144,7 @@ export const TEXTS = {
       NUMBER: 'BƯỚC 01',
       TITLE: 'Giai đoạn Thử thách',
       DESCRIPTION:
-        'Vebson Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công Vebson Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
+        'V Prop Trader Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công V Prop Trader Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
       RULES: {
         PROFIT: 'Mục tiêu lợi nhuận 10%',
         LOSS: 'Giới hạn thua lỗ 10%',
@@ -155,7 +155,7 @@ export const TEXTS = {
       NUMBER: 'BƯỚC 02',
       TITLE: 'Giai đoạn Đánh giá',
       DESCRIPTION:
-        'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong Vebson Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
+        'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong V Prop Trader Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
       RULES: {
         PROFIT: 'Mục tiêu lợi nhuận 5%',
         LOSS: 'Giới hạn thua lỗ 10%',
@@ -453,7 +453,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         READ_ONLY_PASSWORD:
           'Sử dụng mật khẩu này để đăng nhập vào tài khoản của bạn để chỉ xem kết quả. Mật khẩu nhà đầu tư chỉ có tính chất chỉ đọc và không cho phép thực hiện hoặc quản lý các giao dịch.'
       },
-      SERVER_NAME: 'Vebson-Server',
+      SERVER_NAME: 'V Prop Trader-Server',
       PLATFORM: 'MT5',
       FORTEX_LOGIN_GUIDE: 'Cách đăng nhập vào Fortex?',
       CHANGE_PASSWORD_DIALOG: {
@@ -949,7 +949,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       BANK: 'Ngân hàng',
       CONTACT: 'Liên hệ chúng tôi',
       CONTACT_DESCRIPTION:
-        'Đội ngũ đa ngôn ngữ toàn cầu của Vebson luôn sẵn sàng hỗ trợ và phục vụ bạn để có trải nghiệm giao dịch tuyệt vời',
+        'Đội ngũ đa ngôn ngữ toàn cầu của V Prop Trader luôn sẵn sàng hỗ trợ và phục vụ bạn để có trải nghiệm giao dịch tuyệt vời',
       IB_PROGRAM: 'Chương trình IB',
       SUPPORT_EMAIL: 'support@vproptrader.com',
       IB_PROGRAME: {
@@ -1557,7 +1557,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       SIMULATED_FUNDS: 'Quỹ mô phỏng',
       START_FROM: 'Chỉ từ',
       START_FROM_ONLY: 'Chỉ từ $19.8',
-      VEBSON_LTD: 'Vebson Ltd',
+      VEBSON_LTD: 'V Prop Trader Ltd',
       REVIEWS70_GREAT: '70 đánh giá tuyệt vời',
       JOIN_TRADERS_COUNT: 'Tham gia 100,000+ nhà giao dịch',
       NORMAL_TEXT: 'Kỹ năng của bạn',
@@ -1598,16 +1598,41 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         SUBTITLE: 'Giới hạn sử dụng 1 lần',
         CHALLENGE_NOW: 'Bắt đầu thử thách'
       },
+      SERVICE: {
+        TITLE: 'Liên hệ với Người quản lý tài khoản của bạn để nhận tài khoản miễn phí $1K',
+        BUTTON: 'Liên hệ Người quản lý tài khoản',
+        PROMOTION_MAIN_TITLE: 'Đổi thử thách<br /><span class="highlight">$ 1K</span> miễn phí',
+        PROMOTION_SUBTITLE: 'Liên hệ Người quản lý tài khoản ngay!',
+        PROMOTION_BUTTON: 'Bắt đầu!'
+      },
+      FREE_1000: {
+        TITLE_LINE1: 'Tài khoản $1000',
+        TITLE_LINE2: 'Miễn phí',
+        SUBTITLE: 'Chỉ dành cho khách mới',
+        CHALLENGE_NOW: 'Bắt đầu thử thách',
+        PROMOTION_TITLE:
+          'Miễn phí <span class="highlight">$1000</span><br />Tài khoản được cấp vốn<br />Cho tất cả',
+        PROMOTION_BUTTON: 'Bắt đầu!'
+      },
       STAR_FROM: {
         TITLE_LINE1: 'Bắt đầu từ $9.99',
         TITLE_LINE2: 'Giá thấp nhất thế giới!',
-        CHALLENGE_NOW: 'Thử thách ngay'
+        CHALLENGE_NOW: 'Thử thách ngay',
+        PROMOTION_GLOBAL_DEAL: 'Ưu đãi toàn cầu',
+        PROMOTION_CHALLENGE_TITLE: 'THỬ THÁCH',
+        PROMOTION_PRICE_TAG: 'Chỉ <span class="price-tag-number">$ 9.99 !</span>',
+        PROMOTION_BUTTON: 'Bắt đầu!'
       },
       PROMOTIONS_OFF: {
         TITLE:
           '[[large]]Khuyến mãi lớn nhất[[/large]]</br>cho tất cả thử thách</br>lên đến [[large]]50% giảm giá[[/large]]',
         DESC: 'Chỉ 100 suất',
         BUTTON: 'Tham gia ngay'
+      },
+      EXTRA_OFF50: {
+        TITLE:
+          'Lên đến <span class="highlight">50%</span> giảm +<br />Tiết kiệm thêm<br />Với phiếu giảm giá',
+        BUTTON: 'Bắt đầu!'
       }
     },
     ACCOUNTSIZE: {
@@ -1676,7 +1701,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       TRADER_COUNTRY: 'Quốc gia Trader'
     },
     WHY_CHOOSE_US: {
-      TITLE: 'Tại sao chọn Vebson?',
+      TITLE: 'Tại sao chọn V Prop Trader?',
       TRUSTPILOT: 'Trustpilot',
       CUMULATIVE_REVENUE: 'Thu nhập tích lũy',
       TOP_EARNING_TRADER: 'Trader thu nhập cao nhất',
@@ -1913,10 +1938,10 @@ time.<br/>
     },
     CHALLENGE_PHASE: 'Giai đoạn Thử thách',
     CHALLENGE_PHASE_DESC:
-      'Vebson Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công Vebson Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
+      'V Prop Trader Challenge được thiết kế để đào tạo các nhà giao dịch và giúp họ thành thạo các thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng của họ bằng cách tuân thủ các Mục tiêu Giao dịch của chúng tôi, dựa trên các nguyên tắc quản lý rủi ro cơ bản. Sau khi hoàn thành thành công V Prop Trader Challenge, các nhà giao dịch sẽ tiến tới giai đoạn đánh giá.',
     EVALUATION_PHASE: 'Giai đoạn Đánh giá',
     EVALUATION_PHASE_DESC:
-      'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong Vebson Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
+      'Giai đoạn đánh giá xác nhận các kỹ năng mà các nhà giao dịch đã thể hiện trong V Prop Trader Challenge. Trong giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, với Mục tiêu Lợi nhuận giảm một nửa, trong khi các Quy tắc Thua lỗ Tối đa vẫn giữ nguyên. Sau khi hoàn thành thành công, các nhà giao dịch được công nhận là Prop Traders.',
     BECOME_PROP_TRADER: 'Trở thành Prop Trader',
     BECOME_PROP_TRADER_DESC:
       'Bằng cách hoàn thành thành công cả hai giai đoạn, các nhà giao dịch chứng minh được sự thành thạo trong giao dịch của họ. Với tư cách là Prop Trader, họ được cấp quyền truy cập vào tài khoản giao dịch được cấp vốn, cho phép họ giao dịch và kiếm lợi nhuận. Ngoài ra, Prop Traders còn đủ điều kiện để được hoàn lại khoản phí đã trả trong giai đoạn Thử thách.',
@@ -2034,7 +2059,7 @@ time.<br/>
     },
     FIRST2000: {
       DESC: 'Thử thách $2,000 hiện có sẵn chỉ với giá $19.8',
-      NOTE: 'Chỉ áp dụng cho lần mua Vebson $2000 Challenge đầu tiên',
+      NOTE: 'Chỉ áp dụng cho lần mua V Prop Trader $2000 Challenge đầu tiên',
       BUTTON: 'Bắt đầu ngay'
     },
     FREE_TRIAL: {
@@ -2186,7 +2211,7 @@ time.<br/>
     COUNTRY_ANOTHER: 'Chọn Quốc Gia Khác'
   },
   GUIDE: {
-    STEP01_TITLE: 'Chúng Tôi Tin Tưởng Vebson'
+    STEP01_TITLE: 'Chúng Tôi Tin Tưởng V Prop Trader'
   },
   FREE_ACCOUNT: {
     TITLE: 'Tài khoản miễn phí',
@@ -2332,7 +2357,7 @@ time.<br/>
           DESCRIPTION:
             'đã hoàn thành thành công và vượt qua Giai đoạn Đánh giá Giao dịch của V Prop',
           RECOGNITION:
-            'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
+            'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của V Prop Trader với tư cách là Nhà giao dịch Prop Đã xác minh.',
           WELCOME:
             'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
         }
@@ -2355,7 +2380,7 @@ time.<br/>
       DESCRIPTION:
         'đã hoàn thành thành công và vượt qua [[highlight]]Giai đoạn Đánh giá Giao dịch của V Prop[[/highlight]]',
       RECOGNITION:
-        'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của Vebson với tư cách là Nhà giao dịch Prop Đã xác minh.',
+        'Với sự công nhận về hiệu suất xuất sắc, kỷ luật và khả năng giao dịch được thể hiện trong suốt thách thức, {userName} đã có cơ hội giao dịch với vốn được tài trợ của V Prop Trader với tư cách là Nhà giao dịch Prop Đã xác minh.',
       WELCOME:
         'Chúng tôi chào mừng bạn đến với Cộng đồng Nhà giao dịch V Prop và mong đợi sự thành công liên tục của bạn.'
     },
@@ -2760,13 +2785,13 @@ export const PC_TEXT = {
           TITLE: 'Đánh giá kỹ năng giao dịch của bạn',
           CHALLENGE_PHASE: 'Giai đoạn Thử thách',
           CHALLENGE_PHASE_CONTENT:
-            'Thử thách Vebson được thiết kế để đào tạo nhà giao dịch và giúp họ làm chủ thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng bằng cách tuân thủ các Mục tiêu Giao dịch dựa trên các nguyên tắc quản lý rủi ro thiết yếu. Sau khi hoàn thành Thử thách Vebson, nhà giao dịch sẽ chuyển sang giai đoạn đánh giá.',
+            'Thử thách V Prop Trader được thiết kế để đào tạo nhà giao dịch và giúp họ làm chủ thói quen giao dịch hiệu quả. Người tham gia thể hiện kỹ năng bằng cách tuân thủ các Mục tiêu Giao dịch dựa trên các nguyên tắc quản lý rủi ro thiết yếu. Sau khi hoàn thành Thử thách V Prop Trader, nhà giao dịch sẽ chuyển sang giai đoạn đánh giá.',
           CHALLENGE_PHASE_LI_1: 'Mục tiêu lợi nhuận 10%',
           CHALLENGE_PHASE_LI_2: 'Giới hạn lỗ 10%',
           CHALLENGE_PHASE_LI_3: 'Không giới hạn thời gian',
           EVALUATION_PHASE: 'Giai đoạn Đánh giá',
           EVALUATION_PHASE_CONTENT:
-            'Giai đoạn đánh giá xác nhận kỹ năng mà nhà giao dịch đã thể hiện trong Thử thách Vebson. Ở giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, Mục tiêu Lợi nhuận giảm một nửa, trong khi Quy tắc Lỗ tối đa không thay đổi. Sau khi hoàn thành, nhà giao dịch được công nhận là V Prop Trader.',
+            'Giai đoạn đánh giá xác nhận kỹ năng mà nhà giao dịch đã thể hiện trong Thử thách V Prop Trader. Ở giai đoạn này, các Mục tiêu Giao dịch được đơn giản hóa, Mục tiêu Lợi nhuận giảm một nửa, trong khi Quy tắc Lỗ tối đa không thay đổi. Sau khi hoàn thành, nhà giao dịch được công nhận là V Prop Trader.',
           EVALUATION_PHASE_LI_1: 'Mục tiêu lợi nhuận 5%',
           EVALUATION_PHASE_LI_2: 'Giới hạn lỗ 10%',
           EVALUATION_PHASE_LI_3: 'Không giới hạn thời gian'
@@ -2913,7 +2938,7 @@ export const PC_TEXT = {
     },
     FUND: {
       DEPOSIT_PAGE_TITLE:
-        'Xin lưu ý:<br /><br />1. Vebson tuyệt đối không chấp nhận thanh toán từ bên thứ ba. Tất cả tiền gửi vào tài khoản giao dịch của bạn phải trùng tên với tài khoản giao dịch Vebson của bạn.<br /><br />2. Khách hàng xác nhận rằng có thể được yêu cầu cung cấp thông tin về nguồn tiền gửi, tài sản chung của Khách hàng và bất kỳ thông tin nào khác mà Vebson cho là cần thiết để xác định nguồn tiền khi xử lý yêu cầu gửi tiền và đồng ý cung cấp tất cả thông tin Vebson yêu cầu. Không cung cấp thông tin cần thiết có thể dẫn đến chậm trễ đáng kể trong việc xử lý yêu cầu của bạn. Vebson sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ hoặc thiệt hại nào phát sinh từ sự chậm trễ đó.<br /><br />3. Khách hàng hiểu rằng việc gửi yêu cầu gửi tiền không đồng nghĩa với việc Vebson chấp nhận số tiền đó. Nếu tài khoản của bạn gần hoặc trong tình trạng margin call, vui lòng đảm bảo bạn có phương án dự phòng.<br /><br />4. Vebson sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ/lỗi nào do hệ thống thanh toán gây ra.<br /><br />5. Vebson sẽ không chịu trách nhiệm cho bất kỳ khoản phí nào (ví dụ: phí chuyển đổi, phí ứng tiền mặt, v.v.) mà tổ chức tài chính gửi tiền hoặc nhà cung cấp thanh toán bên thứ ba có thể tính cho bạn khi gửi thanh toán.',
+        'Xin lưu ý:<br /><br />1. V Prop Trader tuyệt đối không chấp nhận thanh toán từ bên thứ ba. Tất cả tiền gửi vào tài khoản giao dịch của bạn phải trùng tên với tài khoản giao dịch V Prop Trader của bạn.<br /><br />2. Khách hàng xác nhận rằng có thể được yêu cầu cung cấp thông tin về nguồn tiền gửi, tài sản chung của Khách hàng và bất kỳ thông tin nào khác mà V Prop Trader cho là cần thiết để xác định nguồn tiền khi xử lý yêu cầu gửi tiền và đồng ý cung cấp tất cả thông tin V Prop Trader yêu cầu. Không cung cấp thông tin cần thiết có thể dẫn đến chậm trễ đáng kể trong việc xử lý yêu cầu của bạn. V Prop Trader sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ hoặc thiệt hại nào phát sinh từ sự chậm trễ đó.<br /><br />3. Khách hàng hiểu rằng việc gửi yêu cầu gửi tiền không đồng nghĩa với việc V Prop Trader chấp nhận số tiền đó. Nếu tài khoản của bạn gần hoặc trong tình trạng margin call, vui lòng đảm bảo bạn có phương án dự phòng.<br /><br />4. V Prop Trader sẽ không chịu trách nhiệm cho bất kỳ sự chậm trễ/lỗi nào do hệ thống thanh toán gây ra.<br /><br />5. V Prop Trader sẽ không chịu trách nhiệm cho bất kỳ khoản phí nào (ví dụ: phí chuyển đổi, phí ứng tiền mặt, v.v.) mà tổ chức tài chính gửi tiền hoặc nhà cung cấp thanh toán bên thứ ba có thể tính cho bạn khi gửi thanh toán.',
       DEPOSIT: {
         temporarily:
           'Chuyển khoản ngân hàng địa phương đang tạm thời bảo trì, vui lòng chọn phương thức nạp tiền khác',
