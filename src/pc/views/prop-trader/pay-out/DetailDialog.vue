@@ -11,13 +11,13 @@
     <div class="certificate-container">
       <div class="detail-content" ref="contentRef">
         <div class="header">
-          <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" />
+          <!-- <img class="img" src="@/assets/images/logo/logo-text-gradient.png" alt="" /> -->
           <div class="reward">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.REWARD') }}</div>
         </div>
-        <div class="line-con">
+        <!-- <div class="line-con">
           <img class="line-img" src="@/assets/images/certificate_line.png" alt="" />
           <img class="card-img" src="@/assets/images/certificate_card.png" alt="" />
-        </div>
+        </div> -->
         <div class="info-con">
           <div class="info-text">
             <div class="title">{{ t('ME.TRANSACTION_LIST.LABELS.CERTIFICATE.PRESENTED_TO') }}:</div>
@@ -33,7 +33,7 @@
               render-as="svg"
               class="erwei-qrcode"
             ></qrcode-vue>
-            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-gradient_dark.png" alt="V" />
+            <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
           </div>
         </div>
         <div class="info-footer">
@@ -206,23 +206,32 @@ const handleClose = () => {
   .detail-content {
     position: relative;
     width: 540px;
+    height: 540px;
     border-radius: 0 !important;
-    background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
-    color: #fff !important;
+
+    // background: linear-gradient(135deg, #1d1d1d 0%, #064854 100%) !important;
+    background-image: url('@/assets/images/certificate/certificate-dialog-background.webp');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #000 !important;
   }
 
   .header {
-    padding: 20px 38px 15px;
+    padding: 35px 60px 60px;
+    min-height: 165px;
 
     .img {
       height: 28px;
     }
 
     .reward {
+      color: #150681;
       font-family: $font-family-alumnisans-bold;
-      font-size: 40px;
+      font-size: 68px;
       font-weight: bold;
-      line-height: 32px;
+      line-height: 54px;
+      margin-top: 47px;
     }
   }
 
@@ -251,29 +260,31 @@ const handleClose = () => {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 0 26px 10px 38px;
+    padding: 0 44px 17px 64px;
 
     .info-text {
       .title {
         font-family: $font-family-sf-ui-display;
-        font-size: 14px;
+        font-size: 24px;
         line-height: 1.2;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
       }
 
       .name {
-        color: $primary-color;
+        // color: $primary-color;
+        color: #000;
         font-family: $font-family-sf-ui-display;
-        font-size: 16px;
+        font-size: 27px;
         font-weight: bold;
         line-height: 1.2;
-        margin-bottom: 12px;
+        margin-bottom: 20px;
       }
 
       .price {
-        color: $primary-color;
+        // color: $primary-color;
+        color: #000;
         font-family: $font-family-sf-ui-display;
-        font-size: 28px;
+        font-size: 42px;
         font-weight: bold;
         line-height: 1.2;
         letter-spacing: 0.06em;
@@ -285,15 +296,15 @@ const handleClose = () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 75px;
-      min-width: 75px;
-      height: 75px;
+      width: 127px;
+      min-width: 127px;
+      height: 127px;
       background-color: #fff;
-      border-radius: 4px;
+      border-radius: 7px;
 
       .erwei-qrcode {
-        width: 70px;
-        height: 70px;
+        width: 118px;
+        height: 118px;
 
         svg {
           width: 100%;
@@ -305,13 +316,12 @@ const handleClose = () => {
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 20px;
-        height: 20px;
-        padding: 2px;
+        width: 51px;
+        height: 51px;
+        padding: 3px;
         transform: translate(-50%, -50%);
         background-color: #fff;
-        border-radius: 2px;
-        object-fit: contain;
+        border-radius: 3px;
       }
     }
   }
@@ -319,29 +329,32 @@ const handleClose = () => {
   .info-footer {
     display: flex;
     justify-content: space-around;
-    padding: 0 20px 20px;
+    padding: 0 34px 34px;
 
     .footer-item {
       width: 30%;
       text-align: center;
 
       .footer-text {
-        font-size: 12px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid rgb(255 255 255 / 50%);
-        line-height: 32px;
+        height: 54px;
+        font-size: 20px;
+        padding-bottom: 14px;
+
+        // border-bottom: 1px solid rgb(255 255 255 / 50%);
+        border-bottom: 1px solid #000;
+        line-height: 54px;
 
         &.ceo {
           font-family: $font-family-whisper-regular;
-          font-size: 26px;
+          font-size: 44px;
           font-weight: bold;
         }
       }
 
       .footer-title {
-        font-size: 10px;
+        font-size: 17px;
         line-height: 1.2;
-        margin-top: 8px;
+        margin-top: 14px;
       }
     }
   }

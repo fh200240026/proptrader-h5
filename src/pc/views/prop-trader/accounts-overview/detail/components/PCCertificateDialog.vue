@@ -141,13 +141,14 @@ const certificateUrl = computed(() => {
   } else if (props.stepNumber === 2) {
     login = props.account?.step2Login || ''
   }
-
+  // return `https://vproptrader.com/`
   return `${origin}/#/certificate/${login}/${props.stepNumber}`
 })
 
 // 获取认证文本
 const getRecognitionText = computed(() => {
   const path = `CERTIFICATE.DIALOG.PHASE.STEP${props.stepNumber}.RECOGNITION`
+  // const recognition = t(path, { userName: '' })
   const recognition = t(path, { userName: props.account?.userName || 'XXX' })
   return recognition
 })
@@ -335,6 +336,7 @@ const saveImage = async () => {
 
       .user-name {
         // background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
+        // background: transparent;
         background: #000;
         color: $primary-color;
         font-size: 25px;
@@ -366,8 +368,8 @@ const saveImage = async () => {
 
     .qrcode-container {
       position: absolute;
-      top: 150px;
-      right: 45px;
+      top: 160px;
+      right: 60px;
       display: flex;
       justify-content: center;
       align-items: center;
