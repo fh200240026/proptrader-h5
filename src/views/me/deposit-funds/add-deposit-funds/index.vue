@@ -74,6 +74,7 @@ import visaLogo from '@/assets/images/deposit/Logo-VISA.png'
 import thbLogo from '@/assets/images/deposit/Logo-THB.png'
 import localLogo from '@/assets/images/deposit/local.png'
 import paypalLogo from '@/assets/images/deposit/paypal.png'
+import egpLogo from '@/assets/images/payment-methods-egp.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -112,6 +113,7 @@ const CURRENCY_ICONS = {
   8: [{ key: 8, img: visaLogo }], // VISA
   11: [{ key: 11, img: thbLogo }], // THB
   13: [{ key: 13, img: paypalLogo }], // PayPal
+  14: [{ key: 14, img: egpLogo }], // EGP
   99: [{ key: 99, img: localLogo }] // Local Transfer
 }
 

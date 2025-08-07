@@ -353,6 +353,11 @@
                     class="kes-icon"
                     src="@/assets/images/payment-methods-kes.png"
                   />
+                  <img
+                    v-else-if="option.value === 12"
+                    class="egp-icon"
+                    src="@/assets/images/payment-methods-egp.png"
+                  />
                   <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
                     <img
                       class="easypaisa-jazzcash-icon"
@@ -1562,12 +1567,13 @@ const paymentCurrencyMap = {
   6: 11, // THB
   7: 4, // IDR
   8: 6, // NGN
-  10: 12 // KES
+  10: 12, // KES
+  12: 14 // EGP
   // PayPal 和 VISA 都是美元，不需要汇率转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1627,7 +1633,8 @@ const currencyMap = {
   7: 'IDR',
   8: 'NGN',
   10: 'KES',
-  11: ''
+  11: '',
+  12: 'E£'
 }
 
 // 获取当前货币单位
@@ -2499,6 +2506,12 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .kes-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
+        .egp-icon {
           width: 26px;
           height: 26px;
           border-radius: 50%;

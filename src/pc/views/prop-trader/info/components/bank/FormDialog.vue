@@ -82,11 +82,11 @@
           </el-select>
         </el-form-item>
         <el-form-item
-          v-if="formData.currency !== 12"
+          v-if="formData.currency !== 12 && formData.currency !== 14"
           :label="t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL')"
           prop="accountName"
         >
-          <!-- 账户名称 - 肯尼亚货币类型不显示 -->
+          <!-- 账户名称 - 肯尼亚和埃及货币类型不显示 -->
           <el-input
             v-model="formData.accountName"
             clearable
@@ -94,11 +94,11 @@
           />
         </el-form-item>
         <el-form-item
-          v-if="formData.currency !== 12"
+          v-if="formData.currency !== 12 && formData.currency !== 14"
           :label="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL')"
           prop="accountNo"
         >
-          <!-- 账号 - 肯尼亚货币类型不显示 -->
+          <!-- 账号 - 肯尼亚和埃及货币类型不显示 -->
           <el-input
             v-model="formData.accountNo"
             clearable
@@ -125,8 +125,12 @@
             :placeholder="t('ME.BANK.ADD_BANK.CITY.PLACEHOLDER')"
           />
         </el-form-item>
-        <el-form-item v-if="formData.currency === 12" label="Mobile" prop="mobile">
-          <!-- Mobile输入框 - 仅肯尼亚货币类型显示 -->
+        <el-form-item
+          v-if="formData.currency === 12 || formData.currency === 14"
+          label="Mobile"
+          prop="mobile"
+        >
+          <!-- Mobile输入框 - 仅肯尼亚和埃及货币类型显示 -->
           <el-input
             v-model="formData.mobile"
             clearable
@@ -388,7 +392,8 @@ const showBankNameField = computed(() => {
     formData.type === ACCOUNT_TYPE.BANK_CARD &&
     !_isNothing(formData.currency) &&
     formData.currency !== 2 &&
-    formData.currency !== 12
+    formData.currency !== 12 &&
+    formData.currency !== 14
   )
 })
 
@@ -442,8 +447,8 @@ const handleSubmit = async () => {
     if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
       submitData.usdtUrl = formData.usdtUrl
     } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-      // 当货币类型为 KES 时，将 mobile 传给 accountNo
-      if (formData.currency === 12) {
+      // 当货币类型为 KES 或 EGP 时，将 mobile 传给 accountNo
+      if (formData.currency === 12 || formData.currency === 14) {
         // 验证Mobile格式
         validateMobileFormat()
         if (mobileFormatError.value) {
@@ -452,8 +457,8 @@ const handleSubmit = async () => {
         }
         submitData.accountNo = formData.mobile
       } else {
-        // 当货币类型不为 INR 和 KES 时，添加银行名称
-        if (formData.currency !== 2) {
+        // 当货币类型不为 INR、KES 和 EGP 时，添加银行名称
+        if (formData.currency !== 2 && formData.currency !== 12 && formData.currency !== 14) {
           const data = bankNameOptions.value.find(item => item.value === formData.bankName)
           submitData.bankName = formData.bankName
           submitData.bankCode = data?.bankCode

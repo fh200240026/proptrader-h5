@@ -27,7 +27,7 @@
         align="center"
       >
         <template #default="scope">
-          <span v-if="scope.row.currency === 12">-</span>
+          <span v-if="scope.row.currency === 12 || scope.row.currency === 14">-</span>
           <span v-else>{{ scope.row.bankName }}</span>
         </template>
       </el-table-column>
@@ -38,7 +38,9 @@
         align="center"
       >
         <template #default="scope">
-          <span v-if="scope.row.currency === 12">{{ scope.row.accountNo || 'Mobile' }}</span>
+          <span v-if="scope.row.currency === 12 || scope.row.currency === 14">{{
+            scope.row.accountNo || 'Mobile'
+          }}</span>
           <span v-else>{{ scope.row.accountNo }}</span>
         </template>
       </el-table-column>
@@ -49,7 +51,7 @@
         align="center"
       >
         <template #default="scope">
-          <span v-if="scope.row.currency === 12">-</span>
+          <span v-if="scope.row.currency === 12 || scope.row.currency === 14">-</span>
           <span v-else>{{ scope.row.accountName }}</span>
         </template>
       </el-table-column>

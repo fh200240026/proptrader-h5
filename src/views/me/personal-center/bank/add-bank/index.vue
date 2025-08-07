@@ -81,8 +81,8 @@
               </van-field>
             </div>
 
-            <!-- 账户名称 - 肯尼亚货币类型不显示 -->
-            <div v-if="formData.currency !== 12" class="input-wrapper">
+            <!-- 账户名称 - 肯尼亚和埃及货币类型不显示 -->
+            <div v-if="formData.currency !== 12 && formData.currency !== 14" class="input-wrapper">
               <van-field
                 v-model="formData.accountName"
                 :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NAME.PLACEHOLDER')"
@@ -97,8 +97,8 @@
               </van-field>
             </div>
 
-            <!-- 账号 - 肯尼亚货币类型不显示 -->
-            <div v-if="formData.currency !== 12" class="input-wrapper">
+            <!-- 账号 - 肯尼亚和埃及货币类型不显示 -->
+            <div v-if="formData.currency !== 12 && formData.currency !== 14" class="input-wrapper">
               <van-field
                 v-model="formData.accountNo"
                 :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER')"
@@ -145,8 +145,11 @@
               </van-field>
             </div>
 
-            <!-- Mobile输入框 - 仅肯尼亚货币类型显示 -->
-            <div v-if="formData.currency === 12" class="input-wrapper mobile-wrapper">
+            <!-- Mobile输入框 - 仅肯尼亚和埃及货币类型显示 -->
+            <div
+              v-if="formData.currency === 12 || formData.currency === 14"
+              class="input-wrapper mobile-wrapper"
+            >
               <van-field
                 v-model="formData.mobile"
                 :placeholder="t('ME.BANK.ADD_BANK.MOBILE.PLACEHOLDER')"
@@ -401,8 +404,8 @@ const canSubmit = computed(() => {
     if (formData.currency === 11) {
       return !!(formData.bankName && formData.accountNo && formData.accountName && formData.city)
     }
-    // 当货币类型为 KES 时，只需要验证 mobile
-    if (formData.currency === 12) {
+    // 当货币类型为 KES 或 EGP 时，只需要验证 mobile
+    if (formData.currency === 12 || formData.currency === 14) {
       return !!formData.mobile && !mobileFormatError.value
     }
     return !!(formData.bankName && formData.accountNo && formData.accountName)
@@ -417,7 +420,8 @@ const showBankNameField = computed(() => {
     formData.type === ACCOUNT_TYPE.BANK_CARD &&
     !_isNothing(formData.currency) &&
     formData.currency !== 2 &&
-    formData.currency !== 12
+    formData.currency !== 12 &&
+    formData.currency !== 14
   )
 })
 
@@ -445,8 +449,8 @@ const validateForm = () => {
       isValid = false
     }
   } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-    // 当货币类型为 KES 时，只验证 mobile
-    if (formData.currency === 12) {
+    // 当货币类型为 KES 或 EGP 时，只验证 mobile
+    if (formData.currency === 12 || formData.currency === 14) {
       if (!formData.mobile) {
         mobileError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
           field: 'Mobile'
@@ -460,8 +464,13 @@ const validateForm = () => {
         }
       }
     } else {
-      // 当货币类型不为 INR 和 KES 时，验证银行名称
-      if (formData.currency !== 2 && !formData.bankName) {
+      // 当货币类型不为 INR、KES 和 EGP 时，验证银行名称
+      if (
+        formData.currency !== 2 &&
+        formData.currency !== 12 &&
+        formData.currency !== 14 &&
+        !formData.bankName
+      ) {
         bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
           field: t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')
         })
@@ -515,12 +524,12 @@ const handleSave = async () => {
     if (formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY) {
       submitData.usdtUrl = formData.usdtUrl
     } else if (formData.type === ACCOUNT_TYPE.BANK_CARD) {
-      // 当货币类型为 KES 时，将 mobile 传给 accountNo
-      if (formData.currency === 12) {
+      // 当货币类型为 KES 或 EGP 时，将 mobile 传给 accountNo
+      if (formData.currency === 12 || formData.currency === 14) {
         submitData.accountNo = formData.mobile
       } else {
-        // 当货币类型不为 INR 和 KES 时，添加银行名称和银行代码
-        if (formData.currency !== 2) {
+        // 当货币类型不为 INR、KES 和 EGP 时，添加银行名称和银行代码
+        if (formData.currency !== 2 && formData.currency !== 12 && formData.currency !== 14) {
           submitData.bankName = formData.bankName
           submitData.bankCode = formData.bankCode
         }
