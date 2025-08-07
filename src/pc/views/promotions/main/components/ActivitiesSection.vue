@@ -102,7 +102,7 @@ const fetchActivities = async () => {
     })
     promotionList.value = result.data
   } catch (error) {
-    console.error('获取活动数据失败:', error)
+    console.error('Failed to fetch event list:', error)
   }
 }
 

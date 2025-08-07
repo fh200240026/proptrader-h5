@@ -300,7 +300,6 @@ const fetchPasswords = async () => {
         }
       }
     } catch (error) {
-      console.error('Failed to fetch passwords:', error)
       showToast({
         message: _formatText(t('ERRORS.FETCH_PASSWORDS_ERROR'), {
           message: error.message || 'Unknown error'
@@ -392,7 +391,6 @@ onMounted(async () => {
   try {
     await downloadStore.fetchDownloadLinks()
   } catch (error) {
-    console.error('Failed to fetch download links:', error)
     showToast({
       message: t('ERRORS.FETCH_DOWNLOAD_LINKS'),
       position: 'middle'
@@ -425,7 +423,6 @@ const handleDownload = async platform => {
       // await asyncWindowOpen(link)
       window.open(link, '_blank')
     } catch (error) {
-      console.error('Failed to open download link:', error)
       showToast({
         message: t('ERRORS.OPEN_DOWNLOAD_LINK'),
         position: 'middle'

@@ -1098,7 +1098,6 @@ const handleInstantPopupClosed = () => {
 }
 
 const handleBalanceChange = async value => {
-  console.log('value:111111 ', value)
   formData.balance = Number(value)
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -1106,7 +1105,6 @@ const handleBalanceChange = async value => {
 
   // 余额变化时重新获取支付方式，因为价格发生了变化
   const currentPrice = selectedPriceInfo.value?.price || 0
-  console.log('currentPrice:222222 ', currentPrice)
   await fetchPaymentMethods(currentPrice)
 
   // 检查并更新支付方式选择
@@ -1184,7 +1182,7 @@ const fetchValidCoupons = async () => {
       myCoupons: result
     })
   } catch (error) {
-    console.error('获取优惠券列表失败:', error)
+    console.error('Failed to fetch coupons:', error)
   }
 }
 

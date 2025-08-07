@@ -22,6 +22,6 @@ export async function setupStyles() {
       await import('@/styles/index.scss')
     }
   } catch (error) {
-    console.error('样式加载失败:', error)
+    console.error('Failed to load styles:', error)
   }
 }

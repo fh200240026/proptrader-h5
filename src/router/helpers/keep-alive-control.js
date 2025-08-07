@@ -58,14 +58,16 @@ export function setupKeepAliveControlGuard(router) {
   keepAliveViewsManager.initialize(router.options.routes)
 
   router.beforeEach((to, from, next) => {
-    console.log('路由守卫触发 ================')
-    console.log('从路由:', from.name)
-    console.log('到路由:', to.name)
+    console.log('Keep-alive control guard triggered ================')
+    console.log('From route:', from.name)
+    console.log('To route:', to.name)
 
     // 检查是否需要恢复某些组件的keep-alive
     Object.entries(COMPONENT_ROUTE_MAP).forEach(([componentName, routeName]) => {
       if (to.name === routeName) {
-        console.log(`检测到进入 ${routeName} 路由，尝试恢复 ${componentName} 的keep-alive状态`)
+        console.log(
+          `Detected entering ${routeName} route, attempting to restore keep-alive state for ${componentName}`
+        )
         keepAliveViewsManager.restore(componentName)
       }
     })
@@ -89,9 +91,9 @@ export function setupKeepAliveControlGuard(router) {
     })
 
     if (matchedRemoveRule) {
-      console.log('找到匹配的移除规则:', matchedRemoveRule)
+      console.log('Found matching remove rule:', matchedRemoveRule)
       matchedRemoveRule.removeKeepAliveComponents.forEach(componentName => {
-        console.log(`正在移除组件 ${componentName} 的keep-alive`)
+        console.log(`Removing keep-alive for component ${componentName}`)
         keepAliveViewsManager.remove(componentName)
       })
     }
@@ -115,14 +117,14 @@ export function setupKeepAliveControlGuard(router) {
     })
 
     if (matchedAddRule) {
-      console.log('找到匹配的添加规则:', matchedAddRule)
+      console.log('Found matching add rule:', matchedAddRule)
       matchedAddRule.addKeepAliveComponents.forEach(componentName => {
-        console.log(`正在添加组件 ${componentName} 的keep-alive`)
+        console.log(`Adding keep-alive for component ${componentName}`)
         keepAliveViewsManager.add(componentName)
       })
     }
 
     next()
-    console.log('路由守卫结束 ================\n')
+    console.log('Keep-alive control guard ended ================\n')
   })
 }

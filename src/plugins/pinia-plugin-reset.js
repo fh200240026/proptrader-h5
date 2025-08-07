@@ -35,7 +35,7 @@ export function createResetPlugin() {
 
     // 定义 reset 方法
     store.$reset = () => {
-      console.log('重置 store:', store.$id)
+      console.log('Reset store:', store.$id)
 
       const emptyState = initialStates.get(store.$id) || {}
 
@@ -55,7 +55,7 @@ export function createResetPlugin() {
         // 清除可能的本地存储格式
         localStorage.removeItem(store.$id)
       } catch (e) {
-        console.error(`清除 ${store.$id} 持久化存储失败:`, e)
+        console.error(`Failed to clear persistent storage for ${store.$id}:`, e)
       }
     }
   }
@@ -67,7 +67,7 @@ export function createResetPlugin() {
  */
 function clearAllPiniaStorage() {
   try {
-    console.log('正在清除所有 Pinia 存储...')
+    console.log('Clearing all Pinia storage...')
 
     // 获取所有localStorage的键
     const keys = Object.keys(localStorage)
@@ -77,14 +77,14 @@ function clearAllPiniaStorage() {
       // 清除所有pinia-开头的键
       if (key.startsWith('pinia-')) {
         localStorage.removeItem(key)
-        console.log(`已删除存储项: ${key}`)
+        console.log(`Deleted storage item: ${key}`)
       }
 
       // 清除与store ID匹配的键
       stores.forEach(store => {
         if (key === store.$id) {
           localStorage.removeItem(key)
-          console.log(`已删除存储项: ${key}`)
+          console.log(`Deleted storage item: ${key}`)
         }
       })
 
@@ -92,14 +92,14 @@ function clearAllPiniaStorage() {
       try {
         if (key.includes('pinia') || key.includes('store')) {
           localStorage.removeItem(key)
-          console.log(`已删除可能的pinia相关项: ${key}`)
+          console.log(`Deleted possible pinia related item: ${key}`)
         }
       } catch (e) {
         // 忽略解析错误
       }
     })
   } catch (e) {
-    console.error('清除所有 Pinia 存储失败:', e)
+    console.error('Failed to clear all Pinia storage:', e)
   }
 }
 
@@ -107,7 +107,7 @@ function clearAllPiniaStorage() {
  * 重置所有store的状态
  */
 export function resetAllStores() {
-  console.log('重置所有 store，总数:', stores.size)
+  console.log('Resetting all stores, total:', stores.size)
 
   // 首先清除所有持久化存储
   clearAllPiniaStorage()

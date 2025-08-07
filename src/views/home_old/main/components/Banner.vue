@@ -118,7 +118,6 @@ const avatarList = computed(() => {
       name: item.name,
       countryCode: item.countryCode
     }))
-    console.log('headData:#### ', headData)
     return headData
   }
 

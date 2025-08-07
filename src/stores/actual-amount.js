@@ -20,7 +20,7 @@ export const useActualAmountStore = defineStore('actualAmount', () => {
       if (requestId === currentRequestId) {
         actualAmount.value = response.data
       } else {
-        console.log('忽略过期的响应:', { requestId, currentRequestId })
+        console.log('Ignored expired response:', { requestId, currentRequestId })
       }
     } finally {
       // 只有当这是最新的请求时，才更新loading状态

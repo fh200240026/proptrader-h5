@@ -54,7 +54,6 @@ const handleConfirm = async () => {
 
     // 销毁HomeMain组件的keepAlive缓存
     keepAliveViewsManager.remove(ROUTES.HOME_MAIN)
-    console.log('已移除HomeMain组件的keepAlive缓存')
 
     // 等待淡出动画完成后再关闭对话框和跳转
     setTimeout(() => {
@@ -66,7 +65,6 @@ const handleConfirm = async () => {
       })
     }, 300)
   } catch (error) {
-    console.error('Logout failed:', error)
     showToast('Network error')
   } finally {
     loading.value = false

@@ -19,7 +19,7 @@ let i18n
 // 提供一个安全的获取翻译的函数
 export function t(key, params = {}) {
   if (!i18n || !i18n.global) {
-    console.warn('i18n 尚未初始化，返回原始 key:', key)
+    console.warn('i18n is not initialized, returning original key:', key)
     return key
   }
   try {
@@ -80,8 +80,8 @@ export function setupI18n(app) {
   app.use(i18n)
 
   // 在组件中打印配置
-  console.log('i18n 配置:', i18n.global.returnObjects) // 应输出 true
-  console.log('当前语言包:', i18n.global.messages['en-US'])
+  console.log('i18n configuration:', i18n.global.returnObjects) // 应输出 true
+  console.log('Current language package:', i18n.global.messages['en-US'])
   return i18n
 }
 

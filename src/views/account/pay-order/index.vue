@@ -228,7 +228,7 @@ const fetchValidCoupons = async () => {
       myCoupons: result
     })
   } catch (error) {
-    console.error('获取优惠券列表失败:', error)
+    console.error('Failed to fetch coupons:', error)
   }
 }
 
@@ -346,9 +346,7 @@ const handleWalletSelect = option => {
 }
 
 const handleCouponSelect = option => {
-  console.log('option: ', option)
   const index = selectedCoupons.value.findIndex(c => c.id === option.coupon.id)
-  console.log('index: ', index)
 
   if (index === -1) {
     // 如果要选择的券是不可叠加的，先清空已选择的券

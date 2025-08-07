@@ -13,7 +13,7 @@ export function useKeepScroll() {
         requestAnimationFrame(() => {
           keepScrollWrapper.value.scrollTop = savedScrollPosition.top
           keepScrollWrapper.value.scrollLeft = savedScrollPosition.left
-          console.log('useKeepScroll onActivated - 已恢复滚动位置:', savedScrollPosition)
+          console.log('useKeepScroll onActivated - Scroll position restored:', savedScrollPosition)
         })
       })
     }
@@ -34,7 +34,7 @@ export function useKeepScroll() {
         top: keepScrollWrapper.value.scrollTop,
         left: keepScrollWrapper.value.scrollLeft
       }
-      console.log('useKeepScroll 路由离开前保存滚动位置:', savedScrollPosition)
+      console.log('useKeepScroll onBeforeRouteLeave - Scroll position saved:', savedScrollPosition)
     }
   })
 

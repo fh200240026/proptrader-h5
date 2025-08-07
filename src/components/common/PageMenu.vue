@@ -331,7 +331,6 @@ const menuList = computed(() => {
 const showLogout = ref(false)
 const logoutLoading = ref(false)
 const handleMenuClick = item => {
-  console.log(item.key)
   if (item.key === 'logout') {
     showLogout.value = true
   } else if (item.key === 'academy') {

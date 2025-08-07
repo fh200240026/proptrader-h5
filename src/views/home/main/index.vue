@@ -85,7 +85,7 @@ const fetchAllHomeData = async () => {
     // 数据加载完成后才显示AdDialog
     showAdDialog.value = true
   } catch (error) {
-    console.error('获取首页数据失败:', error)
+    console.error('Failed to fetch home data:', error)
   } finally {
     homeLoading.value = false
   }

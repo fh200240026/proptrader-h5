@@ -61,7 +61,7 @@ watch(
     if (newVal && videoRef.value) {
       // 当模态框显示时，尝试播放视频
       setTimeout(() => {
-        videoRef.value.play().catch(e => console.error('视频自动播放失败:', e))
+        videoRef.value.play().catch(e => console.error('Video auto-play failed:', e))
       }, 100)
     } else if (!newVal && videoRef.value) {
       // 当模态框隐藏时，暂停视频

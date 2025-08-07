@@ -120,7 +120,6 @@ const handleChooseAz = item => {
   // 使用属性选择器查找第一个匹配的div
   const matchedDiv = contentRef.value?.querySelector(`div[data-id^="${item.toUpperCase()}"]`)
 
-  console.log('matchedDiv', contentRef.value, matchedDiv)
   if (matchedDiv) {
     // 将滚动条滚动到匹配的div
     matchedDiv.scrollIntoView({ behavior: 'smooth', block: 'start' })

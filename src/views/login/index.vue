@@ -150,7 +150,6 @@ const handleSubmit = () => {
 // 处理登录响应
 const { isApp, versionId, deviceId, packageName } = useAppsFlyerStore()
 const handleLogin = async formData => {
-  console.log('formData:111 ', formData)
   try {
     loginLoading.value = true // 开始加载
     canLogin.value = false // 禁用按钮
@@ -191,7 +190,6 @@ const handleLogin = async formData => {
 
 // 注册响应
 const handleRegister = async formData => {
-  console.log('formData:111 ', formData, isApp)
   try {
     loginLoading.value = true // 开始加载
 

@@ -40,7 +40,7 @@ const init = async () => {
     messageList.value = res.data || []
     startRotation()
   } catch (e) {
-    console.error('获取通知消息失败:', e)
+    console.error('Failed to fetch notification message:', e)
   }
 }
 

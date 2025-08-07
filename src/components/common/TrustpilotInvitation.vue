@@ -44,7 +44,6 @@ const sendTrustpilotInvitation = () => {
   try {
     // 检查Trustpilot是否已加载
     if (typeof window.tp !== 'function') {
-      console.warn('Trustpilot SDK尚未加载完成，等待重试...')
       // 延迟重试
       setTimeout(sendTrustpilotInvitation, 1000)
       return
@@ -59,15 +58,9 @@ const sendTrustpilotInvitation = () => {
       locationId: props.locationId
     }
 
-    console.log('发送Trustpilot邀请:', trustpilot_invitation)
-
     // 调用Trustpilot API创建邀请
     window.tp('createInvitation', trustpilot_invitation)
-
-    console.log('Trustpilot邀请已成功发送')
-  } catch (error) {
-    console.error('发送Trustpilot邀请时出错:', error)
-  }
+  } catch (error) {}
 }
 
 // 手动发送邀请的方法（暴露给父组件使用）
@@ -82,9 +75,6 @@ const sendInvitation = (customParams = {}) => {
 
   if (typeof window.tp === 'function') {
     window.tp('createInvitation', invitationParams)
-    console.log('手动发送Trustpilot邀请:', invitationParams)
-  } else {
-    console.warn('Trustpilot SDK未加载，无法发送邀请')
   }
 }
 

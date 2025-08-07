@@ -555,7 +555,6 @@ const handleSendCode = async () => {
 }
 
 const validateForm = () => {
-  console.log('formData: ', formData)
   if (!canRegister.value) {
     return false
   }
@@ -619,7 +618,6 @@ const validateForm = () => {
 }
 
 const validateAndUpdateStatus = () => {
-  console.log(1111, formData.countryId)
   // 判断是否可以注册
   emit('update:canLogin', canRegister.value)
 }

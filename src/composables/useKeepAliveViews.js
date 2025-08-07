@@ -26,27 +26,27 @@ function initializeKeepAlive(routes) {
 
   findKeepAliveComponents(routes)
   initialized = true
-  console.log('初始化keep-alive列表:', keepAliveViews.value)
-  console.log('原始keep-alive组件:', Array.from(originalKeepAliveComponents))
+  console.log('Initialized keep-alive list:', keepAliveViews.value)
+  console.log('Original keep-alive components:', Array.from(originalKeepAliveComponents))
 }
 
 // 添加组件到缓存列表
 function addToKeepAlive(componentName) {
   if (!keepAliveViews.value.includes(componentName)) {
     keepAliveViews.value.push(componentName)
-    console.log(`添加组件 ${componentName} 到缓存列表`)
+    console.log(`Added component ${componentName} to keep-alive list`)
   }
 }
 
 // 从缓存列表中移除组件
 function removeFromKeepAlive(componentName) {
-  console.log('移除前的缓存列表:', [...keepAliveViews.value])
+  console.log('Keep-alive list before removal:', [...keepAliveViews.value])
   const index = keepAliveViews.value.indexOf(componentName)
   if (index > -1) {
     keepAliveViews.value.splice(index, 1)
-    console.log(`已移除组件 ${componentName}`)
+    console.log(`Removed component ${componentName}`)
   }
-  console.log('移除后的缓存列表:', [...keepAliveViews.value])
+  console.log('Keep-alive list after removal:', [...keepAliveViews.value])
 }
 
 // 检查组件是否应该被缓存
@@ -57,7 +57,7 @@ function shouldKeepAlive(componentName) {
 // 恢复组件的keep-alive状态
 function restoreKeepAlive(componentName) {
   if (shouldKeepAlive(componentName) && !keepAliveViews.value.includes(componentName)) {
-    console.log(`恢复组件 ${componentName} 的keep-alive状态`)
+    console.log(`Restored keep-alive state for component ${componentName}`)
     addToKeepAlive(componentName)
   }
 }

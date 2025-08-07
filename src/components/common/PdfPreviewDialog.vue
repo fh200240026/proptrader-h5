@@ -127,7 +127,6 @@ const initializePdf = async () => {
       })
 
       pdfh5Instance.on('complete', function (status, msg, time) {
-        console.log('PDF loaded successfully', status, msg, time)
         pdfLoading.value = false
       })
 

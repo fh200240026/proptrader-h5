@@ -22,7 +22,10 @@ export function updateRouteThemeColor(color, force = false) {
         // 如果欢迎页不存在，设置主题色并停止检查
         if (!welcomeEl) {
           if (pendingRouteThemeColor.value) {
-            console.log('欢迎页已关闭，设置主题色为:', pendingRouteThemeColor.value)
+            console.log(
+              'Welcome page closed, setting theme color to:',
+              pendingRouteThemeColor.value
+            )
             setThemeColor(pendingRouteThemeColor.value)
             pendingRouteThemeColor.value = null
           }

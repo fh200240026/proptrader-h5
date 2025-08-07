@@ -38,7 +38,7 @@ export function useNumberKeyboard(config = {}) {
       const calculatedDistance =
         finalConfig.keyboardHeight - bottomDistance + finalConfig.extraPadding
       activeTranslateY.value = Math.max(0, calculatedDistance)
-      console.log('键盘上移距离计算:', {
+      console.log('Number keyboard - Calculated distance:', {
         keyboardHeight: finalConfig.keyboardHeight,
         bottomDistance,
         extraPadding: finalConfig.extraPadding,

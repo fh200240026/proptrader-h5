@@ -235,7 +235,7 @@ const restoreWindowMethods = () => {
       })
     }
   } catch (e) {
-    console.warn('恢复window属性时出错:', e)
+    console.warn('Failed to restore window properties:', e)
 
     // 如果恢复描述符失败，尝试删除属性让浏览器使用默认行为
     try {
@@ -245,7 +245,7 @@ const restoreWindowMethods = () => {
       delete window.outerHeight
       delete window.screen
     } catch (deleteError) {
-      console.warn('删除window属性时出错:', deleteError)
+      console.warn('Failed to delete window properties:', deleteError)
     }
   }
 
@@ -291,7 +291,7 @@ const setupIframe = () => {
       `
       iframeDoc.head.appendChild(style)
     } catch (e) {
-      console.warn('无法访问iframe内容:', e)
+      console.warn('Unable to access iframe content:', e)
     }
   }
 }
@@ -319,7 +319,7 @@ const handleIframeLoad = () => {
 
     setupIframe()
   } catch (e) {
-    console.warn('无法访问iframe内容:', e)
+    console.warn('Unable to access iframe content:', e)
   }
 }
 
@@ -336,7 +336,7 @@ const syncIframeUrl = () => {
       window.history.replaceState(null, '', iframeHash)
     }
   } catch (e) {
-    console.warn('同步 URL 失败:', e)
+    console.warn('Failed to sync URL:', e)
   }
 }
 

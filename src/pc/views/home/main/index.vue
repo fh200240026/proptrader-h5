@@ -57,7 +57,7 @@ const fetchAllHomeData = async () => {
   try {
     await Promise.all([homeNewStore.fetchHomeData(), homeDataStore.fetchHomeData()])
   } catch (error) {
-    console.error('获取首页数据失败:', error)
+    console.error('Failed to fetch home data:', error)
   }
 }
 

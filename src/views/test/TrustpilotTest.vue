@@ -229,14 +229,7 @@ const handleSubmit = async () => {
 
     // 添加到历史记录
     testHistory.value.unshift({ ...result })
-
-    // 显示成功消息
-    ElMessage.success('Trustpilot邀请发送成功！')
-
-    console.log('Trustpilot邀请测试成功:', result)
   } catch (error) {
-    console.error('Trustpilot邀请测试失败:', error)
-
     const errorResult = {
       success: false,
       message: error.message || '未知错误',

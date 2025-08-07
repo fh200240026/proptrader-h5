@@ -680,7 +680,7 @@ const fetchPriceCompareList = async () => {
       accountSize
     })
   } catch (error) {
-    console.error('获取价格对比数据失败:', error)
+    console.error('Failed to fetch price comparison data:', error)
   }
 }
 

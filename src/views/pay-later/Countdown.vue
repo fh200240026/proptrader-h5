@@ -70,7 +70,6 @@ const startCountdown = () => {
   timer = setInterval(() => {
     if (remainingSeconds.value <= 0) {
       clearInterval(timer)
-      console.log('Countdown倒计时结束')
       emit('end')
       return
     }

@@ -163,7 +163,7 @@ const initData = async () => {
     // 使用Promise.all并行执行两个异步操作
     await Promise.all([homeStore.fetchHomeData(), fetchPromotionList()])
   } catch (error) {
-    console.error('获取数据失败:', error)
+    console.error('Failed to fetch data:', error)
   }
 }
 

@@ -321,7 +321,6 @@ let pendingReadMessage = [] // 待读消息
 const handleSend = async (str, contentType = 1, problemId, problemKeywordId) => {
   const v = str || value.value
   if (sendLoading.value || !v) return
-  console.log('发送消息', str, contentType, problemId, problemKeywordId)
   try {
     if (sendLoading.value || !v) return
     sendLoading.value = true
@@ -558,20 +557,22 @@ onBeforeUnmount(() => {
       }
     }
   }
+
   .keyword-list {
-    padding: 10px 0 5px;
     display: flex;
     align-items: center;
+    padding: 10px 0 5px;
     gap: 5px;
     overflow-x: auto;
+
     .keyword-item {
+      padding: 2px 10px;
       background: linear-gradient(
         244.3deg,
         rgb(255 255 255 / 8%) 5.68%,
         rgb(255 255 255 / 4%) 66.25%
       );
       color: #fff;
-      padding: 2px 10px;
       border-radius: 15px;
       cursor: pointer;
     }
@@ -590,20 +591,22 @@ onBeforeUnmount(() => {
 
 .footer-con {
   position: relative;
+
   .keyword-list {
-    padding: 10px 5px 5px;
     display: flex;
     align-items: center;
+    padding: 10px 5px 5px;
     gap: 5px;
     overflow-x: auto;
+
     .keyword-item {
+      padding: 2px 10px;
       background: linear-gradient(
         244.3deg,
         rgb(255 255 255 / 8%) 5.68%,
         rgb(255 255 255 / 4%) 66.25%
       );
       color: #fff;
-      padding: 2px 10px;
       border-radius: 15px;
       cursor: pointer;
     }

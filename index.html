@@ -222,8 +222,6 @@
               'width=375, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover'
             )
           }
-
-          console.log('iframe模式已激活')
         }
       })()
     </script>
@@ -238,7 +236,6 @@
         if (token) {
           // 检查Cookies对象是否可用
           if (typeof Cookies !== 'undefined') {
-            console.log('设置token到cookie: ', token)
             // 设置token到cookie
             Cookies.set('VEBSON_PROP_TRADER_TOKEN', token)
 
@@ -247,8 +244,6 @@
 
             // 直接跳转到首页，绕过登录页
             // window.location.href = `/#/home?channelCode=${channelCode}`
-          } else {
-            console.error('Cookies库未正确加载，无法设置token')
           }
         }
       })()

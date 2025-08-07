@@ -112,7 +112,7 @@ watch(
         // 找到正确的滚动容器
         const scrollContainer = document.querySelector('.faq-content')
         if (!scrollContainer) {
-          console.warn('无法找到滚动容器 .scroll-wrapper')
+          console.warn('Failed to find scroll container .scroll-wrapper')
           return
         }
 

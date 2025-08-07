@@ -68,7 +68,6 @@ const handleGetNow = result => {
 
 // 倒计时结束回调
 const handleCountdownEnd = () => {
-  console.log('Parent: 倒计时结束')
   // 倒计时结束后刷新页面数据
   fetchAllData()
 }

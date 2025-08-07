@@ -168,7 +168,7 @@ const fetchInviteLink = async () => {
     const result = await getInviteLinkApi()
     inviteLink.value = result.data
   } catch (error) {
-    console.error('获取邀请链接失败:', error)
+    console.error('Failed to fetch invite link:', error)
   }
 }
 
