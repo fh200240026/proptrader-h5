@@ -1189,7 +1189,9 @@ export const TEXTS = {
         MOBILE: {
           LABEL: '手机号',
           PLACEHOLDER: '请输入',
-          HINT: '12位数字，以2541或2547开头'
+          HINT: '12位数字，以2541或2547开头',
+          HINT_KES: '12位数字，以2541或2547开头',
+          HINT_EGP: '11位数字，以01开头'
         },
         SAVE: '保存',
         ACCOUNT_TYPES: {

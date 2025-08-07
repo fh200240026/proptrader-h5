@@ -1197,7 +1197,9 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         MOBILE: {
           LABEL: 'Số điện thoại',
           PLACEHOLDER: 'Vui lòng nhập',
-          HINT: '12 số, bắt đầu bằng 2541 hoặc 2547'
+          HINT: '12 số, bắt đầu bằng 2541 hoặc 2547',
+          HINT_KES: '12 số, bắt đầu bằng 2541 hoặc 2547',
+          HINT_EGP: '11 số, bắt đầu bằng 01'
         },
         SAVE: 'Lưu',
         ACCOUNT_TYPES: {

@@ -1206,7 +1206,9 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         MOBILE: {
           LABEL: 'Numéro de téléphone',
           PLACEHOLDER: 'Veuillez saisir',
-          HINT: '12 chiffres, commençant par 2541 ou 2547'
+          HINT: '12 chiffres, commençant par 2541 ou 2547',
+          HINT_KES: '12 chiffres, commençant par 2541 ou 2547',
+          HINT_EGP: '11 chiffres, commençant par 01'
         },
         SAVE: 'Enregistrer',
         ACCOUNT_TYPES: {

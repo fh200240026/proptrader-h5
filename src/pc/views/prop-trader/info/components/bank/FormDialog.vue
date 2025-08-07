@@ -134,7 +134,7 @@
           <el-input
             v-model="formData.mobile"
             clearable
-            :placeholder="t('ME.BANK.ADD_BANK.MOBILE.HINT')"
+            :placeholder="getMobilePlaceholder()"
             @input="validateMobileFormat"
           />
           <div v-if="mobileFormatError" class="mobile-format-error">{{ mobileFormatError }}</div>
@@ -412,16 +412,38 @@ const validateMobileFormat = () => {
     return
   }
 
-  // 检查是否为12位纯数字且以2541或2547开头
-  const isValid =
-    /^\d{12}$/.test(formData.mobile) &&
-    (formData.mobile.startsWith('2541') || formData.mobile.startsWith('2547'))
+  let isValid = false
+
+  // KES: 检查是否为12位纯数字且以2541或2547开头
+  if (formData.currency === 12) {
+    isValid =
+      /^\d{12}$/.test(formData.mobile) &&
+      (formData.mobile.startsWith('2541') || formData.mobile.startsWith('2547'))
+  }
+  // EGP: 检查是否为11位纯数字且以01开头
+  else if (formData.currency === 14) {
+    isValid = /^\d{11}$/.test(formData.mobile) && formData.mobile.startsWith('01')
+  }
 
   if (!isValid) {
-    mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT')
+    if (formData.currency === 12) {
+      mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_KES')
+    } else if (formData.currency === 14) {
+      mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_EGP')
+    }
   } else {
     mobileFormatError.value = ''
   }
+}
+
+// 获取Mobile placeholder文本
+const getMobilePlaceholder = () => {
+  if (formData.currency === 12) {
+    return t('ME.BANK.ADD_BANK.MOBILE.HINT_KES')
+  } else if (formData.currency === 14) {
+    return t('ME.BANK.ADD_BANK.MOBILE.HINT_EGP')
+  }
+  return t('ME.BANK.ADD_BANK.MOBILE.PLACEHOLDER')
 }
 
 // 取消

@@ -1201,7 +1201,9 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         MOBILE: {
           LABEL: 'Nomor Telepon',
           PLACEHOLDER: 'Silakan masukkan',
-          HINT: '12 digit nombor, bermula dengan 2541 atau 2547'
+          HINT: '12 digit nombor, bermula dengan 2541 atau 2547',
+          HINT_KES: '12 digit nombor, bermula dengan 2541 atau 2547',
+          HINT_EGP: '11 digit nombor, bermula dengan 01'
         },
         SAVE: 'Simpan',
         ACCOUNT_TYPES: {

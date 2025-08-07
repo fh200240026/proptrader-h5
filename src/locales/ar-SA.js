@@ -1199,7 +1199,9 @@ export const TEXTS = {
         MOBILE: {
           LABEL: 'رقم الهاتف',
           PLACEHOLDER: 'يرجى إدخال',
-          HINT: '12 رقم، يبدأ بـ 2541 أو 2547'
+          HINT: '12 رقم، يبدأ بـ 2541 أو 2547',
+          HINT_KES: '12 رقم، يبدأ بـ 2541 أو 2547',
+          HINT_EGP: '11 رقم، يبدأ بـ 01'
         },
         SAVE: 'حفظ',
         ACCOUNT_TYPES: {

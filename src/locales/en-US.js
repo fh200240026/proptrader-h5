@@ -1212,7 +1212,9 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         MOBILE: {
           LABEL: 'Mobile',
           PLACEHOLDER: 'Please enter',
-          HINT: '12-digit number prefixed with 2541 or 2547'
+          HINT: '12-digit number prefixed with 2541 or 2547',
+          HINT_KES: '12-digit number prefixed with 2541 or 2547',
+          HINT_EGP: '11-digit phone number starting with 01'
         },
         SAVE: 'Save',
         ACCOUNT_TYPES: {

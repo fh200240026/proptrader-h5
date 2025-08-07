@@ -1207,7 +1207,9 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
         MOBILE: {
           LABEL: 'Número de teléfono',
           PLACEHOLDER: 'Por favor ingrese',
-          HINT: '12 dígitos, comenzando con 2541 o 2547'
+          HINT: '12 dígitos, comenzando con 2541 o 2547',
+          HINT_KES: '12 dígitos, comenzando con 2541 o 2547',
+          HINT_EGP: '11 dígitos, comenzando con 01'
         },
         SAVE: 'Guardar',
         ACCOUNT_TYPES: {
