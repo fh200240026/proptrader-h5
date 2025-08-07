@@ -182,5 +182,11 @@ defineOptions({
   flex-shrink: 0;
   font-style: normal;
   line-height: normal;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
 }
 </style>
