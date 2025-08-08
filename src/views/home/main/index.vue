@@ -36,7 +36,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
-import HomePopupsDialog from '@/components/common/AdDialog/HomePopupsDialog.vue'
+import HomePopupsDialog from '@/components/popups/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import AccountSize from './components/AccountSize.vue'
 import Intro from './components/Intro.vue'
