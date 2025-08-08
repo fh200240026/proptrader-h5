@@ -70,7 +70,7 @@
 import { computed, ref, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getCommissionLevels } from '@/constants/affiliate'
-import InfoPopover from '@/pc/views/home_old/main/components/InfoPopover.vue'
+import InfoPopover from '@/pc/components/common/InfoPopover.vue'
 
 const { t } = useI18n()
 const rawCommissionLevels = getCommissionLevels()

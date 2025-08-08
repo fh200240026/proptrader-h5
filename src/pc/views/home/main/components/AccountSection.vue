@@ -1355,7 +1355,7 @@ const currentPdfTitle = ref('')
 const challengeTypePdfMap = {
   0: '/Vprop Trader 2-Step Account PTC (Updated 29072025).pdf',
   1: '/Vprop Trader 1-Step Account PTC (Updated 29072025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 29072025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 07082025).pdf',
   4: '/Vprop Trader Climber Account PTC (Updated 29072025).pdf'
 }
 const currentChallengeType = computed(() => {
