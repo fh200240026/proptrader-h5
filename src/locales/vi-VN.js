@@ -331,7 +331,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     BUY_ONE_GET_ONE_FREE: 'Mua một tặng một',
     PROMOTION_INFO: `Dùng thử VBS {balance} USD miễn phí có sẵn với giá \${price}. Chương trình khuyến mãi này chỉ dành cho khách hàng chưa có tài khoản dùng thử VBS {balance2} USD đang hoạt động`,
     BUTTON: {
-      CONFIRM: 'Xác nhận & Tiến hành thanh toán'
+      CONFIRM: 'Xác nhận & Tiến hành thanh toán',
+      FREE_CHALLENGE: 'Thử thách miễn phí'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Giá ước tính'

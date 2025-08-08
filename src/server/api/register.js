@@ -1,8 +1,7 @@
 import { apiAdapter } from '@server/request/api-adapter'
 import Cookies from 'js-cookie'
 import { getDeviceId } from '@/utils/device'
-import { useAppsFlyerStore } from '@/stores/appsFlyer'
-
+import { _isPCDevice } from '@/utils'
 /**
  * 用户注册
  * @param {Object} params - 请求参数
@@ -16,8 +15,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
  * @returns {Promise<{token: string}>} 返回包含token的对象
  */
 export async function registerApi(params) {
-  const { isApp } = useAppsFlyerStore()
-  const deviceType = isApp ? 1 : 0
+  const deviceType = _isPCDevice() ? 2 : 0
   // 添加通用参数
   const commonParams = {
     proDeviceId: await getDeviceId(),

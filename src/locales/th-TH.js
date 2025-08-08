@@ -331,7 +331,8 @@ export const TEXTS = {
     BUY_ONE_GET_ONE_FREE: 'ซื้อหนึ่งแถมหนึ่ง',
     PROMOTION_INFO: `VBS Free Trial {balance} USD มีให้บริการในราคา \${price} โปรโมชั่นนี้มีให้เฉพาะลูกค้าที่ยังไม่มี VBS Free Trial {balance2} USD ที่ใช้งานอยู่`,
     BUTTON: {
-      CONFIRM: 'ยืนยันและดำเนินการชำระเงิน'
+      CONFIRM: 'ยืนยันและดำเนินการชำระเงิน',
+      FREE_CHALLENGE: 'ความท้าทายฟรี'
     },
     ESTIMATED_PRICE: {
       LABEL: 'ราคาประมาณการ'

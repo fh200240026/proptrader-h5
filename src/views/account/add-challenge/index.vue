@@ -434,9 +434,14 @@
 
             <!-- Terms and Conditions Agreement -->
             <div class="terms-agreement-section">
-              <div class="terms-agreement-box" data-title="">
+              <div
+                class="terms-agreement-box"
+                data-title=""
+                ref="termsSectionRef"
+                :class="{ 'error-highlight': showTermsError }"
+              >
                 <div class="agreement-header">
-                  <van-checkbox v-model="formData.agreeToTerms" class="terms-checkbox">
+                  <van-checkbox v-model="agreeToTerms" class="terms-checkbox">
                     {{ t('ADD_CHALLENGE.I_AGREE_WITH_ALL_TERMS') }}
                   </van-checkbox>
                 </div>
@@ -523,10 +528,10 @@
       <van-button
         class="confirm-button"
         :loading="addChallengeLoading"
-        :disabled="addChallengeLoading || !formData.agreeToTerms"
+        :disabled="addChallengeLoading"
         @click="onConfirm"
       >
-        {{ t('ADD_CHALLENGE.BUTTON.CONFIRM') }}
+        {{ confirmButtonText }}
       </van-button>
     </div>
 
@@ -794,8 +799,7 @@ const formData = reactive({
   referralCode: '',
   paymentMethod: '',
   couponsIds: [],
-  platform: 'MT5',
-  agreeToTerms: false
+  platform: 'MT5'
 })
 
 // 修改balanceAmounts计算属性
@@ -815,6 +819,33 @@ const homeNewStore = useHomeNewStore()
 const homeDataStore = useHomeDataStore()
 
 const addChallengeLoading = ref(false)
+
+// 条款定位与高亮（移动端）
+const termsSectionRef = ref(null)
+const showTermsError = ref(false)
+const agreeToTerms = ref(false)
+const scrollToTermsAndHighlight = () => {
+  nextTick(() => {
+    const el = termsSectionRef.value
+    if (!el) return
+    try {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    } catch (e) {
+      const rect = el.getBoundingClientRect()
+      const top = rect.top + window.pageYOffset - 80
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+    showTermsError.value = true
+  })
+}
+
+// 勾选协议后，移除红框
+watch(
+  () => agreeToTerms.value,
+  val => {
+    if (val) showTermsError.value = false
+  }
+)
 
 const createRealAccountAndConfirmPayStore = useCreateRealAccountAndConfirmPayStore()
 
@@ -844,8 +875,9 @@ const onConfirm = async () => {
       return
     }
 
-    if (!formData.agreeToTerms) {
-      showToast('Please agree to all terms and conditions')
+    if (!agreeToTerms.value) {
+      // 定位到条款区域并红框高亮
+      scrollToTermsAndHighlight()
       return
     }
 
@@ -1661,6 +1693,13 @@ const displayOriginalPrice = computed(() => {
     return ((originalPrice.value * actualAmount.value) / Number(discountedPrice.value)).toFixed(2)
   }
   return formData.paymentMethod === 1 ? originalPrice.value : `$${originalPrice.value}`
+})
+
+// 确认按钮文案：当原生价格(currentPrice)为0时显示 Free Challenge
+const confirmButtonText = computed(() => {
+  return Number(currentPrice.value) === 0
+    ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE')
+    : t('ADD_CHALLENGE.BUTTON.CONFIRM')
 })
 
 // 添加一个新的计算函数来检查同一行是否所有卡片都没有标签
@@ -2851,5 +2890,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   background: rgb(0 0 0 / 10%);
   content: '';
   pointer-events: none;
+}
+
+/* 条款未勾选时的高亮样式（移动端） */
+.error-highlight {
+  border: 1px solid $error-color !important;
+  box-shadow: 0 0 0 2px rgb(255 77 79 / 20%);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 </style>

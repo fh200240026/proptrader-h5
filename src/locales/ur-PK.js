@@ -351,7 +351,8 @@ export const TEXTS = {
     BUY_ONE_GET_ONE_FREE: 'ایک خریدیں ایک مفت پائیں',
     PROMOTION_INFO: `{balance} USD VBS فری ٹرائل \${price} کے لیے دستیاب ہے۔ یہ پروموشن صرف ان کلائنٹس کے لیے دستیاب ہے جن کے پاس پہلے سے {balance2} USD VBS فری ٹرائل فعال نہیں ہے۔`,
     BUTTON: {
-      CONFIRM: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں'
+      CONFIRM: 'تصدیق کریں اور ادائیگی کی طرف آگے بڑھیں',
+      FREE_CHALLENGE: 'مفت چیلنج'
     },
     ESTIMATED_PRICE: {
       LABEL: 'متوقع قیمت'

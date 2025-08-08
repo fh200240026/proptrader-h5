@@ -333,7 +333,8 @@ export const TEXTS = {
     PROMOTION_INFO:
       'النسخة التجريبية المجانية من VBS بقيمة {balance} دولار متاحة مقابل ${price}. هذا العرض متاح فقط للعملاء الذين ليس لديهم بالفعل نسخة تجريبية مجانية نشطة من VBS بقيمة {balance2} دولار',
     BUTTON: {
-      CONFIRM: 'تأكيد والمتابعة إلى الدفع'
+      CONFIRM: 'تأكيد والمتابعة إلى الدفع',
+      FREE_CHALLENGE: 'تحدي مجاني'
     },
     ESTIMATED_PRICE: {
       LABEL: 'السعر التقديري'

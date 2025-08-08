@@ -330,7 +330,8 @@ export const TEXTS = {
     BUY_ONE_GET_ONE_FREE: '买一赠一',
     PROMOTION_INFO: `{balance} USD VBS 免费试用版售价为 \${price}。此促销仅适用于尚未拥有活跃的 {balance2} USD VBS 免费试用版的客户`,
     BUTTON: {
-      CONFIRM: '确认并继续支付'
+      CONFIRM: '确认并继续支付',
+      FREE_CHALLENGE: '免费挑战'
     },
     ESTIMATED_PRICE: {
       LABEL: '估计价格'

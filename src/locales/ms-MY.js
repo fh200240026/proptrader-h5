@@ -334,7 +334,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     BUY_ONE_GET_ONE_FREE: 'Beli Satu Dapat Satu Percuma',
     PROMOTION_INFO: `Percubaan Percuma VBS {balance} USD tersedia dengan harga \${price}. Promosi ini hanya tersedia untuk pelanggan yang belum mempunyai Percubaan Percuma VBS {balance2} USD yang aktif`,
     BUTTON: {
-      CONFIRM: 'Sahkan & Teruskan ke pembayaran'
+      CONFIRM: 'Sahkan & Teruskan ke pembayaran',
+      FREE_CHALLENGE: 'Cabaran Percuma'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Anggaran harga'

@@ -523,7 +523,7 @@
       <div v-else class="price-display">{{ currentPrice }} For {{ selectedBalance }} Account</div>
 
       <ActionButton
-        text="Buy Challenge"
+        :text="purchaseButtonText"
         minWidth="3.2rem"
         minHeight="0.56rem"
         :ellipseStyle="1"
@@ -1178,6 +1178,16 @@ const feesData = computed(() => {
 })
 
 const currentPrice = computed(() => feesData.value[0]?.value || '-')
+
+// 购买按钮文案：当原生价格为0时显示“免费挑战”
+const purchaseButtonText = computed(() => {
+  const raw = Number(
+    String(currentPrice.value)
+      .toString()
+      .replace(/[^\d.]/g, '')
+  )
+  return raw === 0 ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE') : t('HOME.ACCOUNTSIZE.BUY_CHALLENGE')
+})
 
 const profitTarget = computed(() => {
   const data = currentConditionData.value

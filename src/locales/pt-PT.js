@@ -338,7 +338,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     BUY_ONE_GET_ONE_FREE: 'Compre um e Receba um Grátis',
     PROMOTION_INFO: `O Teste Gratuito VBS de {balance} USD está disponível por \${price}. Esta promoção está disponível apenas para clientes que ainda não tenham um Teste Gratuito VBS de {balance2} USD ativo`,
     BUTTON: {
-      CONFIRM: 'Confirmar e Prosseguir para o pagamento'
+      CONFIRM: 'Confirmar e Prosseguir para o pagamento',
+      FREE_CHALLENGE: 'Desafio Grátis'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Preço estimado'

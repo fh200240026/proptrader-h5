@@ -336,7 +336,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     BUY_ONE_GET_ONE_FREE: 'Un acheté, un offert',
     PROMOTION_INFO: `L'essai gratuit VBS {balance} USD est disponible pour \${price}. Cette promotion est disponible uniquement pour les clients qui n'ont pas déjà un essai gratuit VBS {balance2} USD actif`,
     BUTTON: {
-      CONFIRM: 'Confirmer et procéder au paiement'
+      CONFIRM: 'Confirmer et procéder au paiement',
+      FREE_CHALLENGE: 'Défi Gratuit'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Prix estimé'

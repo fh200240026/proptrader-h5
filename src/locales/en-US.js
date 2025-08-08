@@ -345,7 +345,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     BUY_ONE_GET_ONE_FREE: 'Buy one Get one Free',
     PROMOTION_INFO: `The {balance} USD VBS Free Trial is available for \${price}. This promotion is available only to clients who do not already have an active {balance2} USD VBS Free Trial`,
     BUTTON: {
-      CONFIRM: 'Confirm & Proceed to payment'
+      CONFIRM: 'Confirm & Proceed to payment',
+      FREE_CHALLENGE: 'Free Challenge'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Estimated price'

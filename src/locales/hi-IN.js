@@ -333,7 +333,8 @@ export const TEXTS = {
     BUY_ONE_GET_ONE_FREE: 'एक खरीदें एक मुफ्त पाएं',
     PROMOTION_INFO: `{balance} USD VBS फ्री ट्रायल \${price} में उपलब्ध है। यह प्रमोशन केवल उन ग्राहकों के लिए उपलब्ध है जिनके पास पहले से ही एक सक्रिय {balance2} USD VBS फ्री ट्रायल नहीं है`,
     BUTTON: {
-      CONFIRM: 'पुष्टि करें और भुगतान के लिए आगे बढ़ें'
+      CONFIRM: 'पुष्टि करें और भुगतान के लिए आगे बढ़ें',
+      FREE_CHALLENGE: 'मुफ्त चैलेंज'
     },
     ESTIMATED_PRICE: {
       LABEL: 'अनुमानित मूल्य'

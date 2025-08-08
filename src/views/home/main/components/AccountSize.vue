@@ -367,7 +367,7 @@
       </div>
 
       <van-button class="buy-challenge-button" type="primary" @click="goToChallenge">
-        {{ t('HOME.ACCOUNTSIZE.BUY_CHALLENGE') }}
+        {{ purchaseButtonText }}
       </van-button>
     </div>
 
@@ -740,6 +740,16 @@ const currentPrice = computed(() => {
   } catch (e) {
     return 'N/A'
   }
+})
+
+// 购买按钮文案：当原生价格为0时显示“免费挑战”
+const purchaseButtonText = computed(() => {
+  const raw = Number(
+    String(currentPrice.value)
+      .toString()
+      .replace(/[^\d.]/g, '')
+  )
+  return raw === 0 ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE') : t('HOME.ACCOUNTSIZE.BUY_CHALLENGE')
 })
 
 const profitTarget = computed(() => {

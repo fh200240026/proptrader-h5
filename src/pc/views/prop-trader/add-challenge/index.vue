@@ -375,9 +375,13 @@
 
         <!-- Terms and Conditions -->
         <div class="form-section">
-          <fieldset class="terms-fieldset">
+          <fieldset
+            class="terms-fieldset"
+            ref="termsSectionRef"
+            :class="{ 'error-highlight': showTermsError }"
+          >
             <legend class="terms-legend">
-              <el-checkbox v-model="formData.agreeToTerms" class="terms-checkbox">
+              <el-checkbox v-model="agreeToTerms" class="terms-checkbox">
                 <span class="agreement-text">
                   {{ t('ADD_CHALLENGE.I_AGREE_WITH_ALL_TERMS') }}
                 </span>
@@ -487,14 +491,13 @@
         </LoadingSlot>
 
         <el-button
-          type="primary"
           size="large"
           class="confirm-button"
           :loading="addChallengeLoading"
-          :disabled="!isFormValid"
+          :disabled="addChallengeLoading"
           @click="handleConfirm"
         >
-          {{ t('ADD_CHALLENGE.BUTTON.CONFIRM') }}
+          {{ confirmButtonText }}
         </el-button>
       </div>
     </div>
@@ -579,6 +582,33 @@ const showPdfDialog = ref(false)
 const currentPdfUrl = ref('')
 const currentPdfTitle = ref('')
 
+// 条款定位与高亮
+const termsSectionRef = ref(null)
+const showTermsError = ref(false)
+const agreeToTerms = ref(false)
+const scrollToTermsAndHighlight = () => {
+  nextTick(() => {
+    const el = termsSectionRef.value
+    if (!el) return
+    try {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    } catch (e) {
+      const rect = el.getBoundingClientRect()
+      const top = rect.top + window.pageYOffset - 120
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+    showTermsError.value = true
+  })
+}
+
+// 勾选协议后，移除红框
+watch(
+  () => agreeToTerms.value,
+  val => {
+    if (val) showTermsError.value = false
+  }
+)
+
 // Form data
 const formData = reactive({
   currency: 'USD',
@@ -588,8 +618,7 @@ const formData = reactive({
   paymentMethod: 0,
   couponsIds: [],
   platform: 'MT5',
-  referralCode: '',
-  agreeToTerms: false
+  referralCode: ''
 })
 
 // Challenge types
@@ -680,6 +709,13 @@ const currentPrice = computed(() => {
     return selectedPriceInfo.value?.firstStepPrice || 0
   }
   return selectedPriceInfo.value?.price || 0
+})
+
+// 确认按钮文案：原生价格为0时显示 Free Challenge
+const confirmButtonText = computed(() => {
+  return Number(currentPrice.value) === 0
+    ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE')
+    : t('ADD_CHALLENGE.BUTTON.CONFIRM')
 })
 
 // Platform 图标资源
@@ -968,12 +1004,7 @@ const currencyMap = {
 
 // Form validation
 const isFormValid = computed(() => {
-  return (
-    formData.challengeType !== '' &&
-    formData.balance &&
-    formData.accountType &&
-    formData.agreeToTerms
-  )
+  return formData.challengeType !== '' && formData.balance && formData.accountType
 })
 
 // Get balance option
@@ -1055,7 +1086,7 @@ const handlePaymentMethodChange = async value => {
 }
 
 const handleConfirm = async () => {
-  if (!isFormValid.value || addChallengeLoading.value) return
+  if (addChallengeLoading.value) return
 
   try {
     addChallengeLoading.value = true
@@ -1069,6 +1100,11 @@ const handleConfirm = async () => {
     )
 
     // 参数验证
+    if (!agreeToTerms.value) {
+      // 未勾选条款：滚动并高亮红框
+      scrollToTermsAndHighlight()
+      return
+    }
     if (!formData.balance) {
       ElMessage.warning(t('ADD_CHALLENGE.VALIDATION.SELECT_BALANCE'))
       return
@@ -1153,7 +1189,6 @@ const handleConfirm = async () => {
           console.error('Failed to update popup status:', error)
         }
       } else {
-        ElMessage.success(t('ADD_CHALLENGE.PAYMENT_SUCCESS'))
         router.push({ name: ROUTES.PC.ACCOUNTS_OVERVIEW })
       }
     } else if (result.payLink) {
@@ -1763,9 +1798,17 @@ defineOptions({
     .confirm-button {
       height: 50px;
       padding: 0 32px;
+      background: $primary-color;
+      color: #fff;
       font-size: 16px;
       font-weight: 600;
       border-radius: 6px;
+      border: none;
+
+      &:hover,
+      &:active {
+        opacity: 0.8;
+      }
     }
   }
 }
@@ -2226,6 +2269,15 @@ defineOptions({
       }
     }
   }
+}
+
+// 条款未勾选时的高亮样式
+.error-highlight {
+  border-color: $error-color !important;
+  box-shadow: 0 0 0 2px rgb(255 77 79 / 20%);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 // 价格加载样式

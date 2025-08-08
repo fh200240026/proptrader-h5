@@ -334,7 +334,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     BUY_ONE_GET_ONE_FREE: 'Beli satu Gratis satu',
     PROMOTION_INFO: `VBS Free Trial {balance} USD tersedia dengan harga \${price}. Promosi ini hanya tersedia untuk klien yang belum memiliki VBS Free Trial {balance2} USD yang aktif`,
     BUTTON: {
-      CONFIRM: 'Konfirmasi & Lanjutkan ke pembayaran'
+      CONFIRM: 'Konfirmasi & Lanjutkan ke pembayaran',
+      FREE_CHALLENGE: 'Challenge Gratis'
     },
     ESTIMATED_PRICE: {
       LABEL: 'Perkiraan harga'
