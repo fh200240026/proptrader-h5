@@ -1449,6 +1449,8 @@ export const TEXTS = {
     EXCHANGE_RATE: 'شرح تبادلہ',
     REAL_AMOUNT: 'حقیقی رقم',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'ایک ثابت نکاسی ضرر ${withdrawFee} لوڈ کرنے کے لیے لیا جائے گا۔ لطفاً پہلے نکاسی کی رقم کو جمع کرنے سے پہلے چیک کریں۔',
     SUBMIT: 'جمع کریں',
     SUCCESS: 'نکاسی کی درخواست کامیابی سے جمع کر دی گئی',
     FAILED: 'نکاسی کی درخواست ناکام',

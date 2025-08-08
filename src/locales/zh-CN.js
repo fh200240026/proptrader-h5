@@ -1421,6 +1421,7 @@ export const TEXTS = {
     EXCHANGE_RATE: '汇率',
     REAL_AMOUNT: '实际金额',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE: '固定提现费用 ${withdrawFee} 将适用于每次提现交易。请在发送前确认提现金额。',
     SUBMIT: '提交',
     SUCCESS: '出金请求提交成功',
     FAILED: '出金请求失败',

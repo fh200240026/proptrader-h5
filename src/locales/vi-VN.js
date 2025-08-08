@@ -1435,6 +1435,8 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     EXCHANGE_RATE: 'Tỷ giá',
     REAL_AMOUNT: 'Số tiền thực',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'Một khoản phí rút cố định ${withdrawFee} sẽ được tính cho mỗi giao dịch rút. Vui lòng kiểm tra số tiền rút trước khi gửi.',
     SUBMIT: 'Gửi',
     SUCCESS: 'Gửi yêu cầu rút tiền thành công',
     FAILED: 'Yêu cầu rút tiền thất bại',

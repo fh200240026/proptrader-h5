@@ -1444,6 +1444,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     EXCHANGE_RATE: 'Taux de change',
     REAL_AMOUNT: 'Montant réel',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'Une commission fixe de ${withdrawFee} sera appliquée à chaque transaction de retrait. Veuillez confirmer le montant du retrait avant de soumettre.',
     SUBMIT: 'Soumettre',
     SUCCESS: 'Demande de retrait soumise avec succès',
     FAILED: 'Échec de la demande de retrait',

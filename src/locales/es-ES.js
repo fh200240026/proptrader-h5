@@ -1445,6 +1445,8 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
     EXCHANGE_RATE: 'Tasa de Cambio',
     REAL_AMOUNT: 'Cantidad Real',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'Se cobrará una tarifa fija de ${withdrawFee} por cada transacción de retiro. Por favor, confirme el monto de retiro antes de enviar.',
     SUBMIT: 'Enviar',
     SUCCESS: 'Solicitud de retiro enviada con éxito',
     FAILED: 'Solicitud de retiro fallida',

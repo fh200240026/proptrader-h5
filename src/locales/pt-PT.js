@@ -1444,6 +1444,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     EXCHANGE_RATE: 'Taxa de Câmbio',
     REAL_AMOUNT: 'Montante Real',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'Uma comissão fixa de ${withdrawFee} será aplicada a cada transação de levantamento. Por favor, confirme o montante de levantamento antes de enviar.',
     SUBMIT: 'Submeter',
     SUCCESS: 'Pedido de levantamento submetido com sucesso',
     FAILED: 'Falha no pedido de levantamento',

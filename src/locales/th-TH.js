@@ -1425,6 +1425,8 @@ export const TEXTS = {
     EXCHANGE_RATE: 'อัตราแลกเปลี่ยน',
     REAL_AMOUNT: 'จำนวนเงินจริง',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'ค่าธรรมเนียมถอนตรง ${withdrawFee} จะเรียกเก็บต่อการถอนทุกครั้ง โปรดตรวจสอบจำนวนเงินที่ต้องการถอนก่อนส่ง',
     SUBMIT: 'ส่ง',
     SUCCESS: 'ส่งคำขอถอนเงินสำเร็จ',
     FAILED: 'คำขอถอนเงินล้มเหลว',

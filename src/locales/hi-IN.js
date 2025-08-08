@@ -1435,6 +1435,8 @@ export const TEXTS = {
     EXCHANGE_RATE: 'विनिमय दर',
     REAL_AMOUNT: 'वास्तविक राशि',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'एक निश्चित निकासी शुल्क ${withdrawFee} प्रति लेनदेन लिया जाएगा। कृपया निकासी राशि को सबमिट करने से पहले सत्यापित करें।',
     SUBMIT: 'सबमिट करें',
     SUCCESS: 'निकासी अनुरोध सफलतापूर्वक सबमिट किया गया',
     FAILED: 'निकासी अनुरोध विफल',

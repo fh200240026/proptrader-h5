@@ -1089,6 +1089,13 @@ const handleConfirm = async () => {
   if (addChallengeLoading.value) return
 
   try {
+    // 参数验证
+    if (!agreeToTerms.value) {
+      // 未勾选条款：滚动并高亮红框
+      scrollToTermsAndHighlight()
+      return
+    }
+
     addChallengeLoading.value = true
 
     // 点击【Confirm & Proceed to payment】按钮埋点
@@ -1099,12 +1106,6 @@ const handleConfirm = async () => {
       })
     )
 
-    // 参数验证
-    if (!agreeToTerms.value) {
-      // 未勾选条款：滚动并高亮红框
-      scrollToTermsAndHighlight()
-      return
-    }
     if (!formData.balance) {
       ElMessage.warning(t('ADD_CHALLENGE.VALIDATION.SELECT_BALANCE'))
       return

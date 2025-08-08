@@ -72,6 +72,9 @@
           <div style="margin-bottom: 24px">
             {{ actualAmount || '--' }} {{ currencyData?.currencyStr }}
           </div>
+          <div v-if="withdrawFee > 0" style="color: var(--el-color-error); margin-bottom: 24px">
+            {{ t('ADD_WITHDRAW_FUNDS.WITHDRAW_FEE', { withdrawFee }) }}
+          </div>
         </div>
         <el-form-item :label="' '">
           <el-button @click="handleReset()">{{ $t('BUTTONS.RESET') }}</el-button>
@@ -94,10 +97,12 @@ import { useActualAmountStore } from '@/stores/actual-amount'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { storeToRefs } from 'pinia'
 import { withdrawFundsApi } from '@/server/api/withdraw-funds'
+import { getWithdrawalFeeApi } from '@/server/api/withdraw-fee'
 
 const { t } = useI18n()
 const accountList = ref([])
 const router = useRouter()
+const withdrawFee = ref(0)
 const initAccount = async () => {
   try {
     const { data } = await getWithdrawAccountFilterListApi()
@@ -117,6 +122,13 @@ const initAccount = async () => {
       return
     }
     accountList.value = data || []
+    // 获取提现手续费
+    try {
+      const res = await getWithdrawalFeeApi()
+      withdrawFee.value = res?.data?.fee ?? 0
+    } catch (error) {
+      withdrawFee.value = 0
+    }
   } catch (e) {}
 }
 initAccount()
@@ -199,6 +211,7 @@ const handleSave = async () => {
 <style lang="scss" scoped>
 .page-container {
   padding: 30px;
+
   .page-title {
     display: flex;
     align-items: center;
@@ -209,23 +222,27 @@ const handleSave = async () => {
 .option-header {
   display: flex;
   align-items: center;
+
   .header-tag {
-    font-size: 12px;
-    background-color: #e9e9e9;
-    opacity: 0.5;
     padding: 2px 5px;
+    font-size: 12px;
+    opacity: 0.5;
+    background-color: #e9e9e9;
     border-radius: 4px;
   }
 }
+
 .header-account {
+  margin: 5px 0;
   font-size: 16px;
   font-weight: bold;
-  margin: 5px 0;
 }
+
 .form-con {
   max-width: 500px;
   margin: 0 auto;
 }
+
 .withdraw-option {
   height: auto;
   min-height: 32px;

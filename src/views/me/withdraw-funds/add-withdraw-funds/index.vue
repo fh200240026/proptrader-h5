@@ -70,6 +70,11 @@
           @validate="handleAmountValidate"
           @input="handleAmountInput"
         />
+
+        <!-- 提现手续费提示 -->
+        <div v-if="withdrawFee > 0" class="withdraw-fee-tip">
+          {{ t('ADD_WITHDRAW_FUNDS.WITHDRAW_FEE', { withdrawFee }) }}
+        </div>
       </div>
 
       <!-- 提交按钮 -->
@@ -131,6 +136,7 @@ import { useWithdrawAccountFilterListStore } from '@/stores/withdraw-account-fil
 import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { withdrawFundsApi } from '@/server/api/withdraw-funds'
+import { getWithdrawalFeeApi } from '@/server/api/withdraw-fee'
 import { getCurrencyUnit } from '@/constants/currency-units'
 
 const router = useRouter()
@@ -144,6 +150,7 @@ const { withdrawAccountList } = storeToRefs(withdrawAccountFilterListStore)
 const exchangeRate = ref(1)
 const submitLoading = ref(false)
 const amountError = ref('')
+const withdrawFee = ref(0)
 
 // 表单数据
 const formData = reactive({
@@ -236,6 +243,13 @@ const selectedAccount = ref(null)
 onMounted(async () => {
   try {
     await withdrawAccountFilterListStore.fetchWithdrawAccountList()
+    // 获取提现手续费
+    try {
+      const { data } = await getWithdrawalFeeApi()
+      withdrawFee.value = data?.fee ?? 0
+    } catch (error) {
+      withdrawFee.value = 0
+    }
   } catch (error) {
     console.error('Error fetching withdraw account list:', error)
   }
@@ -395,6 +409,19 @@ const handleAccountSelect = async account => {
     margin: 25px 20px;
     border-radius: 10px;
   }
+}
+
+.withdraw-fee-tip {
+  margin: 12px 0 0;
+  padding: 12px;
+
+  // border: 1px solid $error-color;
+  border-radius: 8px;
+
+  // background: rgb(255 77 79 / 8%);
+  color: $error-color;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .account-list {

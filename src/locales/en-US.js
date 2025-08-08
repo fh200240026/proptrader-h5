@@ -1450,6 +1450,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     EXCHANGE_RATE: 'Exchange Rate',
     REAL_AMOUNT: 'Real Amount',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'A ${withdrawFee} fixed withdrawal fee will be charged per transaction. Please confirm your withdrawal amount before submitting.',
     SUBMIT: 'Submit',
     SUCCESS: 'Withdraw request submitted successfully',
     FAILED: 'Withdraw request failed',

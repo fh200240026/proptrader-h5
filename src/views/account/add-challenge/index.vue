@@ -859,6 +859,12 @@ const onConfirm = async () => {
   if (addChallengeLoading.value) return
 
   try {
+    if (!agreeToTerms.value) {
+      // 定位到条款区域并红框高亮
+      scrollToTermsAndHighlight()
+      return
+    }
+
     addChallengeLoading.value = true
 
     // 点击【Confirm & Proceed to payment】按钮埋点
@@ -872,12 +878,6 @@ const onConfirm = async () => {
     // 参数验证
     if (!formData.balance) {
       showToast('Please select account balance')
-      return
-    }
-
-    if (!agreeToTerms.value) {
-      // 定位到条款区域并红框高亮
-      scrollToTermsAndHighlight()
       return
     }
 

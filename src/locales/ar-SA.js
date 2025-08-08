@@ -1432,6 +1432,8 @@ export const TEXTS = {
     EXCHANGE_RATE: 'سعر الصرف الحالي هو',
     REAL_AMOUNT: 'بعد نجاح السحب، ستحصل على',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'سيتم فرض رسوم ثابتة ${withdrawFee} لكل عملية سحب. يرجى التأكد من مبلغ السحب قبل الإرسال.',
     SUBMIT: 'إرسال',
     SUCCESS: 'تم إرسال طلب السحب بنجاح',
     FAILED: 'فشل طلب السحب',

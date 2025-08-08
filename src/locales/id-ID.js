@@ -1436,6 +1436,8 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     EXCHANGE_RATE: 'Kurs',
     REAL_AMOUNT: 'Jumlah Sebenarnya',
     REAL_AMOUNT_SUFFIX: 'USDT-TRC20',
+    WITHDRAW_FEE:
+      'Biaya penarikan tetap ${withdrawFee} akan dikenakan untuk setiap transaksi penarikan. Silakan konfirmasi jumlah penarikan sebelum mengirim.',
     SUBMIT: 'Kirim',
     SUCCESS: 'Permintaan penarikan berhasil dikirim',
     FAILED: 'Permintaan penarikan gagal',

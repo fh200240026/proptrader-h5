@@ -110,6 +110,7 @@ const handleSearch = () => {
   .search-container {
     margin-bottom: 10px;
   }
+
   .status {
     &.waiting {
       color: $primary-color;
@@ -128,6 +129,7 @@ const handleSearch = () => {
       color: $warning-color;
     }
   }
+
   .pagination-container {
     margin-top: 10px;
     display: flex;
