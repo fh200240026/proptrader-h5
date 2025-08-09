@@ -49,6 +49,7 @@ export const TEXTS = {
     BACK: 'العودة',
     REFRESH: 'تحديث',
     CREDENTIALS: 'بيانات الاعتماد',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'شهادة مرحلة التحدي',
     EVALUATION_PHASE_CERTIFICATE: 'شهادة مرحلة التقييم',
     CHALLENGE_PHASE_RESULT: 'نتيجة مرحلة التحدي',
@@ -426,6 +427,7 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'بيانات الاعتماد',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'التفاصيل',
       CERTIFICATE: 'الشهادة'
     },

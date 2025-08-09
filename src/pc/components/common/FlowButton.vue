@@ -46,6 +46,10 @@ const props = defineProps({
     type: String,
     default: ''
   },
+  backgroundColor: {
+    type: String,
+    default: ''
+  },
   minWidth: {
     type: String,
     default: '1.98rem'
@@ -76,7 +80,8 @@ const wrapperStyle = computed(() => {
 
 const mainStyle = computed(() => ({
   minWidth: props.minWidth,
-  minHeight: props.minHeight
+  minHeight: props.minHeight,
+  backgroundColor: props.backgroundColor
 }))
 
 const textStyle = computed(() => ({

@@ -26,7 +26,7 @@
           type="primary"
           :loading="startChallengeLoading"
           :disabled="startChallengeLoading"
-          @click="handleStartChallenge"
+          @click="handleStartChallenge(2000)"
         >
           {{ t('ACCOUNT_INTRO.CHALLENGE.BUTTON') }}
         </van-button>
@@ -34,14 +34,14 @@
     </div>
 
     <!-- Free Trial 卡片 -->
-    <!-- <div class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
+    <div v-if="showFree" class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
       <div class="header">
-        <h3>{{ t('ACCOUNT_INTRO.FREE_TRIAL.TITLE') }}</h3>
-        <p>{{ t('ACCOUNT_INTRO.FREE_TRIAL.DESCRIPTION') }}</p>
+        <h3>Free Challenge</h3>
+        <p>No pay, All Free</p>
       </div>
 
       <div class="content">
-        <div class="amount">{{ t('ACCOUNT_INTRO.FREE_TRIAL.AMOUNT') }}</div>
+        <div class="amount">Earn profit by completing within 30 days!</div>
 
         <div class="features">
           <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
@@ -56,12 +56,12 @@
           class="action-btn"
           :loading="tryFreeLoading"
           :disabled="tryFreeLoading"
-          @click="handleTryFree"
+          @click="handleStartChallenge(1000)"
         >
-          {{ t('ACCOUNT_INTRO.FREE_TRIAL.BUTTON') }}
+          Start Free Challenge
         </van-button>
       </div>
-    </div> -->
+    </div>
   </div>
 </template>
 
@@ -71,7 +71,8 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Select } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
-import { createFreeTrialAccountApi } from '@/server/api/create-free-trial-account'
+import { storeToRefs } from 'pinia'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const { t } = useI18n()
 
@@ -88,19 +89,25 @@ const features = computed(() => ({
     t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE4')
   ],
   freeTrial: [
-    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE1'),
-    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE2'),
-    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE3'),
-    t('ACCOUNT_INTRO.FREE_TRIAL.FEATURES.FEATURE4')
+    'Claim your free $1,000 challenge account',
+    'Complete all challenge steps',
+    'Request payout'
   ]
 }))
 
+const homeNewStore = useHomeNewStore()
+const { homeData } = storeToRefs(homeNewStore)
+// 是否展示free
+const showFree = computed(() => {
+  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
+})
+
 // 处理开始挑战
-const handleStartChallenge = async () => {
+const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return
   try {
     startChallengeLoading.value = true
-    await router.push({ name: ROUTES.ADD_CHALLENGE })
+    await router.push({ name: ROUTES.ADD_CHALLENGE, query: { balance } })
   } finally {
     startChallengeLoading.value = false
   }

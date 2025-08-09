@@ -12,7 +12,16 @@
 
       <!-- 未登录状态：显示登录按钮 -->
       <div v-if="!isLoggedIn" class="login-section">
-        <button class="login-btn" @click="handleLogin">Log in / Sign up</button>
+        <button class="login-btn" @click="handleLogin">Free Challenge</button>
+      </div>
+      <!-- 未登录状态：显示登录按钮 -->
+      <div v-else class="login-section">
+        <button class="login-btn buy-btn" @click="handleChallenge(2000)">
+          Buy Start Challenge
+        </button>
+        <button v-if="showFree" class="login-btn buy-btn free-btn" @click="handleChallenge(1000)">
+          Free Challenge
+        </button>
       </div>
     </div>
   </div>
@@ -24,11 +33,20 @@ import { useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
 import { detectDeviceType } from '@/composables/useDeviceType'
+import { storeToRefs } from 'pinia'
+import { useHomeNewStore } from '@/stores/home-new'
 
 const router = useRouter()
+const homeNewStore = useHomeNewStore()
+const { homeData } = storeToRefs(homeNewStore)
 
 // 响应式状态
 const isLoggedIn = ref(false)
+
+// 是否展示free
+const showFree = computed(() => {
+  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
+})
 
 // 检查登录状态
 const checkLoginStatus = () => {
@@ -51,6 +69,15 @@ const handleLogin = () => {
       name: ROUTES.LOGIN
     })
   }
+}
+
+const handleChallenge = balance => {
+  router.push({
+    name: ROUTES.ADD_CHALLENGE,
+    query: {
+      balance
+    }
+  })
 }
 
 // 组件挂载时检查登录状态
@@ -161,6 +188,10 @@ defineOptions({
 
 .login-section {
   margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
 .login-btn {
@@ -187,6 +218,14 @@ defineOptions({
   &:hover {
     transform: scale(0.95);
     opacity: 0.9;
+  }
+  &.buy-btn {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  &.free-btn {
+    background-color: $bg-dark-14;
+    border: 1px solid #fff;
   }
 }
 </style>

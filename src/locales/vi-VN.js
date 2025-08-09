@@ -48,6 +48,7 @@ export const TEXTS = {
     BACK: 'Quay lại',
     REFRESH: 'Làm mới',
     CREDENTIALS: 'Thông tin đăng nhập',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'Chứng chỉ giai đoạn thử thách',
     EVALUATION_PHASE_CERTIFICATE: 'Chứng chỉ giai đoạn đánh giá',
     CHALLENGE_PHASE_RESULT: 'Kết quả giai đoạn thử thách',
@@ -425,6 +426,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     BUTTONS: {
       CREDENTIALS: 'Thông tin đăng nhập',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'Chi tiết'
     },
     FILTER: {

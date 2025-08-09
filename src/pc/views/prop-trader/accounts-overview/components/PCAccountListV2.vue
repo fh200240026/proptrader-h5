@@ -169,7 +169,7 @@
                   @click="handleAction('credentials', account)"
                 >
                   <el-icon size="16"><Key /></el-icon>
-                  {{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}
+                  {{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}
                 </el-button>
 
                 <el-button

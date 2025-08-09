@@ -49,6 +49,7 @@ export const TEXTS = {
     BACK: 'Back',
     REFRESH: 'Refresh',
     CREDENTIALS: 'Credentials',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'Challenge Phase Certificate',
     EVALUATION_PHASE_CERTIFICATE: 'Evaluation Phase Certificate',
     CHALLENGE_PHASE_RESULT: 'Challenge Phase Result',
@@ -438,6 +439,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
     },
     BUTTONS: {
       CREDENTIALS: 'Credentials',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'Detail',
       CERTIFICATE: 'Certificate'
     },

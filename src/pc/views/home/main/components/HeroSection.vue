@@ -44,15 +44,27 @@
           <div class="text-wrapper">Join us now</div>
         </div>
       </motion.div> -->
-      <FlowButton
-        text="Join us now"
-        wrapperColor="#5062ca"
-        minWidth="1.98rem"
-        minHeight="0.47rem"
-        @mousemove="handleActionButtonMouseMove"
-        @mouseleave="handleMouseLeave"
-        @click="handleJoinUsButtonClick"
-      />
+      <div style="display: flex; gap: 0.2rem">
+        <FlowButton
+          text="Buy Challenge"
+          wrapperColor="#5062ca"
+          minWidth="1.98rem"
+          minHeight="0.47rem"
+          @mousemove="handleActionButtonMouseMove"
+          @mouseleave="handleMouseLeave"
+          @click="handleJoinUsButtonClick()"
+        />
+        <FlowButton
+          text="Free Challenge"
+          wrapperColor="#ffffff"
+          backgroundColor="#090d23"
+          minWidth="1.98rem"
+          minHeight="0.47rem"
+          @mousemove="handleActionButtonMouseMove"
+          @mouseleave="handleMouseLeave"
+          @click="handleJoinUsButtonClick(1000)"
+        />
+      </div>
     </motion.div>
 
     <div class="constellation-viewport">
@@ -196,11 +208,14 @@ const handleActionButtonMouseMove = event => {
   lightLogo.style.opacity = '1'
 }
 
-const handleJoinUsButtonClick = () => {
+const handleJoinUsButtonClick = balance => {
   if (!checkIsLogin()) return
 
   router.push({
-    name: ROUTES.PC.ADD_CHALLENGE
+    name: ROUTES.PC.ADD_CHALLENGE,
+    query: {
+      balance
+    }
   })
 }
 </script>

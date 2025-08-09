@@ -49,6 +49,7 @@ export const TEXTS = {
     BACK: 'Voltar',
     REFRESH: 'Atualizar',
     CREDENTIALS: 'Credenciais',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'Certificado da Fase de Desafio',
     EVALUATION_PHASE_CERTIFICATE: 'Certificado da Fase de Avaliação',
     CHALLENGE_PHASE_RESULT: 'Resultado da Fase de Desafio',
@@ -432,6 +433,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
     },
     BUTTONS: {
       CREDENTIALS: 'Credenciais',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'Detalhe',
       CERTIFICATE: 'Certificado'
     },

@@ -48,6 +48,7 @@ export const TEXTS = {
     BACK: 'वापस',
     REFRESH: 'रिफ्रेश करें',
     CREDENTIALS: 'क्रेडेंशियल्स',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'चैलेंज चरण प्रमाणपत्र',
     EVALUATION_PHASE_CERTIFICATE: 'इवैल्युएशन चरण प्रमाणपत्र',
     CHALLENGE_PHASE_RESULT: 'चैलेंज चरण परिणाम',
@@ -427,6 +428,7 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'क्रेडेंशियल्स',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'विवरण'
     },
     FILTER: {
