@@ -40,11 +40,17 @@ const transformApiData = (data = []) => {
       picUrl: item.picUrl || '',
       coverUrl: item.coverUrl || '',
       content: item.content || '',
+      // 新增：横幅内容
+      bannerContent: item.bannerContent || '',
       promotionType: item.promotionType ?? 0, // 活动类型：0-营销活动，1-优惠券活动
       durationType: item.durationType ?? 0, // 活动时长类型：0-时间段，1-每周几
       weekDays: item.weekDays || '', // 活动时间：每周几（逗号分隔）
       ftmoCouponsTypeConfigId: item.ftmoCouponsTypeConfigId || null, // 优惠券ID
-      isParticipate: item.isParticipate ?? 0 // 是否参加
+      isParticipate: item.isParticipate ?? 0, // 是否参加
+      // 新增：权重，越大越靠前
+      weight: Number.isFinite(item.weight)
+        ? item.weight
+        : Number.parseInt?.(item.weight, 10) || parseInt(item.weight, 10) || 0
     }))
   } catch (error) {
     console.error('Error transforming event list data:', error)

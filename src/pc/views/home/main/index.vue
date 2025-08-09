@@ -1,5 +1,6 @@
 <template>
   <TheHeader />
+  <TopTickerBar />
   <motion.div
     class="home-new-page"
     :initial="{ opacity: 0 }"
@@ -26,6 +27,7 @@
     <RecentHighlightsSection />
   </motion.div>
   <TheFooter />
+  <PCPopupsDialog />
 </template>
 
 <script setup>
@@ -45,6 +47,8 @@ import AccountSection from './components/AccountSection.vue'
 import { onActivated, onMounted } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useHomeNewStore } from '@/stores/home-new'
+import PCPopupsDialog from './components/popups/PCPopupsDialog.vue'
+import TopTickerBar from './components/TopTickerBar.vue'
 
 defineOptions({
   name: 'HomeNewPC'

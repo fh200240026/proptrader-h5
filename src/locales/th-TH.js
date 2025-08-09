@@ -2152,6 +2152,17 @@ time.<br/>
       LEAVE: 'ออก'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'ความท้าทายสำหรับทุกคน',
+      TITLE: 'ฟรี ${amount}',
+      DESC: 'ข้อเสนอจำกัดเวลา! รับบัญชีท้าทายที่มีเงินทุนของคุณวันนี้!',
+      BUTTON: 'ความท้าทายฟรี'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'รับเลย'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'นิวิกิเกอร์',

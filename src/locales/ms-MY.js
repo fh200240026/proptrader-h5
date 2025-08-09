@@ -2163,6 +2163,17 @@ time.<br/>
       LEAVE: 'Keluar'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'Cabaran untuk Semua',
+      TITLE: 'GRATIS ${amount}',
+      DESC: 'Penawaran Terbatas! Dapatkan akaun cabaran bermodal Anda hari ini!',
+      BUTTON: 'Cabaran Gratis'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'Dapatkan Sekarang'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'Navigasi',

@@ -3,17 +3,16 @@
     <!-- 卡片主体 -->
     <div class="panel">
       <div class="content">
-        <p class="subtitle">Challenge For All</p>
-        <div class="title">
-          <span class="free">FREE</span>
-          <span class="amount">$1000</span>
-        </div>
-        <p class="desc">Limited-Time Rewards Await</p>
+        <p class="subtitle">{{ $t('HOME_POPUPS_DIALOG.FIRST_1000.SUBTITLE') }}</p>
+        <div class="title">{{ $t('HOME_POPUPS_DIALOG.FIRST_1000.TITLE', { amount: 1000 }) }}</div>
+        <p class="desc">{{ $t('HOME_POPUPS_DIALOG.FIRST_1000.DESC') }}</p>
       </div>
     </div>
 
     <!-- CTA按钮 -->
-    <button class="cta" @click="handleStart">Free Challenge</button>
+    <button class="cta" @click="handleStart">
+      {{ $t('HOME_POPUPS_DIALOG.FIRST_1000.BUTTON') }}
+    </button>
 
     <!-- 关闭按钮 -->
     <button class="close-btn" @click="handleClose" aria-label="close">
@@ -70,10 +69,10 @@ const handleClose = () => {
 
   .panel {
     position: relative;
-    width: 260px;
-    aspect-ratio: 819 / 1174; /* 按设计稿比例自适应高度 */
-    background-image: url('@/assets/images/home/popups/home-popup-first1000_tiny.png');
-    background-size: cover; /* 填充整个面板 */
+    width: 336px;
+    height: 346px;
+    background-image: url('@/assets/images/home/popups/home-popup-first1000_mobile_tiny.png');
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     border-radius: 18px;
@@ -84,65 +83,76 @@ const handleClose = () => {
   .content {
     position: absolute;
     right: 0;
-    bottom: 20%; /* 将文案放在卡片中下部 */
+    bottom: 45px;
     left: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 16px;
-    color: #111;
+    width: 212px;
+    margin: 0 auto;
     text-align: center;
   }
 
   .subtitle {
-    margin: 0 0 8px;
     color: #3478ff;
-    font-size: 16px;
+    font-family: Poppins;
+    font-size: 20px;
     font-weight: 700;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+    white-space: nowrap;
   }
 
   .title {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin: 2px 0 6px;
-  }
-
-  .free {
-    color: #3478ff;
-    font-size: 22px;
+    margin: 3px 0 5px;
+    background: linear-gradient(90deg, #3b76ec 0%, #3c00be 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: Poppins;
+    font-size: 37px;
+    font-style: normal;
     font-weight: 800;
-    letter-spacing: 0.5px;
-  }
-
-  .amount {
-    color: #215bff;
-    font-size: 34px;
-    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
   }
 
   .desc {
     margin: 0;
-    color: #6f7a8a;
+    color: #000;
+    font-family: Poppins;
     font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
   }
 
   .cta {
-    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     height: 40px;
-    background: linear-gradient(180deg, #61a0ff 0%, #3776ff 100%);
+    padding: 0 10px;
+    background: #3b76ec;
     color: #fff;
     font-size: 16px;
-    font-weight: 700;
-    margin-top: 14px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 172px;
     border: none;
-    border-radius: 22px;
     box-shadow: 0 8px 14px rgb(55 118 255 / 35%);
     cursor: pointer;
+    gap: 10px;
+    font-style: normal;
+    line-height: 20px;
+    letter-spacing: -0.08px;
+    border-radius: 100px;
 
+    &:hover,
     &:active {
-      transform: translateY(1px);
-      opacity: 0.95;
+      transform: scale(0.95);
+      opacity: 0.8;
     }
   }
 
@@ -153,14 +163,26 @@ const handleClose = () => {
     width: 32px;
     height: 32px;
     background: transparent;
-    margin-top: 12px;
+    margin-top: 20px;
     border-radius: 50%;
-    border: 1px solid rgb(255 255 255 / 90%);
+    border: 2px solid #c0c0c0;
     cursor: pointer;
 
     :deep(.van-icon) {
-      color: #fff;
+      color: #c0c0c0;
       font-size: 16px;
+      font-weight: 700;
+
+      &:hover,
+      &:active {
+        color: #fff;
+      }
+    }
+
+    &:hover,
+    &:active {
+      border-color: #fff;
+      color: #fff;
     }
   }
 }

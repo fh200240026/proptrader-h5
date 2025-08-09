@@ -2156,6 +2156,17 @@ time.<br/>
       LEAVE: 'مغادرة'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'التحدي للجميع',
+      TITLE: 'مجاني ${amount}',
+      DESC: 'العرض لفترة محدودة! احصل على حساب التحدي الممول اليوم!',
+      BUTTON: 'مجانا'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'احصل عليه الآن'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'التنقل',

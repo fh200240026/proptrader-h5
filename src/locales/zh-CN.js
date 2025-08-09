@@ -2157,6 +2157,17 @@ time.<br/>
       LEAVE: '离开'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: '挑战所有',
+      TITLE: '免费${amount}',
+      DESC: '限时优惠！立即获取您的资金挑战账户！',
+      BUTTON: '免费挑战'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: '立即获取'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: '导航',

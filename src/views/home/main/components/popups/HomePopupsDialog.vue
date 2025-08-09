@@ -14,19 +14,19 @@
 </template>
 
 <script setup>
-import { ref, computed, defineAsyncComponent } from 'vue'
+import { ref, computed, defineAsyncComponent, onMounted } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { POPUP_NAMES } from '@/constants/enums'
 
 const homeNewStore = useHomeNewStore()
-const showPopup = ref(true)
+// 首次进入（会话内未弹过）才显示
+const showPopup = ref(!homeNewStore.hasShownMobilePopup)
 
 const popupsToShow = computed(() => homeNewStore.homeData?.popUps || [])
 
 const popupComponentMap = {
   [POPUP_NAMES.FIRST_1000]: defineAsyncComponent(() => import('./First1000Popup.vue'))
   // 在这里可以添加其他弹窗组件的映射
-  // [POPUP_NAMES.FIRST_2000]: defineAsyncComponent(() => import('./First2000Popup.vue')),
 }
 
 const currentPopupComponent = computed(() => {
@@ -38,8 +38,13 @@ const currentPopupComponent = computed(() => {
   return defineAsyncComponent(() => import('./First1000Popup.vue'))
 })
 
+onMounted(() => {
+  if (showPopup.value) homeNewStore.markHomePopupShown('mobile')
+})
+
 const handleClose = () => {
   showPopup.value = false
+  homeNewStore.markHomePopupShown('mobile')
 }
 </script>
 
@@ -47,5 +52,10 @@ const handleClose = () => {
 .home-popups-dialog {
   background-color: transparent;
   overflow: visible;
+  font-family: Poppins;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: Poppins;
+  }
 }
 </style>

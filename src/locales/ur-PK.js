@@ -2173,6 +2173,17 @@ time.<br/>
       LEAVE: 'چھوڑیں'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'تمام کے لیے چیلنج',
+      TITLE: 'مفت ${amount}',
+      DESC: 'محدود وقت کی پیشکش! آج ہی اپنا فنڈڈ چیلنج اکاؤنٹ حاصل کریں!',
+      BUTTON: 'مفت چیلنج'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'ابھی حاصل کریں'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'نیویگیشن',

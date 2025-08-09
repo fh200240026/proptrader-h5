@@ -2160,6 +2160,17 @@ time.<br/>
       LEAVE: 'छोड़ें'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'सभी के लिए चुनौती',
+      TITLE: 'मुफ्त ${amount}',
+      DESC: 'सीमित समय का ऑफर! आज ही अपना फंडेड चैलेंज अकाउंट पाएं!',
+      BUTTON: 'मुफ्त चुनौती'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'अभी प्राप्त करें'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'नेविगेशन',

@@ -2163,6 +2163,17 @@ time.<br/>
       LEAVE: 'Tinggalkan'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'Tantangan untuk Semua',
+      TITLE: 'GRATIS ${amount}',
+      DESC: 'Penawaran Terbatas! Dapatkan akun tantangan bermodal Anda hari ini!',
+      BUTTON: 'Tantangan Gratis'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'Dapatkan Sekarang'
+  },
   TABBAR: {
     NAVIGATION: 'Navigasi',
     HOME: 'Beranda',

@@ -2235,6 +2235,17 @@ time.<br/>
       LEAVE: 'Leave'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      TITLE: 'FREE ${amount}',
+      SUBTITLE: 'Challenge For All',
+      DESC: 'Limited-Time Rewards Await',
+      BUTTON: 'Free Challenge'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'Get It Now'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'Navigation',

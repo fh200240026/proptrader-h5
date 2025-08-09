@@ -2172,6 +2172,17 @@ time.<br/>
       LEAVE: 'Thoát'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'Thử thách cho mọi người',
+      TITLE: 'MIỄN PHÍ ${amount}',
+      DESC: 'Ưu đãi có thời hạn! Nhận tài khoản thử thách có vốn của bạn ngay hôm nay!',
+      BUTTON: 'Thử thách miễn phí'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'Nhận Ngay'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'Trang chủ',

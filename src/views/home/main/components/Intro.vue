@@ -1,5 +1,5 @@
 <template>
-  <div class="intro-container">
+  <div class="intro-container" :class="{ 'has-ticker-bar': hasBanners }">
     <!-- 主要内容区域 -->
     <div class="intro-content">
       <div class="title-section">
@@ -24,11 +24,19 @@ import { useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
 import { detectDeviceType } from '@/composables/useDeviceType'
+import { useEventListStore } from '@/stores/event-list'
 
 const router = useRouter()
+const eventListStore = useEventListStore()
 
 // 响应式状态
 const isLoggedIn = ref(false)
+
+// 判断是否有活动横幅数据
+const hasBanners = computed(() => {
+  const list = eventListStore.eventList || []
+  return list.filter(item => (item.bannerContent || '').trim().length > 0).length > 0
+})
 
 // 检查登录状态
 const checkLoginStatus = () => {
@@ -67,7 +75,7 @@ defineOptions({
 .intro-container {
   position: relative;
   width: 100%;
-  padding: 40px 30px 0;
+  padding: 40px 30px 0; // 默认padding
 
   // background: linear-gradient(180deg, rgb(255 255 255 / 0%) 0%, rgb(59 118 236 / 21%) 100%);
 
@@ -187,6 +195,18 @@ defineOptions({
   &:hover {
     transform: scale(0.95);
     opacity: 0.9;
+  }
+}
+
+// 当有TopTickerBar时调整padding
+.intro-container.has-ticker-bar {
+  padding: 72px 30px 0; // 40px 原始padding + 32px TopTickerBar高度
+}
+
+// 响应式调整以适配TopTickerBar的高度变化
+@media (width <= 376px) {
+  .intro-container.has-ticker-bar {
+    padding: 70px 30px 0; // 40px 原始padding + 30px TopTickerBar高度(376px屏幕下)
   }
 }
 </style>

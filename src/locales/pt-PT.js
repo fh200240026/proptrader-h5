@@ -2175,6 +2175,17 @@ time.<br/>
       LEAVE: 'Sair'
     }
   },
+  HOME_POPUPS_DIALOG: {
+    FIRST_1000: {
+      SUBTITLE: 'Desafio para Todos',
+      TITLE: 'GRATIS ${amount}',
+      DESC: 'Oferta Limitada! Obtenha sua conta de desafio financiada hoje!',
+      BUTTON: 'Desafio Grátis'
+    }
+  },
+  TOP_TICKER_BAR: {
+    GET_IT: 'Obter Agora'
+  },
   // TabBar相关文本
   TABBAR: {
     NAVIGATION: 'Navegação',

@@ -16,6 +16,11 @@ export const useHomeNewStore = defineStore('homeNew', () => {
   const loading = ref(false)
   const error = ref(null)
 
+  // 一次性首页弹窗（会话级）标记
+  // 刷新页面后会重置，仅在当前单页会话内有效
+  const hasShownMobilePopup = ref(false)
+  const hasShownPcPopup = ref(false)
+
   // 防重复请求的 Promise 缓存
   let fetchPromise = null
 
@@ -71,11 +76,23 @@ export const useHomeNewStore = defineStore('homeNew', () => {
     }
   }
 
+  // 标记：首页弹窗已显示（mobile/pc）
+  const markHomePopupShown = platform => {
+    if (platform === 'mobile') {
+      hasShownMobilePopup.value = true
+    } else if (platform === 'pc') {
+      hasShownPcPopup.value = true
+    }
+  }
+
   return {
     homeData,
     loading,
     error,
     fetchHomeData,
-    refreshHomeData
+    refreshHomeData,
+    hasShownMobilePopup,
+    hasShownPcPopup,
+    markHomePopupShown
   }
 })
