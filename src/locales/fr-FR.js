@@ -49,6 +49,7 @@ export const TEXTS = {
     BACK: 'Retour',
     REFRESH: 'Rafraîchir',
     CREDENTIALS: 'Identifiants',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'Certificat de la phase de défi',
     EVALUATION_PHASE_CERTIFICATE: "Certificat de la phase d'évaluation",
     CHALLENGE_PHASE_RESULT: 'Résultat de la phase de défi',
@@ -430,6 +431,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
     },
     BUTTONS: {
       CREDENTIALS: 'Identifiants',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'Détail',
       CERTIFICATE: 'Certificat'
     },

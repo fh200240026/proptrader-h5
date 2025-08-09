@@ -22,11 +22,16 @@ const router = useRouter()
 const startChallengeLoading = ref(false)
 
 // 处理开始挑战
-const handleStartChallenge = async () => {
+const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return
   try {
     startChallengeLoading.value = true
-    await router.push({ name: ROUTES.PC.ADD_CHALLENGE })
+    await router.push({
+      name: ROUTES.PC.ADD_CHALLENGE,
+      query: {
+        balance
+      }
+    })
   } finally {
     startChallengeLoading.value = false
   }

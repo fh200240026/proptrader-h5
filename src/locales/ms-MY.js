@@ -48,6 +48,7 @@ export const TEXTS = {
     BACK: 'Kembali',
     REFRESH: 'Segar Semula',
     CREDENTIALS: 'Kelayakan',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'Sijil Fasa Cabaran',
     EVALUATION_PHASE_CERTIFICATE: 'Sijil Fasa Penilaian',
     CHALLENGE_PHASE_RESULT: 'Keputusan Fasa Cabaran',
@@ -427,6 +428,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     },
     BUTTONS: {
       CREDENTIALS: 'Kredensial',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'Detail'
     },
     FILTER: {

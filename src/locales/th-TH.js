@@ -48,6 +48,7 @@ export const TEXTS = {
     BACK: 'กลับ',
     REFRESH: 'รีเฟรช',
     CREDENTIALS: 'ข้อมูลรับรอง',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'ใบรับรองช่วงท้าทาย',
     EVALUATION_PHASE_CERTIFICATE: 'ใบรับรองช่วงประเมินผล',
     CHALLENGE_PHASE_RESULT: 'ผลลัพธ์ช่วงท้าทาย',
@@ -423,6 +424,7 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'ข้อมูลประจำตัว',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'รายละเอียด'
     },
     FILTER: {

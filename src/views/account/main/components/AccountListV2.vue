@@ -344,7 +344,7 @@
               :loading="getCredentialsLoading(account)"
               :disabled="getCredentialsLoading(account)"
               @click="handleAction('credentials', account)"
-              >{{ t('ACCOUNT_LIST.BUTTONS.CREDENTIALS') }}</van-button
+              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
             >
 
             <van-button

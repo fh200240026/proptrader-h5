@@ -48,6 +48,7 @@ export const TEXTS = {
     BACK: 'واپس',
     REFRESH: 'تازہ کریں',
     CREDENTIALS: 'اسناد',
+    LOGIN_INFO: 'Login Info',
     CHALLENGE_PHASE_CERTIFICATE: 'چیلنج مرحلہ سرٹیفکیٹ',
     EVALUATION_PHASE_CERTIFICATE: 'تشخیصی مرحلہ سرٹیفکیٹ',
     CHALLENGE_PHASE_RESULT: 'چیلنج مرحلہ نتیجہ',
@@ -443,6 +444,7 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: 'تفصیلات',
+      LOGIN_INFO: 'Login Info',
       DETAIL: 'تفصیل'
     },
     FILTER: {

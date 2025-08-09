@@ -49,6 +49,7 @@ export const TEXTS = {
     BACK: '返回',
     REFRESH: '刷新',
     CREDENTIALS: '凭证',
+    LOGIN_INFO: '登录信息',
     CHALLENGE_PHASE_CERTIFICATE: '挑战阶段证书',
     EVALUATION_PHASE_CERTIFICATE: '评估阶段证书',
     CHALLENGE_PHASE_RESULT: '挑战阶段结果',
@@ -429,6 +430,7 @@ export const TEXTS = {
     },
     BUTTONS: {
       CREDENTIALS: '登录凭证',
+      LOGIN_INFO: '登录信息',
       DETAIL: '详情',
       CERTIFICATE: '证书'
     },
