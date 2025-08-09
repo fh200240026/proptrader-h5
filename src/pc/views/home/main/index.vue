@@ -27,7 +27,7 @@
     <RecentHighlightsSection />
   </motion.div>
   <TheFooter />
-  <PCPopupsDialog />
+  <PCHomePopupsDialog />
 </template>
 
 <script setup>
@@ -47,7 +47,7 @@ import AccountSection from './components/AccountSection.vue'
 import { onActivated, onMounted } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useHomeNewStore } from '@/stores/home-new'
-import PCPopupsDialog from './components/popups/PCPopupsDialog.vue'
+import PCHomePopupsDialog from './components/popups/PCHomePopupsDialog.vue'
 import TopTickerBar from './components/TopTickerBar.vue'
 
 defineOptions({

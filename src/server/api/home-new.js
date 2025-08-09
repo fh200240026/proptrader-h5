@@ -60,6 +60,7 @@ const transformApiData = (data = {}) => {
         id: banner.id
       })),
       popUps: popUps || [],
+      // popUps: ['first1000'],
       unParticipateCount: unParticipateCount || 0,
       couponCount: couponCount || 0,
       totalCount: (unParticipateCount || 0) + (couponCount || 0),

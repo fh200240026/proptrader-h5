@@ -30,17 +30,20 @@ const currentPopupComponent = computed(() => {
     const popupName = popupsToShow.value[0]
     return popupComponentMap[popupName] || null
   }
-  return defineAsyncComponent(() => import('./PCFirst1000Popup.vue'))
+  //   return defineAsyncComponent(() => import('./PCFirst1000Popup.vue'))
+  return null
 })
 
-const visible = ref(!homeNewStore.hasShownPcPopup)
+// 首次进入（会话内未弹过）且有弹窗数据才显示
+const visible = computed(() => !homeNewStore.hasShownPcPopup && popupsToShow.value.length > 0)
 
 onMounted(() => {
   if (visible.value) homeNewStore.markHomePopupShown('pc')
 })
 
 const handleClose = () => {
-  visible.value = false
+  // 不再直接设置 visible.value = false，因为现在是计算属性
+  homeNewStore.markHomePopupShown('pc')
 }
 
 const handleClosed = () => {
