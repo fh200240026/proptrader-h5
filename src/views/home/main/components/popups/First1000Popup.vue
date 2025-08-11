@@ -33,7 +33,8 @@ const router = useRouter()
 const { checkIsLogin } = useAuthStore()
 
 const handleStart = () => {
-  const isLogin = checkIsLogin()
+  const isLogin = checkIsLogin({ showDialog: false })
+
   if (!isLogin) return
 
   // 非阻塞埋点

@@ -823,7 +823,7 @@ const addChallengeLoading = ref(false)
 // 条款定位与高亮（移动端）
 const termsSectionRef = ref(null)
 const showTermsError = ref(false)
-const agreeToTerms = ref(false)
+const agreeToTerms = ref(true)
 const scrollToTermsAndHighlight = () => {
   nextTick(() => {
     const el = termsSectionRef.value

@@ -585,7 +585,7 @@ const currentPdfTitle = ref('')
 // 条款定位与高亮
 const termsSectionRef = ref(null)
 const showTermsError = ref(false)
-const agreeToTerms = ref(false)
+const agreeToTerms = ref(true)
 const scrollToTermsAndHighlight = () => {
   nextTick(() => {
     const el = termsSectionRef.value

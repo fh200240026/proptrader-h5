@@ -12,14 +12,14 @@ export const useAuthStore = defineStore('auth', () => {
   })
 
   // 点击前判断是否登录
-  const checkIsLogin = () => {
+  const checkIsLogin = ({ showDialog = true } = {}) => {
     const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
     if (token) return true
 
     // 检测设备类型
     const isPCDevice = detectDeviceType()
 
-    if (isPCDevice) {
+    if (isPCDevice || !showDialog) {
       // PC端直接跳转到登录页
       router.push({
         name: ROUTES.LOGIN
