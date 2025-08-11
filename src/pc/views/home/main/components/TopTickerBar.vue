@@ -59,13 +59,9 @@ const goDetail = id => {
 }
 
 onMounted(async () => {
-  if (!eventListStore.eventList?.length) {
-    try {
-      await eventListStore.fetchEventList({ page: 1, limit: 100 })
-    } catch (e) {
-      // 静默失败
-    }
-  }
+  try {
+    await eventListStore.fetchEventList({ page: 1, limit: 100 })
+  } catch (e) {}
 })
 </script>
 

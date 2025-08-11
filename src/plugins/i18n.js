@@ -47,6 +47,9 @@ export function setupI18n(app) {
     allowComposition: true,
     locale, // 设置语言
     fallbackLocale: 'en-US', // 设置回退语言
+    // 关闭包含 HTML 的文案警告，并对插值参数进行 HTML 转义
+    warnHtmlMessage: false,
+    escapeParameterHtml: true,
     messages: {
       en: enUS,
       // zh: zhCN,

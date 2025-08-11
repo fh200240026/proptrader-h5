@@ -98,7 +98,6 @@ const platforms = ref([
 .trading-platforms {
   position: relative;
   padding: 40px 0;
-  background: #000;
   text-align: center;
   margin-top: 30px;
 

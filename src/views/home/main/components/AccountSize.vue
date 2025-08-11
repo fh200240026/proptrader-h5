@@ -1100,7 +1100,6 @@ watch(selectedBalance, () => {
 .account-size-container {
   position: relative;
   padding: 0 16px;
-  background: #03060c;
   color: #fff;
   overflow: hidden;
 }
