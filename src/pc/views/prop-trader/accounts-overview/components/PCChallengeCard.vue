@@ -24,7 +24,7 @@
       <div class="card-footer">
         <el-button
           type="primary"
-          class="action-btn free-btn"
+          class="action-btn"
           :loading="loading"
           @click="handleStartChallenge(1000)"
         >
@@ -73,6 +73,7 @@ import { useI18n } from 'vue-i18n'
 import { Flag, Check } from '@element-plus/icons-vue'
 import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
+import { useAccountListV2Store } from '@/stores/account-list-v2'
 
 const props = defineProps({
   loading: {
@@ -102,9 +103,14 @@ const features = computed(() => ({
 
 const homeNewStore = useHomeNewStore()
 const { homeData } = storeToRefs(homeNewStore)
+const accountListV2Store = useAccountListV2Store()
+const { accountListV2Data } = storeToRefs(accountListV2Store)
 // 是否展示free
 const showFree = computed(() => {
-  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
+  return (
+    homeData.value?.banners?.some(item => item.id === '1928326217374760961') &&
+    !accountListV2Data.value?.length
+  )
 })
 
 // 处理开始挑战

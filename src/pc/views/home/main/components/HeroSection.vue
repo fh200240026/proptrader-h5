@@ -52,12 +52,14 @@
           minHeight="0.47rem"
           @mousemove="handleActionButtonMouseMove"
           @mouseleave="handleMouseLeave"
-          @click="handleJoinUsButtonClick()"
+          @click="handleJoinUsButtonClick(2000)"
         />
         <FlowButton
+          v-if="showFree"
           text="Free Challenge"
           wrapperColor="#ffffff"
-          backgroundColor="#090d23"
+          backgroundColor="transparent"
+          hideShine
           minWidth="1.98rem"
           minHeight="0.47rem"
           @mousemove="handleActionButtonMouseMove"
@@ -163,10 +165,19 @@ import FlowButton from '@/pc/components/common/FlowButton.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import router from '@/router'
 import { ROUTES } from '@/constants/routes'
+import { storeToRefs } from 'pinia'
+import { useHomeNewStore } from '@/stores/home-new'
 const { checkIsLogin } = useAuthStore()
 
 defineOptions({
   name: 'HeroSection'
+})
+
+const homeNewStore = useHomeNewStore()
+const { homeData } = storeToRefs(homeNewStore)
+// 是否展示free
+const showFree = computed(() => {
+  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
 })
 
 const logoContainerRef = ref(null)

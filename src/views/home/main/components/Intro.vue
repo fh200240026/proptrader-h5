@@ -16,9 +16,7 @@
       </div>
       <!-- 未登录状态：显示登录按钮 -->
       <div v-else class="login-section">
-        <button class="login-btn buy-btn" @click="handleChallenge(2000)">
-          Buy Start Challenge
-        </button>
+        <button class="login-btn buy-btn" @click="handleChallenge(2000)">Buy Challenge</button>
         <button v-if="showFree" class="login-btn buy-btn free-btn" @click="handleChallenge(1000)">
           Free Challenge
         </button>
