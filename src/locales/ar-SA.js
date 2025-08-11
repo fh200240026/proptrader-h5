@@ -1380,7 +1380,7 @@ export const TEXTS = {
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'تحويل متعدد',
+      TITLE: 'إيداع',
       HOW_TO_DEPOSIT: 'كيفية الإيداع',
       NOTICE_ITEMS: {
         STEP_1: '1. قم بإكمال النموذج أدناه والضغط على "إرسال"',

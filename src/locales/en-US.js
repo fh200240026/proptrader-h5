@@ -1398,7 +1398,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Various Transfer',
+      TITLE: 'Deposit',
       HOW_TO_DEPOSIT: 'How to deposit',
       NOTICE_ITEMS: {
         STEP_1: '1. Complete the form below and click "submit"',

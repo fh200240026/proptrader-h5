@@ -1392,7 +1392,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Transfert divers',
+      TITLE: 'Dépôt',
       HOW_TO_DEPOSIT: 'Comment déposer',
       NOTICE_ITEMS: {
         STEP_1: '1. Complétez le formulaire ci-dessous et cliquez sur "soumettre"',

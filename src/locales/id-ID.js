@@ -1385,7 +1385,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Berbagai Transfer',
+      TITLE: 'Deposit',
       HOW_TO_DEPOSIT: 'Cara deposit',
       NOTICE_ITEMS: {
         STEP_1: '1. Lengkapi formulir di bawah ini dan klik "kirim"',

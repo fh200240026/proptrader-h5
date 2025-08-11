@@ -1397,7 +1397,7 @@ export const TEXTS = {
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'مختلف منتقلی',
+      TITLE: 'جمع کرنے',
       HOW_TO_DEPOSIT: 'جمع کرنے کا طریقہ',
       NOTICE_ITEMS: {
         STEP_1: '1. نیچے دیا گیا فارم مکمل کریں اور "جمع کریں" پر کلک کریں',

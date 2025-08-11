@@ -279,7 +279,7 @@ onMounted(() => {
 .login-page {
   position: relative;
   z-index: 0;
-  min-height: 100%;
+  height: 100%;
   padding: 0 22px 40px;
   background: #0d1b36;
   color: $text-white-0;
@@ -289,7 +289,7 @@ onMounted(() => {
   overflow: hidden auto;
 
   &::after {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     z-index: -1;
@@ -297,7 +297,7 @@ onMounted(() => {
     height: 100%;
     content: '';
     background-image: url('@/assets/images/login/login-banner-background_mobile.webp');
-    background-size: 100% auto;
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }

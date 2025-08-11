@@ -1392,7 +1392,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Transferência Variada',
+      TITLE: 'Depósito',
       HOW_TO_DEPOSIT: 'Como depositar',
       NOTICE_ITEMS: {
         STEP_1: '1. Preencha o formulário abaixo e clique em "submeter"',

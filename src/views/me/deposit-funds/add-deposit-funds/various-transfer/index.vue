@@ -244,7 +244,7 @@ const handleSubmit = async () => {
       if (!response.data.payLink) {
         throw new Error('Payment link not found')
       }
-      if (currentCurrency.value?.currency === 3) {
+      if (currentCurrency.value?.currency === 3 || currentCurrency.value?.currency === 14) {
         window.open(response.data.payLink, '_blank')
         return
       }

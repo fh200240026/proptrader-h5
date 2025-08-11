@@ -1393,7 +1393,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Transferencia Diversa',
+      TITLE: 'Depósito',
       HOW_TO_DEPOSIT: 'Cómo depositar',
       NOTICE_ITEMS: {
         STEP_1: '1. Complete el formulario a continuación y haga clic en "enviar"',

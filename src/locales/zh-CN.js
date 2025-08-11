@@ -1369,7 +1369,7 @@ export const TEXTS = {
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: '各种转账',
+      TITLE: '存款',
       HOW_TO_DEPOSIT: '如何存款',
       NOTICE_ITEMS: {
         STEP_1: '1. 完成以下表格并点击"提交"',

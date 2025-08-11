@@ -1373,7 +1373,7 @@ export const TEXTS = {
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'การโอนเงินหลากหลายรูปแบบ',
+      TITLE: 'ฝากเงิน',
       HOW_TO_DEPOSIT: 'วิธีการฝากเงิน',
       NOTICE_ITEMS: {
         STEP_1: '1. กรอกแบบฟอร์มด้านล่างและคลิก "ส่ง"',

@@ -244,7 +244,7 @@ const handleUserInfo = () => {
 
       .username {
         min-width: 110px;
-        max-width: 180px;
+        max-width: 170px;
         color: $text-gray-2;
         font-size: 14px;
         line-height: 16px;

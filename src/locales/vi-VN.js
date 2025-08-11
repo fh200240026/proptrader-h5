@@ -1383,7 +1383,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'Các hình thức chuyển khoản',
+      TITLE: 'Nạp tiền',
       HOW_TO_DEPOSIT: 'Cách nạp tiền',
       NOTICE_ITEMS: {
         STEP_1: '1. Hoàn thành biểu mẫu dưới đây và nhấp vào "gửi"',

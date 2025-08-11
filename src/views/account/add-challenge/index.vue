@@ -964,14 +964,15 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
           formData.paymentMethod === 9 ||
           formData.paymentMethod === 2 ||
           formData.paymentMethod === 5 ||
-          formData.paymentMethod === 11
+          formData.paymentMethod === 11 ||
+          formData.paymentMethod === 12
         ) {
           // await asyncWindowOpen(result.payLink)
           window.open(result.payLink, '_blank')

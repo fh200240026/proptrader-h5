@@ -1383,7 +1383,7 @@ export const TEXTS = {
       }
     },
     VARIOUS_TRANSFER: {
-      TITLE: 'विभिन्न ट्रांसफर',
+      TITLE: 'जमा',
       HOW_TO_DEPOSIT: 'जमा कैसे करें',
       NOTICE_ITEMS: {
         STEP_1: '1. नीचे दिए गए फॉर्म को पूरा करें और "सबमिट" पर क्लिक करें',

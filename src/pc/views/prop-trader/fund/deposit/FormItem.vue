@@ -283,6 +283,7 @@ const handleSave = async () => {
   .info-con {
     margin-top: 20px;
     display: flex;
+
     .info-item {
       order: 1;
       display: flex;
@@ -291,6 +292,7 @@ const handleSave = async () => {
       margin-bottom: 32px;
       flex: 1;
     }
+
     .img-list {
       order: 2;
       display: flex;
@@ -299,12 +301,14 @@ const handleSave = async () => {
       margin-bottom: 32px;
       flex-wrap: wrap;
       flex: 1;
+
       img {
         height: 100px;
         margin: 0 10px;
       }
     }
   }
+
   .form-con {
     max-width: 500px;
     margin: 0 auto;
