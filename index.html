@@ -20,6 +20,32 @@
     <meta name="apple-touch-fullscreen" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>VpropTrader | Instant Funded Trading Account | No Challenge Prop Firm</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-968752618"></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+
+      gtag('config', 'AW-968752618')
+    </script>
+    <!-- Google Ads conversion event helper -->
+    <script>
+      window.gtag_report_conversion = function (url) {
+        var callback = function () {
+          if (typeof url !== 'undefined') {
+            window.location = url
+          }
+        }
+        gtag('event', 'conversion', {
+          send_to: 'AW-968752618/fiLOCLaD64MbEOr7980D',
+          event_callback: callback
+        })
+        return false
+      }
+    </script>
     <!-- 引入js-cookie库 -->
     <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
 

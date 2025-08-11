@@ -104,7 +104,6 @@ const closeVideoPlayer = () => {
   position: relative;
   margin: 80px auto 0;
   padding: 0 16px;
-  background: #000;
   overflow: hidden;
 
   .section-title {

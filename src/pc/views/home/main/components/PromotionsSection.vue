@@ -66,6 +66,10 @@ const promotions = computed(() => {
 })
 
 const fetchPromotions = async () => {
+  if (eventListStore.eventList?.length) {
+    promotionList.value = eventListStore.eventList.slice(0, 3)
+    return
+  }
   try {
     const result = await eventListStore.fetchEventList({
       page: 1,

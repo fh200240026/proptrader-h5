@@ -1,11 +1,17 @@
 import { createVersionPolling } from 'version-polling'
 import { showConfirmDialog, showToast } from 'vant'
-import { onMounted, ref, onUnmounted } from 'vue'
+import { onUnmounted, getCurrentInstance } from 'vue'
 import { t } from '@/plugins/i18n'
 
 let versionPolling = null
 
 export function useVersionPolling() {
+  // 组件卸载时清理（仅在组件实例上下文中注册）
+  if (getCurrentInstance()) {
+    onUnmounted(() => {
+      versionPolling = null
+    })
+  }
   // 创建全屏遮罩层和loading效果
   const createLoadingMask = () => {
     const mask = document.createElement('div')
@@ -165,11 +171,6 @@ export function useVersionPolling() {
     // })
     checkAndShowUpdateMessage()
     createPolling()
-
-    // 组件卸载时清理
-    onUnmounted(() => {
-      versionPolling = null
-    })
   }
 
   return {
