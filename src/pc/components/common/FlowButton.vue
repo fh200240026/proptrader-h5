@@ -1,6 +1,6 @@
 <template>
   <motion.div
-    class="flow-btn-wrapper"
+    :class="['flow-btn-wrapper', { 'hide-shine': props.hideShine }]"
     :style="wrapperStyle"
     :variants="buttonVariants"
     initial="initial"
@@ -62,6 +62,10 @@ const props = defineProps({
     type: [Number, String],
     default: 1,
     validator: value => [1, 2, '1', '2'].includes(value)
+  },
+  hideShine: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -143,6 +147,11 @@ const handleClick = event => {
     );
     background-size: contain;
     animation: buttonBorderSpin 3s linear infinite;
+  }
+  &.hide-shine {
+    &::before {
+      display: none;
+    }
   }
 
   // &::after {

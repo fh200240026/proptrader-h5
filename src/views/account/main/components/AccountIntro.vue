@@ -2,6 +2,37 @@
   <div class="account-intro">
     <h2 class="title">{{ t('ACCOUNT_INTRO.TITLE') }}</h2>
 
+    <!-- Free Trial 卡片 -->
+    <div v-if="showFree" class="intro-card challenge" v-pseudo-class="'gradient-border-1_1'">
+      <div class="header">
+        <h3>Free Challenge</h3>
+        <p>No pay, All Free</p>
+      </div>
+
+      <div class="content">
+        <div class="amount">Earn profit by completing within 30 days!</div>
+
+        <div class="features">
+          <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
+            <el-icon class="check-icon">
+              <Select />
+            </el-icon>
+            <span>{{ feature }}</span>
+          </div>
+        </div>
+
+        <van-button
+          class="action-btn"
+          type="primary"
+          :loading="tryFreeLoading"
+          :disabled="tryFreeLoading"
+          @click="handleStartChallenge(1000)"
+        >
+          Start Free Challenge
+        </van-button>
+      </div>
+    </div>
+
     <!-- Prop Trader Challenge 卡片 -->
     <div class="intro-card challenge">
       <div class="header">
@@ -32,36 +63,6 @@
         </van-button>
       </div>
     </div>
-
-    <!-- Free Trial 卡片 -->
-    <div v-if="showFree" class="intro-card trial" v-pseudo-class="'gradient-border-1_1'">
-      <div class="header">
-        <h3>Free Challenge</h3>
-        <p>No pay, All Free</p>
-      </div>
-
-      <div class="content">
-        <div class="amount">Earn profit by completing within 30 days!</div>
-
-        <div class="features">
-          <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
-            <el-icon class="check-icon">
-              <Select />
-            </el-icon>
-            <span>{{ feature }}</span>
-          </div>
-        </div>
-
-        <van-button
-          class="action-btn"
-          :loading="tryFreeLoading"
-          :disabled="tryFreeLoading"
-          @click="handleStartChallenge(1000)"
-        >
-          Start Free Challenge
-        </van-button>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -73,6 +74,7 @@ import { Select } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
 import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
+import { useAccountListV2Store } from '@/stores/account-list-v2'
 
 const { t } = useI18n()
 
@@ -97,11 +99,15 @@ const features = computed(() => ({
 
 const homeNewStore = useHomeNewStore()
 const { homeData } = storeToRefs(homeNewStore)
+const accountListV2Store = useAccountListV2Store()
+const { accountListV2Data } = storeToRefs(accountListV2Store)
 // 是否展示free
 const showFree = computed(() => {
-  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
+  return (
+    homeData.value?.banners?.some(item => item.id === '1928326217374760961') &&
+    !accountListV2Data.value?.length
+  )
 })
-
 // 处理开始挑战
 const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return

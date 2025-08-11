@@ -52,12 +52,13 @@
           minHeight="0.47rem"
           @mousemove="handleActionButtonMouseMove"
           @mouseleave="handleMouseLeave"
-          @click="handleJoinUsButtonClick()"
+          @click="handleJoinUsButtonClick(2000)"
         />
         <FlowButton
           text="Free Challenge"
           wrapperColor="#ffffff"
-          backgroundColor="#090d23"
+          backgroundColor="transparent"
+          hideShine
           minWidth="1.98rem"
           minHeight="0.47rem"
           @mousemove="handleActionButtonMouseMove"
