@@ -5,7 +5,7 @@
         <div class="icon-container">
           <el-icon :size="40"><Flag /></el-icon>
         </div>
-        <h2 class="card-title">Free Challenge</h2>
+        <h2 class="card-title">No payment required</h2>
         <div class="card-tag">No pay, All Free</div>
         <p class="card-description">Earn profit by completing within 30 days!</p>
       </div>

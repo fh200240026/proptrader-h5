@@ -5,7 +5,7 @@
     <!-- Free Trial 卡片 -->
     <div v-if="showFree" class="intro-card challenge" v-pseudo-class="'gradient-border-1_1'">
       <div class="header">
-        <h3>Free Challenge</h3>
+        <h3>No payment required</h3>
         <p>No pay, All Free</p>
       </div>
 
