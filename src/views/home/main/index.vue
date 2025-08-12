@@ -8,7 +8,6 @@
         <source v-else src="@/assets/video/logo.mp4" type="video/mp4" />
       </video> -->
     </div>
-    <top-ticker-bar />
     <div class="scroll-wrapper" ref="keepScrollWrapper">
       <div class="scroll-content">
         <!-- <notification /> -->
@@ -53,7 +52,6 @@ import GlobalEarnings from './components/GlobalEarnings.vue'
 import CommunityReviews from './components/CommunityReviews.vue'
 import IconLinks from './components/IconLinks.vue'
 import ContactInfo from './components/ContactInfo.vue'
-import TopTickerBar from './components/TopTickerBar.vue'
 
 import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'

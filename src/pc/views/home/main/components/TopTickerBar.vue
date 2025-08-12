@@ -68,7 +68,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .top-ticker-bar {
   position: fixed;
-  top: 0.88rem;
+  top: 0;
   left: 0;
   z-index: 20;
   display: flex;

@@ -1,6 +1,5 @@
 <template>
   <TheHeader />
-  <TopTickerBar />
   <motion.div
     class="home-new-page"
     :initial="{ opacity: 0 }"
@@ -48,7 +47,6 @@ import { onActivated, onMounted } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useHomeNewStore } from '@/stores/home-new'
 import PCHomePopupsDialog from './components/popups/PCHomePopupsDialog.vue'
-import TopTickerBar from './components/TopTickerBar.vue'
 
 defineOptions({
   name: 'HomeNewPC'

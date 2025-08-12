@@ -5,6 +5,8 @@
         <component :is="Component" />
       </keep-alive>
     </router-view>
+    <!-- 全局顶部公告条：按路由与设备类型控制显示 -->
+    <component v-if="showTopTickerBar" :is="isPCDevice ? PCTopTickerBar : MobileTopTickerBar" />
     <instant-popup-dialog />
     <auth-dialog />
     <chat-tool v-if="isPCDevice" />
@@ -24,9 +26,18 @@ import { useDynamicRem } from '@/composables/useDynamicRem'
 import InstantPopupDialog from '@/components/common/AdDialog/InstantPopupDialog.vue'
 import AuthDialog from '@/components/common/AuthDialog.vue'
 import ChatTool from '@/components_px/chat/Tool.vue'
+// 顶部公告条（PC与移动端版本）
+import PCTopTickerBar from '@/pc/views/home/main/components/TopTickerBar.vue'
+import MobileTopTickerBar from '@/views/home/main/components/TopTickerBar.vue'
+import { useRoute } from 'vue-router'
+import { isTopTickerBarAllowedRoute } from '@/constants/top-ticker-bar'
 
 // 检测设备类型
 const isPCDevice = ref(detectDeviceType())
+const route = useRoute()
+
+// 是否展示顶部公告条
+const showTopTickerBar = computed(() => isTopTickerBarAllowedRoute(route.name, isPCDevice.value))
 
 // 初始化动态rem缩放（只自动处理大于1920px的屏幕,1920px以下使用css媒体查询）
 useDynamicRem()
