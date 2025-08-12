@@ -55,7 +55,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
@@ -72,12 +72,18 @@ const { t } = useI18n()
 const router = useRouter()
 const homeNewStore = useHomeNewStore()
 
-const popupsToShow = computed(() => homeNewStore.homeData?.popUps || [])
-const showFirst1000 = computed(() => popupsToShow.value.includes(POPUP_NAMES.FIRST_1000))
+// 默认为 false，不依赖缓存值
+const showFirst1000 = ref(false)
 
-onMounted(() => {
-  if (!popupsToShow.value || popupsToShow.value.length === 0) {
-    homeNewStore.fetchHomeData?.().catch(() => {})
+onMounted(async () => {
+  try {
+    // 强制调用接口获取最新数据，不使用缓存
+    const data = await homeNewStore.refreshHomeData()
+    // 根据接口返回的数据来设置显示状态
+    showFirst1000.value = data?.popUps?.includes(POPUP_NAMES.FIRST_1000) || false
+  } catch (error) {
+    console.error('Failed to fetch home data:', error)
+    showFirst1000.value = false
   }
 })
 
