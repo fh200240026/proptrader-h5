@@ -195,9 +195,15 @@ $scroll-height: 175px;
         color: #000;
         font-size: 2.4em;
         font-weight: bold;
-        border-radius: 22.75em;
+
+        // border-radius: 22.75em;
+        border-radius: 10px;
         cursor: pointer;
         background-color: #fff;
+
+        &:hover {
+          opacity: 0.8;
+        }
 
         &.primary {
           background-color: $primary-color-home;
