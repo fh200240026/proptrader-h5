@@ -512,33 +512,59 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Prop Trader'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Introdução da conta',
+  //   CHALLENGE: {
+  //     TITLE: 'Desafio Prop Trader',
+  //     DESCRIPTION:
+  //       'Mostre-nos as suas habilidades de negociação. Passe o Curso de Avaliação e receba a Conta Prop Trader!',
+  //     AMOUNT: 'Negocie até $200.000 na Conta Prop Trader',
+  //     FEATURES: {
+  //       FEATURE1: 'Fornecemos-lhe até $200.000 na Conta Prop Trader',
+  //       FEATURE2: 'Comprove as suas habilidades de negociação',
+  //       FEATURE3: 'Análise Completa da Conta',
+  //       FEATURE4: 'Aplicações Premium'
+  //     },
+  //     BUTTON: 'INICIAR DESAFIO Prop Trader'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Teste Gratuito',
+  //     DESCRIPTION: 'Aperfeiçoe as suas habilidades',
+  //     AMOUNT: 'Pratique a sua negociação sem arriscar nada',
+  //     FEATURES: {
+  //       FEATURE1: 'Sem elegibilidade para uma Conta Prop Trader',
+  //       FEATURE2: '14 dias',
+  //       FEATURE3: 'Análise Básica da Conta',
+  //       FEATURE4: 'Aplicações Limitadas'
+  //     },
+  //     BUTTON: 'EXPERIMENTAR GRATUITAMENTE',
+  //     TIPS: 'Aproveite esta oportunidade para sentir os nossos Objetivos de Negociação sem arriscar nada. Seja disciplinado e gerencie o seu risco cuidadosamente. O nosso Teste Gratuito de 14 dias é uma versão reduzida do Desafio Prop Trader para que pratique a negociação connosco. Monitorize o seu desempenho na Conta.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Introdução da conta',
-    CHALLENGE: {
+    FREE_CHALLENGE: {
+      RIBBON: 'Sem custo, totalmente grátis!',
+      TITLE: 'Desafio Gratuito',
+      DESCRIPTION: 'Ganhe lucro ao completar em até 30 dias!',
+      BUTTON: 'Iniciar Desafio Gratuito',
+      FEATURES: {
+        FEATURE1: 'Solicite sua conta de desafio gratuita de $1.000',
+        FEATURE2: 'Complete todas as etapas do desafio',
+        FEATURE3: 'Solicite o pagamento'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Negocie até $200.000 na Conta Prop Trader!',
       TITLE: 'Desafio Prop Trader',
       DESCRIPTION:
-        'Mostre-nos as suas habilidades de negociação. Passe o Curso de Avaliação e receba a Conta Prop Trader!',
-      AMOUNT: 'Negocie até $200.000 na Conta Prop Trader',
+        'Mostre-nos suas habilidades de negociação. Passe no Curso de Avaliação e receba a Conta Prop Trader!',
+      BUTTON: 'Iniciar Desafio Prop Trader',
       FEATURES: {
-        FEATURE1: 'Fornecemos-lhe até $200.000 na Conta Prop Trader',
-        FEATURE2: 'Comprove as suas habilidades de negociação',
-        FEATURE3: 'Análise Completa da Conta',
-        FEATURE4: 'Aplicações Premium'
-      },
-      BUTTON: 'INICIAR DESAFIO Prop Trader'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Teste Gratuito',
-      DESCRIPTION: 'Aperfeiçoe as suas habilidades',
-      AMOUNT: 'Pratique a sua negociação sem arriscar nada',
-      FEATURES: {
-        FEATURE1: 'Sem elegibilidade para uma Conta Prop Trader',
-        FEATURE2: '14 dias',
-        FEATURE3: 'Análise Básica da Conta',
-        FEATURE4: 'Aplicações Limitadas'
-      },
-      BUTTON: 'EXPERIMENTAR GRATUITAMENTE',
-      TIPS: 'Aproveite esta oportunidade para sentir os nossos Objetivos de Negociação sem arriscar nada. Seja disciplinado e gerencie o seu risco cuidadosamente. O nosso Teste Gratuito de 14 dias é uma versão reduzida do Desafio Prop Trader para que pratique a negociação connosco. Monitorize o seu desempenho na Conta.'
+        FEATURE1: 'Fornecemos até $200.000 na Conta Prop Trader',
+        FEATURE2: 'Comprove suas habilidades de negociação',
+        FEATURE3: 'Análise completa da conta',
+        FEATURE4: 'Aplicativos Premium'
+      }
     }
   },
   // 公共文本

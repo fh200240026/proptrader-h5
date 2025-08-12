@@ -506,33 +506,59 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Nhà giao dịch Prop'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Pengenalan Akaun',
+  //   CHALLENGE: {
+  //     TITLE: 'Cabaran Prop Trader',
+  //     DESCRIPTION:
+  //       'Tunjukkan kemahiran perdagangan anda kepada kami. Lulus Kursus Penilaian dan terima Akaun Prop Trader!',
+  //     AMOUNT: 'Berdagang sehingga $200,000 Akaun Prop Trader',
+  //     FEATURES: {
+  //       FEATURE1: 'Kami menyediakan untuk anda hingga $200,000 Akaun Prop Trader',
+  //       FEATURE2: 'Buktikan kemahiran perdagangan anda',
+  //       FEATURE3: 'Analisis Akaun Lengkap',
+  //       FEATURE4: 'Aplikasi Premium'
+  //     },
+  //     BUTTON: 'MULAI CABARAN PROP TRADER'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Percubaan Percuma',
+  //     DESCRIPTION: 'Kuasai kemahiran anda',
+  //     AMOUNT: 'Berdagang tanpa risiko',
+  //     FEATURES: {
+  //       FEATURE1: 'Tidak layak untuk Akaun Prop Trader',
+  //       FEATURE2: '14 hari',
+  //       FEATURE3: 'Analisis Akaun Dasar',
+  //       FEATURE4: 'Aplikasi Terhad'
+  //     },
+  //     BUTTON: 'COBA GRATIS',
+  //     TIPS: 'Gunakan peluang ini untuk merasai objektif perdagangan kami tanpa risiko. Jadikan diri anda disiplin dan kawal risiko dengan baik. Percubaan percuma kami 14 hari adalah versi dipendekkan dari Cabaran Prop Trader sehingga anda berlatih perdagangan dengan kami. Pantau prestasi anda dalam Akaun.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Pengenalan Akaun',
-    CHALLENGE: {
+    FREE_CHALLENGE: {
+      RIBBON: 'Tiada bayaran, Semua Percuma!',
+      TITLE: 'Cabaran Percuma',
+      DESCRIPTION: 'Dapatkan keuntungan dengan menyiapkan dalam masa 30 hari!',
+      BUTTON: 'Mulakan Cabaran Percuma',
+      FEATURES: {
+        FEATURE1: 'Tuntut akaun cabaran percuma $1,000 anda',
+        FEATURE2: 'Lengkapkan semua langkah cabaran',
+        FEATURE3: 'Mohon pembayaran'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Berdagang sehingga $200,000 Akaun Prop Trader!',
       TITLE: 'Cabaran Prop Trader',
       DESCRIPTION:
-        'Tunjukkan kemahiran perdagangan anda kepada kami. Lulus Kursus Penilaian dan terima Akaun Prop Trader!',
-      AMOUNT: 'Berdagang sehingga $200,000 Akaun Prop Trader',
+        'Tunjukkan kemahiran dagangan anda kepada kami. Lulus Kursus Penilaian dan terima Akaun Prop Trader!',
+      BUTTON: 'Mulakan Cabaran Prop Trader',
       FEATURES: {
-        FEATURE1: 'Kami menyediakan untuk anda hingga $200,000 Akaun Prop Trader',
-        FEATURE2: 'Buktikan kemahiran perdagangan anda',
-        FEATURE3: 'Analisis Akaun Lengkap',
+        FEATURE1: 'Kami menyediakan untuk anda Akaun Prop Trader sehingga $200,000',
+        FEATURE2: 'Buktikan kemahiran dagangan anda',
+        FEATURE3: 'Analisis Akaun Penuh',
         FEATURE4: 'Aplikasi Premium'
-      },
-      BUTTON: 'MULAI CABARAN PROP TRADER'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Percubaan Percuma',
-      DESCRIPTION: 'Kuasai kemahiran anda',
-      AMOUNT: 'Berdagang tanpa risiko',
-      FEATURES: {
-        FEATURE1: 'Tidak layak untuk Akaun Prop Trader',
-        FEATURE2: '14 hari',
-        FEATURE3: 'Analisis Akaun Dasar',
-        FEATURE4: 'Aplikasi Terhad'
-      },
-      BUTTON: 'COBA GRATIS',
-      TIPS: 'Gunakan peluang ini untuk merasai objektif perdagangan kami tanpa risiko. Jadikan diri anda disiplin dan kawal risiko dengan baik. Percubaan percuma kami 14 hari adalah versi dipendekkan dari Cabaran Prop Trader sehingga anda berlatih perdagangan dengan kami. Pantau prestasi anda dalam Akaun.'
+      }
     }
   },
   COMMON: {

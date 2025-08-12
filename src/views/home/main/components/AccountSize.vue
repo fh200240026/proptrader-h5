@@ -120,6 +120,68 @@
       </div>
     </div>
 
+    <!-- 价格按钮（上移到步骤内容之前） -->
+    <div class="price-button-container">
+      <!-- Climber 特殊价格显示 -->
+      <div v-if="selectedPhase === 'climber'" class="climber-price-container">
+        <div class="step-section price-step-section">
+          <div class="price-header">
+            <!-- <div class="price-icon"></div> -->
+            <div class="price-title">{{ t('HOME.ACCOUNTSIZE.PRICE_DESCRIPTION') }}</div>
+          </div>
+          <div class="price-content">
+            <div class="price-row">
+              <div class="price-step-header" @click="toggleStep1Expanded">
+                <span class="price-step-label">
+                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 1:
+                  <span class="price-amount">${{ firstStepPrice }}</span>
+                </span>
+                <van-icon
+                  name="arrow"
+                  class="price-arrow-icon"
+                  :class="{ expanded: step1Expanded }"
+                />
+              </div>
+              <div v-show="step1Expanded" class="price-step-desc">
+                {{ t('HOME.ACCOUNTSIZE.PAY_FIRST_CHALLENGE', { price: firstStepPrice }) }}
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-step-header" @click="toggleStep2Expanded">
+                <span class="price-step-label">
+                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 2:
+                  <span class="price-amount">${{ secondStepPrice }}</span>
+                  {{ t('HOME.ACCOUNTSIZE.PAY_ONLY_AFTER_PASSING_STEP1_SHORT') }}
+                </span>
+                <van-icon
+                  name="arrow"
+                  class="price-arrow-icon"
+                  :class="{ expanded: step2Expanded }"
+                />
+              </div>
+              <div v-show="step2Expanded" class="price-step-desc">
+                {{
+                  t('HOME.ACCOUNTSIZE.PAY_AFTER_PASSING_STEP1_DETAIL', { price: secondStepPrice })
+                }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 其他类型的价格显示 -->
+      <div v-else class="price-display">
+        <div class="price-amount">{{ currentPrice }}</div>
+        <div class="price-subtitle">
+          {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}
+        </div>
+      </div>
+
+      <van-button class="buy-challenge-button" type="primary" @click="goToChallenge">
+        {{ purchaseButtonText }}
+      </van-button>
+    </div>
+
     <!-- 简化的步骤信息展示 -->
     <div class="steps-comparison">
       <!-- 动态生成步骤卡片 -->
@@ -310,65 +372,6 @@
           </div>
         </template>
       </div>
-    </div>
-
-    <!-- 价格按钮 -->
-    <div class="price-button-container">
-      <!-- Climber 特殊价格显示 -->
-      <div v-if="selectedPhase === 'climber'" class="climber-price-container">
-        <div class="step-section price-step-section">
-          <div class="price-header">
-            <!-- <div class="price-icon"></div> -->
-            <div class="price-title">{{ t('HOME.ACCOUNTSIZE.PRICE_DESCRIPTION') }}</div>
-          </div>
-          <div class="price-content">
-            <div class="price-row">
-              <div class="price-step-header" @click="toggleStep1Expanded">
-                <span class="price-step-label">
-                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 1:
-                  <span class="price-amount">${{ firstStepPrice }}</span>
-                </span>
-                <van-icon
-                  name="arrow"
-                  class="price-arrow-icon"
-                  :class="{ expanded: step1Expanded }"
-                />
-              </div>
-              <div v-show="step1Expanded" class="price-step-desc">
-                {{ t('HOME.ACCOUNTSIZE.PAY_FIRST_CHALLENGE', { price: firstStepPrice }) }}
-              </div>
-            </div>
-            <div class="price-row">
-              <div class="price-step-header" @click="toggleStep2Expanded">
-                <span class="price-step-label">
-                  {{ t('HOME.ACCOUNTSIZE.STEP') }} 2:
-                  <span class="price-amount">${{ secondStepPrice }}</span>
-                  {{ t('HOME.ACCOUNTSIZE.PAY_ONLY_AFTER_PASSING_STEP1_SHORT') }}
-                </span>
-                <van-icon
-                  name="arrow"
-                  class="price-arrow-icon"
-                  :class="{ expanded: step2Expanded }"
-                />
-              </div>
-              <div v-show="step2Expanded" class="price-step-desc">
-                {{
-                  t('HOME.ACCOUNTSIZE.PAY_AFTER_PASSING_STEP1_DETAIL', { price: secondStepPrice })
-                }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 其他类型的价格显示 -->
-      <div v-else class="price-display">
-        {{ currentPrice }} {{ t('HOME.ACCOUNTSIZE.FOR_ACCOUNT', { balance: selectedBalance }) }}
-      </div>
-
-      <van-button class="buy-challenge-button" type="primary" @click="goToChallenge">
-        {{ purchaseButtonText }}
-      </van-button>
     </div>
 
     <!-- TERMS_OF_USE -->
@@ -1268,7 +1271,6 @@ watch(selectedBalance, () => {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  margin-bottom: 24px;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
   gap: 16px;
@@ -1499,21 +1501,31 @@ watch(selectedBalance, () => {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-bottom: 24px;
 
   .price-display {
-    margin: 32px 0 24px;
-    color: #3b82f6;
-    font-family: $font-family-sf-ui-display;
-    font-size: 28px;
-    font-weight: bold;
-    line-height: 24px;
+    margin: 20px 0 12px;
     text-align: center;
+
+    .price-amount {
+      color: #fff;
+      font-family: $font-family-sf-ui-display;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 40px;
+    }
+
+    .price-subtitle {
+      margin-top: 4px;
+      color: rgb(255 255 255 / 80%);
+      font-size: 14px;
+    }
   }
 
   // Climber 价格显示样式
   .climber-price-container {
     width: 100%;
-    margin: 18px 0 24px;
+    margin: 0 0 24px;
 
     .price-step-section {
       margin-bottom: 0;
@@ -1603,7 +1615,7 @@ watch(selectedBalance, () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 134px;
+    width: 100%;
     height: 42px;
     padding: 0;
     background: $primary-color;

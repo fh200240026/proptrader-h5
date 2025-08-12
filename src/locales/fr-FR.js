@@ -510,33 +510,59 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Prop Trader'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Introduction au compte',
+  //   CHALLENGE: {
+  //     TITLE: 'Défi Prop Trader',
+  //     DESCRIPTION:
+  //       "Montrez-nous vos compétences de trading. Réussissez le cours d'évaluation et recevez le compte Prop Trader !",
+  //     AMOUNT: "Tradez jusqu'à 200 000 $ sur un compte Prop Trader",
+  //     FEATURES: {
+  //       FEATURE1: "Nous vous fournissons un compte Prop Trader jusqu'à 200 000 $",
+  //       FEATURE2: 'Prouvez vos compétences de trading',
+  //       FEATURE3: 'Analyse complète du compte',
+  //       FEATURE4: 'Applications premium'
+  //     },
+  //     BUTTON: 'COMMENCER LE DÉFI PROP TRADER'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Essai gratuit',
+  //     DESCRIPTION: 'Maîtrisez vos compétences',
+  //     AMOUNT: 'Pratiquez votre trading sans risquer quoi que ce soit',
+  //     FEATURES: {
+  //       FEATURE1: "Pas d'éligibilité pour un compte Prop Trader",
+  //       FEATURE2: '14 jours',
+  //       FEATURE3: 'Analyse de compte basique',
+  //       FEATURE4: 'Applications limitées'
+  //     },
+  //     BUTTON: 'ESSAYER GRATUITEMENT',
+  //     TIPS: 'Profitez de cette opportunité pour vous familiariser avec nos objectifs de trading sans risquer quoi que ce soit. Soyez discipliné et gérez votre risque avec soin. Notre essai gratuit de 14 jours est une version raccourcie du défi Prop Trader pour vous permettre de vous entraîner au trading avec nous. Surveillez vos performances dans le compte.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Introduction au compte',
-    CHALLENGE: {
+    FREE_CHALLENGE: {
+      RIBBON: 'Gratuit, sans frais !',
+      TITLE: 'Défi Gratuit',
+      DESCRIPTION: 'Gagnez des profits en terminant sous 30 jours !',
+      BUTTON: 'Commencer le Défi Gratuit',
+      FEATURES: {
+        FEATURE1: 'Obtenez votre compte défi gratuit de 1 000 $',
+        FEATURE2: 'Complétez toutes les étapes du défi',
+        FEATURE3: 'Demandez un paiement'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Tradez jusqu’à 200 000 $ sur un compte Prop Trader !',
       TITLE: 'Défi Prop Trader',
       DESCRIPTION:
-        "Montrez-nous vos compétences de trading. Réussissez le cours d'évaluation et recevez le compte Prop Trader !",
-      AMOUNT: "Tradez jusqu'à 200 000 $ sur un compte Prop Trader",
+        'Montrez-nous vos compétences de trading. Réussissez le cours d’évaluation et recevez le compte Prop Trader !',
+      BUTTON: 'Commencer le Défi Prop Trader',
       FEATURES: {
-        FEATURE1: "Nous vous fournissons un compte Prop Trader jusqu'à 200 000 $",
+        FEATURE1: 'Nous vous fournissons un compte Prop Trader jusqu’à 200 000 $',
         FEATURE2: 'Prouvez vos compétences de trading',
         FEATURE3: 'Analyse complète du compte',
         FEATURE4: 'Applications premium'
-      },
-      BUTTON: 'COMMENCER LE DÉFI PROP TRADER'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Essai gratuit',
-      DESCRIPTION: 'Maîtrisez vos compétences',
-      AMOUNT: 'Pratiquez votre trading sans risquer quoi que ce soit',
-      FEATURES: {
-        FEATURE1: "Pas d'éligibilité pour un compte Prop Trader",
-        FEATURE2: '14 jours',
-        FEATURE3: 'Analyse de compte basique',
-        FEATURE4: 'Applications limitées'
-      },
-      BUTTON: 'ESSAYER GRATUITEMENT',
-      TIPS: 'Profitez de cette opportunité pour vous familiariser avec nos objectifs de trading sans risquer quoi que ce soit. Soyez discipliné et gérez votre risque avec soin. Notre essai gratuit de 14 jours est une version raccourcie du défi Prop Trader pour vous permettre de vous entraîner au trading avec nous. Surveillez vos performances dans le compte.'
+      }
     }
   },
   // 公共文本

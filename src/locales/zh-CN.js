@@ -507,32 +507,57 @@ export const TEXTS = {
       PROP_TRADER: '交易员'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: '账户介绍',
+  //   CHALLENGE: {
+  //     TITLE: 'Prop Trader 挑战赛',
+  //     DESCRIPTION: '展示您的交易技能。通过评估课程并获得 Prop Trader 账户！',
+  //     AMOUNT: '交易高达 $200,000 的 Prop Trader 账户',
+  //     FEATURES: {
+  //       FEATURE1: '我们为您提供高达 $200,000 的 Prop Trader 账户',
+  //       FEATURE2: '证明您的交易技能',
+  //       FEATURE3: '完整账户分析',
+  //       FEATURE4: '高级应用'
+  //     },
+  //     BUTTON: '开始 Prop Trader 挑战赛'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: '免费试用',
+  //     DESCRIPTION: '掌握您的技能',
+  //     AMOUNT: '无风险练习您的交易',
+  //     FEATURES: {
+  //       FEATURE1: '不符合 Prop Trader 账户资格',
+  //       FEATURE2: '14天',
+  //       FEATURE3: '基础账户分析',
+  //       FEATURE4: '有限应用'
+  //     },
+  //     BUTTON: '免费试用',
+  //     TIPS: '利用这个机会体验我们的交易目标，无需承担任何风险。保持纪律并谨慎管理您的风险。我们的14天免费试用是 Prop Trader 挑战赛的缩短版本，让您可以与我们一起练习交易。在账户中监控您的表现。'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: '账户介绍',
-    CHALLENGE: {
+    FREE_CHALLENGE: {
+      RIBBON: '零费用，完全免费！',
+      TITLE: '免费挑战',
+      DESCRIPTION: '30天内完成挑战赚取收益！',
+      BUTTON: '开始免费挑战',
+      FEATURES: {
+        FEATURE1: '领取您的免费 $1,000 挑战账户',
+        FEATURE2: '完成所有挑战步骤',
+        FEATURE3: '申请提现'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: '交易高达 $200,000 的 Prop Trader 账户！',
       TITLE: 'Prop Trader 挑战赛',
       DESCRIPTION: '展示您的交易技能。通过评估课程并获得 Prop Trader 账户！',
-      AMOUNT: '交易高达 $200,000 的 Prop Trader 账户',
+      BUTTON: '开始 Prop Trader 挑战赛',
       FEATURES: {
         FEATURE1: '我们为您提供高达 $200,000 的 Prop Trader 账户',
-        FEATURE2: '证明您的交易技能',
+        FEATURE2: '证明您的交易能力',
         FEATURE3: '完整账户分析',
         FEATURE4: '高级应用'
-      },
-      BUTTON: '开始 Prop Trader 挑战赛'
-    },
-    FREE_TRIAL: {
-      TITLE: '免费试用',
-      DESCRIPTION: '掌握您的技能',
-      AMOUNT: '无风险练习您的交易',
-      FEATURES: {
-        FEATURE1: '不符合 Prop Trader 账户资格',
-        FEATURE2: '14天',
-        FEATURE3: '基础账户分析',
-        FEATURE4: '有限应用'
-      },
-      BUTTON: '免费试用',
-      TIPS: '利用这个机会体验我们的交易目标，无需承担任何风险。保持纪律并谨慎管理您的风险。我们的14天免费试用是 Prop Trader 挑战赛的缩短版本，让您可以与我们一起练习交易。在账户中监控您的表现。'
+      }
     }
   },
   COMMON: {

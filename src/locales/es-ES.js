@@ -511,33 +511,59 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Trader Prop'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Introducción de cuenta',
+  //   CHALLENGE: {
+  //     TITLE: 'Desafío de Trader Prop',
+  //     DESCRIPTION:
+  //       'Muéstranos tus habilidades de trading. ¡Supera el Curso de Evaluación y recibe la Cuenta de Trader Prop!',
+  //     AMOUNT: 'Opera con una Cuenta de Trader Prop de hasta $200,000',
+  //     FEATURES: {
+  //       FEATURE1: 'Te proporcionamos una Cuenta de Trader Prop de hasta $200,000',
+  //       FEATURE2: 'Demuestra tus habilidades de trading',
+  //       FEATURE3: 'Análisis Completo de Cuenta',
+  //       FEATURE4: 'Aplicaciones Premium'
+  //     },
+  //     BUTTON: 'INICIAR DESAFÍO DE TRADER PROP'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Prueba Gratuita',
+  //     DESCRIPTION: 'Domina tus habilidades',
+  //     AMOUNT: 'Practica tu trading sin arriesgar nada',
+  //     FEATURES: {
+  //       FEATURE1: 'No elegible para una Cuenta de Trader Prop',
+  //       FEATURE2: '14 días',
+  //       FEATURE3: 'Análisis Básico de Cuenta',
+  //       FEATURE4: 'Aplicaciones Limitadas'
+  //     },
+  //     BUTTON: 'PROBAR GRATIS',
+  //     TIPS: 'Aprovecha esta oportunidad para familiarizarte con nuestros Objetivos de Trading sin arriesgar nada. Sé disciplinado y gestiona tu riesgo cuidadosamente. Nuestra Prueba Gratuita de 14 días es una versión abreviada del Desafío de Trader Prop para que practiques el trading con nosotros. Monitorea tu rendimiento en la Cuenta.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Introducción de cuenta',
-    CHALLENGE: {
-      TITLE: 'Desafío de Trader Prop',
-      DESCRIPTION:
-        'Muéstranos tus habilidades de trading. ¡Supera el Curso de Evaluación y recibe la Cuenta de Trader Prop!',
-      AMOUNT: 'Opera con una Cuenta de Trader Prop de hasta $200,000',
+    FREE_CHALLENGE: {
+      RIBBON: '¡Sin pago, todo gratis!',
+      TITLE: 'Desafío Gratuito',
+      DESCRIPTION: '¡Gana beneficios completando en 30 días!',
+      BUTTON: 'Comenzar Desafío Gratuito',
       FEATURES: {
-        FEATURE1: 'Te proporcionamos una Cuenta de Trader Prop de hasta $200,000',
-        FEATURE2: 'Demuestra tus habilidades de trading',
-        FEATURE3: 'Análisis Completo de Cuenta',
-        FEATURE4: 'Aplicaciones Premium'
-      },
-      BUTTON: 'INICIAR DESAFÍO DE TRADER PROP'
+        FEATURE1: 'Obtén tu cuenta de desafío gratuita de $1,000',
+        FEATURE2: 'Completa todos los pasos del desafío',
+        FEATURE3: 'Solicita el pago'
+      }
     },
-    FREE_TRIAL: {
-      TITLE: 'Prueba Gratuita',
-      DESCRIPTION: 'Domina tus habilidades',
-      AMOUNT: 'Practica tu trading sin arriesgar nada',
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: '¡Opera hasta $200,000 en una cuenta Prop Trader!',
+      TITLE: 'Desafío de Prop Trader',
+      DESCRIPTION:
+        'Muéstranos tus habilidades de trading. ¡Aprueba el Curso de Evaluación y recibe la cuenta Prop Trader!',
+      BUTTON: 'Comenzar Desafío de Prop Trader',
       FEATURES: {
-        FEATURE1: 'No elegible para una Cuenta de Trader Prop',
-        FEATURE2: '14 días',
-        FEATURE3: 'Análisis Básico de Cuenta',
-        FEATURE4: 'Aplicaciones Limitadas'
-      },
-      BUTTON: 'PROBAR GRATIS',
-      TIPS: 'Aprovecha esta oportunidad para familiarizarte con nuestros Objetivos de Trading sin arriesgar nada. Sé disciplinado y gestiona tu riesgo cuidadosamente. Nuestra Prueba Gratuita de 14 días es una versión abreviada del Desafío de Trader Prop para que practiques el trading con nosotros. Monitorea tu rendimiento en la Cuenta.'
+        FEATURE1: 'Te proporcionamos una cuenta Prop Trader de hasta $200,000',
+        FEATURE2: 'Demuestra tus habilidades de trading',
+        FEATURE3: 'Análisis completo de la cuenta',
+        FEATURE4: 'Aplicaciones premium'
+      }
     }
   },
   // 公共文本

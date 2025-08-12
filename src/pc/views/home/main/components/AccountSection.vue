@@ -445,12 +445,13 @@
     </div>
 
     <!-- Purchase Section -->
-    <motion.div
+    <!-- <motion.div
       class="purchase-wrapper"
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 } }"
       style="pointer-events: auto"
-    >
+    > -->
+    <motion.div class="purchase-wrapper" style="pointer-events: auto">
       <!-- Climber special price display -->
       <div v-if="selectedPhase === 'climber'" class="climber-price-container">
         <div class="price-step-section">
@@ -519,16 +520,27 @@
           </div>
         </div>
       </div>
-      <!-- Other types price display -->
-      <div v-else class="price-display">{{ currentPrice }} For {{ selectedBalance }} Account</div>
-
-      <ActionButton
-        :text="purchaseButtonText"
-        minWidth="3.2rem"
-        minHeight="0.56rem"
-        :ellipseStyle="1"
-        :query="challengeQuery"
-      />
+      <!-- Purchase Bar -->
+      <div class="purchase-bar">
+        <div class="purchase-bar__info">
+          <div class="info-block">
+            <span class="label">Account size:</span>
+            <span class="value">{{ selectedBalance }}</span>
+          </div>
+          <div class="info-block">
+            <span class="label">Price:</span>
+            <span class="value">{{ currentPrice }}</span>
+          </div>
+        </div>
+        <ActionButton
+          class="purchase-button"
+          :text="purchaseButtonText"
+          minWidth="3.2rem"
+          minHeight="0.56rem"
+          :ellipseStyle="1"
+          :query="challengeQuery"
+        />
+      </div>
       <div class="price-comparison-container">
         <div class="price-comparison-header" @click="togglePriceComparison">
           <span>Price Comparison</span>
@@ -1942,6 +1954,63 @@ const verticalLineStyles = computed(() => {
 
   // 确保所有子元素都能接收点击事件
   pointer-events: auto;
+}
+
+.purchase-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 11.6rem;
+  margin: -0.2rem auto 0;
+
+  // background: linear-gradient(
+  //   180deg,
+  //   rgb(147 157 255 / 12%) 0%,
+  //   rgb(204 228 255 / 4%) 59.38%,
+  //   rgb(147 157 255 / 12%) 100%
+  // );
+  // border: 1px solid rgb(76 84 100 / 50%);
+  // border-radius: 0.16rem;
+
+  @media (width <= 768px) {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  &__info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    color: #fff;
+
+    @media (width <= 768px) {
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.3rem;
+    }
+  }
+
+  .purchase-button {
+    margin: 0;
+  }
+}
+
+.info-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+
+  .label {
+    color: $primary-light-blue;
+    font-size: 0.16rem;
+  }
+
+  .value {
+    color: #fff;
+    font-size: 0.24rem;
+    font-weight: 700;
+  }
 }
 
 .climber-price-container {

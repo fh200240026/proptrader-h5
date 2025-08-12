@@ -49,7 +49,7 @@ const appButtons = ref([
   position: relative;
   width: 347px;
   height: 274px;
-  margin: 20px 14px;
+  margin: 20px 14px 30px;
   padding: 24px;
   overflow: hidden;
   background-color: #0b152b;
