@@ -28,12 +28,15 @@
 
         <div v-if="activeTab === 'vprop'" class="tab-content vprop-content" key="vprop">
           <div class="content-wrapper">
-            <div class="download-section" v-pseudo-class:before="'gradient-border-3_2'">
+            <!-- <div class="download-section" v-pseudo-class:before="'gradient-border-3_2'">
               <div class="title">{{ t('DOWNLOAD.VPROP.DOWNLOAD_THE_APP') }}</div>
               <div class="subtitle">{{ t('DOWNLOAD.VPROP.RUN_MORE_STABLY') }}</div>
               <van-button class="download-btn-vprop" @click="downloadVpropApp">
                 {{ t('DOWNLOAD.VPROP.DOWNLOAD') }}
               </van-button>
+            </div> -->
+            <div class="download-platforms-wrapper">
+              <DownloadPlatforms />
             </div>
             <div class="operation-tips-section" v-pseudo-class:before="'gradient-border-3_2'">
               <div class="title">{{ t('DOWNLOAD.VPROP.OPERATION_TIPS') }}</div>
@@ -113,6 +116,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
+import DownloadPlatforms from '@/views/home/main/components/DownloadPlatforms.vue'
 import imgMt5 from '@/assets/images/download/download-background-mt5.png'
 import imgFortex from '@/assets/images/download/download-background-fortex.png'
 import { showToast } from 'vant'
@@ -404,6 +408,15 @@ const handleDownload = async platform => {
     font-weight: 500;
     border-radius: 10px;
     border: none;
+  }
+}
+
+.download-platforms-wrapper {
+  margin-bottom: 16px;
+
+  :deep(.platforms-container) {
+    width: 100%;
+    margin: 0;
   }
 }
 
