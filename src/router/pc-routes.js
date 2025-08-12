@@ -463,6 +463,11 @@ export const pcNestedRoutes = [
           keepAlive: false,
           themeColor: '#667eea'
         }
+      },
+      // 捕获所有不存在的路由，重定向到PC端首页
+      {
+        path: '/:pathMatch(.*)*',
+        redirect: '/home/main'
       }
     ]
   }

@@ -459,6 +459,11 @@ export const mobileNestedRoutes = [
           keepAlive: false,
           themeColor: '#0e1117'
         }
+      },
+      // 捕获所有不存在的路由，重定向到移动端首页
+      {
+        path: '/:pathMatch(.*)*',
+        redirect: '/home/main'
       }
     ]
   }
