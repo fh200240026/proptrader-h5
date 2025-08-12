@@ -10,13 +10,13 @@
           >
             V Prop Trader App
           </div>
-          <div
+          <!-- <div
             class="tab"
             :class="{ active: activeTab === 'mt5' }"
             @click="() => (activeTab = 'mt5')"
           >
             MT5
-          </div>
+          </div> -->
           <div
             class="tab"
             :class="{ active: activeTab === 'fortex' }"
