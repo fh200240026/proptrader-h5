@@ -1,79 +1,127 @@
 <template>
   <div class="challenge-card-container">
-    <el-card v-if="showFree" class="challenge-card" shadow="hover">
-      <div class="card-header">
-        <div class="icon-container">
-          <el-icon :size="40"><Flag /></el-icon>
-        </div>
-        <h2 class="card-title">No payment required</h2>
-        <div class="card-tag">No pay, All Free</div>
-        <p class="card-description">Earn profit by completing within 30 days!</p>
+    <!-- Free Challenge Card -->
+    <div v-if="showFree" class="challenge-card free-challenge">
+      <img :src="freeChallengeBg" alt="Free Challenge" class="card-bg" />
+      <div class="card-top">
+        <div class="ribbon-text">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.RIBBON') }}</div>
       </div>
-
       <div class="card-content">
+        <div class="card-header">
+          <h2 class="card-title">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.TITLE') }}</h2>
+          <p class="card-description">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.DESCRIPTION') }}</p>
+        </div>
+        <div class="card-footer">
+          <el-button
+            class="action-btn free-challenge-btn"
+            :loading="loading"
+            @click="handleStartChallenge(1000)"
+          >
+            {{ t('ACCOUNT_INTRO.FREE_CHALLENGE.BUTTON') }}
+          </el-button>
+        </div>
+        <!-- <div class="divider" /> -->
         <div class="feature-list">
           <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
             <div class="feature-icon">
-              <el-icon :size="16" color="#fff"><Check /></el-icon>
+              <!-- <el-icon :size="14"><Check /></el-icon> -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+              >
+                <g clip-path="url(#clip0_2215_24079)">
+                  <circle cx="7" cy="7" r="6" fill="#243047" stroke="#4E6CAA" />
+                  <path
+                    d="M4 7L6 9L10 5"
+                    stroke="#4E6CAA"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2215_24079">
+                    <rect width="14" height="14" fill="white" />
+                  </clipPath>
+                </defs>
+              </svg>
             </div>
             <span>{{ feature }}</span>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="card-footer">
-        <el-button
-          type="primary"
-          class="action-btn"
-          :loading="loading"
-          @click="handleStartChallenge(1000)"
-        >
-          Start Free Challenge
-        </el-button>
+    <!-- Prop Trader Challenge Card -->
+    <div class="challenge-card prop-trader-challenge">
+      <img :src="propTraderChallengeBg" alt="Prop Trader Challenge" class="card-bg" />
+      <div class="card-top">
+        <div class="ribbon-text">{{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.RIBBON') }}</div>
       </div>
-    </el-card>
-    <el-card class="challenge-card" shadow="hover">
-      <div class="card-header">
-        <div class="icon-container">
-          <el-icon :size="40"><Flag /></el-icon>
-        </div>
-        <h2 class="card-title">{{ t('ACCOUNT_INTRO.CHALLENGE.TITLE') }}</h2>
-        <div class="card-tag">{{ t('ACCOUNT_INTRO.CHALLENGE.AMOUNT') }}</div>
-        <p class="card-description">{{ t('ACCOUNT_INTRO.CHALLENGE.DESCRIPTION') }}</p>
-      </div>
-
       <div class="card-content">
+        <div class="card-header">
+          <h2 class="card-title">{{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.TITLE') }}</h2>
+          <p class="card-description">{{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.DESCRIPTION') }}</p>
+        </div>
+        <div class="card-footer">
+          <el-button
+            class="action-btn prop-trader-challenge-btn"
+            :loading="loading"
+            @click="handleStartChallenge(2000)"
+          >
+            {{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.BUTTON') }}
+          </el-button>
+        </div>
+        <!-- <div class="divider" /> -->
         <div class="feature-list">
           <div v-for="(feature, index) in features.challenge" :key="index" class="feature-item">
             <div class="feature-icon">
-              <el-icon :size="16" color="#fff"><Check /></el-icon>
+              <!-- <el-icon :size="14"><Check /></el-icon> -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+              >
+                <g clip-path="url(#clip0_2215_24079)">
+                  <circle cx="7" cy="7" r="6" fill="#243047" stroke="#4E6CAA" />
+                  <path
+                    d="M4 7L6 9L10 5"
+                    stroke="#4E6CAA"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2215_24079">
+                    <rect width="14" height="14" fill="white" />
+                  </clipPath>
+                </defs>
+              </svg>
             </div>
             <span>{{ feature }}</span>
           </div>
         </div>
       </div>
-
-      <div class="card-footer">
-        <el-button
-          type="primary"
-          class="action-btn"
-          :loading="loading"
-          @click="handleStartChallenge(2000)"
-        >
-          {{ t('ACCOUNT_INTRO.CHALLENGE.BUTTON') }}
-        </el-button>
-      </div>
-    </el-card>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Flag, Check } from '@element-plus/icons-vue'
+import { Check } from '@element-plus/icons-vue'
 import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
+import { POPUP_NAMES } from '@/constants/enums'
+
+import freeChallengeBg from '@/assets/images/home/intro/intro-card-free-challenge.png'
+import propTraderChallengeBg from '@/assets/images/home/intro/intro-card-prop-trader-challenge.png'
+import vLogo from '@/assets/images/logo/logo-v-white.png'
 
 const props = defineProps({
   loading: {
@@ -89,28 +137,36 @@ const { t } = useI18n()
 // 特性列表
 const features = computed(() => ({
   challenge: [
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE1'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE2'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE3'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE4')
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE3'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE4')
   ],
   freeTrial: [
-    'Claim your free $1,000 challenge account',
-    'Complete all challenge steps',
-    'Request payout'
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE3')
   ]
 }))
 
 const homeNewStore = useHomeNewStore()
-const { homeData } = storeToRefs(homeNewStore)
 const accountListV2Store = useAccountListV2Store()
 const { accountListV2Data } = storeToRefs(accountListV2Store)
-// 是否展示free
-const showFree = computed(() => {
-  return (
-    homeData.value?.banners?.some(item => item.id === '1928326217374760961') &&
-    !accountListV2Data.value?.length
-  )
+
+// 默认为 false，不依赖缓存值
+const showFree = ref(false)
+
+onMounted(async () => {
+  try {
+    // 强制调用接口获取最新数据，不使用缓存
+    const data = await homeNewStore.refreshHomeData()
+    // 根据接口返回的数据来设置显示状态
+    const isFirst1000 = data?.popUps?.includes(POPUP_NAMES.FIRST_1000) || false
+    showFree.value = isFirst1000
+  } catch (error) {
+    console.error('Failed to fetch home data:', error)
+    showFree.value = false
+  }
 })
 
 // 处理开始挑战
@@ -120,143 +176,216 @@ const handleStartChallenge = balance => {
 </script>
 
 <style lang="scss" scoped>
-@use 'sass:color';
-
 .challenge-card-container {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  gap: 30px;
   width: 100%;
-  gap: 20px;
+  padding: 10px 0;
+  font-family: Poppins;
+
+  * {
+    font-family: Poppins;
+  }
 }
 
 .challenge-card {
-  width: 50%;
-  max-width: 500px;
-  min-width: 450px;
-  border: none;
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgb(255 255 255 / 10%);
-  overflow: hidden;
-  background-color: $bg-dark-13;
   position: relative;
-  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  width: 460px;
+  height: 595px;
+  color: #fff;
+  max-width: 550px;
+  min-width: 450px;
+  overflow: hidden;
 
-  :deep(.el-card__body) {
-    padding: 0;
-  }
+  &.free-challenge {
+    .action-btn.free-challenge-btn {
+      position: relative;
+      background: $primary-color;
+      border: 0;
+      box-shadow: 0 6px 18px rgb(59 116 255 / 35%);
+      overflow: hidden;
 
-  .card-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px 30px 20px;
-    text-align: center;
+      &::after {
+        content: '';
+        position: absolute;
+        right: 114.772px;
+        bottom: -146.454px;
+        width: 150.454px;
+        height: 150.454px;
+        background: #fff;
+        filter: blur(21.15px);
+      }
 
-    .icon-container {
-      margin-bottom: 30px;
-      color: $primary-color-home;
+      &:hover {
+        opacity: 0.8;
+      }
     }
 
     .card-title {
-      margin: 0 0 10px;
-      color: #fff;
-      font-size: 40px;
-      font-weight: bold;
-      line-height: 60px;
+      background: linear-gradient(91deg, #fff 0%, #c1d5ff 30%, #fff 60%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+  }
 
-    .card-tag {
-      padding: 0 16px;
-      line-height: 26px;
-      color: #fff;
-      background-color: $primary-color-home;
-      border-radius: 1000px;
-      margin-bottom: 20px;
+  &.prop-trader-challenge {
+    .action-btn.prop-trader-challenge-btn {
+      border-radius: 10px;
+      border: 1px solid #bed4ff;
+      background: #0e1117;
+      box-shadow: 0 0 10.4px 0 #3b75ec inset;
+
+      &:hover {
+        background: rgb(255 255 255 / 10%);
+      }
     }
+  }
 
-    .card-description {
-      color: #fff;
-      font-size: 14px;
-      min-height: 42px;
-      font-weight: bold;
-      margin-bottom: 15px;
-      max-width: 400px;
+  .card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+
+    .ribbon-text {
+      font-size: 16px;
+      font-weight: 400;
+      text-align: center;
+      font-style: normal;
+      line-height: normal;
     }
   }
 
   .card-content {
-    padding: 0 30px 20px;
+    position: absolute;
+    top: 110px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+  }
 
-    .feature-list {
-      width: 100%;
-      padding: 20px;
-      background-color: $bg-dark-13;
-      margin-bottom: 30px;
-      border-radius: 4px;
+  .card-header {
+    width: 100%;
+    text-align: left;
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 18px;
     }
 
-    .feature-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
+    .card-title {
       color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 30px;
-      letter-spacing: 0;
+      font-family: Poppins;
+      font-size: 32px;
+      font-weight: 700;
+      font-style: normal;
+      line-height: normal;
+    }
 
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      .feature-icon {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 30px;
-        height: 30px;
-        margin-right: 20px;
-        border-radius: 2px;
-        background-color: $primary-color-home;
-      }
+    .card-description {
+      margin: 0;
+      color: $primary-light-blue;
+      font-family: Poppins;
+      font-size: 13px;
+      font-weight: 400;
+      max-width: 380px;
+      font-style: normal;
+      line-height: normal;
     }
   }
 
   .card-footer {
-    width: 100%;
+    position: absolute;
+    top: 140px;
     display: flex;
     justify-content: center;
-    padding-bottom: 40px;
-    position: absolute;
-    bottom: 0;
+    width: 100%;
+    margin: 0 auto;
 
     .action-btn {
-      height: 40px;
-      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 380px;
+      height: 48px;
+      padding: 10px 40px;
+      background: $primary-color;
       color: #fff;
-      font-weight: bold;
-      background-color: $primary-color-home;
-      border-color: $primary-color-home;
-      white-space: nowrap;
-      &.free-btn {
-        background-color: transparent;
-        border-color: #fff;
-        color: #fff;
+      font-size: 16px;
+      font-weight: 400;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      gap: 10px;
+      border-radius: 10px;
+      border: 1px solid rgb(255 255 255 / 32%);
+      font-style: normal;
+      line-height: normal;
+    }
+  }
 
-        &:hover,
-        &:focus {
-          background-color: #fff;
-          color: $primary-color-pc;
-          border-color: $primary-color-pc;
-        }
-      }
+  .divider {
+    width: 100%;
+    height: 1px;
+    margin: 16px 0 12px;
+    background: linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0%) 0%,
+      rgb(255 255 255 / 20%) 50%,
+      rgb(255 255 255 / 0%) 100%
+    );
+  }
 
-      &:hover,
-      &:focus {
-        background-color: color.adjust($primary-color-home, $lightness: -10%);
-        border-color: color.adjust($primary-color-home, $lightness: -10%);
-      }
+  .feature-list {
+    position: absolute;
+    top: 240px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    padding: 0 40px;
+  }
+
+  .feature-item {
+    display: flex;
+    color: $primary-light-blue;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+
+    .feature-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 14px;
+      height: 14px;
+      margin: 3px 6px 0 0;
     }
   }
 }

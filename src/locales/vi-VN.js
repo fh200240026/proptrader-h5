@@ -504,33 +504,59 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       PROP_TRADER: 'Nhà giao dịch Prop'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Giới thiệu tài khoản',
+  //   CHALLENGE: {
+  //     TITLE: 'Prop Trader Challenge',
+  //     DESCRIPTION:
+  //       'Cho chúng tôi thấy kỹ năng giao dịch của bạn. Vượt qua Khóa Đánh giá và nhận Tài khoản Prop Trader!',
+  //     AMOUNT: 'Giao dịch lên đến $200,000 Tài khoản Prop Trader',
+  //     FEATURES: {
+  //       FEATURE1: 'Chúng tôi cung cấp cho bạn Tài khoản Prop Trader lên đến $200,000',
+  //       FEATURE2: 'Chứng minh kỹ năng giao dịch của bạn',
+  //       FEATURE3: 'Phân tích tài khoản đầy đủ',
+  //       FEATURE4: 'Ứng dụng cao cấp'
+  //     },
+  //     BUTTON: 'BẮT ĐẦU Prop Trader CHALLENGE'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Dùng thử miễn phí',
+  //     DESCRIPTION: 'Thành thạo kỹ năng của bạn',
+  //     AMOUNT: 'Thực hành giao dịch mà không cần rủi ro',
+  //     FEATURES: {
+  //       FEATURE1: 'Không đủ điều kiện cho Tài khoản Prop Trader',
+  //       FEATURE2: '14 ngày',
+  //       FEATURE3: 'Phân tích tài khoản cơ bản',
+  //       FEATURE4: 'Ứng dụng giới hạn'
+  //     },
+  //     BUTTON: 'DÙNG THỬ MIỄN PHÍ',
+  //     TIPS: 'Hãy tận dụng cơ hội này để cảm nhận các Mục tiêu Giao dịch của chúng tôi mà không cần rủi ro. Hãy kỷ luật và quản lý rủi ro cẩn thận. Dùng thử miễn phí 14 ngày của chúng tôi là phiên bản rút gọn của Prop Trader Challenge để bạn thực hành giao dịch với chúng tôi. Theo dõi hiệu suất của bạn trong Tài khoản.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Giới thiệu tài khoản',
-    CHALLENGE: {
-      TITLE: 'Prop Trader Challenge',
-      DESCRIPTION:
-        'Cho chúng tôi thấy kỹ năng giao dịch của bạn. Vượt qua Khóa Đánh giá và nhận Tài khoản Prop Trader!',
-      AMOUNT: 'Giao dịch lên đến $200,000 Tài khoản Prop Trader',
+    FREE_CHALLENGE: {
+      RIBBON: 'Miễn phí hoàn toàn!',
+      TITLE: 'Thử thách miễn phí',
+      DESCRIPTION: 'Kiếm lợi nhuận bằng cách hoàn thành trong vòng 30 ngày!',
+      BUTTON: 'Bắt đầu thử thách miễn phí',
       FEATURES: {
-        FEATURE1: 'Chúng tôi cung cấp cho bạn Tài khoản Prop Trader lên đến $200,000',
+        FEATURE1: 'Nhận tài khoản thử thách $1,000 miễn phí',
+        FEATURE2: 'Hoàn thành tất cả các bước thử thách',
+        FEATURE3: 'Yêu cầu rút tiền'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Giao dịch tài khoản Prop Trader lên đến $200,000!',
+      TITLE: 'Thử thách Prop Trader',
+      DESCRIPTION:
+        'Thể hiện kỹ năng giao dịch của bạn. Vượt qua Khóa Đánh giá và nhận tài khoản Prop Trader!',
+      BUTTON: 'Bắt đầu thử thách Prop Trader',
+      FEATURES: {
+        FEATURE1: 'Chúng tôi cung cấp cho bạn tài khoản Prop Trader lên đến $200,000',
         FEATURE2: 'Chứng minh kỹ năng giao dịch của bạn',
         FEATURE3: 'Phân tích tài khoản đầy đủ',
         FEATURE4: 'Ứng dụng cao cấp'
-      },
-      BUTTON: 'BẮT ĐẦU Prop Trader CHALLENGE'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Dùng thử miễn phí',
-      DESCRIPTION: 'Thành thạo kỹ năng của bạn',
-      AMOUNT: 'Thực hành giao dịch mà không cần rủi ro',
-      FEATURES: {
-        FEATURE1: 'Không đủ điều kiện cho Tài khoản Prop Trader',
-        FEATURE2: '14 ngày',
-        FEATURE3: 'Phân tích tài khoản cơ bản',
-        FEATURE4: 'Ứng dụng giới hạn'
-      },
-      BUTTON: 'DÙNG THỬ MIỄN PHÍ',
-      TIPS: 'Hãy tận dụng cơ hội này để cảm nhận các Mục tiêu Giao dịch của chúng tôi mà không cần rủi ro. Hãy kỷ luật và quản lý rủi ro cẩn thận. Dùng thử miễn phí 14 ngày của chúng tôi là phiên bản rút gọn của Prop Trader Challenge để bạn thực hành giao dịch với chúng tôi. Theo dõi hiệu suất của bạn trong Tài khoản.'
+      }
     }
   },
   COMMON: {

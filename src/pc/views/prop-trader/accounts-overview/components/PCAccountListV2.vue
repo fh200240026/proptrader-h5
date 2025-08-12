@@ -164,6 +164,7 @@
             <div class="footer-row">
               <div class="action-buttons">
                 <el-button
+                  class="btn-login"
                   :loading="getCredentialsLoading(account)"
                   :disabled="getCredentialsLoading(account)"
                   @click="handleAction('credentials', account)"
@@ -173,6 +174,7 @@
                 </el-button>
 
                 <el-button
+                  class="btn-detail"
                   :loading="actionLoading"
                   :disabled="actionLoading"
                   @click="handleAction('detail', account)"
@@ -1024,9 +1026,20 @@ const handleChangePassword = type => {
           color: #fff;
           border: none;
 
+          &:hover {
+            opacity: 0.8;
+          }
+
           .el-icon {
             margin-right: 5px;
           }
+        }
+
+        .btn-login {
+          background-color: $primary-color;
+        }
+
+        .btn-detail {
         }
       }
     }

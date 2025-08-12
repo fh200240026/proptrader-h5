@@ -506,33 +506,59 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Prop Trader'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Pengenalan Akun',
+  //   CHALLENGE: {
+  //     TITLE: 'Prop Trader Challenge',
+  //     DESCRIPTION:
+  //       'Tunjukkan kemampuan trading Anda. Lulus Kursus Evaluasi dan terima Akun Prop Trader!',
+  //     AMOUNT: 'Trading hingga Akun Prop Trader $200.000',
+  //     FEATURES: {
+  //       FEATURE1: 'Kami menyediakan Akun Prop Trader hingga $200.000',
+  //       FEATURE2: 'Buktikan kemampuan trading Anda',
+  //       FEATURE3: 'Analisis Akun Lengkap',
+  //       FEATURE4: 'Aplikasi Premium'
+  //     },
+  //     BUTTON: 'MULAI Prop Trader CHALLENGE'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Uji Coba Gratis',
+  //     DESCRIPTION: 'Kuasai kemampuan Anda',
+  //     AMOUNT: 'Latih trading Anda tanpa risiko apapun',
+  //     FEATURES: {
+  //       FEATURE1: 'Tidak memenuhi syarat untuk Akun Prop Trader',
+  //       FEATURE2: '14 hari',
+  //       FEATURE3: 'Analisis Akun Dasar',
+  //       FEATURE4: 'Aplikasi Terbatas'
+  //     },
+  //     BUTTON: 'COBA GRATIS',
+  //     TIPS: 'Gunakan kesempatan ini untuk merasakan Tujuan Trading kami tanpa risiko apapun. Tetap disiplin dan kelola risiko Anda dengan hati-hati. Uji Coba Gratis 14 hari kami adalah versi singkat dari Prop Trader Challenge sehingga Anda dapat berlatih trading bersama kami. Pantau kinerja Anda di Akun.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Pengenalan Akun',
-    CHALLENGE: {
-      TITLE: 'Prop Trader Challenge',
-      DESCRIPTION:
-        'Tunjukkan kemampuan trading Anda. Lulus Kursus Evaluasi dan terima Akun Prop Trader!',
-      AMOUNT: 'Trading hingga Akun Prop Trader $200.000',
+    FREE_CHALLENGE: {
+      RIBBON: 'Tanpa biaya, Semua Gratis!',
+      TITLE: 'Tantangan Gratis',
+      DESCRIPTION: 'Raih profit dengan menyelesaikan dalam 30 hari!',
+      BUTTON: 'Mulai Tantangan Gratis',
       FEATURES: {
-        FEATURE1: 'Kami menyediakan Akun Prop Trader hingga $200.000',
+        FEATURE1: 'Klaim akun tantangan gratis $1.000 Anda',
+        FEATURE2: 'Selesaikan semua langkah tantangan',
+        FEATURE3: 'Ajukan penarikan'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Trading hingga $200.000 Akun Prop Trader!',
+      TITLE: 'Tantangan Prop Trader',
+      DESCRIPTION:
+        'Tunjukkan kemampuan trading Anda. Lulus Kursus Evaluasi dan dapatkan Akun Prop Trader!',
+      BUTTON: 'Mulai Tantangan Prop Trader',
+      FEATURES: {
+        FEATURE1: 'Kami menyediakan Akun Prop Trader hingga $200.000 untuk Anda',
         FEATURE2: 'Buktikan kemampuan trading Anda',
         FEATURE3: 'Analisis Akun Lengkap',
         FEATURE4: 'Aplikasi Premium'
-      },
-      BUTTON: 'MULAI Prop Trader CHALLENGE'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Uji Coba Gratis',
-      DESCRIPTION: 'Kuasai kemampuan Anda',
-      AMOUNT: 'Latih trading Anda tanpa risiko apapun',
-      FEATURES: {
-        FEATURE1: 'Tidak memenuhi syarat untuk Akun Prop Trader',
-        FEATURE2: '14 hari',
-        FEATURE3: 'Analisis Akun Dasar',
-        FEATURE4: 'Aplikasi Terbatas'
-      },
-      BUTTON: 'COBA GRATIS',
-      TIPS: 'Gunakan kesempatan ini untuk merasakan Tujuan Trading kami tanpa risiko apapun. Tetap disiplin dan kelola risiko Anda dengan hati-hati. Uji Coba Gratis 14 hari kami adalah versi singkat dari Prop Trader Challenge sehingga Anda dapat berlatih trading bersama kami. Pantau kinerja Anda di Akun.'
+      }
     }
   },
   COMMON: {

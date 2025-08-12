@@ -1,80 +1,128 @@
 <template>
   <div class="account-intro">
-    <h2 class="title">{{ t('ACCOUNT_INTRO.TITLE') }}</h2>
-
-    <!-- Free Trial 卡片 -->
-    <div v-if="showFree" class="intro-card challenge" v-pseudo-class="'gradient-border-1_1'">
-      <div class="header">
-        <h3>No payment required</h3>
-        <p>No pay, All Free</p>
-      </div>
-
-      <div class="content">
-        <div class="amount">Earn profit by completing within 30 days!</div>
-
-        <div class="features">
-          <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
-            <el-icon class="check-icon">
-              <Select />
-            </el-icon>
-            <span>{{ feature }}</span>
+    <div class="challenge-card-container">
+      <!-- Free Challenge Card -->
+      <div v-if="showFree" class="challenge-card free-challenge">
+        <img :src="freeChallengeBg" alt="Free Challenge" class="card-bg" />
+        <div class="card-top">
+          <div class="ribbon-text">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.RIBBON') }}</div>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <h2 class="card-title">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.TITLE') }}</h2>
+            <p class="card-description">{{ t('ACCOUNT_INTRO.FREE_CHALLENGE.DESCRIPTION') }}</p>
+          </div>
+          <div class="card-footer">
+            <van-button
+              class="action-btn free-challenge-btn"
+              type="primary"
+              :loading="tryFreeLoading"
+              :disabled="tryFreeLoading"
+              @click="handleStartChallenge(1000)"
+            >
+              {{ t('ACCOUNT_INTRO.FREE_CHALLENGE.BUTTON') }}
+            </van-button>
+          </div>
+          <div class="feature-list">
+            <div v-for="(feature, index) in features.freeTrial" :key="index" class="feature-item">
+              <div class="feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                >
+                  <g clip-path="url(#clip0_mobile_free)">
+                    <circle cx="7" cy="7" r="6" fill="#243047" stroke="#4E6CAA" />
+                    <path
+                      d="M4 7L6 9L10 5"
+                      stroke="#4E6CAA"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_mobile_free">
+                      <rect width="14" height="14" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <span>{{ feature }}</span>
+            </div>
           </div>
         </div>
-
-        <van-button
-          class="action-btn"
-          type="primary"
-          :loading="tryFreeLoading"
-          :disabled="tryFreeLoading"
-          @click="handleStartChallenge(1000)"
-        >
-          Start Free Challenge
-        </van-button>
-      </div>
-    </div>
-
-    <!-- Prop Trader Challenge 卡片 -->
-    <div class="intro-card challenge">
-      <div class="header">
-        <h3>{{ t('ACCOUNT_INTRO.CHALLENGE.TITLE') }}</h3>
-        <p>{{ t('ACCOUNT_INTRO.CHALLENGE.DESCRIPTION') }}</p>
       </div>
 
-      <div class="content">
-        <div class="amount">{{ t('ACCOUNT_INTRO.CHALLENGE.AMOUNT') }}</div>
-
-        <div class="features">
-          <div v-for="(feature, index) in features.challenge" :key="index" class="feature-item">
-            <el-icon class="check-icon">
-              <Select />
-            </el-icon>
-            <span>{{ feature }}</span>
+      <!-- Prop Trader Challenge Card -->
+      <div class="challenge-card prop-trader-challenge">
+        <img :src="propTraderChallengeBg" alt="Prop Trader Challenge" class="card-bg" />
+        <div class="card-top">
+          <div class="ribbon-text">{{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.RIBBON') }}</div>
+        </div>
+        <div class="card-content">
+          <div class="card-header">
+            <h2 class="card-title">{{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.TITLE') }}</h2>
+            <p class="card-description">
+              {{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.DESCRIPTION') }}
+            </p>
+          </div>
+          <div class="card-footer">
+            <van-button
+              class="action-btn prop-trader-challenge-btn"
+              :loading="startChallengeLoading"
+              :disabled="startChallengeLoading"
+              @click="handleStartChallenge(2000)"
+            >
+              {{ t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.BUTTON') }}
+            </van-button>
+          </div>
+          <div class="feature-list">
+            <div v-for="(feature, index) in features.challenge" :key="index" class="feature-item">
+              <div class="feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                >
+                  <g clip-path="url(#clip0_pc_challenge)">
+                    <circle cx="7" cy="7" r="6" fill="#243047" stroke="#4E6CAA" />
+                    <path
+                      d="M4 7L6 9L10 5"
+                      stroke="#4E6CAA"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_pc_challenge">
+                      <rect width="14" height="14" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <span>{{ feature }}</span>
+            </div>
           </div>
         </div>
-
-        <van-button
-          class="action-btn"
-          type="primary"
-          :loading="startChallengeLoading"
-          :disabled="startChallengeLoading"
-          @click="handleStartChallenge(2000)"
-        >
-          {{ t('ACCOUNT_INTRO.CHALLENGE.BUTTON') }}
-        </van-button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Select } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
-import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
-import { useAccountListV2Store } from '@/stores/account-list-v2'
+import { POPUP_NAMES } from '@/constants/enums'
+
+import freeChallengeBg from '@/assets/images/home/intro/intro-card-free-challenge.png'
+import propTraderChallengeBg from '@/assets/images/home/intro/intro-card-prop-trader-challenge.png'
 
 const { t } = useI18n()
 
@@ -82,32 +130,34 @@ const router = useRouter()
 const startChallengeLoading = ref(false)
 const tryFreeLoading = ref(false)
 
-// 特性列表
+// 特性列表（同步 PCChallengeCard 文案）
 const features = computed(() => ({
   challenge: [
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE1'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE2'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE3'),
-    t('ACCOUNT_INTRO.CHALLENGE.FEATURES.FEATURE4')
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE3'),
+    t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE4')
   ],
   freeTrial: [
-    'Claim your free $1,000 challenge account',
-    'Complete all challenge steps',
-    'Request payout'
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE1'),
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE2'),
+    t('ACCOUNT_INTRO.FREE_CHALLENGE.FEATURES.FEATURE3')
   ]
 }))
 
 const homeNewStore = useHomeNewStore()
-const { homeData } = storeToRefs(homeNewStore)
-const accountListV2Store = useAccountListV2Store()
-const { accountListV2Data } = storeToRefs(accountListV2Store)
-// 是否展示free
-const showFree = computed(() => {
-  return (
-    homeData.value?.banners?.some(item => item.id === '1928326217374760961') &&
-    !accountListV2Data.value?.length
-  )
+const showFree = ref(false)
+
+onMounted(async () => {
+  try {
+    const data = await homeNewStore.refreshHomeData()
+    showFree.value = data?.popUps?.includes(POPUP_NAMES.FIRST_1000) || false
+  } catch (error) {
+    console.error('Failed to fetch home data:', error)
+    showFree.value = false
+  }
 })
+
 // 处理开始挑战
 const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return
@@ -119,7 +169,7 @@ const handleStartChallenge = async balance => {
   }
 }
 
-// 处理免费试用
+// 处理免费试用（保留以兼容引用）
 const handleTryFree = async () => {
   if (tryFreeLoading.value) return
   try {
@@ -133,211 +183,194 @@ const handleTryFree = async () => {
 
 <style lang="scss" scoped>
 .account-intro {
-  padding: 0 20px 9px;
-  font-family: $font-family-sf-ui-display;
+  padding: 0 16px 24px;
+  font-family: Poppins;
 
-  *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
+  * {
+    font-family: Poppins;
   }
+}
 
-  .title {
-    margin: 0 0 16px;
-    color: #fff;
-    font-size: 18px;
+.challenge-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
 
-    // font-family: $font-family-bold;
-    font-weight: bold;
-    line-height: 21px;
-  }
+.challenge-card {
+  position: relative;
+  width: 333px;
+  max-width: 333px;
+  aspect-ratio: 460 / 595;
+  height: auto;
+  color: #fff;
+  overflow: hidden;
 
-  .intro-card {
-    margin-bottom: 16px;
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 4px;
-
-    &.challenge {
-      background: #fff;
-
-      .header {
-        // background: linear-gradient(90deg, #ffb547 0%, #ff7a48 100%);
-        // width: 327px;
-        width: 100%;
-        height: 85px;
-        padding: 16px;
-        background: linear-gradient(180deg, $primary-color 0%, #6daaff 50%, #8dc5ff 100%);
-        border-radius: 12px 12px 0 0;
-
-        h3 {
-          font-size: 15px;
-
-          // font-family: $font-family-bold;
-          font-weight: bold;
-          line-height: 17px;
-        }
-
-        p {
-          font-size: 12px;
-          line-height: 14px;
-        }
-      }
-
-      .content {
-        padding: 0 10px;
-        color: $text-black-1;
-
-        .amount {
-          margin: 16px 0;
-          font-size: 12px;
-
-          // font-family: $font-family-bold;
-          font-weight: bold;
-          border-radius: 10px;
-          border: 0.5px solid $text-gray-1;
-          line-height: 16px;
-        }
-      }
-    }
-
-    &.trial {
+  &.free-challenge {
+    .action-btn.free-challenge-btn {
       position: relative;
+      background: $primary-color;
+      border: 0;
+      box-shadow: 0 6px 18px rgb(59 116 255 / 35%);
+      overflow: hidden;
 
-      // border: 1px solid rgb(255 255 255 / 10%);
-
-      // &::before {
-      //   position: absolute;
-      //   inset: 0;
-      //   padding: 1px;
-      //   border-radius: 30px;
-      //   content: '';
-      //   background: linear-gradient(153deg, rgb(246 230 229 / 100%), rgb(241 91 68 / 100%));
-      //   mask:
-      //     linear-gradient(#fff 0 0) content-box,
-      //     linear-gradient(#fff 0 0);
-      //   mask-composite: xor;
-      //   mask-composite: exclude;
-      // }
-
-      .header {
-        width: 327px;
-        height: 71px;
-        padding: 16px;
-        background: rgb(255 252 252 / 8%);
-        border-radius: 29px 29px 0 0;
-
-        h3 {
-          font-size: 15px;
-
-          // font-family: $font-family-bold;
-          font-weight: bold;
-          line-height: 17px;
-        }
-
-        p {
-          font-size: 12px;
-          line-height: 14px;
-        }
+      &::after {
+        content: '';
+        position: absolute;
+        right: 83px; /* 114.772px * 0.724 ≈ 83px */
+        bottom: -106px; /* -146.454px * 0.724 ≈ -106px */
+        width: 109px; /* 150.454px * 0.724 ≈ 109px */
+        height: 109px;
+        background: #fff;
+        filter: blur(15px); /* 21.15px * 0.724 ≈ 15px */
       }
 
-      .content {
-        padding: 0 10px;
-        color: #fff;
-
-        .amount {
-          margin: 16px 0;
-          font-size: 12px;
-
-          // font-family: $font-family-bold;
-          font-weight: bold;
-          border-radius: 15px;
-          border: 0.5px solid $text-gray-1;
-          line-height: 16px;
-        }
-
-        .action-btn {
-          background: $bg-white-1;
-          color: $primary-color;
-        }
+      &:hover,
+      &:focus {
+        opacity: 0.8;
       }
     }
 
-    .header {
+    .card-title {
+      background: linear-gradient(91deg, #fff 0%, #c1d5ff 30%, #fff 60%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &.prop-trader-challenge {
+    .action-btn.prop-trader-challenge-btn {
+      background: #0e1117;
+      color: #fff;
+      border-radius: 10px;
+      border: 1px solid #bed4ff;
+      box-shadow: 0 0 10.4px 0 #3b75ec inset;
+    }
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 26px; /* 36px * 0.724 ≈ 26px */
+
+    .ribbon-text {
+      font-size: 12px; /* 16px * 0.724 ≈ 12px */
+      font-weight: 400;
       text-align: center;
+      font-style: normal;
+      line-height: normal;
+    }
+  }
 
-      h3 {
-        margin: 0 0 8px;
-        color: #fff;
-        font-size: 20px;
+  .card-content {
+    position: absolute;
+    top: 80px; /* 110px * 0.724 ≈ 80px */
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 29px; /* 40px * 0.724 ≈ 29px */
+  }
 
-        // font-family: $font-family-bold;
-        font-weight: bold;
-        line-height: 24px;
-      }
+  .card-header {
+    width: 100%;
+    text-align: left;
 
-      p {
-        margin: 0;
-        color: #fff;
-        font-size: 14px;
-        line-height: 17px;
-      }
+    .card-title {
+      margin: 0;
+      color: #fff;
+      font-size: 23px; /* 32px * 0.724 ≈ 23px */
+      font-weight: 700;
+      font-style: normal;
+      line-height: normal;
     }
 
-    .content {
-      .amount {
-        padding: 12px;
-        font-size: 16px;
+    .card-description {
+      margin: 0;
+      color: $primary-light-blue;
+      font-size: 9px; /* 13px * 0.724 ≈ 9px */
+      font-weight: 400;
+      max-width: 275px; /* 380px * 0.724 ≈ 275px */
+      font-style: normal;
+      line-height: normal;
+    }
+  }
 
-        // font-family: $font-family-bold;
-        font-weight: bold;
-        text-align: center;
-        margin-bottom: 20px;
-        border-radius: 10px;
-        line-height: 19px;
-      }
+  .card-footer {
+    position: absolute;
+    top: 101px; /* 140px * 0.724 ≈ 101px */
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
 
-      .features {
-        margin-bottom: 20px;
+    .action-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 275px; /* 380px * 0.724 ≈ 275px */
+      height: 35px; /* 48px * 0.724 ≈ 35px */
+      padding: 7px 29px; /* 10px * 0.724, 40px * 0.724 */
+      color: #fff;
+      font-size: 12px; /* 16px * 0.724 ≈ 12px */
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      gap: 7px; /* 10px * 0.724 ≈ 7px */
+      border-radius: 7px; /* 10px * 0.724 ≈ 7px */
+      border: 1px solid rgb(255 255 255 / 32%);
+    }
+  }
 
-        .feature-item {
-          display: flex;
-          align-items: start;
-          margin-bottom: 16px;
+  .feature-list {
+    position: absolute;
+    top: 174px; /* 240px * 0.724 ≈ 174px */
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px; /* 16px * 0.724 ≈ 12px */
+    padding: 0 29px; /* 40px * 0.724 ≈ 29px */
+  }
 
-          &:last-child {
-            margin-bottom: 0;
-          }
+  .feature-item {
+    display: flex;
+    color: #9db6ff; /* 与PC端 $primary-light-blue 一致 */
+    color: $primary-light-blue;
+    font-size: 10px; /* 14px * 0.724 ≈ 10px */
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
 
-          .check-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 18px;
-            height: 18px;
-            color: #fff;
-            font-size: 14px;
-            margin-right: 8px;
-            background-color: $primary-color;
-            border-radius: 4px;
-            flex-shrink: 0;
-          }
+    .feature-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 10px; /* 14px * 0.724 ≈ 10px */
+      height: 10px;
+      margin: 2px 4px 0 0; /* 3px * 0.724, 6px * 0.724 */
+      flex-shrink: 0;
 
-          span {
-            font-size: 13px;
-            line-height: 18px;
-          }
-        }
-      }
-
-      .action-btn {
-        width: 100%;
-        height: 40px;
-        font-size: 14px;
-
-        // font-family: $font-family-bold;
-        font-weight: bold;
-        margin-bottom: 16px;
-        line-height: 17px;
-        border-radius: 10px;
+      svg {
+        width: 10px;
+        height: 10px;
       }
     }
   }

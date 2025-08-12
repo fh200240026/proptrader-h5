@@ -518,33 +518,59 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       PROP_TRADER: 'Prop Trader'
     }
   },
+  // ACCOUNT_INTRO: {
+  //   TITLE: 'Account introduction',
+  //   CHALLENGE: {
+  //     TITLE: 'Prop Trader Challenge',
+  //     DESCRIPTION:
+  //       'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
+  //     AMOUNT: 'Trade up to $200,000 Prop Trader Account',
+  //     FEATURES: {
+  //       FEATURE1: 'We provide you with up to $200,000 Prop Trader Account',
+  //       FEATURE2: 'Prove your trading skills',
+  //       FEATURE3: 'Full Account Analysis',
+  //       FEATURE4: 'Premium Apps'
+  //     },
+  //     BUTTON: 'START Prop Trader CHALLENGE'
+  //   },
+  //   FREE_TRIAL: {
+  //     TITLE: 'Free Trial',
+  //     DESCRIPTION: 'Master your skills',
+  //     AMOUNT: 'Practice your trading without risking anything',
+  //     FEATURES: {
+  //       FEATURE1: 'No eligibility for an Prop Trader Account',
+  //       FEATURE2: '14 days',
+  //       FEATURE3: 'Basic Account Analysis',
+  //       FEATURE4: 'Limited Apps'
+  //     },
+  //     BUTTON: 'TRY FOR FREE',
+  //     TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
+  //   }
+  // },
   ACCOUNT_INTRO: {
-    TITLE: 'Account introduction',
-    CHALLENGE: {
+    FREE_CHALLENGE: {
+      RIBBON: 'No pay, All Free !',
+      TITLE: 'Free Challenge',
+      DESCRIPTION: 'Earn profit by completing within 30 days!',
+      BUTTON: 'Start Free Challenge',
+      FEATURES: {
+        FEATURE1: 'Claim your free $1,000 challenge account',
+        FEATURE2: 'Complete all challenge steps',
+        FEATURE3: 'Request payout'
+      }
+    },
+    PROP_TRADER_CHALLENGE: {
+      RIBBON: 'Trade up to $200,000 Prop Trader Account !',
       TITLE: 'Prop Trader Challenge',
       DESCRIPTION:
         'Show us your trading skills. Pass the Evaluation Course and receive the Prop Trader Account!',
-      AMOUNT: 'Trade up to $200,000 Prop Trader Account',
+      BUTTON: 'Start Prop Trader Challenge',
       FEATURES: {
         FEATURE1: 'We provide you with up to $200,000 Prop Trader Account',
         FEATURE2: 'Prove your trading skills',
         FEATURE3: 'Full Account Analysis',
         FEATURE4: 'Premium Apps'
-      },
-      BUTTON: 'START Prop Trader CHALLENGE'
-    },
-    FREE_TRIAL: {
-      TITLE: 'Free Trial',
-      DESCRIPTION: 'Master your skills',
-      AMOUNT: 'Practice your trading without risking anything',
-      FEATURES: {
-        FEATURE1: 'No eligibility for an Prop Trader Account',
-        FEATURE2: '14 days',
-        FEATURE3: 'Basic Account Analysis',
-        FEATURE4: 'Limited Apps'
-      },
-      BUTTON: 'TRY FOR FREE',
-      TIPS: 'Use this opportunity to get the feel of our Trading Objectives without risking anything. Be disciplined and manage your risk carefully. Our 14-day Free Trial is a shortened version of the Prop Trader Challenge so you practice trading with us. Monitor your performance in the Account.'
+      }
     }
   },
   // 公共文本
