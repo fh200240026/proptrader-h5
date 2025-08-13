@@ -11,9 +11,93 @@
   >
     <div v-el-loading="{ show: isLoadingLinks, height: '100%' }" class="login-credentials-content">
       <!-- 内部标题 -->
-      <h2 class="dialog-inner-title">{{ platformInfo.title }}</h2>
+      <h2 class="dialog-inner-title">{{ currentPlatformInfo.title }}</h2>
 
-      <div class="credentials-container">
+      <!-- 平台切换选项卡 -->
+      <div class="platform-tabs">
+        <div
+          v-for="platform in availablePlatforms"
+          :key="platform.value"
+          class="platform-tab-wrapper"
+          :class="{ active: selectedPlatform === platform.value }"
+          @click="switchPlatform(platform.value)"
+        >
+          <div class="platform-tab">
+            <template v-if="platform.value === 2">
+              <el-icon class="tab-icon"><Connection /></el-icon>
+            </template>
+            <template v-else>
+              <img :src="platform.icon" class="tab-icon" />
+            </template>
+            <span>{{ platform.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fortex 登录指引 -->
+      <div v-if="selectedPlatform === 1" class="fortex-login-guide-container">
+        <span class="guide-text" @click="showVideoDialog = true">
+          {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
+        </span>
+        <el-icon class="info-icon"><WarningFilled /></el-icon>
+      </div>
+
+      <!-- 下载/跳转区域 -->
+      <div v-if="!isFreeChallenge || selectedPlatform !== 0" class="download-section">
+        <div v-if="selectedPlatform !== 2" class="download-buttons">
+          <el-button
+            type="primary"
+            class="platform-button windows"
+            @click="handleDownload('windows')"
+          >
+            <el-icon><Monitor /></el-icon>
+            Windows
+          </el-button>
+          <el-button type="primary" class="platform-button ios" @click="handleDownload('ios')">
+            <el-icon><Iphone /></el-icon>
+            iPhone/iPad
+          </el-button>
+          <el-button type="primary" class="platform-button mac" @click="handleDownload('ios')">
+            <el-icon><Apple /></el-icon>
+            Mac OS
+          </el-button>
+          <el-button
+            type="primary"
+            class="platform-button android"
+            @click="handleDownload('android')"
+          >
+            <el-icon><Cellphone /></el-icon>
+            Android/Tablet
+          </el-button>
+        </div>
+      </div>
+
+      <!-- 免费账户MT5平台显示限制提示和推荐产品 -->
+      <div v-if="isFreeChallenge && selectedPlatform === 0" class="free-mt5-restriction">
+        <div class="restriction-message">
+          {{ freeMt5RestrictionText }}
+        </div>
+
+        <!-- 推荐产品列表 -->
+        <div class="recommended-products">
+          <div v-for="(product, index) in recommendedProducts" :key="index" class="product-item">
+            <div class="product-info">
+              <h3 class="product-title">{{ product.title }}</h3>
+              <div class="product-details">
+                <span class="balance">{{ product.balance }}</span>
+                <span class="type">{{ product.type }}</span>
+              </div>
+            </div>
+            <div class="product-action">
+              <div class="price-tag">{{ product.priceTag }}</div>
+              <el-button type="primary" class="buy-button"> Buy Now </el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 免费账户Fortex平台或非免费账户显示正常凭证信息 -->
+      <div v-else class="credentials-container">
         <div v-for="item in credentialItems" :key="item.type" class="credential-row">
           <span class="credential-label">
             {{ item.label }}
@@ -69,48 +153,11 @@
         </div>
       </div>
 
-      <div class="download-section">
-        <div class="platform-title">
-          <img :src="platformInfo.icon" class="platform-icon" />
-          <span>{{ platformInfo.name }}</span>
-          <div
-            v-if="platformData.tradePlatform === 1"
-            class="fortex-login-guide"
-            @click="showVideoDialog = true"
-          >
-            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
-          </div>
-        </div>
-        <div class="download-buttons">
-          <el-button
-            type="primary"
-            class="platform-button windows"
-            @click="handleDownload('windows')"
-          >
-            <el-icon><Monitor /></el-icon>
-            Windows
-          </el-button>
-          <el-button type="primary" class="platform-button ios" @click="handleDownload('ios')">
-            <el-icon><Iphone /></el-icon>
-            iPhone/iPad
-          </el-button>
-          <el-button type="primary" class="platform-button mac" @click="handleDownload('ios')">
-            <el-icon><Apple /></el-icon>
-            Mac OS
-          </el-button>
-          <el-button
-            type="primary"
-            class="platform-button android"
-            @click="handleDownload('android')"
-          >
-            <el-icon><Cellphone /></el-icon>
-            Android/Tablet
-          </el-button>
-          <el-button type="primary" class="platform-button web" @click="handleDownload('web')">
-            <el-icon><Connection /></el-icon>
-            WEB
-          </el-button>
-        </div>
+      <!-- Web平台跳转按钮 -->
+      <div v-if="selectedPlatform === 2" class="web-start-wrapper">
+        <el-button type="primary" class="start-web-button" @click="handleDownload('web')">
+          Start Trading Now
+        </el-button>
       </div>
     </div>
   </el-dialog>
@@ -152,6 +199,7 @@ import {
 } from '@element-plus/icons-vue'
 import PCChangePasswordDialog from './PCChangePasswordDialog.vue'
 import PCVideoDialog from './PCVideoDialog.vue'
+import { ACCOUNT_TYPE_METHOD } from '@/constants/enums'
 
 const { t } = useI18n()
 
@@ -163,6 +211,10 @@ const props = defineProps({
   login: {
     type: String,
     default: ''
+  },
+  account: {
+    type: Object,
+    default: () => ({})
   }
 })
 
@@ -193,7 +245,7 @@ const isLoadingLinks = ref(false)
 
 // 平台信息
 const platformData = ref({
-  tradePlatform: 0,
+  tradePlatform: null,
   host: '',
   androidUrl: '',
   iosUrl: '',
@@ -201,26 +253,96 @@ const platformData = ref({
   winUrl: ''
 })
 
+// 选中的平台
+const selectedPlatform = ref(0) // 0: MT5, 1: Fortex
+
+// 可用的平台列表
+const availablePlatforms = computed(() => {
+  const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
+  const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
+  const webPlatform = { value: 2, name: 'web' }
+
+  // 免费账户，显示所有平台选项
+  if (isFreeChallenge.value) {
+    return [fortexPlatform, webPlatform, mt5Platform]
+  }
+
+  // 非免费账户，根据getPasswordApi返回的平台类型显示
+  if (platformData.value.tradePlatform === 0) {
+    return [mt5Platform, webPlatform]
+  }
+  if (platformData.value.tradePlatform === 1) {
+    return [fortexPlatform, webPlatform]
+  }
+
+  // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
+  return []
+})
+
+// 当前平台数据
+const currentPlatformData = computed(() => {
+  if (selectedPlatform.value === 1) {
+    // Fortex 平台数据
+    return { ...platformData.value, tradePlatform: 1 }
+  }
+  if (selectedPlatform.value === 0) {
+    // MT5 平台数据
+    return { ...platformData.value, tradePlatform: 0 }
+  }
+  // WEB 平台不需要平台信息
+  return { ...platformData.value }
+})
+
 // 图标资源
 const mt5Icon = new URL('@/assets/images/platform-mt5@2x.png', import.meta.url).href
 const fortexIcon = new URL('@/assets/images/platform-fortex.png', import.meta.url).href
 
-// 计算平台信息
-const platformInfo = computed(() => {
-  const isMT5 = platformData.value.tradePlatform === 0
+// 计算当前平台信息
+const currentPlatformInfo = computed(() => {
+  const isMT5 = selectedPlatform.value === 0
+  const isWeb = selectedPlatform.value === 2
 
   return {
-    name: isMT5 ? 'MT5' : 'Fortex',
-    title: isMT5
-      ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')
-      : `Fortex ${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')}`,
-    icon: isMT5 ? mt5Icon : fortexIcon,
+    name: isWeb ? 'WEB' : isMT5 ? 'MT5' : 'Fortex',
+    title: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE'),
+    icon: isWeb ? '' : isMT5 ? mt5Icon : fortexIcon,
     serverLabel: isMT5
       ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER')
       : t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.HOST'),
-    host: platformData.value.host
+    host: currentPlatformData.value.host
   }
 })
+
+// 判断是否为免费挑战
+const isFreeChallenge = computed(() => {
+  return props.account?.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+})
+
+// 免费账户MT5限制说明（写死文案，后续统一抽取到i18n）
+const freeMt5RestrictionText =
+  'Free challenge accounts cannot be used with the MT5 platform. If you wish to use MT5, we recommend purchasing the following challenge products:'
+
+// 推荐产品数据（写死文案，后续统一抽取到i18n）
+const recommendedProducts = computed(() => [
+  {
+    title: 'Instant Account',
+    balance: 'Balance: 500USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Just $ 9.9'
+  },
+  {
+    title: '2 Step Account',
+    balance: 'Balance: 2000USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Just $ 9.9'
+  },
+  {
+    title: 'Climber Account',
+    balance: 'Balance: 2000USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Step 1 $ 2.99'
+  }
+])
 
 const resetPasswords = () => {
   passwords.value.passMain = ''
@@ -230,7 +352,7 @@ const resetPasswords = () => {
 // 重置平台数据
 const resetPlatformData = () => {
   platformData.value = {
-    tradePlatform: 0,
+    tradePlatform: null,
     host: '',
     androidUrl: '',
     iosUrl: '',
@@ -249,9 +371,30 @@ watch(
       resetPasswords()
       resetPlatformData()
       await fetchPasswords()
+
+      // 初始化平台选择
+      if (isFreeChallenge.value) {
+        // 免费账户默认选中 Fortex
+        selectedPlatform.value = 1
+      } else {
+        // 非免费账户根据API返回的平台类型选中
+        selectedPlatform.value = platformData.value.tradePlatform
+      }
     }
   },
   { immediate: true }
+)
+
+// 监听账户类型和平台选择的变化，用于免费账户的特殊处理
+watch(
+  () => [props.account?.type, selectedPlatform.value],
+  ([accountType, platform]) => {
+    // 如果是免费账户且选择了MT5，可以在这里添加特殊逻辑
+    if (accountType === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT && platform === 0) {
+      // 免费账户选择MT5时的特殊处理
+      console.log('Free account selected MT5 platform')
+    }
+  }
 )
 
 watch(
@@ -285,7 +428,7 @@ const fetchPasswords = async () => {
 
       // 更新平台相关信息
       platformData.value = {
-        tradePlatform: response.data.tradePlatform || 0,
+        tradePlatform: response.data.tradePlatform ?? 0,
         host: response.data.host || '',
         androidUrl: response.data.androidUrl || '',
         iosUrl: response.data.iosUrl || '',
@@ -351,7 +494,8 @@ const credentialItems = computed(() => {
   const loginValue = props.login
   const masterPassValue = passwords.value.passMain
   const readOnlyPassValue = passwords.value.passInvestor
-  const serverValue = platformInfo.value.host || t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
+  const serverValue =
+    currentPlatformInfo.value.host || t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SERVER_NAME')
 
   return [
     {
@@ -380,7 +524,7 @@ const credentialItems = computed(() => {
     //   tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.READ_ONLY_PASSWORD')
     // },
     {
-      label: platformInfo.value.serverLabel,
+      label: currentPlatformInfo.value.serverLabel,
       type: 'server',
       value: serverValue,
       valueToCopy: serverValue,
@@ -420,18 +564,29 @@ const handlePasswordUpdated = async () => {
   emit('change-password', changePasswordType.value)
 }
 
+// 平台切换函数
+const switchPlatform = platformValue => {
+  selectedPlatform.value = platformValue
+  // Fortex: 1, MT5: 0, WEB: 2（不需要设置tradePlatform）
+  if (platformValue === 1) {
+    platformData.value.tradePlatform = 1
+  } else if (platformValue === 0) {
+    platformData.value.tradePlatform = 0
+  }
+}
+
 const handleDownload = platform => {
   // 优先使用API返回的下载链接
   let link = ''
 
-  if (platform === 'windows' && platformData.value.winUrl) {
-    link = platformData.value.winUrl
-  } else if (platform === 'android' && platformData.value.androidUrl) {
-    link = platformData.value.androidUrl
-  } else if (platform === 'ios' && platformData.value.iosUrl) {
-    link = platformData.value.iosUrl
-  } else if (platform === 'web' && platformData.value.webUrl) {
-    link = platformData.value.webUrl
+  if (platform === 'windows' && currentPlatformData.value.winUrl) {
+    link = currentPlatformData.value.winUrl
+  } else if (platform === 'android' && currentPlatformData.value.androidUrl) {
+    link = currentPlatformData.value.androidUrl
+  } else if (platform === 'ios' && currentPlatformData.value.iosUrl) {
+    link = currentPlatformData.value.iosUrl
+  } else if (platform === 'web' && currentPlatformData.value.webUrl) {
+    link = currentPlatformData.value.webUrl
   } else {
     // 如果API没有返回对应链接，使用默认链接
     const defaultLinks = {
@@ -470,6 +625,194 @@ const handleDownload = platform => {
     padding: 0 25px 12px;
   }
 
+  .free-mt5-restriction {
+    margin-bottom: 20px;
+
+    .restriction-message {
+      padding: 15px;
+      margin-bottom: 20px;
+      background: #2c3e50;
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .recommended-products {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .product-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: $bg-dark-12;
+        border: 1px solid $bg-dark-14;
+        border-radius: 8px;
+
+        .product-info {
+          flex: 1;
+
+          .product-title {
+            margin: 0 0 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+          }
+
+          .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .balance,
+            .type {
+              color: rgb(255 255 255 / 80%);
+              font-size: 12px;
+            }
+          }
+        }
+
+        .product-action {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 8px;
+
+          .price-tag {
+            padding: 4px 8px;
+            background: #e74c3c;
+            border-radius: 4px;
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+          }
+
+          .buy-button {
+            padding: 8px 16px;
+            background: $primary-color-pc;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+
+            &:hover {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .free-challenge-panel {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    color: white;
+
+    .challenge-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .free-badge {
+        padding: 4px 8px;
+        background: rgb(255 255 255 / 20%);
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .challenge-description {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .platform-tabs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+
+    .platform-tab-wrapper {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid rgb(0 0 0 / 10%);
+      transition: border-color 0.3s ease;
+      cursor: pointer;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 5%);
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &.active {
+        border-color: $primary-color-pc;
+        background: rgb(59 118 236 / 30%);
+      }
+    }
+
+    .platform-tab {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 6px;
+      background: white;
+      color: #666;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgb(0 0 0 / 15%);
+      transition: all 0.3s ease;
+
+      .tab-icon {
+        width: 20px;
+        height: 20px;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+    }
+  }
+
+  .web-start-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+
+    .start-web-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 227px;
+      height: 48px;
+      padding: 23px 0;
+      background: $primary-color;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      min-height: 48px;
+      max-width: 400px;
+      border: none;
+      border-radius: 8px;
+      gap: 10px;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
   .dialog-inner-title {
     margin: 0 0 20px;
     color: #fff;
@@ -480,10 +823,9 @@ const handleDownload = platform => {
   }
 
   .credentials-container {
-    border: 1px solid $bg-dark-14;
-    border-radius: 12px;
     padding: 5px;
-    background-color: $bg-dark-12;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 8%);
   }
 
   .credential-row {
@@ -491,7 +833,6 @@ const handleDownload = platform => {
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid $bg-dark-14;
 
     &:first-child {
       padding-top: 12px;
@@ -598,86 +939,79 @@ const handleDownload = platform => {
     }
   }
 
-  .download-section {
-    margin-top: 5px;
-    padding-top: 10px;
-    border-top: none;
+  .fortex-login-guide-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
 
-    .platform-title {
-      display: flex;
-      align-items: center;
-      color: #fff;
+    .guide-text {
+      color: rgb(255 255 255 / 80%);
       font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      padding-left: 5px;
+      font-weight: 500;
+      cursor: pointer;
 
-      .platform-icon {
-        width: 18px;
-        height: 18px;
-        margin-right: 8px;
+      &:hover {
+        color: $primary-color-pc;
       }
     }
 
-    .fortex-login-guide {
-      color: $primary-color-pc;
-      font-size: 12px;
-      font-weight: 500;
-      margin-left: 8px;
-      cursor: pointer;
-      text-decoration: underline;
+    .info-icon {
+      color: rgb(255 255 255 / 80%);
+      font-size: 16px;
     }
+  }
+
+  .download-section {
+    margin: 24px 0 32px;
 
     .download-buttons {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0;
+      gap: 15px;
 
       .platform-button {
-        padding: 8px 15px;
+        flex: 1;
+        min-height: 48px;
+        padding: 18px 10px;
+        background: $primary-color;
+        border: none;
+        border-radius: 8px;
         color: white;
-        font-size: 13px;
-        font-weight: 500;
-        background-color: $primary-color-pc; // 更接近图片中的粉色
-        border: 1px solid $primary-color-pc;
-        border-radius: 4px;
-        min-width: auto;
+        font-size: 14px;
+        font-weight: 600;
 
-        .el-icon {
-          margin-right: 6px;
-          font-size: 16px;
-        }
-
-        &:hover,
-        &:active {
-          opacity: 0.9;
+        &:hover {
+          opacity: 0.8;
         }
       }
     }
   }
 }
+</style>
 
-// 清除默认标题头样式
-:deep(.el-dialog__header) {
-  height: 20px;
-  padding: 15px;
-  text-align: right;
-  border-bottom: none;
-  margin-right: 0;
-}
+<style lang="scss">
+.pc-login-credentials-dialog-custom {
+  border-radius: 30px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(13.05px);
 
-// 隐藏标题文本但保留关闭按钮
-:deep(.el-dialog__title) {
-  display: none;
-}
+  .el-dialog__headerbtn {
+    // top: 15px;
+    // right: 15px;
 
-// 调整关闭按钮位置
-:deep(.el-dialog__headerbtn) {
-  top: 15px;
-  right: 15px;
-}
+    .el-dialog__close {
+      width: 50px;
+      height: 50px;
+      opacity: 0.8;
+      border-radius: 50%;
 
-:deep(.el-dialog__body) {
-  padding: 0 0 25px;
+      &:hover {
+        opacity: 1;
+
+        // background: rgb(255 255 255 / 10%);
+      }
+    }
+  }
 }
 </style>
