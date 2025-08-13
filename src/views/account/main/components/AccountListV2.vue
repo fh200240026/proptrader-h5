@@ -409,11 +409,11 @@
     />
 
     <!-- 免费账户问答弹窗 -->
-    <free-account-quiz-dialog
+    <!-- <free-account-quiz-dialog
       v-model="showFreeAccountQuizDialog"
       :login="getLoginForCredentials(currentAccount)"
       @quiz-passed="handleQuizPassed"
-    />
+    /> -->
 
     <!-- 信息弹窗 -->
     <info-dialog-type2
@@ -734,31 +734,27 @@ const handleAction = async (type, account, stepNumber) => {
       try {
         setCredentialsLoading(account, true)
 
-        // 如果是免费账户类型，先显示问答弹窗
-        if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
-          showFreeAccountQuizDialog.value = true
-        } else {
-          // 先获取平台信息检查是否为Fortex
-          try {
-            const login = getLoginForCredentials(account)
-            if (login) {
-              const response = await getPasswordApi(login)
-              // 如果是Fortex平台（tradePlatform=1），先弹视频
-              if (response?.data?.tradePlatform === 1) {
-                showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
-              } else {
-                // 其他平台直接显示凭证弹窗
-                showCredentialsDialog.value = true
-              }
+        // 免费账户也直接显示凭证弹窗（屏蔽问答弹窗逻辑）
+        // 先获取平台信息检查是否为Fortex
+        try {
+          const login = getLoginForCredentials(account)
+          if (login) {
+            const response = await getPasswordApi(login)
+            // 如果是Fortex平台（tradePlatform=1），先弹视频
+            if (response?.data?.tradePlatform === 1) {
+              showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
             } else {
-              // 没有登录信息，直接显示凭证弹窗
+              // 其他平台直接显示凭证弹窗
               showCredentialsDialog.value = true
             }
-          } catch (error) {
-            console.error('Failed to check platform type:', error)
-            // 出错时直接显示凭证弹窗
+          } else {
+            // 没有登录信息，直接显示凭证弹窗
             showCredentialsDialog.value = true
           }
+        } catch (error) {
+          console.error('Failed to check platform type:', error)
+          // 出错时直接显示凭证弹窗
+          showCredentialsDialog.value = true
         }
       } finally {
         setCredentialsLoading(account, false)
