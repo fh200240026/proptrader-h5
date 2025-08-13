@@ -22,16 +22,10 @@
         :modules="[Autoplay]"
         :slides-per-view="3.5"
         :space-between="24"
-        :loop="true"
+        :loop="shouldLoop"
         :loop-additional-slides="3"
         :loop-fill-group-with-blank="false"
-        :autoplay="{
-          delay: 0,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-          reverseDirection: false,
-          waitForTransition: true
-        }"
+        :autoplay="autoplayOptions"
         :speed="5000"
         :allow-touch-move="true"
         :breakpoints="{
@@ -97,6 +91,12 @@ const swiperRef = ref(null)
 // 添加 key 用于强制重新渲染
 const swiperKey = ref(0)
 
+// 数据少于3条时不需要循环滚动
+const shouldLoop = computed(() => {
+  const count = newsStore.newsReleaseTitleList?.length || 0
+  return count >= 3
+})
+
 // 计算属性：将API数据转换为组件需要的格式
 const highlights = computed(() => {
   if (!newsStore.newsReleaseTitleList || newsStore.newsReleaseTitleList.length === 0) {
@@ -110,6 +110,14 @@ const highlights = computed(() => {
     date: item.dataTime, // 格式化日期
     originalIndex: index // 原始索引，用于生成唯一key
   }))
+
+  // 非循环场景直接返回原始数据，不做复制
+  if (!shouldLoop.value) {
+    return processedData.map(item => ({
+      ...item,
+      uniqueKey: `${item.newsReleaseId}-0`
+    }))
+  }
 
   // 为了确保无缝循环，如果数据不够多，需要复制数据
   // 至少需要比 slidesPerView 更多的数据
@@ -157,6 +165,18 @@ const shouldShowComponent = computed(() => {
   return false
 })
 
+// 自动播放配置：数据少于3条则关闭
+const autoplayOptions = computed(() => {
+  if (!shouldLoop.value) return false
+  return {
+    delay: 0,
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+    reverseDirection: false,
+    waitForTransition: true
+  }
+})
+
 // 处理新闻点击事件
 const handleNewsClick = highlight => {
   router.push({
@@ -177,8 +197,10 @@ const restartAutoplay = () => {
   nextTick(() => {
     if (swiperRef.value && swiperRef.value.swiper) {
       const swiper = swiperRef.value.swiper
-      swiper.autoplay.stop()
-      swiper.autoplay.start()
+      if (shouldLoop.value && swiper.autoplay) {
+        swiper.autoplay.stop()
+        swiper.autoplay.start()
+      }
     }
   })
 }

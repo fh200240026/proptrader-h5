@@ -522,7 +522,7 @@
       </div>
       <!-- Purchase Bar -->
       <div class="purchase-bar">
-        <div class="purchase-bar__info">
+        <div class="purchase-bar-info">
           <div class="info-block">
             <span class="label">Account size:</span>
             <span class="value">{{ selectedBalance }}</span>
@@ -1958,7 +1958,9 @@ const verticalLineStyles = computed(() => {
 
 .purchase-bar {
   display: flex;
-  justify-content: space-between;
+
+  // justify-content: space-between;
+  justify-content: center;
   align-items: center;
   width: 100%;
   max-width: 11.6rem;
@@ -1978,14 +1980,18 @@ const verticalLineStyles = computed(() => {
     gap: 0.2rem;
   }
 
-  &__info {
+  &-info {
     display: flex;
-    gap: 1rem;
-    align-items: center;
+    gap: 2rem;
+    justify-content: center;
+    align-items: baseline;
     color: #fff;
+    margin-right: 2rem;
 
     @media (width <= 768px) {
-      justify-content: space-between;
+      // justify-content: space-between;
+      justify-content: center;
+      margin-right: 0;
       width: 100%;
       gap: 0.3rem;
     }
@@ -2000,16 +2006,20 @@ const verticalLineStyles = computed(() => {
   display: flex;
   align-items: baseline;
   gap: 0.1rem;
+  white-space: nowrap;
 
   .label {
     color: $primary-light-blue;
-    font-size: 0.16rem;
+    font-size: 0.24rem;
+    font-weight: 500;
+    line-height: 1;
   }
 
   .value {
     color: #fff;
-    font-size: 0.24rem;
+    font-size: 0.42rem;
     font-weight: 700;
+    line-height: 1;
   }
 }
 
