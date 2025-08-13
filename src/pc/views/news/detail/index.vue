@@ -126,8 +126,8 @@ onMounted(async () => {
 .news-detail-container {
   display: flex;
   max-width: 11.6rem;
-  margin: 1rem auto;
-  padding: 0.8rem 0.24rem;
+  margin: 0 auto;
+  padding: 1.8rem 0.24rem;
   gap: 0.8rem;
   color: #fff;
 }
