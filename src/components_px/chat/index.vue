@@ -11,7 +11,7 @@
       class="body"
       :style="{ height: props.hideHeader ? 'calc(100% - 47px)' : 'calc(100% - 42px)' }"
     >
-      <HumanChat v-if="!isRestart" />
+      <HumanChat v-if="!isRestart" :isShow="props.isShow" />
     </div>
   </div>
 </template>
