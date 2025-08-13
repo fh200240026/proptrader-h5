@@ -41,6 +41,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 // import { useI18n } from 'vue-i18n'
 import { motion } from 'motion-v'
 import { useFaqListStore } from '@/stores/faq-list'
+import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/auth-dialog'
@@ -61,6 +62,7 @@ defineOptions({
 const detailFaq = ref({})
 const searchQuery = ref('')
 const faqListStore = useFaqListStore()
+const { faqListData, loading } = storeToRefs(faqListStore)
 const isMobile = ref(false)
 
 // 检测是否为移动端
@@ -78,17 +80,22 @@ const checkIsMobile = () => {
 window.addEventListener('resize', checkIsMobile)
 
 const searchList = computed(() => {
-  return faqListStore.faqListData.data.map(item => item.list.map(item => item.question)).flat()
+  const data = Array.isArray(faqListData.value?.data) ? faqListData.value.data : []
+  return data
+    .map(item => (Array.isArray(item.list) ? item.list.map(item => item.question) : []))
+    .flat()
 })
 
 // 计算搜索结果
 const searchResults = computed(() => {
-  if (!searchQuery.value) return [...faqListStore.faqListData.data]
+  const data = Array.isArray(faqListData.value?.data) ? faqListData.value.data : []
+  if (!searchQuery.value) return [...data]
 
   const results = []
-  faqListStore.faqListData.data?.forEach((section, sectionIndex) => {
+  data.forEach((section, sectionIndex) => {
     let list = []
-    section.list.forEach((item, itemIndex) => {
+    const sectionList = Array.isArray(section.list) ? section.list : []
+    sectionList.forEach((item, itemIndex) => {
       if (item.question.toLowerCase().includes(searchQuery.value.toLowerCase())) {
         list.push({
           ...item,
@@ -124,6 +131,14 @@ onMounted(() => {
   checkIsMobile()
 })
 
+// 监听数据重置后自动恢复
+watch([() => faqListData.value, loading], () => {
+  const data = faqListData.value
+  if ((!data || !Array.isArray(data.data) || data.data.length === 0) && !loading.value) {
+    fetchFaqList()
+  }
+})
+
 const router = useRouter()
 const activeNames = ref({})
 
@@ -153,7 +168,9 @@ onActivated(() => {})
   z-index: 1;
 
   // min-height: 100vh;
-  height: 100vh;
+
+  // height: 100vh;
+  min-height: 100dvh;
   padding: 1.8rem 0 1rem;
   background: $primary-color-background;
 

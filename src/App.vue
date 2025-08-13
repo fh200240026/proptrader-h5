@@ -29,15 +29,12 @@ import ChatTool from '@/components_px/chat/Tool.vue'
 // 顶部公告条（PC与移动端版本）
 import PCTopTickerBar from '@/pc/views/home/main/components/TopTickerBar.vue'
 import MobileTopTickerBar from '@/views/home/main/components/TopTickerBar.vue'
-import { useRoute } from 'vue-router'
-import { isTopTickerBarAllowedRoute } from '@/constants/top-ticker-bar'
+import { useTopTickerBar } from '@/composables/useTopTickerBar'
 
 // 检测设备类型
 const isPCDevice = ref(detectDeviceType())
-const route = useRoute()
-
-// 是否展示顶部公告条
-const showTopTickerBar = computed(() => isTopTickerBarAllowedRoute(route.name, isPCDevice.value))
+// TopTickerBar 显示逻辑（内部自行检测设备类型）
+const { showTopTickerBar } = useTopTickerBar()
 
 // 初始化动态rem缩放（只自动处理大于1920px的屏幕,1920px以下使用css媒体查询）
 useDynamicRem()

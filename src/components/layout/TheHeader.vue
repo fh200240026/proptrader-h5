@@ -3,6 +3,7 @@
     <!-- Header -->
     <motion.header
       class="the-header"
+      :class="{ 'has-top-ticker': showTopTickerBar }"
       :initial="isInitialLoad ? { y: -20, opacity: 0 } : false"
       :animate="{ y: 0, opacity: 1 }"
       :transition="{ duration: 0.6, delay: 0.2 }"
@@ -424,6 +425,7 @@ import { motion, AnimatePresence } from 'motion-v'
 import { useButtonMotion } from '@/composables/useButtonMotion'
 import { ROUTES } from '@/constants/routes'
 import { useAnimationStore } from '@/stores/animation'
+import { useTopTickerBar } from '@/composables/useTopTickerBar'
 import { Right, Select, ArrowDown } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { SUPPORTED_LOCALES_NAME, SUPPORTED_LOCALES_MAP } from '@/constants/enums'
@@ -611,6 +613,9 @@ const isRouteActive = routeName => {
   return route.path.startsWith(resolvedRoute.path)
 }
 
+// 顶部公告条显示时，头部需要下移 0.42rem（与公告条高度一致）
+const { showTopTickerBar } = useTopTickerBar()
+
 onMounted(() => {
   if (!animationStore.hasHeaderAnimated) {
     animationStore.setHeaderAnimated(true)
@@ -644,7 +649,8 @@ $gray-light: #e2e8f0;
 
 // Header 样式
 .the-header {
-  position: fixed;
+  // position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   z-index: 20;
@@ -662,6 +668,11 @@ $gray-light: #e2e8f0;
     font-family: Poppins;
     line-height: normal;
   }
+}
+
+// 公告条存在时，头部整体下移公告条高度
+.the-header.has-top-ticker {
+  top: 0.42rem;
 }
 
 .header-container {

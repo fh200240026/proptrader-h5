@@ -553,7 +553,7 @@ export const TEXTS = {
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'کوئی ادائیگی نہیں، سب کچھ مفت!',
+      RIBBON: 'کوئی ادائیگی نہیں!',
       TITLE: 'مفت چیلنج',
       DESCRIPTION: '30 دن کے اندر مکمل کر کے منافع کمائیں!',
       BUTTON: 'مفت چیلنج شروع کریں',

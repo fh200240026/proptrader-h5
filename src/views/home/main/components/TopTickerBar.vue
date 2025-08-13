@@ -31,12 +31,12 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
-import { useEventListStore } from '@/stores/event-list'
+import { getEventListApi } from '@/server/api/event-list'
 import { ROUTES } from '@/constants/routes'
 
 defineOptions({
@@ -44,11 +44,11 @@ defineOptions({
 })
 
 const router = useRouter()
-const eventListStore = useEventListStore()
+const rawEvents = ref([])
 
 // 获取并整理数据：只保留有 bannerContent 的活动，并按 weight 从大到小排序
 const banners = computed(() => {
-  const list = eventListStore.eventList || []
+  const list = Array.isArray(rawEvents.value) ? rawEvents.value : []
   return list
     .filter(item => (item.bannerContent || '').trim().length > 0)
     .sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0))
@@ -60,8 +60,11 @@ const goDetail = id => {
 
 onMounted(async () => {
   try {
-    await eventListStore.fetchEventList({ page: 1, limit: 100 })
-  } catch (e) {}
+    const res = await getEventListApi({ page: 1, limit: 100 })
+    rawEvents.value = Array.isArray(res?.data) ? res.data : []
+  } catch (e) {
+    rawEvents.value = []
+  }
 })
 </script>
 

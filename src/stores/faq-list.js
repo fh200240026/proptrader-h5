@@ -19,20 +19,38 @@ export const useFaqListStore = defineStore(
     const error = ref(null)
     const currentQuestion = ref(null) // 当前查看的问题详情
 
+    // 防重复请求的 Promise 缓存
+    let fetchPromise = null
+
     const fetchFaqList = async params => {
-      try {
-        loading.value = true
-        error.value = null
-        const { data } = await getFaqListApi(params)
-        faqListData.value = data
-        return faqListData.value
-      } catch (err) {
-        console.error('Error fetching FAQ list:', err)
-        error.value = err
-        throw err
-      } finally {
-        loading.value = false
+      // 如果已经在请求中，返回同一个 Promise
+      if (fetchPromise) {
+        return fetchPromise
       }
+
+      // 如果已经有数据且参数未变化，直接返回
+      if (faqListData.value?.data?.length > 0 && !params?.question) {
+        return faqListData.value
+      }
+
+      fetchPromise = (async () => {
+        try {
+          loading.value = true
+          error.value = null
+          const { data } = await getFaqListApi(params)
+          faqListData.value = data
+          return faqListData.value
+        } catch (err) {
+          console.error('Error fetching FAQ list:', err)
+          error.value = err
+          throw err
+        } finally {
+          loading.value = false
+          fetchPromise = null // 请求完成后清除缓存
+        }
+      })()
+
+      return fetchPromise
     }
 
     const fetchFaqCountList = async () => {

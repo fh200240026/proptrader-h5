@@ -535,7 +535,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'Miễn phí hoàn toàn!',
+      RIBBON: 'Miễn phí!',
       TITLE: 'Thử thách miễn phí',
       DESCRIPTION: 'Kiếm lợi nhuận bằng cách hoàn thành trong vòng 30 ngày!',
       BUTTON: 'Bắt đầu thử thách miễn phí',

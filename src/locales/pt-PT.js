@@ -543,7 +543,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'Sem custo, totalmente grátis!',
+      RIBBON: 'Sem custo!',
       TITLE: 'Desafio Gratuito',
       DESCRIPTION: 'Ganhe lucro ao completar em até 30 dias!',
       BUTTON: 'Iniciar Desafio Gratuito',

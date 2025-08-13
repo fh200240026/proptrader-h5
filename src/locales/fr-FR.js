@@ -541,7 +541,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'Gratuit, sans frais !',
+      RIBBON: 'Gratuit !',
       TITLE: 'Défi Gratuit',
       DESCRIPTION: 'Gagnez des profits en terminant sous 30 jours !',
       BUTTON: 'Commencer le Défi Gratuit',

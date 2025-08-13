@@ -1,7 +1,6 @@
 <template>
   <div class="account-intro">
     <div class="challenge-card-container">
-      <!-- Free Challenge Card -->
       <div v-if="showFree" class="challenge-card free-challenge">
         <img :src="freeChallengeBg" alt="Free Challenge" class="card-bg" />
         <div class="card-top">
@@ -55,7 +54,6 @@
         </div>
       </div>
 
-      <!-- Prop Trader Challenge Card -->
       <div class="challenge-card prop-trader-challenge">
         <img :src="propTraderChallengeBg" alt="Prop Trader Challenge" class="card-bg" />
         <div class="card-top">
@@ -121,8 +119,8 @@ import { ROUTES } from '@/constants/routes'
 import { useHomeNewStore } from '@/stores/home-new'
 import { POPUP_NAMES } from '@/constants/enums'
 
-import freeChallengeBg from '@/assets/images/home/intro/intro-card-free-challenge.png'
-import propTraderChallengeBg from '@/assets/images/home/intro/intro-card-prop-trader-challenge.png'
+import freeChallengeBg from '@/assets/images/home/intro/intro-card-free-challenge_mobile.png'
+import propTraderChallengeBg from '@/assets/images/home/intro/intro-card-prop-trader-challenge_mobile.png'
 
 const { t } = useI18n()
 
@@ -130,7 +128,6 @@ const router = useRouter()
 const startChallengeLoading = ref(false)
 const tryFreeLoading = ref(false)
 
-// 特性列表（同步 PCChallengeCard 文案）
 const features = computed(() => ({
   challenge: [
     t('ACCOUNT_INTRO.PROP_TRADER_CHALLENGE.FEATURES.FEATURE1'),
@@ -158,7 +155,6 @@ onMounted(async () => {
   }
 })
 
-// 处理开始挑战
 const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return
   try {
@@ -169,7 +165,6 @@ const handleStartChallenge = async balance => {
   }
 }
 
-// 处理免费试用（保留以兼容引用）
 const handleTryFree = async () => {
   if (tryFreeLoading.value) return
   try {
@@ -200,9 +195,8 @@ const handleTryFree = async () => {
 
 .challenge-card {
   position: relative;
-  width: 333px;
-  max-width: 333px;
-  aspect-ratio: 460 / 595;
+  width: 347px;
+  aspect-ratio: 347 / 516;
   height: auto;
   color: #fff;
   overflow: hidden;
@@ -218,12 +212,12 @@ const handleTryFree = async () => {
       &::after {
         content: '';
         position: absolute;
-        right: 83px; /* 114.772px * 0.724 ≈ 83px */
-        bottom: -106px; /* -146.454px * 0.724 ≈ -106px */
-        width: 109px; /* 150.454px * 0.724 ≈ 109px */
+        right: 83px;
+        bottom: -106px;
+        width: 109px;
         height: 109px;
         background: #fff;
-        filter: blur(15px); /* 21.15px * 0.724 ≈ 15px */
+        filter: blur(15px);
       }
 
       &:hover,
@@ -247,6 +241,14 @@ const handleTryFree = async () => {
       border: 1px solid #bed4ff;
       box-shadow: 0 0 10.4px 0 #3b75ec inset;
     }
+
+    .card-footer {
+      top: 130px;
+    }
+
+    .feature-list {
+      top: 200px;
+    }
   }
 
   .card-bg {
@@ -266,10 +268,10 @@ const handleTryFree = async () => {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 26px; /* 36px * 0.724 ≈ 26px */
+    height: 32px;
 
     .ribbon-text {
-      font-size: 12px; /* 16px * 0.724 ≈ 12px */
+      font-size: 12px;
       font-weight: 400;
       text-align: center;
       font-style: normal;
@@ -279,14 +281,14 @@ const handleTryFree = async () => {
 
   .card-content {
     position: absolute;
-    top: 80px; /* 110px * 0.724 ≈ 80px */
+    top: 120px;
     z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 29px; /* 40px * 0.724 ≈ 29px */
+    padding: 29px;
   }
 
   .card-header {
@@ -296,7 +298,7 @@ const handleTryFree = async () => {
     .card-title {
       margin: 0;
       color: #fff;
-      font-size: 23px; /* 32px * 0.724 ≈ 23px */
+      font-size: 25px;
       font-weight: 700;
       font-style: normal;
       line-height: normal;
@@ -305,17 +307,17 @@ const handleTryFree = async () => {
     .card-description {
       margin: 0;
       color: $primary-light-blue;
-      font-size: 9px; /* 13px * 0.724 ≈ 9px */
+      font-size: 13px;
       font-weight: 400;
-      max-width: 275px; /* 380px * 0.724 ≈ 275px */
+      max-width: 275px;
       font-style: normal;
-      line-height: normal;
+      line-height: 120%;
     }
   }
 
   .card-footer {
     position: absolute;
-    top: 101px; /* 140px * 0.724 ≈ 101px */
+    top: 100px;
     display: flex;
     justify-content: center;
     width: 100%;
@@ -325,36 +327,40 @@ const handleTryFree = async () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 275px; /* 380px * 0.724 ≈ 275px */
-      height: 35px; /* 48px * 0.724 ≈ 35px */
-      padding: 7px 29px; /* 10px * 0.724, 40px * 0.724 */
+      width: 275px;
+      height: 35px;
+      padding: 7px 29px;
       color: #fff;
-      font-size: 12px; /* 16px * 0.724 ≈ 12px */
+      font-size: 12px;
       font-weight: 600;
+      text-align: center;
       cursor: pointer;
       transition: background-color 0.3s;
-      gap: 7px; /* 10px * 0.724 ≈ 7px */
-      border-radius: 7px; /* 10px * 0.724 ≈ 7px */
+      gap: 7px;
+      border-radius: 7px;
       border: 1px solid rgb(255 255 255 / 32%);
+      font-style: normal;
+      line-height: normal;
     }
   }
 
   .feature-list {
     position: absolute;
-    top: 174px; /* 240px * 0.724 ≈ 174px */
+    top: 170px;
     left: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 12px; /* 16px * 0.724 ≈ 12px */
-    padding: 0 29px; /* 40px * 0.724 ≈ 29px */
+    gap: 12px;
+    padding: 0 29px;
   }
 
   .feature-item {
     display: flex;
-    color: #9db6ff; /* 与PC端 $primary-light-blue 一致 */
+    color: #9db6ff;
     color: $primary-light-blue;
-    font-size: 10px; /* 14px * 0.724 ≈ 10px */
+    font-family: Poppins;
+    font-size: 14px;
     font-weight: 400;
     font-style: normal;
     line-height: normal;
@@ -363,14 +369,14 @@ const handleTryFree = async () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 10px; /* 14px * 0.724 ≈ 10px */
-      height: 10px;
-      margin: 2px 4px 0 0; /* 3px * 0.724, 6px * 0.724 */
+      width: 14px;
+      height: 14px;
+      margin: 4px 6px 0 0;
       flex-shrink: 0;
 
       svg {
-        width: 10px;
-        height: 10px;
+        width: 14px;
+        height: 14px;
       }
     }
   }

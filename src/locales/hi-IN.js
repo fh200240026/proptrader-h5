@@ -537,7 +537,7 @@ export const TEXTS = {
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'कोई भुगतान नहीं, सब कुछ मुफ्त!',
+      RIBBON: 'कोई भुगतान नहीं!',
       TITLE: 'मुफ्त चैलेंज',
       DESCRIPTION: '30 दिनों के भीतर पूरा करके लाभ अर्जित करें!',
       BUTTON: 'मुफ्त चैलेंज शुरू करें',

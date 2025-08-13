@@ -537,7 +537,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'Tiada bayaran, Semua Percuma!',
+      RIBBON: 'Tiada bayaran!',
       TITLE: 'Cabaran Percuma',
       DESCRIPTION: 'Dapatkan keuntungan dengan menyiapkan dalam masa 30 hari!',
       BUTTON: 'Mulakan Cabaran Percuma',

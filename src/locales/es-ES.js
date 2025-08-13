@@ -542,7 +542,7 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: '¡Sin pago, todo gratis!',
+      RIBBON: '¡Sin pago!',
       TITLE: 'Desafío Gratuito',
       DESCRIPTION: '¡Gana beneficios completando en 30 días!',
       BUTTON: 'Comenzar Desafío Gratuito',

@@ -549,7 +549,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
   // },
   ACCOUNT_INTRO: {
     FREE_CHALLENGE: {
-      RIBBON: 'No pay, All Free !',
+      RIBBON: 'No payment required!',
       TITLE: 'Free Challenge',
       DESCRIPTION: 'Earn profit by completing within 30 days!',
       BUTTON: 'Start Free Challenge',
