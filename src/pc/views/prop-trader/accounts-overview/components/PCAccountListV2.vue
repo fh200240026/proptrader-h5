@@ -163,7 +163,7 @@
             <!-- 按钮行 -->
             <div class="footer-row">
               <div class="action-buttons">
-                <el-button
+                <!-- <el-button
                   class="btn-login"
                   :loading="getCredentialsLoading(account)"
                   :disabled="getCredentialsLoading(account)"
@@ -171,8 +171,20 @@
                 >
                   <el-icon size="16"><Key /></el-icon>
                   {{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}
-                </el-button>
+                </el-button> -->
 
+                <FlowButton
+                  class="btn-login ani-btn"
+                  :text="t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO')"
+                  :loading="getCredentialsLoading(account)"
+                  :disabled="getCredentialsLoading(account)"
+                  wrapperColor="#5062ca"
+                  minWidth="100%"
+                  minHeight="100%"
+                  textSize="12px"
+                  textRadius="4px"
+                  @click="handleAction('credentials', account)"
+                />
                 <el-button
                   class="btn-detail"
                   :loading="actionLoading"
@@ -252,6 +264,7 @@ import CertificateDialog from '@/views/account/main/components/CertificateDialog
 import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
+import FlowButton from '@/pc/components/common/FlowButton.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const {
@@ -1013,6 +1026,7 @@ const handleChangePassword = type => {
 
       .action-buttons {
         display: flex;
+        align-items: center;
         gap: 10px;
 
         .el-button {
@@ -1037,6 +1051,11 @@ const handleChangePassword = type => {
 
         .btn-login {
           background-color: $primary-color;
+          &.ani-btn {
+            width: 130px;
+            height: 34px;
+            border-radius: 4px;
+          }
         }
 
         .btn-detail {
