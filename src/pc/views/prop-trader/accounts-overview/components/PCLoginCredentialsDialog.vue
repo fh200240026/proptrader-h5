@@ -110,44 +110,44 @@
               class="tooltip-wrapper"
             >
               <el-icon class="info-icon">
-                <WarningFilled />
+                <QuestionFilled />
               </el-icon>
             </el-tooltip>
           </span>
           <div class="credential-value-area">
-            <div class="value-with-icon">
+            <span class="value-text">
+              {{ item.type.includes('password') ? item.displayValue : item.value }}
+            </span>
+            <div class="actions">
+              <el-button
+                v-if="item.canChange"
+                type="primary"
+                link
+                class="action-icon"
+                @click="handleChangePassword(item.type)"
+              >
+                <el-icon><Edit /></el-icon>
+              </el-button>
+
+              <el-tooltip :content="t('COMMON.COPY')" placement="top">
+                <el-button
+                  class="action-icon"
+                  type="primary"
+                  link
+                  @click="copyText(item.valueToCopy)"
+                >
+                  <el-icon><CopyDocument /></el-icon>
+                </el-button>
+              </el-tooltip>
+
               <el-icon
                 v-if="item.type.includes('password')"
-                class="eye-icon"
+                class="action-icon eye-icon"
                 @click="toggleVisibility(item.type)"
               >
                 <View v-if="getVisibilityState(item.type)" />
                 <Hide v-else />
               </el-icon>
-              <span class="value-text">
-                {{ item.type.includes('password') ? item.displayValue : item.value }}
-              </span>
-              <el-tooltip :content="t('COMMON.COPY')" placement="top">
-                <el-button
-                  class="copy-button"
-                  type="primary"
-                  link
-                  @click="copyText(item.valueToCopy)"
-                >
-                  <el-icon><DocumentCopy /></el-icon>
-                </el-button>
-              </el-tooltip>
-            </div>
-            <div class="actions">
-              <el-button
-                v-if="item.canChange"
-                size="small"
-                class="change-button"
-                @click="handleChangePassword(item.type)"
-              >
-                <el-icon><Edit /></el-icon>
-                {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.CHANGE') }}
-              </el-button>
             </div>
           </div>
         </div>
@@ -188,14 +188,15 @@ import {
   View,
   Hide,
   Download,
-  DocumentCopy,
+  CopyDocument,
   Monitor,
   Apple,
   Iphone,
   Cellphone,
   Connection,
   Edit,
-  WarningFilled
+  WarningFilled,
+  QuestionFilled
 } from '@element-plus/icons-vue'
 import PCChangePasswordDialog from './PCChangePasswordDialog.vue'
 import PCVideoDialog from './PCVideoDialog.vue'
@@ -215,6 +216,10 @@ const props = defineProps({
   account: {
     type: Object,
     default: () => ({})
+  },
+  credentialsData: {
+    type: Object,
+    default: null
   }
 })
 
@@ -413,6 +418,25 @@ const masterPasswordVisible = ref(false)
 const readOnlyPasswordVisible = ref(false)
 
 const fetchPasswords = async () => {
+  // 优先使用传递的凭证数据，避免重复调用API
+  if (props.credentialsData) {
+    const data = props.credentialsData
+    passwords.value.passMain = data.passMain || ''
+    passwords.value.passInvestor = data.passInvestor || ''
+
+    // 更新平台相关信息
+    platformData.value = {
+      tradePlatform: data.tradePlatform ?? 0,
+      host: data.host || '',
+      androidUrl: data.androidUrl || '',
+      iosUrl: data.iosUrl || '',
+      webUrl: data.webUrl || '',
+      winUrl: data.winUrl || ''
+    }
+    return
+  }
+
+  // 如果没有传递数据，则调用API获取
   const login = props.login
   if (!login) {
     resetPasswords()
@@ -506,7 +530,7 @@ const credentialItems = computed(() => {
       canChange: false
     },
     {
-      label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD')}:`,
+      label: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.MASTER_PASSWORD'),
       type: 'master-password',
       value: masterPassValue,
       displayValue: masterPasswordVisible.value ? masterPassValue : '******',
@@ -515,7 +539,7 @@ const credentialItems = computed(() => {
       tooltipContent: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TOOLTIPS.MASTER_PASSWORD')
     },
     // {
-    //   label: `${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD')}:`,
+    //   label: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.READ_ONLY_PASSWORD'),
     //   type: 'read-only-password',
     //   value: readOnlyPassValue,
     //   displayValue: readOnlyPasswordVisible.value ? readOnlyPassValue : '******',
@@ -866,49 +890,35 @@ const handleDownload = platform => {
 
     .credential-value-area {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-grow: 1;
       margin-left: 10px;
-
-      .value-with-icon {
-        display: flex;
-        align-items: center;
-
-        .value-text {
-          display: inline-flex;
-          align-items: center;
-          color: #fff;
-          font-family: 'Roboto Mono', monospace;
-          font-size: 14px;
-        }
-
-        .eye-icon {
-          color: #fff;
-          font-size: 16px;
-          cursor: pointer;
-          margin-right: 6px;
-
-          &:hover {
-            color: $primary-color-pc;
-          }
-        }
-
-        .copy-button {
-          padding: 0 5px;
-          color: #fff;
-          font-size: 16px;
-          margin-left: 5px;
-
-          &:hover {
-            color: $primary-color-pc;
-          }
-        }
-      }
+      gap: 12px;
 
       .actions {
         display: flex;
         align-items: center;
+        gap: 8px;
+
+        .action-icon {
+          margin: 0;
+          color: #fff;
+          font-size: 16px;
+          cursor: pointer;
+
+          &:hover {
+            color: $primary-color-pc;
+          }
+        }
+
+        .eye-icon {
+          margin-right: 0;
+
+          &:hover {
+            color: $primary-color-pc;
+          }
+        }
 
         .change-button {
           padding: 5px 10px;
@@ -921,7 +931,6 @@ const handleDownload = platform => {
           .el-icon {
             color: #606266;
             font-size: 14px;
-            margin-right: 5px;
           }
 
           &:hover,

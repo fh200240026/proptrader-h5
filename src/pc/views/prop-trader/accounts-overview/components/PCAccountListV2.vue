@@ -213,6 +213,7 @@
       v-model:visible="showCredentialsDialog"
       :login="getLoginForCredentials(currentAccount)"
       :account="currentAccount"
+      :credentials-data="credentialsData"
       @change-password="handleChangePassword"
     />
 
@@ -275,6 +276,7 @@ const tooltipStyle = computed(() => {
 // 按钮、弹窗相关
 const actionLoading = ref(false)
 const showCredentialsDialog = ref(false)
+const credentialsData = ref(null) // 存储获取到的密码数据
 
 // 添加证书弹窗相关的状态
 const showCertificateDialog = ref(false)
@@ -303,10 +305,22 @@ const setCredentialsLoading = (account, loading) => {
 const showFortexVideoDialog = ref(false)
 const fortexVideoUrl = ref('')
 
+// 记录已观看Fortex视频的登录账户
+const viewedVideoLogins = new Set()
+
 // 处理Fortex视频弹窗理解
 const handleFortexVideoUnderstood = () => {
   showFortexVideoDialog.value = false
-  // 显示凭证弹窗
+
+  // 记录当前账户的登录信息到已观看视频的集合中
+  if (currentAccount.value) {
+    const login = getLoginForCredentials(currentAccount.value)
+    if (login) {
+      viewedVideoLogins.add(login)
+    }
+  }
+
+  // 显示凭证弹窗（密码数据已经在前面获取并存储到credentialsData中）
   showCredentialsDialog.value = true
 }
 
@@ -517,32 +531,42 @@ const handleAction = async (type, account, stepNumber) => {
       try {
         setCredentialsLoading(account, true)
 
-        // 如果是免费账户类型，先显示问答弹窗
-        if (account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT) {
-          // PC端暂时没有问答弹窗，直接显示凭证弹窗
-          showCredentialsDialog.value = true
-        } else {
-          // 先获取平台信息检查是否为Fortex
+        // 统一获取登录信息和密码数据（所有账户类型都需要）
+        const login = getLoginForCredentials(account)
+        if (login) {
           try {
-            const login = getLoginForCredentials(account)
-            if (login) {
-              const response = await getPasswordApi(login)
-              // 如果是Fortex平台（tradePlatform=1），先弹视频
-              if (response?.data?.tradePlatform === 1) {
+            const response = await getPasswordApi(login)
+            credentialsData.value = response?.data || null
+
+            // 所有账户类型都检查是否为Fortex平台
+            if (response?.data?.tradePlatform === 1) {
+              // Fortex平台需要判断是否已观看过视频
+              // 优先检查账户数据中的 viewPasswordState 字段，如果为 true 则不弹视频
+              // 其次检查内存中的 Set 记录，避免同一会话中重复弹视频
+              const shouldShowVideo =
+                account?.viewPasswordState !== true && !viewedVideoLogins.has(login)
+
+              if (shouldShowVideo) {
+                // 需要弹视频
                 showFortexVideo('https://v-prop.s3.us-east-1.amazonaws.com/20250707-173117.mp4')
               } else {
-                // 其他平台直接显示凭证弹窗
+                // 已观看过视频，直接显示凭证弹窗
                 showCredentialsDialog.value = true
               }
             } else {
-              // 没有登录信息，直接显示凭证弹窗
+              // 其他平台直接显示凭证弹窗
               showCredentialsDialog.value = true
             }
           } catch (error) {
-            console.error('Failed to check platform type:', error)
+            console.error('Failed to fetch password data:', error)
+            credentialsData.value = null
             // 出错时直接显示凭证弹窗
             showCredentialsDialog.value = true
           }
+        } else {
+          // 没有登录信息，直接显示凭证弹窗
+          credentialsData.value = null
+          showCredentialsDialog.value = true
         }
       } finally {
         setCredentialsLoading(account, false)

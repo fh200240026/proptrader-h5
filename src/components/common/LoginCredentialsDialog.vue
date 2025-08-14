@@ -205,6 +205,10 @@ const props = defineProps({
   login: {
     type: String,
     default: ''
+  },
+  credentialsData: {
+    type: Object,
+    default: null
   }
 })
 
@@ -282,6 +286,24 @@ const testLoading = () => {
 
 // 获取密码
 const fetchPasswords = async () => {
+  // 优先使用传递的凭证数据，避免重复调用API
+  if (props.credentialsData) {
+    const data = props.credentialsData
+    passwords.value.passMain = data.passMain || ''
+    passwords.value.passInvestor = data.passInvestor || ''
+
+    // 更新平台相关信息
+    platformData.value = {
+      tradePlatform: data.tradePlatform || 0,
+      host: data.host || '',
+      androidUrl: data.androidUrl || '',
+      iosUrl: data.iosUrl || '',
+      webUrl: data.webUrl || ''
+    }
+    return
+  }
+
+  // 如果没有传递数据，则调用API获取
   if (props.login) {
     getPasswordLoading.value = true
     try {
