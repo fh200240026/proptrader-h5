@@ -84,8 +84,6 @@ import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -107,21 +105,7 @@ const switchTab = tab => {
 
   // 切换标签时触发PV埋点
   if (tab === 'register') {
-    // 访问注册页埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE]
-      })
-    )
   } else {
-    // 访问登录页埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PV_LOGIN_PAGE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_LOGIN_PAGE]
-      })
-    )
   }
 }
 
@@ -135,12 +119,6 @@ const handleSubmit = () => {
 
   // 如果是登录tab,添加登录按钮点击埋点
   if (currentTab.value === 'login') {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_BUTTON]
-      })
-    )
   }
 
   // 触发当前激活组件的登录方法
@@ -168,14 +146,6 @@ const handleLogin = async formData => {
     } else {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
-
-    // 第三步：登录成功埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
-      })
-    )
 
     showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
@@ -232,14 +202,6 @@ const handleRegister = async formData => {
     // 注册成功后直接登录
     window.fbq && window.fbq('track', 'CompleteRegistration')
 
-    // 登录成功埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
-      })
-    )
-
     // 直接跳转到首页
     router.push({ name: ROUTES.HOME })
   } catch (error) {
@@ -256,21 +218,7 @@ const handleRegister = async formData => {
 onMounted(() => {
   // 根据当前标签页触发不同的PV埋点
   if (currentTab.value === 'register') {
-    // 访问注册页埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PV_GUIDE_PAGE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_GUIDE_PAGE]
-      })
-    )
   } else {
-    // 访问登录页埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PV_LOGIN_PAGE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_LOGIN_PAGE]
-      })
-    )
   }
 })
 </script>

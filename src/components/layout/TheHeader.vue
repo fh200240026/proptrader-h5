@@ -78,7 +78,7 @@
               <!-- Regular Navigation Item -->
               <motion.a
                 v-else
-                @click="goTo(navItem.route)"
+                @click="goTo(navItem.route, navItem.key)"
                 class="nav-link"
                 :class="{ active: isRouteActive(navItem.route) }"
                 :whileHover="{ color: '#fff' }"
@@ -108,7 +108,7 @@
                 initial="initial"
                 whileHover="hover"
                 whileTap="press"
-                @click="navigateTo(ROUTES.LOGIN)"
+                @click="handleLoginClick"
               >
                 <motion.div class="shine-effect" :variants="shineEffectVariants" />
                 Log in
@@ -121,7 +121,7 @@
                 initial="initial"
                 whileHover="hover"
                 whileTap="press"
-                @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
+                @click="handleSignupClick"
               >
                 <motion.div class="shine-effect" :variants="shineEffectVariants" />
                 <p class="btn-signup-text">Sign up</p>
@@ -301,7 +301,7 @@
               <!-- Regular Mobile Navigation Item -->
               <motion.a
                 v-else
-                @click="goTo(navItem.route)"
+                @click="goTo(navItem.route, navItem.key)"
                 class="mobile-nav-link"
                 :class="{ active: isRouteActive(navItem.route) }"
                 :initial="{ x: 20, opacity: 0 }"
@@ -356,7 +356,7 @@
                 :whileHover="{ scale: 1.02, y: -2 }"
                 :whilePress="{ scale: 0.98 }"
                 :transition="{ duration: 0.2 }"
-                @click="navigateTo(ROUTES.LOGIN)"
+                @click="handleLoginClick"
                 >Log in</motion.button
               >
               <motion.button
@@ -364,7 +364,7 @@
                 :whileHover="{ scale: 1.02, y: -2 }"
                 :whilePress="{ scale: 0.98 }"
                 :transition="{ duration: 0.2 }"
-                @click="navigateTo(ROUTES.LOGIN, { isRegister: true })"
+                @click="handleSignupClick"
               >
                 <p class="btn-signup-text">Sign up</p>
                 <el-icon class="icon-arrow"><Right /></el-icon>
@@ -438,6 +438,7 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import defaultAvatar from '@/assets/images/logo/logo-blue.png'
 import TheLanguage from './TheLanguage.vue'
+import { trackType2 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'TheHeader'
@@ -495,20 +496,27 @@ const navigationConfig = [
   }
 ]
 
+// 导航埋点映射
+const navigationTrackingMap = {
+  home: () => trackType2._trackHome(),
+  promotions: () => trackType2._trackPromotions(),
+  affiliate: () => trackType2._trackAffiliate()
+}
+
 // Mobile Navigation Configuration (same structure)
 const mobileNavigationConfig = navigationConfig
 
 // User Menu Configuration
 const userMenuConfig = [
   {
-    command: 'logout',
-    label: 'Logout',
-    icon: iconLogout
-  },
-  {
     command: 'propTrader',
     label: 'Prop Trader',
     icon: iconPropTrader
+  },
+  {
+    command: 'logout',
+    label: 'Logout',
+    icon: iconLogout
   }
 ]
 
@@ -562,7 +570,12 @@ const navigateTo = (name, query) => {
 const { buttonVariants: loginButtonVariants, shineEffectVariants } = useButtonMotion()
 const { buttonVariants: signupButtonVariants } = useButtonMotion({ hasShadow: true })
 
-const goTo = name => {
+const goTo = (name, navKey = null) => {
+  // 添加导航埋点
+  if (navKey && navigationTrackingMap[navKey]) {
+    navigationTrackingMap[navKey]()
+  }
+
   router.push({ name })
   isMobileMenuOpen.value = false
 }
@@ -588,6 +601,18 @@ const handleLogout = async () => {
   } finally {
     logoutLoading.value = false
   }
+}
+
+// 处理登录按钮点击
+const handleLoginClick = () => {
+  trackType2._trackLogin()
+  navigateTo(ROUTES.LOGIN)
+}
+
+// 处理注册按钮点击
+const handleSignupClick = () => {
+  trackType2._trackSignup()
+  navigateTo(ROUTES.LOGIN, { isRegister: true })
 }
 
 // 处理用户菜单命令

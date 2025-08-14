@@ -9,8 +9,6 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useGuideStore } from '@/stores/guide'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import StepIndicator from './StepIndicator.vue'
 import BtnGroup from './BtnGroup.vue'
 
@@ -27,13 +25,6 @@ const formattedDesc = computed(() => {
 })
 
 const handleNext = async () => {
-  // 引导页第一步按钮点击埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.GUIDE_STEP1_NEXT,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.GUIDE_STEP1_NEXT]
-    })
-  )
   emit('next')
 }
 </script>

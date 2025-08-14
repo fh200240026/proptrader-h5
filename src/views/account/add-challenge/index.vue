@@ -613,8 +613,6 @@ import { POPUP_NAMES, COUPON_STATE, POPUP_CODE } from '@/constants/enums'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { storeToRefs } from 'pinia'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import {
@@ -867,14 +865,6 @@ const onConfirm = async () => {
 
     addChallengeLoading.value = true
 
-    // 点击【Confirm & Proceed to payment】按钮埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON]
-      })
-    )
-
     // 参数验证
     if (!formData.balance) {
       showToast('Please select account balance')
@@ -940,15 +930,6 @@ const onConfirm = async () => {
 
     // 根据支付方式和返回结果处理不同的跳转逻辑
     if (formData.paymentMethod === 0) {
-      // 钱包支付方式
-      // 购买成功埋点
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
-        })
-      )
-
       // 检查是否需要显示弹窗
       if (result.isNeedPopup === 1) {
         // 先触发弹窗
@@ -1108,22 +1089,6 @@ onMounted(async () => {
 
   // 预加载挽留弹窗所需的数据
   preloadHomeData()
-
-  // 访问购买页埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.PV_BUY_PAGE,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_BUY_PAGE]
-    })
-  )
-
-  // 第一步：进入到【Challenge】页面埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CHALLENGE_PAGE_ENTER]
-    })
-  )
 })
 
 onBeforeUnmount(() => {

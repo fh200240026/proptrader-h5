@@ -107,8 +107,6 @@ import { useI18n } from 'vue-i18n'
 import { gsap } from 'gsap'
 import { useFreeAccountStore } from '@/stores/free-account'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
-import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 
 const { t } = useI18n()
 const freeAccountStore = useFreeAccountStore()
@@ -131,15 +129,6 @@ const showInviteDialog = ref(false)
 
 // 邀请按钮点击事件
 const handleInvite = () => {
-  console.log('Invite Friends clicked')
-
-  // 记录埋点 - 免费账户领取页面点击邀请好友（非阻塞方式）
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_INVITE_CLICK
-    })
-  )
-
   // 显示邀请二维码对话框
   showInviteDialog.value = true
   // 触发邀请事件
@@ -149,28 +138,12 @@ const handleInvite = () => {
 // 立即获取按钮点击事件
 const handleGetNow = async () => {
   try {
-    // 记录埋点 - 免费账户领取页面点击领取按钮（非阻塞方式）。后端加了，这里先注释
-    // Promise.resolve(
-    //   saveBurialPointLogApi({
-    //     pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_BUTTON_CLICK
-    //   })
-    // )
-
     const response = await freeAccountStore.giveFreeAccount(
       freeAccountStore.FREE_ACCOUNT_GIVE_WAY.INVITE_FRIENDS
     )
 
     // 根据领取结果处理
     const result = response.data?.userGiveResult
-
-    // 如果领取成功，记录埋点 - 免费账户领取页面领取成功。后端加了，这里先注释
-    // if (result === freeAccountStore.USER_GIVE_RESULT.SUCCESS) {
-    //   Promise.resolve(
-    //     saveBurialPointLogApi({
-    //       pointType: POPUP_BURIAL_POINT_TYPE.FREE_ACCOUNT_GIVE_PAGE_SUCCESS
-    //     })
-    //   )
-    // }
 
     // 通知父组件显示对应弹窗
     emit('getNow', result)

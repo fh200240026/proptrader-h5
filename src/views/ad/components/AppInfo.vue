@@ -179,12 +179,10 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import ClipboardJS from 'clipboard'
 import appIcon from '@/assets/images/logo/logo-v-color.png'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const { t } = useI18n()
 
@@ -199,13 +197,6 @@ onMounted(async () => {
   await fetchDownloadLink()
   // handleInstall()
   initClipboard()
-  // 页面访问埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.AD_PAGE_VISIT,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.AD_PAGE_VISIT]
-    })
-  )
 })
 
 onUnmounted(() => {
@@ -231,13 +222,6 @@ const initClipboard = () => {
 
   clipboard.value.on('success', () => {
     showToast(t('AD.COPY.SUCCESS'))
-    // 分享埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LANDING_SHARE_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LANDING_SHARE_BUTTON]
-      })
-    )
   })
 
   clipboard.value.on('error', () => {
@@ -280,13 +264,6 @@ const handleInstall = async () => {
 
   try {
     isInstalling.value = true
-    // 安装按钮点击埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON]
-      })
-    )
 
     if (isPwaPath.value) {
       // PWA 安装逻辑

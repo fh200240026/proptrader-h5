@@ -80,10 +80,8 @@ import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { getAppDownloadLinkApi } from '@/server/api/get-app-download-link'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import InstallPWAButton from '@/components/common/InstallPWAButton.vue'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 const { t } = useI18n()
 
@@ -127,13 +125,6 @@ const handleInstall = async () => {
 
   try {
     isInstalling.value = true
-    // 安装按钮点击埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LANDING_INSTALL_BUTTON]
-      })
-    )
 
     if (isPwaPath.value) {
       // PWA 安装逻辑

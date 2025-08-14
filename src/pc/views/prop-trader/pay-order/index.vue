@@ -159,8 +159,6 @@ import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
 import { COUPON_STATE, POPUP_EVENTS } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
 import {
   triggerPopup,
@@ -338,15 +336,6 @@ const initializeData = async () => {
 
 onMounted(async () => {
   await initializeData()
-
-  // 访问确认购买页埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_CONFIRM_BUY_PAGE]
-    })
-  )
-
   // 添加弹窗关闭事件监听
   addPopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
@@ -430,14 +419,6 @@ const handlePay = async () => {
       return
     }
 
-    // 第三步：点击【Pay for the order】按钮埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PAY_ORDER_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PAY_ORDER_BUTTON]
-      })
-    )
-
     // 准备参数
     const params = {
       id: accountData.value.id,
@@ -450,15 +431,6 @@ const handlePay = async () => {
 
     // 根据支付方式和返回结果处理不同的跳转逻辑
     if (params.paymentMethods === 0) {
-      // 钱包支付方式
-      // 购买成功埋点
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
-        })
-      )
-
       // 检查是否需要显示弹窗
       if (result.isNeedPopup === 1) {
         // 先触发弹窗

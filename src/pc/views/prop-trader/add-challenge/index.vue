@@ -533,15 +533,8 @@ import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-acc
 import { useActualAmountStore } from '@/stores/actual-amount'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
-import {
-  COUPON_STATE,
-  BURIAL_POINT_TYPE,
-  BURIAL_EVENT_TYPE_MAP,
-  POPUP_EVENTS,
-  POPUP_CODE
-} from '@/constants/enums'
+import { COUPON_STATE, POPUP_EVENTS, POPUP_CODE } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import {
   triggerPopup,
   addPopupListener,
@@ -1098,14 +1091,6 @@ const handleConfirm = async () => {
 
     addChallengeLoading.value = true
 
-    // 点击【Confirm & Proceed to payment】按钮埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON]
-      })
-    )
-
     if (!formData.balance) {
       ElMessage.warning(t('ADD_CHALLENGE.VALIDATION.SELECT_BALANCE'))
       return
@@ -1170,15 +1155,6 @@ const handleConfirm = async () => {
     }
 
     if (formData.paymentMethod === 0) {
-      // 钱包支付方式
-      // 购买成功埋点
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
-        })
-      )
-
       // 检查是否需要显示弹窗
       if (result.isNeedPopup === 1) {
         // 先触发弹窗
