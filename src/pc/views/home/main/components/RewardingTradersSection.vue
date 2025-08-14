@@ -148,6 +148,7 @@ import { ArrowRight } from '@element-plus/icons-vue'
 
 import playButton from '@/assets/images/home/btn-video-play.png'
 import logoBlue from '@/assets/images/logo/logo-blue.png'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'RewardingTradersSection'
@@ -240,6 +241,9 @@ const initPlayer = () => {
 
 // 播放视频
 const playVideo = videoUrl => {
+  // 添加视频播放埋点
+  trackType3._trackVideoPlay()
+
   currentVideoUrl.value = videoUrl
   // 首先显示加载状态，而不是立即切换到播放状态
   isVideoLoading.value = true

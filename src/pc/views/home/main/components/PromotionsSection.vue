@@ -34,7 +34,7 @@
     </motion.div>
 
     <div class="button-wrapper">
-      <ActionButton text="Learn More" :to="ROUTES.PC.PROMOTIONS" />
+      <ActionButton text="Learn More" :to="ROUTES.PC.PROMOTIONS" @click="handleLearnMoreClick" />
     </div>
   </section>
 </template>
@@ -47,6 +47,7 @@ import { storeToRefs } from 'pinia'
 import { useEventListStore } from '@/stores/event-list'
 import { ROUTES } from '@/constants/routes'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'PromotionsSection'
@@ -82,10 +83,18 @@ const fetchPromotions = async () => {
 }
 
 const handleGoToDetail = promotion => {
+  // 添加活动列表点击埋点
+  trackType3._trackActivityList(`${promotion.promotionsId}`)
+
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
     params: { id: String(promotion.promotionsId) }
   })
+}
+
+const handleLearnMoreClick = () => {
+  // 添加活动区域learn more埋点
+  trackType3._trackLearnMore()
 }
 
 onMounted(() => {

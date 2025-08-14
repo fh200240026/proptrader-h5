@@ -80,8 +80,8 @@ service.interceptors.response.use(
     if (res.code === '0003' || res.code === '0004' || res.code === '1001') {
       // 假设这些是token相关的错误码
       showToast(t('ERRORS.AUTH.EXPIRED'))
-      Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
-      router.push({ name: ROUTES.LOGIN })
+      // Cookies.remove('VEBSON_PROP_TRADER_TOKEN')
+      // router.push({ name: ROUTES.LOGIN })
       return Promise.reject(new Error(t('ERRORS.AUTH.EXPIRED')))
     }
 

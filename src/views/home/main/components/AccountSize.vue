@@ -416,6 +416,7 @@ import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
 import logoVText from '@/assets/images/logo/logo-v-text.png'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
@@ -887,6 +888,9 @@ const getCurrentOption = computed(() => {
 
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
+    // 添加挑战步数埋点
+    trackType3._trackChallengeSteps(newValue)
+
     // 当切换到instant时，自动设置为pro类型
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'
@@ -927,6 +931,10 @@ watch(selectedPhase, (newValue, oldValue) => {
 
 const goToChallenge = () => {
   if (!checkIsLogin()) return
+
+  // 添加购买挑战埋点
+  trackType3._trackBuyChallenge()
+
   const params = {
     challengeType:
       selectedPhase.value === 'one-phase'
@@ -1092,7 +1100,12 @@ watch(selectedPhase, () => {
   })
 })
 
-watch(selectedBalance, () => {
+watch(selectedBalance, (newValue, oldValue) => {
+  if (newValue && newValue !== oldValue) {
+    // 添加账户余额选择埋点
+    trackType3._trackChallengePrice(`$${newValue}`)
+  }
+
   if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
     selectedVbsType.value = 'basic'
   }
