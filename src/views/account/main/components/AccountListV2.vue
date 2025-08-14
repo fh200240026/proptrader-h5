@@ -406,6 +406,7 @@
     <login-credentials-dialog
       v-model="showCredentialsDialog"
       :login="getLoginForCredentials(currentAccount)"
+      :account="currentAccount"
       :credentials-data="credentialsData"
     />
 

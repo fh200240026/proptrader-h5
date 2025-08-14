@@ -13,6 +13,9 @@
       <!-- 内部标题 -->
       <h2 class="dialog-inner-title">{{ currentPlatformInfo.title }}</h2>
 
+      <!-- Platform 标题 -->
+      <h3 class="section-title">Platform</h3>
+
       <!-- 平台切换选项卡 -->
       <div class="platform-tabs">
         <div
@@ -23,23 +26,43 @@
           @click="switchPlatform(platform.value)"
         >
           <div class="platform-tab">
-            <template v-if="platform.value === 2">
-              <el-icon class="tab-icon"><Connection /></el-icon>
-            </template>
-            <template v-else>
-              <img :src="platform.icon" class="tab-icon" />
-            </template>
+            <img :src="platform.icon" class="tab-icon" />
             <span>{{ platform.name }}</span>
+            <!-- MT5平台右上角固定标签 -->
+            <div v-if="platform.value === 0" class="platform-badge">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="58"
+                height="34"
+                viewBox="0 0 58 34"
+                fill="none"
+              >
+                <path
+                  d="M58 34C58 29.5817 54.4183 26 50 26H8.5C4.08172 26 0.5 22.4183 0.5 18V8C0.5 3.58172 4.08172 0 8.5 0H50C54.4183 0 58 3.58172 58 8V34Z"
+                  fill="#3B76EC"
+                />
+                <text
+                  x="29"
+                  y="21"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="11"
+                  font-weight="500"
+                  font-family="Arial, sans-serif"
+                ></text>
+              </svg>
+              <span class="badge-text">Need ?</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Fortex 登录指引 -->
-      <div v-if="selectedPlatform === 1" class="fortex-login-guide-container">
+      <div class="fortex-login-guide-container">
         <span class="guide-text" @click="showVideoDialog = true">
           {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
         </span>
-        <el-icon class="info-icon"><WarningFilled /></el-icon>
+        <el-icon class="info-icon"><QuestionFilled /></el-icon>
       </div>
 
       <!-- 下载/跳转区域 -->
@@ -50,15 +73,15 @@
             class="platform-button windows"
             @click="handleDownload('windows')"
           >
-            <el-icon><Monitor /></el-icon>
+            <img :src="windowsIcon" class="platform-icon" />
             Windows
           </el-button>
           <el-button type="primary" class="platform-button ios" @click="handleDownload('ios')">
-            <el-icon><Iphone /></el-icon>
+            <img :src="iphoneIcon" class="platform-icon" />
             iPhone/iPad
           </el-button>
           <el-button type="primary" class="platform-button mac" @click="handleDownload('ios')">
-            <el-icon><Apple /></el-icon>
+            <img :src="macIcon" class="platform-icon" />
             Mac OS
           </el-button>
           <el-button
@@ -66,7 +89,7 @@
             class="platform-button android"
             @click="handleDownload('android')"
           >
-            <el-icon><Cellphone /></el-icon>
+            <img :src="androidIcon" class="platform-icon" />
             Android/Tablet
           </el-button>
         </div>
@@ -89,65 +112,103 @@
               </div>
             </div>
             <div class="product-action">
-              <div class="price-tag">{{ product.priceTag }}</div>
-              <el-button type="primary" class="buy-button"> Buy Now </el-button>
+              <div class="price-tag-svg">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="79"
+                  height="34"
+                  viewBox="0 0 79 34"
+                  fill="none"
+                >
+                  <path
+                    d="M79 34C79 29.5817 75.4183 26 71 26H8C3.58172 26 0 22.4183 0 18V8C0 3.58172 3.58172 0 8 0H71C75.4183 0 79 3.58172 79 8V34Z"
+                    :fill="`url(#paint0_linear_${index})`"
+                  />
+                  <defs>
+                    <linearGradient
+                      :id="`paint0_linear_${index}`"
+                      x1="6.40541"
+                      y1="-1.74038e-06"
+                      x2="83.8061"
+                      y2="19.5098"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#E12D2D" />
+                      <stop offset="1" stop-color="#FFB34F" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="price-text">{{ product.priceTag }}</span>
+              </div>
+              <el-button type="primary" class="buy-button" @click="handleBuyNow(product)">
+                Buy Now
+              </el-button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 免费账户Fortex平台或非免费账户显示正常凭证信息 -->
-      <div v-else class="credentials-container">
-        <div v-for="item in credentialItems" :key="item.type" class="credential-row">
-          <span class="credential-label">
-            {{ item.label }}
-            <el-tooltip
-              v-if="item.tooltipContent"
-              :content="item.tooltipContent"
-              placement="bottom-start"
-              effect="light"
-              :popper-style="tooltipStyle"
-              class="tooltip-wrapper"
-            >
-              <el-icon class="info-icon">
-                <QuestionFilled />
-              </el-icon>
-            </el-tooltip>
-          </span>
-          <div class="credential-value-area">
-            <span class="value-text">
-              {{ item.type.includes('password') ? item.displayValue : item.value }}
-            </span>
-            <div class="actions">
-              <el-button
-                v-if="item.canChange"
-                type="primary"
-                link
-                class="action-icon"
-                @click="handleChangePassword(item.type)"
-              >
-                <el-icon><Edit /></el-icon>
-              </el-button>
+      <div v-else>
+        <!-- Account Information 标题 -->
+        <h3 class="section-title">Account Information</h3>
 
-              <el-tooltip :content="t('COMMON.COPY')" placement="top">
+        <div class="credentials-container">
+          <div v-for="item in credentialItems" :key="item.type" class="credential-row">
+            <span class="credential-label">
+              {{ item.label }}
+              <el-tooltip
+                v-if="item.tooltipContent"
+                :content="item.tooltipContent"
+                placement="bottom-start"
+                effect="light"
+                :popper-style="tooltipStyle"
+                class="tooltip-wrapper"
+              >
+                <el-icon class="info-icon">
+                  <QuestionFilled />
+                </el-icon>
+              </el-tooltip>
+            </span>
+            <div class="credential-value-area input-wrapper">
+              <span
+                class="value-text field-value"
+                :data-password="item.type.includes('password') ? item.value : undefined"
+              >
+                {{ item.type.includes('password') ? item.displayValue : item.value }}
+              </span>
+              <div class="actions">
                 <el-button
-                  class="action-icon"
+                  v-if="item.canChange"
                   type="primary"
                   link
-                  @click="copyText(item.valueToCopy)"
+                  class="action-icon"
+                  @click="handleChangePassword(item.type)"
                 >
-                  <el-icon><CopyDocument /></el-icon>
+                  <el-icon><Edit /></el-icon>
                 </el-button>
-              </el-tooltip>
 
-              <el-icon
-                v-if="item.type.includes('password')"
-                class="action-icon eye-icon"
-                @click="toggleVisibility(item.type)"
-              >
-                <View v-if="getVisibilityState(item.type)" />
-                <Hide v-else />
-              </el-icon>
+                <el-tooltip :content="t('COMMON.COPY')" placement="top">
+                  <el-button
+                    v-clipboard
+                    :data-copy-type="item.type.includes('password') ? 'password' : 'text'"
+                    class="action-icon"
+                    type="primary"
+                    link
+                  >
+                    <el-icon><CopyDocument /></el-icon>
+                  </el-button>
+                </el-tooltip>
+
+                <el-icon
+                  v-if="item.type.includes('password')"
+                  class="action-icon eye-icon"
+                  @click="toggleVisibility(item.type)"
+                >
+                  <View v-if="getVisibilityState(item.type)" />
+                  <Hide v-else />
+                </el-icon>
+              </div>
             </div>
           </div>
         </div>
@@ -182,6 +243,7 @@
 import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 import { getPasswordApi } from '@/server/api/get-password'
 import { getDownloadLinkApi } from '@/server/api/get-download-link'
 import {
@@ -189,20 +251,17 @@ import {
   Hide,
   Download,
   CopyDocument,
-  Monitor,
-  Apple,
-  Iphone,
-  Cellphone,
-  Connection,
   Edit,
-  WarningFilled,
-  QuestionFilled
+  QuestionFilled,
+  InfoFilled
 } from '@element-plus/icons-vue'
 import PCChangePasswordDialog from './PCChangePasswordDialog.vue'
 import PCVideoDialog from './PCVideoDialog.vue'
 import { ACCOUNT_TYPE_METHOD } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
+const router = useRouter()
 
 const props = defineProps({
   visible: {
@@ -265,7 +324,7 @@ const selectedPlatform = ref(0) // 0: MT5, 1: Fortex
 const availablePlatforms = computed(() => {
   const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
-  const webPlatform = { value: 2, name: 'web' }
+  const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
   // 免费账户，显示所有平台选项
   if (isFreeChallenge.value) {
@@ -301,6 +360,13 @@ const currentPlatformData = computed(() => {
 // 图标资源
 const mt5Icon = new URL('@/assets/images/platform-mt5@2x.png', import.meta.url).href
 const fortexIcon = new URL('@/assets/images/platform-fortex.png', import.meta.url).href
+const webIcon = new URL('@/assets/images/platform-web.png', import.meta.url).href
+
+// 平台下载图标
+const windowsIcon = new URL('@/assets/images/common/icon-windows.png', import.meta.url).href
+const macIcon = new URL('@/assets/images/common/icon-mac.png', import.meta.url).href
+const iphoneIcon = new URL('@/assets/images/common/icon-iphone.png', import.meta.url).href
+const androidIcon = new URL('@/assets/images/common/icon-android.png', import.meta.url).href
 
 // 计算当前平台信息
 const currentPlatformInfo = computed(() => {
@@ -333,19 +399,28 @@ const recommendedProducts = computed(() => [
     title: 'Instant Account',
     balance: 'Balance: 500USD',
     type: 'Type: VBS Pro',
-    priceTag: 'Just $ 9.9'
+    priceTag: 'Just $ 9.9',
+    challengeType: 3,
+    balanceAmount: 500,
+    accountType: 'pro'
   },
   {
     title: '2 Step Account',
     balance: 'Balance: 2000USD',
     type: 'Type: VBS Pro',
-    priceTag: 'Just $ 9.9'
+    priceTag: 'Just $ 9.9',
+    challengeType: 0,
+    balanceAmount: 2000,
+    accountType: 'pro'
   },
   {
     title: 'Climber Account',
     balance: 'Balance: 2000USD',
     type: 'Type: VBS Pro',
-    priceTag: 'Step 1 $ 2.99'
+    priceTag: 'Step 1 $ 2.99',
+    challengeType: 4,
+    balanceAmount: 2000,
+    accountType: 'pro'
   }
 ])
 
@@ -557,21 +632,6 @@ const credentialItems = computed(() => {
   ]
 })
 
-const copyText = text => {
-  if (!text) {
-    ElMessage.error(t('COMMON.OPERATION_FAILED'))
-    return
-  }
-  navigator.clipboard
-    .writeText(text)
-    .then(() => {
-      ElMessage.success(t('COMMON.COPY_SUCCESS'))
-    })
-    .catch(() => {
-      ElMessage.error(t('COMMON.COPY_FAILED'))
-    })
-}
-
 const showChangePasswordDialog = ref(false)
 const changePasswordType = ref('')
 
@@ -634,15 +694,36 @@ const handleDownload = platform => {
     ElMessage.error(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
   }
 }
+
+// 处理Buy Now按钮点击
+const handleBuyNow = product => {
+  try {
+    // 构建跳转参数
+    const params = {
+      challengeType: product.challengeType,
+      balance: product.balanceAmount,
+      accountType: product.accountType
+    }
+
+    // 跳转到挑战创建页面
+    router.push({
+      name: ROUTES.PC.ADD_CHALLENGE,
+      query: params
+    })
+  } catch (error) {
+    console.error('Failed to navigate to challenge page:', error)
+    ElMessage.error('跳转失败，请重试')
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .pc-login-credentials-dialog-custom {
-  font-family: $font-family-sf-ui-display;
+  font-family: Poppins;
   border-radius: 12px !important;
 
   * {
-    font-family: $font-family-sf-ui-display;
+    font-family: Poppins;
   }
 
   .login-credentials-content {
@@ -650,17 +731,19 @@ const handleDownload = platform => {
   }
 
   .free-mt5-restriction {
-    margin-bottom: 20px;
+    margin: 10px 0;
 
     .restriction-message {
       padding: 15px;
-      margin-bottom: 20px;
-      background: #2c3e50;
-      border-radius: 8px;
       color: white;
-      font-size: 14px;
-      line-height: 1.5;
-      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      font-style: normal;
+      line-height: 26px; /* 162.5% */
+      text-transform: capitalize;
     }
 
     .recommended-products {
@@ -669,13 +752,15 @@ const handleDownload = platform => {
       gap: 12px;
 
       .product-item {
+        position: relative;
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 16px;
-        background: $bg-dark-12;
-        border: 1px solid $bg-dark-14;
+        padding: 19px 18px;
+        background: rgb(255 255 255 / 5%);
         border-radius: 8px;
+        align-self: stretch;
 
         .product-info {
           flex: 1;
@@ -683,8 +768,11 @@ const handleDownload = platform => {
           .product-title {
             margin: 0 0 8px;
             color: white;
-            font-size: 16px;
+            font-size: 19px;
             font-weight: 600;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
           }
 
           .product-details {
@@ -694,39 +782,73 @@ const handleDownload = platform => {
 
             .balance,
             .type {
-              color: rgb(255 255 255 / 80%);
-              font-size: 12px;
+              color: white;
+              font-size: 14px;
+              font-weight: 400;
+              font-style: normal;
+              line-height: normal;
+              text-transform: capitalize;
             }
           }
         }
 
         .product-action {
           display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 8px;
+          justify-content: center;
+          align-items: center;
+        }
 
-          .price-tag {
-            padding: 4px 8px;
-            background: #e74c3c;
-            border-radius: 4px;
-            color: white;
-            font-size: 12px;
-            font-weight: 500;
+        .price-tag-svg {
+          position: absolute;
+          top: 0;
+          right: 0;
+          z-index: 10;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          svg {
+            display: block;
           }
 
-          .buy-button {
-            padding: 8px 16px;
-            background: $primary-color-pc;
-            border: none;
-            border-radius: 6px;
+          .price-text {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 79px;
+            height: 34px;
+            margin-top: -8px;
             color: white;
-            font-size: 14px;
+            font-size: 11px;
             font-weight: 500;
+            text-align: center;
+            pointer-events: none;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
 
-            &:hover {
-              opacity: 0.9;
-            }
+        .buy-button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 200px;
+          height: 48px;
+          padding: 8px 16px;
+          padding: 23px 0;
+          background: $primary-color;
+          color: white;
+          font-size: 14px;
+          font-weight: 500;
+          border: none;
+          gap: 10px;
+          border-radius: 8px;
+
+          &:hover {
+            opacity: 0.8;
           }
         }
       }
@@ -765,7 +887,6 @@ const handleDownload = platform => {
     display: flex;
     gap: 12px;
     justify-content: center;
-    margin-bottom: 20px;
 
     .platform-tab-wrapper {
       flex: 1;
@@ -787,6 +908,7 @@ const handleDownload = platform => {
     }
 
     .platform-tab {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -805,6 +927,40 @@ const handleDownload = platform => {
         height: 20px;
         opacity: 0.7;
         transition: opacity 0.3s ease;
+      }
+
+      .platform-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        z-index: 10;
+        display: flex;
+
+        svg {
+          display: block;
+        }
+
+        .badge-text {
+          position: absolute;
+          justify-content: center;
+          align-items: center;
+          width: 57.5px;
+          height: 34px;
+          margin: 3px 0 0 3px;
+          color: #fff;
+          font-family: Poppins;
+          font-size: 12px;
+          font-weight: 400;
+          text-align: center;
+          font-style: normal;
+          line-height: normal;
+          text-transform: capitalize;
+          pointer-events: none;
+          flex-shrink: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
       }
     }
   }
@@ -838,12 +994,26 @@ const handleDownload = platform => {
   }
 
   .dialog-inner-title {
-    margin: 0 0 20px;
+    margin: -10px 0 30px;
     color: #fff;
-    font-size: 14px;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    padding-top: 5px;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
+  .section-title {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 16px;
     font-weight: 600;
     text-align: left;
-    padding-top: 5px;
+    font-style: normal;
+    line-height: 26px; /* 162.5% */
+    text-transform: capitalize;
   }
 
   .credentials-container {
@@ -952,22 +1122,23 @@ const handleDownload = platform => {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 2px;
 
     .guide-text {
-      color: rgb(255 255 255 / 80%);
-      font-size: 14px;
-      font-weight: 500;
+      color: $primary-light-blue;
+      font-size: 12px;
+      font-weight: 400;
       cursor: pointer;
-
+      font-style: normal;
+      line-height: 26px; /* 216.667% */
       &:hover {
         color: $primary-color-pc;
       }
     }
 
     .info-icon {
-      color: rgb(255 255 255 / 80%);
-      font-size: 16px;
+      color: $primary-light-blue;
+      font-size: 14px;
     }
   }
 
@@ -980,17 +1151,27 @@ const handleDownload = platform => {
 
       .platform-button {
         flex: 1;
-        min-height: 48px;
         padding: 18px 10px;
         background: $primary-color;
+        color: white;
+        font-family: Poppins;
+        font-size: 14px;
+        font-weight: 400;
+        min-height: 48px;
         border: none;
         border-radius: 8px;
-        color: white;
-        font-size: 14px;
-        font-weight: 600;
+        font-style: normal;
+        line-height: normal;
 
         &:hover {
           opacity: 0.8;
+        }
+
+        .platform-icon {
+          width: 24px;
+          height: 24px;
+          margin-right: 6px;
+          vertical-align: middle;
         }
       }
     }
@@ -1006,19 +1187,22 @@ const handleDownload = platform => {
   backdrop-filter: blur(13.05px);
 
   .el-dialog__headerbtn {
-    // top: 15px;
-    // right: 15px;
+    top: 18px;
+    right: 18px;
 
     .el-dialog__close {
-      width: 50px;
-      height: 50px;
-      opacity: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 5px;
+      font-size: 20px;
       border-radius: 50%;
 
       &:hover {
         opacity: 1;
-
-        // background: rgb(255 255 255 / 10%);
+        background: rgb(255 255 255 / 10%);
       }
     }
   }

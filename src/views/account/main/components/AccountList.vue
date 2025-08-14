@@ -191,7 +191,11 @@
     />
 
     <!-- 登录凭证弹窗 -->
-    <login-credentials-dialog v-model="showCredentialsDialog" :login="currentAccount?.login" />
+    <login-credentials-dialog
+      v-model="showCredentialsDialog"
+      :login="currentAccount?.login"
+      :account="currentAccount"
+    />
 
     <!-- 免费账户问答弹窗 -->
     <free-account-quiz-dialog

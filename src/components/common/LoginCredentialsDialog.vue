@@ -7,7 +7,117 @@
       >
         <div class="title">{{ platformInfo.title }}</div>
 
-        <div class="content">
+        <!-- Platform 选项卡 -->
+        <div class="platform-tabs">
+          <div
+            v-for="platform in availablePlatforms"
+            :key="platform.value"
+            class="platform-tab-wrapper"
+            :class="{ active: selectedPlatform === platform.value }"
+            @click="switchPlatform(platform.value)"
+          >
+            <div class="platform-tab">
+              <img :src="platform.icon" class="tab-icon" />
+              <span>{{ platform.name }}</span>
+              <!-- MT5平台右上角固定标签 -->
+              <div v-if="platform.value === 0" class="platform-badge">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="58"
+                  height="34"
+                  viewBox="0 0 58 34"
+                  fill="none"
+                >
+                  <path
+                    d="M58 34C58 29.5817 54.4183 26 50 26H8.5C4.08172 26 0.5 22.4183 0.5 18V8C0.5 3.58172 4.08172 0 8.5 0H50C54.4183 0 58 3.58172 58 8V34Z"
+                    fill="#3B76EC"
+                  />
+                  <text
+                    x="29"
+                    y="21"
+                    text-anchor="middle"
+                    fill="white"
+                    font-size="9"
+                    font-weight="500"
+                    font-family="Arial, sans-serif"
+                  >
+                    Need ?
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Buttons - 移到这里 -->
+        <div v-if="selectedPlatform !== 2" class="download-buttons">
+          <div v-touch class="download-btn android" @click="handleDownload('android')">
+            <img src="@/assets/images/pc/trading/apk.png" class="download-icon" alt="Android" />
+            <span class="download-text">Android</span>
+          </div>
+          <div v-touch class="download-btn ios" @click="handleDownload('ios')">
+            <img src="@/assets/images/pc/trading/apple.png" class="download-icon" alt="iOS" />
+            <span class="download-text">iOS</span>
+          </div>
+          <div v-touch class="download-btn web" @click="handleDownload('web')">
+            <img src="@/assets/images/pc/trading/window.png" class="download-icon" alt="Web" />
+            <span class="download-text">Web Trading</span>
+          </div>
+        </div>
+
+        <!-- 免费账户MT5平台显示限制提示和推荐产品 -->
+        <div v-if="isFreeChallenge && selectedPlatform === 0" class="free-mt5-restriction">
+          <div class="restriction-message">
+            {{ freeMt5RestrictionText }}
+          </div>
+
+          <!-- 推荐产品列表 -->
+          <div class="recommended-products">
+            <div v-for="(product, index) in recommendedProducts" :key="index" class="product-item">
+              <div class="product-info">
+                <h3 class="product-title">{{ product.title }}</h3>
+                <div class="product-details">
+                  <span class="balance">{{ product.balance }}</span>
+                  <span class="type">{{ product.type }}</span>
+                </div>
+              </div>
+              <div class="product-action">
+                <div class="price-tag-svg">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="79"
+                    height="34"
+                    viewBox="0 0 79 34"
+                    fill="none"
+                  >
+                    <path
+                      d="M79 34C79 29.5817 75.4183 26 71 26H8C3.58172 26 0 22.4183 0 18V8C0 3.58172 3.58172 0 8 0H71C75.4183 0 79 3.58172 79 8V34Z"
+                      :fill="`url(#paint0_linear_${index})`"
+                    />
+                    <defs>
+                      <linearGradient
+                        :id="`paint0_linear_${index}`"
+                        x1="6.40541"
+                        y1="-1.74038e-06"
+                        x2="83.8061"
+                        y2="19.5098"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop stop-color="#E12D2D" />
+                        <stop offset="1" stop-color="#FFB34F" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span class="price-text">{{ product.priceTag }}</span>
+                </div>
+                <button class="buy-button" @click="handleBuyNow(product)">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 免费账户Fortex平台或非免费账户显示正常凭证信息 -->
+        <div v-else class="content">
           <!-- Login -->
           <div class="info-row">
             <div class="row-content">
@@ -125,10 +235,10 @@
 
           <!-- Platform -->
           <div class="platform">
-            <img :src="platformInfo.icon" class="platform-icon" />
+            <img v-if="platformInfo.icon" :src="platformInfo.icon" class="platform-icon" />
             <span>{{ platformInfo.name }}</span>
             <div
-              v-if="platformData.tradePlatform === 1"
+              v-if="selectedPlatform === 1"
               class="fortex-login-guide"
               @click="showVideoDialog = true"
             >
@@ -136,20 +246,11 @@
             </div>
           </div>
 
-          <!-- Download Buttons -->
-          <div class="download-buttons">
-            <div v-touch class="download-btn android" @click="handleDownload('android')">
-              <img src="@/assets/images/pc/trading/apk.png" class="download-icon" alt="Android" />
-              <span class="download-text">Android</span>
-            </div>
-            <div v-touch class="download-btn ios" @click="handleDownload('ios')">
-              <img src="@/assets/images/pc/trading/apple.png" class="download-icon" alt="iOS" />
-              <span class="download-text">iOS</span>
-            </div>
-            <div v-touch class="download-btn web" @click="handleDownload('web')">
-              <img src="@/assets/images/pc/trading/window.png" class="download-icon" alt="Web" />
-              <span class="download-text">Web Trading</span>
-            </div>
+          <!-- Web平台跳转按钮 -->
+          <div v-if="selectedPlatform === 2" class="web-start-wrapper">
+            <button class="start-web-button" @click="handleDownload('web')">
+              Start Trading Now
+            </button>
           </div>
         </div>
       </div>
@@ -184,6 +285,7 @@
 <script setup>
 import { ref, watch, onMounted, computed } from 'vue'
 import { showToast } from 'vant'
+import { useRouter } from 'vue-router'
 import { DocumentCopy, Edit } from '@element-plus/icons-vue'
 import BaseDialog from './BaseDialog.vue'
 import ChangePasswordDialog from './ChangePasswordDialog.vue'
@@ -194,8 +296,11 @@ import { useDownloadStore } from '@/stores/download'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { _formatText } from '@/utils'
 import { useI18n } from 'vue-i18n'
+import { ACCOUNT_TYPE_METHOD } from '@/constants/enums'
+import { ROUTES } from '@/constants/routes'
 
 const { t } = useI18n()
+const router = useRouter()
 
 const props = defineProps({
   modelValue: {
@@ -209,6 +314,10 @@ const props = defineProps({
   credentialsData: {
     type: Object,
     default: null
+  },
+  account: {
+    type: Object,
+    default: () => ({})
   }
 })
 
@@ -240,24 +349,108 @@ const platformData = ref({
   webUrl: ''
 })
 
+// 选中的平台
+const selectedPlatform = ref(0) // 0: MT5, 1: Fortex, 2: Web
+
 // 图标资源
 const mt5Icon = new URL('@/assets/images/platform-mt5@2x.png', import.meta.url).href
 const fortexIcon = new URL('@/assets/images/platform-fortex.png', import.meta.url).href
+const webIcon = new URL('@/assets/images/platform-web.png', import.meta.url).href
 
-// 计算平台信息
+// 可用的平台列表
+const availablePlatforms = computed(() => {
+  const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
+  const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
+  const webPlatform = { value: 2, name: 'web', icon: webIcon }
+
+  // 免费账户，显示所有平台选项
+  if (isFreeChallenge.value) {
+    return [fortexPlatform, webPlatform, mt5Platform]
+  }
+
+  // 非免费账户，根据getPasswordApi返回的平台类型显示
+  if (platformData.value.tradePlatform === 0) {
+    return [mt5Platform, webPlatform]
+  }
+  if (platformData.value.tradePlatform === 1) {
+    return [fortexPlatform, webPlatform]
+  }
+
+  // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
+  return []
+})
+
+// 判断是否为免费挑战
+const isFreeChallenge = computed(() => {
+  return props.account?.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+})
+
+// 当前平台数据
+const currentPlatformData = computed(() => {
+  if (selectedPlatform.value === 1) {
+    // Fortex 平台数据
+    return { ...platformData.value, tradePlatform: 1 }
+  }
+  if (selectedPlatform.value === 0) {
+    // MT5 平台数据
+    return { ...platformData.value, tradePlatform: 0 }
+  }
+  // WEB 平台不需要平台信息
+  return { ...platformData.value }
+})
+
+// 计算当前平台信息
 const platformInfo = computed(() => {
-  const isMT5 = platformData.value.tradePlatform === 0
+  const isMT5 = selectedPlatform.value === 0
+  const isWeb = selectedPlatform.value === 2
 
   return {
-    name: isMT5 ? 'MT5' : 'Fortex',
-    title: isMT5
-      ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')
-      : `Fortex ${t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE')}`,
-    icon: isMT5 ? mt5Icon : fortexIcon,
-    serverLabel: isMT5 ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER') : 'Host',
-    host: platformData.value.host
+    name: isWeb ? 'WEB' : isMT5 ? 'MT5' : 'Fortex',
+    title: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.TITLE'),
+    icon: isWeb ? '' : isMT5 ? mt5Icon : fortexIcon,
+    serverLabel: isMT5
+      ? t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.SERVER')
+      : t('ACCOUNT_LIST.CREDENTIALS_DIALOG.LABELS.HOST'),
+    host: currentPlatformData.value.host
   }
 })
+
+// 免费账户MT5限制说明
+const freeMt5RestrictionText = computed(
+  () =>
+    'Free challenge accounts cannot be used with the MT5 platform. If you wish to use MT5, we recommend purchasing the following challenge products:'
+)
+
+// 推荐产品数据（与PC端保持一致）
+const recommendedProducts = computed(() => [
+  {
+    title: 'Instant Account',
+    balance: 'Balance: 500USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Just $ 9.9',
+    challengeType: 3,
+    balanceAmount: 500,
+    accountType: 'pro'
+  },
+  {
+    title: '2 Step Account',
+    balance: 'Balance: 2000USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Just $ 9.9',
+    challengeType: 0,
+    balanceAmount: 2000,
+    accountType: 'pro'
+  },
+  {
+    title: 'Climber Account',
+    balance: 'Balance: 2000USD',
+    type: 'Type: VBS Pro',
+    priceTag: 'Step 1 $ 2.99',
+    challengeType: 4,
+    balanceAmount: 2000,
+    accountType: 'pro'
+  }
+])
 
 // 重置密码数据
 const resetPasswords = () => {
@@ -346,6 +539,15 @@ watch(
       resetPasswords()
       resetPlatformData()
       fetchPasswords()
+
+      // 初始化平台选择
+      if (isFreeChallenge.value) {
+        // 免费账户默认选中 Fortex
+        selectedPlatform.value = 1
+      } else {
+        // 非免费账户根据API返回的平台类型选中
+        selectedPlatform.value = platformData.value.tradePlatform || 0
+      }
     }
   }
 )
@@ -457,19 +659,50 @@ const handleDownload = async platform => {
     })
   }
 }
+
+// 平台切换函数
+const switchPlatform = platformValue => {
+  selectedPlatform.value = platformValue
+  // Fortex: 1, MT5: 0, WEB: 2
+  if (platformValue === 1) {
+    platformData.value.tradePlatform = 1
+  } else if (platformValue === 0) {
+    platformData.value.tradePlatform = 0
+  }
+}
+
+// 处理Buy Now按钮点击
+const handleBuyNow = product => {
+  try {
+    // 构建跳转参数
+    const params = {
+      challengeType: product.challengeType,
+      balance: product.balanceAmount,
+      accountType: product.accountType
+    }
+
+    // 跳转到挑战创建页面
+    router.push({
+      name: ROUTES.ADD_CHALLENGE,
+      query: params
+    })
+  } catch (error) {
+    console.error('Failed to navigate to challenge page:', error)
+    showToast({
+      message: '跳转失败，请重试',
+      position: 'middle'
+    })
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .credentials-dialog {
-  width: 295px;
-
-  // height: 376px;
-  padding: 20px 15px;
-
-  // background: url('@/assets/images/bg_tanchuang@2x(1).png') 100% no-repeat;
-  // background-size: 100% 100%;
-  // background: linear-gradient(180deg, #ffc2a0 0%, #fff 32%);
-  overflow: auto;
+  width: 320px;
+  max-width: 90vw;
+  max-height: 70vh;
+  padding: 20px 16px;
+  overflow-y: auto;
   border-radius: 16px;
   border: 1px solid rgb(255 255 255 / 10%);
   background: rgb(255 255 255 / 4%);
@@ -495,6 +728,217 @@ const handleDownload = async platform => {
     font-family: $font-family-bold;
     font-size: 20px;
     text-align: center;
+  }
+
+  .platform-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    justify-content: center;
+
+    .platform-tab-wrapper {
+      flex: 1;
+      padding: 4px;
+      border: 1px solid rgb(0 0 0 / 10%);
+      transition: border-color 0.3s ease;
+      cursor: pointer;
+      border-radius: 8px;
+      background: rgb(255 255 255 / 5%);
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &.active {
+        border-color: #3b76ec;
+        background: rgb(59 118 236 / 30%);
+      }
+    }
+
+    .platform-tab {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      background: white;
+      color: #666;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgb(0 0 0 / 15%);
+      transition: all 0.3s ease;
+
+      .tab-icon {
+        width: 16px;
+        height: 16px;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+      }
+
+      .platform-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        z-index: 10;
+
+        svg {
+          display: block;
+          width: 24px;
+          height: 15px;
+        }
+      }
+    }
+  }
+
+  .free-mt5-restriction {
+    margin: 10px 0 16px;
+
+    .restriction-message {
+      padding: 16px;
+      margin-bottom: 16px;
+      background: transparent;
+      border-radius: 0;
+      color: white;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .recommended-products {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .product-item {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 12px;
+        background: rgb(255 255 255 / 5%);
+        border-radius: 8px;
+        border: 2px solid #3b76ec;
+        align-self: stretch;
+
+        .product-info {
+          flex: 1;
+
+          .product-title {
+            margin: 0 0 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: normal;
+          }
+
+          .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .balance,
+            .type {
+              color: white;
+              font-size: 14px;
+              font-weight: 400;
+              line-height: normal;
+            }
+          }
+        }
+
+        .product-action {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 8px;
+        }
+
+        .price-tag-svg {
+          position: absolute;
+          top: 0;
+          right: 0;
+          z-index: 10;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          svg {
+            display: block;
+          }
+
+          .price-text {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 79px;
+            height: 34px;
+            margin-top: -8px;
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            text-align: center;
+            pointer-events: none;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+
+        .buy-button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 80px;
+          height: 32px;
+          padding: 6px 12px;
+          background: $primary-color;
+          color: white;
+          font-size: 12px;
+          font-weight: 500;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: opacity 0.3s ease;
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+  }
+
+  .web-start-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+
+    .start-web-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 200px;
+      height: 44px;
+      padding: 12px 20px;
+      background: $primary-color;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
   }
 
   .content {
@@ -639,42 +1083,42 @@ const handleDownload = async platform => {
       cursor: pointer;
       text-decoration: underline;
     }
+  }
 
-    .download-buttons {
+  .download-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 16px 0;
+
+    .download-btn {
       display: flex;
-      gap: 12px;
-      margin-top: 8px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 48px;
+      background: $primary-color;
+      border-radius: 8px;
+      cursor: pointer;
+      gap: 4px;
+      transition: all 0.3s ease;
 
-      .download-btn {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        width: 83px;
-        height: 36px;
-        background: $primary-color;
-        border-radius: 10px;
-        cursor: pointer;
-        gap: 2px;
-        transition: all 0.3s ease;
+      &:hover {
+        opacity: 0.8;
+      }
 
-        &:hover {
-          opacity: 0.8;
-        }
+      .download-icon {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
 
-        .download-icon {
-          width: 16px;
-          height: 16px;
-          object-fit: contain;
-        }
-
-        .download-text {
-          color: #fff;
-          font-size: 10px;
-          font-weight: 500;
-          line-height: 1;
-          white-space: nowrap;
-        }
+      .download-text {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
       }
     }
   }
