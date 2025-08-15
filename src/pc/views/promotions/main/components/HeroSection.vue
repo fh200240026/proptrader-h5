@@ -18,6 +18,7 @@
           min-width="1.4rem"
           min-height="0.48rem"
           wrapper-color="#5062ca"
+          @click="handleLearnMore"
         />
       </motion.div>
     </div>
@@ -27,10 +28,17 @@
 <script setup>
 import { motion } from 'motion-v'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'HeroSection'
 })
+
+// 处理Learn More按钮点击
+const handleLearnMore = () => {
+  // 添加活动页learn more埋点
+  trackType4._trackLearnMore()
+}
 </script>
 
 <style lang="scss" scoped>

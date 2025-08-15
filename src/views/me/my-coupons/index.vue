@@ -93,6 +93,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 // import noCouponsImage from '@/assets/images/pic_no_coupons@2x.png'
 import noCouponsImage from '@/assets/images/common/no-data.png'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const myCouponsStore = useMyCouponsStore()
 const { loading: myCouponsLoading } = storeToRefs(myCouponsStore)
@@ -174,6 +175,9 @@ const fetchCoupons = async (isLoadMore = false) => {
 
 // 处理优惠券点击事件
 const handleCouponClick = coupon => {
+  // 添加优惠券项目点击埋点
+  trackType6._trackCouponItem(coupon.id)
+
   // 只有有效的优惠券才能点击跳转
   if (currentStatusTab.value === COUPON_STATE.VALID) {
     router.push({
@@ -264,6 +268,9 @@ watch(
 )
 
 onMounted(() => {
+  // 添加进入My Coupons页面埋点
+  trackType6._trackCoupons()
+
   fetchCoupons()
   fetchInviteLink()
 })

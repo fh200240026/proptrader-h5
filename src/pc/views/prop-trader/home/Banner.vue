@@ -61,6 +61,7 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_NAMES } from '@/constants/enums'
 import { useHomeNewStore } from '@/stores/home-new'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 // Import Swiper Vue.js components
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
@@ -130,10 +131,16 @@ const list = [
 ]
 
 const handleStartChallenge = () => {
+  // 添加用户中心>Home顶部>start challenge埋点
+  trackType6._trackHomeStart()
+
   router.push({ name: ROUTES.PC.ADD_CHALLENGE })
 }
 
 const handleFreeChallenge = () => {
+  // 添加用户中心>Home>free challenge埋点
+  trackType6._trackFreeChallenge()
+
   router.push({
     name: ROUTES.PC.ADD_CHALLENGE,
     query: { type: POPUP_NAMES.FIRST_1000, balance: 1000 }

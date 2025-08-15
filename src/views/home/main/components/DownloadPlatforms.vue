@@ -11,6 +11,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="download-button"
+          @click="handleDownloadClick(app)"
         >
           <img :src="app.icon" :alt="app.alt" />
         </a>
@@ -23,6 +24,7 @@
 import { ref } from 'vue'
 import iconIos from '@/assets/images/home/download/home-download-ios.png'
 import iconAndroid from '@/assets/images/home/download/home-download-android.png'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'DownloadPlatforms'
@@ -42,6 +44,16 @@ const appButtons = ref([
     url: 'https://play.google.com/store/apps/details?id=com.proptr.proptrader.android'
   }
 ])
+
+// 处理下载按钮点击
+const handleDownloadClick = app => {
+  // 添加下载埋点
+  if (app.id === 'app-store') {
+    trackType4._trackIOSDownload()
+  } else if (app.id === 'google-play') {
+    trackType4._trackAndroidDownload()
+  }
+}
 </script>
 
 <style lang="scss" scoped>

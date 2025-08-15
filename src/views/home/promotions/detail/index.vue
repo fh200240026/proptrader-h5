@@ -70,6 +70,7 @@ import { showToast, showLoadingToast, closeToast } from 'vant'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
 import Cookies from 'js-cookie'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
@@ -133,7 +134,11 @@ const handleParticipate = async () => {
   if (participateLoading.value) return
   console.log('promotion: ', promotion)
   try {
+    // 添加活动详情页participate now埋点
+    trackType4._trackParticipateNow(promotion.value?.promotionsId)
+
     if (!checkIsLogin()) return
+
     participateLoading.value = true
     // 跳转到add-challenge页面，并传递当前活动的价
     await router.push({

@@ -125,6 +125,7 @@ import { getFaqListApi } from '@/server/api/faq-list.js'
 import { useRouter } from 'vue-router'
 import { useFaqListStore } from '@/stores/faq-list'
 import { ROUTES } from '@/constants/routes'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 const { t } = useI18n()
 const activeTab = ref('vprop')
@@ -174,6 +175,13 @@ const tabsData = computed(() => ({
 const currentTab = computed(() => tabsData.value[activeTab.value])
 
 const handleDownload = async platform => {
+  // 添加下载埋点
+  if (platform === 'ios') {
+    trackType4._trackIOSDownload()
+  } else if (platform === 'android') {
+    trackType4._trackAndroidDownload()
+  }
+
   const platformLinks = DOWNLOAD_LINKS[activeTab.value]
 
   if (!platformLinks) {

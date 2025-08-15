@@ -20,7 +20,7 @@ import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_CODE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
-import { trackType3 } from '@/server/api/save-event-tracking-log'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 const emit = defineEmits(['close'])
 const router = useRouter()
@@ -28,12 +28,12 @@ const { checkIsLogin } = useAuthStore()
 
 // 弹窗弹起埋点
 onMounted(() => {
-  trackType3._trackFreeChallengePopup()
+  trackType4._trackFreeChallengePopup()
 })
 
 const handleStart = () => {
   // 点击免费挑战按钮埋点
-  trackType3._trackFreeChallengeClick()
+  trackType4._trackFreeChallengeClick()
 
   const isLogin = checkIsLogin()
   if (!isLogin) return

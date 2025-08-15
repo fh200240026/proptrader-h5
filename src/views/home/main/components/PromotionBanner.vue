@@ -112,7 +112,7 @@ const banners = computed(() => {
 // 处理banner点击，参照Banner.vue的实现
 const handleBannerClick = banner => {
   // 添加轮播图点击埋点
-  trackType3._trackBannerCarousel(banner.title || banner.name || `活动${banner.id}`)
+  trackType3._trackBannerCarousel(banner.id)
 
   const whiteList = ['1923254591629246465']
   if (!whiteList.includes(banner.id)) {

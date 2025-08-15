@@ -20,9 +20,9 @@ import { _isPCDevice } from '@/utils'
  * trackType1._trackCurrency('USD')           // 购买挑战相关
  * trackType2._trackLogin()                   // 头部导航相关
  * trackType3._trackFreeChallenge()           // 主页相关
- * trackType4._trackList('新年活动')           // 活动页相关
+ * trackType4._trackList('活动ID')           // 活动页相关
  * trackType5._trackLearnMore()               // affiliate页相关
- * trackType6._trackCouponItem('优惠券名称')   // 用户中心相关
+ * trackType6._trackCouponItem('优惠券ID')   // 用户中心相关
  * trackType7._trackRegister()                // 注册页相关
  * ```
  */
@@ -61,16 +61,17 @@ export const EVENT_TYPES = {
   HOME_VIDEO_PLAY: 3011, // 主页视频播放点位
   HOME_START_CHALLENGE: 3012, // 主页社区区域start challenge点位
 
-  // 活动页相关 (4001-4009)
+  // 活动页相关 (4001-4010)
   ACTIVITY_LEARN_MORE: 4001, // 活动页learn more点位
   ACTIVITY_LIST: 4002, // 活动页列表点位
   ACTIVITY_START_TRADING: 4003, // 活动页start trading点位
   ACTIVITY_DETAIL_NAV: 4004, // 活动详情页导航栏点位
   ACTIVITY_PARTICIPATE_NOW: 4005, // 活动详情页participate now点位
-  ACTIVITY_IOS_DOWNLOAD: 4006, // 活动页ios app下载点位
-  ACTIVITY_ANDROID_DOWNLOAD: 4007, // 活动页android app下载点位
+  IOS_DOWNLOAD: 4006, // ios app下载点位
+  ANDROID_DOWNLOAD: 4007, // android app下载点位
   HOME_FREE_CHALLENGE_POPUP: 4008, // 首页弹出免费挑战窗口点位
   HOME_FREE_CHALLENGE_CLICK: 4009, // 首页窗口点击免费挑战点位
+  PROMOTION_TAB: 4010, // Promotion的tab栏点位
 
   // affiliate页相关 (5001)
   AFFILIATE_LEARN_MORE: 5001, // affiliate页learn more点位
@@ -87,6 +88,7 @@ export const EVENT_TYPES = {
   USER_CENTER_COUPON_ITEM: 6009, // 用户中心>My Coupons>Coupon点位
   USER_CENTER_AFFILIATE: 6010, // 用户中心Affiliate点位
   USER_CENTER_BECOME_AFFILIATE: 6011, // 用户中心>Affiliate>Become Affiliate点位
+  USER_CENTER_VERIFY: 6012, // 用户中心右上角>Verify点位
 
   // 注册页相关 (7001-7004)
   REGISTER_WHATSAPP: 7001, // 注册页>Whatsapp点位
@@ -152,10 +154,11 @@ export function saveEventTrackingLogApi(params) {
   // 异步执行，不阻塞主流程
   Promise.resolve().then(async () => {
     try {
+      const deviceId = await getDeviceId()
       // 添加通用参数
       const commonParams = {
-        deviceId: params.deviceId || (await getDeviceId()),
-        platform: params.platform || getPlatform()
+        deviceId: deviceId || 'no_device_id',
+        platform: getPlatform()
       }
 
       await apiAdapter(
@@ -171,7 +174,7 @@ export function saveEventTrackingLogApi(params) {
       )
     } catch (error) {
       // 埋点失败不影响业务流程，只记录日志
-      console.warn('[埋点] 发送失败:', error.message, params)
+      console.warn('[埋点] 发送失败:', error, params)
     }
   })
 }
@@ -180,8 +183,8 @@ export function saveEventTrackingLogApi(params) {
  * 便捷埋点方法 - 数字编号说明：
  * trackType1: 购买挑战页面相关 (1001-1007)
  * trackType2: 头部导航相关 (2001-2005)
- * trackType3: 主页相关 (3001-3012, 4008-4009)
- * trackType4: 活动页相关 (4001-4007)
+ * trackType3: 主页相关 (3001-3012)
+ * trackType4: 活动页相关 (4001-4009)
  * trackType5: affiliate页相关 (5001)
  * trackType6: 用户中心相关 (6001-6011)
  * trackType7: 注册页相关 (7001-7004)
@@ -251,14 +254,14 @@ export const trackType2 = {
 }
 
 /**
- * 埋点追踪：主页相关 (3001-3012, 4008-4009)
+ * 埋点追踪：主页相关 (3001-3012)
  */
 export const trackType3 = {
   // 轮播图点击埋点
-  _trackBannerCarousel: activityName =>
+  _trackBannerCarousel: activityId =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.HOME_BANNER_CAROUSEL,
-      eventRemark: activityName
+      eventRemark: activityId
     }),
 
   // 付费挑战埋点
@@ -307,10 +310,10 @@ export const trackType3 = {
     }),
 
   // 活动列表埋点
-  _trackActivityList: activityName =>
+  _trackActivityList: activityId =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.HOME_ACTIVITY_LIST,
-      eventRemark: activityName
+      eventRemark: activityId
     }),
 
   // 了解更多埋点
@@ -329,6 +332,56 @@ export const trackType3 = {
   _trackStartChallenge: () =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.HOME_START_CHALLENGE
+    })
+}
+
+/**
+ * 埋点追踪：活动页相关 (4001-4010)
+ */
+export const trackType4 = {
+  // 活动页learn more埋点
+  _trackLearnMore: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ACTIVITY_LEARN_MORE
+    }),
+
+  // 活动页列表埋点
+  _trackList: activityId =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ACTIVITY_LIST,
+      eventRemark: activityId
+    }),
+
+  // 活动页start trading埋点
+  _trackStartTrading: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ACTIVITY_START_TRADING
+    }),
+
+  // 活动详情页导航栏埋点
+  _trackDetailNav: activityId =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ACTIVITY_DETAIL_NAV,
+      eventRemark: activityId
+    }),
+
+  // 活动详情页participate now埋点
+  _trackParticipateNow: activityId =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ACTIVITY_PARTICIPATE_NOW,
+      eventRemark: activityId
+    }),
+
+  // 活动页ios app下载埋点
+  _trackIOSDownload: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.IOS_DOWNLOAD
+    }),
+
+  // 活动页android app下载埋点
+  _trackAndroidDownload: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.ANDROID_DOWNLOAD
     }),
 
   // 免费挑战弹窗显示埋点
@@ -341,56 +394,12 @@ export const trackType3 = {
   _trackFreeChallengeClick: () =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.HOME_FREE_CHALLENGE_CLICK
-    })
-}
-
-/**
- * 埋点追踪：活动页相关 (4001-4007)
- */
-export const trackType4 = {
-  // 活动页learn more埋点
-  _trackLearnMore: () =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_LEARN_MORE
     }),
 
-  // 活动页列表埋点
-  _trackList: activityName =>
+  // Promotion的tab栏埋点
+  _trackPromotionTab: () =>
     saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_LIST,
-      eventRemark: activityName
-    }),
-
-  // 活动页start trading埋点
-  _trackStartTrading: () =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_START_TRADING
-    }),
-
-  // 活动详情页导航栏埋点
-  _trackDetailNav: activityName =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_DETAIL_NAV,
-      eventRemark: activityName
-    }),
-
-  // 活动详情页participate now埋点
-  _trackParticipateNow: activityName =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_PARTICIPATE_NOW,
-      eventRemark: activityName
-    }),
-
-  // 活动页ios app下载埋点
-  _trackIOSDownload: () =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_IOS_DOWNLOAD
-    }),
-
-  // 活动页android app下载埋点
-  _trackAndroidDownload: () =>
-    saveEventTrackingLogApi({
-      eventType: EVENT_TYPES.ACTIVITY_ANDROID_DOWNLOAD
+      eventType: EVENT_TYPES.PROMOTION_TAB
     })
 }
 
@@ -458,10 +467,10 @@ export const trackType6 = {
     }),
 
   // 用户中心>My Coupons>Coupon埋点
-  _trackCouponItem: couponName =>
+  _trackCouponItem: couponId =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.USER_CENTER_COUPON_ITEM,
-      eventRemark: couponName
+      eventRemark: couponId
     }),
 
   // 用户中心Affiliate埋点
@@ -474,6 +483,12 @@ export const trackType6 = {
   _trackBecomeAffiliate: () =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.USER_CENTER_BECOME_AFFILIATE
+    }),
+
+  // 用户中心右上角>Verify埋点
+  _trackVerify: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_VERIFY
     })
 }
 

@@ -39,11 +39,13 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { ROUTES } from '@/constants/routes'
 import router from '@/router'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { useI18n } from 'vue-i18n'
 import { useDeviceType } from '@/composables/useDeviceType'
+import { trackType2 } from '@/server/api/save-event-tracking-log'
 
 // 响应式状态
 const { data } = useAuthStore()
@@ -70,6 +72,13 @@ const formattedDescription = computed(() => {
 })
 
 const handleLogin = isRegister => {
+  // 添加登录注册按钮埋点
+  if (isRegister) {
+    trackType2._trackSignup()
+  } else {
+    trackType2._trackLogin()
+  }
+
   router.push({
     name: ROUTES.LOGIN,
     query: {

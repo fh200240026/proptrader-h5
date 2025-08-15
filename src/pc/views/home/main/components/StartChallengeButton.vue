@@ -26,6 +26,8 @@ import { ROUTES } from '@/constants/routes'
 import { BURIAL_POINT_TYPE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { computed } from 'vue'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
+
 const { checkIsLogin } = useAuthStore()
 
 const router = useRouter()
@@ -103,6 +105,9 @@ const ellipseClass = computed(() => ({
 
 // 点击按钮导航
 const navigate = () => {
+  // 添加社区区域start challenge埋点
+  trackType3._trackStartChallenge()
+
   if (!checkIsLogin()) return
 
   // 导航到目标页面

@@ -24,6 +24,7 @@ const startChallengeLoading = ref(false)
 // 处理开始挑战
 const handleStartChallenge = async balance => {
   if (startChallengeLoading.value) return
+
   try {
     startChallengeLoading.value = true
     await router.push({

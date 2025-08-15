@@ -631,6 +631,7 @@ import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
+import { trackType1 } from '@/server/api/save-event-tracking-log'
 
 const { t, tm } = useI18n()
 const accountPriceStore = useAccountPriceStore()
@@ -863,6 +864,13 @@ const onConfirm = async () => {
       return
     }
 
+    // 添加免费挑战或确认支付埋点
+    if (Number(currentPrice.value) === 0) {
+      trackType1._trackFree()
+    } else {
+      trackType1._trackConfirmPayment()
+    }
+
     addChallengeLoading.value = true
 
     // 参数验证
@@ -1085,6 +1093,9 @@ const discountedPrice = computed(() => {
 })
 
 onMounted(async () => {
+  // 添加货币选择埋点 (默认USD)
+  trackType1._trackCurrency('USD')
+
   await initializeData()
 
   // 预加载挽留弹窗所需的数据
@@ -1101,6 +1112,9 @@ const handleInstantPopupClosed = () => {
 }
 
 const handleBalanceChange = async value => {
+  // 添加账户余额选择埋点 - 与formData.balance保持一致
+  trackType1._trackBalance(value.toString())
+
   formData.balance = Number(value)
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -1115,10 +1129,16 @@ const handleBalanceChange = async value => {
 }
 
 const handleAccountTypeChange = value => {
+  // 添加账户类型选择埋点 - 与formData.accountType保持一致
+  trackType1._trackAccountType(value)
+
   formData.accountType = value
 }
 
 const handleChallengeTypeChange = value => {
+  // 添加挑战类型选择埋点 - 与formData.challengeType保持一致
+  trackType1._trackType(value.toString())
+
   formData.challengeType = Number(value)
 
   // 如果切换到instant类型，强制使用pro账户类型
@@ -1128,6 +1148,9 @@ const handleChallengeTypeChange = value => {
 }
 
 const handlePaymentMethodChange = async value => {
+  // 添加支付方式选择埋点 - 与formData.paymentMethod保持一致
+  trackType1._trackPaymentMethod(value.toString())
+
   formData.paymentMethod = Number(value)
   // 清空之前的实际金额
   actualAmountStore.resetState()
