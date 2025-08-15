@@ -19,7 +19,10 @@
       <div :class="ellipseClass" />
 
       <!-- 按钮文字 -->
-      <div class="text-wrapper" :style="textStyle">{{ text }}</div>
+      <div class="text-wrapper" :style="textStyle">
+        <van-loading v-if="props.loading" style="margin-right: 5px" size="12" />
+        {{ text }}
+      </div>
     </div>
   </motion.div>
 </template>
@@ -41,6 +44,14 @@ const props = defineProps({
   textColor: {
     type: String,
     default: '#fff'
+  },
+  textRadius: {
+    type: String,
+    default: null
+  },
+  textSize: {
+    type: String,
+    default: null
   },
   wrapperColor: {
     type: String,
@@ -66,6 +77,14 @@ const props = defineProps({
   hideShine: {
     type: Boolean,
     default: false
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  loading: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -89,7 +108,9 @@ const mainStyle = computed(() => ({
 }))
 
 const textStyle = computed(() => ({
-  color: props.textColor
+  color: props.textColor,
+  fontSize: props.textSize,
+  borderRadius: props.textRadius
 }))
 
 const ellipseClass = computed(() => ({
@@ -112,6 +133,7 @@ const handleMouseLeave = () => {
 }
 
 const handleClick = event => {
+  if (props.disabled || props.loading) return
   emit('click', event)
 }
 </script>
@@ -136,7 +158,7 @@ const handleClick = event => {
   &::before {
     content: '';
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     inset: -0.01rem;
     border-radius: calc(0.1rem + 0.02rem);
     background-image: conic-gradient(
@@ -353,6 +375,9 @@ const handleClick = event => {
     0 0.01rem 0.02rem rgb(0 0 0 / 50%),
     0 0 0.04rem rgba($primary-color, 0.3);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 // 响应式设计

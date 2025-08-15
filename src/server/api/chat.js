@@ -146,3 +146,45 @@ export async function isInputWhatsapp(params) {
     }
   )
 }
+
+/**
+ * 关键字列表
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function getCsKeywordVOList(params) {
+  return apiAdapter(
+    '/user/im/getCsKeywordVOList',
+    {
+      method: 'GET',
+      params,
+      useChatToken: true
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}
+
+/**
+ * 关键字问答列表
+ * @param {Object} params - 请求参数
+ * @returns {Promise}
+ */
+export async function getCsKeywordLogVOList(params) {
+  return apiAdapter(
+    '/user/im/getCsKeywordLogVOList',
+    {
+      method: 'GET',
+      params,
+      useChatToken: true
+    },
+    {
+      path: 'chat.js',
+      params,
+      delay: 2000
+    }
+  )
+}

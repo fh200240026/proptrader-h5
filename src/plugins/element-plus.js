@@ -29,6 +29,7 @@ import {
   ElProgress,
   ElCard,
   ElCollapse,
+  ElCollapseItem,
   ElPopover,
   ElEmpty,
   ElTabs,
@@ -116,6 +117,7 @@ const elementPlusPlugins = [
   ElMenuItem,
   ElSubMenu,
   ElImage,
+  ElCollapseItem,
 
   // 反馈组件
   ElAlert,

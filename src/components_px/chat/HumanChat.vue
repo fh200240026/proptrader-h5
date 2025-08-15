@@ -35,16 +35,16 @@
           @success="handleEvaluateSuccess"
         />
       </div>
-      <!-- <div v-if="!showEvaluate && allProblemKeywordList.length" class="keyword-list">
+      <div v-if="!showEvaluate && keywordList.length" class="keyword-list">
         <div
-          v-for="item in allProblemKeywordList"
-          :key="item.problemKeywordId"
+          v-for="item in keywordList"
+          :key="item.id"
           class="keyword-item"
-          @click="handleSend(item.keyword, 9, undefined, item.problemKeywordId)"
+          @click="handleKeyword(item)"
         >
-          {{ item.keyword }}
+          {{ item.typeName }}
         </div>
-      </div> -->
+      </div>
       <div style="width: 100%" class="input-con">
         <div class="chat-input" :style="{ borderRadius: successFile.length ? '10px' : '69px' }">
           <div v-if="successFile.length" class="image-group">
@@ -96,6 +96,7 @@
     <div v-if="showBottom" class="to-down" @click="handleDown">
       <el-icon><CaretBottom /></el-icon>
     </div>
+    <KeywordPanel v-if="choosedKeyword" :keyword="choosedKeyword" @clear="handleKeyword(null)" />
   </div>
 </template>
 
@@ -106,7 +107,7 @@ import dayjs from 'dayjs'
 import { storeToRefs } from 'pinia'
 import { CaretBottom, Link, Position } from '@element-plus/icons-vue'
 import { BASE_URL, WS_URL } from '@/config'
-import { getMessageList, sendAIIm, updateReadStatus } from '@/server/api/chat'
+import { getMessageList, sendAIIm, updateReadStatus, getCsKeywordVOList } from '@/server/api/chat'
 import useWs from '@/utils/useWs'
 import aiHeadImg from '@/assets/images/chat/ai_head.png'
 import aiHeadSmallImg from '@/assets/images/chat/ai_head_small.png'
@@ -116,8 +117,16 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { randomName, randomPhone } from './util'
 import MessageItem from './MessageItem.vue'
 import EvaluateItem from './EvaluateItem.vue'
+import KeywordPanel from './KeywordPanel.vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
+
+const props = defineProps({
+  isShow: {
+    type: Boolean,
+    default: true
+  }
+})
 
 const emit = defineEmits(['changeType'])
 const isInit = ref(true)
@@ -141,6 +150,8 @@ const isTicket = ref(false)
 const loading = ref(false)
 const total = ref(0)
 const messages = ref([])
+const choosedKeyword = ref(null)
+const keywordList = ref([])
 const hotProblemKeywordList = ref([])
 const allProblemKeywordList = ref([])
 const uploadHeader = {
@@ -148,6 +159,7 @@ const uploadHeader = {
 }
 const uploadUrl = `${BASE_URL}uploadFile`
 
+// 是否正在输入
 const inputingMessage = ref(false)
 let inputingTimer = null
 const handleSetInputing = () => {
@@ -170,8 +182,27 @@ const handleDown = async () => {
   containerRef.value.scrollTop = containerRef.value?.scrollHeight
 }
 
-let asyncTimer = null
+// 关键字
+const handleGetKeywordList = async () => {
+  const { code, data } = await getCsKeywordVOList()
+  if (code !== '0000') return
+  keywordList.value = data
+}
+handleGetKeywordList()
+
+const handleKeyword = item => {
+  choosedKeyword.value = item
+}
+
+watch(
+  () => props.isShow,
+  () => {
+    handleKeyword(null)
+  }
+)
+
 // 获取旧的消息，可翻页
+let asyncTimer = null
 const handleGetMessage = async () => {
   try {
     // 正在请求或者当前的total小于等于当前的messages长度，则不请求
@@ -492,6 +523,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   height: 100%;
+  position: relative;
 }
 
 .chat-user {
@@ -575,6 +607,7 @@ onBeforeUnmount(() => {
       color: #fff;
       border-radius: 15px;
       cursor: pointer;
+      white-space: nowrap;
     }
   }
 }
@@ -609,6 +642,7 @@ onBeforeUnmount(() => {
       color: #fff;
       border-radius: 15px;
       cursor: pointer;
+      white-space: nowrap;
     }
   }
 

@@ -338,14 +338,24 @@
         <div class="button-group">
           <!-- 操作按钮 -->
           <div class="action-btn-group">
-            <van-button
-              class="action-btn"
+            <!-- <van-button
+              class="action-btn primary-btn"
               :class="{ disabled: getCredentialsLoading(account) }"
               :loading="getCredentialsLoading(account)"
               :disabled="getCredentialsLoading(account)"
               @click="handleAction('credentials', account)"
               >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
-            >
+            > -->
+            <FlowButton
+              :text="t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO')"
+              :loading="getCredentialsLoading(account)"
+              :disabled="getCredentialsLoading(account)"
+              wrapperColor="#5062ca"
+              minHeight="32px"
+              @mousemove="handleActionButtonMouseMove"
+              @mouseleave="handleMouseLeave"
+              @click="handleAction('credentials', account)"
+            />
 
             <van-button
               class="action-btn"
@@ -471,7 +481,7 @@ import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
 import { storeToRefs } from 'pinia'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
-import FreeAccountQuizDialog from '@/components/common/FreeAccountQuizDialog.vue'
+import FlowButton from '@/pc/components/common/FlowButton.vue'
 import { ROUTES } from '@/constants/routes'
 import { triggerPopup } from '@/utils/popup-event'
 import { updatePopupApi } from '@/server/api/update-popup'
@@ -1941,6 +1951,7 @@ const showFortexVideo = url => {
         margin-top: 15px;
 
         .action-btn {
+          min-width: 80px;
           flex: 1;
           height: 36px;
           background: rgb(255 255 255 / 10%);
@@ -1951,7 +1962,10 @@ const showFortexVideo = url => {
           border: none;
           border-radius: 10px;
           line-height: normal;
-          min-width: 80px;
+          &.primary-btn {
+            background: $primary-color;
+            box-shadow: 0 0 10px 0 rgba($primary-color, 0.5);
+          }
         }
       }
 
