@@ -438,19 +438,56 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       UNCHALLENGED: 'Tidak Dilantik'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Kredensial Log Masuk',
+      TITLE: 'Maklumat Login',
+      SECTIONS: {
+        PLATFORM: 'Platform',
+        ACCOUNT_INFORMATION: 'Maklumat Akaun'
+      },
       LABELS: {
         LOGIN: 'Log Masuk:',
         MASTER_PASSWORD: 'Kata Laluan Utama',
-        READ_ONLY_PASSWORD: 'Kata Laluan Hanya Baca',
+        READ_ONLY_PASSWORD: 'Kata Laluan Baca Sahaja',
         SERVER: 'Pelayan:',
-        HOST: 'Host:'
+        HOST: 'Hos:'
       },
       BUTTONS: {
-        CHANGE: 'UBAH',
+        CHANGE: 'TUKAR',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Perdagangan Web'
+        WEB_TRADING: 'Dagangan Web',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablet',
+        START_TRADING_NOW: 'Mula Berdagang Sekarang',
+        BUY_NOW: 'Beli Sekarang'
+      },
+      BADGES: {
+        NEED: 'Perlu?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'Akaun cabaran percuma tidak boleh digunakan dengan platform MT5. Jika anda ingin menggunakan MT5, kami mengesyorkan anda membeli produk cabaran berikut:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Akaun Segera',
+          BALANCE: 'Baki: 500USD',
+          TYPE: 'Jenis: VBS Pro',
+          PRICE_TAG: 'Hanya $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'Akaun 2 Langkah',
+          BALANCE: 'Baki: 2000USD',
+          TYPE: 'Jenis: VBS Pro',
+          PRICE_TAG: 'Hanya $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Akaun Pendaki',
+          BALANCE: 'Baki: 2000USD',
+          TYPE: 'Jenis: VBS Pro',
+          PRICE_TAG: 'Langkah 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

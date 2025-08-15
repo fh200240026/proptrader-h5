@@ -437,18 +437,55 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     },
     CREDENTIALS_DIALOG: {
       TITLE: 'Thông tin đăng nhập',
+      SECTIONS: {
+        PLATFORM: 'Nền tảng',
+        ACCOUNT_INFORMATION: 'Thông tin tài khoản'
+      },
       LABELS: {
         LOGIN: 'Đăng nhập:',
         MASTER_PASSWORD: 'Mật khẩu chính',
-        READ_ONLY_PASSWORD: 'Mật khẩu chỉ đọc',
+        READ_ONLY_PASSWORD: 'Mật khẩu chỉ xem',
         SERVER: 'Máy chủ:',
         HOST: 'Máy chủ:'
       },
       BUTTONS: {
-        CHANGE: 'THAY ĐỔI',
+        CHANGE: 'Thay đổi',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Giao dịch web'
+        WEB_TRADING: 'Giao dịch web',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablet',
+        START_TRADING_NOW: 'Bắt đầu giao dịch ngay',
+        BUY_NOW: 'Mua ngay'
+      },
+      BADGES: {
+        NEED: 'Cần?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'Tài khoản thử thách miễn phí không thể sử dụng với nền tảng MT5. Nếu bạn muốn sử dụng MT5, vui lòng mua các sản phẩm thử thách sau:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Tài khoản Nhanh',
+          BALANCE: 'Số dư: 500USD',
+          TYPE: 'Loại: VBS Pro',
+          PRICE_TAG: 'Chỉ $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'Tài khoản 2 Bước',
+          BALANCE: 'Số dư: 2000USD',
+          TYPE: 'Loại: VBS Pro',
+          PRICE_TAG: 'Chỉ $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Tài khoản Leo núi',
+          BALANCE: 'Số dư: 2000USD',
+          TYPE: 'Loại: VBS Pro',
+          PRICE_TAG: 'Bước 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

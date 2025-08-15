@@ -450,7 +450,11 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       UNCHALLENGED: 'Unchallenged'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Login Credentials',
+      TITLE: 'Login Info',
+      SECTIONS: {
+        PLATFORM: 'Platform',
+        ACCOUNT_INFORMATION: 'Account Information'
+      },
       LABELS: {
         LOGIN: 'Login:',
         MASTER_PASSWORD: 'Master Password',
@@ -462,7 +466,40 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         CHANGE: 'CHANGE',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Web trading'
+        WEB_TRADING: 'Web trading',
+        WINDOWS: 'windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablet',
+        START_TRADING_NOW: 'Start Trading Now',
+        BUY_NOW: 'Buy Now'
+      },
+      BADGES: {
+        NEED: 'Need ?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'Free challenge accounts cannot be used with the MT5 platform. If you wish to use MT5, we recommend purchasing the following challenge products:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Instant Account',
+          BALANCE: 'Balance: 500USD',
+          TYPE: 'Type: VBS Pro',
+          PRICE_TAG: 'Just $ 9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: '2 Step Account',
+          BALANCE: 'Balance: 2000USD',
+          TYPE: 'Type: VBS Pro',
+          PRICE_TAG: 'Just $ 9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Climber Account',
+          BALANCE: 'Balance: 2000USD',
+          TYPE: 'Type: VBS Pro',
+          PRICE_TAG: 'Step 1 $ 2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

@@ -14,7 +14,7 @@
       <h2 class="dialog-inner-title">{{ currentPlatformInfo.title }}</h2>
 
       <!-- Platform 标题 -->
-      <h3 class="section-title">Platform</h3>
+      <h3 class="section-title">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SECTIONS.PLATFORM') }}</h3>
 
       <!-- 平台切换选项卡 -->
       <div class="platform-tabs">
@@ -51,7 +51,7 @@
                   font-family="Arial, sans-serif"
                 ></text>
               </svg>
-              <span class="badge-text">Need ?</span>
+              <span class="badge-text">{{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BADGES.NEED') }}</span>
             </div>
           </div>
         </div>
@@ -74,15 +74,15 @@
             @click="handleDownload('windows')"
           >
             <img :src="windowsIcon" class="platform-icon" />
-            Windows
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.WINDOWS') }}
           </el-button>
           <el-button type="primary" class="platform-button ios" @click="handleDownload('ios')">
             <img :src="iphoneIcon" class="platform-icon" />
-            iPhone/iPad
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.IPHONE_IPAD') }}
           </el-button>
           <el-button type="primary" class="platform-button mac" @click="handleDownload('ios')">
             <img :src="macIcon" class="platform-icon" />
-            Mac OS
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.MAC_OS') }}
           </el-button>
           <el-button
             type="primary"
@@ -90,7 +90,7 @@
             @click="handleDownload('android')"
           >
             <img :src="androidIcon" class="platform-icon" />
-            Android/Tablet
+            {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.ANDROID_TABLET') }}
           </el-button>
         </div>
       </div>
@@ -141,7 +141,7 @@
                 <span class="price-text">{{ product.priceTag }}</span>
               </div>
               <el-button type="primary" class="buy-button" @click="handleBuyNow(product)">
-                Buy Now
+                {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.BUY_NOW') }}
               </el-button>
             </div>
           </div>
@@ -151,7 +151,9 @@
       <!-- 免费账户Fortex平台或非免费账户显示正常凭证信息 -->
       <div v-else>
         <!-- Account Information 标题 -->
-        <h3 class="section-title">Account Information</h3>
+        <h3 class="section-title">
+          {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.SECTIONS.ACCOUNT_INFORMATION') }}
+        </h3>
 
         <div class="credentials-container">
           <div v-for="item in credentialItems" :key="item.type" class="credential-row">
@@ -217,7 +219,7 @@
       <!-- Web平台跳转按钮 -->
       <div v-if="selectedPlatform === 2" class="web-start-wrapper">
         <el-button type="primary" class="start-web-button" @click="handleDownload('web')">
-          Start Trading Now
+          {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.START_TRADING_NOW') }}
         </el-button>
       </div>
     </div>
@@ -333,7 +335,7 @@ const availablePlatforms = computed(() => {
 
   // 非免费账户，根据getPasswordApi返回的平台类型显示
   if (platformData.value.tradePlatform === 0) {
-    return [mt5Platform, webPlatform]
+    return [webPlatform, mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
     return [fortexPlatform, webPlatform]
@@ -389,35 +391,36 @@ const isFreeChallenge = computed(() => {
   return props.account?.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
 })
 
-// 免费账户MT5限制说明（写死文案，后续统一抽取到i18n）
-const freeMt5RestrictionText =
-  'Free challenge accounts cannot be used with the MT5 platform. If you wish to use MT5, we recommend purchasing the following challenge products:'
+// 免费账户MT5限制说明
+const freeMt5RestrictionText = computed(() =>
+  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FREE_MT5.RESTRICTION_MESSAGE')
+)
 
-// 推荐产品数据（写死文案，后续统一抽取到i18n）
+// 推荐产品数据
 const recommendedProducts = computed(() => [
   {
-    title: 'Instant Account',
-    balance: 'Balance: 500USD',
-    type: 'Type: VBS Pro',
-    priceTag: 'Just $ 9.9',
+    title: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.INSTANT_ACCOUNT.TITLE'),
+    balance: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.INSTANT_ACCOUNT.BALANCE'),
+    type: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.INSTANT_ACCOUNT.TYPE'),
+    priceTag: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.INSTANT_ACCOUNT.PRICE_TAG'),
     challengeType: 3,
     balanceAmount: 500,
     accountType: 'pro'
   },
   {
-    title: '2 Step Account',
-    balance: 'Balance: 2000USD',
-    type: 'Type: VBS Pro',
-    priceTag: 'Just $ 9.9',
+    title: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.TWO_STEP_ACCOUNT.TITLE'),
+    balance: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.TWO_STEP_ACCOUNT.BALANCE'),
+    type: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.TWO_STEP_ACCOUNT.TYPE'),
+    priceTag: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.TWO_STEP_ACCOUNT.PRICE_TAG'),
     challengeType: 0,
     balanceAmount: 2000,
     accountType: 'pro'
   },
   {
-    title: 'Climber Account',
-    balance: 'Balance: 2000USD',
-    type: 'Type: VBS Pro',
-    priceTag: 'Step 1 $ 2.99',
+    title: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.CLIMBER_ACCOUNT.TITLE'),
+    balance: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.CLIMBER_ACCOUNT.BALANCE'),
+    type: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.CLIMBER_ACCOUNT.TYPE'),
+    priceTag: t('ACCOUNT_LIST.CREDENTIALS_DIALOG.PRODUCTS.CLIMBER_ACCOUNT.PRICE_TAG'),
     challengeType: 4,
     balanceAmount: 2000,
     accountType: 'pro'
@@ -948,7 +951,6 @@ const handleBuyNow = product => {
           height: 34px;
           margin: 3px 0 0 3px;
           color: #fff;
-          font-family: Poppins;
           font-size: 12px;
           font-weight: 400;
           text-align: center;
@@ -1132,7 +1134,7 @@ const handleBuyNow = product => {
       font-style: normal;
       line-height: 26px; /* 216.667% */
       &:hover {
-        color: $primary-color-pc;
+        color: $primary-color;
       }
     }
 
@@ -1154,7 +1156,6 @@ const handleBuyNow = product => {
         padding: 18px 10px;
         background: $primary-color;
         color: white;
-        font-family: Poppins;
         font-size: 14px;
         font-weight: 400;
         min-height: 48px;

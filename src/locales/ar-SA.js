@@ -438,9 +438,13 @@ export const TEXTS = {
       UNCHALLENGED: 'غير متحدى'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'بيانات تسجيل الدخول',
+      TITLE: 'معلومات تسجيل الدخول',
+      SECTIONS: {
+        PLATFORM: 'المنصة',
+        ACCOUNT_INFORMATION: 'معلومات الحساب'
+      },
       LABELS: {
-        LOGIN: 'تسجيل الدخول:',
+        LOGIN: 'اسم المستخدم:',
         MASTER_PASSWORD: 'كلمة المرور الرئيسية',
         READ_ONLY_PASSWORD: 'كلمة مرور القراءة فقط',
         SERVER: 'الخادم:',
@@ -448,9 +452,42 @@ export const TEXTS = {
       },
       BUTTONS: {
         CHANGE: 'تغيير',
-        ANDROID: 'Android',
-        IOS: 'IOS',
-        WEB_TRADING: 'تداول الويب'
+        ANDROID: 'أندرويد',
+        IOS: 'آي أو إس',
+        WEB_TRADING: 'تداول عبر الويب',
+        WINDOWS: 'ويندوز',
+        MAC_OS: 'ماك أو إس',
+        IPHONE_IPAD: 'آيفون/آيباد',
+        ANDROID_TABLET: 'أندرويد/جهاز لوحي',
+        START_TRADING_NOW: 'ابدأ التداول الآن',
+        BUY_NOW: 'اشترِ الآن'
+      },
+      BADGES: {
+        NEED: 'بحاجة؟'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'لا يمكن استخدام حسابات التحدي المجانية مع منصة MT5. إذا كنت ترغب في استخدام MT5، نوصي بشراء منتجات التحدي التالية:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'حساب فوري',
+          BALANCE: 'الرصيد: 500 دولار أمريكي',
+          TYPE: 'النوع: VBS Pro',
+          PRICE_TAG: 'فقط 9.9 دولار'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'حساب خطوتين',
+          BALANCE: 'الرصيد: 2000 دولار أمريكي',
+          TYPE: 'النوع: VBS Pro',
+          PRICE_TAG: 'فقط 9.9 دولار'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'حساب المتسلق',
+          BALANCE: 'الرصيد: 2000 دولار أمريكي',
+          TYPE: 'النوع: VBS Pro',
+          PRICE_TAG: 'الخطوة 1: 2.99 دولار'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD: 'استخدم كلمة المرور هذه لتسجيل الدخول إلى حسابك لتنفيذ وإدارة الصفقات.',

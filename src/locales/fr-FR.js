@@ -442,7 +442,11 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       UNCHALLENGED: 'Non défié'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Identifiants de connexion',
+      TITLE: 'Informations de connexion',
+      SECTIONS: {
+        PLATFORM: 'Plateforme',
+        ACCOUNT_INFORMATION: 'Informations du compte'
+      },
       LABELS: {
         LOGIN: 'Identifiant :',
         MASTER_PASSWORD: 'Mot de passe principal',
@@ -454,7 +458,40 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         CHANGE: 'MODIFIER',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Trading web'
+        WEB_TRADING: 'Trading Web',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablette',
+        START_TRADING_NOW: 'Commencer à trader maintenant',
+        BUY_NOW: 'Acheter maintenant'
+      },
+      BADGES: {
+        NEED: 'Nécessaire ?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          "Les comptes défi gratuits ne peuvent pas être utilisés avec la plateforme MT5. Si vous souhaitez utiliser MT5, nous vous recommandons d'acheter les produits de défi suivants :"
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Compte instantané',
+          BALANCE: 'Solde : 500USD',
+          TYPE: 'Type : VBS Pro',
+          PRICE_TAG: 'Seulement 9,9 $'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'Compte en 2 étapes',
+          BALANCE: 'Solde : 2000USD',
+          TYPE: 'Type : VBS Pro',
+          PRICE_TAG: 'Seulement 9,9 $'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Compte Grimpeur',
+          BALANCE: 'Solde : 2000USD',
+          TYPE: 'Type : VBS Pro',
+          PRICE_TAG: 'Étape 1 2,99 $'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:
