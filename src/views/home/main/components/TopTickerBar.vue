@@ -80,6 +80,8 @@ onMounted(async () => {
   overflow: hidden;
   background: linear-gradient(90deg, #658ad4 0%, #75a3ff 51.11%, #6128e5 100%);
   font-family: Poppins;
+  margin-top: calc(env(safe-area-inset-top));
+  margin-top: calc(constant(safe-area-inset-top));
 
   * {
     font-family: Poppins;

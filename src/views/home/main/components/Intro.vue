@@ -1,5 +1,8 @@
 <template>
-  <div class="intro-container" :class="{ 'has-ticker-bar': hasBanners }">
+  <div
+    class="intro-container"
+    :class="{ 'has-ticker-bar': hasBanners, 'has-top-ticker': showTopTickerBar }"
+  >
     <!-- 主要内容区域 -->
     <div class="intro-content">
       <div class="title-section">
@@ -32,6 +35,7 @@ import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
 import { detectDeviceType } from '@/composables/useDeviceType'
 import { useEventListStore } from '@/stores/event-list'
+import { useTopTickerBar } from '@/composables/useTopTickerBar'
 
 const router = useRouter()
 const eventListStore = useEventListStore()
@@ -40,6 +44,9 @@ import { useHomeNewStore } from '@/stores/home-new'
 
 const homeNewStore = useHomeNewStore()
 const { homeData } = storeToRefs(homeNewStore)
+
+// 顶部公告条状态
+const { showTopTickerBar } = useTopTickerBar()
 
 // 响应式状态
 const isLoggedIn = ref(false)
@@ -243,10 +250,24 @@ defineOptions({
   padding: 72px 30px 0; // 40px 原始padding + 32px TopTickerBar高度
 }
 
+// 当有顶部公告条时调整padding
+.intro-container.has-top-ticker {
+  padding-top: 82px; // 40px 原始padding + 42px 顶部公告条高度
+}
+
+// 同时有顶部公告条和TopTickerBar时的padding
+.intro-container.has-top-ticker.has-ticker-bar {
+  padding-top: 114px; // 40px 原始padding + 42px 顶部公告条高度 + 32px TopTickerBar高度
+}
+
 // 响应式调整以适配TopTickerBar的高度变化
 @media (width <= 376px) {
   .intro-container.has-ticker-bar {
     padding: 70px 30px 0; // 40px 原始padding + 30px TopTickerBar高度(376px屏幕下)
+  }
+
+  .intro-container.has-top-ticker.has-ticker-bar {
+    padding-top: 112px; // 40px 原始padding + 42px 顶部公告条高度 + 30px TopTickerBar高度(376px屏幕下)
   }
 }
 </style>
