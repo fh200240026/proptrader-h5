@@ -266,7 +266,7 @@ import CertificateDialog from '@/views/account/main/components/CertificateDialog
 import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
-import FlowButton from '@/pc/components/common/FlowButton.vue'
+import FlowButton from './PCFlowButton.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const {
@@ -1075,10 +1075,9 @@ const handleChangePassword = type => {
         }
 
         .btn-login {
-          background-color: $primary-color;
           &.ani-btn {
             width: 130px;
-            height: 34px;
+            height: 30px;
             border-radius: 4px;
           }
         }
