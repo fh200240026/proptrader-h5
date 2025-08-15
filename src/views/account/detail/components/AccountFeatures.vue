@@ -99,7 +99,6 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -124,8 +123,6 @@ const props = defineProps({
 // 图标资源
 const passIcon = new URL('@/assets/images/icon_pass@2x.png', import.meta.url).href
 const notPassIcon = new URL('@/assets/images/icon_no@2x.png', import.meta.url).href
-const checkIcon = new URL('@/assets/images/icon_check@2x.png', import.meta.url).href
-const crossIcon = new URL('@/assets/images/icon_cross@2x.png', import.meta.url).href
 </script>
 
 <style lang="scss" scoped>
