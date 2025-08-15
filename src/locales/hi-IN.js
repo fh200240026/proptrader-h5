@@ -438,11 +438,15 @@ export const TEXTS = {
       UNCHALLENGED: 'अचैलेंज्ड'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'लॉगिन क्रेडेंशियल्स',
+      TITLE: 'लॉगिन जानकारी',
+      SECTIONS: {
+        PLATFORM: 'प्लेटफ़ॉर्म',
+        ACCOUNT_INFORMATION: 'खाता जानकारी'
+      },
       LABELS: {
         LOGIN: 'लॉगिन:',
         MASTER_PASSWORD: 'मास्टर पासवर्ड',
-        READ_ONLY_PASSWORD: 'रीड-ओनली पासवर्ड',
+        READ_ONLY_PASSWORD: 'केवल पढ़ने के लिए पासवर्ड',
         SERVER: 'सर्वर:',
         HOST: 'होस्ट:'
       },
@@ -450,7 +454,40 @@ export const TEXTS = {
         CHANGE: 'बदलें',
         ANDROID: 'एंड्रॉइड',
         IOS: 'आईओएस',
-        WEB_TRADING: 'वेब ट्रेडिंग'
+        WEB_TRADING: 'वेब ट्रेडिंग',
+        WINDOWS: 'विंडोज़',
+        MAC_OS: 'मैक ओएस',
+        IPHONE_IPAD: 'आईफोन/आईपैड',
+        ANDROID_TABLET: 'एंड्रॉइड/टैबलेट',
+        START_TRADING_NOW: 'अभी ट्रेडिंग शुरू करें',
+        BUY_NOW: 'अभी खरीदें'
+      },
+      BADGES: {
+        NEED: 'जरूरत है?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'फ्री चैलेंज खाते MT5 प्लेटफ़ॉर्म के साथ उपयोग नहीं किए जा सकते। यदि आप MT5 का उपयोग करना चाहते हैं, तो हम निम्नलिखित चैलेंज उत्पाद खरीदने की सलाह देते हैं:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'इंस्टेंट खाता',
+          BALANCE: 'बैलेंस: 500USD',
+          TYPE: 'प्रकार: VBS प्रो',
+          PRICE_TAG: 'सिर्फ $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: '2-स्टेप खाता',
+          BALANCE: 'बैलेंस: 2000USD',
+          TYPE: 'प्रकार: VBS प्रो',
+          PRICE_TAG: 'सिर्फ $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'क्लाइम्बर खाता',
+          BALANCE: 'बैलेंस: 2000USD',
+          TYPE: 'प्रकार: VBS प्रो',
+          PRICE_TAG: 'चरण 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

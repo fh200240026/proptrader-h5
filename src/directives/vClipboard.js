@@ -1,6 +1,26 @@
 import Clipboard from 'clipboard'
 import { showToast } from 'vant'
+import { ElMessage } from 'element-plus'
 import { t } from '@/plugins/i18n'
+import { _isPCDevice } from '@/utils/index'
+
+// 根据设备类型显示提示消息
+const showMessage = (message, type = 'success') => {
+  if (_isPCDevice()) {
+    // PC端使用 Element Plus
+    if (type === 'success') {
+      ElMessage.success(message)
+    } else {
+      ElMessage.error(message)
+    }
+  } else {
+    // 移动端使用 Vant Toast
+    showToast({
+      message,
+      position: 'middle'
+    })
+  }
+}
 
 // 获取要复制的文本内容
 const getCopyText = (trigger, className) => {
@@ -40,18 +60,12 @@ export const vClipboard = {
 
     // 复制成功回调
     clipboard.on('success', () => {
-      showToast({
-        message: t('COMMON.COPY_SUCCESS'),
-        position: 'middle'
-      })
+      showMessage(t('COMMON.COPY_SUCCESS'), 'success')
     })
 
     // 复制失败回调
     clipboard.on('error', () => {
-      showToast({
-        message: t('COMMON.COPY_FAILED'),
-        position: 'middle'
-      })
+      showMessage(t('COMMON.COPY_FAILED'), 'error')
     })
 
     // 存储 clipboard 实例以便后续清理

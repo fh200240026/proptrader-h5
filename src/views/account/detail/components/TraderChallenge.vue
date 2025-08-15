@@ -59,7 +59,11 @@
   </div>
 
   <!-- 登录凭证弹窗 -->
-  <login-credentials-dialog v-model="showCredentialsDialog" :login="account?.currentLogin" />
+  <login-credentials-dialog
+    v-model="showCredentialsDialog"
+    :login="account?.currentLogin"
+    :account="account"
+  />
 </template>
 
 <script setup>

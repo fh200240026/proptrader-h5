@@ -131,14 +131,6 @@ onMounted(() => {
   checkIsMobile()
 })
 
-// 监听数据重置后自动恢复
-watch([() => faqListData.value, loading], () => {
-  const data = faqListData.value
-  if ((!data || !Array.isArray(data.data) || data.data.length === 0) && !loading.value) {
-    fetchFaqList()
-  }
-})
-
 const router = useRouter()
 const activeNames = ref({})
 
@@ -150,6 +142,10 @@ watch(searchQuery, () => {
     itemIndex: null,
     question: null
   }
+  // 重新获取数据以确保最新
+  fetchFaqList({
+    question: searchQuery.value
+  })
 })
 
 // 修改点击状态记录的结构

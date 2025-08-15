@@ -434,19 +434,56 @@ export const TEXTS = {
       UNCHALLENGED: 'ยังไม่ได้ท้าทาย'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'ข้อมูลการเข้าสู่ระบบ',
+      TITLE: 'ข้อมูลเข้าสู่ระบบ',
+      SECTIONS: {
+        PLATFORM: 'แพลตฟอร์ม',
+        ACCOUNT_INFORMATION: 'ข้อมูลบัญชี'
+      },
       LABELS: {
         LOGIN: 'เข้าสู่ระบบ:',
         MASTER_PASSWORD: 'รหัสผ่านหลัก',
-        READ_ONLY_PASSWORD: 'รหัสผ่านสำหรับอ่านอย่างเดียว',
+        READ_ONLY_PASSWORD: 'รหัสผ่านแบบอ่านอย่างเดียว',
         SERVER: 'เซิร์ฟเวอร์:',
         HOST: 'โฮสต์:'
       },
       BUTTONS: {
         CHANGE: 'เปลี่ยน',
-        ANDROID: 'Android',
-        IOS: 'IOS',
-        WEB_TRADING: 'การซื้อขายบนเว็บ'
+        ANDROID: 'แอนดรอยด์',
+        IOS: 'ไอโอเอส',
+        WEB_TRADING: 'เทรดผ่านเว็บ',
+        WINDOWS: 'วินโดวส์',
+        MAC_OS: 'แมคโอเอส',
+        IPHONE_IPAD: 'ไอโฟน/ไอแพด',
+        ANDROID_TABLET: 'แอนดรอยด์/แท็บเล็ต',
+        START_TRADING_NOW: 'เริ่มเทรดเลย',
+        BUY_NOW: 'ซื้อเลย'
+      },
+      BADGES: {
+        NEED: 'ต้องการ?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'บัญชีทดลองฟรีไม่สามารถใช้กับแพลตฟอร์ม MT5 ได้ หากต้องการใช้ MT5 กรุณาซื้อผลิตภัณฑ์ความท้าทายต่อไปนี้:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'บัญชีทันที',
+          BALANCE: 'ยอดเงิน: 500USD',
+          TYPE: 'ประเภท: VBS Pro',
+          PRICE_TAG: 'เพียง $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'บัญชี 2 ขั้นตอน',
+          BALANCE: 'ยอดเงิน: 2000USD',
+          TYPE: 'ประเภท: VBS Pro',
+          PRICE_TAG: 'เพียง $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'บัญชีนักปีนเขา',
+          BALANCE: 'ยอดเงิน: 2000USD',
+          TYPE: 'ประเภท: VBS Pro',
+          PRICE_TAG: 'ขั้นที่ 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

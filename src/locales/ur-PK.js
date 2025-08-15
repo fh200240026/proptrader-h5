@@ -454,10 +454,14 @@ export const TEXTS = {
       UNCHALLENGED: 'غیر چیلنجڈ'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'لاگ ان کی تفصیلات',
+      TITLE: 'لاگ ان معلومات',
+      SECTIONS: {
+        PLATFORM: 'پلیٹ فارم',
+        ACCOUNT_INFORMATION: 'اکاؤنٹ کی معلومات'
+      },
       LABELS: {
         LOGIN: 'لاگ ان:',
-        MASTER_PASSWORD: 'ماسٹر پاس ورڈ',
+        MASTER_PASSWORD: 'مرکزی پاس ورڈ',
         READ_ONLY_PASSWORD: 'صرف پڑھنے کا پاس ورڈ',
         SERVER: 'سرور:',
         HOST: 'ہوسٹ:'
@@ -466,7 +470,40 @@ export const TEXTS = {
         CHANGE: 'تبدیل کریں',
         ANDROID: 'اینڈرائیڈ',
         IOS: 'آئی او ایس',
-        WEB_TRADING: 'ویب ٹریڈنگ'
+        WEB_TRADING: 'ویب ٹریڈنگ',
+        WINDOWS: 'ونڈوز',
+        MAC_OS: 'میک او ایس',
+        IPHONE_IPAD: 'آئی فون/آئی پیڈ',
+        ANDROID_TABLET: 'اینڈرائیڈ/ٹیبلیٹ',
+        START_TRADING_NOW: 'ابھی ٹریڈنگ شروع کریں',
+        BUY_NOW: 'ابھی خریدیں'
+      },
+      BADGES: {
+        NEED: 'ضرورت ہے؟'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'فری چیلنج اکاؤنٹس کو MT5 پلیٹ فارم کے ساتھ استعمال نہیں کیا جا سکتا۔ اگر آپ MT5 استعمال کرنا چاہتے ہیں تو ہم مندرجہ ذیل چیلنج پراڈکٹس خریدنے کی تجویز دیتے ہیں:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'انسٹنٹ اکاؤنٹ',
+          BALANCE: 'بیلنس: 500USD',
+          TYPE: 'قسم: VBS Pro',
+          PRICE_TAG: 'صرف $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'ٹو اسٹیپ اکاؤنٹ',
+          BALANCE: 'بیلنس: 2000USD',
+          TYPE: 'قسم: VBS Pro',
+          PRICE_TAG: 'صرف $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'کوہ پیما اکاؤنٹ',
+          BALANCE: 'بیلنس: 2000USD',
+          TYPE: 'قسم: VBS Pro',
+          PRICE_TAG: 'اسٹیپ 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

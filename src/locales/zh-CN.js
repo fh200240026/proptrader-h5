@@ -441,19 +441,55 @@ export const TEXTS = {
       UNCHALLENGED: '未挑战'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: '登录凭证',
+      TITLE: '登录信息',
+      SECTIONS: {
+        PLATFORM: '平台',
+        ACCOUNT_INFORMATION: '账户信息'
+      },
       LABELS: {
-        LOGIN: '登录:',
+        LOGIN: '登录账号：',
         MASTER_PASSWORD: '主密码',
         READ_ONLY_PASSWORD: '只读密码',
-        SERVER: '服务器:',
-        HOST: '主机:'
+        SERVER: '服务器：',
+        HOST: '主机：'
       },
       BUTTONS: {
         CHANGE: '修改',
         ANDROID: '安卓',
-        IOS: 'IOS',
-        WEB_TRADING: '网页交易'
+        IOS: '苹果',
+        WEB_TRADING: '网页交易',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: '安卓/平板',
+        START_TRADING_NOW: '立即开始交易',
+        BUY_NOW: '立即购买'
+      },
+      BADGES: {
+        NEED: '需要？'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE: '免费挑战账户无法在MT5平台使用。如需使用MT5，建议购买以下挑战产品：'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: '极速账户',
+          BALANCE: '余额：500美元',
+          TYPE: '类型：VBS Pro',
+          PRICE_TAG: '仅需 $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: '两步账户',
+          BALANCE: '余额：2000美元',
+          TYPE: '类型：VBS Pro',
+          PRICE_TAG: '仅需 $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: '攀登者账户',
+          BALANCE: '余额：2000美元',
+          TYPE: '类型：VBS Pro',
+          PRICE_TAG: '第一步 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD: '使用此密码登录您的账户以执行和管理交易。',

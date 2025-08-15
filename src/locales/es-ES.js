@@ -443,19 +443,56 @@ Puntuación de Consistencia = (1-(800/1400))x100 = 43%.）`
       UNCHALLENGED: 'Sin desafiar'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Credenciales de inicio de sesión',
+      TITLE: 'Información de inicio de sesión',
+      SECTIONS: {
+        PLATFORM: 'Plataforma',
+        ACCOUNT_INFORMATION: 'Información de la cuenta'
+      },
       LABELS: {
-        LOGIN: 'Inicio de sesión:',
-        MASTER_PASSWORD: 'Contraseña principal',
+        LOGIN: 'Usuario:',
+        MASTER_PASSWORD: 'Contraseña maestra',
         READ_ONLY_PASSWORD: 'Contraseña de solo lectura',
         SERVER: 'Servidor:',
-        HOST: 'Anfitrión:'
+        HOST: 'Host:'
       },
       BUTTONS: {
         CHANGE: 'CAMBIAR',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Trading web'
+        WEB_TRADING: 'Trading web',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablet',
+        START_TRADING_NOW: 'Comenzar a operar ahora',
+        BUY_NOW: 'Comprar ahora'
+      },
+      BADGES: {
+        NEED: '¿Necesario?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'Las cuentas de desafío gratuitas no pueden usarse con la plataforma MT5. Si desea usar MT5, le recomendamos adquirir los siguientes productos de desafío:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Cuenta instantánea',
+          BALANCE: 'Saldo: 500USD',
+          TYPE: 'Tipo: VBS Pro',
+          PRICE_TAG: 'Solo $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'Cuenta de 2 pasos',
+          BALANCE: 'Saldo: 2000USD',
+          TYPE: 'Tipo: VBS Pro',
+          PRICE_TAG: 'Solo $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Cuenta de escalador',
+          BALANCE: 'Saldo: 2000USD',
+          TYPE: 'Tipo: VBS Pro',
+          PRICE_TAG: 'Paso 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

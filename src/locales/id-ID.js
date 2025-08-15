@@ -438,7 +438,11 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       UNCHALLENGED: 'Belum Ditantang'
     },
     CREDENTIALS_DIALOG: {
-      TITLE: 'Kredensial Login',
+      TITLE: 'Info Login',
+      SECTIONS: {
+        PLATFORM: 'Platform',
+        ACCOUNT_INFORMATION: 'Informasi Akun'
+      },
       LABELS: {
         LOGIN: 'Login:',
         MASTER_PASSWORD: 'Kata Sandi Utama',
@@ -447,10 +451,43 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         HOST: 'Host:'
       },
       BUTTONS: {
-        CHANGE: 'UBAH',
+        CHANGE: 'Ubah',
         ANDROID: 'Android',
         IOS: 'IOS',
-        WEB_TRADING: 'Trading Web'
+        WEB_TRADING: 'Trading Web',
+        WINDOWS: 'Windows',
+        MAC_OS: 'Mac OS',
+        IPHONE_IPAD: 'iPhone/iPad',
+        ANDROID_TABLET: 'Android/Tablet',
+        START_TRADING_NOW: 'Mulai Trading Sekarang',
+        BUY_NOW: 'Beli Sekarang'
+      },
+      BADGES: {
+        NEED: 'Butuh?'
+      },
+      FREE_MT5: {
+        RESTRICTION_MESSAGE:
+          'Akun tantangan gratis tidak dapat digunakan dengan platform MT5. Jika Anda ingin menggunakan MT5, kami sarankan membeli produk tantangan berikut:'
+      },
+      PRODUCTS: {
+        INSTANT_ACCOUNT: {
+          TITLE: 'Akun Instan',
+          BALANCE: 'Saldo: 500USD',
+          TYPE: 'Tipe: VBS Pro',
+          PRICE_TAG: 'Hanya $9.9'
+        },
+        TWO_STEP_ACCOUNT: {
+          TITLE: 'Akun 2 Langkah',
+          BALANCE: 'Saldo: 2000USD',
+          TYPE: 'Tipe: VBS Pro',
+          PRICE_TAG: 'Hanya $9.9'
+        },
+        CLIMBER_ACCOUNT: {
+          TITLE: 'Akun Pendaki',
+          BALANCE: 'Saldo: 2000USD',
+          TYPE: 'Tipe: VBS Pro',
+          PRICE_TAG: 'Langkah 1 $2.99'
+        }
       },
       TOOLTIPS: {
         MASTER_PASSWORD:

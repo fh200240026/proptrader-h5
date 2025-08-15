@@ -126,6 +126,7 @@
     <PCLoginCredentialsDialog
       v-model:visible="showCredentialsDialog"
       :login="getLoginForCredentials"
+      :account="currentAccount || tradeDetail"
       @change-password="handleChangePassword"
     />
 

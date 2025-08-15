@@ -289,6 +289,7 @@ $scroll-height: 175px;
       position: absolute;
       top: 0;
       right: 0;
+      z-index: 1;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -322,16 +323,18 @@ $scroll-height: 175px;
     position: absolute;
     right: -96px;
     bottom: -53px;
+    z-index: 0;
     width: 274px;
     height: 221px;
     pointer-events: none;
   }
 
   .left {
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 16px;
     flex: 1;
+    gap: 16px;
 
     @media (width <= 1500px) {
       flex-direction: column;
@@ -428,6 +431,7 @@ $scroll-height: 175px;
 
   .right {
     position: relative;
+    z-index: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;

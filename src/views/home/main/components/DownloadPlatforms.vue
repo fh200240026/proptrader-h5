@@ -35,7 +35,7 @@ const appButtons = ref([
     id: 'app-store',
     icon: iconIos,
     alt: 'Download on the App Store',
-    url: 'https://playgoogle.vproptrader.com/web'
+    url: 'https://apps.apple.com/us/app/vproptrader/id6749660179'
   },
   {
     id: 'google-play',
