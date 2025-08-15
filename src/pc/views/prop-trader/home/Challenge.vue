@@ -227,6 +227,7 @@ import { CircleCloseFilled, ArrowDown } from '@element-plus/icons-vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const router = useRouter()
 const { t } = useI18n()
@@ -684,6 +685,9 @@ const getEmbedVideoUrl = videoUrl => {
 }
 
 const handleStartChallenge = () => {
+  // 添加用户中心>Home底部>start challenge埋点
+  trackType6._trackHomeBottomStart()
+
   // 根据leverage值确定accountType
   const accountType = leverage.value === 100 ? 'basic' : 'pro'
 
@@ -980,6 +984,10 @@ const handleStartChallenge = () => {
     border: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
   }
 }
 </style>
