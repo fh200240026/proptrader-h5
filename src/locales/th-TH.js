@@ -425,7 +425,9 @@ export const TEXTS = {
     BUTTONS: {
       CREDENTIALS: 'ข้อมูลประจำตัว',
       LOGIN_INFO: 'Login Info',
-      DETAIL: 'รายละเอียด'
+      DETAIL: 'รายละเอียด',
+      CERTIFICATE: 'หนังสือรับรอง',
+      TRADING: 'การซื้อขาย'
     },
     FILTER: {
       ALL: 'ทั้งหมด',
@@ -461,27 +463,29 @@ export const TEXTS = {
       BADGES: {
         NEED: 'ต้องการ?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'บัญชีทดลองฟรีไม่สามารถใช้กับแพลตฟอร์ม MT5 ได้ หากต้องการใช้ MT5 กรุณาซื้อผลิตภัณฑ์ความท้าทายต่อไปนี้:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'บัญชีทดลองฟรีไม่สามารถใช้กับแพลตฟอร์ม MT5 ได้ หากต้องการใช้ MT5 กรุณาซื้อผลิตภัณฑ์ความท้าทายต่อไปนี้:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'หากต้องการใช้ MT5 กรุณาซื้อผลิตภัณฑ์ความท้าทายต่อไปนี้:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'บัญชีทันที',
           BALANCE: 'ยอดเงิน: 500USD',
-          TYPE: 'ประเภท: VBS Pro',
-          PRICE_TAG: 'เพียง $9.9'
+          TYPE: 'ประเภท: V Pro',
+          PRICE_TAG: 'เพียง $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'บัญชี 2 ขั้นตอน',
           BALANCE: 'ยอดเงิน: 2000USD',
-          TYPE: 'ประเภท: VBS Pro',
-          PRICE_TAG: 'เพียง $9.9'
+          TYPE: 'ประเภท: V Pro',
+          PRICE_TAG: 'เพียง $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'บัญชีนักปีนเขา',
           BALANCE: 'ยอดเงิน: 2000USD',
-          TYPE: 'ประเภท: VBS Pro',
+          TYPE: 'ประเภท: V Pro',
           PRICE_TAG: 'ขั้นที่ 1 $2.99'
         }
       },

@@ -28,8 +28,11 @@
           <div class="platform-tab">
             <img :src="platform.icon" class="tab-icon" />
             <span>{{ platform.name }}</span>
-            <!-- MT5平台右上角固定标签 -->
-            <div v-if="platform.value === 0" class="platform-badge">
+            <!-- MT5平台右上角固定标签 - 免费账户或非MT5账户时显示 -->
+            <div
+              v-if="platform.value === 0 && (isFreeChallenge || !isMT5Account)"
+              class="platform-badge"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="58"
@@ -57,8 +60,8 @@
         </div>
       </div>
 
-      <!-- Fortex 登录指引 -->
-      <div class="fortex-login-guide-container">
+      <!-- Fortex 登录指引 - 只在非MT5账户时显示 -->
+      <div v-if="!isMT5Account" class="fortex-login-guide-container">
         <span class="guide-text" @click="showVideoDialog = true">
           {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FORTEX_LOGIN_GUIDE') }}
         </span>
@@ -95,10 +98,13 @@
         </div>
       </div>
 
-      <!-- 免费账户MT5平台显示限制提示和推荐产品 -->
-      <div v-if="isFreeChallenge && selectedPlatform === 0" class="free-mt5-restriction">
+      <!-- MT5平台显示限制提示和推荐产品 -->
+      <div
+        v-if="platformData.tradePlatform === 1 && selectedPlatform === 0"
+        class="mt5-platform-restriction"
+      >
         <div class="restriction-message">
-          {{ freeMt5RestrictionText }}
+          {{ mt5PlatformRestrictionText }}
         </div>
 
         <!-- 推荐产品列表 -->
@@ -328,17 +334,12 @@ const availablePlatforms = computed(() => {
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
   const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
-  // 免费账户，显示所有平台选项
-  if (isFreeChallenge.value) {
-    return [fortexPlatform, webPlatform, mt5Platform]
-  }
-
-  // 非免费账户，根据getPasswordApi返回的平台类型显示
   if (platformData.value.tradePlatform === 0) {
+    // MT5账户显示：Web + MT5
     return [webPlatform, mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
-    return [fortexPlatform, webPlatform]
+    return [fortexPlatform, webPlatform, mt5Platform]
   }
 
   // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
@@ -391,10 +392,20 @@ const isFreeChallenge = computed(() => {
   return props.account?.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
 })
 
-// 免费账户MT5限制说明
-const freeMt5RestrictionText = computed(() =>
-  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FREE_MT5.RESTRICTION_MESSAGE')
-)
+// 判断是否为MT5账户
+const isMT5Account = computed(() => {
+  // 当tradePlatform为0时，表示这是一个MT5账户
+  return platformData.value.tradePlatform === 0
+})
+
+// MT5平台限制说明
+const mt5PlatformRestrictionText = computed(() => {
+  if (isFreeChallenge.value) {
+    return t('ACCOUNT_LIST.CREDENTIALS_DIALOG.MT5_PLATFORM.FREE_ACCOUNT_RESTRICTION_MESSAGE')
+  } else {
+    return t('ACCOUNT_LIST.CREDENTIALS_DIALOG.MT5_PLATFORM.NON_FREE_ACCOUNT_RESTRICTION_MESSAGE')
+  }
+})
 
 // 推荐产品数据
 const recommendedProducts = computed(() => [
@@ -455,14 +466,8 @@ watch(
       resetPlatformData()
       await fetchPasswords()
 
-      // 初始化平台选择
-      if (isFreeChallenge.value) {
-        // 免费账户默认选中 Fortex
-        selectedPlatform.value = 1
-      } else {
-        // 非免费账户根据API返回的平台类型选中
-        selectedPlatform.value = platformData.value.tradePlatform
-      }
+      // 初始化平台选择 - 所有账户都根据API返回的平台类型选中
+      selectedPlatform.value = platformData.value.tradePlatform || 0
     }
   },
   { immediate: true }
@@ -654,12 +659,6 @@ const handlePasswordUpdated = async () => {
 // 平台切换函数
 const switchPlatform = platformValue => {
   selectedPlatform.value = platformValue
-  // Fortex: 1, MT5: 0, WEB: 2（不需要设置tradePlatform）
-  if (platformValue === 1) {
-    platformData.value.tradePlatform = 1
-  } else if (platformValue === 0) {
-    platformData.value.tradePlatform = 0
-  }
 }
 
 const handleDownload = platform => {
@@ -733,7 +732,7 @@ const handleBuyNow = product => {
     padding: 0 25px 12px;
   }
 
-  .free-mt5-restriction {
+  .mt5-platform-restriction {
     margin: 10px 0;
 
     .restriction-message {
@@ -746,7 +745,6 @@ const handleBuyNow = product => {
       border-radius: 8px;
       font-style: normal;
       line-height: 26px; /* 162.5% */
-      text-transform: capitalize;
     }
 
     .recommended-products {

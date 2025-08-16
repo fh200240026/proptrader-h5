@@ -432,7 +432,8 @@ export const TEXTS = {
       CREDENTIALS: '登录凭证',
       LOGIN_INFO: '登录信息',
       DETAIL: '详情',
-      CERTIFICATE: '证书'
+      CERTIFICATE: '证书',
+      TRADING: '交易'
     },
     FILTER: {
       ALL: '全部',
@@ -468,26 +469,28 @@ export const TEXTS = {
       BADGES: {
         NEED: '需要？'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE: '免费挑战账户无法在MT5平台使用。如需使用MT5，建议购买以下挑战产品：'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          '免费挑战账户无法在MT5平台使用。如需使用MT5，建议购买以下挑战产品：',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE: '如需使用MT5，建议购买以下挑战产品：'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: '极速账户',
           BALANCE: '余额：500美元',
-          TYPE: '类型：VBS Pro',
-          PRICE_TAG: '仅需 $9.9'
+          TYPE: '类型：V Pro',
+          PRICE_TAG: '仅需 $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: '两步账户',
           BALANCE: '余额：2000美元',
-          TYPE: '类型：VBS Pro',
-          PRICE_TAG: '仅需 $9.9'
+          TYPE: '类型：V Pro',
+          PRICE_TAG: '仅需 $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: '攀登者账户',
           BALANCE: '余额：2000美元',
-          TYPE: '类型：VBS Pro',
+          TYPE: '类型：V Pro',
           PRICE_TAG: '第一步 $2.99'
         }
       },

@@ -445,7 +445,9 @@ export const TEXTS = {
     BUTTONS: {
       CREDENTIALS: 'تفصیلات',
       LOGIN_INFO: 'Login Info',
-      DETAIL: 'تفصیل'
+      DETAIL: 'تفصیل',
+      CERTIFICATE: 'شناخت',
+      TRADING: 'تریڈنگ'
     },
     FILTER: {
       ALL: 'تمام',
@@ -481,27 +483,29 @@ export const TEXTS = {
       BADGES: {
         NEED: 'ضرورت ہے؟'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'فری چیلنج اکاؤنٹس کو MT5 پلیٹ فارم کے ساتھ استعمال نہیں کیا جا سکتا۔ اگر آپ MT5 استعمال کرنا چاہتے ہیں تو ہم مندرجہ ذیل چیلنج پراڈکٹس خریدنے کی تجویز دیتے ہیں:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'فری چیلنج اکاؤنٹس کو MT5 پلیٹ فارم کے ساتھ استعمال نہیں کیا جا سکتا۔ اگر آپ MT5 استعمال کرنا چاہتے ہیں تو ہم مندرجہ ذیل چیلنج پراڈکٹس خریدنے کی تجویز دیتے ہیں:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'اگر آپ MT5 استعمال کرنا چاہتے ہیں تو ہم مندرجہ ذیل چیلنج پراڈکٹس خریدنے کی تجویز دیتے ہیں:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'انسٹنٹ اکاؤنٹ',
           BALANCE: 'بیلنس: 500USD',
-          TYPE: 'قسم: VBS Pro',
-          PRICE_TAG: 'صرف $9.9'
+          TYPE: 'قسم: V Pro',
+          PRICE_TAG: 'صرف $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'ٹو اسٹیپ اکاؤنٹ',
           BALANCE: 'بیلنس: 2000USD',
-          TYPE: 'قسم: VBS Pro',
-          PRICE_TAG: 'صرف $9.9'
+          TYPE: 'قسم: V Pro',
+          PRICE_TAG: 'صرف $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'کوہ پیما اکاؤنٹ',
           BALANCE: 'بیلنس: 2000USD',
-          TYPE: 'قسم: VBS Pro',
+          TYPE: 'قسم: V Pro',
           PRICE_TAG: 'اسٹیپ 1 $2.99'
         }
       },

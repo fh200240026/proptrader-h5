@@ -433,7 +433,8 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       CREDENTIALS: 'Identifiants',
       LOGIN_INFO: 'Login Info',
       DETAIL: 'Détail',
-      CERTIFICATE: 'Certificat'
+      CERTIFICATE: 'Certificat',
+      TRADING: 'Trading'
     },
     FILTER: {
       ALL: 'TOUS',
@@ -469,27 +470,29 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
       BADGES: {
         NEED: 'Nécessaire ?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          "Les comptes défi gratuits ne peuvent pas être utilisés avec la plateforme MT5. Si vous souhaitez utiliser MT5, nous vous recommandons d'acheter les produits de défi suivants :"
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          "Les comptes défi gratuits ne peuvent pas être utilisés avec la plateforme MT5. Si vous souhaitez utiliser MT5, nous vous recommandons d'acheter les produits de défi suivants :",
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          "Si vous souhaitez utiliser MT5, nous vous recommandons d'acheter les produits de défi suivants :"
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'Compte instantané',
           BALANCE: 'Solde : 500USD',
-          TYPE: 'Type : VBS Pro',
-          PRICE_TAG: 'Seulement 9,9 $'
+          TYPE: 'Type : V Pro',
+          PRICE_TAG: 'Seulement 9,99 $'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'Compte en 2 étapes',
           BALANCE: 'Solde : 2000USD',
-          TYPE: 'Type : VBS Pro',
-          PRICE_TAG: 'Seulement 9,9 $'
+          TYPE: 'Type : V Pro',
+          PRICE_TAG: 'Seulement 9,99 $'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'Compte Grimpeur',
           BALANCE: 'Solde : 2000USD',
-          TYPE: 'Type : VBS Pro',
+          TYPE: 'Type : V Pro',
           PRICE_TAG: 'Étape 1 2,99 $'
         }
       },

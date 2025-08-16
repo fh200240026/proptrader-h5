@@ -435,7 +435,8 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       CREDENTIALS: 'Credenciais',
       LOGIN_INFO: 'Login Info',
       DETAIL: 'Detalhe',
-      CERTIFICATE: 'Certificado'
+      CERTIFICATE: 'Certificado',
+      TRADING: 'Negociação'
     },
     FILTER: {
       ALL: 'TODOS',
@@ -471,27 +472,29 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
       BADGES: {
         NEED: 'Necessário?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'Contas de desafio gratuitas não podem ser usadas na plataforma MT5. Se deseja usar o MT5, recomendamos adquirir os seguintes produtos de desafio:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Contas de desafio gratuitas não podem ser usadas na plataforma MT5. Se deseja usar o MT5, recomendamos adquirir os seguintes produtos de desafio:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Se deseja usar o MT5, recomendamos adquirir os seguintes produtos de desafio:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'Conta Instantânea',
           BALANCE: 'Saldo: 500USD',
-          TYPE: 'Tipo: VBS Pro',
-          PRICE_TAG: 'Apenas $9.9'
+          TYPE: 'Tipo: V Pro',
+          PRICE_TAG: 'Apenas $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'Conta de 2 Etapas',
           BALANCE: 'Saldo: 2000USD',
-          TYPE: 'Tipo: VBS Pro',
-          PRICE_TAG: 'Apenas $9.9'
+          TYPE: 'Tipo: V Pro',
+          PRICE_TAG: 'Apenas $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'Conta Alpinista',
           BALANCE: 'Saldo: 2000USD',
-          TYPE: 'Tipo: VBS Pro',
+          TYPE: 'Tipo: V Pro',
           PRICE_TAG: 'Etapa 1 $2.99'
         }
       },
