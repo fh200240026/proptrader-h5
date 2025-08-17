@@ -24,9 +24,9 @@ service.interceptors.request.use(
     const { appsflyerid, deviceId } = useAppsFlyerStore()
 
     // 检查网络状态
-    if (!canMakeRequest()) {
-      return Promise.reject(new Error(t('NETWORK.MESSAGE.CHECK_SETTINGS')))
-    }
+    // if (!canMakeRequest()) {
+    //   return Promise.reject(new Error(t('NETWORK.MESSAGE.CHECK_SETTINGS')))
+    // }
 
     // 从cookies中获取token
     const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
@@ -106,7 +106,7 @@ service.interceptors.response.use(
 
     // 设置网络错误状态
     if (error.message.includes('Network Error') || !navigator.onLine) {
-      setNetworkError(true)
+      // setNetworkError(true)
       showToast(t('NETWORK.MESSAGE.REQUEST_FAILED'))
       return Promise.reject(new Error(t('NETWORK.MESSAGE.REQUEST_FAILED')))
     }

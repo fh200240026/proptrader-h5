@@ -1,4 +1,4 @@
-import { apiAdapter } from '@server/request_local/api-adapter'
+import { apiAdapter } from '@server/request/api-adapter'
 import { getDeviceId } from '@/utils/device'
 import { _isPCDevice } from '@/utils'
 
