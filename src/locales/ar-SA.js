@@ -429,7 +429,8 @@ export const TEXTS = {
       CREDENTIALS: 'بيانات الاعتماد',
       LOGIN_INFO: 'Login Info',
       DETAIL: 'التفاصيل',
-      CERTIFICATE: 'الشهادة'
+      CERTIFICATE: 'الشهادة',
+      TRADING: 'التداول'
     },
     FILTER: {
       ALL: 'الكل',
@@ -465,27 +466,29 @@ export const TEXTS = {
       BADGES: {
         NEED: 'بحاجة؟'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'لا يمكن استخدام حسابات التحدي المجانية مع منصة MT5. إذا كنت ترغب في استخدام MT5، نوصي بشراء منتجات التحدي التالية:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'لا يمكن استخدام حسابات التحدي المجانية مع منصة MT5. إذا كنت ترغب في استخدام MT5، نوصي بشراء منتجات التحدي التالية:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'إذا كنت ترغب في استخدام MT5، نوصي بشراء منتجات التحدي التالية:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'حساب فوري',
           BALANCE: 'الرصيد: 500 دولار أمريكي',
-          TYPE: 'النوع: VBS Pro',
-          PRICE_TAG: 'فقط 9.9 دولار'
+          TYPE: 'النوع: V Pro',
+          PRICE_TAG: 'فقط 9.99 دولار'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'حساب خطوتين',
           BALANCE: 'الرصيد: 2000 دولار أمريكي',
-          TYPE: 'النوع: VBS Pro',
-          PRICE_TAG: 'فقط 9.9 دولار'
+          TYPE: 'النوع: V Pro',
+          PRICE_TAG: 'فقط 9.99 دولار'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'حساب المتسلق',
           BALANCE: 'الرصيد: 2000 دولار أمريكي',
-          TYPE: 'النوع: VBS Pro',
+          TYPE: 'النوع: V Pro',
           PRICE_TAG: 'الخطوة 1: 2.99 دولار'
         }
       },

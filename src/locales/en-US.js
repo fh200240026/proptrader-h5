@@ -441,7 +441,8 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       CREDENTIALS: 'Credentials',
       LOGIN_INFO: 'Login Info',
       DETAIL: 'Detail',
-      CERTIFICATE: 'Certificate'
+      CERTIFICATE: 'Certificate',
+      TRADING: 'Trading'
     },
     FILTER: {
       ALL: 'ALL',
@@ -477,27 +478,29 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
       BADGES: {
         NEED: 'Need ?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'Free challenge accounts cannot be used with the MT5 platform. If you wish to use MT5, we recommend purchasing the following challenge products:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Free challenge accounts are not available on the MT5 platform. To trade on MT5, please purchase one of the following Challenge products:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'To trade on MT5, please purchase one of the following Challenge products:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'Instant Account',
           BALANCE: 'Balance: 500USD',
-          TYPE: 'Type: VBS Pro',
-          PRICE_TAG: 'Just $ 9.9'
+          TYPE: 'Type: V Pro',
+          PRICE_TAG: 'Just $ 9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: '2 Step Account',
           BALANCE: 'Balance: 2000USD',
-          TYPE: 'Type: VBS Pro',
-          PRICE_TAG: 'Just $ 9.9'
+          TYPE: 'Type: V Pro',
+          PRICE_TAG: 'Just $ 9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'Climber Account',
           BALANCE: 'Balance: 2000USD',
-          TYPE: 'Type: VBS Pro',
+          TYPE: 'Type: V Pro',
           PRICE_TAG: 'Step 1 $ 2.99'
         }
       },

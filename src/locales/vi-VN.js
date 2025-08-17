@@ -427,7 +427,9 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
     BUTTONS: {
       CREDENTIALS: 'Thông tin đăng nhập',
       LOGIN_INFO: 'Login Info',
-      DETAIL: 'Chi tiết'
+      DETAIL: 'Chi tiết',
+      CERTIFICATE: 'Chứng chỉ',
+      TRADING: 'Giao dịch'
     },
     FILTER: {
       ALL: 'TẤT CẢ',
@@ -463,27 +465,29 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
       BADGES: {
         NEED: 'Cần?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'Tài khoản thử thách miễn phí không thể sử dụng với nền tảng MT5. Nếu bạn muốn sử dụng MT5, vui lòng mua các sản phẩm thử thách sau:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Tài khoản thử thách miễn phí không thể sử dụng với nền tảng MT5. Nếu bạn muốn sử dụng MT5, vui lòng mua các sản phẩm thử thách sau:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Để giao dịch trên MT5, vui lòng mua một trong các sản phẩm thử thách sau:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'Tài khoản Nhanh',
           BALANCE: 'Số dư: 500USD',
-          TYPE: 'Loại: VBS Pro',
-          PRICE_TAG: 'Chỉ $9.9'
+          TYPE: 'Loại: V Pro',
+          PRICE_TAG: 'Chỉ $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'Tài khoản 2 Bước',
           BALANCE: 'Số dư: 2000USD',
-          TYPE: 'Loại: VBS Pro',
-          PRICE_TAG: 'Chỉ $9.9'
+          TYPE: 'Loại: V Pro',
+          PRICE_TAG: 'Chỉ $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'Tài khoản Leo núi',
           BALANCE: 'Số dư: 2000USD',
-          TYPE: 'Loại: VBS Pro',
+          TYPE: 'Loại: V Pro',
           PRICE_TAG: 'Bước 1 $2.99'
         }
       },

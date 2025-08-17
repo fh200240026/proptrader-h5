@@ -196,6 +196,16 @@
                 </el-button>
 
                 <el-button
+                  class="btn-trading"
+                  :loading="getTradingLoading(account)"
+                  :disabled="getTradingLoading(account)"
+                  @click="handleAction('trading', account)"
+                >
+                  <el-icon size="16"><Coin /></el-icon>
+                  {{ t('ACCOUNT_LIST.BUTTONS.TRADING') }}
+                </el-button>
+
+                <el-button
                   v-if="isCertificateEnabled(account, account.step)"
                   type="success"
                   plain
@@ -261,12 +271,12 @@ import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TASK_STATE, ACCOUNT_TYPE_METHOD } from '@/constants/enums'
 import { nextLevelApi } from '@/server/api/next-level'
 import { ElMessage } from 'element-plus'
-import { Key, TrendCharts, Medal, InfoFilled } from '@element-plus/icons-vue'
+import { Key, TrendCharts, Medal, InfoFilled, Coin } from '@element-plus/icons-vue'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
-import FlowButton from '@/pc/components/common/FlowButton.vue'
+import FlowButton from './PCFlowButton.vue'
 
 const accountListV2Store = useAccountListV2Store()
 const {
@@ -311,6 +321,25 @@ const setCredentialsLoading = (account, loading) => {
     credentialsLoadingMap.set(account.step1Login, true)
   } else {
     credentialsLoadingMap.delete(account.step1Login)
+  }
+}
+
+// Trading按钮loading状态管理
+const tradingLoadingMap = reactive(new Map())
+
+// 根据账户获取trading loading状态
+const getTradingLoading = account => {
+  if (!account || !account.step1Login) return false
+  return tradingLoadingMap.get(account.step1Login) || false
+}
+
+// 设置trading loading状态
+const setTradingLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    tradingLoadingMap.set(account.step1Login, true)
+  } else {
+    tradingLoadingMap.delete(account.step1Login)
   }
 }
 
@@ -597,6 +626,36 @@ const handleAction = async (type, account, stepNumber) => {
         ElMessage.error(t('ERRORS.ACCOUNT.FETCH_FAILED'))
       } finally {
         actionLoading.value = false
+      }
+      break
+    case 'trading':
+      if (getTradingLoading(account)) return // 防止重复点击
+
+      try {
+        setTradingLoading(account, true)
+
+        // 获取登录信息
+        const login = getLoginForCredentials(account)
+        if (login) {
+          try {
+            const response = await getPasswordApi(login)
+            const webUrl = response?.data?.webUrl
+
+            if (webUrl) {
+              // 在新窗口中打开交易平台
+              window.open(webUrl, '_blank')
+            } else {
+              ElMessage.warning(t('ERRORS.TRADING.URL_NOT_AVAILABLE'))
+            }
+          } catch (error) {
+            console.error('Failed to fetch trading URL:', error)
+            ElMessage.error(t('ERRORS.TRADING.FETCH_FAILED'))
+          }
+        } else {
+          ElMessage.error(t('ERRORS.TRADING.LOGIN_REQUIRED'))
+        }
+      } finally {
+        setTradingLoading(account, false)
       }
       break
     case 'certificate':
@@ -1075,15 +1134,17 @@ const handleChangePassword = type => {
         }
 
         .btn-login {
-          background-color: $primary-color;
           &.ani-btn {
             width: 130px;
-            height: 34px;
+            height: 30px;
             border-radius: 4px;
           }
         }
 
         .btn-detail {
+        }
+
+        .btn-trading {
         }
       }
     }

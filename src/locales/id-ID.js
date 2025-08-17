@@ -429,7 +429,9 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
     BUTTONS: {
       CREDENTIALS: 'Kredensial',
       LOGIN_INFO: 'Login Info',
-      DETAIL: 'Detail'
+      DETAIL: 'Detail',
+      CERTIFICATE: 'Sertifikat',
+      TRADING: 'Perdagangan'
     },
     FILTER: {
       ALL: 'SEMUA',
@@ -465,27 +467,29 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
       BADGES: {
         NEED: 'Butuh?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'Akun tantangan gratis tidak dapat digunakan dengan platform MT5. Jika Anda ingin menggunakan MT5, kami sarankan membeli produk tantangan berikut:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Akun tantangan gratis tidak dapat digunakan dengan platform MT5. Jika Anda ingin menggunakan MT5, kami sarankan membeli produk tantangan berikut:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'Jika Anda ingin menggunakan MT5, kami sarankan membeli produk tantangan berikut:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'Akun Instan',
           BALANCE: 'Saldo: 500USD',
-          TYPE: 'Tipe: VBS Pro',
-          PRICE_TAG: 'Hanya $9.9'
+          TYPE: 'Tipe: V Pro',
+          PRICE_TAG: 'Hanya $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: 'Akun 2 Langkah',
           BALANCE: 'Saldo: 2000USD',
-          TYPE: 'Tipe: VBS Pro',
-          PRICE_TAG: 'Hanya $9.9'
+          TYPE: 'Tipe: V Pro',
+          PRICE_TAG: 'Hanya $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'Akun Pendaki',
           BALANCE: 'Saldo: 2000USD',
-          TYPE: 'Tipe: VBS Pro',
+          TYPE: 'Tipe: V Pro',
           PRICE_TAG: 'Langkah 1 $2.99'
         }
       },

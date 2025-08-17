@@ -429,7 +429,9 @@ export const TEXTS = {
     BUTTONS: {
       CREDENTIALS: 'क्रेडेंशियल्स',
       LOGIN_INFO: 'Login Info',
-      DETAIL: 'विवरण'
+      DETAIL: 'विवरण',
+      CERTIFICATE: 'प्रमाणपत्र',
+      TRADING: 'ट्रेडिंग'
     },
     FILTER: {
       ALL: 'सभी',
@@ -465,27 +467,29 @@ export const TEXTS = {
       BADGES: {
         NEED: 'जरूरत है?'
       },
-      FREE_MT5: {
-        RESTRICTION_MESSAGE:
-          'फ्री चैलेंज खाते MT5 प्लेटफ़ॉर्म के साथ उपयोग नहीं किए जा सकते। यदि आप MT5 का उपयोग करना चाहते हैं, तो हम निम्नलिखित चैलेंज उत्पाद खरीदने की सलाह देते हैं:'
+      MT5_PLATFORM: {
+        FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'फ्री चैलेंज खाते MT5 प्लेटफ़ॉर्म के साथ उपयोग नहीं किए जा सकते। यदि आप MT5 का उपयोग करना चाहते हैं, तो हम निम्नलिखित चैलेंज उत्पाद खरीदने की सलाह देते हैं:',
+        NON_FREE_ACCOUNT_RESTRICTION_MESSAGE:
+          'यदि आप MT5 का उपयोग करना चाहते हैं, तो हम निम्नलिखित चैलेंज उत्पाद खरीदने की सलाह देते हैं:'
       },
       PRODUCTS: {
         INSTANT_ACCOUNT: {
           TITLE: 'इंस्टेंट खाता',
           BALANCE: 'बैलेंस: 500USD',
-          TYPE: 'प्रकार: VBS प्रो',
-          PRICE_TAG: 'सिर्फ $9.9'
+          TYPE: 'प्रकार: V Pro',
+          PRICE_TAG: 'सिर्फ $9.99'
         },
         TWO_STEP_ACCOUNT: {
           TITLE: '2-स्टेप खाता',
           BALANCE: 'बैलेंस: 2000USD',
-          TYPE: 'प्रकार: VBS प्रो',
-          PRICE_TAG: 'सिर्फ $9.9'
+          TYPE: 'प्रकार: V Pro',
+          PRICE_TAG: 'सिर्फ $9.99'
         },
         CLIMBER_ACCOUNT: {
           TITLE: 'क्लाइम्बर खाता',
           BALANCE: 'बैलेंस: 2000USD',
-          TYPE: 'प्रकार: VBS प्रो',
+          TYPE: 'प्रकार: V Pro',
           PRICE_TAG: 'चरण 1 $2.99'
         }
       },

@@ -34,8 +34,11 @@
                     <div class="platform-tab">
                       <img :src="platform.icon" class="tab-icon" />
                       <span>{{ platform.name }}</span>
-                      <!-- MT5平台右上角固定标签 -->
-                      <div v-if="platform.value === 0" class="platform-badge">
+                      <!-- MT5平台右上角固定标签 - 免费账户或非MT5账户时显示 -->
+                      <div
+                        v-if="platform.value === 0 && (isFreeChallenge || !isMT5Account)"
+                        class="platform-badge"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="41"
@@ -56,9 +59,9 @@
                   </div>
                 </div>
               </div>
-              <!-- Fortex 登录指引 -->
+              <!-- Fortex 登录指引 - 只在非MT5账户时显示 -->
               <div
-                v-if="groupIndex === 0 && group.some(p => p.value === 1)"
+                v-if="groupIndex === 0 && group.some(p => p.value === 1) && !isMT5Account"
                 class="fortex-login-guide-container"
                 @click.stop="showVideoDialog = true"
               >
@@ -100,10 +103,13 @@
             </div>
           </div>
 
-          <!-- 免费账户MT5平台显示限制提示和推荐产品 -->
-          <div v-if="isFreeChallenge && selectedPlatform === 0" class="free-mt5-restriction">
+          <!-- MT5平台显示限制提示和推荐产品 -->
+          <div
+            v-if="platformData.tradePlatform === 1 && selectedPlatform === 0"
+            class="mt5-platform-restriction"
+          >
             <div class="restriction-message">
-              {{ freeMt5RestrictionText }}
+              {{ mt5PlatformRestrictionText }}
             </div>
 
             <!-- 推荐产品列表 -->
@@ -335,17 +341,12 @@ const availablePlatforms = computed(() => {
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
   const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
-  // 免费账户，显示所有平台选项
-  if (isFreeChallenge.value) {
-    return [fortexPlatform, webPlatform, mt5Platform]
-  }
-
-  // 非免费账户，根据getPasswordApi返回的平台类型显示
   if (platformData.value.tradePlatform === 0) {
+    // MT5账户显示：Web + MT5
     return [webPlatform, mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
-    return [fortexPlatform, webPlatform]
+    return [fortexPlatform, webPlatform, mt5Platform]
   }
 
   // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
@@ -354,30 +355,32 @@ const availablePlatforms = computed(() => {
 
 // 根据账户类型对平台进行分组
 const platformGroups = computed(() => {
-  const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
-  const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
-  const webPlatform = { value: 2, name: 'web', icon: webIcon }
+  const platforms = availablePlatforms.value
 
-  if (isFreeChallenge.value) {
-    // 免费账户：第一行显示 Fortex 和 Web，第二行显示 MT5
-    return [[fortexPlatform, webPlatform], [mt5Platform]]
+  if (platforms.length === 0) {
+    return []
   }
 
-  // 非免费账户，根据平台类型显示
-  if (platformData.value.tradePlatform === 0) {
-    return [[webPlatform, mt5Platform]]
-  }
-  if (platformData.value.tradePlatform === 1) {
-    return [[fortexPlatform, webPlatform]]
+  // 如果是免费账户且有MT5平台，将MT5单独放在第二行
+  if (platformData.value.tradePlatform === 1 && platforms.some(p => p.value === 0)) {
+    const mt5Platform = platforms.find(p => p.value === 0)
+    const otherPlatforms = platforms.filter(p => p.value !== 0)
+    return [otherPlatforms, [mt5Platform]]
   }
 
-  // 默认返回空数组
-  return []
+  // 其他情况，所有平台放在一行
+  return [platforms]
 })
 
 // 判断是否为免费挑战
 const isFreeChallenge = computed(() => {
   return props.account?.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+})
+
+// 判断是否为MT5账户
+const isMT5Account = computed(() => {
+  // 当tradePlatform为0时，表示这是一个MT5账户
+  return platformData.value.tradePlatform === 0
 })
 
 // 当前平台数据
@@ -445,10 +448,14 @@ const credentialItems = computed(() => {
   ]
 })
 
-// 免费账户MT5限制说明
-const freeMt5RestrictionText = computed(() =>
-  t('ACCOUNT_LIST.CREDENTIALS_DIALOG.FREE_MT5.RESTRICTION_MESSAGE')
-)
+// MT5平台限制说明
+const mt5PlatformRestrictionText = computed(() => {
+  if (isFreeChallenge.value) {
+    return t('ACCOUNT_LIST.CREDENTIALS_DIALOG.MT5_PLATFORM.FREE_ACCOUNT_RESTRICTION_MESSAGE')
+  } else {
+    return t('ACCOUNT_LIST.CREDENTIALS_DIALOG.MT5_PLATFORM.NON_FREE_ACCOUNT_RESTRICTION_MESSAGE')
+  }
+})
 
 // 推荐产品数据
 const recommendedProducts = computed(() => [
@@ -569,14 +576,8 @@ watch(
       resetPlatformData()
       fetchPasswords()
 
-      // 初始化平台选择
-      if (isFreeChallenge.value) {
-        // 免费账户默认选中 Fortex
-        selectedPlatform.value = 1
-      } else {
-        // 非免费账户根据API返回的平台类型选中
-        selectedPlatform.value = platformData.value.tradePlatform || 0
-      }
+      // 初始化平台选择 - 所有账户都根据API返回的平台类型选中
+      selectedPlatform.value = platformData.value.tradePlatform || 0
     }
   }
 )
@@ -694,12 +695,6 @@ const handleDownload = async platform => {
 // 平台切换函数
 const switchPlatform = platformValue => {
   selectedPlatform.value = platformValue
-  // Fortex: 1, MT5: 0, WEB: 2
-  if (platformValue === 1) {
-    platformData.value.tradePlatform = 1
-  } else if (platformValue === 0) {
-    platformData.value.tradePlatform = 0
-  }
 }
 
 // 处理Buy Now按钮点击
@@ -915,7 +910,7 @@ const handleBuyNow = product => {
     }
   }
 
-  .free-mt5-restriction {
+  .mt5-platform-restriction {
     margin: 30px 0 16px;
 
     .restriction-message {
@@ -925,7 +920,6 @@ const handleBuyNow = product => {
       text-align: left;
       margin-bottom: 16px;
       font-style: normal;
-      text-transform: capitalize;
     }
 
     .recommended-products {
