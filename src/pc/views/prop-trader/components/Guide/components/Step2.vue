@@ -171,14 +171,6 @@ const emit = defineEmits(['skip', 'next'])
             rgba(206, 222, 255, 0.21) 17.95%,
             rgba(76, 136, 255, 0.27) 79.99%
           );
-          border: 1px solid;
-          border-image-source: linear-gradient(
-            130.96deg,
-            #91b6ff 14.08%,
-            #214386 43.5%,
-            #91b6ff 68.98%
-          );
-          border-image-slice: 1;
           color: #ffffff;
           backdrop-filter: blur(26.799999237060547px);
           font-family: Poppins;
@@ -192,6 +184,25 @@ const emit = defineEmits(['skip', 'next'])
           width: 22.9em;
           height: 2.61em;
           text-align: center;
+          position: relative;
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 1;
+            border-radius: inherit;
+            padding: 0.05em; /* 边框宽度 */
+            box-sizing: border-box;
+            background: linear-gradient(130.96deg, #91b6ff 14.08%, #214386 43.5%, #91b6ff 68.98%);
+            -webkit-mask:
+              linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+          }
         }
         &.item-1 {
           margin-bottom: 0.9em;
