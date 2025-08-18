@@ -1390,8 +1390,8 @@ const showPdfDialog = ref(false)
 const currentPdfUrl = ref('')
 const currentPdfTitle = ref('')
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 15082025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 15082025).pdf',
+  0: '/Vprop Trader 2-Step Account PTC (Updated 18082025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 18082025).pdf',
   3: '/Vprop Trader Instant Account PTC (Updated 14082025).pdf',
   4: '/Vprop Trader Climber Account PTC (Updated 14082025).pdf'
 }
