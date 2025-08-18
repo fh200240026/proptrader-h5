@@ -17,7 +17,7 @@ import Step2Item from './components/Step2.vue'
 import Step3Item from './components/Step3.vue'
 import Step4Item from './components/Step4.vue'
 // 判断是否第一次注册登录
-const isShow = ref(localStorage.getItem('IS_SHOW_GUIDE') !== 'true')
+const isShow = ref(localStorage.getItem('IS_SHOW_GUIDE') === 'true')
 
 // 当前步骤
 const currentStep = ref(0)
