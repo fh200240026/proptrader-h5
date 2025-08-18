@@ -1,7 +1,8 @@
 <template>
   <div class="detail-page-wrapper">
     <TheHeader />
-    <div v-if="activity" class="promotion-detail-container">
+    <FreeChallengeDetail v-if="isFreeChallenge" />
+    <div v-else-if="activity" class="promotion-detail-container">
       <aside class="toc-sidebar">
         <nav>
           <ul>
@@ -72,6 +73,7 @@ import { storeToRefs } from 'pinia'
 import { _formatDateStr } from '@/utils'
 import TheHeader from '@/components/layout/TheHeader.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import FreeChallengeDetail from './FreeChallengeDetail.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
@@ -83,6 +85,8 @@ defineOptions({
   name: 'PromotionDetail'
 })
 
+const FREE_CHALLENGE_ID = '1906535435844386821'
+
 const route = useRoute()
 const router = useRouter()
 const eventListStore = useEventListStore()
@@ -93,6 +97,8 @@ const activity = ref(null)
 const participateLoading = ref(false)
 const receiveLoading = ref(false)
 const canReceive = ref(false)
+
+const isFreeChallenge = computed(() => route.params.id === FREE_CHALLENGE_ID)
 
 const checkCanReceive = async () => {
   if (!activity.value || activity.value.promotionType !== 1) return
