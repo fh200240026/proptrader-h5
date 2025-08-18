@@ -106,8 +106,6 @@ import { ref, reactive, watch, onMounted, onUnmounted, computed } from 'vue'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import { PROP_USER_ACOUNT } from '@constants/enums'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import { motion } from 'motion-v'
 
 const { t } = useI18n()
@@ -207,26 +205,10 @@ if (localStorage.getItem(PROP_USER_ACOUNT)) {
 
 const handleEmailBlur = () => {
   handleValidate()
-  if (formData.email) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE]
-      })
-    )
-  }
 }
 
 const handlePasswordBlur = () => {
   handleValidate()
-  if (formData.password) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE]
-      })
-    )
-  }
 }
 
 watch(
@@ -278,14 +260,6 @@ const handleLogin = async () => {
   }
 
   try {
-    // 登录按钮点击埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_BUTTON]
-      })
-    )
-
     emit('login', {
       email: formData.email,
       password: formData.password,

@@ -118,6 +118,7 @@ import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
 import { POPUP_NAMES } from '@/constants/enums'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 import freeChallengeBg from '@/assets/images/home/intro/intro-card-free-challenge.png'
 import propTraderChallengeBg from '@/assets/images/home/intro/intro-card-prop-trader-challenge.png'
@@ -171,6 +172,15 @@ onMounted(async () => {
 
 // 处理开始挑战
 const handleStartChallenge = balance => {
+  // 根据balance区分free challenge和普通challenge
+  if (balance === 1000) {
+    // 1000余额对应free challenge
+    trackType6._trackAccountsFree()
+  } else {
+    // 其他余额对应普通start challenge
+    trackType6._trackAccountsStart()
+  }
+
   emit('start-challenge', balance)
 }
 </script>

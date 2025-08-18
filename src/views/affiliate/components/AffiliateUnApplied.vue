@@ -109,6 +109,7 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -137,6 +138,9 @@ const goToKyc = () => {
 
 // 处理申请成为推广员
 const handleBecomeAffiliate = async () => {
+  // 添加成为affiliate埋点
+  trackType6._trackBecomeAffiliate()
+
   if (!isUserVerified.value) {
     // 如果KYC正在审核中，显示审核中弹窗
     if (isKycUnderReview.value) {

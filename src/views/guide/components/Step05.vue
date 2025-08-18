@@ -19,8 +19,6 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useGuideStore } from '@/stores/guide'
 import { ROUTES } from '@/constants/routes'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import StepIndicator from './StepIndicator.vue'
 
 const { t, locale } = useI18n()
@@ -39,15 +37,6 @@ const formattedDesc = computed(() => {
 })
 
 const handleApply = async () => {
-  // 引导页第五步按钮点击埋点
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.GUIDE_STEP5_NEXT,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.GUIDE_STEP5_NEXT]
-    })
-  )
-
-  console.log(currentRouteFullPath)
   // 进入引导页的路由如果是广告业则跳转广告业，否则去注册
   if (currentRouteFullPath && currentRouteFullPath.indexOf('/ad') !== -1) {
     window.location.href = currentRouteFullPath

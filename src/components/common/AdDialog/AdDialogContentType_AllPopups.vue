@@ -142,8 +142,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useHomeNewStore } from '@/stores/home-new'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_NAMES, POPUP_CODE, POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_NAMES, POPUP_CODE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
 
 // 获取store、router和i18n
@@ -193,13 +192,6 @@ const handleClose = () => {
 
 // 处理先用后付的待付款弹窗点击
 const handlePayLaterAccountPay = account => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_PAY_CLICK
-    })
-  )
-
   const ftmoChallengeOrderId = account.ftmoChallengeOrderId || ''
   // 准备查询参数
   const query = {
@@ -219,13 +211,6 @@ const handlePayLaterAccountPay = account => {
 
 // 处理1k账户首次$6.99弹窗点击
 const handleFirst1000 = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FIRST1000_CLICK
-    })
-  )
-
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {
@@ -260,13 +245,6 @@ const handleFree500 = () => {
 
 // 处理注册组合券点击
 const handleCombinedCoupon = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.COMBINED_COUPON_CLICK
-    })
-  )
-
   // 获取组合优惠券列表
   const combineCoupons = homeNewStore.homeData?.combineCoupons || []
 
@@ -314,12 +292,6 @@ const handleCombinedCoupon = () => {
 
 // 处理2k账户首次购买点击
 const handleFirst2000 = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FIRST2000_CLICK
-    })
-  )
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {

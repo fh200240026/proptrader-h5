@@ -66,6 +66,7 @@ import { storeToRefs } from 'pinia'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
 import { useEventListStore } from '@/stores/event-list'
 import { ROUTES } from '@/constants/routes'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'ActivitiesSection'
@@ -110,6 +111,9 @@ const fetchActivities = async () => {
 const handleClickActivity = activity => {
   if (activity.participated) return
 
+  // 添加活动页列表埋点
+  trackType4._trackList(activity.promotionsId)
+
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
     params: { id: String(activity.promotionsId) }
@@ -119,6 +123,9 @@ const handleClickActivity = activity => {
 // 处理Learn More按钮点击
 const handleLearnMore = activity => {
   if (activity.participated) return
+
+  // 添加活动页列表埋点
+  trackType4._trackList(activity.promotionsId)
 
   router.push({
     name: ROUTES.PROMOTION_DETAIL,

@@ -32,8 +32,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_CODE } from '@/constants/enums'
 import { useHomeNewStore } from '@/stores/home-new'
 
 const emit = defineEmits(['close', 'update:canClose'])
@@ -42,14 +41,7 @@ const imageLoaded = ref(false)
 const { t } = useI18n()
 const homeStore = useHomeNewStore()
 
-onMounted(() => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PROMOTIONS_OFF_SHOW
-    })
-  )
-})
+onMounted(() => {})
 
 const handleImageLoad = () => {
   imageLoaded.value = true
@@ -57,13 +49,6 @@ const handleImageLoad = () => {
 }
 
 const handleStart = event => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PROMOTIONS_OFF_CLICK
-    })
-  )
-
   // 如果有活动ID，跳转到活动详情页
   if (homeStore.homeData.promotionsLogId) {
     router.push({

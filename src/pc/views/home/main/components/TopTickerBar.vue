@@ -38,6 +38,7 @@ import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import { getEventListApi } from '@/server/api/event-list'
 import { ROUTES } from '@/constants/routes'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'TopTickerBar'
@@ -55,6 +56,9 @@ const banners = computed(() => {
 })
 
 const goDetail = id => {
+  // 添加顶部轮播横幅点击埋点
+  trackType3._trackBannerCarousel(id)
+
   router.push({ name: ROUTES.PROMOTION_DETAIL, params: { id } })
 }
 

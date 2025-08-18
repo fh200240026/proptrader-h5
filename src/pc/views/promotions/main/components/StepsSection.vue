@@ -13,7 +13,7 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.6 } }"
     >
-      <ActionButton class="btn-start-trading" text="Start Trading" />
+      <ActionButton class="btn-start-trading" text="Start Trading" @click="handleStartTrading" />
     </motion.div>
     <div class="steps-container">
       <motion.div
@@ -40,6 +40,7 @@
 import { ref } from 'vue'
 import { motion } from 'motion-v'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 import step1Bg from '@/assets/images/promotion/step-1.png'
 import step2Bg from '@/assets/images/promotion/step-2.png'
 import step3Bg from '@/assets/images/promotion/step-3.png'
@@ -48,6 +49,12 @@ import step4Bg from '@/assets/images/promotion/step-4.png'
 defineOptions({
   name: 'StepsSection'
 })
+
+// 处理Start Trading按钮点击
+const handleStartTrading = () => {
+  // 添加活动页start trading埋点
+  trackType4._trackStartTrading()
+}
 
 const steps = ref([
   {

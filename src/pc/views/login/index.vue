@@ -82,8 +82,6 @@ import { PROP_USER_ACOUNT } from '@constants/enums'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { motion } from 'motion-v'
 
 const { t } = useI18n()
@@ -165,14 +163,6 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    // 第三步：登录成功埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
-      })
-    )
-
     showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
@@ -219,15 +209,7 @@ const handleRegister = async formData => {
         password: formData.password
       })
     )
-
     window.fbq && window.fbq('track', 'CompleteRegistration')
-
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_SUCCESS,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_SUCCESS]
-      })
-    )
 
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
@@ -261,18 +243,7 @@ const handleForgotPassword = async formData => {
   }
 }
 
-onMounted(() => {
-  const pointType =
-    viewMode.value === 'register'
-      ? BURIAL_POINT_TYPE.PV_GUIDE_PAGE
-      : BURIAL_POINT_TYPE.PV_LOGIN_PAGE
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType,
-      type: BURIAL_EVENT_TYPE_MAP[pointType]
-    })
-  )
-})
+onMounted(() => {})
 </script>
 
 <style lang="scss" scoped>

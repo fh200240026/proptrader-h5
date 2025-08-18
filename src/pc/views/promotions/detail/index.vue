@@ -77,6 +77,7 @@ import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'PromotionDetail'
@@ -141,7 +142,11 @@ const formattedDate = computed(() => {
 const handleParticipate = async () => {
   if (participateLoading.value) return
   try {
+    // 添加活动详情页participate now埋点
+    trackType4._trackParticipateNow(activity.value?.promotionsId)
+
     if (!checkIsLogin()) return
+
     participateLoading.value = true
     await router.push({
       name: ROUTES.PC.ADD_CHALLENGE,
@@ -469,8 +474,8 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
     table {
       width: 100% !important;
       max-width: 100%;
-      border-collapse: collapse; //表格的边框合并，如果相邻，则共用一个边框。
-      border-spacing: 0; //设置行与单元格边框的间距。
+      border-collapse: collapse; // 表格的边框合并，如果相邻，则共用一个边框。
+      border-spacing: 0; // 设置行与单元格边框的间距。
     }
   }
 }

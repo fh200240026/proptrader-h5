@@ -539,6 +539,7 @@
           minHeight="0.56rem"
           :ellipseStyle="1"
           :query="challengeQuery"
+          @click="handleBuyChallengeClick"
         />
       </div>
       <div class="price-comparison-container">
@@ -626,6 +627,7 @@ import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
 import { QuestionFilled } from '@element-plus/icons-vue'
 import logoVText from '@/assets/images/logo/logo-v-text.png'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({ name: 'AccountSection' })
 
@@ -851,6 +853,11 @@ const updateTableViewHeight = () => {
 
 const transitionName = ref('slide-left')
 watch(quickComparison, isQuick => {
+  // 添加快速概览埋点
+  if (isQuick) {
+    trackType3._trackQuickOverview()
+  }
+
   transitionName.value = isQuick ? 'slide-left' : 'slide-right'
   if (isQuick) {
     updateScrollButtonsVisibility()
@@ -1288,6 +1295,11 @@ const secondStepPrice = computed(() => {
 
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
+    // 添加挑战类型选择埋点 - 传递实际的challengeType数值
+    const challengeTypeId =
+      newValue === 'one-phase' ? 1 : newValue === 'two-phase' ? 0 : newValue === 'climber' ? 4 : 3
+    trackType3._trackChallengeType(challengeTypeId.toString())
+
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'
     }
@@ -1336,6 +1348,9 @@ watch(selectedPhase, (newValue, oldValue) => {
 // 监听账户大小变化
 watch(selectedBalance, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
+    // 添加账户余额选择埋点 - 传递实际的余额数值
+    trackType3._trackChallengePrice(currentBalanceValue.value.toString())
+
     // 确保展开状态并刷新数据
     priceComparisonExpanded.value = true
     if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
@@ -1395,6 +1410,11 @@ const challengeQuery = computed(() => ({
   accountType: selectedVbsType.value,
   balance: currentBalanceValue.value
 }))
+
+const handleBuyChallengeClick = () => {
+  // 添加购买挑战埋点
+  trackType3._trackBuyChallenge()
+}
 
 const handleGoTerms = () => {
   const pdfFileName =

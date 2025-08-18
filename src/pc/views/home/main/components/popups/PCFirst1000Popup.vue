@@ -15,25 +15,28 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_CODE, POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_CODE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 
 const emit = defineEmits(['close'])
 const router = useRouter()
 const { checkIsLogin } = useAuthStore()
 
+// 弹窗弹起埋点
+onMounted(() => {
+  trackType4._trackFreeChallengePopup()
+})
+
 const handleStart = () => {
+  // 点击免费挑战按钮埋点
+  trackType4._trackFreeChallengeClick()
+
   const isLogin = checkIsLogin()
   if (!isLogin) return
-
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FIRST1000_CLICK
-    })
-  )
 
   router.push({
     name: ROUTES.PC.ADD_CHALLENGE,

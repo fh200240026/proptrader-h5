@@ -148,8 +148,6 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePayLaterStore } from '@/stores/pay-later'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
-import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import Countdown from './Countdown.vue'
 import AccountSelector from './AccountSelector.vue'
 

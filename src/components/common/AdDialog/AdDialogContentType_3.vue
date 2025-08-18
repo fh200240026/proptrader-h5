@@ -35,8 +35,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_CODE } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
@@ -51,14 +50,7 @@ const props = defineProps({
   }
 })
 
-onMounted(() => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.BUY_ONE_GET_ONE_SHOW
-    })
-  )
-})
+onMounted(() => {})
 
 const handleImageLoad = () => {
   imageLoaded.value = true
@@ -66,14 +58,6 @@ const handleImageLoad = () => {
 }
 
 const handleStart = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.BUY_ONE_GET_ONE_CLICK
-    })
-  )
-
-  console.log('props.popupData: ', props.popupData)
   const { linkType, link, query = {} } = props.popupData
   if (linkType === 0) {
     // 内部链接跳转

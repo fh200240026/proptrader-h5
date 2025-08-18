@@ -61,6 +61,7 @@ import CommonDialog from '@/components/common/CommonDialog.vue'
 import KycVerificationDialog from '@/pc/components/common/KycVerificationDialog.vue'
 import AffiliateLevelInfoSlideDialog from '@/views/affiliate/components/AffiliateLevelInfoSlideDialog.vue'
 import CommissionStructureTable from './CommissionStructureTable.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -88,6 +89,9 @@ const kycStatus = computed(() => (isKycUnderReview.value ? 1 : 0))
 
 // 处理申请
 const handleApply = async () => {
+  // 添加成为affiliate埋点
+  trackType6._trackBecomeAffiliate()
+
   // 先检查用户是否已获取用户信息，如果没有则先获取
   if (!userStore.userInfo) {
     await userStore.getUserInfo()

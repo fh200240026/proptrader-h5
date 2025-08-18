@@ -23,10 +23,11 @@ import { useButtonMotion } from '@/composables/useButtonMotion'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ROUTES } from '@/constants/routes'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
+import { BURIAL_POINT_TYPE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { computed } from 'vue'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
+
 const { checkIsLogin } = useAuthStore()
 
 const router = useRouter()
@@ -104,16 +105,10 @@ const ellipseClass = computed(() => ({
 
 // 点击按钮导航
 const navigate = () => {
+  // 添加社区区域start challenge埋点
+  trackType3._trackStartChallenge()
+
   if (!checkIsLogin()) return
-  // 记录埋点
-  if (props.burialPointType) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: props.burialPointType,
-        type: BURIAL_EVENT_TYPE_MAP[props.burialPointType]
-      })
-    )
-  }
 
   // 导航到目标页面
   router.push({

@@ -18,6 +18,7 @@
         :minWidth="'1.98rem'"
         :minHeight="'0.47rem'"
         :to="ROUTES.PC.PROP_TRADER_AFFILIATE"
+        @click="handleLearnMore"
       />
     </motion.div>
   </div>
@@ -27,10 +28,17 @@
 import { motion } from 'motion-v'
 import { ROUTES } from '@/constants/routes'
 import ActionButton from '@/pc/components/common/ActionButton.vue'
+import { trackType5 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
   name: 'BannerSection'
 })
+
+// 处理Learn More按钮点击
+const handleLearnMore = () => {
+  // 添加affiliate页learn more埋点
+  trackType5._trackLearnMore()
+}
 </script>
 
 <style lang="scss" scoped>

@@ -68,9 +68,9 @@ import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { showToast, showLoadingToast, closeToast } from 'vant'
 import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
-import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import Cookies from 'js-cookie'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 const { checkIsLogin } = useAuthStore()
 
 const { t } = useI18n()
@@ -112,15 +112,6 @@ const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
 // 获取活动详情
 const getPromotionDetail = async () => {
   const id = route.params.id
-  if (token) {
-    // 记录埋点 - 活动详情页访问（非阻塞方式）
-    Promise.resolve(
-      saveBurialPointLogApi({
-        pointType: POPUP_BURIAL_POINT_TYPE.EVENT_DETAIL_SHOW,
-        remark: String(id || '')
-      })
-    )
-  }
   promotion.value = eventListStore.getEventDetail(id)
 
   // 如果数据不存在，重新获取列表数据
@@ -143,7 +134,11 @@ const handleParticipate = async () => {
   if (participateLoading.value) return
   console.log('promotion: ', promotion)
   try {
+    // 添加活动详情页participate now埋点
+    trackType4._trackParticipateNow(promotion.value?.promotionsId)
+
     if (!checkIsLogin()) return
+
     participateLoading.value = true
     // 跳转到add-challenge页面，并传递当前活动的价
     await router.push({

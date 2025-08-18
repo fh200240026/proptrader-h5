@@ -36,6 +36,7 @@
               :href="app.url"
               target="_blank"
               rel="noopener noreferrer"
+              @click="handleAppDownloadClick(app)"
             >
               <img :src="app.icon" :alt="app.alt" />
             </a>
@@ -106,6 +107,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { motion } from 'motion-v'
 import { useHomeDataStore } from '@/stores/home-data'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 // Payment Icons
 import iconMastercard from '@/assets/images/home/icon-mastercard.png'
 import iconVisa from '@/assets/images/home/icon-visa.png'
@@ -152,6 +154,16 @@ const appButtons = ref([
     url: 'https://play.google.com/store/apps/details?id=com.proptr.proptrader.android'
   }
 ])
+
+// 处理App下载按钮点击
+const handleAppDownloadClick = app => {
+  // 添加下载埋点
+  if (app.id === 'app-store') {
+    trackType4._trackIOSDownload()
+  } else if (app.id === 'google-play') {
+    trackType4._trackAndroidDownload()
+  }
+}
 
 // 社交媒体图标映射
 const socialIconMap = {

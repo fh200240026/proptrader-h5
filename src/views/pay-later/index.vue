@@ -52,8 +52,6 @@ import ReceiveResultDialog from './ReceiveResultDialog.vue'
 import KycVerificationDialog from '@/components/common/KycVerificationDialog.vue'
 import { usePayLaterStore } from '@/stores/pay-later'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
-import { POPUP_BURIAL_POINT_TYPE } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
 import { INFO_COMPLETE_PROGRESS } from '@/constants/enums'
 const { t } = useI18n()
@@ -141,13 +139,6 @@ const handleClaimResult = result => {
 
 // 组件挂载时获取数据
 onMounted(async () => {
-  // 记录页面浏览埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.PAY_LATER_ACCOUNT_GIVE_PAGE_SHOW
-    })
-  )
-
   // 获取用户信息
   if (!userStore.userInfo) {
     await userStore.getUserInfo()

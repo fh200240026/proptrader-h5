@@ -50,6 +50,7 @@ import { Autoplay, Pagination } from 'swiper/modules'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { storeToRefs } from 'pinia'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 
 // 导入Swiper样式
 import 'swiper/css'
@@ -110,6 +111,9 @@ const banners = computed(() => {
 
 // 处理banner点击，参照Banner.vue的实现
 const handleBannerClick = banner => {
+  // 添加轮播图点击埋点
+  trackType3._trackBannerCarousel(banner.id)
+
   const whiteList = ['1923254591629246465']
   if (!whiteList.includes(banner.id)) {
     const isLogin = checkIsLogin()

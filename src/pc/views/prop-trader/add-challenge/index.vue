@@ -533,15 +533,8 @@ import { useCreateRealAccountAndConfirmPayStore } from '@/stores/create-real-acc
 import { useActualAmountStore } from '@/stores/actual-amount'
 import { useMyCouponsStore } from '@/stores/get-my-coupons'
 import { getPaymentMethodsApi } from '@/server/api/get-payment-methods'
-import {
-  COUPON_STATE,
-  BURIAL_POINT_TYPE,
-  BURIAL_EVENT_TYPE_MAP,
-  POPUP_EVENTS,
-  POPUP_CODE
-} from '@/constants/enums'
+import { COUPON_STATE, POPUP_EVENTS, POPUP_CODE } from '@/constants/enums'
 import { asyncWindowOpen } from '@/utils/window-utils'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 import {
   triggerPopup,
   addPopupListener,
@@ -555,6 +548,7 @@ import CouponCard from '@/pc/components/common/CouponCard.vue'
 import KycVerificationDialog from '@/pc/components/common/KycVerificationDialog.vue'
 import LoadingSlot from '@/pc/components/common/LoadingSlot.vue'
 import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
+import { trackType1 } from '@/server/api/save-event-tracking-log'
 
 const router = useRouter()
 const route = useRoute()
@@ -1053,12 +1047,18 @@ const handleBack = () => {
 }
 
 const handleChallengeTypeChange = value => {
+  // 添加挑战类型选择埋点 - 与formData.challengeType保持一致
+  trackType1._trackType(value.toString())
+
   formData.challengeType = value
   // 设置对应的账户类型
   setAccountType()
 }
 
 const handleBalanceChange = async value => {
+  // 添加账户余额选择埋点 - 与formData.balance保持一致
+  trackType1._trackBalance(value.toString())
+
   formData.balance = value
   // 清空已选择的优惠券
   selectedCoupons.value = []
@@ -1074,10 +1074,16 @@ const handleBalanceChange = async value => {
 }
 
 const handleAccountTypeChange = value => {
+  // 添加账户类型选择埋点 - 与formData.accountType保持一致
+  trackType1._trackAccountType(value)
+
   formData.accountType = value
 }
 
 const handlePaymentMethodChange = async value => {
+  // 添加支付方式选择埋点 - 与formData.paymentMethod保持一致
+  trackType1._trackPaymentMethod(value.toString())
+
   formData.paymentMethod = Number(value)
   // 清空之前的实际金额
   actualAmountStore.resetState()
@@ -1096,15 +1102,14 @@ const handleConfirm = async () => {
       return
     }
 
-    addChallengeLoading.value = true
+    // 添加免费挑战或确认支付埋点
+    if (Number(currentPrice.value) === 0) {
+      trackType1._trackFree()
+    } else {
+      trackType1._trackConfirmPayment()
+    }
 
-    // 点击【Confirm & Proceed to payment】按钮埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONFIRM_PAYMENT_BUTTON]
-      })
-    )
+    addChallengeLoading.value = true
 
     if (!formData.balance) {
       ElMessage.warning(t('ADD_CHALLENGE.VALIDATION.SELECT_BALANCE'))
@@ -1170,15 +1175,6 @@ const handleConfirm = async () => {
     }
 
     if (formData.paymentMethod === 0) {
-      // 钱包支付方式
-      // 购买成功埋点
-      Promise.resolve(
-        saveProBurialPointLogApi({
-          pointType: BURIAL_POINT_TYPE.PURCHASE_SUCCESS,
-          type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PURCHASE_SUCCESS]
-        })
-      )
-
       // 检查是否需要显示弹窗
       if (result.isNeedPopup === 1) {
         // 先触发弹窗
@@ -1515,6 +1511,9 @@ watch(discountedPrice, async () => {
 })
 
 onMounted(async () => {
+  // 添加货币选择埋点 (默认USD)
+  trackType1._trackCurrency('USD')
+
   await initializeData()
 })
 

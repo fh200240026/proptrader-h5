@@ -61,8 +61,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useHomeNewStore } from '@/stores/home-new'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_CODE } from '@/constants/enums'
 
 const emit = defineEmits(['close', 'update:canClose'])
 const router = useRouter()
@@ -84,14 +83,7 @@ const couponList = computed(() => {
   }))
 })
 
-onMounted(() => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.COMBINED_COUPON_SHOW
-    })
-  )
-})
+onMounted(() => {})
 
 const handleImageLoad = () => {
   imageLoaded.value = true
@@ -99,13 +91,6 @@ const handleImageLoad = () => {
 }
 
 const handleUse = item => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.COMBINED_COUPON_CLICK
-    })
-  )
-
   // 从原始的 applicableProduct 中提取第一个数字作为默认 balance
   const defaultBalance = item.rawApplicableProduct?.split(',')[0] || null
 
@@ -122,13 +107,6 @@ const handleUse = item => {
 }
 
 const handleReceive = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.COMBINED_COUPON_CLICK
-    })
-  )
-
   router.push({
     name: ROUTES.PROMOTIONS,
     query: {

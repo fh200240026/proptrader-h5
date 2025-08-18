@@ -167,6 +167,7 @@ import router from '@/router'
 import { ROUTES } from '@/constants/routes'
 import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
 const { checkIsLogin } = useAuthStore()
 
 defineOptions({
@@ -221,6 +222,15 @@ const handleActionButtonMouseMove = event => {
 
 const handleJoinUsButtonClick = balance => {
   if (!checkIsLogin()) return
+
+  // 添加挑战埋点
+  if (balance === 1000) {
+    // 免费挑战
+    trackType3._trackFreeChallenge()
+  } else {
+    // 付费挑战
+    trackType3._trackPaidChallenge()
+  }
 
   router.push({
     name: ROUTES.PC.ADD_CHALLENGE,

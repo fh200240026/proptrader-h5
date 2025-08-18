@@ -83,6 +83,7 @@ import CouponsItem from './CouponsItem.vue'
 import TabBar from '@/components/common/TabBar.vue'
 import { _formatDateStr } from '@/utils'
 import { useAuthStore } from '@/stores/auth-dialog'
+import { trackType4, trackType6 } from '@/server/api/save-event-tracking-log'
 const { checkIsLogin } = useAuthStore()
 const { t } = useI18n()
 const router = useRouter()
@@ -108,6 +109,14 @@ const unParticipateCount = computed(() => homeStore.homeData.unParticipateCount 
 // 切换标签
 const switchTab = tab => {
   if (tab === 'coupons' && !checkIsLogin()) return
+
+  // 添加标签点击埋点
+  if (tab === 'promotions') {
+    trackType4._trackPromotionTab()
+  } else if (tab === 'coupons') {
+    trackType6._trackCoupons()
+  }
+
   currentTab.value = tab
 }
 
@@ -178,6 +187,9 @@ onActivated(() => {
 
 // 点击活动卡片
 const handleClickPromotion = (promotion, index) => {
+  // 添加活动页列表点位埋点
+  trackType4._trackList(promotion.promotionsId)
+
   router.push({
     name: ROUTES.PROMOTION_DETAIL,
     params: { id: String(promotion.promotionsId) },

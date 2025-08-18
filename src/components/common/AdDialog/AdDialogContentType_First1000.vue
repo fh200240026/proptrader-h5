@@ -38,8 +38,7 @@
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
-import { POPUP_BURIAL_POINT_TYPE, POPUP_CODE } from '@/constants/enums'
-import { saveBurialPointLogApi } from '@/server/api/save-burial-point-log'
+import { POPUP_CODE } from '@/constants/enums'
 import { useI18n } from 'vue-i18n'
 import { useHomeNewStore } from '@/stores/home-new'
 
@@ -61,14 +60,7 @@ const titleDisplay = computed(() => {
     : t('AD_DIALOG.FIRST1000.TITLE')
 })
 
-onMounted(() => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FIRST1000_SHOW
-    })
-  )
-})
+onMounted(() => {})
 
 const handleImageLoad = () => {
   imageLoaded.value = true
@@ -76,13 +68,6 @@ const handleImageLoad = () => {
 }
 
 const handleStart = () => {
-  // 非阻塞埋点
-  Promise.resolve(
-    saveBurialPointLogApi({
-      pointType: POPUP_BURIAL_POINT_TYPE.FIRST1000_CLICK
-    })
-  )
-
   router.push({
     name: ROUTES.ADD_CHALLENGE,
     query: {

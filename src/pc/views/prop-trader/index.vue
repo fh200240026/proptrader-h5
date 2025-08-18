@@ -125,6 +125,7 @@ import UserVerify from './components/UserVerify/index.vue'
 import AuthForm from './components/UserVerify/AuthForm/index.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
 import TheLanguage from '@/components/layout/TheLanguage.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const { t, locale } = useI18n()
 
@@ -270,6 +271,8 @@ const handleLogout = async () => {
 const handleCommand = command => {
   switch (command) {
     case 'verify':
+      // 添加验证点位埋点
+      trackType6._trackVerify()
       userVerifyStore.open = true
       break
     case 'logout':
@@ -288,6 +291,17 @@ const handleLanguageCommand = code => {
 }
 
 const handleGo = name => {
+  // 添加用户中心菜单埋点
+  if (name === ROUTES.PC.PROP_TRADER_AFFILIATE) {
+    trackType6._trackAffiliate()
+  } else if (name === ROUTES.PC.PROP_TRADER_HOME) {
+    trackType6._trackHome()
+  } else if (name === ROUTES.PC.ACCOUNTS_OVERVIEW) {
+    trackType6._trackAccounts()
+  } else if (name === ROUTES.PC.COUPON) {
+    trackType6._trackCoupons()
+  }
+
   router.push({ name })
 }
 
@@ -305,7 +319,7 @@ $header-height: 60px;
   display: flex;
   width: 100vw;
   height: 100vh;
-  background-color: #000000;
+  background-color: #000;
   color: #fff;
 
   .prop-trader-menu {
@@ -378,6 +392,7 @@ $header-height: 60px;
         font-size: 12px;
         margin-right: 20px;
         text-align: center;
+
         .label-item {
           color: #97a3ba;
         }
@@ -411,9 +426,9 @@ $header-height: 60px;
           }
 
           .user-info {
+            color: #fff;
             font-size: 12px;
             padding-left: 5px;
-            color: #fff;
 
             .verify-badge {
               /* 自动布局 */

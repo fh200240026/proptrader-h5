@@ -274,13 +274,12 @@ import { sendVerificationCodeApiV2 } from '@api/send-verification-code'
 import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { REGEX, VALIDATION } from '@constants/validation'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 
 import { _getUrlParamValue } from '@/utils'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import PolicyModal from './PolicyModal.vue'
 import { motion } from 'motion-v'
+import { trackType7 } from '@/server/api/save-event-tracking-log'
 
 const { t } = useI18n()
 // 图标资源
@@ -436,53 +435,13 @@ const isAccountInfoComplete = computed(() => {
 })
 
 // 在script部分添加处理函数
-const handleContactInfoBlur = () => {
-  if (isContactInfoComplete.value) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.CONTACT_INFO_COMPLETE],
-        ...(formData.email && { email: formData.email }),
-        ...(formData.phone && { phone: formData.phone })
-      })
-    )
-  }
-}
+const handleContactInfoBlur = () => {}
 
-const handleAccountInfoBlur = () => {
-  if (isAccountInfoComplete.value) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.ACCOUNT_INFO_COMPLETE],
-        ...(formData.email && { email: formData.email }),
-        ...(formData.phone && { phone: formData.phone })
-      })
-    )
-  }
-}
+const handleAccountInfoBlur = () => {}
 
-const handleVerifyCodeBlur = () => {
-  if (formData.verificationCode) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.VERIFY_CODE_COMPLETE]
-      })
-    )
-  }
-}
+const handleVerifyCodeBlur = () => {}
 
-const handlePasswordBlur = () => {
-  if (formData.password) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.PASSWORD_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PASSWORD_COMPLETE]
-      })
-    )
-  }
-}
+const handlePasswordBlur = () => {}
 
 // 监听表单变化
 watch(
@@ -495,6 +454,9 @@ watch(
 
 // 发送验证码
 const handleSendCode = async () => {
+  // 添加埋点
+  trackType7._trackSendCode()
+
   if (!formData.contact) {
     showToast(MESSAGES.ERROR.REQUIRED.EMAIL)
     return
@@ -513,22 +475,6 @@ const handleSendCode = async () => {
 
   try {
     sendCodeLoading.value = true
-
-    // 点击【send code】按钮埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.REGISTER_SEND_CODE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SEND_CODE]
-      })
-    )
-
-    // 第二步：发送验证码事件埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.SEND_CODE_EVENT,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.SEND_CODE_EVENT]
-      })
-    )
 
     // 发送验证码
     await sendVerificationCodeApiV2({
@@ -627,6 +573,9 @@ const handleAutoFill = () => {
 }
 
 const handleLogin = async () => {
+  // 添加注册埋点
+  trackType7._trackRegister()
+
   // 进行表单验证，显示具体错误信息
   if (!formData.countryId) {
     countryError.value = 'Please select a country'
@@ -692,14 +641,6 @@ const handleLogin = async () => {
   }
 
   try {
-    // Register Account按钮点击埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.REGISTER_ACCOUNT,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_ACCOUNT]
-      })
-    )
-
     const registerData = {
       ...formData,
       registerType: registerType.value
@@ -718,13 +659,6 @@ const handleLogin = async () => {
 
     const result = await emit('register', registerData)
 
-    // 第六步：注册成功埋点
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.REGISTER_SUCCESS,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.REGISTER_SUCCESS]
-      })
-    )
     window.fbq && window.fbq('track', 'CompleteRegistration')
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))
@@ -742,7 +676,16 @@ const handleSwitchToLogin = () => {
 }
 
 const handleRegisterTypeConfirm = value => {
-  registerType.value = Number(value)
+  const newType = Number(value)
+
+  // 添加埋点
+  if (newType === 2) {
+    trackType7._trackWhatsapp()
+  } else if (newType === 0) {
+    trackType7._trackEmail()
+  }
+
+  registerType.value = newType
   formData.contact = ''
   // 清空所有联系方式相关字段，让用户重新填写
   formData.phone = ''

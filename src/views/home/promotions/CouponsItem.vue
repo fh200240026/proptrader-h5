@@ -112,6 +112,7 @@ import { ROUTES } from '@/constants/routes'
 import noCouponsImage from '@/assets/images/common/no-data.png'
 import { POPUP_CODE } from '@/constants/enums'
 import InviteQRCodeDialog from './InviteQRCodeDialog.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 // 接收父组件传入的当前主标签
 const props = defineProps({
@@ -296,6 +297,9 @@ watch(
 
 // 处理优惠券点击事件
 const handleCouponClick = coupon => {
+  // 添加优惠券项目点击埋点
+  trackType6._trackCouponItem(coupon.id)
+
   // 只有有效的优惠券才能点击跳转
   if (currentStatusTab.value === COUPON_STATE.VALID) {
     router.push({

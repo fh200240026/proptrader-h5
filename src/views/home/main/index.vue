@@ -57,8 +57,6 @@ import { onActivated, onBeforeUnmount, ref, onMounted, nextTick } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useKeepScroll } from '@/composables/useKeepScroll'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
 import { useRouter, useRoute } from 'vue-router'
 import { ROUTES } from '@/constants/routes'
 import { _isPCDevice } from '@/utils'
@@ -97,14 +95,7 @@ const isFromLogin = () => {
 }
 
 // 发送埋点数据
-const sendBurialPoint = () => {
-  Promise.resolve(
-    saveProBurialPointLogApi({
-      pointType: BURIAL_POINT_TYPE.PV_HOME_PAGE,
-      type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.PV_HOME_PAGE]
-    })
-  )
-}
+const sendBurialPoint = () => {}
 
 // 在组件挂载时获取数据
 onMounted(async () => {

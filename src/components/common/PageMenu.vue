@@ -150,6 +150,7 @@ import Cookies from 'js-cookie'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import { WalletFilled } from '@element-plus/icons-vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const { checkIsLogin } = useAuthStore()
 
@@ -345,6 +346,12 @@ const handleMenuClick = item => {
       updateShow(false)
       return
     }
+
+    // 添加affiliate菜单埋点
+    if (item.type === MenuType.AFFILIATE) {
+      trackType6._trackAffiliate()
+    }
+
     router.push({ name: item.href })
   } else {
     router.push({ name: item.href })
@@ -371,6 +378,9 @@ const handleAvatarClick = () => {
 }
 
 const handleVerifyClick = () => {
+  // 添加验证点位埋点
+  trackType6._trackVerify()
+
   router.push({ name: ROUTES.PERSONAL_CENTER })
 }
 

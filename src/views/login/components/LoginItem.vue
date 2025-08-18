@@ -45,8 +45,6 @@ import { ref, reactive, watch, onMounted, onUnmounted } from 'vue'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import { PROP_USER_ACOUNT } from '@constants/enums'
-import { BURIAL_POINT_TYPE, BURIAL_EVENT_TYPE_MAP } from '@/constants/enums'
-import { saveProBurialPointLogApi } from '@/server/api/save-pro-burial-point-log'
 
 const { t } = useI18n()
 
@@ -133,26 +131,10 @@ if (localStorage.getItem(PROP_USER_ACOUNT)) {
 
 const handleEmailBlur = () => {
   handleValidate()
-  if (formData.email) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_ACCOUNT_COMPLETE]
-      })
-    )
-  }
 }
 
 const handlePasswordBlur = () => {
   handleValidate()
-  if (formData.password) {
-    Promise.resolve(
-      saveProBurialPointLogApi({
-        pointType: BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE,
-        type: BURIAL_EVENT_TYPE_MAP[BURIAL_POINT_TYPE.LOGIN_PASSWORD_COMPLETE]
-      })
-    )
-  }
 }
 
 watch(
