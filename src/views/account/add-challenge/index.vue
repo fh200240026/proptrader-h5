@@ -1753,8 +1753,8 @@ const handleKycCancel = () => {
 
 // 挑战类型对应的PDF文件映射
 const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 15082025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 15082025).pdf',
+  0: '/Vprop Trader 2-Step Account PTC (Updated 18082025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 18082025).pdf',
   3: '/Vprop Trader Instant Account PTC (Updated 14082025).pdf',
   4: '/Vprop Trader Climber Account PTC (Updated 14082025).pdf'
 }
@@ -1779,11 +1779,14 @@ const openTermsAndConditions = () => {
 
 // 判断是否应该显示Fortex平台
 const shouldShowFortex = computed(() => {
-  return (
-    formData.challengeType === 0 && // 两步挑战
-    formData.balance === 1000 && // 1000账户
-    currentPrice.value === 0 // 价格为0
-  )
+  // return (
+  //   formData.challengeType === 0 && // 两步挑战
+  //   formData.balance === 1000 && // 1000账户
+  //   currentPrice.value === 0 // 价格为0
+  // )
+
+  // 暂时屏蔽上面逻辑，不返回显示Fortex平台
+  return false
 })
 
 // Platform 图标资源

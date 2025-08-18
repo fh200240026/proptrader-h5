@@ -28,11 +28,8 @@
           <div class="platform-tab">
             <img :src="platform.icon" class="tab-icon" />
             <span>{{ platform.name }}</span>
-            <!-- MT5平台右上角固定标签 - 免费账户或非MT5账户时显示 -->
-            <div
-              v-if="platform.value === 0 && (isFreeChallenge || !isMT5Account)"
-              class="platform-badge"
-            >
+            <!-- MT5平台右上角固定标签 - 非MT5账户时显示 -->
+            <div v-if="platform.value === 0 && !isMT5Account" class="platform-badge">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="58"
