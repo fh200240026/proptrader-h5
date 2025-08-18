@@ -210,7 +210,8 @@ const handleRegister = async formData => {
       })
     )
     window.fbq && window.fbq('track', 'CompleteRegistration')
-
+    // 存储展示新手指引
+    localStorage.setItem('IS_SHOW_GUIDE', 'true')
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))

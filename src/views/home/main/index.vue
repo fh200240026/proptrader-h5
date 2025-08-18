@@ -31,6 +31,7 @@
     <home-popups-dialog v-if="showAdDialog" />
   </div>
   <tab-bar />
+  <Guide />
 </template>
 
 <script setup>
@@ -38,9 +39,10 @@ import { useI18n } from 'vue-i18n'
 import PageHeaderBar from '@/components/common/PageHeaderBar.vue'
 import HomePopupsDialog from './components/popups/HomePopupsDialog.vue'
 import TabBar from '@/components/common/TabBar.vue'
+import Guide from '@/components/common/Guide/index.vue'
 import AccountSize from './components/AccountSize.vue'
 import Intro from './components/Intro.vue'
-import PromotionBanner from './components/PromotionBanner.vue'
+import PromotionBanner from '@/components/common/HomeBanner/index.vue'
 import DownloadPlatforms from './components/DownloadPlatforms.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'

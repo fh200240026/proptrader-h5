@@ -202,6 +202,8 @@ const handleRegister = async formData => {
     // 注册成功后直接登录
     window.fbq && window.fbq('track', 'CompleteRegistration')
 
+    // 存储展示新手指引
+    localStorage.setItem('IS_SHOW_GUIDE', 'true')
     // 直接跳转到首页
     router.push({ name: ROUTES.HOME })
   } catch (error) {

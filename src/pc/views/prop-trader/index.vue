@@ -95,6 +95,8 @@
   </div>
   <UserVerify />
   <AuthForm />
+  <!-- 新手指引 -->
+  <GuideItem />
 </template>
 
 <script setup>
@@ -126,6 +128,7 @@ import AuthForm from './components/UserVerify/AuthForm/index.vue'
 import { useUserVerifyStore } from '@/stores/user-verify'
 import TheLanguage from '@/components/layout/TheLanguage.vue'
 import { trackType6 } from '@/server/api/save-event-tracking-log'
+import GuideItem from './components/Guide/index.vue'
 
 const { t, locale } = useI18n()
 
