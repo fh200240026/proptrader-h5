@@ -42,7 +42,7 @@ const props = defineProps({
   },
   defaultOpen: {
     type: Boolean,
-    default: false
+    default: true
   }
 })
 
@@ -65,16 +65,28 @@ const handleResize = () => {
   const oldWidth = screenWidth.value
   screenWidth.value = newWidth
 
-  // 当屏幕宽度发生变化时，自动收拢菜单
-  if (Math.abs(newWidth - oldWidth) > 50) {
-    // 避免微小变化触发收拢
+  // 基于浏览器宽度的自动折叠逻辑
+  // 1160px(内容宽度) + 318px(侧边栏宽度) = 1478px
+  const minRequiredWidth = 1478
+
+  if (newWidth < minRequiredWidth && isOpen.value) {
+    // 宽度不足时自动关闭
     isOpen.value = false
     emit('toggle', isOpen.value)
+    console.log('Auto-collapsed sidebar: width', newWidth, '< required', minRequiredWidth)
+  } else if (newWidth >= minRequiredWidth && !isOpen.value) {
+    // 宽度充足时自动展开
+    isOpen.value = true
+    emit('toggle', isOpen.value)
+    console.log('Auto-expanded sidebar: width', newWidth, '>= required', minRequiredWidth)
   }
 }
 
 onMounted(() => {
   window.addEventListener('resize', handleResize)
+
+  // 初始检查宽度，设置合适的初始状态
+  handleResize()
 })
 
 onUnmounted(() => {
@@ -85,7 +97,7 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 .side-nav {
   position: sticky;
-  bottom: 1rem;
+  top: 1rem;
   left: 0;
   z-index: 100;
   width: 3.18rem;

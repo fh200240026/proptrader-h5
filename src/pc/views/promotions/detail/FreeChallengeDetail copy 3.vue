@@ -34,9 +34,13 @@
     <!-- 主内容区域 -->
     <div class="main-content-wrapper">
       <!-- 侧边导航栏 -->
-      <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
+      <PromotionDetailSidebar
+        ref="sidebarRef"
+        @item-click="handleNavItemClick"
+        @toggle="handleNavToggle"
+      />
 
-      <div ref="mainContentSection" class="main-content-section">
+      <div class="main-content-section" :style="{ marginTop: sidebarNegativeMargin }">
         <main class="content-area">
           <section class="sponsors-section">
             <div class="section-title">Event Sponsors</div>
@@ -165,62 +169,27 @@
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
 
 defineOptions({
   name: 'FreeChallengeDetail'
 })
 
-// 侧边栏展开状态
-const isSidebarOpen = ref(false)
-// 侧边栏高度
+const sidebarRef = ref(null)
 const sidebarHeight = ref(0)
-// 主内容区域引用
-const mainContentSection = ref(null)
 
-// 获取侧边栏高度并设置负margin-top
-const updateMainContentMargin = async () => {
-  await nextTick()
-  const sideNavElement = document.querySelector('.side-nav')
-  if (sideNavElement && mainContentSection.value) {
-    const height = sideNavElement.offsetHeight
-    sidebarHeight.value = height
+// 计算侧边栏负margin值
+const sidebarNegativeMargin = computed(() => {
+  return sidebarHeight.value > 0 ? `-${sidebarHeight.value}px` : '0px'
+})
 
-    // 计算负margin-top，保持原有的1rem顶部间距
-    const baseMarginTop = 16 // 1rem = 16px (原始CSS中的margin-top)
-
-    if (isSidebarOpen.value && height > 0) {
-      // 侧边栏展开时：负的侧边栏高度 + 基础间距
-      const calculatedMargin = baseMarginTop - height
-      mainContentSection.value.style.marginTop = `${calculatedMargin}px`
-    } else {
-      // 侧边栏收起时：保持原有的1rem间距
-      mainContentSection.value.style.marginTop = `${baseMarginTop}px`
-    }
-
-    console.log(
-      'Updated margin-top:',
-      mainContentSection.value.style.marginTop,
-      'Sidebar height:',
-      height
-    )
+// 检测侧边栏高度
+const detectSidebarHeight = () => {
+  if (sidebarRef.value && sidebarRef.value.$el) {
+    const sidebarElement = sidebarRef.value.$el
+    sidebarHeight.value = sidebarElement.offsetHeight
   }
-}
-
-// 使用 ResizeObserver 监听侧边栏尺寸变化
-const observeSidebarResize = () => {
-  const sideNavElement = document.querySelector('.side-nav')
-  if (sideNavElement && window.ResizeObserver) {
-    const resizeObserver = new ResizeObserver(() => {
-      updateMainContentMargin()
-    })
-    resizeObserver.observe(sideNavElement)
-
-    // 返回清理函数
-    return () => resizeObserver.disconnect()
-  }
-  return null
 }
 
 // 处理导航项点击
@@ -233,43 +202,33 @@ const handleNavItemClick = (item, index) => {
 }
 
 // 处理侧边栏折叠状态
-const handleNavToggle = async isOpen => {
-  isSidebarOpen.value = isOpen
-  // 侧边栏状态变化后重新计算高度
-  await updateMainContentMargin()
-  console.log('Side nav toggled:', isOpen, 'Height:', sidebarHeight.value)
+const handleNavToggle = isOpen => {
+  console.log('Side nav toggled:', isOpen)
+  // 侧边栏状态变化时重新检测高度
+  nextTick(() => {
+    detectSidebarHeight()
+  })
 }
 
-// 清理函数引用
-let cleanupResizeObserver = null
+onMounted(() => {
+  // 初始检测侧边栏高度
+  nextTick(() => {
+    detectSidebarHeight()
+  })
 
-// 组件挂载后初始化
-onMounted(async () => {
-  // 先设置初始的margin-top
-  if (mainContentSection.value) {
-    mainContentSection.value.style.marginTop = '16px' // 1rem = 16px
+  // 监听窗口大小变化，重新检测高度
+  const resizeObserver = new ResizeObserver(() => {
+    detectSidebarHeight()
+  })
+
+  if (sidebarRef.value && sidebarRef.value.$el) {
+    resizeObserver.observe(sidebarRef.value.$el)
   }
 
-  // 延迟执行，确保侧边栏组件完全渲染
-  setTimeout(async () => {
-    await updateMainContentMargin()
-
-    // 启动尺寸监听
-    cleanupResizeObserver = observeSidebarResize()
-  }, 100)
-
-  // 监听窗口大小变化
-  window.addEventListener('resize', updateMainContentMargin)
-})
-
-// 组件卸载时清理事件监听
-onUnmounted(() => {
-  window.removeEventListener('resize', updateMainContentMargin)
-
-  // 清理 ResizeObserver
-  if (cleanupResizeObserver) {
-    cleanupResizeObserver()
-  }
+  // 清理观察器
+  onUnmounted(() => {
+    resizeObserver.disconnect()
+  })
 })
 </script>
 
@@ -457,9 +416,10 @@ onUnmounted(() => {
 
 .main-content-section {
   position: relative;
+
+  // width: 100%;
   max-width: 11.6rem;
-  margin: 0 auto 1.5rem; /* 移除默认margin-top，由JS动态控制 */
-  transition: margin-top 0.3s ease; /* 平滑的margin-top过渡动画 */
+  margin: 1rem auto 1.5rem;
 }
 
 .content-area {
@@ -804,11 +764,10 @@ onUnmounted(() => {
   gap: 0.08rem;
   border-radius: 1.5rem;
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
-}
 
-.btn-start-challenge:hover {
-  background: #1e40af;
-  transform: translateY(-1px);
+  &:hover {
+    opacity: 0.8;
+  }
 }
 
 .btn-text {

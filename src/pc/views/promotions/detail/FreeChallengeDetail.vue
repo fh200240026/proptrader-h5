@@ -32,11 +32,11 @@
     </div>
 
     <!-- 主内容区域 -->
-    <div class="main-content-wrapper">
+    <div class="main-content-wrapper" :style="{ minHeight: containerHeight }">
       <!-- 侧边导航栏 -->
       <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
-      <div class="main-content-section">
+      <div class="main-content-section" ref="contentRef">
         <main class="content-area">
           <section class="sponsors-section">
             <div class="section-title">Event Sponsors</div>
@@ -166,9 +166,15 @@
 
 <script setup>
 import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
+import { useContentHeight } from '@/composables/useContentHeight'
 
 defineOptions({
   name: 'FreeChallengeDetail'
+})
+
+// 使用内容高度检测组合式函数
+const { contentRef, containerHeight, updateHeight } = useContentHeight({
+  sidebarSelector: '.side-nav'
 })
 
 // 处理导航项点击
@@ -183,6 +189,8 @@ const handleNavItemClick = (item, index) => {
 // 处理侧边栏折叠状态
 const handleNavToggle = isOpen => {
   console.log('Side nav toggled:', isOpen)
+  // 侧边栏状态变化时重新检测内容高度
+  updateHeight()
 }
 </script>
 
@@ -360,9 +368,8 @@ const handleNavToggle = isOpen => {
 
 .main-content-wrapper {
   position: relative;
-
-  // display: flex;
-  // flex-direction: column;
+  display: flex;
+  padding-top: 1rem;
 
   .side-nav {
     // position: absolute;
@@ -370,11 +377,12 @@ const handleNavToggle = isOpen => {
 }
 
 .main-content-section {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  margin: 1rem auto 1.5rem;
 
   // width: 100%;
   max-width: 11.6rem;
-  margin: 1rem auto 1.5rem;
 }
 
 .content-area {

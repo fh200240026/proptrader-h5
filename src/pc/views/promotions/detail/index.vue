@@ -2,14 +2,18 @@
   <div class="detail-page-wrapper">
     <TheHeader />
     <FreeChallengeDetail v-if="isFreeChallenge" />
-    <div v-else-if="activity" class="promotion-detail-container">
+    <div
+      v-else-if="activity"
+      class="promotion-detail-container"
+      :style="{ height: containerHeight }"
+    >
       <PromotionDetailSidebar
         title="Related Events"
         :current-activity-id="route.params.id"
         @activity-change="handleActivityChange"
         @toggle="handleSidebarToggle"
       />
-      <main class="content-area">
+      <main class="content-area" ref="contentRef">
         <article class="promotion-article">
           <header class="article-header">
             <div class="meta-info">
@@ -72,6 +76,7 @@ import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
 import { trackType4 } from '@/server/api/save-event-tracking-log'
+import { useContentHeight } from '@/composables/useContentHeight'
 
 defineOptions({
   name: 'PromotionDetail'
@@ -84,6 +89,11 @@ const router = useRouter()
 const eventListStore = useEventListStore()
 const { eventList, loading } = storeToRefs(eventListStore)
 const { checkIsLogin } = useAuthStore()
+
+// 使用内容高度检测组合式函数
+const { contentRef, containerHeight, updateHeight } = useContentHeight({
+  sidebarSelector: '.side-nav'
+})
 
 const activity = ref(null)
 const participateLoading = ref(false)
@@ -111,6 +121,8 @@ const findActivity = () => {
   if (foundActivity) {
     activity.value = foundActivity
     checkCanReceive()
+    // 内容变化时更新高度
+    updateHeight()
   } else {
     activity.value = null // Reset if not found
   }
@@ -205,6 +217,8 @@ const handleActivityChange = activityData => {
 // 处理侧边栏折叠状态
 const handleSidebarToggle = isOpen => {
   console.log('Sidebar toggled:', isOpen)
+  // 侧边栏状态变化时重新检测内容高度
+  updateHeight()
 }
 
 watch(() => route.params.id, fetchActivityDetail, { immediate: true })
@@ -228,10 +242,12 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 }
 
 .content-area {
+  position: absolute;
+  inset: 0;
   min-width: 0;
   max-width: 11.6rem;
   margin: 0 auto;
-  padding: 0 0.24rem;
+  padding: 1.5rem 0.24rem;
   gap: 0.8rem;
 }
 

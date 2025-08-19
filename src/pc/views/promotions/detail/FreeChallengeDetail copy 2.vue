@@ -34,42 +34,9 @@
     <!-- 主内容区域 -->
     <div class="main-content-wrapper">
       <!-- 侧边导航栏 -->
-      <aside class="side-nav" :class="{ collapsed: !isSideNavOpen }">
-        <div class="nav-header">
-          <span v-if="isSideNavOpen" class="nav-title">Key Takeaways</span>
-          <button class="btn-nav-toggle" @click="isSideNavOpen = !isSideNavOpen">
-            <span v-if="!isSideNavOpen" class="toggle-icon">☰</span>
-            <svg
-              v-if="isSideNavOpen"
-              class="close-arrow"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M2 2L10 10M10 2L2 10"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <ul v-if="isSideNavOpen">
-          <li class="active">Key Takeaways</li>
-          <li>What is BIO?</li>
-          <li>What is BIO Trying to Solve?</li>
-          <li>The BIO Protocol</li>
-          <li>Ecosystem and Governance</li>
-          <li>Closing Thoughts</li>
-          <li>Further Reading</li>
-        </ul>
-      </aside>
+      <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
-      <div class="main-content-section">
+      <div ref="mainContentSection" class="main-content-section">
         <main class="content-area">
           <section class="sponsors-section">
             <div class="section-title">Event Sponsors</div>
@@ -198,33 +165,111 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
+import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
 
 defineOptions({
   name: 'FreeChallengeDetail'
 })
 
-const isSideNavOpen = ref(false)
-const screenWidth = ref(window.innerWidth)
+// 侧边栏展开状态
+const isSidebarOpen = ref(false)
+// 侧边栏高度
+const sidebarHeight = ref(0)
+// 主内容区域引用
+const mainContentSection = ref(null)
 
-const handleResize = () => {
-  const newWidth = window.innerWidth
-  const oldWidth = screenWidth.value
-  screenWidth.value = newWidth
+// 获取侧边栏高度并设置负margin-top
+const updateMainContentMargin = async () => {
+  await nextTick()
+  const sideNavElement = document.querySelector('.side-nav')
+  if (sideNavElement && mainContentSection.value) {
+    const height = sideNavElement.offsetHeight
+    sidebarHeight.value = height
 
-  // 当屏幕宽度发生变化时，自动收拢菜单
-  if (Math.abs(newWidth - oldWidth) > 50) {
-    // 避免微小变化触发收拢
-    isSideNavOpen.value = false
+    // 计算负margin-top，保持原有的1rem顶部间距
+    const baseMarginTop = 16 // 1rem = 16px (原始CSS中的margin-top)
+
+    if (isSidebarOpen.value && height > 0) {
+      // 侧边栏展开时：负的侧边栏高度 + 基础间距
+      const calculatedMargin = baseMarginTop - height
+      mainContentSection.value.style.marginTop = `${calculatedMargin}px`
+    } else {
+      // 侧边栏收起时：保持原有的1rem间距
+      mainContentSection.value.style.marginTop = `${baseMarginTop}px`
+    }
+
+    console.log(
+      'Updated margin-top:',
+      mainContentSection.value.style.marginTop,
+      'Sidebar height:',
+      height
+    )
   }
 }
 
-onMounted(() => {
-  window.addEventListener('resize', handleResize)
+// 使用 ResizeObserver 监听侧边栏尺寸变化
+const observeSidebarResize = () => {
+  const sideNavElement = document.querySelector('.side-nav')
+  if (sideNavElement && window.ResizeObserver) {
+    const resizeObserver = new ResizeObserver(() => {
+      updateMainContentMargin()
+    })
+    resizeObserver.observe(sideNavElement)
+
+    // 返回清理函数
+    return () => resizeObserver.disconnect()
+  }
+  return null
+}
+
+// 处理导航项点击
+const handleNavItemClick = (item, index) => {
+  // 对于Key Takeaways类型的导航项，可以在这里处理页面内滚动等逻辑
+  if (item.type === 'content') {
+    console.log('Content navigation clicked:', item.id)
+    // TODO: 添加滚动到对应内容区域的逻辑
+  }
+}
+
+// 处理侧边栏折叠状态
+const handleNavToggle = async isOpen => {
+  isSidebarOpen.value = isOpen
+  // 侧边栏状态变化后重新计算高度
+  await updateMainContentMargin()
+  console.log('Side nav toggled:', isOpen, 'Height:', sidebarHeight.value)
+}
+
+// 清理函数引用
+let cleanupResizeObserver = null
+
+// 组件挂载后初始化
+onMounted(async () => {
+  // 先设置初始的margin-top
+  if (mainContentSection.value) {
+    mainContentSection.value.style.marginTop = '16px' // 1rem = 16px
+  }
+
+  // 延迟执行，确保侧边栏组件完全渲染
+  setTimeout(async () => {
+    await updateMainContentMargin()
+
+    // 启动尺寸监听
+    cleanupResizeObserver = observeSidebarResize()
+  }, 100)
+
+  // 监听窗口大小变化
+  window.addEventListener('resize', updateMainContentMargin)
 })
 
+// 组件卸载时清理事件监听
 onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
+  window.removeEventListener('resize', updateMainContentMargin)
+
+  // 清理 ResizeObserver
+  if (cleanupResizeObserver) {
+    cleanupResizeObserver()
+  }
 })
 </script>
 
@@ -400,110 +445,21 @@ onUnmounted(() => {
   }
 }
 
-.side-nav {
-  position: sticky;
-  top: 1rem;
-  left: 0;
-  align-self: flex-start;
-  z-index: 10;
-  width: 3.18rem;
-  padding: 0.24rem;
-  background: #0f1b33;
-  border: 1px solid rgb(81 109 167 / 37%);
-  border-radius: 4px;
-  transition: all 0.3s ease;
-
-  &.collapsed {
-    left: 0;
-    width: 0.8rem;
-    padding: 0.12rem;
-
-    .btn-nav-toggle {
-      width: 100%;
-      min-width: auto;
-    }
-  }
-
-  .nav-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 0.1rem;
-
-    .nav-title {
-      color: #fff;
-      font-size: 0.16rem;
-      font-weight: 600;
-      flex-grow: 1;
-    }
-  }
-
-  .btn-nav-toggle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: auto;
-    min-width: 0.6rem;
-    height: 0.6rem;
-    padding: 0.08rem;
-    background: rgb(255 255 255 / 10%);
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 4px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: rgb(255 255 255 / 15%);
-      border-color: rgb(255 255 255 / 30%);
-    }
-
-    .toggle-icon {
-      font-size: 0.18rem;
-      font-weight: bold;
-    }
-
-    .close-arrow {
-      transition: transform 0.2s ease;
-
-      &:hover {
-        transform: scale(1.1);
-      }
-    }
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    margin-top: 0.1rem;
-  }
-
-  li {
-    position: relative;
-    margin-bottom: 0.05rem;
-    padding: 0.15rem 0.2rem;
-    border-radius: 4px;
-    font-size: 0.16rem;
-    cursor: pointer;
-
-    &.active {
-      color: #818cf8;
-      background-color: rgb(79 70 229 / 20%);
-    }
-  }
-}
-
 .main-content-wrapper {
   position: relative;
+  display: flex;
+  flex-direction: column;
+
+  .side-nav {
+    // position: absolute;
+  }
 }
 
 .main-content-section {
   position: relative;
-  width: 100%;
   max-width: 11.6rem;
-  margin: 1rem auto 1.5rem;
+  margin: 0 auto 1.5rem; /* 移除默认margin-top，由JS动态控制 */
+  transition: margin-top 0.3s ease; /* 平滑的margin-top过渡动画 */
 }
 
 .content-area {
@@ -1024,6 +980,14 @@ onUnmounted(() => {
       font-size: 0.14rem;
     }
   }
+
+  // .main-content-wrapper {
+  //   flex-direction: column;
+  //   max-width: 8rem;
+  //   margin: 0.5rem auto 1rem;
+  //   padding: 0 0.5rem;
+  //   gap: 0.5rem;
+  // }
 
   .main-content-section {
     max-width: 8rem;

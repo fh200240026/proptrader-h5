@@ -2,7 +2,6 @@
   <SideNavigation
     :title="sidebarTitle"
     :nav-items="navItems"
-    :default-open="false"
     @item-click="handleNavItemClick"
     @toggle="handleNavToggle"
   />
