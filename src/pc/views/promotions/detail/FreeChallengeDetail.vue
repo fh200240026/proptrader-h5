@@ -1,8 +1,7 @@
 <template>
   <div class="free-challenge-detail-page">
-    <TheHeader />
     <div class="banner-section">
-      <div class="challenge-now-content">
+      <div class="banner-content">
         <div class="banner-text">
           <div>Free $1000 Challenge For All</div>
           <div class="reward-amount">
@@ -35,40 +34,7 @@
     <!-- 主内容区域 -->
     <div class="main-content-wrapper">
       <!-- 侧边导航栏 -->
-      <aside class="side-nav" :class="{ collapsed: !isSideNavOpen }">
-        <div class="nav-header">
-          <span v-if="isSideNavOpen" class="nav-title">Key Takeaways</span>
-          <button class="btn-nav-toggle" @click="isSideNavOpen = !isSideNavOpen">
-            <span v-if="!isSideNavOpen" class="toggle-icon">☰</span>
-            <svg
-              v-if="isSideNavOpen"
-              class="close-arrow"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M2 2L10 10M10 2L2 10"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <ul v-if="isSideNavOpen">
-          <li class="active">Key Takeaways</li>
-          <li>What is BIO?</li>
-          <li>What is BIO Trying to Solve?</li>
-          <li>The BIO Protocol</li>
-          <li>Ecosystem and Governance</li>
-          <li>Closing Thoughts</li>
-          <li>Further Reading</li>
-        </ul>
-      </aside>
+      <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
       <div class="main-content-section">
         <main class="content-area">
@@ -145,8 +111,8 @@
             </div>
             <div class="challenge-now-caontainer">
               <div class="challenge-now-content">
-                <div class="banner-icon banner-icon-challenge"></div>
-                <span class="banner-text">Challenge now !</span>
+                <div class="challenge-now-icon banner-icon-challenge"></div>
+                <span class="challenge-now-text">Challenge now !</span>
               </div>
               <button class="btn-start-challenge">
                 <span class="btn-text">Start Free Challenge Now</span>
@@ -154,49 +120,74 @@
               </button>
             </div>
           </section>
+
+          <section class="participation-process-section">
+            <h2 class="section-title">Participation Process</h2>
+            <div class="process-image-container">
+              <img
+                src="@/assets/images/promotion/free-challenge/participation-process_icon-1.png"
+                alt="Participation Process"
+                class="process-image"
+              />
+              <!-- 步骤文案 -->
+              <div class="step-descriptions">
+                <div class="step-desc step-desc-1">
+                  <div class="step-title">Step 1</div>
+                  <div class="step-text">Register</div>
+                </div>
+                <div class="step-desc step-desc-2">
+                  <div class="step-title">Step 2</div>
+                  <div class="step-text">
+                    <div>Click the banner on</div>
+                    <div>the home page</div>
+                  </div>
+                </div>
+                <div class="step-desc step-desc-3">
+                  <div class="step-title">Step 3</div>
+                  <div class="step-text">
+                    <div>Get a free challenge</div>
+                    <div>account</div>
+                  </div>
+                </div>
+              </div>
+              <!-- 底部提示文案 -->
+              <div class="quick-participate-text">
+                <strong>Users Who Have Not Participated Can Quickly Participate</strong>
+                <br />
+                <strong>By Clicking The Button Below !</strong>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
-    <TheFooter />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import TheHeader from '@/components/layout/TheHeader.vue'
-import TheFooter from '@/components/layout/TheFooter.vue'
+import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
 
 defineOptions({
   name: 'FreeChallengeDetail'
 })
 
-const isSideNavOpen = ref(false)
-const screenWidth = ref(window.innerWidth)
-
-const handleResize = () => {
-  const newWidth = window.innerWidth
-  const oldWidth = screenWidth.value
-  screenWidth.value = newWidth
-
-  // 当屏幕宽度发生变化时，自动收拢菜单
-  if (Math.abs(newWidth - oldWidth) > 50) {
-    // 避免微小变化触发收拢
-    isSideNavOpen.value = false
+// 处理导航项点击
+const handleNavItemClick = (item, index) => {
+  // 对于Key Takeaways类型的导航项，可以在这里处理页面内滚动等逻辑
+  if (item.type === 'content') {
+    console.log('Content navigation clicked:', item.id)
+    // TODO: 添加滚动到对应内容区域的逻辑
   }
 }
 
-onMounted(() => {
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-})
+// 处理侧边栏折叠状态
+const handleNavToggle = isOpen => {
+  console.log('Side nav toggled:', isOpen)
+}
 </script>
 
 <style lang="scss" scoped>
 .free-challenge-detail-page {
-  background: linear-gradient(180deg, #0d111c 0%, #1a1f2e 100%);
   color: #fff;
   font-family: Poppins;
   min-height: 100vh;
@@ -223,7 +214,8 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 11.6rem;
+  width: 100%;
+  max-width: 11.6rem;
   margin: 0 auto 0.5rem;
 }
 
@@ -291,7 +283,8 @@ onUnmounted(() => {
   left: 50%;
   display: flex;
   align-items: center;
-  width: 11.6rem;
+  width: 100%;
+  max-width: 11.6rem;
   height: 1.34rem;
   transform: translateX(-50%);
   gap: 2rem;
@@ -365,110 +358,23 @@ onUnmounted(() => {
   }
 }
 
-.side-nav {
-  position: absolute;
-  top: 50%;
-  left: -4rem;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 3.18rem;
-  padding: 0.24rem;
-  background: #0f1b33;
-  border: 1px solid rgb(81 109 167 / 37%);
-  border-radius: 4px;
-  transition: all 0.3s ease;
-
-  &.collapsed {
-    left: -3.6rem;
-    width: 0.8rem;
-    padding: 0.12rem;
-
-    .btn-nav-toggle {
-      width: 100%;
-      min-width: auto;
-    }
-  }
-
-  .nav-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 0.1rem;
-
-    .nav-title {
-      color: #fff;
-      font-size: 0.16rem;
-      font-weight: 600;
-      flex-grow: 1;
-    }
-  }
-
-  .btn-nav-toggle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: auto;
-    min-width: 0.6rem;
-    height: 0.6rem;
-    padding: 0.08rem;
-    background: rgb(255 255 255 / 10%);
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 4px;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: rgb(255 255 255 / 15%);
-      border-color: rgb(255 255 255 / 30%);
-    }
-
-    .toggle-icon {
-      font-size: 0.18rem;
-      font-weight: bold;
-    }
-
-    .close-arrow {
-      transition: transform 0.2s ease;
-
-      &:hover {
-        transform: scale(1.1);
-      }
-    }
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    margin-top: 0.1rem;
-  }
-
-  li {
-    position: relative;
-    margin-bottom: 0.05rem;
-    padding: 0.15rem 0.2rem;
-    border-radius: 4px;
-    font-size: 0.16rem;
-    cursor: pointer;
-
-    &.active {
-      color: #818cf8;
-      background-color: rgb(79 70 229 / 20%);
-    }
-  }
-}
-
 .main-content-wrapper {
   position: relative;
-  max-width: 11.6rem;
-  margin: 1rem auto 1.5rem;
-  padding: 0 0.24rem;
+
+  // display: flex;
+  // flex-direction: column;
+
+  .side-nav {
+    // position: absolute;
+  }
 }
 
 .main-content-section {
   position: relative;
+
+  // width: 100%;
+  max-width: 11.6rem;
+  margin: 1rem auto 1.5rem;
 }
 
 .content-area {
@@ -562,7 +468,8 @@ onUnmounted(() => {
 
 .timeline {
   position: relative;
-  width: 11.6rem;
+  width: 100%;
+  max-width: 11.6rem;
   height: 0.23rem;
   margin: 0.5rem auto;
   background-image: url('@/assets/images/promotion/free-challenge/activity-rules_icon-1.png');
@@ -587,7 +494,8 @@ onUnmounted(() => {
 
 .steps-container {
   display: flex;
-  width: 11.6rem;
+  width: 100%;
+  max-width: 11.6rem;
   height: 1.4rem;
   margin-top: 1rem;
   background-image: url('@/assets/images/promotion/free-challenge/activity-rules_icon-2.png');
@@ -746,6 +654,7 @@ onUnmounted(() => {
 }
 
 .rules-text {
+  width: 100%;
   margin: 0.5rem auto;
   color: #ececec;
   font-size: 0.18rem;
@@ -761,25 +670,24 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 8.67rem;
+  width: 100%;
+  max-width: 8.67rem;
   height: 1.1rem;
   margin: 0 auto;
   padding: 0.22rem 0.29rem;
   background: rgb(255 255 255 / 10%);
-  margin-top: 1rem;
-  background-color: #1a2233;
   border-radius: 10px;
   border: 2px solid $primary-color;
 }
 
-.challenge-now-caontainer .challenge-now-content {
+.challenge-now-content {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  height: 1.1rem;
   gap: 0.2rem;
 }
 
-.banner-icon-challenge {
+.challenge-now-icon {
   width: 0.65rem;
   height: 0.65rem;
   background-image: url('@/assets/images/promotion/free-challenge/activity-rules_icon-7.png');
@@ -788,49 +696,49 @@ onUnmounted(() => {
   background-position: center;
 }
 
-.challenge-now-caontainer .banner-text {
-  color: #fff;
-  font-size: 0.26rem;
-  font-weight: 400;
+.challenge-now-text {
+  color: #f4f4f4;
+  font-size: 0.24rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
   font-style: normal;
   line-height: normal;
-  text-transform: capitalize;
 }
 
 .btn-start-challenge {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 3.02rem;
-  height: 0.66rem;
+  width: 2.47rem;
+  height: 0.48rem;
   padding: 0 0.2rem;
-  background: $primary-color;
-  color: #fff;
   border: none;
-  border-radius: 33px;
   cursor: pointer;
   transition: all 0.3s ease;
   gap: 0.08rem;
-}
+  border-radius: 1.5rem;
+  background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
 
-.btn-start-challenge:hover {
-  background: #1e40af;
-  transform: translateY(-1px);
+  &:hover {
+    opacity: 0.8;
+  }
 }
 
 .btn-text {
-  font-size: 0.18rem;
-  font-weight: 400;
-  font-style: normal;
-  line-height: normal;
+  color: #fff;
+  font-size: 0.14rem;
+  font-weight: 600;
   text-transform: capitalize;
   white-space: nowrap;
   flex-shrink: 0;
+  font-style: normal;
+  line-height: normal;
 }
 
 .btn-icon {
-  width: 0.26rem;
-  height: 0.26rem;
+  width: 0.18rem;
+  height: 0.18rem;
   background-image: url('@/assets/images/promotion/free-challenge/activity-rules_icon-8.png');
   background-size: contain;
   background-repeat: no-repeat;
@@ -838,10 +746,343 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-/* 响应式调整 - 在小屏幕下调整主内容边距 */
-@media (width <= 1024px) {
-  .main-content-wrapper {
-    margin-top: 0.5rem;
+.participation-process-section {
+  margin-top: 1.4rem;
+  text-align: center;
+}
+
+.process-image-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin: 0.32rem auto;
+}
+
+.process-image {
+  display: block;
+  width: 100%;
+  max-width: 11.6rem;
+  height: auto;
+}
+
+.step-descriptions {
+  position: absolute;
+  top: 1.6rem;
+  left: 0;
+  display: flex;
+  align-items: space-between;
+  width: 100%;
+  max-width: 11.6rem;
+  gap: 2rem;
+}
+
+.step-desc {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+
+.step-desc-2 {
+  flex: 1.5;
+  margin-left: -0.2rem;
+}
+
+.step-title {
+  color: #f4f4f4;
+  font-size: 0.24rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.1rem;
+  font-style: normal;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+.step-text {
+  color: #f4f4f4;
+  font-size: 0.16rem;
+  font-weight: 400;
+  text-align: center;
+  font-style: normal;
+  line-height: 120%; /* 19.2px */
+
+  div {
+    margin-bottom: 0.02rem;
+  }
+
+  div:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.quick-participate-text {
+  width: 100%;
+  margin: 0.5rem auto;
+  color: $primary-color;
+  font-size: 0.22rem;
+  font-weight: 600;
+  text-align: center;
+  font-style: normal;
+  line-height: 120%; /* 26.4px */
+  text-transform: capitalize;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+@media (width <= 768px) {
+  .banner-section {
+    height: 5rem;
+    padding: 0 0.5rem;
+  }
+
+  .banner-content {
+    flex-direction: column;
+    width: 100%;
+    max-width: 8rem;
+    gap: 0.3rem;
+  }
+
+  .banner-text {
+    width: 100%;
+    font-size: 0.4rem;
+  }
+
+  .reward-amount {
+    display: flex;
+    justify-content: center;
+    width: 3.5rem;
+    height: 0.45rem;
+    font-size: 0.2rem;
+  }
+
+  .stats-and-ticker-section {
+    display: flex;
+    width: 100%;
+    max-width: 8rem;
+    height: 0.9rem;
+    padding: 0.3rem;
+    gap: 0.5rem;
+  }
+
+  .stats-container {
+    justify-content: center;
+  }
+
+  .stat-item {
+    width: 1.8rem;
+    height: 0.8rem;
+
+    .label {
+      font-size: 0.11rem;
+    }
+
+    .value {
+      font-size: 0.25rem;
+    }
+  }
+
+  .ticker-container {
+    width: 100%;
+    max-width: 7rem;
+    height: auto;
+    padding: 0.1rem 0.15rem;
+
+    p {
+      font-size: 0.14rem;
+    }
+  }
+
+  // .main-content-wrapper {
+  //   flex-direction: column;
+  //   max-width: 8rem;
+  //   margin: 0.5rem auto 1rem;
+  //   padding: 0 0.5rem;
+  //   gap: 0.5rem;
+  // }
+
+  .main-content-section {
+    max-width: 8rem;
+    margin: 0.5rem auto 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .section-title {
+    font-size: 0.3rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .sponsor-card {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .sponsor-logo {
+    width: 4rem;
+    height: 2.4rem;
+    margin: 0 auto;
+  }
+
+  .sponsor-description-text {
+    font-size: 0.16rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .sponsor-note {
+    font-size: 0.12rem;
+    margin-bottom: 0.12rem;
+  }
+
+  .youtube-link {
+    padding: 0.08rem 0.15rem;
+    font-size: 0.16rem;
+
+    .youtube-icon {
+      width: 0.28rem;
+      height: 0.28rem;
+    }
+  }
+
+  .timeline {
+    width: 100%;
+    max-width: 8rem;
+    height: 0.18rem;
+  }
+
+  .timeline-label {
+    bottom: -0.5rem;
+    font-size: 0.16rem;
+  }
+
+  .steps-container {
+    width: 100%;
+    max-width: 8rem;
+    height: 1.2rem;
+    font-size: 0.16rem;
+  }
+
+  .step {
+    width: 2.5rem;
+    height: 0.8rem;
+  }
+
+  .step-details {
+    .step-details-text {
+      font-size: 0.16rem;
+
+      .step-details-text-1 {
+        font-size: 14px;
+      }
+
+      .step-details-text-2 {
+        font-size: 0.18rem;
+      }
+    }
+  }
+
+  .step-badge {
+    width: 0.38rem;
+    height: 0.38rem;
+  }
+
+  .step-2 {
+    margin-top: 0.33rem;
+  }
+
+  .step-funded {
+    margin-top: 0.58rem;
+    width: 5rem;
+    height: 0.6rem;
+
+    .step-label {
+      margin-left: -2.5rem;
+    }
+  }
+
+  .challenge-text {
+    font-size: 0.2rem;
+  }
+
+  .victory-condition {
+    font-size: 0.16rem;
+  }
+
+  .rules-text {
+    font-size: 0.16rem;
+    max-width: 8rem;
+  }
+
+  .challenge-now-caontainer {
+    width: 100%;
+    max-width: 7rem;
+    height: 0.9rem;
+    padding: 0.18rem 0.25rem;
+  }
+
+  .challenge-now-icon {
+    width: 0.55rem;
+    height: 0.55rem;
+  }
+
+  .challenge-now-text {
+    font-size: 0.2rem;
+  }
+
+  .btn-start-challenge {
+    width: 2.2rem;
+    height: 0.42rem;
+    font-size: 0.12rem;
+  }
+
+  .btn-text {
+    font-size: 0.12rem;
+  }
+
+  .btn-icon {
+    width: 0.16rem;
+    height: 0.16rem;
+  }
+
+  .participation-process-section {
+    margin-top: 1.2rem;
+  }
+
+  .process-image-container {
+    margin: 0.25rem auto;
+  }
+
+  .process-image {
+    width: 100%;
+    max-width: 8rem;
+  }
+
+  .step-descriptions {
+    top: 0.8rem;
+    width: 100%;
+    max-width: 8rem;
+    gap: 1.2rem;
+  }
+
+  .step-desc-2 {
+    flex: 1.3;
+    margin-left: -0.15rem;
+  }
+
+  .step-title {
+    font-size: 0.2rem;
+    margin-bottom: 0.08rem;
+  }
+
+  .step-text {
+    font-size: 0.14rem;
+  }
+
+  .quick-participate-text {
+    margin: 1.2rem auto;
+    font-size: 0.18rem;
   }
 }
 </style>
