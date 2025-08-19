@@ -9,7 +9,7 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
  * @param {string} options.sidebarSelector 侧边栏选择器，用于比较高度
  * @returns {Object} 返回相关的响应式数据和方法
  */
-export function useContentHeight(options = {}) {
+export function useStickyContentHeight(options = {}) {
   const { autoDetect = true, sidebarSelector = '.side-nav' } = options
 
   const contentRef = ref(null)
@@ -18,7 +18,7 @@ export function useContentHeight(options = {}) {
 
   // 计算容器高度样式
   const containerHeight = computed(() => {
-    return contentHeight.value > 0 ? `${contentHeight.value + 100}px` : 'auto'
+    return contentHeight.value > 0 ? `${contentHeight.value}px` : 'auto'
   })
 
   // 检测内容高度

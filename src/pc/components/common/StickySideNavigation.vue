@@ -28,7 +28,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { Close } from '@element-plus/icons-vue'
 
 defineOptions({
-  name: 'SideNavigation'
+  name: 'StickySideNavigation'
 })
 
 const props = defineProps({

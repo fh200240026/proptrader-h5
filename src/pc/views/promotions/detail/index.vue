@@ -76,7 +76,7 @@ import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
 import { trackType4 } from '@/server/api/save-event-tracking-log'
-import { useContentHeight } from '@/composables/useContentHeight'
+import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
 
 defineOptions({
   name: 'PromotionDetail'
@@ -91,9 +91,7 @@ const { eventList, loading } = storeToRefs(eventListStore)
 const { checkIsLogin } = useAuthStore()
 
 // 使用内容高度检测组合式函数
-const { contentRef, containerHeight, updateHeight } = useContentHeight({
-  sidebarSelector: '.side-nav'
-})
+const { contentRef, containerHeight, updateHeight } = useStickyContentHeight()
 
 const activity = ref(null)
 const participateLoading = ref(false)
@@ -243,11 +241,12 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 
 .content-area {
   position: absolute;
+  height: fit-content;
+  margin: 0 auto;
+  padding: 1.5rem 0.24rem;
   inset: 0;
   min-width: 0;
   max-width: 11.6rem;
-  margin: 0 auto;
-  padding: 1.5rem 0.24rem;
   gap: 0.8rem;
 }
 

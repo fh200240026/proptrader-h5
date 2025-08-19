@@ -36,146 +36,142 @@
       <!-- 侧边导航栏 -->
       <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
-      <div class="main-content-section" ref="contentRef">
-        <main class="content-area">
-          <section class="sponsors-section">
-            <div class="section-title">Event Sponsors</div>
-            <div class="sponsor-card">
-              <div class="sponsor-logo"></div>
-              <div class="sponsor-description">
-                <p class="sponsor-description-text">
-                  Fortex is a leading multi-asset trading technology company, established in 1997,
-                  renowned for delivering high-performance, low-latency trading solutions to a
-                  global clientele of brokers, banks, hedge funds, and professional traders.
-                </p>
-                <p class="sponsor-note">For a tutorial on how to use Fortex, please refer to:</p>
-                <a href="#" class="youtube-link">
-                  <span>YouTube - Fortex Technologies</span>
-                  <span class="youtube-icon"></span>
-                </a>
-              </div>
-            </div>
-          </section>
-
-          <section class="activity-rules-section">
-            <h2 class="section-title">Activity Rules</h2>
-            <div class="timeline">
-              <div class="timeline-label">The Entire Activity Challenge Period</div>
-            </div>
-            <div class="steps-container">
-              <div class="step step-1">
-                <div class="step-label">STEP1</div>
-                <div class="step-details">
-                  <div class="step-details-text">
-                    <span class="step-details-text-1">4days</span>
-                    <span class="step-details-text-2">10% Profit</span>
-                  </div>
-                  <div class="step-badge step-badge-1"></div>
-                </div>
-              </div>
-              <div class="step step-2">
-                <div class="step-label">STEP2</div>
-                <div class="step-details">
-                  <div class="step-details-text">
-                    <span class="step-details-text-1">4days</span>
-                    <span class="step-details-text-2">5% Profit</span>
-                  </div>
-                  <div class="step-badge step-badge-2"></div>
-                </div>
-              </div>
-              <div class="step step-funded">
-                <div class="step-label">Funded Account</div>
-                <div class="step-details">14 Days</div>
-              </div>
-            </div>
-            <div class="final-challenge">
-              <div class="challenge-decoration-left"></div>
-              <div class="challenge-text-container">
-                <div class="challenge-text">Final Challenge Profit Reached $62.5</div>
-                <div class="victory-condition">Victory Condition:</div>
-              </div>
-              <div class="challenge-decoration-right"></div>
-            </div>
-            <div class="rules-text">
-              <p>Each user can claim one free $1000 challenge account, sponsored by Fortex.</p>
-              <p>This product is a 2-Step Challenge.</p>
-              <p>
-                You must complete the challenge and request a payout within 30 days of receiving the
-                account.
+      <main class="content-area" ref="contentRef">
+        <section class="sponsors-section">
+          <div class="section-title">Event Sponsors</div>
+          <div class="sponsor-card">
+            <div class="sponsor-logo"></div>
+            <div class="sponsor-description">
+              <p class="sponsor-description-text">
+                Fortex is a leading multi-asset trading technology company, established in 1997,
+                renowned for delivering high-performance, low-latency trading solutions to a global
+                clientele of brokers, banks, hedge funds, and professional traders.
               </p>
-              <p>The maximum payout amount is $20.</p>
-              <p>
-                The risk management and challenge rules are the same as our real products. All
-                participants must comply with KYC and Terms & Conditions (T&C).
-              </p>
+              <p class="sponsor-note">For a tutorial on how to use Fortex, please refer to:</p>
+              <a href="#" class="youtube-link">
+                <span>YouTube - Fortex Technologies</span>
+                <span class="youtube-icon"></span>
+              </a>
             </div>
-            <div class="challenge-now-caontainer">
-              <div class="challenge-now-content">
-                <div class="challenge-now-icon banner-icon-challenge"></div>
-                <span class="challenge-now-text">Challenge now !</span>
-              </div>
-              <button class="btn-start-challenge">
-                <span class="btn-text">Start Free Challenge Now</span>
-                <span class="btn-icon"></span>
-              </button>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section class="participation-process-section">
-            <h2 class="section-title">Participation Process</h2>
-            <div class="process-image-container">
-              <img
-                src="@/assets/images/promotion/free-challenge/participation-process_icon-1.png"
-                alt="Participation Process"
-                class="process-image"
-              />
-              <!-- 步骤文案 -->
-              <div class="step-descriptions">
-                <div class="step-desc step-desc-1">
-                  <div class="step-title">Step 1</div>
-                  <div class="step-text">Register</div>
+        <section class="activity-rules-section">
+          <h2 class="section-title">Activity Rules</h2>
+          <div class="timeline">
+            <div class="timeline-label">The Entire Activity Challenge Period</div>
+          </div>
+          <div class="steps-container">
+            <div class="step step-1">
+              <div class="step-label">STEP1</div>
+              <div class="step-details">
+                <div class="step-details-text">
+                  <span class="step-details-text-1">4days</span>
+                  <span class="step-details-text-2">10% Profit</span>
                 </div>
-                <div class="step-desc step-desc-2">
-                  <div class="step-title">Step 2</div>
-                  <div class="step-text">
-                    <div>Click the banner on</div>
-                    <div>the home page</div>
-                  </div>
-                </div>
-                <div class="step-desc step-desc-3">
-                  <div class="step-title">Step 3</div>
-                  <div class="step-text">
-                    <div>Get a free challenge</div>
-                    <div>account</div>
-                  </div>
-                </div>
-              </div>
-              <!-- 底部提示文案 -->
-              <div class="quick-participate-text">
-                <strong>Users Who Have Not Participated Can Quickly Participate</strong>
-                <br />
-                <strong>By Clicking The Button Below !</strong>
+                <div class="step-badge step-badge-1"></div>
               </div>
             </div>
-          </section>
-        </main>
-      </div>
+            <div class="step step-2">
+              <div class="step-label">STEP2</div>
+              <div class="step-details">
+                <div class="step-details-text">
+                  <span class="step-details-text-1">4days</span>
+                  <span class="step-details-text-2">5% Profit</span>
+                </div>
+                <div class="step-badge step-badge-2"></div>
+              </div>
+            </div>
+            <div class="step step-funded">
+              <div class="step-label">Funded Account</div>
+              <div class="step-details">14 Days</div>
+            </div>
+          </div>
+          <div class="final-challenge">
+            <div class="challenge-decoration-left"></div>
+            <div class="challenge-text-container">
+              <div class="challenge-text">Final Challenge Profit Reached $62.5</div>
+              <div class="victory-condition">Victory Condition:</div>
+            </div>
+            <div class="challenge-decoration-right"></div>
+          </div>
+          <div class="rules-text">
+            <p>Each user can claim one free $1000 challenge account, sponsored by Fortex.</p>
+            <p>This product is a 2-Step Challenge.</p>
+            <p>
+              You must complete the challenge and request a payout within 30 days of receiving the
+              account.
+            </p>
+            <p>The maximum payout amount is $20.</p>
+            <p>
+              The risk management and challenge rules are the same as our real products. All
+              participants must comply with KYC and Terms & Conditions (T&C).
+            </p>
+          </div>
+          <div class="challenge-now-caontainer">
+            <div class="challenge-now-content">
+              <div class="challenge-now-icon banner-icon-challenge"></div>
+              <span class="challenge-now-text">Challenge now !</span>
+            </div>
+            <button class="btn-start-challenge">
+              <span class="btn-text">Start Free Challenge Now</span>
+              <span class="btn-icon"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="participation-process-section">
+          <h2 class="section-title">Participation Process</h2>
+          <div class="process-image-container">
+            <img
+              src="@/assets/images/promotion/free-challenge/participation-process_icon-1.png"
+              alt="Participation Process"
+              class="process-image"
+            />
+            <!-- 步骤文案 -->
+            <div class="step-descriptions">
+              <div class="step-desc step-desc-1">
+                <div class="step-title">Step 1</div>
+                <div class="step-text">Register</div>
+              </div>
+              <div class="step-desc step-desc-2">
+                <div class="step-title">Step 2</div>
+                <div class="step-text">
+                  <div>Click the banner on</div>
+                  <div>the home page</div>
+                </div>
+              </div>
+              <div class="step-desc step-desc-3">
+                <div class="step-title">Step 3</div>
+                <div class="step-text">
+                  <div>Get a free challenge</div>
+                  <div>account</div>
+                </div>
+              </div>
+            </div>
+            <!-- 底部提示文案 -->
+            <div class="quick-participate-text">
+              <strong>Users Who Have Not Participated Can Quickly Participate</strong>
+              <br />
+              <strong>By Clicking The Button Below !</strong>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 </template>
 
 <script setup>
 import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
-import { useContentHeight } from '@/composables/useContentHeight'
+import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
 
 defineOptions({
   name: 'FreeChallengeDetail'
 })
 
 // 使用内容高度检测组合式函数
-const { contentRef, containerHeight, updateHeight } = useContentHeight({
-  sidebarSelector: '.side-nav'
-})
+const { contentRef, containerHeight, updateHeight } = useStickyContentHeight()
 
 // 处理导航项点击
 const handleNavItemClick = (item, index) => {
@@ -376,7 +372,7 @@ const handleNavToggle = isOpen => {
   }
 }
 
-.main-content-section {
+.content-area {
   position: absolute;
   inset: 0;
   margin: 1rem auto 1.5rem;
@@ -903,15 +899,7 @@ const handleNavToggle = isOpen => {
     }
   }
 
-  // .main-content-wrapper {
-  //   flex-direction: column;
-  //   max-width: 8rem;
-  //   margin: 0.5rem auto 1rem;
-  //   padding: 0 0.5rem;
-  //   gap: 0.5rem;
-  // }
-
-  .main-content-section {
+  .content-area {
     max-width: 8rem;
     margin: 0.5rem auto 1rem;
     padding: 0 0.5rem;

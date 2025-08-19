@@ -53,7 +53,7 @@
       </motion.div>
     </div>
     <div v-if="!loading && activities.length === 0" class="no-data">
-      <p>暂无活动数据</p>
+      <p>No data</p>
     </div>
   </section>
 </template>

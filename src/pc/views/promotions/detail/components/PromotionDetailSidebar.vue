@@ -1,5 +1,5 @@
 <template>
-  <SideNavigation
+  <StickySideNavigation
     :title="sidebarTitle"
     :nav-items="navItems"
     @item-click="handleNavItemClick"
@@ -12,7 +12,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
-import SideNavigation from '@/pc/components/common/SideNavigation.vue'
+import StickySideNavigation from '@/pc/components/common/StickySideNavigation.vue'
 
 defineOptions({
   name: 'PromotionDetailSidebar'
