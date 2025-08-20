@@ -8,7 +8,9 @@
         Become a V Prop Trader to gain 80% of your profits and we will get your fees refunded.
       </div>
       <div class="btn-con">
-        <div class="btn-item primary" @click="handleStartChallenge">Start Challenge</div>
+        <div id="home_start_challenge" class="btn-item primary" @click="handleStartChallenge">
+          Start Challenge
+        </div>
         <!-- <div class="btn-item">Download VEBSON</div> -->
       </div>
     </div>

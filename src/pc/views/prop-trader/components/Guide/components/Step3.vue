@@ -61,21 +61,21 @@ const emit = defineEmits(['skip', 'next'])
       height: calc(100vh - 4.6em);
     }
     .info-con {
-      padding-top: 24.6em;
+      padding-top: calc((100vh - 4.6em) * 0.238);
       .info-item {
         display: flex;
+        align-items: center;
         gap: 1.6em;
         position: relative;
         margin-bottom: 3.6em;
         .line-group {
           flex: 1;
           width: 10.6em;
-          margin-top: 1.3em;
           display: flex;
           position: relative;
+          height: 0px;
           .line-con {
             display: flex;
-            transform: translate(0.5em, 1em);
             .line1 {
               width: 6em;
               height: 0.2em;
@@ -104,6 +104,7 @@ const emit = defineEmits(['skip', 'next'])
             height: 2.2em;
             background: rgba(#3b76ec, 0.3);
             border-radius: 50%;
+            transform: translateY(-50%);
             &::after {
               content: '';
               display: block;
@@ -137,7 +138,7 @@ const emit = defineEmits(['skip', 'next'])
           text-transform: capitalize;
           padding: 0 1.2em;
           width: 22.9em;
-          height: 2.61em;
+          height: calc((100vh - 4.6em) * 0.046);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -162,7 +163,7 @@ const emit = defineEmits(['skip', 'next'])
           }
         }
         &.item-1 {
-          margin-bottom: 11.8em;
+          margin-bottom: calc((100vh - 4.6em) * 0.114);
           .line-group {
             .line-con {
               flex: 1;
@@ -174,9 +175,7 @@ const emit = defineEmits(['skip', 'next'])
           }
         }
         &.item-2 {
-          margin-bottom: 2.3em;
           .line-group {
-            margin-top: 4.8em;
             .line-con {
               flex: 1;
               .line1 {
@@ -186,7 +185,7 @@ const emit = defineEmits(['skip', 'next'])
             }
           }
           .step-card {
-            height: 6.95em;
+            height: calc((100vh - 4.6em) * 0.134);
           }
         }
       }

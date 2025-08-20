@@ -65,7 +65,7 @@
           </div>
           <div class="step-card">
             The platform's promotion partner activities, you can get your exclusive promotion link
-            here, many users have earned more than $1,000 here
+            here, many users have earned more than $10,000 here
           </div>
         </div>
       </div>
@@ -106,30 +106,32 @@ const emit = defineEmits(['skip', 'next'])
       height: calc(100vh - 4.6em);
     }
     .info-con {
-      padding-top: 6.4em;
+      height: calc(100vh - 4.6em);
+      padding-top: calc((100vh - 4.6em) * 0.0787);
       .info-item {
         display: flex;
         gap: 1.6em;
         position: relative;
-        margin-bottom: 3.6em;
+        margin-bottom: calc((100vh - 4.6em) * 0.0348);
         .line-group {
+          height: 0px;
           flex: 1;
           width: 10.6em;
-          margin-top: 1.3em;
+          margin-top: calc((100vh - 4.6em) * 0.0225);
           display: flex;
           position: relative;
           .line-con {
             display: flex;
-            transform: translate(0.5em, 1em);
+            transform: translate(0.5em, -0.1em);
             .line1 {
               width: 6em;
               height: 0.2em;
               background: linear-gradient(45deg, rgba(134, 175, 255, 0) 0%, #86afff 100%);
-              transform: translateY(5.8em);
+              transform: translateY(calc((100vh - 4.6em) * 0.0467));
             }
             .line2 {
               width: 0.2em;
-              height: 5.9em;
+              height: calc((100vh - 4.6em) * 0.0487);
               background: #86afff;
             }
             .line3 {
@@ -147,6 +149,7 @@ const emit = defineEmits(['skip', 'next'])
             width: 2.2em;
             min-width: 2.2em;
             height: 2.2em;
+            transform: translateY(-50%);
             background: rgba(#3b76ec, 0.3);
             border-radius: 50%;
             &::after {
@@ -182,9 +185,12 @@ const emit = defineEmits(['skip', 'next'])
           text-transform: capitalize;
           padding: 0.567em;
           width: 22.9em;
-          height: 2.61em;
+          height: calc((100vh - 4.6em) * 0.045);
           text-align: center;
           position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           &::before {
             content: '';
             position: absolute;
@@ -217,7 +223,7 @@ const emit = defineEmits(['skip', 'next'])
           }
         }
         &.item-2 {
-          margin-bottom: 3.2em;
+          margin-bottom: calc((100vh - 4.6em) * 0.03);
           .line-group {
             .line-con {
               flex: 1;
@@ -229,7 +235,7 @@ const emit = defineEmits(['skip', 'next'])
           }
         }
         &.item-3 {
-          margin-bottom: 2.3em;
+          margin-bottom: calc((100vh - 4.6em) * 0.0222);
           .line-group {
             .line-con {
               flex: 1;
@@ -241,28 +247,28 @@ const emit = defineEmits(['skip', 'next'])
           }
         }
         &.item-4 {
-          margin-bottom: 10.83em;
+          margin-bottom: calc((100vh - 4.6em) * 0.096);
           .line-group {
-            margin-top: 4.45em;
+            margin-top: calc((100vh - 4.6em) * 0.06223);
             .line-con {
               flex: 1;
               .line1 {
-                transform: translateY(-6.28em);
+                transform: translateY(calc((100vh - 4.6em) * -0.06523));
               }
               .line2 {
-                height: 6.435em;
-                transform: translateY(-6.28em);
+                height: calc((100vh - 4.6em) * 0.06723);
+                transform: translateY(calc((100vh - 4.6em) * -0.06523));
               }
             }
           }
           .step-card {
-            height: 5.56em;
+            height: calc((100vh - 4.6em) * 0.117);
           }
         }
         &.item-5 {
           margin-bottom: 0;
           .line-group {
-            margin-top: 1.65em;
+            margin-top: calc((100vh - 4.6em) * 0.032);
             .line-con {
               flex: 1;
               .line1 {
@@ -273,11 +279,11 @@ const emit = defineEmits(['skip', 'next'])
                   rgba(134, 175, 255, 0) 0%,
                   rgba(134, 175, 255, 0.5) 100%
                 );
-                transform: translateY(-20.55em);
+                transform: translateY(calc((100vh - 4.6em) * -0.209));
               }
               .line2 {
-                height: 20.7em;
-                transform: translateY(-20.55em);
+                height: calc((100vh - 4.6em) * 0.211);
+                transform: translateY(calc((100vh - 4.6em) * -0.209));
                 background-color: rgba(134, 175, 255, 0.5);
               }
               .line3 {
@@ -288,7 +294,7 @@ const emit = defineEmits(['skip', 'next'])
             }
           }
           .step-card {
-            height: 7.72em;
+            height: calc((100vh - 4.6em) * 0.134);
           }
         }
       }

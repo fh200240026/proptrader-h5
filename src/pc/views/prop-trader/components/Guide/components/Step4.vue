@@ -117,7 +117,7 @@ const emit = defineEmits(['skip'])
           }
         }
         .line-group {
-          width: 36.2em;
+          width: 34em;
           height: 0;
           margin-top: 1.3em;
           display: flex;
@@ -126,7 +126,7 @@ const emit = defineEmits(['skip'])
             display: flex;
             transform: translate(1.1em, 1em);
             .line1 {
-              width: 8.4em;
+              width: 11em;
               height: 0.2em;
               background: #86afff;
             }
@@ -170,7 +170,7 @@ const emit = defineEmits(['skip'])
           .line-group {
             .line-con {
               .line1 {
-                width: 15.6em;
+                width: 17.6em;
               }
               .line2 {
                 height: 24.1em;
