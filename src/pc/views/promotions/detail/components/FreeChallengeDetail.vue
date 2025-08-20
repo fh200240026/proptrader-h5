@@ -18,15 +18,42 @@
         <div class="stats-container">
           <div class="stat-item stat-item-1">
             <span class="label">Bonus Amount</span>
-            <span class="value">$3088</span>
+            <span class="value">{{ promPageParticipateStore.getFormattedWithdrawAmount() }}</span>
           </div>
           <div class="stat-item stat-item-2">
             <span class="label">Number of participants</span>
-            <span class="value">4514</span>
+            <span class="value">{{
+              promPageParticipateStore.getFormattedParticipatorCount()
+            }}</span>
           </div>
         </div>
         <div class="ticker-container">
-          <p>🎉 80002764 successfully registered on 2024-07-17 13:35</p>
+          <Swiper
+            v-if="displayMarqueeList.length"
+            class="ticker-swiper"
+            :modules="[Autoplay]"
+            direction="vertical"
+            :slides-per-view="1"
+            :loop="displayMarqueeList.length > 1"
+            :autoplay="{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }"
+            :speed="500"
+          >
+            <SwiperSlide
+              v-for="(item, index) in displayMarqueeList"
+              :key="`${item.userName}-${item.createTime}-${index}`"
+            >
+              <div class="ticker-content">
+                <div class="ticker-item">
+                  {{ item.displayText }}
+                </div>
+              </div>
+            </SwiperSlide>
+          </Swiper>
+          <div v-else class="ticker-placeholder">
+            <div class="ticker-content">
+              <div class="ticker-item">🎉 80002764 successfully registered on 2024-07-17 13:35</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -113,9 +140,14 @@
               <div class="challenge-now-icon banner-icon-challenge"></div>
               <span class="challenge-now-text">Challenge now !</span>
             </div>
-            <button class="btn-start-challenge">
-              <span class="btn-text">Start Free Challenge Now</span>
-              <span class="btn-icon"></span>
+            <button
+              class="btn-start-challenge"
+              :class="{ 'btn-disabled': isUserParticipated }"
+              :disabled="isUserParticipated"
+              @click="handleStartChallenge"
+            >
+              <span class="btn-text">{{ challengeButtonText }}</span>
+              <span class="btn-icon" v-if="!isUserParticipated"></span>
             </button>
           </div>
         </section>
@@ -157,14 +189,175 @@
             </div>
           </div>
         </section>
+
+        <!-- 评论区域 -->
+        <section class="community-reviews-section">
+          <div class="reviews-container">
+            <Swiper
+              v-if="displayCommentList.length"
+              class="reviews-swiper"
+              :modules="[Autoplay, FreeMode]"
+              :slides-per-view="'auto'"
+              :space-between="0"
+              :loop="displayCommentList.length > 1"
+              :free-mode="{
+                enabled: true,
+                momentum: true,
+                momentumRatio: 0.25,
+                momentumBounce: false
+              }"
+              :autoplay="{
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+                reverseDirection: false
+              }"
+              :speed="120000"
+              ref="commentSwiperRef"
+              @mouseenter="handleCommentMouseEnter"
+              @mouseleave="handleCommentMouseLeave"
+            >
+              <SwiperSlide class="reviews-grid-slide">
+                <div class="reviews-grid">
+                  <div
+                    v-for="(comment, index) in displayCommentList"
+                    :key="`comment-${index}`"
+                    class="review-card"
+                  >
+                    <div class="card-header">
+                      <div class="reviewer-info">
+                        <div
+                          class="avatar-placeholder"
+                          :style="{
+                            backgroundColor: comment.avatarColor,
+                            color: comment.textColor
+                          }"
+                        >
+                          <img
+                            v-if="comment.picUrl"
+                            :src="comment.picUrl"
+                            :alt="getInitials(comment.name)"
+                          />
+                          <span v-else>{{ getInitials(comment.name) }}</span>
+                        </div>
+                        <div class="name-handle">
+                          <div class="reviewer-name">{{ comment.name }}</div>
+
+                          <div v-if="comment.countryCode" class="country-code">
+                            {{ comment.countryCode }}
+                          </div>
+                        </div>
+                      </div>
+                      <a
+                        href="#"
+                        class="community-icon-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          :src="comment.socialMediaLogo || communityTwitterIcon"
+                          alt="Social Media"
+                        />
+                      </a>
+                    </div>
+
+                    <p class="review-text">
+                      {{ getProcessedContent(comment.dataContent) }}
+                    </p>
+                  </div>
+                </div>
+              </SwiperSlide>
+
+              <SwiperSlide class="reviews-grid-slide">
+                <div class="reviews-grid">
+                  <div
+                    v-for="(comment, index) in displayCommentList"
+                    :key="`comment-duplicate-${index}`"
+                    class="review-card"
+                  >
+                    <div class="card-header">
+                      <div class="reviewer-info">
+                        <div
+                          class="avatar-placeholder"
+                          :style="{
+                            backgroundColor: comment.avatarColor,
+                            color: comment.textColor
+                          }"
+                        >
+                          <img
+                            v-if="comment.picUrl"
+                            :src="comment.picUrl"
+                            :alt="getInitials(comment.name)"
+                          />
+                          <span v-else>{{ getInitials(comment.name) }}</span>
+                        </div>
+                        <div class="name-handle">
+                          <div class="reviewer-name">{{ comment.name }}</div>
+
+                          <div v-if="comment.countryCode" class="country-code">
+                            {{ comment.countryCode }}
+                          </div>
+                        </div>
+                      </div>
+                      <a
+                        href="#"
+                        class="community-icon-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          :src="comment.socialMediaLogo || communityTwitterIcon"
+                          alt="Social Media"
+                        />
+                      </a>
+                    </div>
+
+                    <p class="review-text">
+                      {{ getProcessedContent(comment.dataContent) }}
+                    </p>
+                  </div>
+                </div>
+              </SwiperSlide>
+            </Swiper>
+
+            <!-- 没有评论时的占位符 -->
+            <div v-else class="no-comments-placeholder">
+              <p>No comments available yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 底部按钮模块区域 -->
+        <section class="bottom-button-section">
+          <button
+            class="btn-start-challenge-bottom"
+            :class="{ 'btn-disabled': isUserParticipated }"
+            :disabled="isUserParticipated"
+            @click="handleStartChallenge"
+          >
+            {{ challengeButtonText }}
+          </button>
+          <button class="btn-back-bottom" @click="handleGoBack">Back</button>
+        </section>
       </main>
     </div>
   </div>
 </template>
 
 <script setup>
-import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
+import { computed, onMounted, ref, nextTick } from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Autoplay, FreeMode } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/free-mode'
+import PromotionDetailSidebar from './PromotionDetailSidebar.vue'
 import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
+import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
+import { useAuthStore } from '@/stores/auth-dialog'
+import { useAnchorScroll } from '@/composables/useAnchorScroll'
+import { ROUTES } from '@/constants/routes'
+import { trackType3 } from '@/server/api/save-event-tracking-log'
+import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
 
 defineOptions({
   name: 'FreeChallengeDetail'
@@ -172,6 +365,136 @@ defineOptions({
 
 // 使用内容高度检测组合式函数
 const { contentRef, containerHeight, updateHeight } = useStickyContentHeight()
+
+// 使用认证 store
+const { checkIsLogin } = useAuthStore()
+
+// 使用锚点滚动hook
+const { navigateAndScroll } = useAnchorScroll()
+
+// 使用活动参与数据 store
+const promPageParticipateStore = usePromPageParticipateStore()
+
+// 评论区 Swiper 引用
+const commentSwiperRef = ref(null)
+
+// 处理跑马灯数据
+const displayMarqueeList = computed(() => {
+  const originalList = promPageParticipateStore.marqueeDataList
+  if (originalList.length === 0) {
+    // 如果没有数据，返回空数组让占位符显示
+    return []
+  }
+
+  // 如果数据少于2条，重复数据以确保循环滚动效果
+  if (originalList.length < 2) {
+    const repeatedList = []
+    for (let i = 0; i < 2; i++) {
+      repeatedList.push(...originalList)
+    }
+    return repeatedList
+  }
+
+  return originalList
+})
+
+// 处理评论数据
+const displayCommentList = computed(() => {
+  const originalList = promPageParticipateStore.commentList
+  if (originalList.length === 0) {
+    return []
+  }
+
+  // 为每个评论添加随机头像颜色
+  return originalList.map(comment => {
+    const { backgroundColor, textColor } = getRandomLightColor()
+    return {
+      ...comment,
+      avatarColor: backgroundColor,
+      textColor: textColor
+    }
+  })
+})
+
+// 用户是否已参与活动
+const isUserParticipated = computed(() => {
+  return promPageParticipateStore.isParticipate
+})
+
+// 挑战按钮文案
+const challengeButtonText = computed(() => {
+  return isUserParticipated.value ? 'Participated in the event' : 'Start Free Challenge Now'
+})
+
+// 免费挑战的查询参数（固定为免费挑战的参数）
+const challengeQuery = computed(() => ({
+  challengeType: 0, // 2-step challenge
+  accountType: 'basic', // V Basic
+  balance: 1000 // $1K
+}))
+
+// 生成随机浅色背景
+const getRandomLightColor = () => {
+  const h = Math.floor(Math.random() * 360)
+  const s = Math.floor(Math.random() * 30) + 70 // Saturation between 70% and 100%
+  const l = Math.floor(Math.random() * 10) + 85 // Lightness between 85% and 95%
+  const textColor = l > 90 ? '#555555' : '#333333'
+  return {
+    backgroundColor: `hsl(${h}, ${s}%, ${l}%)`,
+    textColor: textColor
+  }
+}
+
+// 获取用户名缩写
+const getInitials = name => {
+  if (!name) return ''
+  const nameParts = name.split(' ').filter(Boolean)
+  if (nameParts.length === 1) {
+    return nameParts[0].charAt(0).toUpperCase()
+  }
+  if (nameParts.length > 1) {
+    return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase()
+  }
+  return ''
+}
+
+// 获取用户handle
+const getHandle = name => {
+  if (!name) return ''
+  return `@${name.replace(/\s+/g, '_').toLowerCase()}`
+}
+
+// 处理评论内容
+const getProcessedContent = content => {
+  if (!content) return ''
+  // 如果包含 ||，则取后面的部分
+  const parts = content.split('||')
+  return parts.length > 1 ? parts[1].trim() : content
+}
+
+// 评论区鼠标事件处理
+const handleCommentMouseEnter = () => {
+  if (commentSwiperRef.value && commentSwiperRef.value.swiper) {
+    commentSwiperRef.value.swiper.autoplay.pause()
+  }
+}
+
+const handleCommentMouseLeave = () => {
+  if (commentSwiperRef.value && commentSwiperRef.value.swiper) {
+    commentSwiperRef.value.swiper.autoplay.resume()
+  }
+}
+
+// 重新启动评论区 autoplay
+const restartCommentAutoplay = () => {
+  nextTick(() => {
+    if (commentSwiperRef.value && commentSwiperRef.value.swiper) {
+      const swiper = commentSwiperRef.value.swiper
+      swiper.autoplay.stop()
+      swiper.autoplay.start()
+    }
+  })
+}
 
 // 处理导航项点击
 const handleNavItemClick = (item, index) => {
@@ -188,6 +511,53 @@ const handleNavToggle = isOpen => {
   // 侧边栏状态变化时重新检测内容高度
   updateHeight()
 }
+
+// 处理开始挑战按钮点击
+const handleStartChallenge = () => {
+  // 如果用户已参与，则不执行任何操作
+  if (isUserParticipated.value) {
+    return
+  }
+
+  // 检查用户登录状态
+  if (!checkIsLogin()) {
+    return
+  }
+
+  // 添加购买挑战埋点
+  // trackType3._trackBuyChallenge()
+
+  // 导航到添加挑战页面
+  router.push({
+    name: ROUTES.PC.ADD_CHALLENGE,
+    query: challengeQuery.value
+  })
+}
+
+// 处理返回按钮点击
+const handleGoBack = () => {
+  // 导航到promotions主页并滚动到activities模块
+  navigateAndScroll(
+    {
+      name: ROUTES.PC.PROMOTIONS_MAIN
+    },
+    'activities' // 滚动到activities锚点
+  )
+}
+// 组件挂载
+onMounted(async () => {
+  try {
+    // 获取活动参与数据
+    await promPageParticipateStore.fetchPromPageParticipateData({ variable: '1' })
+
+    // 延迟启动评论区 autoplay
+    setTimeout(() => {
+      restartCommentAutoplay()
+    }, 1000)
+  } catch (error) {
+    console.error('Failed to fetch promotion participate data:', error)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -323,7 +693,7 @@ const handleNavToggle = isOpen => {
   .value {
     margin: 0 0 0 0.3rem;
     color: #fff;
-    font-size: 0.3rem;
+    font-size: 0.28rem;
     font-weight: 700;
     text-align: center;
     font-style: normal;
@@ -340,26 +710,61 @@ const handleNavToggle = isOpen => {
 }
 
 .ticker-container {
-  display: flex;
-  align-items: center;
   width: 5.33rem;
   height: 0.5rem;
-  padding: 0.12rem 0.2rem;
   background: linear-gradient(180deg, rgb(71 129 244 / 68%) 0%, rgb(71 129 244 / 0%) 100%);
   border-radius: 0.25rem;
   border: 1px solid #fff;
-  gap: 0.6rem;
   flex-shrink: 0;
+  overflow: hidden;
+}
 
-  p {
-    margin: 0;
-    color: #fff;
-    font-family: Roboto;
-    font-size: 0.16rem;
-    font-weight: 400;
-    font-style: normal;
-    line-height: normal;
-  }
+.ticker-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+:deep(.swiper-slide) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.ticker-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.12rem 0.2rem;
+}
+
+.ticker-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 0.28rem;
+  margin: 0;
+  color: #fff;
+  font-family: Roboto;
+  font-size: 0.16rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0.28rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticker-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
 }
 
 .main-content-wrapper {
@@ -374,14 +779,16 @@ const handleNavToggle = isOpen => {
 
 .content-area {
   position: absolute;
-  inset: 0;
-  margin: 1rem auto 1.5rem;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 
-  // width: 100%;
-  max-width: 11.6rem;
-}
-
-.content-area {
+  // max-width: 11.6rem;
+  margin: 0 auto;
+  padding: 1rem 0 1.5rem;
   flex-grow: 1;
 }
 
@@ -394,6 +801,11 @@ const handleNavToggle = isOpen => {
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
+}
+
+.sponsors-section {
+  width: 100%;
+  max-width: 11.6rem;
 }
 
 .sponsor-card {
@@ -466,6 +878,8 @@ const handleNavToggle = isOpen => {
 }
 
 .activity-rules-section {
+  width: 100%;
+  max-width: 11.6rem;
   margin-top: 1.4rem;
   text-align: center;
 }
@@ -727,6 +1141,16 @@ const handleNavToggle = isOpen => {
   &:hover {
     opacity: 0.8;
   }
+
+  &.btn-disabled {
+    background: linear-gradient(90deg, #666 0%, #999 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
 }
 
 .btn-text {
@@ -759,7 +1183,7 @@ const handleNavToggle = isOpen => {
   position: relative;
   display: inline-block;
   width: 100%;
-  margin: 0.32rem auto;
+  margin: 0.32rem auto 0;
 }
 
 .process-image {
@@ -822,7 +1246,7 @@ const handleNavToggle = isOpen => {
 
 .quick-participate-text {
   width: 100%;
-  margin: 0.5rem auto;
+  margin: 0.5rem auto 0;
   color: $primary-color;
   font-size: 0.22rem;
   font-weight: 600;
@@ -833,6 +1257,181 @@ const handleNavToggle = isOpen => {
 
   strong {
     font-weight: 600;
+  }
+}
+
+// 评论区域样式
+.community-reviews-section {
+  width: 100%;
+  padding: 1.4rem 0.5rem 0;
+  text-align: center;
+
+  .reviews-container {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      width: 0.4rem;
+      height: 100%;
+      background: linear-gradient(to right, $primary-color-background 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      width: 0.4rem;
+      height: 100%;
+      background: linear-gradient(to left, $primary-color-background 0%, transparent 100%);
+      pointer-events: none;
+    }
+  }
+
+  .reviews-swiper {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    .swiper-wrapper {
+      transition-timing-function: linear;
+    }
+  }
+
+  .reviews-grid-slide {
+    width: auto;
+    height: auto;
+    margin: 0 0.16rem;
+  }
+
+  .reviews-grid {
+    display: flex;
+    gap: 0.32rem;
+    width: max-content;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    width: 3.3rem;
+    padding: 0.25rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
+    box-sizing: border-box;
+    border-radius: 0.24rem;
+    border: 0.01rem solid rgb(167 197 255 / 20%);
+    transition: transform 0.3s ease-in-out;
+    max-height: 5rem;
+
+    &:hover {
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.16rem;
+      flex-shrink: 0;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 0.12rem;
+      flex: 1;
+    }
+
+    .community-icon-link {
+      width: 0.4rem;
+      height: 0.4rem;
+      transition: opacity 0.3s ease-in-out;
+      border-radius: 0.12rem;
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+
+    .avatar-placeholder {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 0.56rem;
+      height: 0.56rem;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 0.18rem;
+      font-weight: 600;
+      text-transform: uppercase;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .name-handle {
+      display: flex;
+      flex-direction: column;
+      gap: 0.02rem;
+      max-width: 1.4rem;
+    }
+
+    .reviewer-name {
+      color: #fff;
+      font-size: 0.14rem;
+      font-weight: 700;
+      line-height: 0.2rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .country-code {
+      color: $primary-light-blue;
+      font-size: 0.11rem;
+      font-weight: 400;
+      line-height: 0.14rem;
+    }
+
+    .review-text {
+      display: -webkit-box;
+      color: #fff;
+      font-size: 0.16rem;
+      font-weight: 400;
+      font-style: normal;
+      line-height: 0.24rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 6;
+      margin-bottom: 0.12rem;
+      text-align: left;
+    }
+  }
+
+  .no-comments-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2rem;
+    color: #999;
+    font-size: 0.18rem;
   }
 }
 
@@ -884,25 +1483,29 @@ const handleNavToggle = isOpen => {
     }
 
     .value {
-      font-size: 0.25rem;
+      font-size: 0.22rem;
     }
   }
 
   .ticker-container {
     width: 100%;
     max-width: 7rem;
-    height: auto;
-    padding: 0.1rem 0.15rem;
+    height: 0.4rem;
+  }
 
-    p {
-      font-size: 0.14rem;
-    }
+  .ticker-content {
+    padding: 0.1rem 0.15rem;
+  }
+
+  .ticker-item {
+    height: 0.24rem;
+    font-size: 0.14rem;
+    line-height: 0.24rem;
   }
 
   .content-area {
-    max-width: 8rem;
-    margin: 0.5rem auto 1rem;
-    padding: 0 0.5rem;
+    // max-width: 8rem;
+    padding: 1rem 0.5rem;
   }
 
   .section-title {
@@ -1047,7 +1650,7 @@ const handleNavToggle = isOpen => {
   }
 
   .process-image-container {
-    margin: 0.25rem auto;
+    margin: 0.25rem auto 0;
   }
 
   .process-image {
@@ -1077,8 +1680,119 @@ const handleNavToggle = isOpen => {
   }
 
   .quick-participate-text {
-    margin: 1.2rem auto;
+    margin: 1rem auto 0;
     font-size: 0.18rem;
+  }
+
+  // 移动端评论区域样式
+  .community-reviews-section {
+    padding: 1rem 0 0;
+
+    .reviews-container {
+      max-width: 8rem;
+    }
+
+    .reviews-grid {
+      gap: 0.24rem;
+    }
+
+    .review-card {
+      width: 2.8rem;
+      padding: 0.2rem;
+      max-height: 4rem;
+
+      .reviewer-name {
+        font-size: 0.12rem;
+        line-height: 0.18rem;
+      }
+
+      .country-code {
+        font-size: 0.09rem;
+        line-height: 0.12rem;
+      }
+
+      .community-icon-link {
+        width: 0.32rem;
+        height: 0.32rem;
+      }
+
+      .review-text {
+        font-size: 0.14rem;
+        line-height: 0.2rem;
+        -webkit-line-clamp: 5;
+      }
+    }
+  }
+}
+
+// 底部按钮模块样式
+.bottom-button-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24rem;
+  width: 100%;
+  max-width: 4.5rem;
+  margin: 1.4rem auto 1rem;
+
+  // padding: 1.4rem 0;
+}
+
+.btn-start-challenge-bottom,
+.btn-back-bottom {
+  width: 4.54rem;
+  height: 0.48rem;
+  color: $primary-color;
+  font-family: Poppins;
+  font-size: 0.14rem;
+  font-weight: 600;
+  border-radius: 0.04rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-style: normal;
+  line-height: normal;
+}
+
+.btn-start-challenge-bottom {
+  background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
+  color: #fff;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &.btn-disabled {
+    background: linear-gradient(90deg, #666 0%, #999 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+
+.btn-back-bottom {
+  background: #fff;
+  color: $primary-color;
+  border: 1px solid #eee;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// 移动端底部按钮模块样式
+@media (width <= 768px) {
+  .bottom-button-section {
+    max-width: 80%;
+  }
+
+  .btn-start-challenge-bottom,
+  .btn-back-bottom {
+    height: 0.5rem;
+    font-size: 0.16rem;
   }
 }
 </style>

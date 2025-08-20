@@ -6,11 +6,10 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
  *
  * @param {Object} options 配置选项
  * @param {boolean} options.autoDetect 是否自动检测高度变化，默认为true
- * @param {string} options.sidebarSelector 侧边栏选择器，用于比较高度
  * @returns {Object} 返回相关的响应式数据和方法
  */
 export function useStickyContentHeight(options = {}) {
-  const { autoDetect = true, sidebarSelector = '.side-nav' } = options
+  const { autoDetect = true } = options
 
   const contentRef = ref(null)
   const contentHeight = ref(0)
@@ -25,26 +24,8 @@ export function useStickyContentHeight(options = {}) {
   const detectContentHeight = () => {
     if (contentRef.value) {
       const contentScrollHeight = contentRef.value.scrollHeight
-      let maxHeight = contentScrollHeight
-
-      // 检查侧边栏高度
-      const sidebarElement = document.querySelector(sidebarSelector)
-      if (sidebarElement) {
-        const sidebarHeight = sidebarElement.offsetHeight
-        maxHeight = Math.max(contentScrollHeight, sidebarHeight)
-        console.log(
-          'Content height:',
-          contentScrollHeight,
-          'Sidebar height:',
-          sidebarHeight,
-          'Max height:',
-          maxHeight
-        )
-      } else {
-        console.log('Content height:', contentScrollHeight, 'Sidebar not found')
-      }
-
-      contentHeight.value = maxHeight
+      console.log('Content height:', contentScrollHeight)
+      contentHeight.value = contentScrollHeight
     }
   }
 

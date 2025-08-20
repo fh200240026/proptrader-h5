@@ -1,5 +1,5 @@
 <template>
-  <section class="activities-section">
+  <section id="activities" class="activities-section">
     <motion.h2
       class="section-title"
       :initial="{ opacity: 0, y: 50 }"
@@ -145,6 +145,7 @@ onMounted(() => {
   margin: 1rem auto;
   padding: 0 0.24rem;
   max-width: 12rem;
+  scroll-margin-top: 1rem; /* 为锚点滚动留出顶部间距 */
 }
 
 .section-title {
