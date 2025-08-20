@@ -1,102 +1,95 @@
 <template>
-  <div class="detail-page-wrapper">
-    <TheHeader />
-    <FreeChallengeDetail v-if="isFreeChallenge" />
-    <div v-else-if="activity" class="promotion-detail-container">
-      <PromotionDetailSidebar
-        title="Related Events"
-        :current-activity-id="route.params.id"
-        @activity-change="handleActivityChange"
-        @toggle="handleSidebarToggle"
-      />
-      <main class="content-area">
-        <article class="promotion-article">
-          <header class="article-header">
-            <div class="meta-info">
-              <span>{{ formattedDate }}</span>
-              <!-- <span class="reading-time"> 3m </span> -->
-            </div>
-            <h1 class="article-title">{{ activity.promotionName }}</h1>
-          </header>
-          <div class="article-body">
-            <div class="article-content" v-html="activity.content" />
-            <div class="participate-button-container">
-              <!-- Participate button for marketing events -->
-              <button
-                v-if="activity.promotionType === 0"
-                class="participate-btn"
-                :disabled="participateLoading"
-                @click="handleParticipate"
-              >
-                <span v-if="participateLoading">Processing...</span>
-                <span v-else>Participate now</span>
-              </button>
-              <!-- Receive button for coupon events -->
-              <button
-                v-if="activity.promotionType === 1"
-                class="participate-btn"
-                :disabled="receiveLoading || !canReceive"
-                @click="handleReceive"
-              >
-                <span v-if="receiveLoading">Processing...</span>
-                <span v-else>Receive Coupon</span>
-              </button>
-            </div>
+  <div v-if="activity" class="promotion-detail-container" :style="{ height: containerHeight }">
+    <PromotionDetailSidebar
+      title="Related Events"
+      :current-activity-id="activityId"
+      @activity-change="$emit('activity-change', $event)"
+      @toggle="handleSidebarToggle"
+    />
+    <main class="content-area" ref="contentRef">
+      <article class="promotion-article">
+        <header class="article-header">
+          <div class="meta-info">
+            <span>{{ formattedDate }}</span>
+            <!-- <span class="reading-time"> 3m </span> -->
           </div>
-        </article>
-      </main>
-    </div>
-    <div v-else-if="loading" class="loading-container">
-      <p>Loading...</p>
-    </div>
-    <div v-else class="not-found-container">
-      <p>Activity not found.</p>
-    </div>
-    <TheFooter />
+          <h1 class="article-title">{{ activity.promotionName }}</h1>
+        </header>
+        <div class="article-body">
+          <div class="article-content" v-html="activity.content" />
+          <div class="participate-button-container">
+            <!-- Participate button for marketing events -->
+            <button
+              v-if="activity.promotionType === 0"
+              class="participate-btn"
+              :disabled="participateLoading"
+              @click="handleParticipate"
+            >
+              <span v-if="participateLoading">Processing...</span>
+              <span v-else>Participate now</span>
+            </button>
+            <!-- Receive button for coupon events -->
+            <button
+              v-if="activity.promotionType === 1"
+              class="participate-btn"
+              :disabled="receiveLoading || !canReceive"
+              @click="handleReceive"
+            >
+              <span v-if="receiveLoading">Processing...</span>
+              <span v-else>Receive Coupon</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useEventListStore } from '@/stores/event-list'
-import { storeToRefs } from 'pinia'
+import { ref, computed, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { _formatDateStr } from '@/utils'
-import TheHeader from '@/components/layout/TheHeader.vue'
-import TheFooter from '@/components/layout/TheFooter.vue'
-import FreeChallengeDetail from './FreeChallengeDetail.vue'
-import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
+import PromotionDetailSidebar from './PromotionDetailSidebar.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
 import { trackType4 } from '@/server/api/save-event-tracking-log'
+import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
 
 defineOptions({
-  name: 'PromotionDetail'
+  name: 'DefaultDetail'
 })
 
-const FREE_CHALLENGE_ID = '1906535435844386821'
+const props = defineProps({
+  activity: {
+    type: Object,
+    required: true
+  },
+  activityId: {
+    type: String,
+    required: true
+  }
+})
 
-const route = useRoute()
+const emit = defineEmits(['activity-change'])
+
 const router = useRouter()
-const eventListStore = useEventListStore()
-const { eventList, loading } = storeToRefs(eventListStore)
 const { checkIsLogin } = useAuthStore()
 
-const activity = ref(null)
+// 使用内容高度检测组合式函数
+const { contentRef, containerHeight, updateHeight } = useStickyContentHeight()
+
 const participateLoading = ref(false)
 const receiveLoading = ref(false)
 const canReceive = ref(false)
 
-const isFreeChallenge = computed(() => route.params.id === FREE_CHALLENGE_ID)
-
 const checkCanReceive = async () => {
-  if (!activity.value || activity.value.promotionType !== 1) return
+  if (!props.activity || props.activity.promotionType !== 1) return
   try {
     const res = await checkJoinPromotionsApi({
-      ftmoPromotionsLogId: activity.value?.promotionsId
+      ftmoPromotionsLogId: props.activity?.promotionsId
     })
     canReceive.value = res.code === '0000'
   } catch (error) {
@@ -105,36 +98,12 @@ const checkCanReceive = async () => {
   }
 }
 
-const findActivity = () => {
-  const activityId = route.params.id
-  const foundActivity = eventList.value.find(item => item.promotionsId === activityId)
-  if (foundActivity) {
-    activity.value = foundActivity
-    checkCanReceive()
-  } else {
-    activity.value = null // Reset if not found
-  }
-}
-
-const fetchActivityDetail = async () => {
-  // 检查是否正在加载，避免重复请求
-  if (eventList.value.length === 0 && !loading.value) {
-    try {
-      await eventListStore.fetchEventList({ page: 1, limit: 100 })
-    } catch (error) {
-      console.error('Failed to fetch event list:', error)
-      return
-    }
-  }
-  findActivity()
-}
-
 const formattedDate = computed(() => {
-  if (!activity.value || !activity.value.startTime || !activity.value.endTime) {
+  if (!props.activity || !props.activity.startTime || !props.activity.endTime) {
     return ''
   }
-  const startDate = _formatDateStr(activity.value.startTime)
-  const endDate = _formatDateStr(activity.value.endTime)
+  const startDate = _formatDateStr(props.activity.startTime)
+  const endDate = _formatDateStr(props.activity.endTime)
   return `${startDate} - ${endDate}`
 })
 
@@ -142,7 +111,7 @@ const handleParticipate = async () => {
   if (participateLoading.value) return
   try {
     // 添加活动详情页participate now埋点
-    trackType4._trackParticipateNow(activity.value?.promotionsId)
+    trackType4._trackParticipateNow(props.activity?.promotionsId)
 
     if (!checkIsLogin()) return
 
@@ -150,7 +119,7 @@ const handleParticipate = async () => {
     await router.push({
       name: ROUTES.PC.ADD_CHALLENGE,
       query: {
-        balance: String(activity.value?.balance)
+        balance: String(props.activity?.balance)
       }
     })
   } finally {
@@ -164,7 +133,7 @@ const handleReceive = async () => {
     if (!checkIsLogin()) return
     receiveLoading.value = true
     await joinPromotionsApi({
-      ftmoPromotionsLogId: activity.value?.promotionsId
+      ftmoPromotionsLogId: props.activity?.promotionsId
     })
     await checkCanReceive() // Re-check status
 
@@ -177,7 +146,7 @@ const handleReceive = async () => {
       router.push({
         name: ROUTES.PC.ADD_CHALLENGE,
         query: {
-          couponId: activity.value?.ftmoCouponsTypeConfigId
+          couponId: props.activity?.ftmoCouponsTypeConfigId
         }
       })
     }, 2000)
@@ -192,34 +161,25 @@ const handleReceive = async () => {
   }
 }
 
-const switchActivity = activityId => {
-  router.push({ name: 'PromotionDetail', params: { id: activityId } })
-}
-
-// 处理活动切换
-const handleActivityChange = activityData => {
-  console.log('Activity changed:', activityData)
-  // 可以在这里处理活动切换后的逻辑
-}
-
 // 处理侧边栏折叠状态
 const handleSidebarToggle = isOpen => {
   console.log('Sidebar toggled:', isOpen)
+  // 侧边栏状态变化时重新检测内容高度
+  updateHeight()
 }
 
-watch(() => route.params.id, fetchActivityDetail, { immediate: true })
+// 监听活动变化，重新检查接收状态
+watch(
+  () => props.activity,
+  () => {
+    checkCanReceive()
+    updateHeight()
+  },
+  { immediate: true }
+)
 </script>
 
 <style lang="scss" scoped>
-.detail-page-wrapper {
-  background: $primary-color-background;
-  font-family: Poppins;
-
-  *:not(.van-icon, .van-icon *) {
-    font-family: Poppins;
-  }
-}
-
 .promotion-detail-container {
   position: relative;
   display: flex;
@@ -228,10 +188,13 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 }
 
 .content-area {
+  position: absolute;
+  height: fit-content;
+  margin: 0 auto;
+  padding: 1.5rem 0.24rem;
+  inset: 0;
   min-width: 0;
   max-width: 11.6rem;
-  margin: 0 auto;
-  padding: 0 0.24rem;
   gap: 0.8rem;
 }
 
@@ -373,16 +336,6 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
     cursor: not-allowed;
     filter: grayscale(50%);
   }
-}
-
-.loading-container,
-.not-found-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  color: #fff;
-  font-size: 0.2rem;
 }
 </style>
 

@@ -20,15 +20,29 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import { motion } from 'motion-v'
 import TheHeader from '@/components/layout/TheHeader.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import HeroSection from './components/HeroSection.vue'
 import ActivitiesSection from './components/ActivitiesSection.vue'
 import StepsSection from './components/StepsSection.vue'
+import { useAnchorScroll } from '@/composables/useAnchorScroll'
 
 defineOptions({
   name: 'PromotionsMain'
+})
+
+// 使用锚点滚动hook
+const { handleRouteScroll } = useAnchorScroll()
+
+onMounted(() => {
+  // 检查是否需要滚动到指定位置
+  handleRouteScroll({
+    delay: 500, // 延迟500ms确保页面完全渲染完成
+    behavior: 'smooth',
+    block: 'start'
+  })
 })
 </script>
 
