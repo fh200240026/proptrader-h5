@@ -31,29 +31,20 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
-import { getEventListApi } from '@/server/api/event-list'
 import { ROUTES } from '@/constants/routes'
 import { trackType3 } from '@/server/api/save-event-tracking-log'
+import { useTopTickerBar } from '@/composables/useTopTickerBar'
 
 defineOptions({
   name: 'TopTickerBar'
 })
 
 const router = useRouter()
-const rawEvents = ref([])
-
-// 获取并整理数据：只保留有 bannerContent 的活动，并按 weight 从大到小排序
-const banners = computed(() => {
-  const list = Array.isArray(rawEvents.value) ? rawEvents.value : []
-  return list
-    .filter(item => (item.bannerContent || '').trim().length > 0)
-    .sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0))
-})
+const { banners } = useTopTickerBar()
 
 const goDetail = id => {
   // 添加顶部轮播横幅点击埋点
@@ -61,15 +52,6 @@ const goDetail = id => {
 
   router.push({ name: ROUTES.PROMOTION_DETAIL, params: { id } })
 }
-
-onMounted(async () => {
-  try {
-    const res = await getEventListApi({ page: 1, limit: 100 })
-    rawEvents.value = Array.isArray(res?.data) ? res.data : []
-  } catch (e) {
-    rawEvents.value = []
-  }
-})
 </script>
 
 <style lang="scss" scoped>

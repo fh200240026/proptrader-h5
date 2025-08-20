@@ -1,23 +1,19 @@
 <template>
   <div class="detail-page-wrapper">
     <TheHeader />
-    <div v-if="activity" class="promotion-detail-container">
-      <aside class="toc-sidebar">
-        <nav>
-          <ul>
-            <li
-              v-for="item in eventList"
-              :key="item.promotionsId"
-              class="toc-item"
-              :class="{ active: item.promotionsId === route.params.id }"
-              @click="switchActivity(item.promotionsId)"
-            >
-              <a>{{ item.promotionName }}</a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
-      <main class="content-area">
+    <FreeChallengeDetail v-if="isFreeChallenge" />
+    <div
+      v-else-if="activity"
+      class="promotion-detail-container"
+      :style="{ height: containerHeight }"
+    >
+      <PromotionDetailSidebar
+        title="Related Events"
+        :current-activity-id="route.params.id"
+        @activity-change="handleActivityChange"
+        @toggle="handleSidebarToggle"
+      />
+      <main class="content-area" ref="contentRef">
         <article class="promotion-article">
           <header class="article-header">
             <div class="meta-info">
@@ -72,16 +68,21 @@ import { storeToRefs } from 'pinia'
 import { _formatDateStr } from '@/utils'
 import TheHeader from '@/components/layout/TheHeader.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import FreeChallengeDetail from './FreeChallengeDetail.vue'
+import PromotionDetailSidebar from './components/PromotionDetailSidebar.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { joinPromotionsApi } from '@/server/api/join-promotions'
 import { checkJoinPromotionsApi } from '@/server/api/check-join-promotions'
 import { ElMessage } from 'element-plus'
 import { ROUTES } from '@/constants/routes'
 import { trackType4 } from '@/server/api/save-event-tracking-log'
+import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
 
 defineOptions({
   name: 'PromotionDetail'
 })
+
+const FREE_CHALLENGE_ID = '1906535435844386821'
 
 const route = useRoute()
 const router = useRouter()
@@ -89,10 +90,15 @@ const eventListStore = useEventListStore()
 const { eventList, loading } = storeToRefs(eventListStore)
 const { checkIsLogin } = useAuthStore()
 
+// 使用内容高度检测组合式函数
+const { contentRef, containerHeight, updateHeight } = useStickyContentHeight()
+
 const activity = ref(null)
 const participateLoading = ref(false)
 const receiveLoading = ref(false)
 const canReceive = ref(false)
+
+const isFreeChallenge = computed(() => route.params.id === FREE_CHALLENGE_ID)
 
 const checkCanReceive = async () => {
   if (!activity.value || activity.value.promotionType !== 1) return
@@ -113,13 +119,16 @@ const findActivity = () => {
   if (foundActivity) {
     activity.value = foundActivity
     checkCanReceive()
+    // 内容变化时更新高度
+    updateHeight()
   } else {
     activity.value = null // Reset if not found
   }
 }
 
 const fetchActivityDetail = async () => {
-  if (eventList.value.length === 0) {
+  // 检查是否正在加载，避免重复请求
+  if (eventList.value.length === 0 && !loading.value) {
     try {
       await eventListStore.fetchEventList({ page: 1, limit: 100 })
     } catch (error) {
@@ -197,6 +206,19 @@ const switchActivity = activityId => {
   router.push({ name: 'PromotionDetail', params: { id: activityId } })
 }
 
+// 处理活动切换
+const handleActivityChange = activityData => {
+  console.log('Activity changed:', activityData)
+  // 可以在这里处理活动切换后的逻辑
+}
+
+// 处理侧边栏折叠状态
+const handleSidebarToggle = isOpen => {
+  console.log('Sidebar toggled:', isOpen)
+  // 侧边栏状态变化时重新检测内容高度
+  updateHeight()
+}
+
 watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 </script>
 
@@ -211,105 +233,21 @@ watch(() => route.params.id, fetchActivityDetail, { immediate: true })
 }
 
 .promotion-detail-container {
-  display: flex;
-  max-width: 11.6rem;
-  margin: 0 auto;
-  padding: 1.8rem 0.24rem;
-  gap: 0.8rem;
-  color: #fff;
-}
-
-.toc-sidebar {
-  position: sticky;
-  top: 1.2rem;
-  width: 3.18rem;
-  padding: 0.24rem;
-  flex-shrink: 0;
-  align-self: flex-start;
-  border-radius: 4px;
-  border: 1px solid rgb(81 109 167 / 37%);
-  background: rgb(255 255 255 / 4%);
-  overflow: hidden;
-
-  &::before {
-    position: absolute;
-    top: -1.25rem;
-    right: -1.92rem;
-    z-index: -1;
-    width: 3.91rem;
-    height: 3.91rem;
-    background: #3b76ec;
-    content: '';
-    border-radius: 3.91rem;
-    opacity: 0.3;
-    filter: blur(1.82rem);
-  }
-
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-}
-
-.toc-item {
   position: relative;
-  padding: 0.2rem 0;
-  padding-left: 0.3rem;
-  cursor: pointer;
-
-  a {
-    color: #fff;
-    font-size: 0.16rem;
-    font-weight: 300;
-    text-decoration: none;
-    transition: color 0.3s;
-    font-style: normal;
-    line-height: 120%; /* 19.2px */
-  }
-
-  &::before {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 0.12rem;
-    height: 0.12rem;
-    content: '';
-    transform: translateY(-50%);
-    border: 1px solid #4b5563;
-    transition: all 0.3s;
-
-    // clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    border-radius: 50%;
-  }
-
-  &.active a {
-    color: $primary-light-blue;
-  }
-
-  &.active::before {
-    background-color: #516da7;
-    border-color: #516da7;
-  }
-
-  &:not(:last-child)::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0.3rem;
-    height: 1px;
-    content: '';
-    background-color: rgb(75 85 99 / 40%);
-  }
+  display: flex;
+  color: #fff;
+  padding-top: 1.5rem;
 }
 
 .content-area {
-  flex: 1;
+  position: absolute;
+  height: fit-content;
+  margin: 0 auto;
+  padding: 1.5rem 0.24rem;
+  inset: 0;
   min-width: 0;
+  max-width: 11.6rem;
+  gap: 0.8rem;
 }
 
 .article-header {
