@@ -317,7 +317,7 @@ import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { useAnchorScroll } from '@/composables/useAnchorScroll'
 import { ROUTES } from '@/constants/routes'
-import { trackType3 } from '@/server/api/save-event-tracking-log'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
 import { useRouter } from 'vue-router'
 
@@ -325,6 +325,17 @@ const router = useRouter()
 
 defineOptions({
   name: 'FreeChallengeDetail'
+})
+
+const props = defineProps({
+  activity: {
+    type: Object,
+    required: true
+  },
+  activityId: {
+    type: String,
+    required: true
+  }
 })
 
 // 使用内容高度检测组合式函数
@@ -384,14 +395,14 @@ const isUserParticipated = computed(() => {
 
 // 挑战按钮文案
 const challengeButtonText = computed(() => {
-  return isUserParticipated.value ? 'Participated in the event' : 'Start Free Challenge'
+  return isUserParticipated.value ? 'Participated' : 'Start Free Challenge'
 })
 
-// 免费挑战的查询参数（固定为免费挑战的参数）
+// 免费挑战的查询参数
 const challengeQuery = computed(() => ({
   challengeType: 0, // 2-step challenge
   accountType: 'basic', // V Basic
-  balance: 1000 // $1K
+  balance: props.activity?.balance || 1000 // 从activity获取balance，默认$1K
 }))
 
 // 评论区鼠标事件处理
@@ -441,13 +452,13 @@ const handleStartChallenge = () => {
     return
   }
 
+  // 添加活动详情页participate now埋点
+  trackType4._trackParticipateNow(props.activity?.promotionsId)
+
   // 检查用户登录状态
   if (!checkIsLogin()) {
     return
   }
-
-  // 添加购买挑战埋点
-  // trackType3._trackBuyChallenge()
 
   // 导航到添加挑战页面
   router.push({

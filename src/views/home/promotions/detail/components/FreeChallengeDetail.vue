@@ -346,19 +346,30 @@
       </section>
 
       <!-- 底部按钮区域 -->
-      <section class="bottom-button-section">
+      <section
+        class="bottom-button-section"
+        :class="{
+          'bottom-button-section--fixed': !isUserParticipated && promotion?.isParticipate !== 1
+        }"
+      >
         <van-button
+          v-if="!isUserParticipated && promotion?.isParticipate !== 1"
           block
           class="btn-start-challenge-bottom"
-          :class="{ 'btn-disabled': isUserParticipated || promotion?.isParticipate === 1 }"
-          :disabled="isUserParticipated || promotion?.isParticipate === 1"
           :loading="participateLoading"
           @click="handleStartChallenge"
         >
           <div class="ellipse" />
           <div class="btn-text">{{ challengeButtonText }}</div>
         </van-button>
-        <van-button block class="btn-back-bottom" @click="handleGoBack"> Back </van-button>
+
+        <!-- 已参与状态的按钮组 -->
+        <template v-else>
+          <van-button block class="btn-start-challenge-bottom btn-disabled" disabled>
+            <div class="btn-text">{{ challengeButtonText }}</div>
+          </van-button>
+          <!-- <van-button block class="btn-back-bottom" @click="handleGoBack"> Back </van-button> -->
+        </template>
       </section>
     </div>
   </div>
@@ -487,78 +498,10 @@ const checkCanReceive = async () => {
   }
 }
 
-// 参与活动
-const handleParticipate = async () => {
-  if (participateLoading.value) return
-  try {
-    // 添加活动详情页participate now埋点
-    trackType4._trackParticipateNow(props.promotion?.promotionsId)
-
-    if (!checkIsLogin()) return
-
-    participateLoading.value = true
-    // 跳转到add-challenge页面，并传递当前活动的价格
-    await router.push({
-      name: ROUTES.ADD_CHALLENGE,
-      query: {
-        balance: String(props.promotion?.balance)
-      }
-    })
-  } finally {
-    participateLoading.value = false
-  }
-}
-
-// 领取活动优惠券
-const handleReceive = async () => {
-  if (receiveLoading.value) return
-  try {
-    if (!checkIsLogin()) return
-    receiveLoading.value = true
-    await joinPromotionsApi({
-      ftmoPromotionsLogId: props.promotion?.promotionsId
-    })
-    await checkCanReceive()
-
-    // 清除可能存在的旧定时器
-    clearCountdownAndToast()
-
-    // 显示倒计时 Toast
-    const countdownSeconds = 8
-    const toast = showLoadingToast({
-      duration: 0,
-      forbidClick: false,
-      message: t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS_WITH_COUNTDOWN', { seconds: countdownSeconds })
-    })
-
-    let second = countdownSeconds
-    countdownTimer.value = setInterval(() => {
-      second--
-      if (second) {
-        toast.message = t('PROMOTIONS.DETAIL.RECEIVE_SUCCESS_WITH_COUNTDOWN', { seconds: second })
-      } else {
-        clearCountdownAndToast()
-        // 倒计时结束后跳转
-        router.push({
-          name: ROUTES.ADD_CHALLENGE,
-          query: {
-            couponId: props.promotion?.ftmoCouponsTypeConfigId
-          }
-        })
-      }
-    }, 1000)
-  } catch (error) {
-    console.error('Failed to receive promotion:', error)
-    showToast(t('PROMOTIONS.DETAIL.RECEIVE_FAILED'))
-  } finally {
-    receiveLoading.value = false
-  }
-}
-
 // 挑战按钮文案
 const challengeButtonText = computed(() => {
   return isUserParticipated.value || props.promotion?.isParticipate === 1
-    ? 'Participated in the event'
+    ? 'Participated'
     : 'Start Free Challenge'
 })
 
@@ -682,6 +625,11 @@ onBeforeUnmount(() => {
   width: 100%;
   overflow: 0 auto;
   background: #0d0e0f;
+}
+
+// 当有固定按钮时为内容留出空间
+.free-challenge-detail:has(.bottom-button-section--fixed) .scrollable-content {
+  padding-bottom: 140px;
 }
 
 // 顶部横幅区域
@@ -1542,6 +1490,27 @@ onBeforeUnmount(() => {
   margin: 20px 0 60px;
   padding: 30px 20px 20px;
   gap: 10px;
+
+  // 固定在底部的样式（可参与时）
+  &.bottom-button-section--fixed {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    margin: 0;
+    padding: 16px 20px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    padding-bottom: calc(16px + constant(safe-area-inset-bottom));
+    background: linear-gradient(
+      to top,
+      rgb(13 14 15 / 95%) 0%,
+      rgb(13 14 15 / 90%) 50%,
+      transparent 100%
+    );
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 20px rgb(0 0 0 / 30%);
+  }
 
   .btn-start-challenge-bottom,
   .btn-back-bottom {

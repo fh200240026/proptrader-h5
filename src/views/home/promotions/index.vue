@@ -368,7 +368,7 @@ watch(
             position: absolute;
             top: 12px;
             left: calc(100% - 91px);
-            z-index: 9999;
+            z-index: 100;
             display: flex;
             justify-content: center;
             align-items: center;
