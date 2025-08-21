@@ -17,8 +17,10 @@
 import { ref, computed, defineAsyncComponent, watch } from 'vue'
 import { useHomeNewStore } from '@/stores/home-new'
 import { POPUP_NAMES } from '@/constants/enums'
+import { storeToRefs } from 'pinia'
 
 const homeNewStore = useHomeNewStore()
+const { isShowGuide } = storeToRefs(homeNewStore)
 const popupsToShow = computed(() => homeNewStore.homeData?.popUps || [])
 
 const popupComponentMap = {
@@ -40,9 +42,12 @@ const showPopup = ref(false)
 
 // 监听数据与已显示标记，决定是否弹出
 watch(
-  [() => homeNewStore.hasShownMobilePopup, popupsToShow],
+  [() => homeNewStore.hasShownMobilePopup, isShowGuide, popupsToShow],
   () => {
-    const shouldShow = !homeNewStore.hasShownMobilePopup && popupsToShow.value.length > 0
+    const shouldShow =
+      !homeNewStore.isShowGuide &&
+      !homeNewStore.hasShownMobilePopup &&
+      popupsToShow.value.length > 0
     if (shouldShow && !showPopup.value) {
       showPopup.value = true
     }

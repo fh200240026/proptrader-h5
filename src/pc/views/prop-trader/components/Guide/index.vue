@@ -1,5 +1,5 @@
 <template>
-  <Teleport v-if="isShow" to="body">
+  <Teleport v-if="isShowGuide" to="body">
     <div class="guide-con">
       <Step1Item v-if="currentStep === 1" @skip="handleSkip" @next="handleNext" />
       <Step2Item v-if="currentStep === 2" @skip="handleSkip" @next="handleNext" />
@@ -10,20 +10,23 @@
 </template>
 
 <script setup>
+import { storeToRefs } from 'pinia'
+import { useHomeNewStore } from '@/stores/home-new'
 import Step1Item from './components/Step1.vue'
 import Step2Item from './components/Step2.vue'
 import Step3Item from './components/Step3.vue'
 import Step4Item from './components/Step4.vue'
-// 判断是否第一次注册登录
-const isShow = ref(localStorage.getItem('IS_SHOW_GUIDE') === 'true')
+
+const homeNewStore = useHomeNewStore()
+
+const { isShowGuide } = storeToRefs(homeNewStore)
 
 // 当前步骤
 const currentStep = ref(1)
 
 // 跳过
 const handleSkip = () => {
-  localStorage.removeItem('IS_SHOW_GUIDE')
-  isShow.value = false
+  homeNewStore.hideGuide()
 }
 
 // 下一步

@@ -10,29 +10,25 @@
           <div class="v-group">
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">1</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_1.png" alt="" />
               </div>
               <div class="text-con">Instant</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">2</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_2.png" alt="" />
               </div>
               <div class="text-con">1-Step</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">3</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_3.png" alt="" />
               </div>
               <div class="text-con">2-Step</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">4</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_4.png" alt="" />
               </div>
               <div class="text-con">Climber</div>
             </div>
@@ -196,22 +192,22 @@ onMounted(() => {
         gap: 3.748em;
         position: relative;
 
-        &::before {
-          content: '';
-          width: 82.78%;
-          height: 0.38em;
-          position: absolute;
-          top: 16px;
-          left: 50%;
-          transform: translateX(-50%);
-          opacity: 0.5;
-          background: linear-gradient(
-            90deg,
-            rgba(71, 129, 244, 0) -46.7%,
-            rgba(71, 129, 244, 0.65) 26.63%,
-            rgba(71, 129, 244, 0) 100%
-          );
-        }
+        // &::before {
+        //   content: '';
+        //   width: 82.78%;
+        //   height: 0.38em;
+        //   position: absolute;
+        //   top: 16px;
+        //   left: 50%;
+        //   transform: translateX(-50%);
+        //   opacity: 0.5;
+        //   background: linear-gradient(
+        //     90deg,
+        //     rgba(71, 129, 244, 0) -46.7%,
+        //     rgba(71, 129, 244, 0.65) 26.63%,
+        //     rgba(71, 129, 244, 0) 100%
+        //   );
+        // }
 
         .group-item {
           display: flex;
@@ -224,8 +220,8 @@ onMounted(() => {
             line-height: 0.9;
 
             .image-icon {
-              width: 4.534em;
-              height: 3.552em;
+              width: 4.5em;
+              height: 4.5em;
             }
 
             .num-text {
@@ -254,7 +250,6 @@ onMounted(() => {
             font-size: 1.8em;
             line-height: 1.5;
             letter-spacing: 0%;
-            margin-top: 0.2em;
           }
         }
       }
