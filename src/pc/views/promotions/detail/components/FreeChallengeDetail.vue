@@ -992,8 +992,6 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: url('@/assets/images/promotion/free-challenge/final-challenge-bg.png') no-repeat
-    center/contain;
   margin-top: 0.44rem;
   gap: 0.24rem;
 }
