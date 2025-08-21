@@ -10,13 +10,16 @@
 
     <button class="cta" @click="handleStart">Free Challenge</button>
 
-    <button class="close-btn" @click="handleClose" aria-label="close">×</button>
+    <button class="close-btn" @click="handleClose" aria-label="close">
+      <el-icon><CloseBold /></el-icon>
+    </button>
   </div>
 </template>
 
 <script setup>
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { CloseBold } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
 import { POPUP_CODE } from '@/constants/enums'
 import { useAuthStore } from '@/stores/auth-dialog'
@@ -150,16 +153,20 @@ const handleClose = () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 0.36rem;
-    height: 0.36rem;
+    width: 0.24rem;
+    height: 0.24rem;
     background: transparent;
     border-radius: 50%;
     border: 0.02rem solid #c0c0c0;
     color: #c0c0c0;
-    font-size: 0.24rem;
-    line-height: 1;
     cursor: pointer;
     margin-top: 0.3rem;
+
+    .el-icon {
+      color: inherit;
+      font-size: 0.14rem;
+      font-weight: bold;
+    }
 
     &:hover {
       border-color: #fff;

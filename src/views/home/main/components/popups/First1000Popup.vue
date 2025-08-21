@@ -163,18 +163,19 @@ const handleClose = () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
     background: transparent;
     margin-top: 20px;
     border-radius: 50%;
-    border: 2px solid #c0c0c0;
+    border: 2.5px solid #c0c0c0;
     cursor: pointer;
 
     :deep(.van-icon) {
+      margin: 0 0 0 1px;
       color: #c0c0c0;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
 
       &:hover,
       &:active {

@@ -28,7 +28,7 @@ export const getPromPageParticipateApi = params => {
       marqueeDataList: transformMarqueeData(
         response.data?.marqueeDataList || mockData.marqueeDataList
       ),
-      commentList: transformCommentData(response.data?.commentList || mockData.commentList)
+      commentList: transformCommentData(response.data?.commentList)
     }
   })
 }
@@ -36,14 +36,16 @@ export const getPromPageParticipateApi = params => {
 // 跑马灯数据转换方法
 const transformMarqueeData = (data = []) => {
   try {
-    return data.map(item => ({
-      userName: item.userName || '',
-      eventValue: item.eventValue || '',
-      createTime: item.createTime || '',
-      type: item.type || 0, // 1-提现 2-免费账户领取
-      // 格式化显示文本
-      displayText: formatMarqueeText(item)
-    }))
+    return data
+      .filter(item => item.type === 1) // 只返回 type 为 1 的数据（提现类型）
+      .map(item => ({
+        userName: item.userName || '',
+        eventValue: item.eventValue || '',
+        createTime: item.createTime || '',
+        type: item.type || 0, // 1-提现 2-免费账户领取
+        // 格式化显示文本
+        displayText: formatMarqueeText(item)
+      }))
   } catch (error) {
     console.error('Error transforming marquee data:', error)
     return []
@@ -53,16 +55,25 @@ const transformMarqueeData = (data = []) => {
 // 评论数据转换方法
 const transformCommentData = (data = []) => {
   try {
-    return data.map(item => ({
-      name: item.name || '',
-      countryCode: item.countryCode || '',
-      payout: item.payout || 0,
-      picUrl: item.picUrl || '',
-      videoUrl: item.videoUrl || '',
-      score: item.score || 5,
-      dataContent: item.dataContent || '',
-      socialMediaLogo: item.socialMediaLogo || ''
-    }))
+    return data.map(item => {
+      const name = item.name || ''
+      const dataContent = item.dataContent || ''
+
+      return {
+        name,
+        countryCode: item.countryCode || '',
+        payout: item.payout || 0,
+        picUrl: item.picUrl || '',
+        videoUrl: item.videoUrl || '',
+        score: item.score || 5,
+        dataContent,
+        socialMediaLogo: item.socialMediaLogo || '',
+        // 处理后的数据
+        processedContent: getProcessedContent(dataContent),
+        initials: getInitials(name),
+        avatarColor: getRandomLightColor()
+      }
+    })
   } catch (error) {
     console.error('Error transforming comment data:', error)
     return []
@@ -169,7 +180,7 @@ const getMockData = () => {
 // 格式化跑马灯显示文本
 const formatMarqueeText = item => {
   const { userName, eventValue, createTime, type } = item
-  const actionText = type === 1 ? 'successfully withdrew' : 'successfully registered'
+  const actionText = type === 1 ? 'Successfully won' : 'Successfully registered'
   const timeStr = createTime ? ` on ${createTime}` : ''
 
   if (type === 1) {
@@ -178,5 +189,38 @@ const formatMarqueeText = item => {
   } else {
     // 注册类型
     return `🎉 ${userName} ${actionText}${timeStr}`
+  }
+}
+
+// 处理评论内容
+const getProcessedContent = content => {
+  if (!content) return ''
+  // 如果包含 ||，则取后面的部分
+  const parts = content.split('||')
+  return parts.length > 1 ? parts[1].trim() : content
+}
+
+// 获取用户名缩写
+const getInitials = name => {
+  if (!name) return ''
+  const nameParts = name.split(' ').filter(Boolean)
+  if (nameParts.length === 1) {
+    return nameParts[0].charAt(0).toUpperCase()
+  }
+  if (nameParts.length > 1) {
+    return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase()
+  }
+  return ''
+}
+
+// 生成随机浅色背景
+const getRandomLightColor = () => {
+  const h = Math.floor(Math.random() * 360)
+  const s = Math.floor(Math.random() * 30) + 70 // Saturation between 70% and 100%
+  const l = Math.floor(Math.random() * 10) + 85 // Lightness between 85% and 95%
+  const textColor = l > 90 ? '#555555' : '#333333'
+  return {
+    backgroundColor: `hsl(${h}, ${s}%, ${l}%)`,
+    textColor: textColor
   }
 }

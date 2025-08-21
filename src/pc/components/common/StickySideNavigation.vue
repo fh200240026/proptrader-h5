@@ -201,11 +201,13 @@ onUnmounted(() => {
     }
 
     &.active {
-      color: #818cf8;
+      // color: #818cf8;
+      color: $primary-color;
       background-color: rgb(79 70 229 / 20%);
 
       a {
-        color: #818cf8;
+        // color: #818cf8;
+        color: $primary-color;
       }
     }
 

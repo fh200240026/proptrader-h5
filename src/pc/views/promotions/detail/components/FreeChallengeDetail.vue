@@ -64,7 +64,7 @@
       <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
       <main class="content-area" ref="contentRef">
-        <section class="sponsors-section">
+        <!-- <section class="sponsors-section">
           <div class="section-title">Event Sponsors</div>
           <div class="sponsor-card">
             <div class="sponsor-logo"></div>
@@ -81,7 +81,7 @@
               </a>
             </div>
           </div>
-        </section>
+        </section> -->
 
         <section class="activity-rules-section">
           <h2 class="section-title">Activity Rules</h2>
@@ -236,15 +236,21 @@
                           <img
                             v-if="comment.picUrl"
                             :src="comment.picUrl"
-                            :alt="getInitials(comment.name)"
+                            :alt="comment.initials"
                           />
-                          <span v-else>{{ getInitials(comment.name) }}</span>
+                          <span v-else>{{ comment.initials }}</span>
                         </div>
                         <div class="name-handle">
                           <div class="reviewer-name">{{ comment.name }}</div>
 
-                          <div v-if="comment.countryCode" class="country-code">
-                            {{ comment.countryCode }}
+                          <div class="reviewer-meta">
+                            <div
+                              v-if="comment.countryCode"
+                              :class="[
+                                'flag-icon',
+                                `flag-icon-${comment.countryCode.toLowerCase()}`
+                              ]"
+                            ></div>
                           </div>
                         </div>
                       </div>
@@ -262,7 +268,7 @@
                     </div>
 
                     <p class="review-text">
-                      {{ getProcessedContent(comment.dataContent) }}
+                      {{ comment.processedContent }}
                     </p>
                   </div>
                 </div>
@@ -287,15 +293,21 @@
                           <img
                             v-if="comment.picUrl"
                             :src="comment.picUrl"
-                            :alt="getInitials(comment.name)"
+                            :alt="comment.initials"
                           />
-                          <span v-else>{{ getInitials(comment.name) }}</span>
+                          <span v-else>{{ comment.initials }}</span>
                         </div>
                         <div class="name-handle">
                           <div class="reviewer-name">{{ comment.name }}</div>
 
-                          <div v-if="comment.countryCode" class="country-code">
-                            {{ comment.countryCode }}
+                          <div class="reviewer-meta">
+                            <div
+                              v-if="comment.countryCode"
+                              :class="[
+                                'flag-icon',
+                                `flag-icon-${comment.countryCode.toLowerCase()}`
+                              ]"
+                            ></div>
                           </div>
                         </div>
                       </div>
@@ -313,7 +325,7 @@
                     </div>
 
                     <p class="review-text">
-                      {{ getProcessedContent(comment.dataContent) }}
+                      {{ comment.processedContent }}
                     </p>
                   </div>
                 </div>
@@ -358,6 +370,9 @@ import { useAnchorScroll } from '@/composables/useAnchorScroll'
 import { ROUTES } from '@/constants/routes'
 import { trackType3 } from '@/server/api/save-event-tracking-log'
 import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 defineOptions({
   name: 'FreeChallengeDetail'
@@ -405,15 +420,12 @@ const displayCommentList = computed(() => {
     return []
   }
 
-  // 为每个评论添加随机头像颜色
-  return originalList.map(comment => {
-    const { backgroundColor, textColor } = getRandomLightColor()
-    return {
-      ...comment,
-      avatarColor: backgroundColor,
-      textColor: textColor
-    }
-  })
+  // 使用API转换后的数据，不需要本地处理
+  return originalList.map(comment => ({
+    ...comment,
+    avatarColor: comment.avatarColor?.backgroundColor || '#f0f0f0',
+    textColor: comment.avatarColor?.textColor || '#333333'
+  }))
 })
 
 // 用户是否已参与活动
@@ -423,7 +435,7 @@ const isUserParticipated = computed(() => {
 
 // 挑战按钮文案
 const challengeButtonText = computed(() => {
-  return isUserParticipated.value ? 'Participated in the event' : 'Start Free Challenge Now'
+  return isUserParticipated.value ? 'Participated in the event' : 'Start Free Challenge'
 })
 
 // 免费挑战的查询参数（固定为免费挑战的参数）
@@ -432,45 +444,6 @@ const challengeQuery = computed(() => ({
   accountType: 'basic', // V Basic
   balance: 1000 // $1K
 }))
-
-// 生成随机浅色背景
-const getRandomLightColor = () => {
-  const h = Math.floor(Math.random() * 360)
-  const s = Math.floor(Math.random() * 30) + 70 // Saturation between 70% and 100%
-  const l = Math.floor(Math.random() * 10) + 85 // Lightness between 85% and 95%
-  const textColor = l > 90 ? '#555555' : '#333333'
-  return {
-    backgroundColor: `hsl(${h}, ${s}%, ${l}%)`,
-    textColor: textColor
-  }
-}
-
-// 获取用户名缩写
-const getInitials = name => {
-  if (!name) return ''
-  const nameParts = name.split(' ').filter(Boolean)
-  if (nameParts.length === 1) {
-    return nameParts[0].charAt(0).toUpperCase()
-  }
-  if (nameParts.length > 1) {
-    return (nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0)).toUpperCase()
-  }
-  return ''
-}
-
-// 获取用户handle
-const getHandle = name => {
-  if (!name) return ''
-  return `@${name.replace(/\s+/g, '_').toLowerCase()}`
-}
-
-// 处理评论内容
-const getProcessedContent = content => {
-  if (!content) return ''
-  // 如果包含 ||，则取后面的部分
-  const parts = content.split('||')
-  return parts.length > 1 ? parts[1].trim() : content
-}
 
 // 评论区鼠标事件处理
 const handleCommentMouseEnter = () => {
@@ -880,7 +853,8 @@ onMounted(async () => {
 .activity-rules-section {
   width: 100%;
   max-width: 11.6rem;
-  margin-top: 1.4rem;
+
+  // margin-top: 1.4rem;
   text-align: center;
 }
 
@@ -1320,14 +1294,16 @@ onMounted(async () => {
   .review-card {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     width: 3.3rem;
-    padding: 0.25rem;
-    background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
+    height: 2.06rem;
+    padding: 0.2rem 0.25rem;
     box-sizing: border-box;
-    border-radius: 0.24rem;
-    border: 0.01rem solid rgb(167 197 255 / 20%);
     transition: transform 0.3s ease-in-out;
     max-height: 5rem;
+    border-radius: 24px;
+    border: 1px solid rgb(167 197 255 / 20%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
 
     &:hover {
     }
@@ -1336,7 +1312,7 @@ onMounted(async () => {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.16rem;
+      margin-bottom: 0.15rem;
       flex-shrink: 0;
     }
 
@@ -1388,8 +1364,22 @@ onMounted(async () => {
     .name-handle {
       display: flex;
       flex-direction: column;
-      gap: 0.02rem;
+      gap: 0.04rem;
       max-width: 1.4rem;
+    }
+
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.08rem;
+    }
+
+    .flag-icon {
+      width: 0.25rem;
+      height: 0.18rem;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .reviewer-name {
@@ -1412,16 +1402,15 @@ onMounted(async () => {
     .review-text {
       display: -webkit-box;
       color: #fff;
-      font-size: 0.16rem;
-      font-weight: 400;
-      font-style: normal;
-      line-height: 0.24rem;
+      font-size: 0.18rem;
+      font-weight: 300;
+      text-align: left;
       overflow: hidden;
       text-overflow: ellipsis;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 6;
-      margin-bottom: 0.12rem;
-      text-align: left;
+      -webkit-line-clamp: 3;
+      font-style: normal;
+      line-height: 1.5; /* 155.556% */
     }
   }
 
@@ -1720,6 +1709,11 @@ onMounted(async () => {
         font-size: 0.14rem;
         line-height: 0.2rem;
         -webkit-line-clamp: 5;
+      }
+
+      .flag-icon {
+        width: 0.2rem;
+        height: 0.14rem;
       }
     }
   }

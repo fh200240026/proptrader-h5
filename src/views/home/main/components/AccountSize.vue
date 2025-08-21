@@ -12,24 +12,18 @@
       <!-- <span class="challenge-text">To Begin The Challenge !</span> -->
     </div>
 
-    <div
-      class="phase-selector"
-      v-option-group="{
-        value: selectedPhase,
-        onChange: val => (selectedPhase = val)
-      }"
-    >
+    <div class="phase-selector">
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'instant' }"
-        data-option="instant"
+        @click="handlePhaseClick('instant')"
       >
         {{ t('HOME.ACCOUNTSIZE.INSTANT') }}
       </div>
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'one-phase' }"
-        data-option="one-phase"
+        @click="handlePhaseClick('one-phase')"
       >
         <!-- <div class="popular-tag">
           <img src="@/assets/images/home/home-popular@2x.png" alt="popular" class="popular-icon" />
@@ -39,27 +33,20 @@
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'two-phase' }"
-        data-option="two-phase"
+        @click="handlePhaseClick('two-phase')"
       >
         {{ t('HOME.ACCOUNTSIZE.TWO_STEP') }}
       </div>
       <div
         class="phase-option"
         :class="{ active: selectedPhase === 'climber' }"
-        data-option="climber"
+        @click="handlePhaseClick('climber')"
       >
         {{ t('HOME.ACCOUNTSIZE.CLIMBER') }}
       </div>
     </div>
 
-    <div
-      class="vbs-selector"
-      :class="{ 'single-option': selectedPhase === 'instant' }"
-      v-option-group="{
-        value: selectedVbsType,
-        onChange: val => (selectedVbsType = val)
-      }"
-    >
+    <div class="vbs-selector" :class="{ 'single-option': selectedPhase === 'instant' }">
       <div
         v-if="selectedPhase !== 'instant'"
         class="vbs-option"
@@ -67,7 +54,7 @@
           active: selectedVbsType === 'basic',
           disabled: selectedPhase === 'instant'
         }"
-        :data-option="selectedPhase === 'instant' ? null : 'basic'"
+        @click="handleVbsTypeClick('basic')"
       >
         {{ t('HOME.ACCOUNTSIZE.VBS_BASIC') }}
       </div>
@@ -75,7 +62,7 @@
         v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
         class="vbs-option"
         :class="{ active: selectedVbsType === 'pro' }"
-        data-option="pro"
+        @click="handleVbsTypeClick('pro')"
       >
         {{ t('HOME.ACCOUNTSIZE.VBS_PRO') }}
       </div>
@@ -104,17 +91,13 @@
       class="balance-selector"
       :class="{ 'needs-scroll': needsScroll, 'few-options-centered': hasFewOptions }"
       ref="balanceSelectorRef"
-      v-option-group="{
-        value: selectedBalance,
-        onChange: val => (selectedBalance = val)
-      }"
     >
       <div
         v-for="balance in balanceOptions"
         :key="balance"
         class="balance-option"
         :class="{ active: selectedBalance === balance }"
-        :data-option="balance"
+        @click="handleBalanceClick(balance)"
       >
         ${{ balance }}
       </div>
@@ -886,13 +869,27 @@ const getCurrentOption = computed(() => {
   )
 })
 
+// 处理挑战步数选择的点击事件
+const handlePhaseClick = phaseValue => {
+  if (phaseValue === selectedPhase.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加挑战步数埋点 - 传递实际的challengeType数值
+  const challengeTypeId =
+    phaseValue === 'one-phase'
+      ? 1
+      : phaseValue === 'two-phase'
+        ? 0
+        : phaseValue === 'climber'
+          ? 4
+          : 3
+  trackType3._trackChallengeSteps(challengeTypeId.toString())
+
+  // 更新选中的阶段
+  selectedPhase.value = phaseValue
+}
+
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    // 添加挑战步数埋点 - 传递实际的challengeType数值
-    const challengeTypeId =
-      newValue === 'one-phase' ? 1 : newValue === 'two-phase' ? 0 : newValue === 'climber' ? 4 : 3
-    trackType3._trackChallengeSteps(challengeTypeId.toString())
-
     // 当切换到instant时，自动设置为pro类型
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'
@@ -1102,21 +1099,34 @@ watch(selectedPhase, () => {
   })
 })
 
-watch(selectedVbsType, (newValue, oldValue) => {
-  if (newValue && newValue !== oldValue) {
-    // 添加挑战类型选择埋点 - 传递实际的accountType值
-    trackType3._trackChallengeType(newValue)
-  }
-})
+// 处理VBS类型选择的点击事件
+const handleVbsTypeClick = vbsValue => {
+  if (vbsValue === selectedVbsType.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加挑战类型选择埋点 - 传递实际的accountType值
+  trackType3._trackChallengeType(vbsValue)
+
+  // 更新选中的VBS类型
+  selectedVbsType.value = vbsValue
+}
+
+// 处理余额选择的点击事件
+const handleBalanceClick = balanceValue => {
+  if (balanceValue === selectedBalance.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加账户余额选择埋点 - 传递实际的余额数值
+  const balanceNumValue = formatDisplayToBalance(balanceValue)
+  trackType3._trackChallengePrice(balanceNumValue.toString())
+
+  // 更新选中的余额
+  selectedBalance.value = balanceValue
+}
 
 watch(selectedBalance, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    // 添加账户余额选择埋点 - 传递实际的余额数值
-    trackType3._trackChallengePrice(currentBalanceValue.value.toString())
-  }
-
-  if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
-    selectedVbsType.value = 'basic'
+    if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
+      selectedVbsType.value = 'basic'
+    }
   }
 })
 </script>

@@ -22,49 +22,43 @@
       :initial="{ opacity: 0, y: 50 }"
       :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }"
     >
-      <div
-        class="phase-selector"
-        v-option-group="{ value: selectedPhase, onChange: val => (selectedPhase = val) }"
-      >
+      <div class="phase-selector">
         <div
           class="phase-option"
           :class="{ active: selectedPhase === 'instant' }"
-          data-option="instant"
+          @click="handlePhaseClick('instant')"
         >
           Instant
         </div>
         <div
           class="phase-option"
           :class="{ active: selectedPhase === 'one-phase' }"
-          data-option="one-phase"
+          @click="handlePhaseClick('one-phase')"
         >
           1 Step
         </div>
         <div
           class="phase-option"
           :class="{ active: selectedPhase === 'two-phase' }"
-          data-option="two-phase"
+          @click="handlePhaseClick('two-phase')"
         >
           2 Step
         </div>
         <div
           class="phase-option"
           :class="{ active: selectedPhase === 'climber' }"
-          data-option="climber"
+          @click="handlePhaseClick('climber')"
         >
           Climber
         </div>
       </div>
 
-      <div
-        class="type-selector"
-        v-option-group="{ value: selectedVbsType, onChange: val => (selectedVbsType = val) }"
-      >
+      <div class="type-selector">
         <div
           v-if="selectedPhase !== 'instant'"
           class="type-option"
           :class="{ active: selectedVbsType === 'basic' }"
-          data-option="basic"
+          @click="handleVbsTypeClick('basic')"
         >
           V Basic
         </div>
@@ -72,7 +66,7 @@
           v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
           class="type-option"
           :class="{ active: selectedVbsType === 'pro' }"
-          data-option="pro"
+          @click="handleVbsTypeClick('pro')"
         >
           V Pro
         </div>
@@ -114,7 +108,7 @@
               :key="b"
               class="balance-option"
               :class="{ active: selectedBalance === b }"
-              @click="selectedBalance = b"
+              @click="handleBalanceClick(b)"
             >
               ${{ b }}
             </div>
@@ -1293,13 +1287,27 @@ const secondStepPrice = computed(() => {
   return currentOption?.secondStepPrice || '...'
 })
 
+// 处理挑战步数选择的点击事件
+const handlePhaseClick = phaseValue => {
+  if (phaseValue === selectedPhase.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加挑战类型选择埋点 - 传递实际的challengeType数值
+  const challengeTypeId =
+    phaseValue === 'one-phase'
+      ? 1
+      : phaseValue === 'two-phase'
+        ? 0
+        : phaseValue === 'climber'
+          ? 4
+          : 3
+  trackType3._trackChallengeType(challengeTypeId.toString())
+
+  // 更新选中的阶段
+  selectedPhase.value = phaseValue
+}
+
 watch(selectedPhase, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    // 添加挑战类型选择埋点 - 传递实际的challengeType数值
-    const challengeTypeId =
-      newValue === 'one-phase' ? 1 : newValue === 'two-phase' ? 0 : newValue === 'climber' ? 4 : 3
-    trackType3._trackChallengeType(challengeTypeId.toString())
-
     if (newValue === 'instant') {
       selectedVbsType.value = 'pro'
     }
@@ -1345,12 +1353,32 @@ watch(selectedPhase, (newValue, oldValue) => {
   }
 })
 
+// 处理VBS类型选择的点击事件
+const handleVbsTypeClick = vbsValue => {
+  if (vbsValue === selectedVbsType.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加挑战类型选择埋点 - 传递实际的accountType值
+  trackType3._trackChallengeType(vbsValue)
+
+  // 更新选中的VBS类型
+  selectedVbsType.value = vbsValue
+}
+
+// 处理余额选择的点击事件
+const handleBalanceClick = balanceValue => {
+  if (balanceValue === selectedBalance.value) return // 如果选择的是当前已选中的，不执行操作
+
+  // 添加账户余额选择埋点 - 传递实际的余额数值
+  const balanceNumValue = formatDisplayToBalance(balanceValue)
+  trackType3._trackChallengePrice(balanceNumValue.toString())
+
+  // 更新选中的余额
+  selectedBalance.value = balanceValue
+}
+
 // 监听账户大小变化
 watch(selectedBalance, (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) {
-    // 添加账户余额选择埋点 - 传递实际的余额数值
-    trackType3._trackChallengePrice(currentBalanceValue.value.toString())
-
     // 确保展开状态并刷新数据
     priceComparisonExpanded.value = true
     if (selectedPhase.value === 'two-phase' && selectedBalance.value === '1K') {
