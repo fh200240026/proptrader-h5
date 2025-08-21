@@ -24,6 +24,18 @@ export const useHomeNewStore = defineStore('homeNew', () => {
   // 防重复请求的 Promise 缓存
   let fetchPromise = null
 
+  // 设置是否显示新手指引
+  // 判断是否第一次注册登录
+  const isShowGuide = ref(localStorage.getItem('IS_SHOW_GUIDE') === 'true')
+  const handleShowGuide = () => {
+    localStorage.setItem('IS_SHOW_GUIDE', 'true')
+    isShowGuide.value = true
+  }
+  const hideGuide = () => {
+    localStorage.removeItem('IS_SHOW_GUIDE')
+    isShowGuide.value = false
+  }
+
   // 获取首页数据
   const fetchHomeData = async () => {
     // 如果已经在请求中，返回同一个 Promise
@@ -89,6 +101,9 @@ export const useHomeNewStore = defineStore('homeNew', () => {
     homeData,
     loading,
     error,
+    isShowGuide,
+    handleShowGuide,
+    hideGuide,
     fetchHomeData,
     refreshHomeData,
     hasShownMobilePopup,

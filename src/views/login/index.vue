@@ -74,6 +74,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
+import { useHomeNewStore } from '@/stores/home-new'
 import { loginApi } from '@server/api/login'
 import { registerApi } from '@server/api/register'
 import LoginItem from './components/LoginItem.vue'
@@ -88,6 +89,7 @@ import { useAppsFlyerStore } from '@/stores/appsFlyer'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
+const homeNewStore = useHomeNewStore()
 const currentTab = ref(route.query.isRegister === 'true' ? 'register' : 'login')
 const isRemember = ref(!!localStorage.getItem(PROP_USER_ACOUNT))
 const loginLoading = ref(false)
@@ -147,7 +149,6 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    // showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
@@ -203,7 +204,7 @@ const handleRegister = async formData => {
     window.fbq && window.fbq('track', 'CompleteRegistration')
 
     // 存储展示新手指引
-    localStorage.setItem('IS_SHOW_GUIDE', 'true')
+    homeNewStore.handleShowGuide()
     // 直接跳转到首页
     router.push({ name: ROUTES.HOME })
   } catch (error) {

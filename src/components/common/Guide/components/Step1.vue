@@ -7,29 +7,25 @@
           <div class="v-group">
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">1</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_1.png" alt="" />
               </div>
               <div class="text-con">Instant</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">2</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_2.png" alt="" />
               </div>
               <div class="text-con">1-Step</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">3</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_3.png" alt="" />
               </div>
               <div class="text-con">2-Step</div>
             </div>
             <div class="group-item">
               <div class="image-con">
-                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
-                <div class="num-text">4</div>
+                <img class="image-icon" src="@/assets/images/newGuide/step_1_group_4.png" alt="" />
               </div>
               <div class="text-con">Climber</div>
             </div>
@@ -159,23 +155,6 @@ const emit = defineEmits(['skip', 'next'])
         gap: 24.85px;
         position: relative;
 
-        &::before {
-          content: '';
-          width: 82.78%;
-          height: 2.5px;
-          position: absolute;
-          top: 11.56px;
-          left: 50%;
-          transform: translateX(-50%);
-          opacity: 0.5;
-          background: linear-gradient(
-            90deg,
-            rgba(71, 129, 244, 0) -46.7%,
-            rgba(71, 129, 244, 0.65) 26.63%,
-            rgba(71, 129, 244, 0) 100%
-          );
-        }
-
         .group-item {
           display: flex;
           flex-direction: column;
@@ -187,7 +166,7 @@ const emit = defineEmits(['skip', 'next'])
             line-height: 0.9;
 
             .image-icon {
-              width: 29.7px;
+              width: 32px;
             }
 
             .num-text {
@@ -216,7 +195,6 @@ const emit = defineEmits(['skip', 'next'])
             font-size: 12px;
             line-height: 1.5;
             letter-spacing: 0%;
-            margin-top: 2.3px;
           }
         }
       }

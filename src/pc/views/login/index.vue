@@ -72,6 +72,7 @@ import { ref, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
+import { useHomeNewStore } from '@/stores/home-new'
 import { loginApi } from '@server/api/login'
 import { registerApi } from '@server/api/register'
 import { forgetPasswordApi } from '@server/api/forget-password'
@@ -87,6 +88,7 @@ import { motion } from 'motion-v'
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
+const homeNewStore = useHomeNewStore()
 const viewMode = ref(
   route.query.isRegister === 'true'
     ? 'register'
@@ -163,7 +165,6 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    // showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
@@ -211,7 +212,7 @@ const handleRegister = async formData => {
     )
     window.fbq && window.fbq('track', 'CompleteRegistration')
     // 存储展示新手指引
-    localStorage.setItem('IS_SHOW_GUIDE', 'true')
+    homeNewStore.handleShowGuide()
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.REGISTER.FAILED'))
