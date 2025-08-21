@@ -1,7 +1,7 @@
 <template>
   <div class="free-challenge-detail">
     <nav-bar
-      :title="t('PROMOTIONS.PROMOTION.DETAIL_TITLE')"
+      :title="`Activity`"
       :show-back="true"
       :callback="handleGoBack"
       bg-color="transparent"
@@ -26,7 +26,7 @@
       <div class="stats-and-ticker-section">
         <!-- 奖励信息区域 -->
         <div class="reward-info">
-          <div class="reward-label">Reward Amount:</div>
+          <div class="reward-label">Bonus Amount:</div>
           <svg
             class="reward-value-icon"
             xmlns="http://www.w3.org/2000/svg"
@@ -79,7 +79,7 @@
             <span class="value">{{ promPageParticipateStore.getFormattedWithdrawAmount() }}</span>
           </div>
           <div class="stat-item stat-item-2">
-            <span class="label">Number of participants</span>
+            <span class="label">Participants</span>
             <span class="value">{{
               promPageParticipateStore.getFormattedParticipatorCount()
             }}</span>
@@ -173,7 +173,7 @@
 
           <!-- 规则文本 -->
           <div class="rules-text">
-            <p>Each user can claim one free $1000 challenge account, sponsored by Fortex.</p>
+            <p>Each user can claim one free $1000 challenge account.</p>
             <p>This product is a 2-Step Challenge.</p>
             <p>
               You must complete the challenge and request a payout within 30 days of receiving the
@@ -254,10 +254,14 @@
       <!-- 评论区域 -->
       <section class="community-reviews-section">
         <div class="reviews-container">
-          <!-- 第一排：向右滚动 -->
-          <div class="review-row">
+          <!-- 评论轮播行 -->
+          <div
+            v-for="(rowData, rowIndex) in commentRows"
+            :key="`row-${rowIndex}`"
+            class="review-row"
+          >
             <Swiper
-              v-if="firstRowComments.length"
+              v-if="rowData.comments.length"
               class="reviews-swiper"
               :modules="[Autoplay]"
               :slides-per-view="'auto'"
@@ -266,173 +270,71 @@
               :autoplay="{
                 delay: 0,
                 disableOnInteraction: false,
-                reverseDirection: false
+                reverseDirection: rowData.reverseDirection
               }"
               :speed="60000"
               :allow-touch-move="true"
-              ref="firstRowSwiperRef"
-              @touchstart="handleFirstRowTouchStart"
-              @touchend="handleFirstRowTouchEnd"
+              :ref="rowData.swiperRef"
+              @touchstart="() => handleRowTouchStart(rowData.swiperRef)"
+              @touchend="() => handleRowTouchEnd(rowData.swiperRef)"
             >
-              <SwiperSlide
-                v-for="(comment, index) in firstRowComments"
-                :key="`first-row-${index}`"
-                class="review-slide"
-              >
-                <div class="review-card">
-                  <div class="card-content">
-                    <!-- 第一部分：头像 -->
-                    <div
-                      class="avatar-placeholder"
-                      :style="{
-                        backgroundColor: comment.avatarColor,
-                        color: comment.textColor
-                      }"
-                    >
-                      <img v-if="comment.picUrl" :src="comment.picUrl" :alt="comment.initials" />
-                      <span v-else>{{ comment.initials }}</span>
+              <template v-for="duplicateIndex in 2" :key="`duplicate-${duplicateIndex}`">
+                <SwiperSlide
+                  v-for="(comment, index) in rowData.comments"
+                  :key="`row-${rowIndex}-duplicate-${duplicateIndex}-${index}`"
+                  class="review-slide"
+                >
+                  <!-- 评论卡片 -->
+                  <div class="review-card">
+                    <div class="card-header">
+                      <div class="reviewer-info">
+                        <div
+                          class="avatar-placeholder"
+                          :style="{
+                            backgroundColor: comment.avatarColor,
+                            color: comment.textColor
+                          }"
+                        >
+                          <img
+                            v-if="comment.picUrl"
+                            :src="comment.picUrl"
+                            :alt="comment.initials"
+                          />
+                          <span v-else>{{ comment.initials }}</span>
+                        </div>
+                        <div class="name-handle">
+                          <div class="reviewer-name">{{ comment.name }}</div>
+                          <div class="reviewer-meta">
+                            <div
+                              v-if="comment.countryCode"
+                              :class="[
+                                'flag-icon',
+                                `flag-icon-${comment.countryCode.toLowerCase()}`
+                              ]"
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- 社交媒体图标暂时注释掉 -->
+                      <!-- <a
+                        href="#"
+                        class="community-icon-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          :src="comment.socialMediaLogo || '/src/assets/images/home/community-twitter.png'"
+                          alt="Social Media"
+                        />
+                      </a> -->
                     </div>
 
-                    <!-- 第二部分：名字首字母和国旗（竖直排布） -->
-                    <div class="name-and-flag">
-                      <div class="reviewer-name">{{ comment.initials }}</div>
-                      <div
-                        v-if="comment.countryCode"
-                        :class="['flag-icon', `flag-icon-${comment.countryCode.toLowerCase()}`]"
-                      ></div>
-                    </div>
-
-                    <!-- 第三部分：评论内容 -->
-                    <div class="review-text">{{ comment.processedContent }}</div>
+                    <p class="review-text">
+                      {{ comment.processedContent }}
+                    </p>
                   </div>
-                </div>
-              </SwiperSlide>
-
-              <!-- 重复数据确保循环 -->
-              <SwiperSlide
-                v-for="(comment, index) in firstRowComments"
-                :key="`first-row-duplicate-${index}`"
-                class="review-slide"
-              >
-                <div class="review-card">
-                  <div class="card-content">
-                    <!-- 第一部分：头像 -->
-                    <div
-                      class="avatar-placeholder"
-                      :style="{
-                        backgroundColor: comment.avatarColor,
-                        color: comment.textColor
-                      }"
-                    >
-                      <img v-if="comment.picUrl" :src="comment.picUrl" :alt="comment.initials" />
-                      <span v-else>{{ comment.initials }}</span>
-                    </div>
-
-                    <!-- 第二部分：名字首字母和国旗（竖直排布） -->
-                    <div class="name-and-flag">
-                      <div class="reviewer-name">{{ comment.initials }}</div>
-                      <div
-                        v-if="comment.countryCode"
-                        :class="['flag-icon', `flag-icon-${comment.countryCode.toLowerCase()}`]"
-                      ></div>
-                    </div>
-
-                    <!-- 第三部分：评论内容 -->
-                    <div class="review-text">{{ comment.processedContent }}</div>
-                  </div>
-                </div>
-              </SwiperSlide>
-            </Swiper>
-          </div>
-
-          <!-- 第二排：向左滚动 -->
-          <div class="review-row">
-            <Swiper
-              v-if="secondRowComments.length"
-              class="reviews-swiper"
-              :modules="[Autoplay]"
-              :slides-per-view="'auto'"
-              :space-between="12"
-              :loop="true"
-              :autoplay="{
-                delay: 0,
-                disableOnInteraction: false,
-                reverseDirection: true
-              }"
-              :speed="60000"
-              :allow-touch-move="true"
-              ref="secondRowSwiperRef"
-              @touchstart="handleSecondRowTouchStart"
-              @touchend="handleSecondRowTouchEnd"
-            >
-              <SwiperSlide
-                v-for="(comment, index) in secondRowComments"
-                :key="`second-row-${index}`"
-                class="review-slide"
-              >
-                <div class="review-card">
-                  <div class="card-content">
-                    <!-- 第一部分：头像 -->
-                    <div
-                      class="avatar-placeholder"
-                      :style="{
-                        backgroundColor: comment.avatarColor,
-                        color: comment.textColor
-                      }"
-                    >
-                      <img v-if="comment.picUrl" :src="comment.picUrl" :alt="comment.initials" />
-                      <span v-else>{{ comment.initials }}</span>
-                    </div>
-
-                    <!-- 第二部分：名字首字母和国旗（竖直排布） -->
-                    <div class="name-and-flag">
-                      <div class="reviewer-name">{{ comment.initials }}</div>
-                      <div
-                        v-if="comment.countryCode"
-                        :class="['flag-icon', `flag-icon-${comment.countryCode.toLowerCase()}`]"
-                      ></div>
-                    </div>
-
-                    <!-- 第三部分：评论内容 -->
-                    <div class="review-text">{{ comment.processedContent }}</div>
-                  </div>
-                </div>
-              </SwiperSlide>
-
-              <!-- 重复数据确保循环 -->
-              <SwiperSlide
-                v-for="(comment, index) in secondRowComments"
-                :key="`second-row-duplicate-${index}`"
-                class="review-slide"
-              >
-                <div class="review-card">
-                  <div class="card-content">
-                    <!-- 第一部分：头像 -->
-                    <div
-                      class="avatar-placeholder"
-                      :style="{
-                        backgroundColor: comment.avatarColor,
-                        color: comment.textColor
-                      }"
-                    >
-                      <img v-if="comment.picUrl" :src="comment.picUrl" :alt="comment.initials" />
-                      <span v-else>{{ comment.initials }}</span>
-                    </div>
-
-                    <!-- 第二部分：名字首字母和国旗（竖直排布） -->
-                    <div class="name-and-flag">
-                      <div class="reviewer-name">{{ comment.initials }}</div>
-                      <div
-                        v-if="comment.countryCode"
-                        :class="['flag-icon', `flag-icon-${comment.countryCode.toLowerCase()}`]"
-                      ></div>
-                    </div>
-
-                    <!-- 第三部分：评论内容 -->
-                    <div class="review-text">{{ comment.processedContent }}</div>
-                  </div>
-                </div>
-              </SwiperSlide>
+                </SwiperSlide>
+              </template>
             </Swiper>
           </div>
 
@@ -453,7 +355,8 @@
           :loading="participateLoading"
           @click="handleStartChallenge"
         >
-          {{ challengeButtonText }}
+          <div class="ellipse" />
+          <div class="btn-text">{{ challengeButtonText }}</div>
         </van-button>
         <van-button block class="btn-back-bottom" @click="handleGoBack"> Back </van-button>
       </section>
@@ -539,18 +442,22 @@ const displayCommentList = computed(() => {
   }))
 })
 
-// 第一排评论数据（向右滚动）
-const firstRowComments = computed(() => {
+// 评论行数据配置
+const commentRows = computed(() => {
   if (displayCommentList.value.length === 0) return []
-  // 奇数索引的评论放在第一排
-  return displayCommentList.value.filter((_, index) => index % 2 === 0)
-})
 
-// 第二排评论数据（向左滚动）
-const secondRowComments = computed(() => {
-  if (displayCommentList.value.length === 0) return []
-  // 偶数索引的评论放在第二排
-  return displayCommentList.value.filter((_, index) => index % 2 === 1)
+  return [
+    {
+      comments: displayCommentList.value.filter((_, index) => index % 2 === 0), // 奇数索引的评论
+      reverseDirection: false, // 向右滚动
+      swiperRef: 'firstRowSwiperRef'
+    },
+    {
+      comments: displayCommentList.value.filter((_, index) => index % 2 === 1), // 偶数索引的评论
+      reverseDirection: true, // 向左滚动
+      swiperRef: 'secondRowSwiperRef'
+    }
+  ].filter(row => row.comments.length > 0) // 过滤掉没有评论的行
 })
 
 // 用户是否已参与活动
@@ -684,29 +591,20 @@ const handleGoBack = () => {
   router.go(-1)
 }
 
-// 第一排触摸事件处理
-const handleFirstRowTouchStart = () => {
-  if (firstRowSwiperRef.value && firstRowSwiperRef.value.swiper) {
-    firstRowSwiperRef.value.swiper.autoplay.pause()
+// 通用触摸事件处理
+const handleRowTouchStart = swiperRefName => {
+  const swiperRef =
+    swiperRefName === 'firstRowSwiperRef' ? firstRowSwiperRef.value : secondRowSwiperRef.value
+  if (swiperRef && swiperRef.swiper) {
+    swiperRef.swiper.autoplay.pause()
   }
 }
 
-const handleFirstRowTouchEnd = () => {
-  if (firstRowSwiperRef.value && firstRowSwiperRef.value.swiper) {
-    firstRowSwiperRef.value.swiper.autoplay.resume()
-  }
-}
-
-// 第二排触摸事件处理
-const handleSecondRowTouchStart = () => {
-  if (secondRowSwiperRef.value && secondRowSwiperRef.value.swiper) {
-    secondRowSwiperRef.value.swiper.autoplay.pause()
-  }
-}
-
-const handleSecondRowTouchEnd = () => {
-  if (secondRowSwiperRef.value && secondRowSwiperRef.value.swiper) {
-    secondRowSwiperRef.value.swiper.autoplay.resume()
+const handleRowTouchEnd = swiperRefName => {
+  const swiperRef =
+    swiperRefName === 'firstRowSwiperRef' ? firstRowSwiperRef.value : secondRowSwiperRef.value
+  if (swiperRef && swiperRef.swiper) {
+    swiperRef.swiper.autoplay.resume()
   }
 }
 
@@ -1517,82 +1415,115 @@ onBeforeUnmount(() => {
 
 .review-card {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 205px;
-  height: 44px;
-  padding: 5px 16px 5px 8px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
-  border-radius: 10px;
-  border: 1px solid rgb(167 197 255 / 20%);
-}
-
-.card-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-}
-
-.avatar-placeholder {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.name-and-flag {
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  min-width: 40px;
-}
+  justify-content: center;
+  width: 3.3rem;
+  height: 2.06rem;
+  padding: 0.2rem 0.25rem;
+  box-sizing: border-box;
+  transition: transform 0.3s ease-in-out;
+  max-height: 5rem;
+  border-radius: 24px;
+  border: 1px solid rgb(167 197 255 / 20%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 3%) 35.96%, rgb(0 85 255 / 20%) 108.98%);
 
-.reviewer-name {
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  text-align: center;
-  font-style: normal;
-  line-height: 1;
-}
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.15rem;
+    flex-shrink: 0;
+  }
 
-.flag-icon {
-  width: 11px;
-  height: 8px;
-  border-radius: 2px;
-  overflow: hidden;
-}
+  .reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+    flex: 1;
+  }
 
-.review-text {
-  display: -webkit-box;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  color: #ececec;
-  font-size: 12px;
-  font-weight: 300;
-  font-style: normal;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  .community-icon-link {
+    width: 0.4rem;
+    height: 0.4rem;
+    transition: opacity 0.3s ease-in-out;
+    border-radius: 0.12rem;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .avatar-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 0.56rem;
+    height: 0.56rem;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 0.18rem;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .name-handle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.04rem;
+    max-width: 1.4rem;
+  }
+
+  .reviewer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.08rem;
+  }
+
+  .flag-icon {
+    width: 0.25rem;
+    height: 0.18rem;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    color: #fff;
+    font-size: 0.14rem;
+    font-weight: 700;
+    line-height: 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .review-text {
+    display: -webkit-box;
+    color: #fff;
+    font-size: 0.18rem;
+    font-weight: 300;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-style: normal;
+    line-height: 1.5;
+  }
 }
 
 .no-comments-placeholder {
@@ -1629,16 +1560,52 @@ onBeforeUnmount(() => {
   }
 
   .btn-start-challenge-bottom {
+    position: relative;
+    border-radius: 4px;
     background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
     color: #fff;
+    overflow: hidden;
 
     // text-shadow:
     //   0 0 8px rgb(255 255 255 / 60%),
     //   0 0 16px rgb(255 255 255 / 30%);
+    .ellipse {
+      &::before {
+        position: absolute;
+        top: -109px;
+        left: -183px;
+        z-index: 0;
+        width: 100%;
+        width: 266px;
+        height: 189px;
+        background: #003bec;
+        content: '';
+        border-radius: 266px;
+        filter: blur(32px);
+      }
+
+      &::after {
+        position: absolute;
+        right: -197px;
+        bottom: -127px;
+        z-index: 0;
+        width: 213px;
+        height: 213px;
+        background: #3b76ec;
+        content: '';
+        filter: blur(32px);
+      }
+    }
+
+    .btn-text {
+      position: relative;
+      z-index: 1;
+    }
 
     &.btn-disabled {
-      background: linear-gradient(90deg, #666 0%, #999 100%);
-      opacity: 0.6;
+      // background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
+      cursor: not-allowed;
+      opacity: 0.5;
     }
   }
 

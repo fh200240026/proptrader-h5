@@ -12,7 +12,6 @@
         v-for="(activity, index) in activities"
         :key="activity.promotionsId"
         class="activity-card"
-        :class="{ disabled: activity.participated }"
         :style="{
           backgroundImage: activity.coverUrl
             ? `url(${activity.coverUrl})`
@@ -22,9 +21,11 @@
         :in-view="{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.1 * index } }"
         @click="handleClickActivity(activity)"
       >
-        <div v-if="activity.participated" class="disabled-mask">
+        <!-- 已参加标志 -->
+        <div v-if="activity.participated" class="participated-badge">Participated</div>
+        <!-- <div v-if="activity.participated" class="disabled-mask">
           <span class="participated-text">Already Participated</span>
-        </div>
+        </div> -->
         <div class="card-content">
           <div class="text-content">
             <!-- <h3 class="card-title">{{ activity.title }}</h3> -->
@@ -47,7 +48,8 @@
             :disabled="activity.participated"
             min-width="1.2rem"
             min-height="0.4rem"
-            @click.stop="handleLearnMore(activity)"
+            :use-custom-click="true"
+            @click="() => handleLearnMore(activity)"
           />
         </div>
       </motion.div>
@@ -109,7 +111,7 @@ const fetchActivities = async () => {
 
 // 处理点击活动卡片
 const handleClickActivity = activity => {
-  if (activity.participated) return
+  // if (activity.participated) return
 
   // 添加活动页列表埋点
   trackType4._trackList(activity.promotionsId)
@@ -201,7 +203,7 @@ onMounted(() => {
     position: absolute;
     top: -1.07rem;
     right: -0.77rem;
-    z-index: 1;
+    z-index: 100;
     width: 2.15rem;
     height: 2.15rem;
     background: linear-gradient(228deg, #f3f7ff 42.55%, #214386 83.23%);
@@ -227,6 +229,28 @@ onMounted(() => {
       cursor: not-allowed;
     }
   }
+}
+
+.participated-badge {
+  position: absolute;
+  top: 0.2rem;
+  right: -1rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 0.4rem;
+  background: rgb(255 255 255 / 40%);
+  color: rgb(161 161 161 / 80%);
+  font-size: 0.16rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 0.06rem;
+  transform: rotate(35deg);
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 }
 
 .disabled-mask {
@@ -324,6 +348,14 @@ onMounted(() => {
     width: 100%;
     height: auto;
     aspect-ratio: 5.56 / 3.1;
+  }
+
+  .participated-badge {
+    top: 0.2rem;
+    right: -0.55rem;
+    width: 2rem;
+    height: 0.32rem;
+    font-size: 0.14rem;
   }
 }
 </style>

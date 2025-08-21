@@ -82,12 +82,20 @@ const props = defineProps({
     type: String,
     default: ROUTES.PC.ADD_CHALLENGE
   },
-  // 埋点类型
-  burialPointType: {
-    type: Number,
-    default: BURIAL_POINT_TYPE.CLICK_START_CHALLENGE
+  // 是否禁用按钮
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  // 是否使用自定义点击事件（如果为true，则不执行内部的navigate方法）
+  useCustomClick: {
+    type: Boolean,
+    default: false
   }
 })
+
+// 定义emits
+const emit = defineEmits(['click'])
 
 const textStyle = computed(() => {
   if (props.buttonType === 'white') {
@@ -120,8 +128,18 @@ const ellipseClass = computed(() => ({
   'ellipse-2': props.ellipseStyle == 2
 }))
 
-// 点击按钮导航
+// 点击按钮处理
 const navigate = () => {
+  // 如果按钮被禁用，则不执行任何操作
+  if (props.disabled) return
+
+  // 如果使用自定义点击事件，则触发emit事件
+  if (props.useCustomClick) {
+    emit('click')
+    return
+  }
+
+  // 默认行为：检查登录状态并导航
   if (!checkIsLogin()) return
 
   // 导航到目标页面
