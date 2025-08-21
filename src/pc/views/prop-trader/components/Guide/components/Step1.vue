@@ -1,11 +1,11 @@
 <template>
   <div class="step-con">
-    <div class="card-container">
+    <div class="card-container" :style="startTranStyle">
       <div class="step-card">
         <div class="step-content">
           <img class="star-item" src="@/assets/images/newGuide/star.png" />
           <div class="step-title">Option 1</div>
-          <div class="step-desc">Up to 95% Profit Refundable Fees</div>
+          <div class="step-desc">Up to 95% Profit + Refundable Fees</div>
           <div class="type-title">Type:</div>
           <div class="v-group">
             <div class="group-item">
@@ -43,7 +43,7 @@
         <div class="radius-line">
           <div class="radius"></div>
         </div>
-        <div class="btn-con">start challenge</div>
+        <div id="step1_start_challenge" class="btn-con">start challenge</div>
       </div>
     </div>
     <div class="card-container item-2">
@@ -56,8 +56,8 @@
             <div class="ad-item">2-Step challenge</div>
           </div>
           <div class="step-ad-desc">
-            <div>302323 Challenger experienced</div>
-            <div>$703223 Success Rewards Issued</div>
+            <div>159062 Challenger experienced</div>
+            <div>$37580 Success Rewards Issued</div>
           </div>
         </div>
       </div>
@@ -83,6 +83,20 @@
 
 <script setup>
 const emit = defineEmits(['skip', 'next'])
+
+const startTranStyle = ref({})
+
+onMounted(() => {
+  // 获取dom距离顶部和左边的距离
+  const dom = document.querySelector('#home_start_challenge')
+  const { top, left } = dom.getBoundingClientRect()
+  // 获取当前按钮距离顶部和左边的距离
+  const dom1 = document.querySelector('#step1_start_challenge')
+  const { top: t1, left: l1 } = dom1.getBoundingClientRect()
+  startTranStyle.value = {
+    transform: `translate(${left - l1}px, ${top - t1}px)`
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -211,6 +225,7 @@ const emit = defineEmits(['skip', 'next'])
 
             .image-icon {
               width: 4.534em;
+              height: 3.552em;
             }
 
             .num-text {

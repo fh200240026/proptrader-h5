@@ -4,13 +4,35 @@
       <div class="step-card">
         <div class="step-content">
           <img class="star-item" src="@/assets/images/newGuide/star.png" />
-          <div class="step-ad">
-            <div class="ad-item">30 day</div>
-            <div class="ad-item">2-Step challenge</div>
-          </div>
-          <div class="step-ad-desc">
-            <div>302323 Challenger experienced</div>
-            <div>$703223 Success Rewards Issued</div>
+          <div class="v-group">
+            <div class="group-item">
+              <div class="image-con">
+                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
+                <div class="num-text">1</div>
+              </div>
+              <div class="text-con">Instant</div>
+            </div>
+            <div class="group-item">
+              <div class="image-con">
+                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
+                <div class="num-text">2</div>
+              </div>
+              <div class="text-con">1-Step</div>
+            </div>
+            <div class="group-item">
+              <div class="image-con">
+                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
+                <div class="num-text">3</div>
+              </div>
+              <div class="text-con">2-Step</div>
+            </div>
+            <div class="group-item">
+              <div class="image-con">
+                <img class="image-icon" src="@/assets/images/newGuide/v.png" alt="" />
+                <div class="num-text">4</div>
+              </div>
+              <div class="text-con">Climber</div>
+            </div>
           </div>
         </div>
       </div>
@@ -18,9 +40,9 @@
     </div>
     <div class="img-con">
       <img class="img-icon" src="@/assets/images/newGuide/phone_step_1_2.png" alt="" />
-      <div class="btn-item">buy Challenge</div>
+      <div class="btn-item">Buy Challenge</div>
       <div class="swiper-con">
-        <HomeBanner paginationClass="swiper-pagination-guide" />
+        <img src="@/assets/images/newGuide/phone_step_2_challge.png" alt="" />
       </div>
     </div>
     <div class="btn-group">
@@ -57,7 +79,7 @@ const emit = defineEmits(['skip', 'next'])
       width: 1px;
       height: 81px;
       background: linear-gradient(90deg, #86afff 0%, rgba(134, 175, 255, 0) 100%);
-      bottom: -48px;
+      bottom: -74px;
       left: 54px;
     }
 
@@ -69,7 +91,7 @@ const emit = defineEmits(['skip', 'next'])
       background: rgba(#3b76ec, 0.3);
       border-radius: 50%;
       position: absolute;
-      bottom: -54px;
+      bottom: -80px;
       left: 49px;
 
       &::after {
@@ -118,7 +140,7 @@ const emit = defineEmits(['skip', 'next'])
     }
 
     .step-content {
-      padding: 19px 20px;
+      padding: 22px 16px 24px;
       line-height: 1.5;
       position: relative;
 
@@ -130,41 +152,73 @@ const emit = defineEmits(['skip', 'next'])
         height: 18px;
       }
 
-      .step-ad {
-        font-family: Roboto;
-        font-weight: 900;
-        font-style: Italic;
-        font-size: 18px;
-        line-height: 1.5;
-        letter-spacing: 0;
-        text-align: center;
-        vertical-align: middle;
-        text-transform: capitalize;
+      .v-group {
         display: flex;
+        justify-content: center;
         align-items: center;
-        gap: 18px;
-        margin-bottom: 17px;
-        .ad-item {
-          font-family: Roboto;
-          background-image: linear-gradient(
-            90.25deg,
-            #86aeff 0.22%,
-            #e8e4ff 44.02%,
-            #ffffff 107.17%
+        gap: 24.85px;
+        position: relative;
+
+        &::before {
+          content: '';
+          width: 82.78%;
+          height: 2.5px;
+          position: absolute;
+          top: 11.56px;
+          left: 50%;
+          transform: translateX(-50%);
+          opacity: 0.5;
+          background: linear-gradient(
+            90deg,
+            rgba(71, 129, 244, 0) -46.7%,
+            rgba(71, 129, 244, 0.65) 26.63%,
+            rgba(71, 129, 244, 0) 100%
           );
-          background-clip: text;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
         }
-      }
-      .step-ad-desc {
-        font-family: Poppins;
-        font-weight: 400;
-        font-style: Regular;
-        font-size: 12px;
-        line-height: 1.2;
-        letter-spacing: 0%;
-        text-align: center;
+
+        .group-item {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+
+          .image-con {
+            position: relative;
+            line-height: 0.9;
+
+            .image-icon {
+              width: 29.7px;
+            }
+
+            .num-text {
+              position: absolute;
+              right: -1.26px;
+              bottom: 0.93px;
+              width: 10.7px;
+              height: 10.7px;
+              opacity: 1;
+              border-radius: 2.7px;
+              border: 0.27px solid #004be0;
+              background: linear-gradient(180deg, #b6ceff 0%, #ffffff 100%);
+              font-size: 8px;
+              color: #3b76ec;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+          }
+
+          .text-con {
+            text-align: center;
+            font-family: Poppins;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 12px;
+            line-height: 1.5;
+            letter-spacing: 0%;
+            margin-top: 2.3px;
+          }
+        }
       }
     }
   }
@@ -201,6 +255,10 @@ const emit = defineEmits(['skip', 'next'])
     .swiper-con {
       width: 100vw;
       transform: translateX(-22px);
+      padding: 0 14px;
+      img {
+        width: 100%;
+      }
     }
   }
 

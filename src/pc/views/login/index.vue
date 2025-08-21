@@ -163,7 +163,7 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    showToast(MESSAGES.SUCCESS.LOGIN)
+    // showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
@@ -199,7 +199,7 @@ const handleRegister = async formData => {
     }
 
     await registerApi(registerParams)
-    showToast(MESSAGES.SUCCESS.REGISTER)
+    // showToast(MESSAGES.SUCCESS.REGISTER)
 
     // 注册成功后保存账户信息
     localStorage.setItem(

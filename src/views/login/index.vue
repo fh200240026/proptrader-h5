@@ -147,7 +147,7 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    showToast(MESSAGES.SUCCESS.LOGIN)
+    // showToast(MESSAGES.SUCCESS.LOGIN)
     router.push({ name: ROUTES.HOME })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
@@ -186,7 +186,7 @@ const handleRegister = async formData => {
 
     // 调用注册接口
     const result = await registerApi(registerParams)
-    showToast(MESSAGES.SUCCESS.REGISTER)
+    // showToast(MESSAGES.SUCCESS.REGISTER)
 
     // 保存用户账号信息（如果记住我被选中）
     if (isRemember.value) {
