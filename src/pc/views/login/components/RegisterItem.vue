@@ -208,6 +208,9 @@
         v-model="formData.referrer"
         :placeholder="'Referrer (optional)'"
         clearable
+        :error="!!referrerError"
+        :error-message="referrerError"
+        @focus="referrerError = ''"
         :disabled="!!props.inviteCode"
       />
     </motion.div>
@@ -319,6 +322,7 @@ const passwordError = ref('')
 const emailError = ref('')
 const phoneError = ref('')
 const countryError = ref('')
+const referrerError = ref('')
 
 // 从appsFlyerStore或props获取referrer
 const { referrer } = useAppsFlyerStore()
@@ -576,6 +580,10 @@ const handleLogin = async () => {
   // 添加注册埋点
   trackType7._trackRegister()
 
+  // 判断是否含有emoji表情
+  let iconRule =
+    /[\uD83C|\uD83D|\uD83E][\uDC00-\uDFFF][\u200D|\uFE0F]|[\uD83C|\uD83D|\uD83E][\uDC00-\uDFFF]|[0-9|*|#]\uFE0F\u20E3|[0-9|#]\u20E3|[\u203C-\u3299]\uFE0F\u200D|[\u203C-\u3299]\uFE0F|[\u2122-\u2B55]|\u303D|[\A9|\AE]\u3030|\uA9|\uAE|\u3030/gi
+
   // 进行表单验证，显示具体错误信息
   if (!formData.countryId) {
     countryError.value = 'Please select a country'
@@ -597,13 +605,23 @@ const handleLogin = async () => {
     contactError.value = 'Please enter a valid email address'
     return
   }
+
   if (registerType.value !== 0 && !REGEX.PHONE.test(formData.contact)) {
     contactError.value = 'Please enter a valid phone number'
     return
   }
 
+  if (formData.contact && iconRule.test(formData.contact)) {
+    contactError.value = `${registerType.value === 2 ? 'Whatsapp' : 'Email address'} cannot contain emoji`
+    return
+  }
+
   if (!formData.verificationCode) {
     verificationCodeError.value = 'Please enter verification code'
+    return
+  }
+  if (formData.verificationCode && iconRule.test(formData.verificationCode)) {
+    verificationCodeError.value = 'Code cannot contain emoji'
     return
   }
 
@@ -612,12 +630,23 @@ const handleLogin = async () => {
     return
   }
 
-  // 判断是否含有emoji表情
-  let iconRule =
-    /[\uD83C|\uD83D|\uD83E][\uDC00-\uDFFF][\u200D|\uFE0F]|[\uD83C|\uD83D|\uD83E][\uDC00-\uDFFF]|[0-9|*|#]\uFE0F\u20E3|[0-9|#]\u20E3|[\u203C-\u3299]\uFE0F\u200D|[\u203C-\u3299]\uFE0F|[\u2122-\u2B55]|\u303D|[\A9|\AE]\u3030|\uA9|\uAE|\u3030/gi
-
-  if (iconRule.test(formData.password)) {
+  if (formData.password && iconRule.test(formData.password)) {
     passwordError.value = 'Password cannot contain emoji'
+    return
+  }
+
+  if (formData.email && iconRule.test(formData.email)) {
+    emailError.value = 'Email address cannot contain emoji'
+    return
+  }
+
+  if (formData.phone && iconRule.test(formData.phone)) {
+    phoneError.value = 'Phone Number cannot contain emoji'
+    return
+  }
+
+  if (formData.referrer && iconRule.test(formData.referrer)) {
+    referrerError.value = 'Referrer (optional) cannot contain emoji'
     return
   }
 
