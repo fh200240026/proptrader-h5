@@ -380,10 +380,8 @@ onMounted(() => {
           }
         }
         .btn-con {
-          font-size: 1.3em;
-          width: 11.69em;
-          height: 2.77em;
-          border-radius: 0.462em;
+          background-color: #fff;
+          color: #3b76ec;
         }
       }
     }
