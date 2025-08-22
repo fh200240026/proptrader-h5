@@ -9,8 +9,10 @@
             <div class="ad-item">2-Step challenge</div>
           </div>
           <div class="step-ad-desc">
-            <div>159062 Challenger experienced</div>
-            <div>$37580 Success Rewards Issued</div>
+            <div>{{ promPageParticipateStore.participatorCount }} Challenger experienced</div>
+            <div>
+              ${{ formatNumber(promPageParticipateStore.withdrawAmount) }} Success Rewards Issued
+            </div>
           </div>
         </div>
       </div>
@@ -31,8 +33,22 @@
 </template>
 
 <script setup>
-import HomeBanner from '@/components/common/HomeBanner/index.vue'
+import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 const emit = defineEmits(['skip', 'next'])
+// 使用活动参与数据 store
+const promPageParticipateStore = usePromPageParticipateStore()
+
+// 格式化数字为千分位
+const formatNumber = num => {
+  if (!num) return '0'
+  return num.toLocaleString()
+}
+
+// 组件挂载
+onMounted(async () => {
+  // 获取活动参与数据
+  await promPageParticipateStore.fetchPromPageParticipateData({ variable: '1' })
+})
 </script>
 
 <style lang="scss" scoped>
@@ -205,7 +221,7 @@ const emit = defineEmits(['skip', 'next'])
     }
     .swiper-con {
       width: 100vw;
-      transform: translateX(14px);
+      transform: translate(14px, 70px);
       padding: 0 14px;
       img {
         width: 100%;

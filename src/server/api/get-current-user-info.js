@@ -48,7 +48,8 @@ const transformUserData = (data = {}) => {
       netDepositState: data.netDepositState,
       ibType: data.ibType,
       bonusRate: data.bonusRate,
-      showIbIntroduce: data.showIbIntroduce
+      showIbIntroduce: data.showIbIntroduce,
+      hasBoughtChallenge: data.hasBoughtChallenge
     }
   } catch (error) {
     console.error('Error transforming user data:', error)

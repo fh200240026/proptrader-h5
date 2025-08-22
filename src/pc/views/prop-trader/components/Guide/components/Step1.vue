@@ -52,8 +52,10 @@
             <div class="ad-item">2-Step challenge</div>
           </div>
           <div class="step-ad-desc">
-            <div>159062 Challenger experienced</div>
-            <div>$37580 Success Rewards Issued</div>
+            <div>{{ promPageParticipateStore.participatorCount }} Challenger experienced</div>
+            <div>
+              ${{ formatNumber(promPageParticipateStore.withdrawAmount) }} Success Rewards Issued
+            </div>
           </div>
         </div>
       </div>
@@ -78,11 +80,21 @@
 </template>
 
 <script setup>
+import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 const emit = defineEmits(['skip', 'next'])
 
 const startTranStyle = ref({})
 
-onMounted(() => {
+// 使用活动参与数据 store
+const promPageParticipateStore = usePromPageParticipateStore()
+
+// 格式化数字为千分位
+const formatNumber = num => {
+  if (!num) return '0'
+  return num.toLocaleString()
+}
+
+onMounted(async () => {
   // 获取dom距离顶部和左边的距离
   const dom = document.querySelector('#home_start_challenge')
   const { top, left } = dom.getBoundingClientRect()
@@ -92,6 +104,9 @@ onMounted(() => {
   startTranStyle.value = {
     transform: `translate(${left - l1}px, ${top - t1}px)`
   }
+
+  // 获取活动参与数据
+  await promPageParticipateStore.fetchPromPageParticipateData({ variable: '1' })
 })
 </script>
 

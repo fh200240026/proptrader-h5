@@ -84,6 +84,7 @@ import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { motion } from 'motion-v'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -138,6 +139,7 @@ const switchView = mode => {
 }
 
 // 处理登录响应
+const userStore = useCurrentUserInfoStore()
 const { isApp, versionId, deviceId, packageName } = useAppsFlyerStore()
 const handleLogin = async formData => {
   try {
@@ -165,7 +167,10 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
+    const data = await userStore.getUserInfo()
+    router.push({
+      name: data.hasBoughtChallenge ? ROUTES.PC.ACCOUNTS_OVERVIEW : ROUTES.PC.PROP_TRADER_HOME
+    })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
   } finally {

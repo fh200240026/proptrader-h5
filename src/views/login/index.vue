@@ -85,6 +85,7 @@ import { MESSAGES } from '@constants/messages'
 import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
+import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -128,6 +129,7 @@ const handleSubmit = () => {
 }
 
 // 处理登录响应
+const userStore = useCurrentUserInfoStore()
 const { isApp, versionId, deviceId, packageName } = useAppsFlyerStore()
 const handleLogin = async formData => {
   try {
@@ -149,7 +151,10 @@ const handleLogin = async formData => {
       localStorage.removeItem(PROP_USER_ACOUNT)
     }
 
-    router.push({ name: ROUTES.HOME })
+    const data = await userStore.getUserInfo()
+    router.push({
+      name: data.hasBoughtChallenge ? ROUTES.ACCOUNT_MAIN : ROUTES.HOME
+    })
   } catch (error) {
     showToast(error.message || t('ERRORS.LOGIN.FAILED'))
   } finally {
