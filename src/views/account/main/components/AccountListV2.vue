@@ -47,7 +47,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 1) ||
                   isStepFailed(account, 1) ||
@@ -69,10 +69,10 @@
                 <span v-else-if="isStepOngoing(account, 1)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 1 &&
@@ -82,7 +82,7 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
               <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
                 {{ getStepTabText(account, 1) }}
@@ -115,7 +115,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 2) ||
                   isStepFailed(account, 2) ||
@@ -137,10 +137,10 @@
                 <span v-else-if="isStepOngoing(account, 2)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 2 &&
@@ -150,7 +150,7 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
               <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
                 {{ getStepTabText(account, 2) }}
@@ -181,7 +181,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 3) ||
                   isStepFailed(account, 3) ||
@@ -203,10 +203,10 @@
                 <span v-else-if="isStepOngoing(account, 3)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 3 &&
@@ -216,7 +216,7 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
               <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
                 {{ getStepTabText(account, 3) }}
@@ -1391,9 +1391,10 @@ const showFortexVideo = url => {
 
 <style lang="scss" scoped>
 .account-list-v2 {
-  padding: 25px 20px;
-  background: $bg-dark-1;
-  font-family: $font-family-sf-ui-display;
+  padding: 25px 14px;
+
+  // font-family: $font-family-sf-ui-display;
+  background: $primary-color-background;
 
   // 预加载但不重复声明字体
   &::after {
@@ -1460,24 +1461,25 @@ const showFortexVideo = url => {
     margin: 0 auto;
     padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
     // background: rgb(255 255 255 / 5%);
-    background: $bg-dark-3;
-    border-radius: 12px;
     box-sizing: border-box;
-    border: 1px solid rgb(255 255 255 / 10%);
 
-    &::before {
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      content: '';
-      mask-composite: xor;
-      border-radius: 12px;
-    }
+    // border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 6px;
+    background: #212631;
+
+    // &::before {
+    //   position: absolute;
+    //   inset: 0;
+    //   padding: 1px;
+    //   content: '';
+    //   mask-composite: xor;
+    //   border-radius: 12px;
+    // }
 
     &.normal,
     &.free,
     &.pay-later {
-      border: 1px solid rgb(255 255 255 / 10%);
+      // border: 1px solid rgb(255 255 255 / 10%);
 
       .value {
         font-weight: bold !important;
@@ -1493,41 +1495,50 @@ const showFortexVideo = url => {
     }
 
     .step-tabs {
-      position: relative;
-      z-index: 1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
       display: flex;
-      align-items: center;
-      width: 100%; /* 确保宽度100% */
-      border-radius: 0; /* 移除圆角，使其紧贴card边缘 */
-      margin-bottom: 15px;
-      overflow: hidden;
-      border-top-left-radius: 12px; /* 只保留顶部圆角 */
-      border-top-right-radius: 12px;
-      background: #1f222d;
-      border-bottom: 1px solid rgb(255 255 255 / 10%);
+      justify-content: flex-start;
+      align-items: flex-end;
+      width: 100%;
+      height: 35px;
+      padding: 0;
+      border-radius: 6px 6px 0 0;
+
+      // height: 30px;
+      // background: transparent;
+
+      background: #141a24;
 
       .tab-item {
         position: relative;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        flex: 1; /* 默认等分空间 */
-        height: 50px;
-        padding: 2px 10px;
-        background: transparent;
+        align-items: center;
+        flex: 1;
+
+        // width: 33.3%;
+        height: 100%;
+        background: #141a24;
         color: rgb(255 255 255 / 60%);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 0.5px solid rgb(255 255 255 / 10%);
+        border: none; /* 移除边框 */
 
-        &:first-child {
-          border-top-left-radius: 12px;
+        &:nth-child(1) {
+          // width: 145px;
         }
 
-        &:last-child {
-          border-top-right-radius: 12px;
-          border-right: none; /* 最后一个标签不需要右边框 */
+        &:nth-child(2) {
+          // width: 145px;
+        }
+
+        &:nth-child(3) {
+          // width: 145px;
         }
 
         /* Tab内容容器 */
@@ -1609,24 +1620,126 @@ const showFortexVideo = url => {
           }
         }
 
-        /* 激活状态样式 */
+        /* 激活状态样式 - 使用SVG形状 */
         &.active {
-          z-index: 2; /* 提高激活TAB的层级 */
-          flex: 1.5; /* 激活状态的TAB更长 */
-          background: rgb(255 255 255 / 8%);
+          position: relative;
+          z-index: 10; /* 提高激活TAB的层级 */
+          justify-content: flex-start;
+
+          // background: #212631;
+
+          // flex: 1; /* 不参与flex布局 */
+
+          // height: 51px; /* SVG高度 */
+          // background: transparent; /* 清除默认背景 */
           color: #fff;
           font-weight: bold;
+          border: none; /* 移除边框 */
+
+          .step-text {
+            color: #fff;
+            font-weight: bold;
+          }
+
+          // /* 默认SVG背景 - 右侧阴影 (第一个tab) */
+          &:nth-child(1)::before {
+            position: absolute;
+            top: -10px;
+            left: -1px;
+            z-index: -1;
+            width: 145px;
+            height: 51px;
+            content: '';
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='51' viewBox='0 0 145 51' fill='none'%3E%3Cg filter='url(%23filter0_d_2882_25352)'%3E%3Cpath d='M111.872 6C115.487 6 118.652 8.48986 119.595 11.979L126.399 39.0004C127.342 42.4896 130.531 45.0041 134.145 45.0042H1.02344L1 14.0664C1 9.64813 4.58172 6 9 6H111.872Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_d_2882_25352' x='0.9' y='0.9' width='143.345' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2882_25352'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_2882_25352' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+
+            background-image: url('@/assets/images/account/step-tabs-3-1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 中间tab - 双侧阴影 */
+          &:nth-child(2)::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            width: 172px;
+            height: 51px;
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='172' height='51' viewBox='0 0 172 51' fill='none'%3E%3Cg filter='url(%23filter0_dd_2995_25341)'%3E%3Cpath d='M138.873 6C142.487 6 145.653 8.49033 146.596 11.9795L153.399 39C154.342 42.4892 157.532 45.0038 161.146 45.0039H11C14.6143 45.0038 17.8041 42.4892 18.7471 39L25.5508 11.9795C26.4939 8.49033 29.6591 6 33.2734 6H138.873Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_dd_2995_25341' x='0.9' y='0.9' width='170.346' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='-5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2995_25341'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='effect1_dropShadow_2995_25341' result='effect2_dropShadow_2995_25341'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect2_dropShadow_2995_25341' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+
+            background-image: url('@/assets/images/account/step-tabs-3-2.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(-5px 0 5.1px rgb(0 0 0 / 44%))
+            //   drop-shadow(5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 最后一个tab - 左侧阴影 */
+          &:nth-child(3)::before {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            z-index: -1;
+            width: 145px;
+            height: 51px;
+            content: '';
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='51' viewBox='0 0 145 51' fill='none'%3E%3Cg filter='url(%23filter0_d_2990_25229)'%3E%3Cpath d='M33.2722 6C29.6579 6 26.4924 8.48986 25.5494 11.979L18.746 39.0004C17.803 42.4896 14.6134 45.0041 10.9991 45.0042H144.121L144.145 14.0664C144.145 9.64813 140.563 6 136.145 6H33.2722Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_d_2990_25229' x='0.9' y='0.9' width='143.345' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='-5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2990_25229'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_2990_25229' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+            background-image: url('@/assets/images/account/step-tabs-3-3.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(-5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 调整宽度 */
+          &:nth-child(1) {
+            .step-text {
+              margin-left: 5px;
+            }
+          }
+
+          &:nth-child(2) {
+            width: 172px;
+          }
+
+          &:nth-child(3) {
+            width: 145px;
+
+            .step-text {
+              margin-right: 5px;
+            }
+          }
 
           .tab-content {
+            position: relative;
+            z-index: 1;
             flex-direction: column !important;
             justify-content: center !important;
-            align-items: flex-start !important;
+            align-items: center !important;
+            height: 100%;
+
+            // padding: 8px 16px;
           }
         }
 
         &.disabled {
           // opacity: 0.5;
           cursor: not-allowed;
+
+          .step-text {
+            color: rgb(255 255 255 / 50%);
+          }
         }
 
         .status-icon {
@@ -1646,14 +1759,18 @@ const showFortexVideo = url => {
 
         .step-text {
           display: flex;
+          justify-content: center;
           align-items: center;
+          width: 100%;
           height: 18px;
-          color: #fff;
+          color: $primary-light-blue;
           font-size: 13px;
-          font-weight: bold;
+
+          // font-weight: bold;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          text-align: center;
 
           &.active-step {
             line-height: 15px;
@@ -1662,8 +1779,6 @@ const showFortexVideo = url => {
 
         /* 非激活状态下，使用默认垂直布局 */
         &:not(.active) {
-          background: rgb(255 255 255 / 3%);
-
           .step-text {
             margin: 0;
             padding: 0;
@@ -1688,7 +1803,10 @@ const showFortexVideo = url => {
     }
 
     .account-card-content {
-      padding: 0 20px; /* 添加内容部分的左右padding */
+      position: relative;
+      margin: 34px 0 0;
+      padding: 15px 20px; /* 添加内容部分的左右padding */
+      background: #212631;
     }
 
     .info-row {
@@ -1730,7 +1848,7 @@ const showFortexVideo = url => {
     .payment-method {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 4px;
       background: rgb(255 255 255 / 10%);
       color: #fff;
       font-size: 13px;
@@ -1962,6 +2080,7 @@ const showFortexVideo = url => {
           border: none;
           border-radius: 10px;
           line-height: normal;
+
           &.primary-btn {
             background: $primary-color;
             box-shadow: 0 0 10px 0 rgba($primary-color, 0.5);
