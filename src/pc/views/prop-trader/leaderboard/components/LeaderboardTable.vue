@@ -126,6 +126,7 @@ import { storeToRefs } from 'pinia'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useLeaderboardStore } from '@/stores/leaderboard'
 import { _formatMoney, _formatPercent } from '@/utils'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const { t, locale } = useI18n()
 
@@ -166,6 +167,9 @@ const currentDate = computed(() => {
 
 const handleFilterChange = async value => {
   try {
+    // 添加用户中心>Leaderboard>排行榜类类型埋点
+    trackType6._trackLeaderboardType(value)
+
     await leaderboardStore.setActiveAmount(value)
   } catch (error) {
     console.error('Failed to change filter:', error)

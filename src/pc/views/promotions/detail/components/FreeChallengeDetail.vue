@@ -5,7 +5,7 @@
         <div class="banner-text">
           <div>Free $1000 Challenge For All</div>
           <div class="reward-amount">
-            <div class="reward-label">Reward Amount:</div>
+            <div class="reward-label">Bonus Amount:</div>
             <div class="reward-value">
               <span class="reward-icon"></span>
               <span class="reward-text">$20/Person</span>
@@ -21,7 +21,7 @@
             <span class="value">{{ promPageParticipateStore.getFormattedWithdrawAmount() }}</span>
           </div>
           <div class="stat-item stat-item-2">
-            <span class="label">Number of participants</span>
+            <span class="label">Participants</span>
             <span class="value">{{
               promPageParticipateStore.getFormattedParticipatorCount()
             }}</span>
@@ -123,7 +123,7 @@
             <div class="challenge-decoration-right"></div>
           </div>
           <div class="rules-text">
-            <p>Each user can claim one free $1000 challenge account, sponsored by Fortex.</p>
+            <p>Each user can claim one free $1000 challenge account.</p>
             <p>This product is a 2-Step Challenge.</p>
             <p>
               You must complete the challenge and request a payout within 30 days of receiving the
@@ -217,11 +217,15 @@
               @mouseenter="handleCommentMouseEnter"
               @mouseleave="handleCommentMouseLeave"
             >
-              <SwiperSlide class="reviews-grid-slide">
+              <SwiperSlide
+                v-for="duplicateIndex in 2"
+                :key="`grid-slide-${duplicateIndex}`"
+                class="reviews-grid-slide"
+              >
                 <div class="reviews-grid">
                   <div
                     v-for="(comment, index) in displayCommentList"
-                    :key="`comment-${index}`"
+                    :key="`comment-${duplicateIndex}-${index}`"
                     class="review-card"
                   >
                     <div class="card-header">
@@ -254,7 +258,8 @@
                           </div>
                         </div>
                       </div>
-                      <a
+                      <!-- 社交媒体图标暂时注释掉 -->
+                      <!-- <a
                         href="#"
                         class="community-icon-link"
                         target="_blank"
@@ -264,64 +269,7 @@
                           :src="comment.socialMediaLogo || communityTwitterIcon"
                           alt="Social Media"
                         />
-                      </a>
-                    </div>
-
-                    <p class="review-text">
-                      {{ comment.processedContent }}
-                    </p>
-                  </div>
-                </div>
-              </SwiperSlide>
-
-              <SwiperSlide class="reviews-grid-slide">
-                <div class="reviews-grid">
-                  <div
-                    v-for="(comment, index) in displayCommentList"
-                    :key="`comment-duplicate-${index}`"
-                    class="review-card"
-                  >
-                    <div class="card-header">
-                      <div class="reviewer-info">
-                        <div
-                          class="avatar-placeholder"
-                          :style="{
-                            backgroundColor: comment.avatarColor,
-                            color: comment.textColor
-                          }"
-                        >
-                          <img
-                            v-if="comment.picUrl"
-                            :src="comment.picUrl"
-                            :alt="comment.initials"
-                          />
-                          <span v-else>{{ comment.initials }}</span>
-                        </div>
-                        <div class="name-handle">
-                          <div class="reviewer-name">{{ comment.name }}</div>
-
-                          <div class="reviewer-meta">
-                            <div
-                              v-if="comment.countryCode"
-                              :class="[
-                                'flag-icon',
-                                `flag-icon-${comment.countryCode.toLowerCase()}`
-                              ]"
-                            ></div>
-                          </div>
-                        </div>
-                      </div>
-                      <a
-                        href="#"
-                        class="community-icon-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <img
-                          :src="comment.socialMediaLogo || communityTwitterIcon"
-                          alt="Social Media"
-                        />
-                      </a>
+                      </a> -->
                     </div>
 
                     <p class="review-text">
@@ -347,7 +295,8 @@
             :disabled="isUserParticipated"
             @click="handleStartChallenge"
           >
-            {{ challengeButtonText }}
+            <div class="ellipse" />
+            <div class="btn-text">{{ challengeButtonText }}</div>
           </button>
           <button class="btn-back-bottom" @click="handleGoBack">Back</button>
         </section>
@@ -368,7 +317,7 @@ import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { useAnchorScroll } from '@/composables/useAnchorScroll'
 import { ROUTES } from '@/constants/routes'
-import { trackType3 } from '@/server/api/save-event-tracking-log'
+import { trackType4 } from '@/server/api/save-event-tracking-log'
 import communityTwitterIcon from '@/assets/images/home/community-twitter.png'
 import { useRouter } from 'vue-router'
 
@@ -376,6 +325,17 @@ const router = useRouter()
 
 defineOptions({
   name: 'FreeChallengeDetail'
+})
+
+const props = defineProps({
+  activity: {
+    type: Object,
+    required: true
+  },
+  activityId: {
+    type: String,
+    required: true
+  }
 })
 
 // 使用内容高度检测组合式函数
@@ -435,14 +395,14 @@ const isUserParticipated = computed(() => {
 
 // 挑战按钮文案
 const challengeButtonText = computed(() => {
-  return isUserParticipated.value ? 'Participated in the event' : 'Start Free Challenge'
+  return isUserParticipated.value ? 'Participated' : 'Start Free Challenge'
 })
 
-// 免费挑战的查询参数（固定为免费挑战的参数）
+// 免费挑战的查询参数
 const challengeQuery = computed(() => ({
   challengeType: 0, // 2-step challenge
   accountType: 'basic', // V Basic
-  balance: 1000 // $1K
+  balance: props.activity?.balance || 1000 // 从activity获取balance，默认$1K
 }))
 
 // 评论区鼠标事件处理
@@ -492,13 +452,13 @@ const handleStartChallenge = () => {
     return
   }
 
+  // 添加活动详情页participate now埋点
+  trackType4._trackParticipateNow(props.activity?.promotionsId)
+
   // 检查用户登录状态
   if (!checkIsLogin()) {
     return
   }
-
-  // 添加购买挑战埋点
-  // trackType3._trackBuyChallenge()
 
   // 导航到添加挑战页面
   router.push({
@@ -1115,13 +1075,9 @@ onMounted(async () => {
   }
 
   &.btn-disabled {
-    background: linear-gradient(90deg, #666 0%, #999 100%);
+    // background: linear-gradient(90deg, #666 0%, #999 100%);
     cursor: not-allowed;
-    opacity: 0.6;
-
-    &:hover {
-      opacity: 0.6;
-    }
+    opacity: 0.5;
   }
 }
 
@@ -1739,7 +1695,6 @@ onMounted(async () => {
   font-size: 0.14rem;
   font-weight: 600;
   border-radius: 0.04rem;
-  border: 1px solid transparent;
   cursor: pointer;
   text-transform: capitalize;
   font-style: normal;
@@ -1747,21 +1702,52 @@ onMounted(async () => {
 }
 
 .btn-start-challenge-bottom {
+  position: relative;
   background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
   color: #fff;
+  overflow: hidden;
+
+  .ellipse {
+    &::before {
+      position: absolute;
+      top: -109px;
+      left: -143px;
+      z-index: 0;
+      width: 266px;
+      height: 189px;
+      background: #003bec;
+      content: '';
+      border-radius: 266px;
+      filter: blur(32px);
+    }
+
+    &::after {
+      position: absolute;
+      right: -90px;
+      bottom: -119px;
+      z-index: 0;
+      width: 213px;
+      height: 213px;
+      border-radius: 50%;
+      background: #3b76ec;
+      content: '';
+      filter: blur(32px);
+    }
+  }
+
+  .btn-text {
+    position: relative;
+    z-index: 1;
+  }
 
   &:hover {
     opacity: 0.8;
   }
 
   &.btn-disabled {
-    background: linear-gradient(90deg, #666 0%, #999 100%);
+    // background: linear-gradient(90deg, #666 0%, #999 100%);
     cursor: not-allowed;
-    opacity: 0.6;
-
-    &:hover {
-      opacity: 0.6;
-    }
+    opacity: 0.5;
   }
 }
 

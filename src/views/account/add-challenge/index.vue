@@ -375,7 +375,7 @@
                     <img
                       v-if="option.value === 0"
                       class="vebson-icon"
-                      src="@/assets/images/logo/logo-v-white.png"
+                      src="@/assets/images/logo/logo-v-gradient.png"
                     />
                     <div class="payment-info">
                       <div class="payment-name">{{ option.label }}</div>
@@ -2558,8 +2558,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .vebson-icon {
-          width: 25px;
-          height: 25px;
+          width: 28px;
+          height: 28px;
         }
 
         .payment-info-easypaisa-jazzcash {

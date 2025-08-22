@@ -277,6 +277,7 @@ import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
 import FlowButton from './PCFlowButton.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const accountListV2Store = useAccountListV2Store()
 const {
@@ -568,6 +569,9 @@ const handleAction = async (type, account, stepNumber) => {
 
   switch (type) {
     case 'credentials':
+      // 添加用户中心>Accounts Overview>Login Info埋点
+      trackType6._trackAccountsLoginInfo()
+
       if (getCredentialsLoading(account)) return // 防止重复点击
 
       try {
@@ -615,6 +619,9 @@ const handleAction = async (type, account, stepNumber) => {
       }
       break
     case 'detail':
+      // 添加用户中心>Accounts Overview>Detail埋点
+      trackType6._trackAccountsDetail()
+
       try {
         actionLoading.value = true
         await router.push({

@@ -294,15 +294,21 @@ const handleLanguageCommand = code => {
 }
 
 const handleGo = name => {
-  // 添加用户中心菜单埋点
-  if (name === ROUTES.PC.PROP_TRADER_AFFILIATE) {
-    trackType6._trackAffiliate()
-  } else if (name === ROUTES.PC.PROP_TRADER_HOME) {
-    trackType6._trackHome()
-  } else if (name === ROUTES.PC.ACCOUNTS_OVERVIEW) {
-    trackType6._trackAccounts()
-  } else if (name === ROUTES.PC.COUPON) {
-    trackType6._trackCoupons()
+  // 路由与埋点方法的映射表
+  const routeTrackingMap = {
+    [ROUTES.PC.PROP_TRADER_HOME]: trackType6._trackHome,
+    [ROUTES.PC.ACCOUNTS_OVERVIEW]: trackType6._trackAccounts,
+    [ROUTES.PC.PROP_TRADER_PAY_OUT]: trackType6._trackPayout,
+    [ROUTES.PC.PROP_TRADER_BILLING]: trackType6._trackBilling,
+    [ROUTES.PC.PROP_TRADER_LEADERBOARD]: trackType6._trackLeaderboard,
+    [ROUTES.PC.COUPON]: trackType6._trackCoupons,
+    [ROUTES.PC.FUND_DEPOSIT]: trackType6._trackFundDeposit,
+    [ROUTES.PC.PROP_TRADER_AFFILIATE]: trackType6._trackAffiliate
+  }
+  // 根据路由名称调用对应的埋点方法
+  const trackingMethod = routeTrackingMap[name]
+  if (trackingMethod) {
+    trackingMethod()
   }
 
   router.push({ name })

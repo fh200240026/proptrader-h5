@@ -57,6 +57,8 @@ const handleStart = () => {
 }
 
 const handleClose = () => {
+  // 关闭免费挑战弹窗埋点
+  trackType4._trackFreeChallengeClose()
   emit('close')
 }
 </script>

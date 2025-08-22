@@ -159,6 +159,7 @@ import { useUnPaidAccountListStore } from '@/stores/get-unpaid-account-list'
 import { usePayOrderStore } from '@/stores/pay-order'
 import { PAY_STATE, PAY_STATE_TEXT } from '@/constants/enums'
 import { ROUTES } from '@/constants/routes'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 // 导入倒计时组件（需要创建PC版本或复用移动端版本）
 const CountDown = defineAsyncComponent(
@@ -221,6 +222,8 @@ const fetchBills = async (page = 1) => {
 // 切换状态标签
 const handleTabChange = tab => {
   if (currentTab.value === tab) return
+  trackType6._trackBillingType(tab)
+
   currentTab.value = tab
   currentPage.value = 1
   fetchBills(1)

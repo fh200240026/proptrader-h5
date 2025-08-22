@@ -12,20 +12,27 @@
       </div>
       <div class="phase-option" :class="{ active: registerType === 0 }" :data-option="0">Email</div>
     </div>
-    <div class="input-wrapper">
+    <div class="input-wrapper country-field-wrapper">
       <van-field
+        class="country-field"
         v-model="formData.country"
         :placeholder="t('PLACEHOLDERS.COUNTRY')"
         readonly
         @click="showCountryPicker = true"
       >
         <template #left-icon>
-          <div style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw">
+          <div
+            v-if="formData.country"
+            style="color: #fff; font-size: 4vw; font-weight: bold; margin-right: 2.67vw"
+          >
             <span
               style="margin-right: 8px"
               :class="['flag-icon', `flag-icon-${countryCode.toLowerCase()}`]"
             ></span>
             <span>{{ formData.country }}</span>
+          </div>
+          <div v-else class="country-placeholder">
+            {{ t('PLACEHOLDERS.COUNTRY') }}
           </div>
         </template>
         <template #input
@@ -252,8 +259,18 @@ const countryListStore = useCountryListStore()
 const fetchCountries = async () => {
   try {
     countries.value = await countryListStore.fetchCountryListOptions()
-    // 默认选择巴基斯坦
-    onConfirmCountry(countries.value.find(item => item.selectedState === 1) || {})
+
+    // 优先选择 selectedState=1 的国家（客户IP所属国家）
+    const defaultCountry = countries.value.find(item => item.selectedState === 1)
+
+    if (defaultCountry) {
+      // 找到IP所属国家，自动选中
+      onConfirmCountry(defaultCountry)
+    } else if (countries.value.length > 0) {
+      // 如果没有 selectedState=1 的数据，选择第一个可用国家作为降级
+      onConfirmCountry(countries.value[0])
+    }
+    // 如果连countries都为空，则不做任何操作，保持表单为空状态
   } catch (error) {
     console.error('Failed to fetch countries:', error)
     showToast(MESSAGES.ERROR.FETCH_COUNTRIES)
@@ -619,6 +636,14 @@ defineExpose({
     &.active {
       background: $primary-color;
     }
+  }
+}
+
+.country-field-wrapper {
+  :deep(.country-placeholder) {
+    color: rgb(255 255 255 / 50%);
+    font-size: 14px;
+    line-height: 50px;
   }
 }
 

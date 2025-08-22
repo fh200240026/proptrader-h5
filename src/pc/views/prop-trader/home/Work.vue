@@ -19,7 +19,7 @@
             </div>
             <div class="step-list">
               <div v-for="item in card1Data.list" class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
+                <el-icon style="color: #1e3667; font-size: 24px; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ item }}
@@ -36,7 +36,7 @@
             </div>
             <div class="step-list">
               <div v-for="item in card2Data.list" class="step-li">
-                <el-icon style="font-size: 24px; color: #1e3667; margin-right: 10px">
+                <el-icon style="color: #1e3667; font-size: 24px; margin-right: 10px">
                   <CircleCheckFilled />
                 </el-icon>
                 {{ item }}
@@ -57,7 +57,7 @@
           </div>
           <div class="step-list">
             <div v-for="item in card3Data.list" :key="item" class="step-li">
-              <el-icon style="font-size: 24px; color: #3b76ec; margin-right: 10px"
+              <el-icon style="color: #3b76ec; font-size: 24px; margin-right: 10px"
                 ><CircleCheckFilled /></el-icon
               >{{ item }}
             </div>
@@ -70,10 +70,20 @@
 
 <script setup>
 import { t } from '@/plugins/i18n'
-import { computed } from 'vue'
+import { computed, watch, ref } from 'vue'
 import { CircleCheckFilled } from '@element-plus/icons-vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const type = ref(2)
+
+// 监听挑战类型变化，添加埋点
+watch(type, newType => {
+  const selectedTab = tabs.value.find(tab => tab.value === newType)
+  if (selectedTab) {
+    // 挑战类型埋点 - 传递实际的challengeType数值
+    trackType6._trackHomeChallengeIntro(selectedTab.value.toString())
+  }
+})
 const tabs = ref([
   {
     value: 0,
@@ -183,16 +193,18 @@ const card3Data = computed(() => ({
   padding-top: 64px;
   padding-bottom: 32px;
   background-color: $bg-dark-12;
+
   .title {
-    font-size: 40px;
-    line-height: 50px;
-    text-align: center;
     color: #fff;
+    font-size: 40px;
     font-weight: 600;
+    text-align: center;
+    line-height: 50px;
     letter-spacing: 0;
     text-transform: uppercase;
     padding-bottom: 10px;
   }
+
   .desc {
     font-size: 16px;
     text-align: center;
@@ -200,12 +212,15 @@ const card3Data = computed(() => ({
     line-height: 20px;
     margin-bottom: 50px;
   }
+
   .tab-con {
     display: flex;
     justify-content: center;
     margin-bottom: 30px;
+
     .el-segmented {
       background-color: $bg-dark-13;
+
       --el-segmented-item-selected-color: #fff;
       --el-segmented-item-selected-bg-color: #172542;
       --el-segmented-item-hover-color: #fff;
@@ -214,91 +229,110 @@ const card3Data = computed(() => ({
       --el-segmented-item-active-bg-color: #172542;
     }
   }
+
   .card-list {
     display: flex;
     justify-content: center;
     gap: 24px;
     padding: 0 30px;
+
     .card-item {
       max-width: 500px;
+
       .card-header {
         padding: 12px 20px;
-        text-align: center;
-        color: #fff;
         background: $bg-dark-15;
+        color: #fff;
         font-size: 18px;
         font-weight: 600;
+        text-align: center;
       }
+
       .card-content {
-        flex: 1;
-        padding: 20px 32px;
         display: flex;
         flex-direction: column;
+        flex: 1;
+        padding: 20px 32px;
+
         .number {
+          color: #818181;
           font-size: 28px;
           line-height: 32px;
-          color: #818181;
         }
+
         .step-title {
           line-height: 50px;
           font-size: 30px;
           font-weight: 600;
           padding-bottom: 12px;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+          border-bottom: 1px solid rgb(0 0 0 / 20%);
         }
+
         .step-content {
+          flex: 1;
           padding: 12px 0;
           font-size: 16px;
           line-height: 24px;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-          flex: 1;
+          border-bottom: 1px solid rgb(0 0 0 / 20%);
         }
+
         .step-list {
           padding-top: 10px;
           font-size: 16px;
           line-height: 24px;
+
           .step-li {
             display: flex;
             align-items: center;
             margin-bottom: 5px;
+
             &:last-child {
               margin-bottom: 0;
             }
           }
         }
       }
+
       .left-content {
         border: 4px solid $bg-dark-15;
         display: flex;
         flex: 1;
         border-top: none;
       }
+
       &.left {
-        width: 66%;
         display: flex;
         flex-direction: column;
+        width: 66%;
+
         .card-content:nth-of-type(2) {
           border-left: 4px solid $bg-dark-15;
         }
       }
+
       &.right {
         flex: 1;
         border: 4px solid $primary-color-home;
+
         .card-header {
           background: $primary-color-home;
         }
       }
     }
+
     &.type-2,
     &.type-3 {
       .card-item {
         max-width: unset;
       }
     }
-    @media screen and (max-width: 1200px) {
+
+    @media screen and (width <= 1200px) {
       flex-direction: column;
+
       .card-item {
         flex: 1;
+
         &.left {
           width: 100%;
         }
