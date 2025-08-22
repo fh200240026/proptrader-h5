@@ -68,7 +68,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:visible', 'confirm'])
+const emit = defineEmits(['update:visible', 'confirm', 'close'])
 
 // 计算嵌入式视频URL
 const embedUrl = computed(() => {
@@ -139,13 +139,16 @@ watch(
 
 // 专门用于关闭按钮的方法
 const closePopover = () => {
+  // 发出close事件，用于埋点追踪
+  emit('close')
   localVisible.value = false
   emit('update:visible', false)
 }
 
 const handleConfirm = () => {
   emit('confirm')
-  closePopover()
+  localVisible.value = false
+  emit('update:visible', false)
 }
 
 // 计算弹窗宽度（基于内容长度自适应）

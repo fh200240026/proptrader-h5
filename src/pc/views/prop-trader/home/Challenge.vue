@@ -14,7 +14,7 @@
               active: challengeType === item.value
             }
           ]"
-          @click="challengeType = item.value"
+          @click="handleChallengeTypeChange(item)"
         >
           {{ item.label }}
         </div>
@@ -32,7 +32,7 @@
               active: leverage === item.value
             }
           ]"
-          @click="leverage = item.value"
+          @click="handleAccountTypeChange(item)"
         >
           <img class="img" src="@/assets/images/logo/logo-v-gradient.png" alt="" />
           {{ item.label }}
@@ -58,7 +58,7 @@
               active: balance === item.value
             }
           ]"
-          @click="balance = item.value"
+          @click="handleAccountBalanceChange(item)"
         >
           {{ `${item.value} USD` }}
         </div>
@@ -239,6 +239,8 @@ const handleExpandClick = row => {
     if (expandedRows.value.includes(row.title)) {
       expandedRows.value = expandedRows.value.filter(title => title !== row.title)
     } else {
+      // 挑战类型简介埋点
+      trackType6._trackHomeChallengeIntro(row.title)
       expandedRows.value.push(row.title)
     }
   }
@@ -471,6 +473,8 @@ const handleRowClick = row => {
     if (expandedRows.value.includes(row.title)) {
       expandedRows.value = expandedRows.value.filter(title => title !== row.title)
     } else {
+      // 挑战类型简介埋点
+      trackType6._trackHomeChallengeIntro(row.title)
       expandedRows.value.push(row.title)
     }
   }
@@ -682,6 +686,28 @@ const getEmbedVideoUrl = videoUrl => {
     console.error('Invalid video URL', e)
   }
   return ''
+}
+
+// 挑战类型选择处理函数
+const handleChallengeTypeChange = item => {
+  // 挑战类型埋点 - 传递实际的challengeType数值
+  trackType6._trackHomeChallengeType(item.value.toString())
+  challengeType.value = item.value
+}
+
+// 账户类型选择处理函数
+const handleAccountTypeChange = item => {
+  // 账户类型埋点 - 传递与AccountSection.vue一致的accountType值
+  const accountType = item.value === 100 ? 'basic' : 'pro'
+  trackType6._trackHomeAccountType(accountType)
+  leverage.value = item.value
+}
+
+// 账户余额选择处理函数
+const handleAccountBalanceChange = item => {
+  // 账户余额埋点 - 传递实际的balance数值
+  trackType6._trackHomeAccountBalance(item.value.toString())
+  balance.value = item.value
 }
 
 const handleStartChallenge = () => {

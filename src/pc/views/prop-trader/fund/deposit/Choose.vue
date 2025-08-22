@@ -16,6 +16,7 @@ import { useBaseInfoStore } from '@/stores/base-info'
 import { getCurrencyTypeApi } from '@/server/api/get-currency-type'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const props = defineProps({
   getImgList: {
@@ -43,12 +44,16 @@ const init = async () => {
 init()
 
 const handleChoose = item => {
+  // 添加用户中心>Fund>Deposit Funds>资金类型埋点
+  trackType6._trackFundDepositType(item.currencyName || item.currency.toString())
+
   if (item.currency === 99) {
     ElMessageBox.alert(t('PC.PROP_TRADER.FUND.DEPOSIT.temporarily'), 'TIP', {
       confirmButtonText: 'OK'
     })
     return
   }
+
   emits('choose', item)
 }
 </script>
@@ -61,20 +66,23 @@ const handleChoose = item => {
   margin-bottom: 24px;
   cursor: pointer;
   transition: all 0.3s;
+
   .img-list {
     display: flex;
     justify-content: center;
     align-items: center;
+
     img {
       height: 52px;
       margin: 0 10px;
     }
   }
+
   .curreny-text {
-    font-size: 14px;
     margin-top: 15px;
-    text-align: center;
     color: #fff;
+    font-size: 14px;
+    text-align: center;
   }
 }
 </style>

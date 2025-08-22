@@ -117,6 +117,7 @@
     :content="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.DESCRIPTION')"
     :confirmText="t('ME.PAY_OUT.PAYOUT_NOT_AVAILABLE.PRIMARY_BUTTON_TEXT')"
     @confirm="handleStartChallenge"
+    @close="handlePayoutPopupClose"
   />
 </template>
 
@@ -132,6 +133,7 @@ import { ROUTES } from '@/constants/routes'
 import { withdrawablePropAccountApi } from '@/server/api/withdrawable-prop-account'
 import DetailDialog from './DetailDialog.vue'
 import InfoPopover from '@/pc/components/common/InfoPopover.vue'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const router = useRouter()
 const route = useRoute()
@@ -201,6 +203,9 @@ const requestPayoutLoading = ref(false)
 const handleRequestPayout = async () => {
   if (requestPayoutLoading.value) return
 
+  // 添加用户中心>Payout>Request Payout埋点
+  trackType6._trackPayoutRequest()
+
   requestPayoutLoading.value = true
   try {
     // 检查是否有可提现账户
@@ -227,10 +232,18 @@ const handleRequestPayout = async () => {
 
 // 处理 Start Challenge 按钮点击
 const handleStartChallenge = () => {
-  // TODO: 跳转到挑战页面
+  // 添加用户中心>Payout>窗口>Start Challenge埋点
+  trackType6._trackPayoutStartChallenge()
+
+  // 跳转到挑战页面
   router.push({ name: ROUTES.PC.ADD_CHALLENGE })
-  console.log('Start Challenge clicked')
   payoutNotAvailableVisible.value = false
+}
+
+// 处理Payout弹窗手动关闭
+const handlePayoutPopupClose = () => {
+  // 添加用户中心>Payout>窗口>Close埋点
+  trackType6._trackPayoutClose()
 }
 
 onMounted(() => {

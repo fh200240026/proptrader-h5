@@ -1116,7 +1116,7 @@ defineExpose({
     }
 
     .el-select__placeholder {
-      color: #fff;
+      color: $primary-light-blue;
     }
   }
 

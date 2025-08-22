@@ -61,7 +61,7 @@ export const EVENT_TYPES = {
   HOME_VIDEO_PLAY: 3011, // 主页视频播放点位
   HOME_START_CHALLENGE: 3012, // 主页社区区域start challenge点位
 
-  // 活动页相关 (4001-4010)
+  // 活动页相关 (4001-4011)
   ACTIVITY_LEARN_MORE: 4001, // 活动页learn more点位
   ACTIVITY_LIST: 4002, // 活动页列表点位
   ACTIVITY_START_TRADING: 4003, // 活动页start trading点位
@@ -72,11 +72,12 @@ export const EVENT_TYPES = {
   HOME_FREE_CHALLENGE_POPUP: 4008, // 首页弹出免费挑战窗口点位
   HOME_FREE_CHALLENGE_CLICK: 4009, // 首页窗口点击免费挑战点位
   PROMOTION_TAB: 4010, // Promotion的tab栏点位
+  HOME_FREE_CHALLENGE_CLOSE: 4011, // 关闭首页免费挑战窗口点位
 
   // affiliate页相关 (5001)
   AFFILIATE_LEARN_MORE: 5001, // affiliate页learn more点位
 
-  // 用户中心相关 (6001-6011)
+  // 用户中心相关 (6001-6028)
   USER_CENTER_HOME: 6001, // 用户中心侧边栏Home点位
   USER_CENTER_HOME_START: 6002, // 用户中心>Home顶部>start challenge点位
   USER_CENTER_FREE_CHALLENGE: 6003, // 用户中心>Home>free challenge 点位
@@ -89,6 +90,22 @@ export const EVENT_TYPES = {
   USER_CENTER_AFFILIATE: 6010, // 用户中心Affiliate点位
   USER_CENTER_BECOME_AFFILIATE: 6011, // 用户中心>Affiliate>Become Affiliate点位
   USER_CENTER_VERIFY: 6012, // 用户中心右上角>Verify点位
+  USER_CENTER_HOME_CHALLENGE_INTRO: 6013, // 用户中心>home>挑战类型简介点位
+  USER_CENTER_HOME_CHALLENGE_TYPE: 6014, // 用户中心>Home>Challenge Type点位
+  USER_CENTER_HOME_ACCOUNT_TYPE: 6015, // 用户中心>Home>Account Type点位
+  USER_CENTER_HOME_ACCOUNT_BALANCE: 6016, // 用户中心>Home>Account Balance点位
+  USER_CENTER_ACCOUNTS_LOGIN_INFO: 6017, // 用户中心>Accounts Overview>Login Info点位
+  USER_CENTER_ACCOUNTS_DETAIL: 6018, // 用户中心>Accounts Overview>Detail点位
+  USER_CENTER_PAYOUT: 6019, // 用户中心>Payout点位
+  USER_CENTER_PAYOUT_REQUEST: 6020, // 用户中心>Payout>Request Payout点位
+  USER_CENTER_PAYOUT_START_CHALLENGE: 6021, // 用户中心>Payout>窗口>Start Challenge点位
+  USER_CENTER_PAYOUT_CLOSE: 6022, // 用户中心>Payout>窗口>Close点位
+  USER_CENTER_BILLING: 6023, // 用户中心>Billing点位
+  USER_CENTER_BILLING_TYPE: 6024, // 用户中心>Billing>账单类型点位
+  USER_CENTER_LEADERBOARD: 6025, // 用户中心>Leaderboard点位
+  USER_CENTER_LEADERBOARD_TYPE: 6026, // 用户中心>Leaderboard>排行榜类类型点位
+  USER_CENTER_FUND_DEPOSIT: 6027, // 用户中心>Fund>Deposit Funds点位
+  USER_CENTER_FUND_DEPOSIT_TYPE: 6028, // 用户中心>Fund>Deposit Funds>资金类型点位
 
   // 注册页相关 (7001-7004)
   REGISTER_WHATSAPP: 7001, // 注册页>Whatsapp点位
@@ -184,9 +201,9 @@ export function saveEventTrackingLogApi(params) {
  * trackType1: 购买挑战页面相关 (1001-1007)
  * trackType2: 头部导航相关 (2001-2005)
  * trackType3: 主页相关 (3001-3012)
- * trackType4: 活动页相关 (4001-4009)
+ * trackType4: 活动页相关 (4001-4011)
  * trackType5: affiliate页相关 (5001)
- * trackType6: 用户中心相关 (6001-6011)
+ * trackType6: 用户中心相关 (6001-6028)
  * trackType7: 注册页相关 (7001-7004)
  */
 
@@ -336,7 +353,7 @@ export const trackType3 = {
 }
 
 /**
- * 埋点追踪：活动页相关 (4001-4010)
+ * 埋点追踪：活动页相关 (4001-4011)
  */
 export const trackType4 = {
   // 活动页learn more埋点
@@ -400,6 +417,12 @@ export const trackType4 = {
   _trackPromotionTab: () =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.PROMOTION_TAB
+    }),
+
+  // 关闭首页免费挑战窗口埋点
+  _trackFreeChallengeClose: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.HOME_FREE_CHALLENGE_CLOSE
     })
 }
 
@@ -415,7 +438,7 @@ export const trackType5 = {
 }
 
 /**
- * 埋点追踪：用户中心相关 (6001-6011)
+ * 埋点追踪：用户中心相关 (6001-6028)
  */
 export const trackType6 = {
   // 用户中心侧边栏Home埋点
@@ -489,6 +512,109 @@ export const trackType6 = {
   _trackVerify: () =>
     saveEventTrackingLogApi({
       eventType: EVENT_TYPES.USER_CENTER_VERIFY
+    }),
+
+  // 用户中心>home>挑战类型简介埋点
+  _trackHomeChallengeIntro: challengeType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_HOME_CHALLENGE_INTRO,
+      eventRemark: challengeType
+    }),
+
+  // 用户中心>Home>Challenge Type埋点
+  _trackHomeChallengeType: challengeType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_HOME_CHALLENGE_TYPE,
+      eventRemark: challengeType
+    }),
+
+  // 用户中心>Home>Account Type埋点
+  _trackHomeAccountType: accountType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_HOME_ACCOUNT_TYPE,
+      eventRemark: accountType
+    }),
+
+  // 用户中心>Home>Account Balance埋点
+  _trackHomeAccountBalance: balance =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_HOME_ACCOUNT_BALANCE,
+      eventRemark: balance
+    }),
+
+  // 用户中心>Accounts Overview>Login Info埋点
+  _trackAccountsLoginInfo: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_ACCOUNTS_LOGIN_INFO
+    }),
+
+  // 用户中心>Accounts Overview>Detail埋点
+  _trackAccountsDetail: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_ACCOUNTS_DETAIL
+    }),
+
+  // 用户中心>Payout埋点
+  _trackPayout: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_PAYOUT
+    }),
+
+  // 用户中心>Payout>Request Payout埋点
+  _trackPayoutRequest: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_PAYOUT_REQUEST
+    }),
+
+  // 用户中心>Payout>窗口>Start Challenge埋点
+  _trackPayoutStartChallenge: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_PAYOUT_START_CHALLENGE
+    }),
+
+  // 用户中心>Payout>窗口>Close埋点
+  _trackPayoutClose: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_PAYOUT_CLOSE
+    }),
+
+  // 用户中心>Billing埋点
+  _trackBilling: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_BILLING
+    }),
+
+  // 用户中心>Billing>账单类型埋点
+  _trackBillingType: billingType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_BILLING_TYPE,
+      eventRemark: billingType
+    }),
+
+  // 用户中心>Leaderboard埋点
+  _trackLeaderboard: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_LEADERBOARD
+    }),
+
+  // 用户中心>Leaderboard>排行榜类类型埋点
+  _trackLeaderboardType: leaderboardType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_LEADERBOARD_TYPE,
+      eventRemark: leaderboardType
+    }),
+
+  // 用户中心>Fund>Deposit Funds埋点
+  _trackFundDeposit: () =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_FUND_DEPOSIT
+    }),
+
+  // 用户中心>Fund>Deposit Funds>资金类型埋点
+  _trackFundDepositType: currencyType =>
+    saveEventTrackingLogApi({
+      eventType: EVENT_TYPES.USER_CENTER_FUND_DEPOSIT_TYPE,
+      eventRemark: currencyType
     })
 }
 

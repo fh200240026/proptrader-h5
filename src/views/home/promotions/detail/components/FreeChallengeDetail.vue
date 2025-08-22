@@ -1,11 +1,6 @@
 <template>
   <div class="free-challenge-detail">
-    <nav-bar
-      :title="`Activity`"
-      :show-back="true"
-      :callback="handleGoBack"
-      bg-color="transparent"
-    />
+    <nav-bar :title="`Activity`" :show-back="true" :callback="handleGoBack" bg-color="#0d0e0f" />
     <!-- 可滚动内容区域（包含banner和主内容） -->
     <div class="scrollable-content">
       <!-- 顶部横幅区域 -->
@@ -187,19 +182,17 @@
           </div>
 
           <!-- 挑战按钮区域 -->
-          <div class="challenge-now-container">
+          <div
+            v-if="!isUserParticipated && promotion?.isParticipate !== 1"
+            class="challenge-now-container"
+          >
             <div class="challenge-now-content">
               <div class="challenge-text-area">
                 <div class="main-challenge-text">Start Free Challenge Now</div>
                 <div class="sub-challenge-text">Challenge now !</div>
               </div>
             </div>
-            <!-- v-if="!isUserParticipated && promotion?.isParticipate !== 1" -->
-            <button
-              v-if="!isUserParticipated && promotion?.isParticipate !== 1"
-              class="btn-arrow-right"
-              @click="handleStartChallenge"
-            >
+            <button class="btn-arrow-right" @click="handleStartChallenge">
               <el-icon><ArrowRightBold /></el-icon>
             </button>
           </div>
