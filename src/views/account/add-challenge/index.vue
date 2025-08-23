@@ -207,9 +207,16 @@
                             v-if="
                               ['first', 'Just $9.99'].find(key =>
                                 getBalanceOption(amount).promotions.includes(key)
-                              )
+                              ) || [1, 2].includes(getBalanceOption(amount)?.receiveState)
                             "
                             class="tag tag-green"
+                            style="pointer-events: auto"
+                          >
+                            {{ getBalanceOption(amount).promotions }}
+                          </div>
+                          <div
+                            v-else-if="[0, 3].includes(getBalanceOption(amount)?.receiveState)"
+                            class="tag tag-red"
                             style="pointer-events: auto"
                           >
                             {{ getBalanceOption(amount).promotions }}
@@ -528,7 +535,7 @@
       <van-button
         class="confirm-button"
         :loading="addChallengeLoading"
-        :disabled="addChallengeLoading"
+        :disabled="addChallengeLoading || confirmButtonDisabled"
         @click="onConfirm"
       >
         {{ confirmButtonText }}
@@ -869,6 +876,14 @@ const onConfirm = async () => {
       trackType1._trackFree()
     } else {
       trackType1._trackConfirmPayment()
+    }
+
+    // 如果选择的2Step的1K产品，receiveState=2则跳转到字段contactLink返回的链接
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    const contactLink = getBalanceOption(formData.balance)?.contactLink
+    if (formData.challengeType === 0 && formData.balance === 1000 && receiveState === 2) {
+      contactLink && window.open(contactLink, '_blank')
+      return
     }
 
     addChallengeLoading.value = true
@@ -1690,9 +1705,30 @@ const displayOriginalPrice = computed(() => {
 
 // 确认按钮文案：当原生价格(currentPrice)为0时显示 Free Challenge
 const confirmButtonText = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return (
+      {
+        0: 'Participated',
+        1: 'Free Challenge',
+        2: 'Contact account manager',
+        3: 'Device Already Claimed'
+      }[receiveState] || 'Free Challenge'
+    )
+  }
   return Number(currentPrice.value) === 0
     ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE')
     : t('ADD_CHALLENGE.BUTTON.CONFIRM')
+})
+// 确认按钮文案是否disabled
+const confirmButtonDisabled = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return [0, 3].includes(receiveState)
+  }
+  return false
 })
 
 // 添加一个新的计算函数来检查同一行是否所有卡片都没有标签
@@ -2046,6 +2082,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               &.tag-green {
                 width: fit-content;
                 background: #53b54e;
+                color: #fff;
+                border-radius: 0 4px 4px 0;
+                font-size: 9px;
+              }
+
+              &.tag-red {
+                width: fit-content;
+                background: #c44721;
                 color: #fff;
                 border-radius: 0 4px 4px 0;
                 font-size: 9px;

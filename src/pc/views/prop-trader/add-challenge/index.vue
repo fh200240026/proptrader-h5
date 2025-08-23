@@ -124,7 +124,16 @@
           <div class="balance-container">
             <div v-for="amount in balanceAmounts" :key="amount" class="balance-item-wrapper">
               <!-- 促销标签 -->
-              <div class="promotion-tag" v-if="getBalanceOption(amount)?.promotions">
+              <div
+                :class="[
+                  'promotion-tag',
+                  {
+                    'tag-green': [1, 2].includes(getBalanceOption(amount)?.receiveState),
+                    'tag-red': [0, 3].includes(getBalanceOption(amount)?.receiveState)
+                  }
+                ]"
+                v-if="getBalanceOption(amount)?.promotions"
+              >
                 {{ getBalanceOption(amount).promotions }}
               </div>
               <el-button
@@ -494,7 +503,7 @@
           size="large"
           class="confirm-button"
           :loading="addChallengeLoading"
-          :disabled="addChallengeLoading"
+          :disabled="addChallengeLoading || confirmButtonDisabled"
           @click="handleConfirm"
         >
           {{ confirmButtonText }}
@@ -707,9 +716,30 @@ const currentPrice = computed(() => {
 
 // 确认按钮文案：原生价格为0时显示 Free Challenge
 const confirmButtonText = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return (
+      {
+        0: 'Participated',
+        1: 'Free Challenge',
+        2: 'Contact account manager',
+        3: 'Device Already Claimed'
+      }[receiveState] || 'Free Challenge'
+    )
+  }
   return Number(currentPrice.value) === 0
     ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE')
     : t('ADD_CHALLENGE.BUTTON.CONFIRM')
+})
+// 确认按钮文案是否disabled
+const confirmButtonDisabled = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return [0, 3].includes(receiveState)
+  }
+  return false
 })
 
 // Platform 图标资源
@@ -1110,6 +1140,14 @@ const handleConfirm = async () => {
       trackType1._trackFree()
     } else {
       trackType1._trackConfirmPayment()
+    }
+
+    // 如果选择的2Step的1K产品，receiveState=2则跳转到字段contactLink返回的链接
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    const contactLink = getBalanceOption(formData.balance)?.contactLink
+    if (formData.challengeType === 0 && formData.balance === 1000 && receiveState === 2) {
+      contactLink && window.open(contactLink, '_blank')
+      return
     }
 
     addChallengeLoading.value = true
@@ -1704,6 +1742,12 @@ defineOptions({
         border-radius: 0 4px 4px 0;
         white-space: nowrap;
         pointer-events: none;
+        &.tag-green {
+          background: #53b54e;
+        }
+        &.tag-red {
+          background: #c44721;
+        }
       }
     }
   }

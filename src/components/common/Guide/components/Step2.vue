@@ -63,7 +63,7 @@ onMounted(async () => {
 
   .card-container {
     position: absolute;
-    top: 22px;
+    top: 84px;
     left: 14px;
     &::before {
       content: '';
@@ -186,8 +186,8 @@ onMounted(async () => {
   }
   .img-con {
     position: absolute;
-    right: 14px;
-    top: 90px;
+    right: 24px;
+    top: 162px;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
