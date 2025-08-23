@@ -1332,7 +1332,7 @@ const setAccountType = () => {
 // 设置默认余额
 const setDefaultBalance = () => {
   const availableAmounts = balanceAmounts.value || []
-  const balanceFromQuery = Number(route.query.balance)
+  const balanceFromQuery = Number(route.query.balance || 2000)
 
   // 如果 URL 中有余额参数且在可选范围内，则使用该余额
   if (balanceFromQuery && availableAmounts.includes(balanceFromQuery)) {
@@ -1856,6 +1856,9 @@ defineOptions({
       &:hover,
       &:active {
         opacity: 0.8;
+      }
+      &.is-disabled {
+        opacity: 0.6;
       }
     }
   }

@@ -2811,6 +2811,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
   transform: translateX(-50%);
   border-radius: 2px;
+  z-index: 999;
 
   // border: 1px solid $primary-color;
   border: 0.5px solid #57708f;

@@ -221,7 +221,7 @@ onMounted(async () => {
     }
     .swiper-con {
       width: 100vw;
-      transform: translate(14px, 70px);
+      transform: translate(24px, 15px);
       padding: 0 14px;
       img {
         width: 100%;

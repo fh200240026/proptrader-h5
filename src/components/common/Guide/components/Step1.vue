@@ -232,7 +232,7 @@ const emit = defineEmits(['skip', 'next'])
     }
     .swiper-con {
       width: 100vw;
-      transform: translate(-22px, 60px);
+      transform: translate(-22px, 20px);
       padding: 0 14px;
       img {
         width: 100%;
