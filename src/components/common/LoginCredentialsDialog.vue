@@ -261,8 +261,6 @@ import ChangePasswordDialog from './ChangePasswordDialog.vue'
 import InfoDialog from './InfoDialog.vue'
 import VideoDialog from './VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
-import { useDownloadStore } from '@/stores/download'
-import { asyncWindowOpen } from '@/utils/window-utils'
 import { _formatText } from '@/utils'
 import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TYPE_METHOD } from '@/constants/enums'
@@ -291,7 +289,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue'])
-const downloadStore = useDownloadStore()
 
 // 视频弹窗
 const showVideoDialog = ref(false)
@@ -315,7 +312,8 @@ const platformData = ref({
   host: '',
   androidUrl: '',
   iosUrl: '',
-  webUrl: ''
+  webUrl: '',
+  winUrl: ''
 })
 
 // 选中的平台
@@ -500,7 +498,8 @@ const resetPlatformData = () => {
     host: '',
     androidUrl: '',
     iosUrl: '',
-    webUrl: ''
+    webUrl: '',
+    winUrl: ''
   }
 }
 
@@ -526,7 +525,8 @@ const fetchPasswords = async () => {
       host: data.host || '',
       androidUrl: data.androidUrl || '',
       iosUrl: data.iosUrl || '',
-      webUrl: data.webUrl || ''
+      webUrl: data.webUrl || '',
+      winUrl: data.winUrl || ''
     }
     return
   }
@@ -639,43 +639,23 @@ const showInfoDialog = info => {
   currentDialogInfo.value = info
 }
 
-// 获取下载链接
-onMounted(async () => {
-  try {
-    await downloadStore.fetchDownloadLinks()
-  } catch (error) {
-    showToast({
-      message: t('ERRORS.FETCH_DOWNLOAD_LINKS'),
-      position: 'middle'
-    })
-  }
-})
-
 const handleDownload = async platform => {
-  // 优先使用API返回的下载链接
-  let link = ''
+  console.log('platformData: ', platformData.value)
+  console.log('platform: ', platform)
 
-  if (platform === 'android' && platformData.value.androidUrl) {
-    link = platformData.value.androidUrl
-  } else if (platform === 'ios' && platformData.value.iosUrl) {
-    link = platformData.value.iosUrl
-  } else if (platform === 'web' && platformData.value.webUrl) {
-    link = platformData.value.webUrl
-  } else {
-    // 如果API没有返回对应链接，使用默认链接
-    const defaultLinks = {
-      android: downloadStore.downloadLinks.android,
-      ios: downloadStore.downloadLinks.ios,
-      windows: downloadStore.downloadLinks.windows,
-      mac: downloadStore.downloadLinks.mac,
-      web: 'https://webtrading.vebson.com'
-    }
-    link = defaultLinks[platform]
+  // 完全使用 get-password.js 返回的下载链接
+  const platformLinks = {
+    android: platformData.value.androidUrl,
+    ios: platformData.value.iosUrl,
+    web: platformData.value.webUrl,
+    windows: platformData.value.winUrl,
+    mac: platformData.value.iosUrl // Mac 使用 iOS 链接
   }
+
+  const link = platformLinks[platform]
 
   if (link) {
     try {
-      // await asyncWindowOpen(link)
       window.open(link, '_blank')
     } catch (error) {
       showToast({

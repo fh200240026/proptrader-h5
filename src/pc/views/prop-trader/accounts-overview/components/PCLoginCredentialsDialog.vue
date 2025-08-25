@@ -9,7 +9,7 @@
     class="pc-login-credentials-dialog-custom"
     :close-on-click-modal="false"
   >
-    <div v-el-loading="{ show: isLoadingLinks, height: '100%' }" class="login-credentials-content">
+    <div class="login-credentials-content">
       <!-- 内部标题 -->
       <h2 class="dialog-inner-title">{{ currentPlatformInfo.title }}</h2>
 
@@ -253,7 +253,6 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { getPasswordApi } from '@/server/api/get-password'
-import { getDownloadLinkApi } from '@/server/api/get-download-link'
 import {
   View,
   Hide,
@@ -306,14 +305,6 @@ const tooltipStyle = computed(() => {
     maxWidth: '350px'
   }
 })
-const downloadLinks = ref({
-  windows: '',
-  mac: '',
-  ios: '',
-  android: '',
-  web: 'https://webtrading.vebson.com' // web链接固定
-})
-const isLoadingLinks = ref(false)
 
 // 平台信息
 const platformData = ref({
@@ -556,35 +547,6 @@ const fetchPasswords = async () => {
   }
 }
 
-// 获取下载链接
-const fetchDownloadLinks = async () => {
-  // if (isLoadingLinks.value) return
-
-  try {
-    isLoadingLinks.value = true
-    const response = await getDownloadLinkApi()
-    if (response?.data) {
-      downloadLinks.value = {
-        ...downloadLinks.value,
-        windows: response.data.windows || '',
-        mac: response.data.mac || '',
-        ios: response.data.ios || '',
-        android: response.data.android || ''
-      }
-    }
-  } catch (error) {
-    console.error('Failed to fetch download links:', error)
-    ElMessage.error(t('ERRORS.FETCH_DOWNLOAD_LINKS') || 'Failed to fetch download links')
-  } finally {
-    isLoadingLinks.value = false
-  }
-}
-
-// 在组件挂载时获取下载链接
-onMounted(() => {
-  fetchDownloadLinks()
-})
-
 const getVisibilityState = type => {
   if (type === 'master-password') return masterPasswordVisible.value
   if (type === 'read-only-password') return readOnlyPasswordVisible.value
@@ -664,28 +626,21 @@ const switchPlatform = platformValue => {
 }
 
 const handleDownload = platform => {
-  // 优先使用API返回的下载链接
-  let link = ''
+  // 完全使用 get-password.js 返回的下载链接
+  console.log('handleDownload called with platform:', platform)
+  console.log('platformData.value:', platformData.value)
 
-  if (platform === 'windows' && currentPlatformData.value.winUrl) {
-    link = currentPlatformData.value.winUrl
-  } else if (platform === 'android' && currentPlatformData.value.androidUrl) {
-    link = currentPlatformData.value.androidUrl
-  } else if (platform === 'ios' && currentPlatformData.value.iosUrl) {
-    link = currentPlatformData.value.iosUrl
-  } else if (platform === 'web' && currentPlatformData.value.webUrl) {
-    link = currentPlatformData.value.webUrl
-  } else {
-    // 如果API没有返回对应链接，使用默认链接
-    const defaultLinks = {
-      windows: downloadLinks.value.windows,
-      mac: downloadLinks.value.mac,
-      android: downloadLinks.value.android,
-      ios: downloadLinks.value.ios,
-      web: 'https://webtrading.vebson.com'
-    }
-    link = defaultLinks[platform]
+  const platformLinks = {
+    windows: platformData.value.winUrl,
+    android: platformData.value.androidUrl,
+    ios: platformData.value.iosUrl,
+    mac: platformData.value.iosUrl, // Mac 使用 iOS 链接
+    web: platformData.value.webUrl
   }
+
+  const link = platformLinks[platform]
+
+  console.log('Selected download link:', link)
 
   if (link) {
     try {
@@ -695,6 +650,7 @@ const handleDownload = platform => {
       ElMessage.error(t('ERRORS.OPEN_DOWNLOAD_LINK'))
     }
   } else {
+    console.error('No download link available for platform:', platform)
     ElMessage.error(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
   }
 }
