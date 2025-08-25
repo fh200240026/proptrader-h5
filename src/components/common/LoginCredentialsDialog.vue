@@ -215,7 +215,7 @@
               </div>
             </div>
             <!-- Web平台跳转按钮 -->
-            <div v-if="selectedPlatform === 2" class="web-start-wrapper">
+            <div class="web-start-wrapper">
               <button class="start-web-button" @click="handleDownload('web')">
                 {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.START_TRADING_NOW') }}
               </button>
@@ -336,14 +336,16 @@ const androidIcon = new URL('@/assets/images/common/icon-android.png', import.me
 const availablePlatforms = computed(() => {
   const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
-  const webPlatform = { value: 2, name: 'web', icon: webIcon }
+  // const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
   if (platformData.value.tradePlatform === 0) {
     // MT5账户显示：Web + MT5
-    return [webPlatform, mt5Platform]
+    // return [webPlatform, mt5Platform]
+    return [mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
-    return [fortexPlatform, webPlatform, mt5Platform]
+    // return [fortexPlatform, webPlatform, mt5Platform]
+    return [fortexPlatform, mt5Platform]
   }
 
   // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
@@ -359,11 +361,11 @@ const platformGroups = computed(() => {
   }
 
   // 如果是免费账户且有MT5平台，将MT5单独放在第二行
-  if (platformData.value.tradePlatform === 1 && platforms.some(p => p.value === 0)) {
-    const mt5Platform = platforms.find(p => p.value === 0)
-    const otherPlatforms = platforms.filter(p => p.value !== 0)
-    return [otherPlatforms, [mt5Platform]]
-  }
+  // if (platformData.value.tradePlatform === 1 && platforms.some(p => p.value === 0)) {
+  //   const mt5Platform = platforms.find(p => p.value === 0)
+  //   const otherPlatforms = platforms.filter(p => p.value !== 0)
+  //   return [otherPlatforms, [mt5Platform]]
+  // }
 
   // 其他情况，所有平台放在一行
   return [platforms]
