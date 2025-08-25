@@ -18,7 +18,9 @@
         :class="{
           normal: account.type === ACCOUNT_TYPE_METHOD.PROP_TRADER,
           free: account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT,
-          'pay-later': account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT
+          'pay-later': account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT,
+          'two-tabs-challenge': account.challengeType === 1,
+          'single-tab-challenge': account.challengeType === 3
         }"
       >
         <!-- 步骤TAB栏 - 现在移到每个账户卡片内部 -->
@@ -84,7 +86,10 @@
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
               </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 1 }"
+              >
                 {{ getStepTabText(account, 1) }}
               </div>
             </div>
@@ -152,7 +157,10 @@
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
               </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 2 }"
+              >
                 {{ getStepTabText(account, 2) }}
               </div>
             </div>
@@ -218,7 +226,10 @@
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
               </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 3 }"
+              >
                 {{ getStepTabText(account, 3) }}
               </div>
             </div>
@@ -226,109 +237,111 @@
         </div>
 
         <!-- 账户信息 -->
-        <div class="account-card-content">
-          <div class="info-row">
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
-              <!-- <span class="label"
+        <div class="account-card-content-wrapper">
+          <div class="account-card-content">
+            <div class="info-row">
+              <div class="info-item">
+                <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
+                <!-- <span class="label"
                 >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
               > -->
-              <span
-                class="payment-method pay-later-method"
-                v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
-              >
-                {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
-              </span>
-              <span
-                class="payment-method free-method"
-                v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
-                >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
-              >
-              <span class="payment-method normal-method" v-else>{{
-                t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
-              }}</span>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
-              <span class="value">${{ account.balance }}</span>
-            </div>
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
-              <span class="value">{{
-                Number(account.challengeType) === 1
-                  ? t('HOME.ACCOUNTSIZE.ONE_STEP')
-                  : Number(account.challengeType) === 3
-                    ? t('HOME.ACCOUNTSIZE.INSTANT')
-                    : t('HOME.ACCOUNTSIZE.TWO_STEP')
-              }}</span>
-            </div>
-          </div>
-
-          <!-- 分隔线 -->
-          <div class="divider-line"></div>
-
-          <!-- 根据当前显示的步骤显示相应的目标信息 -->
-          <div class="trading-goals">
-            <!-- 简化布局，直接展示目标数值，没有进度条 -->
-            <div class="trading-goals-container">
-              <div class="goals-column">
-                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('profitTarget', account)"
-                    />
-                  </div>
-                  <div class="goal-value profit">
-                    <template v-if="getActiveStepTarget(account) === 'N/A'">{{
-                      getActiveStepTarget(account)
-                    }}</template>
-                    <template v-else>$ {{ getActiveStepTarget(account) }}</template>
-                  </div>
-                </div>
-                <div class="goal-box">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxDailyLoss', account)"
-                    />
-                  </div>
-                  <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
-                </div>
+                <span
+                  class="payment-method pay-later-method"
+                  v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
+                >
+                  {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
+                </span>
+                <span
+                  class="payment-method free-method"
+                  v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
+                  >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
+                >
+                <span class="payment-method normal-method" v-else>{{
+                  t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
+                }}</span>
               </div>
-              <div class="goals-column">
-                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('minTradingDays', account)"
-                    />
+            </div>
+
+            <div class="info-row">
+              <div class="info-item">
+                <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
+                <span class="value">${{ account.balance }}</span>
+              </div>
+              <div class="info-item">
+                <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
+                <span class="value">{{
+                  Number(account.challengeType) === 1
+                    ? t('HOME.ACCOUNTSIZE.ONE_STEP')
+                    : Number(account.challengeType) === 3
+                      ? t('HOME.ACCOUNTSIZE.INSTANT')
+                      : t('HOME.ACCOUNTSIZE.TWO_STEP')
+                }}</span>
+              </div>
+            </div>
+
+            <!-- 分隔线 -->
+            <div class="divider-line"></div>
+
+            <!-- 根据当前显示的步骤显示相应的目标信息 -->
+            <div class="trading-goals">
+              <!-- 简化布局，直接展示目标数值，没有进度条 -->
+              <div class="trading-goals-container">
+                <div class="goals-column">
+                  <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('profitTarget', account)"
+                      />
+                    </div>
+                    <div class="goal-value profit">
+                      <template v-if="getActiveStepTarget(account) === 'N/A'">{{
+                        getActiveStepTarget(account)
+                      }}</template>
+                      <template v-else>$ {{ getActiveStepTarget(account) }}</template>
+                    </div>
                   </div>
-                  <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
+                  <div class="goal-box">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('maxDailyLoss', account)"
+                      />
+                    </div>
+                    <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
+                  </div>
                 </div>
-                <div class="goal-box">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxTotalLoss', account)"
-                    />
+                <div class="goals-column">
+                  <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('minTradingDays', account)"
+                      />
+                    </div>
+                    <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
                   </div>
-                  <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
+                  <div class="goal-box">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('maxTotalLoss', account)"
+                      />
+                    </div>
+                    <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -494,7 +507,7 @@ import { showToast } from 'vant'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
-import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
+import ResetAccountDialog from './ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import VideoDialog from '@/components/common/VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
@@ -1266,11 +1279,11 @@ const getStepTabText = (account, step) => {
   else if (step === 3) baseText = t('ACCOUNT_LIST.TABS.FINAL')
 
   // 只有激活状态才添加后缀
-  if (isActive) {
-    if (step === 1) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
-    if (step === 2) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
-    if (step === 3) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
-  }
+  // if (isActive) {
+  //   if (step === 1) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+  //   if (step === 2) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
+  //   if (step === 3) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
+  // }
 
   // 非激活状态只显示基本文本
   return baseText
@@ -1392,23 +1405,24 @@ const showFortexVideo = url => {
 <style lang="scss" scoped>
 .account-list-v2 {
   padding: 25px 14px;
-
-  // font-family: $font-family-sf-ui-display;
   background: $primary-color-background;
 
+  // font-family: $font-family-sf-ui-display;
+  font-family: Poppins;
+
   // 预加载但不重复声明字体
-  &::after {
-    position: absolute;
-    z-index: -1;
-    width: 0;
-    height: 0;
-    font-family: $font-family-alumnisans-bold;
-    overflow: hidden;
-    content: '';
-  }
+  // &::after {
+  //   position: absolute;
+  //   z-index: -1;
+  //   width: 0;
+  //   height: 0;
+  //   font-family: $font-family-alumnisans-bold;
+  //   overflow: hidden;
+  //   content: '';
+  // }
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
+    font-family: Poppins;
   }
 
   .header {
@@ -1464,7 +1478,7 @@ const showFortexVideo = url => {
     box-sizing: border-box;
 
     // border: 1px solid rgb(255 255 255 / 10%);
-    border-radius: 6px;
+    border-radius: 8px;
     background: #212631;
 
     // &::before {
@@ -1638,7 +1652,11 @@ const showFortexVideo = url => {
 
           .step-text {
             color: #fff;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 600;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
           }
 
           // /* 默认SVG背景 - 右侧阴影 (第一个tab) */
@@ -1762,17 +1780,21 @@ const showFortexVideo = url => {
           justify-content: center;
           align-items: center;
           width: 100%;
-          height: 18px;
+          height: 100%;
           color: $primary-light-blue;
-          font-size: 13px;
+          font-size: 16px;
+          font-weight: 400;
+          text-align: center;
 
           // font-weight: bold;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          text-align: center;
+          font-style: normal;
+          line-height: normal;
+          text-transform: capitalize;
 
-          &.active-step {
+          &.active-step-text {
             line-height: 15px;
           }
         }
@@ -1802,11 +1824,68 @@ const showFortexVideo = url => {
       }
     }
 
-    .account-card-content {
+    .account-card-content-wrapper {
       position: relative;
       margin: 34px 0 0;
-      padding: 15px 20px; /* 添加内容部分的左右padding */
+      padding: 16px 12px; /* 添加内容部分的左右padding */
       background: #212631;
+      border-radius: 8px;
+    }
+
+    .account-card-content {
+      position: relative;
+      padding: 28px 16px; /* 添加内容部分的左右padding */
+      background: #2c313c;
+      border-radius: 8px;
+    }
+
+    &.two-tabs-challenge {
+      .step-tabs .tab-item.active {
+        &:nth-child(1) {
+          width: 187.5px;
+
+          &::before {
+            width: 187.5px;
+            background-image: url('@/assets/images/account/step-tabs-2-1.png');
+          }
+
+          .step-text {
+            margin-left: -10px;
+          }
+        }
+
+        &:nth-child(2) {
+          width: 187.5px;
+
+          &::before {
+            right: 0;
+            left: auto;
+            width: 187.5px;
+            background-image: url('@/assets/images/account/step-tabs-2-2.png');
+            transform: none;
+          }
+
+          .step-text {
+            margin-right: -10px;
+          }
+        }
+      }
+    }
+
+    &.single-tab-challenge {
+      .step-tabs .tab-item.active {
+        &::before {
+          display: none;
+        }
+
+        &:nth-child(1) {
+          .step-text {
+            justify-content: flex-start;
+            text-align: left;
+            margin-left: 30px;
+          }
+        }
+      }
     }
 
     .info-row {
@@ -2066,7 +2145,6 @@ const showFortexVideo = url => {
         justify-content: center;
         width: 100%;
         gap: 11px;
-        margin-top: 15px;
 
         .action-btn {
           min-width: 80px;
