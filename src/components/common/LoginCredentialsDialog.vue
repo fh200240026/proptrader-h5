@@ -71,7 +71,7 @@
           </div>
 
           <!-- Download Buttons - 移到这里 -->
-          <div v-if="!isFreeChallenge || selectedPlatform !== 0">
+          <div v-if="!(platformData.tradePlatform === 1 && selectedPlatform === 0)">
             <div v-if="selectedPlatform !== 2" class="download-buttons">
               <div v-touch class="download-btn" @click="handleDownload('windows')">
                 <img :src="windowsIcon" class="download-icon" alt="Windows" />

@@ -66,7 +66,10 @@
       </div>
 
       <!-- 下载/跳转区域 -->
-      <div v-if="!isFreeChallenge || selectedPlatform !== 0" class="download-section">
+      <div
+        v-if="!(platformData.tradePlatform === 1 && selectedPlatform === 0)"
+        class="download-section"
+      >
         <div v-if="selectedPlatform !== 2" class="download-buttons">
           <el-button
             type="primary"
