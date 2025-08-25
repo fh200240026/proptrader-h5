@@ -724,7 +724,7 @@ const confirmButtonText = computed(() => {
         0: 'Participated',
         1: 'Free Challenge',
         2: 'Contact account manager',
-        3: 'Device Already Claimed'
+        3: 'Already Claimed on This Device'
       }[receiveState] || 'Free Challenge'
     )
   }
