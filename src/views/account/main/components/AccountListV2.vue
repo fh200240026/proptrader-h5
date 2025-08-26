@@ -239,12 +239,28 @@
         <!-- 账户信息 -->
         <div class="account-card-content-wrapper">
           <div class="account-card-content">
-            <div class="info-row">
+            <!-- 时间倒计时区域 -->
+            <div
+              v-if="getTimeLeftData(account).show"
+              class="time-left-container"
+              :class="getTimeLeftColorClass(account)"
+            >
+              <div class="time-left-content">
+                <span class="time-left-label">Time Left :</span>
+                <div class="time-display">
+                  <div class="time-number-box">{{ formatTimeLeft(account).days }}</div>
+                  <span class="time-unit">D :</span>
+                  <div class="time-number-box">{{ formatTimeLeft(account).hours }}</div>
+                  <span class="time-unit">H :</span>
+                  <div class="time-number-box">{{ formatTimeLeft(account).mins }}</div>
+                  <span class="time-unit">M</span>
+                </div>
+              </div>
+            </div>
+            <!-- Account Plan 和 Balance 行 -->
+            <div class="info-row top-row">
               <div class="info-item">
-                <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
-                <!-- <span class="label"
-                >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
-              > -->
+                <span class="label">Account Plan</span>
                 <span
                   class="payment-method pay-later-method"
                   v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
@@ -256,35 +272,50 @@
                   v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
                   >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
                 >
-                <span class="payment-method normal-method" v-else>{{
-                  t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
+                <span class="payment-method normal-method" v-else>Standard Account</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Balance</span>
+                <span class="value">${{ account.balance }}</span>
+              </div>
+            </div>
+
+            <!-- Challenge State 和 Challenge Type 行 -->
+            <div class="info-row">
+              <div class="info-item">
+                <span class="label">Challenge State</span>
+                <span class="value challenge-state" :class="getChallengeStateClass(account)">
+                  {{ getChallengeStateText(account) }}
+                </span>
+              </div>
+              <div class="info-item">
+                <span class="label">Challenge Type</span>
+                <span class="value">{{
+                  Number(account.challengeType) === 1
+                    ? '1 Step'
+                    : Number(account.challengeType) === 3
+                      ? 'Instant'
+                      : '2 Step'
                 }}</span>
               </div>
             </div>
 
-            <div class="info-row">
-              <div class="info-item">
-                <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
-                <span class="value">${{ account.balance }}</span>
-              </div>
-              <div class="info-item">
-                <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
-                <span class="value">{{
-                  Number(account.challengeType) === 1
-                    ? t('HOME.ACCOUNTSIZE.ONE_STEP')
-                    : Number(account.challengeType) === 3
-                      ? t('HOME.ACCOUNTSIZE.INSTANT')
-                      : t('HOME.ACCOUNTSIZE.TWO_STEP')
-                }}</span>
+            <!-- 失败原因（仅在失败状态时显示） -->
+            <div v-if="isAccountFailed(account)" class="failure-reasons-section">
+              <div class="failure-reasons-label">Failure Reasons</div>
+              <div class="failure-reasons-text">
+                {{
+                  account.failReason ||
+                  'Challenge Period Expired Without Completing The Requirements Challenge...'
+                }}
               </div>
             </div>
 
             <!-- 分隔线 -->
-            <div class="divider-line"></div>
+            <!-- <div class="divider-line"></div> -->
 
             <!-- 根据当前显示的步骤显示相应的目标信息 -->
-            <div class="trading-goals">
-              <!-- 简化布局，直接展示目标数值，没有进度条 -->
+            <!-- <div class="trading-goals">
               <div class="trading-goals-container">
                 <div class="goals-column">
                   <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
@@ -344,7 +375,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </div>
 
@@ -507,7 +538,9 @@ import { showToast } from 'vant'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
-import ResetAccountDialog from './ResetAccountDialog.vue'
+// import ResetAccountDialog from './ResetAccountDialog.vue'
+// import ResetAccountDialog from './FreeAccountResetDialog.vue'
+import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import VideoDialog from '@/components/common/VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
@@ -1400,6 +1433,91 @@ const showFortexVideo = url => {
   fortexVideoUrl.value = url
   showFortexVideoDialog.value = true
 }
+
+// 获取Challenge State的文本
+const getChallengeStateText = account => {
+  const { taskState } = account
+
+  switch (taskState) {
+    case ACCOUNT_TASK_STATE.UNCHALLENGED:
+      return 'Unchallenged'
+    case ACCOUNT_TASK_STATE.ONGOING:
+      return 'Ongoing'
+    case ACCOUNT_TASK_STATE.FAILED:
+    case ACCOUNT_TASK_STATE.CANCELED:
+      return 'Failed'
+    default:
+      return 'Unknown'
+  }
+}
+
+// 获取Challenge State的CSS类
+const getChallengeStateClass = account => {
+  const { taskState } = account
+
+  switch (taskState) {
+    case ACCOUNT_TASK_STATE.UNCHALLENGED:
+      return 'state-unchallenged'
+    case ACCOUNT_TASK_STATE.ONGOING:
+      return 'state-ongoing'
+    case ACCOUNT_TASK_STATE.FAILED:
+    case ACCOUNT_TASK_STATE.CANCELED:
+      return 'state-failed'
+    default:
+      return ''
+  }
+}
+
+// 判断账户是否失败
+const isAccountFailed = account => {
+  const { taskState } = account
+  return taskState === ACCOUNT_TASK_STATE.FAILED || taskState === ACCOUNT_TASK_STATE.CANCELED
+}
+
+// 获取时间剩余数据
+const getTimeLeftData = account => {
+  // 在进行中或未挑战状态时显示倒计时
+  const shouldShow =
+    account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+    account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+
+  if (!shouldShow) {
+    return { show: false, minutes: 0 }
+  }
+
+  const validMinutes = account.validMinutes || 0
+  return {
+    show: validMinutes > 0,
+    minutes: validMinutes
+  }
+}
+
+// 格式化时间显示
+const formatTimeLeft = account => {
+  const { minutes } = getTimeLeftData(account)
+
+  if (minutes <= 0) return { days: 0, hours: 0, mins: 0 }
+
+  const days = Math.floor(minutes / (24 * 60))
+  const hours = Math.floor((minutes % (24 * 60)) / 60)
+  const mins = minutes % 60
+
+  return { days, hours, mins }
+}
+
+// 获取时间颜色类
+const getTimeLeftColorClass = account => {
+  const { minutes } = getTimeLeftData(account)
+  const days = minutes / (24 * 60)
+
+  if (days > 15) {
+    return 'time-left-blue'
+  } else if (days > 7) {
+    return 'time-left-orange'
+  } else {
+    return 'time-left-red'
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1505,6 +1623,91 @@ const showFortexVideo = url => {
 
       .action-btn {
         background: rgb(255 255 255 / 10%);
+      }
+    }
+
+    // 时间倒计时区域样式
+    .time-left-container {
+      position: absolute;
+      top: 0; /* 调整位置到step-tabs下方 */
+      left: 0;
+      z-index: 5;
+      width: 251px;
+      height: 24px;
+      border-radius: 6px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+
+      &.time-left-blue {
+        background-image: url('@/assets/images/account/challenge-time-left_blue.png');
+
+        .time-number-box {
+          background: #3b76ec !important; /* 蓝色方块 */
+        }
+      }
+
+      &.time-left-orange {
+        background-image: url('@/assets/images/account/challenge-time-left_orange.png');
+
+        .time-number-box {
+          background: #ed9727 !important; /* 橙色方块 */
+        }
+      }
+
+      &.time-left-red {
+        background-image: url('@/assets/images/account/challenge-time-left_red.png');
+
+        .time-number-box {
+          background: #f44335 !important; /* 红色方块 */
+        }
+      }
+
+      .time-left-content {
+        display: flex;
+        align-items: center;
+        width: 251px;
+        height: 100%;
+        padding: 0 8px;
+        color: #fff;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: capitalize;
+
+        .time-left-label {
+          margin-right: 4px;
+        }
+
+        .time-display {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+
+          .time-number-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 18px;
+            padding: 0 2px;
+            border-radius: 2px;
+            background: #3b76ec;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: normal;
+          }
+
+          .time-unit {
+            // margin: 0 2px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+          }
+        }
       }
     }
 
@@ -1826,7 +2029,7 @@ const showFortexVideo = url => {
 
     .account-card-content-wrapper {
       position: relative;
-      margin: 34px 0 0;
+      margin: 34px 0 0; /* 增加上边距为时间倒计时留空间 */
       padding: 16px 12px; /* 添加内容部分的左右padding */
       background: #212631;
       border-radius: 8px;
@@ -1834,7 +2037,10 @@ const showFortexVideo = url => {
 
     .account-card-content {
       position: relative;
-      padding: 28px 16px; /* 添加内容部分的左右padding */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 16px 14px; /* 添加内容部分的左右padding */
       background: #2c313c;
       border-radius: 8px;
     }
@@ -1895,32 +2101,81 @@ const showFortexVideo = url => {
       justify-content: space-between;
       flex-wrap: wrap;
 
-      &:not(:last-child) {
+      &.top-row {
         margin-bottom: 12px;
       }
 
-      &:first-child .info-item:first-child {
-        width: 100%;
+      &.bottom-row {
+        margin-bottom: 16px;
       }
 
       .info-item {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 48%; // 确保两列布局
 
         .label {
-          color: #fff;
-          font-size: 13px;
-          font-weight: 800;
+          color: $primary-light-blue;
+          font-size: 14px;
+          font-weight: 400;
+          margin-right: 8px;
+          font-style: normal;
           line-height: normal;
+          text-transform: capitalize;
         }
 
         .value {
-          margin-left: 8px;
           color: #fff;
-          font-size: 13px;
+          font-size: 14px;
           font-weight: bold;
+          font-weight: 500;
+          font-style: normal;
           line-height: normal;
+          text-transform: capitalize;
+
+          &.challenge-state {
+            // &.state-failed {
+            //   color: #ff4d4f; // 红色表示失败
+            // }
+
+            // &.state-ongoing {
+            //   color: #52c41a; // 绿色表示进行中
+            // }
+
+            // &.state-unchallenged {
+            //   color: #faad14; // 黄色表示未挑战
+            // }
+          }
         }
+      }
+    }
+
+    // 失败原因区域样式
+    .failure-reasons-section {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 2px solid #ff4d4f; // 红色边框
+      border-radius: 8px;
+      background: rgb(255 77 79 / 10%); // 淡红色背景
+
+      .failure-reasons-label {
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: normal;
+        margin-bottom: 8px;
+      }
+
+      .failure-reasons-text {
+        color: #fff;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.4;
+        word-wrap: break-word;
+        word-break: break-all;
       }
     }
 
@@ -1933,7 +2188,6 @@ const showFortexVideo = url => {
       font-size: 13px;
       font-weight: 500;
       border-radius: 4px;
-      margin-left: 8px;
       border: none;
     }
 

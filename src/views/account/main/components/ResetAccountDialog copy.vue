@@ -1,38 +1,41 @@
 <template>
   <teleport to="body">
     <transition name="fade">
-      <div v-if="modelValue" class="reset-account-dialog-overlay" @click.self="handleCancel">
-        <div class="reset-account-dialog-content">
-          <div class="header">
-            <h2 class="title">{{ t('RESET_ACCOUNT.RESET_NOW') }}</h2>
-            <div class="close-btn" @click="handleCancel">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M1 1L11 11M1 11L11 1"
-                  stroke="white"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+      <div v-if="modelValue" class="reset-account-dialog-container">
+        <div class="reset-account-dialog-overlay" @click.self="handleCancel">
+          <div class="reset-account-dialog-content">
+            <div class="header">
+              <h2 class="title">Reset Account Now</h2>
+              <div class="close-btn" @click="handleCancel">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2 2L14 14M2 14L14 2"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
-          </div>
 
-          <div class="main-offer">
-            <div class="offer-banner">
-              <p>{{ t('RESET_ACCOUNT.PAY_DISCOUNT', { percent: '90' }) }}</p>
+            <div class="main-offer">
+              <div class="offer-banner">
+                <p>Pay Only 90% Of The Original Price To Reset Your Challenge And Continue</p>
+              </div>
+              <div class="price-section">
+                <span class="just-text">Just $</span>
+                <span class="price">21.6</span>
+                <span class="old-price">$24</span>
+              </div>
             </div>
-            <div class="price-section">
-              <span class="just-text">{{ t('RESET_ACCOUNT.JUST') }}</span>
-              <span class="price">{{ resetAmount }}</span>
-              <span class="old-price">${{ originalPrice }}</span>
-            </div>
+
             <div class="get-it-button-wrapper">
               <van-button
                 class="get-it-btn"
@@ -40,35 +43,70 @@
                 :disabled="loading"
                 @click="handleConfirm"
               >
-                {{ t('BUTTONS.GET_IT') }}
+                Get It
               </van-button>
             </div>
-          </div>
 
-          <div class="more-value">
-            <p>{{ t('RESET_ACCOUNT.MORE_GREAT_VALUE') }}</p>
-          </div>
+            <div class="more-value">
+              <p>More Great Value</p>
+            </div>
 
-          <div class="product-list">
-            <div v-for="(product, index) in otherProducts" :key="index" class="product-card">
-              <div class="product-info">
-                <div class="product-price">${{ product.price }}</div>
-                <div class="product-details">
-                  <div>
-                    <span class="balance">${{ product.balance }}</span>
-                    <span class="profit">{{ product.profit }}</span>
+            <div class="product-list">
+              <div v-for="(product, index) in otherProducts" :key="index" class="product-card">
+                <div class="product-info">
+                  <div class="product-price">
+                    <span class="product-price-prefix">$</span>
+                    <span class="product-price-value">{{ product.price }}</span>
                   </div>
-                  <div>
-                    <span class="balance-text">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
-                    <span class="profit-text">{{ t('RESET_ACCOUNT.PROFIT') }}</span>
+                  <div class="product-details">
+                    <div class="values">
+                      <span class="balance">${{ product.balance }}</span>
+                      <span class="profit">{{ product.profit }}</span>
+                    </div>
+                    <div class="labels">
+                      <span class="balance-text">Balance</span>
+                      <span class="profit-text">Profit</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="product-action">
-                <div class="product-type">{{ product.type }}</div>
-                <van-button class="get-it-btn-small" @click="handleGetOtherProduct">
-                  {{ t('BUTTONS.GET_IT') }}
-                </van-button>
+                <div class="product-action">
+                  <div class="product-type">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="108"
+                      height="20"
+                      viewBox="0 0 108 20"
+                      fill="none"
+                    >
+                      <path
+                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
+                        fill="white"
+                        fill-opacity="0.1"
+                      />
+                      <path
+                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
+                        fill="url(#paint0_linear_2779_28571)"
+                      />
+                      <defs>
+                        <linearGradient
+                          id="paint0_linear_2779_28571"
+                          x1="107.5"
+                          y1="9.75"
+                          x2="9.54634"
+                          y2="9.75"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stop-color="#21A2FF" />
+                          <stop offset="1" stop-color="#8457FF" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <span class="product-type-text">{{ product.type }}</span>
+                  </div>
+                  <van-button class="get-it-btn-small" @click="handleGetOtherProduct">
+                    Get It
+                  </van-button>
+                </div>
               </div>
             </div>
           </div>
@@ -79,10 +117,7 @@
 </template>
 
 <script setup>
-import { useI18n } from 'vue-i18n'
-import { computed, ref } from 'vue'
-
-const { t } = useI18n()
+import { ref } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -100,22 +135,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
-
-const resetAmount = computed(() => {
-  if (!props.account) return '$0.00'
-  return `$${props.account.resetPrice}`
-})
-
-const originalPrice = computed(() => {
-  if (!props.account || !props.account.resetPriceRate || props.account.resetPriceRate === 0) {
-    return '0.00'
-  }
-  const price = props.account.resetPrice / props.account.resetPriceRate
-  if (Number.isInteger(price)) {
-    return price.toFixed(0)
-  }
-  return price.toFixed(1)
-})
 
 const otherProducts = ref([
   { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' },
@@ -148,200 +167,367 @@ const handleGetOtherProduct = () => {
   opacity: 0;
 }
 
-.reset-account-dialog-overlay {
+.reset-account-dialog-container {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 2000;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+
+  // margin-top: calc(env(safe-area-inset-top));
+  // margin-top: calc(constant(safe-area-inset-top));
+  // touch-action: none;
+  // overscroll-behavior: none;
+}
+
+.reset-account-dialog-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2001;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
   width: 100%;
   height: 100%;
   background-color: rgb(0 0 0 / 70%);
+  overflow: hidden auto;
 }
 
 .reset-account-dialog-content {
-  width: 100%;
-  max-width: 420px;
-  padding: 20px;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  position: relative;
+  width: 375px;
+  height: 730px;
   background: url('@/assets/images/account/reset-account-dialog-background-1.png') no-repeat center
     top;
-  background-size: cover;
-  box-sizing: border-box;
   color: white;
-  font-family: Poppins, sans-serif;
+  font-family: Poppins;
+  background-size: 375px 730px;
+  box-sizing: border-box;
+  overflow: hidden auto;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: Poppins;
+  }
 
   .header {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
+    position: absolute;
+    top: 145px;
+    left: 0;
+    width: 100%;
+    height: 100px;
 
     .title {
+      position: absolute;
+      top: 0;
+      left: 40px;
       margin: 0;
-      font-size: 18px;
-      font-weight: 600;
+      background: linear-gradient(90deg, #83acff 0%, #dfd0ff 62.86%);
+      color: white;
+      font-family: Roboto;
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+      line-height: normal;
+      text-transform: capitalize;
     }
 
     .close-btn {
       position: absolute;
-      top: 50%;
-      right: 0;
+      top: 0;
+      right: 30px;
       cursor: pointer;
-      transform: translateY(-50%);
+      padding: 4px;
     }
   }
 
   .main-offer {
-    position: relative;
-    padding: 20px;
-    padding-top: 50px;
-    border-radius: 12px;
-    background: url('@/assets/images/account/reset-account-dialog-image-1.png') no-repeat center
-      center;
-    background-size: cover;
+    position: absolute;
+    top: 195px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 220px;
+    padding: 60px 20px 30px;
     text-align: center;
-    margin-bottom: 20px;
+    border-radius: 16px;
 
     .offer-banner {
       position: absolute;
-      top: 0;
+      top: -12px;
       left: 50%;
-      width: 90%;
-      max-width: 260px;
-      margin: -10px auto 15px;
-      padding: 8px;
-      border-radius: 8px;
-      background-color: rgb(255 255 255 / 90%);
-      color: #3b82f6;
+      width: calc(100% - 30px);
+      padding: 10px 15px;
+      color: $primary-color;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 400;
+      text-align: center;
+      max-width: 280px;
+      border-radius: 12px;
       transform: translateX(-50%);
+      font-style: normal;
+      line-height: 120%; /* 14.4px */
+      text-transform: capitalize;
 
       p {
         margin: 0;
-        line-height: 1.4;
       }
     }
 
     .price-section {
+      position: absolute;
+      top: 10px;
       display: flex;
       justify-content: center;
       align-items: baseline;
-      margin-bottom: 20px;
+      margin: 30px 0 25px;
 
       .just-text {
-        margin-right: 8px;
-        font-size: 20px;
+        color: #fff;
+        font-size: 23px;
+        font-weight: 300;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+        text-transform: capitalize;
       }
 
       .price {
-        font-size: 48px;
-        font-weight: bold;
-        line-height: 1;
+        margin: 0 5px 0 3px;
+        color: #fff;
+        font-size: 50px;
+        font-weight: 700;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+        text-transform: capitalize;
       }
 
       .old-price {
-        margin-left: 8px;
         color: rgb(255 255 255 / 70%);
-        font-size: 20px;
+        font-size: 24px;
         text-decoration: line-through;
+        font-weight: 500;
       }
     }
+  }
 
-    .get-it-button-wrapper {
-      display: flex;
-      justify-content: center;
-    }
+  .get-it-button-wrapper {
+    position: absolute;
+    top: 330px;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
 
     .get-it-btn {
-      width: 250px;
-      height: 44px;
-      border: none;
-      border-radius: 22px;
-      background: linear-gradient(90deg, #6a30e0 0%, #3b82f6 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 280px;
+      height: 40px;
+      padding: 0 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(
+        91deg,
+        #92b6ff 8.72%,
+        #3200d7 39.47%,
+        #3b76ec 57.76%,
+        #c7daff 99.86%
+      );
       color: white;
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      border-radius: 43px;
+      border: 0.5px solid #6598ff;
+      box-shadow:
+        0 0 7.4px 0 #fff inset,
+        0 7px 6.1px 0 rgb(10 26 58 / 51%);
+      gap: 10px;
+      align-self: stretch;
+
+      &:hover,
+      &:focus,
+      &:active {
+        opacity: 0.8;
+      }
     }
   }
 
   .more-value {
-    margin-bottom: 15px;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: left;
+    position: absolute;
+    top: 380px;
+    left: 40px;
+    width: 100%;
+    color: $primary-light-blue;
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+    text-transform: capitalize;
+
+    p {
+      margin: 0;
+    }
   }
 
   .product-list {
+    position: absolute;
+    inset: 400px 38px 40px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
+    overflow: hidden auto;
 
     .product-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 15px;
-      border-radius: 8px;
-      background-color: #2c313c;
+      width: 300px;
+      height: 83px;
+      border-radius: 12px;
+      background: url('@/assets/images/account/reset-account-dialog-image-1.png') no-repeat center
+        center;
+      background-size: cover;
+      backdrop-filter: blur(10px);
 
       .product-info {
         display: flex;
         align-items: center;
-        gap: 15px;
+        padding: 15px;
+        gap: 30px;
 
         .product-price {
-          font-size: 28px;
-          font-weight: bold;
+          display: flex;
+          align-items: baseline;
+          gap: 4px;
+
+          .product-price-prefix {
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+
+          .product-price-value {
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
         }
 
         .product-details {
-          color: rgb(255 255 255 / 70%);
-          font-size: 12px;
+          .values {
+            line-height: 1.2;
 
-          .balance,
-          .profit {
-            color: white;
-            font-size: 14px;
-            font-weight: 600;
+            .balance,
+            .profit {
+              color: white;
+              font-size: 14px;
+              font-weight: 600;
+              font-style: normal;
+              text-transform: capitalize;
+            }
+
+            .balance {
+              margin-right: 10px;
+            }
           }
 
-          .balance {
-            margin-right: 10px;
-          }
+          .labels {
+            color: $primary-light-blue;
+            font-size: 12px;
+            font-weight: 400;
+            text-align: center;
+            font-style: normal;
+            line-height: 1.2;
+            text-transform: capitalize;
 
-          .balance-text {
-            margin-right: 10px;
+            .balance-text {
+              margin-right: 10px;
+            }
           }
         }
       }
 
       .product-action {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
         text-align: right;
 
         .product-type {
+          position: relative;
           display: inline-block;
-          margin-bottom: 8px;
-          padding: 2px 8px;
-          border-radius: 10px;
-          background-color: #6a30e0;
-          font-size: 10px;
+          align-self: center;
+          width: 108px;
+          height: 20px;
+          margin-bottom: 10px;
+
+          svg {
+            width: 100%;
+            height: 100%;
+          }
+
+          .product-type-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -1px 0 0 3px;
+            color: white;
+            font-size: 12px;
+            font-weight: 400;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            font-style: normal;
+            line-height: 11px; /* 91.667% */
+            text-transform: capitalize;
+          }
         }
 
         .get-it-btn-small {
-          padding: 8px 20px;
-          border: none;
-          border-radius: 8px;
-          background-color: #3b82f6;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 73px;
+          height: 36px;
+          margin: -5px 13px 0 0;
+          background: $primary-color;
           color: white;
           font-size: 14px;
+          font-weight: 600;
+          text-align: center;
+          border: none;
+          border-radius: 55px;
           cursor: pointer;
+          gap: 10px;
+          font-style: normal;
+          line-height: normal;
+          text-transform: capitalize;
+
+          &:hover,
+          &:focus {
+            opacity: 0.8;
+          }
         }
       }
     }
