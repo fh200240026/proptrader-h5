@@ -882,7 +882,8 @@ const onConfirm = async () => {
     const receiveState = getBalanceOption(formData.balance)?.receiveState
     const contactLink = getBalanceOption(formData.balance)?.contactLink
     if (formData.challengeType === 0 && formData.balance === 1000 && receiveState === 2) {
-      contactLink && window.open(contactLink, '_blank')
+      // contactLink && window.open(contactLink, '_blank')
+      contactLink && window.open(contactLink, '_self')
       return
     }
 
@@ -979,7 +980,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 12
         ) {
           // await asyncWindowOpen(result.payLink)
-          window.open(result.payLink, '_blank')
+          // window.open(result.payLink, '_blank')
+          window.open(result.payLink, '_self')
           return
         }
         // 外部链接 - USDT或Easypaisa/Jazzcash
@@ -2803,19 +2805,19 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   position: absolute;
   bottom: 0;
   left: 50%;
+  z-index: 999;
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 345px;
   height: 56px;
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
+  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
   transform: translateX(-50%);
   border-radius: 2px;
-  z-index: 999;
 
   // border: 1px solid $primary-color;
   border: 0.5px solid #57708f;
-  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
 
   .estimated-price {
     display: flex;
