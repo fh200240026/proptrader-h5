@@ -6,6 +6,7 @@ export const CURRENCY_UNITS = {
   3: 'MYR', // 马来西亚林吉特
   4: 'IDR', // 印尼盾
   5: 'VND', // 越南盾
+  6: 'NGN', // 尼日利亚奈拉
   7: 'USD', // Perfect Money
   8: 'USD', // VISA
   11: 'THB', // 泰铢

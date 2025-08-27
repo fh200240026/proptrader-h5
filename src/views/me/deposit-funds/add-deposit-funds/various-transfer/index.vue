@@ -1,11 +1,7 @@
 <template>
   <div class="various-transfer">
     <sub-page-layout :title="t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.TITLE')">
-      <div
-        class="various-transfer-content-container"
-        v-pseudo-class:before="'gradient-bg-header'"
-        :class="{ 'keyboard-active': numKeyboardActive }"
-      >
+      <div class="various-transfer-content-container" v-pseudo-class:before="'gradient-bg-header'">
         <!-- 币种图标 -->
         <div class="currency-logo">
           <div class="currency-icons">
@@ -50,6 +46,7 @@
             <div class="amount-input-wrapper">
               <number-input
                 v-model="formData.amount"
+                type="number"
                 :placeholder="
                   t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.AMOUNT.PLACEHOLDER', {
                     minAmount: minAmount
@@ -57,8 +54,8 @@
                 "
                 :error="!!amountError"
                 :error-message="amountError"
-                :is-active="numKeyboardActive"
-                @click="handleInputClick"
+                @input="handleAmountInput"
+                @blur="handleAmountValidate"
               />
               <div class="currency-tag">{{ getCurrencyUnit(currentCurrency?.currency) }}</div>
               <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
@@ -88,7 +85,7 @@
         />
 
         <!-- 数字键盘 -->
-        <number-keyboard
+        <!-- <number-keyboard
           v-model="formData.amount"
           v-model:show="numKeyboardActive"
           :max-length="10"
@@ -96,7 +93,7 @@
           :minAmount="minAmount"
           @validate="handleAmountValidate"
           @input="handleAmountInput"
-        />
+        /> -->
       </div>
 
       <!-- 提交按钮 -->
@@ -121,7 +118,6 @@ import { useRouter, useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import SubPageLayout from '@/components/layout/SubPageLayout.vue'
-import NumberKeyboard from '@/components/common/NumberKeyboard.vue'
 import InfoDialog from '@/components/common/InfoDialog.vue'
 import NumberInput from '@/components/common/NumberInput.vue'
 import { ROUTES } from '@/constants/routes'
@@ -130,7 +126,7 @@ import { FUNDS_OPERATION_TYPE } from '@/constants/enums'
 import { useCurrencyTypeStore } from '@/stores/currency-type'
 import { useActualAmountStore } from '@/stores/actual-amount'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
-import { useNumberKeyboard } from '@/composables/useNumberKeyboard'
+
 import { depositApi } from '@/server/api/deposit'
 import { asyncWindowOpen } from '@/utils/window-utils'
 import { getCurrencyUnit } from '@/constants/currency-units'
@@ -273,14 +269,17 @@ const handleSubmit = async () => {
   }
 }
 
-// 使用数字键盘组合式函数
-const { numKeyboardActive, activeTranslateY, handleInputClick, reset } = useNumberKeyboard({
-  extraPadding: 180,
-  forceUp: true
-})
+// 移除数字键盘相关逻辑
+// const { numKeyboardActive, activeTranslateY, handleInputClick, reset } = useNumberKeyboard({
+//   extraPadding: 180,
+//   forceUp: true
+// })
 
 // 处理金额输入
-const handleAmountInput = async amount => {
+const handleAmountInput = async event => {
+  // 从事件对象中获取输入值
+  const amount = event.target ? event.target.value : event
+  console.log('amount: ', amount)
   // 如果金额为空，直接重置实际金额
   if (!amount) {
     actualAmountStore.resetState()
@@ -300,8 +299,10 @@ const handleAmountInput = async amount => {
 }
 
 // 处理金额校验
-const handleAmountValidate = amount => {
-  if (amount < minAmount.value) {
+const handleAmountValidate = event => {
+  // 从事件对象中获取输入值，或者直接使用当前表单数据
+  const amount = event.target ? event.target.value : formData.amount
+  if (amount && parseFloat(amount) < minAmount.value) {
     amountError.value = t('ADD_DEPOSIT_FUNDS.VARIOUS_TRANSFER.ERRORS.MINIMUM_AMOUNT', {
       minAmount: minAmount.value
     })
@@ -310,10 +311,10 @@ const handleAmountValidate = amount => {
   }
 }
 
-// 组件卸载时重置键盘状态
+// 组件卸载时重置状态
 onUnmounted(() => {
   actualAmountStore.resetState()
-  reset()
+  // reset() // 移除数字键盘重置逻辑
 })
 </script>
 
@@ -333,9 +334,10 @@ onUnmounted(() => {
     border-radius: 12px;
     transition: transform 0.3s ease-out;
 
-    &.keyboard-active {
-      transform: translateY(v-bind('`${-activeTranslateY}px`'));
-    }
+    // 移除键盘激活时的样式
+    // &.keyboard-active {
+    //   transform: translateY(v-bind('`${-activeTranslateY}px`'));
+    // }
 
     .currency-logo {
       display: flex;

@@ -1,5 +1,5 @@
 <template>
-  <div class="promotion-banner-container">
+  <div id="home_banner" class="promotion-banner-container">
     <!-- Loading状态 -->
     <div v-if="loading" class="loading-container">
       <div class="loading-card">

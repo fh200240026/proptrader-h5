@@ -9,7 +9,7 @@
     class="pc-login-credentials-dialog-custom"
     :close-on-click-modal="false"
   >
-    <div v-el-loading="{ show: isLoadingLinks, height: '100%' }" class="login-credentials-content">
+    <div class="login-credentials-content">
       <!-- 内部标题 -->
       <h2 class="dialog-inner-title">{{ currentPlatformInfo.title }}</h2>
 
@@ -66,7 +66,10 @@
       </div>
 
       <!-- 下载/跳转区域 -->
-      <div v-if="!isFreeChallenge || selectedPlatform !== 0" class="download-section">
+      <div
+        v-if="!(platformData.tradePlatform === 1 && selectedPlatform === 0)"
+        class="download-section"
+      >
         <div v-if="selectedPlatform !== 2" class="download-buttons">
           <el-button
             type="primary"
@@ -220,7 +223,7 @@
       </div>
 
       <!-- Web平台跳转按钮 -->
-      <div v-if="selectedPlatform === 2" class="web-start-wrapper">
+      <div class="web-start-wrapper">
         <el-button type="primary" class="start-web-button" @click="handleDownload('web')">
           {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.START_TRADING_NOW') }}
         </el-button>
@@ -250,7 +253,6 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { getPasswordApi } from '@/server/api/get-password'
-import { getDownloadLinkApi } from '@/server/api/get-download-link'
 import {
   View,
   Hide,
@@ -303,14 +305,6 @@ const tooltipStyle = computed(() => {
     maxWidth: '350px'
   }
 })
-const downloadLinks = ref({
-  windows: '',
-  mac: '',
-  ios: '',
-  android: '',
-  web: 'https://webtrading.vebson.com' // web链接固定
-})
-const isLoadingLinks = ref(false)
 
 // 平台信息
 const platformData = ref({
@@ -329,14 +323,16 @@ const selectedPlatform = ref(0) // 0: MT5, 1: Fortex
 const availablePlatforms = computed(() => {
   const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
-  const webPlatform = { value: 2, name: 'web', icon: webIcon }
+  // const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
   if (platformData.value.tradePlatform === 0) {
     // MT5账户显示：Web + MT5
-    return [webPlatform, mt5Platform]
+    // return [webPlatform, mt5Platform]
+    return [mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
-    return [fortexPlatform, webPlatform, mt5Platform]
+    // return [fortexPlatform, webPlatform, mt5Platform]
+    return [fortexPlatform, mt5Platform]
   }
 
   // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
@@ -551,35 +547,6 @@ const fetchPasswords = async () => {
   }
 }
 
-// 获取下载链接
-const fetchDownloadLinks = async () => {
-  // if (isLoadingLinks.value) return
-
-  try {
-    isLoadingLinks.value = true
-    const response = await getDownloadLinkApi()
-    if (response?.data) {
-      downloadLinks.value = {
-        ...downloadLinks.value,
-        windows: response.data.windows || '',
-        mac: response.data.mac || '',
-        ios: response.data.ios || '',
-        android: response.data.android || ''
-      }
-    }
-  } catch (error) {
-    console.error('Failed to fetch download links:', error)
-    ElMessage.error(t('ERRORS.FETCH_DOWNLOAD_LINKS') || 'Failed to fetch download links')
-  } finally {
-    isLoadingLinks.value = false
-  }
-}
-
-// 在组件挂载时获取下载链接
-onMounted(() => {
-  fetchDownloadLinks()
-})
-
 const getVisibilityState = type => {
   if (type === 'master-password') return masterPasswordVisible.value
   if (type === 'read-only-password') return readOnlyPasswordVisible.value
@@ -659,28 +626,21 @@ const switchPlatform = platformValue => {
 }
 
 const handleDownload = platform => {
-  // 优先使用API返回的下载链接
-  let link = ''
+  // 完全使用 get-password.js 返回的下载链接
+  console.log('handleDownload called with platform:', platform)
+  console.log('platformData.value:', platformData.value)
 
-  if (platform === 'windows' && currentPlatformData.value.winUrl) {
-    link = currentPlatformData.value.winUrl
-  } else if (platform === 'android' && currentPlatformData.value.androidUrl) {
-    link = currentPlatformData.value.androidUrl
-  } else if (platform === 'ios' && currentPlatformData.value.iosUrl) {
-    link = currentPlatformData.value.iosUrl
-  } else if (platform === 'web' && currentPlatformData.value.webUrl) {
-    link = currentPlatformData.value.webUrl
-  } else {
-    // 如果API没有返回对应链接，使用默认链接
-    const defaultLinks = {
-      windows: downloadLinks.value.windows,
-      mac: downloadLinks.value.mac,
-      android: downloadLinks.value.android,
-      ios: downloadLinks.value.ios,
-      web: 'https://webtrading.vebson.com'
-    }
-    link = defaultLinks[platform]
+  const platformLinks = {
+    windows: platformData.value.winUrl,
+    android: platformData.value.androidUrl,
+    ios: platformData.value.iosUrl,
+    mac: platformData.value.iosUrl, // Mac 使用 iOS 链接
+    web: platformData.value.webUrl
   }
+
+  const link = platformLinks[platform]
+
+  console.log('Selected download link:', link)
 
   if (link) {
     try {
@@ -690,6 +650,7 @@ const handleDownload = platform => {
       ElMessage.error(t('ERRORS.OPEN_DOWNLOAD_LINK'))
     }
   } else {
+    console.error('No download link available for platform:', platform)
     ElMessage.error(t('ERRORS.DOWNLOAD_LINK_NOT_AVAILABLE'))
   }
 }
@@ -884,7 +845,8 @@ const handleBuyNow = product => {
   .platform-tabs {
     display: flex;
     gap: 12px;
-    justify-content: center;
+
+    // justify-content: center;
 
     .platform-tab-wrapper {
       flex: 1;
@@ -894,6 +856,7 @@ const handleBuyNow = product => {
       cursor: pointer;
       border-radius: 12px;
       background: rgb(255 255 255 / 5%);
+      max-width: 50%;
 
       &:hover {
         opacity: 0.8;

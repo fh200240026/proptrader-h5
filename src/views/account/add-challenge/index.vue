@@ -207,9 +207,16 @@
                             v-if="
                               ['first', 'Just $9.99'].find(key =>
                                 getBalanceOption(amount).promotions.includes(key)
-                              )
+                              ) || [1, 2].includes(getBalanceOption(amount)?.receiveState)
                             "
                             class="tag tag-green"
+                            style="pointer-events: auto"
+                          >
+                            {{ getBalanceOption(amount).promotions }}
+                          </div>
+                          <div
+                            v-else-if="[0, 3].includes(getBalanceOption(amount)?.receiveState)"
+                            class="tag tag-red"
                             style="pointer-events: auto"
                           >
                             {{ getBalanceOption(amount).promotions }}
@@ -528,7 +535,7 @@
       <van-button
         class="confirm-button"
         :loading="addChallengeLoading"
-        :disabled="addChallengeLoading"
+        :disabled="addChallengeLoading || confirmButtonDisabled"
         @click="onConfirm"
       >
         {{ confirmButtonText }}
@@ -871,6 +878,15 @@ const onConfirm = async () => {
       trackType1._trackConfirmPayment()
     }
 
+    // 如果选择的2Step的1K产品，receiveState=2则跳转到字段contactLink返回的链接
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    const contactLink = getBalanceOption(formData.balance)?.contactLink
+    if (formData.challengeType === 0 && formData.balance === 1000 && receiveState === 2) {
+      // contactLink && window.open(contactLink, '_blank')
+      contactLink && window.open(contactLink, '_self')
+      return
+    }
+
     addChallengeLoading.value = true
 
     // 参数验证
@@ -964,7 +980,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 12
         ) {
           // await asyncWindowOpen(result.payLink)
-          window.open(result.payLink, '_blank')
+          // window.open(result.payLink, '_blank')
+          window.open(result.payLink, '_self')
           return
         }
         // 外部链接 - USDT或Easypaisa/Jazzcash
@@ -1690,9 +1707,30 @@ const displayOriginalPrice = computed(() => {
 
 // 确认按钮文案：当原生价格(currentPrice)为0时显示 Free Challenge
 const confirmButtonText = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return (
+      {
+        0: 'Participated',
+        1: 'Free Challenge',
+        2: 'Contact account manager',
+        3: 'Already Claimed on This Device'
+      }[receiveState] || 'Free Challenge'
+    )
+  }
   return Number(currentPrice.value) === 0
     ? t('ADD_CHALLENGE.BUTTON.FREE_CHALLENGE')
     : t('ADD_CHALLENGE.BUTTON.CONFIRM')
+})
+// 确认按钮文案是否disabled
+const confirmButtonDisabled = computed(() => {
+  // 如果选择的2Step的1K产品，根据接口的receiveState的值来判断
+  if (formData.challengeType === 0 && formData.balance === 1000) {
+    const receiveState = getBalanceOption(formData.balance)?.receiveState
+    return [0, 3].includes(receiveState)
+  }
+  return false
 })
 
 // 添加一个新的计算函数来检查同一行是否所有卡片都没有标签
@@ -2046,6 +2084,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               &.tag-green {
                 width: fit-content;
                 background: #53b54e;
+                color: #fff;
+                border-radius: 0 4px 4px 0;
+                font-size: 9px;
+              }
+
+              &.tag-red {
+                width: fit-content;
+                background: #c44721;
                 color: #fff;
                 border-radius: 0 4px 4px 0;
                 font-size: 9px;
@@ -2759,18 +2805,19 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   position: absolute;
   bottom: 0;
   left: 50%;
+  z-index: 999;
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 345px;
   height: 56px;
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
+  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
   transform: translateX(-50%);
   border-radius: 2px;
 
   // border: 1px solid $primary-color;
   border: 0.5px solid #57708f;
-  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
 
   .estimated-price {
     display: flex;

@@ -65,7 +65,7 @@ const emit = defineEmits(['skip', 'next'])
 
   .card-container {
     position: absolute;
-    top: 22px;
+    top: 62px;
     right: 14px;
     &::before {
       content: '';
@@ -203,7 +203,7 @@ const emit = defineEmits(['skip', 'next'])
   .img-con {
     position: absolute;
     left: 22px;
-    top: 89px;
+    top: 139px;
     .img-icon {
       width: 106px;
       transform: translateX(-16px);
@@ -232,7 +232,7 @@ const emit = defineEmits(['skip', 'next'])
     }
     .swiper-con {
       width: 100vw;
-      transform: translateX(-22px);
+      transform: translate(-22px, 20px);
       padding: 0 14px;
       img {
         width: 100%;

@@ -71,7 +71,7 @@
           </div>
 
           <!-- Download Buttons - 移到这里 -->
-          <div v-if="!isFreeChallenge || selectedPlatform !== 0">
+          <div v-if="!(platformData.tradePlatform === 1 && selectedPlatform === 0)">
             <div v-if="selectedPlatform !== 2" class="download-buttons">
               <div v-touch class="download-btn" @click="handleDownload('windows')">
                 <img :src="windowsIcon" class="download-icon" alt="Windows" />
@@ -215,7 +215,7 @@
               </div>
             </div>
             <!-- Web平台跳转按钮 -->
-            <div v-if="selectedPlatform === 2" class="web-start-wrapper">
+            <div class="web-start-wrapper">
               <button class="start-web-button" @click="handleDownload('web')">
                 {{ t('ACCOUNT_LIST.CREDENTIALS_DIALOG.BUTTONS.START_TRADING_NOW') }}
               </button>
@@ -261,8 +261,6 @@ import ChangePasswordDialog from './ChangePasswordDialog.vue'
 import InfoDialog from './InfoDialog.vue'
 import VideoDialog from './VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
-import { useDownloadStore } from '@/stores/download'
-import { asyncWindowOpen } from '@/utils/window-utils'
 import { _formatText } from '@/utils'
 import { useI18n } from 'vue-i18n'
 import { ACCOUNT_TYPE_METHOD } from '@/constants/enums'
@@ -291,7 +289,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue'])
-const downloadStore = useDownloadStore()
 
 // 视频弹窗
 const showVideoDialog = ref(false)
@@ -315,7 +312,8 @@ const platformData = ref({
   host: '',
   androidUrl: '',
   iosUrl: '',
-  webUrl: ''
+  webUrl: '',
+  winUrl: ''
 })
 
 // 选中的平台
@@ -336,14 +334,16 @@ const androidIcon = new URL('@/assets/images/common/icon-android.png', import.me
 const availablePlatforms = computed(() => {
   const mt5Platform = { value: 0, name: 'MT5', icon: mt5Icon }
   const fortexPlatform = { value: 1, name: 'forex', icon: fortexIcon }
-  const webPlatform = { value: 2, name: 'web', icon: webIcon }
+  // const webPlatform = { value: 2, name: 'web', icon: webIcon }
 
   if (platformData.value.tradePlatform === 0) {
     // MT5账户显示：Web + MT5
-    return [webPlatform, mt5Platform]
+    // return [webPlatform, mt5Platform]
+    return [mt5Platform]
   }
   if (platformData.value.tradePlatform === 1) {
-    return [fortexPlatform, webPlatform, mt5Platform]
+    // return [fortexPlatform, webPlatform, mt5Platform]
+    return [fortexPlatform, mt5Platform]
   }
 
   // 如果 platformData.value.tradePlatform 为 null (加载中或失败), 则不显示任何平台
@@ -359,11 +359,11 @@ const platformGroups = computed(() => {
   }
 
   // 如果是免费账户且有MT5平台，将MT5单独放在第二行
-  if (platformData.value.tradePlatform === 1 && platforms.some(p => p.value === 0)) {
-    const mt5Platform = platforms.find(p => p.value === 0)
-    const otherPlatforms = platforms.filter(p => p.value !== 0)
-    return [otherPlatforms, [mt5Platform]]
-  }
+  // if (platformData.value.tradePlatform === 1 && platforms.some(p => p.value === 0)) {
+  //   const mt5Platform = platforms.find(p => p.value === 0)
+  //   const otherPlatforms = platforms.filter(p => p.value !== 0)
+  //   return [otherPlatforms, [mt5Platform]]
+  // }
 
   // 其他情况，所有平台放在一行
   return [platforms]
@@ -498,7 +498,8 @@ const resetPlatformData = () => {
     host: '',
     androidUrl: '',
     iosUrl: '',
-    webUrl: ''
+    webUrl: '',
+    winUrl: ''
   }
 }
 
@@ -524,7 +525,8 @@ const fetchPasswords = async () => {
       host: data.host || '',
       androidUrl: data.androidUrl || '',
       iosUrl: data.iosUrl || '',
-      webUrl: data.webUrl || ''
+      webUrl: data.webUrl || '',
+      winUrl: data.winUrl || ''
     }
     return
   }
@@ -637,43 +639,23 @@ const showInfoDialog = info => {
   currentDialogInfo.value = info
 }
 
-// 获取下载链接
-onMounted(async () => {
-  try {
-    await downloadStore.fetchDownloadLinks()
-  } catch (error) {
-    showToast({
-      message: t('ERRORS.FETCH_DOWNLOAD_LINKS'),
-      position: 'middle'
-    })
-  }
-})
-
 const handleDownload = async platform => {
-  // 优先使用API返回的下载链接
-  let link = ''
+  console.log('platformData: ', platformData.value)
+  console.log('platform: ', platform)
 
-  if (platform === 'android' && platformData.value.androidUrl) {
-    link = platformData.value.androidUrl
-  } else if (platform === 'ios' && platformData.value.iosUrl) {
-    link = platformData.value.iosUrl
-  } else if (platform === 'web' && platformData.value.webUrl) {
-    link = platformData.value.webUrl
-  } else {
-    // 如果API没有返回对应链接，使用默认链接
-    const defaultLinks = {
-      android: downloadStore.downloadLinks.android,
-      ios: downloadStore.downloadLinks.ios,
-      windows: downloadStore.downloadLinks.windows,
-      mac: downloadStore.downloadLinks.mac,
-      web: 'https://webtrading.vebson.com'
-    }
-    link = defaultLinks[platform]
+  // 完全使用 get-password.js 返回的下载链接
+  const platformLinks = {
+    android: platformData.value.androidUrl,
+    ios: platformData.value.iosUrl,
+    web: platformData.value.webUrl,
+    windows: platformData.value.winUrl,
+    mac: platformData.value.iosUrl // Mac 使用 iOS 链接
   }
+
+  const link = platformLinks[platform]
 
   if (link) {
     try {
-      // await asyncWindowOpen(link)
       window.open(link, '_blank')
     } catch (error) {
       showToast({
