@@ -237,7 +237,10 @@
         </div>
 
         <!-- 账户信息 -->
-        <div class="account-card-content-wrapper">
+        <div
+          class="account-card-content-wrapper"
+          :class="{ 'no-time-countdown': !getTimeLeftData(account).show }"
+        >
           <div class="account-card-content">
             <!-- 时间倒计时区域 -->
             <div
@@ -260,37 +263,50 @@
             <!-- Account Plan 和 Balance 行 -->
             <div class="info-row top-row">
               <div class="info-item">
-                <span class="label">Account Plan</span>
-                <span
-                  class="payment-method pay-later-method"
+                <span class="info-item-label">Account Plan</span>
+                <div
+                  class="payment-method-container"
                   v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
                 >
-                  {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
-                </span>
-                <span
-                  class="payment-method free-method"
+                  <div class="payment-method-bg climber-bg"></div>
+                  <div class="payment-method-text climber-text">
+                    {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
+                  </div>
+                </div>
+                <div
+                  class="payment-method-container"
                   v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
-                  >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
                 >
-                <span class="payment-method normal-method" v-else>Standard Account</span>
+                  <div class="payment-method-bg withdrawable-trial-bg"></div>
+                  <div class="payment-method-text withdrawable-trial-text">
+                    {{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}
+                  </div>
+                </div>
+                <div class="payment-method-container" v-else>
+                  <div class="payment-method-bg standard-bg"></div>
+                  <div class="payment-method-text standard-text">Standard Account</div>
+                </div>
               </div>
               <div class="info-item">
-                <span class="label">Balance</span>
-                <span class="value">${{ account.balance }}</span>
+                <span class="info-item-label">Balance</span>
+                <span class="info-item-value">${{ account.balance }}</span>
               </div>
             </div>
 
             <!-- Challenge State 和 Challenge Type 行 -->
             <div class="info-row">
               <div class="info-item">
-                <span class="label">Challenge State</span>
-                <span class="value challenge-state" :class="getChallengeStateClass(account)">
+                <span class="info-item-label">Challenge State</span>
+                <span
+                  class="info-item-value challenge-state"
+                  :class="getChallengeStateClass(account)"
+                >
                   {{ getChallengeStateText(account) }}
                 </span>
               </div>
               <div class="info-item">
-                <span class="label">Challenge Type</span>
-                <span class="value">{{
+                <span class="info-item-label">Challenge Type</span>
+                <span class="info-item-value">{{
                   Number(account.challengeType) === 1
                     ? '1 Step'
                     : Number(account.challengeType) === 3
@@ -301,13 +317,15 @@
             </div>
 
             <!-- 失败原因（仅在失败状态时显示） -->
-            <div v-if="isAccountFailed(account)" class="failure-reasons-section">
-              <div class="failure-reasons-label">Failure Reasons</div>
-              <div class="failure-reasons-text">
-                {{
-                  account.failReason ||
-                  'Challenge Period Expired Without Completing The Requirements Challenge...'
-                }}
+            <div v-if="isAccountFailed(account)" class="info-row">
+              <div class="info-item failure-reason-item">
+                <span class="info-item-label">Failure Reasons</span>
+                <span class="info-item-value">
+                  {{
+                    account.failReason ||
+                    'Challenge Period Expired Without Completing The Requirements Challenge...'
+                  }}
+                </span>
               </div>
             </div>
 
@@ -382,25 +400,6 @@
         <div class="button-group">
           <!-- 操作按钮 -->
           <div class="action-btn-group">
-            <!-- <van-button
-              class="action-btn primary-btn"
-              :class="{ disabled: getCredentialsLoading(account) }"
-              :loading="getCredentialsLoading(account)"
-              :disabled="getCredentialsLoading(account)"
-              @click="handleAction('credentials', account)"
-              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
-            > -->
-            <FlowButton
-              :text="t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO')"
-              :loading="getCredentialsLoading(account)"
-              :disabled="getCredentialsLoading(account)"
-              wrapperColor="#5062ca"
-              minHeight="32px"
-              @mousemove="handleActionButtonMouseMove"
-              @mouseleave="handleMouseLeave"
-              @click="handleAction('credentials', account)"
-            />
-
             <van-button
               class="action-btn"
               :class="{ disabled: actionLoading }"
@@ -408,6 +407,15 @@
               :disabled="actionLoading"
               @click="handleAction('detail', account)"
               >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
+            >
+
+            <van-button
+              class="action-btn white-btn"
+              :class="{ disabled: getCredentialsLoading(account) }"
+              :loading="getCredentialsLoading(account)"
+              :disabled="getCredentialsLoading(account)"
+              @click="handleAction('credentials', account)"
+              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
             >
           </div>
 
@@ -418,31 +426,45 @@
               getActiveCardTab(account) !== 3 &&
               isCertificateEnabled(account, getActiveCardTab(account))
             "
-            class="action-btn certificate-btn"
+            class="action-btn white-btn"
             @click="handleAction('certificate', account, getActiveCardTab(account))"
           >
             {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
           </van-button>
 
-          <!-- 复活按钮 - 移到证书按钮位置 -->
-          <van-button
+          <!-- Trading 按钮 -->
+          <FlowButton
+            :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
+            :loading="getTradingLoading(account)"
+            :disabled="getTradingLoading(account)"
+            wrapperColor="#5062ca"
+            minHeight="40px"
+            class="action-flow-btn"
+            @click="handleAction('trading', account)"
+          />
+
+          <FlowButton
             v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-            class="action-btn reset-btn"
+            :text="t('RESET_ACCOUNT.RESET')"
+            :loading="false"
+            :disabled="false"
+            wrapperColor="#5062ca"
+            minHeight="40px"
+            class="action-flow-btn"
             @click="handleResetAccount(account)"
-          >
-            {{ t('RESET_ACCOUNT.RESET') }}
-          </van-button>
+          />
 
           <!-- 进入下一阶段按钮 -->
-          <van-button
+          <FlowButton
             v-if="showNextLevelButton(account)"
-            class="next-level-button"
+            :text="getNextLevelButtonText(account)"
             :loading="getNextLevelLoading(account)"
             :disabled="getNextLevelLoading(account)"
+            wrapperColor="#5062ca"
+            minHeight="40px"
+            class="action-flow-btn"
             @click="handleNextLevel(account)"
-          >
-            {{ getNextLevelButtonText(account) }}
-          </van-button>
+          />
         </div>
       </div>
     </div>
@@ -519,7 +541,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, reactive } from 'vue'
+import { ref, computed, onMounted, onUnmounted, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
@@ -544,6 +566,7 @@ import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import VideoDialog from '@/components/common/VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -608,10 +631,16 @@ const handleFilterSelect = async option => {
   filterValue.value = option.value
 
   // 根据选择的筛选值获取数据
+  let data
   if (option.value === 'all') {
-    await accountListV2Store.fetchAccountListV2()
+    data = await accountListV2Store.fetchAccountListV2()
   } else {
-    await accountListV2Store.fetchAccountListV2(option.value)
+    data = await accountListV2Store.fetchAccountListV2(option.value)
+  }
+
+  // 重新初始化倒计时
+  if (data) {
+    initializeCountdowns(data)
   }
 }
 
@@ -788,6 +817,9 @@ const handleAction = async (type, account, stepNumber) => {
 
   switch (type) {
     case 'credentials':
+      // 添加用户中心>Accounts Overview>Login Info埋点
+      trackType6._trackAccountsLoginInfo()
+
       if (getCredentialsLoading(account)) return // 防止重复点击
 
       try {
@@ -835,6 +867,9 @@ const handleAction = async (type, account, stepNumber) => {
       }
       break
     case 'detail':
+      // 添加用户中心>Accounts Overview>Detail埋点
+      trackType6._trackAccountsDetail()
+
       try {
         actionLoading.value = true
         // 获取当前选中的步骤
@@ -860,6 +895,36 @@ const handleAction = async (type, account, stepNumber) => {
         showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
       } finally {
         actionLoading.value = false
+      }
+      break
+    case 'trading':
+      if (getTradingLoading(account)) return // 防止重复点击
+
+      try {
+        setTradingLoading(account, true)
+
+        // 获取登录信息
+        const login = getLoginForCredentials(account)
+        if (login) {
+          try {
+            const response = await getPasswordApi(login)
+            const webUrl = response?.data?.webUrl
+
+            if (webUrl) {
+              // 在新窗口中打开交易平台
+              window.open(webUrl, '_blank')
+            } else {
+              showToast(t('ERRORS.TRADING.URL_NOT_AVAILABLE'))
+            }
+          } catch (error) {
+            console.error('Failed to fetch trading URL:', error)
+            showToast(t('ERRORS.TRADING.FETCH_FAILED'))
+          }
+        } else {
+          showToast(t('ERRORS.TRADING.LOGIN_REQUIRED'))
+        }
+      } finally {
+        setTradingLoading(account, false)
       }
       break
     case 'certificate':
@@ -1173,6 +1238,12 @@ onMounted(async () => {
       }
     })
 
+    // 初始化倒计时
+    initializeCountdowns(data)
+
+    // 启动倒计时定时器
+    startCountdownTimer()
+
     // 检查是否有需要弹窗的账户
     const popupAccounts = data.filter(account => account.isNeedPopup > 0)
     if (popupAccounts.length > 0) {
@@ -1201,6 +1272,30 @@ onMounted(async () => {
     console.error('Failed to fetch account list:', error)
   }
 })
+
+// 组件卸载时清理定时器
+onUnmounted(() => {
+  stopCountdownTimer()
+})
+
+// Trading按钮loading状态管理
+const tradingLoadingMap = reactive(new Map())
+
+// 根据账户获取trading loading状态
+const getTradingLoading = account => {
+  if (!account || !account.step1Login) return false
+  return tradingLoadingMap.get(account.step1Login) || false
+}
+
+// 设置trading loading状态
+const setTradingLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    tradingLoadingMap.set(account.step1Login, true)
+  } else {
+    tradingLoadingMap.delete(account.step1Login)
+  }
+}
 
 // 修改nextLevelLoading为Map结构，为每个账户独立保存loading状态
 const nextLevelLoadingMap = reactive(new Map())
@@ -1243,7 +1338,11 @@ const handleNextLevel = async account => {
 
     // 成功响应后刷新账户列表
     if (response?.data) {
-      await accountListV2Store.fetchAccountListV2()
+      const data = await accountListV2Store.fetchAccountListV2()
+      // 重新初始化倒计时
+      if (data) {
+        initializeCountdowns(data)
+      }
     } else {
       showToast(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
     }
@@ -1436,8 +1535,22 @@ const showFortexVideo = url => {
 
 // 获取Challenge State的文本
 const getChallengeStateText = account => {
-  const { taskState } = account
+  // 获取当前激活的步骤
+  const activeStep = getActiveCardTab(account)
 
+  // 使用更精细的状态判断
+  if (isStepCompleted(account, activeStep)) {
+    return 'Success'
+  } else if (isStepFailed(account, activeStep)) {
+    return 'Failed'
+  } else if (isStepOngoing(account, activeStep)) {
+    return 'Ongoing'
+  } else if (isStepNotStarted(account, activeStep)) {
+    return 'Not Started'
+  }
+
+  // 兜底逻辑，基于整体任务状态
+  const { taskState } = account
   switch (taskState) {
     case ACCOUNT_TASK_STATE.UNCHALLENGED:
       return 'Unchallenged'
@@ -1453,8 +1566,22 @@ const getChallengeStateText = account => {
 
 // 获取Challenge State的CSS类
 const getChallengeStateClass = account => {
-  const { taskState } = account
+  // 获取当前激活的步骤
+  const activeStep = getActiveCardTab(account)
 
+  // 使用更精细的状态判断
+  if (isStepCompleted(account, activeStep)) {
+    return 'state-success'
+  } else if (isStepFailed(account, activeStep)) {
+    return 'state-failed'
+  } else if (isStepOngoing(account, activeStep)) {
+    return 'state-ongoing'
+  } else if (isStepNotStarted(account, activeStep)) {
+    return 'state-not-started'
+  }
+
+  // 兜底逻辑，基于整体任务状态
+  const { taskState } = account
   switch (taskState) {
     case ACCOUNT_TASK_STATE.UNCHALLENGED:
       return 'state-unchallenged'
@@ -1471,25 +1598,52 @@ const getChallengeStateClass = account => {
 // 判断账户是否失败
 const isAccountFailed = account => {
   const { taskState } = account
-  return taskState === ACCOUNT_TASK_STATE.FAILED || taskState === ACCOUNT_TASK_STATE.CANCELED
+  // 只有taskState=0时显示失败原因
+  return taskState === ACCOUNT_TASK_STATE.FAILED
 }
+
+// 倒计时状态管理
+const countdownTimer = ref(null)
+const accountCountdowns = reactive(new Map())
 
 // 获取时间剩余数据
 const getTimeLeftData = account => {
-  // 在进行中或未挑战状态时显示倒计时
-  const shouldShow =
+  // 只有免费账户(type=2)且状态为1(ONGOING)或3(UNCHALLENGED)时显示倒计时
+  const isFreeAccount = account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+  const isValidState =
     account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
     account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+
+  const shouldShow = isFreeAccount && isValidState
 
   if (!shouldShow) {
     return { show: false, minutes: 0 }
   }
 
+  // 获取账户唯一标识
+  const accountKey = getAccountKey(account)
+
+  // 如果倒计时映射中有实时数据，使用实时数据
+  if (accountCountdowns.has(accountKey)) {
+    const currentSeconds = accountCountdowns.get(accountKey)
+    const currentMinutes = Math.floor(currentSeconds / 60)
+    return {
+      show: currentSeconds > 0,
+      minutes: currentMinutes
+    }
+  }
+
+  // 否则使用初始数据
   const validMinutes = account.validMinutes || 0
   return {
     show: validMinutes > 0,
     minutes: validMinutes
   }
+}
+
+// 获取账户唯一标识
+const getAccountKey = account => {
+  return `${account.step1Login}_${account.step2Login}_${account.step3Login}`
 }
 
 // 格式化时间显示
@@ -1518,26 +1672,59 @@ const getTimeLeftColorClass = account => {
     return 'time-left-red'
   }
 }
+
+// 初始化倒计时
+const initializeCountdowns = accounts => {
+  accounts.forEach(account => {
+    // 只有免费账户(type=2)且状态为1(ONGOING)或3(UNCHALLENGED)时初始化倒计时
+    const isFreeAccount = account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+    const isValidState =
+      account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+      account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+
+    const shouldShow = isFreeAccount && isValidState
+
+    if (shouldShow && account.validMinutes > 0) {
+      const accountKey = getAccountKey(account)
+      // 将分钟转换为秒存储，便于精确倒计时
+      accountCountdowns.set(accountKey, account.validMinutes * 60)
+    }
+  })
+}
+
+// 启动倒计时定时器
+const startCountdownTimer = () => {
+  if (countdownTimer.value) {
+    clearInterval(countdownTimer.value)
+  }
+
+  countdownTimer.value = setInterval(() => {
+    // 遍历所有倒计时账户，每秒减1秒
+    accountCountdowns.forEach((seconds, accountKey) => {
+      if (seconds > 0) {
+        accountCountdowns.set(accountKey, seconds - 1)
+      } else {
+        // 时间到了，移除倒计时
+        accountCountdowns.delete(accountKey)
+      }
+    })
+  }, 1000) // 每1秒更新一次
+}
+
+// 停止倒计时定时器
+const stopCountdownTimer = () => {
+  if (countdownTimer.value) {
+    clearInterval(countdownTimer.value)
+    countdownTimer.value = null
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .account-list-v2 {
   padding: 25px 14px;
   background: $primary-color-background;
-
-  // font-family: $font-family-sf-ui-display;
   font-family: Poppins;
-
-  // 预加载但不重复声明字体
-  // &::after {
-  //   position: absolute;
-  //   z-index: -1;
-  //   width: 0;
-  //   height: 0;
-  //   font-family: $font-family-alumnisans-bold;
-  //   overflow: hidden;
-  //   content: '';
-  // }
 
   *:not(.van-icon, .van-icon *) {
     font-family: Poppins;
@@ -2033,6 +2220,12 @@ const getTimeLeftColorClass = account => {
       padding: 16px 12px; /* 添加内容部分的左右padding */
       background: #212631;
       border-radius: 8px;
+
+      &.no-time-countdown {
+        .account-card-content {
+          padding: 14px 16px;
+        }
+      }
     }
 
     .account-card-content {
@@ -2043,6 +2236,7 @@ const getTimeLeftColorClass = account => {
       padding: 28px 16px 14px; /* 添加内容部分的左右padding */
       background: #2c313c;
       border-radius: 8px;
+      gap: 16px;
     }
 
     &.two-tabs-challenge {
@@ -2102,11 +2296,9 @@ const getTimeLeftColorClass = account => {
       flex-wrap: wrap;
 
       &.top-row {
-        margin-bottom: 12px;
       }
 
       &.bottom-row {
-        margin-bottom: 16px;
       }
 
       .info-item {
@@ -2115,7 +2307,7 @@ const getTimeLeftColorClass = account => {
         align-items: flex-start;
         width: 48%; // 确保两列布局
 
-        .label {
+        .info-item-label {
           color: $primary-light-blue;
           font-size: 14px;
           font-weight: 400;
@@ -2125,171 +2317,127 @@ const getTimeLeftColorClass = account => {
           text-transform: capitalize;
         }
 
-        .value {
+        .info-item-value {
           color: #fff;
           font-size: 14px;
-          font-weight: bold;
           font-weight: 500;
           font-style: normal;
           line-height: normal;
           text-transform: capitalize;
 
           &.challenge-state {
-            // &.state-failed {
-            //   color: #ff4d4f; // 红色表示失败
-            // }
+            &.state-success {
+              color: #16ad25; // 绿色表示成功
+            }
 
-            // &.state-ongoing {
-            //   color: #52c41a; // 绿色表示进行中
-            // }
+            &.state-failed {
+              color: #d00e0e; // 红色表示失败
+            }
 
-            // &.state-unchallenged {
-            //   color: #faad14; // 黄色表示未挑战
-            // }
+            &.state-ongoing {
+              color: $primary-color; // 蓝色表示进行中
+            }
+
+            &.state-not-started {
+              color: #9e9e9e; // 灰色表示未开始
+            }
+
+            &.state-unchallenged {
+              color: #f88d00; // 橙色表示未挑战
+            }
+          }
+        }
+
+        // 失败原因特殊样式
+        &.failure-reason-item {
+          width: 100%; // 占满整行
+
+          .info-item-value {
+            margin-top: 4px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            word-break: break-all;
+            white-space: normal; // 允许换行
+            display: -webkit-box;
+            -webkit-line-clamp: 2; // 限制显示2行
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
         }
       }
     }
 
-    // 失败原因区域样式
-    .failure-reasons-section {
+    .payment-method-container {
+      position: relative;
+      display: inline-flex;
+      height: 20.5px;
+    }
+
+    .payment-method-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20.5px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: left center;
+
+      &.climber-bg {
+        width: 98px;
+        background-image: url('@/assets/images/account/tag-climber-account.png');
+      }
+
+      &.standard-bg {
+        width: 105px;
+        background-image: url('@/assets/images/account/tag-standard-account.png');
+      }
+
+      &.withdrawable-trial-bg {
+        width: 145px;
+        background-image: url('@/assets/images/account/tag-withdrawable-trial-account.png');
+      }
+    }
+
+    .payment-method-text {
       position: relative;
       z-index: 1;
-      margin-bottom: 16px;
-      padding: 12px;
-      border: 2px solid #ff4d4f; // 红色边框
-      border-radius: 8px;
-      background: rgb(255 77 79 / 10%); // 淡红色背景
-
-      .failure-reasons-label {
-        color: #fff;
-        font-size: 13px;
-        font-weight: 800;
-        line-height: normal;
-        margin-bottom: 8px;
-      }
-
-      .failure-reasons-text {
-        color: #fff;
-        font-size: 13px;
-        font-weight: 400;
-        line-height: 1.4;
-        word-wrap: break-word;
-        word-break: break-all;
-      }
-    }
-
-    .payment-method {
-      display: inline-flex;
+      display: flex;
+      justify-content: center;
       align-items: center;
-      padding: 4px;
-      background: rgb(255 255 255 / 10%);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: 4px;
-      border: none;
-    }
-
-    .normal-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #fdb739 0%, #f36e41 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
+      height: 20.5px;
+      padding: 6px 0 0 14px;
+      font-size: 10px;
       font-weight: 500;
       text-align: center;
-      line-height: normal;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.5px;
       text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
+      white-space: nowrap;
 
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #fdb739 0%, #f36d42 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
+      &.climber-text {
+        padding: 6px 0 0 14px;
+        background: linear-gradient(238deg, #1f120b 4.4%, #9f5f3b 30.44%, #341809 52.28%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
 
-    .free-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #0eeeb3 0%, #02a7ef 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
-
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #0ff0b3 0%, #02a7f0 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
+      &.standard-text {
+        padding: 5px 0 0 14px;
+        background: linear-gradient(269deg, #20496a -11.57%, #4cafff 61.89%, #20496a 81.6%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
 
-    .pay-later-method-container {
-      position: relative;
-      padding: 4px 10px;
-      background: rgb(255 255 255 / 10%);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      border-radius: 4px;
-      font-variation-settings: initial;
-      background-clip: initial;
-      -webkit-text-fill-color: initial;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: initial;
-
-      &::before {
-        display: none;
+      &.withdrawable-trial-text {
+        background: linear-gradient(269deg, #34206a -11.57%, #7c4cff 61.89%, #34206a 81.6%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
-
-    .pay-later-method {
-      display: inline-block;
-      padding: 4px 10px;
-      border: 1px solid #0ff0b3;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: normal;
-      letter-spacing: 0;
-      font-variation-settings: 'opsz' auto;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .trading-goals {
@@ -2391,6 +2539,13 @@ const getTimeLeftColorClass = account => {
       justify-content: center;
       width: 100%;
       padding: 0 20px;
+      gap: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+      text-transform: capitalize;
 
       .action-btn-group {
         position: relative;
@@ -2401,94 +2556,54 @@ const getTimeLeftColorClass = account => {
         gap: 11px;
 
         .action-btn {
-          min-width: 80px;
           flex: 1;
-          height: 36px;
-          background: rgb(255 255 255 / 10%);
+          height: 40px;
+          background: transparent;
+          min-width: 80px;
           color: #fff;
-          font-family: $font-family-semibold;
-          font-size: 13px;
-          font-weight: 500;
-          border: none;
-          border-radius: 10px;
-          line-height: normal;
+          border-radius: 8px;
+          border: 1px solid #fff;
 
           &.primary-btn {
             background: $primary-color;
             box-shadow: 0 0 10px 0 rgba($primary-color, 0.5);
           }
+
+          &.white-btn {
+            background: #fff;
+            color: $primary-color;
+          }
         }
       }
 
-      .certificate-btn {
+      .white-btn {
         display: flex;
         justify-content: center;
         width: 100%;
-        height: 36px;
-        margin: 0 auto;
-
-        // background: transparent;
+        height: 40px;
+        border-radius: 8px;
         background: #fff;
         color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border-radius: 10px;
-        border: 1px solid $primary-color;
 
         &:active {
-          opacity: 0.9;
+          opacity: 0.8;
         }
 
         &.disabled {
-          background: #ccc;
+        }
+      }
+
+      .action-flow-btn {
+        width: 100%;
+
+        :deep(.text-wrapper) {
           color: #fff;
-        }
-      }
-
-      // 添加复活按钮样式
-      .reset-btn {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        height: 36px;
-        margin: 0 auto;
-        background: #fff;
-        color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border: none;
-        border-radius: 10px;
-
-        &:active {
-          opacity: 0.9;
-        }
-      }
-
-      .next-level-button {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        height: 36px;
-        margin: 0 auto;
-        background: #fff;
-        color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border: none;
-        border-radius: 10px;
-
-        &:active {
-          opacity: 0.9;
-        }
-
-        &.disabled {
-          background: #ccc;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+          text-transform: capitalize;
+          letter-spacing: normal;
         }
       }
     }
