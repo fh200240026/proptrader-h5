@@ -1689,6 +1689,7 @@ const handlePayLaterBuyNowCancel = () => {
           width: 180px;
           height: 46px;
           margin: 0;
+          background: transparent;
           color: #fff;
           font-family: Poppins;
           font-size: 14px;
@@ -1699,6 +1700,12 @@ const handlePayLaterBuyNowCancel = () => {
           letter-spacing: normal;
           border: 1px solid #fff;
           border-radius: 8px;
+
+          &:hover,
+          &:focus,
+          &:active {
+            opacity: 0.8;
+          }
         }
 
         .el-button {
