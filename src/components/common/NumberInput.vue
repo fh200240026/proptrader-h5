@@ -1,7 +1,8 @@
 <template>
   <div class="number-input">
     <van-field
-      readonly
+      :readonly="!type"
+      :type="type"
       :class="{
         error: !!error
       }"
@@ -10,12 +11,14 @@
       :placeholder="placeholder"
       @update:model-value="$emit('update:modelValue', $event)"
       @click="$emit('click', $event)"
+      @input="$emit('input', $event)"
+      @blur="$emit('blur', $event)"
       v-bind="$attrs"
     >
       <template #left-icon>
         <slot name="left-icon"></slot>
       </template>
-      <template #input>
+      <template #input v-if="!type">
         <div class="input-wrapper">
           <span class="input-text">{{ modelValue }}</span>
           <span v-if="!modelValue" class="placeholder">{{ placeholder }}</span>
@@ -50,10 +53,14 @@ defineProps({
   isActive: {
     type: Boolean,
     default: false
+  },
+  type: {
+    type: String,
+    default: ''
   }
 })
 
-defineEmits(['update:modelValue', 'click'])
+defineEmits(['update:modelValue', 'click', 'input', 'blur'])
 </script>
 
 <style lang="scss" scoped>

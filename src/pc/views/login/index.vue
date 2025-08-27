@@ -216,6 +216,7 @@ const handleRegister = async formData => {
       })
     )
     window.fbq && window.fbq('track', 'CompleteRegistration')
+    window.ttq && window.ttq.track('CompleteRegistration')
     // 存储展示新手指引
     homeNewStore.handleShowGuide()
     router.push({ name: ROUTES.PC.PROP_TRADER_HOME })
