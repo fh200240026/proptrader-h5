@@ -457,7 +457,7 @@ export const TEXTS = {
         MAC_OS: 'แมคโอเอส',
         IPHONE_IPAD: 'ไอโฟน/ไอแพด',
         ANDROID_TABLET: 'แอนดรอยด์/แท็บเล็ต',
-        START_TRADING_NOW: 'เริ่มเทรดเลย',
+        START_TRADING_NOW: 'เริ่มเทรดเลย (เว็บ)',
         BUY_NOW: 'ซื้อเลย'
       },
       BADGES: {
@@ -2557,7 +2557,7 @@ time.<br/>
     SIGN_IN_BTN: 'สมัครสมาชิก'
   },
   RESET_ACCOUNT: {
-    RESET: 'รีเซ็ต',
+    RESET: 'รีเซ็ตบัญชี',
     RESET_DIALOG: {
       TITLE: 'รีเซ็ตบัญชี',
       MESSAGE: {

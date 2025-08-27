@@ -466,7 +466,7 @@ Pontuação de Consistência = (1-(800/1400))x100 = 43%.）`
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: 'Android/Tablet',
-        START_TRADING_NOW: 'Começar a Negociar Agora',
+        START_TRADING_NOW: 'Começar a Negociar Agora (Navegador)',
         BUY_NOW: 'Comprar Agora'
       },
       BADGES: {
@@ -2585,7 +2585,7 @@ time.<br/>
     SIGN_IN_BTN: 'Registar'
   },
   RESET_ACCOUNT: {
-    RESET: 'Reiniciar',
+    RESET: 'Reiniciar Conta',
     RESET_DIALOG: {
       TITLE: 'Reiniciar Conta',
       MESSAGE: {

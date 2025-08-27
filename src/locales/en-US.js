@@ -472,7 +472,7 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: 'Android/Tablet',
-        START_TRADING_NOW: 'Start Trading Now',
+        START_TRADING_NOW: 'Start Trading Now (Browser)',
         BUY_NOW: 'Buy Now'
       },
       BADGES: {
@@ -2644,7 +2644,7 @@ time.<br/>
   },
 
   RESET_ACCOUNT: {
-    RESET: 'Reset',
+    RESET: 'Reset Account',
     RESET_DIALOG: {
       TITLE: 'Reset my account',
       MESSAGE: {

@@ -73,6 +73,12 @@
                     <div class="payment-method-bg standard-bg"></div>
                     <div class="payment-method-text standard-text">Standard Account</div>
                   </div>
+
+                  <!-- 重置账户标签 -->
+                  <!-- <div class="reset-account-tag" v-if="account.isCanReset === 1">
+                    <div class="reset-account-bg"></div>
+                    <div class="reset-account-text">Reset Account</div>
+                  </div> -->
                 </div>
 
                 <!-- 失败原因（仅在失败状态时显示） -->
@@ -103,34 +109,10 @@
               <!-- 右侧按钮区 -->
               <div class="right-actions">
                 <div class="main-action-buttons">
-                  <el-button
-                    class="action-btn btn-detail"
-                    :loading="actionLoading"
-                    :disabled="actionLoading"
-                    @click="handleAction('detail', account)"
-                  >
-                    {{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}
-                  </el-button>
-
-                  <el-button
-                    class="action-btn btn-login"
-                    :loading="getCredentialsLoading(account)"
-                    :disabled="getCredentialsLoading(account)"
-                    @click="handleAction('credentials', account)"
-                  >
-                    {{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}
-                  </el-button>
-
-                  <!-- 证书按钮 -->
-                  <el-button
-                    v-if="isCertificateEnabled(account, account.step)"
-                    class="action-btn btn-certificate"
-                    @click="handleAction('certificate', account, account.step)"
-                  >
-                    {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
-                  </el-button>
-
                   <FlowButton
+                    v-if="
+                      !(account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED)
+                    "
                     class="action-btn action-flow-btn btn-trading"
                     :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
                     :loading="getTradingLoading(account)"
@@ -138,25 +120,58 @@
                     wrapperColor="#5062ca"
                     minWidth="100px"
                     minHeight="32px"
-                    textSize="12px"
+                    :enableWhileHover="false"
                     @click="handleAction('trading', account)"
                   />
 
                   <!-- Reset按钮 -->
-                  <FlowButton
+                  <div
                     v-if="
                       account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED
                     "
-                    class="action-btn action-flow-btn btn-reset"
-                    :text="'Reset'"
-                    :loading="resetLoading"
-                    :disabled="resetLoading"
-                    wrapperColor="#5062ca"
-                    minWidth="100px"
-                    minHeight="32px"
-                    textSize="12px"
-                    @click="handleResetAccount(account)"
-                  />
+                    class="reset-button-container"
+                  >
+                    <FlowButton
+                      class="action-btn action-flow-btn btn-reset"
+                      :text="t('RESET_ACCOUNT.RESET')"
+                      :loading="resetLoading"
+                      :disabled="resetLoading"
+                      wrapperColor="#5062ca"
+                      minWidth="100px"
+                      minHeight="32px"
+                      :enableWhileHover="false"
+                      @click="handleResetAccount(account)"
+                    />
+                    <!-- 价格角标 -->
+                    <div class="reset-price-badge" v-if="account.resetPrice">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="79"
+                        height="34"
+                        viewBox="0 0 79 34"
+                        fill="none"
+                      >
+                        <path
+                          d="M0 34C0 29.5817 3.58173 26 8 26H71C75.4183 26 79 22.4183 79 18V8C79 3.58172 75.4183 0 71 0H8C3.58173 0 0 3.58172 0 8V34Z"
+                          fill="url(#paint0_linear_2882_23696)"
+                        />
+                        <defs>
+                          <linearGradient
+                            id="paint0_linear_2882_23696"
+                            x1="72.5946"
+                            y1="-1.74038e-06"
+                            x2="-4.8061"
+                            y2="19.5098"
+                            gradientUnits="userSpaceOnUse"
+                          >
+                            <stop stop-color="#E12D2D" />
+                            <stop offset="1" stop-color="#FFB34F" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                      <span class="badge-text">Just ${{ account.resetPrice }}</span>
+                    </div>
+                  </div>
 
                   <!-- 进入下一阶段按钮 -->
                   <FlowButton
@@ -168,9 +183,35 @@
                     wrapperColor="#5062ca"
                     minWidth="120px"
                     minHeight="32px"
-                    textSize="12px"
+                    :enableWhileHover="false"
                     @click="handleNextLevel(account)"
                   />
+                  <!-- 证书按钮 -->
+                  <el-button
+                    v-if="isCertificateEnabled(account, account.step)"
+                    class="action-btn btn-certificate"
+                    @click="handleAction('certificate', account, account.step)"
+                  >
+                    {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
+                  </el-button>
+
+                  <el-button
+                    class="action-btn btn-login"
+                    :loading="getCredentialsLoading(account)"
+                    :disabled="getCredentialsLoading(account)"
+                    @click="handleAction('credentials', account)"
+                  >
+                    {{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}
+                  </el-button>
+
+                  <el-button
+                    class="action-btn btn-detail"
+                    :loading="actionLoading"
+                    :disabled="actionLoading"
+                    @click="handleAction('detail', account)"
+                  >
+                    {{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}
+                  </el-button>
                 </div>
               </div>
             </div>
@@ -329,6 +370,15 @@
       @confirm="handleResetConfirm"
       @cancel="handleResetCancel"
     />
+
+    <!-- 支付弹窗 -->
+    <PCPayLaterBuyNowDialog
+      v-model="showPayLaterBuyNowDialog"
+      :challenge-amount="challengeAmount"
+      :ftmo-challenge-order-id="ftmoChallengeOrderId"
+      @confirm="handlePayLaterBuyNowConfirm"
+      @cancel="handlePayLaterBuyNowCancel"
+    />
   </div>
 </template>
 
@@ -351,6 +401,7 @@ import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
 import FlowButton from './PCFlowButton.vue'
 import PCResetDialog from '../detail/components/PCResetDialog.vue'
+import PCPayLaterBuyNowDialog from '../detail/components/PCPayLaterBuyNowDialog.vue'
 import { trackType6 } from '@/server/api/save-event-tracking-log'
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
@@ -435,6 +486,11 @@ const expandedFailureReasons = reactive(new Map())
 const showResetDialog = ref(false)
 const resetLoading = ref(false)
 const currentResetAccount = ref(null)
+
+// 支付弹窗相关状态
+const showPayLaterBuyNowDialog = ref(false)
+const challengeAmount = ref(0)
+const ftmoChallengeOrderId = ref(null)
 
 // 处理Fortex视频弹窗理解
 const handleFortexVideoUnderstood = () => {
@@ -885,7 +941,10 @@ const handleNextLevel = async account => {
 
     // 检查错误码是否为2000，如果是则显示支付弹窗
     if (error.code === '2000') {
-      ElMessage.warning(t('ERRORS.NEXT_LEVEL.PAYMENT_REQUIRED'))
+      ftmoChallengeOrderId.value = account.ftmoChallengeOrderId
+      challengeAmount.value = account.balance
+      // 显示支付弹窗
+      showPayLaterBuyNowDialog.value = true
     } else {
       ElMessage.error(error.message || t('ERRORS.NEXT_LEVEL.FAILED'))
     }
@@ -1176,6 +1235,16 @@ const handleResetCancel = () => {
   showResetDialog.value = false
   currentResetAccount.value = null
 }
+
+// 处理支付弹窗确认
+const handlePayLaterBuyNowConfirm = () => {
+  showPayLaterBuyNowDialog.value = false
+}
+
+// 处理支付弹窗取消
+const handlePayLaterBuyNowCancel = () => {
+  showPayLaterBuyNowDialog.value = false
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1193,7 +1262,7 @@ const handleResetCancel = () => {
     transition: all 0.3s ease;
     border: none;
     border-radius: 4px;
-    background: #0e1117;
+    background: #1f242e;
 
     &:hover {
       box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
@@ -1320,6 +1389,7 @@ const handleResetCancel = () => {
 
     .login-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       color: #fff;
       font-size: 20px;
@@ -1327,6 +1397,7 @@ const handleResetCancel = () => {
       font-style: normal;
       line-height: normal;
       text-transform: capitalize;
+      gap: 4px;
 
       .login-label {
         margin-right: 4px;
@@ -1337,7 +1408,7 @@ const handleResetCancel = () => {
         position: relative;
         display: inline-flex;
         height: 20.5px;
-        margin-left: 12px;
+        margin: -4px 0 0 12px;
       }
 
       .payment-method-bg {
@@ -1403,6 +1474,47 @@ const handleResetCancel = () => {
           background-clip: text;
           -webkit-text-fill-color: transparent;
           color: transparent;
+        }
+      }
+
+      // 重置账户标签样式
+      .reset-account-tag {
+        position: relative;
+        display: inline-flex;
+        width: 150px;
+        height: 20.5px;
+        margin: 0 0 0 12px;
+
+        .reset-account-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 20.5px;
+          background-image: url('@/assets/images/account/tag-reset-account.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: left center;
+        }
+
+        .reset-account-text {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          background: linear-gradient(180deg, #0e3583 25.34%, #3779ff 52.47%);
+          font-family: Poppins;
+          font-size: 12px;
+          font-weight: 500;
+
+          // text-shadow: 0.36px 0 0.72px rgb(176 202 255 / 89%);
+          font-style: italic;
+          line-height: normal;
+          text-transform: capitalize;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
       }
     }
@@ -1576,44 +1688,20 @@ const handleResetCancel = () => {
         .action-btn {
           width: 180px;
           height: 46px;
+          margin: 0;
           color: #fff;
           font-family: Poppins;
           font-size: 14px;
-          font-style: normal;
           font-weight: 500;
+          font-style: normal;
           line-height: normal;
           text-transform: capitalize;
           letter-spacing: normal;
-        }
-
-        .action-flow-btn {
-          width: 180px;
-
-          :deep(.text-wrapper) {
-            color: #fff;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 500;
-            line-height: normal;
-            text-transform: capitalize;
-            letter-spacing: normal;
-          }
+          border: 1px solid #fff;
+          border-radius: 8px;
         }
 
         .el-button {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 46px;
-          margin: 0;
-          background: transparent;
-          border: 1px solid #fff;
-          border-radius: 8px;
-          color: #fff;
-          font-size: 12px;
-          font-weight: 500;
-          min-width: 80px;
-
           &:hover {
             opacity: 0.8;
           }
@@ -1626,6 +1714,68 @@ const handleResetCancel = () => {
         .btn-login {
           background: #fff;
           color: $primary-color-pc;
+        }
+      }
+
+      .action-flow-btn {
+        width: 180px;
+
+        &:hover,
+        &:focus,
+        &:active {
+          opacity: 0.8 !important;
+        }
+
+        :deep(.text-wrapper) {
+          color: #fff;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+          text-transform: capitalize;
+          letter-spacing: normal;
+          text-shadow: none;
+        }
+      }
+
+      // Reset按钮容器样式
+      .reset-button-container {
+        position: relative;
+        display: inline-block;
+
+        .reset-price-badge {
+          position: absolute;
+          top: -10px;
+          left: 0;
+          z-index: 10;
+          width: 79px;
+          height: 34px;
+          pointer-events: none;
+
+          svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          .badge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -4px 0 0 -2px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
         }
       }
     }

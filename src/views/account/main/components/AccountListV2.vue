@@ -434,25 +434,62 @@
 
           <!-- Trading 按钮 -->
           <FlowButton
+            v-if="!(account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED)"
             :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
             :loading="getTradingLoading(account)"
             :disabled="getTradingLoading(account)"
             wrapperColor="#5062ca"
             minHeight="40px"
+            :enableWhileHover="false"
             class="action-flow-btn"
             @click="handleAction('trading', account)"
           />
 
-          <FlowButton
+          <!-- Reset按钮容器 -->
+          <div
             v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-            :text="t('RESET_ACCOUNT.RESET')"
-            :loading="false"
-            :disabled="false"
-            wrapperColor="#5062ca"
-            minHeight="40px"
-            class="action-flow-btn"
-            @click="handleResetAccount(account)"
-          />
+            class="reset-button-container"
+          >
+            <FlowButton
+              :text="t('RESET_ACCOUNT.RESET')"
+              :loading="false"
+              :disabled="false"
+              wrapperColor="#5062ca"
+              minHeight="40px"
+              :enableWhileHover="false"
+              class="action-flow-btn"
+              @click="handleResetAccount(account)"
+            />
+            <!-- 价格角标 -->
+            <div class="reset-price-badge" v-if="account.resetPrice">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="79"
+                height="34"
+                viewBox="0 0 79 34"
+                fill="none"
+              >
+                <path
+                  d="M0 34C0 29.5817 3.58173 26 8 26H71C75.4183 26 79 22.4183 79 18V8C79 3.58172 75.4183 0 71 0H8C3.58173 0 0 3.58172 0 8V34Z"
+                  fill="url(#paint0_linear_mobile_reset)"
+                />
+                <defs>
+                  <linearGradient
+                    id="paint0_linear_mobile_reset"
+                    x1="72.5946"
+                    y1="-1.74038e-06"
+                    x2="-4.8061"
+                    y2="19.5098"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#E12D2D" />
+                    <stop offset="1" stop-color="#FFB34F" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="badge-text">Just ${{ account.resetPrice }}</span>
+            </div>
+          </div>
 
           <!-- 进入下一阶段按钮 -->
           <FlowButton
@@ -462,6 +499,7 @@
             :disabled="getNextLevelLoading(account)"
             wrapperColor="#5062ca"
             minHeight="40px"
+            :enableWhileHover="false"
             class="action-flow-btn"
             @click="handleNextLevel(account)"
           />
@@ -2372,6 +2410,7 @@ const stopCountdownTimer = () => {
       position: relative;
       display: inline-flex;
       height: 20.5px;
+      margin: -2px 0 0;
     }
 
     .payment-method-bg {
@@ -2433,6 +2472,7 @@ const stopCountdownTimer = () => {
       }
 
       &.withdrawable-trial-text {
+        padding: 6px 0 0 14px;
         background: linear-gradient(269deg, #34206a -11.57%, #7c4cff 61.89%, #34206a 81.6%);
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -2564,14 +2604,32 @@ const stopCountdownTimer = () => {
           border-radius: 8px;
           border: 1px solid #fff;
 
+          &:hover,
+          &:focus,
+          &:active {
+            opacity: 0.8 !important;
+          }
+
           &.primary-btn {
             background: $primary-color;
             box-shadow: 0 0 10px 0 rgba($primary-color, 0.5);
+
+            &:hover,
+            &:focus,
+            &:active {
+              opacity: 0.8 !important;
+            }
           }
 
           &.white-btn {
             background: #fff;
             color: $primary-color;
+
+            &:hover,
+            &:focus,
+            &:active {
+              opacity: 0.8 !important;
+            }
           }
         }
       }
@@ -2585,8 +2643,10 @@ const stopCountdownTimer = () => {
         background: #fff;
         color: $primary-color;
 
+        &:hover,
+        &:focus,
         &:active {
-          opacity: 0.8;
+          opacity: 0.8 !important;
         }
 
         &.disabled {
@@ -2596,6 +2656,12 @@ const stopCountdownTimer = () => {
       .action-flow-btn {
         width: 100%;
 
+        &:hover,
+        &:focus,
+        &:active {
+          opacity: 0.8 !important;
+        }
+
         :deep(.text-wrapper) {
           color: #fff;
           font-size: 14px;
@@ -2604,6 +2670,49 @@ const stopCountdownTimer = () => {
           line-height: normal;
           text-transform: capitalize;
           letter-spacing: normal;
+          text-shadow: none;
+        }
+      }
+
+      // Reset按钮容器样式
+      .reset-button-container {
+        position: relative;
+        display: block;
+        width: 100%;
+
+        .reset-price-badge {
+          position: absolute;
+          top: -10px;
+          left: 0;
+          z-index: 10;
+          width: 79px;
+          height: 34px;
+          pointer-events: none;
+
+          svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          .badge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -4px 0 0 -2px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
         }
       }
     }

@@ -463,7 +463,7 @@ export const TEXTS = {
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: '安卓/平板',
-        START_TRADING_NOW: '立即开始交易',
+        START_TRADING_NOW: '立即开始交易 (浏览器)',
         BUY_NOW: '立即购买'
       },
       BADGES: {
@@ -2548,7 +2548,7 @@ time.<br/>
     SIGN_IN_BTN: '注册'
   },
   RESET_ACCOUNT: {
-    RESET: '复活',
+    RESET: '复活账户',
     RESET_DIALOG: {
       TITLE: '复活账户',
       MESSAGE: {

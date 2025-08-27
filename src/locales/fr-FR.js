@@ -464,7 +464,7 @@ Score de Cohérence = (1-(800/1400))x100 = 43%.）`
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: 'Android/Tablette',
-        START_TRADING_NOW: 'Commencer à trader maintenant',
+        START_TRADING_NOW: 'Commencer à trader maintenant (Navegador)',
         BUY_NOW: 'Acheter maintenant'
       },
       BADGES: {
@@ -2580,7 +2580,7 @@ time.<br/>
     SIGN_IN_BTN: "S'inscrire"
   },
   RESET_ACCOUNT: {
-    RESET: 'Réinitialiser',
+    RESET: 'Réinitialiser le compte',
     RESET_DIALOG: {
       TITLE: 'Réinitialiser le compte',
       MESSAGE: {

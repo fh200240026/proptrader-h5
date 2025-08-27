@@ -5,7 +5,7 @@
     :variants="buttonVariants"
     initial="initial"
     animate="animate"
-    whileHover="hover"
+    :whileHover="props.enableWhileHover ? 'hover' : undefined"
     whileTap="press"
     @mousemove="handleMouseMove"
     @mouseleave="handleMouseLeave"
@@ -85,6 +85,10 @@ const props = defineProps({
   loading: {
     type: Boolean,
     default: false
+  },
+  enableWhileHover: {
+    type: Boolean,
+    default: true
   }
 })
 
