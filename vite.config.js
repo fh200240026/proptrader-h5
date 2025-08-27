@@ -135,10 +135,7 @@ export default defineConfig(({ command, mode }) => {
               urlPattern: /\/index\.html|\/.*\.html/,
               handler: 'NetworkFirst',
               options: { networkTimeoutSeconds: 3 }
-            }
-            // 其他静态资源...
-          ],
-          runtimeCaching: [
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
