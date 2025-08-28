@@ -328,6 +328,12 @@
               </div>
             </div>
 
+            <!-- Floating loss -->
+            <div v-if="selectedPhase === 'instant'" class="step-row">
+              <div class="row-label">Floating loss</div>
+              <div class="step-values">1%</div>
+            </div>
+
             <!-- 奖励周期 -->
             <div
               v-if="

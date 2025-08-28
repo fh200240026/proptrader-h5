@@ -43,7 +43,7 @@
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
       </van-tabbar-item>
 
-      <van-tabbar-item @click="handleTabClick('/chat')">
+      <van-tabbar-item @click="handleTabClick('/chat')" class="chat-tab">
         <template #icon="props">
           <img :src="getTabIcon('chat', active === 4)" class="chat-icon" />
         </template>
@@ -327,6 +327,23 @@ const getTabIcon = (type, isActive) => {
       font-size: 12px;
       font-weight: 500;
       text-align: center;
+    }
+  }
+}
+:deep(.chat-tab) {
+  .van-badge__wrapper {
+    position: relative;
+    padding: 0 5px;
+    &::after {
+      position: absolute;
+      right: 0;
+      top: 2px;
+      width: 6px;
+      height: 6px;
+      content: '';
+      border-radius: 50%;
+      background-color: $success-color;
+      box-shadow: 0 0 0 2px rgba($success-color, 0.2);
     }
   }
 }
