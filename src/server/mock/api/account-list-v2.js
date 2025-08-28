@@ -14,6 +14,7 @@ export default {
           taskState: 1, // ONGOING
           type: 1, // PROP_TRADER
           isCanReset: 1, // 不可复活（用户修改了条件：0=可复活，1=不可复活）
+          resetAccount: 1, // 复活账户（0：非复活账户，1：是复活账户）
           resetPrice: 0,
           resetPriceRate: 0,
           ftmoChallengeOrderId: 123456,
@@ -49,6 +50,7 @@ export default {
           taskState: 0, // FAILED
           type: 1, // PROP_TRADER
           isCanReset: 0, // 可以复活（用户修改了条件）
+          resetAccount: 0, // 复活账户（0：非复活账户，1：是复活账户）
           resetPrice: 12.88,
           resetPriceRate: 0.8, // 80%折扣率
           ftmoChallengeOrderId: 123457,
@@ -76,6 +78,7 @@ export default {
           taskState: 0, // FAILED
           type: 1, // PROP_TRADER
           isCanReset: 0, // 可以复活（用户修改了条件）
+          resetAccount: 1, // 复活账户（0：非复活账户，1：是复活账户）
           resetPrice: 25.76,
           resetPriceRate: 1.15, // 115%折扣率(即需要支付原价的115%)
           ftmoChallengeOrderId: 123458,

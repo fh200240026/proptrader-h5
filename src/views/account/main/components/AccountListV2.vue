@@ -241,6 +241,19 @@
           class="account-card-content-wrapper"
           :class="{ 'no-time-countdown': !getTimeLeftData(account).show }"
         >
+          <!-- 重置账户标签 -->
+          <div
+            v-if="account.resetAccount === 1"
+            class="reset-account-tag"
+            :class="{
+              'position-left': isLastStepActive(account) && !isSingleStepChallenge(account),
+              'position-top-right': isSingleStepChallenge(account)
+            }"
+          >
+            <div class="reset-account-bg"></div>
+            <div class="reset-account-text">Reset Account</div>
+          </div>
+
           <div class="account-card-content">
             <!-- 时间倒计时区域 -->
             <div
@@ -1760,6 +1773,34 @@ const stopCountdownTimer = () => {
     countdownTimer.value = null
   }
 }
+
+// 判断是否是最后一个步骤标签栏激活
+const isLastStepActive = account => {
+  if (!account) return false
+
+  const activeTab = getActiveCardTab(account)
+
+  // 对于一步挑战（challengeType === 1），只有step 1和step 3(Final)
+  if (account.challengeType === 1) {
+    return activeTab === 3 // 最后一个是Final
+  }
+  // 对于Instant挑战（challengeType === 3），只有Final
+  else if (account.challengeType === 3) {
+    return true // 只有一个Final标签
+  }
+  // 对于两步挑战（challengeType === 2），有step 1, step 2, Final
+  else {
+    return activeTab === 3 // 最后一个是Final
+  }
+}
+
+// 判断是否是单步骤挑战（只有一个步骤栏）
+const isSingleStepChallenge = account => {
+  if (!account) return false
+
+  // Instant挑战只有一个Final步骤栏
+  return account.challengeType === 3
+}
 </script>
 
 <style lang="scss" scoped>
@@ -1820,7 +1861,7 @@ const stopCountdownTimer = () => {
     position: relative;
     width: 100%;
     margin: 0 auto;
-    padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
+    padding: 0 0 24px; /* 移除顶部padding，使TAB紧贴上边缘 */
     // background: rgb(255 255 255 / 5%);
     box-sizing: border-box;
 
@@ -2259,13 +2300,69 @@ const stopCountdownTimer = () => {
     .account-card-content-wrapper {
       position: relative;
       margin: 34px 0 0; /* 增加上边距为时间倒计时留空间 */
-      padding: 16px 12px; /* 添加内容部分的左右padding */
+      padding: 24px 12px 16px; /* 添加内容部分的左右padding */
       background: #212631;
       border-radius: 8px;
 
       &.no-time-countdown {
         .account-card-content {
           padding: 14px 16px;
+        }
+      }
+
+      // 重置账户标签样式
+      .reset-account-tag {
+        position: absolute;
+        top: 0;
+        right: 0; // 默认右上角位置
+        z-index: 10;
+        display: inline-flex;
+        width: 100px;
+        height: 20px;
+
+        &.position-left {
+          right: auto;
+          left: 0; // 最后一个步骤标签栏激活时显示在左上角
+          .reset-account-bg {
+            background-image: url('@/assets/images/account/tag-reset-account-left_mobile.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: left center;
+          }
+        }
+
+        &.position-top-right {
+          top: -35px;
+          right: 0; // 单步骤挑战时显示在步骤栏右上角的位置
+        }
+
+        .reset-account-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 20px;
+          background-image: url('@/assets/images/account/tag-reset-account-right_mobile.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: left center;
+        }
+
+        .reset-account-text {
+          position: relative;
+          z-index: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          background: linear-gradient(180deg, #0e3583 25.34%, #3779ff 52.47%);
+          font-size: 10px;
+          font-weight: 500;
+          font-style: italic;
+          line-height: normal;
+          text-transform: capitalize;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
       }
     }

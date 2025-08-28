@@ -49,8 +49,10 @@
               <div class="left-content">
                 <!-- 登录信息行 -->
                 <div class="login-row">
-                  <span class="login-label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
-                  {{ getLoginForCredentials(account) }}
+                  <div class="login-info">
+                    <span class="login-label">{{ t('ACCOUNT_LIST.LABELS.LOGIN') }}</span>
+                    <span class="login-value">{{ getLoginForCredentials(account) }}</span>
+                  </div>
                   <div
                     class="payment-method-container"
                     v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
@@ -75,10 +77,10 @@
                   </div>
 
                   <!-- 重置账户标签 -->
-                  <!-- <div class="reset-account-tag" v-if="account.isCanReset === 1">
+                  <div class="reset-account-tag" v-if="account.resetAccount === 1">
                     <div class="reset-account-bg"></div>
                     <div class="reset-account-text">Reset Account</div>
-                  </div> -->
+                  </div>
                 </div>
 
                 <!-- 失败原因（仅在失败状态时显示） -->
@@ -1382,6 +1384,7 @@ const handlePayLaterBuyNowCancel = () => {
 
       .left-content {
         flex: 1;
+        min-width: 200px;
       }
 
       .right-actions {
@@ -1399,18 +1402,25 @@ const handlePayLaterBuyNowCancel = () => {
       font-style: normal;
       line-height: normal;
       text-transform: capitalize;
-      gap: 4px;
+      gap: 16px;
 
-      .login-label {
-        margin-right: 4px;
-        font-weight: bold;
+      .login-info {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        .login-label {
+        }
+
+        .login-value {
+        }
       }
 
       .payment-method-container {
         position: relative;
         display: inline-flex;
         height: 20.5px;
-        margin: -4px 0 0 12px;
+        margin: -4px 0 0;
       }
 
       .payment-method-bg {
@@ -1463,7 +1473,7 @@ const handlePayLaterBuyNowCancel = () => {
         }
 
         &.standard-text {
-          padding: 7px 0 0 16px;
+          padding: 6px 0 0 16px;
           background: linear-gradient(269deg, #20496a -11.57%, #4cafff 61.89%, #20496a 81.6%);
           background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -1485,7 +1495,7 @@ const handlePayLaterBuyNowCancel = () => {
         display: inline-flex;
         width: 150px;
         height: 20.5px;
-        margin: 0 0 0 12px;
+        margin: 2px 0 0;
 
         .reset-account-bg {
           position: absolute;
@@ -1522,13 +1532,13 @@ const handlePayLaterBuyNowCancel = () => {
     }
 
     .failure-reason-container {
-      max-width: 800px;
+      width: 100%;
       margin: 10px 0 0;
 
       .failure-reason-item {
         position: relative;
         display: flex;
-        align-items: center;
+        flex-wrap: wrap;
         gap: 4px;
         border-radius: 4px;
         color: $primary-light-blue;
@@ -1541,6 +1551,7 @@ const handlePayLaterBuyNowCancel = () => {
         text-transform: capitalize;
 
         .warning-icon {
+          margin: 3px 0 0;
           color: #c34949;
           font-size: 14px;
           flex-shrink: 0;
@@ -1556,6 +1567,10 @@ const handlePayLaterBuyNowCancel = () => {
             overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;
+
+            // -webkit-line-clamp: 2;
+            // -webkit-box-orient: vertical;
+            // display: -webkit-box;
           }
 
           &.multi-line {

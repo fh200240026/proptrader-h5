@@ -2516,7 +2516,6 @@ defineOptions({
 
   .terms-legend {
     padding: 0;
-    background: $bg-dark-12;
     color: #fff;
     font-size: 16px;
     font-weight: 600;
