@@ -1,7 +1,7 @@
 import { _getUrlParamValue } from '@/utils'
 
 const TIKTOK_CONFIG = {
-  jhwl: 'D2MMNDRC77U067DPUB80'
+  jhwl_tk: 'D2MMNDRC77U067DPUB80'
   // 可以在这里添加更多渠道的 TikTok 像素 ID
 }
 
