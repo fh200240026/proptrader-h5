@@ -6,6 +6,7 @@
     <div class="evaluate-title">{{ $t('CHAT.RATE_TITLE') }}</div>
     <div v-if="!props.isTicket" class="rate-con">
       <RateItem v-model:value="value" :disabled="disabled" />
+      <div class="btn-con" @click="handleChooseRate(value)">{{ $t('CHAT.RATE_BTN') }}</div>
       <span class="rate-text">{{ rateText }}</span>
     </div>
     <template v-if="props.isTicket">
@@ -26,8 +27,8 @@
         ></el-input>
         <div v-if="descError" class="error-tip">{{ descError }}</div>
       </div>
+      <div class="btn-con" @click="handleChooseRate(value)">{{ $t('CHAT.RATE_BTN') }}</div>
     </template>
-    <div class="btn-con" @click="handleChooseRate(value)">{{ $t('CHAT.RATE_BTN') }}</div>
   </div>
 </template>
 
@@ -210,8 +211,8 @@ onMounted(async () => {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 120px;
-    height: 38px;
+    width: 100px;
+    height: 32px;
     margin: 0 auto;
     padding: 10px 40px;
     color: #3b76ec;

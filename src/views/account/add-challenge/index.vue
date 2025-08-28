@@ -521,7 +521,9 @@
         <div class="price">
           <div class="price-amounts">
             <span class="current-price">
-              <span v-if="formData.paymentMethod !== 1" class="dollar">$</span>
+              <span v-if="!shouldShowActualAmount && formData.paymentMethod !== 1" class="dollar"
+                >$</span
+              >
               {{ displayPrice }}
               <span
                 v-if="
@@ -2627,7 +2629,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
         .fpx-icon {
           width: 68px;
-          height: 28px;
+          height: 48px;
         }
 
         .vebson-icon {

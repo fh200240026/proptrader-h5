@@ -72,7 +72,7 @@ defineOptions({
 const homeDataStore = useHomeDataStore()
 const { t } = useI18n()
 
-const originalVideoData = computed(() => homeDataStore.homeData?.videoData || [])
+const originalVideoData = computed(() => homeDataStore.homeData?.pcVideoData || [])
 const videoData = computed(() => {
   const original = originalVideoData.value
 
@@ -127,7 +127,7 @@ const closeVideoPlayer = () => {
     position: relative;
     display: flex;
     align-items: center;
-    height: 190px;
+    height: 120px;
     margin: 0 -16px;
     padding: 0 16px;
   }
@@ -140,9 +140,9 @@ const closeVideoPlayer = () => {
 
   .testimonial-card {
     position: relative;
-    flex: 0 0 140px;
-    width: 140px;
-    height: 190px;
+    flex: 0 0 210px;
+    width: 210px;
+    height: 120px;
     border-radius: 12px;
     overflow: hidden;
     transition: transform 0.3s ease;
