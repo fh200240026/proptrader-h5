@@ -518,7 +518,9 @@
         <div class="price">
           <div class="price-amounts">
             <span class="current-price">
-              <span v-if="formData.paymentMethod !== 1" class="dollar">$</span>
+              <span v-if="!shouldShowActualAmount && formData.paymentMethod !== 1" class="dollar"
+                >$</span
+              >
               {{ displayPrice }}
               <span
                 v-if="
