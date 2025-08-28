@@ -27,7 +27,7 @@
             </div>
             <div class="currency-selector">
               <div class="currency-option selected">
-                <img src="@/assets/images/flag-usd@2x.png" class="flag-icon" alt="USD" />
+                <img src="@/assets/images/flag-usd1@2x.png" class="flag-icon" alt="USD" />
                 <span>USD</span>
               </div>
             </div>
@@ -345,7 +345,7 @@
                     'is-disabled': option.disabled
                   }
                 ]"
-                @click="!option.disabled && handleSelectCoupon(option.value)"
+                @click="handleSelectCoupon(option.value)"
               >
                 <div v-if="selectedCouponIds.includes(option.value)" class="checked-con">
                   <el-icon color="#fff" class="checked-icon"><CircleCheckFilled /></el-icon>
@@ -613,12 +613,12 @@ const challengeTypeText = computed(
 // Account types
 const accountTypes = computed(() => [
   {
-    label: 'VBS Basic',
+    label: 'V Basic',
     value: 'basic',
     badge: ''
   },
   {
-    label: 'VBS Pro',
+    label: 'V Pro',
     value: 'pro',
     badge: ''
   }
@@ -796,6 +796,14 @@ const selectedCoupons = ref([])
 const selectedCouponIds = ref([])
 
 const handleSelectCoupon = value => {
+  // 单选卷需要去掉其他
+  const option = couponOptions.value.find(opt => opt.value === value)
+  if (option.disabled) {
+    option.disabled = false
+    selectedCouponIds.value = [value]
+    handleCouponChange(selectedCouponIds.value)
+    return
+  }
   if (selectedCouponIds.value.includes(value)) {
     selectedCouponIds.value = selectedCouponIds.value.filter(id => id !== value)
   } else {
@@ -1705,7 +1713,6 @@ defineOptions({
           line-height: 100%;
           letter-spacing: 0%;
           text-align: right;
-          text-transform: uppercase;
           line-height: 1.5;
           margin-bottom: 0.56em;
           &:last-child {
@@ -1769,7 +1776,7 @@ defineOptions({
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 2.25px;
       width: calc(25% - 9px);
       min-width: 156px;
       height: 46px;
@@ -1778,9 +1785,10 @@ defineOptions({
       color: #fff;
       border-radius: 6px;
       font-weight: 600;
+      font-size: 16px;
 
       .flag-icon {
-        width: 20px;
+        width: 26px;
         height: 20px;
       }
       &.selected {
@@ -1794,6 +1802,12 @@ defineOptions({
     gap: 19px;
     flex-wrap: wrap;
 
+    :deep(.account-type-button) {
+      > span {
+        width: 100%;
+        display: block;
+      }
+    }
     .option-button {
       margin-left: 0;
       &.account-type-button {
@@ -1820,6 +1834,10 @@ defineOptions({
         }
         .account-features {
           padding-top: 10px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
           .feature-item {
             font-family: Poppins;
             font-weight: 400;
@@ -2363,6 +2381,7 @@ defineOptions({
     background: $bg-dark-17;
     border-radius: 8px;
     font-weight: 600;
+    font-size: 16px;
 
     .platform-icon {
       width: 18px;
