@@ -312,7 +312,7 @@
                 class="payment-methods"
                 data-v-option-group-2
                 v-option-group="{
-                  value: formData.paymentMethod,
+                  value: `${formData.paymentMethod}-${formData.wayCode}`,
                   onChange: handlePaymentMethodChange,
                   showSelectedIcon: true
                 }"
@@ -323,10 +323,10 @@
               >
                 <div
                   v-for="option in filteredPaymentMethods"
-                  :key="option.value"
+                  :key="`${option.value}-${option.wayCode}`"
                   class="payment-method-card"
                   :class="{ active: formData.paymentMethod === option.value }"
-                  :data-option="option.value"
+                  :data-option="`${option.value}-${option.wayCode}`"
                 >
                   <img
                     v-if="option.value === 1"
@@ -378,20 +378,23 @@
                     class="egp-icon"
                     src="@/assets/images/payment-methods-egp.png"
                   />
-                  <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
-                    <img
-                      class="easypaisa-jazzcash-icon"
-                      src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
-                    />
-                    <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
-                  </div>
+                  <img
+                    v-else-if="option.value === 2 && option.wayCode === 'JAZZ'"
+                    class="jazzcash-icon"
+                    src="@/assets/images/payment-methods-jazzcash@2x.png"
+                  />
+                  <img
+                    v-else-if="option.value === 2 && option.wayCode === 'EASY'"
+                    class="easypaisa-icon"
+                    src="@/assets/images/payment-methods-easypaisa@2x.png"
+                  />
                   <div v-else-if="option.value === 9" class="payment-info-visa">
                     <img class="visa-icon" src="@/assets/images/payment-methods-VISA@2x.png" />
                   </div>
                   <div v-else-if="option.value === 11" class="payment-info-paypal">
                     <img class="paypal-icon" src="@/assets/images/payment-methods-paypal.png" />
                   </div>
-                  <div v-else-if="option.value !== 4" class="payment-info-container">
+                  <div v-if="!isOnlyShowPaymentMethodIcon(option)" class="payment-info-container">
                     <img
                       v-if="option.value === 0"
                       class="vebson-icon"
@@ -685,6 +688,11 @@ const isBuyOneGetOne = computed(() => {
   )
 })
 
+const isOnlyShowPaymentMethodIcon = option => {
+  console.log('option: ', option)
+  return option.value === 9 || option.value === 11
+}
+
 const setChallengeType = () => {
   if (route.query.popupCode === POPUP_CODE.PAY_LATER_ACCOUNT_PAY) {
     // 当来自PayLaterPay时，固定为climber挑战
@@ -727,7 +735,6 @@ const setDefaultBalance = () => {
   let availableAmounts =
     accountPriceStore.accountPriceData?.options?.map(option => option.value) || []
 
-  console.log('availableAmounts: ', availableAmounts)
   // 如果是 BUY_ONE_GET_ONE 类型，过滤掉小于 5000 的选项
   if (isBuyOneGetOne.value) {
     availableAmounts = availableAmounts.filter(amount => amount > 5000)
@@ -736,8 +743,6 @@ const setDefaultBalance = () => {
   const balanceFromQuery = Number(route.query.balance)
 
   // 如果 URL 中有余额参数且在可选范围内，则使用该余额
-  console.log('balanceFromQuery: ', balanceFromQuery)
-  console.log('availableAmounts: ', availableAmounts)
   if (balanceFromQuery && availableAmounts.includes(balanceFromQuery)) {
     formData.balance = balanceFromQuery
   } else {
@@ -766,7 +771,8 @@ const fetchPaymentMethods = async accountPrice => {
         value: item.paymentMethods,
         type: item.paymentMethods,
         balance: item.balance,
-        limits: item.limits
+        limits: item.limits,
+        wayCode: item.wayCode
       }))
     }
   } catch (error) {
@@ -800,7 +806,9 @@ const checkAndUpdatePaymentMethod = async () => {
 
   // 如果当前选中的支付方式不存在，选择第一个可用的支付方式
   if (!currentPaymentExists && availablePaymentMethods.length > 0) {
-    formData.paymentMethod = availablePaymentMethods[0].value
+    const selectedOption = availablePaymentMethods[0]
+    formData.paymentMethod = selectedOption.value
+    formData.wayCode = selectedOption.wayCode || ''
     // 清空之前的实际金额并重新获取
     actualAmountStore.resetState()
     await fetchActualAmount()
@@ -809,14 +817,24 @@ const checkAndUpdatePaymentMethod = async () => {
 
 // 初始化支付方式
 const initializePaymentMethod = async () => {
+  let selectedOption = null
+
   if (Number(discountedPrice.value) === 0) {
     // 如果支付金额为0,默认选择钱包支付方式
-    formData.paymentMethod = 0
+    selectedOption = filteredPaymentMethods.value.find(option => option.type === 0)
+    formData.paymentMethod = selectedOption ? selectedOption.value : 0
   } else if (isApp && packageName === 'com.prop.vebson') {
-    formData.paymentMethod = 0 // Wallet
+    // 选择钱包支付方式
+    selectedOption = filteredPaymentMethods.value.find(option => option.type === 0)
+    formData.paymentMethod = selectedOption ? selectedOption.value : 0
   } else if (filteredPaymentMethods.value.length > 0) {
-    formData.paymentMethod = filteredPaymentMethods.value[0].value
+    selectedOption = filteredPaymentMethods.value[0]
+    formData.paymentMethod = selectedOption.value
   }
+
+  // 设置对应的wayCode
+  formData.wayCode = selectedOption?.wayCode || ''
+
   await fetchActualAmount()
 }
 
@@ -828,6 +846,7 @@ const formData = reactive({
   challengeType: setChallengeType(),
   referralCode: '',
   paymentMethod: '',
+  wayCode: '',
   couponsIds: [],
   platform: 'MT5'
 })
@@ -921,7 +940,14 @@ const onConfirm = async () => {
 
     // 如果支付金额为0，强制使用钱包支付方式
     if (Number(discountedPrice.value) === 0) {
-      formData.paymentMethod = 0
+      const walletOption = filteredPaymentMethods.value.find(option => option.type === 0)
+      if (walletOption) {
+        formData.paymentMethod = walletOption.value
+        formData.wayCode = walletOption.wayCode || null
+      } else {
+        formData.paymentMethod = 0
+        formData.wayCode = null
+      }
     }
 
     // 如果支付方式未选择，提示请选择支付方式
@@ -938,7 +964,8 @@ const onConfirm = async () => {
       const confirmPayParams = {
         id: route.query.ftmoChallengeOrderId, // 从路由获取 ftmoChallengeOrderId 参数
         paymentMethods: formData.paymentMethod,
-        couponsIds: formData.couponsIds
+        couponsIds: formData.couponsIds,
+        wayCode: formData.wayCode
       }
 
       result = await confirmPayStore.confirmPay(confirmPayParams)
@@ -950,7 +977,8 @@ const onConfirm = async () => {
         paymentMethods: formData.paymentMethod,
         couponsIds: formData.couponsIds,
         popupCode: route.query.popupCode,
-        challengeType: formData.challengeType
+        challengeType: formData.challengeType,
+        wayCode: formData.wayCode
       }
 
       // 如果有推荐码才添加到参数中
@@ -1189,10 +1217,13 @@ const handleChallengeTypeChange = value => {
 }
 
 const handlePaymentMethodChange = async value => {
+  const [paymentMethod, wayCode] = value.split('-')
   // 添加支付方式选择埋点 - 与formData.paymentMethod保持一致
   trackType1._trackPaymentMethod(value.toString())
 
-  formData.paymentMethod = Number(value)
+  formData.paymentMethod = Number(paymentMethod)
+  formData.wayCode = wayCode || null
+
   // 清空之前的实际金额
   actualAmountStore.resetState()
   // 获取新的实际金额
@@ -1864,6 +1895,11 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   // background: $bg-dark-1-3;
   background: $bg-dark-1;
   overflow: hidden;
+  font-family: Poppins;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: Poppins;
+  }
 
   &::-webkit-scrollbar {
     display: none;
@@ -1901,9 +1937,9 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   background: $bg-dark-1;
 
   .content {
-    color: #fff;
-    background: #141a24;
     padding: 16px 12px;
+    background: #141a24;
+    color: #fff;
     border-radius: 8px;
 
     // 每个区块的通用
@@ -1915,12 +1951,11 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         justify-content: space-between;
         align-items: center;
         color: #fff;
+        font-size: 14px;
+        font-weight: 600;
         margin-bottom: 8px;
         gap: 4px;
-        font-family: Poppins;
-        font-weight: 600;
-        font-style: SemiBold;
-        font-size: 14px;
+        font-style: semibold;
         line-height: 100%;
         letter-spacing: 0%;
         text-transform: capitalize;
@@ -1928,7 +1963,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         h3 {
           margin: 0;
           color: #fff;
-          font-family: $font-family-bold;
           font-size: 16px;
         }
 
@@ -1941,27 +1975,30 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .coupon-selector {
         .coupon-item {
+          position: relative;
           width: 100%;
           height: 98px;
+          padding: 8px 14px;
           border-radius: 8px;
           border: 1px solid #212938;
-          padding: 8px 14px;
-          position: relative;
           overflow: hidden;
+
           &.is-selected {
             border-color: $primary-color-pc;
             border-width: 2px;
           }
+
           .checked-con {
             position: absolute;
             top: 0;
             right: 0;
             width: 44px;
             height: 44px;
-            background-image: url(@/assets/images/selected_blue1.png);
+            background-image: url('@/assets/images/selected_blue1.png');
             background-size: cover;
             background-position: center;
           }
+
           .no-checked-con {
             position: absolute;
             top: 6px;
@@ -2060,22 +2097,21 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               display: flex;
               justify-content: center;
               align-items: center;
-              min-width: 58px;
               height: 16px;
               padding: 0 4px;
+              background: linear-gradient(96.2deg, #05f -6.89%, #a353ff 101.52%);
               color: #fff;
-              font-family: Poppins;
-              font-weight: 700;
-              font-style: Italic;
-              letter-spacing: 0%;
-              text-align: center;
-              text-transform: capitalize;
               font-size: 10px;
+              font-weight: 700;
+              text-align: center;
               text-align: left;
+              min-width: 58px;
+              font-style: italic;
+              letter-spacing: 0%;
+              text-transform: capitalize;
               line-height: 14px;
               white-space: nowrap;
-              background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
-              border-radius: 8px 0 8px 0;
+              border-radius: 8px 0;
 
               // &.tag-orange {
               //   width: fit-content;
@@ -2084,7 +2120,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               // }
               &.tag-orange {
                 width: fit-content;
-                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
+                background: linear-gradient(96.2deg, #05f -6.89%, #a353ff 101.52%);
                 color: #fff;
                 font-size: 9px;
               }
@@ -2098,14 +2134,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
               &.tag-green {
                 width: fit-content;
-                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
+                background: linear-gradient(96.2deg, #05f -6.89%, #a353ff 101.52%);
                 color: #fff;
                 font-size: 9px;
               }
 
               &.tag-red {
                 width: fit-content;
-                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
+                background: linear-gradient(96.2deg, #05f -6.89%, #a353ff 101.52%);
                 color: #fff;
                 font-size: 9px;
               }
@@ -2117,7 +2153,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               // }
               &.tag-blue {
                 width: fit-content;
-                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
+                background: linear-gradient(96.2deg, #05f -6.89%, #a353ff 101.52%);
                 color: #fff;
                 font-size: 9px;
               }
@@ -2150,7 +2186,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
             .balance-value {
               color: $text-white-0;
-              font-family: $font-family-sf-ui-display;
               font-size: 16px;
               font-weight: 500;
               line-height: 20px;
@@ -2229,7 +2264,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
             span {
               flex: 1;
               color: #fff;
-              font-family: $font-family-sf-medium;
               font-size: 10px;
               font-weight: 500;
               line-height: 14px;
@@ -2264,7 +2298,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .platform-text {
         color: #fff;
-        font-family: $font-family-sf-ui-display;
         font-size: 14px;
         font-weight: 400;
         line-height: 22px;
@@ -2304,22 +2337,21 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         transition: all var(--transition-duration) ease;
 
         .option-value {
-          width: 100%;
           display: flex;
           justify-content: center;
           align-items: center;
+          width: 100%;
           gap: 3px;
           padding-bottom: 8px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          border-bottom: 1px solid rgb(255 255 255 / 10%);
           margin-bottom: 8px;
+
           .option-logo {
             width: 18px;
           }
 
           span {
-            font-family: $font-family-sf-medium;
             font-size: 14px;
-            line-height: 1.5;
             font-weight: 500;
             line-height: normal;
             transition: color var(--transition-duration) ease;
@@ -2335,14 +2367,15 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .option-detail {
+          display: flex;
+          align-items: center;
           color: $text-gray-2;
           font-size: 10px;
           line-height: 1.5;
           transition: color var(--transition-duration) ease;
-          display: flex;
-          align-items: center;
           gap: 5px;
           white-space: nowrap;
+
           .success-icon {
             font-size: 10px;
           }
@@ -2352,6 +2385,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           background-color: $primary-color;
           border-color: $primary-color;
           opacity: 1;
+
           :deep(.v-option-selected-icon) {
             display: none;
           }
@@ -2450,11 +2484,11 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
             :deep(.van-checkbox__icon--checked) {
               .van-icon {
-                background-color: $primary-color;
-                border-color: $primary-color;
-                color: #fff;
                 width: 20px;
                 height: 20px;
+                color: #fff;
+                background-color: $primary-color;
+                border-color: $primary-color;
               }
             }
           }
@@ -2535,7 +2569,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         width: 157.5px;
         height: 53px;
         padding: 12px;
-        background: #ffffff;
+        background: #fff;
         border: none;
         border-radius: 6px;
         color: #000;
@@ -2544,9 +2578,11 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         &.active {
           border: 2px solid $primary-color;
           opacity: 1;
+
           :deep(.v-option-selected-icon) {
             width: 26px;
             height: 26px;
+
             .selected-icon-inner {
               background-image: url('@/assets/images/actived-blue.png');
             }
@@ -2599,6 +2635,16 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           height: 18px;
         }
 
+        .jazzcash-icon {
+          width: 36px;
+          height: 18px;
+        }
+
+        .easypaisa-icon {
+          width: 22px;
+          height: 22px;
+        }
+
         .payment-info-easypaisa-jazzcash {
           position: relative;
           display: flex;
@@ -2619,7 +2665,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           .payment-limit {
             position: absolute;
             bottom: 3px;
-            font-family: $font-family-sf-ui-display;
             font-size: 10px;
             opacity: 0.8;
           }
@@ -2669,18 +2714,20 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           overflow: hidden;
 
           .payment-name {
-            font-family: $font-family-sf-medium;
+            color: #000;
             font-size: 12px;
             font-weight: 500;
-            line-height: 16px;
             transition: color var(--transition-duration) ease;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
           }
 
           .payment-balance,
           .payment-limit {
+            color: #97a3ba;
             font-size: 10px;
             line-height: 14px;
-            color: #97a3ba;
             transition: color var(--transition-duration) ease;
           }
         }
@@ -2690,13 +2737,13 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
   .currency-section {
     overflow: hidden;
+
     .section-title {
       justify-content: flex-start !important;
-      gap: 4px;
-      font-family: Poppins;
-      font-weight: 600;
-      font-style: SemiBold;
       font-size: 14px;
+      font-weight: 600;
+      gap: 4px;
+      font-style: semibold;
       line-height: 100%;
       letter-spacing: 0%;
       text-transform: capitalize;
@@ -2727,6 +2774,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           border: 1px solid $primary-color;
           opacity: 1;
         }
+
         .flag {
           width: 25.65px;
           height: 13.5px;
@@ -2736,6 +2784,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           }
         }
       }
+
       .platform-icon {
         height: 18px;
       }
@@ -2767,6 +2816,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           background: $primary-color;
           border: 1px solid $primary-color;
           opacity: 1;
+
           :deep(.v-option-selected-icon) {
             display: none;
           }
@@ -2805,10 +2855,10 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   width: 100vw;
   height: 78px;
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
+  padding: 16px 18px;
   background: #141a24;
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
-  padding: 16px 18px;
 
   .estimated-price {
     display: flex;
@@ -2821,7 +2871,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
     .label {
       color: #fff;
-      font-family: $font-family-sf-medium;
       font-size: 10px;
       font-weight: 500;
       line-height: 17px;
@@ -2842,18 +2891,18 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       }
 
       .current-price {
+        display: flex;
+        align-items: baseline;
         color: $primary-color;
-        font-family: $font-family-sf-medium;
         font-size: 24px;
         font-weight: 700;
         line-height: 1;
-        display: flex;
-        align-items: baseline;
         flex-wrap: nowrap;
 
         .dollar {
           font-size: 12px;
         }
+
         .currency-text {
           font-size: 12px;
           margin-left: 2px;
@@ -2871,7 +2920,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       .original-price {
         margin: 6px 0 0 5px;
         color: #fff;
-        font-family: $font-family-sf-medium;
         font-size: 11px;
         font-weight: 500;
         text-decoration: line-through;
@@ -2890,7 +2938,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
     width: 188px;
     height: 52px;
     background: linear-gradient(90.01deg, #9cabff 0.01%, #006de1 85.57%);
-
     color: #fff;
     font-size: 16px;
     font-weight: 500;
@@ -2898,7 +2945,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
     border-radius: 49px;
 
     :deep(.van-button__text) {
-      font-family: $font-family-sf-medium;
       font-size: 16px;
       font-weight: 500;
     }

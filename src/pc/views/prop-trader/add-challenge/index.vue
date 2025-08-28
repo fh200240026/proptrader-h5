@@ -185,11 +185,11 @@
             <div class="payment-methods">
               <el-button
                 v-for="option in filteredPaymentMethods"
-                :key="option.value"
+                :key="`${option.value}-${option.wayCode || 'default'}`"
                 :type="formData.paymentMethod === option.value ? 'primary' : 'default'"
                 size="large"
                 class="payment-button"
-                @click="handlePaymentMethodChange(option.value)"
+                @click="handlePaymentMethodChange(option)"
               >
                 <div class="payment-method-content">
                   <!-- USDT -->
@@ -270,13 +270,35 @@
                     alt="Wallet"
                   />
 
-                  <!-- Easypaisa/Jazzcash 特殊处理 -->
-                  <div v-if="option.value === 2" class="payment-info-easypaisa-jazzcash">
-                    <img
-                      class="easypaisa-jazzcash-icon"
-                      src="@/assets/images/payment-methods-easypaisa-jazzcash@2x.png"
-                      alt="Easypaisa/Jazzcash"
-                    />
+                  <!-- Easypaisa 特殊处理 -->
+                  <div
+                    v-if="option.value === 2 && option.wayCode === 'EASY'"
+                    class="payment-info-easypaisa"
+                  >
+                    <div class="payment-info-easypaisa-content">
+                      <img
+                        class="easypaisa-icon"
+                        src="@/assets/images/payment-methods-easypaisa@2x.png"
+                        alt="Easypaisa"
+                      />
+                      <div class="payment-name">{{ option.label }}</div>
+                    </div>
+                    <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
+                  </div>
+
+                  <!-- Jazzcash 特殊处理 -->
+                  <div
+                    v-else-if="option.value === 2 && option.wayCode === 'JAZZ'"
+                    class="payment-info-jazzcash"
+                  >
+                    <div class="payment-info-jazzcash-content">
+                      <img
+                        class="jazzcash-icon"
+                        src="@/assets/images/payment-methods-jazzcash@2x.png"
+                        alt="Jazzcash"
+                      />
+                      <div class="payment-name">{{ option.label }}</div>
+                    </div>
                     <div class="payment-limit">(Limit: {{ option.limits }} PKR)</div>
                   </div>
 
@@ -309,7 +331,12 @@
                     </div>
                   </div>
                 </div>
-                <div v-if="formData.paymentMethod === option.value" class="checked-con">
+                <div
+                  v-if="
+                    formData.paymentMethod === option.value && formData.wayCode === option.wayCode
+                  "
+                  class="checked-con"
+                >
                   <el-icon color="#fff" class="checked-icon"><Check /></el-icon>
                 </div>
               </el-button>
@@ -594,6 +621,7 @@ const formData = reactive({
   balance: '',
   accountType: 'basic',
   paymentMethod: 0,
+  wayCode: '',
   couponsIds: [],
   platform: 'MT5',
   referralCode: ''
@@ -754,7 +782,8 @@ const fetchPaymentMethods = async accountPrice => {
         value: item.paymentMethods,
         type: item.paymentMethods,
         balance: item.balance,
-        limits: item.limits
+        limits: item.limits,
+        wayCode: item.wayCode
       }))
     }
   } catch (error) {
@@ -784,7 +813,9 @@ const checkAndUpdatePaymentMethod = async () => {
 
   // 如果当前选中的支付方式不存在，选择第一个可用的支付方式
   if (!currentPaymentExists && availablePaymentMethods.length > 0) {
-    formData.paymentMethod = availablePaymentMethods[0].value
+    const selectedOption = availablePaymentMethods[0]
+    formData.paymentMethod = selectedOption.value
+    formData.wayCode = selectedOption.wayCode || ''
     // 清空之前的实际金额并重新获取
     actualAmountStore.resetState()
     await fetchActualAmount()
@@ -939,12 +970,20 @@ const discountedPrice = computed(() => {
 
 // 初始化支付方式
 const initializePaymentMethod = async () => {
+  let selectedOption = null
+
   if (Number(discountedPrice.value) === 0) {
     // 如果支付金额为0,默认选择钱包支付方式
-    formData.paymentMethod = 0
+    selectedOption = filteredPaymentMethods.value.find(option => option.type === 0)
+    formData.paymentMethod = selectedOption ? selectedOption.value : 0
   } else if (filteredPaymentMethods.value.length > 0) {
-    formData.paymentMethod = filteredPaymentMethods.value[0].value
+    selectedOption = filteredPaymentMethods.value[0]
+    formData.paymentMethod = selectedOption.value
   }
+
+  // 设置对应的wayCode
+  formData.wayCode = selectedOption?.wayCode || ''
+
   await fetchActualAmount()
 }
 
@@ -1112,11 +1151,13 @@ const handleAccountTypeChange = value => {
   formData.accountType = value
 }
 
-const handlePaymentMethodChange = async value => {
+const handlePaymentMethodChange = async option => {
   // 添加支付方式选择埋点 - 与formData.paymentMethod保持一致
-  trackType1._trackPaymentMethod(value.toString())
+  trackType1._trackPaymentMethod(option.value.toString())
 
-  formData.paymentMethod = Number(value)
+  formData.paymentMethod = Number(option.value)
+  formData.wayCode = option.wayCode || null
+
   // 清空之前的实际金额
   actualAmountStore.resetState()
   // 获取新的实际金额
@@ -1158,7 +1199,9 @@ const handleConfirm = async () => {
 
     // 如果支付金额为0，强制使用钱包支付方式
     if (Number(discountedPrice.value) === 0) {
-      formData.paymentMethod = 0
+      const walletOption = filteredPaymentMethods.value.find(option => option.type === 0)
+      formData.paymentMethod = walletOption ? walletOption.value : 0
+      formData.wayCode = walletOption ? walletOption.wayCode || '' : ''
     }
 
     // 如果支付方式未选择，提示请选择支付方式
@@ -1175,7 +1218,8 @@ const handleConfirm = async () => {
       const confirmPayParams = {
         id: route.query.ftmoChallengeOrderId, // 从路由获取 ftmoChallengeOrderId 参数
         paymentMethods: formData.paymentMethod,
-        couponsIds: formData.couponsIds
+        couponsIds: formData.couponsIds,
+        wayCode: formData.wayCode
       }
 
       result = await confirmPayStore.confirmPay(confirmPayParams)
@@ -1187,7 +1231,8 @@ const handleConfirm = async () => {
         paymentMethods: formData.paymentMethod,
         couponsIds: formData.couponsIds,
         popupCode: route.query.popupCode,
-        challengeType: formData.challengeType
+        challengeType: formData.challengeType,
+        wayCode: formData.wayCode
       }
 
       // 如果有推荐码才添加到参数中
@@ -1565,17 +1610,22 @@ defineOptions({
 <style lang="scss" scoped>
 .pc-add-challenge {
   position: relative;
-  height: 100%;
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 24px;
+  font-family: Poppins;
+
+  * {
+    font-family: Poppins;
+  }
+
   .back-con {
     display: flex;
     align-items: center;
-    font-family: Poppins;
-    font-weight: 400;
-    font-style: Regular;
     font-size: 14px;
+    font-weight: 400;
+    font-style: regular;
     line-height: 100%;
     letter-spacing: 0%;
     text-transform: capitalize;
@@ -1583,94 +1633,102 @@ defineOptions({
   }
 
   .add-challenge-container {
-    flex: 1;
     display: flex;
+    flex: 1;
     gap: 16px;
     overflow: hidden;
+
     .container-card {
       max-height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden auto;
       padding: 24px 20px;
-      background: $bg-dark-1;
+      background: #1f242e;
       font-size: 0.52vw;
+
       .container-title {
-        font-family: Poppins;
-        font-weight: 600;
-        font-style: SemiBold;
         font-size: 2.4em;
+        font-weight: 600;
+        font-style: semibold;
         letter-spacing: 0%;
         text-transform: capitalize;
         line-height: 1.5;
         padding-bottom: 0.67em;
         border-bottom: 1px solid rgba(#fff, 0.1);
         margin-bottom: 1em;
+
         .container-desc {
-          font-family: Poppins;
-          font-weight: 400;
-          font-style: Regular;
+          color: #97a3ba;
           font-size: 0.583em;
+          font-weight: 400;
+          font-style: regular;
           letter-spacing: 0%;
           text-transform: capitalize;
-          color: #97a3ba;
         }
       }
     }
+
     .form-container {
       flex: 1;
     }
+
     .pay-container {
+      width: 34%;
       height: max-content;
       padding: 24em;
-      width: 34%;
+      padding: 2.4em 2em;
+      font-size: 0.52vw;
       max-width: 55.6em;
       min-width: 40em;
-      font-size: 0.52vw;
-      padding: 2.4em 2em;
-      @media screen and (min-width: 1920px) {
+
+      @media screen and (width >= 1920px) {
         font-size: 10px;
       }
+
       .container-title {
         font-size: 2.4em;
         padding-bottom: 0.67em;
         margin-bottom: 1em;
       }
+
       .container-header {
         display: flex;
         align-items: center;
         padding-top: 1.6em;
+
         .logo-item {
           height: 1.85em;
         }
+
         .logo-info {
           padding-left: 0.417em;
           line-height: 1.5;
+
           .logo-info-top {
-            font-family: Poppins;
-            font-weight: 600;
-            font-style: SemiBold;
             font-size: 0.67em;
+            font-weight: 600;
+            font-style: semibold;
             letter-spacing: 0%;
             text-transform: capitalize;
           }
+
           .logo-info-desc {
-            font-family: Poppins;
-            font-weight: 400;
-            font-style: Regular;
+            color: #97a3ba;
             font-size: 0.583em;
+            font-weight: 400;
+            font-style: regular;
             letter-spacing: 0%;
             text-transform: capitalize;
-            color: #97a3ba;
           }
         }
       }
+
       .container-content {
         padding-top: 2em;
 
         .price-amounts {
           display: flex;
-          align-items: baseline;
           justify-content: center;
+          align-items: baseline;
           gap: 0.5em;
           line-height: 1.5;
           margin-bottom: 0.67em;
@@ -1703,33 +1761,36 @@ defineOptions({
             font-size: 0.9em;
           }
         }
+
         .price-item {
           display: flex;
           justify-content: space-between;
-          font-family: Poppins;
-          font-weight: 600;
-          font-style: SemiBold;
           font-size: 1.8em;
-          line-height: 100%;
-          letter-spacing: 0%;
+          font-weight: 600;
           text-align: right;
+          font-style: semibold;
+          letter-spacing: 0%;
           line-height: 1.5;
           margin-bottom: 0.56em;
+
           &:last-child {
             margin-bottom: 0;
           }
+
           .item-label {
+            color: #97a3ba;
             font-size: 0.89em;
             font-weight: 400;
-            color: #97a3ba;
           }
         }
+
         .agree-section {
           padding-top: 4.4em;
-          border-top: 1px solid rgba(#ffffff, 0.1);
+          border-top: 1px solid rgba(#fff, 0.1);
           margin-top: 2.4em;
           margin-bottom: 4.4em;
         }
+
         .confirm-button {
           width: 100%;
           height: 2.875em;
@@ -1749,16 +1810,16 @@ defineOptions({
     }
 
     .form-label {
-      font-family: Poppins;
-      font-weight: 600;
-      font-style: SemiBold;
+      display: flex;
+      align-items: center;
       font-size: 16px;
+      font-weight: 600;
+      font-style: semibold;
       line-height: 100%;
       letter-spacing: 0%;
       text-transform: capitalize;
       margin-bottom: 8px;
-      display: flex;
-      align-items: center;
+
       .info-icon {
         color: #fff;
         cursor: pointer;
@@ -1776,21 +1837,22 @@ defineOptions({
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      gap: 2.25px;
       width: calc(25% - 9px);
-      min-width: 156px;
       height: 46px;
       padding: 12px 20px;
       background: $bg-dark-17;
       color: #fff;
-      border-radius: 6px;
-      font-weight: 600;
       font-size: 16px;
+      font-weight: 600;
+      gap: 2.25px;
+      min-width: 156px;
+      border-radius: 6px;
 
       .flag-icon {
         width: 26px;
         height: 20px;
       }
+
       &.selected {
         background: $primary-color-pc;
       }
@@ -1804,16 +1866,19 @@ defineOptions({
 
     :deep(.account-type-button) {
       > span {
-        width: 100%;
         display: block;
+        width: 100%;
       }
     }
+
     .option-button {
       margin-left: 0;
+
       &.account-type-button {
+        align-items: flex-start;
         height: unset;
         padding: 10px 16px;
-        align-items: flex-start;
+
         .account-type-content {
           display: flex;
           justify-content: center;
@@ -1832,25 +1897,28 @@ defineOptions({
             font-weight: 600;
           }
         }
+
         .account-features {
           padding-top: 10px;
           display: flex;
           flex-direction: column;
           justify-content: flex-start;
           align-items: center;
+
           .feature-item {
-            font-family: Poppins;
-            font-weight: 400;
-            font-style: Regular;
+            display: flex;
+            align-items: center;
             font-size: 10px;
+            font-weight: 400;
+            font-style: regular;
             line-height: 1.5;
             letter-spacing: 0%;
             text-transform: capitalize;
-            display: flex;
-            align-items: center;
+
             .success-icon {
               font-size: 14px;
             }
+
             &.disabled-item {
               opacity: 0.5;
             }
@@ -1868,64 +1936,69 @@ defineOptions({
     justify-content: flex-start;
 
     .balance-item-wrapper {
-      width: calc(25% - 17px);
-      min-width: 156px;
       position: relative;
+      width: calc(25% - 17px);
       height: fit-content;
+      min-width: 156px;
 
       .promotion-tag {
         position: absolute;
         top: -10.5px;
         left: 0;
         z-index: 10;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 68.5px;
         height: 29.5px;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
         padding-bottom: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         box-sizing: border-box;
         background-image: url('@/assets/images/account/subtract-blue.png');
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center;
-        color: #fff;
         white-space: nowrap;
         pointer-events: none;
-        font-family: Poppins;
-        font-weight: 700;
-        font-style: Italic;
-        font-size: 10px;
+        font-style: italic;
         letter-spacing: 0%;
         text-transform: capitalize;
 
         &.tag-green {
           background-image: url('@/assets/images/account/subtract-yellow.png');
+
           span {
             // 文字颜色渐变
             background: linear-gradient(90deg, #350904 0%, #9b1a0c 33.29%, #350904 100%);
-            -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
           }
         }
+
         &.tag-red {
           background-image: url('@/assets/images/account/subtract-red.png');
         }
+
         &.tag-yellow-1 {
           background-image: url('@/assets/images/account/subtract-yellow1.png');
+
           span {
             // 文字颜色渐变
-            background: linear-gradient(90deg, #fdfce5 0%, #ffffff 100%);
-            -webkit-background-clip: text;
+            background: linear-gradient(90deg, #fdfce5 0%, #fff 100%);
+            background-clip: text;
             -webkit-text-fill-color: transparent;
           }
         }
+
         &.tag-red-1 {
           background-image: url('@/assets/images/account/subtract-red1.png');
+
           span {
             // 文字颜色渐变
             background: linear-gradient(180deg, #c40058 0%, #ff6759 100%);
-            -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
           }
         }
@@ -2055,22 +2128,24 @@ defineOptions({
     }
 
     &.el-button--primary {
+      position: relative;
       color: #97a3ba;
       border-color: $primary-color-pc;
       transform: translateY(-1px);
       box-shadow: 0 4px 8px rgb(59 118 236 / 30%);
       overflow: hidden;
-      position: relative;
+
       .checked-con {
         position: absolute;
         top: 0;
         right: 0;
+        z-index: 1;
         width: 37px;
         height: 37px;
-        background-color: $primary-color-pc;
-        z-index: 1;
-        transform: translate(50%, -50%) rotate(45deg);
         color: #fff;
+        background-color: $primary-color-pc;
+        transform: translate(50%, -50%) rotate(45deg);
+
         .checked-icon {
           position: absolute;
           bottom: 0;
@@ -2151,27 +2226,57 @@ defineOptions({
         object-fit: contain;
       }
 
-      .payment-info-easypaisa-jazzcash {
+      .payment-info-easypaisa,
+      .payment-info-jazzcash {
         position: relative;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         width: 100%;
+        height: 46px;
         gap: 8px;
 
-        .easypaisa-jazzcash-icon {
-          width: 120px;
-          height: auto;
-          margin-top: -20px;
+        .payment-info-jazzcash-content,
+        .payment-info-easypaisa-content {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          .payment-name {
+            margin-top: -15px;
+            color: #000;
+            font-size: 16px;
+            font-weight: 500;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+        }
+
+        .easypaisa-icon {
+          margin-top: -15px;
+          width: 22px;
+          height: 22px;
+        }
+
+        .jazzcash-icon {
+          margin-top: -15px;
+          width: 36px;
+          height: 18px;
         }
 
         .payment-limit {
           position: absolute;
-          top: 55%;
+          bottom: 5px;
+          color: $primary-light-blue;
+          font-family: Poppins;
           font-size: 10px;
-          opacity: 0.8;
+          font-weight: 400;
           text-align: center;
+          font-style: normal;
+          line-height: normal;
+          text-transform: capitalize;
         }
       }
 
@@ -2235,40 +2340,45 @@ defineOptions({
 .coupon-selector-wrapper {
   display: flex;
   gap: 19px;
+
   --el-fill-color-blank: #172542;
   --el-border-color: #172542;
+
   .coupon-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 260px;
     height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 28px 14px 15px;
     border-radius: 8px;
     border: 2px solid #212938;
-    padding: 28px 14px 15px;
-    position: relative;
     overflow: hidden;
+
     &.is-selected {
       border-color: $primary-color-pc;
     }
+
     .checked-con {
       position: absolute;
       top: 0;
       left: 0;
+      z-index: 1;
       width: 82.3px;
       height: 82.3px;
-      background-color: $primary-color-pc;
-      z-index: 1;
-      transform: translate(-50%, -50%) rotate(-45deg);
       color: #fff;
+      background-color: $primary-color-pc;
+      transform: translate(-50%, -50%) rotate(-45deg);
       cursor: pointer;
+
       .checked-icon {
         position: absolute;
         bottom: 0;
         left: 50%;
-        transform: translate(-50%, -8px) rotate(45deg);
-        font-size: 20px;
         color: #fff;
+        font-size: 20px;
+        transform: translate(-50%, -8px) rotate(45deg);
       }
     }
 
@@ -2281,12 +2391,14 @@ defineOptions({
       margin: 0;
     }
   }
+
   .no-data {
     display: flex;
     align-items: center;
     gap: 10px;
     color: #a8abb2;
     font-size: 12px;
+
     .coupon-icon {
       width: 50px;
     }
@@ -2374,14 +2486,14 @@ defineOptions({
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 4px;
     width: 175px;
     height: 46px;
     padding: 12px 20px;
     background: $bg-dark-17;
-    border-radius: 8px;
-    font-weight: 600;
     font-size: 16px;
+    font-weight: 600;
+    gap: 4px;
+    border-radius: 8px;
 
     .platform-icon {
       width: 18px;
@@ -2411,8 +2523,8 @@ defineOptions({
     margin-left: 0;
 
     .terms-checkbox {
-      margin: 0;
       height: 20px;
+      margin: 0;
       margin-bottom: 8px;
 
       :deep(.el-checkbox__inner) {

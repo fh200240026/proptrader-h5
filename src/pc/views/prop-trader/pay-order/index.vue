@@ -66,7 +66,7 @@
               <span class="label">{{ t('PAY_ORDER.LABELS.PAYMENT_METHOD') }}</span>
               <div class="value">
                 <el-select
-                  v-model="formData.paymentMethod"
+                  v-model="selectedPaymentCombo"
                   :placeholder="t('PAY_ORDER.VALUES.CHOOSE')"
                   class="payment-select"
                   placement="bottom-end"
@@ -74,9 +74,9 @@
                 >
                   <el-option
                     v-for="option in filteredWalletOptions"
-                    :key="option.value"
+                    :key="getPaymentComboValue(option.value, option.wayCode)"
                     :label="option.sheetLabel"
-                    :value="option.value"
+                    :value="getPaymentComboValue(option.value, option.wayCode)"
                   />
                 </el-select>
               </div>
@@ -205,7 +205,8 @@ const fetchPaymentMethods = async () => {
           label: item.paymentMethodsName, // 表单显示的label（不含括号内容）
           sheetLabel, // 选择面板显示的label（含括号内容）
           value: item.paymentMethods,
-          type: item.paymentMethods
+          type: item.paymentMethods,
+          wayCode: item.wayCode
         }
       })
     }
@@ -234,6 +235,7 @@ const isFreeTrialMode = computed(() => sessionStorage.getItem('account_type') ==
 // 表单数据
 const formData = reactive({
   paymentMethod: undefined,
+  wayCode: '',
   couponsIds: []
 })
 
@@ -301,13 +303,32 @@ const couponOptions = computed(() => {
 const initializeData = async () => {
   // 初始化支付方式
   await fetchPaymentMethods()
+  let selectedOption = null
+
   if (Number(discountedPrice.value) === 0) {
     // 如果支付金额为0,默认选择钱包支付方式
-    formData.paymentMethod = 0
+    selectedOption = filteredWalletOptions.value.find(option => option.type === 0)
+    if (selectedOption) {
+      formData.paymentMethod = selectedOption.value
+      formData.wayCode = selectedOption.wayCode || ''
+    } else {
+      formData.paymentMethod = 0
+      formData.wayCode = ''
+    }
   } else if (isApp && packageName === 'com.prop.vebson') {
-    formData.paymentMethod = 0 // Wallet
+    // 选择钱包支付方式
+    selectedOption = filteredWalletOptions.value.find(option => option.type === 0)
+    if (selectedOption) {
+      formData.paymentMethod = selectedOption.value
+      formData.wayCode = selectedOption.wayCode || ''
+    } else {
+      formData.paymentMethod = 0
+      formData.wayCode = ''
+    }
   } else if (filteredWalletOptions.value.length > 0) {
-    formData.paymentMethod = filteredWalletOptions.value[0].value
+    selectedOption = filteredWalletOptions.value[0]
+    formData.paymentMethod = selectedOption.value
+    formData.wayCode = selectedOption.wayCode || ''
   }
 
   // 根据来源判断重定向逻辑
@@ -352,6 +373,27 @@ onBeforeUnmount(() => {
   removePopupListener(POPUP_CLOSED_EVENT, handleInstantPopupClosed)
 })
 
+// 获取支付方式组合值
+const getPaymentComboValue = (paymentMethod, wayCode) => {
+  return `${paymentMethod}-${wayCode}`
+}
+
+// 获取实际的支付方式数值（用于比较）
+const getActualPaymentMethod = paymentMethod => {
+  // 现在 formData.paymentMethod 直接存储数字值
+  return Number(paymentMethod)
+}
+
+// 选中的支付方式组合值（用于el-select绑定）
+const selectedPaymentCombo = computed({
+  get() {
+    return getPaymentComboValue(formData.paymentMethod, formData.wayCode)
+  },
+  set(value) {
+    // 这里暂时不处理，由handlePaymentSelect处理
+  }
+})
+
 // 根据来源获取账户数据
 const accountData = computed(() => {
   if (isFromMyBilling.value || isFromReset.value) {
@@ -362,7 +404,14 @@ const accountData = computed(() => {
 })
 
 const handlePaymentSelect = value => {
-  formData.paymentMethod = value
+  console.log('Selected payment combo value: ', value)
+  // 从组合值中解析出 paymentMethod 和 wayCode
+  const parts = value.split('-')
+  const paymentMethod = Number(parts[0])
+  const wayCode = parts[1] === 'undefined' ? '' : parts[1]
+
+  formData.paymentMethod = paymentMethod
+  formData.wayCode = wayCode || ''
 }
 
 const handleCouponChange = selectedIds => {
@@ -410,7 +459,14 @@ const handlePay = async () => {
 
     // 如果价格为0，强制使用钱包支付方式
     if (Number(discountedPrice.value) === 0) {
-      formData.paymentMethod = 0
+      const walletOption = filteredWalletOptions.value.find(option => option.type === 0)
+      if (walletOption) {
+        formData.paymentMethod = walletOption.value
+        formData.wayCode = walletOption.wayCode || ''
+      } else {
+        formData.paymentMethod = 0
+        formData.wayCode = ''
+      }
     }
 
     // 如果支付方式未选择，提示请选择支付方式
@@ -423,7 +479,8 @@ const handlePay = async () => {
     const params = {
       id: accountData.value.id,
       paymentMethods: formData.paymentMethod,
-      couponsIds: formData.couponsIds
+      couponsIds: formData.couponsIds,
+      wayCode: formData.wayCode
     }
 
     // 调用确认支付接口
