@@ -111,7 +111,9 @@
                 <div class="main-action-buttons">
                   <FlowButton
                     v-if="
-                      !(account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED)
+                      account.isCanReset !== 1 &&
+                      (account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+                        account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED)
                     "
                     class="action-btn action-flow-btn btn-trading"
                     :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"

@@ -434,7 +434,11 @@
 
           <!-- Trading 按钮 -->
           <FlowButton
-            v-if="!(account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED)"
+            v-if="
+              account.isCanReset !== 1 &&
+              (account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+                account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED)
+            "
             :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
             :loading="getTradingLoading(account)"
             :disabled="getTradingLoading(account)"
