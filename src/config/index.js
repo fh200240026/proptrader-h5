@@ -15,6 +15,6 @@ export const SOCIAL_MEDIA_CONFIG = socialMediaConfig
 
 export const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/'
 
-export const WS_URL = 'wss://pay.vebson.com/'
+export const WS_URL = 'wss://vproptrader.com/'
 
 export const API_PREFIX = 'ftmo'

@@ -2591,7 +2591,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
         .fpx-icon {
           width: 68px;
-          height: 28px;
+          height: 48px;
         }
 
         .vebson-icon {
