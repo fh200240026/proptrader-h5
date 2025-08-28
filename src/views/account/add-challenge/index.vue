@@ -346,7 +346,7 @@
                   <img
                     v-else-if="option.value === 4"
                     class="fpx-icon"
-                    src="@/assets/images/payment-methods-FPX@2x.png"
+                    src="@/assets/images/payment-methods-FPX_color@2x.png"
                   />
                   <img
                     v-else-if="option.value === 5"
@@ -447,7 +447,7 @@
                         'is-disabled': option.disabled
                       }
                     ]"
-                    @click="!option.disabled && handleCouponSelect(option)"
+                    @click="handleCouponSelect(option)"
                   >
                     <div
                       v-if="selectedCoupons.some(c => c.id === option.coupon.id)"
@@ -518,6 +518,7 @@
         <div class="price">
           <div class="price-amounts">
             <span class="current-price">
+              <span v-if="formData.paymentMethod !== 1" class="dollar">$</span>
               {{ displayPrice }}
               <span
                 v-if="
@@ -1717,7 +1718,7 @@ const displayPrice = computed(() => {
   if (shouldShowActualAmount.value) {
     return actualAmount.value
   }
-  return formData.paymentMethod === 1 ? discountedPrice.value : `$${discountedPrice.value}`
+  return discountedPrice.value
 })
 
 // 获取原始价格
@@ -2291,7 +2292,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       .account-type {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         width: 157.5px;
         height: unset;
@@ -2835,7 +2836,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .price-amounts {
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         flex-wrap: wrap;
       }
@@ -2848,10 +2849,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         line-height: 1;
         display: flex;
         align-items: baseline;
+        flex-wrap: nowrap;
 
+        .dollar {
+          font-size: 12px;
+        }
         .currency-text {
-          font-size: 16px;
-          margin-left: -2px;
+          font-size: 12px;
+          margin-left: 2px;
         }
       }
 
