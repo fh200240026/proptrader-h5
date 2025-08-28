@@ -268,6 +268,11 @@ const { ws, initWs, changeUrl } = useWs({
             setTimeout(() => {
               // 特殊判断如果是欢迎语，但是messages.value有值则忽略
               if (messages.value.length > 0 && content.senderId === '-1') return
+
+              if (isInit.value) {
+                showEvaluate.value = true
+                isInit.value = false
+              }
               messages.value = [...messages.value, JSON.parse(data.content)]
               total.value = total.value + 1
               // 当前滚动条是否距离底部小于30px，是则滚动条滑动到最底部
@@ -384,10 +389,6 @@ const handleSend = async (str, contentType = 1, problemId, problemKeywordId) => 
     total.value = total.value + 1
     value.value = ''
     successFile.value = []
-    if (isInit.value) {
-      showEvaluate.value = true
-      isInit.value = false
-    }
     handleSetInputing()
     // 滚动条滑动到最底部
     setTimeout(() => {
