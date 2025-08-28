@@ -477,7 +477,7 @@ export const TEXTS = {
         MAC_OS: 'میک او ایس',
         IPHONE_IPAD: 'آئی فون/آئی پیڈ',
         ANDROID_TABLET: 'اینڈرائیڈ/ٹیبلیٹ',
-        START_TRADING_NOW: 'ابھی ٹریڈنگ شروع کریں',
+        START_TRADING_NOW: 'ابھی ٹریڈنگ شروع کریں (براؤزر)',
         BUY_NOW: 'ابھی خریدیں'
       },
       BADGES: {
@@ -2583,7 +2583,7 @@ time.<br/>
     SIGN_IN_BTN: 'سائن اپ'
   },
   RESET_ACCOUNT: {
-    RESET: 'ری سیٹ',
+    RESET: 'اکاؤنٹ سیٹ',
     RESET_DIALOG: {
       TITLE: 'اکاؤنٹ ری سیٹ',
       MESSAGE: {

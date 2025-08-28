@@ -129,8 +129,13 @@ export default defineConfig(({ command, mode }) => {
           ]
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          globPatterns: ['**/*.{js,css,ico,png,svg,woff2}'], // 不缓存 HTML
           runtimeCaching: [
+            {
+              urlPattern: /\/index\.html|\/.*\.html/,
+              handler: 'NetworkFirst',
+              options: { networkTimeoutSeconds: 3 }
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

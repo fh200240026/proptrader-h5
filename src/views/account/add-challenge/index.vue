@@ -10,22 +10,20 @@
       <div class="add-challenge-container">
         <div class="content-container">
           <div class="content">
-            <!-- Trading Account Currency -->
+            <!-- Trading Account Currenc -->
             <div class="currency-section section">
-              <div class="currency-content">
-                <div class="left-part">
-                  <span class="section-title">{{
-                    t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY')
-                  }}</span>
-                  <img
-                    class="icon-detail"
-                    src="@/assets/images/question-mark@2x.png"
-                    @click="showInfoDialog(tm('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO'))"
-                  />
-                </div>
-                <div class="right-part">
+              <div class="section-title">
+                {{ t('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY') }}
+                <img
+                  class="icon-detail"
+                  src="@/assets/images/info-mark.png"
+                  @click="showInfoDialog(tm('ADD_CHALLENGE.TRADING_ACCOUNT_CURRENCY_INFO'))"
+                />
+              </div>
+              <div class="currency-types">
+                <div class="currency-type active" data-option="usd">
                   <div class="flag us-flag"></div>
-                  <span class="currency-text">{{ t('ADD_CHALLENGE.CURRENCY.USD') }}</span>
+                  {{ t('ADD_CHALLENGE.CURRENCY.USD') }}
                 </div>
               </div>
             </div>
@@ -86,90 +84,10 @@
               </div>
             </div>
 
-            <!-- Account Type -->
-            <div class="section">
-              <div class="section-title">
-                {{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}
-              </div>
-              <div
-                class="account-types"
-                data-v-option-group-2
-                v-option-group="{
-                  value: formData.accountType,
-                  onChange: isFromPayLaterPay ? undefined : handleAccountTypeChange,
-                  showSelectedIcon: true,
-                  disabled: isFromPayLaterPay
-                }"
-              >
-                <div
-                  v-if="formData.challengeType !== 3"
-                  class="account-type"
-                  :class="{
-                    active: formData.accountType === 'basic',
-                    disabled: isFromPayLaterPay
-                  }"
-                  data-option="basic"
-                >
-                  <div class="option-value">
-                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME') }}</span>
-                  </div>
-                  <div class="option-detail">
-                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL') }}
-                  </div>
-                </div>
-                <div
-                  v-if="formData.challengeType !== 0 || formData.balance !== 1000"
-                  class="account-type"
-                  :class="{
-                    active: formData.accountType === 'pro',
-                    disabled: isFromPayLaterPay
-                  }"
-                  data-option="pro"
-                >
-                  <div class="option-value">
-                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME') }}</span>
-                    <img
-                      class="icon-question"
-                      src="@/assets/images/question-mark@2x.png"
-                      @click.stop="showProAccountInfo"
-                    />
-                  </div>
-                  <div class="option-detail">
-                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL') }}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 账户特性说明 -->
-            <div v-if="formData.accountType === 'basic'" class="account-features">
-              <van-icon name="success" class="success-icon" />
-              {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
-            </div>
-            <div v-else class="account-features pro-features">
-              <div v-if="formData.challengeType !== 3" class="feature-item">
-                <van-icon name="success" class="success-icon" />
-                {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
-              </div>
-              <div v-if="formData.challengeType !== 3" class="feature-item">
-                <van-icon name="success" class="success-icon" />
-                {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
-              </div>
-              <div class="feature-item">
-                <van-icon name="success" class="success-icon" />
-                {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_30') }}
-              </div>
-            </div>
-
             <!-- Account Balance -->
             <div class="section">
               <div class="section-title section-title-balance">
                 {{ t('ADD_CHALLENGE.ACCOUNT_BALANCE') }}
-                <!-- <img
-                class="icon-detail"
-                src="@/assets/images/icon_xiangqing@2x.png"
-                @click="showInfoDialog(t('ADD_CHALLENGE.ACCOUNT_BALANCE_INFO'))"
-              /> -->
               </div>
               <div
                 class="balance-options-wrapper"
@@ -240,7 +158,7 @@
                       </div>
                     </div>
                     <!-- 每3个按钮后添加一个tip容器 -->
-                    <div
+                    <!-- <div
                       v-if="
                         ((index + 1) % 3 === 0 || index === balanceAmounts.length - 1) &&
                         originalPrice !== currentPrice
@@ -286,11 +204,106 @@
                         </template>
                         <template v-else> </template>
                       </div>
-                    </div>
+                    </div> -->
                   </template>
                 </div>
               </div>
             </div>
+
+            <!-- Account Type -->
+            <div class="section">
+              <div class="section-title">
+                {{ t('ADD_CHALLENGE.ACCOUNT_TYPE') }}
+              </div>
+              <div
+                class="account-types"
+                data-v-option-group-2
+                v-option-group="{
+                  value: formData.accountType,
+                  onChange: isFromPayLaterPay ? undefined : handleAccountTypeChange,
+                  showSelectedIcon: true,
+                  disabled: isFromPayLaterPay
+                }"
+              >
+                <div
+                  v-if="formData.challengeType !== 3"
+                  class="account-type"
+                  :class="{
+                    active: formData.accountType === 'basic',
+                    disabled: isFromPayLaterPay
+                  }"
+                  data-option="basic"
+                >
+                  <div class="option-value">
+                    <img
+                      class="option-logo"
+                      src="@/assets/images/logo/logo-v-gradient.png"
+                      alt=""
+                    />
+                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.NAME') }}</span>
+                  </div>
+                  <div class="option-detail">
+                    <van-icon name="success" class="success-icon" />
+                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL') }}
+                  </div>
+                </div>
+                <div
+                  v-if="formData.challengeType !== 0 || formData.balance !== 1000"
+                  class="account-type"
+                  :class="{
+                    active: formData.accountType === 'pro',
+                    disabled: isFromPayLaterPay
+                  }"
+                  data-option="pro"
+                >
+                  <div class="option-value">
+                    <img
+                      class="option-logo"
+                      src="@/assets/images/logo/logo-v-gradient.png"
+                      alt=""
+                    />
+                    <span>{{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.NAME') }}</span>
+                    <img
+                      class="icon-question"
+                      src="@/assets/images/question-mark@2x.png"
+                      @click.stop="showProAccountInfo"
+                    />
+                  </div>
+                  <div class="option-detail">
+                    <van-icon name="success" class="success-icon" />
+                    {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL') }}
+                  </div>
+                  <div class="option-detail">
+                    <van-icon name="success" class="success-icon" />
+                    {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
+                  </div>
+                  <div class="option-detail">
+                    <van-icon name="success" class="success-icon" />
+                    {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 账户特性说明 -->
+            <!-- <div v-if="formData.accountType === 'basic'" class="account-features">
+              <van-icon name="success" class="success-icon" />
+              {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}
+            </div>
+            <div v-else class="account-features pro-features">
+              <div v-if="formData.challengeType !== 3" class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
+              </div>
+              <div v-if="formData.challengeType !== 3" class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
+              </div>
+              <div class="feature-item">
+                <van-icon name="success" class="success-icon" />
+                {{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_30') }}
+              </div>
+            </div> -->
 
             <!-- Payment Method -->
             <div class="section payment-method-section">
@@ -333,7 +346,7 @@
                   <img
                     v-else-if="option.value === 4"
                     class="fpx-icon"
-                    src="@/assets/images/payment-methods-FPX@2x.png"
+                    src="@/assets/images/payment-methods-FPX_color@2x.png"
                   />
                   <img
                     v-else-if="option.value === 5"
@@ -382,7 +395,7 @@
                     <img
                       v-if="option.value === 0"
                       class="vebson-icon"
-                      src="@/assets/images/logo/logo-v-gradient.png"
+                      src="@/assets/images/logo/logo-v-gradient_dark.png"
                     />
                     <div class="payment-info">
                       <div class="payment-name">{{ option.label }}</div>
@@ -397,45 +410,59 @@
                 </div>
               </div>
             </div>
+            <!-- Platform -->
+            <div class="currency-section section">
+              <div class="section-title">
+                {{ t('ADD_CHALLENGE.PLATFORM') }}
+              </div>
+              <div class="currency-types">
+                <div
+                  class="currency-type active"
+                  :data-option="shouldShowFortex ? 'Fortex' : 'MT5'"
+                >
+                  <img
+                    :src="shouldShowFortex ? fortexIcon : mt5Icon"
+                    class="platform-icon"
+                    :alt="shouldShowFortex ? 'Fortex' : 'MT5'"
+                  />
+                  <span class="platform-text">{{ shouldShowFortex ? 'Fortex' : 'MT5' }}</span>
+                </div>
+              </div>
+            </div>
 
             <!-- Coupon -->
             <div class="section coupon-section">
               <div class="section-title">
                 <span>{{ t('ADD_CHALLENGE.COUPON') }}</span>
-                <div
-                  class="coupon-selector"
-                  :class="{
-                    'no-coupons': !couponOptions.length,
-                    'has-coupons': couponOptions.length
-                  }"
-                  @click="handleCouponSelectorClick"
-                >
-                  <template v-if="couponOptions.length">
-                    <img class="choose-coupon-icon" src="@/assets/images/choose-coupon@2x.png" />
-                    <span class="coupon-text" :class="{ highlight: selectedCoupons.length > 0 }">
-                      {{ getSelectedCouponText }}
-                    </span>
-                    <van-icon name="arrow" class="arrow-icon" size="12" />
-                  </template>
-                  <span v-else class="no-coupon">{{
-                    t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE')
-                  }}</span>
-                </div>
               </div>
-            </div>
-
-            <!-- Platform -->
-            <div class="section platform-section">
-              <div class="left-part">
-                <span class="section-title">{{ t('ADD_CHALLENGE.PLATFORM') }}</span>
-              </div>
-              <div class="right-part">
-                <img
-                  :src="shouldShowFortex ? fortexIcon : mt5Icon"
-                  class="platform-icon"
-                  :alt="shouldShowFortex ? 'Fortex' : 'MT5'"
-                />
-                <span class="platform-text">{{ shouldShowFortex ? 'Fortex' : 'MT5' }}</span>
+              <div class="coupon-selector">
+                <template v-if="couponOptions.length">
+                  <div
+                    v-for="option in couponOptions"
+                    :key="option.value"
+                    :class="[
+                      'coupon-item',
+                      {
+                        'is-selected': selectedCoupons.some(c => c.id === option.coupon.id),
+                        'is-disabled': option.disabled
+                      }
+                    ]"
+                    @click="handleCouponSelect(option)"
+                  >
+                    <div
+                      v-if="selectedCoupons.some(c => c.id === option.coupon.id)"
+                      class="checked-con"
+                    ></div>
+                    <div v-else class="no-checked-con"></div>
+                    <CouponCard
+                      :coupon="option.coupon"
+                      :disabled="option.disabled"
+                      class="mini-coupon-card"
+                      @click.stop
+                    />
+                  </div>
+                </template>
+                <span v-else class="no-coupon">{{ t('ADD_CHALLENGE.NO_COUPONS_AVAILABLE') }}</span>
               </div>
             </div>
 
@@ -455,7 +482,6 @@
 
                 <div class="terms-items">
                   <div class="terms-item">
-                    <van-icon name="success" class="check-icon" />
                     <span class="terms-text">
                       {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS') }}
                       <span class="terms-link" @click="openTermsOfUse">
@@ -465,12 +491,10 @@
                   </div>
 
                   <div class="terms-item">
-                    <van-icon name="success" class="check-icon" />
                     <span class="terms-text">{{ t('ADD_CHALLENGE.ALL_INFO_CORRECT') }}.</span>
                   </div>
 
                   <div class="terms-item">
-                    <van-icon name="success" class="check-icon" />
                     <span class="terms-text">
                       {{ t('ADD_CHALLENGE.I_HAVE_READ_TERMS_CONDITIONS') }}
                       <span class="terms-link" @click="openTermsAndConditions">
@@ -480,7 +504,6 @@
                   </div>
 
                   <div class="terms-item">
-                    <van-icon name="success" class="check-icon" />
                     <span class="terms-text">{{ t('ADD_CHALLENGE.CONFIRM_NOT_US_CITIZEN') }}.</span>
                   </div>
                 </div>
@@ -495,6 +518,7 @@
         <div class="price">
           <div class="price-amounts">
             <span class="current-price">
+              <span v-if="formData.paymentMethod !== 1" class="dollar">$</span>
               {{ displayPrice }}
               <span
                 v-if="
@@ -1694,7 +1718,7 @@ const displayPrice = computed(() => {
   if (shouldShowActualAmount.value) {
     return actualAmount.value
   }
-  return formData.paymentMethod === 1 ? discountedPrice.value : `$${discountedPrice.value}`
+  return discountedPrice.value
 })
 
 // 获取原始价格
@@ -1871,34 +1895,35 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 .content-container {
   display: flex;
   flex-direction: column;
-  padding: 0 20px 70px;
+  padding: 0 14px 102px;
 
   // background: $bg-dark-1-3;
   background: $bg-dark-1;
 
   .content {
     color: #fff;
+    background: #141a24;
+    padding: 16px 12px;
+    border-radius: 8px;
 
     // 每个区块的通用
     .section {
-      margin-bottom: 15px;
-
-      //   padding: 16px;
-      //   background: rgb(255 255 255 / 5%);
-      border-radius: 12px;
+      margin-bottom: 16px;
 
       .section-title {
         display: flex;
         justify-content: space-between;
         align-items: center;
         color: #fff;
-        font-family: $font-family-sf-ui-display;
-        font-size: 13px;
-        font-weight: 400;
-        font-weight: normal;
-        line-height: 22px;
-        letter-spacing: 0;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
+        gap: 4px;
+        font-family: Poppins;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 14px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        text-transform: capitalize;
 
         h3 {
           margin: 0;
@@ -1908,72 +1933,56 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .icon-detail {
-          width: 20px;
-          height: 20px;
+          width: 12px;
+          height: 12px;
           cursor: pointer;
         }
+      }
 
-        .coupon-selector {
-          display: flex;
-          align-items: center;
-          gap: 4px;
-          cursor: pointer;
-          transition: all var(--transition-duration) ease;
-
-          &.has-coupons {
-            position: relative;
-
-            &::after {
-              content: '';
-              position: absolute;
-              top: 8px;
-              left: 16px;
-              z-index: 1;
-              width: 120px;
-              height: 20px;
-              background: linear-gradient(90deg, #005490 4%, rgb(16 29 43 / 0%) 102%);
-            }
+      .coupon-selector {
+        .coupon-item {
+          width: 100%;
+          height: 98px;
+          border-radius: 8px;
+          border: 1px solid #212938;
+          padding: 8px 14px;
+          position: relative;
+          overflow: hidden;
+          &.is-selected {
+            border-color: $primary-color-pc;
+            border-width: 2px;
+          }
+          .checked-con {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 44px;
+            height: 44px;
+            background-image: url(@/assets/images/selected_blue1.png);
+            background-size: cover;
+            background-position: center;
+          }
+          .no-checked-con {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #212938;
           }
 
-          .choose-coupon-icon {
-            z-index: 100;
-            width: 32px;
-            height: 32px;
-          }
-
-          .coupon-text {
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            margin-top: 2px;
-            color: $text-white-0;
-            font-family: $font-family-sf-ui-display;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 20px;
-            transition: color var(--transition-duration) ease;
-
-            &.highlight {
-              color: $primary-color;
-            }
-
-            &.no-coupon {
-              color: rgb(255 255 255 / 40%);
-            }
-          }
-
-          .arrow-icon {
-            margin-top: 2px;
-          }
-
-          &:active {
-            opacity: var(--active-opacity);
+          .mini-coupon-card {
+            width: 323px;
+            pointer-events: none;
+            transform: scale(0.74) translate(-19.5%, -19.5%);
+            margin: 0;
           }
         }
       }
 
       .section-title-balance {
-        margin-bottom: 17px;
+        margin-bottom: 8px;
       }
     }
 
@@ -1984,19 +1993,19 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .currency-item {
         // flex: 1;
-        width: 98px;
-        height: 63px;
-        padding: 12px;
+        width: 157.5px;
+        height: 46px;
         background: #fff;
         border: none;
-        border-radius: 14px;
-        font-size: 14px;
+        border-radius: 6px;
+        font-size: 12px;
         font-weight: 500;
-        line-height: 13px;
+        line-height: 1.5;
 
         &.active {
-          background: $primary-color-2;
+          background: $primary-color-pc;
           color: #fff;
+          opacity: 1;
         }
 
         .flag {
@@ -2031,18 +2040,17 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .balance-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
 
         .balance-option-container {
           position: relative;
           z-index: 1;
-          width: 105px;
+          width: 157.5px;
 
           .balance-tags {
             position: absolute;
-            top: -12px;
-            right: 0;
+            top: 0;
             left: 0;
             z-index: 2;
             display: flex;
@@ -2052,14 +2060,22 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               display: flex;
               justify-content: center;
               align-items: center;
-              min-width: 77px;
+              min-width: 58px;
               height: 16px;
               padding: 0 4px;
               color: #fff;
+              font-family: Poppins;
+              font-weight: 700;
+              font-style: Italic;
+              letter-spacing: 0%;
+              text-align: center;
+              text-transform: capitalize;
               font-size: 10px;
               text-align: left;
               line-height: 14px;
               white-space: nowrap;
+              background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
+              border-radius: 8px 0 8px 0;
 
               // &.tag-orange {
               //   width: fit-content;
@@ -2068,9 +2084,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               // }
               &.tag-orange {
                 width: fit-content;
-                background: #ff9e0e;
+                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
                 color: #fff;
-                border-radius: 0 4px 4px 0;
                 font-size: 9px;
               }
 
@@ -2083,17 +2098,15 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
               &.tag-green {
                 width: fit-content;
-                background: #53b54e;
+                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
                 color: #fff;
-                border-radius: 0 4px 4px 0;
                 font-size: 9px;
               }
 
               &.tag-red {
                 width: fit-content;
-                background: #c44721;
+                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
                 color: #fff;
-                border-radius: 0 4px 4px 0;
                 font-size: 9px;
               }
 
@@ -2104,9 +2117,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
               // }
               &.tag-blue {
                 width: fit-content;
-                background: #41aaff;
+                background: linear-gradient(96.2deg, #0055ff -6.89%, #a353ff 101.52%);
                 color: #fff;
-                border-radius: 0 4px 4px 0;
                 font-size: 9px;
               }
             }
@@ -2119,18 +2131,17 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            width: 105px;
-            height: 40px;
-            margin-bottom: 8px;
-            background: $bg-dark-4-1;
+            width: 157.5px;
+            height: 46px;
+            background: $bg-dark-17;
             border: none;
-            border-radius: 2px;
+            border-radius: 6px;
             cursor: pointer;
             transition: all var(--transition-duration) ease;
 
             // 添加新的样式类
             &.no-tags-row {
-              margin-top: -8px;
+              // margin-top: -8px;
             }
 
             &:active {
@@ -2140,14 +2151,14 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
             .balance-value {
               color: $text-white-0;
               font-family: $font-family-sf-ui-display;
-              font-size: 14px;
+              font-size: 16px;
               font-weight: 500;
               line-height: 20px;
               transition: color var(--transition-duration) ease;
             }
 
             .balance-promotion {
-              color: $primary-color;
+              color: $text-white-0;
               font-size: 12px;
               line-height: 14px;
               transition: color var(--transition-duration) ease;
@@ -2155,16 +2166,12 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
             }
 
             &.active {
-              background: $bg-dark-1-3;
+              background: $primary-color;
               border: 1px solid $primary-color;
-              opacity: 0.9;
+              opacity: 1;
 
-              .balance-value {
-                color: $primary-color;
-              }
-
-              .balance-promotion {
-                color: $primary-color;
+              :deep(.v-option-selected-icon) {
+                display: none;
               }
             }
           }
@@ -2233,10 +2240,6 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       }
     }
 
-    .payment-method-section {
-      margin-top: -5px;
-    }
-
     .platform-section {
       display: flex;
       justify-content: space-between;
@@ -2284,35 +2287,39 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
     .account-types {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 8px;
 
       .account-type {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
-        width: 162px;
-        height: 40px;
-        background: $bg-dark-4-1;
+        width: 157.5px;
+        height: unset;
+        padding: 10px 16px;
+        background: $bg-dark-17;
         border: none;
-        border-radius: 2px;
+        border-radius: 6px;
         cursor: pointer;
         transition: all var(--transition-duration) ease;
 
         .option-value {
+          width: 100%;
           display: flex;
+          justify-content: center;
           align-items: center;
-          gap: 4px;
-
-          &:active {
-            span {
-              color: $primary-color;
-            }
+          gap: 3px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          margin-bottom: 8px;
+          .option-logo {
+            width: 18px;
           }
 
           span {
             font-family: $font-family-sf-medium;
             font-size: 14px;
+            line-height: 1.5;
             font-weight: 500;
             line-height: normal;
             transition: color var(--transition-duration) ease;
@@ -2324,34 +2331,29 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
             margin-left: 2px;
             cursor: pointer;
             transition: opacity var(--transition-duration) ease;
-
-            &:active {
-              opacity: var(--active-opacity);
-            }
-          }
-
-          &.active {
-            span {
-              color: $primary-color;
-            }
           }
         }
 
         .option-detail {
           color: $text-gray-2;
           font-size: 10px;
-          line-height: normal;
+          line-height: 1.5;
           transition: color var(--transition-duration) ease;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          white-space: nowrap;
+          .success-icon {
+            font-size: 10px;
+          }
         }
 
         &.active {
-          background: $bg-dark-1-3;
-          border: 1px solid $primary-color;
-          opacity: 0.9;
-
-          .option-value,
-          .option-detail {
-            color: $primary-color;
+          background-color: $primary-color;
+          border-color: $primary-color;
+          opacity: 1;
+          :deep(.v-option-selected-icon) {
+            display: none;
           }
         }
       }
@@ -2411,28 +2413,18 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       }
     }
 
-    .coupon-selector {
-    }
-
     // Terms Agreement 部分
     .terms-agreement-section {
       position: relative;
       z-index: 0;
-      margin: 20px 0;
 
       .terms-agreement-box {
         position: relative;
-        padding: 20px 16px;
-        margin-top: 10px;
-        background: $bg-dark-4-1;
-        border-radius: 8px;
 
         .agreement-header {
           position: relative;
           z-index: 2;
-          margin-bottom: 16px;
-          padding-bottom: 12px;
-          border-bottom: 1px solid rgb(255 255 255 / 20%);
+          margin-bottom: 8px;
 
           .terms-checkbox {
             color: #fff;
@@ -2441,15 +2433,18 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
             :deep(.van-checkbox__label) {
               color: #fff;
-              font-size: 14px;
-              font-weight: 600;
+              font-size: 13px;
+              font-weight: 400;
               line-height: 20px;
+              margin-left: 4px;
             }
 
             :deep(.van-checkbox__icon) {
               .van-icon {
                 border-color: rgb(255 255 255 / 40%);
                 background-color: transparent;
+                width: 20px;
+                height: 20px;
               }
             }
 
@@ -2458,6 +2453,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
                 background-color: $primary-color;
                 border-color: $primary-color;
                 color: #fff;
+                width: 20px;
+                height: 20px;
               }
             }
           }
@@ -2466,23 +2463,15 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         .terms-items {
           display: flex;
           flex-direction: column;
-          gap: 10px;
 
           .terms-item {
             display: flex;
             align-items: flex-start;
-            gap: 8px;
-
-            .check-icon {
-              margin-top: 2px;
-              color: #07b67a;
-              font-size: 12px;
-              flex-shrink: 0;
-            }
+            padding-left: 24px;
 
             .terms-text {
               flex: 1;
-              color: rgb(255 255 255 / 80%);
+              color: #97a3ba;
               font-size: 12px;
               line-height: 16px;
 
@@ -2522,8 +2511,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       position: relative;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 12px;
+      gap: 8.5px;
+      margin-top: 16px;
       min-height: 60px;
 
       // 添加loading样式
@@ -2543,22 +2532,24 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         justify-content: center;
         align-items: center;
         gap: 8px;
-        width: 162px;
-        height: 44px;
+        width: 157.5px;
+        height: 53px;
         padding: 12px;
-        background: $bg-dark-4-1;
+        background: #ffffff;
         border: none;
-        border-radius: 2px;
+        border-radius: 6px;
+        color: #000;
+        overflow: hidden;
 
         &.active {
-          background: $bg-dark-1-3;
-          border: 1px solid $primary-color;
-          opacity: 0.9;
-
-          .payment-name,
-          .payment-balance,
-          .payment-limit {
-            color: $primary-color;
+          border: 2px solid $primary-color;
+          opacity: 1;
+          :deep(.v-option-selected-icon) {
+            width: 26px;
+            height: 26px;
+            .selected-icon-inner {
+              background-image: url('@/assets/images/actived-blue.png');
+            }
           }
         }
 
@@ -2604,8 +2595,8 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .vebson-icon {
-          width: 28px;
-          height: 28px;
+          width: 18px;
+          height: 18px;
         }
 
         .payment-info-easypaisa-jazzcash {
@@ -2673,28 +2664,23 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           flex-direction: column;
           justify-content: center;
           align-items: center;
-          color: $primary-color;
-          color: $text-white-0;
+          color: #000;
           text-align: center;
           overflow: hidden;
 
-          &:active {
-            color: $primary-color;
-          }
-
           .payment-name {
             font-family: $font-family-sf-medium;
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 500;
-            line-height: 20px;
+            line-height: 16px;
             transition: color var(--transition-duration) ease;
           }
 
           .payment-balance,
           .payment-limit {
-            opacity: 0.8;
-            font-size: 9px;
+            font-size: 10px;
             line-height: 14px;
+            color: #97a3ba;
             transition: color var(--transition-duration) ease;
           }
         }
@@ -2703,55 +2689,60 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   }
 
   .currency-section {
-    // background: $bg-dark-3;
-    border-radius: 12px;
     overflow: hidden;
+    .section-title {
+      justify-content: flex-start !important;
+      gap: 4px;
+      font-family: Poppins;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 14px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      text-transform: capitalize;
+    }
 
-    .currency-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 50px;
+    .currency-types {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
 
-      .left-part {
+      .currency-type {
         display: flex;
+        justify-content: center;
         align-items: center;
-        gap: 8px;
+        width: 157.5px;
+        height: 46px;
+        background: $bg-dark-17;
+        font-size: 12px;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all var(--transition-duration) ease;
+        gap: 4px;
 
-        .icon-detail {
-          width: 15px;
-          height: 17.5px;
-          margin-top: -3px;
-          cursor: pointer;
+        &.active {
+          background: $primary-color;
+          border: 1px solid $primary-color;
+          opacity: 1;
         }
-      }
-
-      .right-part {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
         .flag {
-          width: 20px;
-          height: 20px;
+          width: 25.65px;
+          height: 13.5px;
 
           &.us-flag {
-            background: url('@/assets/images/flag-usd@2x.png') no-repeat center/cover;
+            background: url('@/assets/images/us-flag.png') no-repeat center center / cover;
           }
         }
-
-        .currency-text {
-          color: #fff;
-          font-size: 14px;
-          font-weight: 400;
-        }
+      }
+      .platform-icon {
+        height: 18px;
       }
     }
   }
 
   .challenge-type-section {
-    margin: -20px 0;
-
     .challenge-types {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2759,24 +2750,26 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .challenge-type {
         display: flex;
-        flex-direction: column;
         justify-content: center;
         align-items: center;
-        width: 162px;
-        height: 40px;
-        background: $bg-dark-4-1;
-        font-size: 14px;
+        width: 157.5px;
+        height: 46px;
+        background: $bg-dark-17;
+        font-size: 12px;
         font-weight: 500;
         border: none;
-        border-radius: 2px;
+        border-radius: 6px;
         cursor: pointer;
         transition: all var(--transition-duration) ease;
+        gap: 4px;
 
         &.active {
-          background: $bg-dark-1-3;
+          background: $primary-color;
           border: 1px solid $primary-color;
-          color: $primary-color;
-          opacity: 0.9;
+          opacity: 1;
+          :deep(.v-option-selected-icon) {
+            display: none;
+          }
         }
       }
     }
@@ -2804,26 +2797,24 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 .bottom-buttons {
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: 0;
   z-index: 999;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 345px;
-  height: 56px;
+  width: 100vw;
+  height: 78px;
   margin: 0 0 calc(env(safe-area-inset-bottom) + 10px);
-  background: linear-gradient(131deg, #233c4c 0%, #121f2e 55%);
-  transform: translateX(-50%);
-  border-radius: 2px;
-
-  // border: 1px solid $primary-color;
-  border: 0.5px solid #57708f;
+  background: #141a24;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 16px 18px;
 
   .estimated-price {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     flex: 1;
     height: 100%;
     padding: 0 4px;
@@ -2845,7 +2836,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
       .price-amounts {
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         flex-wrap: wrap;
       }
@@ -2853,13 +2844,19 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       .current-price {
         color: $primary-color;
         font-family: $font-family-sf-medium;
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 17px;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: nowrap;
 
+        .dollar {
+          font-size: 12px;
+        }
         .currency-text {
-          font-size: 16px;
-          margin-left: -2px;
+          font-size: 12px;
+          margin-left: 2px;
         }
       }
 
@@ -2872,7 +2869,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
       }
 
       .original-price {
-        margin: 3px 0 0 5px;
+        margin: 6px 0 0 5px;
         color: #fff;
         font-family: $font-family-sf-medium;
         font-size: 11px;
@@ -2890,15 +2887,15 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
   }
 
   .confirm-button {
-    width: 190px;
-    height: 56px;
-    padding: 0 20px;
-    background: $primary-color;
+    width: 188px;
+    height: 52px;
+    background: linear-gradient(90.01deg, #9cabff 0.01%, #006de1 85.57%);
+
     color: #fff;
     font-size: 16px;
     font-weight: 500;
     line-height: 17px;
-    border-radius: 0 2px 2px 0;
+    border-radius: 49px;
 
     :deep(.van-button__text) {
       font-family: $font-family-sf-medium;

@@ -459,7 +459,7 @@ Tổng tuyệt đối của tất cả các ngày giao dịch là 100 + 500 + 80
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: 'Android/Tablet',
-        START_TRADING_NOW: 'Bắt đầu giao dịch ngay',
+        START_TRADING_NOW: 'Bắt đầu giao dịch ngay (Trình duyệt)',
         BUY_NOW: 'Mua ngay'
       },
       BADGES: {
@@ -2583,7 +2583,7 @@ time.<br/>
     SIGN_IN_BTN: 'Đăng ký'
   },
   RESET_ACCOUNT: {
-    RESET: 'Khởi động lại',
+    RESET: 'Khởi động lại tài khoản',
     RESET_DIALOG: {
       TITLE: 'Khởi động lại tài khoản',
       MESSAGE: {

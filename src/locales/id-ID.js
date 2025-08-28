@@ -461,7 +461,7 @@ Skor Konsistensi = (1-(800/1400))x100 = 43%.）`
         MAC_OS: 'Mac OS',
         IPHONE_IPAD: 'iPhone/iPad',
         ANDROID_TABLET: 'Android/Tablet',
-        START_TRADING_NOW: 'Mulai Trading Sekarang',
+        START_TRADING_NOW: 'Mulai Trading Sekarang (Browser)',
         BUY_NOW: 'Beli Sekarang'
       },
       BADGES: {
@@ -2574,7 +2574,7 @@ time.<br/>
     SIGN_IN_BTN: 'Daftar'
   },
   RESET_ACCOUNT: {
-    RESET: 'Reset',
+    RESET: 'Reset Akun',
     RESET_DIALOG: {
       TITLE: 'Reset Akun',
       MESSAGE: {

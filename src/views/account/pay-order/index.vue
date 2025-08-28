@@ -6,9 +6,7 @@
           <!-- 订单状态 -->
           <div class="order-status">
             <div class="title">{{ t('PAY_ORDER.STATUS.TITLE') }}</div>
-            <div class="description">
-              {{ t('PAY_ORDER.STATUS.DESCRIPTION') }}
-            </div>
+            <div v-html="t('PAY_ORDER.STATUS.DESCRIPTION')" class="description"></div>
           </div>
 
           <!-- 订单信息 -->
