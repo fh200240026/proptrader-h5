@@ -18,7 +18,9 @@
         :class="{
           normal: account.type === ACCOUNT_TYPE_METHOD.PROP_TRADER,
           free: account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT,
-          'pay-later': account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT
+          'pay-later': account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT,
+          'two-tabs-challenge': account.challengeType === 1,
+          'single-tab-challenge': account.challengeType === 3
         }"
       >
         <!-- 步骤TAB栏 - 现在移到每个账户卡片内部 -->
@@ -47,7 +49,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 1) ||
                   isStepFailed(account, 1) ||
@@ -69,10 +71,10 @@
                 <span v-else-if="isStepOngoing(account, 1)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 1 &&
@@ -82,9 +84,12 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 1 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 1 }"
+              >
                 {{ getStepTabText(account, 1) }}
               </div>
             </div>
@@ -115,7 +120,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 2) ||
                   isStepFailed(account, 2) ||
@@ -137,10 +142,10 @@
                 <span v-else-if="isStepOngoing(account, 2)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 2 &&
@@ -150,9 +155,12 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 2 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 2 }"
+              >
                 {{ getStepTabText(account, 2) }}
               </div>
             </div>
@@ -181,7 +189,7 @@
               }"
             >
               <!-- 状态标签 -->
-              <div
+              <!-- <div
                 v-if="
                   isStepCompleted(account, 3) ||
                   isStepFailed(account, 3) ||
@@ -203,10 +211,10 @@
                 <span v-else-if="isStepOngoing(account, 3)">{{
                   t('ACCOUNT_LIST.STATUS.ONGOING')
                 }}</span>
-              </div>
+              </div> -->
 
               <!-- 未激活的步骤显示图标（仅在没有状态标签时显示） -->
-              <div
+              <!-- <div
                 class="status-icon"
                 v-if="
                   getActiveCardTab(account) !== 3 &&
@@ -216,9 +224,12 @@
                 "
               >
                 <img src="@/assets/images/step-not-started_white@2x.png" alt="not started" />
-              </div>
+              </div> -->
 
-              <div class="step-text" :class="{ 'active-step': getActiveCardTab(account) === 3 }">
+              <div
+                class="step-text"
+                :class="{ 'active-step-text': getActiveCardTab(account) === 3 }"
+              >
                 {{ getStepTabText(account, 3) }}
               </div>
             </div>
@@ -226,137 +237,169 @@
         </div>
 
         <!-- 账户信息 -->
-        <div class="account-card-content">
-          <div class="info-row">
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.METHOD') }}</span>
-              <!-- <span class="label"
-                >{{ t('ACCOUNT_LIST.LABELS.METHOD') }} {{ getActiveStepLogin(account) }}</span
-              > -->
-              <span
-                class="payment-method pay-later-method"
-                v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
-              >
-                {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
-              </span>
-              <span
-                class="payment-method free-method"
-                v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
-                >{{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}</span
-              >
-              <span class="payment-method normal-method" v-else>{{
-                t('ACCOUNT_LIST.METHOD_TYPES.NORMAL')
-              }}</span>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.BALANCE') }}</span>
-              <span class="value">${{ account.balance }}</span>
-            </div>
-            <div class="info-item">
-              <span class="label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
-              <span class="value">{{
-                Number(account.challengeType) === 1
-                  ? t('HOME.ACCOUNTSIZE.ONE_STEP')
-                  : Number(account.challengeType) === 3
-                    ? t('HOME.ACCOUNTSIZE.INSTANT')
-                    : t('HOME.ACCOUNTSIZE.TWO_STEP')
-              }}</span>
-            </div>
-          </div>
-
-          <!-- 分隔线 -->
-          <div class="divider-line"></div>
-
-          <!-- 根据当前显示的步骤显示相应的目标信息 -->
-          <div class="trading-goals">
-            <!-- 简化布局，直接展示目标数值，没有进度条 -->
-            <div class="trading-goals-container">
-              <div class="goals-column">
-                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('profitTarget', account)"
-                    />
-                  </div>
-                  <div class="goal-value profit">
-                    <template v-if="getActiveStepTarget(account) === 'N/A'">{{
-                      getActiveStepTarget(account)
-                    }}</template>
-                    <template v-else>$ {{ getActiveStepTarget(account) }}</template>
-                  </div>
-                </div>
-                <div class="goal-box">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxDailyLoss', account)"
-                    />
-                  </div>
-                  <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
-                </div>
-              </div>
-              <div class="goals-column">
-                <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('minTradingDays', account)"
-                    />
-                  </div>
-                  <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
-                </div>
-                <div class="goal-box">
-                  <div class="goal-header">
-                    <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
-                    <img
-                      src="@/assets/images/home/home-info-tip@2x.png"
-                      class="info-icon"
-                      :class="{ disabled: showInfoLoading }"
-                      @click.stop="showInfoDialog('maxTotalLoss', account)"
-                    />
-                  </div>
-                  <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
+        <div
+          class="account-card-content-wrapper"
+          :class="{ 'no-time-countdown': !getTimeLeftData(account).show }"
+        >
+          <div class="account-card-content">
+            <!-- 时间倒计时区域 -->
+            <div
+              v-if="getTimeLeftData(account).show"
+              class="time-left-container"
+              :class="getTimeLeftColorClass(account)"
+            >
+              <div class="time-left-content">
+                <span class="time-left-label">Time Left :</span>
+                <div class="time-display">
+                  <div class="time-number-box">{{ formatTimeLeft(account).days }}</div>
+                  <span class="time-unit">D :</span>
+                  <div class="time-number-box">{{ formatTimeLeft(account).hours }}</div>
+                  <span class="time-unit">H :</span>
+                  <div class="time-number-box">{{ formatTimeLeft(account).mins }}</div>
+                  <span class="time-unit">M</span>
                 </div>
               </div>
             </div>
+            <!-- Account Plan 和 Balance 行 -->
+            <div class="info-row top-row">
+              <div class="info-item">
+                <span class="info-item-label">Account Plan</span>
+                <div
+                  class="payment-method-container"
+                  v-if="account.type === ACCOUNT_TYPE_METHOD.PAY_LATER_ACCOUNT"
+                >
+                  <div class="payment-method-bg climber-bg"></div>
+                  <div class="payment-method-text climber-text">
+                    {{ t('ACCOUNT_LIST.METHOD_TYPES.PAY_LATER') }}
+                  </div>
+                </div>
+                <div
+                  class="payment-method-container"
+                  v-else-if="account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT"
+                >
+                  <div class="payment-method-bg withdrawable-trial-bg"></div>
+                  <div class="payment-method-text withdrawable-trial-text">
+                    {{ t('ACCOUNT_LIST.METHOD_TYPES.FREE') }}
+                  </div>
+                </div>
+                <div class="payment-method-container" v-else>
+                  <div class="payment-method-bg standard-bg"></div>
+                  <div class="payment-method-text standard-text">Standard Account</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-item-label">Balance</span>
+                <span class="info-item-value">${{ account.balance }}</span>
+              </div>
+            </div>
+
+            <!-- Challenge State 和 Challenge Type 行 -->
+            <div class="info-row">
+              <div class="info-item">
+                <span class="info-item-label">Challenge State</span>
+                <span
+                  class="info-item-value challenge-state"
+                  :class="getChallengeStateClass(account)"
+                >
+                  {{ getChallengeStateText(account) }}
+                </span>
+              </div>
+              <div class="info-item">
+                <span class="info-item-label">Challenge Type</span>
+                <span class="info-item-value">{{
+                  Number(account.challengeType) === 1
+                    ? '1 Step'
+                    : Number(account.challengeType) === 3
+                      ? 'Instant'
+                      : '2 Step'
+                }}</span>
+              </div>
+            </div>
+
+            <!-- 失败原因（仅在失败状态时显示） -->
+            <div v-if="isAccountFailed(account)" class="info-row">
+              <div class="info-item failure-reason-item">
+                <span class="info-item-label">Failure Reasons</span>
+                <span class="info-item-value">
+                  {{
+                    account.failReason ||
+                    'Challenge Period Expired Without Completing The Requirements Challenge...'
+                  }}
+                </span>
+              </div>
+            </div>
+
+            <!-- 分隔线 -->
+            <!-- <div class="divider-line"></div> -->
+
+            <!-- 根据当前显示的步骤显示相应的目标信息 -->
+            <!-- <div class="trading-goals">
+              <div class="trading-goals-container">
+                <div class="goals-column">
+                  <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.PROFIT') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('profitTarget', account)"
+                      />
+                    </div>
+                    <div class="goal-value profit">
+                      <template v-if="getActiveStepTarget(account) === 'N/A'">{{
+                        getActiveStepTarget(account)
+                      }}</template>
+                      <template v-else>$ {{ getActiveStepTarget(account) }}</template>
+                    </div>
+                  </div>
+                  <div class="goal-box">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_DAILY_LOSS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('maxDailyLoss', account)"
+                      />
+                    </div>
+                    <div class="goal-value loss">$ {{ getActiveStepMaxDailyLoss(account) }}</div>
+                  </div>
+                </div>
+                <div class="goals-column">
+                  <div class="goal-box" v-if="getActiveCardTab(account) !== 3">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MIN_TRADING_DAYS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('minTradingDays', account)"
+                      />
+                    </div>
+                    <div class="goal-value days">{{ getActiveStepMinTradeDays(account) }}</div>
+                  </div>
+                  <div class="goal-box">
+                    <div class="goal-header">
+                      <span class="goal-title">{{ t('ACCOUNT_LIST.GOALS.MAX_LOSS') }}</span>
+                      <img
+                        src="@/assets/images/home/home-info-tip@2x.png"
+                        class="info-icon"
+                        :class="{ disabled: showInfoLoading }"
+                        @click.stop="showInfoDialog('maxTotalLoss', account)"
+                      />
+                    </div>
+                    <div class="goal-value loss">$ {{ getActiveStepMaxLoss(account) }}</div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
           </div>
         </div>
 
         <div class="button-group">
           <!-- 操作按钮 -->
           <div class="action-btn-group">
-            <!-- <van-button
-              class="action-btn primary-btn"
-              :class="{ disabled: getCredentialsLoading(account) }"
-              :loading="getCredentialsLoading(account)"
-              :disabled="getCredentialsLoading(account)"
-              @click="handleAction('credentials', account)"
-              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
-            > -->
-            <FlowButton
-              :text="t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO')"
-              :loading="getCredentialsLoading(account)"
-              :disabled="getCredentialsLoading(account)"
-              wrapperColor="#5062ca"
-              minHeight="32px"
-              @mousemove="handleActionButtonMouseMove"
-              @mouseleave="handleMouseLeave"
-              @click="handleAction('credentials', account)"
-            />
-
             <van-button
               class="action-btn"
               :class="{ disabled: actionLoading }"
@@ -364,6 +407,15 @@
               :disabled="actionLoading"
               @click="handleAction('detail', account)"
               >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
+            >
+
+            <van-button
+              class="action-btn white-btn"
+              :class="{ disabled: getCredentialsLoading(account) }"
+              :loading="getCredentialsLoading(account)"
+              :disabled="getCredentialsLoading(account)"
+              @click="handleAction('credentials', account)"
+              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
             >
           </div>
 
@@ -374,31 +426,83 @@
               getActiveCardTab(account) !== 3 &&
               isCertificateEnabled(account, getActiveCardTab(account))
             "
-            class="action-btn certificate-btn"
+            class="action-btn white-btn"
             @click="handleAction('certificate', account, getActiveCardTab(account))"
           >
             {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
           </van-button>
 
-          <!-- 复活按钮 - 移到证书按钮位置 -->
-          <van-button
+          <!-- Trading 按钮 -->
+          <FlowButton
+            v-if="!(account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED)"
+            :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
+            :loading="getTradingLoading(account)"
+            :disabled="getTradingLoading(account)"
+            wrapperColor="#5062ca"
+            minHeight="40px"
+            :enableWhileHover="false"
+            class="action-flow-btn"
+            @click="handleAction('trading', account)"
+          />
+
+          <!-- Reset按钮容器 -->
+          <div
             v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-            class="action-btn reset-btn"
-            @click="handleResetAccount(account)"
+            class="reset-button-container"
           >
-            {{ t('RESET_ACCOUNT.RESET') }}
-          </van-button>
+            <FlowButton
+              :text="t('RESET_ACCOUNT.RESET')"
+              :loading="false"
+              :disabled="false"
+              wrapperColor="#5062ca"
+              minHeight="40px"
+              :enableWhileHover="false"
+              class="action-flow-btn"
+              @click="handleResetAccount(account)"
+            />
+            <!-- 价格角标 -->
+            <div class="reset-price-badge" v-if="account.resetPrice">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="79"
+                height="34"
+                viewBox="0 0 79 34"
+                fill="none"
+              >
+                <path
+                  d="M0 34C0 29.5817 3.58173 26 8 26H71C75.4183 26 79 22.4183 79 18V8C79 3.58172 75.4183 0 71 0H8C3.58173 0 0 3.58172 0 8V34Z"
+                  fill="url(#paint0_linear_mobile_reset)"
+                />
+                <defs>
+                  <linearGradient
+                    id="paint0_linear_mobile_reset"
+                    x1="72.5946"
+                    y1="-1.74038e-06"
+                    x2="-4.8061"
+                    y2="19.5098"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#E12D2D" />
+                    <stop offset="1" stop-color="#FFB34F" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="badge-text">Just ${{ account.resetPrice }}</span>
+            </div>
+          </div>
 
           <!-- 进入下一阶段按钮 -->
-          <van-button
+          <FlowButton
             v-if="showNextLevelButton(account)"
-            class="next-level-button"
+            :text="getNextLevelButtonText(account)"
             :loading="getNextLevelLoading(account)"
             :disabled="getNextLevelLoading(account)"
+            wrapperColor="#5062ca"
+            minHeight="40px"
+            :enableWhileHover="false"
+            class="action-flow-btn"
             @click="handleNextLevel(account)"
-          >
-            {{ getNextLevelButtonText(account) }}
-          </van-button>
+          />
         </div>
       </div>
     </div>
@@ -475,7 +579,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, reactive } from 'vue'
+import { ref, computed, onMounted, onUnmounted, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import BottomActionSheet from '@/components/common/BottomActionSheet.vue'
 import { useAccountListV2Store } from '@/stores/account-list-v2'
@@ -494,10 +598,13 @@ import { showToast } from 'vant'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
+// import ResetAccountDialog from './ResetAccountDialog.vue'
+// import ResetAccountDialog from './FreeAccountResetDialog.vue'
 import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import VideoDialog from '@/components/common/VideoDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
+import { trackType6 } from '@/server/api/save-event-tracking-log'
 
 const accountListV2Store = useAccountListV2Store()
 const { filteredAccounts, loading: accountListLoading } = storeToRefs(accountListV2Store)
@@ -562,10 +669,16 @@ const handleFilterSelect = async option => {
   filterValue.value = option.value
 
   // 根据选择的筛选值获取数据
+  let data
   if (option.value === 'all') {
-    await accountListV2Store.fetchAccountListV2()
+    data = await accountListV2Store.fetchAccountListV2()
   } else {
-    await accountListV2Store.fetchAccountListV2(option.value)
+    data = await accountListV2Store.fetchAccountListV2(option.value)
+  }
+
+  // 重新初始化倒计时
+  if (data) {
+    initializeCountdowns(data)
   }
 }
 
@@ -742,6 +855,9 @@ const handleAction = async (type, account, stepNumber) => {
 
   switch (type) {
     case 'credentials':
+      // 添加用户中心>Accounts Overview>Login Info埋点
+      trackType6._trackAccountsLoginInfo()
+
       if (getCredentialsLoading(account)) return // 防止重复点击
 
       try {
@@ -789,6 +905,9 @@ const handleAction = async (type, account, stepNumber) => {
       }
       break
     case 'detail':
+      // 添加用户中心>Accounts Overview>Detail埋点
+      trackType6._trackAccountsDetail()
+
       try {
         actionLoading.value = true
         // 获取当前选中的步骤
@@ -814,6 +933,36 @@ const handleAction = async (type, account, stepNumber) => {
         showToast(t('ERRORS.ACCOUNT.FETCH_FAILED'))
       } finally {
         actionLoading.value = false
+      }
+      break
+    case 'trading':
+      if (getTradingLoading(account)) return // 防止重复点击
+
+      try {
+        setTradingLoading(account, true)
+
+        // 获取登录信息
+        const login = getLoginForCredentials(account)
+        if (login) {
+          try {
+            const response = await getPasswordApi(login)
+            const webUrl = response?.data?.webUrl
+
+            if (webUrl) {
+              // 在新窗口中打开交易平台
+              window.open(webUrl, '_blank')
+            } else {
+              showToast(t('ERRORS.TRADING.URL_NOT_AVAILABLE'))
+            }
+          } catch (error) {
+            console.error('Failed to fetch trading URL:', error)
+            showToast(t('ERRORS.TRADING.FETCH_FAILED'))
+          }
+        } else {
+          showToast(t('ERRORS.TRADING.LOGIN_REQUIRED'))
+        }
+      } finally {
+        setTradingLoading(account, false)
       }
       break
     case 'certificate':
@@ -1127,6 +1276,12 @@ onMounted(async () => {
       }
     })
 
+    // 初始化倒计时
+    initializeCountdowns(data)
+
+    // 启动倒计时定时器
+    startCountdownTimer()
+
     // 检查是否有需要弹窗的账户
     const popupAccounts = data.filter(account => account.isNeedPopup > 0)
     if (popupAccounts.length > 0) {
@@ -1155,6 +1310,30 @@ onMounted(async () => {
     console.error('Failed to fetch account list:', error)
   }
 })
+
+// 组件卸载时清理定时器
+onUnmounted(() => {
+  stopCountdownTimer()
+})
+
+// Trading按钮loading状态管理
+const tradingLoadingMap = reactive(new Map())
+
+// 根据账户获取trading loading状态
+const getTradingLoading = account => {
+  if (!account || !account.step1Login) return false
+  return tradingLoadingMap.get(account.step1Login) || false
+}
+
+// 设置trading loading状态
+const setTradingLoading = (account, loading) => {
+  if (!account || !account.step1Login) return
+  if (loading) {
+    tradingLoadingMap.set(account.step1Login, true)
+  } else {
+    tradingLoadingMap.delete(account.step1Login)
+  }
+}
 
 // 修改nextLevelLoading为Map结构，为每个账户独立保存loading状态
 const nextLevelLoadingMap = reactive(new Map())
@@ -1197,7 +1376,11 @@ const handleNextLevel = async account => {
 
     // 成功响应后刷新账户列表
     if (response?.data) {
-      await accountListV2Store.fetchAccountListV2()
+      const data = await accountListV2Store.fetchAccountListV2()
+      // 重新初始化倒计时
+      if (data) {
+        initializeCountdowns(data)
+      }
     } else {
       showToast(t('ERRORS.NEXT_LEVEL.NO_LOGIN_ID'))
     }
@@ -1266,11 +1449,11 @@ const getStepTabText = (account, step) => {
   else if (step === 3) baseText = t('ACCOUNT_LIST.TABS.FINAL')
 
   // 只有激活状态才添加后缀
-  if (isActive) {
-    if (step === 1) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
-    if (step === 2) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
-    if (step === 3) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
-  }
+  // if (isActive) {
+  //   if (step === 1) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.CHALLENGE')
+  //   if (step === 2) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.EVALUATION')
+  //   if (step === 3) return baseText + ' ' + t('ACCOUNT_LIST.APPEND_TEXT.PROP_TRADER')
+  // }
 
   // 非激活状态只显示基本文本
   return baseText
@@ -1387,27 +1570,202 @@ const showFortexVideo = url => {
   fortexVideoUrl.value = url
   showFortexVideoDialog.value = true
 }
+
+// 获取Challenge State的文本
+const getChallengeStateText = account => {
+  // 获取当前激活的步骤
+  const activeStep = getActiveCardTab(account)
+
+  // 使用更精细的状态判断
+  if (isStepCompleted(account, activeStep)) {
+    return 'Success'
+  } else if (isStepFailed(account, activeStep)) {
+    return 'Failed'
+  } else if (isStepOngoing(account, activeStep)) {
+    return 'Ongoing'
+  } else if (isStepNotStarted(account, activeStep)) {
+    return 'Not Started'
+  }
+
+  // 兜底逻辑，基于整体任务状态
+  const { taskState } = account
+  switch (taskState) {
+    case ACCOUNT_TASK_STATE.UNCHALLENGED:
+      return 'Unchallenged'
+    case ACCOUNT_TASK_STATE.ONGOING:
+      return 'Ongoing'
+    case ACCOUNT_TASK_STATE.FAILED:
+    case ACCOUNT_TASK_STATE.CANCELED:
+      return 'Failed'
+    default:
+      return 'Unknown'
+  }
+}
+
+// 获取Challenge State的CSS类
+const getChallengeStateClass = account => {
+  // 获取当前激活的步骤
+  const activeStep = getActiveCardTab(account)
+
+  // 使用更精细的状态判断
+  if (isStepCompleted(account, activeStep)) {
+    return 'state-success'
+  } else if (isStepFailed(account, activeStep)) {
+    return 'state-failed'
+  } else if (isStepOngoing(account, activeStep)) {
+    return 'state-ongoing'
+  } else if (isStepNotStarted(account, activeStep)) {
+    return 'state-not-started'
+  }
+
+  // 兜底逻辑，基于整体任务状态
+  const { taskState } = account
+  switch (taskState) {
+    case ACCOUNT_TASK_STATE.UNCHALLENGED:
+      return 'state-unchallenged'
+    case ACCOUNT_TASK_STATE.ONGOING:
+      return 'state-ongoing'
+    case ACCOUNT_TASK_STATE.FAILED:
+    case ACCOUNT_TASK_STATE.CANCELED:
+      return 'state-failed'
+    default:
+      return ''
+  }
+}
+
+// 判断账户是否失败
+const isAccountFailed = account => {
+  const { taskState } = account
+  // 只有taskState=0时显示失败原因
+  return taskState === ACCOUNT_TASK_STATE.FAILED
+}
+
+// 倒计时状态管理
+const countdownTimer = ref(null)
+const accountCountdowns = reactive(new Map())
+
+// 获取时间剩余数据
+const getTimeLeftData = account => {
+  // 只有免费账户(type=2)且状态为1(ONGOING)或3(UNCHALLENGED)时显示倒计时
+  const isFreeAccount = account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+  const isValidState =
+    account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+    account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+
+  const shouldShow = isFreeAccount && isValidState
+
+  if (!shouldShow) {
+    return { show: false, minutes: 0 }
+  }
+
+  // 获取账户唯一标识
+  const accountKey = getAccountKey(account)
+
+  // 如果倒计时映射中有实时数据，使用实时数据
+  if (accountCountdowns.has(accountKey)) {
+    const currentSeconds = accountCountdowns.get(accountKey)
+    const currentMinutes = Math.floor(currentSeconds / 60)
+    return {
+      show: currentSeconds > 0,
+      minutes: currentMinutes
+    }
+  }
+
+  // 否则使用初始数据
+  const validMinutes = account.validMinutes || 0
+  return {
+    show: validMinutes > 0,
+    minutes: validMinutes
+  }
+}
+
+// 获取账户唯一标识
+const getAccountKey = account => {
+  return `${account.step1Login}_${account.step2Login}_${account.step3Login}`
+}
+
+// 格式化时间显示
+const formatTimeLeft = account => {
+  const { minutes } = getTimeLeftData(account)
+
+  if (minutes <= 0) return { days: 0, hours: 0, mins: 0 }
+
+  const days = Math.floor(minutes / (24 * 60))
+  const hours = Math.floor((minutes % (24 * 60)) / 60)
+  const mins = minutes % 60
+
+  return { days, hours, mins }
+}
+
+// 获取时间颜色类
+const getTimeLeftColorClass = account => {
+  const { minutes } = getTimeLeftData(account)
+  const days = minutes / (24 * 60)
+
+  if (days > 15) {
+    return 'time-left-blue'
+  } else if (days > 7) {
+    return 'time-left-orange'
+  } else {
+    return 'time-left-red'
+  }
+}
+
+// 初始化倒计时
+const initializeCountdowns = accounts => {
+  accounts.forEach(account => {
+    // 只有免费账户(type=2)且状态为1(ONGOING)或3(UNCHALLENGED)时初始化倒计时
+    const isFreeAccount = account.type === ACCOUNT_TYPE_METHOD.FREE_ACCOUNT
+    const isValidState =
+      account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+      account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED
+
+    const shouldShow = isFreeAccount && isValidState
+
+    if (shouldShow && account.validMinutes > 0) {
+      const accountKey = getAccountKey(account)
+      // 将分钟转换为秒存储，便于精确倒计时
+      accountCountdowns.set(accountKey, account.validMinutes * 60)
+    }
+  })
+}
+
+// 启动倒计时定时器
+const startCountdownTimer = () => {
+  if (countdownTimer.value) {
+    clearInterval(countdownTimer.value)
+  }
+
+  countdownTimer.value = setInterval(() => {
+    // 遍历所有倒计时账户，每秒减1秒
+    accountCountdowns.forEach((seconds, accountKey) => {
+      if (seconds > 0) {
+        accountCountdowns.set(accountKey, seconds - 1)
+      } else {
+        // 时间到了，移除倒计时
+        accountCountdowns.delete(accountKey)
+      }
+    })
+  }, 1000) // 每1秒更新一次
+}
+
+// 停止倒计时定时器
+const stopCountdownTimer = () => {
+  if (countdownTimer.value) {
+    clearInterval(countdownTimer.value)
+    countdownTimer.value = null
+  }
+}
 </script>
 
 <style lang="scss" scoped>
 .account-list-v2 {
-  padding: 25px 20px;
-  background: $bg-dark-1;
-  font-family: $font-family-sf-ui-display;
-
-  // 预加载但不重复声明字体
-  &::after {
-    position: absolute;
-    z-index: -1;
-    width: 0;
-    height: 0;
-    font-family: $font-family-alumnisans-bold;
-    overflow: hidden;
-    content: '';
-  }
+  padding: 25px 14px;
+  background: $primary-color-background;
+  font-family: Poppins;
 
   *:not(.van-icon, .van-icon *) {
-    font-family: $font-family-sf-ui-display;
+    font-family: Poppins;
   }
 
   .header {
@@ -1460,24 +1818,25 @@ const showFortexVideo = url => {
     margin: 0 auto;
     padding: 0 0 16px; /* 移除顶部padding，使TAB紧贴上边缘 */
     // background: rgb(255 255 255 / 5%);
-    background: $bg-dark-3;
-    border-radius: 12px;
     box-sizing: border-box;
-    border: 1px solid rgb(255 255 255 / 10%);
 
-    &::before {
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      content: '';
-      mask-composite: xor;
-      border-radius: 12px;
-    }
+    // border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 8px;
+    background: #212631;
+
+    // &::before {
+    //   position: absolute;
+    //   inset: 0;
+    //   padding: 1px;
+    //   content: '';
+    //   mask-composite: xor;
+    //   border-radius: 12px;
+    // }
 
     &.normal,
     &.free,
     &.pay-later {
-      border: 1px solid rgb(255 255 255 / 10%);
+      // border: 1px solid rgb(255 255 255 / 10%);
 
       .value {
         font-weight: bold !important;
@@ -1492,42 +1851,136 @@ const showFortexVideo = url => {
       }
     }
 
+    // 时间倒计时区域样式
+    .time-left-container {
+      position: absolute;
+      top: 0; /* 调整位置到step-tabs下方 */
+      left: 0;
+      z-index: 5;
+      width: 251px;
+      height: 24px;
+      border-radius: 6px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+
+      &.time-left-blue {
+        background-image: url('@/assets/images/account/challenge-time-left_blue.png');
+
+        .time-number-box {
+          background: #3b76ec !important; /* 蓝色方块 */
+        }
+      }
+
+      &.time-left-orange {
+        background-image: url('@/assets/images/account/challenge-time-left_orange.png');
+
+        .time-number-box {
+          background: #ed9727 !important; /* 橙色方块 */
+        }
+      }
+
+      &.time-left-red {
+        background-image: url('@/assets/images/account/challenge-time-left_red.png');
+
+        .time-number-box {
+          background: #f44335 !important; /* 红色方块 */
+        }
+      }
+
+      .time-left-content {
+        display: flex;
+        align-items: center;
+        width: 251px;
+        height: 100%;
+        padding: 0 8px;
+        color: #fff;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        text-transform: capitalize;
+
+        .time-left-label {
+          margin-right: 4px;
+        }
+
+        .time-display {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+
+          .time-number-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 18px;
+            padding: 0 2px;
+            border-radius: 2px;
+            background: #3b76ec;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: normal;
+          }
+
+          .time-unit {
+            // margin: 0 2px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+          }
+        }
+      }
+    }
+
     .step-tabs {
-      position: relative;
-      z-index: 1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
       display: flex;
-      align-items: center;
-      width: 100%; /* 确保宽度100% */
-      border-radius: 0; /* 移除圆角，使其紧贴card边缘 */
-      margin-bottom: 15px;
-      overflow: hidden;
-      border-top-left-radius: 12px; /* 只保留顶部圆角 */
-      border-top-right-radius: 12px;
-      background: #1f222d;
-      border-bottom: 1px solid rgb(255 255 255 / 10%);
+      justify-content: flex-start;
+      align-items: flex-end;
+      width: 100%;
+      height: 35px;
+      padding: 0;
+      border-radius: 6px 6px 0 0;
+
+      // height: 30px;
+      // background: transparent;
+
+      background: #141a24;
 
       .tab-item {
         position: relative;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        flex: 1; /* 默认等分空间 */
-        height: 50px;
-        padding: 2px 10px;
-        background: transparent;
+        align-items: center;
+        flex: 1;
+
+        // width: 33.3%;
+        height: 100%;
+        background: #141a24;
         color: rgb(255 255 255 / 60%);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 500;
         cursor: pointer;
-        border-right: 0.5px solid rgb(255 255 255 / 10%);
+        border: none; /* 移除边框 */
 
-        &:first-child {
-          border-top-left-radius: 12px;
+        &:nth-child(1) {
+          // width: 145px;
         }
 
-        &:last-child {
-          border-top-right-radius: 12px;
-          border-right: none; /* 最后一个标签不需要右边框 */
+        &:nth-child(2) {
+          // width: 145px;
+        }
+
+        &:nth-child(3) {
+          // width: 145px;
         }
 
         /* Tab内容容器 */
@@ -1609,24 +2062,130 @@ const showFortexVideo = url => {
           }
         }
 
-        /* 激活状态样式 */
+        /* 激活状态样式 - 使用SVG形状 */
         &.active {
-          z-index: 2; /* 提高激活TAB的层级 */
-          flex: 1.5; /* 激活状态的TAB更长 */
-          background: rgb(255 255 255 / 8%);
+          position: relative;
+          z-index: 10; /* 提高激活TAB的层级 */
+          justify-content: flex-start;
+
+          // background: #212631;
+
+          // flex: 1; /* 不参与flex布局 */
+
+          // height: 51px; /* SVG高度 */
+          // background: transparent; /* 清除默认背景 */
           color: #fff;
           font-weight: bold;
+          border: none; /* 移除边框 */
+
+          .step-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+
+          // /* 默认SVG背景 - 右侧阴影 (第一个tab) */
+          &:nth-child(1)::before {
+            position: absolute;
+            top: -10px;
+            left: -1px;
+            z-index: -1;
+            width: 145px;
+            height: 51px;
+            content: '';
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='51' viewBox='0 0 145 51' fill='none'%3E%3Cg filter='url(%23filter0_d_2882_25352)'%3E%3Cpath d='M111.872 6C115.487 6 118.652 8.48986 119.595 11.979L126.399 39.0004C127.342 42.4896 130.531 45.0041 134.145 45.0042H1.02344L1 14.0664C1 9.64813 4.58172 6 9 6H111.872Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_d_2882_25352' x='0.9' y='0.9' width='143.345' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2882_25352'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_2882_25352' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+
+            background-image: url('@/assets/images/account/step-tabs-3-1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 中间tab - 双侧阴影 */
+          &:nth-child(2)::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            width: 172px;
+            height: 51px;
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='172' height='51' viewBox='0 0 172 51' fill='none'%3E%3Cg filter='url(%23filter0_dd_2995_25341)'%3E%3Cpath d='M138.873 6C142.487 6 145.653 8.49033 146.596 11.9795L153.399 39C154.342 42.4892 157.532 45.0038 161.146 45.0039H11C14.6143 45.0038 17.8041 42.4892 18.7471 39L25.5508 11.9795C26.4939 8.49033 29.6591 6 33.2734 6H138.873Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_dd_2995_25341' x='0.9' y='0.9' width='170.346' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='-5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2995_25341'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='effect1_dropShadow_2995_25341' result='effect2_dropShadow_2995_25341'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect2_dropShadow_2995_25341' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+
+            background-image: url('@/assets/images/account/step-tabs-3-2.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(-5px 0 5.1px rgb(0 0 0 / 44%))
+            //   drop-shadow(5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 最后一个tab - 左侧阴影 */
+          &:nth-child(3)::before {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            z-index: -1;
+            width: 145px;
+            height: 51px;
+            content: '';
+
+            // background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='51' viewBox='0 0 145 51' fill='none'%3E%3Cg filter='url(%23filter0_d_2990_25229)'%3E%3Cpath d='M33.2722 6C29.6579 6 26.4924 8.48986 25.5494 11.979L18.746 39.0004C17.803 42.4896 14.6134 45.0041 10.9991 45.0042H144.121L144.145 14.0664C144.145 9.64813 140.563 6 136.145 6H33.2722Z' fill='%23212631'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_d_2990_25229' x='0.9' y='0.9' width='143.345' height='49.2039' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='hardAlpha'/%3E%3CfeOffset dx='-5'/%3E%3CfeGaussianBlur stdDeviation='2.55'/%3E%3CfeComposite in2='hardAlpha' operator='out'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.44 0'/%3E%3CfeBlend mode='normal' in2='BackgroundImageFix' result='effect1_dropShadow_2990_25229'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='effect1_dropShadow_2990_25229' result='shape'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+            background-image: url('@/assets/images/account/step-tabs-3-3.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            // filter: drop-shadow(-5px 0 5.1px rgb(0 0 0 / 44%));
+          }
+
+          /* 调整宽度 */
+          &:nth-child(1) {
+            .step-text {
+              margin-left: 5px;
+            }
+          }
+
+          &:nth-child(2) {
+            width: 172px;
+          }
+
+          &:nth-child(3) {
+            width: 145px;
+
+            .step-text {
+              margin-right: 5px;
+            }
+          }
 
           .tab-content {
+            position: relative;
+            z-index: 1;
             flex-direction: column !important;
             justify-content: center !important;
-            align-items: flex-start !important;
+            align-items: center !important;
+            height: 100%;
+
+            // padding: 8px 16px;
           }
         }
 
         &.disabled {
           // opacity: 0.5;
           cursor: not-allowed;
+
+          .step-text {
+            color: rgb(255 255 255 / 50%);
+          }
         }
 
         .status-icon {
@@ -1646,24 +2205,30 @@ const showFortexVideo = url => {
 
         .step-text {
           display: flex;
+          justify-content: center;
           align-items: center;
-          height: 18px;
-          color: #fff;
-          font-size: 13px;
-          font-weight: bold;
+          width: 100%;
+          height: 100%;
+          color: $primary-light-blue;
+          font-size: 16px;
+          font-weight: 400;
+          text-align: center;
+
+          // font-weight: bold;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          font-style: normal;
+          line-height: normal;
+          text-transform: capitalize;
 
-          &.active-step {
+          &.active-step-text {
             line-height: 15px;
           }
         }
 
         /* 非激活状态下，使用默认垂直布局 */
         &:not(.active) {
-          background: rgb(255 255 255 / 3%);
-
           .step-text {
             margin: 0;
             padding: 0;
@@ -1687,8 +2252,78 @@ const showFortexVideo = url => {
       }
     }
 
+    .account-card-content-wrapper {
+      position: relative;
+      margin: 34px 0 0; /* 增加上边距为时间倒计时留空间 */
+      padding: 16px 12px; /* 添加内容部分的左右padding */
+      background: #212631;
+      border-radius: 8px;
+
+      &.no-time-countdown {
+        .account-card-content {
+          padding: 14px 16px;
+        }
+      }
+    }
+
     .account-card-content {
-      padding: 0 20px; /* 添加内容部分的左右padding */
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 16px 14px; /* 添加内容部分的左右padding */
+      background: #2c313c;
+      border-radius: 8px;
+      gap: 16px;
+    }
+
+    &.two-tabs-challenge {
+      .step-tabs .tab-item.active {
+        &:nth-child(1) {
+          width: 187.5px;
+
+          &::before {
+            width: 187.5px;
+            background-image: url('@/assets/images/account/step-tabs-2-1.png');
+          }
+
+          .step-text {
+            margin-left: -10px;
+          }
+        }
+
+        &:nth-child(2) {
+          width: 187.5px;
+
+          &::before {
+            right: 0;
+            left: auto;
+            width: 187.5px;
+            background-image: url('@/assets/images/account/step-tabs-2-2.png');
+            transform: none;
+          }
+
+          .step-text {
+            margin-right: -10px;
+          }
+        }
+      }
+    }
+
+    &.single-tab-challenge {
+      .step-tabs .tab-item.active {
+        &::before {
+          display: none;
+        }
+
+        &:nth-child(1) {
+          .step-text {
+            justify-content: flex-start;
+            text-align: left;
+            margin-left: 30px;
+          }
+        }
+      }
     }
 
     .info-row {
@@ -1698,147 +2333,151 @@ const showFortexVideo = url => {
       justify-content: space-between;
       flex-wrap: wrap;
 
-      &:not(:last-child) {
-        margin-bottom: 12px;
+      &.top-row {
       }
 
-      &:first-child .info-item:first-child {
-        width: 100%;
+      &.bottom-row {
       }
 
       .info-item {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 48%; // 确保两列布局
 
-        .label {
-          color: #fff;
-          font-size: 13px;
-          font-weight: 800;
+        .info-item-label {
+          color: $primary-light-blue;
+          font-size: 14px;
+          font-weight: 400;
+          margin-right: 8px;
+          font-style: normal;
           line-height: normal;
+          text-transform: capitalize;
         }
 
-        .value {
-          margin-left: 8px;
+        .info-item-value {
           color: #fff;
-          font-size: 13px;
-          font-weight: bold;
+          font-size: 14px;
+          font-weight: 500;
+          font-style: normal;
           line-height: normal;
+          text-transform: capitalize;
+
+          &.challenge-state {
+            &.state-success {
+              color: #16ad25; // 绿色表示成功
+            }
+
+            &.state-failed {
+              color: #d00e0e; // 红色表示失败
+            }
+
+            &.state-ongoing {
+              color: $primary-color; // 蓝色表示进行中
+            }
+
+            &.state-not-started {
+              color: #9e9e9e; // 灰色表示未开始
+            }
+
+            &.state-unchallenged {
+              color: #f88d00; // 橙色表示未挑战
+            }
+          }
+        }
+
+        // 失败原因特殊样式
+        &.failure-reason-item {
+          width: 100%; // 占满整行
+
+          .info-item-value {
+            margin-top: 4px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            word-break: break-all;
+            white-space: normal; // 允许换行
+            display: -webkit-box;
+            -webkit-line-clamp: 2; // 限制显示2行
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
         }
       }
     }
 
-    .payment-method {
+    .payment-method-container {
+      position: relative;
       display: inline-flex;
+      height: 20.5px;
+      margin: -2px 0 0;
+    }
+
+    .payment-method-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20.5px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: left center;
+
+      &.climber-bg {
+        width: 98px;
+        background-image: url('@/assets/images/account/tag-climber-account.png');
+      }
+
+      &.standard-bg {
+        width: 105px;
+        background-image: url('@/assets/images/account/tag-standard-account.png');
+      }
+
+      &.withdrawable-trial-bg {
+        width: 145px;
+        background-image: url('@/assets/images/account/tag-withdrawable-trial-account.png');
+      }
+    }
+
+    .payment-method-text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
       align-items: center;
-      padding: 4px 10px;
-      background: rgb(255 255 255 / 10%);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: 4px;
-      margin-left: 8px;
-      border: none;
-    }
-
-    .normal-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #fdb739 0%, #f36e41 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
+      height: 20.5px;
+      padding: 6px 0 0 14px;
+      font-size: 10px;
       font-weight: 500;
       text-align: center;
-      line-height: normal;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.5px;
       text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
+      white-space: nowrap;
 
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #fdb739 0%, #f36d42 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
+      &.climber-text {
+        padding: 6px 0 0 14px;
+        background: linear-gradient(238deg, #1f120b 4.4%, #9f5f3b 30.44%, #341809 52.28%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
 
-    .free-method {
-      position: relative;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-variation-settings: 'opsz' auto;
-      background: linear-gradient(90deg, #0eeeb3 0%, #02a7ef 100%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: hidden;
-
-      &::before {
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        background: linear-gradient(180deg, #0ff0b3 0%, #02a7f0 100%);
-        content: '';
-        border-radius: 4px;
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
+      &.standard-text {
+        padding: 5px 0 0 14px;
+        background: linear-gradient(269deg, #20496a -11.57%, #4cafff 61.89%, #20496a 81.6%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
 
-    .pay-later-method-container {
-      position: relative;
-      padding: 4px 10px;
-      background: rgb(255 255 255 / 10%);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 500;
-      text-align: center;
-      border-radius: 4px;
-      font-variation-settings: initial;
-      background-clip: initial;
-      -webkit-text-fill-color: initial;
-      line-height: normal;
-      text-transform: capitalize;
-      letter-spacing: 0;
-      overflow: initial;
-
-      &::before {
-        display: none;
+      &.withdrawable-trial-text {
+        padding: 6px 0 0 14px;
+        background: linear-gradient(269deg, #34206a -11.57%, #7c4cff 61.89%, #34206a 81.6%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
       }
-    }
-
-    .pay-later-method {
-      display: inline-block;
-      padding: 4px 10px;
-      border: 1px solid #0ff0b3;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #0ff0b3 0%, #fdb839 100%);
-      font-size: 12px;
-      font-weight: 500;
-      line-height: normal;
-      letter-spacing: 0;
-      font-variation-settings: 'opsz' auto;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .trading-goals {
@@ -1940,6 +2579,13 @@ const showFortexVideo = url => {
       justify-content: center;
       width: 100%;
       padding: 0 20px;
+      gap: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+      text-transform: capitalize;
 
       .action-btn-group {
         position: relative;
@@ -1948,96 +2594,125 @@ const showFortexVideo = url => {
         justify-content: center;
         width: 100%;
         gap: 11px;
-        margin-top: 15px;
 
         .action-btn {
-          min-width: 80px;
           flex: 1;
-          height: 36px;
-          background: rgb(255 255 255 / 10%);
+          height: 40px;
+          background: transparent;
+          min-width: 80px;
           color: #fff;
-          font-family: $font-family-semibold;
-          font-size: 13px;
-          font-weight: 500;
-          border: none;
-          border-radius: 10px;
-          line-height: normal;
+          border-radius: 8px;
+          border: 1px solid #fff;
+
+          &:hover,
+          &:focus,
+          &:active {
+            opacity: 0.8 !important;
+          }
+
           &.primary-btn {
             background: $primary-color;
             box-shadow: 0 0 10px 0 rgba($primary-color, 0.5);
+
+            &:hover,
+            &:focus,
+            &:active {
+              opacity: 0.8 !important;
+            }
+          }
+
+          &.white-btn {
+            background: #fff;
+            color: $primary-color;
+
+            &:hover,
+            &:focus,
+            &:active {
+              opacity: 0.8 !important;
+            }
           }
         }
       }
 
-      .certificate-btn {
+      .white-btn {
         display: flex;
         justify-content: center;
         width: 100%;
-        height: 36px;
-        margin: 0 auto;
-
-        // background: transparent;
+        height: 40px;
+        border-radius: 8px;
         background: #fff;
         color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border-radius: 10px;
-        border: 1px solid $primary-color;
 
+        &:hover,
+        &:focus,
         &:active {
-          opacity: 0.9;
+          opacity: 0.8 !important;
         }
 
         &.disabled {
-          background: #ccc;
+        }
+      }
+
+      .action-flow-btn {
+        width: 100%;
+
+        &:hover,
+        &:focus,
+        &:active {
+          opacity: 0.8 !important;
+        }
+
+        :deep(.text-wrapper) {
           color: #fff;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+          text-transform: capitalize;
+          letter-spacing: normal;
+          text-shadow: none;
         }
       }
 
-      // 添加复活按钮样式
-      .reset-btn {
-        display: flex;
-        justify-content: center;
+      // Reset按钮容器样式
+      .reset-button-container {
+        position: relative;
+        display: block;
         width: 100%;
-        height: 36px;
-        margin: 0 auto;
-        background: #fff;
-        color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border: none;
-        border-radius: 10px;
 
-        &:active {
-          opacity: 0.9;
-        }
-      }
+        .reset-price-badge {
+          position: absolute;
+          top: -10px;
+          left: 0;
+          z-index: 10;
+          width: 79px;
+          height: 34px;
+          pointer-events: none;
 
-      .next-level-button {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        height: 36px;
-        margin: 0 auto;
-        background: #fff;
-        color: $primary-color;
-        font-family: $font-family-bold;
-        font-size: 13px;
-        font-weight: bold;
-        margin-top: 15px;
-        border: none;
-        border-radius: 10px;
+          svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          }
 
-        &:active {
-          opacity: 0.9;
-        }
-
-        &.disabled {
-          background: #ccc;
+          .badge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -4px 0 0 -2px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
         }
       }
     }

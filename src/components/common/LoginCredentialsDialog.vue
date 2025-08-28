@@ -1021,7 +1021,7 @@ const handleBuyNow = product => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 200px;
+      min-width: 200px;
       height: 44px;
       padding: 12px 20px;
       background: $primary-color;

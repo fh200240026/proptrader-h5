@@ -460,7 +460,7 @@ export const TEXTS = {
         MAC_OS: 'ماك أو إس',
         IPHONE_IPAD: 'آيفون/آيباد',
         ANDROID_TABLET: 'أندرويد/جهاز لوحي',
-        START_TRADING_NOW: 'ابدأ التداول الآن',
+        START_TRADING_NOW: 'ابدأ التداول الآن (المتصفح)',
         BUY_NOW: 'اشترِ الآن'
       },
       BADGES: {
@@ -2550,7 +2550,7 @@ time.<br/>
     SIGN_IN_BTN: 'إنشاء حساب'
   },
   RESET_ACCOUNT: {
-    RESET: 'إعادة تعيين',
+    RESET: 'إعادة تعيين الحساب',
     RESET_DIALOG: {
       TITLE: 'إعادة تعيين الحساب',
       MESSAGE: {

@@ -5,7 +5,7 @@
     :variants="buttonVariants"
     initial="initial"
     animate="animate"
-    whileHover="hover"
+    :whileHover="props.enableWhileHover ? 'hover' : undefined"
     whileTap="press"
     @mousemove="handleMouseMove"
     @mouseleave="handleMouseLeave"
@@ -85,6 +85,10 @@ const props = defineProps({
   loading: {
     type: Boolean,
     default: false
+  },
+  enableWhileHover: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -170,6 +174,7 @@ const handleClick = event => {
     background-size: contain;
     animation: buttonBorderSpin 3s linear infinite;
   }
+
   &.hide-shine {
     &::before {
       display: none;
@@ -365,6 +370,9 @@ const handleClick = event => {
 .text-wrapper {
   position: relative;
   z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: #fff;
   font-size: 0.18rem;
   font-weight: 600;
@@ -375,9 +383,6 @@ const handleClick = event => {
     0 0.01rem 0.02rem rgb(0 0 0 / 50%),
     0 0 0.04rem rgba($primary-color, 0.3);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 // 响应式设计
