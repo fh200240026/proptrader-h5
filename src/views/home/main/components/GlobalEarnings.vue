@@ -23,7 +23,12 @@
         }"
       >
         <div v-show="payoutDataList.length > 0" class="earnings-list">
-          <div v-for="(trader, index) in payoutDataList" :key="index" class="earning-card">
+          <div
+            v-for="(trader, index) in payoutDataList"
+            :key="index"
+            class="earning-card"
+            @click="handleGoUrl(trader.trxHash)"
+          >
             <div class="card-content">
               <div class="payout-label">{{ t('HOME.GLOBAL_EARNINGS.PAYOUT_CERTIFICATE') }}</div>
               <div class="amount">${{ formatNumber(trader.payout) }}</div>
@@ -57,6 +62,7 @@ import { useRouter } from 'vue-router'
 import { useHomeDataStore } from '@/stores/home-data'
 import { ROUTES } from '@/constants/routes'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
+import { openUrl } from '@/utils/window-utils'
 
 defineOptions({
   name: 'GlobalEarnings'
@@ -67,28 +73,16 @@ const router = useRouter()
 const homeDataStore = useHomeDataStore()
 
 // 定义默认数据
-const payoutDataList = ref([
-  {
-    name: 'Trader 1',
-    countryCode: 'us',
-    payout: 10000
-  },
-  {
-    name: 'Trader 2',
-    countryCode: 'gb',
-    payout: 20000
-  },
-  {
-    name: 'Trader 3',
-    countryCode: 'jp',
-    payout: 30000
-  }
-])
+const payoutDataList = ref([])
 
 // 格式化数字为千分位
 const formatNumber = num => {
   if (!num) return 'N/A'
   return num.toLocaleString()
+}
+
+const handleGoUrl = url => {
+  url && openUrl(url)
 }
 
 // 监听payoutData数据变化

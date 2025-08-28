@@ -19,7 +19,7 @@
         <download-platforms />
         <account-size />
         <trader-testimonials />
-        <trading-platforms />
+        <!-- <trading-platforms /> -->
         <global-earnings />
         <community-reviews />
         <icon-links />
