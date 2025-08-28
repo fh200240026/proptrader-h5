@@ -59,7 +59,10 @@
       <div class="content-scroll-wrapper">
         <div class="layout-row cols-2">
           <div class="layout-col" style="flex: 2">
-            <PCCurrentResultsChart :results="tradeDetail" />
+            <PCCurrentResultsChart
+              :results="tradeDetail"
+              :challenge-type="tradeDetail?.challengeType"
+            />
           </div>
           <div class="layout-col" style="flex: 1">
             <PCTraderChallenge

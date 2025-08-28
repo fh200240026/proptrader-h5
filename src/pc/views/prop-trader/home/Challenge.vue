@@ -406,6 +406,17 @@ const data = computed(() => [
     expandContent: getMinTradingDaysExpandContent(),
     videoKey: 'minTradingDays'
   },
+  ...(challengeType.value === 3
+    ? [
+        {
+          title: 'Floating loss',
+          challenge: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+          evaluation: t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited'),
+          elite: '1%',
+          expandable: false
+        }
+      ]
+    : []),
   ...(challengeType.value !== 0 || balance.value !== 1000
     ? [
         {

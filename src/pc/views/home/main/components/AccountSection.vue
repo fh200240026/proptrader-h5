@@ -316,6 +316,12 @@
               {{ value }}
             </div>
           </div>
+          <div v-if="selectedPhase === 'instant'" class="table-row" :style="tableGridStyle">
+            <div class="table-cell label">Floating loss</div>
+            <div v-for="(value, index) in floatingLoss" :key="index" class="table-cell">
+              {{ value }}
+            </div>
+          </div>
           <div
             v-if="selectedPhase !== 'two-phase' || selectedBalance !== '1K'"
             class="table-row"
@@ -1241,6 +1247,14 @@ const minTradingDays = computed(() => {
       item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
     )
     return item?.value || '-'
+  })
+})
+
+const floatingLoss = computed(() => {
+  const data = currentConditionData.value
+  if (!data || !data.length) return []
+  return data.map(() => {
+    return '1%'
   })
 })
 

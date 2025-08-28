@@ -6,7 +6,9 @@
     <div class="evaluate-title">{{ $t('CHAT.RATE_TITLE') }}</div>
     <div v-if="!props.isTicket" class="rate-con">
       <RateItem v-model:value="value" :disabled="disabled" />
-      <div class="btn-con" @click="handleChooseRate(value)">{{ $t('CHAT.RATE_BTN') }}</div>
+      <div v-if="[0, 1].includes(value)" class="btn-con" @click="handleChooseRate(value)">
+        {{ $t('CHAT.RATE_BTN') }}
+      </div>
       <span class="rate-text">{{ rateText }}</span>
     </div>
     <template v-if="props.isTicket">
@@ -53,7 +55,7 @@ const props = defineProps({
 const emit = defineEmits(['success', 'update:isTicket'])
 
 const { t } = useI18n()
-const value = ref(1)
+const value = ref()
 const isShowWhatsApp = ref(true)
 const whatsapp = ref('')
 const desc = ref('')
