@@ -49,7 +49,7 @@
       <StartChallengeButton />
     </div>
 
-    <VideoPlayer
+    <VideoIframePlayer
       v-model:visible="videoPlayerVisible"
       :video-url="currentVideoUrl"
       @close="closeVideoPlayer"
@@ -62,7 +62,7 @@ import { computed, ref } from 'vue'
 import { useHomeDataStore } from '@/stores/home-data'
 import { useI18n } from 'vue-i18n'
 import StartChallengeButton from '@/views/home/main/components/StartChallengeButton.vue'
-import VideoPlayer from '@/components/common/VideoPlayer.vue'
+import VideoIframePlayer from '@/components/common/VideoIframePlayer.vue'
 import { showToast } from 'vant'
 
 defineOptions({

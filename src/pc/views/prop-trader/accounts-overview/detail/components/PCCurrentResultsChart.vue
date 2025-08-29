@@ -2,7 +2,6 @@
   <div class="pc-current-results-chart">
     <div class="card-header">
       <h3 class="title">{{ t('ACCOUNT_DETAIL.CURRENT_RESULTS_CHART.TITLE') }}</h3>
-      <a class="terms-link" href="#" @click.prevent="handleGoTerms">Terms Of Use</a>
     </div>
     <div class="chart-wrapper">
       <div class="chart-container-wrapper">
@@ -17,13 +16,6 @@
         </div>
       </div>
     </div>
-    <PdfPreviewDialog
-      v-model:visible="showPdfDialog"
-      :pdf-url="currentPdfUrl"
-      :title="currentPdfTitle"
-      :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
-      @close="showPdfDialog = false"
-    />
   </div>
 </template>
 
@@ -33,7 +25,6 @@ import { useI18n } from 'vue-i18n'
 import { WarningFilled } from '@element-plus/icons-vue'
 import { use } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
-import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 import {
   TitleComponent,
   TooltipComponent,
@@ -60,10 +51,6 @@ const props = defineProps({
   results: {
     type: Object,
     default: () => ({})
-  },
-  challengeType: {
-    type: Number,
-    default: 0
   }
 })
 
@@ -344,25 +331,6 @@ const handleResize = () => {
       console.error('Failed to resize chart:', error)
     }
   }
-}
-
-// 打开pdf
-const showPdfDialog = ref(false)
-const currentPdfUrl = ref('')
-const currentPdfTitle = ref('')
-const challengeTypePdfMap = {
-  0: '/Vprop Trader 2-Step Account PTC (Updated 18082025).pdf',
-  1: '/Vprop Trader 1-Step Account PTC (Updated 18082025).pdf',
-  3: '/Vprop Trader Instant Account PTC (Updated 14082025).pdf',
-  4: '/Vprop Trader Climber Account PTC (Updated 14082025).pdf'
-}
-const handleGoTerms = () => {
-  const pdfFileName =
-    challengeTypePdfMap[props.challengeType] ||
-    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
-  currentPdfUrl.value = pdfFileName
-  currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')
-  showPdfDialog.value = true
 }
 
 onMounted(() => {
