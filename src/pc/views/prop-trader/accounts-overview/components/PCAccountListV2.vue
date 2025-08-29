@@ -129,12 +129,8 @@
                   />
 
                   <!-- Reset按钮 -->
-                  <div
-                    v-if="
-                      account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED
-                    "
-                    class="reset-button-container"
-                  >
+                  <!-- v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED" -->
+                  <div class="reset-button-container">
                     <FlowButton
                       class="action-btn action-flow-btn btn-reset"
                       :text="t('RESET_ACCOUNT.RESET')"
@@ -366,8 +362,8 @@
       @understood="handleFortexVideoUnderstood"
     />
 
-    <!-- Reset弹窗 -->
-    <PCResetAccountDialog
+    <!-- Reset弹窗 - 统一弹窗管理器 -->
+    <ResetAccountDialog
       v-model="showResetDialog"
       :account="currentResetAccount"
       :loading="resetLoading"
@@ -405,8 +401,7 @@ import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
 import FlowButton from './PCFlowButton.vue'
 // import PCResetDialog from '../detail/components/PCResetDialog.vue'
-// import PCResetAccountDialog from './PCResetAccountDialog.vue'
-import PCResetAccountDialog from '@/components/common/ResetDialog/ResetAccountDialog.vue'
+import ResetAccountDialog from '@/components/common/ResetDialog/index.vue'
 import PCPayLaterBuyNowDialog from '../detail/components/PCPayLaterBuyNowDialog.vue'
 import { trackType6 } from '@/server/api/save-event-tracking-log'
 import { resetAccountApi } from '@/server/api/reset-account'

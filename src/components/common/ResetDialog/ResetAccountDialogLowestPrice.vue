@@ -6,7 +6,7 @@
           <div class="light-background"></div>
           <div class="pc-reset-account-dialog-content">
             <div class="header">
-              <h2 class="title">Reset Account Now</h2>
+              <h2 class="title">Restart Challenge</h2>
               <div class="close-btn" @click="handleCancel">
                 <svg
                   width="16"
@@ -28,12 +28,11 @@
 
             <div class="main-offer">
               <div class="offer-banner">
-                <p>Pay Only 90% Of The Original Price To Reset Your Challenge And Continue</p>
+                <p>You're Almost To Success, Try Again And You'll Definitely Succeed</p>
               </div>
               <div class="price-section">
                 <span class="just-text">Just $</span>
-                <span class="price">21.6</span>
-                <span class="old-price">$24</span>
+                <span class="price">9.9</span>
               </div>
             </div>
 
@@ -52,64 +51,10 @@
               <p>More Great Value</p>
             </div>
 
-            <div class="product-list">
-              <div v-for="(product, index) in otherProducts" :key="index" class="product-card">
-                <div class="product-info">
-                  <div class="product-price">
-                    <span class="product-price-prefix">$</span>
-                    <span class="product-price-value">{{ product.price }}</span>
-                  </div>
-                  <div class="product-details">
-                    <div class="values">
-                      <span class="balance">${{ product.balance }}</span>
-                      <span class="profit">{{ product.profit }}</span>
-                    </div>
-                    <div class="labels">
-                      <span class="balance-text">Balance</span>
-                      <span class="profit-text">Profit</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="product-action">
-                  <div class="product-type">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="108"
-                      height="20"
-                      viewBox="0 0 108 20"
-                      fill="none"
-                    >
-                      <path
-                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
-                        fill="white"
-                        fill-opacity="0.1"
-                      />
-                      <path
-                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
-                        fill="url(#paint0_linear_2779_28571)"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="paint0_linear_2779_28571"
-                          x1="107.5"
-                          y1="9.75"
-                          x2="9.54634"
-                          y2="9.75"
-                          gradientUnits="userSpaceOnUse"
-                        >
-                          <stop stop-color="#21A2FF" />
-                          <stop offset="1" stop-color="#8457FF" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <span class="product-type-text">{{ product.type }}</span>
-                  </div>
-                  <el-button class="get-it-btn-small" @click="handleGetOtherProduct">
-                    Get It
-                  </el-button>
-                </div>
-              </div>
-            </div>
+            <RecommendProductList
+              :recommend-list="recommendList"
+              :recommend-loading="recommendLoading"
+            />
           </div>
         </div>
       </div>
@@ -118,7 +63,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import RecommendProductList from './RecommendProductList.vue'
 
 const props = defineProps({
   modelValue: {
@@ -132,16 +78,18 @@ const props = defineProps({
   loading: {
     type: Boolean,
     default: false
+  },
+  recommendList: {
+    type: Array,
+    default: () => []
+  },
+  recommendLoading: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
-
-const otherProducts = ref([
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' },
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' },
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' }
-])
 
 const handleCancel = () => {
   emit('cancel')
@@ -149,11 +97,6 @@ const handleCancel = () => {
 
 const handleConfirm = () => {
   emit('confirm')
-}
-
-const handleGetOtherProduct = () => {
-  // TODO: Implement logic for getting other products
-  console.log('Get other product clicked')
 }
 </script>
 
@@ -197,7 +140,7 @@ const handleGetOtherProduct = () => {
 
 .light-background {
   position: absolute;
-  top: 50%;
+  top: 45%;
   left: 50%;
   z-index: 2002;
   width: 3.75rem;
@@ -350,13 +293,6 @@ const handleGetOtherProduct = () => {
         line-height: normal;
         text-transform: capitalize;
       }
-
-      .old-price {
-        color: rgb(255 255 255 / 70%);
-        font-size: 0.24rem;
-        text-decoration: line-through;
-        font-weight: 500;
-      }
     }
   }
 
@@ -420,161 +356,6 @@ const handleGetOtherProduct = () => {
 
     p {
       margin: 0;
-    }
-  }
-
-  .product-list {
-    position: absolute;
-    inset: 4rem 0.38rem 0.4rem;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.06rem;
-    overflow: hidden auto;
-
-    .product-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 3rem;
-      height: 0.83rem;
-      border-radius: 0.12rem;
-      background: url('@/assets/images/account/reset-account-dialog-image-1.png') no-repeat center
-        center;
-      background-size: cover;
-      backdrop-filter: blur(0.1rem);
-
-      .product-info {
-        display: flex;
-        align-items: center;
-        padding: 0.15rem;
-        gap: 0.3rem;
-
-        .product-price {
-          display: flex;
-          align-items: baseline;
-          gap: 0.04rem;
-
-          .product-price-prefix {
-            font-size: 0.18rem;
-            font-weight: 500;
-            text-align: center;
-            font-style: normal;
-            line-height: normal;
-            text-transform: capitalize;
-          }
-
-          .product-price-value {
-            color: white;
-            font-size: 0.42rem;
-            font-weight: 700;
-            text-align: center;
-            font-style: normal;
-            line-height: normal;
-            text-transform: capitalize;
-          }
-        }
-
-        .product-details {
-          .values {
-            line-height: 1.2;
-
-            .balance,
-            .profit {
-              color: white;
-              font-size: 0.14rem;
-              font-weight: 600;
-              font-style: normal;
-              text-transform: capitalize;
-            }
-
-            .balance {
-              margin-right: 0.1rem;
-            }
-          }
-
-          .labels {
-            color: $primary-light-blue;
-            font-size: 0.12rem;
-            font-weight: 400;
-            text-align: center;
-            font-style: normal;
-            line-height: 1.2;
-            text-transform: capitalize;
-
-            .balance-text {
-              margin-right: 0.1rem;
-            }
-          }
-        }
-      }
-
-      .product-action {
-        position: absolute;
-        top: 0;
-        right: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        text-align: right;
-
-        .product-type {
-          position: relative;
-          display: inline-block;
-          align-self: center;
-          width: 1.08rem;
-          height: 0.2rem;
-          margin-bottom: 0.1rem;
-
-          svg {
-            width: 100%;
-            height: 100%;
-          }
-
-          .product-type-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            margin: -0.01rem 0 0 0.03rem;
-            color: white;
-            font-size: 0.12rem;
-            font-weight: 400;
-            transform: translate(-50%, -50%);
-            white-space: nowrap;
-            font-style: normal;
-            line-height: 0.11rem;
-            text-transform: capitalize;
-          }
-        }
-
-        .get-it-btn-small {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 0.73rem;
-          height: 0.36rem;
-          margin: -0.05rem 0.13rem 0 0;
-          background: $primary-color;
-          color: white;
-          font-size: 0.14rem;
-          font-weight: 600;
-          text-align: center;
-          border: none;
-          border-radius: 0.55rem;
-          cursor: pointer;
-          gap: 0.1rem;
-          font-style: normal;
-          line-height: normal;
-          text-transform: capitalize;
-          transition: opacity 0.3s ease;
-
-          &:hover,
-          &:focus {
-            opacity: 0.8;
-            transform: scale(0.98);
-          }
-        }
-      }
     }
   }
 }

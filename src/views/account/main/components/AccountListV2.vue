@@ -463,10 +463,8 @@
           />
 
           <!-- Reset按钮容器 -->
-          <div
-            v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-            class="reset-button-container"
-          >
+          <!-- v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED" -->
+          <div class="reset-button-container">
             <FlowButton
               :text="t('RESET_ACCOUNT.RESET')"
               :loading="false"
@@ -584,7 +582,7 @@
       @close="showCertificateDialog = false"
     />
 
-    <!-- 复活确认弹窗 -->
+    <!-- 复活确认弹窗 - 统一弹窗管理器 -->
     <ResetAccountDialog
       v-model="showResetDialog"
       :account="currentResetAccount"
@@ -615,7 +613,7 @@ import { showToast } from 'vant'
 import CertificateDialog from '@/views/account/main/components/CertificateDialog.vue'
 import { resetAccountApi } from '@/server/api/reset-account'
 import { usePayOrderStore } from '@/stores/pay-order'
-import ResetAccountDialog from '@/components/common/ResetDialog/ResetAccountDialog.vue'
+import ResetAccountDialog from '@/components/common/ResetDialog/index.vue'
 // import ResetAccountDialog from './FreeAccountResetDialog.vue'
 // import ResetAccountDialog from '@/components/common/ResetAccountDialog.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
@@ -1510,6 +1508,7 @@ const isCertificateEnabled = (account, stepNumber) => {
 
 // 复活相关的方法
 const handleResetAccount = account => {
+  console.log('account:handleResetAccount ', account)
   currentResetAccount.value = account
   showResetDialog.value = true
 }

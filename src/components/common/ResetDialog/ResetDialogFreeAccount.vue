@@ -48,17 +48,6 @@
                   </div>
                   <div class="sub-title-row">Profit Limit</div>
                 </div>
-
-                <div class="divider"></div>
-
-                <div class="title-section">
-                  <div class="title-row">
-                    <span class="step step-disabled">Step 1</span>
-                    <span class="arrow">- ></span>
-                    <span class="step">Step 2</span>
-                  </div>
-                  <div class="sub-title-row">Start Form</div>
-                </div>
               </div>
             </div>
 
@@ -77,64 +66,10 @@
               <p>More Great Value</p>
             </div>
 
-            <div class="product-list">
-              <div v-for="(product, index) in otherProducts" :key="index" class="product-card">
-                <div class="product-info">
-                  <div class="product-price">
-                    <span class="product-price-prefix">$</span>
-                    <span class="product-price-value">{{ product.price }}</span>
-                  </div>
-                  <div class="product-details">
-                    <div class="values">
-                      <span class="balance">${{ product.balance }}</span>
-                      <span class="profit">{{ product.profit }}</span>
-                    </div>
-                    <div class="labels">
-                      <span class="balance-text">Balance</span>
-                      <span class="profit-text">Profit</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="product-action">
-                  <div class="product-type">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="108"
-                      height="20"
-                      viewBox="0 0 108 20"
-                      fill="none"
-                    >
-                      <path
-                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
-                        fill="white"
-                        fill-opacity="0.1"
-                      />
-                      <path
-                        d="M107.5 8C107.5 3.58172 103.918 0 99.5 0H0L9.75903 16.5479C10.8379 18.3773 12.8034 19.5 14.9272 19.5H99.5C103.918 19.5 107.5 15.9183 107.5 11.5V8Z"
-                        fill="url(#paint0_linear_2779_28571)"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="paint0_linear_2779_28571"
-                          x1="107.5"
-                          y1="9.75"
-                          x2="9.54634"
-                          y2="9.75"
-                          gradientUnits="userSpaceOnUse"
-                        >
-                          <stop stop-color="#21A2FF" />
-                          <stop offset="1" stop-color="#8457FF" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <span class="product-type-text">{{ product.type }}</span>
-                  </div>
-                  <van-button class="get-it-btn-small" @click="handleGetOtherProduct">
-                    Get It
-                  </van-button>
-                </div>
-              </div>
-            </div>
+            <RecommendProductList
+              :recommend-list="recommendList"
+              :recommend-loading="recommendLoading"
+            />
           </div>
         </div>
       </div>
@@ -143,7 +78,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import RecommendProductList from './RecommendProductList.vue'
 
 const props = defineProps({
   modelValue: {
@@ -157,16 +93,18 @@ const props = defineProps({
   loading: {
     type: Boolean,
     default: false
+  },
+  recommendList: {
+    type: Array,
+    default: () => []
+  },
+  recommendLoading: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
-
-const otherProducts = ref([
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' },
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' },
-  { price: 24, balance: 5000, profit: '80%', type: '2 Step Account' }
-])
 
 const handleCancel = () => {
   emit('cancel')
@@ -174,11 +112,6 @@ const handleCancel = () => {
 
 const handleConfirm = () => {
   emit('confirm')
-}
-
-const handleGetOtherProduct = () => {
-  // TODO: Implement logic for getting other products
-  console.log('Get other product clicked')
 }
 </script>
 
@@ -224,22 +157,23 @@ const handleGetOtherProduct = () => {
 
 .light-background {
   position: absolute;
-  top: -30px;
-  left: 0;
+  top: 44%;
+  left: 50%;
   z-index: 2002;
-  width: 375px;
-  height: 730px;
+  width: 3.75rem;
+  height: 7.3rem;
   background: url('@/assets/images/account/reset-account-dialog-background-light.png') no-repeat
     center top;
-  background-size: 375px 730px;
+  background-size: 3.75rem 7.3rem;
   pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 
 .free-account-reset-dialog-content {
   position: relative;
   z-index: 2003;
-  width: 375px;
-  height: 812px;
+  width: 3.75rem;
+  height: 8.12rem;
   color: white;
   font-family: Poppins;
   box-sizing: border-box;
@@ -257,7 +191,7 @@ const handleGetOtherProduct = () => {
     background: url('@/assets/images/account/reset-account-dialog-background-2.png') no-repeat
       center top;
     content: '';
-    background-size: 375px 812px;
+    background-size: 3.75rem 8.12rem;
     pointer-events: none;
   }
 
@@ -308,21 +242,20 @@ const handleGetOtherProduct = () => {
 
   .header {
     position: absolute;
-    top: 95px;
+    top: 1.3rem;
     left: 0;
     z-index: 1;
     width: 100%;
-    height: 100px;
 
     .title {
       position: absolute;
       top: 0;
-      left: 40px;
+      left: 0.4rem;
       margin: 0;
       background: linear-gradient(90deg, #83acff 0%, #dfd0ff 62.86%);
       color: white;
       font-family: Roboto;
-      font-size: 20px;
+      font-size: 0.2rem;
       font-weight: 900;
       text-align: center;
       background-clip: text;
@@ -335,10 +268,15 @@ const handleGetOtherProduct = () => {
     .close-btn {
       position: absolute;
       top: 0;
-      right: 30px;
+      right: 0.3rem;
       cursor: pointer;
-      padding: 4px;
+      padding: 0.04rem;
       transition: opacity 0.3s ease;
+
+      svg {
+        width: 0.16rem;
+        height: 0.16rem;
+      }
 
       &:hover,
       &:focus {
@@ -350,7 +288,7 @@ const handleGetOtherProduct = () => {
 
   .main-offer {
     position: absolute;
-    top: 120px;
+    top: 1.85rem;
     left: 0;
     z-index: 1;
     display: flex;
@@ -358,20 +296,19 @@ const handleGetOtherProduct = () => {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 280px;
-    padding: 20px;
+    padding: 0.2rem;
     text-align: center;
 
     .offer-content {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0.1rem;
       width: 100%;
     }
 
     .divider {
-      width: 295px;
-      height: 1px;
+      width: 2.95rem;
+      height: 0.01rem;
       margin: 0 auto;
       background: linear-gradient(
         90deg,
@@ -389,7 +326,7 @@ const handleGetOtherProduct = () => {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 5px;
+        gap: 0.05rem;
 
         .period,
         .unlimited,
@@ -397,7 +334,7 @@ const handleGetOtherProduct = () => {
         .discount,
         .step {
           color: white;
-          font-size: 30px;
+          font-size: 0.3rem;
           font-weight: 700;
           text-align: center;
           font-style: normal;
@@ -415,7 +352,7 @@ const handleGetOtherProduct = () => {
             top: 50%;
             left: 0;
             width: 100%;
-            height: 2px;
+            height: 0.02rem;
             background-color: rgb(255 255 255 / 70%);
             content: '';
             transform: translateY(-50%);
@@ -424,7 +361,7 @@ const handleGetOtherProduct = () => {
 
         .arrow {
           color: white;
-          font-size: 16px;
+          font-size: 0.16rem;
           font-weight: 400;
           text-align: center;
           font-style: normal;
@@ -434,7 +371,7 @@ const handleGetOtherProduct = () => {
 
         .split-text {
           color: white;
-          font-size: 18px;
+          font-size: 0.12rem;
           font-weight: 400;
           opacity: 0.9;
           text-align: center;
@@ -446,7 +383,7 @@ const handleGetOtherProduct = () => {
 
       .sub-title-row {
         color: white;
-        font-size: 12px;
+        font-size: 0.12rem;
         font-weight: 400;
         text-align: center;
         opacity: 0.8;
@@ -459,7 +396,7 @@ const handleGetOtherProduct = () => {
 
   .pay-button-wrapper {
     position: absolute;
-    top: 380px;
+    top: 3.45rem;
     left: 0;
     z-index: 1;
     display: flex;
@@ -470,9 +407,9 @@ const handleGetOtherProduct = () => {
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 280px;
-      height: 40px;
-      padding: 0 20px;
+      width: 2.8rem;
+      height: 0.4rem;
+      padding: 0 0.2rem;
       background: linear-gradient(
         91deg,
         #92b6ff 8.72%,
@@ -483,15 +420,15 @@ const handleGetOtherProduct = () => {
       color: white;
       color: #fff;
       font-family: Poppins;
-      font-size: 16px;
+      font-size: 0.16rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 43px;
-      border: 0.5px solid #6598ff;
+      border-radius: 0.43rem;
+      border: 0.005rem solid #6598ff;
       box-shadow:
-        0 0 7.4px 0 #fff inset,
-        0 7px 6.1px 0 rgb(10 26 58 / 51%);
-      gap: 10px;
+        0 0 0.074rem 0 #fff inset,
+        0 0.07rem 0.061rem 0 rgb(10 26 58 / 51%);
+      gap: 0.1rem;
       align-self: stretch;
       font-style: normal;
       line-height: normal;
@@ -508,12 +445,12 @@ const handleGetOtherProduct = () => {
 
   .more-value {
     position: absolute;
-    top: 430px;
-    left: 40px;
+    top: 4rem;
+    left: 0.4rem;
     z-index: 1;
     width: 100%;
     color: $primary-light-blue;
-    font-size: 12px;
+    font-size: 0.12rem;
     font-weight: 400;
     font-style: normal;
     line-height: normal;
@@ -526,157 +463,12 @@ const handleGetOtherProduct = () => {
 
   .product-list {
     position: absolute;
-    inset: 450px 38px 40px;
+    inset: 4.2rem 0.38rem 0.4rem;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.06rem;
     overflow: hidden auto;
-
-    .product-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 300px;
-      height: 83px;
-      border-radius: 12px;
-      background: url('@/assets/images/account/reset-account-dialog-image-1.png') no-repeat center
-        center;
-      background-size: cover;
-      backdrop-filter: blur(10px);
-
-      .product-info {
-        display: flex;
-        align-items: center;
-        padding: 15px;
-        gap: 30px;
-
-        .product-price {
-          display: flex;
-          align-items: baseline;
-          gap: 4px;
-
-          .product-price-prefix {
-            font-size: 18px;
-            font-weight: 500;
-            text-align: center;
-            font-style: normal;
-            line-height: normal;
-            text-transform: capitalize;
-          }
-
-          .product-price-value {
-            color: white;
-            font-size: 42px;
-            font-weight: 700;
-            text-align: center;
-            font-style: normal;
-            line-height: normal;
-            text-transform: capitalize;
-          }
-        }
-
-        .product-details {
-          .values {
-            line-height: 1.2;
-
-            .balance,
-            .profit {
-              color: white;
-              font-size: 14px;
-              font-weight: 600;
-              font-style: normal;
-              text-transform: capitalize;
-            }
-
-            .balance {
-              margin-right: 10px;
-            }
-          }
-
-          .labels {
-            color: $primary-light-blue;
-            font-size: 12px;
-            font-weight: 400;
-            text-align: center;
-            font-style: normal;
-            line-height: 1.2;
-            text-transform: capitalize;
-
-            .balance-text {
-              margin-right: 10px;
-            }
-          }
-        }
-      }
-
-      .product-action {
-        position: absolute;
-        top: 0;
-        right: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        text-align: right;
-
-        .product-type {
-          position: relative;
-          display: inline-block;
-          align-self: center;
-          width: 108px;
-          height: 20px;
-          margin-bottom: 10px;
-
-          svg {
-            width: 100%;
-            height: 100%;
-          }
-
-          .product-type-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            margin: -1px 0 0 3px;
-            color: white;
-            font-size: 12px;
-            font-weight: 400;
-            transform: translate(-50%, -50%);
-            white-space: nowrap;
-            font-style: normal;
-            line-height: 11px;
-            text-transform: capitalize;
-          }
-        }
-
-        .get-it-btn-small {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 73px;
-          height: 36px;
-          margin: -5px 13px 0 0;
-          background: $primary-color;
-          color: white;
-          font-size: 14px;
-          font-weight: 600;
-          text-align: center;
-          border: none;
-          border-radius: 55px;
-          cursor: pointer;
-          gap: 10px;
-          font-style: normal;
-          line-height: normal;
-          text-transform: capitalize;
-          transition: opacity 0.3s ease;
-
-          &:hover,
-          &:focus {
-            opacity: 0.8;
-            transform: scale(0.95);
-          }
-        }
-      }
-    }
   }
 }
 </style>
