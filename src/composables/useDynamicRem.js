@@ -1,8 +1,9 @@
 import { onMounted, onUnmounted } from 'vue'
+import { _isPCDevice } from '@/utils'
 
 /**
- * 动态REM缩放 - 只自动处理大于1920px的屏幕,1920px以下使用css媒体查询
- * 基于1920px设计稿，font-size基准100px
+ * 动态REM缩放 - PC端大于1920px等比缩放，移动端统一使用100px
+ * 基于1920px设计稿，font-size基准100px，确保PC和移动端rem单位一致
  */
 export function useDynamicRem() {
   // 配置参数
@@ -15,15 +16,20 @@ export function useDynamicRem() {
    */
   const updateFontSize = () => {
     const screenWidth = window.innerWidth
+    const isPC = _isPCDevice()
 
-    // 只处理大于1920px的情况
-    if (screenWidth > BASE_WIDTH && screenWidth < MAX_SCALE_WIDTH) {
-      // 计算等比例字体大小
-      const fontSize = (screenWidth / BASE_WIDTH) * BASE_FONT_SIZE
-      document.documentElement.style.fontSize = `${fontSize}px`
+    if (isPC) {
+      // PC端：大于1920px时等比缩放，小于等于1920px时使用CSS媒体查询
+      if (screenWidth > BASE_WIDTH && screenWidth < MAX_SCALE_WIDTH) {
+        const fontSize = (screenWidth / BASE_WIDTH) * BASE_FONT_SIZE
+        document.documentElement.style.fontSize = `${fontSize}px`
+      } else {
+        // 小于等于1920px时，移除动态设置，让reset.scss媒体查询接管
+        document.documentElement.style.fontSize = ''
+      }
     } else {
-      // 小于等于1920px时，移除动态设置，让CSS媒体查询接管
-      document.documentElement.style.fontSize = ''
+      // 移动端：统一使用100px，覆盖CSS媒体查询
+      document.documentElement.style.fontSize = '100px'
     }
   }
 
@@ -65,12 +71,19 @@ export function initDynamicRem() {
 
   const updateFontSize = () => {
     const screenWidth = window.innerWidth
+    const isPC = _isPCDevice()
 
-    if (screenWidth > BASE_WIDTH) {
-      const fontSize = (screenWidth / BASE_WIDTH) * BASE_FONT_SIZE
-      document.documentElement.style.fontSize = `${fontSize}px`
+    if (isPC) {
+      // PC端：大于1920px时等比缩放，小于等于1920px时使用CSS媒体查询
+      if (screenWidth > BASE_WIDTH) {
+        const fontSize = (screenWidth / BASE_WIDTH) * BASE_FONT_SIZE
+        document.documentElement.style.fontSize = `${fontSize}px`
+      } else {
+        document.documentElement.style.fontSize = ''
+      }
     } else {
-      document.documentElement.style.fontSize = ''
+      // 移动端：统一使用100px，覆盖CSS媒体查询
+      document.documentElement.style.fontSize = '100px'
     }
   }
 

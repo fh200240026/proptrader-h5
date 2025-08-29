@@ -367,8 +367,8 @@
     />
 
     <!-- Reset弹窗 -->
-    <PCResetDialog
-      v-model:visible="showResetDialog"
+    <PCResetAccountDialog
+      v-model="showResetDialog"
       :account="currentResetAccount"
       :loading="resetLoading"
       @confirm="handleResetConfirm"
@@ -404,7 +404,9 @@ import PCLoginCredentialsDialog from './PCLoginCredentialsDialog.vue'
 import { getPasswordApi } from '@/server/api/get-password'
 import PCVideoDialog from './PCVideoDialog.vue'
 import FlowButton from './PCFlowButton.vue'
-import PCResetDialog from '../detail/components/PCResetDialog.vue'
+// import PCResetDialog from '../detail/components/PCResetDialog.vue'
+// import PCResetAccountDialog from './PCResetAccountDialog.vue'
+import PCResetAccountDialog from '@/components/common/ResetDialog/ResetAccountDialog.vue'
 import PCPayLaterBuyNowDialog from '../detail/components/PCPayLaterBuyNowDialog.vue'
 import { trackType6 } from '@/server/api/save-event-tracking-log'
 import { resetAccountApi } from '@/server/api/reset-account'
@@ -1190,6 +1192,7 @@ const handleChangePassword = type => {
 
 // 复活相关的方法
 const handleResetAccount = account => {
+  console.log('account: ', account)
   currentResetAccount.value = account
   showResetDialog.value = true
 }
