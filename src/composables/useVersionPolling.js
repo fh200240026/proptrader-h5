@@ -105,7 +105,7 @@ export function useVersionPolling() {
   // 初始化版本检测
   function initializeVersionPolling() {
     // 如果在iframe中，外层不启动版本检测，避免双层弹窗
-    if (!(isInIframe() || (!isInIframe() && !hasIframe()))) {
+    if (isInIframe()) {
       return
     }
 
@@ -117,7 +117,7 @@ export function useVersionPolling() {
       versionPolling = createVersionPolling({
         vcType: 'chunkHash',
         chunkName: 'main',
-        pollingInterval: 1 * 60 * 1000,
+        pollingInterval: 0.5 * 60 * 1000,
         silent: import.meta.env.MODE === 'development',
         immediate: true,
         requestConfig: {
@@ -125,13 +125,28 @@ export function useVersionPolling() {
           cache: false
         },
         onUpdate: self => {
+          // 添加版本更新弹窗的z-index样式
+          const versionDialogStyle = document.createElement('style')
+          versionDialogStyle.id = 'version-dialog-style'
+          versionDialogStyle.textContent = `
+            .van-dialog--version-update {
+              z-index: 8888 !important;
+            }
+            .van-overlay--version-update {
+              z-index: 8887 !important;
+            }
+          `
+          document.head.appendChild(versionDialogStyle)
+
           showConfirmDialog({
             title: t('MESSAGES.UPDATE.TITLE'),
             message: t('MESSAGES.UPDATE.MESSAGE'),
             confirmButtonText: t('MESSAGES.UPDATE.UPDATE_NOW'),
             cancelButtonText: t('MESSAGES.UPDATE.LATER'),
             closeOnPopstate: false,
-            closeOnClickOverlay: false
+            closeOnClickOverlay: false,
+            className: 'van-dialog--version-update',
+            overlayClass: 'van-overlay--version-update'
           })
             .then(() => {
               createLoadingMask() // 使用原始方法创建遮罩
@@ -155,7 +170,7 @@ export function useVersionPolling() {
                 () => {
                   versionPolling.options.onUpdate(self)
                 },
-                10 * 60 * 1000
+                0.5 * 60 * 1000
               )
             })
         },
