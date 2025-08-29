@@ -1869,7 +1869,9 @@ const isSingleStepChallenge = account => {
 
     // border: 1px solid rgb(255 255 255 / 10%);
     border-radius: 8px;
-    background: #212631;
+
+    // background: #212631;
+    background: #141a24;
 
     // &::before {
     //   position: absolute;
@@ -2231,7 +2233,7 @@ const isSingleStepChallenge = account => {
           cursor: not-allowed;
 
           .step-text {
-            color: rgb(255 255 255 / 50%);
+            color: rgba($primary-light-blue, 0.3);
           }
         }
 
