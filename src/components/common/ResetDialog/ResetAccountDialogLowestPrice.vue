@@ -32,7 +32,7 @@
               </div>
               <div class="price-section">
                 <span class="just-text">Just $</span>
-                <span class="price">9.9</span>
+                <span class="price">{{ currentPrice }}</span>
               </div>
             </div>
 
@@ -90,6 +90,18 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+// 计算当前价格（根据账户数据动态计算）
+const currentPrice = computed(() => {
+  return props.account?.resetPrice?.toFixed(2) || 'N/A'
+})
+
+// 计算原价格（如需要显示对比价格）
+const originalPrice = computed(() => {
+  const resetPrice = props.account?.resetPrice || 'N/A'
+  const resetPriceRate = props.account?.resetPriceRate || 'N/A'
+  return (resetPrice / resetPriceRate).toFixed(2) || 'N/A'
+})
 
 const handleCancel = () => {
   emit('cancel')

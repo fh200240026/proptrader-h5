@@ -58,7 +58,7 @@
                 :disabled="loading"
                 @click="handleConfirm"
               >
-                Pay $6.99 Now !
+                Pay ${{ currentPrice }} Now !
               </van-button>
             </div>
 
@@ -105,6 +105,11 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+// 计算当前价格（根据账户数据动态计算）
+const currentPrice = computed(() => {
+  return props.account?.resetPrice?.toFixed(2) || 'N/A'
+})
 
 const handleCancel = () => {
   emit('cancel')

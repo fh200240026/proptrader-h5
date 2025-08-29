@@ -130,7 +130,12 @@
 
                   <!-- Reset按钮 -->
                   <!-- v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED" -->
-                  <div class="reset-button-container">
+                  <div
+                    v-if="
+                      account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED
+                    "
+                    class="reset-button-container"
+                  >
                     <FlowButton
                       class="action-btn action-flow-btn btn-reset"
                       :text="t('RESET_ACCOUNT.RESET')"

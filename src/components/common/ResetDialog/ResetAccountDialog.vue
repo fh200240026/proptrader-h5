@@ -28,12 +28,15 @@
 
             <div class="main-offer">
               <div class="offer-banner">
-                <p>Pay Only 90% Of The Original Price To Reset Your Challenge And Continue</p>
+                <p>
+                  Pay Only {{ discountPercentage }}% Of The Original Price To Reset Your Challenge
+                  And Continue
+                </p>
               </div>
               <div class="price-section">
                 <span class="just-text">Just $</span>
-                <span class="price">21.6</span>
-                <span class="old-price">$24</span>
+                <span class="price">{{ currentPrice }}</span>
+                <span class="old-price">${{ originalPrice }}</span>
               </div>
             </div>
 
@@ -91,6 +94,26 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'confirm', 'cancel'])
+
+// 计算当前价格和原价格
+const currentPrice = computed(() => {
+  return props.account?.resetPrice?.toFixed(2) || 'N/A'
+})
+
+const originalPrice = computed(() => {
+  const resetPrice = props.account?.resetPrice || 'N/A'
+  const resetPriceRate = props.account?.resetPriceRate || 'N/A'
+  return (resetPrice / resetPriceRate).toFixed(2) || 'N/A'
+})
+
+// 计算折扣百分比
+const discountPercentage = computed(() => {
+  const resetPriceRate = props.account?.resetPriceRate
+  if (!resetPriceRate || typeof resetPriceRate !== 'number') {
+    return '90' // 默认值
+  }
+  return Math.round(resetPriceRate * 100)
+})
 
 const handleCancel = () => {
   emit('cancel')
