@@ -11,12 +11,27 @@
             {{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.VALUES.DOWNLOAD') }}
             <el-icon class="download-icon"><Download /></el-icon>
           </div>
+          <div
+            v-else-if="row.key === 'termsOfUse'"
+            class="value download-link"
+            @click="handleGoTerms"
+          >
+            View
+          </div>
+
           <div v-else class="value" :class="row.class || ''">
             {{ row.value }}
           </div>
         </template>
       </el-table-column>
     </el-table>
+    <PdfPreviewDialog
+      v-model:visible="showPdfDialog"
+      :pdf-url="currentPdfUrl"
+      :title="currentPdfTitle"
+      :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
+      @close="showPdfDialog = false"
+    />
   </div>
 </template>
 
@@ -25,6 +40,7 @@ import { computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { Download } from '@element-plus/icons-vue'
+import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 
 const { t } = useI18n()
 
@@ -90,6 +106,10 @@ const challengeData = computed(() => [
     key: 'lastUpdated',
     label: t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED'),
     value: props.account?.lastUpdateTime
+  },
+  {
+    key: 'termsOfUse',
+    label: 'Terms Of Use'
   }
 ])
 
@@ -100,6 +120,25 @@ const handleDownload = () => {
   }
   // 通过事件通知父组件显示凭证弹窗，复用头部按钮的逻辑
   emit('show-credentials')
+}
+
+// 打开pdf
+const showPdfDialog = ref(false)
+const currentPdfUrl = ref('')
+const currentPdfTitle = ref('')
+const challengeTypePdfMap = {
+  0: '/Vprop Trader 2-Step Account PTC (Updated 18082025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 18082025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 14082025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 14082025).pdf'
+}
+const handleGoTerms = () => {
+  const pdfFileName =
+    challengeTypePdfMap[props.account?.challengeType] ||
+    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
+  currentPdfUrl.value = pdfFileName
+  currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')
+  showPdfDialog.value = true
 }
 
 // 处理密码修改事件 - 保持向上传递

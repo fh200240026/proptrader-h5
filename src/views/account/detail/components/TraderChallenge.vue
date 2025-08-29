@@ -52,6 +52,13 @@
       </div>
 
       <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
+        <span class="label">Terms Of Use</span>
+        <span class="value download-link" @click="handleGoTerms">
+          <span class="download-text">View</span>
+        </span>
+      </div>
+
+      <div class="info-row" v-pseudo-class:before="'gradient-border-3'">
         <span class="label">{{ t('ACCOUNT_DETAIL.TRADER_CHALLENGE.LABELS.LAST_UPDATED') }}</span>
         <span class="value">{{ account?.lastUpdateTime }}</span>
       </div>
@@ -64,6 +71,14 @@
     :login="account?.currentLogin"
     :account="account"
   />
+  <!-- pdf预览 -->
+  <PdfPreviewDialog
+    v-model:visible="showPdfDialog"
+    :pdf-url="currentPdfUrl"
+    :title="currentPdfTitle"
+    :confirm-text="t('ADD_CHALLENGE.I_UNDERSTAND')"
+    @close="showPdfDialog = false"
+  />
 </template>
 
 <script setup>
@@ -71,6 +86,7 @@ import { ref, computed } from 'vue'
 import { Toast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import LoginCredentialsDialog from '@/components/common/LoginCredentialsDialog.vue'
+import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 
 const { t } = useI18n()
 
@@ -100,6 +116,25 @@ const handleDownload = () => {
     return
   }
   showCredentialsDialog.value = true
+}
+
+// 打开pdf
+const showPdfDialog = ref(false)
+const currentPdfUrl = ref('')
+const currentPdfTitle = ref('')
+const challengeTypePdfMap = {
+  0: '/Vprop Trader 2-Step Account PTC (Updated 18082025).pdf',
+  1: '/Vprop Trader 1-Step Account PTC (Updated 18082025).pdf',
+  3: '/Vprop Trader Instant Account PTC (Updated 14082025).pdf',
+  4: '/Vprop Trader Climber Account PTC (Updated 14082025).pdf'
+}
+const handleGoTerms = () => {
+  const pdfFileName =
+    challengeTypePdfMap[props.account?.challengeType] ||
+    '/VProp Trader Terms and Conditions (Updated 21072025).pdf'
+  currentPdfUrl.value = pdfFileName
+  currentPdfTitle.value = t('HOME.TERMS.TERMS_OF_USE')
+  showPdfDialog.value = true
 }
 </script>
 

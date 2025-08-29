@@ -692,7 +692,7 @@ const isBuyOneGetOne = computed(() => {
 
 const isOnlyShowPaymentMethodIcon = option => {
   console.log('option: ', option)
-  return option.value === 9 || option.value === 11
+  return option.value === 9 || option.value === 11 || option.value === 4
 }
 
 const setChallengeType = () => {
