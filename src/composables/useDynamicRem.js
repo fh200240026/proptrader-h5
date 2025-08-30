@@ -8,6 +8,7 @@ import { _isPCDevice } from '@/utils'
 export function useDynamicRem() {
   // 配置参数
   const BASE_WIDTH = 1920 // 设计稿基准宽度
+  const BASE_WIDTH_MOBILE = 375 // 设计稿基准宽度
   const MAX_SCALE_WIDTH = 4096 // 最大缩放宽度,超过4096px后不进行等比缩放
   const BASE_FONT_SIZE = 100 // 基准字体大小
 
@@ -28,8 +29,14 @@ export function useDynamicRem() {
         document.documentElement.style.fontSize = ''
       }
     } else {
-      // 移动端：统一使用100px，覆盖CSS媒体查询
-      document.documentElement.style.fontSize = '100px'
+      // 移动端：375px及以上使用100px，375px以下等比缩放
+      if (screenWidth >= BASE_WIDTH_MOBILE) {
+        document.documentElement.style.fontSize = '100px'
+      } else {
+        // 375px以下等比缩放：基准375px对应100px
+        const fontSize = (screenWidth / BASE_WIDTH_MOBILE) * BASE_FONT_SIZE
+        document.documentElement.style.fontSize = `${fontSize}px`
+      }
     }
   }
 
@@ -82,8 +89,14 @@ export function initDynamicRem() {
         document.documentElement.style.fontSize = ''
       }
     } else {
-      // 移动端：统一使用100px，覆盖CSS媒体查询
-      document.documentElement.style.fontSize = '100px'
+      // 移动端：375px及以上使用100px，375px以下等比缩放
+      if (screenWidth >= 375) {
+        document.documentElement.style.fontSize = '100px'
+      } else {
+        // 375px以下等比缩放：基准375px对应100px
+        const fontSize = (screenWidth / 375) * BASE_FONT_SIZE
+        document.documentElement.style.fontSize = `${fontSize}px`
+      }
     }
   }
 

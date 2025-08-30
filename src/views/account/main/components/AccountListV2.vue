@@ -408,119 +408,119 @@
               </div>
             </div> -->
           </div>
-        </div>
 
-        <div class="button-group">
-          <!-- 操作按钮 -->
-          <div class="action-btn-group">
-            <van-button
-              class="action-btn"
-              :class="{ disabled: actionLoading }"
-              :loading="actionLoading"
-              :disabled="actionLoading"
-              @click="handleAction('detail', account)"
-              >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
-            >
+          <div class="button-group">
+            <!-- 操作按钮 -->
+            <div class="action-btn-group">
+              <van-button
+                class="action-btn"
+                :class="{ disabled: actionLoading }"
+                :loading="actionLoading"
+                :disabled="actionLoading"
+                @click="handleAction('detail', account)"
+                >{{ t('ACCOUNT_LIST.BUTTONS.DETAIL') }}</van-button
+              >
 
+              <van-button
+                class="action-btn white-btn"
+                :class="{ disabled: getCredentialsLoading(account) }"
+                :loading="getCredentialsLoading(account)"
+                :disabled="getCredentialsLoading(account)"
+                @click="handleAction('credentials', account)"
+                >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
+              >
+            </div>
+
+            <!-- 证书按钮 -->
             <van-button
+              v-if="
+                account.challengeType !== 3 &&
+                getActiveCardTab(account) !== 3 &&
+                isCertificateEnabled(account, getActiveCardTab(account))
+              "
               class="action-btn white-btn"
-              :class="{ disabled: getCredentialsLoading(account) }"
-              :loading="getCredentialsLoading(account)"
-              :disabled="getCredentialsLoading(account)"
-              @click="handleAction('credentials', account)"
-              >{{ t('ACCOUNT_LIST.BUTTONS.LOGIN_INFO') }}</van-button
+              @click="handleAction('certificate', account, getActiveCardTab(account))"
             >
-          </div>
+              {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
+            </van-button>
 
-          <!-- 证书按钮 -->
-          <van-button
-            v-if="
-              account.challengeType !== 3 &&
-              getActiveCardTab(account) !== 3 &&
-              isCertificateEnabled(account, getActiveCardTab(account))
-            "
-            class="action-btn white-btn"
-            @click="handleAction('certificate', account, getActiveCardTab(account))"
-          >
-            {{ t('ACCOUNT_LIST.BUTTONS.CERTIFICATE') }}
-          </van-button>
-
-          <!-- Trading 按钮 -->
-          <FlowButton
-            v-if="
-              account.isCanReset !== 1 &&
-              (account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
-                account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED)
-            "
-            :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
-            :loading="getTradingLoading(account)"
-            :disabled="getTradingLoading(account)"
-            wrapperColor="#5062ca"
-            minHeight="40px"
-            :enableWhileHover="false"
-            class="action-flow-btn"
-            @click="handleAction('trading', account)"
-          />
-
-          <!-- Reset按钮容器 -->
-          <!-- v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED" -->
-          <div
-            v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
-            class="reset-button-container"
-          >
+            <!-- Trading 按钮 -->
             <FlowButton
-              :text="t('RESET_ACCOUNT.RESET')"
-              :loading="false"
-              :disabled="false"
+              v-if="
+                account.isCanReset !== 1 &&
+                (account.taskState === ACCOUNT_TASK_STATE.ONGOING ||
+                  account.taskState === ACCOUNT_TASK_STATE.UNCHALLENGED)
+              "
+              :text="t('ACCOUNT_LIST.BUTTONS.TRADING')"
+              :loading="getTradingLoading(account)"
+              :disabled="getTradingLoading(account)"
               wrapperColor="#5062ca"
               minHeight="40px"
               :enableWhileHover="false"
               class="action-flow-btn"
-              @click="handleResetAccount(account)"
+              @click="handleAction('trading', account)"
             />
-            <!-- 价格角标 -->
-            <div class="reset-price-badge" v-if="account.resetPrice">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="79"
-                height="34"
-                viewBox="0 0 79 34"
-                fill="none"
-              >
-                <path
-                  d="M0 34C0 29.5817 3.58173 26 8 26H71C75.4183 26 79 22.4183 79 18V8C79 3.58172 75.4183 0 71 0H8C3.58173 0 0 3.58172 0 8V34Z"
-                  fill="url(#paint0_linear_mobile_reset)"
-                />
-                <defs>
-                  <linearGradient
-                    id="paint0_linear_mobile_reset"
-                    x1="72.5946"
-                    y1="-1.74038e-06"
-                    x2="-4.8061"
-                    y2="19.5098"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stop-color="#E12D2D" />
-                    <stop offset="1" stop-color="#FFB34F" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <span class="badge-text">Just ${{ account.resetPrice }}</span>
-            </div>
-          </div>
 
-          <!-- 进入下一阶段按钮 -->
-          <FlowButton
-            v-if="showNextLevelButton(account)"
-            :text="getNextLevelButtonText(account)"
-            :loading="getNextLevelLoading(account)"
-            :disabled="getNextLevelLoading(account)"
-            wrapperColor="#5062ca"
-            minHeight="40px"
-            :enableWhileHover="false"
-            class="action-flow-btn"
-            @click="handleNextLevel(account)"
-          />
+            <!-- Reset按钮容器 -->
+            <!-- v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED" -->
+            <div
+              v-if="account.isCanReset === 1 && account.taskState === ACCOUNT_TASK_STATE.FAILED"
+              class="reset-button-container"
+            >
+              <FlowButton
+                :text="t('RESET_ACCOUNT.RESET')"
+                :loading="false"
+                :disabled="false"
+                wrapperColor="#5062ca"
+                minHeight="40px"
+                :enableWhileHover="false"
+                class="action-flow-btn"
+                @click="handleResetAccount(account)"
+              />
+              <!-- 价格角标 -->
+              <div class="reset-price-badge" v-if="account.resetPrice">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="79"
+                  height="34"
+                  viewBox="0 0 79 34"
+                  fill="none"
+                >
+                  <path
+                    d="M0 34C0 29.5817 3.58173 26 8 26H71C75.4183 26 79 22.4183 79 18V8C79 3.58172 75.4183 0 71 0H8C3.58173 0 0 3.58172 0 8V34Z"
+                    fill="url(#paint0_linear_mobile_reset)"
+                  />
+                  <defs>
+                    <linearGradient
+                      id="paint0_linear_mobile_reset"
+                      x1="72.5946"
+                      y1="-1.74038e-06"
+                      x2="-4.8061"
+                      y2="19.5098"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#E12D2D" />
+                      <stop offset="1" stop-color="#FFB34F" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="badge-text">Just ${{ account.resetPrice }}</span>
+              </div>
+            </div>
+
+            <!-- 进入下一阶段按钮 -->
+            <FlowButton
+              v-if="showNextLevelButton(account)"
+              :text="getNextLevelButtonText(account)"
+              :loading="getNextLevelLoading(account)"
+              :disabled="getNextLevelLoading(account)"
+              wrapperColor="#5062ca"
+              minHeight="40px"
+              :enableWhileHover="false"
+              class="action-flow-btn"
+              @click="handleNextLevel(account)"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -1863,7 +1863,7 @@ const isSingleStepChallenge = account => {
     position: relative;
     width: 100%;
     margin: 0 auto;
-    padding: 0 0 24px; /* 移除顶部padding，使TAB紧贴上边缘 */
+
     // background: rgb(255 255 255 / 5%);
     box-sizing: border-box;
 
@@ -2303,10 +2303,16 @@ const isSingleStepChallenge = account => {
 
     .account-card-content-wrapper {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
       margin: 34px 0 0; /* 增加上边距为时间倒计时留空间 */
       padding: 24px 12px 16px; /* 添加内容部分的左右padding */
       background: #212631;
       border-radius: 8px;
+      gap: 16px;
 
       &.no-time-countdown {
         .account-card-content {
@@ -2376,6 +2382,7 @@ const isSingleStepChallenge = account => {
       display: flex;
       flex-direction: column;
       justify-content: center;
+      width: 100%;
       padding: 28px 16px 14px; /* 添加内容部分的左右padding */
       background: #2c313c;
       border-radius: 8px;
@@ -2683,7 +2690,6 @@ const isSingleStepChallenge = account => {
       flex-direction: column;
       justify-content: center;
       width: 100%;
-      padding: 0 20px;
       gap: 12px;
       color: #fff;
       font-size: 14px;

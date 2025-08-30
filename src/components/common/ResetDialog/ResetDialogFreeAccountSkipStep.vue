@@ -211,46 +211,46 @@ const handleConfirm = () => {
     pointer-events: none;
   }
 
-  // 响应式缩放，确保完全适合视口高度，无需滚动
-  @media (height <= 720px) {
-    transform: scale(0.95);
-  }
+  // 响应式缩放, useDynamicRem.js已设置等比缩放，暂时注释
+  // @media (height <= 720px) {
+  //   transform: scale(0.95);
+  // }
 
-  @media (height <= 680px) {
-    transform: scale(0.9);
-  }
+  // @media (height <= 680px) {
+  //   transform: scale(0.9);
+  // }
 
-  @media (height <= 640px) {
-    transform: scale(0.85);
-  }
+  // @media (height <= 640px) {
+  //   transform: scale(0.85);
+  // }
 
-  @media (height <= 600px) {
-    transform: scale(0.8);
-  }
+  // @media (height <= 600px) {
+  //   transform: scale(0.8);
+  // }
 
-  @media (height <= 560px) {
-    transform: scale(0.75);
-  }
+  // @media (height <= 560px) {
+  //   transform: scale(0.75);
+  // }
 
-  @media (height <= 520px) {
-    transform: scale(0.7);
-  }
+  // @media (height <= 520px) {
+  //   transform: scale(0.7);
+  // }
 
-  @media (height <= 480px) {
-    transform: scale(0.65);
-  }
+  // @media (height <= 480px) {
+  //   transform: scale(0.65);
+  // }
 
-  @media (height <= 440px) {
-    transform: scale(0.6);
-  }
+  // @media (height <= 440px) {
+  //   transform: scale(0.6);
+  // }
 
-  @media (height <= 400px) {
-    transform: scale(0.55);
-  }
+  // @media (height <= 400px) {
+  //   transform: scale(0.55);
+  // }
 
-  @media (height <= 360px) {
-    transform: scale(0.49);
-  }
+  // @media (height <= 360px) {
+  //   transform: scale(0.49);
+  // }
 
   *:not(.van-icon, .van-icon *) {
     font-family: Poppins;
