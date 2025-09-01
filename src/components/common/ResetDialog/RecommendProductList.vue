@@ -273,7 +273,6 @@ const handleGetProduct = product => {
           .product-price-decimal {
             color: #fff;
             font-size: 0.12rem;
-            font-size: 12px;
             font-weight: 400;
             text-align: center;
             font-style: normal;
