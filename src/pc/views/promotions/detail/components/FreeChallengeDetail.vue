@@ -288,18 +288,14 @@
         </section>
 
         <!-- 底部按钮模块区域 -->
-        <section class="bottom-button-section">
-          <button
-            class="btn-start-challenge-bottom"
-            :class="{ 'btn-disabled': isUserParticipated }"
-            :disabled="isUserParticipated"
-            @click="handleStartChallenge"
-          >
-            <div class="ellipse" />
-            <div class="btn-text">{{ challengeButtonText }}</div>
-          </button>
-          <button class="btn-back-bottom" @click="handleGoBack">Back</button>
-        </section>
+        <PromotionBottomButtons
+          :primary-button-text="challengeButtonText"
+          secondary-button-text="Back"
+          :disabled="isUserParticipated"
+          :show-back-button="true"
+          @primary-click="handleStartChallenge"
+          @secondary-click="handleGoBack"
+        />
       </main>
     </div>
   </div>
@@ -312,6 +308,7 @@ import { Autoplay, FreeMode } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/free-mode'
 import PromotionDetailSidebar from './PromotionDetailSidebar.vue'
+import PromotionBottomButtons from './PromotionBottomButtons.vue'
 import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
 import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 import { useAuthStore } from '@/stores/auth-dialog'
@@ -1670,107 +1667,6 @@ onMounted(async () => {
         height: 0.14rem;
       }
     }
-  }
-}
-
-// 底部按钮模块样式
-.bottom-button-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.24rem;
-  width: 100%;
-  max-width: 4.5rem;
-  margin: 1.4rem auto 1rem;
-
-  // padding: 1.4rem 0;
-}
-
-.btn-start-challenge-bottom,
-.btn-back-bottom {
-  width: 4.54rem;
-  height: 0.48rem;
-  color: $primary-color;
-  font-family: Poppins;
-  font-size: 0.14rem;
-  font-weight: 600;
-  border-radius: 0.04rem;
-  cursor: pointer;
-  text-transform: capitalize;
-  font-style: normal;
-  line-height: normal;
-}
-
-.btn-start-challenge-bottom {
-  position: relative;
-  background: linear-gradient(90deg, #5890ff 0%, #05f 100%);
-  color: #fff;
-  overflow: hidden;
-
-  .ellipse {
-    &::before {
-      position: absolute;
-      top: -109px;
-      left: -143px;
-      z-index: 0;
-      width: 266px;
-      height: 189px;
-      background: #003bec;
-      content: '';
-      border-radius: 266px;
-      filter: blur(32px);
-    }
-
-    &::after {
-      position: absolute;
-      right: -90px;
-      bottom: -119px;
-      z-index: 0;
-      width: 213px;
-      height: 213px;
-      border-radius: 50%;
-      background: #3b76ec;
-      content: '';
-      filter: blur(32px);
-    }
-  }
-
-  .btn-text {
-    position: relative;
-    z-index: 1;
-  }
-
-  &:hover {
-    opacity: 0.8;
-  }
-
-  &.btn-disabled {
-    // background: linear-gradient(90deg, #666 0%, #999 100%);
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-}
-
-.btn-back-bottom {
-  background: #fff;
-  color: $primary-color;
-  border: 1px solid #eee;
-
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-// 移动端底部按钮模块样式
-@media (width <= 768px) {
-  .bottom-button-section {
-    max-width: 80%;
-  }
-
-  .btn-start-challenge-bottom,
-  .btn-back-bottom {
-    height: 0.5rem;
-    font-size: 0.16rem;
   }
 }
 </style>
