@@ -379,6 +379,16 @@
                     src="@/assets/images/payment-methods-egp.png"
                   />
                   <img
+                    v-else-if="option.value === 16"
+                    class="php-icon"
+                    src="@/assets/images/payment-methods-php.png"
+                  />
+                  <img
+                    v-else-if="option.value === 17"
+                    class="mxn-icon"
+                    src="@/assets/images/payment-methods-mxn.png"
+                  />
+                  <img
                     v-else-if="option.value === 2 && option.wayCode === 'JAZZ'"
                     class="jazzcash-icon"
                     src="@/assets/images/payment-methods-jazzcash@2x.png"
@@ -691,7 +701,6 @@ const isBuyOneGetOne = computed(() => {
 })
 
 const isOnlyShowPaymentMethodIcon = option => {
-  console.log('option: ', option)
   return option.value === 9 || option.value === 11 || option.value === 4
 }
 
@@ -1023,7 +1032,7 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
@@ -1031,7 +1040,9 @@ const onConfirm = async () => {
           formData.paymentMethod === 2 ||
           formData.paymentMethod === 5 ||
           formData.paymentMethod === 11 ||
-          formData.paymentMethod === 12
+          formData.paymentMethod === 12 ||
+          formData.paymentMethod === 16 ||
+          formData.paymentMethod === 17
         ) {
           // await asyncWindowOpen(result.payLink)
           // window.open(result.payLink, '_blank')
@@ -1667,12 +1678,14 @@ const paymentCurrencyMap = {
   7: 4, // IDR
   8: 6, // NGN
   10: 12, // KES
-  12: 14 // EGP
+  12: 14, // EGP
+  16: 16, // PHP
+  17: 17 // MXN
   // PayPal 和 VISA 都是美元，不需要汇率转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 17]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1733,7 +1746,9 @@ const currencyMap = {
   8: 'NGN',
   10: 'KES',
   11: '',
-  12: 'E£'
+  12: 'E£',
+  16: 'PHP',
+  17: 'MXN'
 }
 
 // 获取当前货币单位
@@ -2622,6 +2637,18 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .egp-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
+        .php-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
+        .mxn-icon {
           width: 26px;
           height: 26px;
           border-radius: 50%;

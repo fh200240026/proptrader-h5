@@ -75,6 +75,8 @@ import thbLogo from '@/assets/images/deposit/Logo-THB.png'
 import localLogo from '@/assets/images/deposit/local.png'
 import paypalLogo from '@/assets/images/deposit/paypal.png'
 import egpLogo from '@/assets/images/payment-methods-egp.png'
+import phpLogo from '@/assets/images/payment-methods-php.png'
+import mxnLogo from '@/assets/images/payment-methods-mxn.png'
 import ngnLogo from '@/assets/images/payment-methods-NGN@2x.png'
 
 const router = useRouter()
@@ -116,6 +118,8 @@ const CURRENCY_ICONS = {
   11: [{ key: 11, img: thbLogo }], // THB
   13: [{ key: 13, img: paypalLogo }], // PayPal
   14: [{ key: 14, img: egpLogo }], // EGP
+  16: [{ key: 16, img: phpLogo }], // PHP
+  17: [{ key: 17, img: mxnLogo }], // MXN
   99: [{ key: 99, img: localLogo }] // Local Transfer
 }
 

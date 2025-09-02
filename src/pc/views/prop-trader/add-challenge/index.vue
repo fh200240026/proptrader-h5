@@ -255,6 +255,20 @@
                     src="@/assets/images/payment-methods-egp.png"
                     alt="EGP"
                   />
+                  <!-- PHP -->
+                  <img
+                    v-else-if="option.value === 16"
+                    class="php-icon"
+                    src="@/assets/images/payment-methods-php.png"
+                    alt="PHP"
+                  />
+                  <!-- MXN -->
+                  <img
+                    v-else-if="option.value === 17"
+                    class="mxn-icon"
+                    src="@/assets/images/payment-methods-mxn.png"
+                    alt="MXN"
+                  />
                   <!-- PayPal -->
                   <!-- <img
                   v-else-if="option.value === 11"
@@ -779,6 +793,7 @@ const fetchPaymentMethods = async accountPrice => {
     if (response?.data?.length) {
       paymentMethods.value = response.data.map(item => ({
         label: item.paymentMethodsName,
+        // value: item.paymentMethods,
         value: item.paymentMethods,
         type: item.paymentMethods,
         balance: item.balance,
@@ -1044,12 +1059,14 @@ const paymentCurrencyMap = {
   7: 4, // IDR
   8: 6, // NGN
   10: 12, // KES
-  12: 14 // EGP
+  12: 14, // EGP
+  16: 16, // PHP
+  17: 17 // MXN
   // 9: VISA, 11: PayPal 都是美元，不需要货币转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 17]
 
 // 货币符号映射
 const currencyMap = {
@@ -1064,7 +1081,9 @@ const currencyMap = {
   9: 'VISA',
   10: 'KES',
   11: '',
-  12: 'E£'
+  12: 'E£',
+  16: 'PHP',
+  17: 'MXN'
 }
 
 // Form validation
@@ -1276,7 +1295,7 @@ const handleConfirm = async () => {
     } else if (result.payLink) {
       // 其他支付方式处理
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
@@ -1284,7 +1303,9 @@ const handleConfirm = async () => {
           formData.paymentMethod === 2 ||
           formData.paymentMethod === 5 ||
           formData.paymentMethod === 11 ||
-          formData.paymentMethod === 12
+          formData.paymentMethod === 12 ||
+          formData.paymentMethod === 16 ||
+          formData.paymentMethod === 17
         ) {
           // await asyncWindowOpen(result.payLink)
           window.open(result.payLink, '_blank')
@@ -2215,6 +2236,18 @@ defineOptions({
       }
 
       .egp-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+
+      .php-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+      }
+
+      .mxn-icon {
         width: 26px;
         height: 26px;
         border-radius: 50%;
