@@ -24,6 +24,89 @@
       <PromotionDetailSidebar @item-click="handleNavItemClick" @toggle="handleNavToggle" />
 
       <main class="content-area" ref="contentRef">
+        <!-- Challenge Accounts 模块 -->
+        <section class="challenge-accounts-section">
+          <h2 class="section-title">
+            <span class="title-icon-left"></span>
+            <span class="section-title-text">Challenge Accounts For Discount</span>
+            <span class="title-icon-right"></span>
+          </h2>
+
+          <!-- 账户信息表格 -->
+          <div class="account-table-container" v-loading="accountSizeLoading">
+            <div class="account-cards-grid">
+              <div
+                v-for="config in accountConfigs"
+                :key="config.id"
+                class="account-card"
+                :class="[`${config.id}-account`, { featured: config.isFeatured }]"
+              >
+                <div v-if="config.isFeatured" class="best-choice-badge">Best Choice</div>
+                <div class="account-header">
+                  <h3 class="account-title">{{ config.title }}</h3>
+                </div>
+                <div class="account-table">
+                  <!-- 列高亮背景 -->
+                  <div
+                    class="column-highlight-bg"
+                    :class="{
+                      'highlight-5k': selectedBalance === '5K'
+                    }"
+                  ></div>
+
+                  <!-- 表头 -->
+                  <div class="table-header">
+                    <div class="header-label">Equity Comparison</div>
+                    <div class="header-column">5K</div>
+                    <div class="header-column">10K</div>
+                  </div>
+
+                  <!-- 表格行 -->
+                  <div v-for="row in config.rows" :key="row.key + row.label" class="table-row">
+                    <div class="row-label">{{ row.label }}</div>
+                    <div class="row-value">
+                      {{ getAccountRowValue(config, row, '5K') }}
+                    </div>
+                    <div class="row-value">
+                      {{ getAccountRowValue(config, row, '10K') }}
+                    </div>
+                  </div>
+
+                  <div class="table-row price-row">
+                    <div class="row-label">Price</div>
+                    <div class="row-value price">
+                      {{ getAccountPriceValue(config, '5K') }}
+                    </div>
+                    <div class="row-value price">
+                      {{ getAccountPriceValue(config, '10K') }}
+                    </div>
+                  </div>
+
+                  <div class="table-row reward-row">
+                    <div class="row-label">Instant Reward</div>
+                    <div class="row-value reward">Buy 1 Free 1 Get 5K*2</div>
+                    <div class="row-value reward">Buy 1 Free 1 Get 10K*2</div>
+                  </div>
+
+                  <div class="table-row button-row">
+                    <div class="row-label"></div>
+                    <div class="row-value">
+                      <button class="btn-get-started" @click="handleStartChallenge">
+                        <span class="btn-get-started-text">Get Started</span>
+                      </button>
+                    </div>
+                    <div class="row-value">
+                      <button class="btn-get-started" @click="handleStartChallenge">
+                        <span class="btn-get-started-text">Get Started</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Instructions 模块 -->
         <section class="instructions-section">
           <h2 class="section-title">
@@ -82,326 +165,6 @@
                   The Coupon Will Automatically Be Applied To Your Second Purchase, Allowing You To
                   Receive The Same Account For Free.
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Challenge Accounts 模块 -->
-        <section class="challenge-accounts-section">
-          <h2 class="section-title">
-            <span class="title-icon-left"></span>
-            <span class="section-title-text">Challenge Accounts For Discount</span>
-            <span class="title-icon-right"></span>
-          </h2>
-
-          <!-- 账户信息表格 -->
-          <div class="account-table-container" v-loading="accountSizeLoading">
-            <div class="account-cards-grid">
-              <div class="account-card instant-account">
-                <div class="account-header">
-                  <h3 class="account-title">Instant Account</h3>
-                </div>
-                <div class="account-table">
-                  <!-- 列高亮背景 -->
-                  <div
-                    class="column-highlight-bg"
-                    :class="{
-                      'highlight-5k': selectedBalance === '5K'
-                    }"
-                  ></div>
-
-                  <!-- 表头 -->
-                  <div class="table-header">
-                    <div class="header-label">Equity Comparison</div>
-                    <div class="header-column">5K</div>
-                    <div class="header-column">10K</div>
-                  </div>
-
-                  <!-- 表格行 -->
-                  <div class="table-row">
-                    <div class="row-label">Max Daily Loss</div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.maxDailyLoss['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.maxDailyLoss['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Max Total Loss</div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.maxTotalLoss['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.maxTotalLoss['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Min Trading Days</div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.minTradingDays['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ instantAccountAllData.minTradingDays['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Consistency Rewards</div>
-                    <div class="row-value">15%</div>
-                    <div class="row-value">15%</div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Reward Cycles</div>
-                    <div class="row-value">Bi-Weekly 95%</div>
-                    <div class="row-value">Bi-Weekly 95%</div>
-                  </div>
-
-                  <div class="table-row price-row">
-                    <div class="row-label">Price</div>
-                    <div class="row-value price">
-                      {{ instantAccountAllData.fees['5K'][0]?.value }}
-                    </div>
-                    <div class="row-value price">
-                      {{ instantAccountAllData.fees['10K'][0]?.value }}
-                    </div>
-                  </div>
-
-                  <div class="table-row reward-row">
-                    <div class="row-label">Instant Reward</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 5K*2</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 10K*2</div>
-                  </div>
-
-                  <div class="table-row button-row">
-                    <div class="row-label"></div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="account-card two-step-account featured">
-                <div class="best-choice-badge">Best Choice</div>
-                <div class="account-header">
-                  <h3 class="account-title">2-Step Account</h3>
-                </div>
-                <div class="account-table">
-                  <!-- 列高亮背景 -->
-                  <div
-                    class="column-highlight-bg"
-                    :class="{
-                      'highlight-5k': selectedBalance === '5K'
-                    }"
-                  ></div>
-
-                  <!-- 表头 -->
-                  <div class="table-header">
-                    <div class="header-label">Equity Comparison</div>
-                    <div class="header-column">5K</div>
-                    <div class="header-column">10K</div>
-                  </div>
-
-                  <!-- 表格行 -->
-                  <div class="table-row">
-                    <div class="row-label">Step 1 Profit Target</div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.profitTarget['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.profitTarget['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Step 1 MAX Loss</div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Step 2 Profit Target</div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.profitTarget['5K'][1] }}
-                    </div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.profitTarget['10K'][1] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Step 2 MAX Loss</div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['5K'][1] }}
-                    </div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['10K'][1] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Funded MAX Loss</div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['5K'][2] }}
-                    </div>
-                    <div class="row-value">
-                      {{ twoStepAccountAllData.maxTotalLoss['10K'][2] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Fees</div>
-                    <div class="row-value">Refundable</div>
-                    <div class="row-value">Refundable</div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Reward Cycles</div>
-                    <div class="row-value">Bi-weekly 80%</div>
-                    <div class="row-value">Bi-weekly 80%</div>
-                  </div>
-
-                  <div class="table-row price-row">
-                    <div class="row-label">Price</div>
-                    <div class="row-value price">
-                      {{ twoStepAccountAllData.fees['5K'][0]?.value }}
-                    </div>
-                    <div class="row-value price">
-                      {{ twoStepAccountAllData.fees['10K'][0]?.value }}
-                    </div>
-                  </div>
-
-                  <div class="table-row reward-row">
-                    <div class="row-label">Instant Reward</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 5K*2</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 10K*2</div>
-                  </div>
-
-                  <div class="table-row button-row">
-                    <div class="row-label"></div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="account-card one-step-account">
-                <div class="account-header">
-                  <h3 class="account-title">1-Step Account</h3>
-                </div>
-                <div class="account-table">
-                  <!-- 列高亮背景 -->
-                  <div
-                    class="column-highlight-bg"
-                    :class="{
-                      'highlight-5k': selectedBalance === '5K'
-                    }"
-                  ></div>
-
-                  <!-- 表头 -->
-                  <div class="table-header">
-                    <div class="header-label">Equity Comparison</div>
-                    <div class="header-column">5K</div>
-                    <div class="header-column">10K</div>
-                  </div>
-
-                  <!-- 表格行 -->
-                  <div class="table-row">
-                    <div class="row-label">Step 1 Profit Target</div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.profitTarget['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.profitTarget['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Step 1 MAX Loss</div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.maxTotalLoss['5K'][0] }}
-                    </div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.maxTotalLoss['10K'][0] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Funded MAX Loss</div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.maxTotalLoss['5K'][1] }}
-                    </div>
-                    <div class="row-value">
-                      {{ oneStepAccountAllData.maxTotalLoss['10K'][1] }}
-                    </div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Fees</div>
-                    <div class="row-value">Refundable</div>
-                    <div class="row-value">Refundable</div>
-                  </div>
-
-                  <div class="table-row">
-                    <div class="row-label">Reward Cycles</div>
-                    <div class="row-value">Bi-weekly 80%</div>
-                    <div class="row-value">Bi-weekly 80%</div>
-                  </div>
-
-                  <div class="table-row price-row">
-                    <div class="row-label">Price</div>
-                    <div class="row-value price">
-                      {{ oneStepAccountAllData.fees['5K'][0]?.value }}
-                    </div>
-                    <div class="row-value price">
-                      {{ oneStepAccountAllData.fees['10K'][0]?.value }}
-                    </div>
-                  </div>
-
-                  <div class="table-row reward-row">
-                    <div class="row-label">Instant Reward</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 5K*2</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 10K*2</div>
-                  </div>
-
-                  <div class="table-row button-row">
-                    <div class="row-label"></div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                    <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
-                        <span class="btn-get-started-text">Get Started</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -578,7 +341,133 @@ const getFeesDataForBothBalances = accountData => {
   }
 }
 
-// 各账户类型的5K和10K数据
+// 账户配置数据
+const accountConfigs = computed(() => [
+  {
+    id: 'instant',
+    title: 'Instant Account',
+    isFeatured: false,
+    data: instantAccountData.value,
+    rows: [
+      {
+        label: 'Max Daily Loss',
+        key: 'maxDailyLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'
+      },
+      {
+        label: 'Max Total Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'
+      },
+      {
+        label: 'Min Trading Days',
+        key: 'minTradingDays',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'
+      },
+      { label: 'Consistency Rewards', key: 'consistencyRewards', staticValue: '15%' },
+      { label: 'Reward Cycles', key: 'rewardCycles', staticValue: 'Bi-Weekly 95%' }
+    ]
+  },
+  {
+    id: 'two-step',
+    title: '2-Step Account',
+    isFeatured: true,
+    data: twoStepAccountData.value,
+    rows: [
+      {
+        label: 'Step 1 Profit Target',
+        key: 'profitTarget',
+        dataKey: 'ACCOUNT_PRICE.TITLES.PROFIT_TARGET',
+        stepIndex: 0
+      },
+      {
+        label: 'Step 1 MAX Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
+        stepIndex: 0
+      },
+      {
+        label: 'Step 2 Profit Target',
+        key: 'profitTarget',
+        dataKey: 'ACCOUNT_PRICE.TITLES.PROFIT_TARGET',
+        stepIndex: 1
+      },
+      {
+        label: 'Step 2 MAX Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
+        stepIndex: 1
+      },
+      {
+        label: 'Funded MAX Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
+        stepIndex: 2
+      },
+      { label: 'Fees', key: 'fees', staticValue: 'Refundable' },
+      { label: 'Reward Cycles', key: 'rewardCycles', staticValue: 'Bi-weekly 80%' }
+    ]
+  },
+  {
+    id: 'one-step',
+    title: '1-Step Account',
+    isFeatured: false,
+    data: oneStepAccountData.value,
+    rows: [
+      {
+        label: 'Step 1 Profit Target',
+        key: 'profitTarget',
+        dataKey: 'ACCOUNT_PRICE.TITLES.PROFIT_TARGET',
+        stepIndex: 0
+      },
+      {
+        label: 'Step 1 MAX Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
+        stepIndex: 0
+      },
+      {
+        label: 'Funded MAX Loss',
+        key: 'maxTotalLoss',
+        dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
+        stepIndex: 1
+      },
+      { label: 'Fees', key: 'fees', staticValue: 'Refundable' },
+      { label: 'Reward Cycles', key: 'rewardCycles', staticValue: 'Bi-weekly 80%' }
+    ]
+  }
+])
+
+// 获取账户行数据的通用方法
+const getAccountRowValue = (config, row, balance) => {
+  if (row.staticValue) {
+    return row.staticValue
+  }
+
+  if (row.dataKey) {
+    const balanceData = getConditionDataByBalance(config.data, balance)
+    const stepData = balanceData[row.stepIndex || 0]
+    if (stepData) {
+      const item = stepData.items.find(item => item.title === t(row.dataKey))
+      return item?.value || '-'
+    }
+  }
+
+  return '-'
+}
+
+// 获取账户价格数据
+const getAccountPriceValue = (config, balance) => {
+  const balanceData = getConditionDataByBalance(config.data, balance)
+  const stepData = balanceData[0]
+  if (stepData) {
+    const feeItem = stepData.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
+    return feeItem?.value || '-'
+  }
+  return '-'
+}
+
+// 各账户类型的5K和10K数据（保持向后兼容）
 const instantAccountAllData = computed(() => ({
   fees: getFeesDataForBothBalances(instantAccountData.value),
   maxDailyLoss: getDataForBothBalances(
@@ -912,7 +801,7 @@ onUnmounted(() => {
   width: 100%;
   max-width: 11.6rem;
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .instructions-subtitle {
@@ -1033,8 +922,308 @@ onUnmounted(() => {
   }
 }
 
+// Challenge Accounts 模块样式
+.challenge-accounts-section {
+  width: 100%;
+  max-width: 11.6rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.account-table-container {
+  position: relative;
+  margin: 0.6rem 0;
+}
+
+.account-cards-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.23rem;
+}
+
+.account-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: clamp(3.7rem, 100%, 5.4rem);
+  padding: 0.28rem 0 0.1rem;
+  overflow: hidden;
+  border-radius: 0.1rem;
+  border: none;
+  background: linear-gradient(180deg, #181f5f 0%, #010017 100%);
+
+  &.featured {
+    position: relative;
+    border-radius: 0.1rem;
+    border: 0.02rem solid #d6c1ff;
+    background: linear-gradient(180deg, #181f5f 0%, #010017 100%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1rem;
+      left: -0.305rem;
+      width: 2.76rem;
+      height: 2.08rem;
+      border-radius: 276px;
+      background: rgb(177 185 255 / 80%);
+      filter: blur(1.0925rem);
+    }
+
+    .table-row.button-row {
+      border-bottom: none;
+      border-top: none;
+      padding-bottom: 0.2rem;
+
+      .row-value {
+        padding: 0;
+
+        .btn-get-started {
+          border-radius: 0.32rem;
+          background: linear-gradient(90deg, #aac6ff 0%, #cbddff 51.16%, #ebf2ff 100%);
+
+          .btn-get-started-text {
+            background: linear-gradient(90deg, #002267 0.79%, #05f 99.9%);
+            font-size: 0.12rem;
+            font-weight: 500;
+            text-align: center;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: normal;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+
+    .btn-get-started {
+      background: linear-gradient(90deg, #002267 0.79%, #05f 99.9%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  .best-choice-badge {
+    position: absolute;
+    top: -0.02rem;
+    right: -0.02rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 0.2rem;
+    padding: 0 0.12rem;
+    background: linear-gradient(
+      270deg,
+      #f05ac5 9.84%,
+      #ffa2e5 18.81%,
+      #f05ac5 36.23%,
+      #ffb89a 100%
+    );
+    color: #fff;
+    font-size: 0.1rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 0 0.12rem;
+    border: 0.02rem solid #d6c0fe;
+    font-style: italic;
+    line-height: normal;
+    text-transform: capitalize;
+  }
+
+  .account-header {
+    text-align: center;
+    margin-bottom: 0.2rem;
+
+    .account-title {
+      color: #fff;
+      font-size: 0.32rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+      font-style: normal;
+      line-height: 1;
+      text-transform: capitalize;
+    }
+  }
+
+  .account-table {
+    position: relative;
+    flex: 1;
+  }
+
+  .column-highlight-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-radius: 0.08rem;
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr 1.2fr;
+
+    // padding: 0.1rem 0.2rem;
+
+    &::before {
+      content: '';
+      background: rgba(#88afff, 0.19);
+      border-radius: 0.1rem;
+    }
+
+    &.highlight-5k {
+      opacity: 1;
+
+      &::before {
+        grid-column: 2;
+      }
+    }
+  }
+
+  .table-header {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr 1.2fr;
+
+    // padding: 0.1rem 0.2rem;
+    border-bottom: 0.01rem solid rgb(255 255 255 / 20%);
+    min-height: 0.48rem;
+
+    .header-label {
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 0.2rem;
+      color: rgb(255 255 255 / 80%);
+      font-size: 0.14rem;
+      font-weight: 600;
+      text-align: left;
+      font-style: normal;
+      line-height: 1;
+      text-transform: capitalize;
+    }
+
+    .header-column {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.06rem;
+      color: #ffdafb;
+      font-size: 0.14rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 0.08rem;
+      transition: all 0.3s ease;
+    }
+  }
+
+  .table-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr 1.2fr;
+    align-items: center;
+    min-height: 0.44rem;
+    border-bottom: 0.01rem solid rgb(255 255 255 / 10%);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .row-label {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 0 0 0.2rem;
+      color: rgb(255 255 255 / 60%);
+      font-size: 0.11rem;
+      font-weight: 500;
+      text-align: left;
+      font-style: normal;
+      line-height: 1;
+      text-transform: capitalize;
+    }
+
+    .row-value {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 0.12rem 0.06rem;
+      color: #ffdafb;
+      font-size: 0.11rem;
+      font-weight: 400;
+      text-align: center;
+      font-style: normal;
+      line-height: 120%; /* 14.4px */
+      text-transform: capitalize;
+
+      &.price {
+      }
+
+      &.reward {
+      }
+    }
+  }
+
+  // reward行特殊样式 - 移除底部边框
+  .table-row.reward-row {
+    border-bottom: none;
+  }
+
+  // 按钮行特殊样式
+  .table-row.button-row {
+    border-bottom: none;
+    border-top: none;
+    padding-bottom: 0.2rem;
+
+    .row-value {
+      padding: 0;
+
+      .btn-get-started {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 0.9rem;
+        height: 0.28rem;
+        background: linear-gradient(
+          97deg,
+          rgb(231 239 255 / 18%) 12.23%,
+          rgb(231 239 255 / 2%) 93.6%
+        );
+        color: #fff;
+        font-family: Poppins;
+        font-size: 0.1rem;
+        font-weight: 500;
+        text-align: center;
+        border-radius: 5.5rem;
+        border: 1px solid rgb(235 242 255 / 40%);
+        box-shadow: 0 0 4px 0 rgb(255 255 255 / 95%) inset;
+        gap: 6px;
+        font-style: normal;
+        line-height: normal;
+        text-transform: capitalize;
+
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+
+  // 当5K列高亮时，对应列的文字变白并加粗
+  .column-highlight-bg.highlight-5k ~ .table-header .header-column:nth-child(2),
+  .column-highlight-bg.highlight-5k ~ .table-row .row-value:nth-child(2) {
+    color: #a7c4ff;
+  }
+}
+
 // 移动端响应式样式
-@media (width <= 768px) {
+@media (width <= 960px) {
   .banner-section {
     height: 4.5rem;
     padding: 0 0.5rem;
@@ -1179,7 +1368,7 @@ onUnmounted(() => {
   // Challenge Accounts 移动端样式
   .challenge-accounts-section {
     max-width: 8rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.2rem;
   }
 
   .account-cards-grid {
@@ -1213,32 +1402,34 @@ onUnmounted(() => {
     }
 
     .table-header {
-      gap: 0.08rem;
+      grid-template-columns: 1.3fr 1.2fr 1.2fr;
+      gap: 0.06rem;
       margin-bottom: 0.1rem;
       padding: 0.08rem 0;
       border-bottom: 0.01rem solid rgb(255 255 255 / 15%);
 
       .header-label {
-        font-size: 0.12rem;
+        font-size: 0.14rem;
       }
 
       .header-column {
-        padding: 0.06rem;
+        padding: 0.05rem;
         font-size: 0.14rem;
       }
     }
 
     .table-row {
-      gap: 0.08rem;
+      grid-template-columns: 1.3fr 1.2fr 1.2fr;
+      gap: 0.06rem;
       padding: 0.08rem 0;
-      font-size: 0.12rem;
+      font-size: 0.14rem;
 
       .row-label {
-        font-size: 0.1rem;
+        font-size: 0.12rem;
       }
 
       .row-value {
-        padding: 0.06rem;
+        padding: 0.05rem;
         font-size: 0.12rem;
       }
     }
@@ -1261,15 +1452,16 @@ onUnmounted(() => {
           display: flex;
           justify-content: center;
           align-items: center;
-          width: 0.88rem;
-          height: 0.3rem;
+          width: 100%;
+          max-width: 0.8rem;
+          height: 0.26rem;
           background: linear-gradient(
             97deg,
             rgb(231 239 255 / 18%) 12.23%,
             rgb(231 239 255 / 2%) 93.6%
           );
           color: #fff;
-          font-size: 0.12rem;
+          font-size: 0.1rem;
           font-weight: 500;
           text-align: center;
           border-radius: 5.5rem;
@@ -1293,301 +1485,6 @@ onUnmounted(() => {
       color: #fff;
       font-weight: 700;
     }
-  }
-}
-
-// Challenge Accounts 模块样式
-.challenge-accounts-section {
-  width: 100%;
-  max-width: 11.6rem;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.account-table-container {
-  position: relative;
-  margin: 0.6rem 0;
-}
-
-.account-cards-grid {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.23rem;
-}
-
-.account-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 3.7rem;
-  padding: 0.28rem 0 0.1rem;
-  overflow: hidden;
-  border-radius: 0.1rem;
-  border: none;
-  background: linear-gradient(180deg, #181f5f 0%, #010017 100%);
-
-  &.featured {
-    position: relative;
-    border-radius: 0.1rem;
-    border: 0.02rem solid #d6c1ff;
-    background: linear-gradient(180deg, #181f5f 0%, #010017 100%);
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: -1rem;
-      left: -0.305rem;
-      width: 2.76rem;
-      height: 2.08rem;
-      border-radius: 276px;
-      background: rgb(177 185 255 / 80%);
-      filter: blur(1.0925rem);
-    }
-
-    .table-row.button-row {
-      border-bottom: none;
-      border-top: none;
-      padding-bottom: 0.2rem;
-
-      .row-value {
-        padding: 0;
-
-        .btn-get-started {
-          border-radius: 0.32rem;
-          background: linear-gradient(90deg, #aac6ff 0%, #cbddff 51.16%, #ebf2ff 100%);
-
-          .btn-get-started-text {
-            background: linear-gradient(90deg, #002267 0.79%, #05f 99.9%);
-            font-size: 0.12rem;
-            font-weight: 500;
-            text-align: center;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-style: normal;
-            line-height: normal;
-            text-transform: capitalize;
-          }
-
-          &:hover {
-            opacity: 0.8;
-          }
-        }
-      }
-    }
-
-    .btn-get-started {
-      background: linear-gradient(90deg, #002267 0.79%, #05f 99.9%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  }
-
-  .best-choice-badge {
-    position: absolute;
-    top: -0.02rem;
-    right: -0.02rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 0.2rem;
-    padding: 0 0.12rem;
-    background: linear-gradient(
-      270deg,
-      #f05ac5 9.84%,
-      #ffa2e5 18.81%,
-      #f05ac5 36.23%,
-      #ffb89a 100%
-    );
-    color: #fff;
-    font-size: 0.1rem;
-    font-weight: 700;
-    text-align: center;
-    border-radius: 0 0.12rem;
-    border: 0.02rem solid #d6c0fe;
-    font-style: italic;
-    line-height: normal;
-    text-transform: capitalize;
-  }
-
-  .account-header {
-    text-align: center;
-    margin-bottom: 0.2rem;
-
-    .account-title {
-      color: #fff;
-      font-size: 0.32rem;
-      font-weight: 600;
-      margin-bottom: 0.1rem;
-      font-style: normal;
-      line-height: 1;
-      text-transform: capitalize;
-    }
-  }
-
-  .account-table {
-    position: relative;
-    flex: 1;
-  }
-
-  .column-highlight-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: all 0.3s ease;
-    border-radius: 0.08rem;
-    display: grid;
-    grid-template-columns: 1.1rem 1.2rem 1.2rem;
-    padding: 0.1rem 0.2rem;
-
-    &::before {
-      content: '';
-      background: rgba(#88afff, 0.19);
-      border-radius: 0.1rem;
-    }
-
-    &.highlight-5k {
-      opacity: 1;
-
-      &::before {
-        grid-column: 2;
-      }
-    }
-  }
-
-  .table-header {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1.1rem 1.2rem 1.2rem;
-    padding: 0.1rem 0.2rem;
-    border-bottom: 0.01rem solid rgb(255 255 255 / 20%);
-    min-height: 0.48rem;
-
-    .header-label {
-      width: 1.1rem;
-      color: rgb(255 255 255 / 80%);
-      font-size: 0.16rem;
-      font-weight: 600;
-      text-align: left;
-      font-style: normal;
-      line-height: 110%; /* 17.6px */
-      text-transform: capitalize;
-    }
-
-    .header-column {
-      width: 1.2rem;
-      padding: 0.08rem;
-      color: #ffdafb;
-      font-size: 0.16rem;
-      font-weight: 600;
-      text-align: center;
-      border-radius: 0.08rem;
-      transition: all 0.3s ease;
-    }
-  }
-
-  .table-row {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: 1.1rem 1.2rem 1.2rem;
-    align-items: center;
-    min-height: 0.44rem;
-    padding: 0 0.2rem;
-    border-bottom: 0.01rem solid rgb(255 255 255 / 10%);
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    .row-label {
-      display: flex;
-      align-items: center;
-      width: 1.1rem;
-      height: 100%;
-      color: rgb(255 255 255 / 60%);
-      font-size: 0.12rem;
-      font-weight: 500;
-      text-align: left;
-      font-style: normal;
-      line-height: 1;
-      text-transform: capitalize;
-    }
-
-    .row-value {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 1.2rem;
-      height: 100%;
-      padding: 0.16rem;
-      color: #ffdafb;
-      font-size: 0.12rem;
-      font-weight: 400;
-      text-align: center;
-      font-style: normal;
-      line-height: 120%; /* 14.4px */
-      text-transform: capitalize;
-
-      &.price {
-      }
-
-      &.reward {
-      }
-    }
-  }
-
-  // reward行特殊样式 - 移除底部边框
-  .table-row.reward-row {
-    border-bottom: none;
-  }
-
-  // 按钮行特殊样式
-  .table-row.button-row {
-    border-bottom: none;
-    border-top: none;
-    padding-bottom: 0.2rem;
-
-    .row-value {
-      padding: 0;
-
-      .btn-get-started {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 0.88rem;
-        height: 0.3rem;
-        background: linear-gradient(
-          97deg,
-          rgb(231 239 255 / 18%) 12.23%,
-          rgb(231 239 255 / 2%) 93.6%
-        );
-        color: #fff;
-        font-family: Poppins;
-        font-size: 0.12rem;
-        font-weight: 500;
-        text-align: center;
-        border-radius: 5.5rem;
-        border: 1px solid rgb(235 242 255 / 40%);
-        box-shadow: 0 0 4px 0 rgb(255 255 255 / 95%) inset;
-        gap: 6px;
-        font-style: normal;
-        line-height: normal;
-        text-transform: capitalize;
-
-        &:hover {
-          opacity: 0.8;
-        }
-      }
-    }
-  }
-
-  // 当5K列高亮时，对应列的文字变白并加粗
-  .column-highlight-bg.highlight-5k ~ .table-header .header-column:nth-child(2),
-  .column-highlight-bg.highlight-5k ~ .table-row .row-value:nth-child(2) {
-    color: #a7c4ff;
   }
 }
 </style>
