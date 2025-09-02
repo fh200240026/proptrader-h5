@@ -2,9 +2,15 @@
   <div class="product-list">
     <div v-for="(product, index) in displayProducts" :key="index" class="product-card">
       <div class="product-info">
-        <div class="product-price">
-          <span class="product-price-prefix">$</span>
-          <span class="product-price-value">{{ product.price }}</span>
+        <div class="info-left">
+          <div class="product-price">
+            <span class="product-price-prefix">$</span>
+            <span class="product-price-integer">{{ getIntegerPart(product.price) }}</span>
+            <span v-if="getDecimalPart(product.price)" class="product-price-decimal"
+              >.{{ getDecimalPart(product.price) }}</span
+            >
+          </div>
+          <div class="product-type">{{ product.type }}</div>
         </div>
         <div class="product-details">
           <div class="values">
@@ -13,15 +19,44 @@
           </div>
           <div class="labels">
             <span class="balance-text">Balance</span>
-            <span class="profit-text">Profit</span>
+            <span class="profit-text">Split</span>
           </div>
         </div>
       </div>
       <div class="product-action">
-        <div class="product-type">
-          <span ref="textRef" class="product-type-text">{{ product.type }}</span>
+        <div v-if="product.promotion" class="product-tag">
+          <span ref="textRef" class="product-tag-text">{{ product.promotion }}</span>
           <svg
-            class="product-type-bg"
+            class="product-tag-bg"
+            xmlns="http://www.w3.org/2000/svg"
+            height="17"
+            viewBox="0 0 108 17"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M99.5 0.5H0.942383L10.1299 14.082C11.1528 15.5939 12.8591 16.4998 14.6846 16.5H103.5C105.433 16.5 107 14.933 107 13V8C107 3.85789 103.642 0.500018 99.5 0.5Z"
+              fill="url(#paint0_linear_3521_26279)"
+              stroke="#FFD8D5"
+            />
+            <defs>
+              <linearGradient
+                id="paint0_linear_3521_26279"
+                x1="49.5"
+                y1="57.5"
+                x2="107.5"
+                y2="7.49473"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0.110131" stop-color="#F05AC5" />
+                <stop offset="0.198711" stop-color="#FFA2E5" />
+                <stop offset="0.370598" stop-color="#F05AC5" />
+                <stop offset="1" stop-color="#FFB89A" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <!-- <svg
+            class="product-tag-bg"
             xmlns="http://www.w3.org/2000/svg"
             height="20"
             viewBox="0 0 108 20"
@@ -50,7 +85,7 @@
                 <stop offset="1" stop-color="#8457FF" />
               </linearGradient>
             </defs>
-          </svg>
+          </svg> -->
         </div>
         <component
           :is="buttonComponent"
@@ -128,6 +163,18 @@ const getChallengeTypeValue = typeName => {
   return typeMap[typeName] || 0
 }
 
+// 获取价格的整数部分
+const getIntegerPart = price => {
+  return Math.floor(parseFloat(price) || 0).toString()
+}
+
+// 获取价格的小数部分
+const getDecimalPart = price => {
+  const num = parseFloat(price) || 0
+  const decimal = (num % 1).toFixed(2).substring(2)
+  return decimal !== '00' ? decimal : null
+}
+
 // 处理点击推荐产品
 const handleGetProduct = product => {
   // 根据设备类型选择路由
@@ -161,6 +208,7 @@ const handleGetProduct = product => {
   overflow: hidden auto;
 
   .product-card {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -175,32 +223,62 @@ const handleGetProduct = product => {
     .product-info {
       display: flex;
       align-items: center;
-      padding: 0.15rem;
-      gap: 0.3rem;
+      padding: 0.15rem 0;
+      gap: 0.18rem;
 
-      .product-price {
+      .info-left {
         display: flex;
-        align-items: baseline;
-        gap: 0.04rem;
-        width: 0.7rem;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 0.96rem;
 
-        .product-price-prefix {
-          font-size: 0.14rem;
-          font-weight: 500;
-          text-align: center;
+        .product-type {
+          width: 100%;
+          color: $primary-light-blue;
+          font-size: 0.1rem;
+          font-weight: 400;
           font-style: normal;
           line-height: normal;
           text-transform: capitalize;
+          text-align: center;
         }
 
-        .product-price-value {
-          color: white;
-          font-size: 0.26rem;
-          font-weight: 700;
-          text-align: center;
-          font-style: normal;
-          line-height: normal;
-          text-transform: capitalize;
+        .product-price {
+          display: flex;
+          justify-content: center;
+          align-items: baseline;
+          gap: 0.02rem;
+          width: 100%;
+
+          .product-price-prefix {
+            font-size: 0.12rem;
+            font-weight: 500;
+            text-align: center;
+            font-style: normal;
+            line-height: 1;
+            text-transform: capitalize;
+          }
+
+          .product-price-integer {
+            color: #fff;
+            font-size: 0.32rem;
+            font-weight: 700;
+            text-align: center;
+            font-style: normal;
+            line-height: 1;
+            text-transform: capitalize;
+          }
+
+          .product-price-decimal {
+            color: #fff;
+            font-size: 0.12rem;
+            font-weight: 400;
+            text-align: center;
+            font-style: normal;
+            line-height: 1;
+            text-transform: capitalize;
+          }
         }
       }
 
@@ -210,7 +288,7 @@ const handleGetProduct = product => {
 
           .balance,
           .profit {
-            color: white;
+            color: #fff;
             font-size: 0.14rem;
             font-weight: 600;
             font-style: normal;
@@ -244,34 +322,39 @@ const handleGetProduct = product => {
       right: 0;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: flex-end;
+      height: 0.83rem;
+
+      // background: #fff;
       text-align: right;
 
-      .product-type {
-        position: relative;
+      .product-tag {
+        position: absolute;
+        top: 0;
+        right: 0;
         display: inline-flex;
         justify-content: center;
         align-items: center;
         align-self: center;
-        height: 0.2rem;
         margin-bottom: 0.1rem;
         min-width: 1.08rem; // 设置最小宽度防止过小
+        height: 0.17rem;
 
-        .product-type-text {
+        .product-tag-text {
           position: relative;
           z-index: 2;
-          margin: -0.01rem 0 0 0.1rem;
-          padding: 0 0.08rem; // 左右内边距确保文字不贴边
-          color: white;
-          font-size: 0.12rem;
-          font-weight: 400;
+          color: #fff;
+          font-size: 0.1rem;
+          font-weight: 700;
+          text-align: center;
           white-space: nowrap;
-          font-style: normal;
-          line-height: 0.11rem;
+          font-style: italic;
+          line-height: 1;
           text-transform: capitalize;
         }
 
-        .product-type-bg {
+        .product-tag-bg {
           position: absolute;
           top: 0;
           left: 0;
@@ -285,11 +368,12 @@ const handleGetProduct = product => {
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 0.73rem;
+        min-width: 0.73rem;
+        max-width: 0.85rem;
         height: 0.36rem;
-        margin: -0.05rem 0.13rem 0 0;
+        margin: 0 0.13rem 0 0;
         background: $primary-color;
-        color: white;
+        color: #fff;
         font-size: 0.14rem;
         font-weight: 600;
         text-align: center;

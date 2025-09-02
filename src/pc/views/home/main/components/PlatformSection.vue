@@ -218,10 +218,10 @@ const arrowStyle = ref({ opacity: 0 })
 const tabs = ref([
   {
     id: 'supporting-platform',
-    label: 'Best Platform',
+    label: 'Recomend Platform',
     icon: platformIcon1,
     description:
-      'As a pioneer in the modern prop trading industry, we understand the different needs of our clients and therefore offer a wide range of platform options, including:'
+      'We sincerely look forward to our users being able to trade steadily on excellent platforms, and we recommend that they use these most popular trading platforms for their trading.'
   },
   {
     id: 'lowest-point',
