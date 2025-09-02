@@ -86,7 +86,6 @@ import { ROUTES } from '@constants/routes'
 import Logo from '@components/common/Logo.vue'
 import { useAppsFlyerStore } from '@/stores/appsFlyer'
 import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
-import { trackKwaiEvent } from '@/plugins/pixel-kwai'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -209,7 +208,7 @@ const handleRegister = async formData => {
     // 注册成功后直接登录
     window.fbq && window.fbq('track', 'CompleteRegistration')
     window.ttq && window.ttq.track('CompleteRegistration')
-    trackKwaiEvent('EVENT_COMPLETE_REGISTRATION')
+    window.kwaiq && window.kwaiq.track('EVENT_COMPLETE_REGISTRATION')
     // 存储展示新手指引
     homeNewStore.handleShowGuide()
     // 直接跳转到首页
