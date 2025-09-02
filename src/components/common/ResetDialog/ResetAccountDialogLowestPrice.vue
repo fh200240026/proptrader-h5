@@ -6,7 +6,7 @@
           <div class="light-background"></div>
           <div class="pc-reset-account-dialog-content">
             <div class="header">
-              <h2 class="title">Restart Challenge</h2>
+              <h2 class="title">Reset Challenge</h2>
               <div class="close-btn" @click="handleCancel">
                 <svg
                   width="16"
