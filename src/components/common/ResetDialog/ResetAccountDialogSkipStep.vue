@@ -33,7 +33,6 @@
               <div class="price-section">
                 <span class="just-text">Just $</span>
                 <span class="price">{{ currentPrice }}</span>
-                <span class="old-price">${{ originalPrice }}</span>
               </div>
             </div>
 
