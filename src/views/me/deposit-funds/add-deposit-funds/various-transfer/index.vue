@@ -244,7 +244,8 @@ const handleSubmit = async () => {
         currentCurrency.value?.currency === 3 ||
         currentCurrency.value?.currency === 14 ||
         currentCurrency.value?.currency === 16 ||
-        currentCurrency.value?.currency === 17
+        currentCurrency.value?.currency === 17 ||
+        currentCurrency.value?.currency === 18
       ) {
         window.open(response.data.payLink, '_blank')
         return

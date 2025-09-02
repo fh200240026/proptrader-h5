@@ -388,6 +388,25 @@
                     class="mxn-icon"
                     src="@/assets/images/payment-methods-mxn.png"
                   />
+                  <!-- GHS (Ghana) - 根据wayCode显示不同渠道 -->
+                  <img
+                    v-else-if="option.value === 18 && option.wayCode === 'AIRTELTIGO'"
+                    class="ghs-icon"
+                    src="@/assets/images/payment-methods-airteltigo.png"
+                    alt="AirtelTigo"
+                  />
+                  <img
+                    v-else-if="option.value === 18 && option.wayCode === 'MTN'"
+                    class="ghs-icon"
+                    src="@/assets/images/payment-methods-mtn.png"
+                    alt="MTN"
+                  />
+                  <img
+                    v-else-if="option.value === 18 && option.wayCode === 'TELECEL'"
+                    class="ghs-icon"
+                    src="@/assets/images/payment-methods-telecel.png"
+                    alt="Telecel"
+                  />
                   <img
                     v-else-if="option.value === 2 && option.wayCode === 'JAZZ'"
                     class="jazzcash-icon"
@@ -1032,7 +1051,7 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN、GHS 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
@@ -1042,7 +1061,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 11 ||
           formData.paymentMethod === 12 ||
           formData.paymentMethod === 16 ||
-          formData.paymentMethod === 17
+          formData.paymentMethod === 17 ||
+          formData.paymentMethod === 18
         ) {
           // await asyncWindowOpen(result.payLink)
           // window.open(result.payLink, '_blank')
@@ -1680,12 +1700,13 @@ const paymentCurrencyMap = {
   10: 12, // KES
   12: 14, // EGP
   16: 16, // PHP
-  17: 17 // MXN
+  17: 17, // MXN
+  18: 18 // GHS
   // PayPal 和 VISA 都是美元，不需要汇率转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 17]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 17, 18]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1748,7 +1769,8 @@ const currencyMap = {
   11: '',
   12: 'E£',
   16: 'PHP',
-  17: 'MXN'
+  17: 'MXN',
+  18: 'GHS'
 }
 
 // 获取当前货币单位
@@ -2649,6 +2671,12 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
         }
 
         .mxn-icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+        }
+
+        .ghs-icon {
           width: 26px;
           height: 26px;
           border-radius: 50%;

@@ -77,6 +77,9 @@ import paypalLogo from '@/assets/images/deposit/paypal.png'
 import egpLogo from '@/assets/images/payment-methods-egp.png'
 import phpLogo from '@/assets/images/payment-methods-php.png'
 import mxnLogo from '@/assets/images/payment-methods-mxn.png'
+import airteltigoLogo from '@/assets/images/payment-methods-airteltigo.png'
+import mtnLogo from '@/assets/images/payment-methods-mtn.png'
+import telecelLogo from '@/assets/images/payment-methods-telecel.png'
 import ngnLogo from '@/assets/images/payment-methods-NGN@2x.png'
 
 const router = useRouter()
@@ -120,6 +123,12 @@ const CURRENCY_ICONS = {
   14: [{ key: 14, img: egpLogo }], // EGP
   16: [{ key: 16, img: phpLogo }], // PHP
   17: [{ key: 17, img: mxnLogo }], // MXN
+  18: [
+    // GHS - Ghana
+    { key: 18, img: airteltigoLogo },
+    { key: 18, img: mtnLogo },
+    { key: 18, img: telecelLogo }
+  ],
   99: [{ key: 99, img: localLogo }] // Local Transfer
 }
 
