@@ -45,10 +45,12 @@ const currentDetailComponent = computed(() => {
 
 const findActivity = () => {
   const activityId = route.params.id
+  console.log('activityId: ', activityId)
   const foundActivity = eventList.value.find(item => item.promotionsId === activityId)
   console.log('foundActivity: ', foundActivity)
   // activity.value = foundActivity || null
   activity.value = foundActivity || {}
+  console.log('activity.value: ', activity.value)
 }
 
 const fetchActivityDetail = async () => {

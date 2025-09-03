@@ -118,7 +118,7 @@
             <span class="title-icon-right"></span>
           </h2>
           <p class="instructions-subtitle">
-            After Completing The 5K/10K Challenge, You'll Receive A 10-Day Coupon For The Same
+            After Completing The 5K/10K Challenge, You'll Receive A 30-Day Coupon For The Same
             Account In My Coupons.
           </p>
           <div class="instructions-image">
@@ -224,7 +224,7 @@ const accountPriceStore = useAccountPriceStore()
 const { t } = useI18n()
 
 // 活动时间
-const activityTimeDisplay = ref('2025.09.01-2025.10.01')
+const activityTimeDisplay = ref('2025.09.05-2025.10.05')
 
 // 活动详情数据
 const eventDetailData = ref(null)
@@ -321,7 +321,7 @@ const accountConfigs = computed(() => [
         stepIndex: 0
       },
       {
-        label: 'Step 1 MAX Loss',
+        label: 'Step 1 Max Loss',
         key: 'maxTotalLoss',
         dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
         stepIndex: 0
@@ -333,13 +333,13 @@ const accountConfigs = computed(() => [
         stepIndex: 1
       },
       {
-        label: 'Step 2 MAX Loss',
+        label: 'Step 2 Max Loss',
         key: 'maxTotalLoss',
         dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
         stepIndex: 1
       },
       {
-        label: 'Funded MAX Loss',
+        label: 'Funded Max Loss',
         key: 'maxTotalLoss',
         dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
         stepIndex: 2
@@ -361,13 +361,13 @@ const accountConfigs = computed(() => [
         stepIndex: 0
       },
       {
-        label: 'Step 1 MAX Loss',
+        label: 'Step 1 Max Loss',
         key: 'maxTotalLoss',
         dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
         stepIndex: 0
       },
       {
-        label: 'Funded MAX Loss',
+        label: 'Funded Max Loss',
         key: 'maxTotalLoss',
         dataKey: 'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS',
         stepIndex: 1

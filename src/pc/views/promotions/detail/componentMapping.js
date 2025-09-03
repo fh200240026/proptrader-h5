@@ -11,7 +11,7 @@ export const SPECIAL_ACTIVITY_IDS = {
 // 活动ID到组件的映射配置
 const ACTIVITY_COMPONENT_MAP = {
   [SPECIAL_ACTIVITY_IDS.FREE_CHALLENGE]: FreeChallengeDetail,
-  [SPECIAL_ACTIVITY_IDS.Buy1Get1Detail]: Buy1Get1Detail
+  [SPECIAL_ACTIVITY_IDS.BUY1GET1]: Buy1Get1Detail
   // '其他活动ID': OtherDetailComponent
 }
 
