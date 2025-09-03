@@ -243,6 +243,7 @@ const handleSubmit = async () => {
       if (
         currentCurrency.value?.currency === 3 ||
         currentCurrency.value?.currency === 14 ||
+        currentCurrency.value?.currency === 15 ||
         currentCurrency.value?.currency === 16 ||
         currentCurrency.value?.currency === 17 ||
         currentCurrency.value?.currency === 18

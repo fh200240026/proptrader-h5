@@ -38,6 +38,25 @@
             </van-field>
           </div>
 
+          <!-- 银行账户类型 - 仅墨西哥货币类型显示 -->
+          <div v-if="formData.currency === 17" class="input-wrapper">
+            <van-field
+              :model-value="displayBankAccountType"
+              is-link
+              readonly
+              :placeholder="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.PLACEHOLDER')"
+              :error="!!accountTypeError"
+              :error-message="accountTypeError"
+              @click="showBankAccountTypeSheet = true"
+              @focus="accountTypeError = ''"
+            >
+              <template #label>
+                <span class="required">*</span>
+                {{ t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL') }}
+              </template>
+            </van-field>
+          </div>
+
           <!-- 数字货币地址 -->
           <div
             v-if="formData.type === ACCOUNT_TYPE.DIGITAL_CURRENCY"
@@ -206,6 +225,15 @@
       :selected-value="formData.bankName"
       @select="handleSelectBankName"
     />
+
+    <!-- 银行账户类型选择器 - 墨西哥专用 -->
+    <bottom-action-sheet
+      v-model="showBankAccountTypeSheet"
+      :title="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL')"
+      :options="bankAccountTypeOptions"
+      :selected-value="formData.accountType"
+      @select="handleSelectBankAccountType"
+    />
   </div>
 </template>
 
@@ -229,6 +257,7 @@ const saveLoading = ref(false)
 const showAccountTypeSheet = ref(false)
 const showCurrencySheet = ref(false)
 const showBankNameSheet = ref(false)
+const showBankAccountTypeSheet = ref(false)
 const appsFlyerStore = useAppsFlyerStore()
 const { t } = useI18n()
 
@@ -293,7 +322,8 @@ const formData = reactive({
   usdtUrl: '',
   ifsc: '',
   city: '',
-  mobile: ''
+  mobile: '',
+  accountType: '' // 银行账户类型 - 墨西哥专用
 })
 
 // 错误信息
@@ -305,6 +335,7 @@ const ifscError = ref('')
 const cityError = ref('')
 const mobileError = ref('')
 const mobileFormatError = ref('')
+const accountTypeError = ref('')
 
 // 账户类型选项
 const accountTypeActions = computed(() => {
@@ -387,6 +418,18 @@ const handleSelectBankName = action => {
   showBankNameSheet.value = false
 }
 
+// 银行账户类型选项 - 墨西哥专用
+const bankAccountTypeOptions = [
+  { label: 'DebitCard', value: 1 },
+  { label: 'CLABE', value: 2 }
+]
+
+// 选择银行账户类型
+const handleSelectBankAccountType = action => {
+  formData.accountType = action.value
+  showBankAccountTypeSheet.value = false
+}
+
 // 是否可以提交
 const canSubmit = computed(() => {
   if (_isNothing(formData.type) || _isNothing(formData.currency)) return false
@@ -407,6 +450,15 @@ const canSubmit = computed(() => {
     // 当货币类型为 KES 或 EGP 时，只需要验证 mobile
     if (formData.currency === 12 || formData.currency === 14) {
       return !!formData.mobile && !mobileFormatError.value
+    }
+    // 当货币类型为 MXN 时，需要验证银行账户类型
+    if (formData.currency === 17) {
+      return !!(
+        formData.bankName &&
+        formData.accountNo &&
+        formData.accountName &&
+        formData.accountType
+      )
     }
     return !!(formData.bankName && formData.accountNo && formData.accountName)
   }
@@ -432,6 +484,12 @@ const showIfscField = computed(() => {
 
 // 重命名计算属性
 const displayAccountType = computed(() => getAccountTypeText(formData.type))
+
+// 显示的银行账户类型文本 - 墨西哥专用
+const displayBankAccountType = computed(() => {
+  const selected = bankAccountTypeOptions.find(option => option.value === formData.accountType)
+  return selected ? selected.label : ''
+})
 
 onMounted(() => {
   fetchCurrencyTypes()
@@ -502,6 +560,13 @@ const validateForm = () => {
         })
         isValid = false
       }
+      // 当货币类型为 MXN 时，验证银行账户类型
+      if (formData.currency === 17 && !formData.accountType) {
+        accountTypeError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL')
+        })
+        isValid = false
+      }
     }
   }
 
@@ -542,6 +607,10 @@ const handleSave = async () => {
         // 当货币类型为 THB 时，添加城市
         if (formData.currency === 11) {
           submitData.city = formData.city
+        }
+        // 当货币类型为 MXN 时，添加银行账户类型
+        if (formData.currency === 17) {
+          submitData.accountType = formData.accountType
         }
       }
     }
@@ -611,7 +680,8 @@ const resetForm = () => {
     usdtUrl: '',
     ifsc: '',
     city: '',
-    mobile: ''
+    mobile: '',
+    accountType: ''
   })
 
   // 重置错误信息
@@ -623,11 +693,13 @@ const resetForm = () => {
   cityError.value = ''
   mobileError.value = ''
   mobileFormatError.value = ''
+  accountTypeError.value = ''
 
   // 重置其他状态
   showAccountTypeSheet.value = false
   showCurrencySheet.value = false
   showBankNameSheet.value = false
+  showBankAccountTypeSheet.value = false
   saveLoading.value = false
 }
 

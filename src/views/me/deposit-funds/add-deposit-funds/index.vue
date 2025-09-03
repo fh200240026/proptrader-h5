@@ -81,6 +81,8 @@ import airteltigoLogo from '@/assets/images/payment-methods-airteltigo.png'
 import mtnLogo from '@/assets/images/payment-methods-mtn.png'
 import telecelLogo from '@/assets/images/payment-methods-telecel.png'
 import ngnLogo from '@/assets/images/payment-methods-NGN@2x.png'
+import bkashLogo from '@/assets/images/payment-methods-bkash.png'
+import nagadLogo from '@/assets/images/payment-methods-nagad.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -123,6 +125,11 @@ const CURRENCY_ICONS = {
   14: [{ key: 14, img: egpLogo }], // EGP
   16: [{ key: 16, img: phpLogo }], // PHP
   17: [{ key: 17, img: mxnLogo }], // MXN
+  15: [
+    // BDT - Bangladesh
+    { key: 15, img: bkashLogo },
+    { key: 15, img: nagadLogo }
+  ],
   18: [
     // GHS - Ghana
     { key: 18, img: airteltigoLogo },

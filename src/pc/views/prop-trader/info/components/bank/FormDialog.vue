@@ -62,6 +62,25 @@
       </el-form-item>
       <template v-if="formData.type === ACCOUNT_TYPE.BANK_CARD">
         <el-form-item
+          v-if="formData.currency === 17"
+          :label="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL')"
+          prop="accountType"
+        >
+          <!-- 银行账户类型 - 仅墨西哥货币类型显示 -->
+          <el-select
+            v-model="formData.accountType"
+            clearable
+            :placeholder="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.PLACEHOLDER')"
+          >
+            <el-option
+              v-for="option in bankAccountTypeOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item
           v-if="showBankNameField"
           :label="t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')"
           prop="bankName"
@@ -203,7 +222,8 @@ const defaultFormData = {
   accountNo: '',
   ifsc: '',
   city: '',
-  mobile: ''
+  mobile: '',
+  accountType: '' // 银行账户类型 - 墨西哥专用
 }
 const formData = reactive({
   ...defaultFormData
@@ -300,6 +320,13 @@ const rules = {
       required: true,
       message: 'Mobile',
       trigger: 'blur'
+    }
+  ],
+  accountType: [
+    {
+      required: true,
+      message: t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL'),
+      trigger: 'change'
     }
   ]
 }
@@ -402,6 +429,12 @@ const showIfscField = computed(() => {
   return formData.type === ACCOUNT_TYPE.BANK_CARD && formData.currency === 2
 })
 
+// 银行账户类型选项 - 墨西哥专用
+const bankAccountTypeOptions = [
+  { label: 'DebitCard', value: 1 },
+  { label: 'CLABE', value: 2 }
+]
+
 // Mobile格式错误状态
 const mobileFormatError = ref('')
 
@@ -494,6 +527,10 @@ const handleSubmit = async () => {
         // 当货币类型为 THB 时，添加城市
         if (formData.currency === 11) {
           submitData.city = formData.city
+        }
+        // 当货币类型为 MXN 时，添加银行账户类型
+        if (formData.currency === 17) {
+          submitData.accountType = formData.accountType
         }
       }
     }
