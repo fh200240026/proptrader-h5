@@ -116,8 +116,13 @@
               </van-field>
             </div>
 
-            <!-- 账号 - 肯尼亚和埃及货币类型不显示 -->
-            <div v-if="formData.currency !== 12 && formData.currency !== 14" class="input-wrapper">
+            <!-- 账号 - 肯尼亚、埃及和加纳货币类型不显示 -->
+            <div
+              v-if="
+                formData.currency !== 12 && formData.currency !== 14 && formData.currency !== 18
+              "
+              class="input-wrapper"
+            >
               <van-field
                 v-model="formData.accountNo"
                 :placeholder="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.PLACEHOLDER')"
@@ -164,9 +169,11 @@
               </van-field>
             </div>
 
-            <!-- Mobile输入框 - 仅肯尼亚和埃及货币类型显示 -->
+            <!-- Mobile输入框 - 仅肯尼亚、埃及和加纳货币类型显示 -->
             <div
-              v-if="formData.currency === 12 || formData.currency === 14"
+              v-if="
+                formData.currency === 12 || formData.currency === 14 || formData.currency === 18
+              "
               class="input-wrapper mobile-wrapper"
             >
               <van-field
@@ -451,6 +458,15 @@ const canSubmit = computed(() => {
     if (formData.currency === 12 || formData.currency === 14) {
       return !!formData.mobile && !mobileFormatError.value
     }
+    // 当货币类型为 GHS 时，需要验证 bankName、accountName 和 mobile
+    if (formData.currency === 18) {
+      return !!(
+        formData.bankName &&
+        formData.accountName &&
+        formData.mobile &&
+        !mobileFormatError.value
+      )
+    }
     // 当货币类型为 MXN 时，需要验证银行账户类型
     if (formData.currency === 17) {
       return !!(
@@ -521,12 +537,39 @@ const validateForm = () => {
           isValid = false
         }
       }
+    } else if (formData.currency === 18) {
+      // 当货币类型为 GHS 时，验证 bankName、accountName 和 mobile
+      if (!formData.bankName) {
+        bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')
+        })
+        isValid = false
+      }
+      if (!formData.accountName) {
+        accountNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: t('ME.BANK.ADD_BANK.ACCOUNT_NAME.LABEL')
+        })
+        isValid = false
+      }
+      if (!formData.mobile) {
+        mobileError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
+          field: 'Mobile'
+        })
+        isValid = false
+      } else {
+        // 验证格式
+        validateMobileFormat()
+        if (mobileFormatError.value) {
+          isValid = false
+        }
+      }
     } else {
-      // 当货币类型不为 INR、KES 和 EGP 时，验证银行名称
+      // 当货币类型不为 INR、KES、EGP 和 GHS 时，验证银行名称
       if (
         formData.currency !== 2 &&
         formData.currency !== 12 &&
         formData.currency !== 14 &&
+        formData.currency !== 18 &&
         !formData.bankName
       ) {
         bankNameError.value = t('ME.BANK.MESSAGES.ERROR.REQUIRED_FIELD', {
@@ -592,9 +635,20 @@ const handleSave = async () => {
       // 当货币类型为 KES 或 EGP 时，将 mobile 传给 accountNo
       if (formData.currency === 12 || formData.currency === 14) {
         submitData.accountNo = formData.mobile
+      } else if (formData.currency === 18) {
+        // 当货币类型为 GHS 时，添加银行名称、银行代码、账户名称，将 mobile 传给 accountNo
+        submitData.bankName = formData.bankName
+        submitData.bankCode = formData.bankCode
+        submitData.accountName = formData.accountName
+        submitData.accountNo = formData.mobile
       } else {
-        // 当货币类型不为 INR、KES 和 EGP 时，添加银行名称和银行代码
-        if (formData.currency !== 2 && formData.currency !== 12 && formData.currency !== 14) {
+        // 当货币类型不为 INR、KES、EGP 和 GHS 时，添加银行名称和银行代码
+        if (
+          formData.currency !== 2 &&
+          formData.currency !== 12 &&
+          formData.currency !== 14 &&
+          formData.currency !== 18
+        ) {
           submitData.bankName = formData.bankName
           submitData.bankCode = formData.bankCode
         }
@@ -650,12 +704,18 @@ const validateMobileFormat = () => {
   else if (formData.currency === 14) {
     isValid = /^\d{11}$/.test(formData.mobile) && formData.mobile.startsWith('01')
   }
+  // GHS: 检查是否为12位纯数字且以233开头
+  else if (formData.currency === 18) {
+    isValid = /^\d{12}$/.test(formData.mobile) && formData.mobile.startsWith('233')
+  }
 
   if (!isValid) {
     if (formData.currency === 12) {
       mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_KES')
     } else if (formData.currency === 14) {
       mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_EGP')
+    } else if (formData.currency === 18) {
+      mobileFormatError.value = 'Please enter a 12-digit mobile phone number starting with 233'
     }
   } else {
     mobileFormatError.value = ''
