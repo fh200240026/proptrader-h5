@@ -208,7 +208,7 @@ const handleRegister = async formData => {
     // 注册成功后直接登录
     window.fbq && window.fbq('track', 'CompleteRegistration')
     window.ttq && window.ttq.track('CompleteRegistration')
-
+    window.kwaiq && window.kwaiq.track('EVENT_COMPLETE_REGISTRATION')
     // 存储展示新手指引
     homeNewStore.handleShowGuide()
     // 直接跳转到首页
