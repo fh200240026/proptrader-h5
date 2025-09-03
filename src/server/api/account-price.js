@@ -6,7 +6,7 @@ export const getAccountPriceDataApi = (params = {}) => {
   // 构建请求参数，只包含必要的参数
   const requestParams = {
     challengeType: params.challengeType || 0,
-    version: 'V0525'
+    version: 'v2'
   }
 
   // 只有当ftmoChallengeOrderId存在且有值时，才添加到请求参数中
