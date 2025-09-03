@@ -11,9 +11,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useEventListStore } from '@/stores/event-list'
 import { storeToRefs } from 'pinia'
-import { isSpecialActivity } from './componentMapping'
-import DefaultDetail from './components/DefaultDetail.vue'
-import FreeChallengeDetail from './components/FreeChallengeDetail.vue'
+import { getDetailComponent } from './componentMapping'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -24,14 +22,14 @@ const promotion = ref(null)
 
 // 根据活动ID动态获取对应的详情页组件
 const currentDetailComponent = computed(() => {
-  const activityId = route.params.id
-  return isSpecialActivity(activityId) ? FreeChallengeDetail : DefaultDetail
+  return getDetailComponent(route.params.id)
 })
 
 const findPromotion = () => {
   const activityId = route.params.id
   const foundPromotion = eventList.value.find(item => item.promotionsId === activityId)
-  promotion.value = foundPromotion || null
+  // promotion.value = foundPromotion || null
+  promotion.value = foundPromotion || {}
 }
 
 const fetchPromotionDetail = async () => {

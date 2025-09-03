@@ -478,7 +478,7 @@ const handleGoBack = () => {
 onMounted(async () => {
   try {
     // 获取活动参与数据
-    await promPageParticipateStore.fetchPromPageParticipateData({ variable: '1' })
+    await promPageParticipateStore.fetchPromPageParticipateData()
 
     // 延迟启动评论区 autoplay
     setTimeout(() => {

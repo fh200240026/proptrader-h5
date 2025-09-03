@@ -5,15 +5,14 @@ import Buy1Get1Detail from './components/Buy1Get1Detail.vue'
 // 特殊活动ID常量
 export const SPECIAL_ACTIVITY_IDS = {
   FREE_CHALLENGE: '1906535435844386821',
-  Buy1Get1Detail: '123'
+  BUY1GET1: '1963163644926980098'
 }
 
 // 活动ID到组件的映射配置
 const ACTIVITY_COMPONENT_MAP = {
   [SPECIAL_ACTIVITY_IDS.FREE_CHALLENGE]: FreeChallengeDetail,
-  // 可以在这里添加更多特殊活动的映射
-  // '其他活动ID': OtherDetailComponent
   [SPECIAL_ACTIVITY_IDS.Buy1Get1Detail]: Buy1Get1Detail
+  // '其他活动ID': OtherDetailComponent
 }
 
 /**

@@ -91,12 +91,18 @@
                   <div class="table-row button-row">
                     <div class="row-label"></div>
                     <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
+                      <button
+                        class="btn-get-started"
+                        @click="() => handleStartChallenge('5K', challengeTypeMapping[config.id])"
+                      >
                         <span class="btn-get-started-text">Get Started</span>
                       </button>
                     </div>
                     <div class="row-value">
-                      <button class="btn-get-started" @click="handleStartChallenge">
+                      <button
+                        class="btn-get-started"
+                        @click="() => handleStartChallenge('10K', challengeTypeMapping[config.id])"
+                      >
                         <span class="btn-get-started-text">Get Started</span>
                       </button>
                     </div>
@@ -176,7 +182,9 @@
           secondary-button-text="Back"
           :disabled="isUserParticipated"
           :show-back-button="false"
-          @primary-click="handleStartChallenge"
+          @primary-click="
+            () => handleStartChallenge(selectedBalance, challengeTypeMapping['two-step'])
+          "
           @secondary-click="handleGoBack"
         />
       </main>
@@ -189,7 +197,6 @@ import { computed, onMounted, ref, onUnmounted } from 'vue'
 import PromotionDetailSidebar from './PromotionDetailSidebar.vue'
 import PromotionBottomButtons from './PromotionBottomButtons.vue'
 import { useStickyContentHeight } from '@/composables/useStickyContentHeight'
-import { usePromPageParticipateStore } from '@/stores/prom-page-participate'
 import { useAuthStore } from '@/stores/auth-dialog'
 import { useAnchorScroll } from '@/composables/useAnchorScroll'
 import { ROUTES } from '@/constants/routes'
@@ -197,6 +204,7 @@ import { trackType4 } from '@/server/api/save-event-tracking-log'
 import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { useI18n } from 'vue-i18n'
+import { getEventDetailApi } from '@/server/api/event-detail'
 
 const router = useRouter()
 
@@ -224,15 +232,16 @@ const { checkIsLogin } = useAuthStore()
 // 使用锚点滚动hook
 const { navigateAndScroll } = useAnchorScroll()
 
-// 使用活动参与数据 store
-const promPageParticipateStore = usePromPageParticipateStore()
-
 // 使用账户价格 store 和国际化
 const accountPriceStore = useAccountPriceStore()
 const { t } = useI18n()
 
 // 活动时间
 const activityTimeDisplay = ref('2025.09.01-2025.10.01')
+
+// 活动详情数据
+const eventDetailData = ref(null)
+const eventDetailLoading = ref(false)
 
 // 账户选择相关状态
 const selectedBalance = ref('5K')
@@ -248,11 +257,31 @@ const formatDisplayToBalance = display => {
   return hasK ? num * 1000 : num
 }
 
-// 当前余额数值
-const currentBalanceValue = computed(() => formatDisplayToBalance(selectedBalance.value))
+// 卡片ID到challengeType的映射
+const challengeTypeMapping = {
+  instant: 3, // Instant
+  'one-step': 1, // 1 Step
+  'two-step': 0 // 2 Step
+}
 
-// 可选余额选项 (固定为5K和10K)
-const balanceOptions = ['5K', '10K']
+// 获取活动详情数据
+const fetchEventDetail = async () => {
+  if (!props.activityId) {
+    console.warn('Activity ID is required for fetching event detail')
+    return
+  }
+
+  eventDetailLoading.value = true
+  try {
+    const response = await getEventDetailApi({ promotionsId: props.activityId })
+    eventDetailData.value = response.data
+  } catch (error) {
+    console.error('Error fetching event detail:', error)
+    eventDetailData.value = null
+  } finally {
+    eventDetailLoading.value = false
+  }
+}
 
 // 获取账户价格数据
 const fetchAccountData = async () => {
@@ -285,61 +314,10 @@ const getConditionDataByBalance = (accountData, balance) => {
   return dataToUse ? dataToUse[balanceKey] || [] : []
 }
 
-// 获取指定账户类型的条件数据（当前选中余额）
-const getConditionData = accountData => {
-  return getConditionDataByBalance(accountData, selectedBalance.value)
-}
-
-// 各账户类型的条件数据
-const instantConditionData = computed(() => getConditionData(instantAccountData.value))
-const oneStepConditionData = computed(() => getConditionData(oneStepAccountData.value))
-const twoStepConditionData = computed(() => getConditionData(twoStepAccountData.value))
-
 // 用户是否已参与活动
 const isUserParticipated = computed(() => {
-  return promPageParticipateStore.isParticipate
+  return eventDetailData.value?.isParticipate === 1
 })
-
-// 通用数据提取函数
-const extractDataFromSteps = (conditionData, titleKey) => {
-  if (!conditionData || !conditionData.length) return []
-  return conditionData.map(stepData => {
-    const item = stepData.items.find(item => item.title === t(titleKey))
-    return item?.value || '-'
-  })
-}
-
-const extractFeesData = conditionData => {
-  if (!conditionData || !conditionData.length) return []
-  return conditionData.map(stepData => {
-    const feeItem = stepData.items.find(item => item.title === t('ACCOUNT_PRICE.TITLES.FEES'))
-    return {
-      value: feeItem?.value || '-',
-      originalPrice: feeItem?.originalPrice || ''
-    }
-  })
-}
-
-// 获取5K和10K两列数据的函数
-const getDataForBothBalances = (accountData, titleKey) => {
-  const balance5K = getConditionDataByBalance(accountData, '5K')
-  const balance10K = getConditionDataByBalance(accountData, '10K')
-
-  return {
-    '5K': extractDataFromSteps(balance5K, titleKey),
-    '10K': extractDataFromSteps(balance10K, titleKey)
-  }
-}
-
-const getFeesDataForBothBalances = accountData => {
-  const balance5K = getConditionDataByBalance(accountData, '5K')
-  const balance10K = getConditionDataByBalance(accountData, '10K')
-
-  return {
-    '5K': extractFeesData(balance5K),
-    '10K': extractFeesData(balance10K)
-  }
-}
 
 // 账户配置数据
 const accountConfigs = computed(() => [
@@ -467,104 +445,12 @@ const getAccountPriceValue = (config, balance) => {
   return '-'
 }
 
-// 各账户类型的5K和10K数据（保持向后兼容）
-const instantAccountAllData = computed(() => ({
-  fees: getFeesDataForBothBalances(instantAccountData.value),
-  maxDailyLoss: getDataForBothBalances(
-    instantAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'
-  ),
-  maxTotalLoss: getDataForBothBalances(
-    instantAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'
-  ),
-  minTradingDays: getDataForBothBalances(
-    instantAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'
-  )
-}))
-
-const oneStepAccountAllData = computed(() => ({
-  fees: getFeesDataForBothBalances(oneStepAccountData.value),
-  maxDailyLoss: getDataForBothBalances(
-    oneStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'
-  ),
-  maxTotalLoss: getDataForBothBalances(
-    oneStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'
-  ),
-  minTradingDays: getDataForBothBalances(
-    oneStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'
-  ),
-  profitTarget: getDataForBothBalances(
-    oneStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.PROFIT_TARGET'
-  )
-}))
-
-const twoStepAccountAllData = computed(() => ({
-  fees: getFeesDataForBothBalances(twoStepAccountData.value),
-  maxDailyLoss: getDataForBothBalances(
-    twoStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS'
-  ),
-  maxTotalLoss: getDataForBothBalances(
-    twoStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS'
-  ),
-  minTradingDays: getDataForBothBalances(
-    twoStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS'
-  ),
-  profitTarget: getDataForBothBalances(
-    twoStepAccountData.value,
-    'ACCOUNT_PRICE.TITLES.PROFIT_TARGET'
-  )
-}))
-
-// 为了向后兼容，保留原有的计算属性名称，但使用2-Step数据
-const feesData = computed(() => twoStepFeesData.value)
-const maxDailyLoss = computed(() => twoStepMaxDailyLoss.value)
-const maxTotalLoss = computed(() => twoStepMaxTotalLoss.value)
-const minTradingDays = computed(() => twoStepMinTradingDays.value)
-
-// 表格网格样式
-const tableGridStyle = computed(() => {
-  const numCols = currentConditionData.value.length
-  if (!numCols) return { gridTemplateColumns: '2fr' }
-  return {
-    gridTemplateColumns: `2fr repeat(${numCols}, 1fr)`
-  }
-})
-
-// 获取步骤标题
-const getStepTitle = index => {
-  if (index === currentConditionData.value.length - 1) {
-    return 'Funded Account'
-  }
-  return `Step ${index + 1}`
-}
-
-// 获取步骤副标题
-const getStepSubtitle = index => {
-  const subtitleMap = { 0: 'Challenge', 1: 'Evaluation', 2: '' }
-  return subtitleMap[index] || ''
-}
-
-// 处理余额选择点击
-const handleBalanceClick = balanceValue => {
-  if (balanceValue === selectedBalance.value) return
-  selectedBalance.value = balanceValue
-}
-
 // 买一送一的查询参数
-const challengeQuery = computed(() => ({
-  challengeType: 0, // 2-step challenge
+const getChallengeQuery = (balanceDisplay, challengeType = 0) => ({
+  challengeType: challengeType, // 根据卡片类型动态设置
   accountType: 'basic', // V Basic
-  balance: currentBalanceValue.value // 使用当前选中的余额
-}))
+  balance: formatDisplayToBalance(balanceDisplay) // 转换显示余额为数值
+})
 
 // 处理导航项点击
 const handleNavItemClick = (item, index) => {
@@ -582,18 +468,15 @@ const handleNavToggle = isOpen => {
 // 组件挂载
 onMounted(async () => {
   try {
-    // 获取活动参与数据和账户价格数据
-    await Promise.all([
-      promPageParticipateStore.fetchPromPageParticipateData({ variable: '1' }),
-      fetchAccountData()
-    ])
+    // 获取活动详情数据和账户价格数据
+    await Promise.all([fetchEventDetail(), fetchAccountData()])
   } catch (error) {
-    console.error('Failed to fetch promotion participate data:', error)
+    console.error('Failed to fetch event detail data:', error)
   }
 })
 
 // 处理开始挑战按钮点击
-const handleStartChallenge = () => {
+const handleStartChallenge = (balanceDisplay = selectedBalance.value, challengeType = 0) => {
   // 如果用户已参与，则不执行任何操作
   if (isUserParticipated.value) {
     return
@@ -610,7 +493,7 @@ const handleStartChallenge = () => {
   // 导航到添加挑战页面
   router.push({
     name: ROUTES.PC.ADD_CHALLENGE,
-    query: challengeQuery.value
+    query: getChallengeQuery(balanceDisplay, challengeType)
   })
 }
 
@@ -769,7 +652,7 @@ onUnmounted(() => {
   font-style: normal;
   line-height: normal;
   text-transform: capitalize;
-  gap: 0.3rem;
+  gap: 0.1rem;
 
   .title-icon-left {
     width: 0.69rem;
@@ -951,7 +834,7 @@ onUnmounted(() => {
   overflow: hidden;
   border-radius: 0.1rem;
   border: none;
-  background: linear-gradient(180deg, #181f5f 0%, #010017 100%);
+  background: #11143d;
 
   &.featured {
     position: relative;
@@ -991,7 +874,7 @@ onUnmounted(() => {
             background-clip: text;
             -webkit-text-fill-color: transparent;
             font-style: normal;
-            line-height: normal;
+            line-height: 1;
             text-transform: capitalize;
           }
 
@@ -1000,12 +883,6 @@ onUnmounted(() => {
           }
         }
       }
-    }
-
-    .btn-get-started {
-      background: linear-gradient(90deg, #002267 0.79%, #05f 99.9%);
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
   }
 
@@ -1200,13 +1077,22 @@ onUnmounted(() => {
         font-size: 0.1rem;
         font-weight: 500;
         text-align: center;
-        border-radius: 5.5rem;
+        border-radius: 0.32rem;
         border: 1px solid rgb(235 242 255 / 40%);
         box-shadow: 0 0 4px 0 rgb(255 255 255 / 95%) inset;
         gap: 6px;
         font-style: normal;
         line-height: normal;
         text-transform: capitalize;
+
+        .btn-get-started-text {
+          font-size: 0.12rem;
+          font-weight: 500;
+          text-align: center;
+          font-style: normal;
+          line-height: 1;
+          text-transform: capitalize;
+        }
 
         &:hover {
           opacity: 0.8;
@@ -1284,19 +1170,19 @@ onUnmounted(() => {
   }
 
   .content-area {
-    padding: 1rem 0.5rem;
+    padding: 0.5rem;
   }
 
   .section-title {
     font-size: 0.3rem;
     margin-bottom: 0.25rem;
-    gap: 0.2rem;
+    gap: 0.1rem;
   }
 
   // Instructions 移动端样式
   .instructions-section {
     max-width: 8rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
   }
 
   .instructions-subtitle {
@@ -1379,6 +1265,19 @@ onUnmounted(() => {
   .account-card {
     padding: 0.3rem;
 
+    // 重新排列卡片顺序：featured卡片在移动端排第一
+    &.instant-account {
+      order: 2;
+    }
+
+    &.two-step-account {
+      order: 1; // featured卡片排第一
+    }
+
+    &.one-step-account {
+      order: 3;
+    }
+
     .account-header {
       margin-bottom: 0.25rem;
 
@@ -1437,46 +1336,6 @@ onUnmounted(() => {
     // 移动端reward行特殊样式 - 移除底部边框
     .table-row.reward-row {
       border-bottom: none;
-    }
-
-    // 移动端按钮行特殊样式
-    .table-row.button-row {
-      border-bottom: none;
-      border-top: none;
-      padding-top: 0.15rem;
-
-      .row-value {
-        padding: 0;
-
-        .btn-get-started {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          width: 100%;
-          max-width: 0.8rem;
-          height: 0.26rem;
-          background: linear-gradient(
-            97deg,
-            rgb(231 239 255 / 18%) 12.23%,
-            rgb(231 239 255 / 2%) 93.6%
-          );
-          color: #fff;
-          font-size: 0.1rem;
-          font-weight: 500;
-          text-align: center;
-          border-radius: 5.5rem;
-          border: 1px solid rgb(235 242 255 / 40%);
-          box-shadow: 0 0 4px 0 rgb(255 255 255 / 95%) inset;
-          gap: 6px;
-          font-style: normal;
-          line-height: normal;
-          text-transform: capitalize;
-
-          &:hover {
-            opacity: 0.8;
-          }
-        }
-      }
     }
 
     // 移动端5K列高亮文字样式

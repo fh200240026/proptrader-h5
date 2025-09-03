@@ -66,8 +66,8 @@ const handleResize = () => {
   screenWidth.value = newWidth
 
   // 基于浏览器宽度的自动折叠逻辑
-  // 1160px(内容宽度) + 318px(侧边栏宽度) = 1478px
-  const minRequiredWidth = 1478
+  // 1160px(内容宽度) + 318px * 2 (侧边栏宽度) = 1796px
+  const minRequiredWidth = 1796
 
   if (newWidth < minRequiredWidth && isOpen.value) {
     // 宽度不足时自动关闭
