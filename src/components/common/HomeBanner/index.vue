@@ -94,12 +94,18 @@ const PromotionExtraOff50 = defineAsyncComponent(
   () => import('./promotion-banner/PromotionExtraOff50.vue')
 )
 
+const PromotionBuyOneGetOne = defineAsyncComponent(
+  () => import('./promotion-banner/PromotionBuyOneGetOne.vue')
+)
+
 // bannerId到组件的映射表
 const promotionIdToComponentMap = {
-  '1928326217374760961': PromotionFree1000,
+  // '1928326217374760961': PromotionFree1000,
+  '1928326217374760961': PromotionBuyOneGetOne,
   '1934116029532934146': PromotionStarForm,
   '1923254591629246465': PromotionService,
   '1953005470909411329': PromotionExtraOff50
+  // '1963163644926980098': PromotionBuyOneGetOne
 }
 
 // 解析推广组件
@@ -152,6 +158,11 @@ defineOptions({
   width: 100%;
   padding: 0 14px;
   margin-bottom: 20px;
+  font-family: Poppins;
+
+  *:not(.van-icon, .van-icon *) {
+    font-family: Poppins;
+  }
 }
 
 .promotion-swiper {
