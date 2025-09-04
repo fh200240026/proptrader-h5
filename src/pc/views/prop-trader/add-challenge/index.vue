@@ -578,6 +578,9 @@ const addChallengeLoading = ref(false)
 const actualAmountLoading = ref(false)
 const paymentMethodsLoading = ref(false)
 
+// 添加一个标志位，用于防止watch触发多次
+const isInitializing = ref(false)
+
 // KYC相关状态
 const showKycDialog = ref(false)
 const kycStatus = ref(0)
@@ -1405,14 +1408,10 @@ const setSelectedCoupon = async couponId => {
     // 如果找到匹配的优惠券，设置对应的挑战类型
     if (matchedCoupon.challengeType !== undefined) {
       // 根据优惠券的challengeType设置正确的挑战类型
-      if (matchedCoupon.challengeType === 1) {
-        formData.challengeType = 1 // 一步挑战
-      } else if (matchedCoupon.challengeType === 3) {
-        formData.challengeType = 3 // instant挑战
-      } else if (matchedCoupon.challengeType === 4) {
-        formData.challengeType = 4 // climber挑战
+      if (matchedCoupon.challengeType === 2) {
+        formData.challengeType = 0
       } else {
-        formData.challengeType = 0 // 两步挑战
+        formData.challengeType = matchedCoupon.challengeType
       }
     }
 
@@ -1462,6 +1461,7 @@ const setSelectedCoupon = async couponId => {
 // Initialize data
 const initializeData = async () => {
   try {
+    isInitializing.value = true
     balanceAmountsLoading.value = true
 
     // 检查路由参数中是否有优惠券ID
@@ -1510,6 +1510,7 @@ const initializeData = async () => {
     ElMessage.error('Failed to load account data')
   } finally {
     balanceAmountsLoading.value = false
+    isInitializing.value = false
   }
 }
 
@@ -1539,6 +1540,9 @@ const normalInitialization = async () => {
 watch(
   () => formData.challengeType,
   async newType => {
+    // 如果正在初始化，不触发监听器
+    if (isInitializing.value) return
+
     try {
       balanceAmountsLoading.value = true
       // 清空已选择的优惠券

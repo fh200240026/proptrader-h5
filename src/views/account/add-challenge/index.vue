@@ -1366,15 +1366,14 @@ const setSelectedCoupon = async couponId => {
   // 在优惠券列表中查找匹配的优惠券
   const matchedCoupon = myCouponsStore.myCoupons?.data?.find(coupon => coupon.id === couponId)
   if (matchedCoupon) {
+    console.log('matchedCoupon: ', matchedCoupon)
     // 如果找到匹配的优惠券，设置对应的挑战类型
     if (matchedCoupon.challengeType !== undefined) {
       // 根据优惠券的challengeType设置正确的挑战类型
-      // 当challengeType为1时，选择一步挑战
-      // 当challengeType为0或2时，选择两步挑战（阶段2）
-      if (matchedCoupon.challengeType === 1) {
-        formData.challengeType = 1 // 一步挑战
+      if (matchedCoupon.challengeType === 2) {
+        formData.challengeType = 0
       } else {
-        formData.challengeType = 0 // 两步挑战
+        formData.challengeType = matchedCoupon.challengeType
       }
     }
 
