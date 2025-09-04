@@ -100,12 +100,11 @@ const PromotionBuyOneGetOne = defineAsyncComponent(
 
 // bannerId到组件的映射表
 const promotionIdToComponentMap = {
-  // '1928326217374760961': PromotionFree1000,
-  '1928326217374760961': PromotionBuyOneGetOne,
+  '1928326217374760961': PromotionFree1000,
   '1934116029532934146': PromotionStarForm,
   '1923254591629246465': PromotionService,
-  '1953005470909411329': PromotionExtraOff50
-  // '1963163644926980098': PromotionBuyOneGetOne
+  '1953005470909411329': PromotionExtraOff50,
+  '1963163644926980098': PromotionBuyOneGetOne
 }
 
 // 解析推广组件

@@ -147,6 +147,14 @@
                   <!-- 账户特性说明 -->
                   <div class="account-features">
                     <div v-if="type.value === 'basic'" class="features-basic">
+                      <div v-if="formData.challengeType !== 3" class="feature-item error-item">
+                        <el-icon class="error-icon" color="#fff"><Close /></el-icon>
+                        <span>{{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}</span>
+                      </div>
+                      <div v-if="formData.challengeType !== 3" :class="['feature-item error-item']">
+                        <el-icon class="error-icon" color="#fff"><Close /></el-icon>
+                        <span>{{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}</span>
+                      </div>
                       <div class="feature-item">
                         <el-icon class="success-icon" color="#fff"><Check /></el-icon>
                         <span>{{ t('HOME.ACCOUNTSIZE.LEVERAGE_1_100') }}</span>
@@ -536,7 +544,7 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick, reactive, watch } 
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElDialog } from 'element-plus'
-import { WarningFilled, Back, Check, CircleCheckFilled } from '@element-plus/icons-vue'
+import { WarningFilled, Back, Check, Close, CircleCheckFilled } from '@element-plus/icons-vue'
 import { ROUTES } from '@/constants/routes'
 import { BACK_ORIGIN_IFRAME_KEYS } from '@/constants/texts'
 import { useAccountPriceStore } from '@/stores/account-price'
@@ -1923,8 +1931,16 @@ defineOptions({
               font-size: 14px;
             }
 
+            .error-icon {
+              font-size: 14px;
+            }
+
             &.disabled-item {
               opacity: 0.5;
+            }
+
+            &.error-item {
+              opacity: 0.7;
             }
           }
         }

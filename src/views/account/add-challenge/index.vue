@@ -246,6 +246,14 @@
                     <van-icon name="success" class="success-icon" />
                     {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.BASIC.DETAIL') }}
                   </div>
+                  <div v-if="formData.challengeType !== 3" class="option-detail cross">
+                    <van-icon name="cross" class="success-icon" />
+                    {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
+                  </div>
+                  <div v-if="formData.challengeType !== 3" class="option-detail cross">
+                    <van-icon name="cross" class="success-icon" />
+                    {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
+                  </div>
                 </div>
                 <div
                   v-if="formData.challengeType !== 0 || formData.balance !== 1000"
@@ -273,11 +281,11 @@
                     <van-icon name="success" class="success-icon" />
                     {{ t('ADD_CHALLENGE.ACCOUNT_TYPES.PRO.DETAIL') }}
                   </div>
-                  <div class="option-detail">
+                  <div v-if="formData.challengeType !== 3" class="option-detail">
                     <van-icon name="success" class="success-icon" />
                     {{ t('HOME.ACCOUNTSIZE.OVERNIGHT_WEEKEND') }}
                   </div>
-                  <div class="option-detail">
+                  <div v-if="formData.challengeType !== 3" class="option-detail">
                     <van-icon name="success" class="success-icon" />
                     {{ t('HOME.ACCOUNTSIZE.DURING_NEWS_RELEASES') }}
                   </div>
@@ -2379,6 +2387,10 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
 
           .success-icon {
             font-size: 10px;
+          }
+
+          &.cross {
+            opacity: 0.7;
           }
         }
 
