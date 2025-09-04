@@ -56,7 +56,7 @@
 
                   <!-- 表头 -->
                   <div class="table-header">
-                    <div class="header-label">Equity Comparison</div>
+                    <div class="header-label"></div>
                     <div class="header-column">5K</div>
                     <div class="header-column">10K</div>
                   </div>
