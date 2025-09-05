@@ -257,7 +257,15 @@ const changeLanguage = code => {
 // 获取当前语言的国旗图标
 const currentLanguageFlag = computed(() => getFlagIcon(currentLocale.value))
 
-const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+let token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+const isLoggedIn = ref(false)
+
+// 检查登录状态
+const checkLoginStatus = () => {
+  token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  isLoggedIn.value = !!token
+}
+
 const menuList = computed(() => {
   const arr = [
     {
@@ -318,7 +326,7 @@ const menuList = computed(() => {
     }
   ]
 
-  if (token) {
+  if (isLoggedIn) {
     arr.push({
       icon: iconLogout,
       text: t('MENU.LOGOUT'),
@@ -407,7 +415,7 @@ onMounted(async () => {
 watch(
   () => props.modelValue,
   async (newValue, oldValue) => {
-    const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+    checkLoginStatus()
     // 只有当菜单从关闭变为打开时
     if (newValue && !oldValue) {
       if (token) {

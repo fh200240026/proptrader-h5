@@ -1807,7 +1807,7 @@ const isSingleStepChallenge = account => {
 
 <style lang="scss" scoped>
 .account-list-v2 {
-  padding: 25px 14px;
+  padding: 0 14px 25px;
   background: $primary-color-background;
   font-family: Poppins;
 

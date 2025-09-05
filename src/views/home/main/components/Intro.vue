@@ -39,9 +39,13 @@ import { useTopTickerBar } from '@/composables/useTopTickerBar'
 const router = useRouter()
 const eventListStore = useEventListStore()
 import { useHomeNewStore } from '@/stores/home-new'
+import { storeToRefs } from 'pinia'
 
 const homeNewStore = useHomeNewStore()
-const homeData = computed(() => homeNewStore.homeData)
+const homeData = computed(() => {
+  checkLoginStatus()
+  return homeNewStore.homeData
+})
 
 // 顶部公告条状态
 const { showTopTickerBar } = useTopTickerBar()
