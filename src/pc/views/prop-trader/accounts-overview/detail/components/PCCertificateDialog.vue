@@ -34,6 +34,29 @@
               <div class="recognition">
                 {{ getRecognitionText }}
               </div>
+
+              <div class="signature-section">
+                <div class="date-section">
+                  <div class="account-amount">${{ account?.balance || 'Account Amount' }}</div>
+                  <!-- <div class="account-amount">&nbsp;</div> -->
+                  <div class="divider"></div>
+                  <div class="account-label">
+                    {{ t('CERTIFICATE.DIALOG.LABELS.ACCOUNT_AMOUNT') }}
+                  </div>
+                </div>
+
+                <!-- <div class="date-section">
+                <div class="date">{{ formatDate }}</div>
+                <div class="divider"></div>
+                <div class="date-label">{{ t('CERTIFICATE.DIALOG.LABELS.DATE') }}</div>
+              </div> -->
+
+                <div class="ceo-section">
+                  <div class="ceo-name">Jonny</div>
+                  <div class="divider"></div>
+                  <div class="ceo-label">{{ t('CERTIFICATE.DIALOG.CEO') }}</div>
+                </div>
+              </div>
             </div>
 
             <div class="qrcode-container">
@@ -45,27 +68,6 @@
                 class="qrcode"
               ></qrcode-vue>
               <img class="qrcode-logo" src="@/assets/images/logo/logo-v-color.png" alt="V" />
-            </div>
-
-            <div class="signature-section">
-              <div class="date-section">
-                <div class="account-amount">${{ account?.balance || 'Account Amount' }}</div>
-                <!-- <div class="account-amount">&nbsp;</div> -->
-                <div class="divider"></div>
-                <div class="account-label">{{ t('CERTIFICATE.DIALOG.LABELS.ACCOUNT_AMOUNT') }}</div>
-              </div>
-
-              <!-- <div class="date-section">
-                <div class="date">{{ formatDate }}</div>
-                <div class="divider"></div>
-                <div class="date-label">{{ t('CERTIFICATE.DIALOG.LABELS.DATE') }}</div>
-              </div> -->
-
-              <div class="ceo-section">
-                <div class="ceo-name">Jonny</div>
-                <div class="divider"></div>
-                <div class="ceo-label">{{ t('CERTIFICATE.DIALOG.CEO') }}</div>
-              </div>
             </div>
 
             <!-- <div class="welcome-text">
@@ -325,7 +327,6 @@ const saveImage = async () => {
       flex-direction: column;
       align-items: flex-start;
       width: 412px;
-      margin-top: 15px;
 
       .presented-to {
         color: #000;
@@ -337,18 +338,18 @@ const saveImage = async () => {
       }
 
       .user-name {
-        // background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
-        background: transparent;
-
-        // background: #000;
-        color: $primary-color;
-        font-size: 25px;
+        color: #000;
+        font-size: 20px;
         font-weight: 800;
         text-align: left;
         line-height: normal;
         margin-bottom: 15px;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
+        max-width: 310px;
+
+        // background: transparent;
+        // background: linear-gradient(180deg, #fff 14%, #fff56a 82%);
+        // background-clip: text;
+        // -webkit-text-fill-color: transparent;
       }
 
       .description {
@@ -428,10 +429,10 @@ const saveImage = async () => {
     }
 
     .signature-section {
-      position: absolute;
-      right: 20px;
-      bottom: 55px;
-      left: 20px;
+      // position: absolute;
+      // right: 20px;
+      // bottom: 55px;
+      // left: 20px;
       display: flex;
 
       // justify-content: space-between;
@@ -439,7 +440,7 @@ const saveImage = async () => {
       align-items: center;
       gap: 50px;
       width: 412px;
-      margin: 24px auto;
+      margin: 18px auto;
 
       .date-section,
       .ceo-section {

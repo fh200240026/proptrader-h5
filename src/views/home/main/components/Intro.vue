@@ -36,14 +36,12 @@ import { ROUTES } from '@/constants/routes'
 import { detectDeviceType } from '@/composables/useDeviceType'
 import { useEventListStore } from '@/stores/event-list'
 import { useTopTickerBar } from '@/composables/useTopTickerBar'
-
 const router = useRouter()
 const eventListStore = useEventListStore()
-import { storeToRefs } from 'pinia'
 import { useHomeNewStore } from '@/stores/home-new'
 
 const homeNewStore = useHomeNewStore()
-const { homeData } = storeToRefs(homeNewStore)
+const homeData = computed(() => homeNewStore.homeData)
 
 // 顶部公告条状态
 const { showTopTickerBar } = useTopTickerBar()
@@ -59,7 +57,7 @@ const hasBanners = computed(() => {
 
 // 是否展示free
 const showFree = computed(() => {
-  return homeData.value?.banners?.some(item => item.id === '1928326217374760961')
+  return homeData.banners?.some(item => item.id === '1928326217374760961')
 })
 
 // 检查登录状态
@@ -267,7 +265,7 @@ defineOptions({
   }
 
   .intro-container.has-top-ticker.has-ticker-bar {
-    padding-top: 112px; // 40px 原始padding + 42px 顶部公告条高度 + 30px TopTickerBar高度(376px屏幕下)
+    padding-top: 82px; // 40px 原始padding + 42px 顶部公告条高度 + 30px TopTickerBar高度(376px屏幕下)
   }
 }
 </style>
