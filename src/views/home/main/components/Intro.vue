@@ -41,17 +41,20 @@ const eventListStore = useEventListStore()
 import { useHomeNewStore } from '@/stores/home-new'
 import { storeToRefs } from 'pinia'
 
+const props = defineProps({
+  isLoggedIn: {
+    type: Boolean,
+    default: false
+  }
+})
+
 const homeNewStore = useHomeNewStore()
 const homeData = computed(() => {
-  checkLoginStatus()
   return homeNewStore.homeData
 })
 
 // 顶部公告条状态
 const { showTopTickerBar } = useTopTickerBar()
-
-// 响应式状态
-const isLoggedIn = ref(false)
 
 // 判断是否有活动横幅数据
 const hasBanners = computed(() => {
@@ -61,14 +64,8 @@ const hasBanners = computed(() => {
 
 // 是否展示free
 const showFree = computed(() => {
-  return homeData.banners?.some(item => item.id === '1928326217374760961')
+  return homeData.value.banners?.some(item => item.id === '1928326217374760961')
 })
-
-// 检查登录状态
-const checkLoginStatus = () => {
-  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
-  isLoggedIn.value = !!token
-}
 
 // 处理登录点击
 const handleLogin = () => {
@@ -96,10 +93,7 @@ const handleChallenge = balance => {
   })
 }
 
-// 组件挂载时检查登录状态
-onMounted(() => {
-  checkLoginStatus()
-})
+onMounted(() => {})
 
 defineOptions({
   name: 'Intro'

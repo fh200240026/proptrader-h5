@@ -14,7 +14,7 @@
         <!-- <banner /> -->
         <!-- <why-choose-us /> -->
         <!-- <secondary-banner /> -->
-        <intro />
+        <intro :is-logged-in="isLoggedIn" />
         <promotion-banner />
         <secondary-banner />
         <download-platforms />
@@ -78,6 +78,14 @@ const router = useRouter()
 const route = useRoute()
 const showAdDialog = ref(false) // 初始设置为false，不显示AdDialog
 const isPC = _isPCDevice()
+const isLoggedIn = ref(false)
+
+// 检查登录状态
+const checkLoginStatus = () => {
+  const token = Cookies.get('VEBSON_PROP_TRADER_TOKEN')
+  isLoggedIn.value = !!token
+}
+
 // 获取首页数据
 const fetchAllHomeData = async () => {
   try {
@@ -102,12 +110,14 @@ const sendBurialPoint = () => {}
 
 // 在组件挂载时获取数据
 onMounted(async () => {
+  checkLoginStatus()
   await fetchAllHomeData()
   // 发送埋点数据
   sendBurialPoint()
 })
 
 onActivated(async () => {
+  checkLoginStatus()
   await fetchAllHomeData()
 })
 </script>
