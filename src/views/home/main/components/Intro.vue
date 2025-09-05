@@ -255,7 +255,7 @@ defineOptions({
 
 // 同时有顶部公告条和TopTickerBar时的padding
 .intro-container.has-top-ticker.has-ticker-bar {
-  padding-top: 114px; // 40px 原始padding + 42px 顶部公告条高度 + 32px TopTickerBar高度
+  // padding-top: 114px; // 40px 原始padding + 42px 顶部公告条高度 + 32px TopTickerBar高度
 }
 
 // 响应式调整以适配TopTickerBar的高度变化
@@ -265,7 +265,7 @@ defineOptions({
   }
 
   .intro-container.has-top-ticker.has-ticker-bar {
-    padding-top: 82px; // 40px 原始padding + 42px 顶部公告条高度 + 30px TopTickerBar高度(376px屏幕下)
+    // padding-top: 114px; // 40px 原始padding + 42px 顶部公告条高度 + 30px TopTickerBar高度(376px屏幕下)
   }
 }
 </style>

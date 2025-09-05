@@ -1207,7 +1207,8 @@ onUnmounted(() => {
 
   .steps-container {
     flex-direction: column;
-    margin: 0.4rem 0 0;
+    width: clamp(3.7rem, 100%, 5.4rem);
+    margin: 0.4rem auto 0;
     padding: 0.3rem 0.4rem;
     border-radius: 0.15rem;
     background: rgb(45 49 61 / 30%);

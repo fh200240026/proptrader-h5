@@ -16,6 +16,7 @@
         <!-- <secondary-banner /> -->
         <intro />
         <promotion-banner />
+        <secondary-banner />
         <download-platforms />
         <account-size />
         <trader-testimonials />
@@ -43,10 +44,10 @@ import Guide from '@/components/common/Guide/index.vue'
 import AccountSize from './components/AccountSize.vue'
 import Intro from './components/Intro.vue'
 import PromotionBanner from '@/components/common/HomeBanner/index.vue'
+import SecondaryBanner from '@/components/common/HomeBanner/SecondaryBanner.vue'
 import DownloadPlatforms from './components/DownloadPlatforms.vue'
 import Notification from './components/Notification.vue'
 import Banner from './components/Banner.vue'
-import SecondaryBanner from './components/SecondaryBanner.vue'
 import WhyChooseUs from './components/WhyChooseUs.vue'
 import TraderTestimonials from './components/TraderTestimonials.vue'
 import TradingPlatforms from './components/TradingPlatforms.vue'

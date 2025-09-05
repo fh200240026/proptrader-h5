@@ -156,7 +156,7 @@ defineOptions({
   position: relative;
   width: 100%;
   padding: 0 14px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   font-family: Poppins;
 
   *:not(.van-icon, .van-icon *) {
@@ -176,6 +176,12 @@ defineOptions({
   aspect-ratio: 347 / 132;
   overflow: hidden;
   border-radius: 10px;
+
+  // border: 1px solid red;
+
+  border: 0.426px solid rgb(76 84 100 / 50%);
+
+  // background: linear-gradient(107deg, #00050e 1.85%, #130673 100%);
 }
 
 // Loading样式
