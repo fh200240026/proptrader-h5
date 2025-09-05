@@ -10,6 +10,9 @@ export const CURRENCY_UNITS = {
   7: 'USD', // Perfect Money
   8: 'USD', // VISA
   11: 'THB', // 泰铢
+  16: 'PHP', // 菲律宾比索
+  17: 'MXN', // 墨西哥比索
+  18: 'GHS', // 加纳塞地
   99: 'USD' // Local Transfer
 }
 

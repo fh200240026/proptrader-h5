@@ -1260,6 +1260,10 @@ export const TEXTS = {
           HINT_KES: '12位数字，以2541或2547开头',
           HINT_EGP: '11位数字，以01开头'
         },
+        BANK_ACCOUNT_TYPE: {
+          LABEL: '银行账户类型',
+          PLACEHOLDER: '请选择'
+        },
         SAVE: '保存',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: '数字货币',

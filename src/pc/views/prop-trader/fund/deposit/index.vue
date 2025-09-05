@@ -40,6 +40,13 @@ import THB from '@/assets/images/deposit/Logo-THB.png'
 import local from '@/assets/images/deposit/local.png'
 import paypal from '@/assets/images/deposit/paypal.png'
 import egp from '@/assets/images/payment-methods-egp.png'
+import php from '@/assets/images/payment-methods-php.png'
+import mxn from '@/assets/images/payment-methods-mxn.png'
+import airteltigo from '@/assets/images/payment-methods-airteltigo.png'
+import mtn from '@/assets/images/payment-methods-mtn.png'
+import telecel from '@/assets/images/payment-methods-telecel.png'
+import bkash from '@/assets/images/payment-methods-bkash.png'
+import nagad from '@/assets/images/payment-methods-nagad.png'
 import ChooseItem from './Choose.vue'
 import FormItem from './FormItem.vue'
 const dialogVisible = ref(false)
@@ -106,6 +113,34 @@ const getImgList = currency => {
     {
       key: 14,
       img: egp
+    },
+    {
+      key: 16,
+      img: php
+    },
+    {
+      key: 17,
+      img: mxn
+    },
+    {
+      key: 18,
+      img: airteltigo
+    },
+    {
+      key: 18,
+      img: mtn
+    },
+    {
+      key: 18,
+      img: telecel
+    },
+    {
+      key: 15,
+      img: bkash
+    },
+    {
+      key: 15,
+      img: nagad
     },
     {
       key: 99,

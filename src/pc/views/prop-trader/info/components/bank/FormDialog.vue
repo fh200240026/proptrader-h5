@@ -62,6 +62,25 @@
       </el-form-item>
       <template v-if="formData.type === ACCOUNT_TYPE.BANK_CARD">
         <el-form-item
+          v-if="formData.currency === 17"
+          :label="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL')"
+          prop="accountType"
+        >
+          <!-- 银行账户类型 - 仅墨西哥货币类型显示 -->
+          <el-select
+            v-model="formData.accountType"
+            clearable
+            :placeholder="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.PLACEHOLDER')"
+          >
+            <el-option
+              v-for="option in bankAccountTypeOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item
           v-if="showBankNameField"
           :label="t('ME.BANK.ADD_BANK.BANK_NAME.LABEL')"
           prop="bankName"
@@ -94,7 +113,7 @@
           />
         </el-form-item>
         <el-form-item
-          v-if="formData.currency !== 12 && formData.currency !== 14"
+          v-if="formData.currency !== 12 && formData.currency !== 14 && formData.currency !== 18"
           :label="t('ME.BANK.ADD_BANK.ACCOUNT_NUMBER.LABEL')"
           prop="accountNo"
         >
@@ -126,11 +145,11 @@
           />
         </el-form-item>
         <el-form-item
-          v-if="formData.currency === 12 || formData.currency === 14"
+          v-if="formData.currency === 12 || formData.currency === 14 || formData.currency === 18"
           label="Mobile"
           prop="mobile"
         >
-          <!-- Mobile输入框 - 仅肯尼亚和埃及货币类型显示 -->
+          <!-- Mobile输入框 - 仅肯尼亚、埃及和加纳货币类型显示 -->
           <el-input
             v-model="formData.mobile"
             clearable
@@ -203,7 +222,8 @@ const defaultFormData = {
   accountNo: '',
   ifsc: '',
   city: '',
-  mobile: ''
+  mobile: '',
+  accountType: '' // 银行账户类型 - 墨西哥专用
 }
 const formData = reactive({
   ...defaultFormData
@@ -300,6 +320,13 @@ const rules = {
       required: true,
       message: 'Mobile',
       trigger: 'blur'
+    }
+  ],
+  accountType: [
+    {
+      required: true,
+      message: t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL'),
+      trigger: 'change'
     }
   ]
 }
@@ -402,6 +429,12 @@ const showIfscField = computed(() => {
   return formData.type === ACCOUNT_TYPE.BANK_CARD && formData.currency === 2
 })
 
+// 银行账户类型选项 - 墨西哥专用
+const bankAccountTypeOptions = [
+  { label: 'DebitCard', value: 1 },
+  { label: 'CLABE', value: 2 }
+]
+
 // Mobile格式错误状态
 const mobileFormatError = ref('')
 
@@ -424,12 +457,18 @@ const validateMobileFormat = () => {
   else if (formData.currency === 14) {
     isValid = /^\d{11}$/.test(formData.mobile) && formData.mobile.startsWith('01')
   }
+  // GHS: 检查是否为12位纯数字且以233开头
+  else if (formData.currency === 18) {
+    isValid = /^\d{12}$/.test(formData.mobile) && formData.mobile.startsWith('233')
+  }
 
   if (!isValid) {
     if (formData.currency === 12) {
       mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_KES')
     } else if (formData.currency === 14) {
       mobileFormatError.value = t('ME.BANK.ADD_BANK.MOBILE.HINT_EGP')
+    } else if (formData.currency === 18) {
+      mobileFormatError.value = 'Please enter a 12-digit mobile phone number starting with 233'
     }
   } else {
     mobileFormatError.value = ''
@@ -442,6 +481,8 @@ const getMobilePlaceholder = () => {
     return t('ME.BANK.ADD_BANK.MOBILE.HINT_KES')
   } else if (formData.currency === 14) {
     return t('ME.BANK.ADD_BANK.MOBILE.HINT_EGP')
+  } else if (formData.currency === 18) {
+    return 'Please enter a 12-digit mobile phone number starting with 233'
   }
   return t('ME.BANK.ADD_BANK.MOBILE.PLACEHOLDER')
 }
@@ -478,9 +519,26 @@ const handleSubmit = async () => {
           return
         }
         submitData.accountNo = formData.mobile
+      } else if (formData.currency === 18) {
+        // 当货币类型为 GHS 时，验证Mobile格式并添加银行名称、账户名称
+        validateMobileFormat()
+        if (mobileFormatError.value) {
+          ElMessage.error(mobileFormatError.value)
+          return
+        }
+        const data = bankNameOptions.value.find(item => item.value === formData.bankName)
+        submitData.bankName = formData.bankName
+        submitData.bankCode = data?.bankCode
+        submitData.accountName = formData.accountName
+        submitData.accountNo = formData.mobile
       } else {
-        // 当货币类型不为 INR、KES 和 EGP 时，添加银行名称
-        if (formData.currency !== 2 && formData.currency !== 12 && formData.currency !== 14) {
+        // 当货币类型不为 INR、KES、EGP 和 GHS 时，添加银行名称
+        if (
+          formData.currency !== 2 &&
+          formData.currency !== 12 &&
+          formData.currency !== 14 &&
+          formData.currency !== 18
+        ) {
           const data = bankNameOptions.value.find(item => item.value === formData.bankName)
           submitData.bankName = formData.bankName
           submitData.bankCode = data?.bankCode
@@ -494,6 +552,10 @@ const handleSubmit = async () => {
         // 当货币类型为 THB 时，添加城市
         if (formData.currency === 11) {
           submitData.city = formData.city
+        }
+        // 当货币类型为 MXN 时，添加银行账户类型
+        if (formData.currency === 17) {
+          submitData.accountType = formData.accountType
         }
       }
     }

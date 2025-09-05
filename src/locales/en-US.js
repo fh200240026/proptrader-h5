@@ -1285,6 +1285,10 @@ Consistency Score =(1-(800/1400))x100 = 43%.）`
           HINT_KES: '12-digit number prefixed with 2541 or 2547',
           HINT_EGP: '11-digit phone number starting with 01'
         },
+        BANK_ACCOUNT_TYPE: {
+          LABEL: 'Bank Account Type',
+          PLACEHOLDER: 'Please select'
+        },
         SAVE: 'Save',
         ACCOUNT_TYPES: {
           DIGITAL_CURRENCY: 'Digital currency',

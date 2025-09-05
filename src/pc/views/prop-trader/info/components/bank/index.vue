@@ -61,6 +61,19 @@
         min-width="200"
         align="center"
       ></el-table-column>
+      <!-- <el-table-column
+        prop="accountType"
+        :label="t('ME.BANK.ADD_BANK.BANK_ACCOUNT_TYPE.LABEL')"
+        min-width="120"
+        align="center"
+      >
+        <template #default="scope">
+          <span v-if="scope.row.currency === 17 && scope.row.accountType">
+            {{ getAccountTypeText(scope.row.accountType) }}
+          </span>
+          <span v-else>-</span>
+        </template>
+      </el-table-column> -->
       <el-table-column prop="state" :label="t('ME.BANK.STATUS')" min-width="100" align="center">
         <template #default="scope">
           <div>
@@ -144,6 +157,15 @@ const handleChangeState = async (newState, bank) => {
 const open = ref(false)
 const handleAdd = () => {
   open.value = true
+}
+
+// 获取银行账户类型文本
+const getAccountTypeText = accountType => {
+  const typeMap = {
+    1: 'DebitCard',
+    2: 'CLABE'
+  }
+  return typeMap[accountType] || ''
 }
 
 onMounted(() => {
