@@ -42,6 +42,7 @@ const transformApiData = (response = {}) => {
           type: item.type || '',
           typeStr: item.typeStr || '',
           discountRate: item.discountRate || 0,
+          challengeType: item.challengeType || 0,
           state: item.state,
           stateStr: item.stateStr || '',
           expirationTime: item.expirationTime || '',
