@@ -84,8 +84,8 @@
 
                   <div class="table-row reward-row">
                     <div class="row-label">Instant Reward</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 5K*2</div>
-                    <div class="row-value reward">Buy 1 Free 1 Get 10K*2</div>
+                    <div class="row-value reward">Buy 1 Free 1<br />Get 5K*2</div>
+                    <div class="row-value reward">Buy 1 Free 1<br />Get 10K*2</div>
                   </div>
 
                   <div class="table-row button-row">
@@ -530,7 +530,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 7rem;
+  height: 5.8rem;
   padding: 0 0.2rem;
   text-align: left;
   background-image: url('@/assets/images/promotion/buy1get1/banner-background.webp');
@@ -1039,6 +1039,8 @@ onUnmounted(() => {
       text-transform: capitalize;
 
       &.price {
+        font-size: 0.14rem;
+        font-weight: 600;
       }
 
       &.reward {

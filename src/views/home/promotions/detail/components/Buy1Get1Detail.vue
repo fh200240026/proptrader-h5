@@ -854,6 +854,11 @@ onMounted(async () => {
       line-height: 120%; /* 14.4px */
       text-transform: capitalize;
 
+      &.price {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
       &.reward {
         line-height: 1.2;
       }

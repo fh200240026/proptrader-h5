@@ -1437,6 +1437,9 @@ const setSelectedCoupon = async couponId => {
       ftmoChallengeOrderId: ftmoChallengeOrderId
     })
 
+    // 根据挑战类型设置合适的账户类型
+    setAccountType()
+
     // 如果优惠券有适用产品，自动选择账户规格最小的那个价格
     if (matchedCoupon.applicableProduct) {
       // 从applicableProduct字段中解析出所有适用的账户规格并转为数字
