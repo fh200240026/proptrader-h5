@@ -106,11 +106,17 @@
             <div
               v-for="b in balanceOptions"
               :key="b"
-              class="balance-option"
-              :class="{ active: selectedBalance === b }"
-              @click="handleBalanceClick(b)"
+              class="balance-option-wrapper"
+              :class="{ 'has-tag': shouldShowPromotionTag(b) }"
             >
-              ${{ b }}
+              <div
+                class="balance-option"
+                :class="{ active: selectedBalance === b }"
+                @click="handleBalanceClick(b)"
+              >
+                ${{ b }}
+              </div>
+              <PromotionTag v-if="shouldShowPromotionTag(b)" />
             </div>
           </div>
         </div>
@@ -623,6 +629,7 @@ import ActionButton from '@/pc/components/common/ActionButton.vue'
 import PdfPreviewDialog from '@/pc/components/common/PdfPreviewDialog.vue'
 import MobileAccountTable from './MobileAccountTable.vue'
 import InfoPopover from '@/pc/components/common/InfoPopover.vue'
+import PromotionTag from '@/components/common/PromotionTag.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
 import { QuestionFilled } from '@element-plus/icons-vue'
@@ -1198,7 +1205,16 @@ const feesData = computed(() => {
 
 const currentPrice = computed(() => feesData.value[0]?.value || '-')
 
-// 购买按钮文案：当原生价格为0时显示“免费挑战”
+// 判断是否显示PromotionTag标签
+const shouldShowPromotionTag = computed(() => {
+  return balance => {
+    const isPromotionBalance = balance === '5K' || balance === '10K'
+    const isNotClimberPhase = selectedPhase.value !== 'climber'
+    return isPromotionBalance && isNotClimberPhase
+  }
+})
+
+// 购买按钮文案：当原生价格为0时显示"免费挑战"
 const purchaseButtonText = computed(() => {
   const raw = Number(
     String(currentPrice.value)
@@ -1756,6 +1772,19 @@ const verticalLineStyles = computed(() => {
   }
 }
 
+.balance-option-wrapper {
+  position: relative; /* 为每个选项提供定位上下文 */
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-width: fit-content;
+  z-index: 1; /* 确保选项本身不被遮挡 */
+
+  .promotion-tag-wrapper {
+    margin: -0.05rem 0 0 -0.25rem;
+    transform: scale(0.7);
+  }
+}
+
 .balance-option {
   flex-shrink: 0;
   white-space: nowrap;
@@ -1763,6 +1792,7 @@ const verticalLineStyles = computed(() => {
 }
 
 .balance-container {
+  position: relative; /* 作为绝对定位标签的最外层定位上下文 */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1772,13 +1802,16 @@ const verticalLineStyles = computed(() => {
   gap: 0.16rem;
   border-radius: 0.56rem;
   border: 0.01rem solid rgb(76 84 100 / 50%);
+  overflow: visible; /* 确保容器不遮挡标签 */
 }
 
 .balance-selector-wrapper {
-  position: relative;
   flex: 1;
   min-width: 0;
   max-width: 5rem;
+  height: 0.5rem;
+  overflow: visible; /* 确保标签可以显示在容器外 */
+  padding-bottom: 0.4rem; /* 为PromotionTag预留空间 */
 }
 
 .balance-selector {
@@ -1786,12 +1819,15 @@ const verticalLineStyles = computed(() => {
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  overflow: auto hidden;
+  height: 1rem;
+  margin-top: -0.25rem;
+  background: transparent;
+  overflow: visible auto; /* Y轴允许溢出显示确保PromotionTag可见，X轴滚动 */
   scrollbar-width: none;
   -ms-overflow-style: none;
   flex-wrap: nowrap;
-  background: transparent;
   border: none;
+  border-radius: 0;
 
   &::-webkit-scrollbar {
     display: none;

@@ -37,7 +37,8 @@
         <template #icon="props">
           <div class="icon-wrapper">
             <img :src="getTabIcon('promotions', active === 3)" />
-            <div v-if="totalCount > 0" class="badge">{{ totalCount }}</div>
+            <!-- <div v-if="totalCount > 0" class="badge">{{ totalCount }}</div> -->
+            <PromotionTag direction="down" :scale="1.2" />
           </div>
         </template>
         <span class="tab-text">{{ $t('TABBAR.PROMOTIONS') }}</span>
@@ -73,6 +74,7 @@ import faqIcon from '@/assets/images/tabbar/faq@2x.png'
 import faqActiveIcon from '@/assets/images/tabbar/faq_active@2x.png'
 import promotionsIcon from '@/assets/images/tabbar/promotions@2x.png'
 import promotionsActiveIcon from '@/assets/images/tabbar/promotions_active@2x.png'
+import PromotionTag from '@/components/common/PromotionTag.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 const { checkIsLogin } = useAuthStore()
 
@@ -243,6 +245,7 @@ const getTabIcon = (type, isActive) => {
       display: inline-flex;
       justify-content: center;
       align-items: center;
+      overflow: visible; /* 确保PromotionTag可见 */
 
       .badge {
         position: absolute;
@@ -261,6 +264,11 @@ const getTabIcon = (type, isActive) => {
         text-align: center;
         border-radius: 8px;
         line-height: 24px;
+      }
+
+      .promotion-tag-wrapper {
+        margin: -5px 0 0 -25px;
+        transform: scale(0.7);
       }
     }
   }
@@ -330,14 +338,16 @@ const getTabIcon = (type, isActive) => {
     }
   }
 }
+
 :deep(.chat-tab) {
   .van-badge__wrapper {
     position: relative;
     padding: 0 5px;
+
     &::after {
       position: absolute;
-      right: 0;
       top: 2px;
+      right: 0;
       width: 6px;
       height: 6px;
       content: '';

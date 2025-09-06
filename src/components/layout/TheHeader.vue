@@ -76,6 +76,18 @@
               </el-dropdown>
 
               <!-- Regular Navigation Item -->
+              <div v-if="navItem.key === 'promotions'" class="nav-item-wrapper">
+                <motion.a
+                  @click="goTo(navItem.route, navItem.key)"
+                  class="nav-link"
+                  :class="{ active: isRouteActive(navItem.route) }"
+                  :whileHover="{ color: '#fff' }"
+                  :transition="{ duration: 0.3 }"
+                >
+                  <span class="nav-label">{{ navItem.label }}</span>
+                </motion.a>
+                <PromotionTag />
+              </div>
               <motion.a
                 v-else
                 @click="goTo(navItem.route, navItem.key)"
@@ -299,6 +311,24 @@
               </el-dropdown>
 
               <!-- Regular Mobile Navigation Item -->
+              <div v-if="navItem.key === 'promotions'" class="mobile-nav-item-wrapper">
+                <motion.a
+                  @click="goTo(navItem.route, navItem.key)"
+                  class="mobile-nav-link"
+                  :class="{ active: isRouteActive(navItem.route) }"
+                  :initial="{ x: 20, opacity: 0 }"
+                  :animate="{ x: 0, opacity: 1 }"
+                  :transition="{ duration: 0.2, delay: 0.1 + index * 0.02 }"
+                  :whileHover="{
+                    scale: 1.05,
+                    x: 10,
+                    transition: { duration: 0.2, ease: 'easeOut' }
+                  }"
+                >
+                  {{ navItem.label }}
+                </motion.a>
+                <PromotionTag direction="down" />
+              </div>
               <motion.a
                 v-else
                 @click="goTo(navItem.route, navItem.key)"
@@ -438,6 +468,7 @@ import { useCurrentUserInfoStore } from '@/stores/get-current-user-info'
 import { resetAllStores } from '@/plugins/pinia-plugin-reset'
 import defaultAvatar from '@/assets/images/logo/logo-blue.png'
 import TheLanguage from './TheLanguage.vue'
+import PromotionTag from '@/components/common/PromotionTag.vue'
 import { trackType2 } from '@/server/api/save-event-tracking-log'
 
 defineOptions({
@@ -740,6 +771,18 @@ $gray-light: #e2e8f0;
   gap: 0.3rem;
 }
 
+.nav-item-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .promotion-tag-wrapper {
+    margin: -0.05rem 0 0 -0.25rem;
+    transform: scale(0.8);
+  }
+}
+
 .nav-link {
   position: relative;
   color: $white;
@@ -751,6 +794,10 @@ $gray-light: #e2e8f0;
   line-height: normal;
   cursor: pointer;
   white-space: nowrap;
+
+  .nav-label {
+    flex-shrink: 0;
+  }
 }
 
 .nav-link.active {
@@ -972,6 +1019,17 @@ $gray-light: #e2e8f0;
   align-items: center;
   flex: 1;
   gap: 0.32rem;
+}
+
+.mobile-nav-item-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .promotion-tag-wrapper {
+    margin: 0.3rem 0 0 -0.25rem;
+  }
 }
 
 .mobile-nav-link {

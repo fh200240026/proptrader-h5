@@ -95,11 +95,17 @@
       <div
         v-for="balance in balanceOptions"
         :key="balance"
-        class="balance-option"
-        :class="{ active: selectedBalance === balance }"
-        @click="handleBalanceClick(balance)"
+        class="balance-option-wrapper"
+        :class="{ 'has-tag': shouldShowPromotionTag(balance) }"
       >
-        ${{ balance }}
+        <div
+          class="balance-option"
+          :class="{ active: selectedBalance === balance }"
+          @click="handleBalanceClick(balance)"
+        >
+          ${{ balance }}
+        </div>
+        <PromotionTag v-if="shouldShowPromotionTag(balance)" />
       </div>
     </div>
 
@@ -402,6 +408,7 @@ import { ROUTES } from '@/constants/routes'
 import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
+import PromotionTag from '@/components/common/PromotionTag.vue'
 import { DIALOG_CONFIG } from '@/config/dialog-config'
 import { _formatNumberWithCommas } from '@/utils'
 import logoVText from '@/assets/images/logo/logo-v-text.png'
@@ -732,6 +739,15 @@ const currentPrice = computed(() => {
     return step1?.value || '/'
   } catch (e) {
     return 'N/A'
+  }
+})
+
+// 判断是否显示PromotionTag标签
+const shouldShowPromotionTag = computed(() => {
+  return balance => {
+    const isPromotionBalance = balance === '5K' || balance === '10K'
+    const isNotClimberPhase = selectedPhase.value !== 'climber'
+    return isPromotionBalance && isNotClimberPhase
   }
 })
 
@@ -1308,7 +1324,7 @@ watch(selectedBalance, (newValue, oldValue) => {
 .balance-selector {
   display: flex;
   flex-wrap: nowrap;
-  overflow-x: auto;
+  overflow: auto hidden;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
   gap: 16px;
@@ -1328,6 +1344,23 @@ watch(selectedBalance, (newValue, oldValue) => {
     justify-content: center;
     width: fit-content;
     margin: 0 auto 24px;
+  }
+
+  .balance-option-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &.has-tag {
+      height: 50px;
+    }
+
+    .promotion-tag-wrapper {
+      margin: -30px 0 0 -25px;
+      transform: scale(0.7);
+    }
   }
 
   .balance-option {

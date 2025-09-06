@@ -104,8 +104,8 @@ defineOptions({
 .secondary-banner-container {
   position: relative;
   width: 100%;
+  margin: 16px 0;
   padding: 0 14px;
-  margin-bottom: 16px;
   font-family: Poppins;
 
   *:not(.van-icon, .van-icon *) {
