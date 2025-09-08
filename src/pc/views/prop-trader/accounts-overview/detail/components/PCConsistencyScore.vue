@@ -74,8 +74,9 @@ const markdownPath = computed(() => {
   const currentLocale = locale.value
 
   // 使用映射表获取对应的语言代码，如果不存在则使用默认英文
-  const localeCode = SUPPORTED_LOCALES_MAP[currentLocale] || 'en-US'
-  return `/files/consistency-score_${localeCode}.md`
+  // const localeCode = SUPPORTED_LOCALES_MAP[currentLocale] || 'en-US'
+  // return `/files/consistency-score_${localeCode}.md`
+  return '/files/consistency-score.md'
 })
 
 // 加载 markdown 文件内容

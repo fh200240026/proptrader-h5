@@ -1,174 +1,95 @@
-# Consistency is very important for success in trading
+# **Consistency Score at V Prop Trader**
 
-_The path of a trader is not an easy one, it is usually a bumpy ride with more or less successes and
-failures on the way. Sometimes everything goes smoothly and one successful trade is followed by
-another, while other times it is just pain and suffering from watching a series of losing trades and
-the account being blown up._
+## **Why Consistency Matters**
 
-Every strategy has periods when it works almost flawlessly and generates profits, as well as periods
-when the trader has to deal with a series of losses. In general, however, it can be argued that when
-profitable trades outweigh losing trades (either in number or volume), the strategy is profitable in
-the long run.
+In trading, consistency is often more important than chasing quick profits. Many traders experience streaks—sometimes a series of winning trades, other times a string of losses. A sustainable trading approach is not about one lucky day but about being able to generate results steadily over time.
 
-## Quick profits provide no guarantee of success
+At V Prop Trader, we recognize that consistent risk management and steady profits define long-term success. This is why we have introduced a **Consistency Score** requirement for certain accounts.
 
-The profitability of a strategy is therefore not only determined by the size of the profit it
-generates, but also by its performance during good and bad times. In other words, consistency of
-results is an important aspect for any strategy. This can be defined in different ways. One can
-check the last 100 trades, or assess the results for each quarter and from there determine whether
-the strategy is profitable or not over the long term.
+## **What is the Consistency Score?**
 
-Having consistency is very important, as we can see in the examples of the following two strategies.
+The **Consistency Score** measures how much of a trader’s overall profit comes from their single best day.
 
-**Strategy A:**
+**Formula:**
+**Consistency Score = (Largest Profiting Day ÷ Total Net PnL) × 100%**
 
-\- A trader executes 1 trade a day using the same position size for 5 consecutive days.
+Unlike some other prop firms, for us:
 
-\- Account size: 100 000 USD
+- **The lower the Consistency Score, the better.**
+- A lower score means your profits are more evenly distributed across multiple trading days, which reflects sustainable trading practices.
 
-\- 5 trades
+## **Where Does It Apply?**
 
-\- Profit 50 000 USD (50%)
+The Consistency Score requirement applies **only** to the following account types:
 
-\- Drawdown 50 000 USD (50%)
+- **All Instant Accounts**
+- **2-Step Accounts** of **$10,000** to **$200,000**
 
-**Strategy B:**
+It does **not** apply to smaller 2-Step accounts.
 
-\- A trader executes 1 trade a day using the same position size for 100 consecutive days.
+## **Withdrawal Restriction**
 
-\- 100 trades
+Traders are free to continue trading as usual, but **withdrawals are restricted until the required Consistency Score is achieved.**
 
-\- Profit 30 000 USD (30%)
+- **Instant Accounts:** Must maintain a Consistency Score of **15% or lower**
+- **2-Step Accounts (10k** **and above\*\***):** Must maintain a Consistency Score of **35% or lower\*\*
 
-\- Drawdown 10 000 USD (10%)
+Example:
 
-Although Strategy A makes much larger profits per trade, Strategy B performs better over a longer
-period of time with a lower drawdown, making the strategy less risky and more consistent.
+- If your total net profit is $10,000, and your single largest day contributed $4,000, then your Consistency Score is (4,000 ÷ 10,000) × 100 = **40%**.
+- On a $100k 2-Step account, this would be too high, so you would need to continue trading and distribute your profits more evenly before being eligible for withdrawal.
 
-Every trader should realise as soon as possible that the pursuit of quick profits increases the risk
-of a strategy and is not the path to long-term sustainable trading. In Strategy A, it can be clearly
-seen that it experienced a drawdown of 50% in just one week, which may sooner or later lead to an
-account reset.
+## **Key Points to Remember**
 
-## New Consistency Score in Account MetriX
+- The **Consistency Score only impacts withdrawals**, not your ability to pass the Evaluation or continue trading.
+- It does **not disqualify your strategy**; it simply encourages you to demonstrate that your profits are not the result of a single “lucky” day.
+- Consistency does not mean you cannot have big winning days—it simply means your success should not depend solely on them.
 
-Prop Trader has launched a new metric within the Account MetriX app called the “Consistency Score”,
-to enable traders to track their consistency. This indicator measures the trading consistency of
-each trader, with a higher value indicating a higher consistency of trades, which could help our
-traders to achieve better results, which should be the goal for anyone who wants to stay in the
-trading business for a longer period of time.
+## **Why We Value Consistency**
 
-The formula for calculation of the Consistency Score is simple: (1 – (absolute value of the most
-profitable or losing day / absolute result of all trading days)) x 100%.
+Traders who can show a disciplined and consistent approach are better positioned for long-term growth.
 
-**Example:**
+The Consistency Score is not meant to punish but to guide traders toward sustainable practices. Even if you occasionally hit a large winning trade, what matters most is proving that your overall strategy produces reliable results over time.
 
-Trader's results:
+## **Consistency Score – FAQ**
 
-1. Day 1: +100
-2. Day 2: -500
-3. Day 3: +800
+**1. What is the Consistency Score?**
 
-![img](/files/Consist-priklad-1.jpg)
+The Consistency Score is a measure of how evenly your profits are spread across your trading days.
+It is calculated as:
 
-The biggest daily profit was 800.
+**Consistency Score = (Largest Profiting Day ÷ Total Net PnL) × 100%**
 
-The absolute sum of all trading days is 100 + 500 + 800 = 1400.
+The **lower** the score, the better. A lower score means your profits are distributed across many days instead of being concentrated in one “lucky” day.
 
-Consistency Score =(1-(800/1400))x100 = 43%.
+**2. Which accounts does it apply to?**
 
-## How the Consistency Score works
+The Consistency Score only applies to:
 
-If a trader’s Consistency Score is 0%, it means that all of his profit was made on a single day.
-Therefore, it is very difficult to evaluate the consistency and profitability of a strategy based on
-the results based on only one day of trading.
+- **All Instant Accounts**
+- **2-Step Accounts starting from $10,000 and above**
 
-If the Consistency Score is 60%, it means that the trader’s most successful trading day accounts for
-40% of his total profit.
+**3. What are the requirements?**
 
-**Example:**
+- **Instant Accounts** → Consistency Score must be **15% or lower**
+- **2-Step Accounts ($10k and above)** → Consistency Score must be **35% or lower**
 
-Trader's results:
+**4. How does this affect me?**
 
-1. Day 1: +250
-2. Day 2: -350
-3. Day 3: +400
+- You can **continue trading normally** even if your Consistency Score is above the threshold.
+- However, **withdrawals will be restricted** until your score is within the required limits.
 
-![img](/files/Consist-priklad-2.jpg)
+Example:
+If your total profit is $10,000 and your biggest winning day was $4,000, your score = 40%.
 
-The biggest daily gain was 400.
+- On a $10k 2-Step account, this is **above 35%**, so withdrawal would not be allowed until more consistent trading lowers the score.
 
-The absolute sum of all trading days is 250 + 350 + 400 = 1000.
+**5. Does the Consistency Score affect passing challenges?**
 
-Consistency score =(1-(400/1000))x100 = 60%.
+No.
+The Consistency Score is **only checked at the funded stage** and only affects withdrawals. It does not affect whether you pass a challenge or evaluation.
 
-According to the long-term analysis of our traders, we have arrived at the following distribution of
-results. A value above 80% is considered to be very good because this value indicates that the
-strategy is likely to be successful in the long term. Prop Trader values traders who can maintain a
-consistent approach in addition to profits. A great benefit for consistent traders is our Scaling
-plan as well as the adjustment of the profit sharing ratio to 90% in favour of the trader.
+**6. Why is this rule in place?**
 
-However, traders do not have to worry about their success or whether meeting the requirements to
-pass the Evaluation Process will depend on their Consistency Score. A successful completion of the
-Evaluation Process is based on completing the basic Trading Objectives of Prop Trader and the
-Consistency Score is for informational purposes only.
-
-Some traders may feel that the Consistency Score may limit or discriminate against certain
-strategies, but this is certainly not its purpose. Striving for consistent results does not limit
-any trader from achieving above average returns. Yes, sometimes a trader may have an exceptionally
-successful trade in which he realises an above-average return, which may harm his Consistency Score.
-However, trading is not about one gain, and maintaining consistent results over a long period of
-time may not have a negative effect on the overall result.
-
-When a trader trades successfully over a long period of time with an RRR of 2:1, for example, he may
-have an exceptional trade where he holds a profitable trade longer and reaches an RRR of 4:1. Since
-his strategy is set at an RRR of 2:1 (we assume he has tested it for a long time and knows what he
-is doing), this may be a lucky accident that may not be repeated and further attempts at such super
-trades may end in a series of unnecessary losses. It is not uncommon for unnecessary interventions
-in a working strategy in the pursuit of faster profits to lead to losses and, in the worst case, an
-account wipeout.
-
-A consistent approach, on the other hand, can save a trader’s account if he experiences a prolonged
-period of losses. When a trader decides to “take revenge on the market” and starts opening
-unnecessarily large positions in pursuit of higher profits, he may face an account deletion, in the
-case of an Prop Trader Challenge or an Prop Trader Account.
-
-This is best illustrated by an example. Below we can see the results of an Prop Trader Account with
-a Consistency Score of 80.61%, and after a period when the trader did not do well, he almost reached
-the Maximum Loss limit. If he had traded larger positions, or started opening these larger positions
-after a series of losses, he would have certainly violated this important condition.
-
-![img](/files/Consist-graf.png)
-
-But thanks to his consistent approach, he managed to get out of the drawdown and eventually made a
-great profit of $17,000. It is also clear from the above example that a trader does not have to have
-a completely smoothed yield curve with minimal fluctuations at all times to achieve a high
-Consistency Score.
-
-## Conclusion
-
-Prop Trader is looking for serious traders who are able to manage risk responsibly and achieve
-consistent results over a long period of time. From our years of experience, we know that a
-consistent approach differentiates traders who follow a trading plan from those traders who only
-make profits through luck. We hope this new feature will help all traders to achieve their long-term
-goals.
-
----
-
-### Frequently asked questions and answers
-
-- **What is Prop Trader trying to achieve with the Consistency Score?** At Prop Trader, we
-  appreciate traders who take trading seriously. Not only do we like to see profits, but we also
-  like to see them made consistently over a period of time and based on a significant number of
-  trades. The Consistency metric is only informative and does not affect the outcome of the trading
-  account results.
-
-- **How is the Consistency Score calculated?** The Consistency Metric is calculated using the
-  following formula: (1 - (Highest Profit or Loss Day / Absolute Sum of all Trading Days)) x 100%.
-
-- **Does the Consistency Score affect the outcome of my Prop Trader Challenge / Prop Trader
-  Account?** No, it does not. You only have to follow the Trading Objectives and avoid forbidden
-  trading practices.
-
-- **Are you planning to implement a rule based on the Consistency Score in the future?** Currently,
-  the Consistency Score is only informative.
+Because sustainable traders are consistent. Spreading profits across multiple days shows discipline and reduces the chance that your results are based on luck.
+This also protects accounts from risky “one-off” trades that can lead to resets.

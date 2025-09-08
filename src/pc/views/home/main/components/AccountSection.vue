@@ -394,13 +394,25 @@
               <div v-if="rowIndex > 0" class="quick-table-row">
                 <div v-for="balance in balanceOptions" :key="balance" class="quick-table-cell">
                   <template v-if="rowIndex === 1">
-                    <!-- Fees row with original price -->
+                    <!-- Step 1 Fees or Fees row with original price -->
                     <span class="price-main">{{ row[balance] }}</span>
-                    <span v-if="row[`${balance}_originalPrice`]" class="price-original">
+                    <span
+                      v-if="selectedPhase !== 'climber' && row[`${balance}_originalPrice`]"
+                      class="price-original"
+                    >
                       ${{ row[`${balance}_originalPrice`] }}
                     </span>
                   </template>
-                  <template v-else-if="rowIndex === 7">
+                  <template v-else-if="selectedPhase === 'climber' && rowIndex === 2">
+                    <!-- Step 2 Fees row with price styling (Climber only) -->
+                    <span class="price-main">{{ row[balance] }}</span>
+                  </template>
+                  <template
+                    v-else-if="
+                      (selectedPhase === 'climber' && rowIndex === 8) ||
+                      (selectedPhase !== 'climber' && rowIndex === 7)
+                    "
+                  >
                     <!-- Refundable Fee row with price styling -->
                     <span class="price-main">{{ row[balance] }}</span>
                   </template>
@@ -1503,6 +1515,8 @@ const getStepSubtitle = index => stepSubtitleMap.value[selectedPhase.value]?.[in
 const getTableRowByTitle = title => {
   const titleToKeyMap = {
     Fees: 'FEES',
+    'Step 1 Fees': 'FEES',
+    'Step 2 Fees': 'FEES',
     'Refundable Fee': 'REFUNDABLE_FEE',
     'Profit Target': 'PROFIT_TARGET',
     'Max Daily Loss': 'MAX_DAILY_LOSS',
@@ -1532,16 +1546,31 @@ const mobileTableDataWithSubtitle = computed(() => {
 })
 
 const quickComparisonData = computed(() => {
-  const rows = [
-    { title: 'Account Size' },
-    { title: 'Fees' },
-    { title: 'Profit Target' },
-    { title: 'Max Daily Loss' },
-    { title: 'Max Total Loss' },
-    { title: 'Minimum Trading Days' },
-    { title: 'Total Period' },
-    { title: 'Refundable Fee' }
-  ]
+  // For Climber phase, we need different row structure
+  const isClimber = selectedPhase.value === 'climber'
+
+  const rows = isClimber
+    ? [
+        { title: 'Account Size' },
+        { title: 'Step 1 Fees' },
+        { title: 'Step 2 Fees' },
+        { title: 'Profit Target' },
+        { title: 'Max Daily Loss' },
+        { title: 'Max Total Loss' },
+        { title: 'Minimum Trading Days' },
+        { title: 'Total Period' },
+        { title: 'Refundable Fee' }
+      ]
+    : [
+        { title: 'Account Size' },
+        { title: 'Fees' },
+        { title: 'Profit Target' },
+        { title: 'Max Daily Loss' },
+        { title: 'Max Total Loss' },
+        { title: 'Minimum Trading Days' },
+        { title: 'Total Period' },
+        { title: 'Refundable Fee' }
+      ]
 
   // Get all available balances for current phase
   const availableBalances = balanceOptions.value
@@ -1566,45 +1595,102 @@ const quickComparisonData = computed(() => {
     // Account Size
     rows[0][balanceDisplay] = `$${balanceDisplay}`
 
-    // Fees - take first step fee
-    const feeItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.FEES')
-    )
-    rows[1][balanceDisplay] = feeItem?.value || '-'
-    rows[1][`${balanceDisplay}_originalPrice`] = feeItem?.originalPrice || ''
+    if (isClimber) {
+      // For Climber: Step 1 Fees
+      const step1FeeItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.FEES')
+      )
+      rows[1][balanceDisplay] = step1FeeItem?.value || '-'
 
-    // Profit Target - take first step
-    const profitItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
-    )
-    rows[2][balanceDisplay] = profitItem?.value || '-'
+      // For Climber: Step 2 Fees
+      const step2FeeItem = conditionData[1]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.FEES')
+      )
+      rows[2][balanceDisplay] = step2FeeItem?.value || '-'
 
-    // Max Daily Loss - take first step
-    const dailyLossItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
-    )
-    rows[3][balanceDisplay] = dailyLossItem?.value || '-'
+      // Profit Target - take first step
+      const profitItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
+      )
+      rows[3][balanceDisplay] = profitItem?.value || '-'
 
-    // Max Total Loss - take first step
-    const totalLossItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
-    )
-    rows[4][balanceDisplay] = totalLossItem?.value || '-'
+      // Max Daily Loss - take first step
+      const dailyLossItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
+      )
+      rows[4][balanceDisplay] = dailyLossItem?.value || '-'
 
-    // Min Trading Days - take first step
-    const tradingDaysItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
-    )
-    rows[5][balanceDisplay] = tradingDaysItem?.value || '-'
+      // Max Total Loss - take first step
+      const totalLossItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
+      )
+      rows[5][balanceDisplay] = totalLossItem?.value || '-'
 
-    // Trading Period - take first step
-    const periodItem = conditionData[0]?.items?.find(
-      item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
-    )
-    rows[6][balanceDisplay] = periodItem?.value || 'Unlimited'
+      // Min Trading Days - take first step
+      const tradingDaysItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
+      )
+      rows[6][balanceDisplay] = tradingDaysItem?.value || '-'
 
-    // Refundable Fee - same as Fees (last row)
-    rows[7][balanceDisplay] = feeItem?.value || '-'
+      // Trading Period - take first step
+      const periodItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
+      )
+      rows[7][balanceDisplay] = periodItem?.value || 'Unlimited'
+
+      // Refundable Fee - get from options data (price field which is step1 + step2)
+      const currentOption = getCurrentOption.value
+      if (currentOption && formatBalanceToDisplay(currentOption.value) === balanceDisplay) {
+        rows[8][balanceDisplay] = `$${currentOption.price}`
+      } else {
+        // Fallback: find the option for this balance
+        const option = currentPhaseOptionsList.value.find(
+          opt => formatBalanceToDisplay(opt.value) === balanceDisplay
+        )
+        rows[8][balanceDisplay] = option ? `$${option.price}` : '-'
+      }
+    } else {
+      // For other phases: regular logic
+      // Fees - take first step fee
+      const feeItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.FEES')
+      )
+      rows[1][balanceDisplay] = feeItem?.value || '-'
+      rows[1][`${balanceDisplay}_originalPrice`] = feeItem?.originalPrice || ''
+
+      // Profit Target - take first step
+      const profitItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.PROFIT_TARGET')
+      )
+      rows[2][balanceDisplay] = profitItem?.value || '-'
+
+      // Max Daily Loss - take first step
+      const dailyLossItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_DAILY_LOSS')
+      )
+      rows[3][balanceDisplay] = dailyLossItem?.value || '-'
+
+      // Max Total Loss - take first step
+      const totalLossItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MAX_TOTAL_LOSS')
+      )
+      rows[4][balanceDisplay] = totalLossItem?.value || '-'
+
+      // Min Trading Days - take first step
+      const tradingDaysItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.MIN_TRADING_DAYS')
+      )
+      rows[5][balanceDisplay] = tradingDaysItem?.value || '-'
+
+      // Trading Period - take first step
+      const periodItem = conditionData[0]?.items?.find(
+        item => item.title === t('ACCOUNT_PRICE.TITLES.TRADING_PERIOD')
+      )
+      rows[6][balanceDisplay] = periodItem?.value || 'Unlimited'
+
+      // Refundable Fee - same as Fees (last row)
+      rows[7][balanceDisplay] = feeItem?.value || '-'
+    }
   })
 
   return rows

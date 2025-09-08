@@ -68,7 +68,10 @@
       <el-switch
         v-model="quick"
         size="large"
-        style="--el-switch-on-color: #3b76ec; --el-switch-off-color: #172542"
+        :style="{
+          '--el-switch-on-color': '#3b76ec',
+          '--el-switch-off-color': '#172542'
+        }"
       ></el-switch>
       <span style="margin-left: 10px">{{
         $t('PC.PROP_TRADER.HOME.CHALLENGE.QUICK_OVERVIEW')
@@ -187,7 +190,9 @@
         >
           <template #default="scope">
             <div v-if="scope.$index === 1" style="font-weight: bold">
+              <!-- Step 1 Fees or regular Fees row with original price (but not for Climber) -->
               <span
+                v-if="challengeType !== 4 && scope.row[`${item.balance}&originalPrice`]"
                 :style="{
                   marginRight: '5px',
                   textDecoration: 'line-through',
@@ -195,8 +200,12 @@
                   textDecorationThickness: '2px',
                   fontSize: '12px'
                 }"
-                >${{ scope.row[[`${item.balance}&originalPrice`]] }}
+                >${{ scope.row[`${item.balance}&originalPrice`] }}
               </span>
+              <span :style="{ color: '#3b76ec' }">{{ scope.row[item.balance] }}</span>
+            </div>
+            <div v-else-if="challengeType === 4 && scope.$index === 2" style="font-weight: bold">
+              <!-- Step 2 Fees row with price styling (Climber only) -->
               <span :style="{ color: '#3b76ec' }">{{ scope.row[item.balance] }}</span>
             </div>
             <div v-else>{{ scope.row[item.balance] }}</div>
@@ -372,8 +381,9 @@ const data = computed(() => [
     : []),
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.profitTarget'),
-    challenge: `$${realBalance.value.stepOneProfitTarget}`,
-    evaluation: `$${realBalance.value.stepTwoProfitTarget}`,
+    challenge:
+      challengeType.value === 3 ? 'close' : `$${realBalance.value.stepOneProfitTarget || 0}`,
+    evaluation: `$${realBalance.value.stepTwoProfitTarget || 0}`,
     elite: 'close',
     expandable: true,
     expandContent: getProfitTargetExpandContent(),
@@ -381,26 +391,26 @@ const data = computed(() => [
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxDailyLoss'),
-    challenge: `$${realBalance.value.stepOneMaxDailyLoss}`,
-    evaluation: `$${realBalance.value.stepTwoMaxDailyLoss}`,
-    elite: `$${realBalance.value.stepThreeMaxDailyLoss}`,
+    challenge: `$${realBalance.value.stepOneMaxDailyLoss || realBalance.value.stepThreeMaxDailyLoss || 0}`,
+    evaluation: `$${realBalance.value.stepTwoMaxDailyLoss || realBalance.value.stepThreeMaxDailyLoss || 0}`,
+    elite: `$${realBalance.value.stepThreeMaxDailyLoss || 0}`,
     expandable: true,
     expandContent: getMaxDailyLossExpandContent(),
     videoKey: 'maxDailyLoss'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxTotalLoss'),
-    challenge: `$${realBalance.value.stepOneMaxLoss}`,
-    evaluation: `$${realBalance.value.stepTwoMaxLoss}`,
-    elite: `$${realBalance.value.stepThreeMaxLoss}`,
+    challenge: `$${realBalance.value.stepOneMaxLoss || realBalance.value.stepThreeMaxLoss || 0}`,
+    evaluation: `$${realBalance.value.stepTwoMaxLoss || realBalance.value.stepThreeMaxLoss || 0}`,
+    elite: `$${realBalance.value.stepThreeMaxLoss || 0}`,
     expandable: true,
     expandContent: getMaxTotalLossExpandContent(),
     videoKey: 'maxTotalLoss'
   },
   {
     title: t('PC.PROP_TRADER.HOME.CHALLENGE.minTradeDays'),
-    challenge: `${realBalance.value.stepOneTradeDays}`,
-    evaluation: `${realBalance.value.stepTwoTradeDays}`,
+    challenge: challengeType.value === 3 ? '7' : `${realBalance.value.stepOneTradeDays || 0}`,
+    evaluation: `${realBalance.value.stepTwoTradeDays || 0}`,
     elite: 'close',
     expandable: true,
     expandContent: getMinTradingDaysExpandContent(),
@@ -430,39 +440,57 @@ const data = computed(() => [
     : [])
 ])
 const quickData = computed(() => {
-  const v1 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.accountBalance')
-  }
-  const v2 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.fees')
-  }
-  const v3 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.profitTarget')
-  }
-  const v4 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxDailyLoss')
-  }
-  const v5 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxTotalLoss')
-  }
-  const v6 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.minTradeDays')
-  }
-  const v7 = {
-    title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod')
-  }
+  // For Climber phase, we need different row structure
+  const isClimber = challengeType.value === 4
+
+  const rows = isClimber
+    ? [
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.accountBalance') },
+        { title: 'Step 1 Fees' },
+        { title: 'Step 2 Fees' },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.profitTarget') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxDailyLoss') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxTotalLoss') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.minTradeDays') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod') }
+      ]
+    : [
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.accountBalance') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.fees') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.profitTarget') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxDailyLoss') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.maxTotalLoss') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.minTradeDays') },
+        { title: t('PC.PROP_TRADER.HOME.CHALLENGE.totalTradePeriod') }
+      ]
+
   balances.value.forEach(item => {
-    v1[`${item.value}`] = `${item.value} USD`
-    v2[`${item.value}`] = `$${item.price}`
-    v2[`${item.value}&originalPrice`] = item.originalPrice
-    v2[`${item.value}&discountRate`] = item.discountRate
-    v3[`${item.value}`] = `$${item.stepOneProfitTarget}`
-    v4[`${item.value}`] = `$${item.stepOneMaxDailyLoss}`
-    v5[`${item.value}`] = `$${item.stepOneMaxLoss}`
-    v6[`${item.value}`] = `${item.stepOneTradeDays}`
-    v7[`${item.value}`] = t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited')
+    if (isClimber) {
+      // For Climber: different structure
+      rows[0][`${item.value}`] = `${item.value} USD`
+      rows[1][`${item.value}`] = `$${item.firstStepPrice || 0}` // Step 1 Fees
+      rows[2][`${item.value}`] = `$${item.secondStepPrice || 0}` // Step 2 Fees
+      rows[3][`${item.value}`] = `$${item.stepOneProfitTarget || 0}`
+      rows[4][`${item.value}`] = `$${item.stepOneMaxDailyLoss || item.stepThreeMaxDailyLoss || 0}`
+      rows[5][`${item.value}`] = `$${item.stepOneMaxLoss || item.stepThreeMaxLoss || 0}`
+      rows[6][`${item.value}`] = `${item.stepOneTradeDays || 0}`
+      rows[7][`${item.value}`] = t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited')
+    } else {
+      // For other phases: original logic
+      rows[0][`${item.value}`] = `${item.value} USD`
+      rows[1][`${item.value}`] = `$${item.price || 0}`
+      rows[1][`${item.value}&originalPrice`] = item.originalPrice || ''
+      rows[1][`${item.value}&discountRate`] = item.discountRate || 1
+      // For Instant type, use stepThree values if stepOne is not available
+      rows[2][`${item.value}`] =
+        challengeType.value === 3 ? '-' : `$${item.stepOneProfitTarget || 0}`
+      rows[3][`${item.value}`] = `$${item.stepOneMaxDailyLoss || item.stepThreeMaxDailyLoss || 0}`
+      rows[4][`${item.value}`] = `$${item.stepOneMaxLoss || item.stepThreeMaxLoss || 0}`
+      rows[5][`${item.value}`] = challengeType.value === 3 ? '7' : `${item.stepOneTradeDays || 0}`
+      rows[6][`${item.value}`] = t('PC.PROP_TRADER.HOME.CHALLENGE.Unlimited')
+    }
   })
-  return [v1, v2, v3, v4, v5, v6, v7]
+  return rows
 })
 
 const quickColumns = computed(() => [
