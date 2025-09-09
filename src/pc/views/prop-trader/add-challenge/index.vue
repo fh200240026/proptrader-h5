@@ -309,6 +309,12 @@
                     src="@/assets/images/payment-methods-nagad.png"
                     alt="Nagad"
                   />
+                  <img
+                    v-else-if="option.value === 19"
+                    class="etb-icon"
+                    src="@/assets/images/payment-methods-etb.png"
+                    alt="ETB"
+                  />
                   <!-- PayPal -->
                   <!-- <img
                   v-else-if="option.value === 11"
@@ -375,7 +381,7 @@
                   </div>
 
                   <!-- 其他支付方式的信息显示 -->
-                  <div v-else-if="option.value !== 4" class="payment-info">
+                  <div v-else-if="![4, 19].includes(option.value)" class="payment-info">
                     <div class="payment-name">{{ option.label }}</div>
                     <div v-if="option.type === 0" class="payment-balance">
                       (Balance: {{ option.balance }} USD)
@@ -1106,12 +1112,13 @@ const paymentCurrencyMap = {
   15: 15, // BDT
   16: 16, // PHP
   17: 17, // MXN
-  18: 18 // GHS
+  18: 18, // GHS
+  19: 19 // ETB
   // 9: VISA, 11: PayPal 都是美元，不需要货币转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 16, 17, 18]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 16, 17, 18, 19]
 
 // 货币符号映射
 const currencyMap = {
@@ -1130,7 +1137,8 @@ const currencyMap = {
   15: 'BDT',
   16: 'PHP',
   17: 'MXN',
-  18: 'GHS'
+  18: 'GHS',
+  19: 'ETB'
 }
 
 // Form validation
@@ -1354,7 +1362,8 @@ const handleConfirm = async () => {
           formData.paymentMethod === 15 ||
           formData.paymentMethod === 16 ||
           formData.paymentMethod === 17 ||
-          formData.paymentMethod === 18
+          formData.paymentMethod === 18 ||
+          formData.paymentMethod === 19
         ) {
           // await asyncWindowOpen(result.payLink)
           window.open(result.payLink, '_blank')
@@ -2329,6 +2338,10 @@ defineOptions({
         width: 26px;
         height: 26px;
         border-radius: 50%;
+      }
+      .etb-icon {
+        width: 48px;
+        height: 32px;
       }
 
       .vebson-icon {

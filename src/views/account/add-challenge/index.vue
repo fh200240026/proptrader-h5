@@ -438,6 +438,12 @@
                     src="@/assets/images/payment-methods-nagad.png"
                     alt="Nagad"
                   />
+                  <img
+                    v-else-if="option.value === 19"
+                    class="etb-icon"
+                    src="@/assets/images/payment-methods-etb.png"
+                    alt="ETB"
+                  />
                   <div v-else-if="option.value === 9" class="payment-info-visa">
                     <img class="visa-icon" src="@/assets/images/payment-methods-VISA@2x.png" />
                   </div>
@@ -741,7 +747,7 @@ const isBuyOneGetOne = computed(() => {
 })
 
 const isOnlyShowPaymentMethodIcon = option => {
-  return option.value === 9 || option.value === 11 || option.value === 4
+  return option.value === 9 || option.value === 11 || option.value === 4 || option.value === 19
 }
 
 const setChallengeType = () => {
@@ -1084,7 +1090,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 15 ||
           formData.paymentMethod === 16 ||
           formData.paymentMethod === 17 ||
-          formData.paymentMethod === 18
+          formData.paymentMethod === 18 ||
+          formData.paymentMethod === 19
         ) {
           // await asyncWindowOpen(result.payLink)
           // window.open(result.payLink, '_blank')
@@ -1726,12 +1733,13 @@ const paymentCurrencyMap = {
   15: 15, // BDT
   16: 16, // PHP
   17: 17, // MXN
-  18: 18 // GHS
+  18: 18, // GHS
+  19: 19 // ETB
   // PayPal 和 VISA 都是美元，不需要汇率转换
 }
 
 // 判断是否需要获取实际金额的支付方式
-const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 16, 17, 18]
+const needActualAmountPayments = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 16, 17, 18, 19]
 
 // 获取当前支付方式对应的货币类型
 const currentPaymentCurrency = computed(() => {
@@ -1796,7 +1804,8 @@ const currencyMap = {
   15: 'BDT',
   16: 'PHP',
   17: 'MXN',
-  18: 'GHS'
+  18: 'GHS',
+  19: 'ETB'
 }
 
 // 获取当前货币单位
@@ -2716,6 +2725,10 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           width: 26px;
           height: 26px;
           border-radius: 50%;
+        }
+        .etb-icon {
+          width: 48px;
+          height: 32px;
         }
 
         .fpx-icon {
