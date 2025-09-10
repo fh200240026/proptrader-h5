@@ -17,7 +17,10 @@
                 <template v-for="icon in getIconsByType(option.currency)" :key="icon.key">
                   <img
                     class="option-icon"
-                    :class="{ 'fpx-logo': option.currency === 3 }"
+                    :class="{
+                      'fpx-logo': option.currency === 3,
+                      'etb-logo': option.currency === 19
+                    }"
                     :src="icon.img"
                     :alt="option.currencyName"
                   />
@@ -83,6 +86,7 @@ import telecelLogo from '@/assets/images/payment-methods-telecel.png'
 import ngnLogo from '@/assets/images/payment-methods-NGN@2x.png'
 import bkashLogo from '@/assets/images/payment-methods-bkash.png'
 import nagadLogo from '@/assets/images/payment-methods-nagad.png'
+import etbLogo from '@/assets/images/payment-methods-etb.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -136,6 +140,7 @@ const CURRENCY_ICONS = {
     { key: 18, img: mtnLogo },
     { key: 18, img: telecelLogo }
   ],
+  19: [{ key: 19, img: etbLogo }], // MXN
   99: [{ key: 99, img: localLogo }] // Local Transfer
 }
 
@@ -290,6 +295,11 @@ onActivated(() => {
             .fpx-logo {
               width: 88px;
               height: 48px;
+              object-fit: contain;
+            }
+            .etb-logo {
+              width: 88px;
+              height: 50px;
               object-fit: contain;
             }
           }

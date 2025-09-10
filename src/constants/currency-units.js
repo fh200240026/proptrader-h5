@@ -13,6 +13,7 @@ export const CURRENCY_UNITS = {
   16: 'PHP', // 菲律宾比索
   17: 'MXN', // 墨西哥比索
   18: 'GHS', // 加纳塞地
+  19: 'ETB', // 埃塞奥比亚比塞
   99: 'USD' // Local Transfer
 }
 

@@ -57,7 +57,8 @@
                 @input="handleAmountInput"
                 @blur="handleAmountValidate"
               />
-              <div class="currency-tag">{{ getCurrencyUnit(currentCurrency?.currency) }}</div>
+              <div class="currency-tag">USD</div>
+              <!-- <div class="currency-tag">{{ getCurrencyUnit(currentCurrency?.currency) }}</div> -->
               <!-- <div v-if="amountError" class="error-message">{{ amountError }}</div> -->
             </div>
           </div>

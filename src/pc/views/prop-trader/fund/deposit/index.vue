@@ -47,6 +47,7 @@ import mtn from '@/assets/images/payment-methods-mtn.png'
 import telecel from '@/assets/images/payment-methods-telecel.png'
 import bkash from '@/assets/images/payment-methods-bkash.png'
 import nagad from '@/assets/images/payment-methods-nagad.png'
+import etb from '@/assets/images/payment-methods-etb.png'
 import ChooseItem from './Choose.vue'
 import FormItem from './FormItem.vue'
 const dialogVisible = ref(false)
@@ -141,6 +142,10 @@ const getImgList = currency => {
     {
       key: 15,
       img: nagad
+    },
+    {
+      key: 19,
+      img: etb
     },
     {
       key: 99,
