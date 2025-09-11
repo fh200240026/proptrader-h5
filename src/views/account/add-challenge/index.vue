@@ -1078,7 +1078,7 @@ const onConfirm = async () => {
       }
     } else if (result.payLink) {
       if (result.linkType === 0) {
-        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN、GHS、BDT 支付方式需要在新窗口打开
+        // 泰铢支付方式需要在新窗口打开 或者 FPX 、VISA 、PKR 、INR 、PayPal、EGP、PHP、MXN、GHS、BDT、IDR 支付方式需要在新窗口打开
         if (
           formData.paymentMethod === 6 ||
           formData.paymentMethod === 4 ||
@@ -1091,7 +1091,8 @@ const onConfirm = async () => {
           formData.paymentMethod === 16 ||
           formData.paymentMethod === 17 ||
           formData.paymentMethod === 18 ||
-          formData.paymentMethod === 19
+          formData.paymentMethod === 19 ||
+          formData.paymentMethod === 7
         ) {
           // await asyncWindowOpen(result.payLink)
           // window.open(result.payLink, '_blank')
@@ -2726,6 +2727,7 @@ const fortexIcon = new URL('@/assets/images/home/trading-platform-5.png', import
           height: 26px;
           border-radius: 50%;
         }
+
         .etb-icon {
           width: 48px;
           height: 32px;
