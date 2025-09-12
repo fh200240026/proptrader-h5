@@ -30,6 +30,10 @@ export default defineConfig(({ command, mode }) => {
       ],
       fs: {
         strict: false
+      },
+      // History模式下的回退设置
+      historyApiFallback: {
+        index: '/index.html'
       }
     },
     plugins: [

@@ -16,7 +16,7 @@ export const useIBBaseInfoStore = defineStore('ib-base-info', {
     fullInviteLink: state => {
       const domain = window.location.origin
       const inviteCode = state.ibBaseInfo?.invitationCode || ''
-      return `${domain}/#/login?inviteCode=${inviteCode}`
+      return `${domain}/login?inviteCode=${inviteCode}`
     }
   },
 

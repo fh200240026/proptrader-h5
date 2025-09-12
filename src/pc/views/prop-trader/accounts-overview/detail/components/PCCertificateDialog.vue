@@ -146,7 +146,7 @@ const certificateUrl = computed(() => {
     login = props.account?.step2Login || ''
   }
   // return `https://vproptrader.com/`
-  return `${origin}/#/certificate/${login}/${props.stepNumber}`
+  return `${origin}/certificate/${login}/${props.stepNumber}`
 })
 
 // 获取认证文本

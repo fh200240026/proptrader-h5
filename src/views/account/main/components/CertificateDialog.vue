@@ -117,7 +117,7 @@ const certificateUrl = computed(() => {
     login = props.account?.step2Login || ''
   }
 
-  return `${origin}/#/certificate/${login}/${props.stepNumber}`
+  return `${origin}/certificate/${login}/${props.stepNumber}`
 })
 const contentRef = ref(null)
 const imageLoaded = ref(false)

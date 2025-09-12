@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import Cookies from 'js-cookie'
 import { ROUTES } from '@/constants/routes'
 import { flattenRoutes } from './helpers/flatten-routes'
@@ -18,7 +18,7 @@ export const nestedRoutes = isPC ? pcNestedRoutes : mobileNestedRoutes
 const routes = flattenRoutes(nestedRoutes)
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes
 })
 
