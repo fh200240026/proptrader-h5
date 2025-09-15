@@ -263,7 +263,32 @@
                     src="@/assets/images/payment-methods-egp.png"
                     alt="EGP"
                   />
-                  <!-- PHP -->
+                  <!-- PHP (Philippines) - 根据wayCode显示不同渠道 -->
+                  <img
+                    v-else-if="option.value === 16 && option.wayCode === 'Maya'"
+                    class="maya-icon"
+                    src="@/assets/images/payment-methods-Maya.png"
+                    alt="Maya"
+                  />
+                  <img
+                    v-else-if="option.value === 16 && option.wayCode === 'GrabPay'"
+                    class="grabpay-icon"
+                    src="@/assets/images/payment-methods-GrabPay.png"
+                    alt="GrabPay"
+                  />
+                  <img
+                    v-else-if="option.value === 16 && option.wayCode === 'GCash2'"
+                    class="gcash2-icon"
+                    src="@/assets/images/payment-methods-GCash2.png"
+                    alt="GCash2"
+                  />
+                  <img
+                    v-else-if="option.value === 16 && option.wayCode === 'QRPH'"
+                    class="qrph-icon"
+                    src="@/assets/images/payment-methods-QRPH.png"
+                    alt="QRPH"
+                  />
+                  <!-- PHP (默认) -->
                   <img
                     v-else-if="option.value === 16"
                     class="php-icon"
@@ -2322,6 +2347,30 @@ defineOptions({
         border-radius: 50%;
       }
 
+      .maya-icon {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
+
+      .grabpay-icon {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
+
+      .gcash2-icon {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+      }
+
+      .qrph-icon {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+      }
+
       .mxn-icon {
         width: 26px;
         height: 26px;
@@ -2339,6 +2388,7 @@ defineOptions({
         height: 26px;
         border-radius: 50%;
       }
+
       .etb-icon {
         width: 48px;
         height: 32px;
