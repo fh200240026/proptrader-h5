@@ -247,15 +247,7 @@
 
               <div class="info-item">
                 <span class="info-label">{{ t('ACCOUNT_LIST.LABELS.CHALLENGE_TYPE') }}</span>
-                <span class="info-value">
-                  {{
-                    Number(account.challengeType) === 1
-                      ? t('HOME.ACCOUNTSIZE.ONE_STEP')
-                      : Number(account.challengeType) === 3
-                        ? t('HOME.ACCOUNTSIZE.INSTANT')
-                        : t('HOME.ACCOUNTSIZE.TWO_STEP')
-                  }}
-                </span>
+                <span class="info-value">{{ getChallengeTypeText(account) }}</span>
               </div>
             </div>
 
@@ -610,6 +602,24 @@ const getMaxTotalLossInfo = account => {
       remainAmount: remainAmount
     }
   )}`
+}
+
+// 获取Challenge Type的文本
+const getChallengeTypeText = account => {
+  const { challengeType } = account
+  const typeNumber = Number(challengeType)
+
+  switch (typeNumber) {
+    case 1:
+      return t('HOME.ACCOUNTSIZE.ONE_STEP')
+    case 3:
+      return t('HOME.ACCOUNTSIZE.INSTANT')
+    case 4:
+      return t('HOME.ACCOUNTSIZE.CLIMBER')
+    case 0:
+    default:
+      return t('HOME.ACCOUNTSIZE.TWO_STEP')
+  }
 }
 
 // 获取任务状态文本

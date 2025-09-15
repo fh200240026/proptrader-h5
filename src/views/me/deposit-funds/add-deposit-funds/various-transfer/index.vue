@@ -241,26 +241,26 @@ const handleSubmit = async () => {
       if (!response.data.payLink) {
         throw new Error('Payment link not found')
       }
-      if (
-        currentCurrency.value?.currency === 3 ||
-        currentCurrency.value?.currency === 14 ||
-        currentCurrency.value?.currency === 15 ||
-        currentCurrency.value?.currency === 16 ||
-        currentCurrency.value?.currency === 17 ||
-        currentCurrency.value?.currency === 18
-      ) {
-        window.open(response.data.payLink, '_blank')
-        return
-      }
-      // await asyncWindowOpen(response.data.payLink)
-      router.push({
-        name: ROUTES.ORIGIN_IFRAME,
-        query: {
-          title: t('ORIGIN_IFRAME.PAY'),
-          key: BACK_ORIGIN_IFRAME_KEYS.PAY,
-          link: response.data.payLink ? encodeURIComponent(response.data.payLink) : ''
-        }
-      })
+      window.open(response.data.payLink, '_blank')
+      // if (
+      //   currentCurrency.value?.currency === 3 ||
+      //   currentCurrency.value?.currency === 14 ||
+      //   currentCurrency.value?.currency === 15 ||
+      //   currentCurrency.value?.currency === 16 ||
+      //   currentCurrency.value?.currency === 17 ||
+      //   currentCurrency.value?.currency === 18
+      // ) {
+      //   window.open(response.data.payLink, '_blank')
+      //   return
+      // }
+      // router.push({
+      //   name: ROUTES.ORIGIN_IFRAME,
+      //   query: {
+      //     title: t('ORIGIN_IFRAME.PAY'),
+      //     key: BACK_ORIGIN_IFRAME_KEYS.PAY,
+      //     link: response.data.payLink ? encodeURIComponent(response.data.payLink) : ''
+      //   }
+      // })
     } else if (response.data.type === 1 && response.data.html) {
       // 如果是HTML类型，创建一个新的div来显示HTML内容
       const div = document.createElement('div')

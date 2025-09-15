@@ -319,13 +319,7 @@
               </div>
               <div class="info-item">
                 <span class="info-item-label">Challenge Type</span>
-                <span class="info-item-value">{{
-                  Number(account.challengeType) === 1
-                    ? '1 Step'
-                    : Number(account.challengeType) === 3
-                      ? 'Instant'
-                      : '2 Step'
-                }}</span>
+                <span class="info-item-value">{{ getChallengeTypeText(account) }}</span>
               </div>
             </div>
 
@@ -1588,6 +1582,24 @@ const handleFortexVideoUnderstood = () => {
 const showFortexVideo = url => {
   fortexVideoUrl.value = url
   showFortexVideoDialog.value = true
+}
+
+// 获取Challenge Type的文本
+const getChallengeTypeText = account => {
+  const { challengeType } = account
+  const typeNumber = Number(challengeType)
+
+  switch (typeNumber) {
+    case 1:
+      return '1 Step'
+    case 3:
+      return 'Instant'
+    case 4:
+      return 'Climber'
+    case 0:
+    default:
+      return '2 Step'
+  }
 }
 
 // 获取Challenge State的文本

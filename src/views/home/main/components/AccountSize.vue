@@ -388,6 +388,13 @@
       <div v-html="currentDialog?.message"></div>
     </info-dialog-type2>
 
+    <!-- Markdown 信息弹窗 -->
+    <markdown-info-dialog
+      v-model="showMarkdownDialog"
+      :title="t('ACCOUNT_DETAIL.CONSISTENCY_SCORE.TITLE')"
+      :content="markdownContent"
+    />
+
     <!-- PDF预览弹窗组件 -->
     <PdfPreviewDialog
       v-model:visible="showPdfDialog"
@@ -406,6 +413,7 @@ import { useRouter } from 'vue-router'
 import { useAccountPriceStore } from '@/stores/account-price'
 import { ROUTES } from '@/constants/routes'
 import InfoDialogType2 from '@/components/common/InfoDialogType2.vue'
+import MarkdownInfoDialog from '@/components/common/MarkdownInfoDialog.vue'
 import { useAuthStore } from '@/stores/auth-dialog'
 import PdfPreviewDialog from '@/components/common/PdfPreviewDialog.vue'
 import PromotionTag from '@/components/common/PromotionTag.vue'
@@ -473,6 +481,24 @@ const termsDialogVisible = ref(false)
 const dialogVisible = ref(false)
 const currentDialog = ref(null)
 const showInfoLoading = ref(false)
+
+// Markdown 弹窗相关
+const showMarkdownDialog = ref(false)
+const markdownContent = ref('')
+
+// 加载 markdown 文件内容
+const loadMarkdownContent = async () => {
+  try {
+    const response = await fetch('/files/consistency-score.md')
+    if (!response.ok) {
+      throw new Error('Failed to load markdown content')
+    }
+    markdownContent.value = await response.text()
+  } catch (error) {
+    console.error('Error loading markdown content:', error)
+    markdownContent.value = ''
+  }
+}
 const dialogConfig = computed(() => {
   if (!currentDialog.value?.type) return DIALOG_CONFIG.default
   return DIALOG_CONFIG[currentDialog.value.type] || DIALOG_CONFIG.default
@@ -482,6 +508,13 @@ const showInfoDialog = async (row, stepIndex = null) => {
   if (showInfoLoading.value) return
   try {
     showInfoLoading.value = true
+
+    // 检查是否是 consistency rewards 类型
+    if (row.type === 'consistencyRewards') {
+      await loadMarkdownContent()
+      showMarkdownDialog.value = true
+      return
+    }
 
     // 检查是否是 Climber 的特殊弹窗类型
     const isClimberMaxDailyLoss = selectedPhase.value === 'climber' && row.type === 'maxDailyLoss'

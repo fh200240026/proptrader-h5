@@ -178,7 +178,7 @@
     </el-table>
     <!-- 快速 -->
     <template v-else>
-      <div class="table-header">{{ $t('PC.PROP_TRADER.HOME.CHALLENGE.CHALLENGE_PHASE') }}</div>
+      <div class="table-header">{{ getQuickViewHeaderTitle() }}</div>
       <el-table :data="quickData" :show-header="false" class="challenge-table">
         <el-table-column label="" min-width="200" prop="title"> </el-table-column>
         <el-table-column
@@ -282,6 +282,21 @@ const stepSubtitleMap = computed(() => ({
   0: { 0: 'Challenge', 1: 'Evaluation', 2: 'Funded Account' },
   4: { 0: 'Warm up', 1: 'Step up', 2: 'Funded Account' }
 }))
+
+// 获取快速查看时的表头标题
+const getQuickViewHeaderTitle = () => {
+  switch (challengeType.value) {
+    case 3: // Instant
+      return 'Funded Account'
+    case 1: // 1 Step
+      return 'Evaluation Phase'
+    case 4: // Climber
+      return 'Warm up'
+    case 0: // 2 Step
+    default:
+      return t('PC.PROP_TRADER.HOME.CHALLENGE.CHALLENGE_PHASE')
+  }
+}
 
 // 杠杆
 const leverage = ref(100)

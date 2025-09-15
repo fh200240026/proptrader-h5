@@ -15,33 +15,31 @@ The **Consistency Score** measures how much of a trader’s overall profit comes
 
 Unlike some other prop firms, for us:
 
-- **The lower the Consistency Score, the better.**
+- ​ **The lower the Consistency Score, the better.**
 - A lower score means your profits are more evenly distributed across multiple trading days, which reflects sustainable trading practices.
 
 ## **Where Does It Apply?**
 
 The Consistency Score requirement applies **only** to the following account types:
 
-- **All Instant Accounts**
-- **2-Step Accounts** of **$10,000** to **$200,000**
-
-It does **not** apply to smaller 2-Step accounts.
+- ​ **All Instant accounts**
+- **All other accounts (2-Step, 1-Step and Climber) above $5000**
 
 ## **Withdrawal Restriction**
 
 Traders are free to continue trading as usual, but **withdrawals are restricted until the required Consistency Score is achieved.**
 
-- **Instant Accounts:** Must maintain a Consistency Score of **15% or lower**
-- **2-Step Accounts (10k** **and above\*\***):** Must maintain a Consistency Score of **35% or lower\*\*
+- ​ **Instant Accounts:** Must maintain a Consistency Score of **15% or lower**
+- **All other accounts:** Must maintain a Consistency Score of **35% or lower**
 
 Example:
 
-- If your total net profit is $10,000, and your single largest day contributed $4,000, then your Consistency Score is (4,000 ÷ 10,000) × 100 = **40%**.
+- ​ If your total net profit is $10,000, and your single largest day contributed $4,000, then your Consistency Score is (4,000 ÷ 10,000) × 100 = **40%**.
 - On a $100k 2-Step account, this would be too high, so you would need to continue trading and distribute your profits more evenly before being eligible for withdrawal.
 
 ## **Key Points to Remember**
 
-- The **Consistency Score only impacts withdrawals**, not your ability to pass the Evaluation or continue trading.
+- ​ The **Consistency Score only impacts withdrawals**, not your ability to pass the Evaluation or continue trading.
 - It does **not disqualify your strategy**; it simply encourages you to demonstrate that your profits are not the result of a single “lucky” day.
 - Consistency does not mean you cannot have big winning days—it simply means your success should not depend solely on them.
 
@@ -66,23 +64,23 @@ The **lower** the score, the better. A lower score means your profits are distri
 
 The Consistency Score only applies to:
 
-- **All Instant Accounts**
+- ​ **All Instant Accounts**
 - **2-Step Accounts starting from $10,000 and above**
 
 **3. What are the requirements?**
 
-- **Instant Accounts** → Consistency Score must be **15% or lower**
+- ​ **Instant Accounts** → Consistency Score must be **15% or lower**
 - **2-Step Accounts ($10k and above)** → Consistency Score must be **35% or lower**
 
 **4. How does this affect me?**
 
-- You can **continue trading normally** even if your Consistency Score is above the threshold.
+- ​ You can **continue trading normally** even if your Consistency Score is above the threshold.
 - However, **withdrawals will be restricted** until your score is within the required limits.
 
 Example:
 If your total profit is $10,000 and your biggest winning day was $4,000, your score = 40%.
 
-- On a $10k 2-Step account, this is **above 35%**, so withdrawal would not be allowed until more consistent trading lowers the score.
+- ​ On a $10k 2-Step account, this is **above 35%**, so withdrawal would not be allowed until more consistent trading lowers the score.
 
 **5. Does the Consistency Score affect passing challenges?**
 
